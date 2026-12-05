@@ -2891,12 +2891,12 @@
     },
     {
       "id": "anker-swiss-a3187224d2af",
-      "slug": "maler-100-anker-swiss-ticino-ag-bern-a3187224",
+      "slug": "pittura-100-anker-swiss-ticino-ag-bern-a3187224",
       "slugByLocale": {
-        "it": "maler-100-anker-swiss-ticino-ag-bern-a3187224",
-        "en": "maler-100-anker-swiss-ticino-ag-bern-a3187224",
+        "it": "pittura-100-anker-swiss-ticino-ag-bern-a3187224",
+        "en": "painter-100-anker-swiss-ticino-ag-bern-a3187224",
         "de": "maler-100-anker-swiss-ticino-ag-bern-a3187224",
-        "fr": "maler-100-anker-swiss-ticino-ag-bern-a3187224"
+        "fr": "peintre-100-anker-swiss-ticino-ag-bern-a3187224"
       },
       "slugDisambiguator": "a3187224",
       "company": "Anker Swiss Ticino AG",
@@ -2950,12 +2950,19 @@
         "it": [
           "maler-100-anker-swiss-ticino-ag-bern-a203abec",
           "maler-100-anker-swiss-ticino-ag-bern-29679ae9",
-          "maler-100-anker-swiss-ticino-ag-bern-c4bb19fc"
+          "maler-100-anker-swiss-ticino-ag-bern-c4bb19fc",
+          "maler-100-anker-swiss-ticino-ag-bern-a3187224"
         ],
         "de": [
           "maler-100-anker-swiss-ticino-ag-bern-a203abec",
           "maler-100-anker-swiss-ticino-ag-bern-29679ae9",
           "maler-100-anker-swiss-ticino-ag-bern-c4bb19fc"
+        ],
+        "en": [
+          "maler-100-anker-swiss-ticino-ag-bern-a3187224"
+        ],
+        "fr": [
+          "maler-100-anker-swiss-ticino-ag-bern-a3187224"
         ]
       },
       "firstSeenAt": "2026-09-19T23:05:17.534Z",
@@ -11018,11 +11025,11 @@
     },
     {
       "id": "anker-swiss-0be3a92c3bd9",
-      "slug": "maurer-100-anker-swiss-ticino-ag-bern-0be3a92c",
+      "slug": "mason-100-anker-swiss-ticino-ag-bern-0be3a92c",
       "slugByLocale": {
-        "it": "maurer-100-anker-swiss-ticino-ag-bern-0be3a92c",
-        "en": "maurer-100-anker-swiss-ticino-ag-bern-0be3a92c",
         "de": "maurer-100-anker-swiss-ticino-ag-bern-0be3a92c",
+        "it": "mason-100-anker-swiss-ticino-ag-bern-0be3a92c",
+        "en": "maurer-100-anker-swiss-ticino-ag-bern-0be3a92c",
         "fr": "maurer-100-anker-swiss-ticino-ag-bern-0be3a92c"
       },
       "slugDisambiguator": "0be3a92c",
@@ -11068,18 +11075,18 @@
       "applyUrl": "https://anker-swiss.ch/stellen/maurer-1621102/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maurer-100-anker-swiss-ticino-ag-bern-d5e76312"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "maurer-100-anker-swiss-ticino-ag-bern-d5e76312"
+          "maurer-100-anker-swiss-ticino-ag-bern-d5e76312",
+          "maurer-100-anker-swiss-ticino-ag-bern-0be3a92c"
         ],
         "de": [
           "maurer-100-anker-swiss-ticino-ag-bern-d5e76312"
         ]
       },
-      "firstSeenAt": "2026-11-06T21:52:19.788Z",
+      "previousSlugs": [
+        "maurer-100-anker-swiss-ticino-ag-bern-d5e76312"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -11095,7 +11102,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:32:02.293Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-06T21:52:19.788Z"
     },
     {
       "id": "anker-swiss-6dd40f75f576",
@@ -19090,9 +19098,9 @@
     },
     {
       "id": "anker-swiss-9dd88a6fdf75",
-      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+      "slug": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
       "slugByLocale": {
-        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
+        "it": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s",
         "en": "electronics-assembler-installation-electrician-electrical-installer-100-anker-swiss-ticino-ag-s-9dd88a6f",
         "de": "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f",
         "fr": "monteur-en-electronique-electricien-de-montage-installateur-electricien-100-anker-swiss-ticino-ag-s-9dd88a6f"
@@ -19148,6 +19156,9 @@
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ],
         "fr": [
+          "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
+        ],
+        "it": [
           "bestucker-elektrobranche-montage-elektriker-elektroinstallateur-100-anker-swiss-ticino-ag-s-bernardino-9dd88a6f"
         ]
       },

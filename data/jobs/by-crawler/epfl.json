@@ -7248,12 +7248,12 @@
     },
     {
       "id": "epfl-ff1f7f20a093",
-      "slug": "ux-ui-specialist-epfl-lausanne",
+      "slug": "ux-ui-specialista-epfl-lausanne",
       "slugByLocale": {
         "en": "ux-ui-specialist-epfl-lausanne",
-        "it": "ux-ui-specialist-epfl-lausanne",
-        "de": "ux-ui-specialist-epfl-lausanne",
-        "fr": "ux-ui-specialist-epfl-lausanne"
+        "it": "ux-ui-specialista-epfl-lausanne",
+        "de": "ux-ui-spezialist-epfl-lausanne",
+        "fr": "ux-ui-specialiste-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -7316,7 +7316,18 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:21:59.487Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "ux-ui-specialist-epfl-lausanne"
+        ],
+        "de": [
+          "ux-ui-specialist-epfl-lausanne"
+        ],
+        "fr": [
+          "ux-ui-specialist-epfl-lausanne"
+        ]
+      }
     },
     {
       "id": "epfl-7a2635896b84",

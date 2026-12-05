@@ -1026,7 +1026,7 @@
       "slug": "clinica-diurna-psicoterapeutica-senior-60-80-la-tua-squadra-i-tuoi-concetti-il-tuo-lavoro-serale-medimeo-ag-region-basel",
       "slugByLocale": {
         "it": "clinica-diurna-psicoterapeutica-senior-60-80-la-tua-squadra-i-tuoi-concetti-il-tuo-lavoro-serale-medimeo-ag-region-basel",
-        "en": "senior-physician-senior-psychotherapeutic-day-clinic-60-80-your-team-your-concepts-your-evening-work-medimeo-ag-region",
+        "en": "senior-physician-senior-psychotherapeutic-day-clinic-60-80-your-team-your-concepts-your-evening-work-medimeo-ag-basel",
         "de": "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr",
         "fr": "medecin-principal-clinique-de-jour-psychotherapeutique-senior-60-80-votre-equipe-vos-concepts-votre-travail-en-soiree"
       },
@@ -1071,14 +1071,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
+        "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr",
+        "senior-physician-senior-psychotherapeutic-day-clinic-60-80-your-team-your-concepts-your-evening-work-medimeo-ag-region"
       ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
         ],
         "en": [
-          "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
+          "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr",
+          "senior-physician-senior-psychotherapeutic-day-clinic-60-80-your-team-your-concepts-your-evening-work-medimeo-ag-region"
         ],
         "fr": [
           "oberarztin-oberarzt-psychotherapeutische-tagesklinik-60-80-ihr-team-ihre-konzepte-ihr"
@@ -1107,12 +1109,12 @@
     },
     {
       "id": "medimeo-e7dcfb30a245",
-      "slug": "facharztin-facharzt-gynakologie-e-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich-medimeo-ag-zurich",
+      "slug": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-possibilita-di-part-time-studio-nel-centro-di-zurigo",
       "slugByLocale": {
-        "it": "facharztin-facharzt-gynakologie-e-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich-medimeo-ag-zurich",
-        "en": "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich",
+        "it": "medica-specialista-medico-specialista-in-ginecologia-e-ostetricia-possibilita-di-part-time-studio-nel-centro-di-zurigo",
+        "en": "specialist-gynecology-and-obstetrics-part-time-possible-practice-in-the-middle-of-zurich-medimeo-ag-region-zurich",
         "de": "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich",
-        "fr": "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich"
+        "fr": "specialiste-gynecologie-et-obstetrique-a-temps-partiel-possible-pratique-au-milieu-de-zurich-medimeo-ag-region-zurich"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -1155,10 +1157,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich"
+        "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich",
+        "facharztin-facharzt-gynakologie-e-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich-medimeo-ag-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich",
+          "facharztin-facharzt-gynakologie-e-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich-medimeo-ag-zurich"
+        ],
+        "en": [
+          "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich"
+        ],
+        "fr": [
           "facharztin-facharzt-gynakologie-und-geburtshilfe-teilzeit-moglich-praxis-mitten-in-zurich"
         ]
       },

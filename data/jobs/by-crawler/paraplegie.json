@@ -2940,7 +2940,7 @@
       "slugByLocale": {
         "it": "segretario-a-medico-a-di-chirurgia-vertebrale-schweizer-paraplegiker-gruppe-nottwil",
         "en": "medical-secretary-for-spinal-surgery-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil",
+        "de": "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "secretaire-medical-e-en-chirurgie-du-rachis-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3000,6 +3000,9 @@
         ],
         "fr": [
           "arztsekretar-in-wirbelsaulenchirurgie-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "de": [
+          "arztsekretar-in-wirbelsaulenchirurgie-paraplegie-nottwil"
         ]
       },
       "firstSeenAt": "2026-12-03T09:20:45.835Z",
@@ -3022,11 +3025,11 @@
     },
     {
       "id": "paraplegie-3e36b992fa77",
-      "slug": "leiter-in-psychologie-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "responsabile-di-psicologia-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
-        "it": "leiter-in-psychologie-schweizer-paraplegiker-gruppe-nottwil",
+        "it": "responsabile-di-psicologia-schweizer-paraplegiker-gruppe-nottwil",
         "en": "head-of-psychology-schweizer-paraplegiker-gruppe-nottwil",
-        "de": "leiter-in-psychologie-paraplegie-nottwil",
+        "de": "leiter-in-psychologie-schweizer-paraplegiker-gruppe-nottwil",
         "fr": "responsable-de-la-psychologie-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
@@ -3077,12 +3080,16 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-psychologie-paraplegie-nottwil"
+          "leiter-in-psychologie-paraplegie-nottwil",
+          "leiter-in-psychologie-schweizer-paraplegiker-gruppe-nottwil"
         ],
         "en": [
           "leiter-in-psychologie-paraplegie-nottwil"
         ],
         "fr": [
+          "leiter-in-psychologie-paraplegie-nottwil"
+        ],
+        "de": [
           "leiter-in-psychologie-paraplegie-nottwil"
         ]
       },

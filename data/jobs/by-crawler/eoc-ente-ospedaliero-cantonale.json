@@ -16493,9 +16493,9 @@
       },
       "slugByLocale": {
         "it": "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-lugano",
-        "en": "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm",
-        "de": "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm",
-        "fr": "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm"
+        "en": "medical-service-in-angiology-80-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "de": "medizinischer-dienst-in-der-angiologie-80-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "fr": "service-medical-en-angiologie-80-100-eoc-ente-ospedaliero-cantonale-lugano"
       },
       "requirementsByLocale": {
         "it": [
@@ -16512,10 +16512,20 @@
         "it": [
           "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona",
           "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm"
+        ],
+        "en": [
+          "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm"
+        ],
+        "de": [
+          "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm"
+        ],
+        "fr": [
+          "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm"
         ]
       },
       "previousSlugs": [
-        "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "medico-caposervizio-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfm"
       ],
       "salaryMin": 70500,
       "salaryMax": 98500,
@@ -16582,9 +16592,9 @@
       },
       "slugByLocale": {
         "it": "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-lugano",
-        "en": "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl",
-        "de": "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl",
-        "fr": "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl"
+        "en": "medical-assistant-in-angiology-80-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "de": "medizinische-assistenz-in-der-angiologie-80-100-eoc-ente-ospedaliero-cantonale-lugano",
+        "fr": "assistant-medical-en-angiologie-80-100-eoc-ente-ospedaliero-cantonale-lugano"
       },
       "requirementsByLocale": {
         "it": [
@@ -16603,10 +16613,20 @@
         "it": [
           "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona",
           "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl"
+        ],
+        "en": [
+          "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl"
+        ],
+        "de": [
+          "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl"
+        ],
+        "fr": [
+          "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl"
         ]
       },
       "previousSlugs": [
-        "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona"
+        "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "medico-assistente-in-angiologia-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqfl"
       ],
       "salaryMin": 70500,
       "salaryMax": 98500,

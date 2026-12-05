@@ -13531,9 +13531,9 @@
     },
     {
       "id": "spital-thurgau-adbe6113d1be",
-      "slug": "oberarzt-arztin-con-therapeutischer-leitungsfunktion-drogenentzug-e-therapie-spital-thurgau-stgag-munsterlingen",
+      "slug": "medico-dirigente-con-funzione-di-direzione-terapeutica-per-disintossicazione-da-droghe-e-terapia-spital-thurgau-stgag",
       "slugByLocale": {
-        "it": "oberarzt-arztin-con-therapeutischer-leitungsfunktion-drogenentzug-e-therapie-spital-thurgau-stgag-munsterlingen",
+        "it": "medico-dirigente-con-funzione-di-direzione-terapeutica-per-disintossicazione-da-droghe-e-terapia-spital-thurgau-stgag",
         "en": "senior-physician-with-therapeutic-management-function-drug-withdrawal-and-therapy-spital-thurgau-stgag-munsterlingen",
         "de": "oberarzt-arztin-mit-therapeutischer-leitungsfunktion-drogenentzug-und-therapie-stgag-ch",
         "fr": "medecin-principal-ayant-une-fonction-de-prise-en-charge-therapeutique-retrait-du-medicament-et-therapie-spital-thurgau"
@@ -13582,11 +13582,13 @@
       "department": "Ärztliches Personal",
       "contractDuration": "permanent",
       "previousSlugs": [
-        "oberarzt-arztin-mit-therapeutischer-leitungsfunktion-drogenentzug-und-therapie-stgag-ch"
+        "oberarzt-arztin-mit-therapeutischer-leitungsfunktion-drogenentzug-und-therapie-stgag-ch",
+        "oberarzt-arztin-con-therapeutischer-leitungsfunktion-drogenentzug-e-therapie-spital-thurgau-stgag-munsterlingen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "oberarzt-arztin-mit-therapeutischer-leitungsfunktion-drogenentzug-und-therapie-stgag-ch"
+          "oberarzt-arztin-mit-therapeutischer-leitungsfunktion-drogenentzug-und-therapie-stgag-ch",
+          "oberarzt-arztin-con-therapeutischer-leitungsfunktion-drogenentzug-e-therapie-spital-thurgau-stgag-munsterlingen"
         ],
         "en": [
           "oberarzt-arztin-mit-therapeutischer-leitungsfunktion-drogenentzug-und-therapie-stgag-ch"
@@ -13616,12 +13618,12 @@
     },
     {
       "id": "spital-thurgau-99679b76e86f",
-      "slug": "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen",
+      "slug": "sviluppatore-sviluppatrice-di-integrazione-spital-thurgau-stgag-munsterlingen",
       "slugByLocale": {
-        "it": "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen",
-        "en": "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen",
-        "de": "integrationsentwickler-in-stgag-ch",
-        "fr": "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen"
+        "it": "sviluppatore-sviluppatrice-di-integrazione-spital-thurgau-stgag-munsterlingen",
+        "en": "integration-developer-spital-thurgau-stgag-munsterlingen",
+        "de": "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen",
+        "fr": "developpeur-euse-en-integration-spital-thurgau-stgag-munsterlingen"
       },
       "company": "Spital Thurgau (STGAG)",
       "companyKey": "spital-thurgau",
@@ -13671,7 +13673,17 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "integrationsentwickler-in-stgag-ch",
+          "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen"
+        ],
+        "en": [
+          "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen"
+        ],
+        "de": [
           "integrationsentwickler-in-stgag-ch"
+        ],
+        "fr": [
+          "integrationsentwickler-in-spital-thurgau-stgag-munsterlingen"
         ]
       },
       "firstSeenAt": "2026-12-03T21:24:41.427Z",

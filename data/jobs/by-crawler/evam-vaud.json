@@ -1247,10 +1247,10 @@
       "id": "evam-vaud-8756289",
       "slug": "specialista-di-formazione-100-cdi-evam-lausanne",
       "slugByLocale": {
+        "fr": "specialiste-formation-100-cdi-evam-vaud-ch",
         "it": "specialista-di-formazione-100-cdi-evam-lausanne",
         "en": "training-specialist-100-cdi-evam-lausanne",
-        "de": "schulungsspezialist-100-cdi-evam-lausanne",
-        "fr": "specialiste-formation-100-cdi-evam-vaud-ch"
+        "de": "schulungsspezialist-100-cdi-evam-lausanne"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1292,21 +1292,6 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "firstSeenAt": "2026-11-18T09:27:15.039Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "specialiste-formation-100-cdi-evam-vaud-ch"
-        ],
-        "en": [
-          "specialiste-formation-100-cdi-evam-vaud-ch"
-        ],
-        "de": [
-          "specialiste-formation-100-cdi-evam-vaud-ch"
-        ]
-      },
-      "previousSlugs": [
-        "specialiste-formation-100-cdi-evam-vaud-ch"
-      ],
       "salaryMin": 51000,
       "salaryMax": 94500,
       "salarySource": "estimated",
@@ -1323,7 +1308,22 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8756289-specialiste-formation-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T21:31:40.565Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-18T09:27:15.039Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialiste-formation-100-cdi-evam-vaud-ch"
+        ],
+        "en": [
+          "specialiste-formation-100-cdi-evam-vaud-ch"
+        ],
+        "de": [
+          "specialiste-formation-100-cdi-evam-vaud-ch"
+        ]
+      },
+      "previousSlugs": [
+        "specialiste-formation-100-cdi-evam-vaud-ch"
+      ]
     },
     {
       "id": "evam-vaud-8779068",
@@ -1332,7 +1332,7 @@
         "it": "allenatore-da-cucina-80-csd-evam-savigny",
         "en": "kitchen-trainer-80-csd-evam-savigny",
         "de": "kuchentrainer-80-csd-evam-savigny",
-        "fr": "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
+        "fr": "formateur-trice-cuisine-80-cdd-evam-savigny"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1385,6 +1385,9 @@
           "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
         ],
         "de": [
+          "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
+        ],
+        "fr": [
           "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
         ]
       },

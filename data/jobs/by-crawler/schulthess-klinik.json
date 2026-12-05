@@ -1200,9 +1200,9 @@
       "id": "schulthess-klinik-ebe82e9440d4",
       "slug": "segretario-medico-segretario-medico-fusschirurgie-schulthess-klinik-zurich",
       "slugByLocale": {
+        "de": "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich",
         "it": "segretario-medico-segretario-medico-fusschirurgie-schulthess-klinik-zurich",
         "en": "medical-secretary-medical-secretary-fusschirurgie-schulthess-klinik-zurich",
-        "de": "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich",
         "fr": "secretaire-medical-secretaire-medical-fusschirurgie-schulthess-klinik-zurich"
       },
       "company": "Schulthess Klinik",
@@ -1247,21 +1247,6 @@
       "applyUrl": "https://job.schulthess-klinik.ch/successfactors/EMEA_ROT/SchulthessK/de/apply?id=2152",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:18:06.199Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-        ],
-        "en": [
-          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-        ],
-        "fr": [
-          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
-      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -1277,7 +1262,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:14:31.728Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:18:06.199Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "arztsekretarin-arztsekretar-fusschirurgie-schulthess-klinik-zurich"
+      ]
     }
   ]
 }

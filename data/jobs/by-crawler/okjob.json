@@ -89,9 +89,9 @@
     },
     {
       "id": "okjob-647a8dde14fd",
-      "slug": "technische-r-verkaufsberater-in-im-servizio-interno-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne",
+      "slug": "consulente-tecnico-a-di-vendita-per-il-servizio-interno-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde",
       "slugByLocale": {
-        "it": "technische-r-verkaufsberater-in-im-servizio-interno-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne",
+        "it": "consulente-tecnico-a-di-vendita-per-il-servizio-interno-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde",
         "en": "technical-sales-consultant-inside-sales-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-647a8dde",
         "de": "technische-r-verkaufsberater-in-im-innendienst-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde",
         "fr": "conseiller-ere-technico-commercial-e-au-service-interne-a-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-647a8dde"
@@ -139,11 +139,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "technische-r-verkaufsberater-in-im-innendienst-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde"
+        "technische-r-verkaufsberater-in-im-innendienst-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde",
+        "technische-r-verkaufsberater-in-im-servizio-interno-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "technische-r-verkaufsberater-in-im-innendienst-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde"
+          "technische-r-verkaufsberater-in-im-innendienst-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde",
+          "technische-r-verkaufsberater-in-im-servizio-interno-100-m-w-d-ok-job-sa-succursale-di-mendrisio-bienne"
         ],
         "en": [
           "technische-r-verkaufsberater-in-im-innendienst-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-647a8dde"
@@ -261,10 +263,10 @@
       "id": "okjob-7e6455a1cb5f",
       "slug": "operaio-a-addetto-a-alla-valorizzazione-di-sottoprodotti-di-origine-animale-100-m-f-d-ok-job-sa-succursale-di-7e6455a1",
       "slugByLocale": {
-        "it": "operaio-a-addetto-a-alla-valorizzazione-di-sottoprodotti-di-origine-animale-100-m-f-d-ok-job-sa-succursale-di-7e6455a1",
-        "en": "production-worker-animal-by-product-processing-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-7e6455a1",
         "de": "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1",
-        "fr": "operateur-trice-de-production-en-valorisation-animale-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-7e6455a1"
+        "it": "operaio-a-addetto-a-alla-valorizzazione-di-sottoprodotti-di-origine-animale-100-m-f-d-ok-job-sa-succursale-di-7e6455a1",
+        "en": "production-worker-animal-by-product-processing-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1",
+        "fr": "operateur-trice-de-production-en-valorisation-animale-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1"
       },
       "slugDisambiguator": "7e6455a1",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -308,21 +310,6 @@
       "applyUrl": "https://www.okjob.ch/de/jobangebote/produktionsmitarbeiter-in-tierverwertung-100-m-w-d-biel/?ref=43609",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:43.882Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1"
-        ],
-        "en": [
-          "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1"
-        ],
-        "fr": [
-          "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1"
-        ]
-      },
-      "previousSlugs": [
-        "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -339,16 +326,35 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:02:20.411Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:43.882Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1"
+        ],
+        "en": [
+          "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1",
+          "production-worker-animal-by-product-processing-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-7e6455a1"
+        ],
+        "fr": [
+          "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1",
+          "operateur-trice-de-production-en-valorisation-animale-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-7e6455a1"
+        ]
+      },
+      "previousSlugs": [
+        "produktionsmitarbeiter-in-tierverwertung-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-7e6455a1",
+        "production-worker-animal-by-product-processing-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-7e6455a1",
+        "operateur-trice-de-production-en-valorisation-animale-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-7e6455a1"
+      ]
     },
     {
       "id": "okjob-8a7b4477f4ac",
-      "slug": "elettricista-aziendale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477",
+      "slug": "elettricista-aziendale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
       "slugByLocale": {
-        "it": "elettricista-aziendale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477",
-        "en": "industrial-electrician-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477",
         "de": "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
-        "fr": "electricien-ne-d-exploitation-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477"
+        "it": "elettricista-aziendale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
+        "en": "industrial-electrician-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
+        "fr": "electricien-ne-d-exploitation-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477"
       },
       "slugDisambiguator": "8a7b4477",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -392,21 +398,6 @@
       "applyUrl": "https://www.okjob.ch/de/jobangebote/betriebselektriker-in-100-m-w-d-biel/?ref=43606",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:43.881Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477"
-        ],
-        "en": [
-          "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477"
-        ],
-        "fr": [
-          "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477"
-        ]
-      },
-      "previousSlugs": [
-        "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -423,16 +414,37 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:02:20.410Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:43.881Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
+          "elettricista-aziendale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477"
+        ],
+        "en": [
+          "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
+          "industrial-electrician-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477"
+        ],
+        "fr": [
+          "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
+          "electricien-ne-d-exploitation-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477"
+        ]
+      },
+      "previousSlugs": [
+        "betriebselektriker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8a7b4477",
+        "elettricista-aziendale-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477",
+        "industrial-electrician-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477",
+        "electricien-ne-d-exploitation-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-8a7b4477"
+      ]
     },
     {
       "id": "okjob-37709c11abb4",
-      "slug": "automatico-elettromeccanico-manutenzione-meccanica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11",
+      "slug": "automatico-elettromeccanico-manutenzione-meccanica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
       "slugByLocale": {
-        "it": "automatico-elettromeccanico-manutenzione-meccanica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11",
-        "en": "automatic-electromechanic-maintenance-mechanic-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11",
         "de": "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
-        "fr": "automatique-electromecanique-mecanicien-d-entretien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11"
+        "it": "automatico-elettromeccanico-manutenzione-meccanica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
+        "en": "automatic-electromechanic-maintenance-mechanic-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
+        "fr": "automatique-electromecanique-mecanicien-d-entretien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11"
       },
       "slugDisambiguator": "37709c11",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -476,21 +488,6 @@
       "applyUrl": "https://www.okjob.ch/de/jobangebote/automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-biel/?ref=43608",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:43.881Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11"
-        ],
-        "en": [
-          "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11"
-        ],
-        "fr": [
-          "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11"
-        ]
-      },
-      "previousSlugs": [
-        "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11"
-      ],
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -507,7 +504,28 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:02:20.410Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:43.881Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
+          "automatico-elettromeccanico-manutenzione-meccanica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11"
+        ],
+        "en": [
+          "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
+          "automatic-electromechanic-maintenance-mechanic-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11"
+        ],
+        "fr": [
+          "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
+          "automatique-electromecanique-mecanicien-d-entretien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11"
+        ]
+      },
+      "previousSlugs": [
+        "automatiker-elektromechaniker-unterhaltsmechaniker-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-37709c11",
+        "automatico-elettromeccanico-manutenzione-meccanica-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11",
+        "automatic-electromechanic-maintenance-mechanic-100-m-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11",
+        "automatique-electromecanique-mecanicien-d-entretien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-bienne-37709c11"
+      ]
     },
     {
       "id": "okjob-393208555f75",

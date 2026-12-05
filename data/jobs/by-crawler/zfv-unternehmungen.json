@@ -1831,9 +1831,9 @@
       "id": "zfv-unternehmungen-fa3c1272dbf3",
       "slug": "cucinare-cucinare-zfv-unternehmungen-bern",
       "slugByLocale": {
+        "de": "kochin-koch-zfv-unternehmungen-bern",
         "it": "cucinare-cucinare-zfv-unternehmungen-bern",
         "en": "cook-cook-zfv-unternehmungen-bern",
-        "de": "kochin-koch-zfv-unternehmungen-bern",
         "fr": "cuisiniere-cuisiniere-zfv-unternehmungen-bern"
       },
       "company": "ZFV-Unternehmungen",
@@ -1892,7 +1892,6 @@
           "kochin-koch-zfv-unternehmungen-bern"
         ]
       },
-      "firstSeenAt": "2026-11-19T09:48:57.969Z",
       "salaryMin": 67500,
       "salaryMax": 84500,
       "salarySource": "estimated",
@@ -1908,7 +1907,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:28:39.952Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-19T09:48:57.969Z"
     },
     {
       "id": "zfv-unternehmungen-d4326fbe3afc",
@@ -2242,9 +2242,9 @@
       "id": "zfv-unternehmungen-d921b275d71a",
       "slug": "cucinare-cucinare-100-temporaneo-zfv-unternehmungen-baden",
       "slugByLocale": {
+        "de": "kochin-koch-100-befristet-zfv-unternehmungen-baden",
         "it": "cucinare-cucinare-100-temporaneo-zfv-unternehmungen-baden",
         "en": "cook-cook-100-temporary-zfv-unternehmungen-baden",
-        "de": "kochin-koch-100-befristet-zfv-unternehmungen-baden",
         "fr": "cuisiniere-100-temporaire-zfv-unternehmungen-baden"
       },
       "company": "ZFV-Unternehmungen",
@@ -2289,21 +2289,6 @@
       "applyUrl": "https://jobs.zfv.ch/Koechin-Koch-100-befristet-de-j4823.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:29:00.400Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "kochin-koch-100-befristet-zfv-unternehmungen-baden"
-        ],
-        "en": [
-          "kochin-koch-100-befristet-zfv-unternehmungen-baden"
-        ],
-        "fr": [
-          "kochin-koch-100-befristet-zfv-unternehmungen-baden"
-        ]
-      },
-      "previousSlugs": [
-        "kochin-koch-100-befristet-zfv-unternehmungen-baden"
-      ],
       "salaryMin": 67500,
       "salaryMax": 84500,
       "salarySource": "estimated",
@@ -2319,7 +2304,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:28:37.006Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:29:00.400Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-100-befristet-zfv-unternehmungen-baden"
+        ],
+        "en": [
+          "kochin-koch-100-befristet-zfv-unternehmungen-baden"
+        ],
+        "fr": [
+          "kochin-koch-100-befristet-zfv-unternehmungen-baden"
+        ]
+      },
+      "previousSlugs": [
+        "kochin-koch-100-befristet-zfv-unternehmungen-baden"
+      ]
     },
     {
       "id": "zfv-unternehmungen-4f619d70341d",
@@ -6363,9 +6363,9 @@
       "id": "zfv-unternehmungen-a7eb88fe9133",
       "slug": "vice-responsabile-operativo-a-zfv-unternehmungen-zurich",
       "slugByLocale": {
+        "de": "stv-betriebsleiter-in-zfv-unternehmungen-zurich",
         "it": "vice-responsabile-operativo-a-zfv-unternehmungen-zurich",
         "en": "stv-betriebsleiter-in-zfv-unternehmungen-zurich",
-        "de": "stv-betriebsleiter-in-zfv-unternehmungen-zurich",
         "fr": "adjoint-e-au-responsable-d-exploitation-zfv-unternehmungen-zurich"
       },
       "company": "ZFV-Unternehmungen",
@@ -6410,18 +6410,6 @@
       "applyUrl": "https://jobs.zfv.ch/Stv-Betriebsleiterin-de-j4844.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:28:24.928Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "stv-betriebsleiter-in-zfv-unternehmungen-zurich"
-        ],
-        "fr": [
-          "stv-betriebsleiter-in-zfv-unternehmungen-zurich"
-        ]
-      },
-      "previousSlugs": [
-        "stv-betriebsleiter-in-zfv-unternehmungen-zurich"
-      ],
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -6437,7 +6425,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:28:05.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:28:24.928Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-betriebsleiter-in-zfv-unternehmungen-zurich"
+        ],
+        "fr": [
+          "stv-betriebsleiter-in-zfv-unternehmungen-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "stv-betriebsleiter-in-zfv-unternehmungen-zurich"
+      ]
     },
     {
       "id": "zfv-unternehmungen-e0f14ae7f0db",

@@ -14761,9 +14761,9 @@
     },
     {
       "id": "stadt-zuerich-bf97b1cf4fd8",
-      "slug": "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich-f8a2d2720f",
+      "slug": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "efz-specialista-in-assistenza-all-infanzia-stadt-zurich-zurich-f8a2d2720f",
+        "it": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich",
         "en": "specialist-child-care-efz-stadt-zurich-zurich-c7fa8a",
         "de": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51123",
         "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich-c7fa8a"
@@ -14933,9 +14933,9 @@
     },
     {
       "id": "stadt-zuerich-7fbfffba9e11",
-      "slug": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
+      "slug": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
+        "it": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich",
         "en": "specialist-child-care-efz-stadt-zurich-zurich-f06c10",
         "de": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51137",
         "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich-f06c10"
@@ -17155,12 +17155,12 @@
     },
     {
       "id": "stadt-zuerich-3c0c719d3fe7",
-      "slug": "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich",
+      "slug": "specialista-di-pulizia-presso-la-scuola-kappeli-primar-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich",
-        "en": "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich",
         "de": "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zuerich-zurigo-52405",
-        "fr": "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich"
+        "it": "specialista-di-pulizia-presso-la-scuola-kappeli-primar-stadt-zurich-zurich",
+        "en": "cleaning-specialist-at-kappeli-primar-schoolhouse-stadt-zurich-zurich",
+        "fr": "specialiste-du-nettoyage-a-l-ecole-primaire-de-kappeli-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -17207,15 +17207,22 @@
       "department": "Schul- und Sportdepartement",
       "unit": "Kreisschulbehörde Letzi",
       "referenceNumber": "52405",
-      "previousSlugs": [
-        "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zuerich-zurigo-52405"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zuerich-zurigo-52405"
+          "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zuerich-zurigo-52405",
+          "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich"
+        ],
+        "en": [
+          "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:58:48.001Z",
+      "previousSlugs": [
+        "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zuerich-zurigo-52405",
+        "reinigungsfachperson-im-schulhaus-kappeli-primar-stadt-zurich-zurich"
+      ],
       "salaryMin": 63000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -17231,7 +17238,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:58:48.001Z"
     },
     {
       "id": "stadt-zuerich-a7fd480b6363",
@@ -25038,11 +25046,11 @@
     },
     {
       "id": "stadt-zuerich-9269ff9a96aa",
-      "slug": "abteilungsleitung-spezialisierte-tracheostoma-e-beatmungsabteilung-standort-gehrenholz-stadt-zurich",
+      "slug": "responsabile-di-reparto-reparto-specializzato-in-tracheostomia-e-ventilazione-sede-gehrenholz-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "abteilungsleitung-spezialisierte-tracheostoma-e-beatmungsabteilung-standort-gehrenholz-stadt-zurich",
-        "en": "department-management-specialised-tracheostoma-and-respiratory-department-gehrenholz-site-stadt-zurich-zurich",
         "de": "abteilungsleitung-spezialisierte-tracheostoma-und-beatmungsabteilung-standort-gehrenholz",
+        "it": "responsabile-di-reparto-reparto-specializzato-in-tracheostomia-e-ventilazione-sede-gehrenholz-stadt-zurich-zurich",
+        "en": "department-management-specialised-tracheostoma-and-respiratory-department-gehrenholz-site-stadt-zurich-zurich",
         "fr": "gestion-du-departement-tracheostome-specialise-et-service-respiratoire-site-gehrenholz-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -25090,12 +25098,10 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Gesundheitszentren für das Alter",
       "referenceNumber": "52469",
-      "previousSlugs": [
-        "abteilungsleitung-spezialisierte-tracheostoma-und-beatmungsabteilung-standort-gehrenholz"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "abteilungsleitung-spezialisierte-tracheostoma-und-beatmungsabteilung-standort-gehrenholz"
+          "abteilungsleitung-spezialisierte-tracheostoma-und-beatmungsabteilung-standort-gehrenholz",
+          "abteilungsleitung-spezialisierte-tracheostoma-e-beatmungsabteilung-standort-gehrenholz-stadt-zurich"
         ],
         "en": [
           "abteilungsleitung-spezialisierte-tracheostoma-und-beatmungsabteilung-standort-gehrenholz"
@@ -25104,7 +25110,10 @@
           "abteilungsleitung-spezialisierte-tracheostoma-und-beatmungsabteilung-standort-gehrenholz"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:58:47.995Z",
+      "previousSlugs": [
+        "abteilungsleitung-spezialisierte-tracheostoma-und-beatmungsabteilung-standort-gehrenholz",
+        "abteilungsleitung-spezialisierte-tracheostoma-e-beatmungsabteilung-standort-gehrenholz-stadt-zurich"
+      ],
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -25120,7 +25129,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.408Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:58:47.995Z"
     },
     {
       "id": "stadt-zuerich-45807286b1ea",
@@ -27305,9 +27315,9 @@
     },
     {
       "id": "stadt-zuerich-d62a70db572d",
-      "slug": "sozialpadagog-in-hortleitung-o-fachperson-betreuung-hirslanden-primar-stadt-zurich",
+      "slug": "educatore-trice-socio-pedagogico-a-responsabile-del-doposcuola-o-operatore-trice-socioassistenziale-scuola-primaria",
       "slugByLocale": {
-        "it": "sozialpadagog-in-hortleitung-o-fachperson-betreuung-hirslanden-primar-stadt-zurich",
+        "it": "educatore-trice-socio-pedagogico-a-responsabile-del-doposcuola-o-operatore-trice-socioassistenziale-scuola-primaria",
         "en": "social-pedagogue-after-school-care-manager-or-childcare-specialist-hirslanden-primary-school-stadt-zurich-zurich",
         "de": "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-hirslanden-primar-stadt-zuerich",
         "fr": "educateur-trice-social-e-responsable-de-l-accueil-parascolaire-ou-assistant-e-socio-educatif-ve-ecole-primaire-de"
@@ -27358,11 +27368,13 @@
       "unit": "Schulamt",
       "referenceNumber": "52481",
       "previousSlugs": [
-        "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-hirslanden-primar-stadt-zuerich"
+        "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-hirslanden-primar-stadt-zuerich",
+        "sozialpadagog-in-hortleitung-o-fachperson-betreuung-hirslanden-primar-stadt-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-hirslanden-primar-stadt-zuerich"
+          "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-hirslanden-primar-stadt-zuerich",
+          "sozialpadagog-in-hortleitung-o-fachperson-betreuung-hirslanden-primar-stadt-zurich"
         ],
         "en": [
           "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-hirslanden-primar-stadt-zuerich"
@@ -27475,7 +27487,7 @@
       "slugByLocale": {
         "it": "foreman-alberatore-o-specialista-della-cura-dell-albero-stadt-zurich-zurich",
         "en": "foreman-treekeeper-or-tree-care-specialist-stadt-zurich-zurich",
-        "de": "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52484",
+        "de": "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zurich",
         "fr": "contremaitre-en-arboriste-ou-specialiste-de-l-arboriste-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -27529,6 +27541,9 @@
       "previousSlugsByLocale": {
         "it": [
           "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52484"
+        ],
+        "de": [
+          "vorarbeiter-in-baumpfleger-in-oder-baumpflegespezialist-in-stadt-zuerich-zurigo-52484"
         ]
       },
       "firstSeenAt": "2026-09-01T16:12:36.173Z",
@@ -27551,9 +27566,9 @@
     },
     {
       "id": "stadt-zuerich-e9fb0989bd03",
-      "slug": "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-a0257dcee8",
+      "slug": "educatore-educatrice-socio-pedagogico-a-responsabile-del-doposcuola-o-operatore-operatrice-specializzato-a-nell",
       "slugByLocale": {
-        "it": "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-a0257dcee8",
+        "it": "educatore-educatrice-socio-pedagogico-a-responsabile-del-doposcuola-o-operatore-operatrice-specializzato-a-nell",
         "en": "social-pedagogue-after-school-care-manager-or-childcare-specialist-stadt-zurich-zurich",
         "de": "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52485",
         "fr": "educateur-trice-social-e-responsable-de-l-accueil-parascolaire-ou-professionnel-le-de-l-accompagnement-stadt-zurich"
@@ -27605,12 +27620,14 @@
       "referenceNumber": "52485",
       "previousSlugs": [
         "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52485",
-        "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich"
+        "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich",
+        "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-a0257dcee8"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52485",
-          "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich"
+          "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich",
+          "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-a0257dcee8"
         ],
         "en": [
           "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52485"
@@ -27639,9 +27656,9 @@
     },
     {
       "id": "stadt-zuerich-31d6af149a70",
-      "slug": "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-43fccfbca6",
+      "slug": "educatore-educatrice-socio-pedagogico-a-responsabile-del-doposcuola-o-operatore-operatrice-specializzato-a-nell-89a813",
       "slugByLocale": {
-        "it": "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-43fccfbca6",
+        "it": "educatore-educatrice-socio-pedagogico-a-responsabile-del-doposcuola-o-operatore-operatrice-specializzato-a-nell-89a813",
         "en": "social-pedagogue-after-school-care-manager-or-childcare-specialist-stadt-zurich-zurich",
         "de": "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52487",
         "fr": "educateur-trice-social-e-responsable-de-l-accueil-parascolaire-ou-professionnel-le-de-l-accompagnement-stadt-zurich"
@@ -27693,12 +27710,14 @@
       "referenceNumber": "52487",
       "previousSlugs": [
         "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52487",
-        "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich"
+        "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich",
+        "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-43fccfbca6"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52487",
-          "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich"
+          "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich",
+          "sozialpadagog-in-hortleitung-o-fachperson-betreuung-stadt-zurich-zurich-43fccfbca6"
         ],
         "en": [
           "sozialpadagog-in-hortleitung-oder-fachperson-betreuung-stadt-zuerich-zurigo-52487"
@@ -27813,12 +27832,12 @@
     },
     {
       "id": "stadt-zuerich-67cd3a67a5d0",
-      "slug": "fachbereichsleitung-beratung-e-unterstutzung-70-stadt-zurich",
+      "slug": "responsabile-dell-area-specialistica-consulenza-e-supporto-70-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "fachbereichsleitung-beratung-e-unterstutzung-70-stadt-zurich",
-        "en": "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zurich-zurich",
+        "it": "responsabile-dell-area-specialistica-consulenza-e-supporto-70-stadt-zurich-zurich",
+        "en": "head-of-department-consulting-and-support-70-stadt-zurich-zurich",
         "de": "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zuerich-zurigo-52491",
-        "fr": "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zurich-zurich"
+        "fr": "chef-du-departement-conseil-et-soutien-70-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27866,11 +27885,20 @@
       "unit": "Sonderpädagogik",
       "referenceNumber": "52491",
       "previousSlugs": [
-        "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zuerich-zurigo-52491"
+        "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zuerich-zurigo-52491",
+        "fachbereichsleitung-beratung-e-unterstutzung-70-stadt-zurich",
+        "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zuerich-zurigo-52491"
+          "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zuerich-zurigo-52491",
+          "fachbereichsleitung-beratung-e-unterstutzung-70-stadt-zurich"
+        ],
+        "en": [
+          "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "fachbereichsleitung-beratung-und-unterstutzung-70-stadt-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T22:02:37.836Z",
@@ -27898,7 +27926,7 @@
         "it": "supervisione-specialistica-isr-1-1-escort-3-grado-circa-58-scuola-grunau-stadt-zurich-zurich",
         "en": "specialist-supervision-isr-1-1-escort-3rd-grade-about-58-school-grunau-stadt-zurich-zurich",
         "de": "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo",
-        "fr": "supervision-specialisee-isr-1-1-escorte-3eme-annee-environ-58-ecole-grunau-stadt-zurich-zurich"
+        "fr": "professionnel-le-de-l-accompagnement-isr-accompagnement-1-1-3e-classe-env-58-ecole-grunau-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -27945,22 +27973,7 @@
       "department": "Schul- und Sportdepartement",
       "unit": "Kreisschulbehörde Letzi",
       "referenceNumber": "52493",
-      "previousSlugs": [
-        "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo"
-        ],
-        "en": [
-          "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo"
-        ],
-        "fr": [
-          "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo"
-        ]
-      },
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-03T22:02:37.836Z",
       "salaryMin": 36500,
       "salaryMax": 67600,
       "salarySource": "estimated",
@@ -27976,13 +27989,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T22:07:56.406Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T22:02:37.836Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo"
+        ],
+        "en": [
+          "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo"
+        ],
+        "fr": [
+          "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo",
+          "supervision-specialisee-isr-1-1-escorte-3eme-annee-environ-58-ecole-grunau-stadt-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "fachperson-betreuung-isr-1-1-begleitung-3-klasse-ca-58-schule-grunau-stadt-zuerich-zurigo",
+        "supervision-specialisee-isr-1-1-escorte-3eme-annee-environ-58-ecole-grunau-stadt-zurich-zurich"
+      ]
     },
     {
       "id": "stadt-zuerich-8e2e73c7c47d",
-      "slug": "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich-zurich-8ac1be6294",
+      "slug": "educatore-trice-socio-pedagogico-a-o-operatore-trice-socioassistenziale-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich-zurich-8ac1be6294",
+        "it": "educatore-trice-socio-pedagogico-a-o-operatore-trice-socioassistenziale-stadt-zurich-zurich",
         "en": "social-pedagogue-or-childcare-specialist-stadt-zurich-zurich",
         "de": "sozialpadagog-in-oder-fachperson-betreuung-stadt-zuerich-zurigo-52482",
         "fr": "educateur-trice-social-e-ou-assistant-e-socio-educatif-ve-stadt-zurich-zurich"
@@ -28034,12 +28064,14 @@
       "referenceNumber": "52482",
       "previousSlugs": [
         "sozialpadagog-in-oder-fachperson-betreuung-stadt-zuerich-zurigo-52482",
-        "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich"
+        "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich",
+        "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich-zurich-8ac1be6294"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sozialpadagog-in-oder-fachperson-betreuung-stadt-zuerich-zurigo-52482",
-          "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich"
+          "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich",
+          "sozialpadagog-in-o-fachperson-betreuung-stadt-zurich-zurich-8ac1be6294"
         ],
         "en": [
           "sozialpadagog-in-oder-fachperson-betreuung-stadt-zuerich-zurigo-52482"
@@ -29148,12 +29180,12 @@
     },
     {
       "id": "stadt-zuerich-39ddf0127fc3",
-      "slug": "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich",
+      "slug": "dipl-infermiera-hf-sito-wildbach-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich",
-        "en": "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich",
+        "it": "dipl-infermiera-hf-sito-wildbach-stadt-zurich-zurich",
+        "en": "dipl-nurse-hf-wildbach-site-stadt-zurich-zurich",
         "de": "dipl-pflegefachperson-hf-standort-wildbach-stadt-zuerich-zurigo-52494",
-        "fr": "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich"
+        "fr": "dipl-infirmiere-hf-site-wildbach-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -29201,11 +29233,19 @@
       "unit": "Gesundheitszentren für das Alter",
       "referenceNumber": "52494",
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-standort-wildbach-stadt-zuerich-zurigo-52494"
+        "dipl-pflegefachperson-hf-standort-wildbach-stadt-zuerich-zurigo-52494",
+        "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-hf-standort-wildbach-stadt-zuerich-zurigo-52494"
+          "dipl-pflegefachperson-hf-standort-wildbach-stadt-zuerich-zurigo-52494",
+          "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-standort-wildbach-stadt-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T22:02:37.836Z",
@@ -29314,12 +29354,12 @@
     },
     {
       "id": "stadt-zuerich-16e7d1e4f00c",
-      "slug": "collaboratore-trice-in-telefonzentrale-e-postbearbeitung-im-stundenlohn-stadt-zurich",
+      "slug": "addetto-a-al-centralino-e-alla-gestione-della-posta-con-retribuzione-oraria-stadt-zurich-zurich",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-telefonzentrale-e-postbearbeitung-im-stundenlohn-stadt-zurich",
-        "en": "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zurich-zurich",
+        "it": "addetto-a-al-centralino-e-alla-gestione-della-posta-con-retribuzione-oraria-stadt-zurich-zurich",
+        "en": "telephone-switchboard-and-mail-processing-employee-hourly-wage-stadt-zurich-zurich",
         "de": "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zuerich-zurigo",
-        "fr": "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zurich-zurich"
+        "fr": "collaborateur-trice-de-la-centrale-telephonique-et-du-traitement-du-courrier-remuneration-a-l-heure-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -29367,11 +29407,20 @@
       "unit": "Soziale Dienste",
       "referenceNumber": "52467",
       "previousSlugs": [
-        "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zuerich-zurigo"
+        "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zuerich-zurigo",
+        "collaboratore-trice-in-telefonzentrale-e-postbearbeitung-im-stundenlohn-stadt-zurich",
+        "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zuerich-zurigo"
+          "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zuerich-zurigo",
+          "collaboratore-trice-in-telefonzentrale-e-postbearbeitung-im-stundenlohn-stadt-zurich"
+        ],
+        "en": [
+          "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "mitarbeiter-in-telefonzentrale-und-postbearbeitung-im-stundenlohn-stadt-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T22:02:37.837Z",
@@ -29396,9 +29445,9 @@
       "id": "stadt-zuerich-a3981cc082f3",
       "slug": "architetto-a-di-circondario-80-100-stadt-zurich-zurich",
       "slugByLocale": {
+        "de": "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498",
         "it": "architetto-a-di-circondario-80-100-stadt-zurich-zurich",
         "en": "district-architect-80-100-stadt-zurich-zurich",
-        "de": "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498",
         "fr": "kreisarchitekt-en-80-100-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -29446,21 +29495,6 @@
       "department": "Hochbaudepartement",
       "unit": "Amt für Baubewilligungen",
       "referenceNumber": "52498",
-      "firstSeenAt": "2026-12-04T09:58:47.991Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
-        ],
-        "en": [
-          "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
-        ],
-        "fr": [
-          "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
-        ]
-      },
-      "previousSlugs": [
-        "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
-      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -29476,7 +29510,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:58:47.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
+        ],
+        "en": [
+          "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
+        ],
+        "fr": [
+          "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
+        ]
+      },
+      "previousSlugs": [
+        "kreisarchitekt-in-80-100-stadt-zuerich-zurigo-52498"
+      ]
     },
     {
       "id": "stadt-zuerich-390f7ba51fea",
@@ -30357,9 +30406,9 @@
       "id": "stadt-zuerich-7470c0d8b000",
       "slug": "assistente-sociale-per-la-protezione-dell-infanzia-stadt-zurich-zurich",
       "slugByLocale": {
+        "de": "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497",
         "it": "assistente-sociale-per-la-protezione-dell-infanzia-stadt-zurich-zurich",
         "en": "child-protection-social-worker-stadt-zurich-zurich",
-        "de": "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497",
         "fr": "travailleur-euse-social-e-en-protection-de-l-enfance-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -30407,21 +30456,6 @@
       "department": "Sozialdepartement",
       "unit": "Soziale Dienste",
       "referenceNumber": "52497",
-      "firstSeenAt": "2026-12-04T09:58:47.991Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
-        ],
-        "en": [
-          "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
-        ],
-        "fr": [
-          "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
-        ]
-      },
-      "previousSlugs": [
-        "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
-      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -30437,15 +30471,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:58:47.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
+        ],
+        "en": [
+          "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
+        ],
+        "fr": [
+          "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
+        ]
+      },
+      "previousSlugs": [
+        "sozialarbeiter-in-kindesschutz-stadt-zuerich-zurigo-52497"
+      ]
     },
     {
       "id": "stadt-zuerich-b75f8937e4bb",
       "slug": "sviluppatore-trice-di-ia-stadt-zurich-zurich",
       "slugByLocale": {
+        "de": "ki-entwickler-in-stadt-zuerich-zurigo-52293",
         "it": "sviluppatore-trice-di-ia-stadt-zurich-zurich",
         "en": "ai-developer-stadt-zurich-zurich",
-        "de": "ki-entwickler-in-stadt-zuerich-zurigo-52293",
         "fr": "developpeur-euse-en-ia-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -30493,21 +30542,6 @@
       "department": "Finanzdepartement",
       "unit": "Organisation und Informatik",
       "referenceNumber": "52293",
-      "firstSeenAt": "2026-12-04T09:58:47.991Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "ki-entwickler-in-stadt-zuerich-zurigo-52293"
-        ],
-        "en": [
-          "ki-entwickler-in-stadt-zuerich-zurigo-52293"
-        ],
-        "fr": [
-          "ki-entwickler-in-stadt-zuerich-zurigo-52293"
-        ]
-      },
-      "previousSlugs": [
-        "ki-entwickler-in-stadt-zuerich-zurigo-52293"
-      ],
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -30523,15 +30557,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:58:47.991Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ki-entwickler-in-stadt-zuerich-zurigo-52293"
+        ],
+        "en": [
+          "ki-entwickler-in-stadt-zuerich-zurigo-52293"
+        ],
+        "fr": [
+          "ki-entwickler-in-stadt-zuerich-zurigo-52293"
+        ]
+      },
+      "previousSlugs": [
+        "ki-entwickler-in-stadt-zuerich-zurigo-52293"
+      ]
     },
     {
       "id": "stadt-zuerich-30e86552c5a5",
       "slug": "assistent-in-gesundheit-e-soziales-standort-mattenhof-stadt-zurich",
       "slugByLocale": {
+        "de": "assistent-in-gesundheit-und-soziales-standort-mattenhof-stadt-zuerich-zurigo-52490",
         "it": "assistent-in-gesundheit-e-soziales-standort-mattenhof-stadt-zurich",
         "en": "health-and-social-care-assistant-mattenhof-location-stadt-zurich-zurich",
-        "de": "assistent-in-gesundheit-und-soziales-standort-mattenhof-stadt-zuerich-zurigo-52490",
         "fr": "assistant-e-en-sante-et-social-site-de-mattenhof-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
@@ -30579,9 +30628,6 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Gesundheitszentren für das Alter",
       "referenceNumber": "52490",
-      "previousSlugs": [
-        "assistent-in-gesundheit-und-soziales-standort-mattenhof-stadt-zuerich-zurigo-52490"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-gesundheit-und-soziales-standort-mattenhof-stadt-zuerich-zurigo-52490"
@@ -30593,7 +30639,9 @@
           "assistent-in-gesundheit-und-soziales-standort-mattenhof-stadt-zuerich-zurigo-52490"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:58:47.991Z",
+      "previousSlugs": [
+        "assistent-in-gesundheit-und-soziales-standort-mattenhof-stadt-zuerich-zurigo-52490"
+      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -30609,7 +30657,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:58:47.991Z"
     },
     {
       "id": "stadt-zuerich-3b2126765f0f",

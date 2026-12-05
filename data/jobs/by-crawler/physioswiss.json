@@ -17453,9 +17453,9 @@
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -17499,17 +17499,18 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
+        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss"
         ],
         "en": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
         ],
         "fr": [
-          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -18559,7 +18560,7 @@
       "slugByLocale": {
         "it": "fisioterapeuta-physio-swiss-hasliberg-hohfluh",
         "en": "physiotherapist-m-f-physio-swiss-hasliberg-hohfluh",
-        "de": "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
+        "de": "physiotherapeut-in-physio-swiss-hasliberg-hohfluh",
         "fr": "physiotherapeute-physio-swiss-hasliberg-hohfluh"
       },
       "company": "Physio swiss",
@@ -18623,6 +18624,9 @@
         "fr": [
           "physiotherapeut-in-physio-swiss-hasliberg-hohfluh",
           "physiotherapeute-physio-swiss-6083-hasliberg-hohfluh"
+        ],
+        "de": [
+          "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.635Z",
@@ -20155,12 +20159,12 @@
     },
     {
       "id": "physioswiss-f0c2e6da6c74",
-      "slug": "fisioterapista-grado-di-occupazione-da-concordare-sede-uerikon-stafa-physio-swiss-wetzikon",
+      "slug": "fisioterapista-grado-di-occupazione-da-concordare-sede-uerikon-stafa-physio-swiss-physio2move-wetzikon",
       "slugByLocale": {
-        "it": "fisioterapista-grado-di-occupazione-da-concordare-sede-uerikon-stafa-physio-swiss-wetzikon",
-        "en": "physiotherapist-workload-by-agreement-uerikon-stafa-location-physio-swiss-wetzikon",
         "de": "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon",
-        "fr": "physiotherapeute-taux-d-activite-a-convenir-site-uerikon-stafa-physio-swiss-wetzikon"
+        "it": "fisioterapista-grado-di-occupazione-da-concordare-sede-uerikon-stafa-physio-swiss-physio2move-wetzikon",
+        "en": "physiotherapist-workload-by-agreement-uerikon-stafa-location-physio-swiss-physio2move-wetzikon",
+        "fr": "physiotherapeute-taux-d-activite-a-convenir-site-uerikon-stafa-physio-swiss-physio2move-wetzikon"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20202,21 +20206,6 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/163455/physiotherapeutin-pensum-nach-vereinbarung-standort-uerikon-staefa/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:46:16.034Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon"
-        ],
-        "en": [
-          "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon"
-        ],
-        "fr": [
-          "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon"
-        ]
-      },
-      "previousSlugs": [
-        "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon"
-      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -20234,16 +20223,37 @@
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:58:32.732Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:46:16.034Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon",
+          "fisioterapista-grado-di-occupazione-da-concordare-sede-uerikon-stafa-physio-swiss-wetzikon"
+        ],
+        "en": [
+          "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon",
+          "physiotherapist-workload-by-agreement-uerikon-stafa-location-physio-swiss-wetzikon"
+        ],
+        "fr": [
+          "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon",
+          "physiotherapeute-taux-d-activite-a-convenir-site-uerikon-stafa-physio-swiss-wetzikon"
+        ]
+      },
+      "previousSlugs": [
+        "physiotherapeut-in-pensum-nach-vereinbarung-standort-uerikon-stafa-physio2move-wetzikon",
+        "fisioterapista-grado-di-occupazione-da-concordare-sede-uerikon-stafa-physio-swiss-wetzikon",
+        "physiotherapist-workload-by-agreement-uerikon-stafa-location-physio-swiss-wetzikon",
+        "physiotherapeute-taux-d-activite-a-convenir-site-uerikon-stafa-physio-swiss-wetzikon"
+      ]
     },
     {
       "id": "physioswiss-90cd660f2b2f",
       "slug": "physiotherapeute-50-80-physio-swiss-tramelan",
       "slugByLocale": {
+        "fr": "physiotherapeute-50-80-2720-tramelan-physioswiss-ch",
         "it": "physiotherapeute-50-80-physio-swiss-tramelan",
         "en": "physiotherapeute-50-80-physio-swiss-tramelan",
-        "de": "physiotherapeute-50-80-2720-tramelan-physioswiss-ch",
-        "fr": "physiotherapeute-50-80-2720-tramelan-physioswiss-ch"
+        "de": "physiotherapie-50-80-physio-swiss-2720-tramelan"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20286,15 +20296,17 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/163448/physiotherapeute-50-80/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeute-50-80-2720-tramelan-physioswiss-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeute-50-80-2720-tramelan-physioswiss-ch"
+        ],
+        "de": [
+          "physiotherapeute-50-80-2720-tramelan-physioswiss-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:46:16.033Z",
+      "previousSlugs": [
+        "physiotherapeute-50-80-2720-tramelan-physioswiss-ch"
+      ],
       "salaryMin": 54800,
       "salaryMax": 83200,
       "salarySource": "estimated",
@@ -20311,7 +20323,8 @@
       "streetAddress": "Tramelan",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:58:32.731Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:46:16.033Z"
     },
     {
       "id": "physioswiss-e42626c8f186",
@@ -20394,10 +20407,10 @@
       "id": "physioswiss-249206168c71",
       "slug": "physiotherapeut-in-80-100-in-biel-bienne-angestellt-o-selbststandig-physio-swiss-biel",
       "slugByLocale": {
-        "it": "physiotherapeut-in-80-100-in-biel-bienne-angestellt-o-selbststandig-physio-swiss-biel",
-        "en": "physiotherapist-80-100-in-biel-bienne-employed-or-self-employed-physio-swiss-biel",
         "de": "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-2504-biel",
-        "fr": "physiotherapeute-a-80-100-a-biel-bienne-salarie-e-ou-independant-e-physio-swiss-biel"
+        "it": "physiotherapeut-in-80-100-in-biel-bienne-angestellt-o-selbststandig-physio-swiss-biel",
+        "en": "physiotherapist-80-100-in-biel-bienne-employed-or-self-employed-physio-swiss-2504-biel",
+        "fr": "physiotherapeute-a-80-100-a-biel-bienne-salarie-e-ou-independant-e-physio-swiss-2504-biel"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20440,22 +20453,25 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/163420/physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststaendig/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-2504-biel",
-        "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-2504-biel"
         ],
         "en": [
-          "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel"
+          "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel",
+          "physiotherapist-80-100-in-biel-bienne-employed-or-self-employed-physio-swiss-biel"
         ],
         "fr": [
-          "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel"
+          "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel",
+          "physiotherapeute-a-80-100-a-biel-bienne-salarie-e-ou-independant-e-physio-swiss-biel"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:46:16.032Z",
+      "previousSlugs": [
+        "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-2504-biel",
+        "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel",
+        "physiotherapist-80-100-in-biel-bienne-employed-or-self-employed-physio-swiss-biel",
+        "physiotherapeute-a-80-100-a-biel-bienne-salarie-e-ou-independant-e-physio-swiss-biel"
+      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -20472,15 +20488,16 @@
       "streetAddress": "Vallese",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:58:32.730Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:46:16.032Z"
     },
     {
       "id": "physioswiss-429dd76cb820",
-      "slug": "fisioterapista-diplomato-a-con-riconoscimento-della-crs-50-80-a-kreuzlingen-physio-swiss-kreuzlingen",
+      "slug": "fisioterapista-diplomato-a-con-riconoscimento-della-crs-50-80-a-kreuzlingen-physio-swiss-8280-kreuzlingen",
       "slugByLocale": {
-        "it": "fisioterapista-diplomato-a-con-riconoscimento-della-crs-50-80-a-kreuzlingen-physio-swiss-kreuzlingen",
-        "en": "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-physio-swiss-kreuzlingen",
         "de": "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-8280-kreuzlingen",
+        "it": "fisioterapista-diplomato-a-con-riconoscimento-della-crs-50-80-a-kreuzlingen-physio-swiss-8280-kreuzlingen",
+        "en": "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-physio-swiss-kreuzlingen",
         "fr": "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-physio-swiss-kreuzlingen"
       },
       "company": "Physio swiss",
@@ -20524,17 +20541,18 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/163445/dipl-physiotherapeutin-mit-srk-anerkennung-50-80-in-kreuzlingen/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-8280-kreuzlingen",
-        "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-physio-swiss-kreuzlingen"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-8280-kreuzlingen",
-          "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-physio-swiss-kreuzlingen"
+          "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-physio-swiss-kreuzlingen",
+          "fisioterapista-diplomato-a-con-riconoscimento-della-crs-50-80-a-kreuzlingen-physio-swiss-kreuzlingen"
         ]
       },
-      "firstSeenAt": "2026-10-29T14:41:46.548Z",
+      "previousSlugs": [
+        "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-8280-kreuzlingen",
+        "dipl-physiotherapeut-in-mit-srk-anerkennung-50-80-in-kreuzlingen-physio-swiss-kreuzlingen",
+        "fisioterapista-diplomato-a-con-riconoscimento-della-crs-50-80-a-kreuzlingen-physio-swiss-kreuzlingen"
+      ],
       "salaryMin": 46000,
       "salaryMax": 69600,
       "salarySource": "estimated",
@@ -20551,16 +20569,17 @@
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:58:32.730Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-29T14:41:46.548Z"
     },
     {
       "id": "physioswiss-15979f11b5bc",
       "slug": "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-physio-swiss-biel",
       "slugByLocale": {
+        "fr": "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-2501-biel-physioswiss-ch",
         "it": "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-physio-swiss-biel",
         "en": "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-physio-swiss-biel",
-        "de": "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-2501-biel-physioswiss-ch",
-        "fr": "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-2501-biel-physioswiss-ch"
+        "de": "physiotherapie-graduierten-geriatrischen-team-60-80-physio-swiss-2501-biel"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20603,15 +20622,17 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/163385/physiotherapeute-diplomee-equipe-de-geriatrie-60-80/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-2501-biel-physioswiss-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-2501-biel-physioswiss-ch"
+        ],
+        "de": [
+          "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-2501-biel-physioswiss-ch"
         ]
       },
-      "firstSeenAt": "2026-10-29T14:41:46.579Z",
+      "previousSlugs": [
+        "physiotherapeute-diplome-e-equipe-de-geriatrie-60-80-2501-biel-physioswiss-ch"
+      ],
       "salaryMin": 48400,
       "salaryMax": 73200,
       "salarySource": "estimated",
@@ -20628,7 +20649,8 @@
       "streetAddress": "Vallese",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:58:32.729Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-29T14:41:46.579Z"
     },
     {
       "id": "physioswiss-be725b449246",
@@ -20787,12 +20809,12 @@
     },
     {
       "id": "physioswiss-1ccb75d169bb",
-      "slug": "fisioterapista-nel-40-100-a-hinwil-zurich-oberland-physio-swiss-hinwil",
+      "slug": "fisioterapista-nel-40-100-a-hinwil-zurich-oberland-physio-swiss-hinwil-und-hausbesuche-im-zurcher-oberland",
       "slugByLocale": {
-        "it": "fisioterapista-nel-40-100-a-hinwil-zurich-oberland-physio-swiss-hinwil",
-        "en": "physiotherapist-40-100-in-hinwil-zurich-oberland-physio-swiss-hinwil",
         "de": "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-hinwil-und-hausbesuche-im-zurcher",
-        "fr": "physiotherapeute-dans-40-100-a-hinwil-oberland-de-zurich-physio-swiss-hinwil"
+        "it": "fisioterapista-nel-40-100-a-hinwil-zurich-oberland-physio-swiss-hinwil-und-hausbesuche-im-zurcher-oberland",
+        "en": "physiotherapist-40-100-in-hinwil-zurich-oberland-physio-swiss-hinwil-und-hausbesuche-im-zurcher-oberland",
+        "fr": "physiotherapeute-dans-40-100-a-hinwil-oberland-de-zurich-physio-swiss-hinwil-und-hausbesuche-im-zurcher-oberland"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20834,23 +20856,28 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/163322/physiotherapeutin-40-100-in-hinwil-zuercher-oberland/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-hinwil-und-hausbesuche-im-zurcher",
-        "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-hinwil-und-hausbesuche-im-zurcher",
-          "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil"
+          "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil",
+          "fisioterapista-nel-40-100-a-hinwil-zurich-oberland-physio-swiss-hinwil"
         ],
         "en": [
-          "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil"
+          "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil",
+          "physiotherapist-40-100-in-hinwil-zurich-oberland-physio-swiss-hinwil"
         ],
         "fr": [
-          "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil"
+          "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil",
+          "physiotherapeute-dans-40-100-a-hinwil-oberland-de-zurich-physio-swiss-hinwil"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:46:16.028Z",
+      "previousSlugs": [
+        "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-hinwil-und-hausbesuche-im-zurcher",
+        "physiotherapeut-in-40-100-in-hinwil-zurcher-oberland-physio-swiss-hinwil",
+        "fisioterapista-nel-40-100-a-hinwil-zurich-oberland-physio-swiss-hinwil",
+        "physiotherapist-40-100-in-hinwil-zurich-oberland-physio-swiss-hinwil",
+        "physiotherapeute-dans-40-100-a-hinwil-oberland-de-zurich-physio-swiss-hinwil"
+      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -20868,7 +20895,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:58:32.726Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:46:16.028Z"
     },
     {
       "id": "physioswiss-7ac0f4f589eb",
@@ -20961,12 +20989,12 @@
     },
     {
       "id": "physioswiss-cc46785886d5",
-      "slug": "fisioterapista-diplomato-a-50-100-a-ostermundigen-physio-swiss-ostermundigen",
+      "slug": "fisioterapista-diplomato-a-50-100-a-ostermundigen-physio-swiss-3072-ostermundigen",
       "slugByLocale": {
-        "it": "fisioterapista-diplomato-a-50-100-a-ostermundigen-physio-swiss-ostermundigen",
-        "en": "qualified-physiotherapist-50-100-in-ostermundigen-physio-swiss-ostermundigen",
         "de": "dipl-physiotherapeut-in-50-100-in-ostermundigen-3072-ostermundigen-physioswiss-ch",
-        "fr": "physiotherapeute-diplome-e-a-50-100-a-ostermundigen-physio-swiss-ostermundigen"
+        "it": "fisioterapista-diplomato-a-50-100-a-ostermundigen-physio-swiss-3072-ostermundigen",
+        "en": "qualified-physiotherapist-50-100-in-ostermundigen-physio-swiss-3072-ostermundigen",
+        "fr": "physiotherapeute-diplome-e-a-50-100-a-ostermundigen-physio-swiss-3072-ostermundigen"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -21009,23 +21037,28 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/162845/dipl-physiotherapeut-in-50-100-in-ostermundigen/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-physiotherapeut-in-50-100-in-ostermundigen-3072-ostermundigen-physioswiss-ch",
-        "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeut-in-50-100-in-ostermundigen-3072-ostermundigen-physioswiss-ch",
-          "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen"
+          "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen",
+          "fisioterapista-diplomato-a-50-100-a-ostermundigen-physio-swiss-ostermundigen"
         ],
         "en": [
-          "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen"
+          "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen",
+          "qualified-physiotherapist-50-100-in-ostermundigen-physio-swiss-ostermundigen"
         ],
         "fr": [
-          "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen"
+          "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen",
+          "physiotherapeute-diplome-e-a-50-100-a-ostermundigen-physio-swiss-ostermundigen"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:46:16.024Z",
+      "previousSlugs": [
+        "dipl-physiotherapeut-in-50-100-in-ostermundigen-3072-ostermundigen-physioswiss-ch",
+        "dipl-physiotherapeut-in-50-100-in-ostermundigen-physio-swiss-ostermundigen",
+        "fisioterapista-diplomato-a-50-100-a-ostermundigen-physio-swiss-ostermundigen",
+        "qualified-physiotherapist-50-100-in-ostermundigen-physio-swiss-ostermundigen",
+        "physiotherapeute-diplome-e-a-50-100-a-ostermundigen-physio-swiss-ostermundigen"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -21042,7 +21075,8 @@
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:58:32.722Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:46:16.024Z"
     },
     {
       "id": "physioswiss-f2272222575e",

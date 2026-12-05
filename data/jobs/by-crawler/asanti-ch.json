@@ -149,9 +149,9 @@
     },
     {
       "id": "asanti-ch-d534f441ce53",
-      "slug": "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich",
+      "slug": "neodiplomati-e-per-attivita-commerciali-80-100-asanti-ag-zurich",
       "slugByLocale": {
-        "it": "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich",
+        "it": "neodiplomati-e-per-attivita-commerciali-80-100-asanti-ag-zurich",
         "en": "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-region-zurich-asanti-ch-ch",
         "de": "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-region-zurich-asanti-ch-ch",
         "fr": "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-region-zurich-asanti-ch-ch"
@@ -197,11 +197,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-region-zurich-asanti-ch-ch"
+        "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-region-zurich-asanti-ch-ch",
+        "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-region-zurich-asanti-ch-ch"
+          "lehrabganger-innen-fur-kaufmannische-tatigkeiten-80-100-8000-region-zurich-asanti-ch-ch",
+          "lehrabganger-innen-per-kaufmannische-tatigkeiten-80-100-asanti-ag-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T21:38:40.822Z",
@@ -477,12 +479,12 @@
     },
     {
       "id": "asanti-ch-365787ffc554",
-      "slug": "young-e-oldtimer-mechaniker-asanti-ag-zurich",
+      "slug": "meccanico-a-di-auto-youngtimer-e-d-epoca-asanti-ag-zurich-aargau-basel",
       "slugByLocale": {
         "de": "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch",
-        "it": "young-e-oldtimer-mechaniker-asanti-ag-zurich",
-        "en": "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch",
-        "fr": "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch"
+        "it": "meccanico-a-di-auto-youngtimer-e-d-epoca-asanti-ag-zurich-aargau-basel",
+        "en": "young-and-old-timer-mechanics-asanti-ag-zurich-aargau-basel",
+        "fr": "jeunes-et-vieux-mecaniciens-asanti-ag-zurich-aargau-basel"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -528,11 +530,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch",
+          "young-e-oldtimer-mechaniker-asanti-ag-zurich"
+        ],
+        "en": [
+          "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch"
+        ],
+        "fr": [
           "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch"
         ]
       },
       "previousSlugs": [
-        "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch"
+        "young-und-oldtimer-mechaniker-zurich-aargau-basel-asanti-ch-ch",
+        "young-e-oldtimer-mechaniker-asanti-ag-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -557,10 +567,10 @@
     },
     {
       "id": "asanti-ch-133a914c12f0",
-      "slug": "leiter-in-administration-con-guten-italienischkenntnissen-100-asanti-ag-zurich",
+      "slug": "responsabile-amministrativo-a-con-buone-conoscenze-dell-italiano-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "leiter-in-administration-mit-guten-italienischkenntnissen-100-region-zurich-asanti-ch-ch",
-        "it": "leiter-in-administration-con-guten-italienischkenntnissen-100-asanti-ag-zurich",
+        "it": "responsabile-amministrativo-a-con-buone-conoscenze-dell-italiano-100-asanti-ag-zurich",
         "en": "leiter-in-administration-mit-guten-italienischkenntnissen-100-region-zurich-asanti-ch-ch",
         "fr": "leiter-in-administration-mit-guten-italienischkenntnissen-100-region-zurich-asanti-ch-ch"
       },
@@ -608,7 +618,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-administration-mit-guten-italienischkenntnissen-100-region-zurich-asanti-ch-ch"
+          "leiter-in-administration-mit-guten-italienischkenntnissen-100-region-zurich-asanti-ch-ch",
+          "leiter-in-administration-con-guten-italienischkenntnissen-100-asanti-ag-zurich"
         ],
         "fr": [
           "responsable-de-l-administration-avec-de-bonnes-connaissances-en-italien-100-asanti-ag-zurich"
@@ -616,7 +627,8 @@
       },
       "previousSlugs": [
         "leiter-in-administration-mit-guten-italienischkenntnissen-100-region-zurich-asanti-ch-ch",
-        "responsable-de-l-administration-avec-de-bonnes-connaissances-en-italien-100-asanti-ag-zurich"
+        "responsable-de-l-administration-avec-de-bonnes-connaissances-en-italien-100-asanti-ag-zurich",
+        "leiter-in-administration-con-guten-italienischkenntnissen-100-asanti-ag-zurich"
       ],
       "salaryMin": 101500,
       "salaryMax": 154000,

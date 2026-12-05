@@ -1222,9 +1222,9 @@
       },
       "slugByLocale": {
         "it": "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1",
-        "en": "entrepreneurs-e-cooks-e-afc-for-the-period-from-23-august-2027-to-22-august-2030-at-the-office-of-refection-and-school-transport-amministraz-213gv1",
-        "de": "unternehmer-e-koche-e-afc-fur-den-zeitraum-vom-23-august-2027-bis-zum-22-august-2030-beim-amt-fur-referenz-und-schulverkehr-amministrazione-213gv1",
-        "fr": "entrepreneurs-e-cuisiniers-e-afc-pour-la-periode-du-23-aout-2027-au-22-aout-2030-au-bureau-de-la-restauration-et-des-transports-scolaires-am-213gv1"
+        "en": "entrepreneurs-e-cooks-e-afc-for-the-period-from-23-august-2027-to-22-august-2030-at-the-office-of-refection-and-school",
+        "de": "unternehmer-e-koche-e-afc-fur-den-zeitraum-vom-23-august-2027-bis-zum-22-august-2030-beim-amt-fur-referenz-und",
+        "fr": "entrepreneurs-e-cuisiniers-e-afc-pour-la-periode-du-23-aout-2027-au-22-aout-2030-au-bureau-de-la-restauration-et-des"
       },
       "requirementsByLocale": {},
       "sourceLang": "it",
@@ -1233,18 +1233,24 @@
           "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a"
         ],
         "en": [
-          "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1"
+          "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1",
+          "entrepreneurs-e-cooks-e-afc-for-the-period-from-23-august-2027-to-22-august-2030-at-the-office-of-refection-and-school-transport-amministraz-213gv1"
         ],
         "de": [
-          "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1"
+          "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1",
+          "unternehmer-e-koche-e-afc-fur-den-zeitraum-vom-23-august-2027-bis-zum-22-august-2030-beim-amt-fur-referenz-und-schulverkehr-amministrazione-213gv1"
         ],
         "fr": [
-          "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1"
+          "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1",
+          "entrepreneurs-e-cuisiniers-e-afc-pour-la-periode-du-23-aout-2027-au-22-aout-2030-au-bureau-de-la-restauration-et-des-transports-scolaires-am-213gv1"
         ]
       },
       "previousSlugs": [
         "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a",
-        "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1"
+        "apprendisti-e-cuochi-e-afc-per-il-periodo-dal-23-agosto-2027-al-22-agosto-2030-presso-l-ufficio-della-refezione-e-dei-trasporti-scolastici-a-213gv1",
+        "entrepreneurs-e-cooks-e-afc-for-the-period-from-23-august-2027-to-22-august-2030-at-the-office-of-refection-and-school-transport-amministraz-213gv1",
+        "unternehmer-e-koche-e-afc-fur-den-zeitraum-vom-23-august-2027-bis-zum-22-august-2030-beim-amt-fur-referenz-und-schulverkehr-amministrazione-213gv1",
+        "entrepreneurs-e-cuisiniers-e-afc-pour-la-periode-du-23-aout-2027-au-22-aout-2030-au-bureau-de-la-restauration-et-des-transports-scolaires-am-213gv1"
       ],
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -1305,19 +1311,31 @@
       },
       "slugByLocale": {
         "it": "apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-di-213gv0",
-        "en": "apprentice-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0",
-        "de": "lernende-r-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0",
-        "fr": "apprenti-e-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0"
+        "en": "it-operator-apprentice-federal-vet-diploma-for-the-period-from-august-1-2027-to-july-31-2030-at-the-center-for-teaching",
+        "de": "lernende-r-als-ict-fachfrau-mann-efz-fur-den-zeitraum-vom-1-august-2027-bis-zum-31-juli-2030-beim-zentrum-fur",
+        "fr": "apprenti-operateur-informatique-cfc-pour-la-periode-du-1er-aout-2027-au-31-juillet-2030-aupres-du-centre-de-ressources"
       },
       "requirementsByLocale": {},
       "sourceLang": "it",
       "previousSlugsByLocale": {
         "it": [
           "apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-di"
+        ],
+        "en": [
+          "apprentice-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0"
+        ],
+        "de": [
+          "lernende-r-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0"
+        ],
+        "fr": [
+          "apprenti-e-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0"
         ]
       },
       "previousSlugs": [
-        "apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-di"
+        "apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-di",
+        "apprentice-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0",
+        "lernende-r-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0",
+        "apprenti-e-operatore-trice-informatico-a-afc-per-il-periodo-dal-1-agosto-2027-al-31-luglio-2030-presso-il-centro-di-risorse-didattiche-e-dig-213gv0"
       ],
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -1378,19 +1396,31 @@
       },
       "slugByLocale": {
         "it": "1-apprendista-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammin-213guy",
-        "en": "1-apprentice-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy",
-        "de": "1-lernende-r-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy",
-        "fr": "1-apprenti-e-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy"
+        "en": "1-graphic-designer-apprentice-federal-vet-diploma-for-the-period-from-august-30-2027-to-august-29-2031-at-the-office-of",
+        "de": "1-lernende-r-als-grafiker-in-efz-fur-den-zeitraum-vom-30-august-2027-bis-zum-29-august-2031-beim-amt-fur-umweltbildung",
+        "fr": "1-apprenti-graphiste-cfc-pour-la-periode-du-30-aout-2027-au-29-aout-2031-aupres-de-l-office-de-l-education-a-l"
       },
       "requirementsByLocale": {},
       "sourceLang": "it",
       "previousSlugsByLocale": {
         "it": [
           "1-apprendista-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammin"
+        ],
+        "en": [
+          "1-apprentice-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy"
+        ],
+        "de": [
+          "1-lernende-r-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy"
+        ],
+        "fr": [
+          "1-apprenti-e-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy"
         ]
       },
       "previousSlugs": [
-        "1-apprendista-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammin"
+        "1-apprendista-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammin",
+        "1-apprentice-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy",
+        "1-lernende-r-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy",
+        "1-apprenti-e-grafica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-l-ufficio-dell-educazione-ambientale-bellinzona-ammini-213guy"
       ],
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -1451,19 +1481,31 @@
       },
       "slugByLocale": {
         "it": "1-apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-tecnico-l-213guc",
-        "en": "1-apprentice-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-technician-213guc",
-        "de": "1-lernende-r-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-techniker-213guc",
-        "fr": "1-apprenti-e-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-technicien-213guc"
+        "en": "1-it-operator-apprentice-federal-vet-diploma-for-the-period-from-august-30-2027-to-august-29-2030-at-the-technical",
+        "de": "1-lernende-r-als-ict-fachfrau-mann-efz-fur-den-zeitraum-vom-30-august-2027-bis-zum-29-august-2030-beim-technischen",
+        "fr": "1-apprenti-operateur-informatique-cfc-pour-la-periode-du-30-aout-2027-au-29-aout-2030-aupres-du-centre-professionnel"
       },
       "requirementsByLocale": {},
       "sourceLang": "it",
       "previousSlugsByLocale": {
         "it": [
           "1-apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-tecnico-l"
+        ],
+        "en": [
+          "1-apprentice-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-technician-213guc"
+        ],
+        "de": [
+          "1-lernende-r-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-techniker-213guc"
+        ],
+        "fr": [
+          "1-apprenti-e-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-technicien-213guc"
         ]
       },
       "previousSlugs": [
-        "1-apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-tecnico-l"
+        "1-apprendista-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-tecnico-l",
+        "1-apprentice-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-technician-213guc",
+        "1-lernende-r-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-techniker-213guc",
+        "1-apprenti-e-operatore-trice-informatico-a-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2030-presso-il-centro-professionale-technicien-213guc"
       ],
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -1524,19 +1566,31 @@
       },
       "slugByLocale": {
         "it": "1-apprendista-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-tecnico-locarno-amministr-213gub",
-        "en": "1-apprentice-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-technician-locarno-amminis-213gub",
-        "de": "1-lernende-r-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-techniker-locarno-amminist-213gub",
-        "fr": "1-apprenti-e-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-technicien-locarno-amminis-213gub"
+        "en": "1-mediamatician-apprentice-federal-vet-diploma-for-the-period-from-august-30-2027-to-august-29-2031-at-the-technical",
+        "de": "1-lernende-r-als-mediamatiker-in-efz-fur-den-zeitraum-vom-30-august-2027-bis-zum-29-august-2031-beim-technischen",
+        "fr": "1-apprenti-e-en-mediamatique-cfc-pour-la-periode-du-30-aout-2027-au-29-aout-2031-au-centre-professionnel-technique"
       },
       "requirementsByLocale": {},
       "sourceLang": "it",
       "previousSlugsByLocale": {
         "it": [
           "1-apprendista-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-tecnico-locarno-amministr"
+        ],
+        "en": [
+          "1-apprentice-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-technician-locarno-amminis-213gub"
+        ],
+        "de": [
+          "1-lernende-r-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-techniker-locarno-amminist-213gub"
+        ],
+        "fr": [
+          "1-apprenti-e-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-technicien-locarno-amminis-213gub"
         ]
       },
       "previousSlugs": [
-        "1-apprendista-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-tecnico-locarno-amministr"
+        "1-apprendista-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-tecnico-locarno-amministr",
+        "1-apprentice-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-technician-locarno-amminis-213gub",
+        "1-lernende-r-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-techniker-locarno-amminist-213gub",
+        "1-apprenti-e-mediamatica-o-afc-per-il-periodo-dal-30-agosto-2027-al-29-agosto-2031-presso-il-centro-professionale-technicien-locarno-amminis-213gub"
       ],
       "salaryMin": 41600,
       "salaryMax": 63000,

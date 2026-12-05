@@ -9086,7 +9086,7 @@
       "slugByLocale": {
         "it": "direttore-dei-lavori-installatore-di-impianti-di-riscaldamento-100-equans-switzerland-luzern",
         "en": "construction-manager-heating-fitter-100-equans-switzerland-luzern",
-        "de": "bauleitende-r-heizungsmonteur-in-100-equans-luzern",
+        "de": "bauleitende-r-heizungsmonteur-in-100-equans-switzerland-luzern",
         "fr": "chef-fe-de-chantier-chauffagiste-a-100-equans-switzerland-luzern"
       },
       "company": "Equans Switzerland",
@@ -9137,6 +9137,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "bauleitende-r-heizungsmonteur-in-100-equans-luzern"
+        ],
+        "de": [
           "bauleitende-r-heizungsmonteur-in-100-equans-luzern"
         ]
       },
@@ -10727,11 +10730,11 @@
     },
     {
       "id": "equans-562732f56666",
-      "slug": "servicetechniker-in-heizung-equans-switzerland-zuchwil",
+      "slug": "tecnico-a-di-assistenza-per-impianti-di-riscaldamento-equans-switzerland-zuchwil",
       "slugByLocale": {
-        "it": "servicetechniker-in-heizung-equans-switzerland-zuchwil",
-        "en": "service-technician-heating-equans-switzerland-zuchwil",
         "de": "servicetechniker-in-heizung-equans-zuchwil",
+        "it": "tecnico-a-di-assistenza-per-impianti-di-riscaldamento-equans-switzerland-zuchwil",
+        "en": "service-technician-heating-equans-switzerland-zuchwil",
         "fr": "technicien-ne-de-service-en-chauffage-equans-switzerland-zuchwil"
       },
       "company": "Equans Switzerland",
@@ -10777,12 +10780,10 @@
       "applyUrl": "https://career55.sapsf.eu/career?company=equans&career_ns=job_application&career_job_req_id=1310",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "servicetechniker-in-heizung-equans-zuchwil"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-in-heizung-equans-zuchwil"
+          "servicetechniker-in-heizung-equans-zuchwil",
+          "servicetechniker-in-heizung-equans-switzerland-zuchwil"
         ],
         "en": [
           "servicetechniker-in-heizung-equans-zuchwil"
@@ -10791,7 +10792,10 @@
           "servicetechniker-in-heizung-equans-zuchwil"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:15:01.353Z",
+      "previousSlugs": [
+        "servicetechniker-in-heizung-equans-zuchwil",
+        "servicetechniker-in-heizung-equans-switzerland-zuchwil"
+      ],
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -10807,7 +10811,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:17:58.076Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:15:01.353Z"
     },
     {
       "id": "equans-bfac323c3003",
@@ -10971,11 +10976,11 @@
     },
     {
       "id": "equans-d9ff9b75ebbd",
-      "slug": "servicetechniker-in-sanitar-equans-switzerland-zuchwil",
+      "slug": "tecnico-a-di-assistenza-per-impianti-sanitari-equans-switzerland-zuchwil",
       "slugByLocale": {
-        "it": "servicetechniker-in-sanitar-equans-switzerland-zuchwil",
-        "en": "service-technician-plumbing-equans-switzerland-zuchwil",
         "de": "servicetechniker-in-sanitar-equans-zuchwil",
+        "it": "tecnico-a-di-assistenza-per-impianti-sanitari-equans-switzerland-zuchwil",
+        "en": "service-technician-plumbing-equans-switzerland-zuchwil",
         "fr": "technicien-ne-de-service-en-sanitaire-equans-switzerland-zuchwil"
       },
       "company": "Equans Switzerland",
@@ -11021,12 +11026,10 @@
       "applyUrl": "https://career55.sapsf.eu/career?company=equans&career_ns=job_application&career_job_req_id=1312",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "servicetechniker-in-sanitar-equans-zuchwil"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "servicetechniker-in-sanitar-equans-zuchwil"
+          "servicetechniker-in-sanitar-equans-zuchwil",
+          "servicetechniker-in-sanitar-equans-switzerland-zuchwil"
         ],
         "en": [
           "servicetechniker-in-sanitar-equans-zuchwil"
@@ -11035,7 +11038,10 @@
           "servicetechniker-in-sanitar-equans-zuchwil"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:15:01.341Z",
+      "previousSlugs": [
+        "servicetechniker-in-sanitar-equans-zuchwil",
+        "servicetechniker-in-sanitar-equans-switzerland-zuchwil"
+      ],
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -11051,7 +11057,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:17:58.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:15:01.341Z"
     },
     {
       "id": "equans-5efd5cb1efab",

@@ -778,7 +778,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-reception-60-80-sodexo-suisse-sa-therwil",
         "en": "receptionist-60-80-sodexo-suisse-sa-therwil",
-        "de": "rezeptionist-in-60-80-sodexo-therwil",
+        "de": "rezeptionist-in-60-80-sodexo-suisse-sa-therwil",
         "fr": "receptionniste-60-80-sodexo-suisse-sa-therwil"
       },
       "company": "Sodexo (Suisse) SA",
@@ -824,9 +824,7 @@
       "applyUrl": "https://sodexo-suisse.concludis.de/prj/shw/f19c44d068fecac1d6d13a80df4f8e96_0/5848/Rezeptionist_in_60_-_80.htm?b=0&lang=de_DE",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "rezeptionist-in-60-80-sodexo-therwil"
-      ],
+      "firstSeenAt": "2026-12-03T21:13:13.688Z",
       "previousSlugsByLocale": {
         "it": [
           "rezeptionist-in-60-80-sodexo-therwil"
@@ -836,9 +834,14 @@
         ],
         "fr": [
           "rezeptionist-in-60-80-sodexo-therwil"
+        ],
+        "de": [
+          "rezeptionist-in-60-80-sodexo-therwil"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:13:13.688Z",
+      "previousSlugs": [
+        "rezeptionist-in-60-80-sodexo-therwil"
+      ],
       "salaryMin": 49600,
       "salaryMax": 75200,
       "salarySource": "estimated",

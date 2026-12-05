@@ -6637,8 +6637,8 @@
       "slug": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-vallorbe",
       "slugByLocale": {
         "it": "pharmacien-adjoint-pharmacienne-adjointe-f-m-d-galenica-galenica-vallorbe",
-        "en": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
-        "de": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
+        "en": "assistant-pharmacist-assistant-pharmacist-m-f-d-galenica-galenica-vallorbe",
+        "de": "assistenzapotheker-assistenzapotheker-m-w-d-galenica-galenica-vallorbe",
         "fr": "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe"
       },
       "titleByLocale": {
@@ -6649,19 +6649,24 @@
       },
       "datePosted": "",
       "postingDateSource": "unknown",
+      "needsRetranslation": true,
       "id": "galenica-26c15f72085f",
-      "previousSlugs": [
-        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
-        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
           "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe"
+        ],
+        "en": [
+          "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe"
+        ],
+        "de": [
+          "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe"
         ]
       },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-04T09:18:12.173Z",
+      "previousSlugs": [
+        "galenica-galenica-pharmacien-adjoint-pharmacienne-adjointe-f-h-d-vallorbe",
+        "pharmacien-adjoint-pharmacienne-adjointe-m-w-d-galenica-vallorbe"
+      ],
       "salaryMin": 86500,
       "salaryMax": 120500,
       "currency": "CHF",
@@ -6681,7 +6686,8 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:18:49.124Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:18:12.173Z"
     },
     {
       "title": "Account Manager Physicians (w/m/d)",
@@ -8261,21 +8267,6 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "id": "galenica-8a4a976689d6",
-      "firstSeenAt": "2026-12-04T09:18:12.173Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
-        ],
-        "en": [
-          "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
-        ],
-        "fr": [
-          "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
-        ]
-      },
-      "previousSlugs": [
-        "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
-      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "currency": "CHF",
@@ -8295,7 +8286,22 @@
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:18:49.124Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:18:12.173Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
+        ],
+        "en": [
+          "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
+        ],
+        "fr": [
+          "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
+        ]
+      },
+      "previousSlugs": [
+        "galenica-galenica-sachbearbeiter-sachbearbeiterin-medical-support-disposition-w-m-d-oensingen"
+      ]
     },
     {
       "title": "Pharma-Assistent / Pharma-Assistentin (w/m/d)",

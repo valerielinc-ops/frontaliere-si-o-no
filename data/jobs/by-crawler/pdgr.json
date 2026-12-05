@@ -3899,7 +3899,7 @@
       "slugByLocale": {
         "it": "lehrperson-per-la-mittelstufe-psychiatrische-dienste-graubunden-chur",
         "en": "intermediate-teacher-psychiatrische-dienste-graubunden-chur",
-        "de": "lehrperson-fur-die-mittelstufe-pdgr-ch",
+        "de": "lehrperson-fur-die-mittelstufe-psychiatrische-dienste-graubunden-chur",
         "fr": "professeur-intermediaire-psychiatrische-dienste-graubunden-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -3958,6 +3958,9 @@
         ],
         "fr": [
           "lehrperson-fur-die-mittelstufe-pdgr-ch"
+        ],
+        "de": [
+          "lehrperson-fur-die-mittelstufe-pdgr-ch"
         ]
       },
       "firstSeenAt": "2026-12-03T09:21:33.880Z",
@@ -3998,7 +4001,7 @@
         "it": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
         "en": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
         "de": "dipl-pflegefachperson-hf-pdgr-ch",
-        "fr": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis"
+        "fr": "dipl-soins-professionnels-hf-psychiatrische-dienste-graubunden-cazis"
       },
       "company": "Psychiatrische Dienste Graubünden",
       "companyKey": "pdgr",
@@ -4051,6 +4054,9 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-pdgr-ch-2"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis"
         ]
       },
       "firstSeenAt": "2026-05-17T10:52:07.219Z",

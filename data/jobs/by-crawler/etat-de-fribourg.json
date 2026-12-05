@@ -8344,10 +8344,10 @@
       "id": "etat-de-fribourg-83d7e9fbc210",
       "slug": "collaboratore-scientifico-etat-de-fribourg-givisiez",
       "slugByLocale": {
+        "fr": "collaborateur-trice-scientifique-etat-de-fribourg-ch",
         "it": "collaboratore-scientifico-etat-de-fribourg-givisiez",
         "en": "scientific-collaborator-etat-de-fribourg-givisiez",
-        "de": "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez",
-        "fr": "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        "de": "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8393,21 +8393,6 @@
       "pensumMin": 75,
       "pensumMax": 80,
       "pensum": "75-80%",
-      "firstSeenAt": "2026-09-10T23:21:46.330Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -8425,16 +8410,31 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:46.560Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-10T23:21:46.330Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-273990c0e691",
       "slug": "presidente-della-corte-distrettuale-glane-etat-de-fribourg-romont",
       "slugByLocale": {
+        "fr": "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch",
         "it": "presidente-della-corte-distrettuale-glane-etat-de-fribourg-romont",
         "en": "president-of-the-glane-district-court-etat-de-fribourg-romont",
-        "de": "prasident-des-bezirksgerichts-glane-etat-de-fribourg-romont",
-        "fr": "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
+        "de": "prasident-des-bezirksgerichts-glane-etat-de-fribourg-romont"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8480,21 +8480,6 @@
       "pensumMin": 50,
       "pensumMax": 50,
       "pensum": "50%",
-      "firstSeenAt": "2026-12-04T09:44:37.942Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -8512,16 +8497,31 @@
       "streetAddress": "Romont",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:45.859Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:37.942Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "president-e-au-tribunal-d-arrondissement-de-la-glane-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-190811ecb05b",
       "slug": "presidente-della-corte-distrettuale-di-la-gruyere-etat-de-fribourg-bulle",
       "slugByLocale": {
+        "fr": "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch",
         "it": "presidente-della-corte-distrettuale-di-la-gruyere-etat-de-fribourg-bulle",
         "en": "president-of-the-district-court-of-la-gruyere-etat-de-fribourg-bulle",
-        "de": "prasident-des-bezirksgerichts-la-gruyere-etat-de-fribourg-bulle",
-        "fr": "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
+        "de": "prasident-des-bezirksgerichts-la-gruyere-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8567,21 +8567,6 @@
       "pensumMin": 50,
       "pensumMax": 50,
       "pensum": "50%",
-      "firstSeenAt": "2026-12-04T09:44:37.276Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -8599,16 +8584,31 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:45.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:37.276Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "president-e-au-tribunal-d-arrondissement-de-la-gruyere-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-ca6a14cbe973",
       "slug": "giudice-cantonale-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "fr": "juge-cantonal-e-etat-de-fribourg-ch",
         "it": "giudice-cantonale-etat-de-fribourg-fribourg",
         "en": "cantonal-judge-etat-de-fribourg-fribourg",
-        "de": "kantonalrichter-etat-de-fribourg-fribourg",
-        "fr": "juge-cantonal-e-etat-de-fribourg-ch"
+        "de": "kantonalrichter-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8654,21 +8654,6 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "firstSeenAt": "2026-12-04T09:44:36.601Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "juge-cantonal-e-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "juge-cantonal-e-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "juge-cantonal-e-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "juge-cantonal-e-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -8686,15 +8671,30 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:55:44.486Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:36.601Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "juge-cantonal-e-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "juge-cantonal-e-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "juge-cantonal-e-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "juge-cantonal-e-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-3e85b2cb6c37",
-      "slug": "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2b21ad7c88",
+      "slug": "collaboratore-trice-scientifico-a-etat-de-fribourg-givisiez",
       "slugByLocale": {
-        "it": "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2b21ad7c88",
-        "en": "research-associate-etat-de-fribourg-givisiez",
         "de": "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch",
+        "it": "collaboratore-trice-scientifico-a-etat-de-fribourg-givisiez",
+        "en": "research-associate-etat-de-fribourg-givisiez",
         "fr": "collaborateur-rice-scientifique-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
@@ -8741,14 +8741,11 @@
       "pensumMin": 55,
       "pensumMax": 60,
       "pensum": "55-60%",
-      "previousSlugs": [
-        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch",
-          "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
+          "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez",
+          "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2b21ad7c88"
         ],
         "en": [
           "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch"
@@ -8757,7 +8754,11 @@
           "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch"
         ]
       },
-      "firstSeenAt": "2026-07-10T12:09:07.580Z",
+      "previousSlugs": [
+        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch",
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez",
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-2b21ad7c88"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -8775,16 +8776,17 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:43.786Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-10T12:09:07.580Z"
     },
     {
       "id": "etat-de-fribourg-a24d162ae774",
       "slug": "avvocato-in-carica-presso-il-tribunal-des-prud-hommes-de-la-veveyse-etat-de-fribourg-chatel-st-denis",
       "slugByLocale": {
+        "fr": "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de",
         "it": "avvocato-in-carica-presso-il-tribunal-des-prud-hommes-de-la-veveyse-etat-de-fribourg-chatel-st-denis",
         "en": "acting-advocate-workers-at-the-tribunal-des-prud-hommes-de-la-veveyse-etat-de-fribourg-chatel-st-denis",
-        "de": "stellvertretender-anwalt-arbeiter-beim-tribunal-des-prud-hommes-de-la-veveyse-etat-de-fribourg-chatel-st-denis",
-        "fr": "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
+        "de": "stellvertretender-anwalt-arbeiter-beim-tribunal-des-prud-hommes-de-la-veveyse-etat-de-fribourg-chatel-st-denis"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8827,21 +8829,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Conseil de la magistrature",
-      "firstSeenAt": "2026-07-04T10:42:32.083Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
-        ],
-        "en": [
-          "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
-        ],
-        "de": [
-          "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
-        ]
-      },
-      "previousSlugs": [
-        "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -8859,15 +8846,30 @@
       "streetAddress": "Châtel-St-Denis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:43.097Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-04T10:42:32.083Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
+        ],
+        "en": [
+          "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
+        ],
+        "de": [
+          "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
+        ]
+      },
+      "previousSlugs": [
+        "assesseur-e-suppleant-e-travailleurs-au-tribunal-des-prud-hommes-de-la-veveyse-etat-de"
+      ]
     },
     {
       "id": "etat-de-fribourg-dc23de5525cb",
       "slug": "technische-r-collaboratore-trice-natur-etat-de-fribourg-romont",
       "slugByLocale": {
+        "de": "technische-r-mitarbeiter-in-natur-etat-de-fribourg-ch",
         "it": "technische-r-collaboratore-trice-natur-etat-de-fribourg-romont",
         "en": "technical-employee-nature-etat-de-fribourg-romont",
-        "de": "technische-r-mitarbeiter-in-natur-etat-de-fribourg-ch",
         "fr": "collaborateur-trice-technique-nature-etat-de-fribourg-romont"
       },
       "company": "Etat de Fribourg",
@@ -8914,9 +8916,6 @@
       "pensumMin": 65,
       "pensumMax": 70,
       "pensum": "65-70%",
-      "previousSlugs": [
-        "technische-r-mitarbeiter-in-natur-etat-de-fribourg-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "technische-r-mitarbeiter-in-natur-etat-de-fribourg-ch"
@@ -8928,7 +8927,9 @@
           "technische-r-mitarbeiter-in-natur-etat-de-fribourg-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:34.639Z",
+      "previousSlugs": [
+        "technische-r-mitarbeiter-in-natur-etat-de-fribourg-ch"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -8946,16 +8947,17 @@
       "streetAddress": "Romont",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:42.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:34.639Z"
     },
     {
       "id": "etat-de-fribourg-d456fa64b752",
-      "slug": "collaborateur-trice-scientifique-etat-de-fribourg-ch-2",
+      "slug": "collaboratore-scientifico-etat-de-fribourg-givisiez-99fa55",
       "slugByLocale": {
-        "it": "collaborateur-trice-scientifique-etat-de-fribourg-ch-2",
-        "en": "collaborateur-trice-scientifique-etat-de-fribourg-ch-2",
-        "de": "collaborateur-trice-scientifique-etat-de-fribourg-ch-2",
-        "fr": "collaborateur-trice-scientifique-etat-de-fribourg-ch-i0cfev"
+        "fr": "collaborateur-trice-scientifique-etat-de-fribourg-ch-i0cfev",
+        "it": "collaboratore-scientifico-etat-de-fribourg-givisiez-99fa55",
+        "en": "scientific-collaborator-etat-de-fribourg-givisiez-99fa55",
+        "de": "wissenschaftlicher-mitarbeiter-etat-de-fribourg-givisiez-99fa55"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9001,15 +9003,6 @@
       "pensumMin": 55,
       "pensumMax": 60,
       "pensum": "55-60%",
-      "previousSlugs": [
-        "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-      ],
-      "previousSlugsByLocale": {
-        "fr": [
-          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-10T23:21:46.330Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9027,16 +9020,35 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:41.700Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-10T23:21:46.330Z",
+      "previousSlugs": [
+        "collaborateur-trice-scientifique-etat-de-fribourg-ch",
+        "collaborateur-trice-scientifique-etat-de-fribourg-ch-2"
+      ],
+      "previousSlugsByLocale": {
+        "fr": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch"
+        ],
+        "it": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch-2"
+        ],
+        "en": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch-2"
+        ],
+        "de": [
+          "collaborateur-trice-scientifique-etat-de-fribourg-ch-2"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-83ca643fb83d",
-      "slug": "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-c38de58498",
+      "slug": "collaboratore-trice-scientifico-a-etat-de-fribourg-givisiez-881b77",
       "slugByLocale": {
-        "it": "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-c38de58498",
-        "en": "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-2",
         "de": "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch",
-        "fr": "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-2"
+        "it": "collaboratore-trice-scientifico-a-etat-de-fribourg-givisiez-881b77",
+        "en": "research-associate-etat-de-fribourg-givisiez-881b77",
+        "fr": "collaborateur-rice-scientifique-etat-de-fribourg-givisiez-881b77"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9082,17 +9094,24 @@
       "pensumMin": 75,
       "pensumMax": 80,
       "pensum": "75-80%",
-      "previousSlugs": [
-        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-2",
-        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-2",
-          "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez"
+          "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez",
+          "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-c38de58498"
+        ],
+        "en": [
+          "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-2"
+        ],
+        "fr": [
+          "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-2"
         ]
       },
-      "firstSeenAt": "2026-07-10T12:09:07.580Z",
+      "previousSlugs": [
+        "wissenschaftliche-r-mitarbeiter-in-etat-de-fribourg-ch-2",
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez",
+        "wissenschaftliche-r-collaboratore-trice-etat-de-fribourg-givisiez-c38de58498"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9110,16 +9129,17 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:41.011Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-10T12:09:07.580Z"
     },
     {
       "id": "etat-de-fribourg-c4ce61da40d9",
       "slug": "collaboratore-tecnico-natura-etat-de-fribourg-romont",
       "slugByLocale": {
+        "fr": "collaborateur-trice-technique-nature-etat-de-fribourg-ch",
         "it": "collaboratore-tecnico-natura-etat-de-fribourg-romont",
         "en": "technical-collaborator-nature-etat-de-fribourg-romont",
-        "de": "technischer-mitarbeiter-nature-etat-de-fribourg-romont",
-        "fr": "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
+        "de": "technischer-mitarbeiter-nature-etat-de-fribourg-romont"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9165,21 +9185,6 @@
       "pensumMin": 65,
       "pensumMax": 70,
       "pensum": "65-70%",
-      "firstSeenAt": "2026-12-04T09:44:32.657Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9197,7 +9202,22 @@
       "streetAddress": "Romont",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:55:40.302Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:32.657Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "collaborateur-trice-technique-nature-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-c7c67acb5dcb",
@@ -9290,10 +9310,10 @@
       "id": "etat-de-fribourg-e5c0a84e5cc1",
       "slug": "collaboratore-scientifico-in-economia-agraria-etat-de-fribourg-hauterive-fr",
       "slugByLocale": {
+        "fr": "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch",
         "it": "collaboratore-scientifico-in-economia-agraria-etat-de-fribourg-hauterive-fr",
         "en": "scientific-collaborator-in-agrarian-economics-etat-de-fribourg-hauterive-fr",
-        "de": "wissenschaftlicher-mitarbeiter-in-agrarokonomie-etat-de-fribourg-hauterive-fr",
-        "fr": "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
+        "de": "wissenschaftlicher-mitarbeiter-in-agrarokonomie-etat-de-fribourg-hauterive-fr"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9339,21 +9359,6 @@
       "pensumMin": 80,
       "pensumMax": 90,
       "pensum": "80-90%",
-      "firstSeenAt": "2026-12-04T09:44:31.337Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9371,15 +9376,30 @@
       "streetAddress": "Hauterive (FR)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:55:38.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:31.337Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "collaborateur-trice-scientifique-en-economie-agraire-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-54b8437d29e0",
-      "slug": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-24b78d56fa",
+      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot-7319b7",
       "slugByLocale": {
-        "it": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-24b78d56fa",
-        "en": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
         "de": "verwaltungsangestellte-r-etat-de-fribourg-ch",
+        "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-7319b7",
+        "en": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
         "fr": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
       },
       "company": "Etat de Fribourg",
@@ -9426,17 +9446,18 @@
       "pensumMin": 95,
       "pensumMax": 100,
       "pensum": "95-100%",
-      "previousSlugs": [
-        "verwaltungsangestellte-r-etat-de-fribourg-ch",
-        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "verwaltungsangestellte-r-etat-de-fribourg-ch",
-          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
+          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-24b78d56fa"
         ]
       },
-      "firstSeenAt": "2026-07-23T22:26:45.948Z",
+      "previousSlugs": [
+        "verwaltungsangestellte-r-etat-de-fribourg-ch",
+        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-24b78d56fa"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9454,16 +9475,17 @@
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:55:38.183Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-23T22:26:45.948Z"
     },
     {
       "id": "etat-de-fribourg-4d7b1d93f8b0",
       "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot",
       "slugByLocale": {
+        "fr": "employe-e-d-administration-etat-de-fribourg-ch",
         "it": "personale-amministrativo-etat-de-fribourg-granges-paccot",
-        "en": "administrative-staff-etat-de-fribourg-granges-paccot",
-        "de": "verwaltungspersonal-etat-de-fribourg-granges-paccot",
-        "fr": "employe-e-d-administration-etat-de-fribourg-ch"
+        "en": "administrative-staff-etat-de-fribourg-granges-paccot-993c68",
+        "de": "verwaltungspersonal-etat-de-fribourg-granges-paccot-993c68"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9509,21 +9531,6 @@
       "pensumMin": 95,
       "pensumMax": 100,
       "pensum": "95-100%",
-      "firstSeenAt": "2026-07-23T22:26:37.065Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "employe-e-d-administration-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "employe-e-d-administration-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "employe-e-d-administration-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "employe-e-d-administration-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9541,15 +9548,34 @@
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:55:37.493Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-23T22:26:37.065Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "employe-e-d-administration-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "employe-e-d-administration-etat-de-fribourg-ch",
+          "administrative-staff-etat-de-fribourg-granges-paccot"
+        ],
+        "de": [
+          "employe-e-d-administration-etat-de-fribourg-ch",
+          "verwaltungspersonal-etat-de-fribourg-granges-paccot"
+        ]
+      },
+      "previousSlugs": [
+        "employe-e-d-administration-etat-de-fribourg-ch",
+        "administrative-staff-etat-de-fribourg-granges-paccot",
+        "verwaltungspersonal-etat-de-fribourg-granges-paccot"
+      ]
     },
     {
       "id": "etat-de-fribourg-49f6c95f662e",
-      "slug": "apprendistato-fachfrau-fachmann-information-e-dokumentation-cfc-1-etat-de-fribourg",
+      "slug": "apprendistato-come-specialista-in-informazione-e-documentazione-afc-1-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "apprendistato-fachfrau-fachmann-information-e-dokumentation-cfc-1-etat-de-fribourg",
-        "en": "apprenticeship-professional-information-and-documentation-efz-1-etat-de-fribourg-fribourg",
         "de": "lehrstelle-fachfrau-fachmann-information-und-dokumentation-efz-1-etat-de-fribourg-ch",
+        "it": "apprendistato-come-specialista-in-informazione-e-documentazione-afc-1-etat-de-fribourg-fribourg",
+        "en": "apprenticeship-professional-information-and-documentation-efz-1-etat-de-fribourg-fribourg",
         "fr": "apprentissage-information-professionnelle-et-documentation-efz-1-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
@@ -9596,12 +9622,10 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "lehrstelle-fachfrau-fachmann-information-und-dokumentation-efz-1-etat-de-fribourg-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-fachfrau-fachmann-information-und-dokumentation-efz-1-etat-de-fribourg-ch"
+          "lehrstelle-fachfrau-fachmann-information-und-dokumentation-efz-1-etat-de-fribourg-ch",
+          "apprendistato-fachfrau-fachmann-information-e-dokumentation-cfc-1-etat-de-fribourg"
         ],
         "en": [
           "lehrstelle-fachfrau-fachmann-information-und-dokumentation-efz-1-etat-de-fribourg-ch"
@@ -9610,7 +9634,10 @@
           "lehrstelle-fachfrau-fachmann-information-und-dokumentation-efz-1-etat-de-fribourg-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:30.660Z",
+      "previousSlugs": [
+        "lehrstelle-fachfrau-fachmann-information-und-dokumentation-efz-1-etat-de-fribourg-ch",
+        "apprendistato-fachfrau-fachmann-information-e-dokumentation-cfc-1-etat-de-fribourg"
+      ],
       "salaryMin": 66000,
       "salaryMax": 112000,
       "salarySource": "estimated",
@@ -9628,16 +9655,17 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:55:36.815Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:30.660Z"
     },
     {
       "id": "etat-de-fribourg-7e8035a33e0d",
       "slug": "apprentice-information-officer-ida-swc-1-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "fr": "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch",
         "it": "apprentice-information-officer-ida-swc-1-etat-de-fribourg-fribourg",
         "en": "apprentice-information-officer-ida-swc-1-etat-de-fribourg-fribourg",
-        "de": "lehrlingsinformationsbeauftragter-ida-swc-1-etat-de-fribourg-fribourg",
-        "fr": "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
+        "de": "lehrlingsinformationsbeauftragter-ida-swc-1-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9683,21 +9711,6 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "firstSeenAt": "2026-12-04T09:44:29.987Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
-      ],
       "salaryMin": 66000,
       "salaryMax": 112000,
       "salarySource": "estimated",
@@ -9715,15 +9728,30 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:55:36.123Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:29.987Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "apprenti-e-agent-e-en-information-documentaire-aid-cfc-1-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-0f12ee32cbaf",
       "slug": "addetto-a-amministrativo-a-presso-il-tribunale-distrettuale-della-sense-etat-de-fribourg-tafers",
       "slugByLocale": {
+        "de": "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch",
         "it": "addetto-a-amministrativo-a-presso-il-tribunale-distrettuale-della-sense-etat-de-fribourg-tafers",
         "en": "administrative-clerk-at-the-sense-district-court-etat-de-fribourg-tafers",
-        "de": "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch",
         "fr": "collaborateur-trice-administratif-ve-aupres-du-tribunal-de-la-singine-etat-de-fribourg-tafers"
       },
       "company": "Etat de Fribourg",
@@ -9770,21 +9798,6 @@
       "pensumMin": 40,
       "pensumMax": 50,
       "pensum": "40-50%",
-      "firstSeenAt": "2026-10-23T09:47:55.138Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9802,15 +9815,30 @@
       "streetAddress": "Tafers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:55:35.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-23T09:47:55.138Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "verwaltungssachbearbeiter-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-a12320e0c1fd",
       "slug": "cancelliere-a-presso-il-tribunale-distrettuale-della-sense-etat-de-fribourg-tafers",
       "slugByLocale": {
+        "de": "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch",
         "it": "cancelliere-a-presso-il-tribunale-distrettuale-della-sense-etat-de-fribourg-tafers",
         "en": "court-clerk-at-the-sense-district-court-etat-de-fribourg-tafers",
-        "de": "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch",
         "fr": "greffier-iere-au-tribunal-de-district-de-la-singine-etat-de-fribourg-tafers"
       },
       "company": "Etat de Fribourg",
@@ -9857,21 +9885,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:28.667Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -9889,16 +9902,31 @@
       "streetAddress": "Tafers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:55:34.745Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:28.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "gerichtsschreiber-in-beim-bezirksgericht-der-sense-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-95611c37df02",
       "slug": "sottosegretario-giuridico-della-commissione-per-gli-stanziamenti-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "fr": "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch",
         "it": "sottosegretario-giuridico-della-commissione-per-gli-stanziamenti-etat-de-fribourg-fribourg",
         "en": "legal-secretary-of-the-expropriation-commission-etat-de-fribourg-fribourg",
-        "de": "juristischer-sekretar-der-enteignungskommission-etat-de-fribourg-fribourg",
-        "fr": "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
+        "de": "juristischer-sekretar-der-enteignungskommission-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -9944,21 +9972,6 @@
       "pensumMin": 10,
       "pensumMax": 10,
       "pensum": "10%",
-      "firstSeenAt": "2026-12-04T09:44:28.029Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
-      ],
       "salaryMin": 78500,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -9976,15 +9989,30 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:55:34.034Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:28.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "secretaire-juriste-de-la-commission-d-expropriation-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-c0b01bc6d0cf",
       "slug": "assistente-psicologo-a-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "de": "assistenzpsycholog-in-etat-de-fribourg-ch",
         "it": "assistente-psicologo-a-etat-de-fribourg-fribourg",
         "en": "assistant-psychologist-etat-de-fribourg-fribourg",
-        "de": "assistenzpsycholog-in-etat-de-fribourg-ch",
         "fr": "psychologue-assistant-e-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
@@ -10031,21 +10059,6 @@
       "pensumMin": 60,
       "pensumMax": 80,
       "pensum": "60-80%",
-      "firstSeenAt": "2026-12-04T09:44:27.385Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "assistenzpsycholog-in-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "assistenzpsycholog-in-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "assistenzpsycholog-in-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "assistenzpsycholog-in-etat-de-fribourg-ch"
-      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -10063,16 +10076,31 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:55:33.356Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:27.385Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzpsycholog-in-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "assistenzpsycholog-in-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "assistenzpsycholog-in-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "assistenzpsycholog-in-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-52000e039936",
-      "slug": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50-a-60-etat-de-fribourg-villars-sur-glane",
+      "slug": "lavoratore-sociale-a-scuola-1h-8h-perolles-co-bacino-2-posizioni-dal-50-al-60-etat-de-fribourg-villars-sur-glane",
       "slugByLocale": {
-        "it": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50-a-60-etat-de-fribourg-villars-sur-glane",
-        "en": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50",
-        "de": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50",
-        "fr": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50"
+        "fr": "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50",
+        "it": "lavoratore-sociale-a-scuola-1h-8h-perolles-co-bacino-2-posizioni-dal-50-al-60-etat-de-fribourg-villars-sur-glane",
+        "en": "social-worker-in-school-1h-8h-perolles-co-basin-2-positions-from-50-to-60-etat-de-fribourg-villars-sur-glane",
+        "de": "sozialarbeiter-in-der-schule-1h-8h-perolles-co-becken-2-positionen-von-50-bis-60-etat-de-fribourg-villars-sur-glane"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10118,15 +10146,22 @@
       "pensumMin": 50,
       "pensumMax": 60,
       "pensum": "50-60%",
-      "previousSlugs": [
-        "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50"
-      ],
       "previousSlugsByLocale": {
         "it": [
+          "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50",
+          "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50-a-60-etat-de-fribourg-villars-sur-glane"
+        ],
+        "en": [
+          "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50"
+        ],
+        "de": [
           "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:26.738Z",
+      "previousSlugs": [
+        "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50",
+        "travailleur-euse-social-e-en-milieu-scolaire-1h-8h-bassin-du-co-de-perolles-2-postes-de-50-a-60-etat-de-fribourg-villars-sur-glane"
+      ],
       "salaryMin": 35400,
       "salaryMax": 65100,
       "salarySource": "estimated",
@@ -10144,15 +10179,16 @@
       "streetAddress": "Villars-sur-Glâne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:55:32.674Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:26.738Z"
     },
     {
       "id": "etat-de-fribourg-8f5f3f094cdb",
-      "slug": "wissenschaftliche-r-collaboratore-trice-soziale-aktion-etat-de-fribourg",
+      "slug": "collaboratore-trice-scientifico-a-in-azione-sociale-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "wissenschaftliche-r-collaboratore-trice-soziale-aktion-etat-de-fribourg",
-        "en": "research-associate-social-action-etat-de-fribourg-fribourg",
         "de": "wissenschaftliche-r-mitarbeiter-in-soziale-aktion-etat-de-fribourg-ch",
+        "it": "collaboratore-trice-scientifico-a-in-azione-sociale-etat-de-fribourg-fribourg",
+        "en": "research-associate-social-action-etat-de-fribourg-fribourg",
         "fr": "collaborateur-trice-scientifique-en-action-sociale-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
@@ -10199,12 +10235,10 @@
       "pensumMin": 40,
       "pensumMax": 50,
       "pensum": "40-50%",
-      "previousSlugs": [
-        "wissenschaftliche-r-mitarbeiter-in-soziale-aktion-etat-de-fribourg-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "wissenschaftliche-r-mitarbeiter-in-soziale-aktion-etat-de-fribourg-ch"
+          "wissenschaftliche-r-mitarbeiter-in-soziale-aktion-etat-de-fribourg-ch",
+          "wissenschaftliche-r-collaboratore-trice-soziale-aktion-etat-de-fribourg"
         ],
         "en": [
           "wissenschaftliche-r-mitarbeiter-in-soziale-aktion-etat-de-fribourg-ch"
@@ -10213,7 +10247,10 @@
           "wissenschaftliche-r-mitarbeiter-in-soziale-aktion-etat-de-fribourg-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:26.101Z",
+      "previousSlugs": [
+        "wissenschaftliche-r-mitarbeiter-in-soziale-aktion-etat-de-fribourg-ch",
+        "wissenschaftliche-r-collaboratore-trice-soziale-aktion-etat-de-fribourg"
+      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -10231,16 +10268,17 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:55:31.992Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:26.101Z"
     },
     {
       "id": "etat-de-fribourg-bdd4be376c18",
       "slug": "professore-di-scienze-dell-educazione-open-rank-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "fr": "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch",
         "it": "professore-di-scienze-dell-educazione-open-rank-etat-de-fribourg-fribourg",
         "en": "professor-of-education-sciences-open-rank-etat-de-fribourg-fribourg",
-        "de": "professor-fur-bildungswissenschaften-offener-rang-etat-de-fribourg-fribourg",
-        "fr": "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
+        "de": "professor-fur-bildungswissenschaften-offener-rang-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10286,21 +10324,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:24.776Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
-      ],
       "salaryMin": 59000,
       "salaryMax": 108500,
       "salarySource": "estimated",
@@ -10318,16 +10341,31 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:55:31.312Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:24.776Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "professeur-e-en-sciences-de-l-education-open-rank-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-101ada451eca",
       "slug": "collaboratore-scientifico-azione-sociale-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "fr": "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch",
         "it": "collaboratore-scientifico-azione-sociale-etat-de-fribourg-fribourg",
         "en": "scientific-collaborator-social-action-etat-de-fribourg-fribourg",
-        "de": "wissenschaftlicher-mitarbeiter-social-action-etat-de-fribourg-fribourg",
-        "fr": "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
+        "de": "wissenschaftlicher-mitarbeiter-social-action-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10373,21 +10411,6 @@
       "pensumMin": 40,
       "pensumMax": 50,
       "pensum": "40-50%",
-      "firstSeenAt": "2026-12-04T09:44:23.503Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
-      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -10405,7 +10428,22 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:55:30.631Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:23.503Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "collaborateur-trice-scientifique-action-sociale-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-fbcae77a74da",
@@ -10498,9 +10536,9 @@
       "id": "etat-de-fribourg-c8c10a813a3a",
       "slug": "valutatore-trice-fiscale-reparto-plusvalenze-immobiliari-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "de": "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch",
         "it": "valutatore-trice-fiscale-reparto-plusvalenze-immobiliari-etat-de-fribourg-fribourg",
         "en": "tax-assessor-real-estate-gains-department-etat-de-fribourg-fribourg",
-        "de": "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch",
         "fr": "taxateur-trice-departement-des-gains-immobiliers-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
@@ -10547,21 +10585,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:22.191Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
-      ],
       "salaryMin": 105500,
       "salaryMax": 185000,
       "salarySource": "estimated",
@@ -10579,16 +10602,31 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:55:29.248Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:22.191Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "steuereinschatzer-in-abteilung-grundstuckgewinne-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-e763e219ad35",
       "slug": "fiscalita-del-settore-fiscale-dei-beni-immobili-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "fr": "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg",
         "it": "fiscalita-del-settore-fiscale-dei-beni-immobili-etat-de-fribourg-fribourg",
         "en": "taxation-of-real-estate-gains-tax-sector-etat-de-fribourg-fribourg",
-        "de": "besteuerung-des-immobiliengewinnsteuersektors-etat-de-fribourg-fribourg",
-        "fr": "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
+        "de": "besteuerung-des-immobiliengewinnsteuersektors-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10634,21 +10672,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:21.555Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
-        ],
-        "en": [
-          "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
-        ],
-        "de": [
-          "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
-        ]
-      },
-      "previousSlugs": [
-        "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
-      ],
       "salaryMin": 105500,
       "salaryMax": 185000,
       "salarySource": "estimated",
@@ -10666,15 +10689,30 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:55:28.557Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:21.555Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
+        ],
+        "en": [
+          "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
+        ],
+        "de": [
+          "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
+        ]
+      },
+      "previousSlugs": [
+        "taxateur-trice-fiscal-e-aupres-du-secteur-impot-sur-les-gains-immobiliers-etat-de-fribourg"
+      ]
     },
     {
       "id": "etat-de-fribourg-d68ed43e756e",
       "slug": "addetto-a-alle-risorse-umane-e-all-elaborazione-delle-buste-paga-etat-de-fribourg-fribourg",
       "slugByLocale": {
+        "de": "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch",
         "it": "addetto-a-alle-risorse-umane-e-all-elaborazione-delle-buste-paga-etat-de-fribourg-fribourg",
         "en": "hr-payroll-administrator-etat-de-fribourg-fribourg",
-        "de": "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch",
         "fr": "gestionnaire-rh-des-salaires-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
@@ -10721,21 +10759,6 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80-100%",
-      "firstSeenAt": "2026-12-04T09:44:20.921Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -10753,16 +10776,31 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:55:27.879Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:20.921Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-hr-lohnwesen-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-702e1ebb9dd4",
-      "slug": "gestionnaire-rh-salaires-etat-de-fribourg",
+      "slug": "salari-hr-manager-etat-de-fribourg-fribourg",
       "slugByLocale": {
-        "it": "gestionnaire-rh-salaires-etat-de-fribourg",
-        "en": "gestionnaire-rh-salaires-etat-de-fribourg-ch",
-        "de": "gestionnaire-rh-salaires-etat-de-fribourg-ch",
-        "fr": "gestionnaire-rh-salaires-etat-de-fribourg-ch"
+        "fr": "gestionnaire-rh-salaires-etat-de-fribourg-ch",
+        "it": "salari-hr-manager-etat-de-fribourg-fribourg",
+        "en": "hr-manager-salaries-etat-de-fribourg-fribourg",
+        "de": "hr-manager-gehalter-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10808,15 +10846,22 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80-100%",
-      "previousSlugs": [
-        "gestionnaire-rh-salaires-etat-de-fribourg-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-rh-salaires-etat-de-fribourg-ch",
+          "gestionnaire-rh-salaires-etat-de-fribourg"
+        ],
+        "en": [
+          "gestionnaire-rh-salaires-etat-de-fribourg-ch"
+        ],
+        "de": [
           "gestionnaire-rh-salaires-etat-de-fribourg-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:20.292Z",
+      "previousSlugs": [
+        "gestionnaire-rh-salaires-etat-de-fribourg-ch",
+        "gestionnaire-rh-salaires-etat-de-fribourg"
+      ],
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
@@ -10834,16 +10879,17 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:55:27.192Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:20.292Z"
     },
     {
       "id": "etat-de-fribourg-87c16c714987",
       "slug": "ricevitore-etat-de-fribourg-bulle",
       "slugByLocale": {
+        "fr": "receptionniste-etat-de-fribourg-ch",
         "it": "ricevitore-etat-de-fribourg-bulle",
         "en": "receptionist-etat-de-fribourg-bulle",
-        "de": "rezeptionist-etat-de-fribourg-bulle",
-        "fr": "receptionniste-etat-de-fribourg-ch"
+        "de": "rezeptionist-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -10889,21 +10935,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:19.650Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "receptionniste-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "receptionniste-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "receptionniste-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "receptionniste-etat-de-fribourg-ch"
-      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -10921,7 +10952,22 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:55:26.498Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:19.650Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "receptionniste-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "receptionniste-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "receptionniste-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "receptionniste-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-580fd9d156ff",
@@ -11106,9 +11152,9 @@
       "id": "etat-de-fribourg-461a45e930ca",
       "slug": "capo-settore-seminativo-etat-de-fribourg-mont-vully",
       "slugByLocale": {
+        "de": "sektorenchef-ackerkulturen-etat-de-fribourg-ch",
         "it": "capo-settore-seminativo-etat-de-fribourg-mont-vully",
         "en": "head-of-arable-crops-sector-etat-de-fribourg-mont-vully",
-        "de": "sektorenchef-ackerkulturen-etat-de-fribourg-ch",
         "fr": "chef-du-secteur-des-cultures-arables-etat-de-fribourg-mont-vully"
       },
       "company": "Etat de Fribourg",
@@ -11155,21 +11201,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:17.690Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
-        ],
-        "fr": [
-          "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
-      ],
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
@@ -11187,16 +11218,31 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:55:24.405Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:17.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sektorenchef-ackerkulturen-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-8b949a7416b0",
       "slug": "capo-settore-grandi-colture-etat-de-fribourg-mont-vully",
       "slugByLocale": {
+        "fr": "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch",
         "it": "capo-settore-grandi-colture-etat-de-fribourg-mont-vully",
         "en": "head-of-sector-large-crops-etat-de-fribourg-mont-vully",
-        "de": "leiter-des-sektors-gro-e-kulturen-etat-de-fribourg-mont-vully",
-        "fr": "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
+        "de": "leiter-des-sektors-gro-e-kulturen-etat-de-fribourg-mont-vully"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -11242,21 +11288,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:17.018Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
-      ],
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
@@ -11274,15 +11305,30 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:55:23.696Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:17.018Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-de-secteur-grandes-cultures-etat-de-fribourg-ch"
+      ]
     },
     {
       "id": "etat-de-fribourg-fe65a59c7534",
-      "slug": "responsabile-des-sozialdienstes-etat-de-fribourg-mont-vully",
+      "slug": "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully",
       "slugByLocale": {
-        "it": "responsabile-des-sozialdienstes-etat-de-fribourg-mont-vully",
-        "en": "head-of-social-services-etat-de-fribourg-mont-vully",
         "de": "leiter-in-des-sozialdienstes-etat-de-fribourg-ch",
+        "it": "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully",
+        "en": "head-of-social-services-etat-de-fribourg-mont-vully",
         "fr": "responsable-du-service-social-etat-de-fribourg-mont-vully"
       },
       "company": "Etat de Fribourg",
@@ -11329,12 +11375,10 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "previousSlugs": [
-        "leiter-in-des-sozialdienstes-etat-de-fribourg-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "leiter-in-des-sozialdienstes-etat-de-fribourg-ch"
+          "leiter-in-des-sozialdienstes-etat-de-fribourg-ch",
+          "responsabile-des-sozialdienstes-etat-de-fribourg-mont-vully"
         ],
         "en": [
           "leiter-in-des-sozialdienstes-etat-de-fribourg-ch"
@@ -11343,7 +11387,10 @@
           "leiter-in-des-sozialdienstes-etat-de-fribourg-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:16.357Z",
+      "previousSlugs": [
+        "leiter-in-des-sozialdienstes-etat-de-fribourg-ch",
+        "responsabile-des-sozialdienstes-etat-de-fribourg-mont-vully"
+      ],
       "salaryMin": 115000,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -11361,16 +11408,17 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:55:23.011Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:16.357Z"
     },
     {
       "id": "etat-de-fribourg-93d0b70ca580",
-      "slug": "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully",
+      "slug": "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully-15ebe2",
       "slugByLocale": {
-        "it": "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully",
+        "fr": "chef-fe-du-service-social-etat-de-fribourg-ch",
+        "it": "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully-15ebe2",
         "en": "head-of-social-service-etat-de-fribourg-mont-vully",
-        "de": "leiter-des-sozialdienstes-etat-de-fribourg-mont-vully",
-        "fr": "chef-fe-du-service-social-etat-de-fribourg-ch"
+        "de": "leiter-des-sozialdienstes-etat-de-fribourg-mont-vully"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -11416,21 +11464,6 @@
       "pensumMin": 90,
       "pensumMax": 100,
       "pensum": "90-100%",
-      "firstSeenAt": "2026-12-04T09:44:15.714Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "chef-fe-du-service-social-etat-de-fribourg-ch"
-        ],
-        "en": [
-          "chef-fe-du-service-social-etat-de-fribourg-ch"
-        ],
-        "de": [
-          "chef-fe-du-service-social-etat-de-fribourg-ch"
-        ]
-      },
-      "previousSlugs": [
-        "chef-fe-du-service-social-etat-de-fribourg-ch"
-      ],
       "salaryMin": 115000,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -11448,15 +11481,32 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:55:22.294Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:15.714Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-du-service-social-etat-de-fribourg-ch",
+          "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully"
+        ],
+        "en": [
+          "chef-fe-du-service-social-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "chef-fe-du-service-social-etat-de-fribourg-ch"
+        ]
+      },
+      "previousSlugs": [
+        "chef-fe-du-service-social-etat-de-fribourg-ch",
+        "responsabile-del-servizio-sociale-etat-de-fribourg-mont-vully"
+      ]
     },
     {
       "id": "etat-de-fribourg-bf3a33124ceb",
-      "slug": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-0bc267d5f8",
+      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot-751cec",
       "slugByLocale": {
-        "it": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-0bc267d5f8",
-        "en": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
         "de": "verwaltungsangestellte-r-etat-de-fribourg-ch",
+        "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-751cec",
+        "en": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
         "fr": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
       },
       "company": "Etat de Fribourg",
@@ -11503,17 +11553,18 @@
       "pensumMin": 95,
       "pensumMax": 100,
       "pensum": "95-100%",
-      "previousSlugs": [
-        "verwaltungsangestellte-r-etat-de-fribourg-ch-2",
-        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "verwaltungsangestellte-r-etat-de-fribourg-ch-2",
-          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
+          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-0bc267d5f8"
         ]
       },
-      "firstSeenAt": "2026-07-23T22:26:45.948Z",
+      "previousSlugs": [
+        "verwaltungsangestellte-r-etat-de-fribourg-ch-2",
+        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
+        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-0bc267d5f8"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -11531,16 +11582,17 @@
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:55:21.577Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-23T22:26:45.948Z"
     },
     {
       "id": "etat-de-fribourg-65523c0c80cb",
-      "slug": "employe-e-d-administration-etat-de-fribourg-ch-2",
+      "slug": "personale-amministrativo-etat-de-fribourg-granges-paccot-537b3c",
       "slugByLocale": {
-        "it": "employe-e-d-administration-etat-de-fribourg-ch-2",
-        "en": "employe-e-d-administration-etat-de-fribourg-ch-2",
-        "de": "employe-e-d-administration-etat-de-fribourg-ch-2",
-        "fr": "employe-e-d-administration-etat-de-fribourg-ch-6m2ssm"
+        "fr": "employe-e-d-administration-etat-de-fribourg-ch-6m2ssm",
+        "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-537b3c",
+        "en": "administrative-staff-etat-de-fribourg-granges-paccot-537b3c",
+        "de": "verwaltungspersonal-etat-de-fribourg-granges-paccot-537b3c"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -11586,15 +11638,6 @@
       "pensumMin": 95,
       "pensumMax": 100,
       "pensum": "95-100%",
-      "previousSlugs": [
-        "employe-e-d-administration-etat-de-fribourg-ch"
-      ],
-      "previousSlugsByLocale": {
-        "fr": [
-          "employe-e-d-administration-etat-de-fribourg-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-23T22:26:37.065Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -11612,7 +11655,26 @@
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:55:20.890Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-23T22:26:37.065Z",
+      "previousSlugs": [
+        "employe-e-d-administration-etat-de-fribourg-ch",
+        "employe-e-d-administration-etat-de-fribourg-ch-2"
+      ],
+      "previousSlugsByLocale": {
+        "fr": [
+          "employe-e-d-administration-etat-de-fribourg-ch"
+        ],
+        "it": [
+          "employe-e-d-administration-etat-de-fribourg-ch-2"
+        ],
+        "en": [
+          "employe-e-d-administration-etat-de-fribourg-ch-2"
+        ],
+        "de": [
+          "employe-e-d-administration-etat-de-fribourg-ch-2"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-403f691668b9",

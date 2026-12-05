@@ -12825,12 +12825,12 @@
     },
     {
       "id": "richemont-ae2a1c6bb601",
-      "slug": "int-e-commerce-activations-coordinator-richemont-meyrin",
+      "slug": "int-e-commerce-activations-coordinatore-cartier-meyrin",
       "slugByLocale": {
         "en": "int-e-commerce-activations-coordinator-richemont-meyrin",
-        "it": "int-e-commerce-activations-coordinator-richemont-meyrin",
-        "de": "int-e-commerce-activations-coordinator-richemont-meyrin",
-        "fr": "int-e-commerce-activations-coordinator-richemont-meyrin"
+        "it": "int-e-commerce-activations-coordinatore-cartier-meyrin",
+        "de": "int-e-commerce-activations-koordinator-cartier-meyrin",
+        "fr": "int-e-commerce-activations-coordinateur-cartier-meyrin"
       },
       "company": "Cartier",
       "companyKey": "richemont",
@@ -12907,7 +12907,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T09:33:12.243Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.243Z"
+      "firstSeenAt": "2026-12-03T09:33:12.243Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "int-e-commerce-activations-coordinator-richemont-meyrin"
+        ],
+        "de": [
+          "int-e-commerce-activations-coordinator-richemont-meyrin"
+        ],
+        "fr": [
+          "int-e-commerce-activations-coordinator-richemont-meyrin"
+        ]
+      }
     },
     {
       "id": "richemont-37211d9ae573",
@@ -14931,7 +14942,7 @@
       "id": "richemont-32aaafe80a27",
       "slug": "responsabile-della-sicurezza-fisica-cartier-meyrin",
       "slugByLocale": {
-        "en": "physical-security-manager-richemont-meyrin",
+        "en": "physical-security-manager-cartier-meyrin",
         "it": "responsabile-della-sicurezza-fisica-cartier-meyrin",
         "de": "physischer-sicherheitsmanager-cartier-meyrin",
         "fr": "gestionnaire-de-la-securite-physique-cartier-meyrin"
@@ -15020,6 +15031,9 @@
           "physical-security-manager-richemont-meyrin"
         ],
         "fr": [
+          "physical-security-manager-richemont-meyrin"
+        ],
+        "en": [
           "physical-security-manager-richemont-meyrin"
         ]
       },
@@ -16108,12 +16122,12 @@
     },
     {
       "id": "richemont-9c7474c82a74",
-      "slug": "business-applications-automation-specialist-100-richemont-schaffhausen",
+      "slug": "business-applications-automation-specialista-100-iwc-schaffhausen",
       "slugByLocale": {
         "en": "business-applications-automation-specialist-100-richemont-schaffhausen",
-        "it": "business-applications-automation-specialist-100-richemont-schaffhausen",
-        "de": "business-applications-automation-specialist-100-richemont-schaffhausen",
-        "fr": "business-applications-automation-specialist-100-richemont-schaffhausen"
+        "it": "business-applications-automation-specialista-100-iwc-schaffhausen",
+        "de": "business-applications-automation-spezialist-100-iwc-schaffhausen",
+        "fr": "business-applications-automation-specialiste-100-iwc-schaffhausen"
       },
       "company": "IWC",
       "companyKey": "richemont",
@@ -16176,7 +16190,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T09:33:12.173Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:12.173Z"
+      "firstSeenAt": "2026-12-03T09:33:12.173Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-applications-automation-specialist-100-richemont-schaffhausen"
+        ],
+        "de": [
+          "business-applications-automation-specialist-100-richemont-schaffhausen"
+        ],
+        "fr": [
+          "business-applications-automation-specialist-100-richemont-schaffhausen"
+        ]
+      }
     },
     {
       "id": "richemont-d3b59951b32e",
@@ -16433,7 +16458,7 @@
       "id": "richemont-91997de82589",
       "slug": "talent-tirocinante-van-cleef-arpels-geneva",
       "slugByLocale": {
-        "en": "talent-intern-richemont-geneva",
+        "en": "talent-intern-van-cleef-arpels-geneva",
         "it": "talent-tirocinante-van-cleef-arpels-geneva",
         "de": "talent-praktikant-van-cleef-arpels-geneva",
         "fr": "talent-stagiaire-van-cleef-arpels-geneva"
@@ -16508,6 +16533,9 @@
           "talent-intern-richemont-geneva"
         ],
         "fr": [
+          "talent-intern-richemont-geneva"
+        ],
+        "en": [
           "talent-intern-richemont-geneva"
         ]
       },
@@ -17173,7 +17201,7 @@
       "id": "richemont-cf2c81878b53",
       "slug": "direttore-internazionale-dello-sviluppo-aziendale-fondation-de-la-haute-horlogerie-geneva",
       "slugByLocale": {
-        "en": "international-business-development-manager-richemont-geneva",
+        "en": "international-business-development-manager-fondation-de-la-haute-horlogerie-geneva",
         "it": "direttore-internazionale-dello-sviluppo-aziendale-fondation-de-la-haute-horlogerie-geneva",
         "de": "manager-fur-internationale-geschaftsentwicklung-fondation-de-la-haute-horlogerie-geneva",
         "fr": "directeur-du-developpement-des-affaires-internationales-fondation-de-la-haute-horlogerie-geneva"
@@ -17249,6 +17277,9 @@
         ],
         "fr": [
           "international-business-development-manager-richemont-geneva"
+        ],
+        "en": [
+          "international-business-development-manager-richemont-geneva"
         ]
       },
       "previousSlugs": [
@@ -17259,7 +17290,7 @@
       "id": "richemont-404db39cbb62",
       "slug": "fornitura-a-catena-traino-donze-baume-les-breuleux",
       "slugByLocale": {
-        "fr": "stagiaire-supply-chain-richemont-les-breuleux",
+        "fr": "stagiaire-supply-chain-donze-baume-les-breuleux",
         "it": "fornitura-a-catena-traino-donze-baume-les-breuleux",
         "en": "supply-chain-trainee-donze-baume-les-breuleux",
         "de": "supply-chain-praktikant-donze-baume-les-breuleux"
@@ -17334,6 +17365,9 @@
           "stagiaire-supply-chain-richemont-les-breuleux"
         ],
         "de": [
+          "stagiaire-supply-chain-richemont-les-breuleux"
+        ],
+        "fr": [
           "stagiaire-supply-chain-richemont-les-breuleux"
         ]
       },
@@ -17431,7 +17465,7 @@
       "id": "richemont-c702301a2ccb",
       "slug": "ufficio-tecnico-del-tirocinante-valfleurier-buttes",
       "slugByLocale": {
-        "fr": "stagiaire-bureau-technique-richemont-buttes",
+        "fr": "stagiaire-bureau-technique-valfleurier-buttes",
         "it": "ufficio-tecnico-del-tirocinante-valfleurier-buttes",
         "en": "trainee-technical-office-valfleurier-buttes",
         "de": "stagiaire-bureau-technique-richemont-buttes"
@@ -17502,6 +17536,9 @@
           "stagiaire-bureau-technique-richemont-buttes"
         ],
         "en": [
+          "stagiaire-bureau-technique-richemont-buttes"
+        ],
+        "fr": [
           "stagiaire-bureau-technique-richemont-buttes"
         ]
       },

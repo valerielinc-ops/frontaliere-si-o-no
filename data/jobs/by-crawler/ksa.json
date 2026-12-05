@@ -8920,11 +8920,11 @@
     },
     {
       "id": "ksa-449904ee2560",
-      "slug": "collaboratore-trice-in-unterhaltsreinigung-im-tag-abend-e-nachtschichtbetrieb-kantonsspital-aarau-ksa-aarau",
+      "slug": "addetto-a-alle-pulizie-di-mantenimento-con-turni-diurni-serali-e-notturni-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
-        "it": "collaboratore-trice-in-unterhaltsreinigung-im-tag-abend-e-nachtschichtbetrieb-kantonsspital-aarau-ksa-aarau",
-        "en": "employee-in-maintenance-cleaning-working-day-evening-and-night-shifts-kantonsspital-aarau-ksa-aarau",
         "de": "mitarbeiter-in-unterhaltsreinigung-im-tag-abend-und-nachtschichtbetrieb-ksa-ch",
+        "it": "addetto-a-alle-pulizie-di-mantenimento-con-turni-diurni-serali-e-notturni-kantonsspital-aarau-ksa-aarau",
+        "en": "employee-in-maintenance-cleaning-working-day-evening-and-night-shifts-kantonsspital-aarau-ksa-aarau",
         "fr": "agent-e-de-nettoyage-en-equipes-de-jour-du-soir-et-de-nuit-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -8969,12 +8969,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
-      "previousSlugs": [
-        "mitarbeiter-in-unterhaltsreinigung-im-tag-abend-und-nachtschichtbetrieb-ksa-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-unterhaltsreinigung-im-tag-abend-und-nachtschichtbetrieb-ksa-ch"
+          "mitarbeiter-in-unterhaltsreinigung-im-tag-abend-und-nachtschichtbetrieb-ksa-ch",
+          "collaboratore-trice-in-unterhaltsreinigung-im-tag-abend-e-nachtschichtbetrieb-kantonsspital-aarau-ksa-aarau"
         ],
         "en": [
           "mitarbeiter-in-unterhaltsreinigung-im-tag-abend-und-nachtschichtbetrieb-ksa-ch"
@@ -8983,7 +8981,10 @@
           "mitarbeiter-in-unterhaltsreinigung-im-tag-abend-und-nachtschichtbetrieb-ksa-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:18:07.030Z",
+      "previousSlugs": [
+        "mitarbeiter-in-unterhaltsreinigung-im-tag-abend-und-nachtschichtbetrieb-ksa-ch",
+        "collaboratore-trice-in-unterhaltsreinigung-im-tag-abend-e-nachtschichtbetrieb-kantonsspital-aarau-ksa-aarau"
+      ],
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -9000,7 +9001,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:13:25.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:18:07.030Z"
     },
     {
       "id": "ksa-6d40ff86d1e9",

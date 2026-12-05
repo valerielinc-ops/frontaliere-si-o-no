@@ -2654,12 +2654,12 @@
     },
     {
       "id": "sta-64b891685c0b",
-      "slug": "schweisser-in-per-mig-mag-tig-schweissen-sta-personal-ag-willisau",
+      "slug": "saldatore-trice-per-saldatura-mig-mag-tig-sta-personal-ag-willisau-luzern",
       "slugByLocale": {
-        "it": "schweisser-in-per-mig-mag-tig-schweissen-sta-personal-ag-willisau",
-        "en": "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch",
         "de": "schweisser-in-fur-mig-mag-tig-schweissen-sta-personal-ag-willisau",
-        "fr": "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch"
+        "it": "saldatore-trice-per-saldatura-mig-mag-tig-sta-personal-ag-willisau-luzern",
+        "en": "welder-for-mig-mag-tig-welding-sta-personal-ag-willisau-luzern",
+        "fr": "soudeur-euse-pour-soudage-mig-mag-tig-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -2702,17 +2702,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch",
+          "schweisser-in-per-mig-mag-tig-schweissen-sta-personal-ag-willisau"
+        ],
         "de": [
           "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch"
         ],
-        "it": [
+        "en": [
+          "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch"
+        ],
+        "fr": [
           "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch"
         ]
       },
       "previousSlugs": [
-        "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch"
+        "schweisser-in-fur-mig-mag-tig-schweissen-willisau-luzern-sta-ch",
+        "schweisser-in-per-mig-mag-tig-schweissen-sta-personal-ag-willisau"
       ],
-      "firstSeenAt": "2026-11-25T22:00:25.856Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -2731,7 +2738,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.923Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-11-25T22:00:25.856Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-c0ce2d2612e3",
@@ -10005,12 +10013,12 @@
     },
     {
       "id": "sta-122d9b5234ef",
-      "slug": "falegname-per-montaggio-e-allestimenti-interni-sta-personal-ag-zurich",
+      "slug": "falegname-per-montaggio-e-allestimenti-interni-sta-personal-ag-zurich-zurich",
       "slugByLocale": {
-        "it": "falegname-per-montaggio-e-allestimenti-interni-sta-personal-ag-zurich",
-        "en": "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch",
         "de": "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch",
-        "fr": "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch"
+        "it": "falegname-per-montaggio-e-allestimenti-interni-sta-personal-ag-zurich-zurich",
+        "en": "carpenter-for-assembly-and-interior-construction-sta-personal-ag-zurich-zurich",
+        "fr": "menuisier-ere-pour-le-montage-et-l-amenagement-interieur-sta-personal-ag-zurich-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -10052,17 +10060,24 @@
       "applyUrl": "https://www.sta.jobs/stellen/schreiner-in-zuerich-dauerstelle-119227/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch",
-        "schreiner-in-per-montage-e-innenausbau-sta-personal-ag-zurich"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch",
-          "schreiner-in-per-montage-e-innenausbau-sta-personal-ag-zurich"
+          "schreiner-in-per-montage-e-innenausbau-sta-personal-ag-zurich",
+          "falegname-per-montaggio-e-allestimenti-interni-sta-personal-ag-zurich"
+        ],
+        "en": [
+          "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch"
+        ],
+        "fr": [
+          "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T10:26:24.371Z",
+      "previousSlugs": [
+        "schreiner-in-fur-montage-und-innenausbau-zurich-zurich-sta-ch",
+        "schreiner-in-per-montage-e-innenausbau-sta-personal-ag-zurich",
+        "falegname-per-montaggio-e-allestimenti-interni-sta-personal-ag-zurich"
+      ],
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -10081,7 +10096,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.897Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.371Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-0ed251c9c4fc",
@@ -10343,9 +10359,9 @@
     },
     {
       "id": "sta-d320902595aa",
-      "slug": "schreiner-in-per-montage-im-aussenbereich-sta-personal-ag-zofingen",
+      "slug": "falegname-per-montaggi-in-esterni-sta-personal-ag-zofingen",
       "slugByLocale": {
-        "it": "schreiner-in-per-montage-im-aussenbereich-sta-personal-ag-zofingen",
+        "it": "falegname-per-montaggi-in-esterni-sta-personal-ag-zofingen",
         "en": "carpenter-for-outdoor-installation-sta-personal-ag-zofingen",
         "de": "schreiner-in-fur-montage-im-aussenbereich-zofingen-aargau-sta-ch",
         "fr": "menuisier-ere-pour-le-montage-en-exterieur-sta-personal-ag-zofingen"
@@ -10395,7 +10411,8 @@
           "schreiner-in-fur-montage-im-aussenbereich-sta-personal-ag-zofingen"
         ],
         "it": [
-          "schreiner-in-fur-montage-im-aussenbereich-zofingen-aargau-sta-ch"
+          "schreiner-in-fur-montage-im-aussenbereich-zofingen-aargau-sta-ch",
+          "schreiner-in-per-montage-im-aussenbereich-sta-personal-ag-zofingen"
         ],
         "en": [
           "schreiner-in-fur-montage-im-aussenbereich-zofingen-aargau-sta-ch"
@@ -10406,7 +10423,8 @@
       },
       "previousSlugs": [
         "schreiner-in-fur-montage-im-aussenbereich-zofingen-aargau-sta-ch",
-        "schreiner-in-fur-montage-im-aussenbereich-sta-personal-ag-zofingen"
+        "schreiner-in-fur-montage-im-aussenbereich-sta-personal-ag-zofingen",
+        "schreiner-in-per-montage-im-aussenbereich-sta-personal-ag-zofingen"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.863Z",
       "salaryMin": 62000,
@@ -17559,9 +17577,9 @@
       "slug": "falegname-per-il-reparto-falegnameria-con-funzione-di-formatore-trice-professionale-sta-personal-ag-luzern",
       "slugByLocale": {
         "it": "falegname-per-il-reparto-falegnameria-con-funzione-di-formatore-trice-professionale-sta-personal-ag-luzern",
-        "en": "cabinetmaker-for-the-workshop-with-a-role-as-vocational-trainer-sta-personal-ag-luzern",
+        "en": "cabinetmaker-for-the-workshop-with-a-role-as-vocational-trainer-sta-personal-ag-luzern-luzern",
         "de": "schreiner-in-fur-bankraum-mit-funktion-als-berufsbildner-luzern-luzern-sta-ch",
-        "fr": "menuisier-iere-pour-l-atelier-avec-fonction-de-formateur-trice-professionnel-le-sta-personal-ag-luzern"
+        "fr": "menuisier-iere-pour-l-atelier-avec-fonction-de-formateur-trice-professionnel-le-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -17605,7 +17623,9 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "schreiner-in-fur-bankraum-mit-funktion-als-berufsbildner-luzern-luzern-sta-ch",
-        "schreiner-in-per-bankraum-con-funktion-come-berufsbildner-sta-personal-ag-luzern"
+        "schreiner-in-per-bankraum-con-funktion-come-berufsbildner-sta-personal-ag-luzern",
+        "cabinetmaker-for-the-workshop-with-a-role-as-vocational-trainer-sta-personal-ag-luzern",
+        "menuisier-iere-pour-l-atelier-avec-fonction-de-formateur-trice-professionnel-le-sta-personal-ag-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -17613,10 +17633,12 @@
           "schreiner-in-per-bankraum-con-funktion-come-berufsbildner-sta-personal-ag-luzern"
         ],
         "en": [
-          "schreiner-in-fur-bankraum-mit-funktion-als-berufsbildner-luzern-luzern-sta-ch"
+          "schreiner-in-fur-bankraum-mit-funktion-als-berufsbildner-luzern-luzern-sta-ch",
+          "cabinetmaker-for-the-workshop-with-a-role-as-vocational-trainer-sta-personal-ag-luzern"
         ],
         "fr": [
-          "schreiner-in-fur-bankraum-mit-funktion-als-berufsbildner-luzern-luzern-sta-ch"
+          "schreiner-in-fur-bankraum-mit-funktion-als-berufsbildner-luzern-luzern-sta-ch",
+          "menuisier-iere-pour-l-atelier-avec-fonction-de-formateur-trice-professionnel-le-sta-personal-ag-luzern"
         ]
       },
       "firstSeenAt": "2026-12-03T22:06:16.841Z",
@@ -22914,12 +22936,12 @@
     },
     {
       "id": "sta-aafb8a6ca111",
-      "slug": "addetto-a-alla-produzione-per-cablaggio-e-collaudo-sta-personal-ag-hinwil",
+      "slug": "addetto-a-alla-produzione-per-cablaggio-e-collaudo-sta-personal-ag-hinwil-zurich",
       "slugByLocale": {
-        "it": "addetto-a-alla-produzione-per-cablaggio-e-collaudo-sta-personal-ag-hinwil",
-        "en": "production-worker-for-cable-assembly-and-testing-sta-personal-ag-hinwil",
         "de": "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-sta-personal-ag-hinwil",
-        "fr": "agent-e-de-production-pour-le-cablage-et-le-controle-sta-personal-ag-hinwil"
+        "it": "addetto-a-alla-produzione-per-cablaggio-e-collaudo-sta-personal-ag-hinwil-zurich",
+        "en": "production-worker-for-cable-assembly-and-testing-sta-personal-ag-hinwil-zurich",
+        "fr": "agent-e-de-production-pour-le-cablage-et-le-controle-sta-personal-ag-hinwil-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -22962,26 +22984,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-hinwil-zurich-sta-ch",
+          "produktionsmitarbeiter-in-per-kabelkonfektion-e-prufung-sta-personal-ag-hinwil",
+          "addetto-a-alla-produzione-per-cablaggio-e-collaudo-sta-personal-ag-hinwil"
+        ],
         "de": [
           "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-hinwil-zurich-sta-ch"
         ],
-        "it": [
-          "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-hinwil-zurich-sta-ch",
-          "produktionsmitarbeiter-in-per-kabelkonfektion-e-prufung-sta-personal-ag-hinwil"
-        ],
         "en": [
-          "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-sta-personal-ag-hinwil"
+          "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-sta-personal-ag-hinwil",
+          "production-worker-for-cable-assembly-and-testing-sta-personal-ag-hinwil"
         ],
         "fr": [
-          "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-sta-personal-ag-hinwil"
+          "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-sta-personal-ag-hinwil",
+          "agent-e-de-production-pour-le-cablage-et-le-controle-sta-personal-ag-hinwil"
         ]
       },
       "previousSlugs": [
         "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-hinwil-zurich-sta-ch",
         "produktionsmitarbeiter-in-fur-kabelkonfektion-und-prufung-sta-personal-ag-hinwil",
-        "produktionsmitarbeiter-in-per-kabelkonfektion-e-prufung-sta-personal-ag-hinwil"
+        "produktionsmitarbeiter-in-per-kabelkonfektion-e-prufung-sta-personal-ag-hinwil",
+        "addetto-a-alla-produzione-per-cablaggio-e-collaudo-sta-personal-ag-hinwil",
+        "production-worker-for-cable-assembly-and-testing-sta-personal-ag-hinwil",
+        "agent-e-de-production-pour-le-cablage-et-le-controle-sta-personal-ag-hinwil"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.349Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -23000,7 +23027,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.852Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.349Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-7ca4932b194c",
@@ -24428,12 +24456,12 @@
     },
     {
       "id": "sta-e822cf79a5ae",
-      "slug": "meccanico-a-di-produzione-come-meccanico-a-di-stabilimento-sta-personal-ag-olten",
+      "slug": "meccanico-a-di-produzione-come-meccanico-a-di-stabilimento-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
-        "it": "meccanico-a-di-produzione-come-meccanico-a-di-stabilimento-sta-personal-ag-olten",
-        "en": "production-mechanic-as-plant-maintenance-mechanic-sta-personal-ag-olten",
         "de": "produktionsmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
-        "fr": "mecanicien-ne-de-production-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
+        "it": "meccanico-a-di-produzione-come-meccanico-a-di-stabilimento-sta-personal-ag-olten-solothurn",
+        "en": "production-mechanic-as-plant-maintenance-mechanic-sta-personal-ag-olten-solothurn",
+        "fr": "mecanicien-ne-de-production-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -24476,26 +24504,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "produktionsmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch",
+          "produktionsmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten",
+          "meccanico-a-di-produzione-come-meccanico-a-di-stabilimento-sta-personal-ag-olten"
+        ],
         "de": [
           "produktionsmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch"
         ],
-        "it": [
-          "produktionsmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch",
-          "produktionsmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten"
-        ],
         "en": [
-          "produktionsmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten"
+          "produktionsmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
+          "production-mechanic-as-plant-maintenance-mechanic-sta-personal-ag-olten"
         ],
         "fr": [
-          "produktionsmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten"
+          "produktionsmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
+          "mecanicien-ne-de-production-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
         "produktionsmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch",
         "produktionsmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
-        "produktionsmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten"
+        "produktionsmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten",
+        "meccanico-a-di-produzione-come-meccanico-a-di-stabilimento-sta-personal-ag-olten",
+        "production-mechanic-as-plant-maintenance-mechanic-sta-personal-ag-olten",
+        "mecanicien-ne-de-production-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.346Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -24514,7 +24547,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.846Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.346Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-a4b82ad0a1a7",
@@ -27158,12 +27192,12 @@
     },
     {
       "id": "sta-99b6c849537b",
-      "slug": "polymechaniker-in-per-service-e-hydraulik-sta-personal-ag-dietikon",
+      "slug": "polimeccanico-a-per-il-servizio-e-l-idraulica-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
-        "it": "polymechaniker-in-per-service-e-hydraulik-sta-personal-ag-dietikon",
-        "en": "polymechanic-for-service-and-hydraulics-sta-personal-ag-dietikon",
         "de": "polymechaniker-in-fur-service-und-hydraulik-sta-personal-ag-dietikon",
-        "fr": "polymecanicien-ne-en-service-et-hydraulique-sta-personal-ag-dietikon"
+        "it": "polimeccanico-a-per-il-servizio-e-l-idraulica-sta-personal-ag-dietikon-zurich",
+        "en": "polymechanic-for-service-and-hydraulics-sta-personal-ag-dietikon-zurich",
+        "fr": "polymecanicien-ne-en-service-et-hydraulique-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -27206,23 +27240,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch",
+          "polymechaniker-in-per-service-e-hydraulik-sta-personal-ag-dietikon"
+        ],
         "de": [
           "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch"
+          "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch",
+          "polymechanic-for-service-and-hydraulics-sta-personal-ag-dietikon"
         ],
         "fr": [
-          "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch"
+          "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch",
+          "polymecanicien-ne-en-service-et-hydraulique-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch"
+        "polymechaniker-in-fur-service-und-hydraulik-dietikon-zurich-sta-ch",
+        "polymechaniker-in-per-service-e-hydraulik-sta-personal-ag-dietikon",
+        "polymechanic-for-service-and-hydraulics-sta-personal-ag-dietikon",
+        "polymecanicien-ne-en-service-et-hydraulique-sta-personal-ag-dietikon"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.342Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -27241,7 +27280,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.838Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.342Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-bf4ceddbc862",
@@ -27849,12 +27889,12 @@
     },
     {
       "id": "sta-833efa4e33ca",
-      "slug": "polimeccanico-a-per-la-rettifica-di-precisione-sta-personal-ag-winterthur",
+      "slug": "polimeccanico-a-per-la-rettifica-di-precisione-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
-        "it": "polimeccanico-a-per-la-rettifica-di-precisione-sta-personal-ag-winterthur",
-        "en": "polymechanic-for-precision-grinding-sta-personal-ag-winterthur",
         "de": "polymechaniker-in-fur-prazisionsschleifen-sta-personal-ag-winterthur",
-        "fr": "polymecanicien-ne-en-rectification-de-precision-sta-personal-ag-winterthur"
+        "it": "polimeccanico-a-per-la-rettifica-di-precisione-sta-personal-ag-winterthur-zurich",
+        "en": "polymechanic-for-precision-grinding-sta-personal-ag-winterthur-zurich",
+        "fr": "polymecanicien-ne-en-rectification-de-precision-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -27897,26 +27937,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-fur-prazisionsschleifen-winterthur-zurich-sta-ch",
+          "polymechaniker-in-per-prazisionsschleifen-sta-personal-ag-winterthur",
+          "polimeccanico-a-per-la-rettifica-di-precisione-sta-personal-ag-winterthur"
+        ],
         "de": [
           "polymechaniker-in-fur-prazisionsschleifen-winterthur-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-fur-prazisionsschleifen-winterthur-zurich-sta-ch",
-          "polymechaniker-in-per-prazisionsschleifen-sta-personal-ag-winterthur"
-        ],
         "en": [
-          "polymechaniker-in-fur-prazisionsschleifen-sta-personal-ag-winterthur"
+          "polymechaniker-in-fur-prazisionsschleifen-sta-personal-ag-winterthur",
+          "polymechanic-for-precision-grinding-sta-personal-ag-winterthur"
         ],
         "fr": [
-          "polymechaniker-in-fur-prazisionsschleifen-sta-personal-ag-winterthur"
+          "polymechaniker-in-fur-prazisionsschleifen-sta-personal-ag-winterthur",
+          "polymecanicien-ne-en-rectification-de-precision-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
         "polymechaniker-in-fur-prazisionsschleifen-winterthur-zurich-sta-ch",
         "polymechaniker-in-fur-prazisionsschleifen-sta-personal-ag-winterthur",
-        "polymechaniker-in-per-prazisionsschleifen-sta-personal-ag-winterthur"
+        "polymechaniker-in-per-prazisionsschleifen-sta-personal-ag-winterthur",
+        "polimeccanico-a-per-la-rettifica-di-precisione-sta-personal-ag-winterthur",
+        "polymechanic-for-precision-grinding-sta-personal-ag-winterthur",
+        "polymecanicien-ne-en-rectification-de-precision-sta-personal-ag-winterthur"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.341Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -27935,7 +27980,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.836Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.341Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-94520776cf01",
@@ -28389,12 +28435,12 @@
     },
     {
       "id": "sta-b2e28c614657",
-      "slug": "polimeccanico-a-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach",
+      "slug": "polimeccanico-a-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach-zurich",
       "slugByLocale": {
-        "it": "polimeccanico-a-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach",
-        "en": "polymechanic-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach",
         "de": "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach",
-        "fr": "polymecanicien-ne-en-usinage-laser-et-fabrication-cnc-sta-personal-ag-bulach"
+        "it": "polimeccanico-a-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach-zurich",
+        "en": "polymechanic-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach-zurich",
+        "fr": "polymecanicien-ne-en-usinage-laser-et-fabrication-cnc-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -28437,26 +28483,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch",
+          "polymechaniker-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach",
+          "polimeccanico-a-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach"
+        ],
         "de": [
           "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch",
-          "polymechaniker-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach"
-        ],
         "en": [
-          "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach"
+          "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach",
+          "polymechanic-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach"
         ],
         "fr": [
-          "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach"
+          "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach",
+          "polymecanicien-ne-en-usinage-laser-et-fabrication-cnc-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
         "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch",
         "polymechaniker-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach",
-        "polymechaniker-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach"
+        "polymechaniker-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach",
+        "polimeccanico-a-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach",
+        "polymechanic-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach",
+        "polymecanicien-ne-en-usinage-laser-et-fabrication-cnc-sta-personal-ag-bulach"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.340Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -28475,7 +28526,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.834Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.340Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-388ae84652bf",
@@ -29528,12 +29580,12 @@
     },
     {
       "id": "sta-225d446f63d5",
-      "slug": "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-bulach",
+      "slug": "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-bulach-zurich",
       "slugByLocale": {
-        "it": "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-bulach",
-        "en": "polymechanic-for-cnc-manufacturing-sta-personal-ag-bulach",
         "de": "polymechaniker-in-fur-cnc-fertigung-sta-personal-ag-bulach",
-        "fr": "polymecanicien-ne-en-fabrication-cnc-sta-personal-ag-bulach"
+        "it": "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-bulach-zurich",
+        "en": "polymechanic-for-cnc-manufacturing-sta-personal-ag-bulach-zurich",
+        "fr": "polymecanicien-ne-en-fabrication-cnc-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -29576,23 +29628,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch",
+          "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-bulach"
+        ],
         "de": [
           "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch"
+          "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch",
+          "polymechanic-for-cnc-manufacturing-sta-personal-ag-bulach"
         ],
         "fr": [
-          "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch"
+          "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch",
+          "polymecanicien-ne-en-fabrication-cnc-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch"
+        "polymechaniker-in-fur-cnc-fertigung-bulach-zurich-sta-ch",
+        "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-bulach",
+        "polymechanic-for-cnc-manufacturing-sta-personal-ag-bulach",
+        "polymecanicien-ne-en-fabrication-cnc-sta-personal-ag-bulach"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.336Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -29611,7 +29668,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.828Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.336Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-ef68babc04f9",
@@ -29779,12 +29837,12 @@
     },
     {
       "id": "sta-b86204eaae97",
-      "slug": "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-solothurn",
+      "slug": "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-solothurn-solothurn",
       "slugByLocale": {
-        "it": "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-solothurn",
-        "en": "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch",
         "de": "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch",
-        "fr": "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch"
+        "it": "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-solothurn-solothurn",
+        "en": "polymechanic-for-cnc-manufacturing-sta-personal-ag-solothurn-solothurn",
+        "fr": "polymecanicien-ne-en-fabrication-cnc-sta-personal-ag-solothurn-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -29826,17 +29884,24 @@
       "applyUrl": "https://www.sta.jobs/stellen/polymechaniker-in-solothurn-dauerstelle-119113/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch",
-        "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-solothurn"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch",
-          "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-solothurn"
+          "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-solothurn",
+          "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-solothurn"
+        ],
+        "en": [
+          "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T10:26:24.336Z",
+      "previousSlugs": [
+        "polymechaniker-in-fur-cnc-fertigung-solothurn-solothurn-sta-ch",
+        "polymechaniker-in-per-cnc-fertigung-sta-personal-ag-solothurn",
+        "polimeccanico-a-per-la-produzione-cnc-sta-personal-ag-solothurn"
+      ],
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -29855,7 +29920,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.827Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.336Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-b0193c160de8",
@@ -30108,12 +30174,12 @@
     },
     {
       "id": "sta-468daae67190",
-      "slug": "polimeccanico-a-per-lavorare-come-meccanico-a-di-manutenzione-sta-personal-ag-olten",
+      "slug": "polimeccanico-a-per-lavorare-come-meccanico-a-di-manutenzione-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
-        "it": "polimeccanico-a-per-lavorare-come-meccanico-a-di-manutenzione-sta-personal-ag-olten",
-        "en": "polymechanic-for-as-an-industrial-mechanic-sta-personal-ag-olten",
         "de": "polymechaniker-in-fur-als-betriebsmechaniker-sta-personal-ag-olten",
-        "fr": "polymecanicien-ne-pour-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
+        "it": "polimeccanico-a-per-lavorare-come-meccanico-a-di-manutenzione-sta-personal-ag-olten-solothurn",
+        "en": "polymechanic-for-as-an-industrial-mechanic-sta-personal-ag-olten-solothurn",
+        "fr": "polymecanicien-ne-pour-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -30156,26 +30222,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-fur-als-betriebsmechaniker-olten-solothurn-sta-ch",
+          "polymechaniker-in-per-come-betriebsmechaniker-sta-personal-ag-olten",
+          "polimeccanico-a-per-lavorare-come-meccanico-a-di-manutenzione-sta-personal-ag-olten"
+        ],
         "de": [
           "polymechaniker-in-fur-als-betriebsmechaniker-olten-solothurn-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-fur-als-betriebsmechaniker-olten-solothurn-sta-ch",
-          "polymechaniker-in-per-come-betriebsmechaniker-sta-personal-ag-olten"
-        ],
         "en": [
-          "polymechaniker-in-fur-als-betriebsmechaniker-sta-personal-ag-olten"
+          "polymechaniker-in-fur-als-betriebsmechaniker-sta-personal-ag-olten",
+          "polymechanic-for-as-an-industrial-mechanic-sta-personal-ag-olten"
         ],
         "fr": [
-          "polymechaniker-in-fur-als-betriebsmechaniker-sta-personal-ag-olten"
+          "polymechaniker-in-fur-als-betriebsmechaniker-sta-personal-ag-olten",
+          "polymecanicien-ne-pour-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
         "polymechaniker-in-fur-als-betriebsmechaniker-olten-solothurn-sta-ch",
         "polymechaniker-in-fur-als-betriebsmechaniker-sta-personal-ag-olten",
-        "polymechaniker-in-per-come-betriebsmechaniker-sta-personal-ag-olten"
+        "polymechaniker-in-per-come-betriebsmechaniker-sta-personal-ag-olten",
+        "polimeccanico-a-per-lavorare-come-meccanico-a-di-manutenzione-sta-personal-ag-olten",
+        "polymechanic-for-as-an-industrial-mechanic-sta-personal-ag-olten",
+        "polymecanicien-ne-pour-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.335Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -30194,13 +30265,14 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.826Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-e54e5cacc66a",
-      "slug": "polymechaniker-in-per-cnc-anlagen-sta-personal-ag-hinwil",
+      "slug": "polimeccanico-a-per-impianti-cnc-sta-personal-ag-hinwil",
       "slugByLocale": {
-        "it": "polymechaniker-in-per-cnc-anlagen-sta-personal-ag-hinwil",
+        "it": "polimeccanico-a-per-impianti-cnc-sta-personal-ag-hinwil",
         "en": "polymechanic-for-cnc-systems-sta-personal-ag-hinwil",
         "de": "polymechaniker-in-fur-cnc-anlagen-hinwil-zurich-sta-ch",
         "fr": "polymecanicien-ne-pour-installations-cnc-sta-personal-ag-hinwil"
@@ -30250,7 +30322,8 @@
           "polymechaniker-in-fur-cnc-anlagen-sta-personal-ag-hinwil"
         ],
         "it": [
-          "polymechaniker-in-fur-cnc-anlagen-hinwil-zurich-sta-ch"
+          "polymechaniker-in-fur-cnc-anlagen-hinwil-zurich-sta-ch",
+          "polymechaniker-in-per-cnc-anlagen-sta-personal-ag-hinwil"
         ],
         "en": [
           "polymechaniker-in-fur-cnc-anlagen-hinwil-zurich-sta-ch"
@@ -30261,7 +30334,8 @@
       },
       "previousSlugs": [
         "polymechaniker-in-fur-cnc-anlagen-hinwil-zurich-sta-ch",
-        "polymechaniker-in-fur-cnc-anlagen-sta-personal-ag-hinwil"
+        "polymechaniker-in-fur-cnc-anlagen-sta-personal-ag-hinwil",
+        "polymechaniker-in-per-cnc-anlagen-sta-personal-ag-hinwil"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.798Z",
       "salaryMin": 73500,
@@ -31971,12 +32045,12 @@
     },
     {
       "id": "sta-09e9c516a274",
-      "slug": "polymechaniker-in-tecnico-a-di-servizio-per-softcovermaschinen-sta-personal-ag-zofingen",
+      "slug": "polimeccanico-a-tecnico-a-di-assistenza-per-macchine-per-brossura-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
-        "it": "polymechaniker-in-tecnico-a-di-servizio-per-softcovermaschinen-sta-personal-ag-zofingen",
-        "en": "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-sta-personal-ag-zofingen",
         "de": "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-zofingen-aargau-sta-ch",
-        "fr": "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-sta-personal-ag-zofingen"
+        "it": "polimeccanico-a-tecnico-a-di-assistenza-per-macchine-per-brossura-sta-personal-ag-zofingen-aargau",
+        "en": "polymechanic-service-technician-for-softcover-machines-sta-personal-ag-zofingen-aargau",
+        "fr": "polymecanicien-ne-technicien-ne-de-service-pour-machines-a-couverture-souple-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -32019,18 +32093,25 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-zofingen-aargau-sta-ch",
+          "polymechaniker-in-tecnico-a-di-servizio-per-softcovermaschinen-sta-personal-ag-zofingen"
+        ],
         "de": [
           "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-sta-personal-ag-zofingen"
         ],
-        "it": [
-          "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-zofingen-aargau-sta-ch"
+        "en": [
+          "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-sta-personal-ag-zofingen"
+        ],
+        "fr": [
+          "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
         "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-zofingen-aargau-sta-ch",
-        "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-sta-personal-ag-zofingen"
+        "polymechaniker-in-servicetechniker-in-fur-softcovermaschinen-sta-personal-ag-zofingen",
+        "polymechaniker-in-tecnico-a-di-servizio-per-softcovermaschinen-sta-personal-ag-zofingen"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.332Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -32048,7 +32129,8 @@
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:26:24.332Z"
     },
     {
       "id": "sta-6069d0cf8e87",
@@ -33423,12 +33505,12 @@
     },
     {
       "id": "sta-ed16594382ad",
-      "slug": "polymechaniker-in-montage-per-maschinen-e-anlagentechnik-sta-personal-ag-zofingen",
+      "slug": "polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
-        "it": "polymechaniker-in-montage-per-maschinen-e-anlagentechnik-sta-personal-ag-zofingen",
-        "en": "polymechanic-assembly-for-machinery-and-plant-engineering-sta-personal-ag-zofingen",
         "de": "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-sta-personal-ag-zofingen",
-        "fr": "polymecanicien-ne-montage-de-machines-et-d-installations-techniques-sta-personal-ag-zofingen"
+        "it": "polimeccanico-a-tecnologia-delle-macchine-e-degli-impianti-sta-personal-ag-zofingen-aargau",
+        "en": "polymechanic-assembly-for-machinery-and-plant-engineering-sta-personal-ag-zofingen-aargau",
+        "fr": "polymecanicien-ne-montage-de-machines-et-d-installations-techniques-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -33471,23 +33553,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch",
+          "polymechaniker-in-montage-per-maschinen-e-anlagentechnik-sta-personal-ag-zofingen"
+        ],
         "de": [
           "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch"
+          "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch",
+          "polymechanic-assembly-for-machinery-and-plant-engineering-sta-personal-ag-zofingen"
         ],
         "fr": [
-          "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch"
+          "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch",
+          "polymecanicien-ne-montage-de-machines-et-d-installations-techniques-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch"
+        "polymechaniker-in-montage-fur-maschinen-und-anlagentechnik-zofingen-aargau-sta-ch",
+        "polymechaniker-in-montage-per-maschinen-e-anlagentechnik-sta-personal-ag-zofingen",
+        "polymechanic-assembly-for-machinery-and-plant-engineering-sta-personal-ag-zofingen",
+        "polymecanicien-ne-montage-de-machines-et-d-installations-techniques-sta-personal-ag-zofingen"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.329Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -33506,7 +33593,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.814Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.329Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-aa483252c04b",
@@ -34816,12 +34904,12 @@
     },
     {
       "id": "sta-5e3acff0bd29",
-      "slug": "polimeccanico-a-montaggio-di-sistemi-di-azionamento-sta-personal-ag-zurzach",
+      "slug": "polimeccanico-a-montaggio-di-sistemi-di-azionamento-sta-personal-ag-zurzach-aargau",
       "slugByLocale": {
-        "it": "polimeccanico-a-montaggio-di-sistemi-di-azionamento-sta-personal-ag-zurzach",
-        "en": "polymechanic-assembly-of-drive-systems-sta-personal-ag-zurzach",
         "de": "polymechaniker-in-montage-fur-antriebssysteme-sta-personal-ag-zurzach",
-        "fr": "polymecanicien-ne-montage-de-systemes-d-entrainement-sta-personal-ag-zurzach"
+        "it": "polimeccanico-a-montaggio-di-sistemi-di-azionamento-sta-personal-ag-zurzach-aargau",
+        "en": "polymechanic-assembly-of-drive-systems-sta-personal-ag-zurzach-aargau",
+        "fr": "polymecanicien-ne-montage-de-systemes-d-entrainement-sta-personal-ag-zurzach-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -34864,26 +34952,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-montage-fur-antriebssysteme-zurzach-aargau-sta-ch",
+          "polymechaniker-in-montage-per-antriebssysteme-sta-personal-ag-zurzach",
+          "polimeccanico-a-montaggio-di-sistemi-di-azionamento-sta-personal-ag-zurzach"
+        ],
         "de": [
           "polymechaniker-in-montage-fur-antriebssysteme-zurzach-aargau-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-montage-fur-antriebssysteme-zurzach-aargau-sta-ch",
-          "polymechaniker-in-montage-per-antriebssysteme-sta-personal-ag-zurzach"
-        ],
         "en": [
-          "polymechaniker-in-montage-fur-antriebssysteme-sta-personal-ag-zurzach"
+          "polymechaniker-in-montage-fur-antriebssysteme-sta-personal-ag-zurzach",
+          "polymechanic-assembly-of-drive-systems-sta-personal-ag-zurzach"
         ],
         "fr": [
-          "polymechaniker-in-montage-fur-antriebssysteme-sta-personal-ag-zurzach"
+          "polymechaniker-in-montage-fur-antriebssysteme-sta-personal-ag-zurzach",
+          "polymecanicien-ne-montage-de-systemes-d-entrainement-sta-personal-ag-zurzach"
         ]
       },
       "previousSlugs": [
         "polymechaniker-in-montage-fur-antriebssysteme-zurzach-aargau-sta-ch",
         "polymechaniker-in-montage-fur-antriebssysteme-sta-personal-ag-zurzach",
-        "polymechaniker-in-montage-per-antriebssysteme-sta-personal-ag-zurzach"
+        "polymechaniker-in-montage-per-antriebssysteme-sta-personal-ag-zurzach",
+        "polimeccanico-a-montaggio-di-sistemi-di-azionamento-sta-personal-ag-zurzach",
+        "polymechanic-assembly-of-drive-systems-sta-personal-ag-zurzach",
+        "polymecanicien-ne-montage-de-systemes-d-entrainement-sta-personal-ag-zurzach"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.326Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -34902,7 +34995,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.809Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.326Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-ada41a600f1e",
@@ -35172,12 +35266,12 @@
     },
     {
       "id": "sta-69f8314747c8",
-      "slug": "polymechaniker-in-montage-per-anspruchsvolle-baugruppen-sta-personal-ag-uster",
+      "slug": "polimeccanico-a-montaggio-di-gruppi-costruttivi-complessi-sta-personal-ag-uster-zurich",
       "slugByLocale": {
-        "it": "polymechaniker-in-montage-per-anspruchsvolle-baugruppen-sta-personal-ag-uster",
-        "en": "polymechanic-assembly-of-complex-assemblies-sta-personal-ag-uster",
         "de": "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-sta-personal-ag-uster",
-        "fr": "polymecanicien-ne-montage-de-sous-ensembles-exigeants-sta-personal-ag-uster"
+        "it": "polimeccanico-a-montaggio-di-gruppi-costruttivi-complessi-sta-personal-ag-uster-zurich",
+        "en": "polymechanic-assembly-of-complex-assemblies-sta-personal-ag-uster-zurich",
+        "fr": "polymecanicien-ne-montage-de-sous-ensembles-exigeants-sta-personal-ag-uster-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -35220,23 +35314,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch",
+          "polymechaniker-in-montage-per-anspruchsvolle-baugruppen-sta-personal-ag-uster"
+        ],
         "de": [
           "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch"
+          "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch",
+          "polymechanic-assembly-of-complex-assemblies-sta-personal-ag-uster"
         ],
         "fr": [
-          "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch"
+          "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch",
+          "polymecanicien-ne-montage-de-sous-ensembles-exigeants-sta-personal-ag-uster"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch"
+        "polymechaniker-in-montage-fur-anspruchsvolle-baugruppen-uster-zurich-sta-ch",
+        "polymechaniker-in-montage-per-anspruchsvolle-baugruppen-sta-personal-ag-uster",
+        "polymechanic-assembly-of-complex-assemblies-sta-personal-ag-uster",
+        "polymecanicien-ne-montage-de-sous-ensembles-exigeants-sta-personal-ag-uster"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.326Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -35255,7 +35354,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.808Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.326Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-733e9e1a3e96",
@@ -38213,12 +38313,12 @@
     },
     {
       "id": "sta-ca43fd320bcf",
-      "slug": "polymechaniker-in-instandhaltung-per-anlagen-e-reparaturen-sta-personal-ag-bulach",
+      "slug": "polimeccanico-a-manutenzione-di-impianti-e-riparazioni-sta-personal-ag-bulach-zurich",
       "slugByLocale": {
-        "it": "polymechaniker-in-instandhaltung-per-anlagen-e-reparaturen-sta-personal-ag-bulach",
-        "en": "polymechanic-equipment-maintenance-and-repairs-sta-personal-ag-bulach",
         "de": "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-sta-personal-ag-bulach",
-        "fr": "polymecanicien-ne-maintenance-d-installations-et-reparations-sta-personal-ag-bulach"
+        "it": "polimeccanico-a-manutenzione-di-impianti-e-riparazioni-sta-personal-ag-bulach-zurich",
+        "en": "polymechanic-equipment-maintenance-and-repairs-sta-personal-ag-bulach-zurich",
+        "fr": "polymecanicien-ne-maintenance-d-installations-et-reparations-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -38261,23 +38361,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch",
+          "polymechaniker-in-instandhaltung-per-anlagen-e-reparaturen-sta-personal-ag-bulach"
+        ],
         "de": [
           "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch"
+          "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch",
+          "polymechanic-equipment-maintenance-and-repairs-sta-personal-ag-bulach"
         ],
         "fr": [
-          "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch"
+          "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch",
+          "polymecanicien-ne-maintenance-d-installations-et-reparations-sta-personal-ag-bulach"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch"
+        "polymechaniker-in-instandhaltung-fur-anlagen-und-reparaturen-bulach-zurich-sta-ch",
+        "polymechaniker-in-instandhaltung-per-anlagen-e-reparaturen-sta-personal-ag-bulach",
+        "polymechanic-equipment-maintenance-and-repairs-sta-personal-ag-bulach",
+        "polymecanicien-ne-maintenance-d-installations-et-reparations-sta-personal-ag-bulach"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.319Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -38296,16 +38401,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.795Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.319Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-ee72c6509d19",
-      "slug": "polimeccanico-a-manutenzione-di-impianti-di-automazione-sta-personal-ag-weinfelden",
+      "slug": "polimeccanico-a-manutenzione-di-impianti-di-automazione-sta-personal-ag-weinfelden-thurgau",
       "slugByLocale": {
-        "it": "polimeccanico-a-manutenzione-di-impianti-di-automazione-sta-personal-ag-weinfelden",
-        "en": "polymechanic-maintenance-for-automation-systems-sta-personal-ag-weinfelden",
         "de": "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
-        "fr": "polymecanicien-ne-maintenance-d-installations-d-automatisation-sta-personal-ag-weinfelden"
+        "it": "polimeccanico-a-manutenzione-di-impianti-di-automazione-sta-personal-ag-weinfelden-thurgau",
+        "en": "polymechanic-maintenance-for-automation-systems-sta-personal-ag-weinfelden-thurgau",
+        "fr": "polymecanicien-ne-maintenance-d-installations-d-automatisation-sta-personal-ag-weinfelden-thurgau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -38348,26 +38454,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch",
+          "polymechaniker-in-instandhaltung-per-automatisierungsanlagen-sta-personal-ag-weinfelden",
+          "polimeccanico-a-manutenzione-di-impianti-di-automazione-sta-personal-ag-weinfelden"
+        ],
         "de": [
           "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch",
-          "polymechaniker-in-instandhaltung-per-automatisierungsanlagen-sta-personal-ag-weinfelden"
-        ],
         "en": [
-          "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-sta-personal-ag-weinfelden"
+          "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
+          "polymechanic-maintenance-for-automation-systems-sta-personal-ag-weinfelden"
         ],
         "fr": [
-          "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-sta-personal-ag-weinfelden"
+          "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
+          "polymecanicien-ne-maintenance-d-installations-d-automatisation-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
         "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch",
         "polymechaniker-in-instandhaltung-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
-        "polymechaniker-in-instandhaltung-per-automatisierungsanlagen-sta-personal-ag-weinfelden"
+        "polymechaniker-in-instandhaltung-per-automatisierungsanlagen-sta-personal-ag-weinfelden",
+        "polimeccanico-a-manutenzione-di-impianti-di-automazione-sta-personal-ag-weinfelden",
+        "polymechanic-maintenance-for-automation-systems-sta-personal-ag-weinfelden",
+        "polymecanicien-ne-maintenance-d-installations-d-automatisation-sta-personal-ag-weinfelden"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.319Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -38386,7 +38497,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.795Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.319Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-5ec04a23504b",
@@ -44432,12 +44544,12 @@
     },
     {
       "id": "sta-0a5eb0251d60",
-      "slug": "polimeccanico-a-lavorazione-cnc-con-cad-cam-sta-personal-ag-dietikon",
+      "slug": "polimeccanico-a-lavorazione-cnc-con-cad-cam-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
-        "it": "polimeccanico-a-lavorazione-cnc-con-cad-cam-sta-personal-ag-dietikon",
-        "en": "polymechanic-cnc-machining-with-cad-cam-sta-personal-ag-dietikon",
         "de": "polymechaniker-in-cnc-fertigung-mit-cad-cam-sta-personal-ag-dietikon",
-        "fr": "polymecanicien-ne-production-cnc-avec-cad-cam-sta-personal-ag-dietikon"
+        "it": "polimeccanico-a-lavorazione-cnc-con-cad-cam-sta-personal-ag-dietikon-zurich",
+        "en": "polymechanic-cnc-machining-with-cad-cam-sta-personal-ag-dietikon-zurich",
+        "fr": "polymecanicien-ne-production-cnc-avec-cad-cam-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -44484,19 +44596,24 @@
           "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch"
         ],
         "it": [
-          "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch",
+          "polimeccanico-a-lavorazione-cnc-con-cad-cam-sta-personal-ag-dietikon"
         ],
         "en": [
-          "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch",
+          "polymechanic-cnc-machining-with-cad-cam-sta-personal-ag-dietikon"
         ],
         "fr": [
-          "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch",
+          "polymecanicien-ne-production-cnc-avec-cad-cam-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-mit-cad-cam-dietikon-zurich-sta-ch",
+        "polimeccanico-a-lavorazione-cnc-con-cad-cam-sta-personal-ag-dietikon",
+        "polymechanic-cnc-machining-with-cad-cam-sta-personal-ag-dietikon",
+        "polymecanicien-ne-production-cnc-avec-cad-cam-sta-personal-ag-dietikon"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.308Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -44515,7 +44632,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.774Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.308Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-66f12ad5a61a",
@@ -45305,9 +45423,9 @@
     },
     {
       "id": "sta-18f0b08eb5da",
-      "slug": "polymechaniker-in-cnc-fertigung-per-spannendes-aufgabengebiet-sta-personal-ag-willisau",
+      "slug": "polimeccanico-a-produzione-cnc-per-un-ambito-di-attivita-stimolante-sta-personal-ag-willisau",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-spannendes-aufgabengebiet-sta-personal-ag-willisau",
+        "it": "polimeccanico-a-produzione-cnc-per-un-ambito-di-attivita-stimolante-sta-personal-ag-willisau",
         "en": "polymechanic-cnc-manufacturing-for-an-exciting-range-of-tasks-sta-personal-ag-willisau",
         "de": "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-willisau-luzern-sta-ch",
         "fr": "polymecanicien-ne-fabrication-cnc-avec-un-domaine-d-activite-passionnant-sta-personal-ag-willisau"
@@ -45357,7 +45475,8 @@
           "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-sta-personal-ag-willisau"
         ],
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-willisau-luzern-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-willisau-luzern-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-spannendes-aufgabengebiet-sta-personal-ag-willisau"
         ],
         "en": [
           "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-willisau-luzern-sta-ch"
@@ -45368,7 +45487,8 @@
       },
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-willisau-luzern-sta-ch",
-        "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-sta-personal-ag-willisau"
+        "polymechaniker-in-cnc-fertigung-fur-spannendes-aufgabengebiet-sta-personal-ag-willisau",
+        "polymechaniker-in-cnc-fertigung-per-spannendes-aufgabengebiet-sta-personal-ag-willisau"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.745Z",
       "salaryMin": 69500,
@@ -46197,12 +46317,12 @@
     },
     {
       "id": "sta-0dd4275b4b51",
-      "slug": "polymechaniker-in-cnc-fertigung-per-moderne-frasmaschinen-sta-personal-ag-dietikon",
+      "slug": "polimeccanico-a-lavorazione-cnc-con-fresatrici-moderne-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-moderne-frasmaschinen-sta-personal-ag-dietikon",
-        "en": "polymechanic-cnc-machining-on-modern-milling-machines-sta-personal-ag-dietikon",
         "de": "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-sta-personal-ag-dietikon",
-        "fr": "polymecanicien-ne-production-cnc-pour-machines-de-fraisage-modernes-sta-personal-ag-dietikon"
+        "it": "polimeccanico-a-lavorazione-cnc-con-fresatrici-moderne-sta-personal-ag-dietikon-zurich",
+        "en": "polymechanic-cnc-machining-on-modern-milling-machines-sta-personal-ag-dietikon-zurich",
+        "fr": "polymecanicien-ne-production-cnc-pour-machines-de-fraisage-modernes-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -46245,23 +46365,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-moderne-frasmaschinen-sta-personal-ag-dietikon"
+        ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch",
+          "polymechanic-cnc-machining-on-modern-milling-machines-sta-personal-ag-dietikon"
         ],
         "fr": [
-          "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch",
+          "polymecanicien-ne-production-cnc-pour-machines-de-fraisage-modernes-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-moderne-frasmaschinen-dietikon-zurich-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-moderne-frasmaschinen-sta-personal-ag-dietikon",
+        "polymechanic-cnc-machining-on-modern-milling-machines-sta-personal-ag-dietikon",
+        "polymecanicien-ne-production-cnc-pour-machines-de-fraisage-modernes-sta-personal-ag-dietikon"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.305Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -46280,13 +46405,14 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.768Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.305Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-4b3596445216",
-      "slug": "polymechaniker-in-cnc-fertigung-per-prazise-fras-e-drehtechnik-sta-personal-ag-dietikon",
+      "slug": "polimeccanico-a-produzione-cnc-per-fresatura-e-tornitura-di-precisione-sta-personal-ag-dietikon",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-prazise-fras-e-drehtechnik-sta-personal-ag-dietikon",
+        "it": "polimeccanico-a-produzione-cnc-per-fresatura-e-tornitura-di-precisione-sta-personal-ag-dietikon",
         "en": "polymechanic-cnc-manufacturing-for-precision-milling-and-turning-sta-personal-ag-dietikon",
         "de": "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-dietikon-zurich-sta-ch",
         "fr": "polymecanicien-ne-fabrication-cnc-pour-des-techniques-de-fraisage-et-de-tournage-de-precision-sta-personal-ag-dietikon"
@@ -46336,7 +46462,8 @@
           "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-sta-personal-ag-dietikon"
         ],
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-dietikon-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-dietikon-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-prazise-fras-e-drehtechnik-sta-personal-ag-dietikon"
         ],
         "en": [
           "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-dietikon-zurich-sta-ch"
@@ -46347,7 +46474,8 @@
       },
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-dietikon-zurich-sta-ch",
-        "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-sta-personal-ag-dietikon"
+        "polymechaniker-in-cnc-fertigung-fur-prazise-fras-und-drehtechnik-sta-personal-ag-dietikon",
+        "polymechaniker-in-cnc-fertigung-per-prazise-fras-e-drehtechnik-sta-personal-ag-dietikon"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.742Z",
       "salaryMin": 73500,
@@ -46558,12 +46686,12 @@
     },
     {
       "id": "sta-18673af8c652",
-      "slug": "polymechaniker-in-cnc-fertigung-per-mehrachsige-anlagen-sta-personal-ag-wil-sg",
+      "slug": "polimeccanico-a-lavorazione-cnc-per-impianti-pluriasse-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-mehrachsige-anlagen-sta-personal-ag-wil-sg",
-        "en": "polymechanic-cnc-machining-on-multi-axis-systems-sta-personal-ag-wil-sg",
         "de": "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-sta-personal-ag-wil-sg",
-        "fr": "polymecanicien-ne-fabrication-cnc-pour-installations-multiaxes-sta-personal-ag-wil-sg"
+        "it": "polimeccanico-a-lavorazione-cnc-per-impianti-pluriasse-sta-personal-ag-wil-sg-st-gallen",
+        "en": "polymechanic-cnc-machining-on-multi-axis-systems-sta-personal-ag-wil-sg-st-gallen",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-installations-multiaxes-sta-personal-ag-wil-sg-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -46606,23 +46734,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-mehrachsige-anlagen-sta-personal-ag-wil-sg"
+        ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch",
+          "polymechanic-cnc-machining-on-multi-axis-systems-sta-personal-ag-wil-sg"
         ],
         "fr": [
-          "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch",
+          "polymecanicien-ne-fabrication-cnc-pour-installations-multiaxes-sta-personal-ag-wil-sg"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-mehrachsige-anlagen-wil-sg-st-gallen-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-mehrachsige-anlagen-sta-personal-ag-wil-sg",
+        "polymechanic-cnc-machining-on-multi-axis-systems-sta-personal-ag-wil-sg",
+        "polymecanicien-ne-fabrication-cnc-pour-installations-multiaxes-sta-personal-ag-wil-sg"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.305Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -46641,7 +46774,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.767Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.305Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-6910e308261a",
@@ -47829,12 +47963,12 @@
     },
     {
       "id": "sta-13eb523ea107",
-      "slug": "polymechaniker-in-cnc-fertigung-per-einzelteile-e-kleinserien-sta-personal-ag-winterthur",
+      "slug": "polimeccanico-a-lavorazione-cnc-per-pezzi-singoli-e-piccole-serie-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-einzelteile-e-kleinserien-sta-personal-ag-winterthur",
-        "en": "polymechanic-cnc-machining-of-individual-parts-and-small-batches-sta-personal-ag-winterthur",
         "de": "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-sta-personal-ag-winterthur",
-        "fr": "polymecanicien-ne-fabrication-cnc-pour-pieces-unitaires-et-petites-series-sta-personal-ag-winterthur"
+        "it": "polimeccanico-a-lavorazione-cnc-per-pezzi-singoli-e-piccole-serie-sta-personal-ag-winterthur-zurich",
+        "en": "polymechanic-cnc-machining-of-individual-parts-and-small-batches-sta-personal-ag-winterthur-zurich",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-pieces-unitaires-et-petites-series-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -47877,23 +48011,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-einzelteile-e-kleinserien-sta-personal-ag-winterthur"
+        ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch",
+          "polymechanic-cnc-machining-of-individual-parts-and-small-batches-sta-personal-ag-winterthur"
         ],
         "fr": [
-          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch",
+          "polymecanicien-ne-fabrication-cnc-pour-pieces-unitaires-et-petites-series-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-kleinserien-winterthur-zurich-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-einzelteile-e-kleinserien-sta-personal-ag-winterthur",
+        "polymechanic-cnc-machining-of-individual-parts-and-small-batches-sta-personal-ag-winterthur",
+        "polymecanicien-ne-fabrication-cnc-pour-pieces-unitaires-et-petites-series-sta-personal-ag-winterthur"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.303Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -47912,7 +48051,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.763Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.303Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-b0b8b3e405ef",
@@ -48174,12 +48314,12 @@
     },
     {
       "id": "sta-f2edbb9e4724",
-      "slug": "polimeccanico-a-produzione-cnc-per-il-turno-diurno-sta-personal-ag-luzern",
+      "slug": "polimeccanico-a-produzione-cnc-per-il-turno-diurno-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
-        "it": "polimeccanico-a-produzione-cnc-per-il-turno-diurno-sta-personal-ag-luzern",
-        "en": "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch",
         "de": "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-il-turno-diurno-sta-personal-ag-luzern-luzern",
+        "en": "polymechanic-cnc-manufacturing-for-day-shift-operations-sta-personal-ag-luzern-luzern",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-l-equipe-de-jour-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -48221,17 +48361,24 @@
       "applyUrl": "https://www.sta.jobs/stellen/polymechaniker-in-cnc-fertigung-luzern-dauerstelle-119143/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch",
-        "polymechaniker-in-cnc-fertigung-per-den-tagesbetrieb-sta-personal-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch",
-          "polymechaniker-in-cnc-fertigung-per-den-tagesbetrieb-sta-personal-ag-luzern"
+          "polymechaniker-in-cnc-fertigung-per-den-tagesbetrieb-sta-personal-ag-luzern",
+          "polimeccanico-a-produzione-cnc-per-il-turno-diurno-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T10:26:24.302Z",
+      "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-fur-den-tagesbetrieb-luzern-luzern-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-den-tagesbetrieb-sta-personal-ag-luzern",
+        "polimeccanico-a-produzione-cnc-per-il-turno-diurno-sta-personal-ag-luzern"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -48250,7 +48397,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.762Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.302Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-304379612185",
@@ -48422,12 +48570,12 @@
     },
     {
       "id": "sta-8a9e5a278791",
-      "slug": "polymechaniker-in-cnc-fertigung-per-cnc-frasanlagen-sta-personal-ag-rapperswil-jona",
+      "slug": "polimeccanico-a-produzione-cnc-per-impianti-di-fresatura-cnc-sta-personal-ag-rapperswil-jona-st-gallen",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-cnc-frasanlagen-sta-personal-ag-rapperswil-jona",
-        "en": "polymechanic-cnc-manufacturing-for-cnc-milling-systems-sta-personal-ag-rapperswil-jona",
         "de": "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-sta-personal-ag-rapperswil-jona",
-        "fr": "polymecanicien-ne-fabrication-cnc-pour-des-installations-de-fraisage-cnc-sta-personal-ag-rapperswil-jona"
+        "it": "polimeccanico-a-produzione-cnc-per-impianti-di-fresatura-cnc-sta-personal-ag-rapperswil-jona-st-gallen",
+        "en": "polymechanic-cnc-manufacturing-for-cnc-milling-systems-sta-personal-ag-rapperswil-jona-st-gallen",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-des-installations-de-fraisage-cnc-sta-personal-ag-rapperswil-jona-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -48470,23 +48618,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-cnc-frasanlagen-sta-personal-ag-rapperswil-jona"
+        ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch",
+          "polymechanic-cnc-manufacturing-for-cnc-milling-systems-sta-personal-ag-rapperswil-jona"
         ],
         "fr": [
-          "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch",
+          "polymecanicien-ne-fabrication-cnc-pour-des-installations-de-fraisage-cnc-sta-personal-ag-rapperswil-jona"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-cnc-frasanlagen-rapperswil-jona-st-gallen-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-cnc-frasanlagen-sta-personal-ag-rapperswil-jona",
+        "polymechanic-cnc-manufacturing-for-cnc-milling-systems-sta-personal-ag-rapperswil-jona",
+        "polymecanicien-ne-fabrication-cnc-pour-des-installations-de-fraisage-cnc-sta-personal-ag-rapperswil-jona"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.302Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -48505,13 +48658,14 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.761Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.302Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-705d9ad9e0f8",
-      "slug": "polymechaniker-in-cnc-fertigung-per-cnc-schleifen-sta-personal-ag-stans",
+      "slug": "polimeccanico-a-produzione-cnc-per-rettifica-cnc-sta-personal-ag-stans",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-cnc-schleifen-sta-personal-ag-stans",
+        "it": "polimeccanico-a-produzione-cnc-per-rettifica-cnc-sta-personal-ag-stans",
         "en": "polymechanic-cnc-manufacturing-for-cnc-grinding-sta-personal-ag-stans",
         "de": "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-stans-nidwalden-sta-ch",
         "fr": "polymecanicien-ne-fabrication-cnc-pour-rectification-cnc-sta-personal-ag-stans"
@@ -48561,7 +48715,8 @@
           "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-sta-personal-ag-stans"
         ],
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-stans-nidwalden-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-stans-nidwalden-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-cnc-schleifen-sta-personal-ag-stans"
         ],
         "en": [
           "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-stans-nidwalden-sta-ch"
@@ -48572,7 +48727,8 @@
       },
       "previousSlugs": [
         "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-stans-nidwalden-sta-ch",
-        "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-sta-personal-ag-stans"
+        "polymechaniker-in-cnc-fertigung-fur-cnc-schleifen-sta-personal-ag-stans",
+        "polymechaniker-in-cnc-fertigung-per-cnc-schleifen-sta-personal-ag-stans"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.736Z",
       "salaryMin": 69500,
@@ -48765,12 +48921,12 @@
     },
     {
       "id": "sta-ca8bfa66d181",
-      "slug": "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-serien-sta-personal-ag-lenzburg",
+      "slug": "polimeccanico-a-produzione-cnc-per-serie-impegnative-sta-personal-ag-lenzburg-aargau",
       "slugByLocale": {
-        "it": "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-serien-sta-personal-ag-lenzburg",
-        "en": "polymechanic-cnc-manufacturing-for-demanding-production-runs-sta-personal-ag-lenzburg",
         "de": "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-sta-personal-ag-lenzburg",
-        "fr": "polymecanicien-ne-fabrication-cnc-pour-des-series-exigeantes-sta-personal-ag-lenzburg"
+        "it": "polimeccanico-a-produzione-cnc-per-serie-impegnative-sta-personal-ag-lenzburg-aargau",
+        "en": "polymechanic-cnc-manufacturing-for-demanding-production-runs-sta-personal-ag-lenzburg-aargau",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-des-series-exigeantes-sta-personal-ag-lenzburg-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -48813,23 +48969,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch",
+          "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-serien-sta-personal-ag-lenzburg"
+        ],
         "de": [
           "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch"
         ],
-        "it": [
-          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch"
-        ],
         "en": [
-          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch",
+          "polymechanic-cnc-manufacturing-for-demanding-production-runs-sta-personal-ag-lenzburg"
         ],
         "fr": [
-          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch"
+          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch",
+          "polymecanicien-ne-fabrication-cnc-pour-des-series-exigeantes-sta-personal-ag-lenzburg"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch"
+        "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-serien-lenzburg-aargau-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-serien-sta-personal-ag-lenzburg",
+        "polymechanic-cnc-manufacturing-for-demanding-production-runs-sta-personal-ag-lenzburg",
+        "polymecanicien-ne-fabrication-cnc-pour-des-series-exigeantes-sta-personal-ag-lenzburg"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.301Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -48848,7 +49009,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.760Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.301Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-5b5f3c11ee39",
@@ -61093,12 +61255,12 @@
     },
     {
       "id": "sta-2051b68fe412",
-      "slug": "costruttore-trice-metallico-a-per-impianti-di-porte-e-sistemi-di-chiusura-sta-personal-ag-dietikon",
+      "slug": "costruttore-trice-metallico-a-per-impianti-di-porte-e-sistemi-di-chiusura-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
-        "it": "costruttore-trice-metallico-a-per-impianti-di-porte-e-sistemi-di-chiusura-sta-personal-ag-dietikon",
-        "en": "metalworker-for-door-systems-and-locking-systems-sta-personal-ag-dietikon",
         "de": "metallbauer-in-fur-turanlagen-und-schliesssysteme-sta-personal-ag-dietikon",
-        "fr": "constructeur-trice-metallique-pour-systemes-de-portes-et-de-fermeture-sta-personal-ag-dietikon"
+        "it": "costruttore-trice-metallico-a-per-impianti-di-porte-e-sistemi-di-chiusura-sta-personal-ag-dietikon-zurich",
+        "en": "metalworker-for-door-systems-and-locking-systems-sta-personal-ag-dietikon-zurich",
+        "fr": "constructeur-trice-metallique-pour-systemes-de-portes-et-de-fermeture-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -61141,26 +61303,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "metallbauer-in-fur-turanlagen-und-schliesssysteme-dietikon-zurich-sta-ch",
+          "metallbauer-in-per-turanlagen-e-schliesssysteme-sta-personal-ag-dietikon",
+          "costruttore-trice-metallico-a-per-impianti-di-porte-e-sistemi-di-chiusura-sta-personal-ag-dietikon"
+        ],
         "de": [
           "metallbauer-in-fur-turanlagen-und-schliesssysteme-dietikon-zurich-sta-ch"
         ],
-        "it": [
-          "metallbauer-in-fur-turanlagen-und-schliesssysteme-dietikon-zurich-sta-ch",
-          "metallbauer-in-per-turanlagen-e-schliesssysteme-sta-personal-ag-dietikon"
-        ],
         "en": [
-          "metallbauer-in-fur-turanlagen-und-schliesssysteme-sta-personal-ag-dietikon"
+          "metallbauer-in-fur-turanlagen-und-schliesssysteme-sta-personal-ag-dietikon",
+          "metalworker-for-door-systems-and-locking-systems-sta-personal-ag-dietikon"
         ],
         "fr": [
-          "metallbauer-in-fur-turanlagen-und-schliesssysteme-sta-personal-ag-dietikon"
+          "metallbauer-in-fur-turanlagen-und-schliesssysteme-sta-personal-ag-dietikon",
+          "constructeur-trice-metallique-pour-systemes-de-portes-et-de-fermeture-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
         "metallbauer-in-fur-turanlagen-und-schliesssysteme-dietikon-zurich-sta-ch",
         "metallbauer-in-fur-turanlagen-und-schliesssysteme-sta-personal-ag-dietikon",
-        "metallbauer-in-per-turanlagen-e-schliesssysteme-sta-personal-ag-dietikon"
+        "metallbauer-in-per-turanlagen-e-schliesssysteme-sta-personal-ag-dietikon",
+        "costruttore-trice-metallico-a-per-impianti-di-porte-e-sistemi-di-chiusura-sta-personal-ag-dietikon",
+        "metalworker-for-door-systems-and-locking-systems-sta-personal-ag-dietikon",
+        "constructeur-trice-metallique-pour-systemes-de-portes-et-de-fermeture-sta-personal-ag-dietikon"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.281Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -61179,7 +61346,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.715Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.281Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-6998a071e64a",
@@ -65027,9 +65195,9 @@
     },
     {
       "id": "sta-6445da169ed8",
-      "slug": "metallbauer-in-per-montage-e-service-sta-personal-ag-sursee",
+      "slug": "metallista-per-montaggio-e-assistenza-sta-personal-ag-sursee",
       "slugByLocale": {
-        "it": "metallbauer-in-per-montage-e-service-sta-personal-ag-sursee",
+        "it": "metallista-per-montaggio-e-assistenza-sta-personal-ag-sursee",
         "en": "metalworker-for-installation-and-service-sta-personal-ag-sursee",
         "de": "metallbauer-in-fur-montage-und-service-sursee-luzern-sta-ch",
         "fr": "constructeur-trice-metallique-pour-le-montage-et-le-service-sta-personal-ag-sursee"
@@ -65079,7 +65247,8 @@
           "metallbauer-in-fur-montage-und-service-sta-personal-ag-sursee"
         ],
         "it": [
-          "metallbauer-in-fur-montage-und-service-sursee-luzern-sta-ch"
+          "metallbauer-in-fur-montage-und-service-sursee-luzern-sta-ch",
+          "metallbauer-in-per-montage-e-service-sta-personal-ag-sursee"
         ],
         "en": [
           "metallbauer-in-fur-montage-und-service-sursee-luzern-sta-ch"
@@ -65090,7 +65259,8 @@
       },
       "previousSlugs": [
         "metallbauer-in-fur-montage-und-service-sursee-luzern-sta-ch",
-        "metallbauer-in-fur-montage-und-service-sta-personal-ag-sursee"
+        "metallbauer-in-fur-montage-und-service-sta-personal-ag-sursee",
+        "metallbauer-in-per-montage-e-service-sta-personal-ag-sursee"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.679Z",
       "salaryMin": 69500,
@@ -72647,12 +72817,12 @@
     },
     {
       "id": "sta-5d3aa5383bde",
-      "slug": "maler-in-per-neu-e-umbauprojekte-sta-personal-ag-rapperswil-jona",
+      "slug": "pittore-trice-per-progetti-di-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-rapperswil-jona-st-gallen",
       "slugByLocale": {
-        "it": "maler-in-per-neu-e-umbauprojekte-sta-personal-ag-rapperswil-jona",
-        "en": "painter-for-new-build-and-renovation-projects-sta-personal-ag-rapperswil-jona",
         "de": "maler-in-fur-neu-und-umbauprojekte-sta-personal-ag-rapperswil-jona",
-        "fr": "peintre-pour-projets-de-construction-neuve-et-de-renovation-sta-personal-ag-rapperswil-jona"
+        "it": "pittore-trice-per-progetti-di-nuove-costruzioni-e-ristrutturazioni-sta-personal-ag-rapperswil-jona-st-gallen",
+        "en": "painter-for-new-build-and-renovation-projects-sta-personal-ag-rapperswil-jona-st-gallen",
+        "fr": "peintre-pour-projets-de-construction-neuve-et-de-renovation-sta-personal-ag-rapperswil-jona-st-gallen"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -72695,23 +72865,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch",
+          "maler-in-per-neu-e-umbauprojekte-sta-personal-ag-rapperswil-jona"
+        ],
         "de": [
           "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch"
         ],
-        "it": [
-          "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch"
-        ],
         "en": [
-          "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch"
+          "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch",
+          "painter-for-new-build-and-renovation-projects-sta-personal-ag-rapperswil-jona"
         ],
         "fr": [
-          "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch"
+          "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch",
+          "peintre-pour-projets-de-construction-neuve-et-de-renovation-sta-personal-ag-rapperswil-jona"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch"
+        "maler-in-fur-neu-und-umbauprojekte-rapperswil-jona-st-gallen-sta-ch",
+        "maler-in-per-neu-e-umbauprojekte-sta-personal-ag-rapperswil-jona",
+        "painter-for-new-build-and-renovation-projects-sta-personal-ag-rapperswil-jona",
+        "peintre-pour-projets-de-construction-neuve-et-de-renovation-sta-personal-ag-rapperswil-jona"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.256Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -72730,7 +72905,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.666Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.256Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-e9c3b73be34c",
@@ -73516,12 +73692,12 @@
     },
     {
       "id": "sta-6e5b8cc375ea",
-      "slug": "maler-in-per-hochmoderne-lackieranlagen-sta-personal-ag-muri-ag",
+      "slug": "verniciatore-verniciatrice-per-impianti-di-verniciatura-all-avanguardia-sta-personal-ag-muri-ag-aargau",
       "slugByLocale": {
-        "it": "maler-in-per-hochmoderne-lackieranlagen-sta-personal-ag-muri-ag",
-        "en": "painter-for-state-of-the-art-paint-systems-sta-personal-ag-muri-ag",
         "de": "maler-in-fur-hochmoderne-lackieranlagen-sta-personal-ag-muri-ag",
-        "fr": "peintre-pour-installations-de-peinture-ultramodernes-sta-personal-ag-muri-ag"
+        "it": "verniciatore-verniciatrice-per-impianti-di-verniciatura-all-avanguardia-sta-personal-ag-muri-ag-aargau",
+        "en": "painter-for-state-of-the-art-paint-systems-sta-personal-ag-muri-ag-aargau",
+        "fr": "peintre-pour-installations-de-peinture-ultramodernes-sta-personal-ag-muri-ag-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -73564,23 +73740,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch",
+          "maler-in-per-hochmoderne-lackieranlagen-sta-personal-ag-muri-ag"
+        ],
         "de": [
           "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch"
         ],
-        "it": [
-          "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch"
-        ],
         "en": [
-          "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch"
+          "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch",
+          "painter-for-state-of-the-art-paint-systems-sta-personal-ag-muri-ag"
         ],
         "fr": [
-          "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch"
+          "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch",
+          "peintre-pour-installations-de-peinture-ultramodernes-sta-personal-ag-muri-ag"
         ]
       },
       "previousSlugs": [
-        "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch"
+        "maler-in-fur-hochmoderne-lackieranlagen-muri-ag-aargau-sta-ch",
+        "maler-in-per-hochmoderne-lackieranlagen-sta-personal-ag-muri-ag",
+        "painter-for-state-of-the-art-paint-systems-sta-personal-ag-muri-ag",
+        "peintre-pour-installations-de-peinture-ultramodernes-sta-personal-ag-muri-ag"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.254Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -73599,7 +73780,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.663Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.254Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-344d67737fa1",
@@ -79467,12 +79649,12 @@
     },
     {
       "id": "sta-7ea00d23b86c",
-      "slug": "meccanico-a-di-macchine-agricole-per-sistemi-idraulici-sta-personal-ag-dietikon",
+      "slug": "meccanico-a-di-macchine-agricole-per-sistemi-idraulici-sta-personal-ag-dietikon-zurich",
       "slugByLocale": {
-        "it": "meccanico-a-di-macchine-agricole-per-sistemi-idraulici-sta-personal-ag-dietikon",
-        "en": "agricultural-machinery-mechanic-for-hydraulic-systems-sta-personal-ag-dietikon",
         "de": "landmaschinenmechaniker-in-fur-hydrauliksysteme-sta-personal-ag-dietikon",
-        "fr": "mecanicien-ne-en-machines-agricoles-pour-systemes-hydrauliques-sta-personal-ag-dietikon"
+        "it": "meccanico-a-di-macchine-agricole-per-sistemi-idraulici-sta-personal-ag-dietikon-zurich",
+        "en": "agricultural-machinery-mechanic-for-hydraulic-systems-sta-personal-ag-dietikon-zurich",
+        "fr": "mecanicien-ne-en-machines-agricoles-pour-systemes-hydrauliques-sta-personal-ag-dietikon-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -79515,26 +79697,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "landmaschinenmechaniker-in-fur-hydrauliksysteme-dietikon-zurich-sta-ch",
+          "landmaschinenmechaniker-in-per-hydrauliksysteme-sta-personal-ag-dietikon",
+          "meccanico-a-di-macchine-agricole-per-sistemi-idraulici-sta-personal-ag-dietikon"
+        ],
         "de": [
           "landmaschinenmechaniker-in-fur-hydrauliksysteme-dietikon-zurich-sta-ch"
         ],
-        "it": [
-          "landmaschinenmechaniker-in-fur-hydrauliksysteme-dietikon-zurich-sta-ch",
-          "landmaschinenmechaniker-in-per-hydrauliksysteme-sta-personal-ag-dietikon"
-        ],
         "en": [
-          "landmaschinenmechaniker-in-fur-hydrauliksysteme-sta-personal-ag-dietikon"
+          "landmaschinenmechaniker-in-fur-hydrauliksysteme-sta-personal-ag-dietikon",
+          "agricultural-machinery-mechanic-for-hydraulic-systems-sta-personal-ag-dietikon"
         ],
         "fr": [
-          "landmaschinenmechaniker-in-fur-hydrauliksysteme-sta-personal-ag-dietikon"
+          "landmaschinenmechaniker-in-fur-hydrauliksysteme-sta-personal-ag-dietikon",
+          "mecanicien-ne-en-machines-agricoles-pour-systemes-hydrauliques-sta-personal-ag-dietikon"
         ]
       },
       "previousSlugs": [
         "landmaschinenmechaniker-in-fur-hydrauliksysteme-dietikon-zurich-sta-ch",
         "landmaschinenmechaniker-in-fur-hydrauliksysteme-sta-personal-ag-dietikon",
-        "landmaschinenmechaniker-in-per-hydrauliksysteme-sta-personal-ag-dietikon"
+        "landmaschinenmechaniker-in-per-hydrauliksysteme-sta-personal-ag-dietikon",
+        "meccanico-a-di-macchine-agricole-per-sistemi-idraulici-sta-personal-ag-dietikon",
+        "agricultural-machinery-mechanic-for-hydraulic-systems-sta-personal-ag-dietikon",
+        "mecanicien-ne-en-machines-agricoles-pour-systemes-hydrauliques-sta-personal-ag-dietikon"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.244Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -79553,7 +79740,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.641Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.244Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-ae1ad60becd4",
@@ -80549,12 +80737,12 @@
     },
     {
       "id": "sta-f98f4883f1b7",
-      "slug": "meccanico-a-di-macchine-agricole-come-meccanico-a-di-manutenzione-sta-personal-ag-olten",
+      "slug": "meccanico-a-di-macchine-agricole-come-meccanico-a-di-manutenzione-sta-personal-ag-olten-solothurn",
       "slugByLocale": {
-        "it": "meccanico-a-di-macchine-agricole-come-meccanico-a-di-manutenzione-sta-personal-ag-olten",
-        "en": "agricultural-machinery-mechanic-as-a-plant-mechanic-sta-personal-ag-olten",
         "de": "landmaschinenmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
-        "fr": "mecanicien-ne-en-machines-agricoles-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
+        "it": "meccanico-a-di-macchine-agricole-come-meccanico-a-di-manutenzione-sta-personal-ag-olten-solothurn",
+        "en": "agricultural-machinery-mechanic-as-a-plant-mechanic-sta-personal-ag-olten-solothurn",
+        "fr": "mecanicien-ne-en-machines-agricoles-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -80597,26 +80785,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "landmaschinenmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch",
+          "landmaschinenmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten",
+          "meccanico-a-di-macchine-agricole-come-meccanico-a-di-manutenzione-sta-personal-ag-olten"
+        ],
         "de": [
           "landmaschinenmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch"
         ],
-        "it": [
-          "landmaschinenmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch",
-          "landmaschinenmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten"
-        ],
         "en": [
-          "landmaschinenmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten"
+          "landmaschinenmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
+          "agricultural-machinery-mechanic-as-a-plant-mechanic-sta-personal-ag-olten"
         ],
         "fr": [
-          "landmaschinenmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten"
+          "landmaschinenmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
+          "mecanicien-ne-en-machines-agricoles-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
         ]
       },
       "previousSlugs": [
         "landmaschinenmechaniker-in-als-betriebsmechaniker-olten-solothurn-sta-ch",
         "landmaschinenmechaniker-in-als-betriebsmechaniker-sta-personal-ag-olten",
-        "landmaschinenmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten"
+        "landmaschinenmechaniker-in-come-betriebsmechaniker-sta-personal-ag-olten",
+        "meccanico-a-di-macchine-agricole-come-meccanico-a-di-manutenzione-sta-personal-ag-olten",
+        "agricultural-machinery-mechanic-as-a-plant-mechanic-sta-personal-ag-olten",
+        "mecanicien-ne-en-machines-agricoles-en-tant-que-mecanicien-ne-d-exploitation-sta-personal-ag-olten"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.242Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -80635,7 +80828,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.637Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.242Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-7a2ae23f95c3",
@@ -81352,12 +81546,12 @@
     },
     {
       "id": "sta-7dbfc4e4c95c",
-      "slug": "progettista-di-macchine-speciali-e-gruppi-costruttivi-sta-personal-ag-winterthur",
+      "slug": "progettista-di-macchine-speciali-e-gruppi-costruttivi-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
-        "it": "progettista-di-macchine-speciali-e-gruppi-costruttivi-sta-personal-ag-winterthur",
-        "en": "designer-for-special-purpose-machines-and-assemblies-sta-personal-ag-winterthur",
         "de": "konstrukteur-in-fur-sondermaschinen-und-baugruppen-sta-personal-ag-winterthur",
-        "fr": "constructeur-trice-pour-machines-speciales-et-sous-ensembles-sta-personal-ag-winterthur"
+        "it": "progettista-di-macchine-speciali-e-gruppi-costruttivi-sta-personal-ag-winterthur-zurich",
+        "en": "designer-for-special-purpose-machines-and-assemblies-sta-personal-ag-winterthur-zurich",
+        "fr": "constructeur-trice-pour-machines-speciales-et-sous-ensembles-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -81400,26 +81594,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "konstrukteur-in-fur-sondermaschinen-und-baugruppen-winterthur-zurich-sta-ch",
+          "konstrukteur-in-per-sondermaschinen-e-baugruppen-sta-personal-ag-winterthur",
+          "progettista-di-macchine-speciali-e-gruppi-costruttivi-sta-personal-ag-winterthur"
+        ],
         "de": [
           "konstrukteur-in-fur-sondermaschinen-und-baugruppen-winterthur-zurich-sta-ch"
         ],
-        "it": [
-          "konstrukteur-in-fur-sondermaschinen-und-baugruppen-winterthur-zurich-sta-ch",
-          "konstrukteur-in-per-sondermaschinen-e-baugruppen-sta-personal-ag-winterthur"
-        ],
         "en": [
-          "konstrukteur-in-fur-sondermaschinen-und-baugruppen-sta-personal-ag-winterthur"
+          "konstrukteur-in-fur-sondermaschinen-und-baugruppen-sta-personal-ag-winterthur",
+          "designer-for-special-purpose-machines-and-assemblies-sta-personal-ag-winterthur"
         ],
         "fr": [
-          "konstrukteur-in-fur-sondermaschinen-und-baugruppen-sta-personal-ag-winterthur"
+          "konstrukteur-in-fur-sondermaschinen-und-baugruppen-sta-personal-ag-winterthur",
+          "constructeur-trice-pour-machines-speciales-et-sous-ensembles-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
         "konstrukteur-in-fur-sondermaschinen-und-baugruppen-winterthur-zurich-sta-ch",
         "konstrukteur-in-fur-sondermaschinen-und-baugruppen-sta-personal-ag-winterthur",
-        "konstrukteur-in-per-sondermaschinen-e-baugruppen-sta-personal-ag-winterthur"
+        "konstrukteur-in-per-sondermaschinen-e-baugruppen-sta-personal-ag-winterthur",
+        "progettista-di-macchine-speciali-e-gruppi-costruttivi-sta-personal-ag-winterthur",
+        "designer-for-special-purpose-machines-and-assemblies-sta-personal-ag-winterthur",
+        "constructeur-trice-pour-machines-speciales-et-sous-ensembles-sta-personal-ag-winterthur"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.238Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -81438,7 +81637,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.632Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.238Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-a613a2832932",
@@ -84614,9 +84814,9 @@
     },
     {
       "id": "sta-e0a8179f4ae9",
-      "slug": "gartner-in-con-gartenpflege-e-weiterbildung-sta-personal-ag-frauenfeld",
+      "slug": "giardiniere-a-con-manutenzione-dei-giardini-e-formazione-continua-sta-personal-ag-frauenfeld",
       "slugByLocale": {
-        "it": "gartner-in-con-gartenpflege-e-weiterbildung-sta-personal-ag-frauenfeld",
+        "it": "giardiniere-a-con-manutenzione-dei-giardini-e-formazione-continua-sta-personal-ag-frauenfeld",
         "en": "gardener-with-garden-maintenance-and-further-training-sta-personal-ag-frauenfeld",
         "de": "gartner-in-mit-gartenpflege-und-weiterbildung-frauenfeld-thurgau-sta-ch",
         "fr": "jardinier-ere-avec-entretien-des-jardins-et-formation-continue-sta-personal-ag-frauenfeld"
@@ -84666,7 +84866,8 @@
           "gartner-in-mit-gartenpflege-und-weiterbildung-sta-personal-ag-frauenfeld"
         ],
         "it": [
-          "gartner-in-mit-gartenpflege-und-weiterbildung-frauenfeld-thurgau-sta-ch"
+          "gartner-in-mit-gartenpflege-und-weiterbildung-frauenfeld-thurgau-sta-ch",
+          "gartner-in-con-gartenpflege-e-weiterbildung-sta-personal-ag-frauenfeld"
         ],
         "en": [
           "gartner-in-mit-gartenpflege-und-weiterbildung-frauenfeld-thurgau-sta-ch"
@@ -84677,7 +84878,8 @@
       },
       "previousSlugs": [
         "gartner-in-mit-gartenpflege-und-weiterbildung-frauenfeld-thurgau-sta-ch",
-        "gartner-in-mit-gartenpflege-und-weiterbildung-sta-personal-ag-frauenfeld"
+        "gartner-in-mit-gartenpflege-und-weiterbildung-sta-personal-ag-frauenfeld",
+        "gartner-in-con-gartenpflege-e-weiterbildung-sta-personal-ag-frauenfeld"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.605Z",
       "salaryMin": 57500,
@@ -106099,12 +106301,12 @@
     },
     {
       "id": "sta-9b203e9a1f5d",
-      "slug": "installatore-trice-elettrico-a-in-per-steuergeruste-sta-personal-ag-zofingen",
+      "slug": "installatore-installatrice-elettrico-a-per-strutture-di-comando-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-steuergeruste-sta-personal-ag-zofingen",
-        "en": "elektroinstallateur-in-fur-steuergeruste-sta-personal-ag-zofingen",
         "de": "elektroinstallateur-in-fur-steuergeruste-zofingen-aargau-sta-ch",
-        "fr": "elektroinstallateur-in-fur-steuergeruste-sta-personal-ag-zofingen"
+        "it": "installatore-installatrice-elettrico-a-per-strutture-di-comando-sta-personal-ag-zofingen-aargau",
+        "en": "electrical-installer-for-control-racks-sta-personal-ag-zofingen-aargau",
+        "fr": "installateur-electricien-ne-pour-les-structures-de-commande-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -106147,18 +106349,25 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "elektroinstallateur-in-fur-steuergeruste-zofingen-aargau-sta-ch",
+          "installatore-trice-elettrico-a-in-per-steuergeruste-sta-personal-ag-zofingen"
+        ],
         "de": [
           "elektroinstallateur-in-fur-steuergeruste-sta-personal-ag-zofingen"
         ],
-        "it": [
-          "elektroinstallateur-in-fur-steuergeruste-zofingen-aargau-sta-ch"
+        "en": [
+          "elektroinstallateur-in-fur-steuergeruste-sta-personal-ag-zofingen"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-steuergeruste-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
         "elektroinstallateur-in-fur-steuergeruste-zofingen-aargau-sta-ch",
-        "elektroinstallateur-in-fur-steuergeruste-sta-personal-ag-zofingen"
+        "elektroinstallateur-in-fur-steuergeruste-sta-personal-ag-zofingen",
+        "installatore-trice-elettrico-a-in-per-steuergeruste-sta-personal-ag-zofingen"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.187Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -106176,7 +106385,8 @@
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:26:24.187Z"
     },
     {
       "id": "sta-cb243cb0bdf9",
@@ -116845,9 +117055,9 @@
     },
     {
       "id": "sta-c1f957ae2ab5",
-      "slug": "installatore-trice-elettrico-a-in-per-buroumbau-sta-personal-ag-luzern",
+      "slug": "installatore-trice-elettrico-a-per-la-ristrutturazione-di-uffici-sta-personal-ag-luzern",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-buroumbau-sta-personal-ag-luzern",
+        "it": "installatore-trice-elettrico-a-per-la-ristrutturazione-di-uffici-sta-personal-ag-luzern",
         "en": "electrician-for-office-renovations-sta-personal-ag-luzern",
         "de": "elektroinstallateur-in-fur-buroumbau-luzern-luzern-sta-ch",
         "fr": "electricien-ne-d-installation-pour-la-renovation-de-bureaux-sta-personal-ag-luzern"
@@ -116893,11 +117103,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "elektroinstallateur-in-fur-buroumbau-luzern-luzern-sta-ch"
+        "elektroinstallateur-in-fur-buroumbau-luzern-luzern-sta-ch",
+        "installatore-trice-elettrico-a-in-per-buroumbau-sta-personal-ag-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-buroumbau-luzern-luzern-sta-ch"
+          "elektroinstallateur-in-fur-buroumbau-luzern-luzern-sta-ch",
+          "installatore-trice-elettrico-a-in-per-buroumbau-sta-personal-ag-luzern"
         ],
         "en": [
           "elektroinstallateur-in-fur-buroumbau-luzern-luzern-sta-ch"
@@ -117713,12 +117925,12 @@
     },
     {
       "id": "sta-cc934f4a43fe",
-      "slug": "installatore-trice-elettrico-a-in-per-baustellen-e-anlagenmontage-sta-personal-ag-zofingen",
+      "slug": "installatore-trice-elettrico-a-per-il-montaggio-in-cantiere-e-di-impianti-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-baustellen-e-anlagenmontage-sta-personal-ag-zofingen",
-        "en": "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-sta-personal-ag-zofingen",
         "de": "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-zofingen-aargau-sta-ch",
-        "fr": "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-sta-personal-ag-zofingen"
+        "it": "installatore-trice-elettrico-a-per-il-montaggio-in-cantiere-e-di-impianti-sta-personal-ag-zofingen-aargau",
+        "en": "electrical-installer-for-construction-site-and-systems-installation-sta-personal-ag-zofingen-aargau",
+        "fr": "installateur-electricien-ne-pour-le-montage-sur-chantier-et-d-installations-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -117761,18 +117973,25 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-zofingen-aargau-sta-ch",
+          "installatore-trice-elettrico-a-in-per-baustellen-e-anlagenmontage-sta-personal-ag-zofingen"
+        ],
         "de": [
           "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-sta-personal-ag-zofingen"
         ],
-        "it": [
-          "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-zofingen-aargau-sta-ch"
+        "en": [
+          "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-sta-personal-ag-zofingen"
+        ],
+        "fr": [
+          "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
         "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-zofingen-aargau-sta-ch",
-        "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-sta-personal-ag-zofingen"
+        "elektroinstallateur-in-fur-baustellen-und-anlagenmontage-sta-personal-ag-zofingen",
+        "installatore-trice-elettrico-a-in-per-baustellen-e-anlagenmontage-sta-personal-ag-zofingen"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.162Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -117790,7 +118009,8 @@
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.488Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:26:24.162Z"
     },
     {
       "id": "sta-5bfbe7ef56d2",
@@ -126736,12 +126956,12 @@
     },
     {
       "id": "sta-f43a6aa02dd9",
-      "slug": "automatiker-in-per-steuerungsbau-e-montage-sta-personal-ag-winterthur",
+      "slug": "tecnico-a-per-costruzione-di-quadri-di-comando-e-montaggio-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
-        "it": "automatiker-in-per-steuerungsbau-e-montage-sta-personal-ag-winterthur",
-        "en": "automation-technician-for-control-panel-building-and-assembly-sta-personal-ag-winterthur",
         "de": "automatiker-in-fur-steuerungsbau-und-montage-sta-personal-ag-winterthur",
-        "fr": "automaticien-ne-pour-la-construction-de-systemes-de-commande-et-le-montage-sta-personal-ag-winterthur"
+        "it": "tecnico-a-per-costruzione-di-quadri-di-comando-e-montaggio-sta-personal-ag-winterthur-zurich",
+        "en": "automation-technician-for-control-panel-building-and-assembly-sta-personal-ag-winterthur-zurich",
+        "fr": "automaticien-ne-pour-la-construction-de-systemes-de-commande-et-le-montage-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -126784,23 +127004,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch",
+          "automatiker-in-per-steuerungsbau-e-montage-sta-personal-ag-winterthur"
+        ],
         "de": [
           "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch"
         ],
-        "it": [
-          "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch"
-        ],
         "en": [
-          "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch"
+          "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch",
+          "automation-technician-for-control-panel-building-and-assembly-sta-personal-ag-winterthur"
         ],
         "fr": [
-          "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch"
+          "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch",
+          "automaticien-ne-pour-la-construction-de-systemes-de-commande-et-le-montage-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
-        "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch"
+        "automatiker-in-fur-steuerungsbau-und-montage-winterthur-zurich-sta-ch",
+        "automatiker-in-per-steuerungsbau-e-montage-sta-personal-ag-winterthur",
+        "automation-technician-for-control-panel-building-and-assembly-sta-personal-ag-winterthur",
+        "automaticien-ne-pour-la-construction-de-systemes-de-commande-et-le-montage-sta-personal-ag-winterthur"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.142Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -126819,7 +127044,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.452Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.142Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-5ecba3bdf5e9",
@@ -127097,12 +127323,12 @@
     },
     {
       "id": "sta-7d8677055d01",
-      "slug": "tecnico-a-per-macchine-speciali-e-messe-in-servizio-sta-personal-ag-lenzburg",
+      "slug": "tecnico-a-per-macchine-speciali-e-messe-in-servizio-sta-personal-ag-lenzburg-aargau",
       "slugByLocale": {
-        "it": "tecnico-a-per-macchine-speciali-e-messe-in-servizio-sta-personal-ag-lenzburg",
-        "en": "automation-technician-for-special-purpose-machines-and-commissioning-sta-personal-ag-lenzburg",
         "de": "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-sta-personal-ag-lenzburg",
-        "fr": "automaticien-ne-pour-machines-speciales-et-mises-en-service-sta-personal-ag-lenzburg"
+        "it": "tecnico-a-per-macchine-speciali-e-messe-in-servizio-sta-personal-ag-lenzburg-aargau",
+        "en": "automation-technician-for-special-purpose-machines-and-commissioning-sta-personal-ag-lenzburg-aargau",
+        "fr": "automaticien-ne-pour-machines-speciales-et-mises-en-service-sta-personal-ag-lenzburg-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -127145,26 +127371,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-lenzburg-aargau-sta-ch",
+          "automatiker-in-per-sondermaschinen-e-inbetriebnahmen-sta-personal-ag-lenzburg",
+          "tecnico-a-per-macchine-speciali-e-messe-in-servizio-sta-personal-ag-lenzburg"
+        ],
         "de": [
           "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-lenzburg-aargau-sta-ch"
         ],
-        "it": [
-          "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-lenzburg-aargau-sta-ch",
-          "automatiker-in-per-sondermaschinen-e-inbetriebnahmen-sta-personal-ag-lenzburg"
-        ],
         "en": [
-          "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-sta-personal-ag-lenzburg"
+          "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-sta-personal-ag-lenzburg",
+          "automation-technician-for-special-purpose-machines-and-commissioning-sta-personal-ag-lenzburg"
         ],
         "fr": [
-          "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-sta-personal-ag-lenzburg"
+          "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-sta-personal-ag-lenzburg",
+          "automaticien-ne-pour-machines-speciales-et-mises-en-service-sta-personal-ag-lenzburg"
         ]
       },
       "previousSlugs": [
         "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-lenzburg-aargau-sta-ch",
         "automatiker-in-fur-sondermaschinen-und-inbetriebnahmen-sta-personal-ag-lenzburg",
-        "automatiker-in-per-sondermaschinen-e-inbetriebnahmen-sta-personal-ag-lenzburg"
+        "automatiker-in-per-sondermaschinen-e-inbetriebnahmen-sta-personal-ag-lenzburg",
+        "tecnico-a-per-macchine-speciali-e-messe-in-servizio-sta-personal-ag-lenzburg",
+        "automation-technician-for-special-purpose-machines-and-commissioning-sta-personal-ag-lenzburg",
+        "automaticien-ne-pour-machines-speciales-et-mises-en-service-sta-personal-ag-lenzburg"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.140Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -127183,7 +127414,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.451Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.140Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-f88cce0d89a7",
@@ -129784,12 +130016,12 @@
     },
     {
       "id": "sta-4e17e7f7512d",
-      "slug": "tecnico-a-per-messe-in-servizio-internazionali-sta-personal-ag-winterthur",
+      "slug": "tecnico-a-per-messe-in-servizio-internazionali-sta-personal-ag-winterthur-zurich",
       "slugByLocale": {
-        "it": "tecnico-a-per-messe-in-servizio-internazionali-sta-personal-ag-winterthur",
-        "en": "automation-technician-for-international-commissioning-sta-personal-ag-winterthur",
         "de": "automatiker-in-fur-internationale-inbetriebnahmen-sta-personal-ag-winterthur",
-        "fr": "automaticien-automaticienne-pour-les-mises-en-service-internationales-sta-personal-ag-winterthur"
+        "it": "tecnico-a-per-messe-in-servizio-internazionali-sta-personal-ag-winterthur-zurich",
+        "en": "automation-technician-for-international-commissioning-sta-personal-ag-winterthur-zurich",
+        "fr": "automaticien-automaticienne-pour-les-mises-en-service-internationales-sta-personal-ag-winterthur-zurich"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -129832,26 +130064,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-fur-internationale-inbetriebnahmen-winterthur-zurich-sta-ch",
+          "automatiker-in-per-internationale-inbetriebnahmen-sta-personal-ag-winterthur",
+          "tecnico-a-per-messe-in-servizio-internazionali-sta-personal-ag-winterthur"
+        ],
         "de": [
           "automatiker-in-fur-internationale-inbetriebnahmen-winterthur-zurich-sta-ch"
         ],
-        "it": [
-          "automatiker-in-fur-internationale-inbetriebnahmen-winterthur-zurich-sta-ch",
-          "automatiker-in-per-internationale-inbetriebnahmen-sta-personal-ag-winterthur"
-        ],
         "en": [
-          "automatiker-in-fur-internationale-inbetriebnahmen-sta-personal-ag-winterthur"
+          "automatiker-in-fur-internationale-inbetriebnahmen-sta-personal-ag-winterthur",
+          "automation-technician-for-international-commissioning-sta-personal-ag-winterthur"
         ],
         "fr": [
-          "automatiker-in-fur-internationale-inbetriebnahmen-sta-personal-ag-winterthur"
+          "automatiker-in-fur-internationale-inbetriebnahmen-sta-personal-ag-winterthur",
+          "automaticien-automaticienne-pour-les-mises-en-service-internationales-sta-personal-ag-winterthur"
         ]
       },
       "previousSlugs": [
         "automatiker-in-fur-internationale-inbetriebnahmen-winterthur-zurich-sta-ch",
         "automatiker-in-fur-internationale-inbetriebnahmen-sta-personal-ag-winterthur",
-        "automatiker-in-per-internationale-inbetriebnahmen-sta-personal-ag-winterthur"
+        "automatiker-in-per-internationale-inbetriebnahmen-sta-personal-ag-winterthur",
+        "tecnico-a-per-messe-in-servizio-internazionali-sta-personal-ag-winterthur",
+        "automation-technician-for-international-commissioning-sta-personal-ag-winterthur",
+        "automaticien-automaticienne-pour-les-mises-en-service-internationales-sta-personal-ag-winterthur"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.134Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -129870,7 +130107,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.441Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.134Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-f16af4a333fb",
@@ -132274,12 +132512,12 @@
     },
     {
       "id": "sta-cd638bdf0d34",
-      "slug": "tecnico-a-per-impianti-di-automazione-sta-personal-ag-weinfelden",
+      "slug": "tecnico-a-per-impianti-di-automazione-sta-personal-ag-weinfelden-thurgau",
       "slugByLocale": {
-        "it": "tecnico-a-per-impianti-di-automazione-sta-personal-ag-weinfelden",
-        "en": "automation-technician-for-automation-systems-sta-personal-ag-weinfelden",
         "de": "automatiker-in-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
-        "fr": "automaticien-automaticienne-en-installations-d-automatisation-sta-personal-ag-weinfelden"
+        "it": "tecnico-a-per-impianti-di-automazione-sta-personal-ag-weinfelden-thurgau",
+        "en": "automation-technician-for-automation-systems-sta-personal-ag-weinfelden-thurgau",
+        "fr": "automaticien-automaticienne-en-installations-d-automatisation-sta-personal-ag-weinfelden-thurgau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -132322,26 +132560,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "automatiker-in-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch",
+          "automatiker-in-per-automatisierungsanlagen-sta-personal-ag-weinfelden",
+          "tecnico-a-per-impianti-di-automazione-sta-personal-ag-weinfelden"
+        ],
         "de": [
           "automatiker-in-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch"
         ],
-        "it": [
-          "automatiker-in-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch",
-          "automatiker-in-per-automatisierungsanlagen-sta-personal-ag-weinfelden"
-        ],
         "en": [
-          "automatiker-in-fur-automatisierungsanlagen-sta-personal-ag-weinfelden"
+          "automatiker-in-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
+          "automation-technician-for-automation-systems-sta-personal-ag-weinfelden"
         ],
         "fr": [
-          "automatiker-in-fur-automatisierungsanlagen-sta-personal-ag-weinfelden"
+          "automatiker-in-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
+          "automaticien-automaticienne-en-installations-d-automatisation-sta-personal-ag-weinfelden"
         ]
       },
       "previousSlugs": [
         "automatiker-in-fur-automatisierungsanlagen-weinfelden-thurgau-sta-ch",
         "automatiker-in-fur-automatisierungsanlagen-sta-personal-ag-weinfelden",
-        "automatiker-in-per-automatisierungsanlagen-sta-personal-ag-weinfelden"
+        "automatiker-in-per-automatisierungsanlagen-sta-personal-ag-weinfelden",
+        "tecnico-a-per-impianti-di-automazione-sta-personal-ag-weinfelden",
+        "automation-technician-for-automation-systems-sta-personal-ag-weinfelden",
+        "automaticien-automaticienne-en-installations-d-automatisation-sta-personal-ag-weinfelden"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.130Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -132360,7 +132603,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.432Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.130Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-5f0f1ea46956",
@@ -139419,11 +139663,11 @@
     },
     {
       "id": "sta-48b4dcc07860",
-      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach-zurich",
       "slugByLocale": {
-        "it": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach",
-        "en": "plant-and-equipment-fabricator-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach",
         "de": "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach",
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach-zurich",
+        "en": "plant-and-equipment-fabricator-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach-zurich",
         "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-le-traitement-laser-et-la-fabrication-cnc-sta-personal-ag"
       },
       "company": "STA Personal AG",
@@ -139467,15 +139711,17 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch",
+          "anlagen-e-apparatebauer-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach",
+          "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach"
+        ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch"
         ],
-        "it": [
-          "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch",
-          "anlagen-e-apparatebauer-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach"
-        ],
         "en": [
-          "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach"
+          "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach",
+          "plant-and-equipment-fabricator-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach"
         ],
         "fr": [
           "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach"
@@ -139484,9 +139730,10 @@
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-bulach-zurich-sta-ch",
         "anlagen-und-apparatebauer-in-fur-laserbearbeitung-und-cnc-fertigung-sta-personal-ag-bulach",
-        "anlagen-e-apparatebauer-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach"
+        "anlagen-e-apparatebauer-in-per-laserbearbeitung-e-cnc-fertigung-sta-personal-ag-bulach",
+        "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-laser-e-la-produzione-cnc-sta-personal-ag-bulach",
+        "plant-and-equipment-fabricator-for-laser-processing-and-cnc-manufacturing-sta-personal-ag-bulach"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.116Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -139505,7 +139752,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.404Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.116Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-4c4366d207cc",
@@ -140204,12 +140452,12 @@
     },
     {
       "id": "sta-89ac1ff651cb",
-      "slug": "anlagen-e-apparatebauer-in-per-cnc-abkantpresse-sta-personal-ag-willisau",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-pressa-piegatrice-cnc-sta-personal-ag-willisau-luzern",
       "slugByLocale": {
-        "it": "anlagen-e-apparatebauer-in-per-cnc-abkantpresse-sta-personal-ag-willisau",
-        "en": "plant-and-equipment-fabricator-for-cnc-press-brake-work-sta-personal-ag-willisau",
         "de": "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-sta-personal-ag-willisau",
-        "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-presse-plieuse-cnc-sta-personal-ag-willisau"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-pressa-piegatrice-cnc-sta-personal-ag-willisau-luzern",
+        "en": "plant-and-equipment-fabricator-for-cnc-press-brake-work-sta-personal-ag-willisau-luzern",
+        "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-presse-plieuse-cnc-sta-personal-ag-willisau-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -140252,23 +140500,28 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch",
+          "anlagen-e-apparatebauer-in-per-cnc-abkantpresse-sta-personal-ag-willisau"
+        ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch"
         ],
-        "it": [
-          "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch"
-        ],
         "en": [
-          "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch",
+          "plant-and-equipment-fabricator-for-cnc-press-brake-work-sta-personal-ag-willisau"
         ],
         "fr": [
-          "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch",
+          "constructeur-constructrice-d-installations-et-d-appareils-pour-presse-plieuse-cnc-sta-personal-ag-willisau"
         ]
       },
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-cnc-abkantpresse-willisau-luzern-sta-ch",
+        "anlagen-e-apparatebauer-in-per-cnc-abkantpresse-sta-personal-ag-willisau",
+        "plant-and-equipment-fabricator-for-cnc-press-brake-work-sta-personal-ag-willisau",
+        "constructeur-constructrice-d-installations-et-d-appareils-pour-presse-plieuse-cnc-sta-personal-ag-willisau"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.103Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -140287,13 +140540,14 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.364Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.103Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-8fc45492d098",
-      "slug": "anlagen-e-apparatebauer-in-per-cnc-abkantpressen-sta-personal-ag-wil-sg",
+      "slug": "costruttore-costruttrice-di-impianti-e-apparecchi-per-presse-piegatrici-cnc-sta-personal-ag-wil-sg-st-gallen",
       "slugByLocale": {
-        "it": "anlagen-e-apparatebauer-in-per-cnc-abkantpressen-sta-personal-ag-wil-sg",
+        "it": "costruttore-costruttrice-di-impianti-e-apparecchi-per-presse-piegatrici-cnc-sta-personal-ag-wil-sg-st-gallen",
         "en": "plant-and-apparatus-builder-for-cnc-press-brakes-sta-personal-ag-wil-sg",
         "de": "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-wil-sg-st-gallen-sta-ch",
         "fr": "constructeur-trice-d-installations-et-d-appareils-pour-presses-plieuses-cnc-sta-personal-ag-wil-sg"
@@ -140343,7 +140597,8 @@
           "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-sta-personal-ag-wil-sg"
         ],
         "it": [
-          "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-wil-sg-st-gallen-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-wil-sg-st-gallen-sta-ch",
+          "anlagen-e-apparatebauer-in-per-cnc-abkantpressen-sta-personal-ag-wil-sg"
         ],
         "en": [
           "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-wil-sg-st-gallen-sta-ch"
@@ -140354,7 +140609,8 @@
       },
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-wil-sg-st-gallen-sta-ch",
-        "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-sta-personal-ag-wil-sg"
+        "anlagen-und-apparatebauer-in-fur-cnc-abkantpressen-sta-personal-ag-wil-sg",
+        "anlagen-e-apparatebauer-in-per-cnc-abkantpressen-sta-personal-ag-wil-sg"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.362Z",
       "salaryMin": 57500,
@@ -141271,11 +141527,11 @@
     },
     {
       "id": "sta-b8a4e2f9d17d",
-      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-lavori-di-piegatura-e-saldatura-sta-personal-ag-dielsdorf",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-lavori-di-piegatura-e-saldatura-sta-personal-ag-dielsdorf-zurich",
       "slugByLocale": {
-        "it": "costruttore-trice-di-impianti-e-apparecchi-per-lavori-di-piegatura-e-saldatura-sta-personal-ag-dielsdorf",
-        "en": "plant-and-equipment-fabricator-for-bending-and-welding-work-sta-personal-ag-dielsdorf",
         "de": "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-sta-personal-ag-dielsdorf",
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-lavori-di-piegatura-e-saldatura-sta-personal-ag-dielsdorf-zurich",
+        "en": "plant-and-equipment-fabricator-for-bending-and-welding-work-sta-personal-ag-dielsdorf-zurich",
         "fr": "constructeur-constructrice-d-installations-et-d-appareils-pour-travaux-de-pliage-et-de-soudage-sta-personal-ag-dielsdorf"
       },
       "company": "STA Personal AG",
@@ -141319,15 +141575,17 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-dielsdorf-zurich-sta-ch",
+          "anlagen-e-apparatebauer-in-per-abkant-e-schweissarbeiten-sta-personal-ag-dielsdorf",
+          "costruttore-trice-di-impianti-e-apparecchi-per-lavori-di-piegatura-e-saldatura-sta-personal-ag-dielsdorf"
+        ],
         "de": [
           "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-dielsdorf-zurich-sta-ch"
         ],
-        "it": [
-          "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-dielsdorf-zurich-sta-ch",
-          "anlagen-e-apparatebauer-in-per-abkant-e-schweissarbeiten-sta-personal-ag-dielsdorf"
-        ],
         "en": [
-          "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-sta-personal-ag-dielsdorf"
+          "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-sta-personal-ag-dielsdorf",
+          "plant-and-equipment-fabricator-for-bending-and-welding-work-sta-personal-ag-dielsdorf"
         ],
         "fr": [
           "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-sta-personal-ag-dielsdorf"
@@ -141336,9 +141594,10 @@
       "previousSlugs": [
         "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-dielsdorf-zurich-sta-ch",
         "anlagen-und-apparatebauer-in-fur-abkant-und-schweissarbeiten-sta-personal-ag-dielsdorf",
-        "anlagen-e-apparatebauer-in-per-abkant-e-schweissarbeiten-sta-personal-ag-dielsdorf"
+        "anlagen-e-apparatebauer-in-per-abkant-e-schweissarbeiten-sta-personal-ag-dielsdorf",
+        "costruttore-trice-di-impianti-e-apparecchi-per-lavori-di-piegatura-e-saldatura-sta-personal-ag-dielsdorf",
+        "plant-and-equipment-fabricator-for-bending-and-welding-work-sta-personal-ag-dielsdorf"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.101Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -141357,7 +141616,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.360Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.101Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-91ccabddb216",
@@ -142156,12 +142416,12 @@
     },
     {
       "id": "sta-825e4b7232d5",
-      "slug": "imbianchino-a-per-ambienti-interni-nell-ambito-di-centrali-elettriche-sta-personal-ag-solothurn",
+      "slug": "imbianchino-a-per-ambienti-interni-nell-ambito-di-centrali-elettriche-sta-personal-ag-gosgen-solothurn",
       "slugByLocale": {
-        "it": "imbianchino-a-per-ambienti-interni-nell-ambito-di-centrali-elettriche-sta-personal-ag-solothurn",
-        "en": "painter-for-interior-areas-in-a-power-plant-environment-sta-personal-ag-solothurn",
         "de": "maler-in-fur-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn",
-        "fr": "peintre-pour-les-espaces-interieurs-dans-l-environnement-d-une-centrale-electrique-sta-personal-ag-solothurn"
+        "it": "imbianchino-a-per-ambienti-interni-nell-ambito-di-centrali-elettriche-sta-personal-ag-gosgen-solothurn",
+        "en": "painter-for-interior-areas-in-a-power-plant-environment-sta-personal-ag-gosgen-solothurn",
+        "fr": "peintre-pour-les-espaces-interieurs-dans-l-environnement-d-une-centrale-electrique-sta-personal-ag-gosgen-solothurn"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -142204,26 +142464,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "maler-in-fur-innenbereiche-im-kraftwerksumfeld-gosgen-solothurn-sta-ch",
+          "maler-in-per-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn",
+          "imbianchino-a-per-ambienti-interni-nell-ambito-di-centrali-elettriche-sta-personal-ag-solothurn"
+        ],
         "de": [
           "maler-in-fur-innenbereiche-im-kraftwerksumfeld-gosgen-solothurn-sta-ch"
         ],
-        "it": [
-          "maler-in-fur-innenbereiche-im-kraftwerksumfeld-gosgen-solothurn-sta-ch",
-          "maler-in-per-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn"
-        ],
         "en": [
-          "maler-in-fur-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn"
+          "maler-in-fur-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn",
+          "painter-for-interior-areas-in-a-power-plant-environment-sta-personal-ag-solothurn"
         ],
         "fr": [
-          "maler-in-fur-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn"
+          "maler-in-fur-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn",
+          "peintre-pour-les-espaces-interieurs-dans-l-environnement-d-une-centrale-electrique-sta-personal-ag-solothurn"
         ]
       },
       "previousSlugs": [
         "maler-in-fur-innenbereiche-im-kraftwerksumfeld-gosgen-solothurn-sta-ch",
         "maler-in-fur-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn",
-        "maler-in-per-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn"
+        "maler-in-per-innenbereiche-im-kraftwerksumfeld-sta-personal-ag-solothurn",
+        "imbianchino-a-per-ambienti-interni-nell-ambito-di-centrali-elettriche-sta-personal-ag-solothurn",
+        "painter-for-interior-areas-in-a-power-plant-environment-sta-personal-ag-solothurn",
+        "peintre-pour-les-espaces-interieurs-dans-l-environnement-d-une-centrale-electrique-sta-personal-ag-solothurn"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.099Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -142242,7 +142507,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.352Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.099Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-b60e628c8b5c",
@@ -153284,11 +153550,11 @@
     },
     {
       "id": "sta-227256d25f9f",
-      "slug": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggio-e-lavori-di-saldatura-sta-personal-ag-kulm",
+      "slug": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggio-e-lavori-di-saldatura-sta-personal-ag-kulm-aargau",
       "slugByLocale": {
-        "it": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggio-e-lavori-di-saldatura-sta-personal-ag-kulm",
-        "en": "metal-fabricator-assistant-for-installation-and-welding-work-sta-personal-ag-kulm",
         "de": "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-sta-personal-ag-kulm",
+        "it": "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggio-e-lavori-di-saldatura-sta-personal-ag-kulm-aargau",
+        "en": "metal-fabricator-assistant-for-installation-and-welding-work-sta-personal-ag-kulm-aargau",
         "fr": "constructeur-metallique-constructrice-metallique-aide-pour-le-montage-et-les-travaux-de-soudage-sta-personal-ag-kulm"
       },
       "company": "STA Personal AG",
@@ -153332,15 +153598,17 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-kulm-aargau-sta-ch",
+          "metallbauer-in-hilfsarbeiter-in-per-montage-e-schweissarbeiten-sta-personal-ag-kulm",
+          "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggio-e-lavori-di-saldatura-sta-personal-ag-kulm"
+        ],
         "de": [
           "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-kulm-aargau-sta-ch"
         ],
-        "it": [
-          "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-kulm-aargau-sta-ch",
-          "metallbauer-in-hilfsarbeiter-in-per-montage-e-schweissarbeiten-sta-personal-ag-kulm"
-        ],
         "en": [
-          "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-sta-personal-ag-kulm"
+          "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-sta-personal-ag-kulm",
+          "metal-fabricator-assistant-for-installation-and-welding-work-sta-personal-ag-kulm"
         ],
         "fr": [
           "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-sta-personal-ag-kulm"
@@ -153349,9 +153617,10 @@
       "previousSlugs": [
         "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-kulm-aargau-sta-ch",
         "metallbauer-in-hilfsarbeiter-in-fur-montage-und-schweissarbeiten-sta-personal-ag-kulm",
-        "metallbauer-in-hilfsarbeiter-in-per-montage-e-schweissarbeiten-sta-personal-ag-kulm"
+        "metallbauer-in-hilfsarbeiter-in-per-montage-e-schweissarbeiten-sta-personal-ag-kulm",
+        "carpentiere-a-metallico-a-operaio-a-ausiliario-a-per-montaggio-e-lavori-di-saldatura-sta-personal-ag-kulm",
+        "metal-fabricator-assistant-for-installation-and-welding-work-sta-personal-ag-kulm"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.080Z",
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -153370,7 +153639,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.314Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.080Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-1e7f60ad9155",
@@ -154696,9 +154966,9 @@
     },
     {
       "id": "sta-18e903f0b437",
-      "slug": "schreiner-in-per-produktion-e-fensterbau-sta-personal-ag-hochdorf",
+      "slug": "falegname-per-produzione-e-costruzione-di-finestre-sta-personal-ag-hochdorf",
       "slugByLocale": {
-        "it": "schreiner-in-per-produktion-e-fensterbau-sta-personal-ag-hochdorf",
+        "it": "falegname-per-produzione-e-costruzione-di-finestre-sta-personal-ag-hochdorf",
         "en": "joiner-for-production-and-window-construction-sta-personal-ag-hochdorf",
         "de": "schreiner-in-fur-produktion-und-fensterbau-hochdorf-luzern-sta-ch",
         "fr": "menuisier-ere-pour-la-production-et-la-fabrication-de-fenetres-sta-personal-ag-hochdorf"
@@ -154748,7 +155018,8 @@
           "schreiner-in-fur-produktion-und-fensterbau-sta-personal-ag-hochdorf"
         ],
         "it": [
-          "schreiner-in-fur-produktion-und-fensterbau-hochdorf-luzern-sta-ch"
+          "schreiner-in-fur-produktion-und-fensterbau-hochdorf-luzern-sta-ch",
+          "schreiner-in-per-produktion-e-fensterbau-sta-personal-ag-hochdorf"
         ],
         "en": [
           "schreiner-in-fur-produktion-und-fensterbau-hochdorf-luzern-sta-ch"
@@ -154759,7 +155030,8 @@
       },
       "previousSlugs": [
         "schreiner-in-fur-produktion-und-fensterbau-hochdorf-luzern-sta-ch",
-        "schreiner-in-fur-produktion-und-fensterbau-sta-personal-ag-hochdorf"
+        "schreiner-in-fur-produktion-und-fensterbau-sta-personal-ag-hochdorf",
+        "schreiner-in-per-produktion-e-fensterbau-sta-personal-ag-hochdorf"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.313Z",
       "salaryMin": 69500,
@@ -154784,9 +155056,9 @@
     },
     {
       "id": "sta-e9dc9b7c8e6b",
-      "slug": "schreiner-in-per-rusterei-e-produktion-sta-personal-ag-hochdorf",
+      "slug": "falegname-per-attrezzaggio-e-produzione-sta-personal-ag-hochdorf",
       "slugByLocale": {
-        "it": "schreiner-in-per-rusterei-e-produktion-sta-personal-ag-hochdorf",
+        "it": "falegname-per-attrezzaggio-e-produzione-sta-personal-ag-hochdorf",
         "en": "joiner-for-preparation-and-production-sta-personal-ag-hochdorf",
         "de": "schreiner-in-fur-rusterei-und-produktion-hochdorf-luzern-sta-ch",
         "fr": "menuisier-ere-pour-la-preparation-et-la-production-sta-personal-ag-hochdorf"
@@ -154836,7 +155108,8 @@
           "schreiner-in-fur-rusterei-und-produktion-sta-personal-ag-hochdorf"
         ],
         "it": [
-          "schreiner-in-fur-rusterei-und-produktion-hochdorf-luzern-sta-ch"
+          "schreiner-in-fur-rusterei-und-produktion-hochdorf-luzern-sta-ch",
+          "schreiner-in-per-rusterei-e-produktion-sta-personal-ag-hochdorf"
         ],
         "en": [
           "schreiner-in-fur-rusterei-und-produktion-hochdorf-luzern-sta-ch"
@@ -154847,7 +155120,8 @@
       },
       "previousSlugs": [
         "schreiner-in-fur-rusterei-und-produktion-hochdorf-luzern-sta-ch",
-        "schreiner-in-fur-rusterei-und-produktion-sta-personal-ag-hochdorf"
+        "schreiner-in-fur-rusterei-und-produktion-sta-personal-ag-hochdorf",
+        "schreiner-in-per-rusterei-e-produktion-sta-personal-ag-hochdorf"
       ],
       "firstSeenAt": "2026-12-03T22:06:16.313Z",
       "salaryMin": 69500,
@@ -158302,12 +158576,12 @@
     },
     {
       "id": "sta-1857e7346305",
-      "slug": "giardiniere-a-eba-per-la-manutenzione-dei-giardini-sta-personal-ag-langenthal",
+      "slug": "giardiniere-a-eba-per-la-manutenzione-dei-giardini-sta-personal-ag-langenthal-bern",
       "slugByLocale": {
-        "it": "giardiniere-a-eba-per-la-manutenzione-dei-giardini-sta-personal-ag-langenthal",
-        "en": "eba-gardener-for-garden-maintenance-sta-personal-ag-langenthal",
         "de": "gartner-in-eba-fur-gartenunterhalt-sta-personal-ag-langenthal",
-        "fr": "jardinier-jardiniere-afp-pour-l-entretien-des-jardins-sta-personal-ag-langenthal"
+        "it": "giardiniere-a-eba-per-la-manutenzione-dei-giardini-sta-personal-ag-langenthal-bern",
+        "en": "eba-gardener-for-garden-maintenance-sta-personal-ag-langenthal-bern",
+        "fr": "jardinier-jardiniere-afp-pour-l-entretien-des-jardins-sta-personal-ag-langenthal-bern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -158350,26 +158624,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "gartner-in-eba-fur-gartenunterhalt-langenthal-bern-sta-ch",
+          "gartner-in-afp-per-gartenunterhalt-sta-personal-ag-langenthal",
+          "giardiniere-a-eba-per-la-manutenzione-dei-giardini-sta-personal-ag-langenthal"
+        ],
         "de": [
           "gartner-in-eba-fur-gartenunterhalt-langenthal-bern-sta-ch"
         ],
-        "it": [
-          "gartner-in-eba-fur-gartenunterhalt-langenthal-bern-sta-ch",
-          "gartner-in-afp-per-gartenunterhalt-sta-personal-ag-langenthal"
-        ],
         "en": [
-          "gartner-in-eba-fur-gartenunterhalt-sta-personal-ag-langenthal"
+          "gartner-in-eba-fur-gartenunterhalt-sta-personal-ag-langenthal",
+          "eba-gardener-for-garden-maintenance-sta-personal-ag-langenthal"
         ],
         "fr": [
-          "gartner-in-eba-fur-gartenunterhalt-sta-personal-ag-langenthal"
+          "gartner-in-eba-fur-gartenunterhalt-sta-personal-ag-langenthal",
+          "jardinier-jardiniere-afp-pour-l-entretien-des-jardins-sta-personal-ag-langenthal"
         ]
       },
       "previousSlugs": [
         "gartner-in-eba-fur-gartenunterhalt-langenthal-bern-sta-ch",
         "gartner-in-eba-fur-gartenunterhalt-sta-personal-ag-langenthal",
-        "gartner-in-afp-per-gartenunterhalt-sta-personal-ag-langenthal"
+        "gartner-in-afp-per-gartenunterhalt-sta-personal-ag-langenthal",
+        "giardiniere-a-eba-per-la-manutenzione-dei-giardini-sta-personal-ag-langenthal",
+        "eba-gardener-for-garden-maintenance-sta-personal-ag-langenthal",
+        "jardinier-jardiniere-afp-pour-l-entretien-des-jardins-sta-personal-ag-langenthal"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.070Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -158388,16 +158667,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.296Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.070Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-69b2e2894252",
-      "slug": "giardiniere-a-per-la-manutenzione-dei-giardini-e-la-cura-degli-alberi-sta-personal-ag-langenthal",
+      "slug": "giardiniere-a-per-la-manutenzione-dei-giardini-e-la-cura-degli-alberi-sta-personal-ag-langenthal-bern",
       "slugByLocale": {
-        "it": "giardiniere-a-per-la-manutenzione-dei-giardini-e-la-cura-degli-alberi-sta-personal-ag-langenthal",
-        "en": "gardener-for-garden-maintenance-and-tree-care-sta-personal-ag-langenthal",
         "de": "gartner-in-fur-gartenunterhalt-und-baumpflege-sta-personal-ag-langenthal",
-        "fr": "jardinier-jardiniere-pour-l-entretien-des-jardins-et-les-soins-aux-arbres-sta-personal-ag-langenthal"
+        "it": "giardiniere-a-per-la-manutenzione-dei-giardini-e-la-cura-degli-alberi-sta-personal-ag-langenthal-bern",
+        "en": "gardener-for-garden-maintenance-and-tree-care-sta-personal-ag-langenthal-bern",
+        "fr": "jardinier-jardiniere-pour-l-entretien-des-jardins-et-les-soins-aux-arbres-sta-personal-ag-langenthal-bern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -158440,26 +158720,31 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "gartner-in-fur-gartenunterhalt-und-baumpflege-langenthal-bern-sta-ch",
+          "gartner-in-per-gartenunterhalt-e-baumpflege-sta-personal-ag-langenthal",
+          "giardiniere-a-per-la-manutenzione-dei-giardini-e-la-cura-degli-alberi-sta-personal-ag-langenthal"
+        ],
         "de": [
           "gartner-in-fur-gartenunterhalt-und-baumpflege-langenthal-bern-sta-ch"
         ],
-        "it": [
-          "gartner-in-fur-gartenunterhalt-und-baumpflege-langenthal-bern-sta-ch",
-          "gartner-in-per-gartenunterhalt-e-baumpflege-sta-personal-ag-langenthal"
-        ],
         "en": [
-          "gartner-in-fur-gartenunterhalt-und-baumpflege-sta-personal-ag-langenthal"
+          "gartner-in-fur-gartenunterhalt-und-baumpflege-sta-personal-ag-langenthal",
+          "gardener-for-garden-maintenance-and-tree-care-sta-personal-ag-langenthal"
         ],
         "fr": [
-          "gartner-in-fur-gartenunterhalt-und-baumpflege-sta-personal-ag-langenthal"
+          "gartner-in-fur-gartenunterhalt-und-baumpflege-sta-personal-ag-langenthal",
+          "jardinier-jardiniere-pour-l-entretien-des-jardins-et-les-soins-aux-arbres-sta-personal-ag-langenthal"
         ]
       },
       "previousSlugs": [
         "gartner-in-fur-gartenunterhalt-und-baumpflege-langenthal-bern-sta-ch",
         "gartner-in-fur-gartenunterhalt-und-baumpflege-sta-personal-ag-langenthal",
-        "gartner-in-per-gartenunterhalt-e-baumpflege-sta-personal-ag-langenthal"
+        "gartner-in-per-gartenunterhalt-e-baumpflege-sta-personal-ag-langenthal",
+        "giardiniere-a-per-la-manutenzione-dei-giardini-e-la-cura-degli-alberi-sta-personal-ag-langenthal",
+        "gardener-for-garden-maintenance-and-tree-care-sta-personal-ag-langenthal",
+        "jardinier-jardiniere-pour-l-entretien-des-jardins-et-les-soins-aux-arbres-sta-personal-ag-langenthal"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.071Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -158478,7 +158763,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:18:23.296Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T22:19:18.706Z"
+      "firstSeenAt": "2026-12-04T10:26:24.071Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "sta-9fa7f78d33ea",
@@ -159695,12 +159981,12 @@
     },
     {
       "id": "sta-89d56fb1b94d",
-      "slug": "installatore-trice-elettrico-a-in-hilfsarbeiter-in-per-beleuchtungssysteme-sta-personal-ag-zofingen",
+      "slug": "installatore-trice-elettrico-a-operaio-a-ausiliario-a-per-sistemi-di-illuminazione-sta-personal-ag-zofingen-aargau",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-hilfsarbeiter-in-per-beleuchtungssysteme-sta-personal-ag-zofingen",
-        "en": "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-sta-personal-ag-zofingen",
         "de": "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-zofingen-aargau-sta-ch",
-        "fr": "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-sta-personal-ag-zofingen"
+        "it": "installatore-trice-elettrico-a-operaio-a-ausiliario-a-per-sistemi-di-illuminazione-sta-personal-ag-zofingen-aargau",
+        "en": "electrical-installer-helper-for-lighting-systems-sta-personal-ag-zofingen-aargau",
+        "fr": "installateur-electricien-installatrice-electricienne-aide-pour-systemes-d-eclairage-sta-personal-ag-zofingen-aargau"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -159743,18 +160029,25 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "it": [
+          "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-zofingen-aargau-sta-ch",
+          "installatore-trice-elettrico-a-in-hilfsarbeiter-in-per-beleuchtungssysteme-sta-personal-ag-zofingen"
+        ],
         "de": [
           "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-sta-personal-ag-zofingen"
         ],
-        "it": [
-          "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-zofingen-aargau-sta-ch"
+        "en": [
+          "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-sta-personal-ag-zofingen"
+        ],
+        "fr": [
+          "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-sta-personal-ag-zofingen"
         ]
       },
       "previousSlugs": [
         "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-zofingen-aargau-sta-ch",
-        "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-sta-personal-ag-zofingen"
+        "elektroinstallateur-in-hilfsarbeiter-in-fur-beleuchtungssysteme-sta-personal-ag-zofingen",
+        "installatore-trice-elettrico-a-in-hilfsarbeiter-in-per-beleuchtungssysteme-sta-personal-ag-zofingen"
       ],
-      "firstSeenAt": "2026-12-04T10:26:24.067Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -159772,7 +160065,8 @@
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:18:23.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:26:24.067Z"
     },
     {
       "id": "sta-af0cefd0d4ce",
@@ -162903,8 +163197,8 @@
       "slugByLocale": {
         "de": "polymechaniker-in-montage-fur-technische-anlagen-sta-personal-ag-hochdorf",
         "it": "polimeccanico-a-montaggio-di-impianti-tecnici-sta-personal-ag-hochdorf",
-        "en": "polymechaniker-in-montage-fur-technische-anlagen-hochdorf-luzern-sta-ch",
-        "fr": "polymechaniker-in-montage-fur-technische-anlagen-hochdorf-luzern-sta-ch"
+        "en": "polymechanic-assembly-of-technical-systems-sta-personal-ag-hochdorf-luzern",
+        "fr": "polymecanicien-ne-montage-d-installations-techniques-sta-personal-ag-hochdorf-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -162954,6 +163248,12 @@
           "polymechaniker-in-montage-per-technische-anlagen-sta-personal-ag-hochdorf"
         ],
         "de": [
+          "polymechaniker-in-montage-fur-technische-anlagen-hochdorf-luzern-sta-ch"
+        ],
+        "en": [
+          "polymechaniker-in-montage-fur-technische-anlagen-hochdorf-luzern-sta-ch"
+        ],
+        "fr": [
           "polymechaniker-in-montage-fur-technische-anlagen-hochdorf-luzern-sta-ch"
         ]
       },

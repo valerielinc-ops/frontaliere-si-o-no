@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "mobiliar-85649f85efa1",
-      "slug": "schadenspezialist-w-m-die-mobiliar-glattpark",
+      "slug": "specialista-di-danni-m-f-die-mobiliar-glattpark",
       "slugByLocale": {
-        "it": "schadenspezialist-w-m-die-mobiliar-glattpark",
-        "en": "schadenspezialist-w-m-die-mobiliar-glattpark",
         "de": "schadenspezialist-w-m-mobiliar-ch",
+        "it": "specialista-di-danni-m-f-die-mobiliar-glattpark",
+        "en": "schadenspezialist-w-m-die-mobiliar-glattpark",
         "fr": "schadenspezialist-w-m-die-mobiliar-glattpark"
       },
       "company": "die Mobiliar",
@@ -67,15 +67,15 @@
         ]
       },
       "sfJobId": "1458361374",
+      "previousSlugsByLocale": {
+        "it": [
+          "schadenspezialist-w-m-mobiliar-ch",
+          "schadenspezialist-w-m-die-mobiliar-glattpark"
+        ]
+      },
       "previousSlugs": [
         "schadenspezialist-w-m-mobiliar-ch"
       ],
-      "previousSlugsByLocale": {
-        "it": [
-          "schadenspezialist-w-m-mobiliar-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T09:16:41.869Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -92,16 +92,17 @@
       "streetAddress": "Glattpark",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:19:54.205Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:16:41.869Z"
     },
     {
       "id": "mobiliar-7205cd81f720",
-      "slug": "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden",
+      "slug": "collaboratore-del-supporto-alle-vendite-con-cuore-m-f-die-mobiliar-weinfelden",
       "slugByLocale": {
-        "it": "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden",
-        "en": "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden",
         "de": "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch",
-        "fr": "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
+        "it": "collaboratore-del-supporto-alle-vendite-con-cuore-m-f-die-mobiliar-weinfelden",
+        "en": "sales-support-staff-with-heart-m-f-die-mobiliar-weinfelden",
+        "fr": "support-commercial-avec-coeur-h-f-die-mobiliar-weinfelden"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -161,15 +162,22 @@
         ]
       },
       "sfJobId": "1164035055",
-      "previousSlugs": [
-        "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch"
+          "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch",
+          "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
+        ],
+        "en": [
+          "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
+        ],
+        "fr": [
+          "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:16:41.080Z",
+      "previousSlugs": [
+        "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch",
+        "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
+      ],
       "salaryMin": 68500,
       "salaryMax": 105000,
       "salarySource": "estimated",
@@ -187,7 +195,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:19:53.338Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:16:41.080Z"
     },
     {
       "id": "mobiliar-9d7b97afdc12",

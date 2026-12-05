@@ -209,7 +209,7 @@
       "slugByLocale": {
         "it": "cassiere-engadin-st-moritz-mountains-ag-st-moritz",
         "en": "cashiers-engadin-st-moritz-mountains-ag-st-moritz",
-        "de": "kassierer-7500-st-moritz-mountains-ch-ch",
+        "de": "kassierer-engadin-st-moritz-mountains-ag-st-moritz",
         "fr": "tresoriers-engadin-st-moritz-mountains-ag-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -254,9 +254,7 @@
       "applyUrl": "https://www.mountains.ch/de/offene-stellen/kassierer",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "kassierer-7500-st-moritz-mountains-ch-ch"
-      ],
+      "firstSeenAt": "2026-12-03T21:40:47.896Z",
       "previousSlugsByLocale": {
         "it": [
           "kassierer-7500-st-moritz-mountains-ch-ch"
@@ -266,9 +264,14 @@
         ],
         "fr": [
           "kassierer-7500-st-moritz-mountains-ch-ch"
+        ],
+        "de": [
+          "kassierer-7500-st-moritz-mountains-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:40:47.896Z",
+      "previousSlugs": [
+        "kassierer-7500-st-moritz-mountains-ch-ch"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",

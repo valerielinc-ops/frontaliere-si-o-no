@@ -436,7 +436,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers",
         "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers",
-        "de": "oberarztin-oberarzt-psgn-pfafers",
+        "de": "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers",
         "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -486,6 +486,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-psgn-pfafers"
+        ],
+        "de": [
           "oberarztin-oberarzt-psgn-pfafers"
         ]
       },
@@ -770,7 +773,7 @@
       "slugByLocale": {
         "it": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
         "en": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
-        "de": "schreinerin-schreiner-psgn-pfafers",
+        "de": "schreinerin-schreiner-psychiatrie-st-gallen-pfafers",
         "fr": "charpentier-charpentier-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -815,9 +818,7 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/schreinerin-schreiner/e04d767a-fb02-42f9-b41e-41e6a6c798cf",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreinerin-schreiner-psgn-pfafers"
-      ],
+      "firstSeenAt": "2026-12-03T21:24:20.977Z",
       "previousSlugsByLocale": {
         "it": [
           "schreinerin-schreiner-psgn-pfafers"
@@ -827,9 +828,14 @@
         ],
         "fr": [
           "schreinerin-schreiner-psgn-pfafers"
+        ],
+        "de": [
+          "schreinerin-schreiner-psgn-pfafers"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:24:20.977Z",
+      "previousSlugs": [
+        "schreinerin-schreiner-psgn-pfafers"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",

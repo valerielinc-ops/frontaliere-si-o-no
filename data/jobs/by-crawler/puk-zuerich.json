@@ -4070,12 +4070,12 @@
     },
     {
       "id": "puk-zuerich-24a14a0f3a18",
-      "slug": "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau",
+      "slug": "terapeuta-d-arte-terapeuta-d-arte-in-formazione-psychiatrische-universitatsklinik-zurich-rheinau",
       "slugByLocale": {
-        "it": "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau",
-        "en": "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
-        "fr": "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
+        "it": "terapeuta-d-arte-terapeuta-d-arte-in-formazione-psychiatrische-universitatsklinik-zurich-rheinau",
+        "en": "art-therapist-art-therapist-in-training-psychiatrische-universitatsklinik-zurich-rheinau",
+        "de": "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau",
+        "fr": "art-therapeute-art-therapeute-en-formation-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -4128,7 +4128,17 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
+          "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
+        ],
+        "en": [
+          "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
+        ],
+        "de": [
           "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau"
+        ],
+        "fr": [
+          "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
         ]
       },
       "firstSeenAt": "2026-12-03T21:22:48.568Z",

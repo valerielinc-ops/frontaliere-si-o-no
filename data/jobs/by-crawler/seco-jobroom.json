@@ -405,9 +405,9 @@
       "id": "seco-jobroom-1250a2e9-b17a-4a6f-a5c8-2dbc107e16a2",
       "slug": "operatore-macchina-a-2-strati-m-f-d-100-workmanagement-ag-landquart-1250a2e9",
       "slugByLocale": {
+        "de": "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9",
         "it": "operatore-macchina-a-2-strati-m-f-d-100-workmanagement-ag-landquart-1250a2e9",
         "en": "machine-operator-2-layer-m-f-d-100-workmanagement-ag-landquart-1250a2e9",
-        "de": "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9",
         "fr": "machine-operateur-2-couches-h-f-d-100-workmanagement-ag-landquart-1250a2e9"
       },
       "slugDisambiguator": "1250a2e9",
@@ -454,21 +454,6 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
-        ],
-        "en": [
-          "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
-        ],
-        "fr": [
-          "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
-        ]
-      },
-      "previousSlugs": [
-        "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -485,7 +470,22 @@
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
+        ],
+        "en": [
+          "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
+        ],
+        "fr": [
+          "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
+        ]
+      },
+      "previousSlugs": [
+        "maschinenfuhrer-2-schicht-m-w-d-100-workmanagement-ag-landquart-1250a2e9"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-1ca9d3a5-120f-4738-995f-a4d17fe8b93c",
@@ -645,10 +645,10 @@
       "id": "seco-jobroom-30279081-d41f-46c7-89b8-e82847f8d6c7",
       "slug": "assistente-alla-persona-bardou-cedric-sion-30279081",
       "slugByLocale": {
-        "it": "assistente-alla-persona-bardou-cedric-sion-30279081",
-        "en": "auxiliaire-de-vie-bardou-cedric-sion-30279081",
         "de": "auxiliaire-de-vie-bardou-cedric-sion-30279081",
-        "fr": "auxiliaire-de-vie-bardou-cedric-sion-30279081"
+        "it": "assistente-alla-persona-bardou-cedric-sion-30279081",
+        "en": "home-care-assistant-bardou-cedric-sion-30279081",
+        "fr": "aide-a-domicile-bardou-cedric-sion-30279081"
       },
       "slugDisambiguator": "30279081",
       "company": "Bardou Cédric",
@@ -695,17 +695,22 @@
       "validThrough": "2027-03-04T21:44:37.037Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "auxiliaire-de-vie-bardou-cedric-sion-30279081",
-        "auxiliaire-de-vie-bardou-cedric-sion"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "auxiliaire-de-vie-bardou-cedric-sion-30279081",
           "auxiliaire-de-vie-bardou-cedric-sion"
+        ],
+        "en": [
+          "auxiliaire-de-vie-bardou-cedric-sion-30279081"
+        ],
+        "fr": [
+          "auxiliaire-de-vie-bardou-cedric-sion-30279081"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugs": [
+        "auxiliaire-de-vie-bardou-cedric-sion-30279081",
+        "auxiliaire-de-vie-bardou-cedric-sion"
+      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -721,7 +726,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-340d2660-54e2-4a9b-9547-f3aa9f3f0a3e",
@@ -1222,10 +1228,10 @@
       "id": "seco-jobroom-6646ef80-0b6e-482d-85bd-00580fc40059",
       "slug": "assistente-medico-m-f-pure-clinic-sion-sion-6646ef80",
       "slugByLocale": {
+        "fr": "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80",
         "it": "assistente-medico-m-f-pure-clinic-sion-sion-6646ef80",
         "en": "medical-assistant-m-f-pure-clinic-sion-sion-6646ef80",
-        "de": "medizinische-assistenz-m-w-pure-clinic-sion-sion-6646ef80",
-        "fr": "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
+        "de": "medizinische-assistenz-m-w-pure-clinic-sion-sion-6646ef80"
       },
       "slugDisambiguator": "6646ef80",
       "company": "Pure Clinic Sion",
@@ -1272,21 +1278,6 @@
       "validThrough": "2027-01-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
-        ],
-        "en": [
-          "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
-        ],
-        "de": [
-          "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
-        ]
-      },
-      "previousSlugs": [
-        "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -1302,7 +1293,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
+        ],
+        "en": [
+          "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
+        ],
+        "de": [
+          "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
+        ]
+      },
+      "previousSlugs": [
+        "assistante-medicale-h-f-pure-clinic-sion-sion-6646ef80"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-68ca1be6-bb5f-4907-a53c-0b0b66334ea6",
@@ -1579,7 +1585,6 @@
       "validThrough": "2027-01-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -1595,16 +1600,17 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-8ca6e3e6-09f6-4b50-8704-eb41b6ff7d98",
       "slug": "building-technology-projector-riscaldamento-m-f-le-job-sa-monthey-8ca6e3e6",
       "slugByLocale": {
+        "fr": "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6",
         "it": "building-technology-projector-riscaldamento-m-f-le-job-sa-monthey-8ca6e3e6",
         "en": "building-technology-projector-heating-m-f-le-job-sa-monthey-8ca6e3e6",
-        "de": "projektor-gebaudetechnik-heizung-m-w-le-job-sa-monthey-8ca6e3e6",
-        "fr": "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
+        "de": "projektor-gebaudetechnik-heizung-m-w-le-job-sa-monthey-8ca6e3e6"
       },
       "slugDisambiguator": "8ca6e3e6",
       "company": "LE JOB SA",
@@ -1651,21 +1657,6 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
-        ],
-        "en": [
-          "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
-        ],
-        "de": [
-          "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
-        ]
-      },
-      "previousSlugs": [
-        "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
-      ],
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -1681,7 +1672,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
+        ],
+        "en": [
+          "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
+        ],
+        "de": [
+          "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
+        ]
+      },
+      "previousSlugs": [
+        "projeteur-en-technique-du-batiment-chauffage-h-f-le-job-sa-monthey-8ca6e3e6"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-96197502-054f-4575-8079-e34bd5208acf",
@@ -1767,8 +1773,8 @@
       "slug": "system-engineer-avec-competence-gmbh-stabio-97e32424",
       "slugByLocale": {
         "it": "system-engineer-avec-competence-gmbh-stabio-97e32424",
-        "en": "system-engineer-avec-competence-gmbh-stabio-97e32424",
-        "de": "system-engineer-avec-competence-gmbh-stabio-97e32424",
+        "en": "systems-engineer-avec-competence-gmbh-stabio-97e32424",
+        "de": "system-ingenieur-avec-competence-gmbh-stabio-97e32424",
         "fr": "system-engineer-avec-competence-gmbh-stabio-97e32424"
       },
       "slugDisambiguator": "97e32424",
@@ -1815,7 +1821,6 @@
       "validThrough": "2027-02-02T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
       "salaryMin": 58000,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -1832,7 +1837,16 @@
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "system-engineer-avec-competence-gmbh-stabio-97e32424"
+        ],
+        "de": [
+          "system-engineer-avec-competence-gmbh-stabio-97e32424"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-984facf4-6265-4217-96a9-959c94fd6cf5",
@@ -2329,10 +2343,10 @@
       "id": "seco-jobroom-d77f2f7c-1da0-44ed-a382-6178b0554506",
       "slug": "assistente-socio-educativo-m-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c",
       "slugByLocale": {
+        "fr": "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c",
         "it": "assistente-socio-educativo-m-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c",
         "en": "socio-educational-assistant-m-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c",
-        "de": "sozialpadagogische-assistentin-m-w-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c",
-        "fr": "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
+        "de": "sozialpadagogische-assistentin-m-w-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
       },
       "slugDisambiguator": "d77f2f7c",
       "company": "Bureau communal Ayer, Commune d'Anniviers",
@@ -2379,21 +2393,6 @@
       "validThrough": "2027-01-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
-        ],
-        "en": [
-          "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
-        ],
-        "de": [
-          "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
-        ]
-      },
-      "previousSlugs": [
-        "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -2409,7 +2408,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
+        ],
+        "en": [
+          "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
+        ],
+        "de": [
+          "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
+        ]
+      },
+      "previousSlugs": [
+        "assistante-socio-educative-h-f-bureau-communal-ayer-commune-d-anniviers-vissoie-d77f2f7c"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-e99def8b-63e5-4281-82b4-7a30b61ec244",
@@ -2498,9 +2512,9 @@
       "id": "seco-jobroom-fc478219-aee4-4e7e-a703-b9bd8e2469e5",
       "slug": "camion-autista-cat-c-ce-80-100-a-walker-ag-bitsch-fc478219",
       "slugByLocale": {
+        "de": "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219",
         "it": "camion-autista-cat-c-ce-80-100-a-walker-ag-bitsch-fc478219",
         "en": "truck-chauffeur-cat-c-ce-80-100-a-walker-ag-bitsch-fc478219",
-        "de": "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219",
         "fr": "chauffeur-de-camion-cat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
       },
       "slugDisambiguator": "fc478219",
@@ -2548,21 +2562,6 @@
       "validThrough": "2027-02-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
-        ],
-        "en": [
-          "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
-        ],
-        "fr": [
-          "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
-        ]
-      },
-      "previousSlugs": [
-        "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -2578,7 +2577,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
+        ],
+        "en": [
+          "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
+        ],
+        "fr": [
+          "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
+        ]
+      },
+      "previousSlugs": [
+        "lastwagenchauffeur-kat-c-ce-80-100-a-walker-ag-bitsch-fc478219"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-029a0f32-9fb1-4ab6-bce0-342563717e24",
@@ -2985,9 +2999,9 @@
       "id": "seco-jobroom-147d4fac-0be8-4a93-bfe8-83cb19667d14",
       "slug": "installatore-m-f-collardi-chur-147d4fac",
       "slugByLocale": {
+        "de": "monteur-h-f-collardi-chur-147d4fac",
         "it": "installatore-m-f-collardi-chur-147d4fac",
         "en": "installer-m-f-collardi-chur-147d4fac",
-        "de": "monteur-h-f-collardi-chur-147d4fac",
         "fr": "installateur-h-f-collardi-chur-147d4fac"
       },
       "slugDisambiguator": "147d4fac",
@@ -3034,21 +3048,6 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "monteur-h-f-collardi-chur-147d4fac"
-        ],
-        "en": [
-          "monteur-h-f-collardi-chur-147d4fac"
-        ],
-        "fr": [
-          "monteur-h-f-collardi-chur-147d4fac"
-        ]
-      },
-      "previousSlugs": [
-        "monteur-h-f-collardi-chur-147d4fac"
-      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -3065,15 +3064,30 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-h-f-collardi-chur-147d4fac"
+        ],
+        "en": [
+          "monteur-h-f-collardi-chur-147d4fac"
+        ],
+        "fr": [
+          "monteur-h-f-collardi-chur-147d4fac"
+        ]
+      },
+      "previousSlugs": [
+        "monteur-h-f-collardi-chur-147d4fac"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-21ef60b7-1437-4d75-a94a-9c76dd1912d2",
       "slug": "un-e-commerciale-responsabile-marketing-m-f-groupe-televerbier-thyon-21ef60b7",
       "slugByLocale": {
+        "de": "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7",
         "it": "un-e-commerciale-responsabile-marketing-m-f-groupe-televerbier-thyon-21ef60b7",
         "en": "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7",
-        "de": "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7",
         "fr": "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7"
       },
       "slugDisambiguator": "21ef60b7",
@@ -3120,15 +3134,6 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7"
-        ]
-      },
-      "previousSlugs": [
-        "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7"
-      ],
       "salaryMin": 83500,
       "salaryMax": 126500,
       "salarySource": "estimated",
@@ -3145,15 +3150,24 @@
       "streetAddress": "Thyon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7"
+        ]
+      },
+      "previousSlugs": [
+        "un-e-responsable-commercial-marketing-h-f-groupe-televerbier-thyon-21ef60b7"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-2b682a66-effe-4bc5-8a35-74e2bab5a269",
-      "slug": "division-manager-care-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "division-manager-care-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b682a66",
       "slugByLocale": {
-        "it": "division-manager-care-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "division-manager-care-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b682a66",
         "de": "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-2b682a66",
+        "it": "division-manager-care-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b682a66",
+        "en": "division-manager-care-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b682a66",
         "fr": "gestionnaire-de-division-care-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b682a66"
       },
       "slugDisambiguator": "2b682a66",
@@ -3200,14 +3214,11 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-2b682a66",
-        "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-2b682a66",
-          "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+          "division-manager-care-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
         ],
         "en": [
           "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-2b682a66"
@@ -3216,7 +3227,11 @@
           "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-2b682a66"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugs": [
+        "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-2b682a66",
+        "bereichsleiter-pflege-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+        "division-manager-care-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+      ],
       "salaryMin": 110500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -3233,15 +3248,16 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-2b97930e-c127-43e1-9843-e2636757dc67",
-      "slug": "amministrazione-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "amministrazione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b97930e",
       "slugByLocale": {
-        "it": "amministrazione-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "administration-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b97930e",
         "de": "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-2b97930e",
+        "it": "amministrazione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b97930e",
+        "en": "administration-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b97930e",
         "fr": "administration-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-2b97930e"
       },
       "slugDisambiguator": "2b97930e",
@@ -3288,14 +3304,11 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-2b97930e",
-        "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-2b97930e",
-          "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+          "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+          "amministrazione-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
         ],
         "en": [
           "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-2b97930e"
@@ -3304,7 +3317,11 @@
           "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-2b97930e"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugs": [
+        "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-2b97930e",
+        "sachbearbeiter-administration-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+        "amministrazione-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -3321,7 +3338,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-2c704081-6a20-44f3-8c6d-1a14b0e823a8",
@@ -3376,8 +3394,6 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "needsRetranslation": true,
       "salaryMin": 58000,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -3394,7 +3410,9 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "needsRetranslation": true,
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-2de3f664-8d34-4bc4-9978-b84645e03b71",
@@ -4923,9 +4941,9 @@
       "id": "seco-jobroom-8445f588-546f-4275-928d-1460a0187119",
       "slug": "negozio-detective-regione-chur-80-100-m-f-d-securitas-ag-chur-8445f588",
       "slugByLocale": {
+        "de": "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588",
         "it": "negozio-detective-regione-chur-80-100-m-f-d-securitas-ag-chur-8445f588",
         "en": "shop-detective-region-chur-80-100-m-f-d-securitas-ag-chur-8445f588",
-        "de": "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588",
         "fr": "inspecteur-de-magasin-region-chur-80-100-h-f-d-securitas-ag-chur-8445f588"
       },
       "slugDisambiguator": "8445f588",
@@ -4972,21 +4990,6 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
-        ],
-        "en": [
-          "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
-        ],
-        "fr": [
-          "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
-        ]
-      },
-      "previousSlugs": [
-        "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -5003,7 +5006,22 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
+        ],
+        "en": [
+          "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
+        ],
+        "fr": [
+          "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
+        ]
+      },
+      "previousSlugs": [
+        "ladendetektiv-region-chur-80-100-m-w-d-securitas-ag-chur-8445f588"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-9260be4f-ef8b-4444-bfde-4af2060af9e8",
@@ -5344,9 +5362,9 @@
       "id": "seco-jobroom-9be82af4-83a7-4905-b9d9-d1dba217d77b",
       "slug": "tecnico-a-di-assistenza-regione-dei-grigioni-centrali-engadina-ticino-v-zug-malans-9be82af4",
       "slugByLocale": {
+        "de": "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans-9be82af4",
         "it": "tecnico-a-di-assistenza-regione-dei-grigioni-centrali-engadina-ticino-v-zug-malans-9be82af4",
         "en": "service-technician-central-grisons-engadin-ticino-v-zug-malans-9be82af4",
-        "de": "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans-9be82af4",
         "fr": "technicien-ne-de-service-region-des-grisons-centraux-engadine-tessin-v-zug-malans-9be82af4"
       },
       "slugDisambiguator": "9be82af4",
@@ -5393,10 +5411,6 @@
       "validThrough": "2027-02-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans-9be82af4",
-        "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans-9be82af4",
@@ -5409,7 +5423,10 @@
           "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans-9be82af4"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugs": [
+        "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans-9be82af4",
+        "servicetechniker-in-region-mittelbunden-engadin-tessin-v-zug-malans"
+      ],
       "salaryMin": 62000,
       "salaryMax": 78000,
       "salarySource": "estimated",
@@ -5426,7 +5443,8 @@
       "streetAddress": "Malans",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-a775f1ca-4eab-420f-bfd4-66440346c2f6",
@@ -6617,11 +6635,11 @@
     },
     {
       "id": "seco-jobroom-f8d6c21d-a684-49e1-aeba-1238995c874f",
-      "slug": "mecanicien-garage-de-l-eolienne-sarl-charrat-f8d6c21d",
+      "slug": "engineer-garage-de-l-eolienne-sarl-charrat-f8d6c21d",
       "slugByLocale": {
-        "it": "mecanicien-garage-de-l-eolienne-sarl-charrat-f8d6c21d",
+        "it": "engineer-garage-de-l-eolienne-sarl-charrat-f8d6c21d",
         "en": "mecanicien-garage-de-l-eolienne-sarl-charrat-f8d6c21d",
-        "de": "mecanicien-garage-de-l-eolienne-sarl-charrat-f8d6c21d",
+        "de": "ingenieur-garage-de-l-eolienne-sarl-charrat-f8d6c21d",
         "fr": "mecanicien-garage-de-l-eolienne-sarl-charrat-f8d6c21d"
       },
       "slugDisambiguator": "f8d6c21d",
@@ -6685,7 +6703,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T09:49:08.960Z"
+      "translationHoldReleasedAt": "2026-12-04T09:49:08.960Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-garage-de-l-eolienne-sarl-charrat-f8d6c21d"
+        ],
+        "de": [
+          "mecanicien-garage-de-l-eolienne-sarl-charrat-f8d6c21d"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-02bda938-b126-4976-9f0f-eee2b4943f93",
@@ -6949,9 +6975,9 @@
       "id": "seco-jobroom-2bd65364-80ca-434f-9144-f7940dbc9991",
       "slug": "co-educatore-trice-80-kimi-krippen-ag-standort-west-chur-2bd65364",
       "slugByLocale": {
-        "it": "co-educatore-trice-80-kimi-krippen-ag-standort-west-chur-2bd65364",
-        "en": "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364",
         "de": "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364",
+        "it": "co-educatore-trice-80-kimi-krippen-ag-standort-west-chur-2bd65364",
+        "en": "co-educator-80-kimi-krippen-ag-standort-west-chur-2bd65364",
         "fr": "co-educateur-trice-80-kimi-krippen-ag-standort-west-chur-2bd65364"
       },
       "slugDisambiguator": "2bd65364",
@@ -6998,18 +7024,6 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364"
-        ],
-        "fr": [
-          "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364"
-        ]
-      },
-      "previousSlugs": [
-        "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364"
-      ],
       "salaryMin": 46000,
       "salaryMax": 69600,
       "salarySource": "estimated",
@@ -7026,7 +7040,22 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364"
+        ],
+        "fr": [
+          "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364"
+        ],
+        "en": [
+          "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364"
+        ]
+      },
+      "previousSlugs": [
+        "miterzieher-in-80-kimi-krippen-ag-standort-west-chur-2bd65364"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-33d2e8fc-0fc4-4f74-b081-8155500f663d",
@@ -7193,9 +7222,9 @@
     },
     {
       "id": "seco-jobroom-51b8703a-752e-40a6-a372-8e3d50ab8518",
-      "slug": "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a",
+      "slug": "semi-capo-di-rango-tschuggen-collection-ag-ascona-51b8703a",
       "slugByLocale": {
-        "it": "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a",
+        "it": "semi-capo-di-rango-tschuggen-collection-ag-ascona-51b8703a",
         "en": "semi-chief-of-rank-tschuggen-collection-ag-ascona-51b8703a",
         "de": "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a",
         "fr": "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a"
@@ -7245,12 +7274,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a",
-        "semi-capo-di-rango-tschuggen-collection-ag-ascona-51b8703a"
+        "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "semi-capo-di-rango-tschuggen-collection-ag-ascona-51b8703a"
+          "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a"
         ],
         "en": [
           "demi-chef-de-rang-tschuggen-collection-ag-ascona-51b8703a"
@@ -7279,9 +7307,9 @@
       "id": "seco-jobroom-51cddab0-9dfd-47cf-bd7f-163b14bf7699",
       "slug": "isolatore-a-lamelle-m-f-collardi-visp-51cddab0",
       "slugByLocale": {
+        "de": "lattoniere-isolatore-m-f-collardi-visp-51cddab0",
         "it": "isolatore-a-lamelle-m-f-collardi-visp-51cddab0",
         "en": "sheet-metal-worker-and-insulator-m-f-collardi-visp-51cddab0",
-        "de": "lattoniere-isolatore-m-f-collardi-visp-51cddab0",
         "fr": "latteniere-isolatore-h-f-collardi-visp-51cddab0"
       },
       "slugDisambiguator": "51cddab0",
@@ -7328,21 +7356,6 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
-        ],
-        "en": [
-          "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
-        ],
-        "fr": [
-          "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
-        ]
-      },
-      "previousSlugs": [
-        "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -7359,15 +7372,30 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
+        ],
+        "en": [
+          "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
+        ],
+        "fr": [
+          "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
+        ]
+      },
+      "previousSlugs": [
+        "lattoniere-isolatore-m-f-collardi-visp-51cddab0"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-59b5fd30-25f5-4a61-9a78-108f49a77bcd",
       "slug": "foreur-h-f-collardi-brig-59b5fd30",
       "slugByLocale": {
+        "de": "foreur-h-f-collardi-brig-59b5fd30",
         "it": "foreur-h-f-collardi-brig-59b5fd30",
         "en": "foreur-h-f-collardi-brig-59b5fd30",
-        "de": "foreur-h-f-collardi-brig-59b5fd30",
         "fr": "foret-h-f-collardi-brig-59b5fd30"
       },
       "slugDisambiguator": "59b5fd30",
@@ -7414,15 +7442,6 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "fr": [
-          "foreur-h-f-collardi-brig-59b5fd30"
-        ]
-      },
-      "previousSlugs": [
-        "foreur-h-f-collardi-brig-59b5fd30"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -7439,7 +7458,16 @@
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "foreur-h-f-collardi-brig-59b5fd30"
+        ]
+      },
+      "previousSlugs": [
+        "foreur-h-f-collardi-brig-59b5fd30"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-5ba574d1-fb96-4848-9ed0-be33bb52b60b",
@@ -7788,9 +7816,9 @@
       "id": "seco-jobroom-8963a961-a66a-479d-bc8f-3547d4d38408",
       "slug": "produzione-dipendenti-fonderia-100-m-f-d-adecco-steg-8963a961",
       "slugByLocale": {
+        "de": "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961",
         "it": "produzione-dipendenti-fonderia-100-m-f-d-adecco-steg-8963a961",
         "en": "production-employees-foundry-100-m-f-d-adecco-steg-8963a961",
-        "de": "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961",
         "fr": "employes-de-production-fonderie-100-h-f-d-adecco-steg-8963a961"
       },
       "slugDisambiguator": "8963a961",
@@ -7837,21 +7865,6 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
-        ],
-        "en": [
-          "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
-        ],
-        "fr": [
-          "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
-        ]
-      },
-      "previousSlugs": [
-        "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -7868,7 +7881,22 @@
       "streetAddress": "Steg",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
+        ],
+        "en": [
+          "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
+        ],
+        "fr": [
+          "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
+        ]
+      },
+      "previousSlugs": [
+        "produktionsmitarbeiter-giesserei-100-m-w-d-adecco-steg-8963a961"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-89bdcbb5-28ca-4d85-84d6-2c984ea7b8b5",
@@ -8042,12 +8070,12 @@
     },
     {
       "id": "seco-jobroom-923d61ce-31ab-4feb-8fb5-ae5d2943a29b",
-      "slug": "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce",
+      "slug": "risorse-umane-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce",
       "slugByLocale": {
-        "it": "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce",
-        "en": "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce",
         "de": "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce",
-        "fr": "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce"
+        "it": "risorse-umane-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce",
+        "en": "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce",
+        "fr": "ressources-humaines-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce"
       },
       "slugDisambiguator": "923d61ce",
       "company": "Hamilton",
@@ -8093,7 +8121,6 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
       "salaryMin": 46000,
       "salaryMax": 69600,
       "salarySource": "estimated",
@@ -8124,7 +8151,16 @@
       "streetAddress": "Via Crusch 8",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce"
+        ],
+        "fr": [
+          "hr-generalist-60-80-w-m-d-hamilton-bonaduz-923d61ce"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-946f5748-f484-4689-9a47-0623691d599d",
@@ -8704,9 +8740,9 @@
       "id": "seco-jobroom-d6d86328-ff45-4a0e-a135-4ef6702b779f",
       "slug": "maestri-della-mischia-post-ch-ag-bellinzona-d6d86328",
       "slugByLocale": {
+        "de": "scrum-master-post-ch-ag-bellinzona-d6d86328",
         "it": "maestri-della-mischia-post-ch-ag-bellinzona-d6d86328",
         "en": "scrum-masters-post-ch-ag-bellinzona-d6d86328",
-        "de": "scrum-master-post-ch-ag-bellinzona-d6d86328",
         "fr": "maitre-de-scrum-post-ch-ag-bellinzona-d6d86328"
       },
       "slugDisambiguator": "d6d86328",
@@ -8753,21 +8789,6 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "scrum-master-post-ch-ag-bellinzona-d6d86328"
-        ],
-        "en": [
-          "scrum-master-post-ch-ag-bellinzona-d6d86328"
-        ],
-        "fr": [
-          "scrum-master-post-ch-ag-bellinzona-d6d86328"
-        ]
-      },
-      "previousSlugs": [
-        "scrum-master-post-ch-ag-bellinzona-d6d86328"
-      ],
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -8784,7 +8805,22 @@
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scrum-master-post-ch-ag-bellinzona-d6d86328"
+        ],
+        "en": [
+          "scrum-master-post-ch-ag-bellinzona-d6d86328"
+        ],
+        "fr": [
+          "scrum-master-post-ch-ag-bellinzona-d6d86328"
+        ]
+      },
+      "previousSlugs": [
+        "scrum-master-post-ch-ag-bellinzona-d6d86328"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-d702f206-6079-473f-8bec-ece664bfa517",
@@ -9052,9 +9088,9 @@
       "id": "seco-jobroom-eb31a9c8-b42c-49e4-bd9b-2a84801699cc",
       "slug": "personale-commerciale-aldi-suisse-giubiasco-eb31a9c8",
       "slugByLocale": {
+        "de": "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8",
         "it": "personale-commerciale-aldi-suisse-giubiasco-eb31a9c8",
         "en": "sales-staff-aldi-suisse-giubiasco-eb31a9c8",
-        "de": "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8",
         "fr": "personnel-de-vente-aldi-suisse-giubiasco-eb31a9c8"
       },
       "slugDisambiguator": "eb31a9c8",
@@ -9101,21 +9137,6 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
-        ],
-        "en": [
-          "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
-        ],
-        "fr": [
-          "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
-        ]
-      },
-      "previousSlugs": [
-        "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
-      ],
       "salaryMin": 59000,
       "salaryMax": 90500,
       "salarySource": "estimated",
@@ -9132,7 +9153,22 @@
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsmitarbeiter-aldi-suisse-giubiasco-eb31a9c8"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-ed028c4e-34e1-40dd-9dbb-64652eee2b87",
@@ -10333,9 +10369,9 @@
       "id": "seco-jobroom-24229fb2-09ad-4c4e-96ca-a3ae187d0ee5",
       "slug": "disegnatore-afc-indirizzo-architettura-80-100-disegnare-spazi-plasmare-il-futuro-workmanagement-ag-landquart-24229fb2",
       "slugByLocale": {
+        "de": "zeichner-efz-fachrichtung-architektur-80-100-raume-zeichnen-zukunft-gestalten-24229fb2",
         "it": "disegnatore-afc-indirizzo-architettura-80-100-disegnare-spazi-plasmare-il-futuro-workmanagement-ag-landquart-24229fb2",
         "en": "drawing-efz-field-of-architecture-80-100-drawing-rooms-shaping-the-future-workmanagement-ag-landquart-24229fb2",
-        "de": "zeichner-efz-fachrichtung-architektur-80-100-raume-zeichnen-zukunft-gestalten-24229fb2",
         "fr": "dessin-efz-champ-d-architecture-80-100-salles-de-dessin-faconner-le-futur-workmanagement-ag-landquart-24229fb2"
       },
       "slugDisambiguator": "24229fb2",
@@ -10382,10 +10418,6 @@
       "validThrough": "2027-01-30T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "zeichner-efz-fachrichtung-architektur-80-100-raume-zeichnen-zukunft-gestalten-24229fb2",
-        "zeichner-cfc-specializzazione-architektur-80-100-raume-zeichnen-zukunft-gestalten-workmanagement-ag-landquart"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "zeichner-efz-fachrichtung-architektur-80-100-raume-zeichnen-zukunft-gestalten-24229fb2",
@@ -10398,7 +10430,10 @@
           "zeichner-efz-fachrichtung-architektur-80-100-raume-zeichnen-zukunft-gestalten-24229fb2"
         ]
       },
-      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "previousSlugs": [
+        "zeichner-efz-fachrichtung-architektur-80-100-raume-zeichnen-zukunft-gestalten-24229fb2",
+        "zeichner-cfc-specializzazione-architektur-80-100-raume-zeichnen-zukunft-gestalten-workmanagement-ag-landquart"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -10415,7 +10450,8 @@
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-2d61d0f0-8c16-4157-9c88-7e1f5eba1ddd",
@@ -13032,9 +13068,9 @@
       "id": "seco-jobroom-940dcfc4-5216-4443-a9dd-7142ec4c437a",
       "slug": "tecnico-meccanico-dipl-sss-80-100-collegamento-tra-ingegneria-e-produzione-workmanagement-ag-klosters-940dcfc4",
       "slugByLocale": {
+        "de": "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-und-produktion-940dcfc4",
         "it": "tecnico-meccanico-dipl-sss-80-100-collegamento-tra-ingegneria-e-produzione-workmanagement-ag-klosters-940dcfc4",
         "en": "dipl-machine-technician-hf-80-100-link-between-engineering-and-production-workmanagement-ag-klosters-940dcfc4",
-        "de": "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-und-produktion-940dcfc4",
         "fr": "dipl-technicien-en-machine-hf-80-100-lien-entre-l-ingenierie-et-la-production-workmanagement-ag-klosters-940dcfc4"
       },
       "slugDisambiguator": "940dcfc4",
@@ -13081,10 +13117,6 @@
       "validThrough": "2027-01-30T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-und-produktion-940dcfc4",
-        "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-e-produktion-workmanagement-ag-klosters"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-und-produktion-940dcfc4",
@@ -13097,7 +13129,10 @@
           "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-und-produktion-940dcfc4"
         ]
       },
-      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "previousSlugs": [
+        "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-und-produktion-940dcfc4",
+        "dipl-maschinentechniker-hf-80-100-bindeglied-zwischen-engineering-e-produktion-workmanagement-ag-klosters"
+      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -13114,7 +13149,8 @@
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-96a82e6c-1b22-42de-bfff-868085978663",
@@ -13742,9 +13778,9 @@
       "id": "seco-jobroom-a53c0c68-e507-4ce7-8c17-e8485bee8718",
       "slug": "elettricista-azienda-100-tecnico-che-rende-i-processi-in-vita-workmanagement-ag-ilanz-a53c0c68",
       "slugByLocale": {
+        "de": "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68",
         "it": "elettricista-azienda-100-tecnico-che-rende-i-processi-in-vita-workmanagement-ag-ilanz-a53c0c68",
         "en": "company-electrician-100-technician-who-makes-processes-come-alive-workmanagement-ag-ilanz-a53c0c68",
-        "de": "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68",
         "fr": "entreprise-electricien-100-technicien-qui-fait-vivre-les-processus-workmanagement-ag-ilanz-a53c0c68"
       },
       "slugDisambiguator": "a53c0c68",
@@ -13791,21 +13827,6 @@
       "validThrough": "2027-01-30T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
-        ],
-        "en": [
-          "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
-        ],
-        "fr": [
-          "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
-        ]
-      },
-      "previousSlugs": [
-        "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
-      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -13822,15 +13843,30 @@
       "streetAddress": "Ilanz",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
+        ],
+        "en": [
+          "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
+        ],
+        "fr": [
+          "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
+        ]
+      },
+      "previousSlugs": [
+        "betriebselektriker-100-techniker-der-prozesse-lebendig-macht-workmanagement-ag-a53c0c68"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-a551db1c-7ce2-4a89-b816-2c118922b48b",
-      "slug": "polymechaniker-cfc-80-100-verbinde-prazision-e-technik-workmanagement-ag-klosters",
+      "slug": "polimeccanico-afc-80-100-unisci-precisione-e-tecnologia-workmanagement-ag-klosters-a551db1c",
       "slugByLocale": {
-        "it": "polymechaniker-cfc-80-100-verbinde-prazision-e-technik-workmanagement-ag-klosters",
-        "en": "polymechanic-efz-80-100-connecting-precision-and-technology-workmanagement-ag-klosters-a551db1c",
         "de": "polymechaniker-efz-80-100-verbinde-prazision-und-technik-workmanagement-ag-a551db1c",
+        "it": "polimeccanico-afc-80-100-unisci-precisione-e-tecnologia-workmanagement-ag-klosters-a551db1c",
+        "en": "polymechanic-efz-80-100-connecting-precision-and-technology-workmanagement-ag-klosters-a551db1c",
         "fr": "efz-polymecanique-80-100-precision-et-technologie-de-connexion-workmanagement-ag-klosters-a551db1c"
       },
       "slugDisambiguator": "a551db1c",
@@ -13877,12 +13913,10 @@
       "validThrough": "2027-01-30T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-efz-80-100-verbinde-prazision-und-technik-workmanagement-ag-a551db1c"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-efz-80-100-verbinde-prazision-und-technik-workmanagement-ag-a551db1c"
+          "polymechaniker-efz-80-100-verbinde-prazision-und-technik-workmanagement-ag-a551db1c",
+          "polymechaniker-cfc-80-100-verbinde-prazision-e-technik-workmanagement-ag-klosters"
         ],
         "en": [
           "polymechaniker-efz-80-100-verbinde-prazision-und-technik-workmanagement-ag-a551db1c"
@@ -13891,7 +13925,10 @@
           "polymechaniker-efz-80-100-verbinde-prazision-und-technik-workmanagement-ag-a551db1c"
         ]
       },
-      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "previousSlugs": [
+        "polymechaniker-efz-80-100-verbinde-prazision-und-technik-workmanagement-ag-a551db1c",
+        "polymechaniker-cfc-80-100-verbinde-prazision-e-technik-workmanagement-ag-klosters"
+      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -13908,7 +13945,8 @@
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-a5d3687c-391a-42f4-be0b-faa066477f2f",
@@ -14944,11 +14982,11 @@
     },
     {
       "id": "seco-jobroom-c63634e7-5770-44bc-9828-5b67b3513210",
-      "slug": "konstrukteur-cfc-80-100-schnittstelle-zwischen-engineering-e-produktion-workmanagement-ag-klosters",
+      "slug": "progettista-tecnico-afc-80-100-interfaccia-tra-ingegneria-e-produzione-workmanagement-ag-klosters-c63634e7",
       "slugByLocale": {
-        "it": "konstrukteur-cfc-80-100-schnittstelle-zwischen-engineering-e-produktion-workmanagement-ag-klosters",
-        "en": "design-engineer-efz-80-100-interface-between-engineering-and-production-workmanagement-ag-klosters-c63634e7",
         "de": "konstrukteur-efz-80-100-schnittstelle-zwischen-engineering-und-produktion-c63634e7",
+        "it": "progettista-tecnico-afc-80-100-interfaccia-tra-ingegneria-e-produzione-workmanagement-ag-klosters-c63634e7",
+        "en": "design-engineer-efz-80-100-interface-between-engineering-and-production-workmanagement-ag-klosters-c63634e7",
         "fr": "ingenieur-efz-80-100-interface-entre-l-ingenierie-et-la-production-workmanagement-ag-klosters-c63634e7"
       },
       "slugDisambiguator": "c63634e7",
@@ -14995,12 +15033,10 @@
       "validThrough": "2027-01-30T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "konstrukteur-efz-80-100-schnittstelle-zwischen-engineering-und-produktion-c63634e7"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "konstrukteur-efz-80-100-schnittstelle-zwischen-engineering-und-produktion-c63634e7"
+          "konstrukteur-efz-80-100-schnittstelle-zwischen-engineering-und-produktion-c63634e7",
+          "konstrukteur-cfc-80-100-schnittstelle-zwischen-engineering-e-produktion-workmanagement-ag-klosters"
         ],
         "en": [
           "konstrukteur-efz-80-100-schnittstelle-zwischen-engineering-und-produktion-c63634e7"
@@ -15009,7 +15045,10 @@
           "konstrukteur-efz-80-100-schnittstelle-zwischen-engineering-und-produktion-c63634e7"
         ]
       },
-      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "previousSlugs": [
+        "konstrukteur-efz-80-100-schnittstelle-zwischen-engineering-und-produktion-c63634e7",
+        "konstrukteur-cfc-80-100-schnittstelle-zwischen-engineering-e-produktion-workmanagement-ag-klosters"
+      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -15026,7 +15065,8 @@
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-10-31T22:00:02.073Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-c6c4cfc9-3c77-419d-995e-4549879008c5",
@@ -28920,7 +28960,7 @@
       "slugByLocale": {
         "it": "tecnico-del-servizio-graubunden-m-f-d-work-selection-chur-b2f9ef0d",
         "en": "service-technician-graubunden-m-f-d-work-selection-chur-b2f9ef0d",
-        "de": "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d",
+        "de": "servicetechniker-graubunden-m-w-d-work-selection-chur",
         "fr": "technicien-de-service-graubunden-h-f-d-work-selection-chur-b2f9ef0d"
       },
       "slugDisambiguator": "b2f9ef0d",
@@ -28972,6 +29012,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d"
+        ],
+        "de": [
           "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d"
         ]
       },
@@ -30248,7 +30291,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
       "salarySource": "estimated",
@@ -30265,7 +30307,8 @@
       "streetAddress": "Klosters",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-09ea8498-0831-4711-b345-60fffab0d223",
@@ -30455,9 +30498,9 @@
       "id": "seco-jobroom-15617a30-7116-4662-a407-d642cd534b3c",
       "slug": "servizio-dipendente-m-f-d-per-mezza-pensione-alpliblick-ristorante-inverno-26-27-hotel-alpina-parpan-parpan-15617a30",
       "slugByLocale": {
+        "de": "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30",
         "it": "servizio-dipendente-m-f-d-per-mezza-pensione-alpliblick-ristorante-inverno-26-27-hotel-alpina-parpan-parpan-15617a30",
         "en": "service-employee-m-f-d-for-half-board-alpliblick-restaurant-winter-26-27-hotel-alpina-parpan-parpan-15617a30",
-        "de": "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30",
         "fr": "employe-de-service-h-f-d-pour-demi-pension-alpliblick-restaurant-hiver-26-27-hotel-alpina-parpan-parpan-15617a30"
       },
       "slugDisambiguator": "15617a30",
@@ -30506,21 +30549,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
-        ],
-        "en": [
-          "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
-        ],
-        "fr": [
-          "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
-        ]
-      },
-      "previousSlugs": [
-        "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
-      ],
       "salaryMin": 62000,
       "salaryMax": 78000,
       "salarySource": "estimated",
@@ -30536,7 +30564,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
+        ],
+        "en": [
+          "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
+        ],
+        "fr": [
+          "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
+        ]
+      },
+      "previousSlugs": [
+        "servicemitarbeitende-m-w-d-furs-halbpension-alpliblick-restaurant-winter-26-27-15617a30"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-15e2f480-a127-48f1-a62a-110db4d3ae04",
@@ -30805,10 +30848,10 @@
       "id": "seco-jobroom-19ff7c41-65ab-46e1-b730-3b8b24ef00ea",
       "slug": "dipendente-multiuso-hotelis-sa-sion-crans-montana-19ff7c41",
       "slugByLocale": {
+        "fr": "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41",
         "it": "dipendente-multiuso-hotelis-sa-sion-crans-montana-19ff7c41",
         "en": "multipurpose-employee-hotelis-sa-sion-crans-montana-19ff7c41",
-        "de": "mehrzweckarbeitnehmer-hotelis-sa-sion-crans-montana-19ff7c41",
-        "fr": "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
+        "de": "mehrzweckarbeitnehmer-hotelis-sa-sion-crans-montana-19ff7c41"
       },
       "slugDisambiguator": "19ff7c41",
       "company": "Hotelis SA - Sion",
@@ -30854,21 +30897,6 @@
       "validThrough": "2026-12-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
-        ],
-        "en": [
-          "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
-        ],
-        "de": [
-          "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
-        ]
-      },
-      "previousSlugs": [
-        "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -30885,7 +30913,22 @@
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
+        ],
+        "en": [
+          "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
+        ],
+        "de": [
+          "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
+        ]
+      },
+      "previousSlugs": [
+        "employe-polyvalente-hotelis-sa-sion-crans-montana-19ff7c41"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-1a27e4ce-5a6f-4ce0-bba9-8532450e66bd",
@@ -31399,9 +31442,9 @@
       "id": "seco-jobroom-205c949c-98c8-4a13-a6ff-114cfb055b5b",
       "slug": "addetto-a-alle-pulizie-st-moritz-15-ore-settimana-iss-facility-services-ag-st-moritz-205c949c",
       "slugByLocale": {
+        "de": "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c",
         "it": "addetto-a-alle-pulizie-st-moritz-15-ore-settimana-iss-facility-services-ag-st-moritz-205c949c",
         "en": "cleaning-staff-st-moritz-15-hrs-week-iss-facility-services-ag-st-moritz-205c949c",
-        "de": "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c",
         "fr": "agent-e-de-nettoyage-st-moritz-15-h-semaine-iss-facility-services-ag-st-moritz-205c949c"
       },
       "slugDisambiguator": "205c949c",
@@ -31448,21 +31491,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
-        ],
-        "en": [
-          "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
-        ],
-        "fr": [
-          "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
-        ]
-      },
-      "previousSlugs": [
-        "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -31479,7 +31507,22 @@
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
+        ]
+      },
+      "previousSlugs": [
+        "reinigungsmitarbeiter-in-st-moritz-15-std-woche-iss-facility-services-ag-st-205c949c"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-21768b1f-ea8a-49fe-bc99-e72613432082",
@@ -31666,9 +31709,9 @@
       "id": "seco-jobroom-23190f04-0834-4e8a-82c9-771b26c8bf9e",
       "slug": "macchinista-paver-operatore-del-rullo-bau-agro-personal-ag-domat-ems-23190f04",
       "slugByLocale": {
+        "de": "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04",
         "it": "macchinista-paver-operatore-del-rullo-bau-agro-personal-ag-domat-ems-23190f04",
         "en": "machinist-paver-roller-operator-bau-agro-personal-ag-domat-ems-23190f04",
-        "de": "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04",
         "fr": "operateur-machiniste-rouleau-bau-agro-personal-ag-domat-ems-23190f04"
       },
       "slugDisambiguator": "23190f04",
@@ -31715,21 +31758,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
-        ],
-        "en": [
-          "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
-        ],
-        "fr": [
-          "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
-        ]
-      },
-      "previousSlugs": [
-        "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -31746,7 +31774,22 @@
       "streetAddress": "Domat/Ems",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
+        ],
+        "en": [
+          "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
+        ],
+        "fr": [
+          "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
+        ]
+      },
+      "previousSlugs": [
+        "maschinist-belagsfertiger-walzenfuhrer-bau-agro-personal-ag-domat-ems-23190f04"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-24ab843b-6a9f-489d-878e-c13da1c5a5f3",
@@ -32184,9 +32227,9 @@
       "id": "seco-jobroom-3676326c-f9e0-44fa-983b-a55ba57cdbdf",
       "slug": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-3676326c",
       "slugByLocale": {
+        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c",
         "it": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-3676326c",
         "en": "healthcare-cleaning-staff-member-m-f-d-vebego-ag-chur-3676326c",
-        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c",
         "fr": "agent-de-nettoyage-dans-le-secteur-de-la-sante-h-f-d-vebego-ag-chur-3676326c"
       },
       "slugDisambiguator": "3676326c",
@@ -32234,21 +32277,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
-        ],
-        "en": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
-        ],
-        "fr": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
-        ]
-      },
-      "previousSlugs": [
-        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -32278,7 +32306,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
+        ]
+      },
+      "previousSlugs": [
+        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-3676326c"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-39999876-3c00-4a1a-85c2-1a8f22b677a8",
@@ -32371,9 +32414,9 @@
       "id": "seco-jobroom-39bb67ae-47c8-43dd-8dbe-3f21f0d897b4",
       "slug": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-flasch-39bb67ae",
       "slugByLocale": {
+        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae",
         "it": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-flasch-39bb67ae",
         "en": "healthcare-cleaning-staff-member-m-f-d-vebego-ag-flasch-39bb67ae",
-        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae",
         "fr": "agent-de-nettoyage-dans-le-secteur-de-la-sante-h-f-d-vebego-ag-flasch-39bb67ae"
       },
       "slugDisambiguator": "39bb67ae",
@@ -32420,21 +32463,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
-        ],
-        "en": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
-        ],
-        "fr": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
-        ]
-      },
-      "previousSlugs": [
-        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -32451,7 +32479,22 @@
       "streetAddress": "Fläsch",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
+        ]
+      },
+      "previousSlugs": [
+        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-flasch-39bb67ae"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-3c69c4a5-5595-4f1e-b922-c52d83675b9a",
@@ -32632,10 +32675,10 @@
       "id": "seco-jobroom-414f5f03-82df-42ca-a688-15bfbe79f7f0",
       "slug": "mason-petto-sigma-talent-sa-monthey-414f5f03",
       "slugByLocale": {
+        "fr": "macon-coffreur-sigma-talent-sa-monthey-414f5f03",
         "it": "mason-petto-sigma-talent-sa-monthey-414f5f03",
         "en": "mason-chest-sigma-talent-sa-monthey-414f5f03",
-        "de": "freimaurer-brust-sigma-talent-sa-monthey-414f5f03",
-        "fr": "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
+        "de": "freimaurer-brust-sigma-talent-sa-monthey-414f5f03"
       },
       "slugDisambiguator": "414f5f03",
       "company": "SIGMA Talent SA",
@@ -32681,21 +32724,6 @@
       "validThrough": "2026-12-11T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
-        ],
-        "en": [
-          "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
-        ],
-        "de": [
-          "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
-        ]
-      },
-      "previousSlugs": [
-        "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
-      ],
       "salaryMin": 74500,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -32712,7 +32740,22 @@
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
+        ],
+        "en": [
+          "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
+        ],
+        "de": [
+          "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
+        ]
+      },
+      "previousSlugs": [
+        "macon-coffreur-sigma-talent-sa-monthey-414f5f03"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-41fdbb03-bc38-4fb6-8713-e93931591e65",
@@ -33044,9 +33087,9 @@
       "id": "seco-jobroom-4a30699f-c034-47c1-b75a-e29014c84317",
       "slug": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-4a30699f",
       "slugByLocale": {
+        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f",
         "it": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-4a30699f",
         "en": "healthcare-cleaning-staff-member-m-f-d-vebego-ag-chur-4a30699f",
-        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f",
         "fr": "agent-de-nettoyage-dans-le-secteur-de-la-sante-h-f-d-vebego-ag-chur-4a30699f"
       },
       "slugDisambiguator": "4a30699f",
@@ -33094,21 +33137,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
-        ],
-        "en": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
-        ],
-        "fr": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
-        ]
-      },
-      "previousSlugs": [
-        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -33138,7 +33166,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
+        ]
+      },
+      "previousSlugs": [
+        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-4a30699f"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-4a41bd8d-2205-4560-a380-e725819c5890",
@@ -33391,10 +33434,10 @@
       "id": "seco-jobroom-5225e6a7-d9c7-4220-aacf-bb4afc84ac62",
       "slug": "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7",
       "slugByLocale": {
+        "fr": "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7",
         "it": "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7",
         "en": "dive-diver-m-f-d-coop-city-sion-warenhaus-sion-5225e6a7",
-        "de": "tauchen-tauchen-m-w-d-coop-city-sion-warenhaus-sion-5225e6a7",
-        "fr": "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7"
+        "de": "tauchen-tauchen-m-w-d-coop-city-sion-warenhaus-sion-5225e6a7"
       },
       "slugDisambiguator": "5225e6a7",
       "company": "Coop City Sion Warenhaus",
@@ -33441,18 +33484,6 @@
       "validThrough": "2026-12-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7"
-        ],
-        "de": [
-          "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7"
-        ]
-      },
-      "previousSlugs": [
-        "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -33468,7 +33499,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7"
+        ],
+        "de": [
+          "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7"
+        ]
+      },
+      "previousSlugs": [
+        "plongeuse-plongeur-f-h-d-coop-city-sion-warenhaus-sion-5225e6a7"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-53194764-e1c0-4bc5-84ea-0c4e36252d91",
@@ -34246,9 +34289,9 @@
       "id": "seco-jobroom-70f52163-3d55-47ba-83fa-a0f6d8ec0d7d",
       "slug": "fornitore-di-servizi-ristorante-snack-bar-wine-sementina-70f52163",
       "slugByLocale": {
+        "de": "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163",
         "it": "fornitore-di-servizi-ristorante-snack-bar-wine-sementina-70f52163",
         "en": "service-assistant-restaurant-snack-bar-wine-sementina-70f52163",
-        "de": "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163",
         "fr": "employe-de-service-restaurant-snack-bar-wine-sementina-70f52163"
       },
       "slugDisambiguator": "70f52163",
@@ -34296,21 +34339,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
-        ],
-        "en": [
-          "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
-        ],
-        "fr": [
-          "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
-        ]
-      },
-      "previousSlugs": [
-        "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
-      ],
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -34326,7 +34354,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
+        ],
+        "en": [
+          "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
+        ],
+        "fr": [
+          "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
+        ]
+      },
+      "previousSlugs": [
+        "ausiliario-di-servizio-ristorante-snack-bar-wine-sementina-70f52163"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-71880435-524e-4b32-aec3-4f70af78a28d",
@@ -35361,11 +35404,11 @@
     },
     {
       "id": "seco-jobroom-a3af2d3e-0e96-4848-8035-b914f1e5de93",
-      "slug": "fachperson-grafik-e-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-chur",
+      "slug": "specialista-in-grafica-e-scenografia-presso-il-museo-retico-amt-fur-kultur-graubunden-chur-a3af2d3e",
       "slugByLocale": {
-        "it": "fachperson-grafik-e-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-chur",
-        "en": "graphics-and-scenography-specialist-at-the-rhaetian-museum-amt-fur-kultur-graubunden-chur-a3af2d3e",
         "de": "fachperson-grafik-und-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-a3af2d3e",
+        "it": "specialista-in-grafica-e-scenografia-presso-il-museo-retico-amt-fur-kultur-graubunden-chur-a3af2d3e",
+        "en": "graphics-and-scenography-specialist-at-the-rhaetian-museum-amt-fur-kultur-graubunden-chur-a3af2d3e",
         "fr": "specialiste-en-graphisme-et-scenographie-au-musee-rhetique-amt-fur-kultur-graubunden-chur-a3af2d3e"
       },
       "slugDisambiguator": "a3af2d3e",
@@ -35416,7 +35459,8 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "fachperson-grafik-und-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-a3af2d3e"
+          "fachperson-grafik-und-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-a3af2d3e",
+          "fachperson-grafik-e-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-chur"
         ],
         "en": [
           "fachperson-grafik-und-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-a3af2d3e"
@@ -35426,7 +35470,8 @@
         ]
       },
       "previousSlugs": [
-        "fachperson-grafik-und-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-a3af2d3e"
+        "fachperson-grafik-und-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-a3af2d3e",
+        "fachperson-grafik-e-szenografie-im-ratischen-museum-amt-fur-kultur-graubunden-chur"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -35444,7 +35489,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-ac82964b-3006-4c2c-bdb1-3dddc41bc86e",
@@ -35769,10 +35814,10 @@
       "id": "seco-jobroom-b7285507-7337-49dd-94ab-8dbe8daa09dc",
       "slug": "mason-fitter-a-sigma-talent-sa-sion-b7285507",
       "slugByLocale": {
+        "fr": "macon-coffreur-a-sigma-talent-sa-sion-b7285507",
         "it": "mason-fitter-a-sigma-talent-sa-sion-b7285507",
         "en": "mason-fitter-a-sigma-talent-sa-sion-b7285507",
-        "de": "freimaurermonteur-a-sigma-talent-sa-sion-b7285507",
-        "fr": "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
+        "de": "freimaurermonteur-a-sigma-talent-sa-sion-b7285507"
       },
       "slugDisambiguator": "b7285507",
       "company": "SIGMA Talent SA",
@@ -35818,21 +35863,6 @@
       "validThrough": "2026-12-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
-        ],
-        "en": [
-          "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
-        ],
-        "de": [
-          "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
-        ]
-      },
-      "previousSlugs": [
-        "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
-      ],
       "salaryMin": 74500,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -35849,7 +35879,22 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
+        ],
+        "en": [
+          "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
+        ],
+        "de": [
+          "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
+        ]
+      },
+      "previousSlugs": [
+        "macon-coffreur-a-sigma-talent-sa-sion-b7285507"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-b8fe0727-76ba-41af-a36b-9f6033070b8e",
@@ -35999,21 +36044,6 @@
       "validThrough": "2027-01-25T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
-        ],
-        "de": [
-          "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
-        ],
-        "fr": [
-          "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
-        ]
-      },
-      "previousSlugs": [
-        "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
-      ],
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -36029,7 +36059,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
+        ],
+        "de": [
+          "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
+        ],
+        "fr": [
+          "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
+        ]
+      },
+      "previousSlugs": [
+        "ausiliario-industria-chimica-e-farmaceutica-rivopharm-sa-manno-bbffa7dc"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-bfd34c24-3e54-44ac-8516-828b01403e08",
@@ -36457,12 +36502,12 @@
     },
     {
       "id": "seco-jobroom-c5b6c475-ddbf-429a-991c-ae75bb2cd6a2",
-      "slug": "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
+      "slug": "cuoco-m-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
       "slugByLocale": {
-        "it": "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
-        "en": "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
-        "de": "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
-        "fr": "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475"
+        "fr": "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
+        "it": "cuoco-m-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
+        "en": "cooker-m-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475",
+        "de": "kocher-m-w-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475"
       },
       "slugDisambiguator": "c5b6c475",
       "company": "Aproz Sources Minérales SA",
@@ -36509,7 +36554,6 @@
       "validThrough": "2026-12-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
       "salaryMin": 65500,
       "salaryMax": 82500,
       "salarySource": "estimated",
@@ -36525,7 +36569,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475"
+        ],
+        "en": [
+          "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475"
+        ],
+        "de": [
+          "cuisinier-h-f-d-aproz-sources-minerales-sa-aproz-nendaz-c5b6c475"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-c6c19d5c-7eb1-44d6-bc73-cd2cb17187b9",
@@ -36789,9 +36845,9 @@
       "id": "seco-jobroom-d7ab1a40-e54c-4e3a-9564-c0a6e723012d",
       "slug": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-d7ab1a40",
       "slugByLocale": {
+        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40",
         "it": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-d7ab1a40",
         "en": "healthcare-cleaning-staff-member-m-f-d-vebego-ag-chur-d7ab1a40",
-        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40",
         "fr": "agent-de-nettoyage-dans-le-secteur-de-la-sante-h-f-d-vebego-ag-chur-d7ab1a40"
       },
       "slugDisambiguator": "d7ab1a40",
@@ -36839,21 +36895,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
-        ],
-        "en": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
-        ],
-        "fr": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
-        ]
-      },
-      "previousSlugs": [
-        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -36883,15 +36924,30 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
+        ]
+      },
+      "previousSlugs": [
+        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d7ab1a40"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-d85ec571-c1c3-4b25-a5b5-d43ba447fc8d",
       "slug": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-d85ec571",
       "slugByLocale": {
+        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571",
         "it": "addetto-a-alle-pulizie-nel-settore-sanitario-m-f-d-vebego-ag-chur-d85ec571",
         "en": "healthcare-cleaning-staff-member-m-f-d-vebego-ag-chur-d85ec571",
-        "de": "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571",
         "fr": "agent-de-nettoyage-dans-le-secteur-de-la-sante-h-f-d-vebego-ag-chur-d85ec571"
       },
       "slugDisambiguator": "d85ec571",
@@ -36939,21 +36995,6 @@
       "validThrough": "2027-01-26T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
-        ],
-        "en": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
-        ],
-        "fr": [
-          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
-        ]
-      },
-      "previousSlugs": [
-        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -36983,7 +37024,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
+        ],
+        "en": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
+        ],
+        "fr": [
+          "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
+        ]
+      },
+      "previousSlugs": [
+        "reinigungsmitarbeiter-in-gesundheitswesen-m-w-d-vebego-ag-chur-d85ec571"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-da73b001-3283-4593-a7c2-22c73d655c85",
@@ -37161,9 +37217,9 @@
       "id": "seco-jobroom-ed65c455-eebc-40dc-8f34-4f5674b5d258",
       "slug": "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455",
       "slugByLocale": {
+        "de": "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455",
         "it": "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455",
         "en": "plasterer-drywall-installer-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455",
-        "de": "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455",
         "fr": "platrier-constructeur-a-sec-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455"
       },
       "slugDisambiguator": "ed65c455",
@@ -37211,18 +37267,6 @@
       "validThrough": "2027-01-25T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455"
-        ],
-        "fr": [
-          "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455"
-        ]
-      },
-      "previousSlugs": [
-        "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455"
-      ],
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
@@ -37238,7 +37282,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455"
+        ],
+        "fr": [
+          "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455"
+        ]
+      },
+      "previousSlugs": [
+        "gessatore-costruttore-a-secco-rh-gessatura-rodrigues-enes-henrique-lumino-ed65c455"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-f3f743e3-2cd7-485c-80c5-0d09049573f1",
@@ -52366,7 +52422,7 @@
       "slug": "apprendistato-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs",
       "slugByLocale": {
         "it": "apprendistato-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs",
-        "en": "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
+        "en": "traineeship-logistics-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
         "de": "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
         "fr": "logistique-des-stages-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
       },
@@ -52416,15 +52472,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8",
-        "traineeship-logistics-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
+        "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
         ],
         "en": [
-          "traineeship-logistics-f-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
+          "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
         ],
         "fr": [
           "lehrstelle-logistik-w-m-div-2027-ref289879m-scintilla-ag-st-niklaus-vs-760c43f8"
@@ -59583,7 +59638,7 @@
       "slugByLocale": {
         "it": "lavoratore-edile-edilizia-principale-il-team-sa-bosco-gurin-7acf2334",
         "en": "construction-worker-il-team-sa-bosco-gurin-7acf2334",
-        "de": "lavoratore-edile-edilizia-principale-il-team-sa-bosco-gurin-7acf2334",
+        "de": "bauarbeiter-il-team-sa-bosco-gurin-7acf2334",
         "fr": "ouvriers-de-construction-il-team-sa-bosco-gurin-7acf2334"
       },
       "slugDisambiguator": "7acf2334",
@@ -59631,15 +59686,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lavoratore-edile-edilizia-principale-il-team-sa-bosco-gurin-7acf2334",
-        "bauarbeiter-il-team-sa-bosco-gurin-7acf2334"
+        "lavoratore-edile-edilizia-principale-il-team-sa-bosco-gurin-7acf2334"
       ],
       "previousSlugsByLocale": {
         "en": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bosco-gurin-7acf2334"
         ],
         "de": [
-          "bauarbeiter-il-team-sa-bosco-gurin-7acf2334"
+          "lavoratore-edile-edilizia-principale-il-team-sa-bosco-gurin-7acf2334"
         ],
         "fr": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bosco-gurin-7acf2334"
@@ -73124,11 +73178,11 @@
     },
     {
       "id": "seco-jobroom-b11ce60d-1c74-4028-9312-b7fcf101962f",
-      "slug": "apprendistato-di-cuoco-o-cuoca-afc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
+      "slug": "apprendistato-di-cuoco-o-cuoca-afc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana-b11ce60d",
       "slugByLocale": {
-        "it": "apprendistato-di-cuoco-o-cuoca-afc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
+        "de": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
+        "it": "apprendistato-di-cuoco-o-cuoca-afc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana-b11ce60d",
         "en": "apprenticeship-as-a-cook-male-or-female-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-b11ce60d",
-        "de": "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-b11ce60d",
         "fr": "apprentissage-cuisnier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana-b11ce60d"
       },
       "slugDisambiguator": "b11ce60d",
@@ -73175,23 +73229,27 @@
       "validThrough": "2027-01-19T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-b11ce60d",
-        "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-b11ce60d",
-          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana"
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
+          "apprendistato-di-cuoco-o-cuoca-afc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana"
         ],
         "en": [
           "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-b11ce60d"
         ],
         "fr": [
           "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-b11ce60d"
+        ],
+        "de": [
+          "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-b11ce60d"
         ]
       },
-      "firstSeenAt": "2026-11-19T21:41:00.028Z",
+      "previousSlugs": [
+        "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-b11ce60d",
+        "apprentissage-cuisinier-ou-cuisiniere-cfc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana",
+        "apprendistato-di-cuoco-o-cuoca-afc-crans-montana-100-hopitaux-universitaires-de-geneve-hug-crans-montana"
+      ],
       "salaryMin": 52500,
       "salaryMax": 66000,
       "salarySource": "estimated",
@@ -73208,7 +73266,8 @@
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-11-19T21:41:00.028Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-b580ab31-8b85-4f60-af48-6ccb74c26d08",
@@ -73836,7 +73895,7 @@
       "slugByLocale": {
         "it": "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396",
         "en": "construction-worker-il-team-sa-bellinzona-ba109396",
-        "de": "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396",
+        "de": "bauarbeiter-il-team-sa-bellinzona-ba109396",
         "fr": "ouvriers-de-construction-il-team-sa-bellinzona-ba109396"
       },
       "slugDisambiguator": "ba109396",
@@ -73885,15 +73944,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396",
-        "bauarbeiter-il-team-sa-bellinzona-ba109396"
+        "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396"
       ],
       "previousSlugsByLocale": {
         "en": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396"
         ],
         "de": [
-          "bauarbeiter-il-team-sa-bellinzona-ba109396"
+          "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396"
         ],
         "fr": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bellinzona-ba109396"
@@ -84585,9 +84643,9 @@
       "id": "seco-jobroom-2032cddf-8dbf-4b1d-8dfe-7bda3049e6c8",
       "slug": "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf",
       "slugByLocale": {
+        "de": "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf",
         "it": "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf",
         "en": "butcher-m-f-50-m-f-d-manor-ag-lugano-2032cddf",
-        "de": "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf",
         "fr": "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf"
       },
       "slugDisambiguator": "2032cddf",
@@ -84634,15 +84692,6 @@
       "validThrough": "2027-01-17T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf"
-        ]
-      },
-      "previousSlugs": [
-        "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf"
-      ],
       "salaryMin": 24800,
       "salaryMax": 37500,
       "salarySource": "estimated",
@@ -84659,7 +84708,16 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf"
+        ]
+      },
+      "previousSlugs": [
+        "macellaio-a-50-m-f-d-manor-ag-lugano-2032cddf"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-20f77f99-9df5-41f6-95c2-cb5f264464b4",
@@ -87814,9 +87872,9 @@
     },
     {
       "id": "seco-jobroom-744419ee-b8db-48e0-ba97-1aa6946a8e6c",
-      "slug": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
+      "slug": "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee",
       "slugByLocale": {
-        "it": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
+        "it": "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee",
         "en": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
         "de": "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
         "fr": "chef-de-bureau-adjoint-h-f-d-tschuggen-collection-ag-ascona-744419ee"
@@ -87868,12 +87926,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee",
-        "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee"
+        "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistente-del-responsabile-esecutivo-del-reparto-housekeeping-m-f-d-tschuggen-collection-ag-ascona-744419ee"
+          "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee"
         ],
         "fr": [
           "assistant-executive-housekeeping-manager-m-w-d-tschuggen-collection-ag-ascona-744419ee"
@@ -96419,12 +96476,12 @@
     },
     {
       "id": "seco-jobroom-7234abde-f24d-41ca-841f-d89c78c8f802",
-      "slug": "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde",
+      "slug": "fisioterapisti-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-montana-7234abde",
       "slugByLocale": {
-        "it": "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde",
-        "en": "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde",
         "de": "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde",
-        "fr": "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde"
+        "it": "fisioterapisti-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-montana-7234abde",
+        "en": "physiotherapists-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-montana-7234abde",
+        "fr": "kinesitherapeute-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-montana-7234abde"
       },
       "slugDisambiguator": "7234abde",
       "company": "Hôpitaux universitaires de Genève (HUG)",
@@ -96470,7 +96527,6 @@
       "validThrough": "2027-01-16T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
       "salarySource": "estimated",
@@ -96487,7 +96543,19 @@
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde"
+        ],
+        "en": [
+          "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde"
+        ],
+        "fr": [
+          "physiotherapeutes-crans-montana-80-hopitaux-universitaires-de-geneve-hug-crans-7234abde"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-732385cc-19a4-4987-9f2f-bfda62eb5ca5",
@@ -103975,7 +104043,7 @@
       "slugByLocale": {
         "it": "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-708b28b0",
         "en": "construction-worker-il-team-sa-bignasco-708b28b0",
-        "de": "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-708b28b0",
+        "de": "bauarbeiter-il-team-sa-bignasco-708b28b0",
         "fr": "ouvriers-de-construction-il-team-sa-bignasco-708b28b0"
       },
       "slugDisambiguator": "708b28b0",
@@ -104027,8 +104095,7 @@
         "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-e856d134",
         "construction-worker-il-team-sa-bignasco-e856d134",
         "bauarbeiter-il-team-sa-bignasco-e856d134",
-        "ouvriers-de-construction-il-team-sa-bignasco-e856d134",
-        "bauarbeiter-il-team-sa-bignasco-708b28b0"
+        "ouvriers-de-construction-il-team-sa-bignasco-e856d134"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -104042,7 +104109,7 @@
         "de": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-e856d134",
           "bauarbeiter-il-team-sa-bignasco-e856d134",
-          "bauarbeiter-il-team-sa-bignasco-708b28b0"
+          "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-708b28b0"
         ],
         "fr": [
           "lavoratore-edile-edilizia-principale-il-team-sa-bignasco-708b28b0",
@@ -120524,15 +120591,14 @@
       "validThrough": "2027-01-11T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "gruppenleiter-produktion-m-w-d-jabil-raron-4e9ffb6e"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "gruppenleiter-produktion-m-w-d-jabil-raron-4e9ffb6e"
         ]
       },
-      "firstSeenAt": "2026-11-13T09:35:22.803Z",
+      "previousSlugs": [
+        "gruppenleiter-produktion-m-w-d-jabil-raron-4e9ffb6e"
+      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -120549,7 +120615,8 @@
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-11-13T09:35:22.803Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-5249a079-b48a-44ff-9293-c504e8902a13",
@@ -124952,9 +125019,9 @@
     },
     {
       "id": "seco-jobroom-05870964-1985-445b-8e35-9f8590956178",
-      "slug": "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
+      "slug": "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
       "slugByLocale": {
-        "it": "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
+        "it": "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
         "en": "kitchen-assistant-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
         "de": "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
         "fr": "commission-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
@@ -125004,12 +125071,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964",
-        "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
+        "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "commissione-di-cucina-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
+          "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
         ],
         "en": [
           "commis-de-cuisine-vista-hotels-restaurants-sa-lenzerheide-lai-05870964"
@@ -154654,9 +154720,9 @@
       "id": "seco-jobroom-3de89623-c1ee-41c9-88b7-c3f540b80e6d",
       "slug": "direttore-tecnico-m-f-d-100-dallmayr-automatenservice-sac-barbengo-3de89623",
       "slugByLocale": {
+        "de": "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623",
         "it": "direttore-tecnico-m-f-d-100-dallmayr-automatenservice-sac-barbengo-3de89623",
         "en": "technical-director-m-f-d-100-dallmayr-automatenservice-sac-barbengo-3de89623",
-        "de": "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623",
         "fr": "directeur-technique-h-f-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
       },
       "slugDisambiguator": "3de89623",
@@ -154703,21 +154769,6 @@
       "validThrough": "2026-12-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
-        ],
-        "en": [
-          "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
-        ],
-        "fr": [
-          "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
-        ]
-      },
-      "previousSlugs": [
-        "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
-      ],
       "salaryMin": 79500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -154748,7 +154799,22 @@
       "streetAddress": "Via dei Balconi 5",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
+        ],
+        "en": [
+          "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
+        ],
+        "fr": [
+          "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
+        ]
+      },
+      "previousSlugs": [
+        "technischer-direktor-m-w-d-100-dallmayr-automatenservice-sac-barbengo-3de89623"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-3f4022c1-fbda-4a84-9dfe-e36fcf27cea0",
@@ -155395,9 +155461,9 @@
       "id": "seco-jobroom-50889b5e-7560-4932-935f-ea5d4c7f47d3",
       "slug": "field-service-ingegnere-specialista-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e",
       "slugByLocale": {
+        "de": "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e",
         "it": "field-service-ingegnere-specialista-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e",
         "en": "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e",
-        "de": "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e",
         "fr": "field-service-ingenieur-specialiste-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e"
       },
       "slugDisambiguator": "50889b5e",
@@ -155445,18 +155511,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e"
-        ],
-        "fr": [
-          "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e"
-        ]
-      },
-      "previousSlugs": [
-        "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e"
-      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -155473,7 +155527,19 @@
       "streetAddress": "Domat/Ems",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e"
+        ],
+        "fr": [
+          "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e"
+        ]
+      },
+      "previousSlugs": [
+        "field-service-engineer-specialist-80-100-w-m-d-hamilton-medical-ag-domat-ems-50889b5e"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-5ebafbe6-7939-443d-a04a-53babe5ae8c3",
@@ -156565,9 +156631,9 @@
       "id": "seco-jobroom-86631f2a-89be-439a-90d0-01bb973cc390",
       "slug": "personale-protezione-separata-lodge-servizio-60-100-m-f-d-securitas-ag-schweizerische-bewachungsgesellschaft-86631f2a",
       "slugByLocale": {
+        "de": "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a",
         "it": "personale-protezione-separata-lodge-servizio-60-100-m-f-d-securitas-ag-schweizerische-bewachungsgesellschaft-86631f2a",
         "en": "staff-separate-guarding-lodge-service-60-100-m-f-d-securitas-ag-schweizerische-bewachungsgesellschaft-chur-86631f2a",
-        "de": "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a",
         "fr": "personnel-garde-separee-service-lodge-60-100-h-f-d-securitas-ag-schweizerische-bewachungsgesellschaft-chur-86631f2a"
       },
       "slugDisambiguator": "86631f2a",
@@ -156614,21 +156680,6 @@
       "validThrough": "2026-12-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
-        ],
-        "en": [
-          "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
-        ],
-        "fr": [
-          "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
-        ]
-      },
-      "previousSlugs": [
-        "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -156645,7 +156696,22 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
+        ],
+        "en": [
+          "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
+        ],
+        "fr": [
+          "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeitende-separatbewachung-logendienst-60-100-m-w-d-securitas-ag-86631f2a"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-88945018-0fbd-4bad-8e40-3825d64c483a",
@@ -157539,9 +157605,9 @@
       "id": "seco-jobroom-a6db87e4-9fd5-43ec-8047-a1eb7ed3a939",
       "slug": "tecnico-di-sistema-regione-aargau-distretto-di-baden-m-f-foppa-ag-zizers-a6db87e4",
       "slugByLocale": {
+        "de": "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4",
         "it": "tecnico-di-sistema-regione-aargau-distretto-di-baden-m-f-foppa-ag-zizers-a6db87e4",
         "en": "system-technician-region-aargau-district-of-baden-m-f-foppa-ag-zizers-a6db87e4",
-        "de": "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4",
         "fr": "technicien-systeme-region-argovie-district-de-baden-h-f-foppa-ag-zizers-a6db87e4"
       },
       "slugDisambiguator": "a6db87e4",
@@ -157588,21 +157654,6 @@
       "validThrough": "2026-12-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
-        ],
-        "en": [
-          "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
-        ],
-        "fr": [
-          "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
-        ]
-      },
-      "previousSlugs": [
-        "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -157633,7 +157684,22 @@
       "streetAddress": "Tardisstrasse 221",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
-      "translationHoldReleasedAt": "2026-12-04T21:49:32.675Z"
+      "firstSeenAt": "2026-12-04T09:44:51.335Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
+        ],
+        "en": [
+          "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
+        ],
+        "fr": [
+          "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
+        ]
+      },
+      "previousSlugs": [
+        "systemtechniker-region-aargau-bezirk-baden-m-w-foppa-ag-zizers-a6db87e4"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "seco-jobroom-a8ae841e-f199-47f6-b326-3335fdf51228",

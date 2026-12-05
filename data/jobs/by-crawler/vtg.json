@@ -95,7 +95,7 @@
     },
     {
       "id": "company-s4de64",
-      "slug": "responsabile-delle-integrazioni-sap-swiss-armed-forces-vtg-dubendorf",
+      "slug": "responsabile-delle-integrazioni-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf",
       "company": "Swiss Armed Forces (VTG)",
       "title": "Integrationsmanager/-in SAP",
       "location": "Militärfluplatz Dübendorf",
@@ -135,10 +135,10 @@
       },
       "requirementsByLocale": {},
       "slugByLocale": {
-        "it": "responsabile-delle-integrazioni-sap-swiss-armed-forces-vtg-dubendorf",
-        "en": "sap-integration-manager-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64",
+        "it": "responsabile-delle-integrazioni-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf",
+        "en": "sap-integration-manager-swiss-armed-forces-vtg-militarfluplatz-dubendorf",
         "de": "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64",
-        "fr": "gestionnaire-d-integration-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
+        "fr": "gestionnaire-d-integration-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf"
       },
       "sourceLang": "de",
       "postalCode": "8600",
@@ -148,19 +148,27 @@
       "previousSlugsByLocale": {
         "it": [
           "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf",
-          "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
+          "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64",
+          "responsabile-delle-integrazioni-sap-swiss-armed-forces-vtg-dubendorf"
         ],
         "en": [
-          "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
+          "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64",
+          "sap-integration-manager-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
         ],
         "fr": [
-          "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
+          "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64",
+          "gestionnaire-d-integration-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
         ]
       },
       "previousSlugs": [
         "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf",
-        "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
+        "integrationsmanager-in-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64",
+        "responsabile-delle-integrazioni-sap-swiss-armed-forces-vtg-dubendorf",
+        "sap-integration-manager-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64",
+        "gestionnaire-d-integration-sap-swiss-armed-forces-vtg-militarfluplatz-dubendorf-s4de64"
       ],
+      "salaryMin": 73500,
+      "salaryMax": 111500,
       "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -175,9 +183,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:55:50.449Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 73500,
-      "salaryMax": 111500
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-6rlh3a",
@@ -224,7 +230,7 @@
         "it": "ict-controller-in-e-finanza-business-partner-in-swiss-armed-forces-vtg-bern-6rlh3a",
         "en": "ict-controller-in-und-finance-business-partner-in-swiss-armed-forces-vtg-bern-6rlh3a",
         "de": "ict-controller-in-und-finance-business-partner-in-swiss-armed-forces-vtg-bern-6rlh3a",
-        "fr": "ict-controller-in-und-finance-business-partner-in-swiss-armed-forces-vtg-bern-6rlh3a"
+        "fr": "controleur-euse-ict-et-partenaire-d-affaires-en-finance-swiss-armed-forces-vtg-bern"
       },
       "needsRetranslation": true,
       "sourceLang": "de",
@@ -235,11 +241,16 @@
       "previousSlugsByLocale": {
         "it": [
           "ict-controller-in-und-finance-business-partner-in-swiss-armed-forces-vtg-bern"
+        ],
+        "fr": [
+          "ict-controller-in-und-finance-business-partner-in-swiss-armed-forces-vtg-bern-6rlh3a"
         ]
       },
       "previousSlugs": [
         "ict-controller-in-und-finance-business-partner-in-swiss-armed-forces-vtg-bern"
       ],
+      "salaryMin": 105500,
+      "salaryMax": 185000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -254,9 +265,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:55:50.449Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 105500,
-      "salaryMax": 185000
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-og7rrx",
@@ -301,9 +310,9 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "responsabile-dei-sistemi-elettronici-swiss-armed-forces-vtg-thun",
-        "en": "head-of-electronic-systems-swiss-armed-forces-vtg-thun-og7rrx",
+        "en": "head-of-electronic-systems-swiss-armed-forces-vtg-thun",
         "de": "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx",
-        "fr": "chef-cheffe-des-systemes-electroniques-swiss-armed-forces-vtg-thun-og7rrx"
+        "fr": "chef-cheffe-des-systemes-electroniques-swiss-armed-forces-vtg-thun"
       },
       "sourceLang": "de",
       "postalCode": "3600",
@@ -316,16 +325,22 @@
           "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx"
         ],
         "en": [
-          "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx"
+          "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx",
+          "head-of-electronic-systems-swiss-armed-forces-vtg-thun-og7rrx"
         ],
         "fr": [
-          "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx"
+          "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx",
+          "chef-cheffe-des-systemes-electroniques-swiss-armed-forces-vtg-thun-og7rrx"
         ]
       },
       "previousSlugs": [
         "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun",
-        "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx"
+        "chef-in-elektronische-systeme-swiss-armed-forces-vtg-thun-og7rrx",
+        "head-of-electronic-systems-swiss-armed-forces-vtg-thun-og7rrx",
+        "chef-cheffe-des-systemes-electroniques-swiss-armed-forces-vtg-thun-og7rrx"
       ],
+      "salaryMin": 68500,
+      "salaryMax": 104000,
       "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -340,9 +355,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:55:50.449Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 68500,
-      "salaryMax": 104000
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-9d6hyq",
@@ -411,6 +424,8 @@
         "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-emmen",
         "mitarbeiter-in-gebaudebetrieb-swiss-armed-forces-vtg-emmen-9d6hyq"
       ],
+      "salaryMin": 69500,
+      "salaryMax": 106000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -425,9 +440,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:55:50.449Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 69500,
-      "salaryMax": 106000
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-d7ak1y",
@@ -990,7 +1003,7 @@
       "requirementsByLocale": {},
       "slugByLocale": {
         "it": "contact-request-analista-in-manager-in-swiss-armed-forces-vtg-bern-190nib",
-        "en": "contact-request-analyst-in-manager-in-swiss-armed-forces-vtg-bern-190nib",
+        "en": "analista-e-manager-delle-richieste-di-contatto-swiss-armed-forces-vtg-bern",
         "de": "contact-request-analyst-in-manager-in-swiss-armed-forces-vtg-bern-190nib",
         "fr": "contact-request-analyste-in-manager-in-swiss-armed-forces-vtg-bern-190nib"
       },
@@ -1002,6 +1015,9 @@
       "previousSlugsByLocale": {
         "it": [
           "contact-request-analyst-in-manager-in-swiss-armed-forces-vtg-bern"
+        ],
+        "en": [
+          "contact-request-analyst-in-manager-in-swiss-armed-forces-vtg-bern-190nib"
         ]
       },
       "previousSlugs": [
@@ -1022,9 +1038,9 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:55:50.449Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "salaryMin": 94500,
-      "salaryMax": 143000
+      "salaryMax": 143000,
+      "needsRetranslation": true
     },
     {
       "id": "company-j47x9a",

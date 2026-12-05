@@ -5687,10 +5687,10 @@
     },
     {
       "id": "stadtspital-zuerich-efc59232506b",
-      "slug": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich",
+      "slug": "dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
       "slugByLocale": {
-        "it": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich",
-        "en": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich",
+        "it": "dipl-infermiera-gastroenterologia-epatologia-stadtspital-zurich-zurich",
+        "en": "dipl-nurse-gastroenterology-hepatology-stadtspital-zurich-zurich",
         "de": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zuerich-52488",
         "fr": "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich"
       },
@@ -5744,7 +5744,11 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zuerich-52488"
+          "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zuerich-52488",
+          "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachperson-gastroenterologie-hepatologie-stadtspital-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T21:51:01.108Z",
@@ -5767,12 +5771,12 @@
     },
     {
       "id": "stadtspital-zuerich-cf025bce4978",
-      "slug": "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich",
+      "slug": "responsabile-di-gruppo-in-tecnica-operatoria-specializzazione-in-chirurgia-viscerale-stadtspital-zurich-zurich",
       "slugByLocale": {
-        "it": "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich",
-        "en": "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich",
+        "it": "responsabile-di-gruppo-in-tecnica-operatoria-specializzazione-in-chirurgia-viscerale-stadtspital-zurich-zurich",
+        "en": "group-leader-operating-room-technology-specializing-in-visceral-surgery-stadtspital-zurich-zurich",
         "de": "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zuerich-52201",
-        "fr": "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
+        "fr": "responsable-de-groupe-en-technique-operatoire-specialite-chirurgie-viscerale-stadtspital-zurich-zurich"
       },
       "company": "Stadtspital Zürich",
       "companyKey": "stadtspital-zuerich",
@@ -5820,11 +5824,19 @@
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52201",
       "previousSlugs": [
-        "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zuerich-52201"
+        "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zuerich-52201",
+        "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zuerich-52201"
+          "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zuerich-52201",
+          "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
+        ],
+        "en": [
+          "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
+        ],
+        "fr": [
+          "gruppenleiter-in-operationstechnik-schwerpunkt-viszeralchirurgie-stadtspital-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T21:51:01.109Z",
@@ -6742,9 +6754,9 @@
     },
     {
       "id": "stadtspital-zuerich-53d18d59894f",
-      "slug": "infermiere-specializzato-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-0845ae55b1",
+      "slug": "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
       "slugByLocale": {
-        "it": "infermiere-specializzato-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-0845ae55b1",
+        "it": "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
         "en": "dipl-nursing-specialist-heart-surgery-and-traumatology-triemli-stadtspital-zurich-zurich",
         "de": "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-51306",
         "fr": "dipl-specialiste-des-soins-infirmiers-chirurgie-cardiaque-et-traumatologie-triemli-stadtspital-zurich-zurich"
@@ -7930,9 +7942,9 @@
     },
     {
       "id": "stadtspital-zuerich-5a2b061390bf",
-      "slug": "infermiere-a-diplomato-a-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-6ecbbab767",
+      "slug": "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
       "slugByLocale": {
-        "it": "infermiere-a-diplomato-a-in-cardiochirurgia-e-traumatologia-triemli-stadtspital-zurich-zurich-6ecbbab767",
+        "it": "dipl-pflegefachperson-herzchirurgie-e-traumatologie-triemli-stadtspital-zurich",
         "en": "dipl-nursing-specialist-heart-surgery-and-traumatology-triemli-stadtspital-zurich-zurich",
         "de": "dipl-pflegefachperson-herzchirurgie-und-traumatologie-triemli-stadtspital-zuerich-50310",
         "fr": "dipl-specialiste-des-soins-infirmiers-chirurgie-cardiaque-et-traumatologie-triemli-stadtspital-zurich-zurich"

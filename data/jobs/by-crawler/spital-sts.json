@@ -4840,9 +4840,9 @@
       "id": "spital-sts-77c120ee271e",
       "slug": "dipl-infermiera-uomo-spital-sts-steffisburg",
       "slugByLocale": {
+        "de": "dipl-pflegefachfrau-mann-spital-sts-steffisburg",
         "it": "dipl-infermiera-uomo-spital-sts-steffisburg",
         "en": "dipl-nurse-man-spital-sts-steffisburg",
-        "de": "dipl-pflegefachfrau-mann-spital-sts-steffisburg",
         "fr": "dipl-infirmiere-homme-spital-sts-steffisburg"
       },
       "company": "Spital STS",
@@ -4887,21 +4887,6 @@
       "applyUrl": "https://ohws.prospective.ch/public/v1/redirect/01f544ba-ab5a-4701-834a-68b79115c005/ats/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:24:02.049Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
-        ],
-        "en": [
-          "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
-        ],
-        "fr": [
-          "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
-        ]
-      },
-      "previousSlugs": [
-        "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
-      ],
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -4917,7 +4902,22 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:19:43.596Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:24:02.049Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-mann-spital-sts-steffisburg"
+      ]
     },
     {
       "id": "spital-sts-0402e015355e",

@@ -7,9 +7,9 @@
       "id": "caritas-schweiz-55f839a32914",
       "slug": "prepratico-m-f-d-60-80-caritas-schweiz-aarau",
       "slugByLocale": {
+        "de": "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau",
         "it": "prepratico-m-f-d-60-80-caritas-schweiz-aarau",
         "en": "pre-practical-m-f-d-60-80-caritas-schweiz-aarau",
-        "de": "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau",
         "fr": "pre-pratique-h-f-d-60-80-caritas-schweiz-aarau"
       },
       "company": "Caritas Schweiz",
@@ -57,21 +57,6 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "pensum": "60%",
-      "firstSeenAt": "2026-12-04T09:19:16.914Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
-        ],
-        "en": [
-          "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
-        ],
-        "fr": [
-          "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
-        ]
-      },
-      "previousSlugs": [
-        "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
-      ],
       "salaryMin": 42000,
       "salaryMax": 77200,
       "salarySource": "estimated",
@@ -87,7 +72,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:31:17.469Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:19:16.914Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
+        ],
+        "en": [
+          "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
+        ],
+        "fr": [
+          "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
+        ]
+      },
+      "previousSlugs": [
+        "vorpraktikantin-m-w-d-60-80-caritas-schweiz-aarau"
+      ]
     },
     {
       "id": "caritas-schweiz-cf7a113bbd56",
@@ -179,9 +179,9 @@
     },
     {
       "id": "caritas-schweiz-c2a2f6c8a361",
-      "slug": "jahrespraktikum-per-studierende-der-sozialen-arbeit-caritas-schweiz-aarau",
+      "slug": "tirocinio-annuale-per-studenti-di-servizio-sociale-caritas-schweiz-aarau",
       "slugByLocale": {
-        "it": "jahrespraktikum-per-studierende-der-sozialen-arbeit-caritas-schweiz-aarau",
+        "it": "tirocinio-annuale-per-studenti-di-servizio-sociale-caritas-schweiz-aarau",
         "en": "annual-internship-for-social-work-students-caritas-schweiz-aarau",
         "de": "jahrespraktikum-fur-studierende-der-sozialen-arbeit-caritas-schweiz-aarau",
         "fr": "stage-annuel-pour-etudiants-en-travail-social-caritas-schweiz-aarau"
@@ -233,11 +233,13 @@
       "pensumMax": 100,
       "pensum": "100%",
       "previousSlugs": [
-        "jahrespraktikum-fur-studierende-der-sozialen-arbeit-caritas-schweiz-aarau"
+        "jahrespraktikum-fur-studierende-der-sozialen-arbeit-caritas-schweiz-aarau",
+        "jahrespraktikum-per-studierende-der-sozialen-arbeit-caritas-schweiz-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "jahrespraktikum-fur-studierende-der-sozialen-arbeit-caritas-schweiz-aarau"
+          "jahrespraktikum-fur-studierende-der-sozialen-arbeit-caritas-schweiz-aarau",
+          "jahrespraktikum-per-studierende-der-sozialen-arbeit-caritas-schweiz-aarau"
         ],
         "en": [
           "jahrespraktikum-fur-studierende-der-sozialen-arbeit-caritas-schweiz-aarau"

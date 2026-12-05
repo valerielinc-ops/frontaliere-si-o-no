@@ -7847,7 +7847,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318769-6",
-      "slug": "crew-mcdonalds-switzerland-olten-p8-318769-6",
+      "slug": "equipaggio-mcdonald-s-switzerland-olten",
       "location": "OLTEN",
       "addressLocality": "OLTEN",
       "addressRegion": "SO",
@@ -7874,9 +7874,9 @@
         "fr": "Crew"
       },
       "slugByLocale": {
-        "it": "crew-mcdonalds-switzerland-olten-p8-318769-6",
-        "en": "crew-mcdonalds-switzerland-olten-p8-318769-6",
-        "de": "crew-mcdonalds-switzerland-olten-p8-318769-6",
+        "it": "equipaggio-mcdonald-s-switzerland-olten",
+        "en": "crew-mcdonald-s-switzerland-olten",
+        "de": "besatzung-mcdonald-s-switzerland-olten",
         "fr": "crew-mcdonald-s-switzerland-olten"
       },
       "descriptionByLocale": {
@@ -7904,7 +7904,21 @@
       },
       "applyUrl": "https://jobs.mcdonalds.ch/fr-ch/crew/job/P8-318769-6",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "crew-mcdonalds-switzerland-olten-p8-318769-6"
+        ],
+        "en": [
+          "crew-mcdonalds-switzerland-olten-p8-318769-6"
+        ],
+        "de": [
+          "crew-mcdonalds-switzerland-olten-p8-318769-6"
+        ]
+      },
+      "previousSlugs": [
+        "crew-mcdonalds-switzerland-olten-p8-318769-6"
+      ]
     },
     {
       "title": "Crew",
@@ -9953,7 +9967,7 @@
       "companyKey": "mcdonald-s-switzerland",
       "companyDomain": "mcdonalds.ch",
       "url": "https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/P8-317402-2",
-      "slug": "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2",
+      "slug": "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
       "location": "LAUSANNE",
       "addressLocality": "LAUSANNE",
       "addressRegion": "VD",
@@ -9980,9 +9994,9 @@
         "fr": "Coordinateur / Coordinatrice de quart"
       },
       "slugByLocale": {
-        "it": "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2",
-        "en": "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2",
-        "de": "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2",
+        "it": "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "en": "coordinator-quarter-coordinator-mcdonald-s-switzerland-lausanne",
+        "de": "koordinator-viertelkoordinator-mcdonald-s-switzerland-lausanne",
         "fr": "coordinateur-coordinatrice-de-quart-mcdonald-s-switzerland-lausanne"
       },
       "descriptionByLocale": {
@@ -9994,21 +10008,19 @@
       "id": "mcdonald-s-switzerland-9d729049e998",
       "previousSlugs": [
         "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-319870-2",
-        "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
-        "coordinator-quarter-coordinator-mcdonald-s-switzerland-lausanne",
-        "koordinator-viertelkoordinator-mcdonald-s-switzerland-lausanne"
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2"
       ],
       "previousSlugsByLocale": {
         "it": [
           "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-319870-2",
-          "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne"
+          "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2"
         ],
         "en": [
-          "coordinator-quarter-coordinator-mcdonald-s-switzerland-lausanne"
+          "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2"
         ],
         "de": [
           "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-319870-2",
-          "koordinator-viertelkoordinator-mcdonald-s-switzerland-lausanne"
+          "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2"
         ]
       },
       "firstSeenAt": "2026-08-15T21:50:53.523Z",

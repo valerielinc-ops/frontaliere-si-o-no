@@ -11898,8 +11898,8 @@
       "id": "ubs-d2205f86af1b",
       "slug": "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
       "slugByLocale": {
-        "it": "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
         "en": "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
+        "it": "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
         "de": "anwalt-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland-zurich",
         "fr": "avocat-unite-d-enquete-sur-les-litiges-ubs-ticino"
       },
@@ -11952,17 +11952,16 @@
         "categoryRaw": "Legal",
         "jobType": ""
       },
-      "previousSlugs": [
-        "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
-        "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
           "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1"
         ]
       },
-      "firstSeenAt": "2026-11-23T21:19:06.801Z",
+      "previousSlugs": [
+        "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
+        "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1"
+      ],
       "salaryMin": 56000,
       "salaryMax": 96000,
       "salarySource": "estimated",
@@ -11980,7 +11979,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:18:52.559Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-23T21:19:06.801Z"
     },
     {
       "id": "ubs-e20cc3583627",

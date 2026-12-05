@@ -1317,9 +1317,9 @@
       "id": "abraxas-31dd6d1d011f",
       "slug": "responsabile-delle-applicazioni-con-esperienza-in-ambito-finanziario-80-100-abraxas-informatik-ag-st-gallen",
       "slugByLocale": {
+        "de": "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen",
         "it": "responsabile-delle-applicazioni-con-esperienza-in-ambito-finanziario-80-100-abraxas-informatik-ag-st-gallen",
         "en": "application-manager-with-financial-experience-80-100-abraxas-informatik-ag-st-gallen",
-        "de": "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen",
         "fr": "gestionnaire-d-applications-avec-experience-en-finance-80-100-abraxas-informatik-ag-st-gallen"
       },
       "company": "Abraxas Informatik AG",
@@ -1345,7 +1345,6 @@
       "source": "Abraxas Informatik AG Dedicated Parser (custom HTML)",
       "sourceLang": "de",
       "crawledAt": "2026-12-04T21:24:30.668Z",
-      "needsRetranslation": false,
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1369,21 +1368,6 @@
       "pensumMin": 80,
       "pensumMax": 100,
       "pensum": "80 - 100%",
-      "firstSeenAt": "2026-12-04T09:28:26.155Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
-        ],
-        "en": [
-          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
-        ],
-        "fr": [
-          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
-        ]
-      },
-      "previousSlugs": [
-        "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
-      ],
       "salaryMin": 92000,
       "salaryMax": 156500,
       "salarySource": "estimated",
@@ -1399,7 +1383,23 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:24:30.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:28:26.155Z",
+      "needsRetranslation": false,
+      "previousSlugsByLocale": {
+        "it": [
+          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+        ],
+        "en": [
+          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+        ],
+        "fr": [
+          "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "applikations-manager-in-mit-finanzerfahrung-80-100-abraxas-st-gallen"
+      ]
     },
     {
       "id": "abraxas-85e7ac82ee22",

@@ -82,12 +82,12 @@
       "employmentType": "40 - 60%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-04T21:41:12.262Z",
-      "slug": "logopad-in-kantonsspital-graubunden-chur",
+      "slug": "voce-principale-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "logopad-in-kantonsspital-graubunden-chur",
-        "it": "logopad-in-kantonsspital-graubunden-chur",
-        "en": "logopad-in-kantonsspital-graubunden-chur",
-        "fr": "logopad-in-kantonsspital-graubunden-chur"
+        "it": "voce-principale-kantonsspital-graubunden-chur",
+        "en": "speech-pedagogue-kantonsspital-graubunden-chur",
+        "fr": "pedagogue-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Logopäd:in",
@@ -112,7 +112,6 @@
         }
       },
       "featured": false,
-      "needsRetranslation": false,
       "_targetScope": "grigioni",
       "applyUrl": "https://jobs.ksgr.ch/offene-stellen/logopaed-in/f2c7832f-9535-45b7-a91a-12ccb9be0292",
       "streetAddressSource": "listing-source",
@@ -122,7 +121,19 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-04T09:38:05.710Z"
+      "firstSeenAt": "2026-12-04T09:38:05.710Z",
+      "needsRetranslation": false,
+      "previousSlugsByLocale": {
+        "it": [
+          "logopad-in-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "logopad-in-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "logopad-in-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10283823",

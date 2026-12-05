@@ -7174,12 +7174,12 @@
     },
     {
       "id": "emmi-cc211186beba-r5ea69643",
-      "slug": "centro-di-controllo-della-logistica-emmi-emmen",
+      "slug": "centro-di-controllo-della-logistica-emmi-emmen-luzern",
       "slugByLocale": {
-        "it": "centro-di-controllo-della-logistica-emmi-emmen",
-        "en": "logistics-control-center-emmi-emmen",
         "de": "logistik-leitstand-emmi-ch",
-        "fr": "centre-de-controle-logistique-emmi-emmen"
+        "it": "centro-di-controllo-della-logistica-emmi-emmen-luzern",
+        "en": "logistics-control-center-emmi-emmen-luzern",
+        "fr": "centre-de-controle-logistique-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7235,21 +7235,6 @@
           "• Du übernimmst Verantwortung, denkst stehts 2 Schritte voraus und dir liegt Teamwork am Herzen."
         ]
       },
-      "firstSeenAt": "2026-12-04T09:19:24.329Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "logistik-leitstand-emmi-ch"
-        ],
-        "en": [
-          "logistik-leitstand-emmi-ch"
-        ],
-        "fr": [
-          "logistik-leitstand-emmi-ch"
-        ]
-      },
-      "previousSlugs": [
-        "logistik-leitstand-emmi-ch"
-      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -7265,16 +7250,37 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:24:58.975Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:19:24.329Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logistik-leitstand-emmi-ch",
+          "centro-di-controllo-della-logistica-emmi-emmen"
+        ],
+        "en": [
+          "logistik-leitstand-emmi-ch",
+          "logistics-control-center-emmi-emmen"
+        ],
+        "fr": [
+          "logistik-leitstand-emmi-ch",
+          "centre-de-controle-logistique-emmi-emmen"
+        ]
+      },
+      "previousSlugs": [
+        "logistik-leitstand-emmi-ch",
+        "centro-di-controllo-della-logistica-emmi-emmen",
+        "logistics-control-center-emmi-emmen",
+        "centre-de-controle-logistique-emmi-emmen"
+      ]
     },
     {
       "id": "emmi-b357409e5b2e-rc2a22789",
-      "slug": "collaboratore-trice-technik-facility-emmi-emmen",
+      "slug": "addetto-a-alla-tecnica-e-al-facility-management-emmi-emmen-luzern",
       "slugByLocale": {
-        "it": "collaboratore-trice-technik-facility-emmi-emmen",
-        "en": "technical-facilities-associate-emmi-emmen",
         "de": "mitarbeiter-in-technik-facility-emmi-ch",
-        "fr": "collaborateur-rice-technique-et-services-generaux-emmi-emmen"
+        "it": "addetto-a-alla-tecnica-e-al-facility-management-emmi-emmen-luzern",
+        "en": "technical-facilities-associate-emmi-emmen-luzern",
+        "fr": "collaborateur-rice-technique-et-services-generaux-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7324,21 +7330,26 @@
         "• Gute Deutschkenntnisse und ein sicherer Umgang mit digitalen Arbeitsmitteln erleichtern dir den Alltag. Ein Führerausweis der Kategorie B sowie ein Staplerausweis ergänzen dein Profil ideal. Folgende Arbeitszeiten kannst du leisten: In Emmen täglich Montag bis Freitag 05.00 Uhr bis 09.00 Uhr / Nach dem Einsatz in Emmen Fahrt mit dem Auto nach Luzern / In Luzern 3 Tage Montag / Mittwoch / Donnerstag ab. 09.30 Uhr bis 14.00 Uhr"
       ],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-in-technik-facility-emmi-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-technik-facility-emmi-ch"
+          "mitarbeiter-in-technik-facility-emmi-ch",
+          "collaboratore-trice-technik-facility-emmi-emmen"
         ],
         "en": [
-          "mitarbeiter-in-technik-facility-emmi-ch"
+          "mitarbeiter-in-technik-facility-emmi-ch",
+          "technical-facilities-associate-emmi-emmen"
         ],
         "fr": [
-          "mitarbeiter-in-technik-facility-emmi-ch"
+          "mitarbeiter-in-technik-facility-emmi-ch",
+          "collaborateur-rice-technique-et-services-generaux-emmi-emmen"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:19:24.328Z",
+      "previousSlugs": [
+        "mitarbeiter-in-technik-facility-emmi-ch",
+        "collaboratore-trice-technik-facility-emmi-emmen",
+        "technical-facilities-associate-emmi-emmen",
+        "collaborateur-rice-technique-et-services-generaux-emmi-emmen"
+      ],
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -7354,7 +7365,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:24:58.974Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:19:24.328Z"
     },
     {
       "id": "emmi-dece212b4c16",
@@ -7453,12 +7465,12 @@
     },
     {
       "id": "emmi-63842e220a62",
-      "slug": "tecnico-a-di-laboratorio-emmi-dagmersellen",
+      "slug": "tecnico-a-di-laboratorio-emmi-dagmersellen-luzern",
       "slugByLocale": {
-        "it": "tecnico-a-di-laboratorio-emmi-dagmersellen",
-        "en": "laboratory-technician-emmi-dagmersellen",
         "de": "laborant-in-emmi-ch",
-        "fr": "technicien-ne-de-laboratoire-emmi-dagmersellen"
+        "it": "tecnico-a-di-laboratorio-emmi-dagmersellen-luzern",
+        "en": "laboratory-technician-emmi-dagmersellen-luzern",
+        "fr": "technicien-ne-de-laboratoire-emmi-dagmersellen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7512,38 +7524,6 @@
           "• Mit deiner hohen Leistungsbereitschaft und Flexibilität unterstützt du uns bei Wochenend- und Feiertagseinsätzen."
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-labor-emmi-dagmersellen",
-        "mitarbeiter-in-labor-emmi-ch-2",
-        "collaborateur-trice-labor-emmi-dagmersellen-luzern",
-        "mitarbeiter-in-labor-emmi-ch",
-        "associate-labor-emmi-dagmersellen-luzern",
-        "collaboratore-trice-labor-emmi-dagmersellen",
-        "laborant-in-emmi-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-labor-emmi-ch",
-          "mitarbeiter-in-labor-emmi-ch-2",
-          "collaboratore-trice-labor-emmi-dagmersellen",
-          "laborant-in-emmi-ch"
-        ],
-        "en": [
-          "mitarbeiter-in-labor-emmi-dagmersellen",
-          "associate-labor-emmi-dagmersellen-luzern",
-          "laborant-in-emmi-ch"
-        ],
-        "de": [
-          "mitarbeiter-in-labor-emmi-dagmersellen",
-          "mitarbeiter-in-labor-emmi-ch"
-        ],
-        "fr": [
-          "mitarbeiter-in-labor-emmi-dagmersellen",
-          "collaborateur-trice-labor-emmi-dagmersellen-luzern",
-          "laborant-in-emmi-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-29T22:23:14.784Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -7559,16 +7539,54 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:24:58.971Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-29T22:23:14.784Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-labor-emmi-ch",
+          "mitarbeiter-in-labor-emmi-ch-2",
+          "collaboratore-trice-labor-emmi-dagmersellen",
+          "laborant-in-emmi-ch",
+          "tecnico-a-di-laboratorio-emmi-dagmersellen"
+        ],
+        "en": [
+          "mitarbeiter-in-labor-emmi-dagmersellen",
+          "associate-labor-emmi-dagmersellen-luzern",
+          "laborant-in-emmi-ch",
+          "laboratory-technician-emmi-dagmersellen"
+        ],
+        "de": [
+          "mitarbeiter-in-labor-emmi-dagmersellen",
+          "mitarbeiter-in-labor-emmi-ch"
+        ],
+        "fr": [
+          "mitarbeiter-in-labor-emmi-dagmersellen",
+          "collaborateur-trice-labor-emmi-dagmersellen-luzern",
+          "laborant-in-emmi-ch",
+          "technicien-ne-de-laboratoire-emmi-dagmersellen"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-labor-emmi-dagmersellen",
+        "mitarbeiter-in-labor-emmi-ch-2",
+        "collaborateur-trice-labor-emmi-dagmersellen-luzern",
+        "mitarbeiter-in-labor-emmi-ch",
+        "associate-labor-emmi-dagmersellen-luzern",
+        "collaboratore-trice-labor-emmi-dagmersellen",
+        "laborant-in-emmi-ch",
+        "tecnico-a-di-laboratorio-emmi-dagmersellen",
+        "laboratory-technician-emmi-dagmersellen",
+        "technicien-ne-de-laboratoire-emmi-dagmersellen"
+      ]
     },
     {
       "id": "emmi-7cea5f829a0e-r5ebf0ef7",
-      "slug": "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen",
+      "slug": "operatore-operatrice-di-impianto-per-la-lavorazione-delle-materie-prime-emmi-emmen-luzern",
       "slugByLocale": {
-        "it": "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen",
-        "en": "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen",
         "de": "anlagenfuhrer-in-rohstoffverarbeitung-emmi-ch",
-        "fr": "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen"
+        "it": "operatore-operatrice-di-impianto-per-la-lavorazione-delle-materie-prime-emmi-emmen-luzern",
+        "en": "raw-materials-processing-plant-operator-emmi-emmen-luzern",
+        "fr": "conducteur-rice-d-installation-de-traitement-des-matieres-premieres-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7625,15 +7643,22 @@
           "• Im Umgang mit digitalen Systemen fühlst du dich wohl. Erfahrung mit MES oder SAP ist ein Plus."
         ]
       },
-      "previousSlugs": [
-        "anlagenfuhrer-in-rohstoffverarbeitung-emmi-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "anlagenfuhrer-in-rohstoffverarbeitung-emmi-ch"
+          "anlagenfuhrer-in-rohstoffverarbeitung-emmi-ch",
+          "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen"
+        ],
+        "en": [
+          "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen"
+        ],
+        "fr": [
+          "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:19:24.324Z",
+      "previousSlugs": [
+        "anlagenfuhrer-in-rohstoffverarbeitung-emmi-ch",
+        "anlagenfuhrer-in-rohstoffverarbeitung-emmi-emmen"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -7649,7 +7674,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:24:58.968Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:19:24.324Z"
     },
     {
       "id": "emmi-7df72ca8ff4b",
@@ -7758,12 +7784,12 @@
     },
     {
       "id": "emmi-f5b4ad407bb3",
-      "slug": "addetto-a-operativo-a-alla-logistica-e-alle-spedizioni-emmi-emmen",
+      "slug": "addetto-a-operativo-a-alla-logistica-e-alle-spedizioni-emmi-emmen-luzern",
       "slugByLocale": {
-        "it": "addetto-a-operativo-a-alla-logistica-e-alle-spedizioni-emmi-emmen",
-        "en": "logistics-operations-associate-freight-forwarding-emmi-emmen",
         "de": "betriebsmitarbeiter-in-logistik-spedition-emmi-ch",
-        "fr": "agent-e-logistique-en-transport-de-marchandises-emmi-emmen"
+        "it": "addetto-a-operativo-a-alla-logistica-e-alle-spedizioni-emmi-emmen-luzern",
+        "en": "logistics-operations-associate-freight-forwarding-emmi-emmen-luzern",
+        "fr": "agent-e-logistique-en-transport-de-marchandises-emmi-emmen-luzern"
       },
       "company": "Emmi",
       "companyKey": "emmi",
@@ -7815,21 +7841,6 @@
           "• Flexibilität ist für dich kein Fremdwort? Du bist bereit, im aufregenden 3-Schicht-Modell durchzustarten."
         ]
       },
-      "firstSeenAt": "2026-12-04T09:19:24.319Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "betriebsmitarbeiter-in-logistik-spedition-emmi-ch"
-        ],
-        "en": [
-          "betriebsmitarbeiter-in-logistik-spedition-emmi-ch"
-        ],
-        "fr": [
-          "betriebsmitarbeiter-in-logistik-spedition-emmi-ch"
-        ]
-      },
-      "previousSlugs": [
-        "betriebsmitarbeiter-in-logistik-spedition-emmi-ch"
-      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -7845,7 +7856,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:24:58.948Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:19:24.319Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmitarbeiter-in-logistik-spedition-emmi-ch",
+          "addetto-a-operativo-a-alla-logistica-e-alle-spedizioni-emmi-emmen"
+        ],
+        "en": [
+          "betriebsmitarbeiter-in-logistik-spedition-emmi-ch",
+          "logistics-operations-associate-freight-forwarding-emmi-emmen"
+        ],
+        "fr": [
+          "betriebsmitarbeiter-in-logistik-spedition-emmi-ch",
+          "agent-e-logistique-en-transport-de-marchandises-emmi-emmen"
+        ]
+      },
+      "previousSlugs": [
+        "betriebsmitarbeiter-in-logistik-spedition-emmi-ch",
+        "addetto-a-operativo-a-alla-logistica-e-alle-spedizioni-emmi-emmen",
+        "logistics-operations-associate-freight-forwarding-emmi-emmen",
+        "agent-e-logistique-en-transport-de-marchandises-emmi-emmen"
+      ]
     },
     {
       "id": "emmi-fa775d72b8be",

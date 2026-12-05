@@ -1309,7 +1309,7 @@
       "slugByLocale": {
         "it": "responsabile-tecnico-vpn-proton-geneva",
         "en": "engineering-manager-vpn-proton-ch",
-        "de": "engineering-manager-vpn-proton-ch",
+        "de": "technischer-leiter-vpn-proton-geneva",
         "fr": "gestionnaire-d-ingenierie-vpn-proton-geneva"
       },
       "company": "Proton",
@@ -1351,19 +1351,7 @@
       "applyUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5049597101",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "engineering-manager-vpn-proton-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "engineering-manager-vpn-proton-ch"
-        ],
-        "fr": [
-          "engineering-manager-vpn-proton-ch"
-        ]
-      },
       "needsRetranslation": true,
-      "firstSeenAt": "2026-12-03T21:38:14.275Z",
       "salaryMin": 97500,
       "salaryMax": 148000,
       "salarySource": "estimated",
@@ -1382,7 +1370,22 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:28:37.146Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T21:38:14.275Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "engineering-manager-vpn-proton-ch"
+        ],
+        "fr": [
+          "engineering-manager-vpn-proton-ch"
+        ],
+        "de": [
+          "engineering-manager-vpn-proton-ch"
+        ]
+      },
+      "previousSlugs": [
+        "engineering-manager-vpn-proton-ch"
+      ]
     },
     {
       "id": "proton-05f1170c9855",

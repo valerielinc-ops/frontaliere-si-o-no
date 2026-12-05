@@ -1471,10 +1471,10 @@
       "id": "canton-valais-231a07a49d71",
       "slug": "un-riscaldatore-operaio-o-un-riscaldatore-operaio-100-canton-du-valais-sion",
       "slugByLocale": {
+        "fr": "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch",
         "it": "un-riscaldatore-operaio-o-un-riscaldatore-operaio-100-canton-du-valais-sion",
         "en": "a-worker-heater-or-a-worker-heater-100-canton-du-valais-sion",
-        "de": "arbeiter-heizung-oder-arbeiter-heizung-100-canton-du-valais-sion",
-        "fr": "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
+        "de": "arbeiter-heizung-oder-arbeiter-heizung-100-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -1517,21 +1517,6 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=101547&publication=2649",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:44:26.104Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-        ],
-        "en": [
-          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-        ],
-        "de": [
-          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-        ]
-      },
-      "previousSlugs": [
-        "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
-      ],
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -1548,16 +1533,31 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:56:36.588Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:44:26.104Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
+        ],
+        "en": [
+          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
+        ],
+        "de": [
+          "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
+        ]
+      },
+      "previousSlugs": [
+        "un-ouvrier-chauffeur-ou-une-ouvriere-chauffeur-100-canton-valais-ch"
+      ]
     },
     {
       "id": "canton-valais-83d012a5ebb0",
       "slug": "un-ingegnere-dei-miglioramenti-strutturali-80-canton-du-valais-sion",
       "slugByLocale": {
+        "fr": "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch",
         "it": "un-ingegnere-dei-miglioramenti-strutturali-80-canton-du-valais-sion",
         "en": "an-engineer-in-structural-improvements-80-canton-du-valais-sion",
-        "de": "ein-ingenieur-in-strukturellen-verbesserungen-80-canton-du-valais-sion",
-        "fr": "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
+        "de": "ein-ingenieur-in-strukturellen-verbesserungen-80-canton-du-valais-sion"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
@@ -1600,21 +1600,6 @@
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111679&publication=2649",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-09-03T23:26:02.483Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-        ],
-        "en": [
-          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-        ],
-        "de": [
-          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-        ]
-      },
-      "previousSlugs": [
-        "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
-      ],
       "salaryMin": 48400,
       "salaryMax": 73200,
       "salarySource": "estimated",
@@ -1631,7 +1616,22 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T21:56:35.693Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-03T23:26:02.483Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
+        ],
+        "en": [
+          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
+        ],
+        "de": [
+          "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
+        ]
+      },
+      "previousSlugs": [
+        "un-ingenieur-ou-une-ingenieure-en-ameliorations-structurelles-80-canton-valais-ch"
+      ]
     }
   ]
 }

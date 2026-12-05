@@ -6215,10 +6215,10 @@
       "id": "hug-231128f80055",
       "slug": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve",
       "slugByLocale": {
+        "fr": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve",
         "it": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve",
         "en": "early-childhood-educator-80-hug-geneve",
-        "de": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve",
-        "fr": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
+        "de": "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6261,14 +6261,6 @@
       "jobReqId": "744000165182820",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "en": [
-          "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
-        ]
-      },
-      "previousSlugs": [
-        "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
-      ],
       "salaryMin": 69200,
       "salaryMax": 96400,
       "salarySource": "estimated",
@@ -6286,7 +6278,15 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:15.847Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "educatrice-ou-educateur-du-jeune-enfant-80-hug-geneve"
+      ]
     },
     {
       "id": "hug-68ffb650004d",
@@ -6380,10 +6380,10 @@
       "id": "hug-1c3f18ccfe94",
       "slug": "educatori-della-prima-infanzia-80-al-100-hug-geneve",
       "slugByLocale": {
+        "fr": "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve",
         "it": "educatori-della-prima-infanzia-80-al-100-hug-geneve",
         "en": "early-childhood-educators-80-to-100-hug-geneve",
-        "de": "fruhkindliche-erzieher-80-bis-100-hug-geneve",
-        "fr": "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
+        "de": "fruhkindliche-erzieher-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -6426,21 +6426,6 @@
       "jobReqId": "744000165181535",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:16:52.310Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
-        ],
-        "en": [
-          "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
-        ],
-        "de": [
-          "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
-        ]
-      },
-      "previousSlugs": [
-        "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
-      ],
       "salaryMin": 86500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -6458,7 +6443,22 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:15.841Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:16:52.310Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
+        ],
+        "en": [
+          "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
+        ],
+        "de": [
+          "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "educatrices-ou-educateurs-du-jeune-enfant-80-a-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-e1a222ad7654",

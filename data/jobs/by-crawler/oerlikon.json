@@ -84,9 +84,9 @@
       "id": "oerlikon-13b8c32252ce",
       "slug": "campo-di-prova-tecnico-gn-oerlikon-wohlen",
       "slugByLocale": {
+        "de": "techniker-gn-pruffeld-oerlikon-ch",
         "it": "campo-di-prova-tecnico-gn-oerlikon-wohlen",
         "en": "technician-gn-test-field-oerlikon-wohlen",
-        "de": "techniker-gn-pruffeld-oerlikon-ch",
         "fr": "champ-d-essai-du-technicien-gn-oerlikon-wohlen"
       },
       "company": "Oerlikon",
@@ -130,21 +130,6 @@
       "applyUrl": "https://careers.oerlikon.com/job/Techniker-%28gn%29-Pr%C3%BCffeld/104518-en_US",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-09-24T00:08:37.769Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "techniker-gn-pruffeld-oerlikon-ch"
-        ],
-        "en": [
-          "techniker-gn-pruffeld-oerlikon-ch"
-        ],
-        "fr": [
-          "techniker-gn-pruffeld-oerlikon-ch"
-        ]
-      },
-      "previousSlugs": [
-        "techniker-gn-pruffeld-oerlikon-ch"
-      ],
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -161,7 +146,22 @@
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T21:50:01.778Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-24T00:08:37.769Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "techniker-gn-pruffeld-oerlikon-ch"
+        ],
+        "en": [
+          "techniker-gn-pruffeld-oerlikon-ch"
+        ],
+        "fr": [
+          "techniker-gn-pruffeld-oerlikon-ch"
+        ]
+      },
+      "previousSlugs": [
+        "techniker-gn-pruffeld-oerlikon-ch"
+      ]
     },
     {
       "id": "oerlikon-c069cd7605a4",

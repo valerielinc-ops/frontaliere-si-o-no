@@ -30427,7 +30427,7 @@
       "slug": "junior-it-system-ingegnere-supporter-m-w-80-100-yellowshark-ag-sursee",
       "slugByLocale": {
         "it": "junior-it-system-ingegnere-supporter-m-w-80-100-yellowshark-ag-sursee",
-        "en": "junior-it-system-engineer-supporter-m-w-80-100-sursee-lu-yellowshark-ch",
+        "en": "junior-it-systems-engineer-support-specialist-m-f-80-100-yellowshark-ag-sursee-lu",
         "de": "junior-it-system-engineer-supporter-m-w-80-100-sursee-lu-yellowshark-ch",
         "fr": "junior-it-system-ingenieur-supporter-m-w-80-100-yellowshark-ag-sursee"
       },
@@ -30480,6 +30480,9 @@
           "junior-it-system-engineer-supporter-m-w-80-100-sursee-lu-yellowshark-ch"
         ],
         "fr": [
+          "junior-it-system-engineer-supporter-m-w-80-100-sursee-lu-yellowshark-ch"
+        ],
+        "en": [
           "junior-it-system-engineer-supporter-m-w-80-100-sursee-lu-yellowshark-ch"
         ]
       },
@@ -36081,7 +36084,7 @@
     },
     {
       "id": "yellowshark-35bff5f82795",
-      "slug": "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-29db6947d3",
+      "slug": "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-sg",
       "slugByLocale": {
         "it": "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-29db6947d3",
         "en": "woodworkers-m-f-yellowshark-ag-st-gallen-sg",
@@ -36129,16 +36132,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa056792/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "holzbau-arbeiter-m-w-st-gallen-sg-yellowshark-ch",
-        "holzbau-arbeiter-m-w-d-yellowshark-ag-st-gallen",
-        "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen",
-        "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-1c2e3c7463",
-        "woodworkers-m-f-yellowshark-ag-st-gallen",
-        "travailleurs-du-bois-h-f-yellowshark-ag-st-gallen",
-        "holzbau-arbeiter-m-w-yellowshark-ag-st-gallen-7739db5835",
-        "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-sg"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "holzbau-arbeiter-m-w-st-gallen-sg-yellowshark-ch",
@@ -36155,7 +36148,16 @@
           "travailleurs-du-bois-h-f-yellowshark-ag-st-gallen"
         ]
       },
-      "firstSeenAt": "2026-09-28T21:58:25.490Z",
+      "previousSlugs": [
+        "holzbau-arbeiter-m-w-st-gallen-sg-yellowshark-ch",
+        "holzbau-arbeiter-m-w-d-yellowshark-ag-st-gallen",
+        "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen",
+        "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-1c2e3c7463",
+        "woodworkers-m-f-yellowshark-ag-st-gallen",
+        "travailleurs-du-bois-h-f-yellowshark-ag-st-gallen",
+        "holzbau-arbeiter-m-w-yellowshark-ag-st-gallen-7739db5835",
+        "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-sg"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -36172,7 +36174,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:11:03.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:58:25.490Z"
     },
     {
       "id": "yellowshark-46f7583492d6",
@@ -46332,12 +46335,12 @@
     },
     {
       "id": "yellowshark-627cebedf21a",
-      "slug": "m-f-yellowshark-ag-luzern",
+      "slug": "m-f-yellowshark-ag-luzern-lu",
       "slugByLocale": {
-        "it": "m-f-yellowshark-ag-luzern",
-        "en": "m-f-yellowshark-ag-luzern",
         "de": "plattenleger-m-w-luzern-lu-yellowshark-ch",
-        "fr": "h-f-yellowshark-ag-luzern"
+        "it": "m-f-yellowshark-ag-luzern-lu",
+        "en": "m-f-yellowshark-ag-luzern",
+        "fr": "h-f-yellowshark-ag-luzern-lu"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -46380,19 +46383,24 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa036422/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "piastrellista-m-f-yellowshark-ag-luzern-lu",
-        "m-f-yellowshark-ag-luzern-lu",
-        "m-f-yellowshark-ag-luzern-lu-489333",
-        "m-w-d-yellowshark-ag-luzern",
-        "plattenleger-m-w-d-yellowshark-ag-luzern",
-        "panel-layer-m-f-yellowshark-ag-luzern-lu",
-        "plattenleger-m-w-yellowshark-ag-luzern",
-        "carreleur-h-f-yellowshark-ag-luzern-lu",
-        "h-f-yellowshark-ag-luzern-lu",
-        "h-f-yellowshark-ag-luzern-lu-489333",
-        "plattenleger-m-w-luzern-lu-yellowshark-ch"
-      ],
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Luzern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-11T22:11:03.556Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:58:25.613Z",
       "previousSlugsByLocale": {
         "it": [
           "piastrellista-m-f-yellowshark-ag-luzern-lu",
@@ -46416,27 +46424,25 @@
           "carreleur-h-f-yellowshark-ag-luzern-lu",
           "h-f-yellowshark-ag-luzern-lu",
           "h-f-yellowshark-ag-luzern-lu-489333",
-          "plattenleger-m-w-luzern-lu-yellowshark-ch"
+          "plattenleger-m-w-luzern-lu-yellowshark-ch",
+          "h-f-yellowshark-ag-luzern"
         ]
       },
-      "firstSeenAt": "2026-09-28T21:58:25.613Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Luzern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:11:03.556Z",
-      "validThroughSource": "last-observed-window"
+      "previousSlugs": [
+        "piastrellista-m-f-yellowshark-ag-luzern-lu",
+        "m-f-yellowshark-ag-luzern-lu",
+        "m-f-yellowshark-ag-luzern-lu-489333",
+        "m-w-d-yellowshark-ag-luzern",
+        "plattenleger-m-w-d-yellowshark-ag-luzern",
+        "panel-layer-m-f-yellowshark-ag-luzern-lu",
+        "plattenleger-m-w-yellowshark-ag-luzern",
+        "carreleur-h-f-yellowshark-ag-luzern-lu",
+        "h-f-yellowshark-ag-luzern-lu",
+        "h-f-yellowshark-ag-luzern-lu-489333",
+        "plattenleger-m-w-luzern-lu-yellowshark-ch",
+        "m-f-yellowshark-ag-luzern",
+        "h-f-yellowshark-ag-luzern"
+      ]
     },
     {
       "id": "yellowshark-ad6167a990b5",
@@ -51321,16 +51327,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa056818/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "kranfuhrer-oberdrehkran-m-w-zug-zg-yellowshark-ch",
-        "kranfuhrer-oberdrehkran-m-w-yellowshark-ag-zug-fbdb0ab524",
-        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-zg",
-        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-621200d55d",
-        "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-zug-zg",
-        "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug-zg",
-        "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug",
-        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-7d008a9cd5"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "kranfuhrer-oberdrehkran-m-w-yellowshark-ag-zug-fbdb0ab524",
@@ -51349,7 +51345,16 @@
           "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug"
         ]
       },
-      "firstSeenAt": "2026-09-28T21:58:25.509Z",
+      "previousSlugs": [
+        "kranfuhrer-oberdrehkran-m-w-zug-zg-yellowshark-ch",
+        "kranfuhrer-oberdrehkran-m-w-yellowshark-ag-zug-fbdb0ab524",
+        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-zg",
+        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-621200d55d",
+        "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-zug-zg",
+        "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug-zg",
+        "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug",
+        "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug-7d008a9cd5"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -51366,7 +51371,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:11:03.517Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:58:25.509Z"
     },
     {
       "id": "yellowshark-575e32a8b2b0",
@@ -60762,12 +60768,12 @@
     },
     {
       "id": "yellowshark-25ca8b9f02c5",
-      "slug": "giardini-nuovi-m-f-yellowshark-ag-liestal",
+      "slug": "giardini-nuovi-m-f-yellowshark-ag-liestal-bl-0349ef",
       "slugByLocale": {
-        "it": "giardini-nuovi-m-f-yellowshark-ag-liestal",
-        "en": "gardeners-new-m-f-yellowshark-ag-liestal",
         "de": "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch",
-        "fr": "jardiniers-nouveau-h-f-yellowshark-ag-liestal"
+        "it": "giardini-nuovi-m-f-yellowshark-ag-liestal-bl-0349ef",
+        "en": "gardeners-new-m-f-yellowshark-ag-liestal-bl-0349ef",
+        "fr": "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl-0349ef"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -60810,38 +60816,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa056750/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch-bhx8ug",
-        "giardini-nuovi-m-f-yellowshark-ag-liestal-bl-0349ef",
-        "giardini-nuovi-m-f-yellowshark-ag-liestal-bl",
-        "gardeners-new-m-f-yellowshark-ag-liestal-bl-0349ef",
-        "gardeners-new-m-f-yellowshark-ag-liestal-bl",
-        "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl-0349ef",
-        "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl",
-        "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "giardini-nuovi-m-f-yellowshark-ag-liestal-bl-0349ef",
-          "giardini-nuovi-m-f-yellowshark-ag-liestal-bl",
-          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch"
-        ],
-        "en": [
-          "gardeners-new-m-f-yellowshark-ag-liestal-bl-0349ef",
-          "gardeners-new-m-f-yellowshark-ag-liestal-bl",
-          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch"
-        ],
-        "de": [
-          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch-bhx8ug"
-        ],
-        "fr": [
-          "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl-0349ef",
-          "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl",
-          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch"
-        ]
-      },
-      "firstSeenAt": "2026-10-10T10:05:40.275Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -60858,7 +60832,45 @@
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:11:03.425Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-10T10:05:40.275Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch-bhx8ug"
+        ],
+        "it": [
+          "giardini-nuovi-m-f-yellowshark-ag-liestal-bl-0349ef",
+          "giardini-nuovi-m-f-yellowshark-ag-liestal-bl",
+          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch",
+          "giardini-nuovi-m-f-yellowshark-ag-liestal"
+        ],
+        "en": [
+          "gardeners-new-m-f-yellowshark-ag-liestal-bl-0349ef",
+          "gardeners-new-m-f-yellowshark-ag-liestal-bl",
+          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch",
+          "gardeners-new-m-f-yellowshark-ag-liestal"
+        ],
+        "fr": [
+          "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl-0349ef",
+          "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl",
+          "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch",
+          "jardiniers-nouveau-h-f-yellowshark-ag-liestal"
+        ]
+      },
+      "previousSlugs": [
+        "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch-bhx8ug",
+        "giardini-nuovi-m-f-yellowshark-ag-liestal-bl-0349ef",
+        "giardini-nuovi-m-f-yellowshark-ag-liestal-bl",
+        "gardeners-new-m-f-yellowshark-ag-liestal-bl-0349ef",
+        "gardeners-new-m-f-yellowshark-ag-liestal-bl",
+        "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl-0349ef",
+        "jardiniers-nouveau-h-f-yellowshark-ag-liestal-bl",
+        "gartner-neuanlagen-m-w-liestal-bl-yellowshark-ch",
+        "giardini-nuovi-m-f-yellowshark-ag-liestal",
+        "gardeners-new-m-f-yellowshark-ag-liestal",
+        "jardiniers-nouveau-h-f-yellowshark-ag-liestal"
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "yellowshark-4a7cea6925d7",
@@ -65301,7 +65313,7 @@
         "it": "hr-business-partner-derendingen-so-yellowshark-ch",
         "en": "hr-business-partner-derendingen-so-yellowshark-ch",
         "de": "hr-business-partner-derendingen-so-yellowshark-ch",
-        "fr": "hr-business-partner-derendingen-so-yellowshark-ch"
+        "fr": "partenaire-rh-yellowshark-ag-derendingen-so"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -65363,7 +65375,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:11:03.389Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "fr": [
+          "hr-business-partner-derendingen-so-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-c936cebaf8fa",
@@ -72753,12 +72770,12 @@
     },
     {
       "id": "yellowshark-faffd7ca8edd",
-      "slug": "consulente-tecnico-a-per-le-vendite-interne-100-yellowshark-ag-fehraltorf",
+      "slug": "consulente-tecnico-a-per-le-vendite-interne-100-yellowshark-ag-fehraltorf-zh",
       "slugByLocale": {
-        "it": "consulente-tecnico-a-per-le-vendite-interne-100-yellowshark-ag-fehraltorf",
-        "en": "technical-sales-advisor-inside-sales-100-yellowshark-ag-fehraltorf",
         "de": "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch",
-        "fr": "conseiller-ere-technique-en-vente-interne-a-100-yellowshark-ag-fehraltorf"
+        "it": "consulente-tecnico-a-per-le-vendite-interne-100-yellowshark-ag-fehraltorf-zh",
+        "en": "technical-sales-advisor-inside-sales-100-yellowshark-ag-fehraltorf-zh",
+        "fr": "conseiller-ere-technique-en-vente-interne-a-100-yellowshark-ag-fehraltorf-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72801,21 +72818,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa069458/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T10:01:21.386Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch"
-        ],
-        "en": [
-          "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch"
-        ],
-        "fr": [
-          "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch"
-        ]
-      },
-      "previousSlugs": [
-        "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch"
-      ],
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -72832,15 +72834,36 @@
       "streetAddress": "Fehraltorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:11:03.314Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:01:21.386Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch",
+          "consulente-tecnico-a-per-le-vendite-interne-100-yellowshark-ag-fehraltorf"
+        ],
+        "en": [
+          "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch",
+          "technical-sales-advisor-inside-sales-100-yellowshark-ag-fehraltorf"
+        ],
+        "fr": [
+          "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch",
+          "conseiller-ere-technique-en-vente-interne-a-100-yellowshark-ag-fehraltorf"
+        ]
+      },
+      "previousSlugs": [
+        "technische-r-berater-in-verkaufsinnendinest-100-fehraltorf-zh-yellowshark-ch",
+        "consulente-tecnico-a-per-le-vendite-interne-100-yellowshark-ag-fehraltorf",
+        "technical-sales-advisor-inside-sales-100-yellowshark-ag-fehraltorf",
+        "conseiller-ere-technique-en-vente-interne-a-100-yellowshark-ag-fehraltorf"
+      ]
     },
     {
       "id": "yellowshark-9322524b09b7",
-      "slug": "tecnico-plc-m-f-80-100-yellowshark-ag-st-gallen",
+      "slug": "tecnico-plc-m-f-80-100-yellowshark-ag-st-gallen-sg",
       "slugByLocale": {
-        "it": "tecnico-plc-m-f-80-100-yellowshark-ag-st-gallen",
-        "en": "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch",
         "de": "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch",
+        "it": "tecnico-plc-m-f-80-100-yellowshark-ag-st-gallen-sg",
+        "en": "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch",
         "fr": "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch"
       },
       "company": "yellowshark AG",
@@ -72884,23 +72907,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa069204/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-09-28T21:58:25.742Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "plc-technician-m-f-80-100-yellowshark-ag-st-gallen"
-        ],
-        "fr": [
-          "technicien-plc-h-f-80-100-yellowshark-ag-st-gallen"
-        ],
-        "it": [
-          "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch"
-        ]
-      },
-      "previousSlugs": [
-        "plc-technician-m-f-80-100-yellowshark-ag-st-gallen",
-        "technicien-plc-h-f-80-100-yellowshark-ag-st-gallen",
-        "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch"
-      ],
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -72917,7 +72923,26 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:11:03.313Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:58:25.742Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "plc-technician-m-f-80-100-yellowshark-ag-st-gallen"
+        ],
+        "fr": [
+          "technicien-plc-h-f-80-100-yellowshark-ag-st-gallen"
+        ],
+        "it": [
+          "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch",
+          "tecnico-plc-m-f-80-100-yellowshark-ag-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "plc-technician-m-f-80-100-yellowshark-ag-st-gallen",
+        "technicien-plc-h-f-80-100-yellowshark-ag-st-gallen",
+        "sps-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch",
+        "tecnico-plc-m-f-80-100-yellowshark-ag-st-gallen"
+      ]
     },
     {
       "id": "yellowshark-f97c365c6368",
@@ -73075,10 +73100,10 @@
       "id": "yellowshark-bce50aa6bd9d",
       "slug": "servicetechniker-instandhaltung-reparatur-80-100-m-w-d-yellowshark-ag-zofingen",
       "slugByLocale": {
-        "it": "servicetechniker-instandhaltung-reparatur-80-100-m-w-d-yellowshark-ag-zofingen",
-        "en": "service-technician-maintenance-repair-80-100-m-f-yellowshark-ag-zofingen",
         "de": "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch",
-        "fr": "technicien-de-service-entretien-et-reparation-80-100-h-f-yellowshark-ag-zofingen"
+        "it": "servicetechniker-instandhaltung-reparatur-80-100-m-w-d-yellowshark-ag-zofingen",
+        "en": "service-technician-maintenance-repair-80-100-m-f-yellowshark-ag-zofingen-ag",
+        "fr": "technicien-de-service-entretien-et-reparation-80-100-h-f-yellowshark-ag-zofingen-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73121,21 +73146,24 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa069289/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch"
         ],
         "en": [
-          "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch"
+          "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch",
+          "service-technician-maintenance-repair-80-100-m-f-yellowshark-ag-zofingen"
         ],
         "fr": [
-          "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch"
+          "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch",
+          "technicien-de-service-entretien-et-reparation-80-100-h-f-yellowshark-ag-zofingen"
         ]
       },
-      "firstSeenAt": "2026-12-04T10:01:21.384Z",
+      "previousSlugs": [
+        "servicetechniker-instandhaltung-038-reparatur-80-100-m-w-zofingen-ag-yellowshark-ch",
+        "service-technician-maintenance-repair-80-100-m-f-yellowshark-ag-zofingen",
+        "technicien-de-service-entretien-et-reparation-80-100-h-f-yellowshark-ag-zofingen"
+      ],
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -73152,16 +73180,17 @@
       "streetAddress": "Zofingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:11:03.311Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:01:21.384Z"
     },
     {
       "id": "yellowshark-f53b48f593b2",
-      "slug": "gestione-del-processo-logistica-m-f-100-yellowshark-ag-zurich",
+      "slug": "gestione-del-processo-logistica-m-f-100-yellowshark-ag-zurich-zh",
       "slugByLocale": {
-        "it": "gestione-del-processo-logistica-m-f-100-yellowshark-ag-zurich",
-        "en": "process-manager-logistics-m-f-100-yellowshark-ag-zurich",
         "de": "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch",
-        "fr": "gestionnaire-de-processus-logistique-h-f-100-yellowshark-ag-zurich"
+        "it": "gestione-del-processo-logistica-m-f-100-yellowshark-ag-zurich-zh",
+        "en": "process-manager-logistics-m-f-100-yellowshark-ag-zurich-zh",
+        "fr": "gestionnaire-de-processus-logistique-h-f-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73204,21 +73233,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa069462/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T10:01:21.383Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch"
-        ],
-        "en": [
-          "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch"
-        ],
-        "fr": [
-          "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch"
-        ]
-      },
-      "previousSlugs": [
-        "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch"
-      ],
       "salaryMin": 101500,
       "salaryMax": 154000,
       "salarySource": "estimated",
@@ -73235,7 +73249,28 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:11:03.308Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:01:21.383Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch",
+          "gestione-del-processo-logistica-m-f-100-yellowshark-ag-zurich"
+        ],
+        "en": [
+          "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch",
+          "process-manager-logistics-m-f-100-yellowshark-ag-zurich"
+        ],
+        "fr": [
+          "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch",
+          "gestionnaire-de-processus-logistique-h-f-100-yellowshark-ag-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "prozessmanager-logistik-m-w-100-zurich-zh-yellowshark-ch",
+        "gestione-del-processo-logistica-m-f-100-yellowshark-ag-zurich",
+        "process-manager-logistics-m-f-100-yellowshark-ag-zurich",
+        "gestionnaire-de-processus-logistique-h-f-100-yellowshark-ag-zurich"
+      ]
     },
     {
       "id": "yellowshark-57beaec7540b",
@@ -73556,10 +73591,10 @@
       "id": "yellowshark-48ae6a60dfb6",
       "slug": "leiter-facility-management-e-instandhaltung-m-w-d-yellowshark-ag-baden",
       "slugByLocale": {
-        "it": "leiter-facility-management-e-instandhaltung-m-w-d-yellowshark-ag-baden",
-        "en": "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch",
         "de": "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch",
-        "fr": "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch"
+        "it": "leiter-facility-management-e-instandhaltung-m-w-d-yellowshark-ag-baden",
+        "en": "head-of-facility-management-and-maintenance-m-f-yellowshark-ag-baden-ag",
+        "fr": "responsable-de-la-gestion-et-de-l-entretien-des-installations-h-f-yellowshark-ag-baden-ag"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -73602,15 +73637,20 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa069272/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch"
+        ],
+        "en": [
+          "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch"
+        ],
+        "fr": [
+          "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T10:01:21.382Z",
+      "previousSlugs": [
+        "leiter-facility-management-und-instandhaltung-m-w-baden-ag-yellowshark-ch"
+      ],
       "salaryMin": 85500,
       "salaryMax": 129500,
       "salarySource": "estimated",
@@ -73627,7 +73667,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:11:03.304Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T10:01:21.382Z"
     },
     {
       "id": "yellowshark-bacf293af3ac",
@@ -76199,9 +76240,9 @@
     },
     {
       "id": "yellowshark-c1b4e2a71d97",
-      "slug": "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-1c2e3c7463",
+      "slug": "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-sg",
       "slugByLocale": {
-        "it": "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-1c2e3c7463",
+        "it": "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-sg",
         "en": "woodworkers-m-f-yellowshark-ag-st-gallen-sg",
         "de": "holzbau-arbeiter-m-w-st-gallen-sg-yellowshark-ch",
         "fr": "travailleurs-du-bois-h-f-yellowshark-ag-st-gallen-sg"

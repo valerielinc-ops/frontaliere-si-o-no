@@ -961,9 +961,9 @@
       "id": "stellentreff-d575a60d2bbb",
       "slug": "addetto-a-alla-costruzione-stradale-eba-per-lavori-di-pavimentazione-stellentreff-ag-wil-sg",
       "slugByLocale": {
+        "de": "strassenbaupraktiker-in-eba-fur-belagsarbeiten-wil-sg-st-gallen-stellentreff-ch",
         "it": "addetto-a-alla-costruzione-stradale-eba-per-lavori-di-pavimentazione-stellentreff-ag-wil-sg",
         "en": "road-construction-practitioner-eba-for-paving-work-stellentreff-ag-wil-sg",
-        "de": "strassenbaupraktiker-in-eba-fur-belagsarbeiten-wil-sg-st-gallen-stellentreff-ch",
         "fr": "praticien-ne-en-construction-de-routes-afp-pour-les-travaux-de-revetement-stellentreff-ag-wil-sg"
       },
       "company": "Stellentreff AG",
@@ -1006,10 +1006,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/strassenbaupraktiker-in-eba-wil-sg-dauerstelle-123376/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "strassenbaupraktiker-in-eba-fur-belagsarbeiten-wil-sg-st-gallen-stellentreff-ch",
-        "strassenbaupraktiker-in-afp-per-belagsarbeiten-stellentreff-ag-wil-sg"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "strassenbaupraktiker-in-eba-fur-belagsarbeiten-wil-sg-st-gallen-stellentreff-ch",
@@ -1022,7 +1018,10 @@
           "strassenbaupraktiker-in-eba-fur-belagsarbeiten-wil-sg-st-gallen-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.929Z",
+      "previousSlugs": [
+        "strassenbaupraktiker-in-eba-fur-belagsarbeiten-wil-sg-st-gallen-stellentreff-ch",
+        "strassenbaupraktiker-in-afp-per-belagsarbeiten-stellentreff-ag-wil-sg"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -1041,7 +1040,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.743Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.929Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-d32a9a9ff0db",
@@ -1474,9 +1474,9 @@
       "id": "stellentreff-c9a13377127c",
       "slug": "addetto-a-alla-costruzione-stradale-eba-per-lavori-di-pavimentazione-stellentreff-ag-herisau",
       "slugByLocale": {
+        "de": "strassenbaupraktiker-in-eba-fur-belagsarbeiten-herisau-appenzell-ausserrhoden-stellentreff",
         "it": "addetto-a-alla-costruzione-stradale-eba-per-lavori-di-pavimentazione-stellentreff-ag-herisau",
         "en": "road-construction-practitioner-eba-for-paving-work-stellentreff-ag-herisau",
-        "de": "strassenbaupraktiker-in-eba-fur-belagsarbeiten-herisau-appenzell-ausserrhoden-stellentreff",
         "fr": "praticien-ne-en-construction-de-routes-afp-pour-les-travaux-de-revetement-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -1519,10 +1519,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/strassenbaupraktiker-in-eba-herisau-dauerstelle-123374/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "strassenbaupraktiker-in-eba-fur-belagsarbeiten-herisau-appenzell-ausserrhoden-stellentreff",
-        "strassenbaupraktiker-in-afp-per-belagsarbeiten-stellentreff-ag-herisau"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "strassenbaupraktiker-in-eba-fur-belagsarbeiten-herisau-appenzell-ausserrhoden-stellentreff",
@@ -1535,7 +1531,10 @@
           "strassenbaupraktiker-in-eba-fur-belagsarbeiten-herisau-appenzell-ausserrhoden-stellentreff"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.929Z",
+      "previousSlugs": [
+        "strassenbaupraktiker-in-eba-fur-belagsarbeiten-herisau-appenzell-ausserrhoden-stellentreff",
+        "strassenbaupraktiker-in-afp-per-belagsarbeiten-stellentreff-ag-herisau"
+      ],
       "salaryMin": 65000,
       "salaryMax": 98500,
       "salarySource": "estimated",
@@ -1554,7 +1553,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.742Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.929Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-d39f8a8780ef",
@@ -7089,11 +7089,11 @@
     },
     {
       "id": "stellentreff-1dcdf0c5eb55",
-      "slug": "schreiner-in-responsabile-di-progetto-con-baustellenkoordination-stellentreff-ag-willisau",
+      "slug": "falegname-responsabile-di-progetto-con-coordinamento-dei-cantieri-stellentreff-ag-willisau",
       "slugByLocale": {
-        "it": "schreiner-in-responsabile-di-progetto-con-baustellenkoordination-stellentreff-ag-willisau",
-        "en": "carpenter-project-manager-with-site-coordination-stellentreff-ag-willisau",
         "de": "schreiner-in-projektleiter-in-mit-baustellenkoordination-willisau-luzern-stellentreff-ch",
+        "it": "falegname-responsabile-di-progetto-con-coordinamento-dei-cantieri-stellentreff-ag-willisau",
+        "en": "carpenter-project-manager-with-site-coordination-stellentreff-ag-willisau",
         "fr": "menuisier-iere-chef-fe-de-projet-avec-coordination-de-chantier-stellentreff-ag-willisau"
       },
       "company": "Stellentreff AG",
@@ -7136,12 +7136,10 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/schreiner-in-projektleiter-in-willisau-dauerstelle-123297/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreiner-in-projektleiter-in-mit-baustellenkoordination-willisau-luzern-stellentreff-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "schreiner-in-projektleiter-in-mit-baustellenkoordination-willisau-luzern-stellentreff-ch"
+          "schreiner-in-projektleiter-in-mit-baustellenkoordination-willisau-luzern-stellentreff-ch",
+          "schreiner-in-responsabile-di-progetto-con-baustellenkoordination-stellentreff-ag-willisau"
         ],
         "en": [
           "schreiner-in-projektleiter-in-mit-baustellenkoordination-willisau-luzern-stellentreff-ch"
@@ -7150,7 +7148,10 @@
           "schreiner-in-projektleiter-in-mit-baustellenkoordination-willisau-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.897Z",
+      "previousSlugs": [
+        "schreiner-in-projektleiter-in-mit-baustellenkoordination-willisau-luzern-stellentreff-ch",
+        "schreiner-in-responsabile-di-progetto-con-baustellenkoordination-stellentreff-ag-willisau"
+      ],
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -7168,7 +7169,8 @@
       "streetAddress": "Willisau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:44:17.716Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T21:44:45.897Z"
     },
     {
       "id": "stellentreff-aff54dfef928",
@@ -7878,9 +7880,9 @@
       "id": "stellentreff-67a3efefa64e",
       "slug": "installatore-installatrice-di-impianti-sanitari-per-condotte-e-saldatura-pe-stellentreff-ag-luzern",
       "slugByLocale": {
+        "de": "sanitarinstallateur-in-fur-werkleitungen-und-pe-schweissen-luzern-luzern-stellentreff-ch",
         "it": "installatore-installatrice-di-impianti-sanitari-per-condotte-e-saldatura-pe-stellentreff-ag-luzern",
         "en": "plumbing-installer-for-utility-lines-and-pe-welding-stellentreff-ag-luzern",
-        "de": "sanitarinstallateur-in-fur-werkleitungen-und-pe-schweissen-luzern-luzern-stellentreff-ch",
         "fr": "installateur-trice-sanitaire-pour-conduites-de-reseaux-et-soudage-pe-stellentreff-ag-luzern"
       },
       "company": "Stellentreff AG",
@@ -7923,10 +7925,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/sanitaerinstallateur-in-luzern-dauerstelle-123346/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "sanitarinstallateur-in-fur-werkleitungen-und-pe-schweissen-luzern-luzern-stellentreff-ch",
-        "sanitarinstallateur-in-per-werkleitungen-e-pe-schweissen-stellentreff-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-werkleitungen-und-pe-schweissen-luzern-luzern-stellentreff-ch",
@@ -7939,7 +7937,10 @@
           "sanitarinstallateur-in-fur-werkleitungen-und-pe-schweissen-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.894Z",
+      "previousSlugs": [
+        "sanitarinstallateur-in-fur-werkleitungen-und-pe-schweissen-luzern-luzern-stellentreff-ch",
+        "sanitarinstallateur-in-per-werkleitungen-e-pe-schweissen-stellentreff-ag-luzern"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -7958,16 +7959,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.714Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.894Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-7f82e68ec432",
       "slug": "installatore-installatrice-di-impianti-sanitari-per-edilizia-residenziale-e-interventi-di-assistenza-stellentreff-ag",
       "slugByLocale": {
-        "it": "installatore-installatrice-di-impianti-sanitari-per-edilizia-residenziale-e-interventi-di-assistenza-stellentreff-ag",
-        "en": "plumbing-installer-for-residential-construction-and-service-work-stellentreff-ag-hochdorf",
         "de": "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch",
-        "fr": "installateur-trice-sanitaire-pour-la-construction-de-logements-et-les-travaux-de-service-stellentreff-ag-hochdorf"
+        "it": "installatore-installatrice-di-impianti-sanitari-per-edilizia-residenziale-e-interventi-di-assistenza-stellentreff-ag",
+        "en": "plumbing-installer-for-residential-construction-and-service-work-stellentreff-ag-hochdorf-luzern",
+        "fr": "installateur-trice-sanitaire-pour-la-construction-de-logements-et-les-travaux-de-service-stellentreff-ag-hochdorf-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -8009,23 +8011,26 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/sanitaerinstallateur-in-hochdorf-dauerstelle-123358/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch",
-        "sanitarinstallateur-in-per-wohnungsbau-e-servicearbeiten-stellentreff-ag-hochdorf"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch",
           "sanitarinstallateur-in-per-wohnungsbau-e-servicearbeiten-stellentreff-ag-hochdorf"
         ],
         "en": [
-          "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch"
+          "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch",
+          "plumbing-installer-for-residential-construction-and-service-work-stellentreff-ag-hochdorf"
         ],
         "fr": [
-          "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch"
+          "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch",
+          "installateur-trice-sanitaire-pour-la-construction-de-logements-et-les-travaux-de-service-stellentreff-ag-hochdorf"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.894Z",
+      "previousSlugs": [
+        "sanitarinstallateur-in-fur-wohnungsbau-und-servicearbeiten-hochdorf-luzern-stellentreff-ch",
+        "sanitarinstallateur-in-per-wohnungsbau-e-servicearbeiten-stellentreff-ag-hochdorf",
+        "plumbing-installer-for-residential-construction-and-service-work-stellentreff-ag-hochdorf",
+        "installateur-trice-sanitaire-pour-la-construction-de-logements-et-les-travaux-de-service-stellentreff-ag-hochdorf"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -8044,7 +8049,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.714Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.894Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-860af83bd518",
@@ -8857,9 +8863,9 @@
       "id": "stellentreff-2b49873a596a",
       "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellentreff-ag-luzern",
       "slugByLocale": {
+        "de": "sanitarinstallateur-in-fur-neu-und-umbauten-luzern-luzern-stellentreff-ch",
         "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellentreff-ag-luzern",
         "en": "plumbing-installer-for-new-construction-and-renovations-stellentreff-ag-luzern",
-        "de": "sanitarinstallateur-in-fur-neu-und-umbauten-luzern-luzern-stellentreff-ch",
         "fr": "installateur-trice-sanitaire-pour-constructions-neuves-et-renovations-stellentreff-ag-luzern"
       },
       "company": "Stellentreff AG",
@@ -8928,7 +8934,6 @@
           "sanitarinstallateur-in-fur-neu-und-umbauten-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-09-28T21:42:32.145Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -8947,6 +8952,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:44:17.711Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:42:32.145Z",
       "translationHoldReleasedAt": "2026-10-30T14:16:08.202Z"
     },
     {
@@ -9215,9 +9221,9 @@
       "id": "stellentreff-d54e100b806b",
       "slug": "installatore-trice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-zug",
       "slugByLocale": {
+        "de": "sanitarinstallateur-in-fur-neu-und-umbau-zug-zug-stellentreff-ch",
         "it": "installatore-trice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-zug",
         "en": "plumbing-installer-for-new-construction-and-renovation-stellentreff-ag-zug",
-        "de": "sanitarinstallateur-in-fur-neu-und-umbau-zug-zug-stellentreff-ch",
         "fr": "installateur-rice-sanitaire-pour-constructions-neuves-et-renovations-stellentreff-ag-zug"
       },
       "company": "Stellentreff AG",
@@ -9260,10 +9266,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/sanitaerinstallateur-in-zug-dauerstelle-123340/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "sanitarinstallateur-in-fur-neu-und-umbau-zug-zug-stellentreff-ch",
-        "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-zug"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-in-fur-neu-und-umbau-zug-zug-stellentreff-ch",
@@ -9276,7 +9278,10 @@
           "sanitarinstallateur-in-fur-neu-und-umbau-zug-zug-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.891Z",
+      "previousSlugs": [
+        "sanitarinstallateur-in-fur-neu-und-umbau-zug-zug-stellentreff-ch",
+        "sanitarinstallateur-in-per-neu-e-umbau-stellentreff-ag-zug"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -9295,7 +9300,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.710Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.891Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-c22c2e5f605d",
@@ -12217,10 +12223,10 @@
       "id": "stellentreff-fed134a54ad3",
       "slug": "polimeccanico-a-con-assistenza-e-riparazioni-stellentreff-ag-luzern",
       "slugByLocale": {
-        "it": "polimeccanico-a-con-assistenza-e-riparazioni-stellentreff-ag-luzern",
-        "en": "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch",
         "de": "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-con-assistenza-e-riparazioni-stellentreff-ag-luzern",
+        "en": "polymechanic-with-service-and-repair-work-stellentreff-ag-luzern-luzern",
+        "fr": "polymecanicien-ne-avec-service-et-reparation-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -12262,17 +12268,22 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/polymechaniker-in-luzern-dauerstelle-123279/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch",
-        "polymechaniker-in-con-service-e-reparatur-stellentreff-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch",
           "polymechaniker-in-con-service-e-reparatur-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.876Z",
+      "previousSlugs": [
+        "polymechaniker-in-mit-service-und-reparatur-luzern-luzern-stellentreff-ch",
+        "polymechaniker-in-con-service-e-reparatur-stellentreff-ag-luzern"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -12291,7 +12302,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:44:17.696Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.876Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-2a9101609390",
@@ -18090,10 +18102,10 @@
       "id": "stellentreff-a09bf18f87b9",
       "slug": "polimeccanico-a-manutenzione-per-vice-responsabile-tecnico-stellentreff-ag-luzern",
       "slugByLocale": {
-        "it": "polimeccanico-a-manutenzione-per-vice-responsabile-tecnico-stellentreff-ag-luzern",
-        "en": "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
         "de": "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
-        "fr": "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch"
+        "it": "polimeccanico-a-manutenzione-per-vice-responsabile-tecnico-stellentreff-ag-luzern",
+        "en": "polymechanic-maintenance-for-deputy-technical-manager-stellentreff-ag-luzern-luzern",
+        "fr": "polymecanicien-ne-maintenance-adjoint-e-au-responsable-technique-stellentreff-ag-luzern-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -18135,17 +18147,22 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/polymechaniker-in-instandhaltung-luzern-dauerstelle-123326/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
-        "polymechaniker-in-instandhaltung-per-stv-leiter-technik-stellentreff-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
           "polymechaniker-in-instandhaltung-per-stv-leiter-technik-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.857Z",
+      "previousSlugs": [
+        "polymechaniker-in-instandhaltung-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
+        "polymechaniker-in-instandhaltung-per-stv-leiter-technik-stellentreff-ag-luzern"
+      ],
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -18164,7 +18181,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.679Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.857Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-74ade665f2d9",
@@ -30426,9 +30444,9 @@
       "id": "stellentreff-439f0d258d24",
       "slug": "meccanico-a-di-macchine-agricole-per-vice-responsabile-tecnico-stellentreff-ag-luzern",
       "slugByLocale": {
+        "de": "landmaschinenmechaniker-in-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
         "it": "meccanico-a-di-macchine-agricole-per-vice-responsabile-tecnico-stellentreff-ag-luzern",
         "en": "agricultural-machinery-mechanic-for-deputy-technical-manager-stellentreff-ag-luzern",
-        "de": "landmaschinenmechaniker-in-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
         "fr": "mecanicien-ne-en-machines-agricoles-adjoint-e-au-responsable-technique-stellentreff-ag-luzern"
       },
       "company": "Stellentreff AG",
@@ -30471,10 +30489,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/landmaschinenmechaniker-in-luzern-dauerstelle-123324/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "landmaschinenmechaniker-in-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
-        "landmaschinenmechaniker-in-per-stv-leiter-technik-stellentreff-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
@@ -30487,7 +30501,10 @@
           "landmaschinenmechaniker-in-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.819Z",
+      "previousSlugs": [
+        "landmaschinenmechaniker-in-fur-stv-leiter-technik-luzern-luzern-stellentreff-ch",
+        "landmaschinenmechaniker-in-per-stv-leiter-technik-stellentreff-ag-luzern"
+      ],
       "salaryMin": 107000,
       "salaryMax": 162500,
       "salarySource": "estimated",
@@ -30506,7 +30523,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.642Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.819Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-91e47a2279cf",
@@ -30946,9 +30964,9 @@
       "id": "stellentreff-7ba629a071a2",
       "slug": "meccanico-a-di-macchine-agricole-per-veicoli-commerciali-e-carrelli-elevatori-stellentreff-ag-luzern",
       "slugByLocale": {
+        "de": "landmaschinenmechaniker-in-fur-nutzfahrzeuge-und-stapler-luzern-luzern-stellentreff-ch",
         "it": "meccanico-a-di-macchine-agricole-per-veicoli-commerciali-e-carrelli-elevatori-stellentreff-ag-luzern",
         "en": "agricultural-machinery-mechanic-for-commercial-vehicles-and-forklifts-stellentreff-ag-luzern",
-        "de": "landmaschinenmechaniker-in-fur-nutzfahrzeuge-und-stapler-luzern-luzern-stellentreff-ch",
         "fr": "mecanicien-ne-en-machines-agricoles-pour-vehicules-utilitaires-et-chariots-elevateurs-stellentreff-ag-luzern"
       },
       "company": "Stellentreff AG",
@@ -30991,10 +31009,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/landmaschinenmechaniker-in-luzern-dauerstelle-123281/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "landmaschinenmechaniker-in-fur-nutzfahrzeuge-und-stapler-luzern-luzern-stellentreff-ch",
-        "landmaschinenmechaniker-in-per-nutzfahrzeuge-e-stapler-stellentreff-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "landmaschinenmechaniker-in-fur-nutzfahrzeuge-und-stapler-luzern-luzern-stellentreff-ch",
@@ -31007,7 +31021,10 @@
           "landmaschinenmechaniker-in-fur-nutzfahrzeuge-und-stapler-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.818Z",
+      "previousSlugs": [
+        "landmaschinenmechaniker-in-fur-nutzfahrzeuge-und-stapler-luzern-luzern-stellentreff-ch",
+        "landmaschinenmechaniker-in-per-nutzfahrzeuge-e-stapler-stellentreff-ag-luzern"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -31026,7 +31043,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:44:17.640Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.818Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-fea823f4b788",
@@ -31290,9 +31308,9 @@
       "id": "stellentreff-d3fbb6cfbc8f",
       "slug": "meccanico-a-di-macchine-agricole-per-cilindri-idraulici-e-lavorazioni-cnc-stellentreff-ag-hochdorf",
       "slugByLocale": {
+        "de": "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf",
         "it": "meccanico-a-di-macchine-agricole-per-cilindri-idraulici-e-lavorazioni-cnc-stellentreff-ag-hochdorf",
         "en": "agricultural-machinery-mechanic-for-hydraulic-cylinders-and-cnc-machining-stellentreff-ag-hochdorf",
-        "de": "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf",
         "fr": "mecanicien-ne-en-machines-agricoles-pour-verins-hydrauliques-et-usinage-cnc-stellentreff-ag-hochdorf"
       },
       "company": "Stellentreff AG",
@@ -31336,12 +31354,12 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
-        "de": [
-          "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-hochdorf-luzern"
-        ],
         "it": [
           "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-hochdorf-luzern",
           "landmaschinenmechaniker-in-per-hydraulikzylinder-e-cnc-bearbeitung-stellentreff-ag-hochdorf"
+        ],
+        "de": [
+          "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-hochdorf-luzern"
         ],
         "en": [
           "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf"
@@ -31355,7 +31373,6 @@
         "landmaschinenmechaniker-in-fur-hydraulikzylinder-und-cnc-bearbeitung-stellentreff-ag-hochdorf",
         "landmaschinenmechaniker-in-per-hydraulikzylinder-e-cnc-bearbeitung-stellentreff-ag-hochdorf"
       ],
-      "firstSeenAt": "2026-12-03T21:44:45.817Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -31374,7 +31391,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.639Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.817Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-d754f02c78d8",
@@ -32358,9 +32376,9 @@
       "id": "stellentreff-d1a13e56b452",
       "slug": "installatore-installatrice-di-impianti-di-riscaldamento-con-lavori-di-assistenza-e-ristrutturazione-stellentreff-ag",
       "slugByLocale": {
+        "de": "heizungsinstallateur-in-mit-service-und-umbauarbeiten-luzern-luzern-stellentreff-ch",
         "it": "installatore-installatrice-di-impianti-di-riscaldamento-con-lavori-di-assistenza-e-ristrutturazione-stellentreff-ag",
         "en": "heating-installer-for-service-and-renovation-work-stellentreff-ag-luzern",
-        "de": "heizungsinstallateur-in-mit-service-und-umbauarbeiten-luzern-luzern-stellentreff-ch",
         "fr": "installateur-trice-en-chauffage-avec-des-travaux-de-service-et-de-renovation-stellentreff-ag-luzern"
       },
       "company": "Stellentreff AG",
@@ -32403,10 +32421,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/heizungsinstallateur-in-luzern-dauerstelle-123344/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "heizungsinstallateur-in-mit-service-und-umbauarbeiten-luzern-luzern-stellentreff-ch",
-        "heizungsinstallateur-in-con-service-e-umbauarbeiten-stellentreff-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-mit-service-und-umbauarbeiten-luzern-luzern-stellentreff-ch",
@@ -32419,7 +32433,10 @@
           "heizungsinstallateur-in-mit-service-und-umbauarbeiten-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.814Z",
+      "previousSlugs": [
+        "heizungsinstallateur-in-mit-service-und-umbauarbeiten-luzern-luzern-stellentreff-ch",
+        "heizungsinstallateur-in-con-service-e-umbauarbeiten-stellentreff-ag-luzern"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -32438,7 +32455,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.636Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.814Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-18d12e92e492",
@@ -32902,9 +32920,9 @@
       "id": "stellentreff-775a48651dbb",
       "slug": "installatore-trice-di-impianti-di-riscaldamento-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellentreff-ag-zug",
       "slugByLocale": {
+        "de": "heizungsinstallateur-in-fur-neu-und-umbauprojekte-zug-zug-stellentreff-ch",
         "it": "installatore-trice-di-impianti-di-riscaldamento-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellentreff-ag-zug",
         "en": "heating-installer-for-new-construction-and-renovation-projects-stellentreff-ag-zug",
-        "de": "heizungsinstallateur-in-fur-neu-und-umbauprojekte-zug-zug-stellentreff-ch",
         "fr": "installateur-trice-en-chauffage-pour-des-projets-de-construction-et-de-renovation-stellentreff-ag-zug"
       },
       "company": "Stellentreff AG",
@@ -32947,10 +32965,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/heizungsinstallateur-in-zug-dauerstelle-123342/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "heizungsinstallateur-in-fur-neu-und-umbauprojekte-zug-zug-stellentreff-ch",
-        "heizungsinstallateur-in-per-neu-e-umbauprojekte-stellentreff-ag-zug"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-fur-neu-und-umbauprojekte-zug-zug-stellentreff-ch",
@@ -32963,7 +32977,10 @@
           "heizungsinstallateur-in-fur-neu-und-umbauprojekte-zug-zug-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.813Z",
+      "previousSlugs": [
+        "heizungsinstallateur-in-fur-neu-und-umbauprojekte-zug-zug-stellentreff-ch",
+        "heizungsinstallateur-in-per-neu-e-umbauprojekte-stellentreff-ag-zug"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -32982,7 +32999,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.635Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.813Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-09e3d3188100",
@@ -35399,9 +35417,9 @@
       "id": "stellentreff-19293b9e2b61",
       "slug": "giardiniere-a-giardinaggio-e-paesaggistica-con-attrezzature-moderne-stellentreff-ag-stans",
       "slugByLocale": {
+        "de": "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans",
         "it": "giardiniere-a-giardinaggio-e-paesaggistica-con-attrezzature-moderne-stellentreff-ag-stans",
         "en": "gardener-landscaping-and-grounds-maintenance-with-modern-equipment-stellentreff-ag-stans",
-        "de": "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans",
         "fr": "jardinier-ere-paysagiste-avec-des-equipements-modernes-stellentreff-ag-stans"
       },
       "company": "Stellentreff AG",
@@ -35445,12 +35463,12 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
-        "de": [
-          "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stans-nidwalden"
-        ],
         "it": [
           "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stans-nidwalden",
           "gartner-in-garten-e-landschaftsbau-con-modernen-betriebsmitteln-stellentreff-ag-stans"
+        ],
+        "de": [
+          "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stans-nidwalden"
         ],
         "en": [
           "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans"
@@ -35464,7 +35482,6 @@
         "gartner-in-garten-und-landschaftsbau-mit-modernen-betriebsmitteln-stellentreff-ag-stans",
         "gartner-in-garten-e-landschaftsbau-con-modernen-betriebsmitteln-stellentreff-ag-stans"
       ],
-      "firstSeenAt": "2026-12-03T21:44:45.801Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -35483,7 +35500,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.624Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.801Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-a90905e23b2d",
@@ -35933,10 +35951,10 @@
       "id": "stellentreff-2d9c60f081a2",
       "slug": "giardiniere-a-giardinaggio-e-paesaggistica-per-modifiche-stellentreff-ag-sursee",
       "slugByLocale": {
-        "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-modifiche-stellentreff-ag-sursee",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch",
         "de": "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch"
+        "it": "giardiniere-a-giardinaggio-e-paesaggistica-per-modifiche-stellentreff-ag-sursee",
+        "en": "gardener-garden-and-landscape-construction-for-alterations-stellentreff-ag-sursee-luzern",
+        "fr": "jardinier-ere-paysagiste-pour-des-travaux-de-reamenagement-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -35978,17 +35996,22 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/gaertner-in-garten-und-landschaftsbau-sursee-dauerstelle-123293/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch",
-        "gartner-in-garten-e-landschaftsbau-per-umanderungen-stellentreff-ag-sursee"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch",
           "gartner-in-garten-e-landschaftsbau-per-umanderungen-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.800Z",
+      "previousSlugs": [
+        "gartner-in-garten-und-landschaftsbau-fur-umanderungen-sursee-luzern-stellentreff-ch",
+        "gartner-in-garten-e-landschaftsbau-per-umanderungen-stellentreff-ag-sursee"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -36021,7 +36044,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:44:17.623Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.800Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-8c7008ddd27c",
@@ -40358,11 +40382,11 @@
     },
     {
       "id": "stellentreff-7f69b32f1b34",
-      "slug": "installatore-trice-elettrico-a-in-per-steuerungsbau-stellentreff-ag-sursee",
+      "slug": "installatore-trice-elettrico-a-per-la-costruzione-di-quadri-di-comando-stellentreff-ag-sursee",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-per-steuerungsbau-stellentreff-ag-sursee",
-        "en": "electrical-installer-for-control-panel-construction-stellentreff-ag-sursee",
         "de": "elektroinstallateur-in-fur-steuerungsbau-sursee-luzern-stellentreff-ch",
+        "it": "installatore-trice-elettrico-a-per-la-costruzione-di-quadri-di-comando-stellentreff-ag-sursee",
+        "en": "electrical-installer-for-control-panel-construction-stellentreff-ag-sursee",
         "fr": "installateur-trice-electricien-ne-pour-la-construction-de-systemes-de-commande-stellentreff-ag-sursee"
       },
       "company": "Stellentreff AG",
@@ -40405,12 +40429,10 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/elektroinstallateur-in-sursee-dauerstelle-123354/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroinstallateur-in-fur-steuerungsbau-sursee-luzern-stellentreff-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-fur-steuerungsbau-sursee-luzern-stellentreff-ch"
+          "elektroinstallateur-in-fur-steuerungsbau-sursee-luzern-stellentreff-ch",
+          "installatore-trice-elettrico-a-in-per-steuerungsbau-stellentreff-ag-sursee"
         ],
         "en": [
           "elektroinstallateur-in-fur-steuerungsbau-sursee-luzern-stellentreff-ch"
@@ -40419,7 +40441,10 @@
           "elektroinstallateur-in-fur-steuerungsbau-sursee-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.783Z",
+      "previousSlugs": [
+        "elektroinstallateur-in-fur-steuerungsbau-sursee-luzern-stellentreff-ch",
+        "installatore-trice-elettrico-a-in-per-steuerungsbau-stellentreff-ag-sursee"
+      ],
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -40451,7 +40476,8 @@
       "streetAddress": "Bahnhofstrasse 40",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:44:17.606Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T21:44:45.783Z"
     },
     {
       "id": "stellentreff-2479f7018d0a",
@@ -44528,9 +44554,9 @@
       "id": "stellentreff-c1b43189e20f",
       "slug": "meccanico-a-di-macchine-edili-con-sistemi-elettrici-e-idraulici-stellentreff-ag-luzern",
       "slugByLocale": {
+        "de": "baumaschinenmechaniker-in-mit-elektro-und-hydrauliksystemen-luzern-luzern-stellentreff-ch",
         "it": "meccanico-a-di-macchine-edili-con-sistemi-elettrici-e-idraulici-stellentreff-ag-luzern",
         "en": "construction-machinery-mechanic-with-electrical-and-hydraulic-systems-stellentreff-ag-luzern",
-        "de": "baumaschinenmechaniker-in-mit-elektro-und-hydrauliksystemen-luzern-luzern-stellentreff-ch",
         "fr": "mecanicien-mecanicienne-en-machines-de-chantier-avec-systemes-electriques-et-hydrauliques-stellentreff-ag-luzern"
       },
       "company": "Stellentreff AG",
@@ -44573,10 +44599,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/baumaschinenmechaniker-in-luzern-dauerstelle-123283/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "baumaschinenmechaniker-in-mit-elektro-und-hydrauliksystemen-luzern-luzern-stellentreff-ch",
-        "baumaschinenmechaniker-in-con-elektro-e-hydrauliksystemen-stellentreff-ag-luzern"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "baumaschinenmechaniker-in-mit-elektro-und-hydrauliksystemen-luzern-luzern-stellentreff-ch",
@@ -44589,7 +44611,10 @@
           "baumaschinenmechaniker-in-mit-elektro-und-hydrauliksystemen-luzern-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.771Z",
+      "previousSlugs": [
+        "baumaschinenmechaniker-in-mit-elektro-und-hydrauliksystemen-luzern-luzern-stellentreff-ch",
+        "baumaschinenmechaniker-in-con-elektro-e-hydrauliksystemen-stellentreff-ag-luzern"
+      ],
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -44608,16 +44633,17 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:44:17.595Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.771Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-2d5216955b64",
-      "slug": "automatikmonteur-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee",
+      "slug": "montatore-trice-di-automazione-per-la-costruzione-di-sistemi-di-comando-e-quadri-elettrici-stellentreff-ag-sursee-luzern",
       "slugByLocale": {
-        "it": "automatikmonteur-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee",
-        "en": "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
         "de": "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
-        "fr": "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
+        "it": "montatore-trice-di-automazione-per-la-costruzione-di-sistemi-di-comando-e-quadri-elettrici-stellentreff-ag-sursee-luzern",
+        "en": "automation-assembler-for-control-and-switchgear-construction-stellentreff-ag-sursee-luzern",
+        "fr": "monteur-monteuse-en-automatisation-pour-la-construction-d-installations-de-commande-et-de-tableaux-electriques"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -44659,15 +44685,22 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/automatikmonteur-in-sursee-dauerstelle-123350/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
+          "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
+          "automatikmonteur-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
           "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-09-28T21:42:32.253Z",
+      "previousSlugs": [
+        "automatikmonteur-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
+        "automatikmonteur-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -44700,7 +44733,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:44:17.594Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-09-28T21:42:32.253Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-57e66ca2aa6f",
@@ -46793,12 +46827,12 @@
     },
     {
       "id": "stellentreff-243fbcbc42f2",
-      "slug": "automatiker-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee",
+      "slug": "tecnico-a-di-automazione-per-la-costruzione-di-impianti-di-controllo-e-quadri-elettrici-stellentreff-ag-sursee-luzern",
       "slugByLocale": {
-        "it": "automatiker-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee",
-        "en": "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
         "de": "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
-        "fr": "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
+        "it": "tecnico-a-di-automazione-per-la-costruzione-di-impianti-di-controllo-e-quadri-elettrici-stellentreff-ag-sursee-luzern",
+        "en": "automation-technician-for-control-and-switchgear-construction-stellentreff-ag-sursee-luzern",
+        "fr": "automaticien-ne-en-construction-d-installations-de-commande-et-de-tableaux-electriques-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -46840,19 +46874,24 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/automatiker-in-sursee-dauerstelle-123348/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
-        "automation-technician-for-control-and-switchgear-construction-stellentreff-ag-sursee"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
+          "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
+          "automatiker-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee"
         ],
         "en": [
-          "automation-technician-for-control-and-switchgear-construction-stellentreff-ag-sursee"
+          "automation-technician-for-control-and-switchgear-construction-stellentreff-ag-sursee",
+          "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-09-08T14:02:01.047Z",
+      "previousSlugs": [
+        "automatiker-in-fur-steuerungs-und-schaltanlagenbau-sursee-luzern-stellentreff-ch",
+        "automation-technician-for-control-and-switchgear-construction-stellentreff-ag-sursee",
+        "automatiker-in-per-steuerungs-e-schaltanlagenbau-stellentreff-ag-sursee"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -46885,7 +46924,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:44:17.589Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-09-08T14:02:01.047Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-b7f4511b10c4",
@@ -51609,10 +51649,10 @@
       "id": "stellentreff-dbbcb94cb8cc",
       "slug": "pittore-trice-per-lavori-di-tinteggiatura-presso-clienti-e-ristrutturazioni-stellentreff-ag-willisau",
       "slugByLocale": {
-        "it": "pittore-trice-per-lavori-di-tinteggiatura-presso-clienti-e-ristrutturazioni-stellentreff-ag-willisau",
-        "en": "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch",
         "de": "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch",
-        "fr": "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch"
+        "it": "pittore-trice-per-lavori-di-tinteggiatura-presso-clienti-e-ristrutturazioni-stellentreff-ag-willisau",
+        "en": "painter-for-customer-painting-and-renovations-stellentreff-ag-willisau-luzern",
+        "fr": "peintre-pour-travaux-chez-les-clients-et-renovations-stellentreff-ag-willisau-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -51654,17 +51694,22 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/maler-in-willisau-temporaer-122510/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch",
-        "maler-in-per-kundenmalerei-e-renovationen-stellentreff-ag-willisau"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch",
           "maler-in-per-kundenmalerei-e-renovationen-stellentreff-ag-willisau"
+        ],
+        "en": [
+          "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.752Z",
+      "previousSlugs": [
+        "maler-in-fur-kundenmalerei-und-renovationen-willisau-luzern-stellentreff-ch",
+        "maler-in-per-kundenmalerei-e-renovationen-stellentreff-ag-willisau"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -51683,7 +51728,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.576Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.752Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-f953e1bef4ba",
@@ -53240,10 +53286,10 @@
       "id": "stellentreff-7374fd522bc9",
       "slug": "carpentiere-a-metallico-a-per-officina-e-montaggio-stellentreff-ag-sursee",
       "slugByLocale": {
-        "it": "carpentiere-a-metallico-a-per-officina-e-montaggio-stellentreff-ag-sursee",
-        "en": "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch",
         "de": "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch",
-        "fr": "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch"
+        "it": "carpentiere-a-metallico-a-per-officina-e-montaggio-stellentreff-ag-sursee",
+        "en": "metal-fabricator-for-workshop-and-assembly-stellentreff-ag-sursee-luzern",
+        "fr": "constructeur-metallique-constructrice-metallique-pour-atelier-et-montage-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -53285,17 +53331,22 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/metallbauer-in-sursee-temporaer-123318/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch",
-        "metallbauer-in-per-werkstatt-e-montage-stellentreff-ag-sursee"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch",
           "metallbauer-in-per-werkstatt-e-montage-stellentreff-ag-sursee"
+        ],
+        "en": [
+          "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.681Z",
+      "previousSlugs": [
+        "metallbauer-in-fur-werkstatt-und-montage-sursee-luzern-stellentreff-ch",
+        "metallbauer-in-per-werkstatt-e-montage-stellentreff-ag-sursee"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -53328,7 +53379,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:44:17.572Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.681Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-d815d8f8f070",
@@ -55765,9 +55817,9 @@
       "id": "stellentreff-99f48956fd60",
       "slug": "addetto-a-alla-logistica-con-mansioni-varie-stellentreff-ag-hochdorf",
       "slugByLocale": {
+        "de": "logistiker-in-mit-vielseitigen-aufgaben-hochdorf-luzern-stellentreff-ch",
         "it": "addetto-a-alla-logistica-con-mansioni-varie-stellentreff-ag-hochdorf",
         "en": "logistics-specialist-with-varied-duties-stellentreff-ag-hochdorf",
-        "de": "logistiker-in-mit-vielseitigen-aufgaben-hochdorf-luzern-stellentreff-ch",
         "fr": "logisticien-ne-avec-des-taches-variees-stellentreff-ag-hochdorf"
       },
       "company": "Stellentreff AG",
@@ -55810,10 +55862,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/logistiker-in-hochdorf-temporaer-123364/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "logistiker-in-mit-vielseitigen-aufgaben-hochdorf-luzern-stellentreff-ch",
-        "logistiker-in-con-vielseitigen-aufgaben-stellentreff-ag-hochdorf"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-mit-vielseitigen-aufgaben-hochdorf-luzern-stellentreff-ch",
@@ -55826,7 +55874,10 @@
           "logistiker-in-mit-vielseitigen-aufgaben-hochdorf-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.681Z",
+      "previousSlugs": [
+        "logistiker-in-mit-vielseitigen-aufgaben-hochdorf-luzern-stellentreff-ch",
+        "logistiker-in-con-vielseitigen-aufgaben-stellentreff-ag-hochdorf"
+      ],
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -55845,7 +55896,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.564Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.681Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-c9c2f7021687",
@@ -58188,9 +58240,9 @@
       "id": "stellentreff-10a19044ec36",
       "slug": "pittore-trice-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-wil-sg",
       "slugByLocale": {
+        "de": "maler-in-fur-neubau-und-renovationsobjekte-wil-sg-st-gallen-stellentreff-ch",
         "it": "pittore-trice-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-wil-sg",
         "en": "painter-for-new-build-and-renovation-projects-stellentreff-ag-wil-sg",
-        "de": "maler-in-fur-neubau-und-renovationsobjekte-wil-sg-st-gallen-stellentreff-ch",
         "fr": "peintre-pour-constructions-neuves-et-renovations-stellentreff-ag-wil-sg"
       },
       "company": "Stellentreff AG",
@@ -58233,10 +58285,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/maler-in-wil-sg-temporaer-122585/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-fur-neubau-und-renovationsobjekte-wil-sg-st-gallen-stellentreff-ch",
-        "maler-in-per-neubau-e-renovationsobjekte-stellentreff-ag-wil-sg"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-neubau-und-renovationsobjekte-wil-sg-st-gallen-stellentreff-ch",
@@ -58249,7 +58297,10 @@
           "maler-in-fur-neubau-und-renovationsobjekte-wil-sg-st-gallen-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.728Z",
+      "previousSlugs": [
+        "maler-in-fur-neubau-und-renovationsobjekte-wil-sg-st-gallen-stellentreff-ch",
+        "maler-in-per-neubau-e-renovationsobjekte-stellentreff-ag-wil-sg"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -58268,7 +58319,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.552Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.728Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-d02e730c737e",
@@ -62935,9 +62987,9 @@
       "id": "stellentreff-a73984ad3dd7",
       "slug": "saldatore-trice-specialista-di-saldatura-stellentreff-ag-weinfelden",
       "slugByLocale": {
+        "de": "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch",
         "it": "saldatore-trice-specialista-di-saldatura-stellentreff-ag-weinfelden",
         "en": "welder-welding-specialist-stellentreff-ag-weinfelden",
-        "de": "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch",
         "fr": "soudeur-soudeuse-specialiste-en-soudage-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -62980,21 +63032,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/schweisser-in-weinfelden-tryhire-122611/",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-03T21:44:45.714Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
-        ],
-        "en": [
-          "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
-        ],
-        "fr": [
-          "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
-        ]
-      },
-      "previousSlugs": [
-        "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
-      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -63013,7 +63050,22 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.538Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.714Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
+        ],
+        "en": [
+          "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
+        ],
+        "fr": [
+          "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
+        ]
+      },
+      "previousSlugs": [
+        "schweisser-in-schweissfachmann-weinfelden-thurgau-stellentreff-ch"
+      ],
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-981279d894ce",
@@ -63443,9 +63495,9 @@
       "id": "stellentreff-8af6b0b22204",
       "slug": "logista-addetto-a-all-entrata-e-all-uscita-delle-merci-stellentreff-ag-schaffhausen",
       "slugByLocale": {
+        "de": "logistiker-in-fur-warenein-und-ausgang-schaffhausen-schaffhausen-stellentreff-ch",
         "it": "logista-addetto-a-all-entrata-e-all-uscita-delle-merci-stellentreff-ag-schaffhausen",
         "en": "logistics-specialist-for-incoming-and-outgoing-goods-stellentreff-ag-schaffhausen",
-        "de": "logistiker-in-fur-warenein-und-ausgang-schaffhausen-schaffhausen-stellentreff-ch",
         "fr": "logisticien-ne-charge-e-de-la-reception-et-de-l-expedition-des-marchandises-stellentreff-ag-schaffhausen"
       },
       "company": "Stellentreff AG",
@@ -63488,10 +63540,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/logistiker-in-schaffhausen-temporaer-123368/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "logistiker-in-fur-warenein-und-ausgang-schaffhausen-schaffhausen-stellentreff-ch",
-        "logistiker-in-per-warenein-e-ausgang-stellentreff-ag-schaffhausen"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-fur-warenein-und-ausgang-schaffhausen-schaffhausen-stellentreff-ch",
@@ -63504,7 +63552,10 @@
           "logistiker-in-fur-warenein-und-ausgang-schaffhausen-schaffhausen-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:44:45.681Z",
+      "previousSlugs": [
+        "logistiker-in-fur-warenein-und-ausgang-schaffhausen-schaffhausen-stellentreff-ch",
+        "logistiker-in-per-warenein-e-ausgang-stellentreff-ag-schaffhausen"
+      ],
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -63523,7 +63574,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:44:17.537Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "firstSeenAt": "2026-12-03T21:44:45.681Z",
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-846250a6684b",
@@ -74239,11 +74291,11 @@
     },
     {
       "id": "stellentreff-86285d0b487b",
-      "slug": "logista-eba-entrata-e-uscita-merci-con-carrello-elevatore-stellentreff-ag-schaffhausen",
+      "slug": "logista-eba-entrata-e-uscita-merci-con-carrello-elevatore-stellentreff-ag-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "logistiker-in-eba-warenein-und-ausgang-mit-stapler-schaffhausen-schaffhausen-stellentreff",
-        "it": "logista-eba-entrata-e-uscita-merci-con-carrello-elevatore-stellentreff-ag-schaffhausen",
-        "en": "logistics-assistant-eba-goods-in-and-out-with-forklift-stellentreff-ag-schaffhausen",
+        "it": "logista-eba-entrata-e-uscita-merci-con-carrello-elevatore-stellentreff-ag-schaffhausen-schaffhausen",
+        "en": "logistics-assistant-eba-goods-in-and-out-with-forklift-stellentreff-ag-schaffhausen-schaffhausen",
         "fr": "logisticien-ne-afp-reception-et-expedition-des-marchandises-avec-chariot-elevateur-stellentreff-ag-schaffhausen"
       },
       "company": "Stellentreff AG",
@@ -74291,10 +74343,12 @@
       "previousSlugsByLocale": {
         "it": [
           "logistiker-in-eba-warenein-und-ausgang-mit-stapler-schaffhausen-schaffhausen-stellentreff",
-          "logistiker-in-afp-warenein-e-ausgang-con-stapler-stellentreff-ag-schaffhausen"
+          "logistiker-in-afp-warenein-e-ausgang-con-stapler-stellentreff-ag-schaffhausen",
+          "logista-eba-entrata-e-uscita-merci-con-carrello-elevatore-stellentreff-ag-schaffhausen"
         ],
         "en": [
-          "logistiker-in-eba-warenein-und-ausgang-mit-stapler-schaffhausen-schaffhausen-stellentreff"
+          "logistiker-in-eba-warenein-und-ausgang-mit-stapler-schaffhausen-schaffhausen-stellentreff",
+          "logistics-assistant-eba-goods-in-and-out-with-forklift-stellentreff-ag-schaffhausen"
         ],
         "fr": [
           "logistiker-in-eba-warenein-und-ausgang-mit-stapler-schaffhausen-schaffhausen-stellentreff"
@@ -74302,7 +74356,9 @@
       },
       "previousSlugs": [
         "logistiker-in-eba-warenein-und-ausgang-mit-stapler-schaffhausen-schaffhausen-stellentreff",
-        "logistiker-in-afp-warenein-e-ausgang-con-stapler-stellentreff-ag-schaffhausen"
+        "logistiker-in-afp-warenein-e-ausgang-con-stapler-stellentreff-ag-schaffhausen",
+        "logista-eba-entrata-e-uscita-merci-con-carrello-elevatore-stellentreff-ag-schaffhausen",
+        "logistics-assistant-eba-goods-in-and-out-with-forklift-stellentreff-ag-schaffhausen"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -74324,7 +74380,7 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:44:45.679Z",
       "crawlerMissStreak": 1,
-      "translationHoldReleasedAt": "2026-12-04T21:44:58.231Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
       "id": "stellentreff-f9135714f9fc",

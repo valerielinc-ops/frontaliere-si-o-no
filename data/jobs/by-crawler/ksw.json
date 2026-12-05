@@ -4980,7 +4980,7 @@
       "slugByLocale": {
         "it": "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur-cc3bebc1b3",
         "en": "med-practice-assistant-med-practice-assistant-kantonsspital-winterthur-ksw-winterthur",
-        "de": "med-praxisassistentin-med-praxisassistent-ksw-ch",
+        "de": "med-praxisassistentin-med-praxisassistent-kantonsspital-winterthur-ksw-winterthur",
         "fr": "assistant-de-medecine-assistant-de-medecine-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
@@ -5033,6 +5033,9 @@
         "it": [
           "med-praxisassistentin-med-praxisassistent-ksw-ch",
           "assistente-di-pratica-med-assistente-di-pratica-med-kantonsspital-winterthur-ksw-winterthur"
+        ],
+        "de": [
+          "med-praxisassistentin-med-praxisassistent-ksw-ch"
         ]
       },
       "firstSeenAt": "2026-10-12T21:15:28.864Z",
@@ -7019,10 +7022,10 @@
       "id": "ksw-172a00e982a3",
       "slug": "applikations-manager-in-radiologie-e-radioonkologie-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
-        "it": "applikations-manager-in-radiologie-e-radioonkologie-kantonsspital-winterthur-ksw-winterthur",
-        "en": "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch",
         "de": "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch",
-        "fr": "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch"
+        "it": "applikations-manager-in-radiologie-e-radioonkologie-kantonsspital-winterthur-ksw-winterthur",
+        "en": "application-manager-radiology-and-radiation-oncology-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "gestionnaire-d-applications-en-radiologie-et-radio-oncologie-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -7066,15 +7069,20 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Prozessgestaltung und Digitalisierung",
-      "previousSlugs": [
-        "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch"
+        ],
+        "en": [
+          "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch"
+        ],
+        "fr": [
+          "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:19:25.988Z",
+      "previousSlugs": [
+        "applikations-manager-in-radiologie-und-radioonkologie-ksw-ch"
+      ],
       "salaryMin": 124000,
       "salaryMax": 173000,
       "salarySource": "estimated",
@@ -7091,7 +7099,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:14:28.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-04T09:19:25.988Z"
     },
     {
       "id": "ksw-3cdb667aa0f0",

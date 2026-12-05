@@ -828,7 +828,7 @@
       "slug": "casa-tutor-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "casa-tutor-nord-anglia-education-switzerland-geneve",
-        "en": "house-tutor-nord-anglia-geneva",
+        "en": "house-tutor-nord-anglia-education-switzerland-geneve",
         "de": "haus-tutor-nord-anglia-education-switzerland-geneve",
         "fr": "tuteur-de-maison-nord-anglia-education-switzerland-geneve"
       },
@@ -875,9 +875,7 @@
       "jobReqId": "1463029233",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "house-tutor-nord-anglia-geneva"
-      ],
+      "firstSeenAt": "2026-12-03T21:23:55.232Z",
       "previousSlugsByLocale": {
         "it": [
           "house-tutor-nord-anglia-geneva"
@@ -887,9 +885,14 @@
         ],
         "fr": [
           "house-tutor-nord-anglia-geneva"
+        ],
+        "en": [
+          "house-tutor-nord-anglia-geneva"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:23:55.232Z",
+      "previousSlugs": [
+        "house-tutor-nord-anglia-geneva"
+      ],
       "salaryMin": 51100,
       "salaryMax": 94500,
       "salarySource": "estimated",
@@ -912,7 +915,7 @@
       "slug": "consulente-di-orientamento-prescolare-e-primario-sostituto-di-congedo-di-maternita-nord-anglia-education-switzerland",
       "slugByLocale": {
         "it": "consulente-di-orientamento-prescolare-e-primario-sostituto-di-congedo-di-maternita-nord-anglia-education-switzerland",
-        "en": "guidance-counsellor-preschool-and-primary-maternity-leave-replacement-nord-anglia-geneva",
+        "en": "guidance-counsellor-preschool-and-primary-maternity-leave-replacement-nord-anglia-education-switzerland-geneve",
         "de": "beratung-vorschule-und-grundschule-mutterschaftsurlaub-ersatz-nord-anglia-education-switzerland-geneva",
         "fr": "conseiller-en-orientation-prescolaire-et-primaire-remplacement-de-conge-de-maternite-nord-anglia-education-switzerland"
       },
@@ -970,6 +973,9 @@
           "guidance-counsellor-preschool-and-primary-maternity-leave-replacement-nord-anglia-geneva"
         ],
         "fr": [
+          "guidance-counsellor-preschool-and-primary-maternity-leave-replacement-nord-anglia-geneva"
+        ],
+        "en": [
           "guidance-counsellor-preschool-and-primary-maternity-leave-replacement-nord-anglia-geneva"
         ]
       },

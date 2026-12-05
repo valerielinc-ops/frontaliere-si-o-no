@@ -324,12 +324,12 @@
     },
     {
       "id": "matterhorn-gotthard-bahn-48bd64e02099",
-      "slug": "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig",
+      "slug": "testa-di-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
       "slugByLocale": {
-        "it": "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig",
-        "en": "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
         "de": "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
-        "fr": "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
+        "it": "testa-di-sicurezza-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
+        "en": "head-of-security-m-f-d-80-100-matterhorn-gotthard-bahn-brig",
+        "fr": "chef-de-la-securite-h-f-d-80-100-matterhorn-gotthard-bahn-brig"
       },
       "company": "Matterhorn Gotthard Bahn",
       "companyKey": "matterhorn-gotthard-bahn",
@@ -385,15 +385,22 @@
         "identifier": "",
         "hiringOrganization": "Matterhorn Gotthard Bahn"
       },
-      "previousSlugs": [
-        "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
+          "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
+          "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig"
+        ],
+        "en": [
+          "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
+        ],
+        "fr": [
           "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch"
         ]
       },
-      "firstSeenAt": "2026-12-04T09:38:08.267Z",
+      "previousSlugs": [
+        "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-ch",
+        "leiter-sicherheit-m-w-d-80-100-matterhorn-gotthard-bahn-brig"
+      ],
       "salaryMin": 97500,
       "salaryMax": 148000,
       "salarySource": "estimated",
@@ -409,7 +416,8 @@
       },
       "addressRegion": "VS",
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source"
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-04T09:38:08.267Z"
     },
     {
       "id": "matterhorn-gotthard-bahn-f35332cd9cf0",
