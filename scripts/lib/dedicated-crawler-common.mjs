@@ -88,6 +88,7 @@ import { createAwaitingAdmissionCheck } from './translation-publication-hold.mjs
 import { inferCantonFromJobEvidence } from './canton-evidence.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from './crawler-grace-policy.mjs';
 import { runMayCountMisses } from './crawler-fetch-outcome.mjs';
+import { chargeMiss } from './crawler-miss-accounting.mjs';
 import {
   getRetranslationBaseline,
   getRetranslationBaselineEntry,
@@ -8718,9 +8719,18 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
       retainedJobs.push({ ...old, ...mergeSourcePostingDates({}, old) });
       continue;
     }
-    const missStreak = (Number(old.crawlerMissStreak) || 0) + 1;
-    if (missStreak > CRAWLER_GRACE_PERIOD_MAX_MISSES) continue;
-    retainedJobs.push({ ...old, ...mergeSourcePostingDates({}, old), crawlerMissStreak: missStreak });
+    // The first miss is charged at once; each further one only after
+    // CRAWLER_MISS_MIN_INTERVAL_HOURS since the previous charged miss
+    // (crawler-miss-accounting.mjs): the ceiling counts real intervals, not
+    // crawl waves, so two waves 12 h apart cannot retire a job in 12 h.
+    const { counted, streak: missStreak, missAt } = chargeMiss(old, nowMs);
+    if (counted && missStreak > CRAWLER_GRACE_PERIOD_MAX_MISSES) continue;
+    retainedJobs.push({
+      ...old,
+      ...mergeSourcePostingDates({}, old),
+      ...(missStreak > 0 ? { crawlerMissStreak: missStreak } : {}),
+      ...(missAt ? { crawlerMissAt: missAt } : {}),
+    });
   }
 
   return retainedJobs.length ? [...mergedFresh, ...retainedJobs] : mergedFresh;

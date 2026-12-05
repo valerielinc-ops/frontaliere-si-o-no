@@ -28,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 import { fetchAllBitfinexJobs } from './lib/bitfinex-job-parser.mjs';
 import { fetchAllCsebJobs } from './lib/cseb-job-parser.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from './lib/crawler-grace-policy.mjs';
+import { chargeMiss } from './lib/crawler-miss-accounting.mjs';
 import { writeJobsCrawlerSlice } from './assemble-jobs-dataset.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -90,9 +91,13 @@ function mergePreservingTranslations(freshJobs, existingJobs) {
       retained.push(ex);
       continue;
     }
-    const missStreak = (Number(ex.crawlerMissStreak) || 0) + 1;
-    if (missStreak > CRAWLER_GRACE_PERIOD_MAX_MISSES) continue;
-    retained.push({ ...ex, crawlerMissStreak: missStreak });
+    const { counted, streak: missStreak, missAt } = chargeMiss(ex, Date.now());
+    if (counted && missStreak > CRAWLER_GRACE_PERIOD_MAX_MISSES) continue;
+    retained.push({
+      ...ex,
+      ...(missStreak > 0 ? { crawlerMissStreak: missStreak } : {}),
+      ...(missAt ? { crawlerMissAt: missAt } : {}),
+    });
   }
   return retained.length ? [...merged, ...retained] : merged;
 }

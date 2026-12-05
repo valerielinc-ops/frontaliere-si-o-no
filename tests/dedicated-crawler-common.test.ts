@@ -1145,16 +1145,67 @@ describe('mergePreserveLocaleData grace-period retention (silent job loss guard)
       { id: 'flaky-source', url: 'https://example.com/job/flaky-source', title: 'Flaky Source Role' },
     ];
 
+    const t0 = Date.parse('2026-12-10T21:00:00Z');
+    const hours = (n: number) => n * 3_600_000;
+
     // Successful crawl 1: not listed (miss streak 1) — retained, the grace period.
-    dataset = mergePreserveLocaleData(dataset, [otherJob]);
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 });
     expect(dataset.find((j) => j.id === 'flaky-source')?.crawlerMissStreak).toBe(CRAWLER_GRACE_PERIOD_MAX_MISSES);
     expect(CRAWLER_GRACE_PERIOD_MAX_MISSES).toBe(1);
 
-    // Successful crawl 2: not listed again — the grace period is exhausted and
-    // the job is dropped (flows into computeCrawlDiff's removedJobs / archive
-    // path from here). One wave a day: 24 h after the first miss.
-    dataset = mergePreserveLocaleData(dataset, [otherJob]);
+    // Successful crawl 2, 24 h later (one wave a day): not listed again — the
+    // grace period is exhausted and the job is dropped (flows into
+    // computeCrawlDiff's removedJobs / archive path from here).
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 + hours(24) });
     expect(dataset.find((j) => j.id === 'flaky-source')).toBeUndefined();
+  });
+
+  it('two successful crawls 12 h apart (two waves a day) do NOT retire a job; the crawl 24 h after the first does', async () => {
+    const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
+    const hours = (n: number) => n * 3_600_000;
+    const t0 = Date.parse('2026-12-10T09:00:00Z');
+    const otherJob = { url: 'https://example.com/job/other', title: 'Other Role' };
+    let dataset: Array<Record<string, unknown>> = [
+      { id: 'vanished', url: 'https://example.com/job/vanished', title: 'Vanished Role' },
+    ];
+    const stateOf = () => dataset.find((j) => j.id === 'vanished');
+
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 });
+    expect(stateOf()?.crawlerMissStreak).toBe(1);
+    const chargedAt = stateOf()?.crawlerMissAt;
+    expect(chargedAt).toBe(new Date(t0).toISOString());
+
+    // 12 h later: kept, streak and charge time untouched.
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 + hours(12) });
+    expect(stateOf()?.crawlerMissStreak).toBe(1);
+    expect(stateOf()?.crawlerMissAt).toBe(chargedAt);
+
+    // 19 h after the charged miss: still inside the minimum interval.
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 + hours(19) });
+    expect(stateOf()).toBeDefined();
+
+    // 24 h after the first miss: retired.
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 + hours(24) });
+    expect(stateOf()).toBeUndefined();
+  });
+
+  it('a row whose streak predates crawlerMissAt restarts the interval instead of being retired early', async () => {
+    const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
+    const hours = (n: number) => n * 3_600_000;
+    const t0 = Date.parse('2026-12-10T21:00:00Z');
+    const otherJob = { url: 'https://example.com/job/other', title: 'Other Role' };
+    let dataset: Array<Record<string, unknown>> = [
+      { id: 'legacy', url: 'https://example.com/job/legacy', title: 'Legacy Role', crawlerMissStreak: 1 },
+    ];
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 });
+    expect(dataset.find((j) => j.id === 'legacy')).toMatchObject({
+      crawlerMissStreak: 1,
+      crawlerMissAt: new Date(t0).toISOString(),
+    });
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 + hours(12) });
+    expect(dataset.find((j) => j.id === 'legacy')).toBeDefined();
+    dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 + hours(24) });
+    expect(dataset.find((j) => j.id === 'legacy')).toBeUndefined();
   });
 
   it('resets the miss streak once the job is captured again by a later run', async () => {
@@ -1177,6 +1228,7 @@ describe('mergePreserveLocaleData grace-period retention (silent job loss guard)
     const reappeared = dataset.find((j) => j.id === 'intermittent');
     expect(reappeared).toBeDefined();
     expect(reappeared).not.toHaveProperty('crawlerMissStreak');
+    expect(reappeared).not.toHaveProperty('crawlerMissAt');
 
     // Missed again after reappearing — streak restarts from 1, not from where it left off.
     dataset = mergePreserveLocaleData(dataset, [otherJob]);
@@ -1255,10 +1307,11 @@ describe('mergePreserveLocaleData grace-period retention (silent job loss guard)
     it('still counts a miss for a successful crawl that lists other jobs but not this one', async () => {
       const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
 
+      const t0 = Date.parse('2026-12-10T21:00:00Z');
       for (const opts of [{}, { fetchOutcome: 'ok' }, { fetchOutcome: null }, { fetchFailureCount: 0 }]) {
-        const first = mergePreserveLocaleData([stored()], [otherJob], opts);
+        const first = mergePreserveLocaleData([stored()], [otherJob], { ...opts, nowMs: t0 });
         expect(first.find((j) => j.id === 'stored-role')?.crawlerMissStreak).toBe(1);
-        const second = mergePreserveLocaleData(first, [otherJob], opts);
+        const second = mergePreserveLocaleData(first, [otherJob], { ...opts, nowMs: t0 + 24 * 3_600_000 });
         expect(second.find((j) => j.id === 'stored-role')).toBeUndefined();
       }
     });
@@ -1266,13 +1319,15 @@ describe('mergePreserveLocaleData grace-period retention (silent job loss guard)
     it('a failed crawl in between does not reset or advance a streak: only successful crawls move it', async () => {
       const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
 
-      let dataset = mergePreserveLocaleData([stored()], [otherJob]);
+      const t0 = Date.parse('2026-12-10T21:00:00Z');
+      const day = 24 * 3_600_000;
+      let dataset = mergePreserveLocaleData([stored()], [otherJob], { nowMs: t0 });
       expect(dataset.find((j) => j.id === 'stored-role')?.crawlerMissStreak).toBe(1);
-      dataset = mergePreserveLocaleData(dataset, []);
-      dataset = mergePreserveLocaleData(dataset, [otherJob], { fetchOutcome: 'connection_error' });
+      dataset = mergePreserveLocaleData(dataset, [], { nowMs: t0 + day });
+      dataset = mergePreserveLocaleData(dataset, [otherJob], { fetchOutcome: 'connection_error', nowMs: t0 + 2 * day });
       expect(dataset.find((j) => j.id === 'stored-role')?.crawlerMissStreak).toBe(1);
       // The next successful crawl that still does not list it retires it.
-      dataset = mergePreserveLocaleData(dataset, [otherJob]);
+      dataset = mergePreserveLocaleData(dataset, [otherJob], { nowMs: t0 + 3 * day });
       expect(dataset.find((j) => j.id === 'stored-role')).toBeUndefined();
     });
 

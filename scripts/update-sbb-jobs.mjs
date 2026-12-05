@@ -1646,13 +1646,17 @@ export function mergeSbbJobsWithDiscoveryState(sbbPriorSnapshot, parsedJobs, opt
       if (!isLoginSbbJob(retainedLoginJob)) continue;
       const key = normalizeDetailUrl(retainedLoginJob?.url || '');
       if (!key || byUrl.has(key)) continue;
-      const { crawlerMissStreak: _priorMissStreak, ...observedLoginJob } = retainedLoginJob;
+      const { crawlerMissStreak: _priorMissStreak, crawlerMissAt: _priorMissAt, ...observedLoginJob } = retainedLoginJob;
       deduped.push(observedLoginJob);
     }
   }
 
   // Preserve existing AI translations and slugs
-  const cleanSbbJobs = mergePreserveLocaleData(sbbExisting, deduped).sort(
+  const cleanSbbJobs = mergePreserveLocaleData(
+    sbbExisting,
+    deduped,
+    Number.isFinite(options.nowMs) ? { nowMs: options.nowMs } : {},
+  ).sort(
     (a, b) => String(b.postedDate || '').localeCompare(String(a.postedDate || ''))
   );
   const merged = [...nonSbb, ...cleanSbbJobs];

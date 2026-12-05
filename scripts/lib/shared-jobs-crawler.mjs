@@ -26,6 +26,7 @@ import { listSliceFileNames } from './crawler-slice-files.mjs';
 import { readJsonFile } from './read-large-json.mjs';
 import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from './crawler-grace-policy.mjs';
 import { CRAWLER_FETCH_FAILURE_OUTCOMES } from './crawler-fetch-outcome.mjs';
+import { chargeMiss } from './crawler-miss-accounting.mjs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -5168,12 +5169,12 @@ function toJobFromHtmlFallback(html, pageUrl, companyName, companyCity, options 
 
 /**
  * Statuses that say the request was refused or the server was unavailable, as
- * opposed to a definitive answer about the page: 403 (block), 408, 425, 429
- * and every 5xx. A 404/410 is an answer and is NOT a transport failure.
+ * opposed to a definitive answer about the page: 401 and 403 (auth wall or
+ * block), 408, 425, 429 and every 5xx. A 404/410 is an answer and is NOT a transport failure.
  */
 function isTransportFailureStatus(status) {
   const code = Number(status);
-  return code === 403 || code === 408 || code === 425 || code === 429 || code >= 500;
+  return code === 401 || code === 403 || code === 408 || code === 425 || code === 429 || code >= 500;
 }
 
 function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}) {
@@ -5283,9 +5284,19 @@ function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}
           prunedExisting.push(job);
           continue;
         }
-        const missStreak = (Number(job?.crawlerMissStreak) || 0) + 1;
-        if (missStreak <= CRAWLER_GRACE_PERIOD_MAX_MISSES) {
-          prunedExisting.push({ ...job, crawlerMissStreak: missStreak });
+        // First miss at once, each further one only after the minimum interval
+        // since the previous charged miss (crawler-miss-accounting.mjs),
+        // whatever the wave cadence.
+        const { counted, streak: missStreak, missAt } = chargeMiss(
+          job,
+          Number.isFinite(options.nowMs) ? options.nowMs : Date.now(),
+        );
+        if (!counted || missStreak <= CRAWLER_GRACE_PERIOD_MAX_MISSES) {
+          prunedExisting.push({
+            ...job,
+            ...(missStreak > 0 ? { crawlerMissStreak: missStreak } : {}),
+            ...(missAt ? { crawlerMissAt: missAt } : {}),
+          });
           continue;
         }
         removed += 1;
@@ -5298,7 +5309,7 @@ function pruneStaleCrawlerJobs(existingJobs, incomingJobs, results, options = {}
         // Without this, mergeAndDeduplicate's `{ ...prev, ...next }` spread
         // downstream would carry the stale count forward forever, since the
         // freshly-scraped `next` job never has this field to overwrite it.
-        const { crawlerMissStreak, ...rest } = job;
+        const { crawlerMissStreak, crawlerMissAt, ...rest } = job;
         prunedExisting.push(rest);
         continue;
       }

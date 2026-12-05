@@ -506,8 +506,10 @@ describe('Coop authoritative detail routing', () => {
     };
     expect(fingerprintJob({ url: presentOldUrl })).toBe(fingerprintJob({ url: presentFeedUrl }));
 
+    const firstRunMs = Date.parse('2026-12-10T21:00:00Z');
     const first = sharedCrawlerTestables.pruneStaleCrawlerJobs(existing, [], [result], {
       scopeCompanyKeys: ['coop-ticino'],
+      nowMs: firstRunMs,
     });
     expect(first.removed).toBe(0);
     expect(first.prunedExisting).toEqual([
@@ -515,6 +517,7 @@ describe('Coop authoritative detail routing', () => {
       expect.objectContaining({
         id: 'absent',
         crawlerMissStreak: 1,
+        crawlerMissAt: new Date(firstRunMs).toISOString(),
         slug: 'absent-route',
         previousSlugs: ['absent-legacy-route'],
         previousSlugsByLocale: { fr: ['ancienne-route'] },
@@ -527,6 +530,7 @@ describe('Coop authoritative detail routing', () => {
     // consecutive absence from the feed retires the identity.
     const second = sharedCrawlerTestables.pruneStaleCrawlerJobs(first.prunedExisting, [], [result], {
       scopeCompanyKeys: ['coop-ticino'],
+      nowMs: firstRunMs + 24 * 3_600_000,
     });
     expect(second.removed).toBe(1);
     expect(second.prunedExisting.map((job) => job.id)).toEqual(['present', 'sibling']);

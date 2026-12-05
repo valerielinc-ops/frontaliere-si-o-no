@@ -174,6 +174,8 @@ describe('Chicco d\u2019Oro crawler parser', () => {
 
       existing = mergePreserveLocaleData(existing, parsedJobs, {
         ...(authoritativeSnapshotVerified ? { retainMissingJobs: false } : {}),
+        // One wave a day: each run is 24 h after the previous one.
+        nowMs: Date.parse('2026-12-10T21:00:00Z') + (run - 1) * 24 * 3_600_000,
       });
 
       if (run <= CRAWLER_GRACE_PERIOD_MAX_MISSES) {
