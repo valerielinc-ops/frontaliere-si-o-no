@@ -1,26 +1,26 @@
 {
   "key": "fondation-domus",
   "label": "Fondation Domus",
-  "generatedAt": "2026-12-04T21:26:58.495Z",
-  "total": 2,
+  "generatedAt": "2026-12-05T09:34:57.752Z",
+  "total": 1,
   "discovered": null,
   "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 2,
+  "written": 1,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 1,
-  "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 27253,
-  "avgDurationMs": 27253,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 6019,
+  "avgDurationMs": 6019,
   "durationHistory": [
-    27253
+    6019
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,7 +36,7 @@
       "url": "https://www.jobup.ch/en/jobs/detail/6519b1b7-be6f-49f3-8c4c-018494e0bd51/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "source": "Fondation Domus Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:26:23.472Z",
+      "crawledAt": "2026-12-05T09:34:29.655Z",
       "addressLocality": "Ardon",
       "postalCode": "1957",
       "addressCountry": "CH",
@@ -53,7 +53,17 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.jobup.ch/en/jobs/detail/6519b1b7-be6f-49f3-8c4c-018494e0bd51/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "firstSeenAt": "2026-12-04T09:20:29.957Z",
-      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "specialiste-rh-recrutement-accompagnement-rh-fondation-domus-ch": "VS"
+        },
+        "en": {
+          "specialiste-rh-recrutement-accompagnement-rh-fondation-domus-ch": "VS"
+        },
+        "de": {
+          "specialiste-rh-recrutement-accompagnement-rh-fondation-domus-ch": "VS"
+        }
+      },
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -71,19 +81,18 @@
       },
       "streetAddress": "Route du Simplon 31",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:26:23.472Z",
+      "validThrough": "2027-03-04T09:34:29.655Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 87,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "fondation-domus-bd654b13f26b",
       "slug": "fornello-70-fondation-domus-ardon",
@@ -142,5 +151,6 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "unchangedJobs": [],
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

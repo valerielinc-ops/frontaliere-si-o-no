@@ -1713,7 +1713,9 @@
       "dipl-nursing-professional-hf-or-dipl-midwife-fh-at-the-family-department-kantonsspital-glarus-ksgl-glarus",
       "dipl-pflegefachfrau-mann-hf-oder-dipl-hebamme-fh-auf-der-familienabteilung-ksgl-glarus",
       "dipl-soins-infirmiers-professionnels-hf-ou-dipl-la-sage-femme-fh-au-departement-de-la-famille-kantonsspital-glarus-ksgl",
-      "dipl-pflegefachfrau-mann-hf-o-dipl-hebamme-fh-auf-der-familienabteilung-kantonsspital-glarus-ksgl-glarus"
+      "dipl-pflegefachfrau-mann-hf-o-dipl-hebamme-fh-auf-der-familienabteilung-kantonsspital-glarus-ksgl-glarus",
+      "infermiera-mann-hf-fh-chirurgia-kantonsspital-glarus-ksgl-glarus-ab210e86d2",
+      "dipl-infirmiere-mann-chirurgie-hf-fh-kantonsspital-glarus-ksgl-glarus"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1734,6 +1736,7 @@
         "infermiera-mann-hf-fh-chirurgia-kantonsspital-glarus-ksgl-glarus",
         "dipl-pflegefachfrau-mann-hf-fh-chirurgie-ksgl-glarus",
         "diplomata-infermiere-ore-hf-fh-chirurgia-kantonsspital-glarus-ksgl-glarus",
+        "infermiera-mann-hf-fh-chirurgia-kantonsspital-glarus-ksgl-glarus-ab210e86d2",
         "dipl-pflegefachfrau-mann-hf-oder-dipl-hebamme-fh-auf-der-familienabteilung-ksgl-glarus",
         "dipl-pflegefachfrau-mann-hf-o-dipl-hebamme-fh-auf-der-familienabteilung-kantonsspital-glarus-ksgl-glarus"
       ],
@@ -1758,6 +1761,7 @@
         "dipl-nursing-professional-hf-or-dipl-midwife-fh-at-the-family-department-kantonsspital-glarus-ksgl-glarus",
         "dipl-soins-infirmiers-professionnels-hf-ou-dipl-la-sage-femme-fh-au-departement-de-la-famille-kantonsspital-glarus-ksgl",
         "dipl-pflegefachfrau-mann-hf-fh-chirurgie-ksgl-glarus",
+        "dipl-pflegefachfrau-mann-hf-fh-chirurgie-kantonsspital-glarus-ksgl-glarus",
         "dipl-pflegefachfrau-mann-hf-oder-dipl-hebamme-fh-auf-der-familienabteilung-ksgl-glarus"
       ],
       "fr": [
@@ -1771,6 +1775,7 @@
         "dipl-pflegefachfrau-mann-hf-o-dipl-hebamme-fh-auf-der-familienabteilung-kantonsspital-glarus-ksgl-glarus",
         "dipl-nurse-mann-hf-fh-surgery-kantonsspital-glarus-ksgl-glarus",
         "dipl-nursing-professional-hf-or-dipl-midwife-fh-at-the-family-department-kantonsspital-glarus-ksgl-glarus",
+        "dipl-infirmiere-mann-chirurgie-hf-fh-kantonsspital-glarus-ksgl-glarus",
         "dipl-soins-infirmiers-professionnels-hf-ou-dipl-la-sage-femme-fh-au-departement-de-la-famille-kantonsspital-glarus-ksgl"
       ]
     },
@@ -1807,7 +1812,8 @@
         "dipl-soins-infirmiers-professionnels-hf-ou-dipl-la-sage-femme-fh-au-departement-de-la-famille-kantonsspital-glarus-ksgl": "GL",
         "infermiera-mann-hf-fh-chirurgia-kantonsspital-glarus-ksgl-glarus-297dcade31": "GL",
         "dipl-pflegefachfrau-mann-hf-oder-dipl-hebamme-fh-auf-der-familienabteilung-ksgl-glarus-1ea6b6f4": "GL",
-        "dipl-pflegefachfrau-mann-hf-o-dipl-hebamme-fh-auf-der-familienabteilung-kantonsspital-glarus-ksgl-glarus-17776f4b": "GL"
+        "dipl-pflegefachfrau-mann-hf-o-dipl-hebamme-fh-auf-der-familienabteilung-kantonsspital-glarus-ksgl-glarus-17776f4b": "GL",
+        "infermiera-mann-hf-fh-chirurgia-kantonsspital-glarus-ksgl-glarus-ab210e86d2": "GL"
       },
       "en": {
         "dipl-nurse-mann-hf-fh-surgery-kantonsspital-glarus-ksgl-glarus": "GL",
@@ -1816,12 +1822,14 @@
       },
       "de": {
         "dipl-pflegefachfrau-mann-hf-fh-chirurgie-ksgl-glarus": "GL",
-        "dipl-pflegefachfrau-mann-hf-oder-dipl-hebamme-fh-auf-der-familienabteilung-ksgl-glarus-1ea6b6f4": "GL"
+        "dipl-pflegefachfrau-mann-hf-oder-dipl-hebamme-fh-auf-der-familienabteilung-ksgl-glarus-1ea6b6f4": "GL",
+        "dipl-pflegefachfrau-mann-hf-fh-chirurgie-kantonsspital-glarus-ksgl-glarus": "GL"
       },
       "fr": {
         "dipl-pflegefachfrau-mann-hf-fh-chirurgie-ksgl-glarus": "GL",
         "diplome-e-en-soins-infirmiers-hf-fh-chirurgie-kantonsspital-glarus-ksgl-glarus": "GL",
-        "dipl-soins-infirmiers-professionnels-hf-ou-dipl-la-sage-femme-fh-au-departement-de-la-famille-kantonsspital-acec40ac": "GL"
+        "dipl-soins-infirmiers-professionnels-hf-ou-dipl-la-sage-femme-fh-au-departement-de-la-famille-kantonsspital-acec40ac": "GL",
+        "dipl-infirmiere-mann-chirurgie-hf-fh-kantonsspital-glarus-ksgl-glarus": "GL"
       }
     }
   },
