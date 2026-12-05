@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-cic",
-  "assembledAt": "2026-12-04T21:19:16.029Z",
-  "runId": "47424859810",
+  "assembledAt": "2026-12-05T09:24:15.834Z",
+  "runId": "47502270729",
   "jobs": [
     {
       "id": "clinique-cic-75c5d5bcfec6",
@@ -34,7 +34,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/2595683c-c4ce-4b48-85de-374801a645d0/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:18:48.227Z",
+      "crawledAt": "2026-12-05T09:23:33.833Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:18:48.227Z",
+      "validThrough": "2027-02-23T09:23:33.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/bb52bd53-dd6f-442f-b0e3-214ad46703fb/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:18:47.514Z",
+      "crawledAt": "2026-12-05T09:23:33.161Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -175,7 +175,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:18:47.514Z",
+      "validThrough": "2027-02-23T09:23:33.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +210,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/1850b95b-869c-4232-a33f-3c5f798aeece/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:18:46.695Z",
+      "crawledAt": "2026-12-05T09:23:32.537Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -256,7 +256,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:18:46.695Z",
+      "validThrough": "2027-02-23T09:23:32.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +291,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/f7f6f27d-f1d9-43b2-9e80-c454de4fe77b/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:18:45.863Z",
+      "crawledAt": "2026-12-05T09:23:31.784Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -343,7 +343,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:18:45.863Z",
+      "validThrough": "2027-02-23T09:23:31.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +377,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/e009b67c-d3c5-4bb1-ba8b-323b2d3125a2/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:18:45.005Z",
+      "crawledAt": "2026-12-05T09:23:31.038Z",
       "addressLocality": "Saxon",
       "addressRegion": "VS",
       "streetAddress": "Saxon",
@@ -429,7 +429,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:18:45.005Z",
+      "validThrough": "2027-02-28T09:23:31.038Z",
       "validThroughSource": "last-observed-window"
     }
   ]
