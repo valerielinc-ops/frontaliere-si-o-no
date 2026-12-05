@@ -244,6 +244,20 @@ function defaultPurgeBatch(urls) {
 }
 
 /**
+ * One logger contract for the whole pass: a line sink `(line) => void`. It
+ * accepts a bare function, or an object exposing `log`, `info` or `warn` (the
+ * CLI passes `console`), and falls back to console.log for anything else, so a
+ * partial logger can never break the purge branch.
+ */
+export function normalizeLogger(logger) {
+  if (typeof logger === 'function') return logger;
+  for (const method of ['log', 'info', 'warn']) {
+    if (typeof logger?.[method] === 'function') return (line) => logger[method](line);
+  }
+  return (line) => console.log(line);
+}
+
+/**
  * The purge pass. Dependencies are injectable so the contract (nothing is
  * purged before the origin serves the new bytes; only changed files are) is
  * testable without a network.
@@ -258,8 +272,9 @@ export async function purgeStaleSitemapEdge({
   originWaitMs = Number(process.env.SITEMAP_ORIGIN_WAIT_MS) || 600_000,
   originPollMs = Number(process.env.SITEMAP_ORIGIN_POLL_MS) || 30_000,
   maxPurgeUrls = Number(process.env.SITEMAP_MAX_PURGE_URLS) || DEFAULT_MAX_PURGE_URLS,
-  log = { log: (line) => console.log(line) },
+  log = console,
 }) {
+  const out = normalizeLogger(log);
   const origin = baseUrl.replace(/\/+$/u, '');
   const summary = { total: manifest.files.length, originNotLive: [], fresh: [], stale: [], purged: [], notPurged: [], failedBatches: 0 };
 
@@ -276,12 +291,12 @@ export async function purgeStaleSitemapEdge({
     for (const { entry, result } of checked) (result.sha256 === entry.sha256 ? live : still).push(entry);
     pending = still;
     if (pending.length === 0 || now() + originPollMs > deadline) break;
-    log.log(`[sitemap-edge] ${pending.length} file(s) not yet served by the origin; next check in ${Math.round(originPollMs / 1000)}s`);
+    out(`[sitemap-edge] ${pending.length} file(s) not yet served by the origin; next check in ${Math.round(originPollMs / 1000)}s`);
     await sleep(originPollMs);
   }
   summary.originNotLive = pending.map((entry) => entry.path);
   if (pending.length > 0) {
-    log.log(`::warning title=Sitemap origin not live::${pending.length} sitemap file(s) are not served by the origin with the build's bytes after ${Math.round(originWaitMs / 1000)}s, so they were NOT purged (a purge now would re-cache the old copy): ${summary.originNotLive.slice(0, 20).join(', ')}`);
+    out(`::warning title=Sitemap origin not live::${pending.length} sitemap file(s) are not served by the origin with the build's bytes after ${Math.round(originWaitMs / 1000)}s, so they were NOT purged (a purge now would re-cache the old copy): ${summary.originNotLive.slice(0, 20).join(', ')}`);
   }
 
   // 2. Edge: purge only what still differs from the new build.
@@ -292,7 +307,7 @@ export async function purgeStaleSitemapEdge({
     // at the edge is not something this purge can fix.
     else if (result.status === 200) summary.stale.push(entry.path);
   }
-  log.log(`[sitemap-edge] ${summary.total} listed Pages-served sitemap file(s): ${summary.fresh.length} already fresh at the edge, ${summary.stale.length} stale, ${summary.originNotLive.length} origin not live`);
+  out(`[sitemap-edge] ${summary.total} listed Pages-served sitemap file(s): ${summary.fresh.length} already fresh at the edge, ${summary.stale.length} stale, ${summary.originNotLive.length} origin not live`);
   if (summary.stale.length === 0) return summary;
 
   // 3. Purge the stale ones, batched and capped.
@@ -300,13 +315,13 @@ export async function purgeStaleSitemapEdge({
   const selected = urls.slice(0, maxPurgeUrls);
   summary.notPurged = urls.slice(maxPurgeUrls);
   if (summary.notPurged.length > 0) {
-    log.log(`::warning title=Sitemap purge capped::${urls.length} stale sitemap files exceed the cap of ${maxPurgeUrls}; ${summary.notPurged.length} were NOT purged: ${summary.notPurged.slice(0, 20).join(', ')}`);
+    out(`::warning title=Sitemap purge capped::${urls.length} stale sitemap files exceed the cap of ${maxPurgeUrls}; ${summary.notPurged.length} were NOT purged: ${summary.notPurged.slice(0, 20).join(', ')}`);
   }
   for (const batch of purgeBatches(selected)) {
     if (purgeBatch(batch)) summary.purged.push(...batch);
     else summary.failedBatches += 1;
   }
-  log.log(`[sitemap-edge] purged ${summary.purged.length} URL(s) in ${purgeBatches(selected).length} batch(es), ${summary.failedBatches} batch(es) failed`);
+  out(`[sitemap-edge] purged ${summary.purged.length} URL(s) in ${purgeBatches(selected).length} batch(es), ${summary.failedBatches} batch(es) failed`);
   return summary;
 }
 
