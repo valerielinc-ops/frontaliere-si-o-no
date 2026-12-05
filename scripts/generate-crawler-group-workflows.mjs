@@ -3810,7 +3810,39 @@ export function retrySparseCheckout({
  * corpus. Checkout e installazione possono essere ritentati prima di RC/crawl:
  * nessun retry puo' ripetere scritture parziali del crawler.
  */
-export function buildStandaloneCrossRepoWorkflow({
+export /**
+ * Replace the "Prepare Firebase credentials ..." step of a translate-pending job with the
+ * workload-identity login and hand the federated token to the Remote Config loader that
+ * follows it. Fails closed when the logic no longer has the expected pair of steps.
+ */
+function federateRemoteConfigSteps(name, steps, label) {
+  const prepareIndex = steps.findIndex((step) => typeof step?.name === 'string'
+    && step.name.startsWith('Prepare Firebase credentials'));
+  const loader = steps[prepareIndex + 1];
+  if (prepareIndex < 0 || loader?.run !== 'node scripts/load-rc-env.mjs') {
+    throw new Error(`${name}: ${label} has no Firebase credentials step followed by the Remote Config loader`);
+  }
+  steps.splice(prepareIndex, 1, {
+    name: 'Authenticate to Firebase Remote Config',
+    id: 'corpus_remote_config_auth',
+    uses: SOURCE_RELAY_AUTH_ACTION,
+    with: {
+      workload_identity_provider: CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
+      service_account: 'corpus-actions-ci@frontaliere-ticino.iam.gserviceaccount.com',
+      token_format: 'access_token',
+      access_token_scopes: 'https://www.googleapis.com/auth/firebase.remoteconfig',
+      create_credentials_file: false,
+      export_environment_variables: false,
+    },
+  });
+  loader.env = {
+    ...loader.env,
+    REMOTE_CONFIG_ACCESS_TOKEN: '${{ steps.corpus_remote_config_auth.outputs.access_token }}',
+    REMOTE_CONFIG_PROJECT_ID: 'frontaliere-ticino',
+  };
+}
+
+function buildStandaloneCrossRepoWorkflow({
   logicText,
   name,
   runName,
@@ -3885,6 +3917,15 @@ export function buildStandaloneCrossRepoWorkflow({
         step.env.CRAWLER_GENERATION_TOKEN = CRAWLER_GENERATION_TOKEN_EXPR;
       }
     }
+  }
+
+  if (isTranslatePendingArtifact) {
+    // The corpus account has no FIREBASE_SERVICE_ACCOUNT_JSON secret: its jobs read Remote
+    // Config with a federated token (same pool, service account and loader contract as the
+    // crawler-group artifacts above). The reusable logic keeps the secret path for a caller
+    // that has the secret; only this standalone artifact swaps it.
+    federateRemoteConfigSteps(name, job.steps, 'translate job');
+    if (timeoutRecoveryJob) federateRemoteConfigSteps(name, timeoutRecoveryJob.steps, 'timeout recovery job');
   }
 
   const checkoutIndex = job.steps.findIndex((step) =>
@@ -4119,7 +4160,7 @@ export function buildStandaloneCrossRepoWorkflow({
     ...(runName ? { 'run-name': runName } : {}),
     on: trigger,
     ...(isTranslatePendingArtifact ? {} : { concurrency }),
-    permissions: { ...STANDALONE_PERMISSIONS },
+    permissions: { ...STANDALONE_PERMISSIONS, ...(isTranslatePendingArtifact ? { 'id-token': 'write' } : {}) },
     env: workflow.env,
     jobs: isTranslatePendingArtifact
       ? {
