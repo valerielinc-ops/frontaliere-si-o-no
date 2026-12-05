@@ -614,7 +614,7 @@ export function renderExpiredArchiveIndex(
 ): ExpiredArchivePageMeta {
   const locale = plan.locale;
   const c = COPY[locale];
-  const homePath = locale === 'it' ? '/' : `/${locale}/`;
+  const homePath = `/${locale}/`;
   const byCanton = new Map<string, ExpiredArchiveGroup[]>();
   for (const group of plan.groups) {
     const list = byCanton.get(group.canton);
@@ -677,7 +677,7 @@ export function renderExpiredArchiveGroupPage(
 ): ExpiredArchivePageMeta {
   const locale = plan.locale;
   const c = COPY[locale];
-  const homePath = locale === 'it' ? '/' : `/${locale}/`;
+  const homePath = `/${locale}/`;
   const canton = cantonLabelOf(group.canton, locale, cantonLabel);
   const month = expiredArchiveMonthLabel(group.month, locale);
   const suffix = page.page > 1 ? ` – ${c.pageWord} ${page.page}` : '';
@@ -746,7 +746,7 @@ export function renderExpiredArchiveBridge(
 ): ExpiredArchivePageMeta {
   const locale = plan.locale;
   const c = COPY[locale];
-  const homePath = locale === 'it' ? '/' : `/${locale}/`;
+  const homePath = `/${locale}/`;
   const canton = cantonLabelOf(bridge.canton, locale, cantonLabel);
   const month = expiredArchiveMonthLabel(bridge.month, locale);
   const h1 = c.groupH1(canton, month);
