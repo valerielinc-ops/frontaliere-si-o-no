@@ -53,6 +53,13 @@ import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { WriteCollector } from './batchWrite';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import {
+  createLowYieldSitemapRule,
+  lowYieldSitemapEvidenceFrom,
+  lowYieldSitemapNowMs,
+  type LowYieldSitemapRule,
+} from './shared/lowYieldSitemapPolicy';
 import {
   FUEL_DAILY_LOCALES,
   FUEL_SITEMAP_FILES,
@@ -6283,7 +6290,17 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
       // of `dist/sitemap.xml` is needed here.
       // The day of the data each page shows: never the build day, which would
       // relabel a carried-over MIMIT snapshot as fresh. No known day, no tag.
-      const writeSitemap = (paths: string[], filename: string, changefreq: string): void => {
+      const writeSitemap = (
+        pathsIn: string[],
+        filename: string,
+        changefreq: string,
+        // Low-yield family (F8): keep a URL in this sitemap only with a 90-day
+        // GSC impression or a first listing < 30 days ago. The page, its links
+        // and the index pages above are built from the UNFILTERED path list.
+        lowYieldRule?: LowYieldSitemapRule,
+      ): void => {
+        const paths = lowYieldRule ? pathsIn.filter((p) => lowYieldRule.keeps([p])) : pathsIn;
+        if (lowYieldRule) console.log(`\x1b[36m[fuel-daily-pages]\x1b[0m ${lowYieldRule.summary()}`);
         if (paths.length === 0) return;
         try {
           const urlEntries = paths
@@ -6315,7 +6332,16 @@ ${urlEntries}
       ] = FUEL_SITEMAP_FILES;
       writeSitemap(sitemapPaths, fuelDailySitemapFile, 'daily');
       writeSitemap(stationSitemapPaths, fuelStationsSitemapFile, 'daily');
-      writeSitemap(italianCitySitemapPaths, fuelItalianCitiesSitemapFile, 'daily');
+      const lowYieldFuelFilter = getTrafficEvidenceFilter(rootDir);
+      writeSitemap(
+        italianCitySitemapPaths,
+        fuelItalianCitiesSitemapFile,
+        'daily',
+        createLowYieldSitemapRule(
+          'fuel-italian-cities',
+          lowYieldSitemapEvidenceFrom(lowYieldFuelFilter, lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
+        ),
+      );
       writeSitemap(italianStationSitemapPaths, fuelItalianStationsSitemapFile, 'daily');
       writeSitemap(indexSitemapPaths, fuelIndexesSitemapFile, 'daily');
       resolveFuelDailyPagesFlushed();
