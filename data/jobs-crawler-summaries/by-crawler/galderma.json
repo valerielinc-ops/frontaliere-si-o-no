@@ -1,7 +1,7 @@
 {
   "key": "galderma",
   "label": "Galderma",
-  "generatedAt": "2026-12-05T09:51:38.831Z",
+  "generatedAt": "2026-12-05T22:01:10.097Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0",
   "workdayRateLimit": {
     "tenant": "https://galderma.wd3.myworkdayjobs.com/wday/cxs/galderma/External",
     "firstRateLimitedAt": "2026-11-27T21:50:41.819Z",
-    "lastRateLimitedAt": "2026-12-04T21:56:47.293Z",
-    "consecutiveRuns": 5,
-    "nextAttemptAfter": "2026-12-05T21:56:47.293Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T22:01:10.106Z",
+    "consecutiveRuns": 6,
+    "nextAttemptAfter": "2026-12-06T22:01:10.106Z",
+    "outcome": "rate-limited"
   }
 }

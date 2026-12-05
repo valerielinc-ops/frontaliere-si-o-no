@@ -1,7 +1,7 @@
 {
   "key": "kone",
   "label": "KONE",
-  "generatedAt": "2026-12-05T09:51:39.691Z",
+  "generatedAt": "2026-12-05T22:02:10.572Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0",
   "workdayRateLimit": {
     "tenant": "https://kone.wd3.myworkdayjobs.com/wday/cxs/kone/Careers",
     "firstRateLimitedAt": "2026-11-27T21:53:42.722Z",
-    "lastRateLimitedAt": "2026-12-04T21:57:47.695Z",
-    "consecutiveRuns": 5,
-    "nextAttemptAfter": "2026-12-05T21:57:47.695Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T22:02:10.578Z",
+    "consecutiveRuns": 6,
+    "nextAttemptAfter": "2026-12-06T22:02:10.578Z",
+    "outcome": "rate-limited"
   }
 }
