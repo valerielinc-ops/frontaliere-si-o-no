@@ -1,7 +1,7 @@
 {
   "key": "zindel-united-swiss",
   "label": "Zindel + Co. AG",
-  "generatedAt": "2026-12-05T10:10:13.925Z",
+  "generatedAt": "2026-12-05T21:59:07.047Z",
   "total": 7,
   "discovered": 7,
   "parsed": 7,
@@ -48,11 +48,11 @@
       },
       {
         "status": 200,
-        "url": "https://www.zindel-united.swiss/lehrstellen/grundbauerin/"
+        "url": "https://www.zindel-united.swiss/lehrstellen/strassentransportfachleute/"
       },
       {
         "status": 200,
-        "url": "https://www.zindel-united.swiss/lehrstellen/strassentransportfachleute/"
+        "url": "https://www.zindel-united.swiss/lehrstellen/grundbauerin/"
       },
       {
         "status": 200,
@@ -78,10 +78,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 33566,
-  "avgDurationMs": 33566,
+  "durationMs": 27767,
+  "avgDurationMs": 27767,
   "durationHistory": [
-    33566
+    27767
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -99,7 +99,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/zeichnerin-fachrichtung-architektur",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:37.051Z",
+      "crawledAt": "2026-12-05T21:58:49.183Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -136,7 +136,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:09:37.051Z",
+      "validThrough": "2027-02-02T21:58:49.183Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -158,7 +158,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/grundbauerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:37.050Z",
+      "crawledAt": "2026-12-05T21:58:49.182Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -195,7 +195,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:09:37.050Z",
+      "validThrough": "2027-02-02T21:58:49.182Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -217,7 +217,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/strassentransportfachleute",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:37.049Z",
+      "crawledAt": "2026-12-05T21:58:49.181Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -254,7 +254,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:09:37.049Z",
+      "validThrough": "2027-02-02T21:58:49.181Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -276,7 +276,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/produktionsmechanikerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:37.046Z",
+      "crawledAt": "2026-12-05T21:58:49.180Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -313,7 +313,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:09:37.046Z",
+      "validThrough": "2027-02-02T21:58:49.180Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -335,7 +335,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/maurerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:37.045Z",
+      "crawledAt": "2026-12-05T21:58:49.179Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -372,7 +372,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:09:37.045Z",
+      "validThrough": "2027-02-02T21:58:49.179Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -394,7 +394,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/baumaschinenmechanikerin",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:37.037Z",
+      "crawledAt": "2026-12-05T21:58:49.171Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -431,7 +431,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:09:37.037Z",
+      "validThrough": "2027-02-02T21:58:49.171Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -453,7 +453,7 @@
       "url": "https://www.zindel-united.swiss/lehrstellen/kauffrau-kaufmann-efz-branche-bauen-und-wohnen",
       "source": "Zindel + Co. AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T10:09:37.031Z",
+      "crawledAt": "2026-12-05T21:58:49.165Z",
       "addressLocality": "Maienfeld",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -490,7 +490,7 @@
         "checkedAt": "2026-11-16T15:23:04.699Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:09:37.031Z",
+      "validThrough": "2027-02-02T21:58:49.165Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -501,5 +501,5 @@
       }
     }
   ],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

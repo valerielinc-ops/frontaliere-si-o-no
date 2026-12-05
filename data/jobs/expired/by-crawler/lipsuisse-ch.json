@@ -29,27 +29,35 @@
     "sector": "Altro",
     "expiredAt": "2026-12-05T10:10:14.900Z",
     "previousSlugs": [
-      "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve",
       "interruttore-apertura-della-porta-lip-suisse-geneve-dca0dcdf",
       "interruttore-apertura-della-porta-lip-suisse-geneve",
-      "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch"
+      "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
+      "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve",
+      "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-7a02eaa6"
     ],
     "previousSlugsByLocale": {
       "it": [
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-0fe9fefb",
-        "interruttore-apertura-della-porta-lip-suisse-geneve-dca0dcdf"
+        "interruttore-apertura-della-porta-lip-suisse-geneve-dca0dcdf",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
       ],
       "fr": [
         "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve",
-        "interruttore-apertura-della-porta-lip-suisse-geneve"
+        "interruttore-apertura-della-porta-lip-suisse-geneve",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-7a02eaa6",
+        "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-0fe9fefb"
       ],
       "en": [
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
-        "interruttore-apertura-della-porta-lip-suisse-geneve"
+        "interruttore-apertura-della-porta-lip-suisse-geneve",
+        "experienced-locker-door-opening-lip-suisse-geneve-76df83dd",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
       ],
       "de": [
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
-        "interruttore-apertura-della-porta-lip-suisse-geneve"
+        "interruttore-apertura-della-porta-lip-suisse-geneve",
+        "erfahrenes-schlie-fach-turoffnung-lip-suisse-geneve-a48ae205",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -69,8 +77,8 @@
       },
       "fr": {
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-0fe9fefb": "GE",
-        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve": "GE",
-        "interruttore-apertura-della-porta-lip-suisse-geneve": "GE"
+        "interruttore-apertura-della-porta-lip-suisse-geneve": "GE",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-7a02eaa6": "GE"
       }
     },
     "postalCode": "1201",
@@ -596,23 +604,22 @@
     "expiredAt": "2026-11-28T22:06:33.660Z",
     "previousSlugs": [
       "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22",
-      "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-b529008f"
+      "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-b529008f",
+      "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
+      "interruttore-apertura-della-porta-lip-suisse-geneve"
     ],
     "previousSlugsByLocale": {
       "it": [
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3",
         "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22",
-        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve",
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
         "interruttore-apertura-della-porta-lip-suisse-geneve"
       ],
       "en": [
-        "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3",
-        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
+        "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3"
       ],
       "de": [
-        "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3",
-        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
+        "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3"
       ],
       "fr": [
         "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-b529008f",
@@ -622,17 +629,20 @@
     "previousSlugCantonByLocale": {
       "it": {
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3": "GE",
-        "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22": "GE"
+        "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22": "GE",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-b529008f": "GE"
       },
       "en": {
         "experienced-locker-door-opening-lip-suisse-geneve-2f5342bf": "GE",
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3": "GE",
-        "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22": "GE"
+        "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22": "GE",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-b529008f": "GE"
       },
       "de": {
         "erfahrenes-schlie-fach-turoffnung-lip-suisse-geneve-11c92a64": "GE",
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3": "GE",
-        "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22": "GE"
+        "interruttore-apertura-della-porta-lip-suisse-geneve-96095f22": "GE",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve-b529008f": "GE"
       },
       "fr": {
         "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch-55abc6d3": "GE",
