@@ -252,10 +252,10 @@
     },
     {
       "id": "seiro-dc31644c6383",
-      "slug": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
+      "slug": "specialista-specialista-psichiatria-rorschach-seiro-seiro-gmbh-rorschach-sankt-gallen",
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
-        "it": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
+        "it": "specialista-specialista-psichiatria-rorschach-seiro-seiro-gmbh-rorschach-sankt-gallen",
         "en": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch",
         "fr": "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch"
       },
@@ -319,14 +319,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:59:52.734Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:24:10.490Z"
+      "firstSeenAt": "2026-10-22T21:24:10.490Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-psychiatrie-rorschach-seiro-rorschach-sankt-gallen-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-f06c76fe6cd4",
-      "slug": "hautarztin-hautarzt-dermatologie-privatklinik-zurich-seiro-zurich-zurich-seiro-ch",
+      "slug": "dermatologo-dermatologia-clinica-privata-zurigo-seiro-seiro-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "hautarztin-hautarzt-dermatologie-privatklinik-zurich-seiro-zurich-zurich-seiro-ch",
-        "it": "hautarztin-hautarzt-dermatologie-privatklinik-zurich-seiro-zurich-zurich-seiro-ch",
+        "it": "dermatologo-dermatologia-clinica-privata-zurigo-seiro-seiro-gmbh-zurich-zurich",
         "en": "hautarztin-hautarzt-dermatologie-privatklinik-zurich-seiro-zurich-zurich-seiro-ch",
         "fr": "hautarztin-hautarzt-dermatologie-privatklinik-zurich-seiro-zurich-zurich-seiro-ch"
       },
@@ -390,7 +395,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T09:59:52.733Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-25T21:22:03.263Z"
+      "firstSeenAt": "2026-11-25T21:22:03.263Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hautarztin-hautarzt-dermatologie-privatklinik-zurich-seiro-zurich-zurich-seiro-ch"
+        ]
+      }
     },
     {
       "id": "seiro-4633a43a5fef",

@@ -1,0 +1,27 @@
+{
+  "companyKey": "riveradvice-com",
+  "companyName": "River Advice AG",
+  "companyHost": "riveradvice.com",
+  "verifiedEmployerDomain": "riveradvice.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://riveradvice.com/onboard-jobs/"
+  ],
+  "detailTemplate": "/onboard-jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 8,
+  "sampleTitles": [
+    "Chef de Partie (f/m/d) Season 2027 Location: European Inland Waterways",
+    "2nd Captain (f/m/d) Unlimited Contract Location: River Cruise Ship in Europe English German",
+    "Captain (f/m/d) Unlimited Contract Location: River Cruise Ship in Europe English German",
+    "Captain (f/m/d) – Portugal Unlimited Contract Location: River Cruise Ship in Portugal English Portuguese",
+    "Engineer (f/m/d) Unlimited Contract Location: River Cruise Ship in Europe English German"
+  ],
+  "canton": "BS",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-05T14:47:29.034Z",
+  "candidateKey": "river-advice@basel"
+}

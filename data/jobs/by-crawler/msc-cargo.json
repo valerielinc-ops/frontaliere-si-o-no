@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "msc-cargo-3709e05646dc",
-      "slug": "data-protection-officer-msc-geneva",
+      "slug": "responsabile-della-protezione-dei-dati-msc-group-geneva",
       "slugByLocale": {
         "en": "data-protection-officer-msc-geneva",
-        "it": "data-protection-officer-msc-geneva",
-        "de": "data-protection-officer-msc-geneva",
-        "fr": "data-protection-officer-msc-geneva"
+        "it": "responsabile-della-protezione-dei-dati-msc-group-geneva",
+        "de": "datenschutzbeauftragter-msc-group-geneva",
+        "fr": "specialiste-de-la-protection-des-donnees-msc-group-geneva"
       },
       "company": "MSC Group",
       "companyKey": "msc-cargo",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T09:40:53.527Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:40:53.527Z"
+      "firstSeenAt": "2026-12-05T09:40:53.527Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "data-protection-officer-msc-geneva"
+        ],
+        "de": [
+          "data-protection-officer-msc-geneva"
+        ],
+        "fr": [
+          "data-protection-officer-msc-geneva"
+        ]
+      }
     },
     {
       "id": "msc-cargo-8e3f610a8a47",

@@ -6714,7 +6714,7 @@
       "slugByLocale": {
         "it": "operatore-trice-di-macchina-per-la-panna-da-caffe-emmi-emmen",
         "en": "coffee-creamer-machine-operator-emmi-emmen",
-        "de": "maschinenfuhrer-in-kaffeerahm-emmi-ch",
+        "de": "maschinenfuhrer-in-kaffeerahm-emmi-emmen",
         "fr": "conducteur-rice-de-machine-de-creme-a-cafe-emmi-emmen"
       },
       "company": "Emmi",
@@ -6776,6 +6776,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "maschinenfuhrer-in-kaffeerahm-emmi-ch"
+        ],
+        "de": [
           "maschinenfuhrer-in-kaffeerahm-emmi-ch"
         ]
       },
@@ -6892,7 +6895,7 @@
       "slugByLocale": {
         "it": "tecnico-di-automazione-emmi-dagmersellen-d474da7cb3",
         "en": "automation-technician-emmi-dagmersellen",
-        "de": "techniker-in-automation-emmi-ch",
+        "de": "techniker-in-automation-emmi-dagmersellen",
         "fr": "technicien-ne-en-automatisation-emmi-dagmersellen"
       },
       "company": "Emmi",
@@ -6960,6 +6963,9 @@
         "it": [
           "techniker-in-automation-emmi-ch",
           "tecnico-di-automazione-emmi-dagmersellen"
+        ],
+        "de": [
+          "techniker-in-automation-emmi-ch"
         ]
       },
       "firstSeenAt": "2026-10-09T21:22:15.157Z",

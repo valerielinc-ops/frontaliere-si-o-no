@@ -66,7 +66,6 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:37:33.387Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -91,8 +90,8 @@
       "slugByLocale": {
         "fr": "polymecanicien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e",
         "it": "polymecanicien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e",
-        "en": "polymecanicien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e",
-        "de": "polymecanicien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e"
+        "en": "polymechanical-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e",
+        "de": "polymechanisch-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e"
       },
       "slugDisambiguator": "8ed37a2e",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -155,7 +154,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T10:10:32.084Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T10:10:32.084Z"
+      "firstSeenAt": "2026-12-05T10:10:32.084Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "polymecanicien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e"
+        ],
+        "de": [
+          "polymecanicien-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-8ed37a2e"
+        ]
+      }
     },
     {
       "id": "okjob-81eb58cdcf22",
@@ -579,7 +586,6 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:44:43.881Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -684,10 +690,10 @@
     },
     {
       "id": "okjob-4a206f646363",
-      "slug": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
+      "slug": "addetto-a-alla-produzione-nell-industria-alimentare-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
       "slugByLocale": {
         "de": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
-        "it": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
+        "it": "addetto-a-alla-produzione-nell-industria-alimentare-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
         "en": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64",
         "fr": "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64"
       },
@@ -735,7 +741,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -753,7 +758,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T10:10:32.067Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T09:33:58.267Z"
+      "firstSeenAt": "2026-12-03T09:33:58.267Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betriebsmitarbeiter-in-in-der-lebensmittelindustrie-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-4a206f64"
+        ]
+      }
     },
     {
       "id": "okjob-393208555f75",
@@ -986,7 +996,6 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:33:58.265Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -1157,7 +1166,6 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:33:58.264Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -1409,7 +1417,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T21:55:07.047Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -1572,7 +1579,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T09:45:11.173Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",

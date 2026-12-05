@@ -13263,12 +13263,12 @@
     },
     {
       "id": "stadler-rail-50b504abb2ef",
-      "slug": "vertriebsassistent-in-stadler-rail-bussnang",
+      "slug": "assistente-alle-vendite-stadler-rail-bussnang",
       "slugByLocale": {
         "de": "vertriebsassistent-in-stadler-rail-ch",
-        "it": "vertriebsassistent-in-stadler-rail-bussnang",
-        "en": "vertriebsassistent-in-stadler-rail-bussnang",
-        "fr": "vertriebsassistent-in-stadler-rail-bussnang"
+        "it": "assistente-alle-vendite-stadler-rail-bussnang",
+        "en": "sales-assistant-stadler-rail-bussnang",
+        "fr": "assistant-e-commercial-e-stadler-rail-bussnang"
       },
       "company": "Stadler Rail",
       "companyKey": "stadler-rail",
@@ -13313,14 +13313,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "vertriebsassistent-in-stadler-rail-ch"
+          "vertriebsassistent-in-stadler-rail-ch",
+          "vertriebsassistent-in-stadler-rail-bussnang"
+        ],
+        "en": [
+          "vertriebsassistent-in-stadler-rail-bussnang"
+        ],
+        "fr": [
+          "vertriebsassistent-in-stadler-rail-bussnang"
         ]
       },
       "previousSlugs": [
-        "vertriebsassistent-in-stadler-rail-ch"
+        "vertriebsassistent-in-stadler-rail-ch",
+        "vertriebsassistent-in-stadler-rail-bussnang"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,

@@ -942,7 +942,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.466Z",
-      "needsRetranslation": true,
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -5159,7 +5158,6 @@
         ]
       },
       "firstSeenAt": "2026-10-11T21:50:01.817Z",
-      "needsRetranslation": true,
       "salaryMin": 96000,
       "salaryMax": 146000,
       "salarySource": "estimated",
@@ -25498,7 +25496,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.488Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -25582,7 +25579,6 @@
         ]
       },
       "firstSeenAt": "2026-11-02T11:23:40.437Z",
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -25666,7 +25662,6 @@
         ]
       },
       "firstSeenAt": "2026-11-02T11:23:40.438Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -28994,7 +28989,6 @@
         ]
       },
       "firstSeenAt": "2026-11-13T22:16:22.119Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -30947,7 +30941,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.625Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -31873,7 +31866,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.582Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -32384,7 +32376,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.641Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -32667,12 +32658,12 @@
     },
     {
       "id": "yellowshark-9e4950516292",
-      "slug": "mobelschreiner-m-w-bern-be-yellowshark-ch",
+      "slug": "carpenter-per-mobili-m-f-yellowshark-ag-bern-be",
       "slugByLocale": {
         "de": "mobelschreiner-m-w-bern-be-yellowshark-ch",
-        "it": "mobelschreiner-m-w-bern-be-yellowshark-ch",
-        "en": "mobelschreiner-m-w-bern-be-yellowshark-ch",
-        "fr": "mobelschreiner-m-w-bern-be-yellowshark-ch"
+        "it": "carpenter-per-mobili-m-f-yellowshark-ag-bern-be",
+        "en": "furniture-carpenter-m-f-yellowshark-ag-bern-be",
+        "fr": "charpentier-de-meubles-h-f-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -32734,7 +32725,32 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T10:09:35.453Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.593Z"
+      "firstSeenAt": "2026-09-28T21:58:25.593Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "carpenter-per-mobili-m-f-yellowshark-ag-bern-be",
+          "carpenter-per-mobili-m-f-yellowshark-ag-bern-be-167044",
+          "mobelschreiner-m-w-bern-be-yellowshark-ch"
+        ],
+        "en": [
+          "furniture-carpenter-m-f-yellowshark-ag-bern-be",
+          "furniture-carpenter-m-f-yellowshark-ag-bern-be-167044",
+          "mobelschreiner-m-w-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "charpentier-de-meubles-h-f-yellowshark-ag-bern-be",
+          "charpentier-de-meubles-h-f-yellowshark-ag-bern-be-167044",
+          "mobelschreiner-m-w-bern-be-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "carpenter-per-mobili-m-f-yellowshark-ag-bern-be",
+        "carpenter-per-mobili-m-f-yellowshark-ag-bern-be-167044",
+        "furniture-carpenter-m-f-yellowshark-ag-bern-be",
+        "furniture-carpenter-m-f-yellowshark-ag-bern-be-167044",
+        "charpentier-de-meubles-h-f-yellowshark-ag-bern-be",
+        "charpentier-de-meubles-h-f-yellowshark-ag-bern-be-167044"
+      ]
     },
     {
       "id": "yellowshark-96b51f15f191",
@@ -32913,7 +32929,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.613Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -32986,11 +33001,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "maschinist-schreitbagger-m-w-schwyz-sz-yellowshark-ch"
+          "maschinist-schreitbagger-m-w-schwyz-sz-yellowshark-ch",
+          "macchina-di-lavaggio-m-f-yellowshark-ag-schwyz-sz"
+        ],
+        "en": [
+          "maschinist-schreitbagger-m-w-schwyz-sz-yellowshark-ch",
+          "machine-scrubber-m-f-yellowshark-ag-schwyz-sz"
+        ],
+        "fr": [
+          "maschinist-schreitbagger-m-w-schwyz-sz-yellowshark-ch",
+          "epurateur-de-machine-h-f-yellowshark-ag-schwyz-sz"
         ]
       },
       "previousSlugs": [
-        "maschinist-schreitbagger-m-w-schwyz-sz-yellowshark-ch"
+        "maschinist-schreitbagger-m-w-schwyz-sz-yellowshark-ch",
+        "macchina-di-lavaggio-m-f-yellowshark-ag-schwyz-sz",
+        "machine-scrubber-m-f-yellowshark-ag-schwyz-sz",
+        "epurateur-de-machine-h-f-yellowshark-ag-schwyz-sz"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -33574,7 +33601,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.621Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -33929,7 +33955,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.599Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -34268,7 +34293,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.639Z",
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 120000,
       "salarySource": "estimated",
@@ -34592,7 +34616,6 @@
         ]
       },
       "firstSeenAt": "2026-11-09T22:07:30.590Z",
-      "needsRetranslation": true,
       "salaryMin": 64500,
       "salaryMax": 110000,
       "salarySource": "estimated",
@@ -34929,7 +34952,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T10:09:35.438Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-29T10:13:29.329Z"
+      "firstSeenAt": "2026-10-29T10:13:29.329Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zimmermann-m-w-yellowshark-ag-bern",
+          "zimmermann-m-f-yellowshark-ag-bern"
+        ],
+        "en": [
+          "zimmermann-m-f-yellowshark-ag-bern"
+        ],
+        "fr": [
+          "zimmermann-h-f-yellowshark-ag-bern"
+        ]
+      },
+      "previousSlugs": [
+        "zimmermann-m-w-yellowshark-ag-bern",
+        "zimmermann-m-f-yellowshark-ag-bern",
+        "zimmermann-h-f-yellowshark-ag-bern"
+      ]
     },
     {
       "id": "yellowshark-ed1ee1191304",
@@ -36333,7 +36373,6 @@
         ]
       },
       "firstSeenAt": "2026-09-24T14:45:10.379Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -36591,12 +36630,12 @@
     },
     {
       "id": "yellowshark-bc35bba5baa7",
-      "slug": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
+      "slug": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz",
       "slugByLocale": {
         "de": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
-        "it": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
-        "en": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
-        "fr": "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
+        "it": "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz",
+        "en": "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz-sz",
+        "fr": "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -36658,7 +36697,32 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T10:09:35.425Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T00:09:46.447Z"
+      "firstSeenAt": "2026-09-24T00:09:46.447Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz-01cb0d",
+          "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz",
+          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
+        ],
+        "en": [
+          "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz-sz-01cb0d",
+          "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz",
+          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
+        ],
+        "fr": [
+          "materiel-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz",
+          "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz",
+          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz-01cb0d",
+        "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz",
+        "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz-sz-01cb0d",
+        "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz",
+        "materiel-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz",
+        "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz"
+      ]
     },
     {
       "id": "yellowshark-64211b2bd7b6",
@@ -36836,7 +36900,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.515Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -38010,7 +38073,6 @@
         ]
       },
       "firstSeenAt": "2026-11-13T22:16:22.040Z",
-      "needsRetranslation": true,
       "salaryMin": 64500,
       "salaryMax": 110000,
       "salarySource": "estimated",
@@ -38197,7 +38259,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.443Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -38456,7 +38517,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.540Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -38631,7 +38691,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.620Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -40486,7 +40545,6 @@
         ]
       },
       "firstSeenAt": "2026-11-13T22:16:22.020Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -41604,7 +41662,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.584Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -42685,7 +42742,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.413Z",
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -42860,7 +42916,6 @@
         ]
       },
       "firstSeenAt": "2026-10-24T10:14:50.737Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -44235,7 +44290,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.474Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -46238,7 +46292,6 @@
         ]
       },
       "firstSeenAt": "2026-10-03T09:54:56.284Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -46328,7 +46381,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.484Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -46977,11 +47029,24 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "gartner-unterhalt-m-w-schwyz-sz-yellowshark-ch"
+          "gartner-unterhalt-m-w-schwyz-sz-yellowshark-ch",
+          "manutenzione-dei-giardini-m-f-yellowshark-ag-schwyz-sz"
+        ],
+        "en": [
+          "gartner-unterhalt-m-w-d-yellowshark-ag-schwyz",
+          "gardeners-maintenance-m-f-yellowshark-ag-schwyz-sz"
+        ],
+        "fr": [
+          "gartner-unterhalt-m-w-d-yellowshark-ag-schwyz",
+          "entretien-des-jardiniers-h-f-yellowshark-ag-schwyz-sz"
         ]
       },
       "previousSlugs": [
-        "gartner-unterhalt-m-w-schwyz-sz-yellowshark-ch"
+        "gartner-unterhalt-m-w-schwyz-sz-yellowshark-ch",
+        "manutenzione-dei-giardini-m-f-yellowshark-ag-schwyz-sz",
+        "gartner-unterhalt-m-w-d-yellowshark-ag-schwyz",
+        "gardeners-maintenance-m-f-yellowshark-ag-schwyz-sz",
+        "entretien-des-jardiniers-h-f-yellowshark-ag-schwyz-sz"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -47092,7 +47157,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.555Z",
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -48205,7 +48269,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.455Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -49649,7 +49712,6 @@
         ]
       },
       "firstSeenAt": "2026-09-26T14:28:34.127Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -50838,14 +50900,33 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "kranfuhrer-mit-suva-ausweis-m-w-aarau-ag-yellowshark-ch"
+          "kranfuhrer-mit-suva-ausweis-m-w-aarau-ag-yellowshark-ch",
+          "gruista-con-documento-suva-m-f-yellowshark-ag-aarau-ag-2",
+          "gruista-con-documento-suva-m-f-yellowshark-ag-aarau-a3443f1d20",
+          "kranfuhrer-con-suva-ausweis-m-w-yellowshark-ag-aarau-b0da520de5",
+          "gruista-con-documento-suva-m-f-yellowshark-ag-aarau-ag",
+          "operatore-di-gru-con-patentino-suva-m-f-yellowshark-ag-aarau-ag"
+        ],
+        "en": [
+          "kranfuhrer-mit-suva-ausweis-m-w-aarau-ag-yellowshark-ch",
+          "crane-operator-with-suva-id-m-f-yellowshark-ag-aarau"
+        ],
+        "fr": [
+          "kranfuhrer-mit-suva-ausweis-m-w-aarau-ag-yellowshark-ch",
+          "operateur-de-grue-avec-suva-id-h-f-yellowshark-ag-aarau"
         ]
       },
       "previousSlugs": [
-        "kranfuhrer-mit-suva-ausweis-m-w-aarau-ag-yellowshark-ch"
+        "kranfuhrer-mit-suva-ausweis-m-w-aarau-ag-yellowshark-ch",
+        "gruista-con-documento-suva-m-f-yellowshark-ag-aarau-ag-2",
+        "gruista-con-documento-suva-m-f-yellowshark-ag-aarau-a3443f1d20",
+        "kranfuhrer-con-suva-ausweis-m-w-yellowshark-ag-aarau-b0da520de5",
+        "gruista-con-documento-suva-m-f-yellowshark-ag-aarau-ag",
+        "operatore-di-gru-con-patentino-suva-m-f-yellowshark-ag-aarau-ag",
+        "crane-operator-with-suva-id-m-f-yellowshark-ag-aarau",
+        "operateur-de-grue-avec-suva-id-h-f-yellowshark-ag-aarau"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -51859,7 +51940,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.584Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -52950,10 +53030,10 @@
     },
     {
       "id": "yellowshark-de0010a3a506",
-      "slug": "montaggio-sanitario-m-f-yellowshark-ag-zug-8441105145",
+      "slug": "montaggio-sanitario-m-f-yellowshark-ag-zug-zg",
       "slugByLocale": {
         "de": "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
-        "it": "montaggio-sanitario-m-f-yellowshark-ag-zug-8441105145",
+        "it": "montaggio-sanitario-m-f-yellowshark-ag-zug-zg",
         "en": "sanitary-fitting-m-f-yellowshark-ag-zug",
         "fr": "fixation-sanitaire-h-f-yellowshark-ag-zug"
       },
@@ -53001,12 +53081,38 @@
       "previousSlugsByLocale": {
         "it": [
           "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
-          "montaggio-sanitario-m-f-yellowshark-ag-zug-zg"
+          "sanitarmonteur-m-w-yellowshark-ag-zug",
+          "montaggio-sanitario-m-f-yellowshark-ag-zug-a981313487",
+          "montaggio-sanitario-m-f-yellowshark-ag-zug-8441105145"
+        ],
+        "en": [
+          "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
+          "sanitary-fitting-m-f-yellowshark-ag-zug-zg",
+          "sanitarmonteur-m-w-d-yellowshark-ag-zug",
+          "sanitary-fitting-m-f-yellowshark-ag-zug-zg-624f5b"
+        ],
+        "de": [
+          "sanitarmonteur-m-w-yellowshark-ag-zug",
+          "sanitarmonteur-m-w-zug-zg-yellowshark-ch-bgtmvh"
+        ],
+        "fr": [
+          "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
+          "sanitarmonteur-m-w-d-yellowshark-ag-zug",
+          "fixation-sanitaire-h-f-yellowshark-ag-zug-zg",
+          "fixation-sanitaire-h-f-yellowshark-ag-zug-zg-624f5b"
         ]
       },
       "previousSlugs": [
         "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
-        "montaggio-sanitario-m-f-yellowshark-ag-zug-zg"
+        "sanitarmonteur-m-w-yellowshark-ag-zug",
+        "montaggio-sanitario-m-f-yellowshark-ag-zug-a981313487",
+        "sanitary-fitting-m-f-yellowshark-ag-zug-zg",
+        "sanitarmonteur-m-w-d-yellowshark-ag-zug",
+        "sanitary-fitting-m-f-yellowshark-ag-zug-zg-624f5b",
+        "sanitarmonteur-m-w-zug-zg-yellowshark-ch-bgtmvh",
+        "fixation-sanitaire-h-f-yellowshark-ag-zug-zg",
+        "fixation-sanitaire-h-f-yellowshark-ag-zug-zg-624f5b",
+        "montaggio-sanitario-m-f-yellowshark-ag-zug-8441105145"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -53671,7 +53777,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.482Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -53824,13 +53929,36 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "dachdecker-flach-steildach-m-w-aarau-ag-yellowshark-ch"
+          "dachdecker-flach-steildach-m-w-aarau-ag-yellowshark-ch",
+          "tettoista-per-tetti-piani-spioventi-m-f-yellowshark-ag-aarau",
+          "roofing-piano-tetto-ripido-m-f-yellowshark-ag-aarau",
+          "roofing-piano-tetto-ripido-m-f-yellowshark-ag-aarau-ag-87b3ac"
+        ],
+        "en": [
+          "dachdecker-flach-steildach-m-w-aarau-ag-yellowshark-ch",
+          "flat-pitched-roof-roofer-m-f-yellowshark-ag-aarau",
+          "roofing-flat-steep-roof-m-f-yellowshark-ag-aarau",
+          "roofing-flat-steep-roof-m-f-yellowshark-ag-aarau-ag-87b3ac"
+        ],
+        "fr": [
+          "dachdecker-flach-steildach-m-w-aarau-ag-yellowshark-ch",
+          "couvreur-en-toitures-plates-inclinees-h-f-yellowshark-ag-aarau",
+          "toit-plat-toit-escarpe-h-f-yellowshark-ag-aarau",
+          "toit-plat-toit-escarpe-h-f-yellowshark-ag-aarau-ag-87b3ac"
         ]
       },
       "previousSlugs": [
-        "dachdecker-flach-steildach-m-w-aarau-ag-yellowshark-ch"
+        "dachdecker-flach-steildach-m-w-aarau-ag-yellowshark-ch",
+        "tettoista-per-tetti-piani-spioventi-m-f-yellowshark-ag-aarau",
+        "roofing-piano-tetto-ripido-m-f-yellowshark-ag-aarau",
+        "roofing-piano-tetto-ripido-m-f-yellowshark-ag-aarau-ag-87b3ac",
+        "flat-pitched-roof-roofer-m-f-yellowshark-ag-aarau",
+        "roofing-flat-steep-roof-m-f-yellowshark-ag-aarau",
+        "roofing-flat-steep-roof-m-f-yellowshark-ag-aarau-ag-87b3ac",
+        "couvreur-en-toitures-plates-inclinees-h-f-yellowshark-ag-aarau",
+        "toit-plat-toit-escarpe-h-f-yellowshark-ag-aarau",
+        "toit-plat-toit-escarpe-h-f-yellowshark-ag-aarau-ag-87b3ac"
       ],
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -56273,7 +56401,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.529Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -56377,12 +56504,12 @@
     },
     {
       "id": "yellowshark-bd0765a28bcd",
-      "slug": "bodenleger-m-w-liestal-bl-yellowshark-ch",
+      "slug": "strato-terra-m-f-yellowshark-ag-liestal-bl",
       "slugByLocale": {
         "de": "bodenleger-m-w-liestal-bl-yellowshark-ch",
-        "it": "bodenleger-m-w-liestal-bl-yellowshark-ch",
-        "en": "bodenleger-m-w-liestal-bl-yellowshark-ch",
-        "fr": "bodenleger-m-w-liestal-bl-yellowshark-ch"
+        "it": "strato-terra-m-f-yellowshark-ag-liestal-bl",
+        "en": "ground-layer-m-f-yellowshark-ag-liestal-bl",
+        "fr": "couche-au-sol-h-f-yellowshark-ag-liestal-bl"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -56444,7 +56571,44 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T10:09:35.249Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:58:25.581Z"
+      "firstSeenAt": "2026-09-28T21:58:25.581Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strato-terra-m-f-yellowshark-ag-liestal-bl-165c48",
+          "strato-terra-m-f-yellowshark-ag-liestal-bl",
+          "strato-terra-m-f-yellowshark-ag-liestal-bl-8ba42f",
+          "bodenleger-m-w-liestal-bl-yellowshark-ch"
+        ],
+        "en": [
+          "ground-layer-m-f-yellowshark-ag-liestal-bl-165c48",
+          "ground-layer-m-f-yellowshark-ag-liestal-bl",
+          "ground-layer-m-f-yellowshark-ag-liestal-bl-8ba42f",
+          "bodenleger-m-w-liestal-bl-yellowshark-ch"
+        ],
+        "de": [
+          "bodenleger-m-w-d-yellowshark-ag-liestal",
+          "bodenleger-m-w-liestal-bl-yellowshark-ch-bgu5fl"
+        ],
+        "fr": [
+          "couche-au-sol-h-f-yellowshark-ag-liestal-bl-165c48",
+          "couche-au-sol-h-f-yellowshark-ag-liestal-bl",
+          "couche-au-sol-h-f-yellowshark-ag-liestal-bl-8ba42f",
+          "bodenleger-m-w-liestal-bl-yellowshark-ch"
+        ]
+      },
+      "previousSlugs": [
+        "strato-terra-m-f-yellowshark-ag-liestal-bl-165c48",
+        "strato-terra-m-f-yellowshark-ag-liestal-bl",
+        "strato-terra-m-f-yellowshark-ag-liestal-bl-8ba42f",
+        "ground-layer-m-f-yellowshark-ag-liestal-bl-165c48",
+        "ground-layer-m-f-yellowshark-ag-liestal-bl",
+        "ground-layer-m-f-yellowshark-ag-liestal-bl-8ba42f",
+        "bodenleger-m-w-d-yellowshark-ag-liestal",
+        "bodenleger-m-w-liestal-bl-yellowshark-ch-bgu5fl",
+        "couche-au-sol-h-f-yellowshark-ag-liestal-bl-165c48",
+        "couche-au-sol-h-f-yellowshark-ag-liestal-bl",
+        "couche-au-sol-h-f-yellowshark-ag-liestal-bl-8ba42f"
+      ]
     },
     {
       "id": "yellowshark-54ff4990ae97",
@@ -58791,7 +58955,6 @@
         ]
       },
       "firstSeenAt": "2026-10-10T10:05:40.275Z",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",
@@ -61615,7 +61778,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.500Z",
-      "needsRetranslation": true,
       "salaryMin": 94500,
       "salaryMax": 143000,
       "salarySource": "estimated",
@@ -62578,7 +62740,6 @@
         ]
       },
       "firstSeenAt": "2026-09-27T15:21:10.715Z",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -64217,7 +64378,6 @@
         ]
       },
       "firstSeenAt": "2026-11-27T10:14:26.515Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -68669,7 +68829,7 @@
       "slug": "carpenter-m-f-yellowshark-ag-luzern-lu",
       "slugByLocale": {
         "it": "carpenter-m-f-yellowshark-ag-luzern-lu",
-        "en": "carpenter-m-f-yellowshark-ag-luzern",
+        "en": "carpenter-m-f-yellowshark-ag-luzern-bhxqkr",
         "de": "schreiner-m-w-luzern-lu-yellowshark-ch",
         "fr": "charpentier-h-f-yellowshark-ag-luzern"
       },
@@ -68732,7 +68892,8 @@
         ],
         "en": [
           "carpenter-m-f-yellowshark-ag-luzern-lu",
-          "schreiner-m-w-luzern-lu-yellowshark-ch"
+          "schreiner-m-w-luzern-lu-yellowshark-ch",
+          "carpenter-m-f-yellowshark-ag-luzern"
         ],
         "fr": [
           "schreiner-m-w-luzern-lu-yellowshark-ch",
@@ -69059,7 +69220,6 @@
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.549Z",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -70493,10 +70653,10 @@
     },
     {
       "id": "yellowshark-acbfb0a1bd45",
-      "slug": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-c8669e882f",
+      "slug": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal",
       "slugByLocale": {
         "de": "heizungsmonteur-m-w-liestal-bl-yellowshark-ch",
-        "it": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-c8669e882f",
+        "it": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal",
         "en": "heating-installer-m-f-yellowshark-ag-liestal",
         "fr": "installateur-de-chauffage-h-f-yellowshark-ag-liestal"
       },
@@ -70544,12 +70704,31 @@
       "previousSlugsByLocale": {
         "it": [
           "heizungsmonteur-m-w-liestal-bl-yellowshark-ch",
-          "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal"
+          "heizungsmonteur-m-w-yellowshark-ag-liestal",
+          "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-bl",
+          "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-414fa689b3",
+          "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-c8669e882f"
+        ],
+        "en": [
+          "heizungsmonteur-m-w-yellowshark-ag-liestal",
+          "heizungsmonteur-m-w-d-yellowshark-ag-liestal",
+          "heating-installer-m-f-yellowshark-ag-liestal-bl"
+        ],
+        "fr": [
+          "heizungsmonteur-m-w-yellowshark-ag-liestal",
+          "heizungsmonteur-m-w-d-yellowshark-ag-liestal",
+          "installateur-de-chauffage-h-f-yellowshark-ag-liestal-bl"
         ]
       },
       "previousSlugs": [
         "heizungsmonteur-m-w-liestal-bl-yellowshark-ch",
-        "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal"
+        "heizungsmonteur-m-w-yellowshark-ag-liestal",
+        "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-bl",
+        "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-414fa689b3",
+        "heizungsmonteur-m-w-d-yellowshark-ag-liestal",
+        "heating-installer-m-f-yellowshark-ag-liestal-bl",
+        "installateur-de-chauffage-h-f-yellowshark-ag-liestal-bl",
+        "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-c8669e882f"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -71455,7 +71634,6 @@
         ]
       },
       "firstSeenAt": "2026-12-04T22:11:03.308Z",
-      "needsRetranslation": true,
       "salaryMin": 107000,
       "salaryMax": 187500,
       "salarySource": "estimated",
@@ -72141,8 +72319,8 @@
       "slugByLocale": {
         "de": "verkaufsberater-fur-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch",
         "it": "verkaufsberater-per-gebaudetechnik-m-w-d-100-yellowshark-ag-zurich",
-        "en": "verkaufsberater-fur-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch",
-        "fr": "verkaufsberater-fur-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
+        "en": "sales-consultant-for-building-technology-m-f-100-yellowshark-ag-zurich-zh",
+        "fr": "consultant-commercial-pour-la-technologie-du-batiment-h-f-100-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72187,9 +72365,14 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "verkaufsberater-fur-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "en": [
+          "verkaufsberater-fur-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
+        ],
+        "fr": [
           "verkaufsberater-fur-gebaudetechnik-m-w-100-zurich-zh-yellowshark-ch"
         ]
       },
@@ -72217,12 +72400,12 @@
     },
     {
       "id": "yellowshark-b0c0724ef28c",
-      "slug": "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch",
+      "slug": "prodotto-tecnico-ingegnere-meccanico-e-impianti-100-m-f-yellowshark-ag-urdorf-zh",
       "slugByLocale": {
         "de": "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch",
-        "it": "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch",
-        "en": "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch",
-        "fr": "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch"
+        "it": "prodotto-tecnico-ingegnere-meccanico-e-impianti-100-m-f-yellowshark-ag-urdorf-zh",
+        "en": "technical-product-engineer-mechanical-plant-engineering-100-m-f-yellowshark-ag-urdorf-zh",
+        "fr": "ingenieur-produit-technique-mecanique-et-genie-des-installations-100-h-f-yellowshark-ag-urdorf-zh"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72284,16 +72467,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T10:09:35.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T10:09:35.110Z"
+      "firstSeenAt": "2026-12-05T10:09:35.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch"
+        ],
+        "en": [
+          "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch"
+        ],
+        "fr": [
+          "technischer-produktingenieur-maschinen-038-anlagenbau-100-m-w-urdorf-zh-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-1a96ab20243a",
-      "slug": "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch",
+      "slug": "addetto-a-al-servizio-clienti-100-yellowshark-ag-flawil-sg",
       "slugByLocale": {
         "de": "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch",
-        "it": "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch",
-        "en": "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch",
-        "fr": "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch"
+        "it": "addetto-a-al-servizio-clienti-100-yellowshark-ag-flawil-sg",
+        "en": "customer-service-clerk-100-yellowshark-ag-flawil-sg",
+        "fr": "employe-e-du-service-clientele-100-yellowshark-ag-flawil-sg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72338,7 +72532,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 57500,
       "salaryMax": 87000,
       "salarySource": "estimated",
@@ -72356,7 +72549,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T10:09:35.109Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T10:09:35.109Z"
+      "firstSeenAt": "2026-12-05T10:09:35.109Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-kundendienst-100-flawil-sg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-0f1b0cf61326",
@@ -72489,7 +72693,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-buchhaltung-m-w-biel-bienne-be-yellowshark-ch"
@@ -72522,12 +72725,12 @@
     },
     {
       "id": "yellowshark-c67249ce807f",
-      "slug": "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
+      "slug": "ingegnere-di-montaggio-a-piombo-80-100-m-f-yellowshark-ag-arbon-tg",
       "slugByLocale": {
         "de": "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
-        "it": "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
-        "en": "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch",
-        "fr": "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        "it": "ingegnere-di-montaggio-a-piombo-80-100-m-f-yellowshark-ag-arbon-tg",
+        "en": "lead-assembly-engineer-80-100-m-f-yellowshark-ag-arbon-tg",
+        "fr": "ingenieur-de-montage-de-plomb-80-100-h-f-yellowshark-ag-arbon-tg"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72589,16 +72792,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T10:09:35.103Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T10:09:35.103Z"
+      "firstSeenAt": "2026-12-05T10:09:35.103Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        ],
+        "en": [
+          "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        ],
+        "fr": [
+          "leitender-montagetechniker-80-100-m-w-arbon-tg-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-323d77727162",
-      "slug": "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch",
+      "slug": "sviluppatore-piattaforma-it-80-100-m-f-yellowshark-ag-moosseedorf-be",
       "slugByLocale": {
         "de": "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch",
-        "it": "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch",
-        "en": "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch",
-        "fr": "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch"
+        "it": "sviluppatore-piattaforma-it-80-100-m-f-yellowshark-ag-moosseedorf-be",
+        "en": "it-platform-developer-80-100-m-f-yellowshark-ag-moosseedorf-be",
+        "fr": "developpeur-de-plate-forme-informatique-80-100-h-f-yellowshark-ag-moosseedorf-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72660,16 +72874,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T10:09:35.102Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T10:09:35.102Z"
+      "firstSeenAt": "2026-12-05T10:09:35.102Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch"
+        ],
+        "en": [
+          "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch"
+        ],
+        "fr": [
+          "it-plattformentwickler-80-100-m-w-moosseedorf-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-af62c7ba768f",
-      "slug": "elektroniker-m-w-80-100-bern-be-yellowshark-ch",
+      "slug": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-bern-be",
       "slugByLocale": {
         "de": "elektroniker-m-w-80-100-bern-be-yellowshark-ch",
-        "it": "elektroniker-m-w-80-100-bern-be-yellowshark-ch",
-        "en": "elektroniker-m-w-80-100-bern-be-yellowshark-ch",
-        "fr": "elektroniker-m-w-80-100-bern-be-yellowshark-ch"
+        "it": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-bern-be",
+        "en": "electronics-engineer-m-f-80-100-yellowshark-ag-bern-be",
+        "fr": "ingenieur-electronique-h-f-80-100-yellowshark-ag-bern-be"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -72731,7 +72956,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T10:09:35.099Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T10:09:35.099Z"
+      "firstSeenAt": "2026-12-05T10:09:35.099Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektroniker-m-w-80-100-bern-be-yellowshark-ch"
+        ],
+        "en": [
+          "elektroniker-m-w-80-100-bern-be-yellowshark-ch"
+        ],
+        "fr": [
+          "elektroniker-m-w-80-100-bern-be-yellowshark-ch"
+        ]
+      }
     },
     {
       "id": "yellowshark-042790096351",
@@ -74195,7 +74431,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "zimmermann-m-w-yellowshark-ag-bern",
-        "zimmermann-m-w-bern-be-yellowshark-ch"
+        "zimmermann-m-w-bern-be-yellowshark-ch",
+        "zimmermann-m-w-bern-be-yellowshark-ch-bgtlhh"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -74207,6 +74444,9 @@
         ],
         "fr": [
           "zimmermann-m-w-bern-be-yellowshark-ch"
+        ],
+        "de": [
+          "zimmermann-m-w-bern-be-yellowshark-ch-bgtlhh"
         ]
       },
       "firstSeenAt": "2026-10-29T10:13:29.329Z",
@@ -74231,9 +74471,9 @@
     },
     {
       "id": "yellowshark-84a00f791872",
-      "slug": "montaggio-sanitario-m-f-yellowshark-ag-zug-a981313487",
+      "slug": "montaggio-sanitario-m-f-yellowshark-ag-zug-zg",
       "slugByLocale": {
-        "it": "montaggio-sanitario-m-f-yellowshark-ag-zug-a981313487",
+        "it": "montaggio-sanitario-m-f-yellowshark-ag-zug-zg",
         "en": "sanitary-fitting-m-f-yellowshark-ag-zug-zg-624f5b",
         "de": "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
         "fr": "fixation-sanitaire-h-f-yellowshark-ag-zug-zg-624f5b"
@@ -74286,13 +74526,13 @@
         "sanitarmonteur-m-w-d-yellowshark-ag-zug",
         "sanitarmonteur-m-w-zug-zg-yellowshark-ch-bgtmvh",
         "fixation-sanitaire-h-f-yellowshark-ag-zug-zg",
-        "montaggio-sanitario-m-f-yellowshark-ag-zug-zg"
+        "montaggio-sanitario-m-f-yellowshark-ag-zug-a981313487"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
           "sanitarmonteur-m-w-yellowshark-ag-zug",
-          "montaggio-sanitario-m-f-yellowshark-ag-zug-zg"
+          "montaggio-sanitario-m-f-yellowshark-ag-zug-a981313487"
         ],
         "en": [
           "sanitarmonteur-m-w-zug-zg-yellowshark-ch",
@@ -74469,7 +74709,8 @@
         "mobelschreiner-m-w-bern-be-yellowshark-ch",
         "carpenter-per-mobili-m-f-yellowshark-ag-bern-be",
         "furniture-carpenter-m-f-yellowshark-ag-bern-be",
-        "charpentier-de-meubles-h-f-yellowshark-ag-bern-be"
+        "charpentier-de-meubles-h-f-yellowshark-ag-bern-be",
+        "mobelschreiner-m-w-bern-be-yellowshark-ch-bgtkrm"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -74483,6 +74724,9 @@
         "fr": [
           "mobelschreiner-m-w-bern-be-yellowshark-ch",
           "charpentier-de-meubles-h-f-yellowshark-ag-bern-be"
+        ],
+        "de": [
+          "mobelschreiner-m-w-bern-be-yellowshark-ch-bgtkrm"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.593Z",
@@ -74922,9 +75166,9 @@
     },
     {
       "id": "yellowshark-b683a76da76f",
-      "slug": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-414fa689b3",
+      "slug": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal",
       "slugByLocale": {
-        "it": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-414fa689b3",
+        "it": "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal",
         "en": "heating-installer-m-f-yellowshark-ag-liestal",
         "de": "heizungsmonteur-m-w-liestal-bl-yellowshark-ch",
         "fr": "installateur-de-chauffage-h-f-yellowshark-ag-liestal"
@@ -74977,14 +75221,14 @@
         "heizungsmonteur-m-w-d-yellowshark-ag-liestal",
         "heating-installer-m-f-yellowshark-ag-liestal-bl",
         "installateur-de-chauffage-h-f-yellowshark-ag-liestal-bl",
-        "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal"
+        "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-414fa689b3"
       ],
       "previousSlugsByLocale": {
         "it": [
           "heizungsmonteur-m-w-liestal-bl-yellowshark-ch",
           "heizungsmonteur-m-w-yellowshark-ag-liestal",
           "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-bl",
-          "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal"
+          "installatore-di-riscaldamento-m-f-yellowshark-ag-liestal-414fa689b3"
         ],
         "en": [
           "heizungsmonteur-m-w-yellowshark-ag-liestal",
@@ -75244,7 +75488,8 @@
         "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-schwyz-sz-01cb0d",
         "roofing-and-construction-equipment-m-f-yellowshark-ag-schwyz-sz-01cb0d",
         "materiel-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz",
-        "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
+        "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch",
+        "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch-bgtm4u"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -75258,6 +75503,9 @@
         "fr": [
           "materiel-de-toiture-et-de-construction-h-f-yellowshark-ag-schwyz-sz",
           "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch"
+        ],
+        "de": [
+          "dachdecker-bauspengler-m-w-schwyz-sz-yellowshark-ch-bgtm4u"
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:46.447Z",
@@ -75441,7 +75689,8 @@
         "bodenleger-m-w-liestal-bl-yellowshark-ch-bgu5fl",
         "couche-au-sol-h-f-yellowshark-ag-liestal-bl-165c48",
         "couche-au-sol-h-f-yellowshark-ag-liestal-bl",
-        "bodenleger-m-w-liestal-bl-yellowshark-ch"
+        "bodenleger-m-w-liestal-bl-yellowshark-ch",
+        "bodenleger-m-w-liestal-bl-yellowshark-ch-bgtmun"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -75456,7 +75705,8 @@
         ],
         "de": [
           "bodenleger-m-w-d-yellowshark-ag-liestal",
-          "bodenleger-m-w-liestal-bl-yellowshark-ch-bgu5fl"
+          "bodenleger-m-w-liestal-bl-yellowshark-ch-bgu5fl",
+          "bodenleger-m-w-liestal-bl-yellowshark-ch-bgtmun"
         ],
         "fr": [
           "couche-au-sol-h-f-yellowshark-ag-liestal-bl-165c48",

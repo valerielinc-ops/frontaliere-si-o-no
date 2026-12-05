@@ -76,12 +76,12 @@
     },
     {
       "id": "hilti-19175-en",
-      "slug": "intern-it-controlling-m-f-x-hilti-ch",
+      "slug": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "intern-it-controlling-m-f-x-hilti-ch",
-        "it": "intern-it-controlling-m-f-x-hilti-ch",
-        "de": "intern-it-controlling-m-f-x-hilti-ch",
-        "fr": "intern-it-controlling-m-f-x-hilti-ch"
+        "it": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
+        "de": "praktikant-it-controlling-m-f-x-hilti-buchs-st-gallen",
+        "fr": "stagiaire-it-controlling-m-f-x-hilti-buchs-st-gallen"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -143,16 +143,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T09:35:22.369Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-08T22:14:16.083Z"
+      "firstSeenAt": "2026-07-08T22:14:16.083Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-it-controlling-m-f-x-hilti-ch"
+        ],
+        "de": [
+          "intern-it-controlling-m-f-x-hilti-ch"
+        ],
+        "fr": [
+          "intern-it-controlling-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-19799-en",
-      "slug": "intern-cybersecurity-m-f-x-hilti-ch",
+      "slug": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "intern-cybersecurity-m-f-x-hilti-ch",
-        "it": "intern-cybersecurity-m-f-x-hilti-ch",
-        "de": "intern-cybersecurity-m-f-x-hilti-ch",
-        "fr": "intern-cybersecurity-m-f-x-hilti-ch"
+        "it": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
+        "de": "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen",
+        "fr": "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -197,7 +208,6 @@
       "requirementsByLocale": {
         "en": []
       },
-      "needsRetranslation": true,
       "salaryMin": 54000,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -215,14 +225,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T09:35:22.368Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-14T21:42:02.532Z"
+      "firstSeenAt": "2026-08-14T21:42:02.532Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-cybersecurity-m-f-x-hilti-ch"
+        ],
+        "de": [
+          "intern-cybersecurity-m-f-x-hilti-ch"
+        ],
+        "fr": [
+          "intern-cybersecurity-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-19408-en",
-      "slug": "solution-owner-ai-analytics-m-f-x-hilti-ch",
+      "slug": "proprieta-della-soluzione-ai-analytics-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "en": "solution-owner-ai-analytics-m-f-x-hilti-ch",
-        "it": "solution-owner-ai-analytics-m-f-x-hilti-ch",
+        "it": "proprieta-della-soluzione-ai-analytics-m-f-x-hilti-buchs-st-gallen",
         "de": "solution-owner-ai-analytics-m-f-x-hilti-ch",
         "fr": "solution-owner-ai-analytics-m-f-x-hilti-ch"
       },
@@ -286,7 +307,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T09:35:22.367Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-16T22:46:28.114Z"
+      "firstSeenAt": "2026-07-16T22:46:28.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "solution-owner-ai-analytics-m-f-x-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-14822-en",
@@ -340,7 +366,6 @@
       "requirementsByLocale": {
         "en": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "intern-data-ai-product-owner-m-f-x-hilti-ch"

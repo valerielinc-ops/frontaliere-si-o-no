@@ -8338,12 +8338,12 @@
     },
     {
       "id": "uzh-89255f30306f",
-      "slug": "professorship-for-probability-theory-uzh-universitat-zurich-irchel",
+      "slug": "professore-di-teoria-probabilita-universitat-zurich-universitat-zurich-irchel",
       "slugByLocale": {
         "en": "professorship-for-probability-theory-uzh-universitat-zurich-irchel",
-        "it": "professorship-for-probability-theory-uzh-universitat-zurich-irchel",
-        "de": "professorship-for-probability-theory-uzh-universitat-zurich-irchel",
-        "fr": "professorship-for-probability-theory-uzh-universitat-zurich-irchel"
+        "it": "professore-di-teoria-probabilita-universitat-zurich-universitat-zurich-irchel",
+        "de": "professur-fur-wahrscheinlichkeitstheorie-universitat-zurich-universitat-zurich-irchel",
+        "fr": "professeur-de-theorie-de-la-probabilite-universitat-zurich-universitat-zurich-irchel"
       },
       "company": "Universität Zürich",
       "companyKey": "uzh",
@@ -8405,7 +8405,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-05T09:18:25.120Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T09:18:25.120Z"
+      "firstSeenAt": "2026-12-05T09:18:25.120Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "professorship-for-probability-theory-uzh-universitat-zurich-irchel"
+        ],
+        "de": [
+          "professorship-for-probability-theory-uzh-universitat-zurich-irchel"
+        ],
+        "fr": [
+          "professorship-for-probability-theory-uzh-universitat-zurich-irchel"
+        ]
+      }
     },
     {
       "id": "uzh-00bf76f0a7d6",
