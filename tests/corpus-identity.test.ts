@@ -198,8 +198,9 @@ describe('parity for constants that cannot import the identity', () => {
     const custodian = read('scripts/ci/orphan-pr-custodian.mjs');
     const trusted = /const TRUSTED_COMMENTER_RE = (\/.+\/i);/u.exec(custodian)?.[1] ?? '';
     expect(trusted).toContain(`|${identity.owner}|`);
-    // The former owner stays next to it for the PRs it authored, never alone.
-    expect(trusted).toContain('nanakokyobashi-rgb');
+    // The former owner (suspended 2026-11-29) is no longer trusted: the restored corpus has no
+    // comments of it, and a login nobody controls must not be able to sign review state.
+    expect(trusted).not.toContain('nanakokyobashi-rgb');
   });
 
   it('the shard helpers read the editorial owner from the identity, not from a literal', () => {
