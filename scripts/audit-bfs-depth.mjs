@@ -141,7 +141,11 @@ function fetchText(url, timeoutMs = 30_000) {
  * or truncated must make the measurement INCONCLUSIVE: skipping it silently
  * removes a whole URL family from the count (the monolithic
  * `sitemap-jobs-expired.xml` stayed invisible to the BFS/orphan gates this way).
- * A closed `<urlset>`/`<sitemapindex>` root proves the file was not cut short.
+ * Structural check, one linear pass: nesting and closing of <urlset>/<sitemapindex>/
+ * <url>/<sitemap>/<loc> must be balanced, no tag may appear inside a <loc>, and each
+ * <url>/<sitemap> has exactly one non-empty <loc>. A truncated <loc> inside a document
+ * that still ends with the closing root is caught, not silently dropped by extractLocs.
+ * The three copies of this function MUST stay identical (tests compare them).
  * Same contract in scripts/ci/assert-dist-complete.mjs and
  * scripts/audit-orphan-pages-in-sitemaps.mjs.
  * @param {string} xml
@@ -149,13 +153,56 @@ function fetchText(url, timeoutMs = 30_000) {
  */
 export function describeSitemapProblem(xml) {
   if (typeof xml !== 'string' || xml.trim() === '') return 'file is empty';
-  const body = xml.replace(/^\uFEFF/, '');
-  const m = /<(urlset|sitemapindex)\b[^>]*?(\/?)>/i.exec(body);
-  if (!m) return 'malformed XML: no <urlset> or <sitemapindex> root element';
-  if (m[2] === '/') return null; // self-closed, legitimately empty
-  if (!new RegExp(`</${m[1]}\\s*>\\s*$`, 'i').test(body)) {
-    return `malformed XML: </${m[1]}> is missing (truncated file?)`;
+  const text = xml.replace(/^﻿/, '');
+  // One linear pass over the tags (no backtracking: every alternative is
+  // anchored on a fixed terminator). A bare `<` that starts no tag is a hit
+  // of the last alternative and means a `<loc>` (or anything else) was cut.
+  const tagRe = /<(?:\?[^>]*\?>|!--[\s\S]*?-->|!\[CDATA\[[\s\S]*?\]\]>|(\/?)([A-Za-z][\w.:-]*)[^<>]*?(\/?)>)|</g;
+  const stack = []; // frames: { name, locs }
+  let root = null;
+  let locStart = -1;
+  let m;
+  while ((m = tagRe.exec(text)) !== null) {
+    if (m[0] === '<') return `malformed XML: stray "<" at offset ${m.index} (truncated <loc>?)`;
+    if (m[2] === undefined) continue; // <?xml?>, comment, CDATA
+    const name = m[2].toLowerCase();
+    const closing = m[1] === '/';
+    const selfClosing = m[3] === '/';
+    const top = stack[stack.length - 1];
+    if (top && top.name === 'loc' && !(closing && name === 'loc')) {
+      return `malformed XML: <${closing ? '/' : ''}${name}> inside an unclosed <loc> at offset ${m.index} (truncated <loc>?)`;
+    }
+    if (name !== 'urlset' && name !== 'sitemapindex' && name !== 'url' && name !== 'sitemap' && name !== 'loc') continue;
+    if (closing) {
+      if (!top || top.name !== name) return `malformed XML: unexpected </${name}> at offset ${m.index}`;
+      if (name === 'loc') {
+        if (text.slice(locStart, m.index).trim() === '') return `malformed XML: empty <loc> at offset ${m.index}`;
+        stack[stack.length - 2].locs++;
+      } else if ((name === 'url' || name === 'sitemap') && top.locs !== 1) {
+        return `malformed XML: <${name}> with ${top.locs} <loc> elements (need exactly 1) at offset ${m.index}`;
+      }
+      stack.pop();
+      continue;
+    }
+    if (selfClosing) {
+      if (name === 'loc' || name === 'url' || name === 'sitemap') return `malformed XML: empty <${name}/> at offset ${m.index}`;
+      if (!top && root === null) { root = name; continue; }
+      return `malformed XML: unexpected <${name}/> at offset ${m.index}`;
+    }
+    if (!top) {
+      if (root !== null) return `malformed XML: second root <${name}> at offset ${m.index}`;
+      if (name !== 'urlset' && name !== 'sitemapindex') return 'malformed XML: no <urlset> or <sitemapindex> root element';
+      root = name;
+    } else if (name === 'loc') {
+      if (top.name !== 'url' && top.name !== 'sitemap') return `malformed XML: <loc> outside <url>/<sitemap> at offset ${m.index}`;
+      locStart = m.index + m[0].length;
+    } else if (name === 'urlset' || name === 'sitemapindex') {
+      return `malformed XML: nested <${name}> at offset ${m.index}`;
+    }
+    stack.push({ name, locs: 0 });
   }
+  if (root === null) return 'malformed XML: no <urlset> or <sitemapindex> root element';
+  if (stack.length > 0) return `malformed XML: <${stack[stack.length - 1].name}> is never closed (truncated file?)`;
   return null;
 }
 
@@ -211,6 +258,8 @@ async function fetchAllSitemaps() {
     process.stderr.write(`[audit-bfs-depth] Fetching index ${indexUrl}\n`);
     indexXml = await fetchText(indexUrl);
   }
+  const indexProblem = describeSitemapProblem(indexXml);
+  if (indexProblem) throw new SitemapInconclusiveError([{ name: 'sitemap.xml', cause: `sitemap index malformed: ${indexProblem}` }]);
   const childUrls = extractLocs(indexXml).filter((u) => /\.xml(\?|$)/i.test(u));
   if (childUrls.length === 0) {
     throw new Error('Sitemap index returned zero <loc> entries — refusing to continue.');
