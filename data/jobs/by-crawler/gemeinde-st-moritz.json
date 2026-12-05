@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gemeinde-st-moritz",
-  "assembledAt": "2026-12-04T21:45:33.994Z",
-  "runId": "47427179408",
+  "assembledAt": "2026-12-05T10:03:58.642Z",
+  "runId": "47503496431",
   "jobs": [
     {
       "id": "gemeinde-st-moritz-26220aaafb72",
@@ -34,7 +34,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:28.744Z",
+      "crawledAt": "2026-12-05T10:03:51.900Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -106,7 +106,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:45:28.744Z",
+      "validThrough": "2027-01-04T10:03:51.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:26.732Z",
+      "crawledAt": "2026-12-05T10:03:49.628Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -191,7 +191,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:45:26.732Z",
+      "validThrough": "2027-03-03T10:03:49.628Z",
       "validThroughSource": "last-observed-window"
     }
   ]

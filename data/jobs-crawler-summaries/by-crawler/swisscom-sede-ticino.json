@@ -1,7 +1,7 @@
 {
   "key": "swisscom-sede-ticino",
   "label": "Swisscom",
-  "generatedAt": "2026-12-04T21:47:46.298Z",
+  "generatedAt": "2026-12-05T10:05:54.620Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
   "workdayRateLimit": {
     "tenant": "https://swisscom.wd103.myworkdayjobs.com/wday/cxs/swisscom/SwisscomExternalCareers",
     "firstRateLimitedAt": "2026-11-27T21:25:47.747Z",
     "lastRateLimitedAt": "2026-12-04T21:47:46.306Z",
     "consecutiveRuns": 5,
     "nextAttemptAfter": "2026-12-05T21:47:46.306Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
