@@ -6038,8 +6038,8 @@ export function namesAnotherEmployer(formText, job = {}, {
         .trim()
         .split(' ')
         .filter(Boolean);
-      const cased = raw.length === words.length && /[a-z]/.test(phrase) && /[A-Z]/.test(phrase);
-      const allCapsBodyPhrase = isBodyLine && raw.length === words.length && /[A-Z]/.test(phrase) && !/[a-z]/.test(phrase);
+      const cased = raw.length === words.length && /\p{Ll}/u.test(phrase) && /\p{Lu}/u.test(phrase);
+      const allCapsBodyPhrase = isBodyLine && raw.length === words.length && /\p{Lu}/u.test(phrase) && !/\p{Ll}/u.test(phrase);
       const joinedByDomainDot = (leftWord, rightWord) => {
         if (!leftWord || !rightWord || !phrase.includes('.')) return false;
         const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -6100,11 +6100,10 @@ export function namesAnotherEmployer(formText, job = {}, {
           if (far !== undefined && !neutral.has(far) && !filler(far) && !NOT_A_NAME.has(far)
             && !CORPORATE_GROUP_WORDS.has(far) && !proseWord(farAt)) return true;
         }
-        // An employer-kind word of our own name («Bank» in «Bank Cler») beside a capitalised name («Muster Bank»).
-        if (EMPLOYER_KIND_WORDS.has(word) && !isAllCapsToken(raw[at] || '')) return true;
+        // An employer-kind word of our own name («Bank» in «Bank Cler») beside a capitalised name («Muster Bank», «MUSTER BANK CLER»).
+        if (EMPLOYER_KIND_WORDS.has(word)) return true;
         return false;
       };
-      const isAllCapsToken = (token) => /^[A-Z0-9]+$/.test(token) && /[A-Z]/.test(token);
       for (const [index, word] of words.entries()) {
         if (!ours.has(word)) continue;
         // The country of the order's company is on any form as a country too: next to it, the word that labels

@@ -661,5 +661,11 @@ describe('PinpointHQ New Application title and route binding', () => {
       { company: 'Subsidia Group', title: 'Marketing Specialist' },
       { pageUrl: 'https://jobs.example.test/job/1', postingUrl: 'https://jobs.example.test/job/1' },
     )).toBe('mismatch');
+
+    // All-caps name beside a matched employer-kind word remains a conflict,
+    // while accented all-caps German navigation copy around the company does not.
+    expect(namesAnotherEmployer('MUSTER BANK CLER', { company: 'Bank Cler AG' })).toBe(true);
+    expect(namesAnotherEmployer('Welcome\nMUSTER BANK CLER', { company: 'Bank Cler AG' })).toBe(true);
+    expect(namesAnotherEmployer('Welcome\nÜBER EXAMPLEBAU', { company: 'Examplebau GmbH', title: 'Kranführer' })).toBe(false);
   });
 });
