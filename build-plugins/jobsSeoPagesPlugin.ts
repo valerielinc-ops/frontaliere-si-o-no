@@ -967,7 +967,7 @@ export function expiredArchiveRouteReplacesRegistry(
  nativeJobPrefixByLocaleAndSlug: NativeJobPrefixIndex,
  archiveRoute: string | null,
 ): boolean {
- if (locale === 'it' || !archiveRoute) return false;
+ if (!archiveRoute) return false;
  const canon = (path: string): string => canonicalGermanRoutePath(locale, normalizedRoutePath(path));
  const emitted = canon(relPath);
  if (canon(archiveRoute) !== emitted) return false;

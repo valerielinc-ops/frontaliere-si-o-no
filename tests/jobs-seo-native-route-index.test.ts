@@ -609,21 +609,23 @@ describe('expired archive route replaces a stale registry section', () => {
   const slug = 'synthetic-archive-seller';
   const base = 'https://frontaliereticino.ch';
   const nonIt = ['en', 'de', 'fr'] as const;
+  const allLocales = ['it', ...nonIt] as const;
   const registryPath = (locale: Locale, canton = 'BS') => buildCanonicalJobDetailPath(locale, canton, slug);
   const registryTracking = (): Tracking => ({
-    [slug]: Object.fromEntries(nonIt.map((locale) => [locale, registryPath(locale)])) as Tracking[string],
+    [slug]: Object.fromEntries(allLocales.map((locale) => [locale, registryPath(locale)])) as Tracking[string],
   });
   const archive = { canton: 'LU' };
   const owned = (locale: Locale, record: Record<string, unknown> | null = archive, identityRecorded = true) =>
     archiveOwnedRoutePath({ locale, slug, archive: record, identityRecorded });
 
-  it.each(nonIt)('emits %s at the archive section instead of deferring to the Worker', (locale) => {
+  it.each(allLocales)('emits %s at the archive section instead of deferring to the Worker', (locale) => {
     const tracking = registryTracking();
     const index = buildNativeJobPrefixIndex(tracking, prefixes, sections);
     const archivePath = buildCanonicalJobDetailPath(locale, 'LU', slug);
     expect(archivePath).not.toBe(registryPath(locale));
-    // Before: the page was skipped because the path differs from the registry.
-    expect(nativeJobPathRecoveredByWorker(locale, slug, archivePath, tracking, index)).toBe(true);
+    // Before: the non-IT page was skipped because the path differs from the registry
+    // (IT was never skipped: its stub at the registry path is what the ledger removes).
+    expect(nativeJobPathRecoveredByWorker(locale, slug, archivePath, tracking, index)).toBe(locale !== 'it');
     // After: the archive owns that route and replaces the registry section.
     expect(owned(locale)).toBe(archivePath);
     expect(expiredArchiveRouteReplacesRegistry(locale, slug, archivePath, tracking, index, owned(locale))).toBe(true);
@@ -631,7 +633,7 @@ describe('expired archive route replaces a stale registry section', () => {
     expect(expiredArchiveRouteReplacesRegistry(locale, slug, registryPath(locale), tracking, index, owned(locale))).toBe(false);
   });
 
-  it('keeps today\'s behaviour without a recorded identity, with a Ticino or unknown canton, and for IT', () => {
+  it('keeps today\'s behaviour without a recorded identity and with a Ticino or unknown canton', () => {
     const tracking = registryTracking();
     const index = buildNativeJobPrefixIndex(tracking, prefixes, sections);
     expect(owned('en', archive, false)).toBeNull();
@@ -639,10 +641,11 @@ describe('expired archive route replaces a stale registry section', () => {
     expect(owned('en', { canton: 'XX' })).toBeNull();
     expect(owned('en', {})).toBeNull();
     expect(owned('en', null)).toBeNull();
-    expect(owned('it')).toBeNull();
+    expect(owned('it', { canton: 'TI' })).toBeNull();
+    expect(owned('it', archive, false)).toBeNull();
     const archivePath = buildCanonicalJobDetailPath('en', 'LU', slug);
     expect(expiredArchiveRouteReplacesRegistry('en', slug, archivePath, tracking, index, null)).toBe(false);
-    expect(expiredArchiveRouteReplacesRegistry('it', slug, archivePath, tracking, index, archivePath)).toBe(false);
+    expect(expiredArchiveRouteReplacesRegistry('it', slug, archivePath, tracking, index, null)).toBe(false);
   });
 
   it('reads the canton of a transferred alias route before the top-level canton', () => {
@@ -672,7 +675,7 @@ describe('expired archive route replaces a stale registry section', () => {
     )).toBe(false);
   });
 
-  it.each(nonIt)('keeps path, canonical, hreflang, sitemap loc and job-canon prefix on one route (%s)', (locale) => {
+  it.each(allLocales)('keeps path, canonical, hreflang, sitemap loc and job-canon prefix on one route (%s)', (locale) => {
     const paths = Object.fromEntries(
       ALTERNATE_LOCALES.map((alt) => [alt, buildCanonicalJobDetailPath(alt, 'LU', slug)]),
     ) as Record<Locale, string>;
