@@ -166,6 +166,44 @@ export function sampleEvenly(items, count) {
   return out;
 }
 
+/**
+ * Why a sitemap's XML cannot be trusted as a complete URL list, or `null` when
+ * it can. A child sitemap that the index lists but that is absent, unreadable
+ * or truncated must make the measurement INCONCLUSIVE: skipping it silently
+ * removes a whole URL family from the count (the monolithic
+ * `sitemap-jobs-expired.xml` stayed invisible to the BFS/orphan gates this way).
+ * A closed `<urlset>`/`<sitemapindex>` root proves the file was not cut short.
+ * Same contract in scripts/ci/assert-dist-complete.mjs and
+ * scripts/audit-orphan-pages-in-sitemaps.mjs.
+ * @param {string} xml
+ * @returns {string | null}
+ */
+export function describeSitemapProblem(xml) {
+  if (typeof xml !== 'string' || xml.trim() === '') return 'file is empty';
+  const body = xml.replace(/^\uFEFF/, '');
+  const m = /<(urlset|sitemapindex)\b[^>]*?(\/?)>/i.exec(body);
+  if (!m) return 'malformed XML: no <urlset> or <sitemapindex> root element';
+  if (m[2] === '/') return null; // self-closed, legitimately empty
+  if (!new RegExp(`</${m[1]}\\s*>\\s*$`, 'i').test(body)) {
+    return `malformed XML: </${m[1]}> is missing (truncated file?)`;
+  }
+  return null;
+}
+
+/** Thrown when a sitemap listed in the index cannot be read as a valid sitemap. */
+export class SitemapInconclusiveError extends Error {
+  /** @param {Array<{ name: string; cause: string }>} problems */
+  constructor(problems) {
+    super(
+      `INCONCLUSIVE: ${problems.length} sitemap(s) listed in the sitemap index are unreadable, so the ` +
+        `measurement would silently drop their URLs:\n` +
+        problems.map((p) => `  ${p.name}: ${p.cause}`).join('\n'),
+    );
+    this.name = 'SitemapInconclusiveError';
+    this.problems = problems;
+  }
+}
+
 function extractLocs(xml) {
   const out = [];
   const re = /<loc>\s*([^<\s][^<]*?)\s*<\/loc>/gi;
@@ -226,14 +264,43 @@ async function main() {
     process.exit(2);
   }
 
+  // The sitemap INDEX decides which child sitemaps are part of the logical
+  // site. A child it lists that is absent, unreadable or truncated makes the
+  // check INCONCLUSIVE (exit 2): skipping it would drop a whole URL family from
+  // the completeness verdict. Files in dist/ that the index does not list stay
+  // best-effort, as before.
+  let listed;
+  try {
+    const indexXml = await readFile(join(DIST, 'sitemap.xml'), 'utf-8');
+    const indexProblem = describeSitemapProblem(indexXml);
+    if (indexProblem) throw new Error(indexProblem);
+    listed = new Set(
+      extractLocs(indexXml)
+        .filter((u) => /\.xml(\?|$)/i.test(u))
+        .map((u) => u.split('/').filter(Boolean).pop().split('?')[0]),
+    );
+  } catch (err) {
+    console.error(new SitemapInconclusiveError([{ name: 'sitemap.xml', cause: `sitemap index unreadable: ${err.message}` }]).message);
+    process.exit(2);
+  }
+  const unreadable = [];
+  const checkFiles = [...new Set([...sitemapFiles, ...listed])].sort();
+
   /** @type {Record<string, { sampled: number; missing: number; examples: string[] }>} */
   const perSitemap = {};
 
-  for (const file of sitemapFiles) {
+  for (const file of checkFiles) {
+    if (file === 'sitemap.xml') continue; // the index itself lists sitemaps, not pages
     let xml;
     try {
       xml = await readFile(join(DIST, file), 'utf-8');
-    } catch {
+    } catch (e) {
+      if (listed.has(file)) unreadable.push({ name: file, cause: `listed in the index but not readable in dist (${e.code ?? e.message})` });
+      continue;
+    }
+    const problem = describeSitemapProblem(xml);
+    if (problem) {
+      if (listed.has(file)) unreadable.push({ name: file, cause: problem });
       continue;
     }
     // Drop nested-sitemap entries: the index lists child .xml files, not pages.
@@ -256,6 +323,12 @@ async function main() {
       }
     }
     perSitemap[file] = { sampled: sample.length, missing, examples, missingUrls, total: locs.length };
+  }
+
+  if (unreadable.length > 0) {
+    console.error(new SitemapInconclusiveError(unreadable).message);
+    console.error('Exit 2 = INCONCLUSIVE: the sitemap input is incomplete, so no completeness verdict is given.');
+    process.exit(2);
   }
 
   const result = evaluateDistCompleteness({ perSitemap });

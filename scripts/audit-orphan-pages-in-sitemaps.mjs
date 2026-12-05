@@ -73,8 +73,8 @@ import { realpathSync } from 'node:fs';
  *   --gate=baseline     Compare current run to baseline; exit 1 if any
  *                       sitemap's orphan RATE (orphans/total) regresses beyond
  *                       tolerance AND its orphan count grows by >minAbsDelta.
- *                       Sitemaps absent from the baseline are logged but never
- *                       fail. Organic URL growth at a flat orphan rate passes.
+ *                       Sitemaps absent from the baseline count against a zero
+ *                       baseline. Organic URL growth at a flat orphan rate passes.
  *                       Mode A only.
  */
 
@@ -167,6 +167,44 @@ function fetchText(url, timeoutMs = 30_000) {
 // adding a parser dependency.
 // ---------------------------------------------------------------------------
 
+/**
+ * Why a sitemap's XML cannot be trusted as a complete URL list, or `null` when
+ * it can. A child sitemap that the index lists but that is absent, unreadable
+ * or truncated must make the measurement INCONCLUSIVE: skipping it silently
+ * removes a whole URL family from the count (the monolithic
+ * `sitemap-jobs-expired.xml` stayed invisible to the BFS/orphan gates this way).
+ * A closed `<urlset>`/`<sitemapindex>` root proves the file was not cut short.
+ * Same contract in scripts/ci/assert-dist-complete.mjs and
+ * scripts/audit-orphan-pages-in-sitemaps.mjs.
+ * @param {string} xml
+ * @returns {string | null}
+ */
+export function describeSitemapProblem(xml) {
+  if (typeof xml !== 'string' || xml.trim() === '') return 'file is empty';
+  const body = xml.replace(/^\uFEFF/, '');
+  const m = /<(urlset|sitemapindex)\b[^>]*?(\/?)>/i.exec(body);
+  if (!m) return 'malformed XML: no <urlset> or <sitemapindex> root element';
+  if (m[2] === '/') return null; // self-closed, legitimately empty
+  if (!new RegExp(`</${m[1]}\\s*>\\s*$`, 'i').test(body)) {
+    return `malformed XML: </${m[1]}> is missing (truncated file?)`;
+  }
+  return null;
+}
+
+/** Thrown when a sitemap listed in the index cannot be read as a valid sitemap. */
+export class SitemapInconclusiveError extends Error {
+  /** @param {Array<{ name: string; cause: string }>} problems */
+  constructor(problems) {
+    super(
+      `INCONCLUSIVE: ${problems.length} sitemap(s) listed in the sitemap index are unreadable, so the ` +
+        `measurement would silently drop their URLs:\n` +
+        problems.map((p) => `  ${p.name}: ${p.cause}`).join('\n'),
+    );
+    this.name = 'SitemapInconclusiveError';
+    this.problems = problems;
+  }
+}
+
 function extractLocs(xml) {
   const out = [];
   const re = /<loc>\s*([^<\s][^<]*?)\s*<\/loc>/gi;
@@ -228,20 +266,19 @@ async function fetchAllSitemaps() {
   /** @type {Map<string, string>} */
   const canonicalToOriginal = new Map();
 
+  /** @type {Array<{ name: string; cause: string }>} */
+  const problems = [];
   // Sequential to be polite to the host.
   for (const childUrl of childUrls) {
     const name = sitemapNameFromUrl(childUrl);
     let xml;
     if (isLocal) {
-      const localChildPath = join(DIST, name);
+      // Listed in the index but unreadable/absent: INCONCLUSIVE, never skipped.
       try {
-        await access(localChildPath);
-        xml = await readFile(localChildPath, 'utf-8');
+        xml = await readFile(join(DIST, name), 'utf-8');
         process.stderr.write(`[audit]   Reading local ${name} ...\n`);
-      } catch {
-        // Child not on disk — skip rather than fall back to live (mixing
-        // local + live sitemaps would re-introduce the staleness gap).
-        process.stderr.write(`[audit]   Skipping ${name} (not in local dist)\n`);
+      } catch (e) {
+        problems.push({ name, cause: `listed in the index but not readable in local dist (${e.code ?? e.message})` });
         continue;
       }
     } else {
@@ -251,6 +288,11 @@ async function fetchAllSitemaps() {
       } catch (e) {
         throw new Error(`Failed to fetch child sitemap ${childUrl}: ${e.message}`);
       }
+    }
+    const problem = describeSitemapProblem(xml);
+    if (problem) {
+      problems.push({ name, cause: problem });
+      continue;
     }
     const locs = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u)); // exclude nested sitemap entries
     const set = new Set();
@@ -263,6 +305,7 @@ async function fetchAllSitemaps() {
     sitemapsToUrls.set(name, set);
   }
 
+  if (problems.length > 0) throw new SitemapInconclusiveError(problems);
   return { sitemapsToUrls, canonicalToOriginal };
 }
 
@@ -720,9 +763,9 @@ const orphanRatePct = (orphans, total) => (total ? (orphans / total) * 100 : 0);
  * examples (best-effort; falls back to the current full list) so the CI log
  * carries every offending URL — diagnosing without the dist artifact is
  * non-negotiable. Sitemaps absent from the baseline are collected in
- * `unbaselined` (informational only — they never fail the gate, matching the
- * pre-migration behaviour of skipping unbaselined sitemaps; a fresh rebaseline
- * folds them in so the rate ratchet then guards them).
+ * `unbaselined` AND judged against a zero baseline, so a new family with real
+ * orphans regresses (`regressions[].unbaselined === true`) instead of being
+ * skipped; a fresh rebaseline folds it in so the rate ratchet then guards it.
  */
 function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
   if (!baseline) return { regressed: false, regressions: [], unbaselined: [] };
@@ -731,10 +774,17 @@ function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
   const unbaselined = [];
   for (const [name, row] of Object.entries(current.perSitemap)) {
     const curRate = orphanRatePct(row.orphans, row.total);
-    const prev = baseline.perSitemap?.[name];
-    if (!prev) {
+    const baselined = baseline.perSitemap?.[name];
+    // A sitemap family with no baseline entry is judged against a ZERO baseline
+    // (0 orphans, 0%), through the same tolerance as every other family. It used
+    // to be `continue`d here, so a brand-new family (the sharded
+    // `sitemap-jobs-expired-NNN.xml`, 650k orphans) never counted and the gate
+    // said `pass` at current 649,997 vs baseline 1,982. The tolerance still
+    // absorbs noise (rate cap = absPp, count floor = minAbsDelta); the baseline
+    // and thresholds are untouched.
+    const prev = baselined ?? { orphans: 0, total: 0, ratePct: 0, examples: [] };
+    if (!baselined) {
       unbaselined.push({ sitemap: name, orphans: row.orphans, total: row.total, ratePct: Number(curRate.toFixed(2)) });
-      continue;
     }
     // Derive prevRate from the stored ratePct (v2 baseline) or fall back to
     // recomputing from prev.total/orphans (v1 baseline carried both).
@@ -768,6 +818,7 @@ function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
         prevRate: Number(prevRate.toFixed(2)),
         curRate: Number(curRate.toFixed(2)),
         rateCap: Number(rateCap.toFixed(2)),
+        unbaselined: !baselined,
         newOrphans: surfaced,
       });
     }
@@ -908,7 +959,7 @@ async function main() {
         .sort((a, b) => b.ratePct - a.ratePct);
       if (u.length > 0) {
         process.stderr.write(
-          '[gate] note — sitemaps not in baseline (informational):\n' +
+          '[gate] note — sitemaps not in baseline (judged against a zero baseline):\n' +
             u.map((s) => `  ${s.sitemap}: ${s.orphans}/${s.total} (${s.ratePct}%)`).join('\n') +
             '\n',
         );
@@ -940,8 +991,8 @@ async function main() {
         'build. A sitemap fails only when its rate exceeds baseRate*(1+relPct/100)+' +
         'absPp (capped by maxDeltaPp) AND its orphan count grows by more than ' +
         'minAbsDelta — a real internal-link regression burying previously-linked ' +
-        'URLs. Sitemaps absent from the baseline are logged but never fail the ' +
-        'gate; a fresh rebaseline folds them in so the rate ratchet then guards ' +
+        'URLs. Sitemaps absent from the baseline are judged against a zero ' +
+        'baseline (they count); a fresh rebaseline folds them in so the rate ratchet then guards ' +
         'them. Fix orphans via internal links from a hub, never noindex. ' +
         'Rates must only DECREASE going forward (modulo tolerance).',
     };
@@ -968,6 +1019,10 @@ const invokedDirectly = (() => {
 
 if (invokedDirectly) {
   main().catch((err) => {
+    if (err instanceof SitemapInconclusiveError) {
+      process.stderr.write(`[audit] ${err.message}\n[audit] Exit 2 = INCONCLUSIVE (not a pass, not a regression).\n`);
+      process.exit(2);
+    }
     process.stderr.write(`[audit] FATAL: ${err.stack || err.message}\n`);
     process.exit(1);
   });
@@ -979,6 +1034,7 @@ if (invokedDirectly) {
 // ---------------------------------------------------------------------------
 
 export const __test = {
+  describeSitemapProblem,
   bfsReachableFromHome,
   extractAnchorHrefs,
   htmlHasNoindex,

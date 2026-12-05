@@ -47,6 +47,7 @@ interface AuditTestExports {
       prevRate: number;
       curRate: number;
       rateCap: number;
+      unbaselined?: boolean;
       newOrphans: string[];
     }>;
     unbaselined: Array<{ sitemap: string; orphans: number; total: number; ratePct: number }>;
@@ -348,26 +349,46 @@ describe('audit-orphan-pages: --gate=baseline (rate ratchet)', () => {
     expect(lower.regressed).toBe(false);
   });
 
-  it('never fails on a sitemap absent from the baseline — only records it as unbaselined', async () => {
-    // Pre-migration the gate skipped unbaselined sitemaps entirely. The rate
-    // migration preserves that: a brand-new sitemap (even 100% orphaned) is
-    // surfaced for the log but does NOT fail the build — a fresh rebaseline
-    // folds it in, after which the rate ratchet guards it. Avoids turning a
-    // pre-existing tolerated condition (e.g. sitemap-comuni-frontiera at ~95%
-    // orphaned, already accepted by the bfs-depth baseline) into a deploy block.
+  it('counts a sitemap absent from the baseline against a zero baseline (BFS-2)', async () => {
+    // It used to be skipped: a brand-new family (sharded sitemap-jobs-expired-NNN,
+    // ~650k orphans) never counted and the gate said `pass`. It is now judged
+    // like every other sitemap, against 0 orphans / 0%, with the same tolerance.
     const { compareAgainstBaseline } = await loadHelpers();
     const baseline = {
       perSitemap: { 'sitemap-blog.xml': { total: 1000, orphans: 100, ratePct: 10, examples: [] } },
     };
     const cmp = compareAgainstBaseline(
-      { perSitemap: { 'sitemap-new-shard.xml': { total: 320, orphans: 304, examples: [] } } },
+      {
+        perSitemap: {
+          'sitemap-new-shard.xml': { total: 320, orphans: 304, examples: [] },
+          'sitemap-jobs-expired-001.xml': { total: 39000, orphans: 38000, examples: [] },
+        },
+      },
+      baseline,
+      { 'sitemap-new-shard.xml': { orphansList: ['/a', '/b'] } },
+    );
+    expect(cmp.regressed).toBe(true);
+    expect(cmp.regressions.map((r) => r.sitemap).sort()).toEqual(['sitemap-jobs-expired-001.xml', 'sitemap-new-shard.xml']);
+    const shard = cmp.regressions.find((r) => r.sitemap === 'sitemap-new-shard.xml');
+    expect(shard).toMatchObject({ prev: 0, current: 304, prevRate: 0, unbaselined: true });
+    expect(cmp.unbaselined).toHaveLength(2);
+    expect(cmp.unbaselined.find((u) => u.sitemap === 'sitemap-new-shard.xml')?.ratePct).toBe(95);
+  });
+
+  it('keeps the noise floor for an unbaselined sitemap with few or rare orphans', async () => {
+    const { compareAgainstBaseline } = await loadHelpers();
+    const baseline = { perSitemap: {} };
+    const cmp = compareAgainstBaseline(
+      {
+        perSitemap: {
+          'sitemap-tiny.xml': { total: 30, orphans: 10, examples: [] }, // 33%, but <= minAbsDelta
+          'sitemap-big-clean.xml': { total: 100000, orphans: 40, examples: [] }, // >20 orphans, 0.04% <= absPp
+          'sitemap-clean.xml': { total: 50, orphans: 0, examples: [] },
+        },
+      },
       baseline,
     );
     expect(cmp.regressed).toBe(false);
-    expect(cmp.regressions).toHaveLength(0);
-    expect(cmp.unbaselined).toHaveLength(1);
-    expect(cmp.unbaselined[0]?.sitemap).toBe('sitemap-new-shard.xml');
-    expect(cmp.unbaselined[0]?.ratePct).toBe(95);
   });
 
   it('script exits 1 when --gate=baseline runs in Mode B (no dist/)', async () => {

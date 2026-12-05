@@ -135,6 +135,44 @@ function fetchText(url, timeoutMs = 30_000) {
   });
 }
 
+/**
+ * Why a sitemap's XML cannot be trusted as a complete URL list, or `null` when
+ * it can. A child sitemap that the index lists but that is absent, unreadable
+ * or truncated must make the measurement INCONCLUSIVE: skipping it silently
+ * removes a whole URL family from the count (the monolithic
+ * `sitemap-jobs-expired.xml` stayed invisible to the BFS/orphan gates this way).
+ * A closed `<urlset>`/`<sitemapindex>` root proves the file was not cut short.
+ * Same contract in scripts/ci/assert-dist-complete.mjs and
+ * scripts/audit-orphan-pages-in-sitemaps.mjs.
+ * @param {string} xml
+ * @returns {string | null}
+ */
+export function describeSitemapProblem(xml) {
+  if (typeof xml !== 'string' || xml.trim() === '') return 'file is empty';
+  const body = xml.replace(/^\uFEFF/, '');
+  const m = /<(urlset|sitemapindex)\b[^>]*?(\/?)>/i.exec(body);
+  if (!m) return 'malformed XML: no <urlset> or <sitemapindex> root element';
+  if (m[2] === '/') return null; // self-closed, legitimately empty
+  if (!new RegExp(`</${m[1]}\\s*>\\s*$`, 'i').test(body)) {
+    return `malformed XML: </${m[1]}> is missing (truncated file?)`;
+  }
+  return null;
+}
+
+/** Thrown when a sitemap listed in the index cannot be read as a valid sitemap. */
+export class SitemapInconclusiveError extends Error {
+  /** @param {Array<{ name: string; cause: string }>} problems */
+  constructor(problems) {
+    super(
+      `INCONCLUSIVE: ${problems.length} sitemap(s) listed in the sitemap index are unreadable, so the ` +
+        `measurement would silently drop their URLs:\n` +
+        problems.map((p) => `  ${p.name}: ${p.cause}`).join('\n'),
+    );
+    this.name = 'SitemapInconclusiveError';
+    this.problems = problems;
+  }
+}
+
 function extractLocs(xml) {
   const out = [];
   const re = /<loc>\s*([^<\s][^<]*?)\s*<\/loc>/gi;
@@ -184,16 +222,18 @@ async function fetchAllSitemaps() {
   /** @type {Map<string, string>} */
   const canonicalToOriginal = new Map();
 
+  /** @type {Array<{ name: string; cause: string }>} */
+  const problems = [];
   for (const childUrl of childUrls) {
     const name = sitemapNameFromUrl(childUrl);
     let xml;
     if (isLocal) {
-      const localChildPath = join(DIST, name);
+      // Listed in the index but unreadable/absent: INCONCLUSIVE, never skipped
+      // (a sitemap NOT listed in the index is never reached by this loop).
       try {
-        await access(localChildPath);
-        xml = await readFile(localChildPath, 'utf-8');
-      } catch {
-        process.stderr.write(`[audit-bfs-depth]   Skipping ${name} (not in local dist)\n`);
+        xml = await readFile(join(DIST, name), 'utf-8');
+      } catch (e) {
+        problems.push({ name, cause: `listed in the index but not readable in local dist (${e.code ?? e.message})` });
         continue;
       }
     } else {
@@ -202,6 +242,11 @@ async function fetchAllSitemaps() {
       } catch (e) {
         throw new Error(`Failed to fetch child sitemap ${childUrl}: ${e.message}`);
       }
+    }
+    const problem = describeSitemapProblem(xml);
+    if (problem) {
+      problems.push({ name, cause: problem });
+      continue;
     }
     const locs = extractLocs(xml).filter((u) => !/\.xml(\?|$)/i.test(u));
     const set = new Set();
@@ -213,6 +258,7 @@ async function fetchAllSitemaps() {
     }
     sitemapsToUrls.set(name, set);
   }
+  if (problems.length > 0) throw new SitemapInconclusiveError(problems);
   return { sitemapsToUrls, canonicalToOriginal };
 }
 
@@ -798,6 +844,11 @@ const invokedDirectly = (() => {
 
 if (invokedDirectly) {
   main().catch((err) => {
+    if (err instanceof SitemapInconclusiveError) {
+      console.error(`\n[audit-bfs-depth] ${err.message}`);
+      console.error('Exit 2 = INCONCLUSIVE (not a pass, not a regression): fix the dist/sitemap input and re-run.');
+      process.exit(2);
+    }
     console.error('audit-bfs-depth crashed:', err.stack || err.message);
     process.exit(2);
   });
