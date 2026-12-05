@@ -5,7 +5,8 @@ import {
   FUEL_TODAY_SLUG,
 } from '../../build-plugins/shared/fuelRouteSlugs.mjs';
 
-const LEGACY_FUEL_SECTIONS = new Map([
+/** Retired fuel section slugs, each bound to the one locale and fuel it served. */
+export const LEGACY_FUEL_SECTIONS = new Map([
   ['prezzi-benzina-svizzera', { locale: 'it', fuel: 'benzina' }],
   ['prezzi-carburante-svizzera', { locale: 'it', fuel: 'benzina' }],
   ['fuel-prices-switzerland', { locale: 'en', fuel: 'benzina' }],
