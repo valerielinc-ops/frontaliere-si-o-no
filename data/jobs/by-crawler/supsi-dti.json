@@ -877,9 +877,9 @@
       },
       "slugByLocale": {
         "it": "collaboratrice-scientifica-collaboratore-scientifico-supsi-dti-manno",
-        "en": "collaboratrice-scientifica-collaboratore-scientifico-supsi-dti-manno",
-        "de": "collaboratrice-scientifica-collaboratore-scientifico-supsi-dti-manno",
-        "fr": "collaboratrice-scientifica-collaboratore-scientifico-supsi-dti-manno"
+        "en": "scientific-collaborator-scientific-partner-supsi-dti-manno",
+        "de": "wissenschaftlicher-mitarbeiter-wissenschaftlicher-partner-supsi-dti-manno",
+        "fr": "collaborateur-scientifique-partenaire-scientifique-supsi-dti-manno"
       },
       "requirementsByLocale": {
         "it": [
@@ -918,13 +918,16 @@
           "collaboratrice-scientifica-collaboratore-scientifico-supsi-manno"
         ],
         "en": [
-          "collaboratrice-scientifica-collaboratore-scientifico-supsi-manno-l4s85m"
+          "collaboratrice-scientifica-collaboratore-scientifico-supsi-manno-l4s85m",
+          "collaboratrice-scientifica-collaboratore-scientifico-supsi-dti-manno"
         ],
         "de": [
-          "collaboratrice-scientifica-collaboratore-scientifico-supsi-manno-l4s85m"
+          "collaboratrice-scientifica-collaboratore-scientifico-supsi-manno-l4s85m",
+          "collaboratrice-scientifica-collaboratore-scientifico-supsi-dti-manno"
         ],
         "fr": [
-          "collaboratrice-scientifica-collaboratore-scientifico-supsi-manno-l4s85m"
+          "collaboratrice-scientifica-collaboratore-scientifico-supsi-manno-l4s85m",
+          "collaboratrice-scientifica-collaboratore-scientifico-supsi-dti-manno"
         ]
       },
       "previousSlugs": [
@@ -1002,7 +1005,7 @@
         "it": "assistente-per-il-master-in-business-administration-supsi-dti-manno",
         "en": "assistente-per-il-master-in-business-administration-supsi-dti-manno",
         "de": "assistente-per-il-master-in-business-administration-supsi-dti-manno",
-        "fr": "assistente-per-il-master-in-business-administration-supsi-dti-manno"
+        "fr": "maitrise-en-administration-des-affaires-supsi-dti-manno"
       },
       "requirementsByLocale": {
         "it": [
@@ -1039,7 +1042,8 @@
           "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y"
         ],
         "fr": [
-          "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y"
+          "assistente-per-il-master-in-business-administration-supsi-manno-l4s84y",
+          "assistente-per-il-master-in-business-administration-supsi-dti-manno"
         ]
       },
       "previousSlugs": [

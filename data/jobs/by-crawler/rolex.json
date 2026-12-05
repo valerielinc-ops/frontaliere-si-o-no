@@ -11304,12 +11304,12 @@
     },
     {
       "id": "rolex-485d5a7500b8",
-      "slug": "technicien-methodes-h-f-rolex-ch",
+      "slug": "metodo-tecnico-m-f-rolex-geneve",
       "slugByLocale": {
         "fr": "technicien-methodes-h-f-rolex-ch",
-        "it": "technicien-methodes-h-f-rolex-ch",
-        "en": "technicien-methodes-h-f-rolex-ch",
-        "de": "technicien-methodes-h-f-rolex-ch"
+        "it": "metodo-tecnico-m-f-rolex-geneve",
+        "en": "method-technician-m-f-rolex-geneve",
+        "de": "methodentechniker-m-w-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -11370,16 +11370,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:21:35.228Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-10T07:53:51.741Z"
+      "firstSeenAt": "2026-06-10T07:53:51.741Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "technicien-methodes-h-f-rolex-ch"
+        ],
+        "en": [
+          "technicien-methodes-h-f-rolex-ch"
+        ],
+        "de": [
+          "technicien-methodes-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-5c47e20555a7",
-      "slug": "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch",
+      "slug": "responsabile-del-progetto-di-costruzione-e-infrastrutture-m-f-rolex-bienne",
       "slugByLocale": {
         "fr": "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch",
-        "it": "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch",
-        "en": "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch",
-        "de": "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch"
+        "it": "responsabile-del-progetto-di-costruzione-e-infrastrutture-m-f-rolex-bienne",
+        "en": "building-and-infrastructure-project-manager-m-f-rolex-bienne",
+        "de": "projektmanager-gebaude-und-infrastruktur-m-w-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -11440,7 +11451,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:21:34.556Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:34.556Z"
+      "firstSeenAt": "2026-12-04T21:21:34.556Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch"
+        ],
+        "en": [
+          "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch"
+        ],
+        "de": [
+          "responsable-de-projets-batiment-et-infrastructures-h-f-rolex-ch"
+        ]
+      }
     },
     {
       "id": "rolex-6a7c258f8753",

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "ukbb-1f452ed1df2c",
-      "slug": "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel",
+      "slug": "stagista-hr-100-a-tempo-determinato-per-1-anno-universitats-kinderspital-beider-basel-basel",
       "slugByLocale": {
         "de": "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
-        "it": "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel",
-        "en": "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
-        "fr": "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
+        "it": "stagista-hr-100-a-tempo-determinato-per-1-anno-universitats-kinderspital-beider-basel-basel",
+        "en": "hr-intern-100-fixed-term-for-1-year-universitats-kinderspital-beider-basel-basel",
+        "fr": "stagiaire-rh-100-pour-une-duree-determinee-d-un-an-universitats-kinderspital-beider-basel-basel"
       },
       "company": "Universitäts-Kinderspital beider Basel",
       "companyKey": "ukbb",
@@ -58,11 +58,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
+          "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel"
+        ],
+        "en": [
+          "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
+        ],
+        "fr": [
           "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
         ]
       },
       "previousSlugs": [
-        "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel"
+        "hr-praktikant-in-100-befristet-fur-1-jahr-ukbb-basel",
+        "risorse-umane-praktikant-in-100-befristet-per-1-jahr-universitats-kinderspital-beider-basel"
       ],
       "salaryMin": 79000,
       "salaryMax": 110500,

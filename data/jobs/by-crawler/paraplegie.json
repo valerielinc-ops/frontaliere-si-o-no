@@ -3192,12 +3192,12 @@
     },
     {
       "id": "paraplegie-f35fcc79142b",
-      "slug": "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "operatrice-operatore-sociosanitario-a-ips-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-ips-paraplegie-nottwil",
-        "it": "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil",
-        "en": "fachfrau-mann-gesundheit-ips-paraplegie-nottwil",
-        "fr": "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
+        "it": "operatrice-operatore-sociosanitario-a-ips-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "healthcare-specialist-icu-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-en-unite-de-soins-intensifs-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -3245,11 +3245,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-ips-paraplegie-nottwil",
+          "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-ips-paraplegie-nottwil"
+        "fachfrau-mann-gesundheit-ips-paraplegie-nottwil",
+        "fachfrau-mann-gesundheit-ips-schweizer-paraplegiker-gruppe-nottwil"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,

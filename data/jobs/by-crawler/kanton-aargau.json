@@ -1174,12 +1174,12 @@
     },
     {
       "id": "kanton-aargau-d10765489a90",
-      "slug": "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch",
+      "slug": "personale-personale-compensazione-disoccupazione-100-kanton-aargau-aarau-7f8679",
       "slugByLocale": {
         "de": "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch",
-        "it": "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch",
-        "en": "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch",
-        "fr": "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch"
+        "it": "personale-personale-compensazione-disoccupazione-100-kanton-aargau-aarau-7f8679",
+        "en": "personnel-personnel-unemployment-compensation-100-kanton-aargau-aarau-7f8679",
+        "fr": "personnel-personnel-indemnite-de-chomage-100-kanton-aargau-aarau-7f8679"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -1242,7 +1242,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-11-04T09:27:00.276Z"
+      "firstSeenAt": "2026-11-04T09:27:00.276Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "sachbearbeiterin-sachbearbeiter-arbeitslosenentschadigung-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-fda7a31591de",
@@ -7069,12 +7080,12 @@
     },
     {
       "id": "kanton-aargau-baafbc0ea93f",
-      "slug": "mediothekarin-mediothekar-35-kanton-aargau-ch",
+      "slug": "bibliotecaria-bibliotecario-35-kanton-aargau-baden",
       "slugByLocale": {
         "de": "mediothekarin-mediothekar-35-kanton-aargau-ch",
-        "it": "mediothekarin-mediothekar-35-kanton-aargau-ch",
-        "en": "mediothekarin-mediothekar-35-kanton-aargau-ch",
-        "fr": "mediothekarin-mediothekar-35-kanton-aargau-ch"
+        "it": "bibliotecaria-bibliotecario-35-kanton-aargau-baden",
+        "en": "media-librarian-35-kanton-aargau-baden",
+        "fr": "mediathecaire-35-kanton-aargau-baden"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -7137,7 +7148,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:37:08.136Z"
+      "firstSeenAt": "2026-12-04T21:37:08.136Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mediothekarin-mediothekar-35-kanton-aargau-ch"
+        ],
+        "en": [
+          "mediothekarin-mediothekar-35-kanton-aargau-ch"
+        ],
+        "fr": [
+          "mediothekarin-mediothekar-35-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-902af89257d9",

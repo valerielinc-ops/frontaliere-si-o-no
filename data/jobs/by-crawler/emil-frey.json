@@ -6437,12 +6437,12 @@
     },
     {
       "id": "emil-frey-5fec69e48742",
-      "slug": "key-account-manager-emil-frey-basel",
+      "slug": "gestione-account-chiave-emil-frey-basel",
       "slugByLocale": {
         "de": "key-account-manager-emil-frey-basel",
-        "it": "key-account-manager-emil-frey-basel",
+        "it": "gestione-account-chiave-emil-frey-basel",
         "en": "key-account-manager-emil-frey-basel",
-        "fr": "key-account-manager-emil-frey-basel"
+        "fr": "gestionnaire-de-compte-cle-emil-frey-basel"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6505,7 +6505,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:16:55.392Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:16:55.392Z"
+      "firstSeenAt": "2026-12-04T21:16:55.392Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "key-account-manager-emil-frey-basel"
+        ],
+        "fr": [
+          "key-account-manager-emil-frey-basel"
+        ]
+      }
     },
     {
       "id": "emil-frey-dcc3f4249088",
@@ -6513,8 +6521,8 @@
       "slugByLocale": {
         "de": "leiter-verkauf-mitglied-der-geschaftsleitung-emil-frey-safenwil",
         "it": "leiter-vendita-mitglied-der-geschaftsleitung-emil-frey-safenwil",
-        "en": "leiter-verkauf-mitglied-der-geschaftsleitung-emil-frey-safenwil",
-        "fr": "leiter-verkauf-mitglied-der-geschaftsleitung-emil-frey-safenwil"
+        "en": "head-of-sales-member-of-executive-management-emil-frey-safenwil",
+        "fr": "responsable-des-ventes-membre-de-la-direction-emil-frey-safenwil"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6563,6 +6571,12 @@
       "previousSlugsByLocale": {
         "it": [
           "leiter-verkauf-mitglied-der-geschaftsleitung-emil-frey-safenwil"
+        ],
+        "en": [
+          "leiter-verkauf-mitglied-der-geschaftsleitung-emil-frey-safenwil"
+        ],
+        "fr": [
+          "leiter-verkauf-mitglied-der-geschaftsleitung-emil-frey-safenwil"
         ]
       },
       "previousSlugs": [
@@ -6588,12 +6602,12 @@
     },
     {
       "id": "emil-frey-1fbf017e0293",
-      "slug": "kundendienstberater-in-emil-frey-schlieren",
+      "slug": "consulente-del-servizio-clienti-emil-frey-schlieren",
       "slugByLocale": {
         "de": "kundendienstberater-in-emil-frey-schlieren",
-        "it": "kundendienstberater-in-emil-frey-schlieren",
-        "en": "kundendienstberater-in-emil-frey-schlieren",
-        "fr": "kundendienstberater-in-emil-frey-schlieren"
+        "it": "consulente-del-servizio-clienti-emil-frey-schlieren",
+        "en": "customer-service-advisor-emil-frey-schlieren",
+        "fr": "conseiller-conseillere-du-service-clientele-emil-frey-schlieren"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6655,16 +6669,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:16:55.388Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:16:55.388Z"
+      "firstSeenAt": "2026-12-04T21:16:55.388Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundendienstberater-in-emil-frey-schlieren"
+        ],
+        "en": [
+          "kundendienstberater-in-emil-frey-schlieren"
+        ],
+        "fr": [
+          "kundendienstberater-in-emil-frey-schlieren"
+        ]
+      }
     },
     {
       "id": "emil-frey-5fe10aa61f6f",
-      "slug": "polygraf-emil-frey-zurich",
+      "slug": "poligrafo-emil-frey-zurich",
       "slugByLocale": {
         "de": "polygraf-emil-frey-zurich",
-        "it": "polygraf-emil-frey-zurich",
-        "en": "polygraf-emil-frey-zurich",
-        "fr": "polygraf-emil-frey-zurich"
+        "it": "poligrafo-emil-frey-zurich",
+        "en": "polygraph-emil-frey-zurich",
+        "fr": "polygraphe-emil-frey-zurich"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -6726,7 +6751,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:16:55.367Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:16:55.367Z"
+      "firstSeenAt": "2026-12-04T21:16:55.367Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polygraf-emil-frey-zurich"
+        ],
+        "en": [
+          "polygraf-emil-frey-zurich"
+        ],
+        "fr": [
+          "polygraf-emil-frey-zurich"
+        ]
+      }
     },
     {
       "id": "emil-frey-5fd66d63b7bb",

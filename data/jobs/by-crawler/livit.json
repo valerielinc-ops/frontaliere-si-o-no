@@ -1518,11 +1518,11 @@
     },
     {
       "id": "livit-9f91e9fd93ac",
-      "slug": "assistant-e-gerance-jusqu-au-30-06-2027-livit-geneve",
+      "slug": "assistente-direttore-fino-al-30-06-2027-livit-ag-geneve",
       "slugByLocale": {
         "fr": "assistant-e-gerance-jusqu-au-30-06-2027-livit-geneve",
-        "it": "assistant-e-gerance-jusqu-au-30-06-2027-livit-geneve",
-        "en": "assistant-e-gerance-jusqu-au-30-06-2027-livit-geneve",
+        "it": "assistente-direttore-fino-al-30-06-2027-livit-ag-geneve",
+        "en": "assistant-director-until-30-06-2027-livit-ag-geneve",
         "de": "assistant-e-gerance-jusqu-au-30-06-2027-livit-geneve"
       },
       "company": "Livit AG",
@@ -1596,16 +1596,24 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T22:00:54.329Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T22:00:54.329Z"
+      "firstSeenAt": "2026-12-04T22:00:54.329Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-gerance-jusqu-au-30-06-2027-livit-geneve"
+        ],
+        "en": [
+          "assistant-e-gerance-jusqu-au-30-06-2027-livit-geneve"
+        ]
+      }
     },
     {
       "id": "livit-0d3446170250",
-      "slug": "assistant-e-gerance-livit-geneve",
+      "slug": "assistente-livit-ag-geneve",
       "slugByLocale": {
         "fr": "assistant-e-gerance-livit-geneve",
-        "it": "assistant-e-gerance-livit-geneve",
+        "it": "assistente-livit-ag-geneve",
         "en": "assistant-e-gerance-livit-geneve",
-        "de": "assistant-e-gerance-livit-geneve"
+        "de": "assistent-e-gerance-livit-ag-geneve"
       },
       "company": "Livit AG",
       "companyKey": "livit",
@@ -1678,7 +1686,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T22:00:54.316Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T22:00:54.316Z"
+      "firstSeenAt": "2026-12-04T22:00:54.316Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-gerance-livit-geneve"
+        ],
+        "de": [
+          "assistant-e-gerance-livit-geneve"
+        ]
+      }
     }
   ]
 }

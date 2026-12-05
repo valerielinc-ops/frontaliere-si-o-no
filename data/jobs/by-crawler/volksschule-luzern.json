@@ -2387,12 +2387,12 @@
     },
     {
       "id": "volksschule-luzern-f9c82f0e0607",
-      "slug": "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-o-40-volksschule-stadt-luzern",
+      "slug": "educatore-trice-sociale-hf-fh-uni-assistenza-moosmatt-circa-30-o-40-volksschule-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern",
-        "it": "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-o-40-volksschule-stadt-luzern",
-        "en": "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern",
-        "fr": "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern"
+        "it": "educatore-trice-sociale-hf-fh-uni-assistenza-moosmatt-circa-30-o-40-volksschule-stadt-luzern-luzern",
+        "en": "social-pedagogue-hf-fh-uni-care-moosmatt-approximately-30-or-40-volksschule-stadt-luzern-luzern",
+        "fr": "educateur-trice-social-e-hf-fh-uni-accompagnement-moosmatt-environ-30-ou-40-volksschule-stadt-luzern-luzern"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -2440,11 +2440,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern",
+          "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-o-40-volksschule-stadt-luzern"
+        ],
+        "en": [
+          "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern"
+        ],
+        "fr": [
           "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern"
         ]
       },
       "previousSlugs": [
-        "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern"
+        "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-oder-40-volksschule-luzern-luzern",
+        "sozialpadagog-in-hf-fh-uni-betreuung-moosmatt-zirka-30-o-40-volksschule-stadt-luzern"
       ],
       "salaryMin": 23800,
       "salaryMax": 44000,

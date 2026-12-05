@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "barockjob-2d00a72cdeec",
-      "slug": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
+      "slug": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
       "slugByLocale": {
         "de": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
-        "it": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
-        "en": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
-        "fr": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
+        "it": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
+        "en": "carrosserie-painter-painter-in-barock-job-ag-solothurn-ch-so",
+        "fr": "carrosserie-peintre-peintre-en-barock-job-ag-solothurn-ch-so"
       },
       "company": "Barock Job AG",
       "companyKey": "barockjob",
@@ -76,9 +76,6 @@
         "anlagen-und-apparatebauer-in-oder-metallbauer-in-fur-den-bereich-spezialprojekte-80-100",
         "anlagen-und-apparatebauer-80-100-olten-ch-so-barockjob-ch",
         "aussendienstmitarbeiter-in-bern-ch-be-barockjob-ch",
-        "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
-        "carrosserie-painter-painter-in-barock-job-ag-solothurn-ch-so",
-        "carrosserie-peintre-peintre-en-barock-job-ag-solothurn-ch-so",
         "carrosserie-pittore-painter-in-barock-job-ag-solothurn",
         "carrosserie-painter-painter-in-barock-job-ag-solothurn",
         "carrosserie-peintre-peintre-en-barock-job-ag-solothurn",
@@ -104,17 +101,17 @@
           "automatikmonteur-elektromonteur-automatiker-solothurn-ch-so-barockjob-ch",
           "anlagen-und-apparatebauer-in-oder-metallbauer-in-fur-den-bereich-spezialprojekte-80-100",
           "anlagen-und-apparatebauer-80-100-olten-ch-so-barockjob-ch",
-          "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
           "carrosserie-pittore-painter-in-barock-job-ag-solothurn",
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
           "betriebsmechaniker-unterhaltsmechaniker-olten-ch-so-barockjob-ch",
-          "meccanico-operativo-meccanica-di-mantenimento-barock-job-ag-olten-ch-so"
+          "meccanico-operativo-meccanica-di-mantenimento-barock-job-ag-olten-ch-so",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ],
         "en": [
-          "carrosserie-painter-painter-in-barock-job-ag-solothurn-ch-so",
           "carrosserie-painter-painter-in-barock-job-ag-solothurn",
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
-          "operational-mechanic-maintenance-mechanic-barock-job-ag-olten-ch-so"
+          "operational-mechanic-maintenance-mechanic-barock-job-ag-olten-ch-so",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ],
         "de": [
           "anlagen-und-apparatebauer-80-100-langenthal-ch-be-barockjob-ch",
@@ -138,10 +135,10 @@
           "betriebsmechaniker-unterhaltsmechaniker-olten-ch-so-barockjob-ch"
         ],
         "fr": [
-          "carrosserie-peintre-peintre-en-barock-job-ag-solothurn-ch-so",
           "carrosserie-peintre-peintre-en-barock-job-ag-solothurn",
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
-          "mecanicien-operationnel-mecanicien-de-maintenance-barock-job-ag-olten-ch-so"
+          "mecanicien-operationnel-mecanicien-de-maintenance-barock-job-ag-olten-ch-so",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ]
       },
       "salaryMin": 68500,

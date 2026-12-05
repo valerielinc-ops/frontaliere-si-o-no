@@ -2666,12 +2666,12 @@
     },
     {
       "id": "spital-muri-00699e022b82",
-      "slug": "mitarbeiterin-collaboratore-trice-ops-versorgungslogistik-jobsharing-moglich-spital-muri-ag",
+      "slug": "addetta-addetto-alla-logistica-di-approvvigionamento-ops-possibilita-di-condivisione-del-lavoro-spital-muri-muri-ag",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag",
-        "it": "mitarbeiterin-collaboratore-trice-ops-versorgungslogistik-jobsharing-moglich-spital-muri-ag",
-        "en": "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag",
-        "fr": "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag"
+        "it": "addetta-addetto-alla-logistica-di-approvvigionamento-ops-possibilita-di-condivisione-del-lavoro-spital-muri-muri-ag",
+        "en": "employee-ops-supply-logistics-job-sharing-possible-spital-muri-muri-ag",
+        "fr": "employe-ops-logistique-d-approvisionnement-partage-d-emploi-possible-spital-muri-muri-ag"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2722,11 +2722,19 @@
       "pensum": "50 - 100%",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag",
+          "mitarbeiterin-collaboratore-trice-ops-versorgungslogistik-jobsharing-moglich-spital-muri-ag"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag"
+        "mitarbeiterin-mitarbeiter-ops-versorgungslogistik-jobsharing-moglich-spital-muri-muri-ag",
+        "mitarbeiterin-collaboratore-trice-ops-versorgungslogistik-jobsharing-moglich-spital-muri-ag"
       ],
       "salaryMin": 62000,
       "salaryMax": 94000,
@@ -2749,12 +2757,12 @@
     },
     {
       "id": "spital-muri-071a54e0d529",
-      "slug": "mitarbeiterin-addetto-a-alla-logistica-jobsharing-moglich-con-schwerpunkt-transportlogistik-spital-muri-ag",
+      "slug": "addetta-addetto-alla-logistica-possibilita-di-condivisione-del-lavoro-con-specializzazione-in-logistica-dei-trasporti",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik",
-        "it": "mitarbeiterin-addetto-a-alla-logistica-jobsharing-moglich-con-schwerpunkt-transportlogistik-spital-muri-ag",
-        "en": "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik",
-        "fr": "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik"
+        "it": "addetta-addetto-alla-logistica-possibilita-di-condivisione-del-lavoro-con-specializzazione-in-logistica-dei-trasporti",
+        "en": "employee-logistics-job-sharing-possible-with-focus-on-transport-logistics-spital-muri-muri-ag",
+        "fr": "logistique-des-employes-partage-d-emplois-possible-en-mettant-l-accent-sur-la-logistique-des-transports-spital-muri-muri"
       },
       "company": "Spital Muri",
       "companyKey": "spital-muri",
@@ -2805,11 +2813,19 @@
       "pensum": "50 - 100%",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik",
+          "mitarbeiterin-addetto-a-alla-logistica-jobsharing-moglich-con-schwerpunkt-transportlogistik-spital-muri-ag"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik"
+        "mitarbeiterin-mitarbeiter-logistik-jobsharing-moglich-mit-schwerpunkt-transportlogistik",
+        "mitarbeiterin-addetto-a-alla-logistica-jobsharing-moglich-con-schwerpunkt-transportlogistik-spital-muri-ag"
       ],
       "salaryMin": 64500,
       "salaryMax": 110000,

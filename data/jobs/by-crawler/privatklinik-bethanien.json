@@ -1039,12 +1039,12 @@
     },
     {
       "id": "privatklinik-bethanien-c0fff0697190",
-      "slug": "sachbearbeiter-in-patientenadministration-privatklinik-bethanien",
+      "slug": "impiegato-a-dell-amministrazione-pazienti-privatklinik-bethanien-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-patientenadministration-privatklinik-bethanien",
-        "it": "sachbearbeiter-in-patientenadministration-privatklinik-bethanien",
-        "en": "sachbearbeiter-in-patientenadministration-privatklinik-bethanien",
-        "fr": "sachbearbeiter-in-patientenadministration-privatklinik-bethanien"
+        "it": "impiegato-a-dell-amministrazione-pazienti-privatklinik-bethanien-zurich",
+        "en": "patient-administration-clerk-privatklinik-bethanien-zurich",
+        "fr": "gestionnaire-de-l-administration-des-patients-privatklinik-bethanien-zurich"
       },
       "company": "Privatklinik Bethanien",
       "companyKey": "privatklinik-bethanien",
@@ -1105,7 +1105,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:18:37.210Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:37.210Z"
+      "firstSeenAt": "2026-12-04T21:18:37.210Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-patientenadministration-privatklinik-bethanien"
+        ],
+        "en": [
+          "sachbearbeiter-in-patientenadministration-privatklinik-bethanien"
+        ],
+        "fr": [
+          "sachbearbeiter-in-patientenadministration-privatklinik-bethanien"
+        ]
+      }
     },
     {
       "id": "privatklinik-bethanien-dd2379e11b44",
@@ -1356,12 +1367,12 @@
     },
     {
       "id": "privatklinik-bethanien-d69d2d5c97a7",
-      "slug": "collaboratore-trice-in-patientenservice-privatklinik-bethanien-zurich",
+      "slug": "addetto-a-al-servizio-pazienti-privatklinik-bethanien-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-patientenservice-privatklinik-bethanien",
-        "it": "collaboratore-trice-in-patientenservice-privatklinik-bethanien-zurich",
-        "en": "mitarbeiter-in-patientenservice-privatklinik-bethanien",
-        "fr": "mitarbeiter-in-patientenservice-privatklinik-bethanien"
+        "it": "addetto-a-al-servizio-pazienti-privatklinik-bethanien-zurich",
+        "en": "patient-service-representative-privatklinik-bethanien-zurich",
+        "fr": "collaborateur-collaboratrice-du-service-aux-patients-privatklinik-bethanien-zurich"
       },
       "company": "Privatklinik Bethanien",
       "companyKey": "privatklinik-bethanien",
@@ -1408,11 +1419,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-patientenservice-privatklinik-bethanien",
+          "collaboratore-trice-in-patientenservice-privatklinik-bethanien-zurich"
+        ],
+        "en": [
+          "mitarbeiter-in-patientenservice-privatklinik-bethanien"
+        ],
+        "fr": [
           "mitarbeiter-in-patientenservice-privatklinik-bethanien"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-patientenservice-privatklinik-bethanien"
+        "mitarbeiter-in-patientenservice-privatklinik-bethanien",
+        "collaboratore-trice-in-patientenservice-privatklinik-bethanien-zurich"
       ],
       "salaryMin": 91500,
       "salaryMax": 128000,

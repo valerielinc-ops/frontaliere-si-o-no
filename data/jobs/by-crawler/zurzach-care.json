@@ -6166,12 +6166,12 @@
     },
     {
       "id": "zurzach-care-00959dd45569",
-      "slug": "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald",
+      "slug": "medico-massaggiatore-massaggiatore-su-base-oraria-zurzach-care-braunwald",
       "slugByLocale": {
         "de": "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald",
-        "it": "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald",
-        "en": "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald",
-        "fr": "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald"
+        "it": "medico-massaggiatore-massaggiatore-su-base-oraria-zurzach-care-braunwald",
+        "en": "medical-masseur-masseur-on-an-hourly-basis-zurzach-care-braunwald",
+        "fr": "medical-masseur-masseur-sur-une-base-horaire-zurzach-care-braunwald"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6233,16 +6233,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:08.830Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:08.830Z"
+      "firstSeenAt": "2026-12-04T21:21:08.830Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald"
+        ],
+        "en": [
+          "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald"
+        ],
+        "fr": [
+          "medizinische-r-masseurin-masseur-auf-stundenbasis-zurzach-care-braunwald"
+        ]
+      }
     },
     {
       "id": "zurzach-care-665bfdbfbde2",
-      "slug": "physiotherapeutin-physiotherapeut-zurzach-care-baden",
+      "slug": "fisioterapista-fisioterapista-zurzach-care-baden",
       "slugByLocale": {
         "de": "physiotherapeutin-physiotherapeut-zurzach-care-baden",
-        "it": "physiotherapeutin-physiotherapeut-zurzach-care-baden",
-        "en": "physiotherapeutin-physiotherapeut-zurzach-care-baden",
-        "fr": "physiotherapeutin-physiotherapeut-zurzach-care-baden"
+        "it": "fisioterapista-fisioterapista-zurzach-care-baden",
+        "en": "physiotherapist-physiotherapist-zurzach-care-baden",
+        "fr": "physiotherapeute-physiotherapiste-zurzach-care-baden"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6304,15 +6315,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:08.257Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:08.257Z"
+      "firstSeenAt": "2026-12-04T21:21:08.257Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeutin-physiotherapeut-zurzach-care-baden"
+        ],
+        "en": [
+          "physiotherapeutin-physiotherapeut-zurzach-care-baden"
+        ],
+        "fr": [
+          "physiotherapeutin-physiotherapeut-zurzach-care-baden"
+        ]
+      }
     },
     {
       "id": "zurzach-care-698b90d5cf1c",
-      "slug": "medizinische-r-masseurin-masseur-50-zurzach-care-baden",
+      "slug": "medico-massaggiatore-massaggiatore-50-zurzach-care-baden",
       "slugByLocale": {
         "de": "medizinische-r-masseurin-masseur-50-zurzach-care-baden",
-        "it": "medizinische-r-masseurin-masseur-50-zurzach-care-baden",
-        "en": "medizinische-r-masseurin-masseur-50-zurzach-care-baden",
+        "it": "medico-massaggiatore-massaggiatore-50-zurzach-care-baden",
+        "en": "medical-masseur-masseur-50-zurzach-care-baden",
         "fr": "medizinische-r-masseurin-masseur-50-zurzach-care-baden"
       },
       "company": "ZURZACH Care",
@@ -6375,16 +6397,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:07.704Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:07.704Z"
+      "firstSeenAt": "2026-12-04T21:21:07.704Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-masseurin-masseur-50-zurzach-care-baden"
+        ],
+        "en": [
+          "medizinische-r-masseurin-masseur-50-zurzach-care-baden"
+        ]
+      }
     },
     {
       "id": "zurzach-care-d4ec6d0a7033",
-      "slug": "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden",
+      "slug": "terapista-fisica-80-100-centro-ambulatorio-zurzach-care-baden",
       "slugByLocale": {
         "de": "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden",
-        "it": "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden",
-        "en": "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden",
-        "fr": "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden"
+        "it": "terapista-fisica-80-100-centro-ambulatorio-zurzach-care-baden",
+        "en": "physical-therapist-80-100-ambulatory-centre-zurzach-care-baden",
+        "fr": "physiotherapeute-80-centre-ambulatoire-100-zurzach-care-baden"
       },
       "company": "ZURZACH Care",
       "companyKey": "zurzach-care",
@@ -6446,7 +6476,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:07.135Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:07.135Z"
+      "firstSeenAt": "2026-12-04T21:21:07.135Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden"
+        ],
+        "en": [
+          "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden"
+        ],
+        "fr": [
+          "physiotherapeutin-physiotherapeut-80-100-ambulantes-zentrum-zurzach-care-baden"
+        ]
+      }
     },
     {
       "id": "zurzach-care-d397b4b0333d",

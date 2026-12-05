@@ -339,12 +339,12 @@
     },
     {
       "id": "spital-zollikerberg-6e2d413aa7fb",
-      "slug": "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
+      "slug": "area-medica-della-clinica-femminile-sub-assistante-sub-assista-spital-zollikerberg-zollikerberg",
       "slugByLocale": {
         "de": "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
-        "it": "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
-        "en": "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
-        "fr": "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        "it": "area-medica-della-clinica-femminile-sub-assistante-sub-assista-spital-zollikerberg-zollikerberg",
+        "en": "sub-assistant-sub-assistant-women-s-clinic-medical-area-spital-zollikerberg-zollikerberg",
+        "fr": "sous-assistant-sous-assistant-centre-medical-pour-femmes-spital-zollikerberg-zollikerberg"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -406,16 +406,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:12:36.692Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:12:36.692Z"
+      "firstSeenAt": "2026-12-04T21:12:36.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        ],
+        "en": [
+          "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        ],
+        "fr": [
+          "unterassistentin-unterassistent-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        ]
+      }
     },
     {
       "id": "spital-zollikerberg-834f26518360",
-      "slug": "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
+      "slug": "assistente-medico-assistente-medico-clinica-femminile-unita-medica-spital-zollikerberg-zollikerberg",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
-        "it": "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
-        "en": "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg",
-        "fr": "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        "it": "assistente-medico-assistente-medico-clinica-femminile-unita-medica-spital-zollikerberg-zollikerberg",
+        "en": "assistant-doctor-assistant-doctor-women-s-clinic-medical-unit-spital-zollikerberg-zollikerberg",
+        "fr": "medecin-adjoint-medecin-adjoint-unite-medicale-des-cliniques-pour-femmes-spital-zollikerberg-zollikerberg"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -477,7 +488,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:12:36.689Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:12:36.689Z"
+      "firstSeenAt": "2026-12-04T21:12:36.689Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-frauenklinik-arztbereich-spital-zollikerberg-zollikerberg"
+        ]
+      }
     },
     {
       "id": "spital-zollikerberg-815e606d9dd8",

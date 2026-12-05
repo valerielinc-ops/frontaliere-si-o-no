@@ -1954,7 +1954,7 @@
       "slug": "galenica-galenica-ag-assistant-assistante-en-pharmacie-f-h-d-biel-bienne",
       "slugByLocale": {
         "it": "galenica-galenica-ag-assistant-assistante-en-pharmacie-f-h-d-biel-bienne",
-        "en": "galenica-galenica-ag-assistant-assistante-en-pharmacie-f-h-d-biel-bienne",
+        "en": "pharmacy-assistant-m-f-d-galenica-ag-galenica-biel-bienne",
         "de": "galenica-galenica-ag-assistant-assistante-en-pharmacie-f-h-d-biel-bienne",
         "fr": "galenica-galenica-ag-assistant-assistante-en-pharmacie-f-h-d-biel-bienne"
       },
@@ -1987,7 +1987,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:18:49.124Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:49.124Z"
+      "firstSeenAt": "2026-12-04T21:18:49.124Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "galenica-galenica-ag-assistant-assistante-en-pharmacie-f-h-d-biel-bienne"
+        ]
+      }
     },
     {
       "title": "Assistant / Assistante en pharmacie (f/h/d)",
@@ -2705,12 +2710,12 @@
       "postedDate": "",
       "source": "company-website",
       "sourceLang": "de",
-      "slug": "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee",
+      "slug": "assistente-farmaceutico-assistente-farmaceutico-m-f-d-galenica-ag-galenica-munchenbuchsee",
       "slugByLocale": {
-        "it": "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee",
-        "en": "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee",
+        "it": "assistente-farmaceutico-assistente-farmaceutico-m-f-d-galenica-ag-galenica-munchenbuchsee",
+        "en": "pharmaceutical-assistant-pharmaceutical-assistant-m-f-d-galenica-ag-galenica-munchenbuchsee",
         "de": "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee",
-        "fr": "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee"
+        "fr": "assistant-pharmaceutique-assistant-pharmaceutique-h-f-d-galenica-ag-galenica-munchenbuchsee"
       },
       "titleByLocale": {
         "it": "Assistente farmaceutico / Assistente farmaceutico (m/f/d)",
@@ -2741,7 +2746,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:18:49.124Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:49.124Z"
+      "firstSeenAt": "2026-12-04T21:18:49.124Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee"
+        ],
+        "en": [
+          "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee"
+        ],
+        "fr": [
+          "galenica-galenica-ag-pharma-assistent-pharma-assistentin-w-m-d-munchenbuchsee"
+        ]
+      }
     },
     {
       "title": "Apotheker / Apothekerin (w/m/d)",
@@ -5517,12 +5533,12 @@
       "postedDate": "",
       "source": "company-website",
       "sourceLang": "de",
-      "slug": "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern",
+      "slug": "assistente-farmaceutico-assistente-farmaceutico-m-f-d-galenica-galenica-luzern",
       "slugByLocale": {
-        "it": "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern",
-        "en": "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern",
+        "it": "assistente-farmaceutico-assistente-farmaceutico-m-f-d-galenica-galenica-luzern",
+        "en": "pharmaceutical-assistant-pharmaceutical-assistant-m-f-d-galenica-galenica-luzern",
         "de": "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern",
-        "fr": "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern"
+        "fr": "assistant-pharmaceutique-assistant-pharmaceutique-h-f-d-galenica-galenica-luzern"
       },
       "titleByLocale": {
         "it": "Assistente farmaceutico / Assistente farmaceutico (m/f/d)",
@@ -5553,7 +5569,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:18:49.124Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:49.124Z"
+      "firstSeenAt": "2026-12-04T21:18:49.124Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern"
+        ],
+        "en": [
+          "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern"
+        ],
+        "fr": [
+          "galenica-galenica-pharma-assitent-pharma-assitentin-w-m-d-luzern"
+        ]
+      }
     },
     {
       "title": "Assistant / Assistante en pharmacie (f/h/d)",
@@ -9248,11 +9275,11 @@
       "postedDate": "",
       "source": "company-website",
       "sourceLang": "fr",
-      "slug": "pharmacien-pharmacienne-gerant-e-m-w-d-galenica-ag-galenica-tavannes",
+      "slug": "pharmacien-pharmacienne-gerant-e-f-m-d-galenica-ag-galenica-tavannes",
       "slugByLocale": {
         "it": "pharmacien-pharmacienne-gerant-e-f-m-d-galenica-ag-galenica-tavannes",
-        "en": "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes",
-        "de": "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes",
+        "en": "pharmacist-pharmacist-managing-director-m-f-d-galenica-ag-galenica-tavannes",
+        "de": "apotheker-apotheker-geschaftsfuhrer-m-w-d-galenica-ag-galenica-tavannes",
         "fr": "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes"
       },
       "titleByLocale": {
@@ -9266,11 +9293,19 @@
       "id": "galenica-46d8711f8d73",
       "previousSlugsByLocale": {
         "it": [
+          "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes",
+          "pharmacien-pharmacienne-gerant-e-m-w-d-galenica-ag-galenica-tavannes"
+        ],
+        "en": [
+          "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes"
+        ],
+        "de": [
           "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes"
         ]
       },
       "previousSlugs": [
-        "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes"
+        "galenica-galenica-ag-pharmacien-pharmacienne-gerant-e-f-h-d-tavannes",
+        "pharmacien-pharmacienne-gerant-e-m-w-d-galenica-ag-galenica-tavannes"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

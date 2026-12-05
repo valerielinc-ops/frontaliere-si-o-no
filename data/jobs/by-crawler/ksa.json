@@ -9344,12 +9344,12 @@
     },
     {
       "id": "ksa-af1f4bd156c8",
-      "slug": "pflegehelfer-in-ksa-ch",
+      "slug": "assistente-di-cura-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "pflegehelfer-in-ksa-ch",
-        "it": "pflegehelfer-in-ksa-ch",
-        "en": "pflegehelfer-in-ksa-ch",
-        "fr": "pflegehelfer-in-ksa-ch"
+        "it": "assistente-di-cura-kantonsspital-aarau-ksa-aarau",
+        "en": "nursing-assistant-kantonsspital-aarau-ksa-aarau",
+        "fr": "auxiliaire-de-soins-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9412,7 +9412,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:13:25.031Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:13:25.031Z"
+      "firstSeenAt": "2026-12-04T21:13:25.031Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-ksa-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-ksa-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-ksa-ch"
+        ]
+      }
     },
     {
       "id": "ksa-ada5f67f49cd",

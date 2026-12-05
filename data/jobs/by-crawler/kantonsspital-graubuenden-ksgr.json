@@ -26,10 +26,10 @@
       "employmentType": "100 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-04T21:41:12.261Z",
-      "slug": "operative-r-einkaufer-in-kantonsspital-graubunden-chur",
+      "slug": "operativo-r-acquirente-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "operative-r-einkaufer-in-kantonsspital-graubunden-chur",
-        "it": "operative-r-einkaufer-in-kantonsspital-graubunden-chur",
+        "it": "operativo-r-acquirente-kantonsspital-graubunden-chur",
         "en": "operative-r-einkaufer-in-kantonsspital-graubunden-chur",
         "fr": "operative-r-einkaufer-in-kantonsspital-graubunden-chur"
       },
@@ -65,7 +65,12 @@
       "salaryMax": 114000,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-04T21:41:12.261Z"
+      "firstSeenAt": "2026-12-04T21:41:12.261Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operative-r-einkaufer-in-kantonsspital-graubunden-chur"
+        ]
+      }
     },
     {
       "id": "10282125",

@@ -2981,8 +2981,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-zweite-chance-markt-50-100-ikea-ch",
         "it": "collaboratore-trice-zweite-chance-markt-50-100-ikea-spreitenbach",
-        "en": "mitarbeiter-in-zweite-chance-markt-50-100-ikea-ch",
-        "fr": "mitarbeiter-in-zweite-chance-markt-50-100-ikea-ch"
+        "en": "employee-second-chance-market-50-100-ikea-spreitenbach-aargau",
+        "fr": "collaborateur-trice-du-marche-de-la-seconde-chance-50-100-ikea-spreitenbach-aargau"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -3029,6 +3029,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-zweite-chance-markt-50-100-ikea-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-zweite-chance-markt-50-100-ikea-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-zweite-chance-markt-50-100-ikea-ch"
         ]
       },

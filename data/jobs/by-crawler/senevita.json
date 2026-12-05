@@ -14099,12 +14099,12 @@
     },
     {
       "id": "senevita-c0e7dbc96db0",
-      "slug": "pflegedienstleitung-100-senevita-ag-spreitenbach",
+      "slug": "servizi-di-cura-100-senevita-ag-spreitenbach",
       "slugByLocale": {
         "de": "pflegedienstleitung-100-senevita-ag-spreitenbach",
-        "it": "pflegedienstleitung-100-senevita-ag-spreitenbach",
-        "en": "pflegedienstleitung-100-senevita-ag-spreitenbach",
-        "fr": "pflegedienstleitung-100-senevita-ag-spreitenbach"
+        "it": "servizi-di-cura-100-senevita-ag-spreitenbach",
+        "en": "care-services-100-senevita-ag-spreitenbach",
+        "fr": "services-de-soins-100-senevita-ag-spreitenbach"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -14166,7 +14166,18 @@
       "streetAddress": "AG Spreitenbach",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:41:25.074Z"
+      "firstSeenAt": "2026-12-04T21:41:25.074Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegedienstleitung-100-senevita-ag-spreitenbach"
+        ],
+        "en": [
+          "pflegedienstleitung-100-senevita-ag-spreitenbach"
+        ],
+        "fr": [
+          "pflegedienstleitung-100-senevita-ag-spreitenbach"
+        ]
+      }
     },
     {
       "id": "senevita-10ae4718ea7c",
@@ -17208,8 +17219,8 @@
       "slugByLocale": {
         "de": "service-mitarbeiter-in-50-senevita-tg-arbon",
         "it": "service-collaboratore-trice-in-50-senevita-tg-arbon",
-        "en": "service-mitarbeiter-in-50-senevita-tg-arbon",
-        "fr": "service-mitarbeiter-in-50-senevita-tg-arbon"
+        "en": "service-employee-50-senevita-tg-arbon",
+        "fr": "employe-e-de-service-50-senevita-tg-arbon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17258,6 +17269,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "service-mitarbeiter-in-50-senevita-tg-arbon"
+        ],
+        "en": [
+          "service-mitarbeiter-in-50-senevita-tg-arbon"
+        ],
+        "fr": [
           "service-mitarbeiter-in-50-senevita-tg-arbon"
         ]
       },

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "asanti-ch-c9484f7f316d",
-      "slug": "sachbearbeiter-in-leasing-100-bank-8000-region-zurich-asanti-ch-ch",
+      "slug": "addetto-a-amministrativo-a-leasing-100-banca-asanti-ag-8000-region-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-leasing-100-bank-8000-region-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-leasing-100-bank-8000-region-zurich-asanti-ch-ch",
+        "it": "addetto-a-amministrativo-a-leasing-100-banca-asanti-ag-8000-region-zurich",
         "en": "sachbearbeiter-in-leasing-100-bank-8000-region-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-leasing-100-bank-8000-region-zurich-asanti-ch-ch"
+        "fr": "employe-e-administratif-ve-en-leasing-100-banque-asanti-ag-8000-region-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -72,16 +72,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:44:47.880Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-08T21:55:25.077Z"
+      "firstSeenAt": "2026-11-08T21:55:25.077Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-leasing-100-bank-8000-region-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-leasing-100-bank-8000-region-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-3842cc787b9c",
-      "slug": "fachperson-facility-management-100-region-zurich-asanti-ch-ch",
+      "slug": "gestione-della-semplicita-professionale-100-asanti-ag-region-zurich",
       "slugByLocale": {
         "de": "fachperson-facility-management-100-region-zurich-asanti-ch-ch",
-        "it": "fachperson-facility-management-100-region-zurich-asanti-ch-ch",
-        "en": "fachperson-facility-management-100-region-zurich-asanti-ch-ch",
-        "fr": "fachperson-facility-management-100-region-zurich-asanti-ch-ch"
+        "it": "gestione-della-semplicita-professionale-100-asanti-ag-region-zurich",
+        "en": "professional-facility-management-100-asanti-ag-zurich",
+        "fr": "gestion-professionnelle-des-installations-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -143,7 +151,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T21:44:47.879Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-25T21:41:33.494Z"
+      "firstSeenAt": "2026-11-25T21:41:33.494Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-facility-management-100-region-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "fachperson-facility-management-100-region-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "fachperson-facility-management-100-region-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-d534f441ce53",

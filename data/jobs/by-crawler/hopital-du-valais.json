@@ -3592,12 +3592,12 @@
     },
     {
       "id": "hopital-du-valais-4c4774119e55",
-      "slug": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
+      "slug": "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "it": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "en": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du",
-        "de": "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
+        "it": "80-infermiera-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
+        "en": "80-nurse-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion",
+        "de": "80-krankenschwester-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du-valais-sion"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3661,16 +3661,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:07.930Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:07.930Z"
+      "firstSeenAt": "2026-12-04T21:18:07.930Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
+        ],
+        "en": [
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
+        ],
+        "de": [
+          "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
+        ]
+      }
     },
     {
       "id": "hopital-du-valais-c0a1258a51e5",
-      "slug": "pflegefachperson-o-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
+      "slug": "infermiere-a-o-pedagogista-sociale-80-100-pzo-hopital-du-valais-brig",
       "slugByLocale": {
         "de": "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
-        "it": "pflegefachperson-o-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
-        "en": "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
-        "fr": "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
+        "it": "infermiere-a-o-pedagogista-sociale-80-100-pzo-hopital-du-valais-brig",
+        "en": "nursing-professional-or-social-worker-80-100-pzo-hopital-du-valais-brig",
+        "fr": "infirmier-iere-ou-educateur-educatrice-social-e-80-100-pzo-hopital-du-valais-brig"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3717,11 +3728,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
+          "pflegefachperson-o-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
+        ],
+        "en": [
+          "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
+        ],
+        "fr": [
           "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
         ]
       },
       "previousSlugs": [
-        "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
+        "pflegefachperson-oder-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig",
+        "pflegefachperson-o-sozialpadagoge-in-80-100-pzo-hopital-du-valais-brig"
       ],
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -3746,12 +3765,12 @@
     },
     {
       "id": "hopital-du-valais-f3eb715096ea",
-      "slug": "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l",
+      "slug": "70-infermiera-per-un-cdd-di-5-mesi-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
       "slugByLocale": {
         "fr": "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l",
-        "it": "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l",
-        "en": "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l",
-        "de": "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
+        "it": "70-infermiera-per-un-cdd-di-5-mesi-per-il-servizio-medico-generale-h4-dell-ospedale-sion-hopital-du-valais-sion",
+        "en": "70-nurse-for-a-5-month-cdd-for-the-general-medical-service-h4-of-the-sion-hospital-hopital-du-valais-sion",
+        "de": "70-krankenschwester-fur-eine-5-monatige-cdd-fur-den-allgemeinen-medizinischen-dienst-h4-des-sion-hospital-hopital-du"
       },
       "company": "Hôpital du Valais",
       "companyKey": "hopital-du-valais",
@@ -3815,7 +3834,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:06.696Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:06.696Z"
+      "firstSeenAt": "2026-12-04T21:18:06.696Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
+        ],
+        "en": [
+          "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
+        ],
+        "de": [
+          "infirmier-ere-a-70-pour-un-cdd-de-5-mois-pour-le-service-de-medecine-generale-h4-de-l"
+        ]
+      }
     }
   ]
 }

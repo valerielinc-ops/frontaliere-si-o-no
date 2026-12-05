@@ -20087,12 +20087,12 @@
     },
     {
       "id": "physioswiss-c6a62552f650",
-      "slug": "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch",
+      "slug": "testa-di-terapie-60-100-physio-swiss-6110-wolhusen",
       "slugByLocale": {
         "de": "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch",
-        "it": "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch",
-        "en": "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch",
-        "fr": "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch"
+        "it": "testa-di-terapie-60-100-physio-swiss-6110-wolhusen",
+        "en": "head-of-therapies-60-100-physio-swiss-6110-wolhusen",
+        "fr": "chef-des-therapies-60-100-physio-swiss-6110-wolhusen"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -20154,7 +20154,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:58:32.733Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:58:32.733Z"
+      "firstSeenAt": "2026-12-04T21:58:32.733Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch"
+        ],
+        "en": [
+          "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch"
+        ],
+        "fr": [
+          "leitung-therapien-60-100-6110-wolhusen-physioswiss-ch"
+        ]
+      }
     },
     {
       "id": "physioswiss-f0c2e6da6c74",
@@ -20458,11 +20469,13 @@
         ],
         "en": [
           "physiotherapist-80-100-in-biel-bienne-employed-or-self-employed-physio-swiss-biel",
-          "physiotherapist-80-100-in-biel-bienne-employed-or-self-employed-physio-swiss-2504-biel"
+          "physiotherapist-80-100-in-biel-bienne-employed-or-self-employed-physio-swiss-2504-biel",
+          "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel"
         ],
         "fr": [
           "physiotherapeute-a-80-100-a-biel-bienne-salarie-e-ou-independant-e-physio-swiss-biel",
-          "physiotherapeute-a-80-100-a-biel-bienne-salarie-e-ou-independant-e-physio-swiss-2504-biel"
+          "physiotherapeute-a-80-100-a-biel-bienne-salarie-e-ou-independant-e-physio-swiss-2504-biel",
+          "physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststandig-physio-swiss-biel"
         ]
       },
       "previousSlugs": [

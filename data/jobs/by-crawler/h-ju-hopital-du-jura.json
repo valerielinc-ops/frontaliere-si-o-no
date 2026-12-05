@@ -1110,11 +1110,11 @@
     },
     {
       "id": "h-ju-hopital-du-jura-09cb6c157449",
-      "slug": "assistant-e-socio-educatif-ve-ase-h-ju-hopital-du-jura-saignelegier",
+      "slug": "assistente-per-l-educazione-sociale-esa-hopital-du-jura-h-ju-saignelegier",
       "slugByLocale": {
         "fr": "assistant-e-socio-educatif-ve-ase-h-ju-hopital-du-jura-saignelegier",
-        "it": "assistant-e-socio-educatif-ve-ase-h-ju-hopital-du-jura-saignelegier",
-        "en": "assistant-e-socio-educatif-ve-ase-h-ju-hopital-du-jura-saignelegier",
+        "it": "assistente-per-l-educazione-sociale-esa-hopital-du-jura-h-ju-saignelegier",
+        "en": "social-education-assistant-esa-hopital-du-jura-h-ju-saignelegier",
         "de": "assistant-e-socio-educatif-ve-ase-h-ju-hopital-du-jura-saignelegier"
       },
       "company": "Hôpital du Jura (H-JU)",
@@ -1178,7 +1178,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:16:14.036Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:16:14.036Z"
+      "firstSeenAt": "2026-12-04T21:16:14.036Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-socio-educatif-ve-ase-h-ju-hopital-du-jura-saignelegier"
+        ],
+        "en": [
+          "assistant-e-socio-educatif-ve-ase-h-ju-hopital-du-jura-saignelegier"
+        ]
+      }
     }
   ]
 }

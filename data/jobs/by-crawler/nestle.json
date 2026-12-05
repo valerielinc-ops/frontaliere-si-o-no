@@ -2389,12 +2389,12 @@
     },
     {
       "id": "nestle-1461080533",
-      "slug": "clinical-project-manager-nestle-ch",
+      "slug": "responsabile-del-progetto-clinico-nestle-lausanne",
       "slugByLocale": {
         "en": "clinical-project-manager-nestle-ch",
-        "it": "clinical-project-manager-nestle-ch",
-        "de": "clinical-project-manager-nestle-ch",
-        "fr": "clinical-project-manager-nestle-ch"
+        "it": "responsabile-del-progetto-clinico-nestle-lausanne",
+        "de": "klinischer-projektleiter-nestle-lausanne",
+        "fr": "gestionnaire-de-projet-clinique-nestle-lausanne"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2456,7 +2456,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:57:00.669Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:57:00.669Z"
+      "firstSeenAt": "2026-12-04T21:57:00.669Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "clinical-project-manager-nestle-ch"
+        ],
+        "de": [
+          "clinical-project-manager-nestle-ch"
+        ],
+        "fr": [
+          "clinical-project-manager-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1420192233",
@@ -2707,8 +2718,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-logistik-nestle-ch",
         "it": "addetto-a-alla-logistica-nestle-konolfingen",
-        "en": "mitarbeiter-in-logistik-nestle-konolfingen",
-        "fr": "mitarbeiter-in-logistik-nestle-konolfingen"
+        "en": "associate-logistik-nestle-konolfingen",
+        "fr": "collaborateur-trice-logistik-nestle-konolfingen"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2754,10 +2765,17 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-logistik-nestle-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-logistik-nestle-konolfingen"
+        ],
+        "fr": [
+          "mitarbeiter-in-logistik-nestle-konolfingen"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-logistik-nestle-ch"
+        "mitarbeiter-in-logistik-nestle-ch",
+        "mitarbeiter-in-logistik-nestle-konolfingen"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -2951,8 +2969,8 @@
       "slugByLocale": {
         "en": "ctag-packaging-expert-nutrition-and-health-z-eur-nestle-ch",
         "it": "ctag-packaging-expert-nutrition-and-health-z-eur-nestle-ch",
-        "de": "ctag-packaging-expert-nutrition-and-health-z-eur-nestle-ch",
-        "fr": "ctag-packaging-expert-nutrition-and-health-z-eur-nestle-ch"
+        "de": "ctag-verpackungsexpertin-ernahrung-und-gesundheit-z-eur-nestle-konolfingen",
+        "fr": "expert-en-conditionnement-nutrition-et-sante-z-eur-nestle-konolfingen"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -3014,7 +3032,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:56:55.728Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:56:55.728Z"
+      "firstSeenAt": "2026-12-04T21:56:55.728Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "ctag-packaging-expert-nutrition-and-health-z-eur-nestle-ch"
+        ],
+        "fr": [
+          "ctag-packaging-expert-nutrition-and-health-z-eur-nestle-ch"
+        ]
+      }
     },
     {
       "id": "nestle-1441316833",

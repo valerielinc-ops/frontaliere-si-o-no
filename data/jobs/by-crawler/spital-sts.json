@@ -4921,12 +4921,12 @@
     },
     {
       "id": "spital-sts-0402e015355e",
-      "slug": "fachfrau-mann-gesundheit-opas-operations-e-anasthesiesprechstunde-spital-sts-thun",
+      "slug": "operatore-trice-sociosanitario-a-opas-ambulatorio-di-chirurgia-e-anestesia-spital-sts-thun",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun",
-        "it": "fachfrau-mann-gesundheit-opas-operations-e-anasthesiesprechstunde-spital-sts-thun",
-        "en": "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun",
-        "fr": "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun"
+        "it": "operatore-trice-sociosanitario-a-opas-ambulatorio-di-chirurgia-e-anestesia-spital-sts-thun",
+        "en": "healthcare-specialist-opas-surgery-and-anesthesia-consultation-spital-sts-thun",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-opas-consultation-de-chirurgie-et-d-anesthesie-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -4974,11 +4974,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun",
+          "fachfrau-mann-gesundheit-opas-operations-e-anasthesiesprechstunde-spital-sts-thun"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun"
+        ],
+        "fr": [
           "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun"
         ]
       },
       "previousSlugs": [
-        "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun"
+        "fachfrau-mann-gesundheit-opas-operations-und-anasthesiesprechstunde-spital-sts-thun",
+        "fachfrau-mann-gesundheit-opas-operations-e-anasthesiesprechstunde-spital-sts-thun"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -5014,10 +5022,10 @@
     },
     {
       "id": "spital-sts-a721a4e8375c",
-      "slug": "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
+      "slug": "infermiere-a-diplomato-a-o-fage-come-jolly-in-chirurgia-spital-sts-thun",
       "slugByLocale": {
         "de": "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
-        "it": "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
+        "it": "infermiere-a-diplomato-a-o-fage-come-jolly-in-chirurgia-spital-sts-thun",
         "en": "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
         "fr": "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
       },
@@ -5067,11 +5075,13 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
+          "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
+          "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun"
         ]
       },
       "previousSlugs": [
-        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
+        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
+        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

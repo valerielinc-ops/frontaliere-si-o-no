@@ -14987,7 +14987,8 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51137"
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-51137",
+          "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507"
         ]
       },
       "needsRetranslation": true,
@@ -29526,8 +29527,8 @@
       "slugByLocale": {
         "de": "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zuerich-zurigo-52502",
         "it": "physiotherapeut-in-o-ergotherapeut-in-standort-kaferberg-stadt-zurich",
-        "en": "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zurich-zurich",
-        "fr": "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zurich-zurich"
+        "en": "physiotherapist-or-occupational-therapist-kaferberg-location-stadt-zurich-zurich",
+        "fr": "physiotherapeute-ou-ergotherapeute-kaferberg-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -29580,10 +29581,17 @@
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zuerich-zurigo-52502"
+        ],
+        "en": [
+          "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zurich-zurich"
+        ],
+        "fr": [
+          "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
-        "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zuerich-zurigo-52502"
+        "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zuerich-zurigo-52502",
+        "physiotherapeut-in-oder-ergotherapeut-in-standort-kaferberg-stadt-zurich-zurich"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -30655,12 +30663,12 @@
     },
     {
       "id": "stadt-zuerich-3b2126765f0f",
-      "slug": "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501",
+      "slug": "specialista-in-riparazioni-di-autobus-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501",
-        "it": "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501",
-        "en": "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501",
-        "fr": "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501"
+        "it": "specialista-in-riparazioni-di-autobus-stadt-zurich-zurich",
+        "en": "bus-repairs-specialist-stadt-zurich-zurich",
+        "fr": "specialiste-des-reparations-de-bus-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30725,16 +30733,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.403Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T22:07:56.403Z"
+      "firstSeenAt": "2026-12-04T22:07:56.403Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501"
+        ],
+        "en": [
+          "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501"
+        ],
+        "fr": [
+          "fachspezialist-in-reparaturen-bus-stadt-zuerich-zurigo-52501"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-c2c7dd4c18b2",
-      "slug": "leiter-in-logistik-stadt-zurich",
+      "slug": "responsabile-della-logistica-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "leiter-in-logistik-stadt-zuerich-zurigo-52504",
-        "it": "leiter-in-logistik-stadt-zurich",
-        "en": "leiter-in-logistik-stadt-zuerich-zurigo-52504",
-        "fr": "leiter-in-logistik-stadt-zuerich-zurigo-52504"
+        "it": "responsabile-della-logistica-stadt-zurich-zurich",
+        "en": "head-of-logistics-stadt-zurich-zurich",
+        "fr": "responsable-logistique-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30785,11 +30804,19 @@
       "referenceNumber": "52504",
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-logistik-stadt-zuerich-zurigo-52504",
+          "leiter-in-logistik-stadt-zurich"
+        ],
+        "en": [
+          "leiter-in-logistik-stadt-zuerich-zurigo-52504"
+        ],
+        "fr": [
           "leiter-in-logistik-stadt-zuerich-zurigo-52504"
         ]
       },
       "previousSlugs": [
-        "leiter-in-logistik-stadt-zuerich-zurigo-52504"
+        "leiter-in-logistik-stadt-zuerich-zurigo-52504",
+        "leiter-in-logistik-stadt-zurich"
       ],
       "salaryMin": 95000,
       "salaryMax": 175500,
@@ -30811,12 +30838,12 @@
     },
     {
       "id": "stadt-zuerich-f519902681e4",
-      "slug": "schulassistenz-stadt-zuerich-zurigo-52505",
+      "slug": "assistenza-scolastica-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "schulassistenz-stadt-zuerich-zurigo-52505",
-        "it": "schulassistenz-stadt-zuerich-zurigo-52505",
-        "en": "schulassistenz-stadt-zuerich-zurigo-52505",
-        "fr": "schulassistenz-stadt-zuerich-zurigo-52505"
+        "it": "assistenza-scolastica-stadt-zurich-zurich",
+        "en": "school-assistance-stadt-zurich-zurich",
+        "fr": "aide-scolaire-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -30881,7 +30908,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:56.403Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T22:07:56.403Z"
+      "firstSeenAt": "2026-12-04T22:07:56.403Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schulassistenz-stadt-zuerich-zurigo-52505"
+        ],
+        "en": [
+          "schulassistenz-stadt-zuerich-zurigo-52505"
+        ],
+        "fr": [
+          "schulassistenz-stadt-zuerich-zurigo-52505"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-bdd576930be8",

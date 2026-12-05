@@ -1272,12 +1272,12 @@
     },
     {
       "id": "spitex-ch-f6c04e53ae8c",
-      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen",
+      "slug": "dipl-infermiera-dipl-infermieristica-professionale-hf-fh-80-spitex-horgen-oberrieden-horgen",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen",
-        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen",
-        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen",
-        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen"
+        "it": "dipl-infermiera-dipl-infermieristica-professionale-hf-fh-80-spitex-horgen-oberrieden-horgen",
+        "en": "dipl-nurse-dipl-nursing-professional-hf-fh-80-spitex-horgen-oberrieden-horgen",
+        "fr": "dipl-infirmiere-dipl-professionnelle-infirmiere-hf-fh-80-spitex-horgen-oberrieden-horgen"
       },
       "company": "Spitex Horgen-Oberrieden",
       "companyKey": "spitex-ch",
@@ -1339,16 +1339,27 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:20:05.973Z"
+      "firstSeenAt": "2026-12-04T21:20:05.973Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-hf-fh-80-spitex-ch-horgen"
+        ]
+      }
     },
     {
       "id": "spitex-ch-a07f9326febc",
-      "slug": "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch",
+      "slug": "responsabile-dell-istruzione-50-80-spitex-region-brugg-ag-windisch",
       "slugByLocale": {
         "de": "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch",
-        "it": "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch",
-        "en": "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch",
-        "fr": "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch"
+        "it": "responsabile-dell-istruzione-50-80-spitex-region-brugg-ag-windisch",
+        "en": "responsible-for-education-50-80-spitex-region-brugg-ag-windisch",
+        "fr": "responsable-de-l-education-50-80-spitex-region-brugg-ag-windisch"
       },
       "company": "Spitex Region Brugg AG",
       "companyKey": "spitex-ch",
@@ -1411,7 +1422,18 @@
       "streetAddress": "Windisch",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:20:05.451Z"
+      "firstSeenAt": "2026-12-04T21:20:05.451Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch"
+        ],
+        "en": [
+          "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch"
+        ],
+        "fr": [
+          "bildungsverantwortliche-r-pflege-50-80-spitex-ch-windisch"
+        ]
+      }
     },
     {
       "id": "spitex-ch-40f73e175b0a",
@@ -1575,12 +1597,12 @@
     },
     {
       "id": "spitex-ch-6d3c4e4f46e1",
-      "slug": "fachperson-gesundheit-40-80-spitex-ch-pratteln",
+      "slug": "professionista-della-salute-40-80-spitex-pratteln-augst-giebenach-gmbh-pratteln",
       "slugByLocale": {
         "de": "fachperson-gesundheit-40-80-spitex-ch-pratteln",
-        "it": "fachperson-gesundheit-40-80-spitex-ch-pratteln",
-        "en": "fachperson-gesundheit-40-80-spitex-ch-pratteln",
-        "fr": "fachperson-gesundheit-40-80-spitex-ch-pratteln"
+        "it": "professionista-della-salute-40-80-spitex-pratteln-augst-giebenach-gmbh-pratteln",
+        "en": "health-professional-40-80-spitex-pratteln-augst-giebenach-gmbh-pratteln",
+        "fr": "professionnels-de-la-sante-40-80-spitex-pratteln-augst-giebenach-gmbh-pratteln"
       },
       "company": "Spitex Pratteln-Augst-Giebenach GmbH",
       "companyKey": "spitex-ch",
@@ -1643,7 +1665,18 @@
       "streetAddress": "Pratteln",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:20:03.710Z"
+      "firstSeenAt": "2026-12-04T21:20:03.710Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-40-80-spitex-ch-pratteln"
+        ],
+        "en": [
+          "fachperson-gesundheit-40-80-spitex-ch-pratteln"
+        ],
+        "fr": [
+          "fachperson-gesundheit-40-80-spitex-ch-pratteln"
+        ]
+      }
     },
     {
       "id": "spitex-ch-d71f24c0374d",

@@ -6816,7 +6816,7 @@
     },
     {
       "id": "ksbl-127db1e173d8",
-      "slug": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-9a8fab5e58",
+      "slug": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "it": "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal",
         "en": "senior-physician-general-internal-medicine-a-kantonsspital-baselland-ksbl-liestal",
@@ -6867,11 +6867,13 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
-        "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal-tvpr5p"
+        "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal-tvpr5p",
+        "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-9a8fab5e58"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
+          "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal",
+          "medicina-interna-generale-a-kantonsspital-baselland-ksbl-liestal-9a8fab5e58"
         ],
         "en": [
           "oberarztin-oberarzt-allgemeine-innere-medizin-a-ksbl-liestal"
@@ -9618,10 +9620,10 @@
     },
     {
       "id": "ksbl-6a3fd073cda3",
-      "slug": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
+      "slug": "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal",
       "slugByLocale": {
         "de": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
-        "it": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
+        "it": "mpa-ambulatorium-oncology-haematology-a-kantonsspital-baselland-ksbl-liestal",
         "en": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal",
         "fr": "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal"
       },
@@ -9685,7 +9687,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:53:55.580Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T21:40:29.933Z"
+      "firstSeenAt": "2026-11-05T21:40:29.933Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mpa-ambulatorium-onkologie-hamatologie-a-ksbl-liestal"
+        ]
+      }
     }
   ]
 }

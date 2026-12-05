@@ -689,12 +689,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-66ec29ea3260",
-      "slug": "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau",
+      "slug": "gestione-team-segretariato-chirurgia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau",
-        "it": "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau",
-        "en": "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau",
-        "fr": "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau"
+        "it": "gestione-team-segretariato-chirurgia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "en": "team-management-secretariat-surgery-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "fr": "chirurgie-du-secretariat-de-la-gestion-d-equipe-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -757,7 +757,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:14:16.219Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:14:16.219Z"
+      "firstSeenAt": "2026-12-04T21:14:16.219Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "en": [
+          "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau"
+        ],
+        "fr": [
+          "teamleitung-sekretariat-chirurgie-m-w-d-svar-spitalverbund-ar-herisau"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-21e51b912513",

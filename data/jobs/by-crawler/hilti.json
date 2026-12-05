@@ -1044,12 +1044,12 @@
     },
     {
       "id": "hilti-23165-en",
-      "slug": "global-outperformer-development-program-finance-track-hilti-ch",
+      "slug": "programma-globale-di-sviluppo-per-talenti-ad-alte-prestazioni-percorso-finanza-hilti-zurich-zurich",
       "slugByLocale": {
         "en": "global-outperformer-development-program-finance-track-hilti-ch",
-        "it": "global-outperformer-development-program-finance-track-hilti-ch",
-        "de": "global-outperformer-development-program-finance-track-hilti-ch",
-        "fr": "global-outperformer-development-program-finance-track-hilti-ch"
+        "it": "programma-globale-di-sviluppo-per-talenti-ad-alte-prestazioni-percorso-finanza-hilti-zurich-zurich",
+        "de": "globales-entwicklungsprogramm-fur-top-performer-schwerpunkt-finanzen-hilti-zurich-zurich",
+        "fr": "programme-de-developpement-des-surperformeurs-mondiaux-suivi-financier-hilti-zurich-zurich"
       },
       "company": "Hilti",
       "companyKey": "hilti",
@@ -1111,7 +1111,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:49.144Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:24:49.144Z"
+      "firstSeenAt": "2026-12-04T21:24:49.144Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "global-outperformer-development-program-finance-track-hilti-ch"
+        ],
+        "de": [
+          "global-outperformer-development-program-finance-track-hilti-ch"
+        ],
+        "fr": [
+          "global-outperformer-development-program-finance-track-hilti-ch"
+        ]
+      }
     },
     {
       "id": "hilti-19497-de",

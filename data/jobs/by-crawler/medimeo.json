@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "medimeo-0fbd51f530d5",
-      "slug": "oberarztin-oberarzt-radiologie-90-100-bereit-per-la-erste-oberarztstelle-medimeo-ag-solothurn",
+      "slug": "medica-dirigente-medico-dirigente-di-radiologia-90-100-pronta-o-per-il-primo-incarico-come-medico-dirigente-medimeo-ag",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn",
-        "it": "oberarztin-oberarzt-radiologie-90-100-bereit-per-la-erste-oberarztstelle-medimeo-ag-solothurn",
-        "en": "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn",
-        "fr": "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn"
+        "it": "medica-dirigente-medico-dirigente-di-radiologia-90-100-pronta-o-per-il-primo-incarico-come-medico-dirigente-medimeo-ag",
+        "en": "senior-physician-senior-physician-radiology-90-100-ready-for-the-first-senior-medical-position-medimeo-ag-biel-solothurn",
+        "fr": "medecin-superieur-medecin-superieur-radiologie-90-100-pret-pour-le-premier-poste-medical-superieur-medimeo-ag-biel"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -56,11 +56,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn",
+          "oberarztin-oberarzt-radiologie-90-100-bereit-per-la-erste-oberarztstelle-medimeo-ag-solothurn"
+        ],
+        "en": [
+          "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn"
+        ],
+        "fr": [
           "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn"
         ]
       },
       "previousSlugs": [
-        "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn"
+        "oberarztin-oberarzt-radiologie-90-100-bereit-fur-die-erste-oberarztstelle-biel-solothurn",
+        "oberarztin-oberarzt-radiologie-90-100-bereit-per-la-erste-oberarztstelle-medimeo-ag-solothurn"
       ],
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -84,10 +92,10 @@
     },
     {
       "id": "medimeo-8e42aba82db8",
-      "slug": "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch",
+      "slug": "radiologia-medico-senior-80-100-focus-sulla-radiologia-pediatrica-medimeo-ag-region-basel",
       "slugByLocale": {
         "de": "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch",
-        "it": "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch",
+        "it": "radiologia-medico-senior-80-100-focus-sulla-radiologia-pediatrica-medimeo-ag-region-basel",
         "en": "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch",
         "fr": "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch"
       },
@@ -151,16 +159,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:20.368Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-11T09:15:25.525Z"
+      "firstSeenAt": "2026-11-11T09:15:25.525Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarzt-oberarztin-radiologie-80-100-schwerpunkt-kinderradiologie-region-basel-medimeo-ch"
+        ]
+      }
     },
     {
       "id": "medimeo-3e0b01ca292c",
-      "slug": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern",
+      "slug": "radiologia-specialistica-80-100-spettro-completo-messa-a-fuoco-propria-medimeo-ag-region-bern-berner-oberland-emmental",
       "slugByLocale": {
         "de": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern",
-        "it": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern",
-        "en": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern",
-        "fr": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+        "it": "radiologia-specialistica-80-100-spettro-completo-messa-a-fuoco-propria-medimeo-ag-region-bern-berner-oberland-emmental",
+        "en": "specialist-radiology-80-100-full-spectrum-own-focus-medimeo-ag-region-bern-berner-oberland-emmental",
+        "fr": "radiologie-specialisee-80-a-100-spectre-complet-propre-focalisation-medimeo-ag-region-bern-berner-oberland-emmental"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -222,16 +235,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:20.367Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-05T09:16:52.433Z"
+      "firstSeenAt": "2026-11-05T09:16:52.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+        ],
+        "en": [
+          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+        ],
+        "fr": [
+          "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-region-bern"
+        ]
+      }
     },
     {
       "id": "medimeo-92326369314e",
-      "slug": "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter",
+      "slug": "specialista-medicina-interna-medicina-generale-specialista-50-100-supervisore-apprezzativo-ricercato-medimeo-ag-olten",
       "slugByLocale": {
         "de": "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter",
-        "it": "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter",
-        "en": "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter",
-        "fr": "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
+        "it": "specialista-medicina-interna-medicina-generale-specialista-50-100-supervisore-apprezzativo-ricercato-medimeo-ag-olten",
+        "en": "specialist-internal-medicine-specialist-general-medicine-50-100-appreciative-supervisor-sought-medimeo-ag-olten-aargau",
+        "fr": "specialiste-en-medecine-interne-specialiste-en-medecine-generale-50-100-superviseur-reconnaissant-recherche-medimeo-ag"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -293,16 +317,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:20.367Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:20.367Z"
+      "firstSeenAt": "2026-12-04T21:18:20.367Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
+        ],
+        "en": [
+          "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
+        ],
+        "fr": [
+          "facharztin-innere-medizin-facharzt-allgemeinmedizin-50-100-wertschatzender-vorgesetzter"
+        ]
+      }
     },
     {
       "id": "medimeo-45efd9573539",
-      "slug": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
+      "slug": "medico-senior-anestesia-medico-senior-50-100-ampia-area-di-responsabilita-direttamente-sul-lago-di-zurigo-medimeo-ag",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
-        "it": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
-        "en": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
-        "fr": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
+        "it": "medico-senior-anestesia-medico-senior-50-100-ampia-area-di-responsabilita-direttamente-sul-lago-di-zurigo-medimeo-ag",
+        "en": "senior-physician-senior-physician-anesthesia-50-100-broad-area-of-responsibility-directly-on-lake-zurich-medimeo-ag",
+        "fr": "anesthesie-medecin-senior-medecin-senior-50-100-vaste-zone-de-responsabilite-directement-sur-le-lac-zurich-medimeo-ag"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -364,16 +399,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:20.365Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:20.365Z"
+      "firstSeenAt": "2026-12-04T21:18:20.365Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
+        ],
+        "en": [
+          "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
+        ]
+      }
     },
     {
       "id": "medimeo-65b8212685bd",
-      "slug": "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in",
+      "slug": "special-psichiatria-ambulante-60-100-lavorare-in-svizzera-vivere-in-germania-medimeo-ag-region-basel",
       "slugByLocale": {
         "de": "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in",
-        "it": "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in",
-        "en": "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in",
-        "fr": "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
+        "it": "special-psichiatria-ambulante-60-100-lavorare-in-svizzera-vivere-in-germania-medimeo-ag-region-basel",
+        "en": "specialist-psychiatry-outpatient-60-100-working-in-switzerland-living-in-germany-medimeo-ag-region-basel",
+        "fr": "specialiste-en-psychiatrie-externe-60-a-100-travaillant-en-suisse-vivant-en-allemagne-medimeo-ag-region-basel"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -435,16 +481,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:20.364Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:20.364Z"
+      "firstSeenAt": "2026-12-04T21:18:20.364Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
+        ],
+        "en": [
+          "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
+        ],
+        "fr": [
+          "facharztin-facharzt-psychiatrie-ambulant-60-100-arbeiten-in-der-schweiz-wohnen-in"
+        ]
+      }
     },
     {
       "id": "medimeo-bea6faf3ab6b",
-      "slug": "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch",
+      "slug": "medico-familiare-medico-generale-m-f-d-80-100-medimeo-ag-region-zurich",
       "slugByLocale": {
         "de": "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch",
-        "it": "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch",
-        "en": "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch",
-        "fr": "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
+        "it": "medico-familiare-medico-generale-m-f-d-80-100-medimeo-ag-region-zurich",
+        "en": "family-doctor-general-practitioner-m-f-d-80-100-medimeo-ag-region-zurich",
+        "fr": "medecin-de-famille-omnipraticien-h-f-d-80-100-medimeo-ag-region-zurich"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -506,7 +563,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:18:20.362Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:18:20.362Z"
+      "firstSeenAt": "2026-12-04T21:18:20.362Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
+        ],
+        "en": [
+          "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
+        ],
+        "fr": [
+          "hausarzt-allgemeinmediziner-m-w-d-80-100-region-zurich-medimeo-ch"
+        ]
+      }
     },
     {
       "id": "medimeo-8cd046ecb273",

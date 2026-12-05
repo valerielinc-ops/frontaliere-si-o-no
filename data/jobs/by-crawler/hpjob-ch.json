@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "hpjob-ch-ece60e3b7801",
-      "slug": "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet",
+      "slug": "operatore-di-installazione-isolante-impianto-di-lavorazione-del-profilo-hp-job-gmbh-oberriet-st-gallen",
       "slugByLocale": {
         "de": "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
-        "it": "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet",
-        "en": "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet",
-        "fr": "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+        "it": "operatore-di-installazione-isolante-impianto-di-lavorazione-del-profilo-hp-job-gmbh-oberriet-st-gallen",
+        "en": "installation-operator-insulating-profile-processing-plant-hp-job-gmbh-oberriet-st-gallen",
+        "fr": "usine-de-traitement-des-profiles-isolants-pour-operateur-d-installation-hp-job-gmbh-oberriet-st-gallen"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -58,11 +58,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch"
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+        ],
+        "en": [
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+        ],
+        "fr": [
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
         ]
       },
       "previousSlugs": [
-        "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch"
+        "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
+        "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -177,8 +185,8 @@
       "slugByLocale": {
         "de": "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch",
         "it": "logistiker-cfc-hp-job-gmbh-trubbach",
-        "en": "logistiker-efz-hp-job-gmbh-trubbach",
-        "fr": "logistiker-efz-hp-job-gmbh-trubbach"
+        "en": "efz-logistics-hp-job-gmbh-trubbach-st-gallen",
+        "fr": "efz-logistique-hp-job-gmbh-trubbach-st-gallen"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -227,10 +235,17 @@
       "previousSlugsByLocale": {
         "it": [
           "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch"
+        ],
+        "en": [
+          "logistiker-efz-hp-job-gmbh-trubbach"
+        ],
+        "fr": [
+          "logistiker-efz-hp-job-gmbh-trubbach"
         ]
       },
       "previousSlugs": [
-        "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch"
+        "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch",
+        "logistiker-efz-hp-job-gmbh-trubbach"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -252,12 +267,12 @@
     },
     {
       "id": "hpjob-ch-9bbb61c5ed71",
-      "slug": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
+      "slug": "produzione-cnc-polimeccanica-in-funzionamento-a-3-turni-hp-job-gmbh-heiden-appenzell-ausserrhoden",
       "slugByLocale": {
         "de": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
-        "it": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
-        "en": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
-        "fr": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
+        "it": "produzione-cnc-polimeccanica-in-funzionamento-a-3-turni-hp-job-gmbh-heiden-appenzell-ausserrhoden",
+        "en": "polymechanic-cnc-production-in-3-shift-operation-hp-job-gmbh-heiden-appenzell-ausserrhoden",
+        "fr": "production-de-cnc-polymecanique-en-3-equipes-hp-job-gmbh-heiden-appenzell-ausserrhoden"
       },
       "company": "HP Job GmbH",
       "companyKey": "hpjob-ch",
@@ -319,7 +334,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:20:47.387Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:20:47.387Z"
+      "firstSeenAt": "2026-12-04T21:20:47.387Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
+        ],
+        "en": [
+          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
+        ],
+        "fr": [
+          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
+        ]
+      }
     },
     {
       "id": "hpjob-ch-f19802d911eb",

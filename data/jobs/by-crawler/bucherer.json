@@ -1362,12 +1362,12 @@
     },
     {
       "id": "bucherer-4bbbbda71b1c",
-      "slug": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
+      "slug": "client-consulente-80-m-w-d-st-gallen-bucherer-st-gallen",
       "slugByLocale": {
         "de": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
-        "it": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
+        "it": "client-consulente-80-m-w-d-st-gallen-bucherer-st-gallen",
         "en": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
-        "fr": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+        "fr": "client-conseiller-80-m-w-d-st-gallen-bucherer-st-gallen"
       },
       "company": "Bucherer",
       "companyKey": "bucherer",
@@ -1430,7 +1430,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:22:55.911Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:22:55.911Z"
+      "firstSeenAt": "2026-12-04T21:22:55.911Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+        ],
+        "fr": [
+          "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+        ]
+      }
     },
     {
       "id": "bucherer-c9bcd5ba4b1d",

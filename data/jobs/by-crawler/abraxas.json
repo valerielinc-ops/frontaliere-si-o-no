@@ -719,8 +719,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen",
         "it": "collaboratore-trice-druck-e-versandservice-30-abraxas-informatik-ag-st-gallen",
-        "en": "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen",
-        "fr": "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen"
+        "en": "print-and-dispatch-service-employee-30-abraxas-informatik-ag-st-gallen",
+        "fr": "employe-e-au-service-d-impression-et-d-expedition-30-abraxas-informatik-ag-st-gallen"
       },
       "company": "Abraxas Informatik AG",
       "companyKey": "abraxas",
@@ -772,6 +772,12 @@
       "pensum": "30%",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen"
+        ],
+        "en": [
+          "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen"
+        ],
+        "fr": [
           "mitarbeiter-in-druck-und-versandservice-30-abraxas-st-gallen"
         ]
       },

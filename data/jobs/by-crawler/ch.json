@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "ch-b36a69f87d58",
-      "slug": "personalberater-m-w-global-sana-dietikon",
+      "slug": "consulenti-del-personale-m-f-global-sana-dietikon-zurich",
       "slugByLocale": {
         "de": "personalberater-m-w-dietikon-zurich-ch-ch",
-        "it": "personalberater-m-w-global-sana-dietikon",
-        "en": "personalberater-m-w-global-sana-dietikon",
-        "fr": "personalberater-m-w-global-sana-dietikon"
+        "it": "consulenti-del-personale-m-f-global-sana-dietikon-zurich",
+        "en": "personnel-consultants-m-f-global-sana-dietikon-zurich",
+        "fr": "conseillers-en-personnel-h-f-global-sana-dietikon-zurich"
       },
       "company": "Global Sana",
       "companyKey": "ch",
@@ -56,11 +56,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "personalberater-m-w-dietikon-zurich-ch-ch"
+          "personalberater-m-w-dietikon-zurich-ch-ch",
+          "personalberater-m-w-global-sana-dietikon"
+        ],
+        "en": [
+          "personalberater-m-w-global-sana-dietikon"
+        ],
+        "fr": [
+          "personalberater-m-w-global-sana-dietikon"
         ]
       },
       "previousSlugs": [
-        "personalberater-m-w-dietikon-zurich-ch-ch"
+        "personalberater-m-w-dietikon-zurich-ch-ch",
+        "personalberater-m-w-global-sana-dietikon"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -84,12 +92,12 @@
     },
     {
       "id": "ch-986e5817928f",
-      "slug": "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch",
+      "slug": "consulente-m-f-d-servizio-tecnico-commerciale-global-sana-spreitenbach-aargau",
       "slugByLocale": {
         "de": "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch",
-        "it": "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch",
-        "en": "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch",
-        "fr": "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch"
+        "it": "consulente-m-f-d-servizio-tecnico-commerciale-global-sana-spreitenbach-aargau",
+        "en": "consultant-m-f-d-technical-service-commercial-global-sana-spreitenbach-aargau",
+        "fr": "consultant-h-f-d-service-technique-commercial-global-sana-spreitenbach-aargau"
       },
       "company": "Global Sana",
       "companyKey": "ch",
@@ -151,16 +159,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T21:23:25.984Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:23:25.984Z"
+      "firstSeenAt": "2026-12-04T21:23:25.984Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch"
+        ],
+        "en": [
+          "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch"
+        ],
+        "fr": [
+          "berater-m-w-d-technischer-dienst-commercial-spreitenbach-aargau-ch-ch"
+        ]
+      }
     },
     {
       "id": "ch-7a5fa822f7c4",
-      "slug": "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon",
+      "slug": "consulente-tecnico-di-ingegneria-meccanica-100-m-f-d-global-sana-dietikon-canton-of-zurich",
       "slugByLocale": {
         "de": "technischer-kundenberater-maschinenbau-100-m-w-d-dietikon-canton-of-zurich-ch-ch",
-        "it": "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon",
-        "en": "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon",
-        "fr": "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon"
+        "it": "consulente-tecnico-di-ingegneria-meccanica-100-m-f-d-global-sana-dietikon-canton-of-zurich",
+        "en": "technical-customer-consultant-mechanical-engineering-100-m-f-d-global-sana-dietikon-canton-of-zurich",
+        "fr": "consultant-technique-en-genie-mecanique-100-h-f-d-global-sana-dietikon-canton-of-zurich"
       },
       "company": "Global Sana",
       "companyKey": "ch",
@@ -206,11 +225,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "technischer-kundenberater-maschinenbau-100-m-w-d-dietikon-canton-of-zurich-ch-ch"
+          "technischer-kundenberater-maschinenbau-100-m-w-d-dietikon-canton-of-zurich-ch-ch",
+          "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon"
+        ],
+        "en": [
+          "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon"
+        ],
+        "fr": [
+          "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon"
         ]
       },
       "previousSlugs": [
-        "technischer-kundenberater-maschinenbau-100-m-w-d-dietikon-canton-of-zurich-ch-ch"
+        "technischer-kundenberater-maschinenbau-100-m-w-d-dietikon-canton-of-zurich-ch-ch",
+        "technischer-kundenberater-maschinenbau-100-m-w-d-global-sana-dietikon"
       ],
       "salaryMin": 83000,
       "salaryMax": 126000,

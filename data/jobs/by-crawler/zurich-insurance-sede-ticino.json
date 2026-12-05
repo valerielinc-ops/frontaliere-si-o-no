@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "zurich-insurance-sede-ticino-1379320157",
-      "slug": "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich",
+      "slug": "specialista-senior-con-tasse-di-ritenuta-m-f-d-zurich-insurance-zurich-1379320157",
       "slugByLocale": {
         "de": "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "it": "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "en": "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich",
-        "fr": "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich"
+        "it": "specialista-senior-con-tasse-di-ritenuta-m-f-d-zurich-insurance-zurich-1379320157",
+        "en": "senior-specialist-withholding-taxes-m-f-d-zurich-insurance-zurich-1379320157",
+        "fr": "retenues-d-impots-de-specialiste-principal-h-f-d-zurich-insurance-zurich-1379320157"
       },
       "slugDisambiguator": "1379320157",
       "company": "Zurich Insurance",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:22.086Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:30:22.086Z"
+      "firstSeenAt": "2026-12-04T21:30:22.086Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "en": [
+          "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ],
+        "fr": [
+          "senior-fachspezialist-quellensteuern-m-w-d-zurich-insurance-sede-ticino-zurich"
+        ]
+      }
     },
     {
       "id": "zurich-insurance-sede-ticino-1379075257",

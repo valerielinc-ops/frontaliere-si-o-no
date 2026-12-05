@@ -5,11 +5,11 @@
   "jobs": [
     {
       "id": "amina-bank-a9f3924e0030",
-      "slug": "blockchain-engineer-amina-bank-zug",
+      "slug": "blockchain-ingegnere-amina-bank-zug",
       "slugByLocale": {
         "en": "blockchain-engineer-amina-bank-zug",
-        "it": "blockchain-engineer-amina-bank-zug",
-        "de": "blockchain-engineer-amina-bank-zug",
+        "it": "blockchain-ingegnere-amina-bank-zug",
+        "de": "blockchain-ingenieur-amina-bank-zug",
         "fr": "blockchain-engineer-amina-bank-zug"
       },
       "company": "AMINA Bank",
@@ -83,7 +83,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:55:01.713Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:55:01.713Z"
+      "firstSeenAt": "2026-12-04T21:55:01.713Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "blockchain-engineer-amina-bank-zug"
+        ],
+        "de": [
+          "blockchain-engineer-amina-bank-zug"
+        ]
+      }
     },
     {
       "id": "amina-bank-cb420a3c2317",

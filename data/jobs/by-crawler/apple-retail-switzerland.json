@@ -1807,10 +1807,10 @@
     },
     {
       "id": "apple-retail-switzerland-7070bac3caa0",
-      "slug": "ch-manager-m-f-d-apple-retail-switzerland-ch",
+      "slug": "responsabile-ch-m-f-d-apple-retail-switzerland-freie-strasse",
       "slugByLocale": {
         "en": "ch-manager-m-f-d-apple-retail-switzerland-ch",
-        "it": "ch-manager-m-f-d-apple-retail-switzerland-ch",
+        "it": "responsabile-ch-m-f-d-apple-retail-switzerland-freie-strasse",
         "de": "ch-manager-m-f-d-apple-retail-switzerland-ch",
         "fr": "ch-manager-m-f-d-apple-retail-switzerland-ch"
       },
@@ -1874,16 +1874,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:31.513Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-09T23:06:29.913Z"
+      "firstSeenAt": "2026-09-09T23:06:29.913Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ch-manager-m-f-d-apple-retail-switzerland-ch"
+        ]
+      }
     },
     {
       "id": "apple-retail-switzerland-2463850b7060",
-      "slug": "head-of-piex-apple-retail-switzerland-ch",
+      "slug": "responsabile-piex-apple-retail-switzerland-zurich",
       "slugByLocale": {
         "en": "head-of-piex-apple-retail-switzerland-ch",
-        "it": "head-of-piex-apple-retail-switzerland-ch",
-        "de": "head-of-piex-apple-retail-switzerland-ch",
-        "fr": "head-of-piex-apple-retail-switzerland-ch"
+        "it": "responsabile-piex-apple-retail-switzerland-zurich",
+        "de": "leiter-piex-apple-retail-switzerland-zurich",
+        "fr": "responsable-piex-apple-retail-switzerland-zurich"
       },
       "company": "Apple Retail Switzerland",
       "companyKey": "apple-retail-switzerland",
@@ -1956,7 +1961,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:21:28.592Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:28.592Z"
+      "firstSeenAt": "2026-12-04T21:21:28.592Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-piex-apple-retail-switzerland-ch"
+        ],
+        "de": [
+          "head-of-piex-apple-retail-switzerland-ch"
+        ],
+        "fr": [
+          "head-of-piex-apple-retail-switzerland-ch"
+        ]
+      }
     },
     {
       "id": "apple-retail-switzerland-86f997e905a7",

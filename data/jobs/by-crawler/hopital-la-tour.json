@@ -1511,10 +1511,10 @@
     },
     {
       "id": "hopital-la-tour-532180f876d6",
-      "slug": "assistant-e-medical-e-en-pediatrie-cdi-80-hopital-la-tour-meyrin",
+      "slug": "assistente-medico-in-pediatria-cdi-80-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "assistant-e-medical-e-en-pediatrie-cdi-80-hopital-la-tour-meyrin",
-        "it": "assistant-e-medical-e-en-pediatrie-cdi-80-hopital-la-tour-meyrin",
+        "it": "assistente-medico-in-pediatria-cdi-80-hopital-de-la-tour-meyrin",
         "en": "assistant-e-medical-e-en-pediatrie-cdi-80-hopital-la-tour-meyrin",
         "de": "assistant-e-medical-e-en-pediatrie-cdi-80-hopital-la-tour-meyrin"
       },
@@ -1589,16 +1589,21 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-03T21:41:27.656Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-03T13:43:24.957Z"
+      "firstSeenAt": "2026-09-03T13:43:24.957Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-medical-e-en-pediatrie-cdi-80-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-8eda80cc67bc",
-      "slug": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin",
+      "slug": "infermiere-pediatrico-80-cdm-6-mesi-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin",
-        "it": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin",
-        "en": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin",
-        "de": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin"
+        "it": "infermiere-pediatrico-80-cdm-6-mesi-hopital-de-la-tour-meyrin",
+        "en": "paediatric-nurse-80-cdm-6-months-hopital-de-la-tour-meyrin",
+        "de": "kinderkrankenschwester-80-cdm-6-monate-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1671,16 +1676,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:41:27.655Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:41:27.655Z"
+      "firstSeenAt": "2026-12-04T21:41:27.655Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-6-mois-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-7008ce394905",
-      "slug": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin",
+      "slug": "infermiere-pediatrico-80-cdm-8-mesi-hopital-de-la-tour-meyrin",
       "slugByLocale": {
         "fr": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin",
-        "it": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin",
-        "en": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin",
-        "de": "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin"
+        "it": "infermiere-pediatrico-80-cdm-8-mesi-hopital-de-la-tour-meyrin",
+        "en": "paediatric-nurse-80-cdm-8-months-hopital-de-la-tour-meyrin",
+        "de": "kinderkrankenschwester-80-cdm-8-monate-hopital-de-la-tour-meyrin"
       },
       "company": "Hôpital de La Tour",
       "companyKey": "hopital-la-tour",
@@ -1753,7 +1769,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:41:27.654Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:41:27.654Z"
+      "firstSeenAt": "2026-12-04T21:41:27.654Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin"
+        ],
+        "en": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin"
+        ],
+        "de": [
+          "infirmier-iere-puericultrice-en-pediatrie-cdm-a-80-8-mois-hopital-la-tour-meyrin"
+        ]
+      }
     },
     {
       "id": "hopital-la-tour-459b68a65a08",

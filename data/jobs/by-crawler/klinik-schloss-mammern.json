@@ -634,12 +634,12 @@
     },
     {
       "id": "klinik-schloss-mammern-0a0d82fe44ac",
-      "slug": "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern",
+      "slug": "100-lavoratori-domestici-limitata-a-3-6-mesi-klinik-schloss-mammern-mammern",
       "slugByLocale": {
         "de": "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern",
-        "it": "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern",
-        "en": "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern",
-        "fr": "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern"
+        "it": "100-lavoratori-domestici-limitata-a-3-6-mesi-klinik-schloss-mammern-mammern",
+        "en": "100-domestic-worker-limited-to-3-6-months-klinik-schloss-mammern-mammern",
+        "fr": "100-travailleur-domestique-limite-a-3-6-mois-klinik-schloss-mammern-mammern"
       },
       "company": "Klinik Schloss Mammern",
       "companyKey": "klinik-schloss-mammern",
@@ -686,11 +686,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern",
+          "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern"
+        ],
+        "en": [
+          "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern"
+        ],
+        "fr": [
           "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern"
         ]
       },
       "previousSlugs": [
-        "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern"
+        "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern-mammern",
+        "hausangestellte-r-100-befristet-auf-3-6-monate-klinik-schloss-mammern"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,

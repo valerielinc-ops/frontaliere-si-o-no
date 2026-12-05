@@ -12243,12 +12243,12 @@
     },
     {
       "id": "raiffeisen-51b8d1d4a765",
-      "slug": "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le",
+      "slug": "senior-core-private-client-advisor-capo-della-reception-raiffeisen-estavayer-le-lac",
       "slugByLocale": {
         "fr": "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le",
-        "it": "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le",
-        "en": "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le",
-        "de": "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le"
+        "it": "senior-core-private-client-advisor-capo-della-reception-raiffeisen-estavayer-le-lac",
+        "en": "senior-core-private-client-advisor-head-of-reception-raiffeisen-estavayer-le-lac",
+        "de": "senior-core-private-client-advisor-leiter-der-rezeption-raiffeisen-estavayer-le-lac"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -12310,16 +12310,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:22:04.337Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:22:04.337Z"
+      "firstSeenAt": "2026-12-04T21:22:04.337Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le"
+        ],
+        "en": [
+          "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le"
+        ],
+        "de": [
+          "conseiller-ere-clientele-privee-de-base-responsable-d-39-accueil-raiffeisen-estavayer-le"
+        ]
+      }
     },
     {
       "id": "raiffeisen-19d8fb0ef4d7",
-      "slug": "privatkundenberater-individual-w-m-d-raiffeisen-sarnen",
+      "slug": "consulente-clienti-privato-individuale-m-f-d-raiffeisen-sarnen",
       "slugByLocale": {
         "de": "privatkundenberater-individual-w-m-d-raiffeisen-sarnen",
-        "it": "privatkundenberater-individual-w-m-d-raiffeisen-sarnen",
-        "en": "privatkundenberater-individual-w-m-d-raiffeisen-sarnen",
-        "fr": "privatkundenberater-individual-w-m-d-raiffeisen-sarnen"
+        "it": "consulente-clienti-privato-individuale-m-f-d-raiffeisen-sarnen",
+        "en": "private-client-advisor-individual-m-f-d-raiffeisen-sarnen",
+        "fr": "conseiller-client-prive-individuel-h-f-d-raiffeisen-sarnen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -12381,7 +12392,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:22:04.324Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:22:04.324Z"
+      "firstSeenAt": "2026-12-04T21:22:04.324Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "privatkundenberater-individual-w-m-d-raiffeisen-sarnen"
+        ],
+        "en": [
+          "privatkundenberater-individual-w-m-d-raiffeisen-sarnen"
+        ],
+        "fr": [
+          "privatkundenberater-individual-w-m-d-raiffeisen-sarnen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-12761ac04005",
@@ -12464,7 +12486,7 @@
     },
     {
       "id": "raiffeisen-18a18e1795b3",
-      "slug": "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991",
+      "slug": "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos",
       "slugByLocale": {
         "it": "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos",
         "en": "junior-private-client-advisor-individual-m-f-d-raiffeisen-wurenlos",
@@ -12515,11 +12537,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos"
+        "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos",
+        "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos"
+          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos",
+          "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991"
         ],
         "en": [
           "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos"

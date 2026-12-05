@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "installatore-elettricista-afc-pemsa-moudon",
-        "en": "installatore-elettricista-afc-pemsa-moudon",
-        "de": "installatore-elettricista-afc-pemsa-moudon",
-        "fr": "installatore-elettricista-afc-pemsa-moudon"
+        "en": "afc-electrical-installer-pemsa-moudon",
+        "de": "afc-elektroinstallateur-pemsa-moudon",
+        "fr": "afc-installateur-electrique-pemsa-moudon"
       },
       "id": "pemsa-bb87ffe851f9",
       "salaryMin": 74500,
@@ -67,7 +67,18 @@
       "streetAddress": "Moudon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:27:59.608Z"
+      "firstSeenAt": "2026-12-04T21:27:59.608Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "installatore-elettricista-afc-pemsa-moudon"
+        ],
+        "de": [
+          "installatore-elettricista-afc-pemsa-moudon"
+        ],
+        "fr": [
+          "installatore-elettricista-afc-pemsa-moudon"
+        ]
+      }
     },
     {
       "title": "IMPIEGATA UFFICIO AMMINISTRATIVO (FULL-TIME)",
@@ -108,9 +119,9 @@
       },
       "slugByLocale": {
         "it": "impiegata-ufficio-amministrativo-full-time-pemsa-sementina",
-        "en": "impiegata-ufficio-amministrativo-full-time-pemsa-sementina",
+        "en": "administrative-office-full-time-pemsa-sementina",
         "de": "impiegata-ufficio-amministrativo-full-time-pemsa-sementina",
-        "fr": "impiegata-ufficio-amministrativo-full-time-pemsa-sementina"
+        "fr": "impiegata-ufficio-amministrativo-temps-plein-pemsa-sementina"
       },
       "id": "pemsa-ef98fb2b31a1",
       "salaryMin": 61000,
@@ -133,7 +144,15 @@
       "streetAddress": "Sementina",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:27:59.608Z"
+      "firstSeenAt": "2026-12-04T21:27:59.608Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "impiegata-ufficio-amministrativo-full-time-pemsa-sementina"
+        ],
+        "fr": [
+          "impiegata-ufficio-amministrativo-full-time-pemsa-sementina"
+        ]
+      }
     },
     {
       "title": "Installatore di impianti di riscaldamento",
@@ -306,9 +325,9 @@
       },
       "slugByLocale": {
         "it": "idraulico-pemsa-bedano",
-        "en": "idraulico-pemsa-bedano",
-        "de": "idraulico-pemsa-bedano",
-        "fr": "idraulico-pemsa-bedano"
+        "en": "idraulation-pemsa-bedano",
+        "de": "idraulierung-pemsa-bedano",
+        "fr": "l-idraulation-pemsa-bedano"
       },
       "id": "pemsa-44b6a36405e9",
       "salaryMin": 58000,
@@ -331,7 +350,18 @@
       "streetAddress": "Bedano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:27:59.608Z"
+      "firstSeenAt": "2026-12-04T21:27:59.608Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "idraulico-pemsa-bedano"
+        ],
+        "de": [
+          "idraulico-pemsa-bedano"
+        ],
+        "fr": [
+          "idraulico-pemsa-bedano"
+        ]
+      }
     },
     {
       "title": "Sartore versatile – Decorazioni e taglio (M/F)",

@@ -3065,8 +3065,8 @@
       "slugByLocale": {
         "de": "pflegefachfrau-pflegefachmann-und-praxisbildnerin-praxisbildner-ksw-ch",
         "it": "pflegefachfrau-pflegefachmann-e-praxisbildnerin-praxisbildner-kantonsspital-winterthur-ksw-winterthur",
-        "en": "pflegefachfrau-pflegefachmann-und-praxisbildnerin-praxisbildner-ksw-ch",
-        "fr": "pflegefachfrau-pflegefachmann-und-praxisbildnerin-praxisbildner-ksw-ch"
+        "en": "nurse-nurse-specialist-and-practice-instructor-practice-instructor-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "infirmiere-infirmiere-specialiste-et-instructeur-de-pratique-instructeur-de-pratique-kantonsspital-winterthur-ksw"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -3114,6 +3114,12 @@
       "department": "Pflege Medizin",
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachfrau-pflegefachmann-und-praxisbildnerin-praxisbildner-ksw-ch"
+        ],
+        "en": [
+          "pflegefachfrau-pflegefachmann-und-praxisbildnerin-praxisbildner-ksw-ch"
+        ],
+        "fr": [
           "pflegefachfrau-pflegefachmann-und-praxisbildnerin-praxisbildner-ksw-ch"
         ]
       },
@@ -4433,12 +4439,12 @@
     },
     {
       "id": "ksw-c5989030118a",
-      "slug": "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch",
+      "slug": "medico-senior-endocrinologia-medico-senior-diabetologia-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch",
-        "it": "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch",
-        "en": "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch",
-        "fr": "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch"
+        "it": "medico-senior-endocrinologia-medico-senior-diabetologia-kantonsspital-winterthur-ksw-winterthur",
+        "en": "senior-physician-senior-physician-endocrinology-diabetology-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "medecin-principal-medecin-principal-endocrinologie-diabetologie-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -4501,7 +4507,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T21:14:28.406Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-17T09:51:56.192Z"
+      "firstSeenAt": "2026-08-17T09:51:56.192Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-endokrinologie-diabetologie-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-839f287bb061",

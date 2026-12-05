@@ -3280,12 +3280,12 @@
     },
     {
       "id": "klinik-barmelweid-e8b635132254",
-      "slug": "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid",
+      "slug": "responsabile-del-dipartimento-klinik-barmelweid-barmelweid",
       "slugByLocale": {
         "de": "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid",
-        "it": "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid",
-        "en": "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid",
-        "fr": "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid"
+        "it": "responsabile-del-dipartimento-klinik-barmelweid-barmelweid",
+        "en": "head-of-department-patient-terminal-a-klinik-barmelweid-barmelweid",
+        "fr": "chef-de-departement-patient-terminal-a-klinik-barmelweid-barmelweid"
       },
       "company": "Klinik Barmelweid",
       "companyKey": "klinik-barmelweid",
@@ -3347,16 +3347,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:27.690Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:27.690Z"
+      "firstSeenAt": "2026-12-04T21:21:27.690Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "abteilungsleitung-patiententermincenter-a-klinik-barmelweid-barmelweid"
+        ]
+      }
     },
     {
       "id": "klinik-barmelweid-f9dc23e05061",
-      "slug": "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid",
+      "slug": "dipl-fisioterapista-fisioterapista-klinik-barmelweid-barmelweid",
       "slugByLocale": {
         "de": "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid",
-        "it": "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid",
-        "en": "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid",
-        "fr": "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid"
+        "it": "dipl-fisioterapista-fisioterapista-klinik-barmelweid-barmelweid",
+        "en": "dipl-physiotherapist-physiotherapist-klinik-barmelweid-barmelweid",
+        "fr": "dipl-physiotherapeute-physiotherapiste-klinik-barmelweid-barmelweid"
       },
       "company": "Klinik Barmelweid",
       "companyKey": "klinik-barmelweid",
@@ -3418,7 +3429,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:21:26.608Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:26.608Z"
+      "firstSeenAt": "2026-12-04T21:21:26.608Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid"
+        ],
+        "en": [
+          "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid"
+        ],
+        "fr": [
+          "dipl-physiotherapeutin-physiotherapeut-klinik-barmelweid-barmelweid"
+        ]
+      }
     }
   ]
 }

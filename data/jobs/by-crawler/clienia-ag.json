@@ -6825,12 +6825,12 @@
     },
     {
       "id": "clienia-ag-c8a5dcfda6b8",
-      "slug": "psychologin-psychologen-80-clienia-ag-zurich",
+      "slug": "psicologo-psicologo-80-clienia-ag-pfaffikon-zh",
       "slugByLocale": {
         "de": "psychologin-psychologen-80-clienia-ag-zurich",
-        "it": "psychologin-psychologen-80-clienia-ag-zurich",
-        "en": "psychologin-psychologen-80-clienia-ag-zurich",
-        "fr": "psychologin-psychologen-80-clienia-ag-zurich"
+        "it": "psicologo-psicologo-80-clienia-ag-pfaffikon-zh",
+        "en": "psychologist-psychologist-80-clienia-ag-pfaffikon-zh",
+        "fr": "psychologue-psychologue-80-clienia-ag-pfaffikon-zh"
       },
       "company": "Clienia AG",
       "companyKey": "clienia-ag",
@@ -6892,7 +6892,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:24:20.197Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:24:20.197Z"
+      "firstSeenAt": "2026-12-04T21:24:20.197Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologin-psychologen-80-clienia-ag-zurich"
+        ],
+        "en": [
+          "psychologin-psychologen-80-clienia-ag-zurich"
+        ],
+        "fr": [
+          "psychologin-psychologen-80-clienia-ag-zurich"
+        ]
+      }
     }
   ]
 }

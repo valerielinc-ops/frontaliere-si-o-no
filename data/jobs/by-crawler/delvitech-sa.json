@@ -2359,7 +2359,7 @@
     },
     {
       "title": "DevOps Engineer",
-      "slug": "devops-engineer-delvitech-mendrisio-ticino-it-switzerland",
+      "slug": "devops-ingegnere-delvitech-sa-mendrisio-ticino-it-switzerland",
       "url": "https://delvi.zohorecruit.eu/jobs/Careers/96667000000495749/DevOps-Engineer?source=CareerSite",
       "applyUrl": "https://delvi.zohorecruit.eu/jobs/Careers/96667000000495749/DevOps-Engineer?source=CareerSite",
       "company": "Delvitech SA",
@@ -2396,7 +2396,7 @@
       },
       "slugByLocale": {
         "en": "devops-engineer-delvitech-mendrisio-ticino-it-switzerland",
-        "it": "devops-engineer-delvitech-mendrisio-ticino-it-switzerland",
+        "it": "devops-ingegnere-delvitech-sa-mendrisio-ticino-it-switzerland",
         "de": "devops-engineer-delvitech-mendrisio-ticino-it-switzerland",
         "fr": "devops-engineer-delvitech-mendrisio-ticino-it-switzerland"
       },
@@ -2422,7 +2422,12 @@
       "streetAddress": "Mendrisio, Ticino (it), Switzerland",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-15T09:27:38.126Z"
+      "firstSeenAt": "2026-11-15T09:27:38.126Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-engineer-delvitech-mendrisio-ticino-it-switzerland"
+        ]
+      }
     },
     {
       "title": "Frontend Developer / Frontend Engineer",

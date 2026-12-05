@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "seco-jobroom-03d6d740-795a-410a-89e3-9cae86c86997",
-      "slug": "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-domat-ems",
+      "slug": "team-leader-physics-laboratory-m-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-domat-ems-03d6d740",
       "slugByLocale": {
         "de": "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-03d6d740",
-        "it": "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-domat-ems",
+        "it": "team-leader-physics-laboratory-m-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-domat-ems-03d6d740",
         "en": "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-03d6d740",
-        "fr": "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-03d6d740"
+        "fr": "chef-d-equipe-laboratoire-de-physique-h-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-domat-ems-03d6d740"
       },
       "slugDisambiguator": "03d6d740",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -60,11 +60,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-03d6d740",
+          "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-domat-ems"
+        ],
+        "fr": [
           "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-03d6d740"
         ]
       },
       "previousSlugs": [
-        "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-03d6d740"
+        "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-03d6d740",
+        "teamleiter-physiklabor-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-domat-ems"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -83,16 +88,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-0490dc57-f8a2-4291-883e-3d1cf1a1a9ae",
-      "slug": "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57",
+      "slug": "consulenti-di-vendita-presso-swisscom-shop-m-f-d-80-umano-ag-visp-0490dc57",
       "slugByLocale": {
         "de": "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57",
-        "it": "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57",
-        "en": "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57",
-        "fr": "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57"
+        "it": "consulenti-di-vendita-presso-swisscom-shop-m-f-d-80-umano-ag-visp-0490dc57",
+        "en": "sales-consultants-at-swisscom-shop-m-f-d-80-umano-ag-visp-0490dc57",
+        "fr": "consultants-en-ventes-chez-swisscom-shop-h-f-d-80-umano-ag-visp-0490dc57"
       },
       "slugDisambiguator": "0490dc57",
       "company": "Umano AG",
@@ -157,7 +162,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57"
+        ],
+        "en": [
+          "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57"
+        ],
+        "fr": [
+          "verkaufsberater-im-swisscom-shop-w-m-d-80-umano-ag-visp-0490dc57"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-05b710fc-9d1b-4232-b5d3-9afbab251c93",
@@ -234,12 +250,12 @@
     },
     {
       "id": "seco-jobroom-0b34d4f7-0621-4596-8b2a-fab862c87cd3",
-      "slug": "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "consulente-clienti-assicurazione-privata-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-0b34d4f7",
       "slugByLocale": {
         "de": "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7",
-        "it": "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7",
-        "fr": "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7"
+        "it": "consulente-clienti-assicurazione-privata-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-0b34d4f7",
+        "en": "customer-advisor-private-insurance-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-0b34d4f7",
+        "fr": "conseiller-client-assurance-privee-h-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-0b34d4f7"
       },
       "slugDisambiguator": "0b34d4f7",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -289,11 +305,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7",
+          "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7"
+        ],
+        "fr": [
           "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7"
         ]
       },
       "previousSlugs": [
-        "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7"
+        "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-0b34d4f7",
+        "kundenberater-privatversicherungen-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -312,16 +336,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-19T21:41:00.028Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-11d9decc-635e-43c8-b6f6-daae980c0324",
-      "slug": "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz",
+      "slug": "manutenzione-tecnica-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz-11d9decc",
       "slugByLocale": {
         "de": "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc",
-        "it": "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz",
-        "en": "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc",
-        "fr": "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc"
+        "it": "manutenzione-tecnica-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz-11d9decc",
+        "en": "technician-maintenance-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz-11d9decc",
+        "fr": "entretien-des-techniciens-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz-11d9decc"
       },
       "slugDisambiguator": "11d9decc",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -371,11 +395,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc",
+          "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz"
+        ],
+        "en": [
+          "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc"
+        ],
+        "fr": [
           "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc"
         ]
       },
       "previousSlugs": [
-        "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc"
+        "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-11d9decc",
+        "techniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-bonaduz"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -394,7 +426,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-1250a2e9-b17a-4a6f-a5c8-2dbc107e16a2",
@@ -484,12 +516,12 @@
     },
     {
       "id": "seco-jobroom-1ca9d3a5-120f-4738-995f-a4d17fe8b93c",
-      "slug": "dipl-pflegefachperson-hf-fh-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers",
+      "slug": "infermiere-a-diplomato-a-hf-fh-m-f-d-casa-per-anziani-e-di-cura-regione-dei-grigioni-coira-10-100-bellini-1ca9d3a5",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5",
-        "it": "dipl-pflegefachperson-hf-fh-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers",
-        "en": "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5",
-        "fr": "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5"
+        "it": "infermiere-a-diplomato-a-hf-fh-m-f-d-casa-per-anziani-e-di-cura-regione-dei-grigioni-coira-10-100-bellini-1ca9d3a5",
+        "en": "dipl-nursing-specialist-hf-fh-m-f-d-retirement-and-nursing-home-region-graubunden-chur-10-100-bellini-personal-1ca9d3a5",
+        "fr": "dipl-specialiste-des-soins-infirmiers-hf-fh-h-f-d-maison-de-retraite-et-de-soins-infirmiers-region-graubunden-1ca9d3a5"
       },
       "slugDisambiguator": "1ca9d3a5",
       "company": "Bellini Personal AG",
@@ -539,11 +571,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5",
+          "dipl-pflegefachperson-hf-fh-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5"
         ]
       },
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5"
+        "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5",
+        "dipl-pflegefachperson-hf-fh-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -562,7 +602,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-2e880cd8-435b-4df9-8349-55d7f0a0fcbc",
@@ -725,12 +765,12 @@
     },
     {
       "id": "seco-jobroom-340d2660-54e2-4a9b-9547-f3aa9f3f0a3e",
-      "slug": "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-lantsch-lenz",
+      "slug": "tecnico-di-servizio-riscaldamento-sanitario-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-340d2660",
       "slugByLocale": {
         "de": "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660",
-        "it": "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-lantsch-lenz",
-        "en": "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660",
-        "fr": "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660"
+        "it": "tecnico-di-servizio-riscaldamento-sanitario-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-340d2660",
+        "en": "service-technician-heating-sanitary-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-lantsch-lenz-340d2660",
+        "fr": "technicien-de-service-chauffage-et-sanitaires-h-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-340d2660"
       },
       "slugDisambiguator": "340d2660",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -780,11 +820,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660",
+          "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-lantsch-lenz"
+        ],
+        "en": [
+          "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660"
+        ],
+        "fr": [
           "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660"
+        "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-340d2660",
+        "servicetechniker-heizung-sanitar-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-lantsch-lenz"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -803,16 +851,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-383d329c-8a8b-4d49-bab6-6c0be4413850",
       "slug": "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c",
       "slugByLocale": {
         "it": "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c",
-        "en": "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c",
-        "de": "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c",
-        "fr": "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c"
+        "en": "installer-electrical-sector-electrical-installation-electrical-installation-anker-swiss-ticino-ag-mendrisio-383d329c",
+        "de": "installateur-elektrischer-sektor-elektrische-installation-elektrische-installation-anker-swiss-ticino-ag-383d329c",
+        "fr": "installateur-secteur-electrique-installation-electrique-installation-electrique-anker-swiss-ticino-ag-mendrisio-383d329c"
       },
       "slugDisambiguator": "383d329c",
       "company": "Anker Swiss Ticino AG",
@@ -890,16 +938,27 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c"
+        ],
+        "de": [
+          "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c"
+        ],
+        "fr": [
+          "montatore-settore-elettrico-elettricista-di-montaggio-installatore-elettricista-383d329c"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-3a888596-a811-4060-9aa0-29d94bfdbd04",
-      "slug": "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
+      "slug": "installatore-meccanico-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch-3a888596",
       "slugByLocale": {
         "de": "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596",
-        "it": "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch",
-        "en": "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596",
-        "fr": "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596"
+        "it": "installatore-meccanico-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch-3a888596",
+        "en": "installer-mechanic-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch-3a888596",
+        "fr": "installateur-mecanicien-h-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch-3a888596"
       },
       "slugDisambiguator": "3a888596",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -949,11 +1008,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596",
+          "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch"
+        ],
+        "en": [
+          "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596"
+        ],
+        "fr": [
           "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596"
         ]
       },
       "previousSlugs": [
-        "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596"
+        "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-3a888596",
+        "monteur-mechaniker-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-grusch"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -972,7 +1039,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-45e3801b-f0e9-4aa0-97cb-3a6e5b9ec442",
@@ -1047,16 +1114,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-4f7741bf-d5fc-4686-9382-edd041c85d68",
-      "slug": "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz",
+      "slug": "meccanico-operativo-manutenzione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-4f7741bf",
       "slugByLocale": {
         "de": "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf",
-        "it": "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz",
-        "en": "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf",
-        "fr": "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf"
+        "it": "meccanico-operativo-manutenzione-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-4f7741bf",
+        "en": "operational-mechanic-maintenance-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-4f7741bf",
+        "fr": "mecanicien-operationnel-entretien-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-4f7741bf"
       },
       "slugDisambiguator": "4f7741bf",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -1106,11 +1173,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf",
+          "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz"
+        ],
+        "en": [
+          "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf"
+        ],
+        "fr": [
           "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf"
         ]
       },
       "previousSlugs": [
-        "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf"
+        "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-4f7741bf",
+        "betriebsmechaniker-instandhaltung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -1129,16 +1204,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-5ee4335a-b924-47f6-a917-604d57436429",
-      "slug": "leiter-karriereberatung-e-praktikumswesen-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-passugg",
+      "slug": "responsabile-dell-orientamento-professionale-e-dei-tirocini-m-f-d-muntener-thomas-personal-und-5ee4335a",
       "slugByLocale": {
         "de": "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a",
-        "it": "leiter-karriereberatung-e-praktikumswesen-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-passugg",
-        "en": "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a",
-        "fr": "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a"
+        "it": "responsabile-dell-orientamento-professionale-e-dei-tirocini-m-f-d-muntener-thomas-personal-und-5ee4335a",
+        "en": "head-of-career-consulting-and-internships-m-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-passugg-5ee4335a",
+        "fr": "chef-de-carriere-conseils-et-stages-h-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-passugg-5ee4335a"
       },
       "slugDisambiguator": "5ee4335a",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -1188,11 +1263,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a",
+          "leiter-karriereberatung-e-praktikumswesen-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-passugg"
+        ],
+        "en": [
+          "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a"
+        ],
+        "fr": [
           "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a"
         ]
       },
       "previousSlugs": [
-        "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a"
+        "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a",
+        "leiter-karriereberatung-e-praktikumswesen-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-passugg"
       ],
       "salaryMin": 79000,
       "salaryMax": 120000,
@@ -1211,7 +1294,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-6646ef80-0b6e-482d-85bd-00580fc40059",
@@ -1304,9 +1387,9 @@
       "slug": "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6",
       "slugByLocale": {
         "it": "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6",
-        "en": "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6",
-        "de": "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6",
-        "fr": "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6"
+        "en": "social-worker-spitex-la-tartaruga-sagl-cadro-68ca1be6",
+        "de": "sozialarbeiter-spitex-la-tartaruga-sagl-cadro-68ca1be6",
+        "fr": "travailleur-social-spitex-la-tartaruga-sagl-cadro-68ca1be6"
       },
       "slugDisambiguator": "68ca1be6",
       "company": "Spitex La Tartaruga Sagl",
@@ -1371,16 +1454,27 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6"
+        ],
+        "de": [
+          "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6"
+        ],
+        "fr": [
+          "operatore-sociosanitario-spitex-la-tartaruga-sagl-cadro-68ca1be6"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-76278b59-a487-48ee-8752-cfafcd5900d3",
       "slug": "falegname-swag-swiss-work-ag-lugano-76278b59",
       "slugByLocale": {
         "it": "falegname-swag-swiss-work-ag-lugano-76278b59",
-        "en": "falegname-swag-swiss-work-ag-lugano-76278b59",
-        "de": "falegname-swag-swiss-work-ag-lugano-76278b59",
-        "fr": "falegname-swag-swiss-work-ag-lugano-76278b59"
+        "en": "carpenter-swag-swiss-work-ag-lugano-76278b59",
+        "de": "tischler-swag-swiss-work-ag-lugano-76278b59",
+        "fr": "menuisier-swag-swiss-work-ag-lugano-76278b59"
       },
       "slugDisambiguator": "76278b59",
       "company": "SWAG Swiss Work AG",
@@ -1442,16 +1536,27 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-04T21:44:37.037Z"
+      "firstSeenAt": "2026-12-04T21:44:37.037Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "falegname-swag-swiss-work-ag-lugano-76278b59"
+        ],
+        "de": [
+          "falegname-swag-swiss-work-ag-lugano-76278b59"
+        ],
+        "fr": [
+          "falegname-swag-swiss-work-ag-lugano-76278b59"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-824f6748-8a54-42e0-a630-db81d840de92",
       "slug": "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748",
       "slugByLocale": {
         "it": "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748",
-        "en": "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748",
-        "de": "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748",
-        "fr": "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748"
+        "en": "nurses-spitex-la-tartaruga-sagl-cadro-824f6748",
+        "de": "krankenschwestern-spitex-la-tartaruga-sagl-cadro-824f6748",
+        "fr": "infirmieres-spitex-la-tartaruga-sagl-cadro-824f6748"
       },
       "slugDisambiguator": "824f6748",
       "company": "Spitex La Tartaruga Sagl",
@@ -1516,7 +1621,18 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748"
+        ],
+        "de": [
+          "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748"
+        ],
+        "fr": [
+          "infermiere-spitex-la-tartaruga-sagl-cadro-824f6748"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-87e35f9a-346d-4ecb-8997-a13fe5112cfe",
@@ -1837,12 +1953,12 @@
     },
     {
       "id": "seco-jobroom-984facf4-6265-4217-96a9-959c94fd6cf5",
-      "slug": "fachperson-gesundheit-fage-cfc-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers",
+      "slug": "operatore-trice-sociosanitario-a-fage-afc-m-f-d-casa-per-anziani-e-di-cura-regione-dei-grigioni-coira-10-100-984facf4",
       "slugByLocale": {
         "de": "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4",
-        "it": "fachperson-gesundheit-fage-cfc-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers",
-        "en": "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4",
-        "fr": "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4"
+        "it": "operatore-trice-sociosanitario-a-fage-afc-m-f-d-casa-per-anziani-e-di-cura-regione-dei-grigioni-coira-10-100-984facf4",
+        "en": "health-specialist-fage-efz-m-f-d-retirement-and-nursing-home-region-graubunden-chur-10-100-bellini-personal-ag-984facf4",
+        "fr": "fage-efz-h-f-d-maison-de-retraite-et-de-soins-infirmiers-region-graubunden-chur-10-100-bellini-personal-ag-984facf4"
       },
       "slugDisambiguator": "984facf4",
       "company": "Bellini Personal AG",
@@ -1892,11 +2008,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4",
+          "fachperson-gesundheit-fage-cfc-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers"
+        ],
+        "en": [
+          "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4"
+        ],
+        "fr": [
           "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4"
         ]
       },
       "previousSlugs": [
-        "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4"
+        "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4",
+        "fachperson-gesundheit-fage-cfc-m-w-d-alters-e-pflegeheim-region-graubunden-chur-10-100-bellini-personal-ag-zizers"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1915,7 +2039,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-a33a8e28-b769-4b76-badc-60a17c174830",
@@ -1923,7 +2047,7 @@
       "slugByLocale": {
         "de": "capo-team-in-organizzazioni-sociali-e-medico-sociali-human-swiss-care-sagl-ronco-a33a8e28",
         "it": "capo-team-in-organizzazioni-sociali-e-medico-sociali-human-swiss-care-sagl-ronco-a33a8e28",
-        "en": "capo-team-in-organizzazioni-sociali-e-medico-sociali-human-swiss-care-sagl-ronco-a33a8e28",
+        "en": "team-leader-in-social-and-medico-social-organizations-human-swiss-care-sagl-ronco-sopra-ascona-a33a8e28",
         "fr": "capo-team-in-organizzazioni-sociali-e-medico-sociali-human-swiss-care-sagl-ronco-a33a8e28"
       },
       "slugDisambiguator": "a33a8e28",
@@ -1989,16 +2113,21 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "capo-team-in-organizzazioni-sociali-e-medico-sociali-human-swiss-care-sagl-ronco-a33a8e28"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-a38eb169-d141-4478-972f-5430847132b3",
-      "slug": "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus",
+      "slug": "venditore-m-w-d-volg-detailhandels-ag-flims-waldhaus",
       "slugByLocale": {
-        "de": "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus-a38eb169",
-        "it": "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus",
-        "en": "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus-a38eb169",
-        "fr": "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus-a38eb169"
+        "de": "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus",
+        "it": "venditore-m-w-d-volg-detailhandels-ag-flims-waldhaus",
+        "en": "seller-seller-m-f-d-volg-detailhandels-ag-flims-waldhaus-a38eb169",
+        "fr": "vendeur-vendeur-h-f-d-volg-detailhandels-ag-flims-waldhaus-a38eb169"
       },
       "slugDisambiguator": "a38eb169",
       "company": "Volg Detailhandels AG",
@@ -2048,6 +2177,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus-a38eb169",
+          "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus"
+        ],
+        "en": [
+          "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus-a38eb169"
+        ],
+        "de": [
+          "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus-a38eb169"
+        ],
+        "fr": [
           "verkauferin-verkaufer-m-w-d-volg-detailhandels-ag-flims-waldhaus-a38eb169"
         ]
       },
@@ -2071,16 +2210,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-10-31T22:00:02.073Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-b6c1670f-ab98-412d-802d-298fcd8598cf",
-      "slug": "flying-doctor-united-machining-solutions-losone-b6c1670f",
+      "slug": "dottore-volante-united-machining-solutions-losone-b6c1670f",
       "slugByLocale": {
         "en": "flying-doctor-united-machining-solutions-losone-b6c1670f",
-        "it": "flying-doctor-united-machining-solutions-losone-b6c1670f",
-        "de": "flying-doctor-united-machining-solutions-losone-b6c1670f",
-        "fr": "flying-doctor-united-machining-solutions-losone-b6c1670f"
+        "it": "dottore-volante-united-machining-solutions-losone-b6c1670f",
+        "de": "fliegender-arzt-united-machining-solutions-losone-b6c1670f",
+        "fr": "docteur-en-vol-united-machining-solutions-losone-b6c1670f"
       },
       "slugDisambiguator": "b6c1670f",
       "company": "United Machining Solutions",
@@ -2145,7 +2284,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "flying-doctor-united-machining-solutions-losone-b6c1670f"
+        ],
+        "de": [
+          "flying-doctor-united-machining-solutions-losone-b6c1670f"
+        ],
+        "fr": [
+          "flying-doctor-united-machining-solutions-losone-b6c1670f"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b8462ba1-3369-4be6-842f-b8a9cf436a8b",
@@ -2246,8 +2396,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-und-vermietung-80-100-sport-und-kiosk-marcel-hagen-d45a5aab",
         "it": "addetto-a-alle-vendite-e-vermietung-80-100-sport-und-kiosk-marcel-hagen-gluringen",
-        "en": "mitarbeiter-in-verkauf-und-vermietung-80-100-sport-und-kiosk-marcel-hagen-d45a5aab",
-        "fr": "mitarbeiter-in-verkauf-und-vermietung-80-100-sport-und-kiosk-marcel-hagen-d45a5aab"
+        "en": "sales-and-rental-associate-80-100-sport-und-kiosk-marcel-hagen-gluringen-d45a5aab",
+        "fr": "employe-e-de-vente-et-de-location-80-100-sport-und-kiosk-marcel-hagen-gluringen-d45a5aab"
       },
       "slugDisambiguator": "d45a5aab",
       "company": "Sport und Kiosk, Marcel Hagen",
@@ -2298,6 +2448,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkauf-und-vermietung-80-100-sport-und-kiosk-marcel-hagen-d45a5aab"
+        ],
+        "en": [
+          "mitarbeiter-in-verkauf-und-vermietung-80-100-sport-und-kiosk-marcel-hagen-d45a5aab"
+        ],
+        "fr": [
           "mitarbeiter-in-verkauf-und-vermietung-80-100-sport-und-kiosk-marcel-hagen-d45a5aab"
         ]
       },
@@ -2409,12 +2565,12 @@
     },
     {
       "id": "seco-jobroom-e99def8b-63e5-4281-82b4-7a30b61ec244",
-      "slug": "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "responsabile-gestione-immobiliare-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e99def8b",
       "slugByLocale": {
         "de": "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b",
-        "it": "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b",
-        "fr": "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b"
+        "it": "responsabile-gestione-immobiliare-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e99def8b",
+        "en": "head-of-real-estate-management-m-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e99def8b",
+        "fr": "responsable-de-la-gestion-immobiliere-h-f-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-e99def8b"
       },
       "slugDisambiguator": "e99def8b",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -2464,11 +2620,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b",
+          "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b"
+        ],
+        "fr": [
           "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b"
         ]
       },
       "previousSlugs": [
-        "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b"
+        "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-e99def8b",
+        "leiter-immobilienbewirtschaftung-m-w-d-80-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
       ],
       "salaryMin": 79000,
       "salaryMax": 120000,
@@ -2487,7 +2651,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-fc478219-aee4-4e7e-a703-b9bd8e2469e5",
@@ -3876,11 +4040,11 @@
     },
     {
       "id": "seco-jobroom-5eb6b6c2-7885-4536-9784-e76e1fff8a24",
-      "slug": "giardiniere-bigatt-hotel-ristorante-paradiso-5eb6b6c2",
+      "slug": "giardine-bigatt-hotel-ristorante-paradiso-5eb6b6c2",
       "slugByLocale": {
         "de": "giardiniere-bigatt-hotel-ristorante-paradiso-5eb6b6c2",
-        "it": "giardiniere-bigatt-hotel-ristorante-paradiso-5eb6b6c2",
-        "en": "giardiniere-bigatt-hotel-ristorante-paradiso-5eb6b6c2",
+        "it": "giardine-bigatt-hotel-ristorante-paradiso-5eb6b6c2",
+        "en": "giardines-bigatt-hotel-ristorante-paradiso-5eb6b6c2",
         "fr": "giardiniere-bigatt-hotel-ristorante-paradiso-5eb6b6c2"
       },
       "slugDisambiguator": "5eb6b6c2",
@@ -3946,7 +4110,15 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
-      "translationHoldSince": "2026-12-04T21:49:32.675Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "giardiniere-bigatt-hotel-ristorante-paradiso-5eb6b6c2"
+        ],
+        "en": [
+          "giardiniere-bigatt-hotel-ristorante-paradiso-5eb6b6c2"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-5f75e71f-851d-4704-b4a6-1a05572fc6b3",
@@ -27077,9 +27249,9 @@
     },
     {
       "id": "seco-jobroom-e1d1c7e3-2d77-4426-8134-1ffcc12cd6b8",
-      "slug": "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
+      "slug": "tecnico-a-degli-impianti-per-edifici-responsabile-di-progetto-per-riscaldamento-ventilazione-climatizzazione-e-e1d1c7e3",
       "slugByLocale": {
-        "it": "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
+        "it": "tecnico-a-degli-impianti-per-edifici-responsabile-di-progetto-per-riscaldamento-ventilazione-climatizzazione-e-e1d1c7e3",
         "en": "building-services-technician-project-manager-hvac-100-m-f-excellent-personaldienstleistungen-ag-termine-e1d1c7e3",
         "de": "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3",
         "fr": "technicienne-technicien-en-technique-du-batiment-cheffe-de-projet-en-cvcs-100-mw-excellent-e1d1c7e3"
@@ -27130,12 +27302,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3",
-        "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
+        "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
+        "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
       ],
       "previousSlugsByLocale": {
         "it": [
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3",
-          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
+          "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine",
+          "gebaudetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistungen-ag-termine"
         ],
         "en": [
           "geba-udetechniker-in-projektleiter-in-hlks-100-mw-excellent-personaldienstleistu-e1d1c7e3"
@@ -27162,7 +27336,7 @@
       "streetAddress": "Termine",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-02T15:32:31.991Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
     },
     {
       "id": "seco-jobroom-f000ffa8-d410-4cba-aa83-706c278ce06d",

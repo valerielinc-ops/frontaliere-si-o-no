@@ -27087,8 +27087,8 @@
       "slugByLocale": {
         "de": "servicetechniker-in-heizung-alle-bkw-ch",
         "it": "servicetechniker-in-heizung-alle-bkw-kriens",
-        "en": "servicetechniker-in-heizung-alle-bkw-ch",
-        "fr": "servicetechniker-in-heizung-alle-bkw-ch"
+        "en": "heating-service-technician-all-genders-bkw-kriens",
+        "fr": "technicien-ne-de-service-en-chauffage-tous-genres-bkw-kriens"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27137,6 +27137,12 @@
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-in-heizung-alle-bkw-ch"
+        ],
+        "en": [
+          "servicetechniker-in-heizung-alle-bkw-ch"
+        ],
+        "fr": [
+          "servicetechniker-in-heizung-alle-bkw-ch"
         ]
       },
       "previousSlugs": [
@@ -27166,8 +27172,8 @@
       "slugByLocale": {
         "de": "servicetechniker-in-luftung-alle-bkw-ch",
         "it": "servicetechniker-in-luftung-alle-bkw-kriens",
-        "en": "servicetechniker-in-luftung-alle-bkw-ch",
-        "fr": "servicetechniker-in-luftung-alle-bkw-ch"
+        "en": "ventilation-service-technician-all-genders-bkw-kriens",
+        "fr": "technicien-ne-de-service-en-ventilation-tous-genres-bkw-kriens"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27215,6 +27221,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicetechniker-in-luftung-alle-bkw-ch"
+        ],
+        "en": [
+          "servicetechniker-in-luftung-alle-bkw-ch"
+        ],
+        "fr": [
           "servicetechniker-in-luftung-alle-bkw-ch"
         ]
       },

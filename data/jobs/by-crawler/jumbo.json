@@ -20920,8 +20920,8 @@
       "slugByLocale": {
         "fr": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-bussigny",
         "it": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-bussigny",
-        "en": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-bussigny",
-        "de": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-bussigny"
+        "en": "do-it-sales-advisor-m-f-d-jumbo-bussigny",
+        "de": "do-it-verkaufsberater-m-w-d-jumbo-bussigny"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -20997,7 +20997,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:21:04.441Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:21:04.441Z"
+      "firstSeenAt": "2026-12-04T21:21:04.441Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-bussigny"
+        ],
+        "de": [
+          "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-bussigny"
+        ]
+      }
     },
     {
       "id": "jumbo-d65f61f7-cb2",
@@ -21096,12 +21104,12 @@
     },
     {
       "id": "jumbo-e0fabc9f-561",
-      "slug": "verkaufer-in-kassen-services-jumbo-stans",
+      "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-stans",
       "slugByLocale": {
         "de": "verkaufer-in-kassen-services-jumbo-stans",
-        "it": "verkaufer-in-kassen-services-jumbo-stans",
-        "en": "verkaufer-in-kassen-services-jumbo-stans",
-        "fr": "verkaufer-in-kassen-services-jumbo-stans"
+        "it": "addetto-a-alle-vendite-casse-servizi-jumbo-stans",
+        "en": "checkout-services-sales-associate-jumbo-stans",
+        "fr": "vendeur-se-caisses-services-jumbo-stans"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -21175,7 +21183,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:21:04.438Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-06T09:18:16.310Z"
+      "firstSeenAt": "2026-10-06T09:18:16.310Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-kassen-services-jumbo-stans"
+        ],
+        "en": [
+          "verkaufer-in-kassen-services-jumbo-stans"
+        ],
+        "fr": [
+          "verkaufer-in-kassen-services-jumbo-stans"
+        ]
+      }
     },
     {
       "id": "jumbo-7507c6b8-fb1",
@@ -21369,10 +21388,10 @@
     },
     {
       "id": "jumbo-5b3954c6-ebe",
-      "slug": "verkaufsberater-in-garden-jumbo-villmergen",
+      "slug": "consulente-di-vendita-garden-jumbo-villmergen",
       "slugByLocale": {
         "de": "verkaufsberater-in-garden-jumbo-villmergen",
-        "it": "verkaufsberater-in-garden-jumbo-villmergen",
+        "it": "consulente-di-vendita-garden-jumbo-villmergen",
         "en": "verkaufsberater-in-garden-jumbo-villmergen",
         "fr": "verkaufsberater-in-garden-jumbo-villmergen"
       },
@@ -21450,14 +21469,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-03T21:21:04.430Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T09:16:59.214Z"
+      "firstSeenAt": "2026-10-05T09:16:59.214Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-garden-jumbo-villmergen"
+        ]
+      }
     },
     {
       "id": "jumbo-6774fa60-fdb",
-      "slug": "verkaufsberater-in-garden-jumbo-baden",
+      "slug": "consulente-di-vendita-garden-jumbo-baden",
       "slugByLocale": {
         "de": "verkaufsberater-in-garden-jumbo-baden",
-        "it": "verkaufsberater-in-garden-jumbo-baden",
+        "it": "consulente-di-vendita-garden-jumbo-baden",
         "en": "verkaufsberater-in-garden-jumbo-baden",
         "fr": "verkaufsberater-in-garden-jumbo-baden"
       },
@@ -21535,7 +21559,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T21:21:04.429Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-03T09:14:55.502Z"
+      "firstSeenAt": "2026-11-03T09:14:55.502Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-garden-jumbo-baden"
+        ]
+      }
     },
     {
       "id": "jumbo-684867ee-743",
@@ -21636,7 +21665,7 @@
     },
     {
       "id": "jumbo-1f7dbb3c-775",
-      "slug": "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea",
+      "slug": "vendita-prodotti-alimentari-jumbo-thalwil",
       "slugByLocale": {
         "de": "verkaufer-in-food-jumbo-thalwil",
         "it": "vendita-prodotti-alimentari-jumbo-thalwil",
@@ -21703,11 +21732,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufer-in-food-jumbo-thalwil"
+        "verkaufer-in-food-jumbo-thalwil",
+        "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufer-in-food-jumbo-thalwil"
+          "verkaufer-in-food-jumbo-thalwil",
+          "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea"
         ]
       },
       "firstSeenAt": "2026-10-06T21:17:46.449Z",
@@ -21829,7 +21860,7 @@
     },
     {
       "id": "jumbo-d7ab1704-239",
-      "slug": "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425",
+      "slug": "addetto-a-alle-vendite-admin-kudi-jumbo-stans",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
         "it": "addetto-a-alle-vendite-admin-kudi-jumbo-stans",
@@ -21895,11 +21926,13 @@
       },
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans"
+        "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
+        "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans"
+          "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
+          "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425"
         ]
       },
       "firstSeenAt": "2026-10-06T09:18:16.313Z",
