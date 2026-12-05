@@ -15,10 +15,10 @@
       "2": 197,
       "3": 0,
       "4": 0,
-      "5": 1252,
+      "5": 1256,
       "6": 5062
     },
-    "publishedCovers": 7995,
+    "publishedCovers": 7999,
     "publishedWithExistingOrInheritedRecord": 1769,
     "publishedReplacements": 1,
     "inheritedRecordsMaterialized": 197,
@@ -221453,6 +221453,138 @@
         "provider": "openai-codex",
         "assetId": "article-vigilanza-stato-civile",
         "imageUrl": "/images/blog/article-vigilanza-stato-civile.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-netstal-via-secondaria": {
+      "cover": "/images/blog/article-netstal-via-secondaria.webp",
+      "hash": "95b919248f177c473f56c711f3e80cee7f57b1a5609d55f466ee4c7dda65f618",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-gl",
+          "id": "netstal-via-secondaria",
+          "category": "novita",
+          "date": "2026-11-26T13:23:22.205Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-netstal-via-secondaria.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-05",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-netstal-via-secondaria",
+        "imageUrl": "/images/blog/article-netstal-via-secondaria.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-nuove-fermate-kobiboden-alpthal": {
+      "cover": "/images/blog/article-nuove-fermate-kobiboden-alpthal.webp",
+      "hash": "ba3536217bedd24a559124b708ba60d371e91a77a9a6abd1c3d7eab99f9c7697",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-sz",
+          "id": "nuove-fermate-kobiboden-alpthal",
+          "category": "novita",
+          "date": "2026-12-05T04:23:59.680Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-nuove-fermate-kobiboden-alpthal.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-05",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-nuove-fermate-kobiboden-alpthal",
+        "imageUrl": "/images/blog/article-nuove-fermate-kobiboden-alpthal.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-taf-ricorsi-grono-san-vittore": {
+      "cover": "/images/blog/article-taf-ricorsi-grono-san-vittore.webp",
+      "hash": "f58d86a4567f9ec69755ccfec66638d0471345648edf083ce30cb28a215e40c0",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-gr",
+          "id": "taf-ricorsi-grono-san-vittore",
+          "category": "novita",
+          "date": "2026-12-05T01:54:43.755Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-taf-ricorsi-grono-san-vittore.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-05",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-taf-ricorsi-grono-san-vittore",
+        "imageUrl": "/images/blog/article-taf-ricorsi-grono-san-vittore.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-treni-sempione-visp-2027": {
+      "cover": "/images/blog/article-treni-sempione-visp-2027.webp",
+      "hash": "cb6912ffc77084b50befe0722af7aee1e17416bb3d83162b30e903a4a83d8e9c",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-vs",
+          "id": "treni-sempione-visp-2027",
+          "category": "pratico",
+          "date": "2026-12-04T23:55:22.369Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-treni-sempione-visp-2027.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-04",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-treni-sempione-visp-2027",
+        "imageUrl": "/images/blog/article-treni-sempione-visp-2027.webp",
         "evidence": "generated-engine-record"
       }
     }

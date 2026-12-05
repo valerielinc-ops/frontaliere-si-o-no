@@ -16,7 +16,9 @@ import { isCantonCorpusPath, mirrorTree } from './corpus-canton-exclusion.mjs';
 import { destinationOnlyPaths, isPreservedTreePath } from './corpus-local-preserve.mjs';
 import { COMMIT_RE as CORPUS_COMMIT_RE, normalizeCommit as normalizeCorpusCommit } from './articles-sync-pin.mjs';
 
-const CORPUS_REMOTE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles.git';
+// Single place to change when the corpus account moves (a shared identity file will
+// replace this constant). The previous account is suspended: its clone URL answers 404.
+export const CORPUS_REMOTE = 'https://github.com/consolatoliechtenstein-art/frontaliere-articles.git';
 const REQUIRED_FILES = [
   'blog-articles-data.ts',
   'swiss-articles-data.ts',

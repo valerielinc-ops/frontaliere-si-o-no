@@ -13782,6 +13782,9 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.lpp-prelievo-frontalieri-2026.title': 'How to withdraw the second-pillar occupational pension for cross-border workers',
     'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Men: reference age of 65. For women, the transition to 65 is planned by 2028.',
     'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.tutela-maternita-contributi-svizzeri.title': 'Court of Cassation safeguards maternity with Swiss contributions',
+    'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'Ruling No. 2204, filed on February 2, 2026, clarifies that, subject to certain requirements, the Italian maternity allowance may also be payable to workers residing in Italy and employed exclusively in Switzerland.',
+    'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaEn;
