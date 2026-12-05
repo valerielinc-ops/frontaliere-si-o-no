@@ -5618,6 +5618,28 @@ const CORPORATE_DESCRIPTOR_WORDS = new Set(['consulting', 'advisory', 'services'
 // Calls to action and sentence openers that stand next to the employer's name in its own marketing copy
 // («Why join Deloitte?», «Join Deloitte today», «Life at Deloitte»): grammar, not another name.
 const EMPLOYER_COPY_WORDS = new Set(['join', 'joining', 'why', 'discover', 'meet', 'visit', 'explore', 'learn', 'today', 'now', 'here', 'working', 'life', 'about', 'choose', 'careers']);
+// Employer portals flatten navigation, field headings and controls into the
+// same text as the selected employer («Deloitte Search jobs», «Deloitte
+// Business line»). These words are not employer identities in the neighbour
+// scan; explicit identity evidence (a legal form, another-employer marker,
+// named employer kind, or known other employer) is still evaluated separately.
+const PORTAL_CHROME_WORDS = new Set([
+  'search', 'jobs', 'job', 'recruitment', 'agency', 'agencies', 'basic', 'information', 'business', 'line',
+  'geneva', 'zurich', 'experience', 'level', 'date', 'published', 'req', 'description',
+  'jetzt', 'bewerben', 'auf', 'merkliste', 'zustimmung', 'verwalten',
+  'stellen', 'suchen', 'recherche', 'recherchez', 'emploi', 'emplois', 'offre', 'offres', 'agence', 'agences',
+  'informations', 'base', 'activite', 'ligne', 'geneve', 'experience', 'niveau', 'publie', 'reference', 'postuler',
+  'favoris', 'consentement', 'gerer', 'ricerca', 'cerca', 'offerta', 'offerte', 'lavoro', 'lavori', 'agenzia',
+  'agenzie', 'informazioni', 'azienda', 'attivita', 'ginevra', 'zurigo', 'esperienza', 'livello', 'data',
+  'pubblicato', 'riferimento', 'descrizione', 'candidati', 'preferiti', 'consenso', 'gestire',
+]);
+function isEmployerIdentityEvidence(word, neutral, job = {}) {
+  const token = normalizeWords(String(word || '')).trim();
+  if (!token || neutral.has(token)) return false;
+  if (!PORTAL_CHROME_WORDS.has(token)) return true;
+  return (Array.isArray(job.otherEmployerNames) ? job.otherEmployerNames : [])
+    .some((name) => normalizeWords(name).split(' ').includes(token));
+}
 const HIRING_VERBS = new Set(['sucht', 'cerca', 'recherche', 'recrute', 'engagiert', 'embauche']);
 const HIRING_SUBJECT_NON_NAMES = new Set(['wir', 'noi', 'nous', 'we', 'firma', 'unternehmen', 'azienda', 'societe', 'company', 'team', 'betrieb', 'arbeitgeber']);
 const STAFFING_AGENCY_WORDS = new Set(['personal', 'personnel', 'staffing', 'recruiting', 'recruitment', 'rekrutierung', 'temporary', 'interim', 'manpower', 'adecco', 'randstad', 'kelly', 'hays', 'synergie', 'workforce', 'personaldienstleistungen', 'personaldienstleistung', 'stellenvermittlung', 'arbeitsvermittlung', 'collocamento', 'reclutamento', 'somministrazione', 'temporaire', 'placement']);
@@ -5991,7 +6013,7 @@ export function namesAnotherEmployer(formText, job = {}, { allowPostingLocation 
           const far = words[farAt];
           if (far === undefined || neutral.has(far) || filler(far) || NOT_A_NAME.has(far) || CORPORATE_GROUP_WORDS.has(far) || proseWord(farAt)) continue;
         }
-        if (!neutral.has(words[at]) && !labels?.has(words[at])
+        if (isEmployerIdentityEvidence(words[at], neutral, job) && !labels?.has(words[at])
           && !(EMPLOYER_KIND_CLASS.has(words[at]) && ourKinds.has(EMPLOYER_KIND_CLASS.get(words[at])))
           && !isSelectOneLabelToken(words, at)
           && !(agencyOrder && isAgencyVariantWord(words[at]) && !isAgencyVariantWord(word))) return hit('name_next_to_ours', `${words[at]} next to ${word}`, phrase);

@@ -231,6 +231,49 @@ describe('application form posting identity', () => {
     expect(formPostingMatch(genericForm, job)).toBe('mismatch');
   });
 
+  it('does not treat portal navigation and controls as another employer beside the posting identity', () => {
+    const job = { company: 'Deloitte', title: 'SAP Consultant', sourceTitle: 'SAP Consultant' };
+    const pageUrl = 'https://www.fachkraft.ch/stellen/sap-consultant/';
+    const pageText = [
+      'Deloitte SAP Consultant',
+      'Deloitte Search jobs',
+      'Deloitte Recruitment agencies',
+      'Deloitte Basic information',
+      'Deloitte Business line',
+      'Deloitte Geneva, Zurich',
+      'Deloitte Experience level',
+      'Deloitte Date published',
+      'Deloitte Req #',
+      'Deloitte Job description',
+      'Jetzt bewerben!',
+      'Auf Merkliste',
+      'Zustimmung verwalten',
+    ].join('\n');
+
+    expect(namesAnotherEmployer(pageText, job, { allowPostingLocation: true })).toBe(false);
+    expect(formPostingMatch(pageText, job, {
+      pageUrl,
+      postingUrl: pageUrl,
+      pageHeading: job.title,
+    })).toBe('match');
+
+    for (const chromeRow of [
+      '• DELOITTE SEARCH JOBS',
+      'dElOiTtE   recruitment agencies',
+      'Deloitte — BUSINESS LINE',
+      'Deloitte Geneve, Zürich',
+      'Deloitte Jetzt bewerben!',
+      'Deloitte Auf Merkliste',
+      'Deloitte Zustimmung verwalten',
+    ]) {
+      expect(namesAnotherEmployer(chromeRow, job)).toBe(false);
+    }
+
+    expect(namesAnotherEmployer('Deloitte Other Resort', job)).toBe(true);
+    expect(namesAnotherEmployer('Deloitte Zurich AG', job)).toBe(true);
+    expect(namesAnotherEmployer('Deloitte Zurich', { ...job, otherEmployerNames: ['Zurich'] })).toBe(true);
+  });
+
   it('does not treat a missing entry URL as route-bound provenance', () => {
     expect(formPostingMatch('Application Payroll Specialist', {
       company: 'Example Employer',
