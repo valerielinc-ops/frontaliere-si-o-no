@@ -6,12 +6,25 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/eqe-ch-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { extractRuntimeDetailFields } from '../scripts/lib/prospector/detail-extract.mjs';
 
 describe('eqe AG crawler parser', () => {
   // ── Constants ──
   it('exports valid company key and name', () => {
     expect(EQE_CH_KEY).toBe('eqe-ch');
     expect(EQE_CH_COMPANY_NAME).toBe('eqe AG');
+  });
+
+  it('uses the cleaned EQE listing title to match vacancy-owned detail content', () => {
+    const title = 'Anlagen- und Apparatebauer / Schweisser - w / m / d (Pensum 100 %)';
+    const detail = extractRuntimeDetailFields(
+      { companyKey: EQE_CH_KEY },
+      `<div class="contentblock-contenttext"><h2>${title}</h2><p>Zur Verstärkung unserer Fertigung in Olten</p></div>`,
+      'https://eqe.ch/unternehmen-2/offene-stellen/anlagenbauer/',
+      { recordTitle: `${title} Mehr erfahren` },
+    );
+
+    expect(detail.location).toBe('Olten');
   });
 
   // ── isCompanyJob ──

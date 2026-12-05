@@ -29,6 +29,7 @@ import {
 } from '../swiss-locality-directory.mjs';
 import { normalizeSwissCantonCode } from '../target-swiss-locations.mjs';
 import { parseYoustyApprenticeshipHtml } from '../yousty-job-parser.mjs';
+import { EQE_CH_TRAILING_CTA_RX } from '../eqe-ch-title.mjs';
 
 const PHYSIOSWISS_ACCESSIBLE_TITLE_RX = /^Stellenanzeige\s+(.+?)\s+öffnen\.?$/iu;
 const EQE_COMPANY_KEY = 'eqe-ch';
@@ -66,7 +67,7 @@ function normalizedLabel(value) {
 }
 
 function normalizedEqeVacancyTitle(value = '') {
-  return normalizedLabel(value).replace(/\s+mehr\s+erfahren\s*$/u, '').trim();
+  return normalizedLabel(value).replace(EQE_CH_TRAILING_CTA_RX, '').trim();
 }
 
 /**

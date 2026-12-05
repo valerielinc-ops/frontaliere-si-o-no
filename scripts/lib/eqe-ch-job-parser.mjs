@@ -15,6 +15,7 @@ import { canonicalizeJobUrl, detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
+import { normalizeEqeChJobTitle } from './eqe-ch-title.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import {
   resolveSourceBackedSwissGeography,
@@ -140,7 +141,7 @@ export async function fetchAllEqeChJobs() {
   for (const listing of listings) {
     // TODO: Extract fields from each listing.
     // Adapt these field names to match the actual API response.
-    const title = normalizeSpace(listing.title || '');
+    const title = normalizeEqeChJobTitle(listing.title || '');
     if (!title || title.length < 3) continue;
 
     const sourceGeographyEvidence = {
