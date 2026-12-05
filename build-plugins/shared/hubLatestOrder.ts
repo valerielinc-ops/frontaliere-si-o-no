@@ -11,10 +11,11 @@
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
 
 type HubJob = { id?: unknown; slug?: unknown } & Record<string, unknown>;
+type PostingDateInput = Parameters<typeof resolveRolloutPostingDate>[0];
 
 /** Epoch ms of the date the hub card shows, or 0 when the card shows none. */
 export function hubShownPostingMs(job: HubJob): number {
-  const shown = resolveRolloutPostingDate(job, () => '') || '';
+  const shown = resolveRolloutPostingDate(job as unknown as PostingDateInput, () => '') || '';
   const ms = Date.parse(shown);
   return Number.isFinite(ms) ? ms : 0;
 }
