@@ -1,7 +1,7 @@
 {
   "key": "agat",
   "label": "AGAT ! Placements fixes et temporaires SA",
-  "generatedAt": "2026-12-04T22:00:55.384Z",
+  "generatedAt": "2026-12-05T10:13:30.568Z",
   "total": 3,
   "discovered": 8,
   "parsed": 3,
@@ -67,18 +67,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 11533,
-  "avgDurationMs": 11533,
+  "unchangedCount": 1,
+  "durationMs": 11844,
+  "avgDurationMs": 11844,
   "durationHistory": [
-    11533
+    11844
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "agat-3821df66d511",
       "slug": "paesaggi-100-agat-placements-fixes-et-temporaires-sa-canton-de-vaud-3821df66",
@@ -92,7 +90,7 @@
       "url": "https://www.agat-job.com/post/paysagiste-100",
       "source": "AGAT ! Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T22:00:44.868Z",
+      "crawledAt": "2026-12-05T10:13:14.003Z",
       "addressRegion": "VD",
       "employmentType": "OTHER",
       "contract": "other",
@@ -112,7 +110,7 @@
       "addressLocality": "canton de Vaud",
       "streetAddress": "canton de Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:00:44.868Z",
+      "validThrough": "2027-02-25T10:13:14.003Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -135,7 +133,7 @@
       "url": "https://www.agat-job.com/post/ma%C3%A7on-q-a-b-100",
       "source": "AGAT ! Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T22:00:44.867Z",
+      "crawledAt": "2026-12-05T10:13:14.002Z",
       "addressRegion": "VS",
       "employmentType": "OTHER",
       "contract": "other",
@@ -148,6 +146,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.agat-job.com/post/ma%C3%A7on-q-a-b-100",
       "firstSeenAt": "2026-10-15T21:45:49.628Z",
+      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -155,7 +154,7 @@
       "addressLocality": "région de Sion",
       "streetAddress": "région de Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-13T22:00:44.867Z",
+      "validThrough": "2027-01-14T10:13:14.002Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -164,7 +163,10 @@
         "translation": 23,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "agat-da5fb62c03ed",
       "slug": "stiamo-cercando-degli-equipenti-agat-placements-fixes-et-temporaires-sa-region-du-chablais-valaisan-da5fb62c",
@@ -178,7 +180,7 @@
       "url": "https://www.agat-job.com/post/nous-recherchons-des-chapeurs",
       "source": "AGAT ! Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T22:00:44.864Z",
+      "crawledAt": "2026-12-05T10:13:13.999Z",
       "addressRegion": "VS",
       "employmentType": "OTHER",
       "contract": "other",
@@ -198,7 +200,7 @@
       "addressLocality": "région du Chablais Valaisan",
       "streetAddress": "région du Chablais Valaisan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:00:44.864Z",
+      "validThrough": "2027-02-25T10:13:13.999Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -209,5 +211,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

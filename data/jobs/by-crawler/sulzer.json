@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sulzer",
-  "assembledAt": "2026-12-04T22:00:18.516Z",
-  "runId": "47427715338",
+  "assembledAt": "2026-12-05T10:08:02.008Z",
+  "runId": "47503776784",
   "jobs": [
     {
       "id": "sulzer-c1a75473bb11",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "supporto-ict-sulzer-winterthur",
         "en": "ict-support-specialist-sulzer-winterthur",
-        "de": "ict-supporter-sulzer-winterthur",
+        "de": "ict-supporter-sulzer-ch",
         "fr": "soutien-aux-tic-sulzer-winterthur"
       },
       "company": "Sulzer",
@@ -35,7 +35,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/ICT-Supporter_JR105348",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:59:46.457Z",
+      "crawledAt": "2026-12-05T10:07:50.478Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -54,23 +54,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "JR105348",
-      "previousSlugs": [
-        "ict-supporter-sulzer-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "ict-supporter-sulzer-winterthur"
+        ],
         "it": [
           "ict-supporter-sulzer-ch"
         ],
         "en": [
           "ict-supporter-sulzer-ch"
         ],
-        "de": [
-          "ict-supporter-sulzer-ch"
-        ],
         "fr": [
           "ict-supporter-sulzer-ch"
         ]
       },
+      "previousSlugs": [
+        "ict-supporter-sulzer-ch",
+        "ict-supporter-sulzer-winterthur"
+      ],
       "firstSeenAt": "2026-10-26T21:57:24.270Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -88,7 +89,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:59:46.457Z",
+      "validThrough": "2027-01-24T10:07:50.478Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +123,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Portfolio-Strategy---Transformation-Lead_JR105742",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:59:44.980Z",
+      "crawledAt": "2026-12-05T10:07:49.689Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -172,7 +173,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:59:44.980Z",
+      "validThrough": "2027-02-15T10:07:49.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +208,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Senior-Legal-Counsel_JR103928",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:59:44.262Z",
+      "crawledAt": "2026-12-05T10:06:47.069Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -255,7 +256,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:59:44.262Z",
+      "validThrough": "2027-02-16T10:06:47.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +290,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Global-Licensing-Dir-Sustainable-Fuels_JR105716-1",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:59:43.469Z",
+      "crawledAt": "2026-12-05T10:06:46.325Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -339,7 +340,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:59:43.469Z",
+      "validThrough": "2027-02-22T10:06:46.325Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +375,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Machine-Diagnostics-Engineer_JR103447-1",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:58:42.403Z",
+      "crawledAt": "2026-12-05T10:06:45.571Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -418,7 +419,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:58:42.403Z",
+      "validThrough": "2027-01-21T10:06:45.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -427,7 +428,7 @@
       "slugByLocale": {
         "it": "gestione-account-sulzer-winterthur",
         "en": "accounting-manager-sulzer-ch",
-        "de": "accounting-manager-sulzer-winterthur",
+        "de": "accounting-manager-sulzer-ch",
         "fr": "directeur-comptable-sulzer-winterthur"
       },
       "company": "Sulzer",
@@ -435,9 +436,9 @@
       "companyDomain": "sulzer.com",
       "title": "Accounting Manager",
       "titleByLocale": {
-        "de": "Accounting Manager",
         "it": "Gestione account",
         "en": "Accounting Manager",
+        "de": "Accounting Manager",
         "fr": "Directeur comptable"
       },
       "description": "Sulzer is a leading engineering company with a proud heritage of innovation. Join our global team to grow your expertise and develop innovative solutions that enable a prosperous and more sustainable society.\n\nAbout the role\n\nVerstärke unser Headquarter-Team in Winterthur als Accounting Manager und übernimm Verantwortung für zentrale Accounting-Aktivitäten der Sulzer AG.\n\nIn dieser Rolle stellst du eine zuverlässige Finanzberichterstattung sicher, unterstützt bei Planung und Controlling und arbeitest eng mit den Teams aus Finance, Accounting, Tax und Treasury zusammen.\nWas du bei uns bewegst:\n\n• Du übernimmst Verantwortung für die Finanz- und Betriebsbuchhaltung.\n\n• Du erstellst Monats-, Halbjahres- und Jahresabschlüsse nach IFRS und Schweizer Rechnungslegungsvorschriften.\n\n• Du verantwortest die Kostenstellen- und Profitcenter-Rechnung.\n\n• Du erstellst Budgets, Forecasts und monatliche Finanzreports.\n\n• Du analysierst Finanzabschlüsse und stimmst Bilanzkonten ab.\n\n• Du koordinierst die Liquiditätsplanung sowie Intercompany-Abstimmungen und Netting.\n\n• Du bist Ansprechperson für Fragen rund um Debitoren, Kreditoren und Nebenbücher.\n\n• Du bringst dich aktiv in die Weiterentwicklung unserer Accounting-Prozesse und Kontrollen ein.\n\nWas du mitbringst:\n\n• Kaufmännische Ausbildung mit Weiterbildung im Finanz- und Rechnungswesen (eidg. Fachausweis) oder eine vergleichbare Qualifikation.\n\n• 2–3 Jahre relevante Berufserfahrung im Finanz- und Rechnungswesen.\n\n• Gute Kenntnisse der Schweizer Rechnungslegungsvorschriften und IFRS.\n\n• Sehr gute Excel-Kenntnisse und Erfahrung mit SAP FI/CO.\n\n• Fliessende Deutschkenntnisse (C2) und gute Englischkenntnisse (B2).\n\n• Eine selbstständige, zuverlässige und sorgfältige Arbeitsweise.\n\n• Kommunikationsstärke, Teamgeist und eine ausgeprägte Kundenorientierung.\n\n• Kenntnisse von TMS IT2 sind von Vorteil.\n\nWhat we offer you\n\n• 25 Ferientage (exkl. Feiertage) plus zusätzliche Dienstalters-Ferientage\n\n• Attraktive Pensionskassenlösung\n\n• Employee Assistance Program und Gesundheitsangebote\n\n• Parkmöglichkeiten vor Ort oder Beitrag an den öffentlichen Verkehr\n\n• Zugang zu zahlreichen Mitarbeiterrabatten\n\nSulzer is an equal opportunity employer. We believe in the strength of a diverse workforce and are committed to offering an inclusive work environment.\n\nWe are proud to be recognized as a Top Employer 2026 in Brazil, Canada, China, Finland, Germany, Ireland, Mexico, Switzerland, South Africa, the UK and the USA.",
@@ -453,7 +454,7 @@
       "url": "https://sulzer.wd502.myworkdayjobs.com/en-US/SulzerJobs/job/Winterthur/Accounting-Manager_JR104998",
       "source": "Sulzer Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:58:41.590Z",
+      "crawledAt": "2026-12-05T10:06:44.814Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -475,7 +476,7 @@
       "previousSlugsByLocale": {
         "de": [
           "rechnungsfuhrer-sulzer-winterthur",
-          "accounting-manager-sulzer-ch"
+          "accounting-manager-sulzer-winterthur"
         ],
         "it": [
           "accounting-manager-sulzer-ch"
@@ -509,7 +510,7 @@
       "postalCode": "8400",
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:58:41.590Z",
+      "validThrough": "2027-02-07T10:06:44.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +597,7 @@
       "validThrough": "2027-01-04T21:35:48.641Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://sulzer.wd502.myworkdayjobs.com/en-us/sulzerjobs/job/winterthur/digital-internal-communications-working-student--trainee-_jr105047",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }
