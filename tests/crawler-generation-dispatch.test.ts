@@ -12,8 +12,16 @@ import {
   LEGACY_DISPATCH_RETRY_DELAY_MS,
   MAX_CRAWLER_GENERATION_REAPER_CANDIDATES,
   PREFLIGHT_ALIGNMENT_BACKOFF_MS,
+  RATE_LIMIT_MAX_WAIT_SECONDS,
+  RATE_LIMIT_MIN_REMAINING,
+  RATE_LIMIT_RESET_MARGIN_MS,
   cleanupCrawlerGenerationDispatchRef,
   createGitHubActionsRequester,
+  createRateLimitWaiter,
+  rateLimitRetryAtMs,
+  resolveRateLimitMaxWaitMs,
+  resolveRateLimitMinRemaining,
+  waitForRateLimitBudget,
   dispatchWorkflowOnce,
   ensureCrawlerGenerationDispatchRef,
   DISPATCH_REF_CONFLICT_BACKOFF_MS,
@@ -2573,5 +2581,318 @@ describe('generation checkpoint and preflight', () => {
     // Under-dispatch resolves the promise normally (no throw) — the reporter's
     // `if: failure()` step relies on this exit code, not a rejected promise, to fire.
     expect(process.exitCode).toBe(1);
+  });
+});
+
+// The 05 Dec 2026 21:00Z wave found the corpus PAT at remaining=0 with the reset
+// 14 minutes away: reads were saved by the fallback token, the ref-pin POST was
+// not, and no group was dispatched.
+describe('corpus PAT bucket exhausted before and during the wave', () => {
+  const T0 = Date.UTC(2026, 11, 5, 21, 1, 0);
+  const resetIn = (seconds: number) => Math.floor((T0 + seconds * 1_000) / 1_000);
+  const rateLimitBody = (remaining: number, resetEpoch: number) => ({
+    status: 200,
+    body: { resources: { core: { limit: 5000, remaining, used: 5000 - remaining, reset: resetEpoch } } },
+  });
+  const harness = (maxWaitSeconds = RATE_LIMIT_MAX_WAIT_SECONDS) => {
+    let clock = T0;
+    const sleeps: number[] = [];
+    const logs: string[] = [];
+    const waiter = createRateLimitWaiter({
+      maxWaitMs: maxWaitSeconds * 1_000,
+      now: () => clock,
+      sleep: async (ms: number) => { sleeps.push(ms); clock += ms; },
+      log: (line: string) => logs.push(line),
+    });
+    return { waiter, sleeps, logs, advance: (ms: number) => { clock += ms; } };
+  };
+  const pinned = { status: 201, body: { ref: `refs/heads/${dispatchRef}`, object: { type: 'commit', sha: corpusCodeCommit } } };
+  const quota403 = (extra: Record<string, unknown> = {}) => ({
+    status: 403,
+    body: { message: 'API rate limit exceeded for user ID 1.' },
+    retryAfter: null,
+    rateLimitRemaining: '0',
+    rateLimitReset: String(resetIn(14 * 60)),
+    ...extra,
+  });
+
+  describe('pre-wave check (GET /rate_limit)', () => {
+    it('does not wait when the bucket has enough requests left', async () => {
+      const { waiter, sleeps } = harness();
+      const request = vi.fn(async () => rateLimitBody(RATE_LIMIT_MIN_REMAINING, resetIn(3_000)));
+      await expect(waitForRateLimitBudget({ request, waiter })).resolves.toMatchObject({ status: 'ok' });
+      expect(sleeps).toEqual([]);
+      // Free read, never routed to the fallback token (it would describe another bucket).
+      expect(request).toHaveBeenCalledWith(expect.objectContaining({
+        method: 'GET', path: '/rate_limit', readFallback: false,
+      }));
+    });
+
+    it('waits until the reset plus a margin, then proceeds', async () => {
+      const { waiter, sleeps, logs } = harness();
+      const request = vi.fn(async () => rateLimitBody(0, resetIn(14 * 60)));
+      await expect(waitForRateLimitBudget({ request, waiter })).resolves.toMatchObject({ status: 'waited' });
+      expect(sleeps).toEqual([14 * 60_000 + RATE_LIMIT_RESET_MARGIN_MS]);
+      expect(request).toHaveBeenCalledTimes(1);
+      expect(logs.join('\n')).toMatch(/waiting 845s for the reset/);
+    });
+
+    it('fails explicitly, without sleeping, when the reset is beyond the maximum wait', async () => {
+      const { waiter, sleeps, logs } = harness(20 * 60);
+      const request = vi.fn(async () => rateLimitBody(7, resetIn(45 * 60)));
+      await expect(waitForRateLimitBudget({ request, waiter }))
+        .rejects.toThrow('crawler_generation_rate_limit_reset_too_far');
+      expect(sleeps).toEqual([]);
+      expect(logs.join('\n')).toMatch(/::error::.*exceeds the remaining wait budget of 1200s/);
+    });
+
+    it.each([
+      ['a failed request', async () => { throw new Error('fetch failed'); }],
+      ['a non-200 answer', async () => ({ status: 500, body: null })],
+      ['a body without the core bucket', async () => ({ status: 200, body: { resources: {} } })],
+    ])('never blocks the wave on %s', async (_label, request) => {
+      const { waiter, sleeps } = harness();
+      await expect(waitForRateLimitBudget({ request: vi.fn(request), waiter }))
+        .resolves.toMatchObject({ status: 'unknown' });
+      expect(sleeps).toEqual([]);
+    });
+
+    it('parses the configurable limits and ignores garbage', () => {
+      expect(resolveRateLimitMaxWaitMs('900')).toBe(900_000);
+      expect(resolveRateLimitMaxWaitMs(undefined)).toBe(RATE_LIMIT_MAX_WAIT_SECONDS * 1_000);
+      expect(resolveRateLimitMaxWaitMs('abc')).toBe(RATE_LIMIT_MAX_WAIT_SECONDS * 1_000);
+      expect(resolveRateLimitMaxWaitMs('999999')).toBe(3_000_000);
+      expect(resolveRateLimitMinRemaining('120')).toBe(120);
+      expect(resolveRateLimitMinRemaining('-1')).toBe(RATE_LIMIT_MIN_REMAINING);
+    });
+  });
+
+  describe('ref-pin POST refused for quota', () => {
+    it('waits for x-ratelimit-reset and succeeds on the single retry', async () => {
+      const { waiter, sleeps } = harness();
+      let posts = 0;
+      const request = vi.fn(async (input: any) => {
+        if (input.method === 'GET') return { status: 404, body: null };
+        posts += 1;
+        return posts === 1 ? quota403() : pinned;
+      });
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).resolves.toBe(dispatchRef);
+      expect(posts).toBe(2);
+      expect(sleeps).toEqual([14 * 60_000 + RATE_LIMIT_RESET_MARGIN_MS]);
+      // read, refused POST, re-read before the retry, retry
+      expect(request.mock.calls.map(([input]) => input.method)).toEqual(['GET', 'POST', 'GET', 'POST']);
+    });
+
+    it('prefers Retry-After (secondary limit) over the primary reset', async () => {
+      const { waiter, sleeps } = harness();
+      let posts = 0;
+      const request = vi.fn(async (input: any) => {
+        if (input.method === 'GET') return { status: 404, body: null };
+        posts += 1;
+        return posts === 1
+          ? quota403({ retryAfter: '30', rateLimitRemaining: '4000', rateLimitReset: String(resetIn(3_000)) })
+          : pinned;
+      });
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).resolves.toBe(dispatchRef);
+      expect(sleeps).toEqual([30_000 + RATE_LIMIT_RESET_MARGIN_MS]);
+    });
+
+    it('treats a 429 like a quota refusal', async () => {
+      const { waiter, sleeps } = harness();
+      let posts = 0;
+      const request = vi.fn(async (input: any) => {
+        if (input.method === 'GET') return { status: 404, body: null };
+        posts += 1;
+        return posts === 1 ? { status: 429, body: null, retryAfter: '10', rateLimitRemaining: null, rateLimitReset: null } : pinned;
+      });
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).resolves.toBe(dispatchRef);
+      expect(sleeps).toEqual([10_000 + RATE_LIMIT_RESET_MARGIN_MS]);
+    });
+
+    it('is a success without a second POST when the same-SHA ref exists after the wait', async () => {
+      const { waiter } = harness();
+      let reads = 0;
+      const request = vi.fn(async (input: any) => {
+        if (input.method === 'GET') {
+          reads += 1;
+          return reads === 1 ? { status: 404, body: null } : { ...pinned, status: 200 };
+        }
+        return quota403();
+      });
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).resolves.toBe(dispatchRef);
+      expect(request.mock.calls.filter(([input]) => input.method === 'POST')).toHaveLength(1);
+    });
+
+    it('is terminal when the ref exists after the wait with another SHA', async () => {
+      const { waiter } = harness();
+      let reads = 0;
+      const request = vi.fn(async (input: any) => {
+        if (input.method === 'GET') {
+          reads += 1;
+          return reads === 1
+            ? { status: 404, body: null }
+            : { status: 200, body: { ref: `refs/heads/${dispatchRef}`, object: { type: 'commit', sha: 'c'.repeat(40) } } };
+        }
+        return quota403();
+      });
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).rejects.toThrow('crawler_generation_ref_pin_failed');
+      expect(request.mock.calls.filter(([input]) => input.method === 'POST')).toHaveLength(1);
+    });
+
+    it('fails explicitly, with no wait and a single POST, when the reset is beyond the maximum', async () => {
+      const { waiter, sleeps, logs } = harness(20 * 60);
+      const request = vi.fn(async (input: any) => (
+        input.method === 'GET' ? { status: 404, body: null } : quota403({ rateLimitReset: String(resetIn(40 * 60)) })
+      ));
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).rejects.toThrow('crawler_generation_ref_pin_failed');
+      expect(sleeps).toEqual([]);
+      expect(request.mock.calls.filter(([input]) => input.method === 'POST')).toHaveLength(1);
+      expect(logs.join('\n')).toMatch(/::error::.*generation ref pin.*exceeds the remaining wait budget/);
+    });
+
+    it('retries only once: a second refusal is the verdict', async () => {
+      const { waiter, sleeps } = harness();
+      const request = vi.fn(async (input: any) => (
+        input.method === 'GET' ? { status: 404, body: null } : quota403()
+      ));
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).rejects.toThrow('crawler_generation_ref_pin_failed');
+      expect(request.mock.calls.filter(([input]) => input.method === 'POST')).toHaveLength(2);
+      expect(sleeps).toHaveLength(1);
+    });
+
+    it.each([
+      ['a permission 403', { status: 403, body: { message: 'Resource not accessible by personal access token' }, retryAfter: null, rateLimitRemaining: '4000', rateLimitReset: null }],
+      ['a 422 validation error', { status: 422, body: { message: 'Object does not exist' }, retryAfter: null }],
+      ['a 500', { status: 500, body: null }],
+    ])('does not wait or retry on %s', async (_label, answer) => {
+      const { waiter, sleeps } = harness();
+      const request = vi.fn(async (input: any) => (input.method === 'GET' ? { status: 404, body: null } : answer));
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+      })).rejects.toThrow('crawler_generation_ref_pin_failed');
+      expect(sleeps).toEqual([]);
+      expect(request.mock.calls.filter(([input]) => input.method === 'POST')).toHaveLength(1);
+    });
+
+    it('does not retry a quota refusal when no waiter is supplied (previous behaviour)', async () => {
+      const request = vi.fn(async (input: any) => (input.method === 'GET' ? { status: 404, body: null } : quota403()));
+      await expect(ensureCrawlerGenerationDispatchRef({
+        request, generationToken, corpusCodeCommit, sleep: async () => {},
+      })).rejects.toThrow('crawler_generation_ref_pin_failed');
+      expect(request.mock.calls.filter(([input]) => input.method === 'POST')).toHaveLength(1);
+    });
+  });
+
+  it('shares one wait budget between the pre-wave check and the pin retry', async () => {
+    const { waiter, sleeps } = harness(20 * 60);
+    await waitForRateLimitBudget({
+      request: vi.fn(async () => rateLimitBody(0, resetIn(14 * 60))), waiter,
+    });
+    const request = vi.fn(async (input: any) => (
+      input.method === 'GET' ? { status: 404, body: null } : quota403({ rateLimitReset: String(resetIn(14 * 60 + 14 * 60)) })
+    ));
+    await expect(ensureCrawlerGenerationDispatchRef({
+      request, generationToken, corpusCodeCommit, sleep: async () => {}, rateLimitWaiter: waiter,
+    })).rejects.toThrow('crawler_generation_ref_pin_failed');
+    expect(sleeps).toHaveLength(1);
+  });
+
+  it('derives the retry instant from the answer headers', () => {
+    expect(rateLimitRetryAtMs({ retryAfter: '12' }, T0)).toBe(T0 + 12_000);
+    expect(rateLimitRetryAtMs({ rateLimitReset: '1796505310' }, T0)).toBe(1_796_505_310_000);
+    expect(rateLimitRetryAtMs({ retryAfter: '0', rateLimitReset: '1796505310' }, T0)).toBe(1_796_505_310_000);
+    expect(rateLimitRetryAtMs({ retryAfter: null, rateLimitReset: null }, T0)).toBeNull();
+    expect(rateLimitRetryAtMs({ rateLimitReset: 'soon' }, T0)).toBeNull();
+  });
+
+  it('dispatch-groups touches the corpus only after the reset of a drained PAT', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crawler-generation-rate-wait-'));
+    tempRoots.push(root);
+    const urls: string[] = [];
+    vi.useFakeTimers();
+    vi.setSystemTime(T0);
+    const resetEpoch = Math.floor((T0 + 14 * 60_000) / 1_000);
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: any, init: any) => {
+      const url = String(input);
+      urls.push(url);
+      if (url.endsWith('/rate_limit')) {
+        return new Response(JSON.stringify(rateLimitBody(0, resetEpoch).body), { status: 200 });
+      }
+      if (url.includes('/git/matching-refs/heads/')) return new Response('[]', { status: 200 });
+      if (init?.method === 'GET' && url.includes('/git/ref/heads/')) {
+        return new Response(JSON.stringify(pinned.body), { status: 200 });
+      }
+      return new Response(null, { status: 404 });
+    });
+    vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+    const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+    try {
+      const pending = runCrawlerGenerationDispatchCli([
+        'dispatch-groups',
+        '--generation-token', generationToken,
+        '--site-code-commit', siteCodeCommit,
+        '--corpus-code-commit', corpusCodeCommit,
+        '--shadow-ready', 'true',
+        '--delay-seconds', '10',
+        '--failure-tolerance', '25',
+        '--dry-run', 'false',
+        '--contract', path.join(process.cwd(), '.github/corpus-workflows/contract.json'),
+        '--repository', process.cwd(),
+        '--runner-temp', root,
+        '--checkpoint', path.join(root, 'crawler-generation-dispatch', 'checkpoint.json'),
+      ], { GITHUB_API_URL: 'https://api.github.test' }, async () => 'test-token');
+      await vi.advanceTimersByTimeAsync(13 * 60_000);
+      expect(urls.map((url) => new URL(url).pathname)).toEqual(['/rate_limit']);
+      await vi.advanceTimersByTimeAsync(2 * 60_000 + GROUP_IDS.length * 10_000);
+      await pending;
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(urls.length).toBeGreaterThan(1);
+    expect(stderr.mock.calls.map(([line]) => String(line)).join('')).toMatch(/waiting 845s for the reset/);
+  });
+
+  describe('requester', () => {
+    it('exposes the quota headers of a refused write for the retry decision', async () => {
+      const fetchImpl = vi.fn(async () => new Response(
+        JSON.stringify({ message: 'API rate limit exceeded' }),
+        { status: 403, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1796505310' } },
+      ));
+      const request = createGitHubActionsRequester({
+        apiUrl: 'https://api.github.test', token: 'pat', readFallbackToken: 'read-token', fetchImpl,
+      });
+      await expect(request({ method: 'POST', path: '/repos/x/y/git/refs', body: {} })).resolves.toMatchObject({
+        status: 403, rateLimitRemaining: '0', rateLimitReset: '1796505310',
+      });
+      expect(fetchImpl).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps the read fallback out of a request that opts out of it', async () => {
+      const fetchImpl = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => new Response(
+        JSON.stringify({ message: 'API rate limit exceeded' }),
+        { status: 403, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1796505310' } },
+      ));
+      const request = createGitHubActionsRequester({
+        apiUrl: 'https://api.github.test', token: 'pat', readFallbackToken: 'read-token', fetchImpl,
+      });
+      await expect(request({ method: 'GET', path: '/rate_limit', readFallback: false }))
+        .resolves.toMatchObject({ status: 403 });
+      expect(fetchImpl.mock.calls.map(([, init]) => (init?.headers as Record<string, string>).authorization))
+        .toEqual(['Bearer pat']);
+    });
   });
 });

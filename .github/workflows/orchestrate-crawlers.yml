@@ -62,7 +62,11 @@ env:
 jobs:
   dispatch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # 60 = ~26 min (checkout, preflight, 24 inter-group delays of DELAY_SECONDS)
+    # + up to 20 min waiting for the corpus PAT bucket to reset
+    # (CRAWLER_GENERATION_RATE_LIMIT_MAX_WAIT_SECONDS below) + sentinel/cleanup.
+    # It was 40, which a 14 min wait (05 Dec 2026, 21:00Z wave) would have used up.
+    timeout-minutes: 60
     # Consolidation (2026-07): the crawler set collapsed from 581 individual
     # `update-jobs-*.yml` workflows to generated `crawler-group-*.yml`
     # workflows (each group bundles multiple crawlers as concurrent
@@ -222,6 +226,8 @@ jobs:
           DELAY_SECONDS: ${{ inputs.delay_seconds || '60' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           CHECKPOINT: ${{ runner.temp }}/crawler-generation-dispatch/checkpoint.json
+          # Drained corpus PAT (remaining < 50): wait for the reset, at most this long.
+          CRAWLER_GENERATION_RATE_LIMIT_MAX_WAIT_SECONDS: '1200'
         run: >-
           node scripts/crawler-generation-dispatch.mjs dispatch-groups
           --generation-token "$GENERATION_TOKEN"
