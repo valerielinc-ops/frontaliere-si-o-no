@@ -1,16 +1,80 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-04T05:18:50.853Z",
+  "lastRunAt": "2026-12-05T13:27:06.006Z",
   "findings": {
-    "cloudflare-5xx-persistent|https://gh-default.frontaliereticino.ch/github/webhook": {
+    "jobposting-missing|https://frontaliereticino.ch/en/find-jobs-schwyz/energy/": {
+      "code": "jobposting-missing",
+      "url": "https://frontaliereticino.ch/en/find-jobs-schwyz/energy/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "sitemap-noindex|https://frontaliereticino.ch/en/find-jobs-ticino/aide-etudiante-en-alimentation-vendeur-coop-genossenschaft-bern-19e35496/": {
+      "code": "sitemap-noindex",
+      "url": "https://frontaliereticino.ch/en/find-jobs-ticino/aide-etudiante-en-alimentation-vendeur-coop-genossenschaft-bern-19e35496/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "jobposting-missing|https://frontaliereticino.ch/en/find-jobs-ticino/aide-etudiante-en-alimentation-vendeur-coop-genossenschaft-bern-19e35496/": {
+      "code": "jobposting-missing",
+      "url": "https://frontaliereticino.ch/en/find-jobs-ticino/aide-etudiante-en-alimentation-vendeur-coop-genossenschaft-bern-19e35496/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "jobposting-missing|https://frontaliereticino.ch/en/find-jobs-zurich/part-time-jobs-zurich/": {
+      "code": "jobposting-missing",
+      "url": "https://frontaliereticino.ch/en/find-jobs-zurich/part-time-jobs-zurich/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "sitemap-noindex|https://frontaliereticino.ch/fr/trouver-emploi-argovie/anlagen-und-apparatebauer-in-mit-mig-mag-und-tig-schweisskenntnissen-sta-personal-ag-zofingen-600de7a9/": {
+      "code": "sitemap-noindex",
+      "url": "https://frontaliereticino.ch/fr/trouver-emploi-argovie/anlagen-und-apparatebauer-in-mit-mig-mag-und-tig-schweisskenntnissen-sta-personal-ag-zofingen-600de7a9/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "jobposting-missing|https://frontaliereticino.ch/fr/trouver-emploi-argovie/anlagen-und-apparatebauer-in-mit-mig-mag-und-tig-schweisskenntnissen-sta-personal-ag-zofingen-600de7a9/": {
+      "code": "jobposting-missing",
+      "url": "https://frontaliereticino.ch/fr/trouver-emploi-argovie/anlagen-und-apparatebauer-in-mit-mig-mag-und-tig-schweisskenntnissen-sta-personal-ag-zofingen-600de7a9/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "sitemap-noindex|https://frontaliereticino.ch/fr/trouver-emploi-berne/alimentation-du-personnel-genossenschaft-migros-aare-bern-a46e8b38/": {
+      "code": "sitemap-noindex",
+      "url": "https://frontaliereticino.ch/fr/trouver-emploi-berne/alimentation-du-personnel-genossenschaft-migros-aare-bern-a46e8b38/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "jobposting-missing|https://frontaliereticino.ch/fr/trouver-emploi-berne/alimentation-du-personnel-genossenschaft-migros-aare-bern-a46e8b38/": {
+      "code": "jobposting-missing",
+      "url": "https://frontaliereticino.ch/fr/trouver-emploi-berne/alimentation-du-personnel-genossenschaft-migros-aare-bern-a46e8b38/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": null
+    },
+    "cloudflare-5xx-persistent|https://frontaliereticino.ch:2083/": {
       "code": "cloudflare-5xx-persistent",
-      "url": "https://gh-default.frontaliereticino.ch/github/webhook",
-      "consecutiveRuns": 2,
-      "firstSeenAt": "2026-12-03T03:55:36.421Z",
-      "lastSeenAt": "2026-12-04T05:18:50.853Z",
-      "detail": "edge=502 count=113 live=530 surface=github-webhook-default"
+      "url": "https://frontaliereticino.ch:2083/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-05T13:27:06.006Z",
+      "lastSeenAt": "2026-12-05T13:27:06.006Z",
+      "detail": "edge=503 count=1 live=503 surface=other"
     }
   },
   "cleanRuns": 0,
-  "lastActionable": true
+  "lastActionable": false
 }
