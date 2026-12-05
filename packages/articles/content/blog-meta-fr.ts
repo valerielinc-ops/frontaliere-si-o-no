@@ -13784,6 +13784,9 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.lpp-prelievo-frontalieri-2026.title': 'Comment retirer le deuxième pilier LPP pour les frontaliers',
     'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Hommes : âge de référence à 65 ans. Pour les femmes, le passage à 65 ans est prévu d’ici 2028.',
     'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.tutela-maternita-contributi-svizzeri.title': 'La Cour de cassation protège la maternité grâce aux cotisations suisses',
+    'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'La décision n° 2204, déposée le 2 février 2026, précise que, sous réserve de certaines conditions, l’indemnité de maternité italienne peut également être accordée aux travailleuses résidant en Italie et exerçant une activité exclusivement en Suisse.',
+    'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaFr;

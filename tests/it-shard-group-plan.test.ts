@@ -278,4 +278,68 @@ describe('IT section shard group plan', () => {
       fs.rmSync(temp, { recursive: true, force: true });
     }
   });
+
+  it('assembles the root when every required IT section has its ok-marker and manifest, and fails when one is absent', () => {
+    const sections = ['ticino', 'articolisvizzera'];
+    const run = (withMarkerFor: string[]) => {
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'it-shard-assembly-markers-'));
+      const runnerTemp = path.join(temp, 'runner');
+      const planDir = path.join(runnerTemp, 'it-publish-plan');
+      const rootParts = path.join(runnerTemp, 'it-publish-root');
+      const results = path.join(runnerTemp, 'it-shard-results', 'g');
+      const fakeBin = path.join(temp, 'bin');
+      fs.mkdirSync(planDir, { recursive: true });
+      fs.mkdirSync(rootParts, { recursive: true });
+      fs.mkdirSync(path.join(results, 'shard-content-manifests', 'it'), { recursive: true });
+      fs.mkdirSync(fakeBin, { recursive: true });
+      const plan = {
+        schemaVersion: 1,
+        kind: 'it-shard-push-group-plan',
+        sourceRunId: '12345',
+        sourceSha: 'a'.repeat(40),
+        buildId: '98765',
+        requiredSections: sections,
+        groups: IT_SHARD_GROUP_IDS.map((id) => ({
+          id,
+          sections: id === 'small-1' ? sections : [],
+          files: id === 'small-1' ? 2 : 0,
+        })),
+      };
+      fs.writeFileSync(path.join(planDir, 'it-shard-group-plan.json'), JSON.stringify(plan));
+      fs.writeFileSync(path.join(planDir, 'locale-sitemap-manifest-it.json'), '{}\n');
+      fs.writeFileSync(path.join(rootParts, 'it-publish-root.tar.zst'), 'fixture');
+      fs.writeFileSync(path.join(fakeBin, 'zstd'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+      fs.writeFileSync(path.join(fakeBin, 'tar'), '#!/bin/sh\nexit 0\n', { mode: 0o755 });
+      for (const section of withMarkerFor) {
+        fs.writeFileSync(path.join(results, `shard-ok-${section}-it`), '');
+        fs.writeFileSync(path.join(results, 'shard-content-manifests', 'it', `${section}.json`), '{}\n');
+      }
+      try {
+        let out = '';
+        let status = 0;
+        try {
+          out = String(execFileSync('bash', ['scripts/ci/assemble-it-publish-root.sh'], {
+            cwd: ROOT,
+            env: { ...process.env, PATH: `${fakeBin}:${process.env.PATH}`, RUNNER_TEMP: runnerTemp },
+            stdio: 'pipe',
+          }));
+        } catch (error: any) {
+          status = error.status ?? 1;
+          out = `${String(error.stdout)}${String(error.stderr)}`;
+        }
+        return { status, out };
+      } finally {
+        fs.rmSync(temp, { recursive: true, force: true });
+      }
+    };
+
+    const complete = run(sections);
+    expect(complete.status, complete.out).toBe(0);
+    expect(complete.out).toContain('[it-publish] root extracted');
+
+    const missing = run(['ticino']);
+    expect(missing.status).not.toBe(0);
+    expect(missing.out).toContain('missing the required ok-marker for articolisvizzera');
+    expect(missing.out).not.toContain('[it-publish] root extracted');
+  });
 });

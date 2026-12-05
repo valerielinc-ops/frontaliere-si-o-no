@@ -80,12 +80,9 @@ describe('audit-corpus-identity-refs: classification', () => {
  * else fails here, which is what stops the old account from creeping back.
  */
 const PENDING = [
-  // S1S4 (section-origin quarantine, twin gate snapshot, corpus overlay clone): separate PRs.
-  'scripts/lib/article-corpus-overlay.mjs',
-  'scripts/lib/section-origin-quarantine.json',
+  // The twin gate message of the section-origin PR (S4, merged): S2b renames it.
   'scripts/ci/identical-twin-import-gate.mjs',
-  'scripts/ci/data/identical-twin-manifest-snapshot.json',
-  // S2b: workflows, tokens, transport scripts.
+  // S2b: tokens and transport scripts.
   'scripts/load-rc-env.mjs',
   'scripts/ci/sync-crawler-workflows-to-corpus.sh',
   'scripts/ci/sync-loop-clock-to-corpus.sh',

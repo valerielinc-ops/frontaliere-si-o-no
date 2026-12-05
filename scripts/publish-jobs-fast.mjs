@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import { parseQuarantinePairs, quarantinedPairForUrl } from "./lib/section-origin-quarantine.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import fs, { realpathSync } from "node:fs";
 import os from "node:os";
@@ -1725,23 +1724,7 @@ export async function runJobsFastPublish({
           : ""),
     );
   }
-  // Origin quarantine: an offer with a page on an absent shard stays pending
-  // (never marked published) so the other cantons keep flowing. A separate
-  // variable on purpose: push-section-shard.sh must not see it here.
-  const quarantinedPairs = parseQuarantinePairs(process.env.JOBS_FAST_ORIGIN_QUARANTINE);
-  const deferredByQuarantine = new Set(
-    quarantinedPairs.size === 0 ? [] : discovered
-      .filter((candidate) => [
-        ...(discoveredPagePlan.pagesById.get(candidate.id) || []).map((page) => page.path),
-        ...((discoveredPagePlan.pagesById.get(candidate.id) || []).length ? candidate.previousPaths || [] : []),
-      ].some((pagePath) => quarantinedPairForUrl(pagePath, quarantinedPairs)))
-      .map((candidate) => candidate.id),
-  );
-  if (deferredByQuarantine.size > 0) {
-    console.log(`::warning title=Origin quarantine::[jobs-fast] ${deferredByQuarantine.size} offer(s) on quarantined shards left pending (${[...quarantinedPairs].join(',')})`);
-  }
   const publishableDiscovered = discovered.filter((candidate) => {
-    if (deferredByQuarantine.has(candidate.id)) return false;
     const pageCount =
       (discoveredPagePlan.pagesById.get(candidate.id) || []).length;
     return (

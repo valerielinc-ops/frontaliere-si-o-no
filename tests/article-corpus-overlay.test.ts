@@ -5,6 +5,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 import {
+  CORPUS_REMOTE,
   corpusArticleChangeTimestamp,
   decideCorpusOverlayMode,
   normalizeCorpusCommit,
@@ -244,5 +245,11 @@ describe('article corpus overlay mode', () => {
     });
     expect(result.entries.map((entry) => entry.articleId)).toEqual(['healthy', 'resolved']);
     expect(result.excludedPages).toBe(result.excludedArticles[0].paths.length);
+  });
+});
+
+describe('corpus remote', () => {
+  it('clones from the live corpus account, not the suspended one', () => {
+    expect(CORPUS_REMOTE).toBe('https://github.com/consolatoliechtenstein-art/frontaliere-articles.git');
   });
 });

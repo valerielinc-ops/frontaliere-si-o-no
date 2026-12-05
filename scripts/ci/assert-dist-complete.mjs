@@ -166,6 +166,91 @@ export function sampleEvenly(items, count) {
   return out;
 }
 
+/**
+ * Why a sitemap's XML cannot be trusted as a complete URL list, or `null` when
+ * it can. A child sitemap that the index lists but that is absent, unreadable
+ * or truncated must make the measurement INCONCLUSIVE: skipping it silently
+ * removes a whole URL family from the count (the monolithic
+ * `sitemap-jobs-expired.xml` stayed invisible to the BFS/orphan gates this way).
+ * Structural check, one linear pass: nesting and closing of <urlset>/<sitemapindex>/
+ * <url>/<sitemap>/<loc> must be balanced, no tag may appear inside a <loc>, and each
+ * <url>/<sitemap> has exactly one non-empty <loc>. A truncated <loc> inside a document
+ * that still ends with the closing root is caught, not silently dropped by extractLocs.
+ * The three copies of this function MUST stay identical (tests compare them).
+ * Same contract in scripts/ci/assert-dist-complete.mjs and
+ * scripts/audit-orphan-pages-in-sitemaps.mjs.
+ * @param {string} xml
+ * @returns {string | null}
+ */
+export function describeSitemapProblem(xml) {
+  if (typeof xml !== 'string' || xml.trim() === '') return 'file is empty';
+  const text = xml.replace(/^﻿/, '');
+  // One linear pass over the tags (no backtracking: every alternative is
+  // anchored on a fixed terminator). A bare `<` that starts no tag is a hit
+  // of the last alternative and means a `<loc>` (or anything else) was cut.
+  const tagRe = /<(?:\?[^>]*\?>|!--[\s\S]*?-->|!\[CDATA\[[\s\S]*?\]\]>|(\/?)([A-Za-z][\w.:-]*)[^<>]*?(\/?)>)|</g;
+  const stack = []; // frames: { name, locs }
+  let root = null;
+  let locStart = -1;
+  let m;
+  while ((m = tagRe.exec(text)) !== null) {
+    if (m[0] === '<') return `malformed XML: stray "<" at offset ${m.index} (truncated <loc>?)`;
+    if (m[2] === undefined) continue; // <?xml?>, comment, CDATA
+    const name = m[2].toLowerCase();
+    const closing = m[1] === '/';
+    const selfClosing = m[3] === '/';
+    const top = stack[stack.length - 1];
+    if (top && top.name === 'loc' && !(closing && name === 'loc')) {
+      return `malformed XML: <${closing ? '/' : ''}${name}> inside an unclosed <loc> at offset ${m.index} (truncated <loc>?)`;
+    }
+    if (name !== 'urlset' && name !== 'sitemapindex' && name !== 'url' && name !== 'sitemap' && name !== 'loc') continue;
+    if (closing) {
+      if (!top || top.name !== name) return `malformed XML: unexpected </${name}> at offset ${m.index}`;
+      if (name === 'loc') {
+        if (text.slice(locStart, m.index).trim() === '') return `malformed XML: empty <loc> at offset ${m.index}`;
+        stack[stack.length - 2].locs++;
+      } else if ((name === 'url' || name === 'sitemap') && top.locs !== 1) {
+        return `malformed XML: <${name}> with ${top.locs} <loc> elements (need exactly 1) at offset ${m.index}`;
+      }
+      stack.pop();
+      continue;
+    }
+    if (selfClosing) {
+      if (name === 'loc' || name === 'url' || name === 'sitemap') return `malformed XML: empty <${name}/> at offset ${m.index}`;
+      if (!top && root === null) { root = name; continue; }
+      return `malformed XML: unexpected <${name}/> at offset ${m.index}`;
+    }
+    if (!top) {
+      if (root !== null) return `malformed XML: second root <${name}> at offset ${m.index}`;
+      if (name !== 'urlset' && name !== 'sitemapindex') return 'malformed XML: no <urlset> or <sitemapindex> root element';
+      root = name;
+    } else if (name === 'loc') {
+      if (top.name !== 'url' && top.name !== 'sitemap') return `malformed XML: <loc> outside <url>/<sitemap> at offset ${m.index}`;
+      locStart = m.index + m[0].length;
+    } else if (name === 'urlset' || name === 'sitemapindex') {
+      return `malformed XML: nested <${name}> at offset ${m.index}`;
+    }
+    stack.push({ name, locs: 0 });
+  }
+  if (root === null) return 'malformed XML: no <urlset> or <sitemapindex> root element';
+  if (stack.length > 0) return `malformed XML: <${stack[stack.length - 1].name}> is never closed (truncated file?)`;
+  return null;
+}
+
+/** Thrown when a sitemap listed in the index cannot be read as a valid sitemap. */
+export class SitemapInconclusiveError extends Error {
+  /** @param {Array<{ name: string; cause: string }>} problems */
+  constructor(problems) {
+    super(
+      `INCONCLUSIVE: ${problems.length} sitemap(s) listed in the sitemap index are unreadable, so the ` +
+        `measurement would silently drop their URLs:\n` +
+        problems.map((p) => `  ${p.name}: ${p.cause}`).join('\n'),
+    );
+    this.name = 'SitemapInconclusiveError';
+    this.problems = problems;
+  }
+}
+
 function extractLocs(xml) {
   const out = [];
   const re = /<loc>\s*([^<\s][^<]*?)\s*<\/loc>/gi;
@@ -226,14 +311,43 @@ async function main() {
     process.exit(2);
   }
 
+  // The sitemap INDEX decides which child sitemaps are part of the logical
+  // site. A child it lists that is absent, unreadable or truncated makes the
+  // check INCONCLUSIVE (exit 2): skipping it would drop a whole URL family from
+  // the completeness verdict. Files in dist/ that the index does not list stay
+  // best-effort, as before.
+  let listed;
+  try {
+    const indexXml = await readFile(join(DIST, 'sitemap.xml'), 'utf-8');
+    const indexProblem = describeSitemapProblem(indexXml);
+    if (indexProblem) throw new Error(indexProblem);
+    listed = new Set(
+      extractLocs(indexXml)
+        .filter((u) => /\.xml(\?|$)/i.test(u))
+        .map((u) => u.split('/').filter(Boolean).pop().split('?')[0]),
+    );
+  } catch (err) {
+    console.error(new SitemapInconclusiveError([{ name: 'sitemap.xml', cause: `sitemap index unreadable: ${err.message}` }]).message);
+    process.exit(2);
+  }
+  const unreadable = [];
+  const checkFiles = [...new Set([...sitemapFiles, ...listed])].sort();
+
   /** @type {Record<string, { sampled: number; missing: number; examples: string[] }>} */
   const perSitemap = {};
 
-  for (const file of sitemapFiles) {
+  for (const file of checkFiles) {
+    if (file === 'sitemap.xml') continue; // the index itself lists sitemaps, not pages
     let xml;
     try {
       xml = await readFile(join(DIST, file), 'utf-8');
-    } catch {
+    } catch (e) {
+      if (listed.has(file)) unreadable.push({ name: file, cause: `listed in the index but not readable in dist (${e.code ?? e.message})` });
+      continue;
+    }
+    const problem = describeSitemapProblem(xml);
+    if (problem) {
+      if (listed.has(file)) unreadable.push({ name: file, cause: problem });
       continue;
     }
     // Drop nested-sitemap entries: the index lists child .xml files, not pages.
@@ -256,6 +370,12 @@ async function main() {
       }
     }
     perSitemap[file] = { sampled: sample.length, missing, examples, missingUrls, total: locs.length };
+  }
+
+  if (unreadable.length > 0) {
+    console.error(new SitemapInconclusiveError(unreadable).message);
+    console.error('Exit 2 = INCONCLUSIVE: the sitemap input is incomplete, so no completeness verdict is given.');
+    process.exit(2);
   }
 
   const result = evaluateDistCompleteness({ perSitemap });
