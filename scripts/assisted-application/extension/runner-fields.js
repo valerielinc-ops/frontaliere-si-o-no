@@ -1833,24 +1833,6 @@ function nativeQuestionText(value, counter = null) {
       || /(?:^|\s)[([{«»“”‘’"'›•*-]*(?:apply(?:-now)?|bewerben|bewerbung starten|zur bewerbung|candidati|candidarsi|invia (?:la (?:tua|sua) )?candidatura|invii la sua candidatura|inviate (?:la (?:vostra|sua) )?candidatura|candidatura\s+online|postuler|postulez|je postule)[.!?:,;)\]}«»›“”‘’"']*(?=\s|$)/i.test(label))
       && !/(?:später|spaeter|\blater\b|più tardi|piu tardi|plus tard|merken)/i.test(label);
   };
-  // Text around an external Apply link is useful only inside a bounded job
-  // card. Never collect a form, dialog, or an entire page as vacancy evidence.
-  const vacancyContext = (element) => {
-    if (!applicationEntryLabel(buttonName(element)) || element.closest('form, [role="form"], dialog, [role="dialog"]')) return '';
-    for (let node = element.parentElement; node; node = node.parentElement) {
-      if (node.matches(VACANCY_CARD_SELECTOR)) {
-        if (node.querySelector('form, [role="form"], dialog, [role="dialog"]')) return '';
-        const text = clean(node.innerText || node.textContent);
-        return text.length <= 700 ? text : '';
-      }
-      if (node.matches('body, main, [role="main"]')) break;
-    }
-    return '';
-  };
-  const vacancyContextMetadata = (element) => {
-    const context = vacancyContext(element);
-    return context ? { vacancyContext: context } : {};
-  };
   const fileContext = (element) => {
     for (let node = element.parentElement, depth = 0; node && depth < 6; node = node.parentElement, depth += 1) {
       const text = clean(node.innerText || node.textContent);
@@ -1890,6 +1872,51 @@ function nativeQuestionText(value, counter = null) {
   };
   const openModal = [...document.querySelectorAll('[aria-modal="true"]')].find(visible) || null;
   const behindModal = (element) => Boolean(openModal) && !openModal.contains(element) && hiddenFromPeople(element);
+  // Text around an external Apply link comes first from a bounded job card.
+  // Never collect a form, dialog, or an entire listing page as vacancy
+  // evidence. Action toolbars wrapped in `<ul><li><a>Apply</a></li></ul>`
+  // only repeat the button label, so keep walking up to the enclosing card or
+  // fall back to a fieldless single-vacancy detail root with one visible CTA
+  // and one visible H1.
+  const hasVisibleInteractiveFormOrDialog = (root) => [...root.querySelectorAll('form, [role="form"], dialog, [role="dialog"]')]
+    .some((node) => visible(node)
+      && !behindModal(node)
+      && !cookieSurfaceFor(node)
+      && (node.getAttribute('role') || '').toLowerCase() !== 'search'
+      && !node.matches('header form, nav form, footer form'));
+  const vacancyContext = (element) => {
+    const buttonText = clean(buttonName(element));
+    if (!applicationEntryLabel(buttonText) || element.closest('form, [role="form"], dialog, [role="dialog"]')) return '';
+    for (let node = element.parentElement; node; node = node.parentElement) {
+      if (node.matches(VACANCY_CARD_SELECTOR)) {
+        const text = clean(node.innerText || node.textContent);
+        if (node.matches('li, [role="listitem"]') && text === buttonText) continue;
+        if (node.querySelector('form, [role="form"], dialog, [role="dialog"]')) return '';
+        return text.length <= 700 ? text : '';
+      }
+      if (node.matches('body, main, [role="main"]')) break;
+    }
+    if (isSiteChromeControl(element) || pinpointFormChrome(element)) return '';
+    const detailRoot = element.closest('main, [role="main"]') || document.body;
+    if (!detailRoot || hasVisibleInteractiveFormOrDialog(detailRoot)) return '';
+    const visibleEntries = [...detailRoot.querySelectorAll(BUTTONS)]
+      .filter((node) => visible(node) && !behindModal(node) && !isSiteChromeControl(node) && !pinpointFormChrome(node) && applicationEntryLabel(buttonName(node)));
+    if (visibleEntries.length !== 1 || visibleEntries[0] !== element) return '';
+    const mainHeadings = [...new Set([...detailRoot.querySelectorAll('h1, [role="heading"][aria-level="1"]')]
+      .filter((node) => visible(node) && !behindModal(node) && !isSiteChromeControl(node))
+      .map((node) => clean(node.innerText || node.textContent))
+      .filter(Boolean))];
+    if (mainHeadings.length !== 1) return '';
+    const docTitle = clean(document.title || '');
+    const titleParts = docTitle && docTitle.toLowerCase().includes(mainHeadings[0].toLowerCase())
+      ? [docTitle]
+      : [mainHeadings[0], docTitle];
+    return [...titleParts, buttonText].filter(Boolean).join(' · ').slice(0, 700);
+  };
+  const vacancyContextMetadata = (element) => {
+    const context = vacancyContext(element);
+    return context ? { vacancyContext: context } : {};
+  };
   const candidateButtons = [...new Set([...document.querySelectorAll(`${BUTTONS}, form div, form span, form p, form li, form a`)]
     .filter((element) => element.matches(BUTTONS) || submitControlCandidate(element)))]
     .filter((element) => (visible(element) && !underClickFilter(element) && !behindModal(element) && element.getAttribute('aria-haspopup') !== 'listbox')
