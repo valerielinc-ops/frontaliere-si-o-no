@@ -1061,6 +1061,31 @@ function isSuccessFactorsPostingEntry({ applyUrl, postingUrl, postingRouteProof 
 /** Reopening the proven module route is bounded: a portal that keeps landing elsewhere is a stop, not a loop. */
 export const SUCCESS_FACTORS_ENTRY_REOPEN_LIMIT = 2;
 
+/** `/blank` is recoverable only on the exact SuccessFactors origin and posting already proven for this order. */
+function isSuccessFactorsBlankContinuation(pageUrl, applyUrl) {
+  try {
+    const page = new URL(String(pageUrl || ''));
+    const apply = new URL(String(applyUrl || ''));
+    const module = successFactorsModuleIdentity(apply);
+    if (!module || !isSuccessFactorsPortalUrl(page) || page.origin !== module.origin
+      || !['/blank', '/blank/'].includes(page.pathname) || page.username || page.password || page.hash) return false;
+    const valuesFor = (key) => [...page.searchParams.entries()]
+      .filter(([name]) => name.toLowerCase() === key)
+      .map(([, value]) => value);
+    const matchesOptionalIdentity = (key, matches) => {
+      const values = valuesFor(key);
+      return values.length <= 1 && (values.length === 0 || matches(values[0]));
+    };
+    return matchesOptionalIdentity('company', value => value.toLowerCase() === module.company)
+      && matchesOptionalIdentity('career_job_req_id', value => value === module.requisition)
+      && matchesOptionalIdentity('career_ns', value => value.toLowerCase() === module.namespace)
+      && matchesOptionalIdentity('jobid', value => value === module.requisition)
+      && matchesOptionalIdentity('job', value => value === module.requisition);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Where a SuccessFactors session that landed beside the application goes back
  * to. After a sign-in or an account verification the tenant can serve its
@@ -1078,7 +1103,8 @@ export function successFactorsEntryReopenTarget({ pageUrl = '', applyUrl = '', p
   try {
     if (!isSuccessFactorsPostingEntry({ applyUrl, postingUrl, postingRouteProof })) return '';
     const apply = new URL(String(applyUrl));
-    if (!isSuccessFactorsModuleRoute(apply) || !isSuccessFactorsCareerPath(pageUrl)) return '';
+    if (!isSuccessFactorsModuleRoute(apply)
+      || (!isSuccessFactorsCareerPath(pageUrl) && !isSuccessFactorsBlankContinuation(pageUrl, apply.href))) return '';
     if (sameSuccessFactorsModuleAddress(pageUrl, apply.href)) return '';
     if (hasApplicationForm(snapshot) || authPageKind(snapshot) !== 'none' || snapshot?.passwordVisible === true
       || codeField(snapshot)) return '';

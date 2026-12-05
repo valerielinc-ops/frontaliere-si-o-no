@@ -40,6 +40,7 @@ import {
   readPortalQuestions,
   startsApplication,
   successFactorsPostingRouteProof,
+  successFactorsEntryReopenTarget,
   urlConfirms,
 } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { portalAnswerForApplication, portalOptionMap } from '../scripts/assisted-application/lib/portal/question-key.mjs';
@@ -1064,6 +1065,25 @@ describe('portal runner hardening (career-ops apply.md)', () => {
       postingRouteProof: proof,
     })).toBe(false);
     expect(isVerifiedPostingEntry({ applyUrl: portalCareerUrl.replace('career74', 'career75'), postingUrl, postingRouteProof: proof })).toBe(false);
+  });
+
+  it('reopens the proven SuccessFactors module from a fieldless same-tenant /blank page', () => {
+    const postingUrl = 'https://jobs.admin.example/job/Example-Role/123456/';
+    const moduleUrl = 'https://career74.sapsf.eu/career?company=examplefed&career_job_req_id=34525&career_ns=job_application';
+    const proof = { via: 'successfactors', applyUrl: moduleUrl, postingUrl };
+    const blankPage = 'https://career74.sapsf.eu/blank?company=examplefed&career_job_req_id=34525&career_ns=job_application';
+    const emptySnapshot = { fields: [], buttons: [], links: [], errors: [], passwordVisible: false };
+    const reopen = (pageUrl: string, overrides: Record<string, unknown> = {}) => successFactorsEntryReopenTarget({
+      pageUrl, applyUrl: moduleUrl, postingUrl, postingRouteProof: proof, snapshot: emptySnapshot, ...overrides,
+    });
+
+    expect(reopen(blankPage)).toBe(moduleUrl);
+    expect(reopen(blankPage.replace('career_job_req_id=34525', 'career_job_req_id=34526'))).toBe('');
+    expect(reopen(`${blankPage}&career_job_req_id=34525`)).toBe('');
+    expect(reopen(blankPage.replace('career74.sapsf.eu', 'career75.sapsf.eu'))).toBe('');
+    expect(reopen(blankPage, { postingRouteProof: null })).toBe('');
+    expect(reopen(blankPage, { snapshot: { ...emptySnapshot, fields: [{ label: 'Email address' }] } })).toBe('');
+    expect(reopen(blankPage, { reopened: 2 })).toBe('');
   });
 
   it('derives SuccessFactors route provenance for verified prospective redirects only when targeting a SF module', () => {
