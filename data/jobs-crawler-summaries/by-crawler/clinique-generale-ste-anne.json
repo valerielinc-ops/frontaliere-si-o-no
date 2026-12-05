@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-ste-anne",
   "label": "Clinique Générale Ste-Anne",
-  "generatedAt": "2026-12-05T10:03:09.241Z",
+  "generatedAt": "2026-12-05T21:41:42.991Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4407,
-  "avgDurationMs": 4407,
+  "durationMs": 5026,
+  "avgDurationMs": 5026,
   "durationHistory": [
-    4407
+    5026
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165033686-infirmier-ere-",
       "source": "Clinique Générale Ste-Anne Dedicated Parser (SMN clinic=CDF)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T10:02:53.563Z",
+      "crawledAt": "2026-12-05T21:41:19.077Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -60,7 +60,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:02:53.563Z",
+      "validThrough": "2027-03-03T21:41:19.077Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -71,5 +71,5 @@
       }
     }
   ],
-  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

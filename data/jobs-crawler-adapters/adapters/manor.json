@@ -181,7 +181,6 @@
     "https://positions.manor.ch/job/Locarno-Collaboratoretrice-servizio-clienti-50/1378576355/",
     "https://positions.manor.ch/job/Chavannes-de-Bogis-Collaborateurtrice-supermarch%C3%A9-%28Poissonnerie%29-80/1378663455/",
     "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-supermarch%C3%A9-%28Viande%29-50/1370968755/",
-    "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379038055/",
     "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379207655/",
     "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-vente-%28Outlet%29-50/1379727955/",
     "https://positions.manor.ch/job/Sch%C3%B6nb%C3%BChl-Mitarbeiterin-KasseKundendienst-30/1353670055/",
@@ -207,10 +206,11 @@
     "https://positions.manor.ch/job/Marin-Epagnier-Boulanger%C3%A8re-60/1373454555/",
     "https://positions.manor.ch/job/Marin-Epagnier-PainPatisserie/1373454655/",
     "https://positions.manor.ch/job/Basel-Junior-Buyer-100/1377662955/",
-    "https://positions.manor.ch/job/Vezia-Impiegatoa-del-commercio-dettaglio-AFC-%28Casalinghi%29-100/1365824155/"
+    "https://positions.manor.ch/job/Vezia-Impiegatoa-del-commercio-dettaglio-AFC-%28Casalinghi%29-100/1365824155/",
+    "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379038055/"
   ],
   "notes": "Sitemap-based crawler — positions.manor.ch (SAP SuccessFactors / jobs2web). Manor AG national department-store chain (HQ Basel) — collects CH-wide across all target cantons.",
-  "updatedAt": "2026-12-05T10:06:25.281Z",
+  "updatedAt": "2026-12-05T21:47:49.210Z",
   "seedMetaByUrl": {
     "https://positions.manor.ch/job/Hochdorf-Logistikerin-EFZEBA-100/1365430055/": {
       "company": "Manor AG",
@@ -904,10 +904,6 @@
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
-    "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379038055/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
     "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379207655/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
@@ -1009,6 +1005,10 @@
       "companyDomain": "manor.ch"
     },
     "https://positions.manor.ch/job/Vezia-Impiegatoa-del-commercio-dettaglio-AFC-%28Casalinghi%29-100/1365824155/": {
+      "company": "Manor AG",
+      "companyDomain": "manor.ch"
+    },
+    "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379038055/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     }
