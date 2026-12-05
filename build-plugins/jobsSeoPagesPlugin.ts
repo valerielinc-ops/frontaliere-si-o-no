@@ -290,6 +290,8 @@ import {
 } from '../services/previousSlugWinners';
 import {
  buildActiveJobBridgePathPlan,
+ demandedPreviousSlugKey,
+ extendPreviousSlugsForDemand,
  buildTrackedJobCanonEntriesFromPersistedRegistry,
  classifyBridgePathsFromFinalWorkerMap,
  planActiveJobCanonAliases,
@@ -15227,6 +15229,18 @@ ${staticAnalyticsHtml}
  };
  const activeBridgeJobs: ActiveBridgeJob[] = validJobs.map(compactActiveBridgeJob);
 
+ // A previous slug is bridged only in the locale whose list names it, while the
+ // registry tracks it in all four under the job's canton section, so the other
+ // locales serve an "unverified job reference" stub there. Add the locales whose
+ // canton path had Search Console impressions in 90 days to the same lists the
+ // plan, the Worker map reconciliation below and the emitter read. Dormant
+ // evidence adds nothing (today's behaviour); P1 is not consulted or changed.
+ const demandPreviousSlugs = extendPreviousSlugsForDemand(activeBridgeJobs, {
+  demand: gscDemand,
+  reservedHubSlugs: RESERVED_HUB_SLUGS,
+ });
+ let demandPreviousSlugBridgesPlanned = 0;
+
  // The locale split serializes the Worker alias input before fuzzy-orphan and
  // implicit job.slug reconciliation run. Mirror the final old-slug fields into
  // that exact file now, before PR-B classification; jobCanonRedirectMapPlugin
@@ -15323,6 +15337,15 @@ ${staticAnalyticsHtml}
     return true;
    },
   });
+  for (const bridge of bridgePlan.bridgePaths) {
+   if (
+    bridge.kind === 'previousSlug'
+    && demandPreviousSlugs.addedKeys.has(
+     demandedPreviousSlugKey(bridge.sourceJobIdentifier ?? '', bridge.locale, bridge.slug),
+    )
+   ) demandPreviousSlugBridgesPlanned++;
+  }
+  demandPreviousSlugs.addedKeys.clear();
   emittedActiveJobOwnerIds.clear();
   previousSlugWinners = bridgePlan.resolvedWinners;
   winnerByPrevSlugKey = bridgePlan.multiClaimantWinnerByKey;
@@ -15414,6 +15437,10 @@ ${staticAnalyticsHtml}
   // references fall out of scope rather than mutating through a cast.
   sampleBridgePlanHeap();
  }
+ console.log(
+  `[jobs-seo-pages] previousSlug demand bridges: ${demandPreviousSlugBridgesPlanned} `
+  + `(evidence: ${gscDemand.active ? 'active' : 'dormant'}, locale entries added: ${demandPreviousSlugs.added})`,
+ );
  const activeBridgeRedirectCount = Object.values(activeBridgeRedirectCounts).reduce((sum, count) => sum + count, 0);
  const activeBridgeKeepCount = Object.values(activeBridgeKeepCounts).reduce((sum, count) => sum + count, 0);
  let reservedJobAliasDirCount = 0;
