@@ -1,7 +1,7 @@
 {
   "key": "amina-bank",
   "label": "AMINA Bank",
-  "generatedAt": "2026-12-04T21:55:13.620Z",
+  "generatedAt": "2026-12-05T09:33:52.677Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 5984,
-  "avgDurationMs": 5984,
+  "durationMs": 34812,
+  "avgDurationMs": 34812,
   "durationHistory": [
-    5984
+    34812
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "amina-bank-a9f3924e0030",
-      "slug": "blockchain-engineer-amina-bank-zug",
+      "slug": "blockchain-ingegnere-amina-bank-zug",
       "company": "AMINA Bank",
       "companyKey": "amina-bank",
       "companyDomain": "amina.jobs.personio.com",
@@ -35,7 +36,7 @@
       "url": "https://amina.jobs.personio.com/job/2921707",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:01.713Z",
+      "crawledAt": "2026-12-05T09:33:06.342Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -51,7 +52,7 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://amina.jobs.personio.com/job/2921707",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-04T21:55:01.713Z",
       "salaryMin": 78500,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -69,19 +70,17 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:55:01.713Z",
+      "validThrough": "2027-03-05T09:33:06.342Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:55:01.713Z",
-      "_qualityScore": 93,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -96,7 +95,7 @@
       "url": "https://amina.jobs.personio.com/job/2840347",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:01.068Z",
+      "crawledAt": "2026-12-05T09:33:05.865Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -130,7 +129,7 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T21:55:01.068Z",
+      "validThrough": "2027-01-12T09:33:05.865Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -152,7 +151,7 @@
       "url": "https://amina.jobs.personio.com/job/2752820",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:00.372Z",
+      "crawledAt": "2026-12-05T09:33:05.639Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -186,7 +185,7 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T21:55:00.372Z",
+      "validThrough": "2027-01-04T09:33:05.639Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -208,7 +207,7 @@
       "url": "https://amina.jobs.personio.com/job/2558847",
       "source": "AMINA Bank Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:54:59.671Z",
+      "crawledAt": "2026-12-05T09:33:05.175Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "addressCountry": "CH",
@@ -242,7 +241,7 @@
       },
       "streetAddress": "Kolinplatz 15",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-03T21:54:59.671Z",
+      "validThrough": "2027-01-04T09:33:05.175Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -253,5 +252,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

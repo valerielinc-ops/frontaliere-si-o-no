@@ -27,7 +27,7 @@
       "de": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-3"
     },
     "sector": "Administration publique / Service public",
-    "expiredAt": "2026-12-04T21:53:28.388Z",
+    "expiredAt": "2026-12-05T09:30:35.989Z",
     "previousSlugs": [
       "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne",
       "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
@@ -41,7 +41,12 @@
       "archivist-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens",
       "assistent-e-social-e-etat-de-vaud-administration-cantonale-vaudoise-yverdon-les-bains",
       "kanzler-etat-de-vaud-administration-cantonale-vaudoise-aigle",
-      "archiv-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens"
+      "archiv-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens",
+      "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+      "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe",
+      "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+      "specialist-file-manager-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+      "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-orbe"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -52,14 +57,19 @@
         "registrazione-etat-de-vaud-administration-cantonale-vaudoise-aigle",
         "greffier-ere-etat-de-vaud-aigle",
         "archivista-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens",
-        "archiviste-record-manager-etat-de-vaud-chavannes-renens"
+        "archiviste-record-manager-etat-de-vaud-chavannes-renens",
+        "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-orbe"
       ],
       "en": [
         "assistant-e-social-e-etat-de-vaud-yverdon-les-bains",
         "registrar-etat-de-vaud-administration-cantonale-vaudoise-aigle",
         "greffier-ere-etat-de-vaud-aigle",
         "archivist-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens",
-        "archiviste-record-manager-etat-de-vaud-chavannes-renens"
+        "archiviste-record-manager-etat-de-vaud-chavannes-renens",
+        "specialist-file-manager-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe"
       ],
       "de": [
         "assistent-e-social-e-etat-de-vaud-administration-cantonale-vaudoise-yverdon-les-bains",
@@ -67,12 +77,15 @@
         "kanzler-etat-de-vaud-administration-cantonale-vaudoise-aigle",
         "greffier-ere-etat-de-vaud-aigle",
         "archiv-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens",
-        "archiviste-record-manager-etat-de-vaud-chavannes-renens"
+        "archiviste-record-manager-etat-de-vaud-chavannes-renens",
+        "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-orbe",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe"
       ],
       "fr": [
         "assistant-e-social-e-etat-de-vaud-yverdon-les-bains",
         "greffier-ere-etat-de-vaud-aigle",
-        "archiviste-record-manager-etat-de-vaud-chavannes-renens"
+        "archiviste-record-manager-etat-de-vaud-chavannes-renens",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -85,6 +98,9 @@
         "greffier-ere-etat-de-vaud-aigle": "VD",
         "archivista-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens": "VD",
         "archiviste-record-manager-etat-de-vaud-chavannes-renens": "VD",
+        "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-orbe": "VD",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe": "VD",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-orbe": "VD",
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD"
       },
       "en": {
@@ -93,6 +109,8 @@
         "greffier-ere-etat-de-vaud-aigle": "VD",
         "archivist-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens": "VD",
         "archiviste-record-manager-etat-de-vaud-chavannes-renens": "VD",
+        "specialist-file-manager-etat-de-vaud-administration-cantonale-vaudoise-orbe": "VD",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe": "VD",
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD"
       },
       "de": {
@@ -102,12 +120,15 @@
         "greffier-ere-etat-de-vaud-aigle": "VD",
         "archiv-record-manager-etat-de-vaud-administration-cantonale-vaudoise-chavannes-renens": "VD",
         "archiviste-record-manager-etat-de-vaud-chavannes-renens": "VD",
+        "spezialisierter-dateimanager-etat-de-vaud-administration-cantonale-vaudoise-orbe": "VD",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe": "VD",
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD"
       },
       "fr": {
         "assistant-e-social-e-etat-de-vaud-yverdon-les-bains": "VD",
         "greffier-ere-etat-de-vaud-aigle": "VD",
         "archiviste-record-manager-etat-de-vaud-chavannes-renens": "VD",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-orbe": "VD",
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne": "VD"
       }
     },
@@ -149,7 +170,7 @@
       "de": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
     },
     "sector": "Administration publique / Service public",
-    "expiredAt": "2026-12-04T21:53:28.381Z",
+    "expiredAt": "2026-12-05T09:30:35.981Z",
     "previousSlugs": [
       "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-j6wrvf",
       "segretario-generale-aggiunto-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
