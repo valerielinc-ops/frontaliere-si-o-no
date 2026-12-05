@@ -20,6 +20,8 @@ import {
   type LowYieldSitemapEvidence,
 } from '../build-plugins/shared/lowYieldSitemapPolicy';
 import { buildGscDemandEvidence } from '../build-plugins/shared/trafficEvidenceFilter';
+import { salaryHubLegacyPaths } from '../build-plugins/salaryHubPlugin';
+import { legacyItalianCityFuelPaths } from '../build-plugins/fuelDailyPagesPlugin';
 
 const NOW = Date.parse('2026-12-04T00:00:00Z');
 const daysAgo = (n: number) => NOW - n * 86_400_000;
@@ -152,6 +154,58 @@ describe('per-language groups', () => {
   it('a group left with one language carries no annotation, and none left means no entry', () => {
     expect(lowYieldSitemapAlternates(['de'] as L[], href, { xDefaultLocale: 'it' })).toBe('');
     expect(lowYieldSitemapAlternates([] as L[], href, { xDefaultLocale: 'it' })).toBe('');
+  });
+});
+
+describe('impressions on a known legacy path keep the current URL listed', () => {
+  // The acceptance case: the current path was first listed 31 days ago (not
+  // fresh), and the only impression is on a legacy path of the same page.
+  const old = (current: string) => evidence({ firstSeen: { [current]: daysAgo(31) } });
+  const withLegacyImpression = (current: string, legacy: string) =>
+    evidence({ impressed: [legacy], firstSeen: { [current]: daysAgo(31) } });
+
+  it('salary hub: the flat .html alias the build emits for the page', () => {
+    const current = '/calcola-stipendio/stipendio-netto-5000-chf/';
+    const legacy = salaryHubLegacyPaths(current);
+    expect(legacy).toEqual(['/calcola-stipendio/stipendio-netto-5000-chf.html']);
+    expect(createLowYieldSitemapRule('salary-hub', old(current)).keeps([current, ...legacy])).toBe(false);
+    const rule = createLowYieldSitemapRule('salary-hub', withLegacyImpression(current, legacy[0]));
+    expect(rule.keeps([current, ...legacy])).toBe(true);
+    expect(rule.counts.impressions).toBe(1);
+    // an article path of another locale gets the same probe
+    expect(salaryHubLegacyPaths('/en/cross-border-guide/x/')).toEqual(['/en/cross-border-guide/x.html']);
+    expect(salaryHubLegacyPaths('/')).toEqual([]);
+  });
+
+  it('fuel italian cities: the retired section of the same locale and fuel', () => {
+    const current = '/prezzi-benzina/italia/como/oggi/';
+    const legacy = legacyItalianCityFuelPaths(current);
+    expect(legacy).toEqual([
+      '/prezzi-benzina-svizzera/italia/como/oggi/',
+      '/prezzi-carburante-svizzera/italia/como/oggi/',
+    ]);
+    expect(createLowYieldSitemapRule('fuel-italian-cities', old(current)).keeps([current, ...legacy])).toBe(false);
+    const rule = createLowYieldSitemapRule('fuel-italian-cities', withLegacyImpression(current, legacy[1]));
+    expect(rule.keeps([current, ...legacy])).toBe(true);
+    expect(rule.counts.impressions).toBe(1);
+  });
+
+  it('fuel italian cities: only a retired section of the same locale AND fuel is probed', () => {
+    expect(legacyItalianCityFuelPaths('/prezzi-diesel/italia/como/oggi/')).toEqual([]);
+    expect(legacyItalianCityFuelPaths('/fr/prix-gasoil-suisse/italie/como/aujourd-hui/'))
+      .toEqual(['/fr/prix-diesel-suisse/italie/como/aujourd-hui/']);
+    expect(legacyItalianCityFuelPaths('/de/benzinpreis-schweiz/italien/como/heute/'))
+      .toEqual(['/de/benzinpreise-schweiz/italien/como/heute/']);
+    expect(legacyItalianCityFuelPaths('/en/gasoline-price-switzerland/italy/como/today/'))
+      .toEqual(['/en/fuel-prices-switzerland/italy/como/today/']);
+    // a Swiss page is not an Italian-city page
+    expect(legacyItalianCityFuelPaths('/prezzi-benzina/lugano/oggi/')).toEqual([]);
+  });
+
+  it('both writers pass the legacy paths to the rule', () => {
+    const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
+    expect(read('build-plugins/salaryHubPlugin.ts')).toContain('[pathFor(locale), ...salaryHubLegacyPaths(pathFor(locale))]');
+    expect(read('build-plugins/fuelDailyPagesPlugin.ts')).toContain('lowYieldRule.keeps([p, ...legacyItalianCityFuelPaths(p)])');
   });
 });
 

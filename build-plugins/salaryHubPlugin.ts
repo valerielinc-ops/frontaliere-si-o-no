@@ -80,6 +80,22 @@ declareSharedPath({
     'salaryHubPlugin emits the browseable scenario index for every locale. staticPagesPlugin can derive the same locale paths from sitemap alternates, but those fallback pages miss the salary landing shell.',
 });
 
+/**
+ * Known alternate URLs of a salary-hub page, for the low-yield sitemap rule
+ * (an impression on one of them keeps the current URL listed).
+ *
+ * Scenario and evergreen-article pages have NO historical redirect map: a scan
+ * of the repo's redirect and alias sources (legacyRedirectsPlugin, the worker
+ * legacy stubs, legacy-aliases, article-redirects) finds none that targets
+ * them, and `data/seo-404-compat` only lists dead URLs without a target. The
+ * one alternate URL the build itself emits for every page is the flat
+ * `<path>.html` file (flatHtmlRedirectPlugin turns it into a bridge to the
+ * trailing-slash page), so that is the probe.
+ */
+export function salaryHubLegacyPaths(currentPath: string): string[] {
+  return currentPath.length > 1 && currentPath.endsWith('/') ? [`${currentPath.slice(0, -1)}.html`] : [];
+}
+
 export function salaryHubPlugin(rootDir: string): Plugin {
   return {
     name: 'salary-hub-seo',
@@ -124,7 +140,7 @@ export function salaryHubPlugin(rootDir: string): Plugin {
         pathFor: (locale: Locale) => string,
         tags: string,
       ): void => {
-        const kept = lowYieldSitemapLocales(LOCALES, (locale) => [pathFor(locale)], lowYieldRule);
+        const kept = lowYieldSitemapLocales(LOCALES, (locale) => [pathFor(locale), ...salaryHubLegacyPaths(pathFor(locale))], lowYieldRule);
         const alternates = lowYieldSitemapAlternates(kept, (locale) => `${BASE_URL}${pathFor(locale)}`, { xDefaultLocale: 'it' });
         for (const locale of kept) {
           sitemapEntries.push(
