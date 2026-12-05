@@ -58,7 +58,6 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { checkLink } from './lib/live-link-check.mjs';
 import { readSitemapSnapshot, snapshotUrls } from './lib/sitemap-crawl.mjs';
-import { parseQuarantinePairs, quarantinedPairForUrl, QUARANTINE_ENV } from './lib/section-origin-quarantine.mjs';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(SCRIPT_DIR, '..');
@@ -199,21 +198,6 @@ export function extractBundleUrls(parsed) {
   return [];
 }
 
-/**
- * Remove the URLs of quarantined shards from the sample population. The
- * threshold is untouched: it applies in full to everything that remains.
- */
-export function excludeQuarantinedUrls(urls, pairs) {
-  const kept = [];
-  const excluded = new Map();
-  for (const url of urls) {
-    const pair = quarantinedPairForUrl(url, pairs);
-    if (pair) excluded.set(pair, (excluded.get(pair) || 0) + 1);
-    else kept.push(url);
-  }
-  return { kept, excluded };
-}
-
 /** Cache-busted origin liveness probe for one URL — the SHARED checkLink()
  * (scripts/lib/live-link-check.mjs: HEAD → 405/501 ranged-GET fallback, never
  * throws) with cache-bust + no-cache headers so the gate reads the ORIGIN, not
@@ -348,16 +332,6 @@ async function main() {
   } catch (err) {
     console.warn(`[wait-pages] ::warning:: deep-sample skipped — cannot read ${sampleFile} (${err?.message || err}). Legacy build-id-only gate applies.`);
     process.exit(0);
-  }
-  const { kept, excluded } = excludeQuarantinedUrls(sampleUrls, parseQuarantinePairs(process.env[QUARANTINE_ENV]));
-  if (excluded.size > 0) {
-    const detail = [...excluded].sort().map(([pair, count]) => `${pair}=${count}`).join(', ');
-    console.log(`::warning title=Origin quarantine::[wait-pages] ${sampleUrls.length - kept.length}/${sampleUrls.length} sitemap URLs NOT sampled (${detail})`);
-    if (kept.length === 0) {
-      console.error('[wait-pages] FAIL — the quarantine would leave no URL to sample.');
-      process.exit(1);
-    }
-    sampleUrls = kept;
   }
   const sample = pickSpreadSample(sampleUrls, sampleSize);
   if (sample.length === 0) {

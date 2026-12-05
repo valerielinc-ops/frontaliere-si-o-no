@@ -30,9 +30,6 @@ cp "$plan_dir/locale-sitemap-manifest-it.json" "$RUNNER_TEMP/locale-sitemap-mani
 find "$results_dir" -type f -path '*/shard-content-manifests/it/*.json' -exec cp {} "$RUNNER_TEMP/shard-content-manifests/it/" \; 2>/dev/null || true
 find "$results_dir" -type f -path '*/it-shard-results/*.tar' -exec cp {} "$RUNNER_TEMP/" \; 2>/dev/null || true
 find "$results_dir" -type f -name 'shard-ok-*-it' -exec cp {} "$RUNNER_TEMP/" \; 2>/dev/null || true
-find "$results_dir" -type f -name 'shard-quarantine-staged-*-it' -exec cp {} "$RUNNER_TEMP/" \; 2>/dev/null || true
-source "$repo_root/scripts/lib/section-origin-quarantine.sh"
-quarantined_count=0
 required_sections_output="$(jq -er '
   .requiredSections
   | select(type == "array" and length > 0 and all(.[]; type == "string" and length > 0))
@@ -52,26 +49,7 @@ done <<< "$required_sections_output"
 for section in "${required_sections[@]}"; do
   marker="$RUNNER_TEMP/shard-ok-$section-it"
   manifest="$RUNNER_TEMP/shard-content-manifests/it/$section.json"
-  if [[ ! -f "$marker" ]] && section_origin_quarantined "$section" it \
-    && [[ -f "$(section_origin_quarantine_marker "$RUNNER_TEMP" "$section" it)" ]]; then
-    # Not published. The staged tar must still reach the validation batches.
-    [[ -s "$RUNNER_TEMP/$section-dist-it.tar" ]] || { echo "::error::quarantined section $section-it has no recoverable tar"; exit 1; }
-    jq -e '.publication == "quarantined-not-published"' "$manifest" >/dev/null 2>&1 \
-      || { echo "::error::quarantined section $section-it has no quarantine-marked manifest"; exit 1; }
-    # The copy above tolerates failures: prove this is the tar that was hashed.
-    node -e '
-      const fs = require("node:fs");
-      const hash = require("node:crypto").createHash("sha256");
-      fs.createReadStream(process.argv[1]).on("data", (chunk) => hash.update(chunk)).on("end", () => {
-        process.exit(hash.digest("hex") === JSON.parse(fs.readFileSync(process.argv[2], "utf8")).tarSha256 ? 0 : 1);
-      });
-    ' "$RUNNER_TEMP/$section-dist-it.tar" "$manifest" \
-      || { echo "::error::quarantined section $section-it tar does not match its manifest"; exit 1; }
-    echo "::warning title=Origin quarantine::IT root assembled WITHOUT publishing $section-it (content kept in its validation tar)"
-    quarantined_count=$((quarantined_count + 1))
-    continue
-  fi
   [[ -f "$marker" ]] || { echo "::error::IT publish results are missing the required ok-marker for $section"; exit 1; }
   [[ -s "$manifest" ]] || { echo "::error::IT publish results are missing the required section manifest for $section"; exit 1; }
 done
-echo "[it-publish] root extracted; required section manifests=${#required_sections[@]} ok-markers=$(( ${#required_sections[@]} - quarantined_count )) quarantined=$quarantined_count"
+echo "[it-publish] root extracted; required section manifests and ok-markers=${#required_sections[@]}"

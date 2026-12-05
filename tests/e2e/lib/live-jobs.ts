@@ -5,7 +5,6 @@ import {
   JOB_DETAIL_PATH_RE,
 } from '../../../scripts/ci/live-job-sitemap.mjs';
 import { getLiveWithRetry } from './live-request';
-import { originQuarantineReason } from './origin-quarantine';
 export { extractJobDetailPathsFromSitemapXml, JOB_DETAIL_PATH_RE } from '../../../scripts/ci/live-job-sitemap.mjs';
 
 /**
@@ -93,10 +92,7 @@ export async function listActiveJobDetailPaths(
   // Keep the probe bounded while reserving a slot for every pinned fallback.
   // Otherwise 40 stale sitemap entries would prevent the fallback from being
   // tried at all, even though it is explicitly the last-resort source.
-  // Offers of a quarantined shard are listed but cannot serve: never let them
-  // use up the bounded probe slots.
-  const sitemapCandidates = (await listSitemapJobDetailPaths(page))
-    .filter((path) => originQuarantineReason(path) === '');
+  const sitemapCandidates = await listSitemapJobDetailPaths(page);
   const candidates = [
     ...new Set([
       ...sitemapCandidates.slice(0, MAX_SITEMAP_CANDIDATES),
