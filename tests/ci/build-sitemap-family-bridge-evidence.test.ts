@@ -7,6 +7,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   buildSitemapFamilyBridgeEvidence,
+  buildSitemapFamilyRetentionEvidence,
   createTarDistReader,
   hasNoindexFollow,
   urlLocale,
@@ -218,7 +219,7 @@ describe('bridge evidence and the low-yield removals of a retention family', () 
   const professionUrl = (i: number) => `${ORIGIN}/lavoro-berna-professione-${i}/`;
   const orphanUrl = (i: number) => `${ORIGIN}/ricerca/orfana-${i}/`;
   const range = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => from + i);
-  const indexPage = '<meta name="robots" content="index,follow">';
+  const indexPage = (url: string) => `<meta name="robots" content="index,follow"><link rel="canonical" href="${url}">`;
   const bridgePage = '<meta name="robots" content="noindex,follow">';
   const route = (url: string) => `${new URL(url).pathname.replace(/^\/+|\/+$/gu, '')}/index.html`;
 
@@ -247,7 +248,7 @@ describe('bridge evidence and the low-yield removals of a retention family', () 
     const professionBefore = range(0, 100).map(professionUrl);
     const orphanBefore = range(0, 100).map(orphanUrl);
     for (const i of range(0, 100)) {
-      writeFile(distDir, route(professionUrl(i)), i >= 95 ? bridgePage : indexPage);
+      writeFile(distDir, route(professionUrl(i)), i >= 95 ? bridgePage : indexPage(professionUrl(i)));
       writeFile(distDir, route(orphanUrl(i)), bridgePage);
     }
     const previousSnapshot = { version: 3, perSitemap: { [PROFESSION]: professionBefore, [ORPHAN]: orphanBefore } };
@@ -283,6 +284,32 @@ describe('bridge evidence and the low-yield removals of a retention family', () 
     const noReceipts = buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir });
     expect(noReceipts.complete).toBe(false);
     expect(noReceipts.missing).toHaveLength(45);
+  });
+
+  it.each([
+    ['noindex without follow', '<meta name="robots" content="noindex"><link rel="canonical" href="URL">'],
+    ['noindex,nofollow', '<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="URL">'],
+    ['a canonical that is not the page itself', '<meta name="robots" content="index,follow"><link rel="canonical" href="https://frontaliereticino.ch/altra-pagina/">'],
+    ['no canonical at all', '<meta name="robots" content="index,follow">'],
+    ['two canonicals', '<meta name="robots" content="index,follow"><link rel="canonical" href="URL"><link rel="canonical" href="https://frontaliereticino.ch/x/">'],
+  ])('a receipt URL whose page does not qualify for retention (%s) stays missing and the evidence is incomplete', (_label, template) => {
+    const { distDir, leftOutDir, previousSnapshot, currentSnapshot } = scenario({ receipt: range(50, 95) });
+    writeFile(distDir, route(professionUrl(70)), template.replace('URL', professionUrl(70)));
+    const result = buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir, leftOutDir });
+    expect(result.complete).toBe(false);
+    expect(result.missing).toEqual([{ family: 'profession-cantons', url: professionUrl(70), reason: 'bridge file is not noindex,follow' }]);
+    expect(result.entries.map(({ url }: { url: string }) => url)).not.toContain(professionUrl(70));
+    expect(result.retainedByRule).toHaveLength(44);
+  });
+
+  it('the bridge builder skips a page only when the retention builder accepts the same page', () => {
+    const { distDir, leftOutDir, previousSnapshot, currentSnapshot } = scenario({ receipt: range(50, 95) });
+    writeFile(distDir, route(professionUrl(70)), '<meta name="robots" content="noindex"><link rel="canonical" href="X">');
+    const bridge = buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnapshot, distDir, leftOutDir });
+    const retention = buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentSnapshot, distDir, leftOutDir });
+    const retained = new Set(retention.entries.map(({ url }: { url: string }) => url));
+    expect(bridge.retainedByRule.map(({ url }: { url: string }) => url).sort()).toEqual([...retained].sort());
+    expect(retention.notRetained).toContainEqual({ family: 'profession-cantons', url: professionUrl(70), reason: 'page file is noindex' });
   });
 
   it('a page in the receipt but absent from dist is still missing (it was lost, not left out)', () => {
