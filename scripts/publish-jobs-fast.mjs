@@ -1488,14 +1488,11 @@ function assertPublishPrerequisites(rootDir, scopes) {
     "R2_BUCKET",
   ];
   const missing = required.filter((name) => !process.env[name]);
-  const owners = Object.assign({}, ...["section-shard-owners.json", "section-shard-site-owners.json"].map(
-    (file) => JSON.parse(fs.readFileSync(path.join(rootDir, "scripts/lib", file), "utf8")),
-  ));
+  // Every job section shard is owned by valerielinc-ops (section-shard-owners.json,
+  // decision D3), so the HTTPS fallback is always GITHUB_PAT.
   for (const { section, locale } of scopes) {
     if (section === "__sitemaps__") continue;
-    const owner = owners[section] || "valerielinc-ops";
-    const tokenName =
-      owner === "nanakokyobashi-rgb" ? "GITHUB_PAT_NANAKO" : "GITHUB_PAT";
+    const tokenName = "GITHUB_PAT";
     const deployKeyName = `SHARD_${section.toUpperCase()}_${locale.toUpperCase()}_DEPLOY_KEY`;
     if (!process.env[tokenName] && !process.env[deployKeyName])
       missing.push(tokenName);

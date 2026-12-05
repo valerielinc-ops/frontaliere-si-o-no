@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import corpusIdentity from '../../scripts/lib/corpus-identity.json';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -182,7 +183,7 @@ describe('corpo della issue', () => {
     const one = [finding()];
     const { description } = buildReportIssue({ scanned: 4, flagged: 1, findings: one }, one, undefined);
     expect(description).toContain('## Suggested action');
-    expect(description).toContain('nanakokyobashi-rgb/frontaliere-articles');
+    expect(description).toContain(corpusIdentity.fullName);
     expect(description).toContain('scripts/lib/article-factuality-gates.mjs');
     expect(description).toContain('Nessuna pubblicazione è stata bloccata');
   });

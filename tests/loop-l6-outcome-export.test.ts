@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -91,7 +92,7 @@ describe('L6 automated-source-check verdict contract', () => {
     ['own site as source', { sourceUrl: 'https://www.frontaliereticino.ch/fonte/', sourceRefs: ['https://www.frontaliereticino.ch/fonte/'] }, /evidence\.sourceUrl must not be this site/],
     ['apex own site as source', { sourceUrl: 'https://frontaliereticino.ch/fonte/', sourceRefs: ['https://frontaliereticino.ch/fonte/'] }, /evidence\.sourceUrl must not be this site/],
     ['own Firebase mirror as source', { sourceUrl: 'https://frontaliere-ticino.web.app/fonte/', sourceRefs: ['https://frontaliere-ticino.web.app/fonte/'] }, /evidence\.sourceUrl must not be this site/],
-    ['own GitHub Pages corpus as source', { sourceUrl: 'https://nanakokyobashi-rgb.github.io/frontaliere-articles/x.json', sourceRefs: ['https://nanakokyobashi-rgb.github.io/frontaliere-articles/x.json'] }, /evidence\.sourceUrl must not be this site/],
+    ['own GitHub Pages corpus as source', { sourceUrl: `${corpusIdentity.pagesBase}/x.json`, sourceRefs: [`${corpusIdentity.pagesBase}/x.json`] }, /evidence\.sourceUrl must not be this site/],
     ['IPv4 literal host', { sourceUrl: 'https://203.0.113.7/fonte', sourceRefs: ['https://203.0.113.7/fonte'] }, /evidence\.sourceUrl must not be an IP literal/],
     ['IPv6 literal host', { sourceUrl: 'https://[2001:db8::1]/fonte', sourceRefs: ['https://[2001:db8::1]/fonte'] }, /evidence\.sourceUrl must not be an IP literal/],
     ['localhost', { sourceUrl: 'https://localhost/fonte', sourceRefs: ['https://localhost/fonte'] }, /evidence\.sourceUrl must not be localhost/],

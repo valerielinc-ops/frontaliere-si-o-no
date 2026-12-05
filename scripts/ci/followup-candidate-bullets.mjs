@@ -55,7 +55,9 @@ import { isCandidateItem } from './followup-has-candidates.mjs';
 export const MANIFEST_PATH = 'scripts/ci/loop-sync-manifest.json';
 export const DEFAULT_REPOS = Object.freeze({
   site: 'valerielinc-ops/frontaliere-si-o-no',
-  corpus: 'nanakokyobashi-rgb/frontaliere-articles',
+  // Byte-identical with the corpus, so it cannot import scripts/lib/corpus-identity.json:
+  // tests/corpus-identity.test.ts pins this value to it.
+  corpus: 'consolatoliechtenstein-art/frontaliere-articles',
 });
 const DEFAULT_TWIN_LOOKUP_CAP = 40;
 

@@ -111,6 +111,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createGithubIssue, searchSafePrefix } from '../lib/github-issue-creator.mjs';
 import { newArticleIdsWorktree } from '../lib/blog-body-io.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const AUDIT = path.join(ROOT, 'scripts', 'audit-article-factuality.mjs');
@@ -225,7 +226,7 @@ export function buildReportIssue(report, escalated, runUrl) {
     `Il gate deterministico \`scripts/lib/article-factuality-gates.mjs\` ha segnalato `
     + `**${escalated.length}** body-locale (di cui **${criticalCount}** con problemi bloccanti) `
     + `sui ${report.scanned} appena tirati dal corpus `
-    + `(nanakokyobashi-rgb/frontaliere-articles) da `
+    + `(${CORPUS_FULL_NAME}) da `
     + '`.github/workflows/sync-articles-sitemaps.yml`.',
     '',
     '**Nessuna pubblicazione è stata bloccata**: la sincronizzazione ha committato normalmente. '
@@ -250,7 +251,7 @@ export function buildReportIssue(report, escalated, runUrl) {
     '## Suggested action',
     '',
     '- Le correzioni al TESTO si fanno nel repo del corpus '
-    + '(`nanakokyobashi-rgb/frontaliere-articles`, `content/blog-body[-ch]/<locale>/<id>.ts`): '
+    + `(\`${CORPUS_FULL_NAME}\`, \`content/blog-body[-ch]/<locale>/<id>.ts\`): `
     + 'una modifica fatta qui verrebbe sovrascritta dal prossimo sync.',
     '- Se il claim non è supportato dalla fonte, correggi o rimuovi il passaggio.',
     '- Se è un falso positivo (ente reale non ancora in allowlist), aggiungilo alla allowlist '

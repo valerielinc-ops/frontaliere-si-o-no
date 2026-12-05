@@ -23,6 +23,7 @@ import {
 } from './lib/review-input-revision.mjs';
 import { normalizeReviewBody, parseReviewsJson } from './lib/pr-review-admission.mjs';
 import { positiveIntFromEnv } from '../lib/int-from-env.mjs';
+import { CORPUS_OWNER } from '../lib/corpus-identity.mjs';
 
 export const PR_FIX_CLAIM_MARKER = '<!-- PR_FIX_CLAIM:';
 export const PR_FIX_CLAIM_STATES = Object.freeze([
@@ -36,7 +37,12 @@ export const PR_FIX_CLAIM_STATES = Object.freeze([
 const CLAIM_STATE_SET = new Set(PR_FIX_CLAIM_STATES);
 const CLAIM_KIND_SET = new Set(['redflag', 'redcheck', 'review']);
 const CLAIM_MARKER_RE = /<!-- PR_FIX_CLAIM:\s*(\{[\s\S]*?\})\s*-->/;
-const CLAIM_ACTOR_RE = /^(?:github-actions\[bot\]|frontaliere-automation\[bot\]|claude\[bot\]|nanakokyobashi-rgb|valerielinc-ops)$/i;
+// The corpus owner comes from the corpus identity; the former owner stays for the claims it posted.
+const LEGACY_CORPUS_ACTOR = 'nanakokyobashi-rgb';
+const CLAIM_ACTOR_RE = new RegExp(
+  `^(?:github-actions\\[bot\\]|frontaliere-automation\\[bot\\]|claude\\[bot\\]|${CORPUS_OWNER}|${LEGACY_CORPUS_ACTOR}|valerielinc-ops)$`,
+  'i',
+);
 const SHA_RE = /^[0-9a-f]{40}$/i;
 const PR_RE = /^[1-9][0-9]*$/;
 

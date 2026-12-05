@@ -16,6 +16,7 @@ import {
   deriveCrawlerGroupIdsFromContract,
 } from '../lib/crawler-generation-group-ids.mjs';
 import { canonicalJson } from '../lib/canonical-json-digest.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 import { WATCHDOG_RUNTIME_PATH, manifestDigest } from './translate-watchdog-pin.mjs';
 
 export const CRAWLER_WORKFLOW_FILES = [
@@ -81,8 +82,14 @@ const COUPLING_SNAPSHOT_WITH_ADAPTATION_ISSUE_KEYS =
   'adaptationIssue,baseline,couplingSnapshot,mode,path,sitePath';
 const COUPLING_SNAPSHOT_WITH_HISTORY_KEYS =
   'adaptationIssue,baseline,couplingSnapshot,mode,path,reason,sitePath';
-const CORPUS_ADAPTATION_ISSUE_RE =
-  /^https:\/\/github\.com\/(?:nanakokyobashi-rgb\/frontaliere-articles|valerielinc-ops\/frontaliere-si-o-no)\/(?:issues|pull)\/\d+\/?$/u;
+// Adaptation issues recorded before the corpus moved keep the former owner (history,
+// never behaviour); new ones name the corpus of `scripts/lib/corpus-identity.json`.
+const LEGACY_CORPUS_ISSUE_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\/]/gu, '\\$&');
+const CORPUS_ADAPTATION_ISSUE_RE = new RegExp(
+  `^https://github\\.com/(?:${[LEGACY_CORPUS_ISSUE_REPOSITORY, CORPUS_FULL_NAME, 'valerielinc-ops/frontaliere-si-o-no'].map(escapeRegExp).join('|')})/(?:issues|pull)/\\d+/?$`,
+  'u',
+);
 const COUPLING_SNAPSHOT_SITE_PATH =
   '.github/corpus-workflows/observers/generator/tests/crawler-cross-repo-artifacts.test.mjs';
 

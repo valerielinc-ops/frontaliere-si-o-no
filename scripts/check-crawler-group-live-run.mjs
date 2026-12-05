@@ -21,6 +21,8 @@ import { realpathSync } from 'node:fs';
 // This module is a crawler-contract source input; changes trigger reattestation.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { CORPUS_FULL_NAME } from './lib/corpus-identity.mjs';
+import { CORPUS_PAT_ENV, resolveCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
 import {
   acquireLease,
   describeLeaseBusy,
@@ -70,8 +72,8 @@ export function crawlerGroupLeaseResourceName(projectId, groupFile) {
 export function parseArgs(argv) {
   const [groupFile, ...rest] = argv;
   const opts = {
-    repo: 'nanakokyobashi-rgb/frontaliere-articles',
-    tokenEnv: 'GITHUB_PAT_NANAKO',
+    repo: CORPUS_FULL_NAME,
+    tokenEnv: CORPUS_PAT_ENV,
     action: 'acquire',
   };
   for (let index = 0; index < rest.length; index += 1) {
@@ -284,7 +286,10 @@ async function main() {
     return;
   }
 
-  const token = process.env[tokenEnv] || '';
+  // Default token: the corpus PAT, from the job env or from server Remote Config.
+  // A failure to read it keeps the guard's previous behaviour (empty token).
+  const token = process.env[tokenEnv]
+    || (tokenEnv === CORPUS_PAT_ENV ? await resolveCorpusGitHubPat().catch(() => '') : '');
   const result = await runGuard({ groupFile, repo, token });
   if (!result.proceed) process.exitCode = 1;
 }

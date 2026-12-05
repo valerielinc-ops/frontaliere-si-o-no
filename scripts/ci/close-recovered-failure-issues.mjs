@@ -187,7 +187,7 @@ export const CORPUS_ACCOUNT_PAUSED = process.env.CORPUS_ACCOUNT_PAUSED === 'true
 // Separato dal token che modifica le issue del sito: GITHUB_TOKEN e' limitato
 // al repository della run e non puo' leggere Actions nel corpus.
 const CRAWLER_RUN_GH_TOKEN = process.env.CRAWLER_RUN_GH_TOKEN
-  || process.env.GITHUB_PAT_NANAKO
+  || process.env.CORPUS_GITHUB_PAT
   || '';
 
 function isCrossRepositoryRun(repo, issueRepo = REPO, runRepo = CRAWLER_RUN_REPO) {

@@ -4,7 +4,7 @@
 # Every shard push loop in deploy.yml used to inline
 #   jq -r 'keys[] | select(startswith("_")|not)' scripts/lib/section-shard-slugs.json
 # which yields all 28 sections, including the two article sections. Those moved
-# to nanakokyobashi-rgb/frontaliere-articles (issue #4974 item 3): that repo
+# to the corpus repo (scripts/lib/corpus-identity.json, issue #4974 item 3): that repo
 # renders each article and pushes it to the same shard repos within a minute of
 # generation.
 #

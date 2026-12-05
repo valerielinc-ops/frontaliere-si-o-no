@@ -11,13 +11,16 @@
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { CORPUS_FULL_NAME } from '../../lib/corpus-identity.mjs';
+
 export const CORPUS_ACCOUNT_PAUSED = true;
 
 // The verified Consolato mirrors can resume while callers that still use
 // the legacy corpus contract remain paused.
 export const CONSOLATO_SYNC_PAUSED = false;
 
-export const CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+// Derived from `scripts/lib/corpus-identity.json`: the only place that names the corpus.
+export const CORPUS_REPOSITORY = CORPUS_FULL_NAME;
 
 /**
  * Remove the corpus target from a whitespace/comma-separated rotation list
@@ -27,7 +30,7 @@ export const CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
 export function filterCorpusTargets(raw, paused = CORPUS_ACCOUNT_PAUSED) {
   const targets = String(raw ?? '').split(/[\s,]+/u).filter(Boolean);
   return (paused
-    ? targets.filter((target) => target.toLowerCase() !== CORPUS_REPOSITORY)
+    ? targets.filter((target) => target.toLowerCase() !== CORPUS_REPOSITORY.toLowerCase())
     : targets
   ).join(' ');
 }

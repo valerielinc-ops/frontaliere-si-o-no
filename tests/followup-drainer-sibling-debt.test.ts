@@ -15,10 +15,11 @@
  * 300+ in cui due proposizioni scorrelate finiscono sulla stessa riga.
  */
 import { describe, it, expect } from 'vitest';
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 import { detectSiblingDebt, siblingSideOf } from '../scripts/ci/followup-drainer.mjs';
 
 const SITE = 'valerielinc-ops/frontaliere-si-o-no';
-const CORPUS = 'nanakokyobashi-rgb/frontaliere-articles';
+const CORPUS = corpusIdentity.fullName;
 
 /** Verbatim: titolo di corpus#513. */
 const T_513 = 'follow-up(#474): gemello sito ai-models.mjs non riceve la correzione del commento/test (blocked su valerielinc-ops#6045)';

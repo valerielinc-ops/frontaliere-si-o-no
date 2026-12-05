@@ -55,8 +55,8 @@
  *
  * Env:
  *   NEW_QUARTER         required, e.g. `2026-Q2`. Empty → exists=false.
- *   GITHUB_PAT_NANAKO   optional; loaded from Firebase Remote Config by
- *                       `scripts/load-rc-env.mjs`, NOT from Actions secrets.
+ *   CORPUS_GITHUB_PAT   optional; exported from the server Remote Config namespace by
+ *                       `scripts/ci/export-corpus-github-pat.mjs`, NOT from Actions secrets.
  *                       Absent → unauthenticated read, which still works while
  *                       the corpus is public and degrades to fail-open if not.
  *   GITHUB_OUTPUT       optional, Actions step output file.
@@ -65,8 +65,9 @@
 import fs, { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ARTICLES_API_BASE } from '../lib/articles-api-base.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 
-const CORPUS_REPO = 'nanakokyobashi-rgb/frontaliere-articles';
+const CORPUS_REPO = CORPUS_FULL_NAME;
 const LEDGER_PATH = 'data/article-source-urls.json';
 const PUBLISHED_INDEX_PATH = 'data/blog-index-frontaliere-it-full.json';
 const ARTICLES_API = ARTICLES_API_BASE.replace(/\/$/, '');
@@ -195,7 +196,7 @@ async function fetchLedger() {
   // returns `encoding: none` with an EMPTY body above 1 MB, which would read as
   // "ledger has no such key" — i.e. a silent false negative in the direction
   // that suppresses the signal. The raw media type streams the file at any size.
-  const token = process.env.GITHUB_PAT_NANAKO || '';
+  const token = process.env.CORPUS_GITHUB_PAT || '';
   if (token) headers.Authorization = `Bearer ${token}`;
   const url = `https://api.github.com/repos/${CORPUS_REPO}/contents/${LEDGER_PATH}?ref=main`;
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });

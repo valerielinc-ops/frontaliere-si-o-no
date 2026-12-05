@@ -113,6 +113,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { pinRenderEnv, renderHubsAndOffload } from './lib/render-and-push-hubs.mjs';
+import { CORPUS_FULL_NAME } from './lib/corpus-identity.mjs';
 import { decideCorpusOverlayMode, prepareCorpusContentOverlay } from './lib/article-corpus-overlay.mjs';
 import {
   checkCorpusFreshness,
@@ -141,7 +142,7 @@ const FAST_PUBLISH_TWIN_PARITY = Object.freeze({
   schema: 'fast-publish-twin-parity/v1',
   status: 'site-adapted',
   counterpart: Object.freeze({
-    repository: 'nanakokyobashi-rgb/frontaliere-articles',
+    repository: CORPUS_FULL_NAME,
     path: 'scripts/publish-article-fast.mjs',
   }),
   sitePolicy: Object.freeze({

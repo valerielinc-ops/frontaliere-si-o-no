@@ -27,7 +27,7 @@ function runHelper(
     {
       cwd: ROOT,
       encoding: 'utf8',
-      env: { ...process.env, PATH: pathEnv, GITHUB_PAT_NANAKO: 'test-token', ...extraEnv },
+      env: { ...process.env, PATH: pathEnv, CORPUS_GITHUB_PAT: 'test-token', ...extraEnv },
     },
   );
 }

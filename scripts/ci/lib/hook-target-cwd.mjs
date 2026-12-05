@@ -35,9 +35,10 @@ import { existsSync, realpathSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CORPUS_FULL_NAME } from '../../lib/corpus-identity.mjs';
 
 const SITE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
-const CORPUS_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+const CORPUS_REPOSITORY = CORPUS_FULL_NAME;
 const siteRepositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const localRepositories = new Map([
   [SITE_REPOSITORY, {

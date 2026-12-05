@@ -60,9 +60,9 @@
 #     SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY. SSH-only write deploy key for
 #     frontaliere-<section>-<locale>. Read via indirect expansion and preferred
 #     when present.
-#   SHARD_PUSH_PAT or the owner-specific PAT selected by shard-git-helpers.sh
-#     (GITHUB_PAT for valerielinc-ops, GITHUB_PAT_NANAKO for
-#     nanakokyobashi-rgb). Used over HTTPS when the deploy key is absent.
+#   SHARD_PUSH_PAT or the credential selected by shard-git-helpers.sh (the
+#     corpus PAT for the editorial shards, from the corpus identity). Used over
+#     HTTPS when the deploy key is absent.
 #     Missing both credentials → hard failure: the fast publisher must not
 #     report a push that published zero shard paths.
 # Optional env:
