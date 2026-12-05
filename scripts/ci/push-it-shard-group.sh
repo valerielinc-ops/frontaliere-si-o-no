@@ -26,8 +26,6 @@ sections_remaining="$(jq -r --arg group "$group_id" '.groups[] | select(.id == $
 (( sections_remaining > 0 )) || { echo "::error::IT shard group $group_id has an empty assigned section set in the source plan"; exit 2; }
 mkdir -p "$RUNNER_TEMP/shard-content-manifests/it" "$RUNNER_TEMP/it-shard-results"
 source scripts/lib/shard-cdn-rewrite.sh
-source scripts/lib/section-origin-quarantine.sh
-quarantined_sections=()
 cleanup_grace_seconds=600
 post_push_reserve_seconds=1200
 section_timeout_cap_seconds=3600
@@ -65,11 +63,7 @@ while IFS= read -r section; do
     node scripts/ci/with-shard-writer-lock.mjs \
       --section "$section" --locale it --policy wait --timeout-ms "$((timeout_seconds * 1000))" -- \
       bash scripts/lib/push-section-shard.sh "$section" it dist; then
-    if section_origin_quarantined "$section" it; then
-      echo "[section-push] event=finish locale=it section=$section outcome=quarantined-not-published"
-    else
-      echo "[section-push] event=finish locale=it section=$section outcome=success"
-    fi
+    echo "[section-push] event=finish locale=it section=$section outcome=success"
   else
     rc=$?
     if [[ "$rc" == 124 ]]; then
@@ -88,18 +82,7 @@ while IFS= read -r section; do
   [[ -n "$section" ]] || continue
   marker="$RUNNER_TEMP/shard-ok-$section-it"
   layout_file="$RUNNER_TEMP/shard-tree-layout-$section-it"
-  publication_args=()
-  if [[ ! -f "$marker" ]]; then
-    quarantine_marker="$(section_origin_quarantine_marker "$RUNNER_TEMP" "$section" it)"
-    if section_origin_quarantined "$section" it && [[ -f "$quarantine_marker" ]]; then
-      publication_args=(--publication quarantined-not-published)
-      quarantined_sections+=("$section")
-    else
-      echo "::error::no push ok-marker for required section $section-it"
-      fail=1
-      continue
-    fi
-  fi
+  [[ -f "$marker" ]] || { echo "::error::no push ok-marker for required section $section-it"; fail=1; continue; }
   if ! shard_cdn_rewrite_ready "$RUNNER_TEMP" "$section" it; then
     echo "::error::CDN rewrite did not complete for required section $section-it"
     fail=1
@@ -122,8 +105,6 @@ while IFS= read -r section; do
   if ! packed_n="$(tar -C "$stage" -cf "$tar_path" "$slug" && tar -tf "$tar_path" | awk '!/\/$/ { n++ } END { print n + 0 }')"; then
     rm -f "$tar_path"
     echo "::warning::failed to pack $section-it staged subtree"
-    # The tar is the only copy of a quarantined section this run keeps.
-    if (( ${#publication_args[@]} )); then fail=1; fi
     continue
   fi
   if [[ "$packed_n" != "$live_src_n" ]]; then
@@ -144,8 +125,7 @@ while IFS= read -r section; do
     --source-path-layout "$source_path_layout" \
     --tar "$tar_path" --page-manifest "$RUNNER_TEMP/it-publish-plan/locale-sitemap-manifest-it.json" \
     --evidence-manifest "$RUNNER_TEMP/it-publish-plan/expired-archive-evidence-it.json" \
-    --out "$RUNNER_TEMP/shard-content-manifests/it/$section.json" \
-    ${publication_args[@]+"${publication_args[@]}"}
+    --out "$RUNNER_TEMP/shard-content-manifests/it/$section.json"
   cp "$tar_path" "$RUNNER_TEMP/it-shard-results/"
 done <<< "$group_sections"
 if (( ${#failed_sections[@]} )); then
@@ -166,8 +146,5 @@ else
   fi
 fi
 echo "it_group=$group_id" >> "$GITHUB_OUTPUT"
-if (( ${#quarantined_sections[@]} )); then
-  echo "quarantined=$(IFS=,; echo "${quarantined_sections[*]}")" >> "$GITHUB_OUTPUT"
-fi
 echo "sections=$(jq -c --arg group "$group_id" '.groups[] | select(.id == $group) | .sections' "$plan_file")" >> "$GITHUB_OUTPUT"
 exit "$fail"
