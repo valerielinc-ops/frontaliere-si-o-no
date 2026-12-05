@@ -10,22 +10,21 @@ const GENERATE_ARTICLE_WORKFLOW = readFileSync(
 );
 
 describe('scoping della preferenza Codex per la generazione articolo', () => {
-  it('porta Codex solo sulle due chiamate di generazione del corpo, in entrambi i rami', () => {
+  it('porta Codex solo sulle due chiamate di generazione del corpo', () => {
     expect(CREATE_ARTICLE).toContain(
       'const PREFERRED_GENERATION_MODELS = [AI_MODELS.CODEX_CLI_PRIMARY];',
     );
 
-    // Chiamata unica e retry per JSON malformato, ciascuna nel ramo generico
-    // e in quello dello slot `gemini` della rotazione (tentativo 3): senza
-    // `prefer` sul ramo Gemini quel tentativo saltava Codex
-    // (review di frontaliere-articles#1751).
+    // Chiamata unica e retry per JSON malformato: la rotazione non ha piu' un ramo
+    // per lo slot `gemini` (era quello della review di frontaliere-articles#1751),
+    // quindi le chiamate del corpo sono due e portano entrambe `prefer`.
     const bodyCalls = [...CREATE_ARTICLE.matchAll(
       /callLLM\(llmMessages, \{ model: (?:forceModel \|\| GH_MODEL_HEAVY|AI_MODELS\.GEMINI_FLASH),[\s\S]*?jsonSchema: articleSchema \}\)/g,
     )].map((match) => match[0]);
 
-    expect(bodyCalls).toHaveLength(4);
+    expect(bodyCalls).toHaveLength(2);
     expect(bodyCalls.filter((call) => !call.includes('prefer: PREFERRED_GENERATION_MODELS'))).toEqual([]);
-    expect(CREATE_ARTICLE.match(/prefer: PREFERRED_GENERATION_MODELS/g)).toHaveLength(4);
+    expect(CREATE_ARTICLE.match(/prefer: PREFERRED_GENERATION_MODELS/g)).toHaveLength(2);
   });
 
   it('non lascia una preferenza Codex globale nel workflow', () => {

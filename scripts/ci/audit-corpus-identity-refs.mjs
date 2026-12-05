@@ -56,6 +56,9 @@ export const SKIPPED_PREFIXES = Object.freeze([
   'node_modules/',
   'packages/articles/content/',
   'functions/node_modules/',
+  // Written untracked into the CI workspace by the sibling-check gate: it quotes the constructs
+  // of the diff (it names ARTICLES_REPO_PAT whenever a workflow stops using it), not repository code.
+  'sibling-report.json',
 ]);
 
 /** What counts as a reference to the former account or to its credentials. */
