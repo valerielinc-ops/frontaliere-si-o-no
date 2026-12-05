@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   buildSitemapFamilyBridgeEvidence,
   buildSitemapFamilyRetentionEvidence,
@@ -177,6 +177,122 @@ describe('sitemap family bridge evidence builder', () => {
     expect(tarFailure.status).not.toBe(0);
     expect(tarFailure.stderr.trim()).not.toBe('');
     expect(() => createTarDistReader(missingTar)).toThrow(tarFailure.stderr.trim());
+  });
+
+  describe('indexed tar reader', () => {
+    const longDir = `${'long-directory-name-'.repeat(4)}end`; // > 100 characters once joined
+    const members = [
+      { name: 'index.html', contents: '<html>root</html>' },
+      { name: 'it/ricerca/x/index.html', contents: '<meta name=robots content=noindex,follow>' },
+      { name: 'de/suche/y/index.html', contents: '<html>café è €</html>' },
+      { name: `${longDir}/nested/${'n'.repeat(40)}/index.html`, contents: '<html>long</html>' },
+      { name: 'empty/index.html', contents: '' },
+      { name: 'padded/exactly-512.html', contents: 'x'.repeat(512) },
+    ];
+
+    function tarWith(root: string, extra: string[] = []): string {
+      const source = path.join(root, 'source');
+      fs.mkdirSync(source, { recursive: true });
+      for (const member of members) writeFile(source, member.name, member.contents);
+      const tarFile = path.join(root, 'dist.tar');
+      execFileSync('tar', ['-cf', tarFile, ...extra, '.'], { cwd: source });
+      return tarFile;
+    }
+
+    function tarExtract(tarFile: string, name: string): string {
+      return execFileSync('tar', ['-xOf', tarFile, name], { maxBuffer: 64 * 1024 * 1024 }).toString('utf8');
+    }
+
+    // bsdtar spells GNU `gnutar`, GNU tar spells it `gnu`: the first spelling the local tar accepts is used.
+    it.each([
+      ['default format', [[]]],
+      ['ustar', [['--format', 'ustar']]],
+      ['pax', [['--format', 'pax'], ['--format', 'posix']]],
+      ['gnu', [['--format', 'gnutar'], ['--format', 'gnu']]],
+    ])('returns the same bytes as tar -xOf for every file (%s)', (_label, candidates) => {
+      const root = tempRoot();
+      let tarFile: string | undefined;
+      for (const extra of candidates as string[][]) {
+        try {
+          tarFile = tarWith(root, extra);
+          break;
+        } catch {
+          // this tar does not know that spelling of the format
+        }
+      }
+      if (tarFile === undefined) return;
+      const reader = createTarDistReader(tarFile);
+      for (const member of members) {
+        expect(reader.exists(member.name)).toBe(true);
+        expect(reader.read(member.name)).toBe(tarExtract(tarFile, `./${member.name}`));
+        expect(reader.read(member.name)).toBe(member.contents);
+      }
+      expect(reader.exists('it/ricerca/')).toBe(true);
+      expect(reader.read('empty/index.html')).toBe('');
+    });
+
+    it('gives an absent member the same outcome as before', () => {
+      const root = tempRoot();
+      const reader = createTarDistReader(tarWith(root));
+      expect(reader.exists('it/ricerca/missing/index.html')).toBe(false);
+      expect(() => reader.read('it/ricerca/missing/index.html'))
+        .toThrow('tar member is absent: it/ricerca/missing/index.html');
+    });
+
+    it('falls back to tar -xOf with one warning for a compressed tar', () => {
+      const root = tempRoot();
+      const tarFile = tarWith(root);
+      const gzFile = path.join(root, 'dist.tar.gz');
+      execFileSync('tar', ['-czf', gzFile, '.'], { cwd: path.join(root, 'source') });
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      try {
+        const reader = createTarDistReader(gzFile);
+        expect(reader.read('it/ricerca/x/index.html')).toBe(members[1].contents);
+        expect(reader.exists('empty/index.html')).toBe(true);
+        expect(reader.read('empty/index.html')).toBe('');
+        expect(() => reader.read('absent.html')).toThrow('tar member is absent: absent.html');
+        expect(warn).toHaveBeenCalledTimes(1);
+      } finally {
+        warn.mockRestore();
+      }
+      expect(tarFile).not.toBe(gzFile);
+    });
+
+    it('falls back for an archive whose headers it cannot recognise', () => {
+      const root = tempRoot();
+      const junk = path.join(root, 'junk.tar');
+      fs.writeFileSync(junk, Buffer.alloc(2048, 0x41));
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      try {
+        const reader = createTarDistReader(junk);
+        expect(() => reader.exists('a')).toThrow();
+        expect(warn).toHaveBeenCalledTimes(1);
+      } finally {
+        warn.mockRestore();
+      }
+    });
+
+    it('reads 2,000 members of a multi-MB archive in under a second', () => {
+      const root = tempRoot();
+      const source = path.join(root, 'source');
+      const names: string[] = [];
+      const body = 'y'.repeat(3000);
+      for (let i = 0; i < 2000; i += 1) {
+        const name = `en/events/c${i % 50}/page-${i}/index.html`;
+        names.push(name);
+        writeFile(source, name, `${body}${i}`);
+      }
+      const tarFile = path.join(root, 'perf.tar');
+      execFileSync('tar', ['-cf', tarFile, '.'], { cwd: source });
+      expect(fs.statSync(tarFile).size).toBeGreaterThan(5 * 1024 * 1024);
+
+      const reader = createTarDistReader(tarFile);
+      const started = process.hrtime.bigint();
+      for (const name of names) expect(reader.read(name).length).toBeGreaterThan(3000);
+      const elapsedMs = Number(process.hrtime.bigint() - started) / 1e6;
+      expect(elapsedMs).toBeLessThan(1000);
+      expect(reader.read(names[1234])).toBe(`${body}1234`);
+    });
   });
 
   it('builds sha256 evidence from tar bytes and marks files without noindex,follow missing', () => {

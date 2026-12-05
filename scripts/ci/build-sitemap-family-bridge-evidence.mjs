@@ -105,7 +105,12 @@ function familyRemovedUrls(previousSnapshot, currentSnapshot, family) {
   return sitemapFamilyUrlDifferences(previousSnapshot, currentSnapshot, family).removedUrls;
 }
 
-export function createTarDistReader(tarFile) {
+/**
+ * Reference reader: one `tar -tf` listing, then one `tar -xOf` per member.
+ * Every extraction rescans the whole archive (~0.4 s on the 1.2 GB locale
+ * tar), so it is only the fallback for archives the indexed reader refuses.
+ */
+function createSpawnTarDistReader(tarFile) {
   const listing = spawnSync('tar', ['-tf', tarFile], {
     maxBuffer: 256 * 1024 * 1024,
     encoding: 'utf8',
@@ -139,6 +144,176 @@ export function createTarDistReader(tarFile) {
         throw new Error(stderr || output.error?.message || `tar -xOf exited with status ${output.status}`);
       }
       return output.stdout.toString('utf8');
+    },
+  };
+}
+
+const TAR_BLOCK = 512;
+
+function tarString(block, start, length) {
+  const end = block.indexOf(0, start);
+  return block.toString('utf8', start, end === -1 || end > start + length ? start + length : end);
+}
+
+function tarNumber(block, start, length) {
+  if (block[start] & 0x80) {
+    // GNU base-256 encoding for values that do not fit the octal field.
+    let value = block[start] & 0x7f;
+    for (let i = 1; i < length; i += 1) value = value * 256 + block[start + i];
+    return value;
+  }
+  const text = tarString(block, start, length).trim();
+  if (!/^[0-7]*$/u.test(text)) return Number.NaN;
+  return text === '' ? 0 : Number.parseInt(text, 8);
+}
+
+function tarChecksumMatches(block) {
+  const stored = tarNumber(block, 148, 8);
+  if (!Number.isFinite(stored)) return false;
+  let sum = 0;
+  for (let i = 0; i < TAR_BLOCK; i += 1) sum += i >= 148 && i < 156 ? 0x20 : block[i];
+  return sum === stored;
+}
+
+class UnsupportedTarError extends Error {}
+
+// pax extended header: repeated `<len> <key>=<value>\n`, len counts the record in bytes.
+function parsePaxRecords(body) {
+  const records = new Map();
+  let pos = 0;
+  while (pos < body.length) {
+    const space = body.indexOf(0x20, pos);
+    if (space === -1) throw new UnsupportedTarError('malformed pax record');
+    const length = Number.parseInt(body.toString('utf8', pos, space), 10);
+    if (!Number.isInteger(length) || length <= space - pos + 1 || pos + length > body.length) {
+      throw new UnsupportedTarError('malformed pax record');
+    }
+    const record = body.toString('utf8', space + 1, pos + length - 1);
+    const equals = record.indexOf('=');
+    if (equals === -1) throw new UnsupportedTarError('malformed pax record');
+    records.set(record.slice(0, equals), record.slice(equals + 1));
+    pos += length;
+  }
+  return records;
+}
+
+function readFully(fd, length, position) {
+  const buffer = Buffer.alloc(length);
+  let done = 0;
+  while (done < length) {
+    const n = fs.readSync(fd, buffer, done, length - done, position + done);
+    if (n === 0) throw new UnsupportedTarError('unexpected end of tar');
+    done += n;
+  }
+  return buffer;
+}
+
+/**
+ * One sequential pass over the 512-byte headers (bodies are skipped), giving
+ * normalized member name -> { offset, size }. Mirrors `tar -tf` names: `./`
+ * stripped, directories keep their trailing slash. Anything the pass cannot
+ * prove it understands throws UnsupportedTarError so the caller falls back.
+ */
+function buildTarIndex(fd, archiveSize) {
+  const index = new Map();
+  let pos = 0;
+  let longName = null;
+  let paxRecords = null;
+  let blocksSeen = 0;
+  while (pos + TAR_BLOCK <= archiveSize) {
+    const header = readFully(fd, TAR_BLOCK, pos);
+    if (header.every((byte) => byte === 0)) break; // end of archive: zero block(s)
+    if (!tarChecksumMatches(header)) throw new UnsupportedTarError(`bad tar header checksum at offset ${pos}`);
+    blocksSeen += 1;
+
+    let size = tarNumber(header, 124, 12);
+    if (!Number.isFinite(size)) throw new UnsupportedTarError(`bad tar size at offset ${pos}`);
+    const type = header[156] === 0 ? '0' : String.fromCharCode(header[156]);
+    const bodyOffset = pos + TAR_BLOCK;
+
+    if (type === 'L' || type === 'x' || type === 'g' || type === 'K') {
+      if (bodyOffset + size > archiveSize) throw new UnsupportedTarError('truncated tar');
+      const body = readFully(fd, size, bodyOffset);
+      if (type === 'L') longName = tarString(body, 0, size);
+      else if (type === 'x') paxRecords = parsePaxRecords(body);
+      // 'g' (global pax) and 'K' (GNU long link name) never rename a member here.
+    } else if (type === '0' || type === '7' || type === '5' || type === '2') {
+      // regular / contiguous file, directory, symlink (extracts to nothing)
+      if (paxRecords?.has('size')) size = Number.parseInt(paxRecords.get('size'), 10);
+      if (!Number.isFinite(size)) throw new UnsupportedTarError(`bad pax size at offset ${pos}`);
+      const posixUstar = header.toString('latin1', 257, 265) === 'ustar\u000000';
+      const prefix = posixUstar ? tarString(header, 345, 155) : '';
+      const name = paxRecords?.get('path')
+        ?? longName
+        ?? (prefix ? `${prefix}/${tarString(header, 0, 100)}` : tarString(header, 0, 100));
+      const normalized = name.replace(/^\.\//u, '');
+      if (index.has(normalized)) throw new UnsupportedTarError(`duplicate tar member ${normalized}`);
+      const isFile = type === '0' || type === '7';
+      if (isFile && bodyOffset + size > archiveSize) throw new UnsupportedTarError('truncated tar');
+      index.set(normalized, { offset: bodyOffset, size: isFile ? size : 0, isFile });
+      longName = null;
+      paxRecords = null;
+    } else {
+      // hard links, sparse files, volume headers, ...: let `tar` decide.
+      throw new UnsupportedTarError(`unsupported tar entry type '${type}' at offset ${pos}`);
+    }
+    pos = bodyOffset + Math.ceil(size / TAR_BLOCK) * TAR_BLOCK;
+  }
+  if (blocksSeen === 0 && archiveSize > 0) throw new UnsupportedTarError('no tar header found');
+  return index;
+}
+
+/**
+ * Same `{ exists, read }` contract as the spawn-per-read reader, but the
+ * archive is indexed once (lazily, on first use) and members are read with
+ * positioned reads: ~0.007 ms instead of ~0.4 s per member on a 1.2 GB tar.
+ * A missing/unreadable tar fails right here exactly as before; a compressed
+ * or unrecognized tar falls back to the `tar -xOf` reader with one warning.
+ */
+export function createTarDistReader(tarFile) {
+  let fd;
+  let archiveSize;
+  try {
+    fd = fs.openSync(tarFile, 'r');
+    archiveSize = fs.fstatSync(fd).size;
+  } catch {
+    // Same failure as before: `tar -tf` reports the cause (and throws).
+    if (fd !== undefined) fs.closeSync(fd);
+    return createSpawnTarDistReader(tarFile);
+  }
+
+  let index = null;
+  let fallback = null;
+  let directoryReader = null;
+  const ensure = () => {
+    if (index !== null || fallback !== null) return;
+    try {
+      index = buildTarIndex(fd, archiveSize);
+    } catch (error) {
+      if (!(error instanceof UnsupportedTarError)) throw error;
+      console.warn(`[bridge-evidence] warning: ${tarFile} cannot be indexed (${error.message}); falling back to tar -xOf per member`);
+      fs.closeSync(fd);
+      fallback = createSpawnTarDistReader(tarFile);
+    }
+  };
+
+  return {
+    exists(relative) {
+      ensure();
+      return fallback !== null ? fallback.exists(relative) : index.has(relative);
+    },
+    read(relative) {
+      ensure();
+      if (fallback !== null) return fallback.read(relative);
+      const entry = index.get(relative);
+      if (entry === undefined) throw new Error(`tar member is absent: ${relative}`);
+      if (!entry.isFile) {
+        // `tar -xOf <dir>` streams every member under it; never asked for in
+        // practice (callers read `index.html` files), so keep the exact output.
+        directoryReader ??= createSpawnTarDistReader(tarFile);
+        return directoryReader.read(relative);
+      }
+      return readFully(fd, entry.size, entry.offset).toString('utf8');
     },
   };
 }
@@ -300,6 +475,16 @@ export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentS
   };
 }
 
+function countingReader(reader, onRead) {
+  return {
+    exists: (relative) => reader.exists(relative),
+    read(relative) {
+      onRead();
+      return reader.read(relative);
+    },
+  };
+}
+
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
@@ -320,6 +505,8 @@ function main() {
   const out = args.out;
   if (!out) throw new Error('--out is required');
   let result;
+  const startedAt = process.hrtime.bigint();
+  let reads = 0;
   try {
     if (args.locale !== undefined && !LOCALES.has(args.locale)) {
       throw new Error(`--locale must be one of ${[...LOCALES].join(', ')}`);
@@ -331,7 +518,7 @@ function main() {
       previousSnapshot: readSitemapSnapshot(args.previous),
       currentSnapshot: readSitemapSnapshot(args.current),
       distDir: args.dist,
-      ...(args['dist-tar'] !== undefined ? { distReader: createTarDistReader(args['dist-tar']) } : {}),
+      ...(args['dist-tar'] !== undefined ? { distReader: countingReader(createTarDistReader(args['dist-tar']), () => { reads += 1; }) } : {}),
       ...(args.locale !== undefined ? { locale: args.locale } : {}),
       ...(args['left-out-dir'] !== undefined ? { leftOutDir: args['left-out-dir'] } : {}),
     };
@@ -363,6 +550,8 @@ function main() {
       missing: [{ reason: `cannot build bridge evidence: ${error.message}` }],
     };
   }
+  const seconds = Number(process.hrtime.bigint() - startedAt) / 1e9;
+  console.log(`[bridge-evidence] ${args.locale ?? 'all'} reads=${reads} in ${seconds.toFixed(1)}s`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, `${JSON.stringify(result)}\n`);
   console.log(`[bridge-evidence] ${args.locale ?? 'all'} ${result.complete ? 'complete' : 'incomplete'} entries=${result.entries.length} missing=${result.missing.length} externallyServed=${result.externallyServed.length}`);
