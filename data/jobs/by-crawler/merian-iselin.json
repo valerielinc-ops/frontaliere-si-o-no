@@ -1,7 +1,7 @@
 {
   "crawlerKey": "merian-iselin",
-  "assembledAt": "2026-12-05T09:16:50.693Z",
-  "runId": "47502552400",
+  "assembledAt": "2026-12-05T21:35:00.354Z",
+  "runId": "47570755471",
   "jobs": [
     {
       "id": "merian-iselin-52d03a167b2e",
@@ -35,7 +35,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/401228e0-5ee3-4c16-876c-f18973bd50d9",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:42.938Z",
+      "crawledAt": "2026-12-05T21:34:51.485Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:42.938Z",
+      "validThrough": "2027-01-04T21:34:51.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/1fb69e6f-9fd3-4c61-aff7-2631130fa56e",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:42.594Z",
+      "crawledAt": "2026-12-05T21:34:51.071Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -175,16 +175,16 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:42.594Z",
+      "validThrough": "2027-01-04T21:34:51.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "merian-iselin-5f361336f724",
       "slug": "receptionistin-receptionist-merian-iselin-basel",
       "slugByLocale": {
-        "de": "receptionistin-receptionist-merian-iselin-basel",
         "it": "receptionistin-receptionist-merian-iselin-basel",
         "en": "receptionistin-receptionist-merian-iselin-basel",
+        "de": "receptionistin-receptionist-merian-iselin-basel",
         "fr": "receptionniste-receptionniste-merian-iselin-klinik-basel"
       },
       "company": "Merian Iselin Klinik",
@@ -192,24 +192,25 @@
       "companyDomain": "merianiselin.ch",
       "title": "Receptionistin / Receptionist",
       "titleByLocale": {
-        "de": "Receptionistin / Receptionist",
         "it": "Receptionist/Receptionist",
         "en": "Receptionist/Receptionist",
+        "de": "Receptionistin / Receptionist",
         "fr": "Réceptionniste/réceptionniste"
       },
       "description": "Aufgrund einer Pensionierung suchen per 1. Mai 2027 oder nach Vereinbarung eine / einen\n\nReceptionistin / Receptionist\nDie Merian Iselin Klinik ist eine hochmoderne Privatklinik mit öffentlichem Leistungsauftrag in Basel. Unsere Schwerpunkte liegen in den Fachbereichen Orthopädie, Chirurgie und Urologie. Bei uns finden Sie eine sinnhafte Tätigkeit in einem familiären Umfeld, in dem die Menschen im Zentrum stehen.\n\nIhre Hauptaufgaben\nSie sind für den Empfang und die Betreuung unserer Patienten und Besucher verantwortlich, nehmen Telefonanrufe entgegen, vermitteln diese weiter, erteilen Informationen an interne und an externe Kunden, bedienen Gäste in unserer kleinen Cafeteria und erledigen diverse organisatorische und administrative Arbeiten. Zudem betreuen Sie die Alarmanlage und bieten das Pikettpersonal in Notfällen auf.\nIhr Profil\nIdealerweise verfügen Sie über gute kaufmännische Kenntnisse und/oder Erfahrung in einer ähnlichen Position (Dienstleistungsbranche/Hotellerie/Tourismus etc.). Sie denken vernetzt, arbeiten gerne eigenverantwortlich und haben ein ausgesprochen freundliches und dienstleistungsorientiertes Auftreten. Hektische Situationen meistern Sie mühelos und behalten den Überblick. Sie arbeiten sehr gerne und gut mit elektronischen Arbeitsinstrumenten und neue \n• Aufgaben erfassen Sie schnell. Sehr gute Deutsch- und Schweizerdeutschkenntnisse setzen wir als selbstverständlich voraus. Idealerweise können Sie sich mit unseren Patienten und Besuchern auch in Fremdsprachen, englisch, französisch und/oder italienisch verständigen. Sie arbeiten gerne von Montag bis Sonntag in Schichten (Früh-, Mittel- und Spätdienst zwischen 06.30 – 23.00 Uhr).\nUnser Angebot\nWir bieten Ihnen eine abwechslungsreiche und interessante Tätigkeit in einem lebhaften, familiären und spannenden Arbeitsumfeld, modernste Infrastruktur, Aus- und Weiterbildungsmöglichkeiten sowie attraktive Anstellungsbedingungen. Eine umfassende Einführung sowie Unterstützung in der kontinuierlichen beruflichen Weiterentwicklung ist für uns eine Selbstverständlichkeit.\nIhre direkte Ansprechperson\nBei Fragen steht Ihnen Frau Emina Kolakovic, Leiterin Empfang, unter Tel. +41 61 305 11 11 gerne zur Verfügung.\n\nAnstellungsart: Festanstellung\n\nBeschäftigungsgrad: 60-70%",
       "descriptionByLocale": {
-        "de": "Aufgrund einer Pensionierung suchen per 1. Mai 2027 oder nach Vereinbarung eine / einen\n\nReceptionistin / Receptionist\nDie Merian Iselin Klinik ist eine hochmoderne Privatklinik mit öffentlichem Leistungsauftrag in Basel. Unsere Schwerpunkte liegen in den Fachbereichen Orthopädie, Chirurgie und Urologie. Bei uns finden Sie eine sinnhafte Tätigkeit in einem familiären Umfeld, in dem die Menschen im Zentrum stehen.\n\nIhre Hauptaufgaben\nSie sind für den Empfang und die Betreuung unserer Patienten und Besucher verantwortlich, nehmen Telefonanrufe entgegen, vermitteln diese weiter, erteilen Informationen an interne und an externe Kunden, bedienen Gäste in unserer kleinen Cafeteria und erledigen diverse organisatorische und administrative Arbeiten. Zudem betreuen Sie die Alarmanlage und bieten das Pikettpersonal in Notfällen auf.\nIhr Profil\nIdealerweise verfügen Sie über gute kaufmännische Kenntnisse und/oder Erfahrung in einer ähnlichen Position (Dienstleistungsbranche/Hotellerie/Tourismus etc.). Sie denken vernetzt, arbeiten gerne eigenverantwortlich und haben ein ausgesprochen freundliches und dienstleistungsorientiertes Auftreten. Hektische Situationen meistern Sie mühelos und behalten den Überblick. Sie arbeiten sehr gerne und gut mit elektronischen Arbeitsinstrumenten und neue \n• Aufgaben erfassen Sie schnell. Sehr gute Deutsch- und Schweizerdeutschkenntnisse setzen wir als selbstverständlich voraus. Idealerweise können Sie sich mit unseren Patienten und Besuchern auch in Fremdsprachen, englisch, französisch und/oder italienisch verständigen. Sie arbeiten gerne von Montag bis Sonntag in Schichten (Früh-, Mittel- und Spätdienst zwischen 06.30 – 23.00 Uhr).\nUnser Angebot\nWir bieten Ihnen eine abwechslungsreiche und interessante Tätigkeit in einem lebhaften, familiären und spannenden Arbeitsumfeld, modernste Infrastruktur, Aus- und Weiterbildungsmöglichkeiten sowie attraktive Anstellungsbedingungen. Eine umfassende Einführung sowie Unterstützung in der kontinuierlichen beruflichen Weiterentwicklung ist für uns eine Selbstverständlichkeit.\nIhre direkte Ansprechperson\nBei Fragen steht Ihnen Frau Emina Kolakovic, Leiterin Empfang, unter Tel. +41 61 305 11 11 gerne zur Verfügung.\n\nAnstellungsart: Festanstellung\n\nBeschäftigungsgrad: 60-70%",
         "it": "A causa di una ricerca di pensione di 1. maggio 2027 o con accordo uno / uno\n\nReceptionist/Receptionist\nLa clinica Merian Iselin è una clinica privata all'avanguardia con un mandato di servizio pubblico a Basilea. Il nostro focus è su ortopedia, chirurgia e urologia. Con noi troverete un'attività significativa in un ambiente familiare in cui le persone sono al centro.\n\nI loro compiti principali\nSono responsabili per la ricezione e la cura dei nostri pazienti e visitatori, telefonare, condividerli, fornire informazioni ai clienti interni ed esterni, servire gli ospiti nella nostra piccola caffetteria e fare vari lavori organizzativi e amministrativi. Inoltre, si prende cura del sistema di allarme e fornire il personale pikett in emergenze.\nIl tuo profilo\nIdealmente, avrete una buona conoscenza commerciale e/o esperienza in una posizione simile (industria del servizio/industria alberghiera/turismo, ecc.). Pensano in rete, come lavorare in modo indipendente e hanno un aspetto molto amichevole e orientato al servizio. Situazioni etiche si padroneggiano senza sforzo e mantenere la panoramica. A loro piace lavorare bene con strumenti di lavoro elettronici e nuovi\n• Acquisisci rapidamente i compiti. Diamo una buona conoscenza del tedesco e del tedesco svizzero per scontato. Idealmente, è anche possibile comunicare con i nostri pazienti e visitatori in lingue straniere, inglese, francese e/o italiano. A loro piace lavorare da lunedì a domenica in turni (primo, medio e tardivo servizio tra le 06.30 – 23:00).\nLa nostra offerta\nVi offriamo un lavoro vario e interessante in un ambiente di lavoro vivace, familiare ed emozionante, infrastrutture moderne, formazione e condizioni di lavoro interessanti. Un'introduzione e un sostegno completo nello sviluppo professionale continuo è una questione ovviamente per noi.\nIl tuo contatto diretto\nSe avete domande, la signora Emina Kolakovic, capo della reception, è disponibile al tel. +41 61 305 11 11.\n\nTipo di occupazione: occupazione permanente\n\nLivello di occupazione: 60-70 %",
         "en": "Due to a retirement search by 1. May 2027 or by agreement one / one\n\nReceptionist/Receptionist\nThe Merian Iselin Clinic is a state-of-the-art private clinic with a public service mandate in Basel. Our focus is on orthopaedics, surgery and urology. With us you will find a meaningful activity in a family environment in which the people are at the center.\n\nTheir main tasks\nThey are responsible for the reception and care of our patients and visitors, take telephone calls, share them, provide information to internal and external customers, serve guests in our small cafeteria and do various organizational and administrative work. In addition, you take care of the alarm system and provide the pikett staff in emergencies.\nYour profile\nIdeally, you will have good commercial knowledge and/or experience in a similar position (service industry/hotel industry/tourism, etc.). They think networked, like to work independently and have a very friendly and service-oriented appearance. Hectic situations you master effortlessly and keep the overview. They enjoy working well with electronic working instruments and new\n• You capture tasks quickly. We take very good knowledge of German and Swiss German for granted. Ideally, you can also communicate with our patients and visitors in foreign languages, English, French and/or Italian. They like to work from Monday to Sunday in shifts (early, medium and late service between 06.30 – 23:00).\nOur offer\nWe offer you a varied and interesting job in a lively, family and exciting working environment, modern infrastructure, training and attractive employment conditions. A comprehensive introduction and support in the continuous professional development is a matter of course for us.\nYour direct contact person\nIf you have any questions, Ms. Emina Kolakovic, Head of Reception, is available at tel. +41 61 305 11 11 is available.\n\nType of employment: permanent employment\n\nLevel of employment: 60-70 %",
+        "de": "Aufgrund einer Pensionierung suchen per 1. Mai 2027 oder nach Vereinbarung eine / einen\n\nReceptionistin / Receptionist\nDie Merian Iselin Klinik ist eine hochmoderne Privatklinik mit öffentlichem Leistungsauftrag in Basel. Unsere Schwerpunkte liegen in den Fachbereichen Orthopädie, Chirurgie und Urologie. Bei uns finden Sie eine sinnhafte Tätigkeit in einem familiären Umfeld, in dem die Menschen im Zentrum stehen.\n\nIhre Hauptaufgaben\nSie sind für den Empfang und die Betreuung unserer Patienten und Besucher verantwortlich, nehmen Telefonanrufe entgegen, vermitteln diese weiter, erteilen Informationen an interne und an externe Kunden, bedienen Gäste in unserer kleinen Cafeteria und erledigen diverse organisatorische und administrative Arbeiten. Zudem betreuen Sie die Alarmanlage und bieten das Pikettpersonal in Notfällen auf.\nIhr Profil\nIdealerweise verfügen Sie über gute kaufmännische Kenntnisse und/oder Erfahrung in einer ähnlichen Position (Dienstleistungsbranche/Hotellerie/Tourismus etc.). Sie denken vernetzt, arbeiten gerne eigenverantwortlich und haben ein ausgesprochen freundliches und dienstleistungsorientiertes Auftreten. Hektische Situationen meistern Sie mühelos und behalten den Überblick. Sie arbeiten sehr gerne und gut mit elektronischen Arbeitsinstrumenten und neue \n• Aufgaben erfassen Sie schnell. Sehr gute Deutsch- und Schweizerdeutschkenntnisse setzen wir als selbstverständlich voraus. Idealerweise können Sie sich mit unseren Patienten und Besuchern auch in Fremdsprachen, englisch, französisch und/oder italienisch verständigen. Sie arbeiten gerne von Montag bis Sonntag in Schichten (Früh-, Mittel- und Spätdienst zwischen 06.30 – 23.00 Uhr).\nUnser Angebot\nWir bieten Ihnen eine abwechslungsreiche und interessante Tätigkeit in einem lebhaften, familiären und spannenden Arbeitsumfeld, modernste Infrastruktur, Aus- und Weiterbildungsmöglichkeiten sowie attraktive Anstellungsbedingungen. Eine umfassende Einführung sowie Unterstützung in der kontinuierlichen beruflichen Weiterentwicklung ist für uns eine Selbstverständlichkeit.\nIhre direkte Ansprechperson\nBei Fragen steht Ihnen Frau Emina Kolakovic, Leiterin Empfang, unter Tel. +41 61 305 11 11 gerne zur Verfügung.\n\nAnstellungsart: Festanstellung\n\nBeschäftigungsgrad: 60-70%",
         "fr": "En raison d'une recherche de retraite par 1. Mai 2027 ou par accord un / un\n\nRéceptionniste/réceptionniste\nLa clinique Merian Iselin est une clinique privée de pointe ayant un mandat de service public à Bâle. Nous nous concentrons sur l'orthopédie, la chirurgie et l'urologie. Avec nous, vous trouverez une activité significative dans un environnement familial dans lequel les gens sont au centre.\n\nLeurs principales tâches\nIls sont responsables de l'accueil et des soins de nos patients et visiteurs, prennent des appels téléphoniques, les partagent, fournissent de l'information aux clients internes et externes, servent les clients dans notre petite cafétéria et effectuent divers travaux organisationnels et administratifs. De plus, vous prenez soin du système d'alarme et fournissez le personnel de pikett en cas d'urgence.\nVotre profil\nIdéalement, vous aurez de bonnes connaissances commerciales et/ou de l'expérience dans une position similaire (industrie de services/industrie hôtelière/tourisme, etc.). Ils pensent en réseau, aiment travailler indépendamment et ont une apparence très amicale et orientée vers le service. Situations stressantes que vous maîtrisez sans effort et garder l'aperçu. Ils aiment bien travailler avec les instruments de travail électroniques et les nouveaux\n• Vous capturez les tâches rapidement. Nous tenons pour acquis une très bonne connaissance de l'allemand et de l'allemand suisse. Idéalement, vous pouvez également communiquer avec nos patients et visiteurs en langues étrangères, en anglais, en français et/ou en italien. Ils aiment travailler du lundi au dimanche par équipes (début, moyenne et service tardif entre 06.30 et 23:00).\nNotre offre\nNous vous proposons un emploi varié et intéressant dans un environnement de travail animé, familial et passionnant, une infrastructure moderne, une formation et des conditions d'emploi attrayantes. Une introduction et un soutien complets dans le développement professionnel continu sont une question bien sûr pour nous.\nVotre personne de contact directe\nSi vous avez des questions, Mme Emina Kolakovic, Chef de la réception, est disponible au tél. +41 61 305 11 11.\n\nType d'emploi: emploi permanent\n\nNiveau d'emploi: 60-70 %"
       },
+      "needsRetranslation": false,
       "location": "Basel",
       "canton": "BS",
       "url": "https://merianiselin.ch/klinik/jobs/jobs/74755859-0050-4da1-90db-bb63252d6c07",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:42.151Z",
+      "crawledAt": "2026-12-05T21:34:50.669Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -227,9 +228,15 @@
       "postingDateSource": "reported",
       "applyUrl": "https://merianiselin.ch/klinik/jobs/jobs/74755859-0050-4da1-90db-bb63252d6c07",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "receptionistin-receptionist-merian-iselin-basel"
+        ]
       },
+      "previousSlugs": [
+        "receptionistin-receptionist-merian-iselin-basel"
+      ],
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -245,13 +252,8 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:42.151Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "fr": [
-          "receptionistin-receptionist-merian-iselin-basel"
-        ]
-      }
+      "validThrough": "2027-01-04T21:34:50.669Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "merian-iselin-6b3821b07ce3",
@@ -285,7 +287,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/bb76da43-bb2a-49ad-98d3-d1892c5010eb",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:41.713Z",
+      "crawledAt": "2026-12-05T21:34:50.266Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -335,7 +337,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:41.713Z",
+      "validThrough": "2027-01-04T21:34:50.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -370,7 +372,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/d687eceb-02eb-4a73-8ef5-7991e5ef399f",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:41.272Z",
+      "crawledAt": "2026-12-05T21:34:49.856Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -419,7 +421,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:41.272Z",
+      "validThrough": "2027-01-04T21:34:49.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -454,7 +456,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/076626d0-c516-4f18-8715-03d928335df6",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:40.826Z",
+      "crawledAt": "2026-12-05T21:34:49.306Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -510,7 +512,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:40.826Z",
+      "validThrough": "2027-01-04T21:34:49.306Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,7 +547,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/f2c3aeaa-ac29-475c-9c33-ee0c15a6f25a",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:40.388Z",
+      "crawledAt": "2026-12-05T21:34:48.743Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -594,7 +596,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:40.388Z",
+      "validThrough": "2027-01-04T21:34:48.743Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -628,7 +630,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/922775df-b7e7-4d4c-99b4-655da8b3dcb0",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:39.944Z",
+      "crawledAt": "2026-12-05T21:34:48.194Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -671,7 +673,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:39.944Z",
+      "validThrough": "2027-01-04T21:34:48.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -706,7 +708,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/51b7f93d-1922-4cca-914b-6639977d096a",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:39.592Z",
+      "crawledAt": "2026-12-05T21:34:47.780Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -755,7 +757,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:16:39.592Z",
+      "validThrough": "2027-02-23T21:34:47.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -789,7 +791,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/46715913-cc87-45dc-a987-4088239232ac",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:39.141Z",
+      "crawledAt": "2026-12-05T21:34:47.228Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -832,7 +834,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:39.141Z",
+      "validThrough": "2027-01-04T21:34:47.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -867,7 +869,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/83b169bf-5c89-4c28-93d7-440e91e93fcb",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:38.700Z",
+      "crawledAt": "2026-12-05T21:34:46.665Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -918,7 +920,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:16:38.700Z",
+      "validThrough": "2027-03-02T21:34:46.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -953,7 +955,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/3a875c27-3516-45c1-b7d4-07a26db0f188",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:38.348Z",
+      "crawledAt": "2026-12-05T21:34:46.247Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1008,7 +1010,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:38.348Z",
+      "validThrough": "2027-01-04T21:34:46.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1043,7 +1045,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/844a61fa-12f0-4786-9f7d-c13a9a4b8ed4",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:37.998Z",
+      "crawledAt": "2026-12-05T21:34:45.836Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1092,7 +1094,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:16:37.998Z",
+      "validThrough": "2027-03-03T21:34:45.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1126,7 +1128,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/9470e4cc-9515-4bf0-b554-a4a99e888a7c",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:37.648Z",
+      "crawledAt": "2026-12-05T21:34:45.285Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1169,7 +1171,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:37.648Z",
+      "validThrough": "2027-01-04T21:34:45.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1203,7 +1205,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/55a849fd-d747-4a03-affd-cbb0ab30b391",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:37.296Z",
+      "crawledAt": "2026-12-05T21:34:44.729Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1246,7 +1248,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:37.296Z",
+      "validThrough": "2027-01-04T21:34:44.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1280,7 +1282,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/4ab4126d-aebe-49b4-8032-a8f989c58e62",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:36.926Z",
+      "crawledAt": "2026-12-05T21:34:44.328Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1333,7 +1335,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:36.926Z",
+      "validThrough": "2027-01-04T21:34:44.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1368,7 +1370,7 @@
       "url": "https://merianiselin.ch/klinik/jobs/jobs/f15a8b86-a39f-4b17-b779-33de34c85a4b",
       "source": "Merian Iselin Dedicated Parser (custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:16:36.567Z",
+      "crawledAt": "2026-12-05T21:34:43.923Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1430,7 +1432,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:16:36.567Z",
+      "validThrough": "2027-01-04T21:34:43.923Z",
       "validThroughSource": "last-observed-window"
     }
   ]

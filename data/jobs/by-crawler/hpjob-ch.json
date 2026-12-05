@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hpjob-ch",
-  "assembledAt": "2026-12-05T09:22:57.307Z",
-  "runId": "47502552400",
+  "assembledAt": "2026-12-05T21:40:09.132Z",
+  "runId": "47570755471",
   "jobs": [
     {
       "id": "hpjob-ch-44d4bc002f12",
@@ -34,7 +34,7 @@
       "url": "https://hpjob.ch/jobs/servicetechniker-mit-elektro-know-how-altstaetten-2d248",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:22:52.175Z",
+      "crawledAt": "2026-12-05T21:40:03.950Z",
       "addressLocality": "Altstätten",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -54,10 +54,12 @@
       "applyUrl": "https://hpjob.ch/jobs/servicetechniker-mit-elektro-know-how-altstaetten-2d248",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch",
+        "servicetechniker-con-elektro-know-how-hp-job-gmbh-altstatten",
+        "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
-        ],
         "it": [
           "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch",
           "servicetechniker-con-elektro-know-how-hp-job-gmbh-altstatten"
@@ -65,15 +67,13 @@
         "en": [
           "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
         ],
+        "de": [
+          "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
+        ],
         "fr": [
           "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
         ]
       },
-      "previousSlugs": [
-        "servicetechniker-mit-elektro-know-how-altstatten-st-gallen-hpjob-ch-ch",
-        "servicetechniker-con-elektro-know-how-hp-job-gmbh-altstatten",
-        "servicetechniker-mit-elektro-know-how-hp-job-gmbh-altstatten"
-      ],
       "firstSeenAt": "2026-12-03T09:22:23.081Z",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -89,95 +89,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:22:52.175Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hpjob-ch-ece60e3b7801",
-      "slug": "operatore-di-installazione-isolante-impianto-di-lavorazione-del-profilo-hp-job-gmbh-oberriet-st-gallen",
-      "slugByLocale": {
-        "it": "operatore-di-installazione-isolante-impianto-di-lavorazione-del-profilo-hp-job-gmbh-oberriet-st-gallen",
-        "en": "installation-operator-insulating-profile-processing-plant-hp-job-gmbh-oberriet-st-gallen",
-        "de": "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet",
-        "fr": "usine-de-traitement-des-profiles-isolants-pour-operateur-d-installation-hp-job-gmbh-oberriet-st-gallen"
-      },
-      "company": "HP Job GmbH",
-      "companyKey": "hpjob-ch",
-      "companyDomain": "hpjob.ch",
-      "title": "Anlagenführer Isolierprofil-Bearbeitungsanlage",
-      "titleByLocale": {
-        "it": "Operatore di installazione isolante impianto di lavorazione del profilo",
-        "en": "Installation operator insulating profile processing plant",
-        "de": "Anlagenführer Isolierprofil-Bearbeitungsanlage",
-        "fr": "Usine de traitement des profilés isolants pour opérateur d'installation"
-      },
-      "description": "Arbeitsort: 9463 Oberriet. Pensum: 100 %.\nDeine Aufgaben\n- Isolierprofil-Bearbeitungsanlage bedienen und die Fertigungsqualität kontrollieren.\n- Bei Umstell-, Anfahr- und Rüstarbeiten mitarbeiten und kleinere Störungen beheben.\n- Einfache Wartungs- und Reinigungsarbeiten ausführen und die Instandhaltung unterstützen.\n- Fertigungsaufträge verpacken, kennzeichnen und rückmelden.\n- Bei der Aluminiummontage mitarbeiten und Verbesserungen in der Produktion unterstützen.\nDas bringst du mit\n- Abgeschlossene technische oder handwerkliche Grundausbildung.\n- Berufserfahrung in der Industrie, idealerweise in der Anlagenbedienung.\n- Technisches Verständnis, sorgfältige Arbeitsweise und gute Deutschkenntnisse.\n- Kranausweis von Vorteil.\nOriginalinserat der Jansen AG\nBereit für den nächsten Schritt?\nWir freuen uns\nauf dich.\nDeine Stärken zählen. Ein Motivationsschreiben ist nicht nötig.\nJetzt bewerben",
-      "descriptionByLocale": {
-        "it": "Luogo di lavoro: 9463 Oberriet. Pensum: 100%.\nI tuoi compiti\n- Isolante impianto di lavorazione del profilo e controllo qualità di produzione.\n- Cooperi nella conversione, avvio e lavoro di configurazione ed elimini errori minori.\n- Eseguire semplici lavori di manutenzione e pulizia e manutenzione di supporto.\n- Imballaggio, marcatura e feedback degli ordini di produzione.\n- Assistere nel montaggio in alluminio e sostenere i miglioramenti nella produzione.\nLo porti con te.\n- Formazione tecnica o artigianale completata.\n- Esperienza professionale nell'industria, idealmente nel funzionamento dell'impianto.\n- Comprensione tecnica, metodi di lavoro attenti e buona conoscenza del tedesco.\n- Crane ID è vantaggioso.\nAnnuncio originale di Jansen AG\nPronti per il prossimo passo?\nSiamo lieti\nsu di te.\nLe tue forze contano. Una lettera di motivazione non è necessaria.\nApplicare ora",
-        "en": "Place of work: 9463 Oberriet. Pensum: 100 %.\nYour tasks\n- Insulating profile processing plant and control production quality.\n- Co-operate in conversion, start-up and set-up work and eliminate minor faults.\n- Perform simple maintenance and cleaning work and support maintenance.\n- Packaging, marking and feedback of manufacturing orders.\n- Assist in aluminium assembly and support improvements in production.\nYou bring that with you\n- Completed basic technical or craft training.\n- Professional experience in industry, ideally in plant operation.\n- Technical understanding, careful working methods and good knowledge of German.\n- Crane ID is advantageous.\nOriginal advertisement by Jansen AG\nReady for the next step?\nWe are delighted\non you.\nYour strengths count. A letter of motivation is not necessary.\nApply now",
-        "de": "Arbeitsort: 9463 Oberriet. Pensum: 100 %.\nDeine Aufgaben\n- Isolierprofil-Bearbeitungsanlage bedienen und die Fertigungsqualität kontrollieren.\n- Bei Umstell-, Anfahr- und Rüstarbeiten mitarbeiten und kleinere Störungen beheben.\n- Einfache Wartungs- und Reinigungsarbeiten ausführen und die Instandhaltung unterstützen.\n- Fertigungsaufträge verpacken, kennzeichnen und rückmelden.\n- Bei der Aluminiummontage mitarbeiten und Verbesserungen in der Produktion unterstützen.\nDas bringst du mit\n- Abgeschlossene technische oder handwerkliche Grundausbildung.\n- Berufserfahrung in der Industrie, idealerweise in der Anlagenbedienung.\n- Technisches Verständnis, sorgfältige Arbeitsweise und gute Deutschkenntnisse.\n- Kranausweis von Vorteil.\nOriginalinserat der Jansen AG\nBereit für den nächsten Schritt?\nWir freuen uns\nauf dich.\nDeine Stärken zählen. Ein Motivationsschreiben ist nicht nötig.\nJetzt bewerben",
-        "fr": "Lieu de travail: 9463 Oberriet. Pensum: 100 %.\nVos tâches\n- Isoler l'usine de traitement des profils et contrôler la qualité de la production.\n- Coopérer à la conversion, au démarrage et à l'installation et éliminer les défauts mineurs.\n- Effectuer des travaux simples d'entretien et de nettoyage et de soutien.\n- Emballage, marquage et rétroaction des commandes de fabrication.\n- Aider à l'assemblage de l'aluminium et soutenir les améliorations de la production.\nApporte ça avec toi.\n- Formation technique ou artisanale de base terminée.\n- Expérience professionnelle dans l'industrie, idéalement en exploitation d'usine.\n- Compréhension technique, méthodes de travail prudentes et bonne connaissance de l'allemand.\n- Crane ID est avantageux.\nPublicité originale de Jansen AG\nPrêt pour la prochaine étape ?\nNous sommes ravis\nsur vous.\nVos forces comptent. Une lettre de motivation n'est pas nécessaire.\nAppliquer maintenant"
-      },
-      "location": "Oberriet, St. Gallen",
-      "canton": "SG",
-      "url": "https://hpjob.ch/jobs/anlagenfuehrer-isolierprofil-bearbeitungsanlage-oberriet-ccb45",
-      "source": "HP Job GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:22:52.174Z",
-      "addressLocality": "Oberriet",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9463",
-      "streetAddress": "Oberriet",
-      "category": "Risorse Umane",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://hpjob.ch/jobs/anlagenfuehrer-isolierprofil-bearbeitungsanlage-oberriet-ccb45",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
-        "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
-          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
-        ],
-        "en": [
-          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
-        ],
-        "fr": [
-          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
-        ],
-        "de": [
-          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T21:20:47.389Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:22:52.174Z",
+      "validThrough": "2027-03-02T21:40:03.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -211,7 +123,7 @@
       "url": "https://hpjob.ch/jobs/logistiker-efz-truebbach-07533",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:22:52.173Z",
+      "crawledAt": "2026-12-05T21:40:03.949Z",
       "addressLocality": "Trübbach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -261,7 +173,95 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:22:52.173Z",
+      "validThrough": "2027-03-04T21:40:03.949Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hpjob-ch-ece60e3b7801",
+      "slug": "operatore-di-installazione-isolante-impianto-di-lavorazione-del-profilo-hp-job-gmbh-oberriet-st-gallen",
+      "slugByLocale": {
+        "it": "operatore-di-installazione-isolante-impianto-di-lavorazione-del-profilo-hp-job-gmbh-oberriet-st-gallen",
+        "en": "installation-operator-insulating-profile-processing-plant-hp-job-gmbh-oberriet-st-gallen",
+        "de": "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
+        "fr": "usine-de-traitement-des-profiles-isolants-pour-operateur-d-installation-hp-job-gmbh-oberriet-st-gallen"
+      },
+      "company": "HP Job GmbH",
+      "companyKey": "hpjob-ch",
+      "companyDomain": "hpjob.ch",
+      "title": "Anlagenführer Isolierprofil-Bearbeitungsanlage",
+      "titleByLocale": {
+        "it": "Operatore di installazione isolante impianto di lavorazione del profilo",
+        "en": "Installation operator insulating profile processing plant",
+        "de": "Anlagenführer Isolierprofil-Bearbeitungsanlage",
+        "fr": "Usine de traitement des profilés isolants pour opérateur d'installation"
+      },
+      "description": "Arbeitsort: 9463 Oberriet. Pensum: 100 %.\nDeine Aufgaben\n- Isolierprofil-Bearbeitungsanlage bedienen und die Fertigungsqualität kontrollieren.\n- Bei Umstell-, Anfahr- und Rüstarbeiten mitarbeiten und kleinere Störungen beheben.\n- Einfache Wartungs- und Reinigungsarbeiten ausführen und die Instandhaltung unterstützen.\n- Fertigungsaufträge verpacken, kennzeichnen und rückmelden.\n- Bei der Aluminiummontage mitarbeiten und Verbesserungen in der Produktion unterstützen.\nDas bringst du mit\n- Abgeschlossene technische oder handwerkliche Grundausbildung.\n- Berufserfahrung in der Industrie, idealerweise in der Anlagenbedienung.\n- Technisches Verständnis, sorgfältige Arbeitsweise und gute Deutschkenntnisse.\n- Kranausweis von Vorteil.\nOriginalinserat der Jansen AG\nBereit für den nächsten Schritt?\nWir freuen uns\nauf dich.\nDeine Stärken zählen. Ein Motivationsschreiben ist nicht nötig.\nJetzt bewerben",
+      "descriptionByLocale": {
+        "it": "Luogo di lavoro: 9463 Oberriet. Pensum: 100%.\nI tuoi compiti\n- Isolante impianto di lavorazione del profilo e controllo qualità di produzione.\n- Cooperi nella conversione, avvio e lavoro di configurazione ed elimini errori minori.\n- Eseguire semplici lavori di manutenzione e pulizia e manutenzione di supporto.\n- Imballaggio, marcatura e feedback degli ordini di produzione.\n- Assistere nel montaggio in alluminio e sostenere i miglioramenti nella produzione.\nLo porti con te.\n- Formazione tecnica o artigianale completata.\n- Esperienza professionale nell'industria, idealmente nel funzionamento dell'impianto.\n- Comprensione tecnica, metodi di lavoro attenti e buona conoscenza del tedesco.\n- Crane ID è vantaggioso.\nAnnuncio originale di Jansen AG\nPronti per il prossimo passo?\nSiamo lieti\nsu di te.\nLe tue forze contano. Una lettera di motivazione non è necessaria.\nApplicare ora",
+        "en": "Place of work: 9463 Oberriet. Pensum: 100 %.\nYour tasks\n- Insulating profile processing plant and control production quality.\n- Co-operate in conversion, start-up and set-up work and eliminate minor faults.\n- Perform simple maintenance and cleaning work and support maintenance.\n- Packaging, marking and feedback of manufacturing orders.\n- Assist in aluminium assembly and support improvements in production.\nYou bring that with you\n- Completed basic technical or craft training.\n- Professional experience in industry, ideally in plant operation.\n- Technical understanding, careful working methods and good knowledge of German.\n- Crane ID is advantageous.\nOriginal advertisement by Jansen AG\nReady for the next step?\nWe are delighted\non you.\nYour strengths count. A letter of motivation is not necessary.\nApply now",
+        "de": "Arbeitsort: 9463 Oberriet. Pensum: 100 %.\nDeine Aufgaben\n- Isolierprofil-Bearbeitungsanlage bedienen und die Fertigungsqualität kontrollieren.\n- Bei Umstell-, Anfahr- und Rüstarbeiten mitarbeiten und kleinere Störungen beheben.\n- Einfache Wartungs- und Reinigungsarbeiten ausführen und die Instandhaltung unterstützen.\n- Fertigungsaufträge verpacken, kennzeichnen und rückmelden.\n- Bei der Aluminiummontage mitarbeiten und Verbesserungen in der Produktion unterstützen.\nDas bringst du mit\n- Abgeschlossene technische oder handwerkliche Grundausbildung.\n- Berufserfahrung in der Industrie, idealerweise in der Anlagenbedienung.\n- Technisches Verständnis, sorgfältige Arbeitsweise und gute Deutschkenntnisse.\n- Kranausweis von Vorteil.\nOriginalinserat der Jansen AG\nBereit für den nächsten Schritt?\nWir freuen uns\nauf dich.\nDeine Stärken zählen. Ein Motivationsschreiben ist nicht nötig.\nJetzt bewerben",
+        "fr": "Lieu de travail: 9463 Oberriet. Pensum: 100 %.\nVos tâches\n- Isoler l'usine de traitement des profils et contrôler la qualité de la production.\n- Coopérer à la conversion, au démarrage et à l'installation et éliminer les défauts mineurs.\n- Effectuer des travaux simples d'entretien et de nettoyage et de soutien.\n- Emballage, marquage et rétroaction des commandes de fabrication.\n- Aider à l'assemblage de l'aluminium et soutenir les améliorations de la production.\nApporte ça avec toi.\n- Formation technique ou artisanale de base terminée.\n- Expérience professionnelle dans l'industrie, idéalement en exploitation d'usine.\n- Compréhension technique, méthodes de travail prudentes et bonne connaissance de l'allemand.\n- Crane ID est avantageux.\nPublicité originale de Jansen AG\nPrêt pour la prochaine étape ?\nNous sommes ravis\nsur vous.\nVos forces comptent. Une lettre de motivation n'est pas nécessaire.\nAppliquer maintenant"
+      },
+      "location": "Oberriet, St. Gallen",
+      "canton": "SG",
+      "url": "https://hpjob.ch/jobs/anlagenfuehrer-isolierprofil-bearbeitungsanlage-oberriet-ccb45",
+      "source": "HP Job GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:40:03.949Z",
+      "addressLocality": "Oberriet",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9463",
+      "streetAddress": "Oberriet",
+      "category": "Risorse Umane",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-04",
+      "postedDate": "2026-12-04",
+      "postingDateSource": "reported",
+      "applyUrl": "https://hpjob.ch/jobs/anlagenfuehrer-isolierprofil-bearbeitungsanlage-oberriet-ccb45",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "de": [
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+        ],
+        "it": [
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+        ],
+        "en": [
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+        ],
+        "fr": [
+          "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+        ]
+      },
+      "previousSlugs": [
+        "anlagenfuhrer-isolierprofil-bearbeitungsanlage-oberriet-st-gallen-hpjob-ch-ch",
+        "anlagenfuhrer-isolierprofil-bearbeitungsanlage-hp-job-gmbh-oberriet"
+      ],
+      "firstSeenAt": "2026-12-04T21:20:47.389Z",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-04T21:40:03.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -270,7 +270,7 @@
       "slugByLocale": {
         "it": "produzione-cnc-polimeccanica-in-funzionamento-a-3-turni-hp-job-gmbh-heiden-appenzell-ausserrhoden",
         "en": "polymechanic-cnc-production-in-3-shift-operation-hp-job-gmbh-heiden-appenzell-ausserrhoden",
-        "de": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden",
+        "de": "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
         "fr": "production-de-cnc-polymecanique-en-3-equipes-hp-job-gmbh-heiden-appenzell-ausserrhoden"
       },
       "company": "HP Job GmbH",
@@ -295,7 +295,7 @@
       "url": "https://hpjob.ch/jobs/polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-8da27",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T09:22:52.172Z",
+      "crawledAt": "2026-12-05T21:40:03.947Z",
       "addressLocality": "Heiden",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -316,6 +316,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
+        "de": [
+          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden"
+        ],
         "it": [
           "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
         ],
@@ -324,13 +327,11 @@
         ],
         "fr": [
           "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
-        ],
-        "de": [
-          "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
         ]
       },
       "previousSlugs": [
-        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch"
+        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-heiden-appenzell-ausserrhoden-hpjob-ch",
+        "polymechaniker-cnc-fertigung-im-3-schicht-betrieb-hp-job-gmbh-heiden"
       ],
       "firstSeenAt": "2026-12-04T21:20:47.387Z",
       "salaryMin": 65000,
@@ -347,7 +348,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:22:52.172Z",
+      "validThrough": "2027-03-04T21:40:03.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -437,7 +438,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T09:19:49.015Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:40:03.954Z"
     },
     {
       "id": "hpjob-ch-6bb0d784780c",
@@ -526,7 +528,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T09:19:49.014Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:40:03.954Z"
     },
     {
       "id": "hpjob-ch-d8426671478a",
@@ -616,7 +619,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T09:19:49.012Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2
+      "crawlerMissStreak": 2,
+      "crawlerMissAt": "2026-12-05T21:40:03.954Z"
     }
   ]
 }
