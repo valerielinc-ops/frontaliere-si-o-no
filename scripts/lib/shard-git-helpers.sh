@@ -1439,7 +1439,7 @@ shard_github_repo_owner() {
 # scripts/lib/corpus-identity.json (field articleShardOwner), never a literal.
 shard_article_shard_owner() {
   if [ -z "${CORPUS_ARTICLE_SHARD_OWNER:-}" ]; then
-    CORPUS_ARTICLE_SHARD_OWNER="$(node "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/corpus-identity.mjs" articleShardOwner)" || return 1
+    CORPUS_ARTICLE_SHARD_OWNER="$(node "$SHARD_GIT_HELPERS_DIR/corpus-identity.mjs" articleShardOwner)" || return 1
   fi
   [ -n "$CORPUS_ARTICLE_SHARD_OWNER" ] || return 1
   printf '%s' "$CORPUS_ARTICLE_SHARD_OWNER"
@@ -1456,7 +1456,7 @@ shard_uses_editorial_server_auth() {
 
 shard_use_editorial_https_credentials() {
   local index="${GIT_CONFIG_COUNT:-0}"
-  EDITORIAL_CREDENTIAL_HELPER="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/editorial-shard-git-credential.mjs"
+  EDITORIAL_CREDENTIAL_HELPER="$SHARD_GIT_HELPERS_DIR/editorial-shard-git-credential.mjs"
   export EDITORIAL_CREDENTIAL_HELPER GIT_TERMINAL_PROMPT=0
   export "GIT_CONFIG_KEY_$index=credential.helper" "GIT_CONFIG_VALUE_$index="
   index=$((index + 1))
