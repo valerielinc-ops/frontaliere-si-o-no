@@ -3,7 +3,7 @@ import { JSDOM } from 'jsdom';
 import { LIST_PROMPT_RE, extractFields, extractFieldsInPage, registerPortalChannelType, unresolvedTurnstileFrame } from '../scripts/assisted-application/lib/portal/fields.mjs';
 import { findButton } from '../scripts/assisted-application/lib/portal/fill.mjs';
 import { candidateAnswerForField, guardPlan, planUserText, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
-import { umantisBirthDateRejected, COOKIE_ACCEPT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE, COOKIE_REJECT_RE, candidateForForm, dismissCookieBanner, openFormSections, portalRequirementsFromMissingRequired, uploadButtonCandidatesFor, uploadButtonFor } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { applicationEntryControls, umantisBirthDateRejected, COOKIE_ACCEPT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE, COOKIE_REJECT_RE, candidateForForm, dismissCookieBanner, openFormSections, portalRequirementsFromMissingRequired, uploadButtonCandidatesFor, uploadButtonFor } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { operationalDefaultAnswer, operationalQuestionTopic } from '../functions/src/assistedApplicationOperationalAnswers.js';
 import { mergeLivePortalQuestions } from '../scripts/assisted-application/lib/portal/merge-live-requirements.mjs';
 
@@ -11,8 +11,9 @@ const yellowsharkDocument = 'yellowshark-document';
 const yellowsharkControl = (controlInstance: string) => ({ documentInstance: yellowsharkDocument, controlInstance });
 
 /** Runs the in-page extractor on `html` as Playwright would, with every element laid out (data-size: its side in px, default 20). */
-function extract(html: string, url = 'https://jobs.example/apply', context: Record<string, unknown> = {}) {
-  const { window } = new JSDOM(`<!doctype html><html><body>${html}</body></html>`, { url });
+function extract(html: string, url = 'https://jobs.example/apply', context: Record<string, unknown> = {}, title = '') {
+  const head = title ? `<head><title>${title}</title></head>` : '';
+  const { window } = new JSDOM(`<!doctype html><html>${head}<body>${html}</body></html>`, { url });
   // JSDOM does not implement the browser's rendered-text `innerText`; the
   // extractor uses it to keep an icon glyph separate from its aria label.
   Object.defineProperty(window.HTMLElement.prototype, 'innerText', {
@@ -2321,6 +2322,60 @@ describe('portal field extraction', () => {
       + '<form><label>Candidate email</label><input value="private@example.test"></form></article>'
     );
     const apply = page.links.find((link: any) => link.text === 'Apply');
+    expect(apply).toBeDefined();
+    expect(apply).not.toHaveProperty('vacancyContext');
+  });
+
+  it('skips button-only list wrappers on single-vacancy detail pages so sidebar Apply links resolve', () => {
+    const postingUrl = 'https://www.musterwerk.example/stellen/baumaschinenfuehrer-123/';
+    const page = extract(
+      '<header><form role="search"><input name="q" placeholder="Suche"></form></header>'
+      + '<main><section class="detail-page">'
+      + '<h1>Baumaschinenführer/in</h1>'
+      + '<aside><ul class="actions"><li><a href="https://www.musterwerk.example/bewerbung-handwerk/?job-id=9001" class="btn"><span>Jetzt bewerben!</span></a></li></ul></aside>'
+      + '</section></main>'
+      + '<footer><a href="https://www.musterwerk.example/bewerbung-handwerk/">Jetzt bewerben</a></footer>',
+      postingUrl,
+      {},
+      'Baumaschinenführer/in - musterwerk.example',
+    );
+    const apply = [...(page.buttons || []), ...(page.links || [])].find((control: any) => control.text === 'Jetzt bewerben!');
+    expect(apply).toMatchObject({
+      text: 'Jetzt bewerben!',
+      href: 'https://www.musterwerk.example/bewerbung-handwerk/?job-id=9001',
+      vacancyContext: 'Baumaschinenführer/in - musterwerk.example · Jetzt bewerben!',
+    });
+    expect(applicationEntryControls(page, {
+      postingUrl,
+      applyUrl: postingUrl,
+      pageTitle: page.title,
+      job: { title: 'Baumaschinenführer/in', company: 'Musterwerk AG' },
+      allowSingleExternalApplicationEntry: true,
+    })).toEqual([apply]);
+  });
+
+  it('refuses single-vacancy fallback context when multiple CTAs or an interactive main form are present', () => {
+    const listing = extract(
+      '<main><h1>Offene Stellen</h1>'
+      + '<div class="row"><a href="https://www.musterwerk.example/apply/1">Apply</a></div>'
+      + '<div class="row"><a href="https://www.musterwerk.example/apply/2">Apply</a></div>'
+      + '</main>',
+      'https://www.musterwerk.example/stellen/',
+      {},
+      'Offene Stellen - musterwerk.example',
+    );
+    expect(listing.links.every((link: any) => !link.vacancyContext)).toBe(true);
+
+    const inlineForm = extract(
+      '<main><h1>Baumaschinenführer/in</h1>'
+      + '<ul><li><a href="https://www.musterwerk.example/bewerbung/?job-id=1">Jetzt bewerben!</a></li></ul>'
+      + '<form><label>Vorname</label><input name="firstName"></form>'
+      + '</main>',
+      'https://www.musterwerk.example/stellen/baumaschinenfuehrer-123/',
+      {},
+      'Baumaschinenführer/in - musterwerk.example',
+    );
+    const apply = inlineForm.links.find((link: any) => link.text === 'Jetzt bewerben!');
     expect(apply).toBeDefined();
     expect(apply).not.toHaveProperty('vacancyContext');
   });

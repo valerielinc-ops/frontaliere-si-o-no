@@ -60,6 +60,7 @@ import {
   lowYieldSitemapNowMs,
   type LowYieldSitemapRule,
 } from './shared/lowYieldSitemapPolicy';
+import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
 import {
   FUEL_DAILY_LOCALES,
   FUEL_SITEMAP_FILES,
@@ -219,15 +220,18 @@ const FUEL_BRIDGE_COPY: Record<FuelDailyLocale, { title: string; description: st
 };
 
 /**
- * Known legacy URLs of an Italian-city fuel page, for the low-yield sitemap
- * rule (impressions on them keep the current URL listed). The source is the
- * repo's own retired-section table (`LEGACY_FUEL_SECTIONS`, the one the
- * legacy-station redirects resolve through): each retired section slug served
- * one locale and one fuel, so the page `<prefix>/<section>/<italy>/<city>/<today>/`
- * of that locale and fuel used to live under it. Empty for a path that is not
- * an Italian-city page or whose locale and fuel have no retired section.
+ * Known legacy URLs of an Italian fuel page (city page or per-station page), for
+ * the low-yield sitemap rule (impressions on them keep the current URL listed).
+ * The source is the repo's own retired-section table (`LEGACY_FUEL_SECTIONS`,
+ * the one the legacy-station redirects resolve through): each retired section
+ * slug served one locale and one fuel, so the page
+ * `<prefix>/<section>/<italy>/<city>/<today>/` (or
+ * `<prefix>/<section>/<italy>/<city>/<stations>/<station>/`) of that locale and
+ * fuel used to live under it, which is the 4-segment shape `resolveFuelStation`
+ * resolves. Empty for a path that is not under the Italy segment or whose
+ * locale and fuel have no retired section.
  */
-export function legacyItalianCityFuelPaths(currentPath: string): string[] {
+export function legacyItalianFuelPaths(currentPath: string): string[] {
   const out: string[] = [];
   for (const [legacySection, { locale, fuel }] of LEGACY_FUEL_SECTIONS as Map<string, { locale: FuelDailyLocale; fuel: FuelType }>) {
     const prefix = locale === 'it' ? '' : `/${locale}`;
@@ -236,6 +240,9 @@ export function legacyItalianCityFuelPaths(currentPath: string): string[] {
   }
   return out;
 }
+
+/** Name kept from F8, where only the city pages used it. */
+export const legacyItalianCityFuelPaths = legacyItalianFuelPaths;
 
 export function renderFuelBelowFloorBridge(
   path: string,
@@ -6315,12 +6322,14 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
         pathsIn: string[],
         filename: string,
         changefreq: string,
-        // Low-yield family (F8): keep a URL in this sitemap only with a 90-day
-        // GSC impression or a first listing < 30 days ago. The page, its links
-        // and the index pages above are built from the UNFILTERED path list.
+        // Low-yield family (F8, F8c): keep a URL in this sitemap only with a
+        // 90-day GSC impression or a first listing < 30 days ago. The page, its
+        // links and the index pages above are built from the UNFILTERED path
+        // list, and a station that lost its price is a noindex,follow bridge
+        // that never reaches this list (so it never reaches the rule).
         lowYieldRule?: LowYieldSitemapRule,
       ): void => {
-        const paths = lowYieldRule ? pathsIn.filter((p) => lowYieldRule.keeps([p, ...legacyItalianCityFuelPaths(p)])) : pathsIn;
+        const paths = lowYieldRule ? pathsIn.filter((p) => lowYieldRule.keeps([p, ...legacyItalianFuelPaths(p)])) : pathsIn;
         if (lowYieldRule) console.log(`\x1b[36m[fuel-daily-pages]\x1b[0m ${lowYieldRule.summary()}`);
         if (paths.length === 0) return;
         try {
@@ -6353,17 +6362,26 @@ ${urlEntries}
       ] = FUEL_SITEMAP_FILES;
       writeSitemap(sitemapPaths, fuelDailySitemapFile, 'daily');
       writeSitemap(stationSitemapPaths, fuelStationsSitemapFile, 'daily');
-      const lowYieldFuelFilter = getTrafficEvidenceFilter(rootDir);
+      const lowYieldFuelEvidence = lowYieldSitemapEvidenceFrom(
+        getTrafficEvidenceFilter(rootDir),
+        lowYieldSitemapNowMs(BUILD_DATE_STAMP),
+      );
       writeSitemap(
         italianCitySitemapPaths,
         fuelItalianCitiesSitemapFile,
         'daily',
-        createLowYieldSitemapRule(
-          'fuel-italian-cities',
-          lowYieldSitemapEvidenceFrom(lowYieldFuelFilter, lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
-        ),
+        createLowYieldSitemapRule('fuel-italian-cities', lowYieldFuelEvidence),
       );
-      writeSitemap(italianStationSitemapPaths, fuelItalianStationsSitemapFile, 'daily');
+      // F8c: Italian station pages. SITEMAP MEMBERSHIP ONLY: every station page
+      // is still written above (index, same links) and still listed in the
+      // browse indexes. A station without a price is a noindex,follow bridge
+      // (generateFuelItalianStationAvailabilityBridges), which is not in
+      // `italianStationSitemapPaths` and is covered by the bridge evidence.
+      const italianStationRule = createLowYieldSitemapRule('fuel-italian-stations', lowYieldFuelEvidence);
+      writeSitemap(italianStationSitemapPaths, fuelItalianStationsSitemapFile, 'daily', italianStationRule);
+      // Receipt of the rule's `left-out` decisions for the coverage ratchet
+      // (all four languages, written even when the rule left nothing out).
+      writeLowYieldLeftOutReceipts({ distDir, family: 'fuel-italian-stations', leftOutPaths: italianStationRule.leftOutPaths });
       writeSitemap(indexSitemapPaths, fuelIndexesSitemapFile, 'daily');
       resolveFuelDailyPagesFlushed();
 
