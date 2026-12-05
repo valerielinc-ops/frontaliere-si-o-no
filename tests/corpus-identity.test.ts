@@ -103,6 +103,27 @@ describe('corpus identity: the one place that names the corpus account', () => {
     expect(unknown.status).toBe(2);
     expect(unknown.stderr).toContain('unknown corpus identity field');
   });
+
+  // issue-fix imports these through `node --input-type=module - <<'NODE'`, where
+  // process.argv[1] is '-': an unguarded realpathSync('-') threw ENOENT at import.
+  it('can be imported from a script piped to `node -` (argv[1] is "-")', () => {
+    const modules = [
+      'scripts/lib/corpus-identity.mjs',
+      'scripts/ci/lib/corpus-account-pause.mjs',
+      'scripts/ci/export-corpus-github-pat.mjs',
+      'scripts/ci/audit-corpus-identity-refs.mjs',
+      'scripts/ci/needs-human-prepass.mjs',
+      'functions/src/generationWorkflowContract.js',
+    ];
+    const run = spawnSync(process.execPath, ['--input-type=module', '-'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+      input: `${modules.map((file) => `await import(${JSON.stringify(`./${file}`)});`).join('\n')}\nconsole.log('imported');\n`,
+    });
+    expect(run.stderr).not.toContain('ENOENT');
+    expect(run.status).toBe(0);
+    expect(run.stdout).toBe('imported\n');
+  });
 });
 
 describe('everything on the site derives from the identity', () => {

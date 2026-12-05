@@ -290,7 +290,17 @@ async function main(argv) {
   process.exitCode = report.runtime.length === 0 ? 0 : 1;
 }
 
-if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
+/** Entry-point check that survives `node -` (argv[1] === '-'): see scripts/lib/corpus-identity.mjs. */
+function isMainModule() {
+  try {
+    return Boolean(process.argv[1])
+      && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
+if (isMainModule()) {
   main(process.argv.slice(2)).catch((error) => {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 2;
