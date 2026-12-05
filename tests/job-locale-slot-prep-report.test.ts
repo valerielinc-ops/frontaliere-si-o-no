@@ -187,10 +187,14 @@ function makeSandbox(jobs: Job[], slices: Record<string, Job[]>) {
   fs.mkdirSync(path.join(sandbox, 'public', 'data'), { recursive: true });
   fs.mkdirSync(path.join(sandbox, 'build-plugins', 'shared'), { recursive: true });
   fs.symlinkSync(path.resolve(process.cwd(), 'scripts'), path.join(sandbox, 'scripts'));
-  fs.symlinkSync(
-    path.resolve(process.cwd(), 'build-plugins', 'shared', 'cantonResolvers.mjs'),
-    path.join(sandbox, 'build-plugins', 'shared', 'cantonResolvers.mjs'),
-  );
+  // Every plain-ESM helper of build-plugins/shared, not a hand-kept list: the
+  // scripts import them directly (cantonResolvers.mjs, activeJobOrder.mjs via
+  // locale-slug-route-claims.mjs since #21024), and a new one must not turn
+  // into a link-time ERR_MODULE_NOT_FOUND here.
+  const sharedDir = path.resolve(process.cwd(), 'build-plugins', 'shared');
+  for (const file of fs.readdirSync(sharedDir).filter((name) => name.endsWith('.mjs'))) {
+    fs.symlinkSync(path.join(sharedDir, file), path.join(sandbox, 'build-plugins', 'shared', file));
+  }
   fs.symlinkSync(path.resolve(process.cwd(), 'node_modules'), path.join(sandbox, 'node_modules'));
   fs.symlinkSync(path.resolve(process.cwd(), 'packages'), path.join(sandbox, 'packages'));
   // cleanup-jobs.mjs reaches these through JSON import attributes
