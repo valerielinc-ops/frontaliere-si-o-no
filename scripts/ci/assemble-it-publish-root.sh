@@ -46,6 +46,14 @@ required_sections=()
 while IFS= read -r section; do
   required_sections+=("$section")
 done <<< "$required_sections_output"
+# Invariant: every IT section listed in the publish plan must have its own
+# ok-marker and content manifest here; a missing one fails the whole root
+# (there is no per-section skip any more). Evidence that the origins are live
+# and the markers are produced: deploy-publish run 47480169150 logged
+# "required section manifests=25 ok-markers=25 quarantined=0" and pushed
+# articolisvizzera-it to consolatoliechtenstein-art at 05:45:01Z.
+# articolifrontaliere-it is BUILD_EMIT_SKIP and is served by the fast-publish,
+# not by this full-deploy push.
 for section in "${required_sections[@]}"; do
   marker="$RUNNER_TEMP/shard-ok-$section-it"
   manifest="$RUNNER_TEMP/shard-content-manifests/it/$section.json"
