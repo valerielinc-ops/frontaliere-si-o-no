@@ -123,7 +123,9 @@ function hasVacancyLink(html, employerPath, baseUrl) {
     if (!href) return false;
     let url;
     try { url = new URL(href.replace(/&amp;/g, '&'), baseUrl); } catch { return false; }
-    if (!hotelcareerUrl(url.href)) return false;
+    // Grace's original board links details on hotelcareer.com. This domain
+    // can disprove a zero, but cannot supply the canonical proof itself.
+    if (!hotelcareerUrl(url.href) && !['hotelcareer.com', 'www.hotelcareer.com'].includes(url.hostname)) return false;
     const pathname = normalizePath(url.pathname);
     return pathname.startsWith(`${employerPath}/`) || pathname.startsWith(`${alternatePath}/`);
   });
