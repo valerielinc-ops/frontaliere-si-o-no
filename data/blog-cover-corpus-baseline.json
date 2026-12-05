@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "source": "nanakokyobashi-rgb/frontaliere-articles",
-  "sourceCommit": "0fdf7d0ba83e24e009fe6f8091be1b120efd8630",
-  "generatedAt": "2026-12-05",
+  "sourceCommit": "aa2cbd289238b14d29c40b0377eb9dc4eaebb17d",
+  "generatedAt": "2026-12-06",
   "registries": {
     "packages/articles/content/blog-articles-data.ts": {
       "corpusPath": "content/blog-articles-data.ts",
@@ -12,15 +12,15 @@
     "packages/articles/content/swiss-articles-data.ts": {
       "corpusPath": "content/swiss-articles-data.ts",
       "articles": 2921,
-      "distinctImages": 2915
+      "distinctImages": 2917
     }
   },
   "publishedArtifacts": {
     "cantonArticles": {
       "path": "public/canton-articles.json",
       "present": true,
-      "sha256": "c53560cb5aa72a30341009d9cef557dbc7b66c18f7d551f9ea71ae69efe9da33",
-      "articleCount": 636
+      "sha256": "c271187009dd64273ae462a1c43568b19c90b8b25defd0dd05e6d8371930ff63",
+      "articleCount": 642
     }
   }
 }
