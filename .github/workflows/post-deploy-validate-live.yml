@@ -323,13 +323,28 @@ jobs:
       # so a continuation such as sitemap-jobs-legacy-001.xml kept its previous
       # copy at the edge for up to s-maxage=86400: right at origin, a day old at
       # the canonical URL (V1/F15, 2026-12-05). The list is the index-derived
-      # manifest written by the IT finalizer into the sitemaps bundle. The
-      # script re-reads each file from the origin (?v=) and purges nothing until
-      # the origin serves the build's bytes, then purges only the files whose
-      # edge copy still differs. Fail-open: a stale sitemap must not fail the
-      # live validation, and an older build without the script or manifest is a
-      # notice.
+      # manifest written by the IT finalizer into the sitemaps bundle. V4b: the
+      # purge no longer trusts the edge copy this runner happens to see (one data
+      # center; publish 47549424482 read "82 fresh" while Rome served the old
+      # build of 8+ files). A file is purged when its sha256 differs from the
+      # PREVIOUS publish's manifest, kept in the Actions cache; with no previous
+      # manifest every file is purged. The script still waits for the origin to
+      # serve the build's bytes before purging. Fail-open: a stale sitemap must
+      # not fail the live validation, and an older build without the script or
+      # manifest is a notice.
+      - name: Restore previous sitemap edge manifest
+        id: sitemap-edge-previous
+        if: steps.propagation.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: /tmp/sitemap-edge-previous
+          key: sitemap-edge-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            sitemap-edge-manifest-
+
       - name: Purge stale sitemap files at the edge (changed continuations only)
+        id: sitemap-edge-purge
         if: steps.propagation.outcome == 'success'
         continue-on-error: true
         env:
@@ -342,7 +357,21 @@ jobs:
             exit 0
           fi
           node scripts/ci/purge-stale-sitemap-edge.mjs --purge \
-            --manifest=/tmp/sitemaps-bundle/sitemap-edge-manifest.json
+            --manifest=/tmp/sitemaps-bundle/sitemap-edge-manifest.json \
+            --previous-manifest=/tmp/sitemap-edge-previous/sitemap-edge-manifest.json \
+            --record-out=/tmp/sitemap-edge-next/sitemap-edge-manifest.json
+
+      # Saved only after a purge step that succeeded (a missing record dir fails the
+      # save, which is fail-open): files that were not purged
+      # (origin not live, failed block, cap) keep their previous entry in it, so
+      # the next publish still sees them as changed.
+      - name: Save sitemap edge manifest for the next publish
+        if: steps.sitemap-edge-purge.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: /tmp/sitemap-edge-next
+          key: sitemap-edge-manifest-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Verify CDN-offloaded bundle serves live
         id: cdn-gate
