@@ -269,6 +269,32 @@ describe('purgeStaleSitemapEdge: the manifest sha decides, not the runner edge c
   });
 });
 
+describe('baseline invalidated before the purge (A -> B with a failed save -> A)', () => {
+  it('purges A again, because the marker, not the stale A record, is the baseline', async () => {
+    const A = entry('/sitemap-a.xml', 'bytes-A');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sitemap-marker-'));
+    tempDirs.push(dir);
+    // What the workflow writes and saves before the purge of B; B's final save then fails.
+    const markerFile = path.join(dir, 'sitemap-edge-manifest.json');
+    fs.writeFileSync(markerFile, '{"version":1,"invalidatedBy":"1-1","files":[]}\n');
+    const previousManifest = readManifest(markerFile);
+    expect(previousManifest).not.toBeNull();
+    // Publish A again; the edge still holds B's bytes.
+    const net = fakeNetwork(() => ({ '/sitemap-a.xml': 'bytes-A' }), () => ({ '/sitemap-a.xml': 'bytes-B' }));
+    const purged: string[][] = [];
+    const summary = await purgeStaleSitemapEdge({
+      manifest: { files: [A] } as never,
+      previousManifest,
+      baseUrl: HOST,
+      fetchImpl: net.fetchImpl,
+      purgeBatch: (urls) => { purged.push(urls); return true; },
+      log: () => undefined,
+    });
+    expect(purged).toEqual([[`${HOST}/sitemap-a.xml`]]);
+    expect(summary.unchanged).toEqual([]);
+  });
+});
+
 describe('previous-manifest bookkeeping', () => {
   const m = (...e: Array<[string, string]>) => ({ files: e.map(([p, b]) => entry(p, b)) });
 
@@ -302,12 +328,21 @@ describe('workflow wiring', () => {
     expect(step.run).toContain('--previous-manifest=/tmp/sitemap-edge-previous/sitemap-edge-manifest.json');
     expect(step.run).toContain('--record-out=/tmp/sitemap-edge-next/sitemap-edge-manifest.json');
     expect(step.env.CF_ZONE_ID).toBeTruthy();
+    const invalidate = steps.find((s) => s.name === 'Invalidate the sitemap edge baseline before the purge');
+    const marker = steps.find((s) => s.name === 'Save the invalid-baseline marker');
+    expect(invalidate.run).toContain('"files":[]');
+    expect(marker.uses).toMatch(/^actions\/cache\/save@/);
+    expect(marker.key ?? marker.with.key).toContain('-0-pending');
+    expect(names.indexOf(marker.name)).toBeLessThan(names.indexOf(step.name));
+    expect(step.env.MARKER_SAVED).toContain('steps.sitemap-edge-marker.outcome');
+    expect(step.run).toContain('rm -rf /tmp/sitemap-edge-previous');
     const restore = steps.find((s) => s.name === 'Restore previous sitemap edge manifest');
     const save = steps.find((s) => s.name === 'Save sitemap edge manifest for the next publish');
     expect(restore.uses).toMatch(/^actions\/cache\/restore@/);
     expect(restore['continue-on-error']).toBe(true);
     expect(names.indexOf(restore.name)).toBeLessThan(names.indexOf(step.name));
     expect(save.uses).toMatch(/^actions\/cache\/save@/);
+    expect(save.with.key).toMatch(/-1$/);
     expect(save.if).toContain("steps.sitemap-edge-purge.outcome == 'success'");
     expect(names.indexOf(save.name)).toBeGreaterThan(names.indexOf(step.name));
     expect(names.indexOf(step.name)).toBeGreaterThan(names.indexOf('Wait for Pages propagation (our build-id or newer must be live)'));

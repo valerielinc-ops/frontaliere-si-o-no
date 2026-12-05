@@ -343,6 +343,34 @@ jobs:
           restore-keys: |
             sitemap-edge-manifest-
 
+      # The baseline is invalidated BEFORE the purge, not after a successful save:
+      # a cache entry is immutable and cannot be deleted from here, so if only the
+      # final save could replace the baseline, a failed save would leave the older
+      # manifest A as the next baseline (A -> B purged, save fails, later publish
+      # back to A is "unchanged" while the edge holds B). The marker is a manifest
+      # with no files, saved under a key that sorts after every earlier entry; the
+      # restore-keys lookup returns the newest entry, so until the final save below
+      # succeeds the next publish reads the marker and purges everything. If even
+      # the marker cannot be saved, this publish does not trust its baseline.
+      - name: Invalidate the sitemap edge baseline before the purge
+        id: sitemap-edge-invalidate
+        if: steps.propagation.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sitemap-edge-marker
+          printf '{"version":1,"invalidatedBy":"%s-%s","files":[]}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" \
+            > /tmp/sitemap-edge-marker/sitemap-edge-manifest.json
+
+      - name: Save the invalid-baseline marker
+        id: sitemap-edge-marker
+        if: steps.sitemap-edge-invalidate.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: /tmp/sitemap-edge-marker
+          key: sitemap-edge-manifest-${{ github.run_id }}-${{ github.run_attempt }}-0-pending
+
       - name: Purge stale sitemap files at the edge (changed continuations only)
         id: sitemap-edge-purge
         if: steps.propagation.outcome == 'success'
@@ -350,28 +378,31 @@ jobs:
         env:
           CF_ZONE_ID: 435c32ec15993fe826d2bb5eb62d3d43
           LIVE_BASE_URL: https://frontaliereticino.ch
+          MARKER_SAVED: ${{ steps.sitemap-edge-marker.outcome == 'success' }}
         run: |
           set -euo pipefail
           if [ ! -f scripts/ci/purge-stale-sitemap-edge.mjs ]; then
             echo "::notice::scripts/ci/purge-stale-sitemap-edge.mjs is not in this build (SHA predates it) — no sitemap purge"
             exit 0
           fi
+          if [ "$MARKER_SAVED" != "true" ]; then
+            echo "::notice::baseline could not be invalidated before the purge; not trusting the previous manifest, purging every sitemap file"
+            rm -rf /tmp/sitemap-edge-previous
+          fi
           node scripts/ci/purge-stale-sitemap-edge.mjs --purge \
             --manifest=/tmp/sitemaps-bundle/sitemap-edge-manifest.json \
             --previous-manifest=/tmp/sitemap-edge-previous/sitemap-edge-manifest.json \
             --record-out=/tmp/sitemap-edge-next/sitemap-edge-manifest.json
 
-      # Saved only after a purge step that succeeded (a missing record dir fails the
-      # save, which is fail-open): files that were not purged
-      # (origin not live, failed block, cap) keep their previous entry in it, so
-      # the next publish still sees them as changed.
+      # Replaces the marker as the newest entry. If this save fails the marker
+      # stays newest and the next publish purges everything (fail-safe).
       - name: Save sitemap edge manifest for the next publish
         if: steps.sitemap-edge-purge.outcome == 'success'
         continue-on-error: true
         uses: actions/cache/save@v6
         with:
           path: /tmp/sitemap-edge-next
-          key: sitemap-edge-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          key: sitemap-edge-manifest-${{ github.run_id }}-${{ github.run_attempt }}-1
 
       - name: Verify CDN-offloaded bundle serves live
         id: cdn-gate
