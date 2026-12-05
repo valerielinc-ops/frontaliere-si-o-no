@@ -9,20 +9,21 @@ import { readSitemapSnapshot } from '../lib/sitemap-snapshot.mjs';
 import {
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
   SITEMAP_FAMILY_CHURN_TOLERANCE,
+  SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
+  SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
+  SITEMAP_FAMILY_RETENTION_FAMILIES,
+  SITEMAP_FAMILY_RETENTION_REASON,
+  loadSitemapLeftOutReceipts,
   sitemapFamilyUrlDifferences,
+  sitemapUrlLocale,
 } from '../lib/sitemap-family-coverage.mjs';
-import { scanMarkupStartTags } from '../lib/html-attr.mjs';
+import { readAttr, scanMarkupStartTags } from '../lib/html-attr.mjs';
 
 export const BRIDGE_EVIDENCE_KIND = 'sitemap-family-bridge-evidence';
 const LOCALES = new Set(['it', 'en', 'de', 'fr']);
 
-export function urlLocale(url) {
-  const pathname = new URL(url).pathname;
-  for (const locale of ['en', 'de', 'fr']) {
-    if (pathname.startsWith(`/${locale}/`)) return locale;
-  }
-  return 'it';
-}
+/** Same function the gate's validator uses to find a URL's receipt. */
+export const urlLocale = sitemapUrlLocale;
 
 function routeCandidates(url) {
   let parsed;
@@ -56,6 +57,34 @@ export function hasNoindexFollow(html) {
     const directives = (attributes.get('content') ?? '').toLowerCase().split(/[\s,]+/u);
     return directives.includes('noindex') && directives.includes('follow');
   });
+}
+
+/** True when a robots meta carries `noindex` (any other directive is fine). */
+export function hasNoindex(html) {
+  return scanMarkupStartTags(html, 'meta').some(({ raw }) => {
+    const attributes = metaAttributes(raw);
+    if (attributes?.get('name')?.toLowerCase() !== 'robots') return false;
+    return (attributes.get('content') ?? '').toLowerCase().split(/[\s,]+/u).includes('noindex');
+  });
+}
+
+function comparableUrl(value, base) {
+  try {
+    const parsed = new URL(value, base);
+    parsed.hash = '';
+    if (parsed.pathname.length > 1) parsed.pathname = parsed.pathname.replace(/\/+$/u, '');
+    return parsed.href;
+  } catch { return null; }
+}
+
+/** True when the document declares exactly one canonical and it is the page's own URL. */
+export function hasSelfCanonical(html, url) {
+  const hrefs = scanMarkupStartTags(html, 'link')
+    .filter(({ raw }) => readAttr(raw, 'rel').toLowerCase().split(/\s+/u).includes('canonical'))
+    .map(({ raw }) => readAttr(raw, 'href'));
+  if (hrefs.length !== 1) return false;
+  const own = comparableUrl(url, url);
+  return own !== null && comparableUrl(hrefs[0], url) === own;
 }
 
 function familyRemovedUrls(previousSnapshot, currentSnapshot, family) {
@@ -160,6 +189,79 @@ export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnap
   };
 }
 
+/**
+ * Retention receipt: the removed URLs of a low-yield family whose page is still
+ * in the dist, indexable and canonical on itself. A removed URL whose page is
+ * absent, noindex or canonical elsewhere goes to `notRetained`: it gets no
+ * entry, so the gate cannot cover it (it needs a bridge entry or an exact
+ * declaration) and a page that was really lost is never covered by this receipt.
+ * `complete` only says that the builder read the whole dist.
+ *
+ * Binding to the rule: a removed URL also needs to be listed in the left-out
+ * receipt the plugin wrote for its family and language (`leftOutDir`,
+ * `sitemap-left-out-<family>-<locale>.json`, URLs the rule decided `left-out`).
+ * A URL the rule KEPT (a Search Console impression, a fresh page, dormant
+ * evidence) that a bug dropped from the sitemap is not in the receipt, so it
+ * gets no entry even though its page is intact. No receipt, no entry.
+ */
+export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentSnapshot, distDir, distReader, locale, leftOutDir }) {
+  const reader = distReader ?? createDirectoryDistReader(distDir);
+  const entries = [];
+  const notRetained = [];
+  // The same loader the gate's validator calls: only valid receipts, per family and language.
+  const receipts = loadSitemapLeftOutReceipts(leftOutDir);
+  const leftOutFor = (family, urlLocale_) => receipts.get(family)?.get(urlLocale_) ?? null;
+  for (const family of SITEMAP_FAMILY_RETENTION_FAMILIES) {
+    for (const url of familyRemovedUrls(previousSnapshot, currentSnapshot, family)) {
+      if (locale && urlLocale(url) !== locale) continue;
+      if (isExternallyServedUrl(url)) continue;
+      const leftOut = leftOutFor(family, urlLocale(url));
+      if (!leftOut) {
+        notRetained.push({ family, url, reason: 'no left-out receipt for this family and language' });
+        continue;
+      }
+      if (!leftOut.has(url)) {
+        notRetained.push({ family, url, reason: 'the low-yield rule did not leave this URL out' });
+        continue;
+      }
+      const candidate = routeCandidates(url).find((relative) => reader.exists(relative));
+      if (!candidate) {
+        notRetained.push({ family, url, reason: 'page file is absent from dist' });
+        continue;
+      }
+      const html = reader.read(candidate);
+      if (hasNoindex(html)) {
+        notRetained.push({ family, url, reason: 'page file is noindex' });
+        continue;
+      }
+      if (!hasSelfCanonical(html, url)) {
+        notRetained.push({ family, url, reason: 'page canonical is not the page itself' });
+        continue;
+      }
+      entries.push({
+        family,
+        url,
+        path: candidate,
+        hash: crypto.createHash('sha256').update(html).digest('hex'),
+        robots: 'index',
+        canonicalSelf: true,
+        reason: SITEMAP_FAMILY_RETENTION_REASON,
+      });
+    }
+  }
+  const order = (a, b) => `${a.family}\0${a.url}`.localeCompare(`${b.family}\0${b.url}`);
+  entries.sort(order);
+  notRetained.sort(order);
+  return {
+    schemaVersion: SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
+    kind: SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
+    complete: true,
+    ...(locale ? { locale } : {}),
+    entries,
+    notRetained,
+  };
+}
+
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
@@ -187,14 +289,32 @@ function main() {
     if (args.dist !== undefined && args['dist-tar'] !== undefined) {
       throw new Error('--dist and --dist-tar are mutually exclusive');
     }
-    result = buildSitemapFamilyBridgeEvidence({
+    const common = {
       previousSnapshot: readSitemapSnapshot(args.previous),
       currentSnapshot: readSitemapSnapshot(args.current),
       distDir: args.dist,
       ...(args['dist-tar'] !== undefined ? { distReader: createTarDistReader(args['dist-tar']) } : {}),
       ...(args.locale !== undefined ? { locale: args.locale } : {}),
-    });
+      ...(args['left-out-dir'] !== undefined ? { leftOutDir: args['left-out-dir'] } : {}),
+    };
+    result = buildSitemapFamilyBridgeEvidence(common);
+    if (args['retention-out'] !== undefined) {
+      const retention = buildSitemapFamilyRetentionEvidence(common);
+      fs.mkdirSync(path.dirname(args['retention-out']), { recursive: true });
+      fs.writeFileSync(args['retention-out'], `${JSON.stringify(retention)}\n`);
+      console.log(`[retention-evidence] ${args.locale ?? 'all'} ${retention.complete ? 'complete' : 'incomplete'} entries=${retention.entries.length} notRetained=${retention.notRetained.length}`);
+    }
   } catch (error) {
+    if (args['retention-out'] !== undefined) {
+      fs.mkdirSync(path.dirname(args['retention-out']), { recursive: true });
+      fs.writeFileSync(args['retention-out'], `${JSON.stringify({
+        schemaVersion: SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
+        kind: SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
+        complete: false,
+        entries: [],
+        missing: [{ reason: `cannot build retention evidence: ${error.message}` }],
+      })}\n`);
+    }
     result = {
       schemaVersion: SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
       kind: BRIDGE_EVIDENCE_KIND,

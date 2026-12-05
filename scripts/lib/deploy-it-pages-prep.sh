@@ -2210,9 +2210,14 @@ step_pack_new_sitemaps() {
 # remains in the Pages artifact and never enters the gate.
 step_build_sitemap_family_bridge_evidence() {
   local out=/tmp/sitemap-family-bridge-evidence.json
+  # Retention receipt (F8b): URLs left out of a low-yield family's sitemap whose
+  # page is still in dist, index, canonical on itself. Same builder, same bundle.
+  local retention_out=/tmp/sitemap-family-retention-evidence.json
   if [ ! -s /tmp/pre-deploy-sitemap-urls.json ] || [ ! -s /tmp/new-sitemap-urls.json ] || [ ! -d dist ]; then
     printf '%s\n' '{"schemaVersion":1,"kind":"sitemap-family-bridge-evidence","complete":false,"entries":[],"missing":[{"reason":"sitemap snapshot or dist unavailable"}]}' > "$out"
+    printf '%s\n' '{"schemaVersion":1,"kind":"sitemap-family-retention-evidence","complete":false,"entries":[],"notRetained":[{"reason":"sitemap snapshot or dist unavailable"}]}' > "$retention_out"
     echo '⚠️ sitemap family bridge evidence incomplete — snapshot or dist unavailable'
+    rm -f dist/assets/sitemap-left-out-*.json 2>/dev/null || true
     return 0
   fi
   node scripts/ci/build-sitemap-family-bridge-evidence.mjs \
@@ -2220,7 +2225,15 @@ step_build_sitemap_family_bridge_evidence() {
     --previous /tmp/pre-deploy-sitemap-urls.json \
     --current /tmp/new-sitemap-urls.json \
     --dist dist \
-    --out "$out"
+    --out "$out" \
+    --retention-out "$retention_out" \
+    --left-out-dir dist/assets
+  # The IT receipts ride the sitemaps bundle: the publisher gate validates the
+  # retention entries against them (the non-IT ones arrive as artifacts). They
+  # are not part of the published site, so they leave dist before it is packed.
+  mkdir -p /tmp/sitemaps-bundle
+  cp -f dist/assets/sitemap-left-out-*-it.json /tmp/sitemaps-bundle/ 2>/dev/null || true
+  rm -f dist/assets/sitemap-left-out-*.json
 }
 
 # ── 9. Stage sitemaps bundle (pre-deploy + new + build-id + bridge evidence) ─
@@ -2235,6 +2248,7 @@ step_stage_bundle() {
   cp -f dist/build-id.txt /tmp/sitemaps-bundle/ 2>/dev/null || true
   cp -f /tmp/new-sitemap-urls.json /tmp/sitemaps-bundle/ 2>/dev/null || true
   cp -f /tmp/sitemap-family-bridge-evidence.json /tmp/sitemaps-bundle/ 2>/dev/null || true
+  cp -f /tmp/sitemap-family-retention-evidence.json /tmp/sitemaps-bundle/ 2>/dev/null || true
   ls -la /tmp/sitemaps-bundle/
 }
 

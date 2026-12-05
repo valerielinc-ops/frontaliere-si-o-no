@@ -10,7 +10,9 @@ import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 
 import {
+  LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS,
   LOW_YIELD_SITEMAP_FRESH_DAYS,
+  lowYieldEventEndedMs,
   createLowYieldSitemapRule,
   lowYieldSitemapAlternates,
   lowYieldSitemapDecision,
@@ -22,6 +24,7 @@ import {
 import { buildGscDemandEvidence } from '../build-plugins/shared/trafficEvidenceFilter';
 import { salaryHubLegacyPaths } from '../build-plugins/salaryHubPlugin';
 import { legacyItalianCityFuelPaths } from '../build-plugins/fuelDailyPagesPlugin';
+import { buildHistoricalSitemap, pathForEventDetail } from '../build-plugins/eventsSeoPagesPlugin';
 
 const NOW = Date.parse('2026-12-04T00:00:00Z');
 const daysAgo = (n: number) => NOW - n * 86_400_000;
@@ -157,6 +160,42 @@ describe('per-language groups', () => {
   });
 });
 
+describe('event end date as extra freshness (F8b, events archive only)', () => {
+  const ev = evidence({ impressed: [], firstSeen: { [PATH]: daysAgo(400) } });
+  const window = { changedAtMs: daysAgo(3), windowDays: LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS };
+
+  it('an event that ended less than 7 days ago stays listed even when the ledger date is old', () => {
+    expect(lowYieldSitemapDecision([PATH], ev, window)).toEqual({ keep: true, reason: 'recent-change' });
+  });
+
+  it('an event that ended 8 days ago, with no impressions and an old ledger date, is left out', () => {
+    expect(lowYieldSitemapDecision([PATH], ev, { ...window, changedAtMs: daysAgo(8) }).keep).toBe(false);
+  });
+
+  it('no window or an unreadable end date changes nothing; impressions still win; dormant evidence keeps', () => {
+    expect(lowYieldSitemapDecision([PATH], ev).keep).toBe(false);
+    expect(lowYieldSitemapDecision([PATH], ev, { changedAtMs: undefined, windowDays: 7 }).keep).toBe(false);
+    expect(lowYieldSitemapDecision([PATH], evidence({ impressed: [PATH] }), { changedAtMs: daysAgo(30), windowDays: 7 }).reason).toBe('impressions');
+    expect(lowYieldSitemapDecision([PATH], evidence({ active: false }), { changedAtMs: daysAgo(30), windowDays: 7 }).reason).toBe('dormant-evidence');
+  });
+
+  it('reads the end date, falling back to the start date, as the end of that UTC day', () => {
+    expect(lowYieldEventEndedMs({ endDate: '2026-12-01', startDate: '2026-11-30' })).toBe(Date.parse('2026-12-01T23:59:59Z'));
+    expect(lowYieldEventEndedMs({ startDate: '2026-11-30' })).toBe(Date.parse('2026-11-30T23:59:59Z'));
+    expect(lowYieldEventEndedMs({ endDate: 'garbage' })).toBeUndefined();
+    expect(lowYieldEventEndedMs(undefined)).toBeUndefined();
+  });
+
+  it('the rule counts it separately and keeps it in the listed total', () => {
+    const rule = createLowYieldSitemapRule('eventi-storici', evidence({ firstSeen: { [PATH]: daysAgo(400), '/x/': daysAgo(400) } }));
+    expect(rule.keeps([PATH], window)).toBe(true);
+    expect(rule.keeps(['/x/'], { ...window, changedAtMs: daysAgo(20) })).toBe(false);
+    expect(rule.counts['recent-change']).toBe(1);
+    expect(rule.listed).toBe(1);
+    expect(rule.leftOut).toBe(1);
+  });
+});
+
 describe('impressions on a known legacy path keep the current URL listed', () => {
   // The acceptance case: the current path was first listed 31 days ago (not
   // fresh), and the only impression is on a legacy path of the same page.
@@ -202,6 +241,36 @@ describe('impressions on a known legacy path keep the current URL listed', () =>
     expect(legacyItalianCityFuelPaths('/prezzi-benzina/lugano/oggi/')).toEqual([]);
   });
 
+  it('events archive: a slug-migration or previousRoutes URL with an impression keeps the page in the languages that have it', () => {
+    const entry = { canton: 'TI', comune: 'Lugano', slug: 'concerto-nuovo', event: { startDate: '2026-01-01' } };
+    const current = (l: 'it' | 'en' | 'de' | 'fr') => pathForEventDetail(l, 'Lugano', 'concerto-nuovo', 'TI');
+    const oldIt = pathForEventDetail('it', 'Lugano', 'concerto-vecchio', 'TI');
+    const firstSeen = Object.fromEntries((['it', 'en', 'de', 'fr'] as const).map((l) => [current(l), daysAgo(31)]));
+    const mk = (impressed: string[]) => ({
+      rule: createLowYieldSitemapRule('eventi-storici', {
+        demand: { active: true, hasImpressions: (paths) => paths.some((p) => impressed.includes(p)) },
+        firstSeenMs: (p) => firstSeen[p],
+        nowMs: NOW,
+      }),
+      nowMs: NOW,
+      legacyPaths: new Map<string, string[]>([[current('it'), [oldIt]]]),
+    });
+    // no impression anywhere: the page leaves the sitemap in every language
+    expect(buildHistoricalSitemap([entry], 0, mk([]))).not.toContain('concerto-nuovo');
+    // an impression on the OLD Italian URL keeps the Italian page (and only it: the other
+    // languages have no known legacy URL, and the hreflang group shrinks to the kept one)
+    const xml = buildHistoricalSitemap([entry], 0, mk([oldIt]));
+    expect(xml).toContain(`<loc>https://frontaliereticino.ch${current('it')}</loc>`);
+    expect(xml).not.toContain(`<loc>https://frontaliereticino.ch${current('en')}</loc>`);
+    expect(xml).not.toContain('hreflang="en"');
+  });
+
+  it('events and profession-cantons write the left-out receipt for the coverage ratchet', () => {
+    const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
+    expect(read('build-plugins/eventsSeoPagesPlugin.ts')).toContain("writeLowYieldLeftOutReceipts({ distDir, family: 'events', leftOutPaths: lowYieldRule.leftOutPaths })");
+    expect(read('build-plugins/professionCantonLandings.ts')).toContain("family: 'profession-cantons', leftOutPaths: lowYieldRule.leftOutPaths");
+  });
+
   it('both writers pass the legacy paths to the rule', () => {
     const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
     expect(read('build-plugins/salaryHubPlugin.ts')).toContain('[pathFor(locale), ...salaryHubLegacyPaths(pathFor(locale))]');
@@ -232,9 +301,19 @@ describe('writers use the rule on the sitemap only', () => {
     expect(src.match(/createLowYieldSitemapRule\(/g)).toHaveLength(1);
   });
 
-  it('events, fuel italian stations and profession cantons are NOT touched (publisher family-coverage gate)', () => {
-    expect(read('build-plugins/eventsSeoPagesPlugin.ts')).not.toContain('lowYieldSitemapPolicy');
-    expect(read('build-plugins/professionCantonLandings.ts')).not.toContain('lowYieldSitemapPolicy');
+  it('events and profession cantons use the rule (F8b) on the sitemap write only', () => {
+    const events = read('build-plugins/eventsSeoPagesPlugin.ts');
+    expect(events).toContain("createLowYieldSitemapRule(\n        'eventi-storici'");
+    // the full, unfiltered list is still what the archive pages are built from
+    expect(events).toContain('buildHistoricalSitemap(historicalSitemapEntries, historicalArchivePageCount, lowYieldHistorical)');
+    const profession = read('build-plugins/professionCantonLandings.ts');
+    expect(profession).toContain("'profession-cantons',\n    lowYieldSitemapEvidenceFrom");
+    // the links plugin still receives every emitted page, not the sitemap subset
+    expect(profession).toContain('resolveProfessionCantonsFlushed(res.emittedPaths)');
+    expect(profession).toContain('buildSitemap(result.sitemapPaths, dateStamp)');
+  });
+
+  it('fuel italian stations are NOT touched yet (blocked until #21056 is merged)', () => {
     const fuel = read('build-plugins/fuelDailyPagesPlugin.ts');
     expect(fuel).not.toMatch(/writeSitemap\(\s*italianStationSitemapPaths[^;]*lowYield/);
   });

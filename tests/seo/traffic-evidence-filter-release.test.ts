@@ -81,6 +81,10 @@ describe('traffic evidence filter release', () => {
       // closeBundle, which has to finish before the post-walk release.
       'build-plugins/salaryHubPlugin.ts',
       'build-plugins/fuelDailyPagesPlugin.ts',
+      // F8b: profession-cantons reads it from emitProfessionCantonPages, called
+      // by its plain closeBundle (the plugin is `enforce: 'post'`, which orders
+      // the plugin, not the hook, so it still finishes before the barrier).
+      'build-plugins/professionCantonLandings.ts',
     ];
     // Readers run as plain (parallel) closeBundle hooks: none may release the
     // singleton itself, or a sibling still reading it would see emptied data.
@@ -107,6 +111,7 @@ describe('traffic evidence filter release', () => {
       'relatedSearchClustersPlugin',
       'salaryHubPlugin',
       'fuelDailyPagesPlugin',
+      'professionCantonLandings',
     ]) {
       const at = config.indexOf(`${name}(__dirname`);
       expect(at, name).toBeGreaterThan(0);
@@ -115,7 +120,11 @@ describe('traffic evidence filter release', () => {
 
     // The F8 readers are plain parallel closeBundle hooks: neither `order: 'post'`
     // nor `sequential: true` (either would let the hook run behind the barrier).
-    for (const reader of ['build-plugins/salaryHubPlugin.ts', 'build-plugins/fuelDailyPagesPlugin.ts']) {
+    for (const reader of [
+      'build-plugins/salaryHubPlugin.ts',
+      'build-plugins/fuelDailyPagesPlugin.ts',
+      'build-plugins/professionCantonLandings.ts',
+    ]) {
       const source = read(reader);
       expect(source, reader).not.toMatch(/sequential:\s*true/u);
       expect(source, reader).not.toMatch(/order:\s*'post'/u);

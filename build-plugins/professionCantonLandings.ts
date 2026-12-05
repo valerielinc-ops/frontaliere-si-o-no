@@ -13,7 +13,14 @@ import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import np from 'node:path';
 
-import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords, DRIVEBY_AD_SNIPPET } from './constants';
+import { BASE_URL, BUILD_DATE_STAMP, MIN_INDEXABLE_WORDS, countHtmlBodyWords, DRIVEBY_AD_SNIPPET } from './constants';
+import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
+import {
+  createLowYieldSitemapRule,
+  lowYieldSitemapEvidenceFrom,
+  lowYieldSitemapNowMs,
+} from './shared/lowYieldSitemapPolicy';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { adSlotHtml, endOfContentMultiplexHtml } from './lib/adSlotHtml';
 import { WriteCollector } from './batchWrite';
@@ -534,7 +541,10 @@ export interface ProfessionCantonEmitResult {
   pagesSkippedForWordCount: number;
   /** Below-floor pairs bridged to the salary-stats hub instead of left to 404. */
   bridgesWritten: number;
+  /** Every page that shipped; consumed by the internal-links plugin (NOT filtered by the sitemap rule). */
   emittedPaths: string[];
+  /** Subset of `emittedPaths` listed in the sitemap (low-yield rule, F8b). */
+  sitemapPaths: string[];
 }
 
 function buildSitemap(paths: readonly string[], dateStamp: string): string {
@@ -581,7 +591,7 @@ function removeSitemapFromIndex(distDir: string): void {
 }
 
 export async function emitProfessionCantonPages(opts: { rootDir: string; distDir: string }): Promise<ProfessionCantonEmitResult> {
-  const result: ProfessionCantonEmitResult = { pagesWritten: 0, pagesSkippedForJobs: 0, pagesSkippedForWordCount: 0, bridgesWritten: 0, emittedPaths: [] };
+  const result: ProfessionCantonEmitResult = { pagesWritten: 0, pagesSkippedForJobs: 0, pagesSkippedForWordCount: 0, bridgesWritten: 0, emittedPaths: [], sitemapPaths: [] };
   const byCanton = aggregateProfessionJobsByCanton(opts.rootDir);
   const collector = new WriteCollector({ distDir: opts.distDir, pluginName: 'professionCantonLandings' });
 
@@ -660,8 +670,22 @@ export async function emitProfessionCantonPages(opts: { rootDir: string; distDir
 
   cleanSitemapFiles(opts.distDir, [SITEMAP_FILE]);
   const dateStamp = buildDayStampIso();
-  if (result.emittedPaths.length > 0) {
-    fs.writeFileSync(np.join(opts.distDir, SITEMAP_FILE), buildSitemap(result.emittedPaths, dateStamp), 'utf-8');
+  // Low-yield family (5.6 % of its URLs ever get an impression): a URL stays
+  // in the sitemap only with a 90-day GSC impression or a first listing < 30
+  // days ago. SITEMAP MEMBERSHIP ONLY: every page above is written, linked
+  // (`emittedPaths`) and published as before.
+  const lowYieldFilter = getTrafficEvidenceFilter(opts.rootDir);
+  const lowYieldRule = createLowYieldSitemapRule(
+    'profession-cantons',
+    lowYieldSitemapEvidenceFrom(lowYieldFilter, lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
+  );
+  result.sitemapPaths = result.emittedPaths.filter((p) => lowYieldRule.keeps([p]));
+  // eslint-disable-next-line no-console
+  console.log(`[profession-cantons] ${lowYieldRule.summary()}`);
+  // Receipt of the rule's `left-out` decisions for the coverage ratchet.
+  writeLowYieldLeftOutReceipts({ distDir: opts.distDir, family: 'profession-cantons', leftOutPaths: lowYieldRule.leftOutPaths });
+  if (result.sitemapPaths.length > 0) {
+    fs.writeFileSync(np.join(opts.distDir, SITEMAP_FILE), buildSitemap(result.sitemapPaths, dateStamp), 'utf-8');
     patchSitemapIndex(opts.distDir, dateStamp);
   } else {
     // Zero pages this build: drop any dangling <loc> a prior build left in the
