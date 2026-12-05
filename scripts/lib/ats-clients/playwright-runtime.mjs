@@ -65,6 +65,8 @@ const lastRequestAt = new WeakMap();
  */
 const stealthByBrowser = new WeakMap();
 const escalatedContexts = new WeakSet();
+// A refused or unavailable CloakBrowser is asked for again after this long.
+const STEALTH_RETRY_MS = 60_000;
 
 /**
  * Browser failed to launch (OOM, missing chromium binary, sandbox issue, …).
@@ -283,16 +285,20 @@ function fetchVanilla(context, url) {
 }
 
 /**
- * The CloakBrowser context for the vanilla browser behind `context`, launched
- * once. Null when the crawler key's only seat is taken or CloakBrowser cannot
- * start: the fallback would be the same vanilla Chromium that was just
- * blocked, so there is nothing to retry with.
+ * The CloakBrowser context for the vanilla browser behind `context`. The seat
+ * of the shared key is held only while a page fetched through it is open (see
+ * `leaseStealth`): the next escalation launches again, and asks again whether
+ * an assisted run has the seat first. Null when the seat is not ours (taken, or
+ * an assisted run is live) or CloakBrowser cannot start: the fallback would be
+ * the same vanilla Chromium that was just blocked, so there is nothing to retry
+ * with. A null answer is remembered for STEALTH_RETRY_MS, so a blocked listing
+ * does not launch (and fail) once per page.
  */
 function stealthContextFor(context, options) {
   const owner = typeof context.browser === 'function' ? context.browser() : null;
   const key = owner || context;
   if (!stealthByBrowser.has(key)) {
-    stealthByBrowser.set(key, (async () => {
+    const promise = (async () => {
       const browser = await launchStealthOrChromium({
         purpose: 'crawler',
         headless: true,
@@ -306,7 +312,7 @@ function stealthContextFor(context, options) {
       }
       // No userAgent/locale/timezone here: CloakBrowser sets them as binary
       // flags, and a CDP override would be a tell. Images stay on too.
-      // A context that cannot open must not strand the key's only seat:
+      // A context that cannot open must not strand the shared seat:
       // nothing else holds this browser to close it later.
       let stealthContext;
       try {
@@ -320,69 +326,112 @@ function stealthContextFor(context, options) {
           ? options.navigationTimeoutMs
           : DEFAULT_NAV_TIMEOUT_MS,
       );
-      return { browser, context: stealthContext };
+      return { browser, context: stealthContext, key, open: 0, released: false };
     })().catch((err) => {
       process.stderr.write(`[playwright-runtime] CloakBrowser escalation unavailable: ${err && err.message ? err.message : err}\n`);
       return null;
-    }));
+    });
+    stealthByBrowser.set(key, promise);
+    promise.then((entry) => {
+      if (entry) return;
+      const timer = setTimeout(() => {
+        if (stealthByBrowser.get(key) === promise) stealthByBrowser.delete(key);
+      }, options.stealthRetryMs ?? STEALTH_RETRY_MS);
+      timer.unref?.();
+    });
   }
   return stealthByBrowser.get(key);
 }
 
+/**
+ * One use of the CloakBrowser seat: counted, and given back (the CloakBrowser
+ * closes) when the last use ends, so the assisted application and the other
+ * crawlers get the seat between pages. `release` is idempotent.
+ */
+async function leaseStealth(context, options) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const entry = await stealthContextFor(context, options);
+    if (!entry) return null;
+    if (entry.released) continue;
+    entry.open += 1;
+    let done = false;
+    const release = async () => {
+      if (done) return;
+      done = true;
+      entry.open -= 1;
+      if (entry.open > 0 || entry.released) return;
+      entry.released = true;
+      if (stealthByBrowser.get(entry.key) !== undefined) stealthByBrowser.delete(entry.key);
+      await closeAll(entry.browser);
+    };
+    return { entry, release };
+  }
+  return null;
+}
+
 async function fetchViaStealth(context, url, blocked, options) {
-  const stealth = await stealthContextFor(context, options);
-  if (!stealth) {
+  const lease = await leaseStealth(context, options);
+  if (!lease) {
     if (blocked) throw blocked;
     throw new AntiBotBlockError(`CloakBrowser escalation unavailable for ${url}`, { url });
   }
-  // Same transient retry as the vanilla fetch: a timeout or network blip on
-  // the CloakBrowser navigation must not drop the listing.
-  const { page, response } = await fetchWithRetry(
-    async () => {
-      const attemptPage = await stealth.context.newPage();
-      try {
-        return { page: attemptPage, response: await attemptPage.goto(url, { waitUntil: 'domcontentloaded' }) };
-      } catch (err) {
-        await safeClosePage(attemptPage);
-        throw new NavigationTimeout(
-          `Navigation to ${url} failed (CloakBrowser): ${err && err.message ? err.message : err}`,
-          { cause: err, url },
-        );
-      }
-    },
-    {
-      label: `playwright-runtime CloakBrowser ${url}`,
-      isTransient: (err) => err instanceof NavigationTimeout,
-    },
-  );
-  const challenge = await passChallenge(page, {
-    timeoutMs: options.challengeTimeoutMs ?? 30_000,
-    log: (line) => process.stderr.write(`${line}\n`),
-  });
-  await page.waitForLoadState('domcontentloaded').catch(() => {});
-  const status = response ? response.status() : 0;
-  const title = await safeTitle(page);
-  // A challenge page answers 403/429 and reloads once cleared, so that status
-  // only counts as a refusal when no challenge was on screen to begin with.
-  const challenged = challenge.initial.interstitial || challenge.initial.turnstile;
-  const hardBlock = [403, 429, 522].includes(status) && !challenged;
-  if (!challenge.passed || hardBlock || (title && isAntiBotTitle(title))) {
-    await safeClosePage(page);
-    const err = new AntiBotBlockError(
-      `Anti-bot block on ${url} also with CloakBrowser (status=${status}, title=${JSON.stringify(title)})`,
-      { url, status, title },
+  const { entry: stealth, release } = lease;
+  try {
+    // Same transient retry as the vanilla fetch: a timeout or network blip on
+    // the CloakBrowser navigation must not drop the listing.
+    const { page, response } = await fetchWithRetry(
+      async () => {
+        const attemptPage = await stealth.context.newPage();
+        try {
+          return { page: attemptPage, response: await attemptPage.goto(url, { waitUntil: 'domcontentloaded' }) };
+        } catch (err) {
+          await safeClosePage(attemptPage);
+          throw new NavigationTimeout(
+            `Navigation to ${url} failed (CloakBrowser): ${err && err.message ? err.message : err}`,
+            { cause: err, url },
+          );
+        }
+      },
+      {
+        label: `playwright-runtime CloakBrowser ${url}`,
+        isTransient: (err) => err instanceof NavigationTimeout,
+      },
     );
-    err.stealthTried = true;
+    const challenge = await passChallenge(page, {
+      timeoutMs: options.challengeTimeoutMs ?? 30_000,
+      log: (line) => process.stderr.write(`${line}\n`),
+    });
+    await page.waitForLoadState('domcontentloaded').catch(() => {});
+    const status = response ? response.status() : 0;
+    const title = await safeTitle(page);
+    // A challenge page answers 403/429 and reloads once cleared, so that status
+    // only counts as a refusal when no challenge was on screen to begin with.
+    const challenged = challenge.initial.interstitial || challenge.initial.turnstile;
+    const hardBlock = [403, 429, 522].includes(status) && !challenged;
+    if (!challenge.passed || hardBlock || (title && isAntiBotTitle(title))) {
+      await safeClosePage(page);
+      const err = new AntiBotBlockError(
+        `Anti-bot block on ${url} also with CloakBrowser (status=${status}, title=${JSON.stringify(title)})`,
+        { url, status, title },
+      );
+      err.stealthTried = true;
+      throw err;
+    }
+    escalatedContexts.add(context);
+    process.stderr.write(`[playwright-runtime] GET ${url} via CloakBrowser (status=${status})\n`);
+    // The seat goes back right after this page: when the caller closes it. A
+    // page that cannot announce its close keeps the seat until closeAll.
+    if (typeof page.once === 'function') page.once('close', () => { release().catch(() => {}); });
+    return page;
+  } catch (err) {
+    await release();
     throw err;
   }
-  escalatedContexts.add(context);
-  process.stderr.write(`[playwright-runtime] GET ${url} via CloakBrowser (status=${status})\n`);
-  return page;
 }
 
 /**
  * Close the browser (and implicitly all its contexts/pages), and the
- * CloakBrowser the escalation opened for it — closing frees the key's seat.
+ * CloakBrowser the escalation opened for it — closing frees the shared seat.
  * Safe to call multiple times.
  *
  * @param {import('playwright').Browser | null | undefined} browser
@@ -394,7 +443,10 @@ export async function closeAll(browser) {
   if (stealth) {
     stealthByBrowser.delete(browser);
     const entry = await stealth;
-    if (entry) await closeAll(entry.browser);
+    if (entry) {
+      entry.released = true;
+      await closeAll(entry.browser);
+    }
   }
   try {
     await browser.close();

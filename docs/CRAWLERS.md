@@ -170,12 +170,22 @@ fail-fast su `AntiBotBlockError`. Tutto passa da Remote Config (ponte
   (`scripts/lib/ats-clients/playwright-runtime.mjs`) non manda piu'
   `FrontaliereTicino-Bot/1.0` ma lo user agent Chrome del browser, e un
   `AntiBotBlockError` in `fetchWithRateLimit` porta la stessa URL in CloakBrowser
-  (`scripts/lib/stealth-browser.mjs`, chiave `CLOAKBROWSER_LICENSE_KEY_CRAWLER`).
+  (`scripts/lib/stealth-browser.mjs`, chiave condivisa `CLOAKBROWSER_LICENSE_KEY_ASSISTED`).
   Li' `scripts/lib/challenge-pass.mjs` aspetta l'interstitial Cloudflare e clicca
   un Turnstile gestito; da quel momento il context resta su CloakBrowser. La
-  chiave ha **un posto solo**: se e' occupato (un'altra run, o una crashata da
-  meno di 4 minuti) si torna al comportamento di prima, cioe' l'errore originale.
-  `closeAll` chiude anche CloakBrowser e libera il posto.
+  chiave e' **una sola e ha un posto solo**, condivisa con la candidatura
+  assistita (decisione del proprietario 2026-12-05: la chiave `..._CRAWLER`,
+  rifiutata come invalida, non si legge piu'). La candidatura assistita ha la
+  PRECEDENZA (`scripts/lib/cloakbrowser-seat.mjs`): il crawler prende il posto
+  solo se nessuna run di `assisted-application-agent.yml` e' in coda o in corso
+  (stato non leggibile = non lo prende), lo rilascia dopo ogni pagina escalata
+  (alla chiusura della pagina; il prossimo `fetchWithRateLimit` riapre e
+  ripete il controllo) e, se una run assistita compare mentre lo tiene, chiude
+  il proprio CloakBrowser entro ~10 s. Posto occupato, licenza rifiutata o
+  precedenza all'assistita: si torna al comportamento di prima, cioe' l'errore
+  originale (o Chromium per i crawler dedicati). La candidatura riprova due
+  volte a 2 s un posto occupato e poi usa Chromium: non aspetta oltre ~12 s e
+  non fallisce per colpa di un crawler. `closeAll` chiude anche CloakBrowser.
 - `CRAWLER_RESPECT_ROBOTS=0` (default `1`): `robotsEnforced()`
   (`scripts/lib/robots-policy.mjs`) spegne la lettura di robots.txt nei due
   client che la applicano, `ticino-comuni-polite-client.mjs` e
