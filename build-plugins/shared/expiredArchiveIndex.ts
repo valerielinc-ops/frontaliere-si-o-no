@@ -319,6 +319,61 @@ export function planExpiredArchive(
   return { locale, indexPath: expiredArchiveIndexPath(locale), groups, bridges, pageCount, rowCount };
 }
 
+/**
+ * The plan of the build that OWNS the language's pages, built on the rows whose
+ * page that build really serves (index,follow, self-canonical: the dist-truth
+ * check the job sitemaps go through). `rows` are every row of the F4 rule: the
+ * main build, which cannot see these pages, lists the URLs of the full plan in
+ * the archive sitemap. A URL of the full plan that has no real page here (its
+ * rows were all filtered out, or it was a page-N beyond the last) keeps its URL
+ * as a `noindex,follow` bridge, so no listed URL is ever a 404.
+ */
+export function planExpiredArchiveServed(
+  locale: ExpiredArchiveLocale,
+  rows: readonly ExpiredArchiveRow[],
+  servedPaths: ReadonlySet<string>,
+  options: PlanExpiredArchiveOptions,
+): { plan: ExpiredArchivePlan; full: ExpiredArchivePlan; lostPaths: string[] } {
+  const full = planExpiredArchive(locale, rows, options);
+  const served = planExpiredArchive(locale, rows.filter((row) => servedPaths.has(row.path)), options);
+  const live = new Set<string>([
+    served.indexPath,
+    ...served.groups.flatMap((group) => group.pages.map((page) => page.path)),
+    ...served.bridges.map((bridge) => bridge.path),
+  ]);
+  const lost: ExpiredArchiveBridge[] = [];
+  for (const group of full.groups) {
+    for (const page of group.pages) {
+      if (!live.has(page.path)) lost.push({ path: page.path, canton: group.canton, month: group.month });
+    }
+  }
+  return {
+    plan: { ...served, bridges: [...served.bridges, ...lost] },
+    full,
+    lostPaths: lost.map((bridge) => bridge.path),
+  };
+}
+
+/**
+ * Languages the expired sitemap lists but the archive has no row for: the
+ * handoff from the producer was lost or empty. Pure, so a test can pin it.
+ * `sitemapLocs` are the `<loc>` of `sitemap-jobs-expired*.xml`.
+ */
+export function expiredArchiveHandoffGaps(
+  sitemapLocs: Iterable<string>,
+  rowsByLocale: Readonly<Record<string, readonly unknown[] | undefined>> | null,
+): ExpiredArchiveLocale[] {
+  const listed = new Set<ExpiredArchiveLocale>();
+  for (const loc of sitemapLocs) {
+    let pathname = '';
+    try { pathname = new URL(loc).pathname; } catch { continue; }
+    for (const locale of EXPIRED_ARCHIVE_LOCALES) {
+      if (pathname.startsWith(`/${locale}/`)) listed.add(locale);
+    }
+  }
+  return [...listed].filter((locale) => (rowsByLocale?.[locale]?.length ?? 0) === 0).sort();
+}
+
 /** Every URL the language's archive sitemap lists: the index and each group page. */
 export function expiredArchiveSitemapPaths(plan: ExpiredArchivePlan): string[] {
   if (plan.pageCount === 0) return [];

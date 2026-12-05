@@ -27,8 +27,12 @@ import { getCantonDisplayName } from './shared/cantonDisplay';
 import { ALL_CANTON_CODES, SECTION_LEGACY_TI_PATH } from './shared/cantonSection';
 import { getExpiredArchiveRows, jobsSeoPagesFlushed, shouldAwaitJobsSeoPagesFlushed } from './shared/buildSignals';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { dropOverwrittenLocs } from './relatedSearchClustersPlugin';
 import {
   EXPIRED_ARCHIVE_LOCALES,
+  expiredArchiveHandoffGaps,
+  planExpiredArchiveServed,
+  type ExpiredArchiveRow,
   expiredArchiveSitemapFile,
   expiredArchiveSitemapPaths,
   planExpiredArchive,
@@ -52,6 +56,42 @@ const cantonLabel: ExpiredArchiveCantonLabel = (key, locale) => getCantonDisplay
 
 /** Canton URL keys that can own a bridge: the URL groups of the canton table, lower-case. */
 const BRIDGE_CANTON_KEYS: readonly string[] = ALL_CANTON_CODES.map((code) => code.toLowerCase());
+
+/** `sitemap-jobs-expired.xml` and its numbered shards, the sitemap the archive mirrors. */
+const EXPIRED_SITEMAP_FILE_RX = /^sitemap-jobs-expired(?:-\d+)?\.xml$/u;
+
+/** Every `<loc>` of the expired job sitemaps written into `distDir` by this build. */
+export function readExpiredSitemapLocs(distDir: string): string[] {
+  if (!fs.existsSync(distDir)) return [];
+  const locs: string[] = [];
+  for (const file of fs.readdirSync(distDir)) {
+    if (!EXPIRED_SITEMAP_FILE_RX.test(file)) continue;
+    const xml = fs.readFileSync(np.join(distDir, file), 'utf-8');
+    for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/gu)) locs.push(match[1].trim());
+  }
+  return locs;
+}
+
+/**
+ * Paths of the rows whose page THIS build serves as an indexable, self-canonical
+ * document: the check the job sitemaps go through (`dropOverwrittenLocs`, the one
+ * related-search-clusters applies to `sitemap-jobs*.xml`), with a missing file
+ * counting as not served. Exported for tests.
+ */
+export async function servedArchivePaths(
+  rows: readonly ExpiredArchiveRow[],
+  distDir: string,
+): Promise<Set<string>> {
+  const kept = await dropOverwrittenLocs(distDir, rows.map((row) => `${BASE_URL}${row.path}`), {
+    inspectForeignPresent: true,
+    keepMissing: false,
+    preserveCanonicalExemptions: true,
+    label: 'expired-archive',
+  });
+  const served = new Set<string>();
+  for (const loc of kept) served.add(new URL(loc).pathname);
+  return served;
+}
 
 /** One complete HTML document of the archive. Exported for tests. */
 export function renderExpiredArchiveDocument(
@@ -123,6 +163,20 @@ export function expiredArchiveIndexPlugin(rootDir: string): Plugin {
       // ends. FAST_BUILD omits it: then there are no rows and nothing is emitted.
       if (shouldAwaitJobsSeoPagesFlushed()) await jobsSeoPagesFlushed;
       const rowsByLocale = getExpiredArchiveRows();
+      // Fail closed on a lost handoff. The producer and this plugin run in the
+      // same stage of the staged build (ssg), so the rows cross in memory; if
+      // they ever stop doing so the archive would silently come out empty while
+      // the expired sitemap still lists the language. Only the build that owns
+      // the sitemap (IT) can see it, and it must not publish that.
+      if (shouldEmitLocale('it')) {
+        const gaps = expiredArchiveHandoffGaps(readExpiredSitemapLocs(distDir), rowsByLocale);
+        if (gaps.length > 0) {
+          throw new Error(
+            `[expired-archive] sitemap-jobs-expired lists ${gaps.join(', ')} but the archive rows handed off by jobs-seo-pages are `
+            + `${rowsByLocale === null ? 'missing' : 'empty'} for it: the producer and this plugin must run in the same build stage`,
+          );
+        }
+      }
       if (!rowsByLocale) {
         console.log('\x1b[36m[expired-archive]\x1b[0m no producer rows: archive not emitted');
         return;
@@ -135,32 +189,45 @@ export function expiredArchiveIndexPlugin(rootDir: string): Plugin {
       const collector = new WriteCollector({ distDir, pluginName: 'expiredArchiveIndexPlugin' });
       const summary: string[] = [];
       for (const locale of EXPIRED_ARCHIVE_LOCALES) {
-        const plan = planExpiredArchive(locale, rowsByLocale[locale] ?? [], {
-          cantonKeys: BRIDGE_CANTON_KEYS,
-          nowMs,
-        });
-        if (plan.pageCount === 0) {
+        const rows = rowsByLocale[locale] ?? [];
+        const options = { cantonKeys: BRIDGE_CANTON_KEYS, nowMs };
+        const full = planExpiredArchive(locale, rows, options);
+        if (full.pageCount === 0) {
           summary.push(`${locale}=0`);
           continue;
         }
-        // Pages: only the language this build owns. Sitemap: the main build
-        // (which owns IT) writes the three of them, like every other sitemap
-        // that names pages of the language shards; a shard also writes its own
-        // so that the sitemap check of the shard sees the pages it published.
+        // Pages: only the language this build owns, and only the jobs whose page
+        // this build serves self-canonical (the archive never links a redirect
+        // or an alias). The main build cannot see those pages: its sitemap lists
+        // the URLs of the full plan, and the owning build keeps each of them
+        // alive as a `noindex,follow` bridge when no real page is left there.
+        // A shard also writes its own sitemap so that its sitemap check sees the
+        // pages it published; the main build (which owns IT) writes the three.
+        let plan = full;
+        let lost = 0;
         if (shouldEmitLocale(locale)) {
-          for (const document of renderExpiredArchivePlan(plan, distDir)) {
-            collector.add(np.join(distDir, document.path, 'index.html'), document.html);
-            collector.add(np.join(distDir, `${document.path.replace(/\/+$/u, '')}.html`), document.html);
+          const served = await servedArchivePaths(rows, distDir);
+          const result = planExpiredArchiveServed(locale, rows, served, options);
+          plan = result.plan;
+          lost = result.lostPaths.length;
+          if (plan.pageCount === 0) {
+            console.warn(`\x1b[33m[expired-archive]\x1b[0m ${locale}: none of ${rows.length} jobs is served self-canonical here; index not emitted`);
+          } else {
+            for (const document of renderExpiredArchivePlan(plan, distDir)) {
+              collector.add(np.join(distDir, document.path, 'index.html'), document.html);
+              collector.add(np.join(distDir, `${document.path.replace(/\/+$/u, '')}.html`), document.html);
+            }
           }
         }
         if (shouldEmitLocale(locale) || shouldEmitLocale('it')) {
+          const listed = shouldEmitLocale('it') ? full : plan;
           fs.writeFileSync(
             np.join(distDir, expiredArchiveSitemapFile(locale)),
-            renderExpiredArchiveSitemap(expiredArchiveSitemapPaths(plan), BASE_URL, lastmod),
+            renderExpiredArchiveSitemap(expiredArchiveSitemapPaths(listed), BASE_URL, lastmod),
             'utf-8',
           );
         }
-        summary.push(`${locale}=${plan.rowCount} jobs/${plan.pageCount} pages/${plan.bridges.length} bridges`);
+        summary.push(`${locale}=${plan.rowCount}/${rows.length} jobs/${plan.pageCount} pages/${plan.bridges.length} bridges (${lost} kept as bridge)`);
       }
       await collector.flush();
       console.log(`\x1b[36m[expired-archive]\x1b[0m ${summary.join(' ')} in ${((Date.now() - t0) / 1000).toFixed(2)}s`);

@@ -30,11 +30,13 @@ import {
   expiredArchiveLinkGraph,
   expiredArchiveMonthKey,
   expiredArchiveMonthWindow,
+  expiredArchiveHandoffGaps,
   expiredArchiveSitemapPaths,
   expiredSitemapClusterLocales,
   isExpiredArchiveGuaranteedPath,
   parseExpiredArchivePath,
   planExpiredArchive,
+  planExpiredArchiveServed,
   renderExpiredArchiveBridge,
   renderExpiredArchiveGroupPage,
   renderExpiredArchiveIndex,
@@ -42,7 +44,14 @@ import {
   type ExpiredArchiveLocale,
   type ExpiredArchiveRow,
 } from '../build-plugins/shared/expiredArchiveIndex';
-import { renderExpiredArchiveDocument, renderExpiredArchivePlan } from '../build-plugins/expiredArchiveIndexPlugin';
+import {
+  expiredArchiveIndexPlugin,
+  readExpiredSitemapLocs,
+  renderExpiredArchiveDocument,
+  renderExpiredArchivePlan,
+  servedArchivePaths,
+} from '../build-plugins/expiredArchiveIndexPlugin';
+import { setExpiredArchiveRows } from '../build-plugins/shared/buildSignals';
 import {
   HOME_EXPIRED_ARCHIVE_ID,
   applyHomeExpiredArchiveLink,
@@ -482,5 +491,110 @@ describe('document shell', () => {
     } finally {
       fs.rmSync(dist, { recursive: true, force: true });
     }
+  });
+});
+
+describe('self-canonical only: the archive never links a redirect or an alias', () => {
+  let dist: string;
+  beforeEach(() => { dist = fs.mkdtempSync(np.join(os.tmpdir(), 'expired-archive-served-')); });
+  afterEach(() => { fs.rmSync(dist, { recursive: true, force: true }); });
+
+  const BASE = 'https://frontaliereticino.ch';
+  const page = (urlPath: string, head: string) => {
+    fs.mkdirSync(np.join(dist, urlPath), { recursive: true });
+    fs.writeFileSync(np.join(dist, urlPath, 'index.html'), `<!doctype html><html><head><title>x</title>${head}</head><body>x</body></html>`);
+  };
+  const self = (urlPath: string) => `<meta name="robots" content="index,follow"><link rel="canonical" href="${BASE}${urlPath}">`;
+
+  // Same month and canton for all, so the group is one and the pages are comparable.
+  const rows = ['/en/section/served-a/', '/en/section/served-b/', '/en/section/noindex/', '/en/section/aliased/', '/en/section/missing/']
+    .map((path, n) => row('en', n, { path, canton: 'ZH', expiredAt: daysAgo(3) }));
+
+  function build() {
+    page('/en/section/served-a', self('/en/section/served-a/'));
+    page('/en/section/served-b', self('/en/section/served-b/'));
+    page('/en/section/noindex', `<meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE}/en/section/noindex/">`);
+    page('/en/section/aliased', `<meta name="robots" content="index,follow"><link rel="canonical" href="${BASE}/en/section/somewhere-else/">`);
+    // /en/section/missing/: no file at all
+  }
+
+  it('keeps only the jobs whose page is indexable and canonical to itself', async () => {
+    build();
+    const served = await servedArchivePaths(rows, dist);
+    expect([...served].sort()).toEqual(['/en/section/served-a/', '/en/section/served-b/']);
+  });
+
+  it('a non-self-canonical job is absent from every page of the archive, a served one is linked', async () => {
+    build();
+    const served = await servedArchivePaths(rows, dist);
+    const { plan } = planExpiredArchiveServed('en', rows, served, { cantonKeys: CANTONS, nowMs: NOW });
+    const linked = plan.groups.flatMap((g) => g.pages.flatMap((p) => p.rows.map((r) => r.path)));
+    expect(linked.sort()).toEqual(['/en/section/served-a/', '/en/section/served-b/']);
+    const html = plan.groups.flatMap((g) => g.pages.map((p) => renderExpiredArchiveGroupPage(plan, g, p, label, LIVE).bodyHtml)).join('\n');
+    for (const gone of ['noindex', 'aliased', 'missing']) expect(html).not.toContain(`/en/section/${gone}/`);
+    expect(html).toContain('/en/section/served-a/');
+  });
+
+  it('an URL the main build lists but nothing real is left on stays alive as a bridge', async () => {
+    const many = Array.from({ length: 300 }, (_, n) => row('en', n, { path: `/en/section/job-${n}/`, canton: 'ZH', expiredAt: daysAgo(3) }));
+    for (const r of many.slice(0, 10)) page(r.path.replace(/\/$/u, ''), self(r.path)); // only 10 of 300 are served
+    const served = await servedArchivePaths(many, dist);
+    const { plan, full, lostPaths } = planExpiredArchiveServed('en', many, served, { cantonKeys: CANTONS, nowMs: NOW });
+    expect(full.pageCount).toBe(2); // 300 rows = page 1 + page-2 in the sitemap the main build writes
+    expect(plan.pageCount).toBe(1);
+    expect(lostPaths).toHaveLength(1);
+    expect(plan.bridges.map((b) => b.path)).toContain(lostPaths[0]);
+    // Every URL of the full plan exists in the shard, as a page or as a bridge.
+    const alive = new Set([plan.indexPath, ...plan.groups.flatMap((g) => g.pages.map((p) => p.path)), ...plan.bridges.map((b) => b.path)]);
+    for (const url of expiredArchiveSitemapPaths(full)) expect(alive.has(url), url).toBe(true);
+    const documents = renderExpiredArchivePlan(plan, dist);
+    expect(documents.find((d) => d.path === lostPaths[0])?.robots).toBe('noindex,follow');
+  });
+});
+
+describe('the archive handoff is never silently empty', () => {
+  let root: string;
+  beforeEach(() => {
+    root = fs.mkdtempSync(np.join(os.tmpdir(), 'expired-archive-handoff-'));
+    fs.mkdirSync(np.join(root, 'dist'), { recursive: true });
+    setExpiredArchiveRows(null);
+  });
+  afterEach(() => { setExpiredArchiveRows(null); fs.rmSync(root, { recursive: true, force: true }); });
+
+  const writeExpiredSitemap = (...locs: string[]) =>
+    fs.writeFileSync(np.join(root, 'dist', 'sitemap-jobs-expired-001.xml'),
+      `<?xml version="1.0"?><urlset>${locs.map((l) => `<url><loc>https://frontaliereticino.ch${l}</loc></url>`).join('')}</urlset>`);
+  const closeBundle = () => (expiredArchiveIndexPlugin(root) as unknown as { closeBundle: () => Promise<void> }).closeBundle();
+
+  it('reads the locs of the numbered expired sitemaps only', () => {
+    writeExpiredSitemap('/en/a/', '/de/b/', '/job/it/');
+    fs.writeFileSync(np.join(root, 'dist', 'sitemap-jobs-001.xml'), '<urlset><url><loc>https://x.test/fr/c/</loc></url></urlset>');
+    expect(readExpiredSitemapLocs(np.join(root, 'dist')).sort()).toEqual([
+      'https://frontaliereticino.ch/de/b/', 'https://frontaliereticino.ch/en/a/', 'https://frontaliereticino.ch/job/it/',
+    ]);
+  });
+
+  it('pure: a language in the sitemap with no rows is a gap, IT alone is not', () => {
+    const sitemap = ['https://frontaliereticino.ch/en/a/', 'https://frontaliereticino.ch/de/b/', 'https://frontaliereticino.ch/cerca/c/'];
+    expect(expiredArchiveHandoffGaps(sitemap, null)).toEqual(['de', 'en']);
+    expect(expiredArchiveHandoffGaps(sitemap, { en: [], de: [{}], fr: [] })).toEqual(['en']);
+    expect(expiredArchiveHandoffGaps(sitemap, { en: [{}], de: [{}] })).toEqual([]);
+    expect(expiredArchiveHandoffGaps(['https://frontaliereticino.ch/cerca/c/'], null)).toEqual([]);
+  });
+
+  it('closeBundle throws when the rows are missing while the expired sitemap lists a language', async () => {
+    writeExpiredSitemap('/en/section/job/');
+    await expect(closeBundle()).rejects.toThrow(/sitemap-jobs-expired lists en but the archive rows .* missing/);
+  });
+
+  it('closeBundle throws when the rows are empty for a language the expired sitemap lists', async () => {
+    writeExpiredSitemap('/de/section/job/');
+    setExpiredArchiveRows({ en: [row('en', 1)], de: [], fr: [] });
+    await expect(closeBundle()).rejects.toThrow(/lists de but the archive rows .* empty/);
+  });
+
+  it('closeBundle is quiet without producer rows and without a foreign loc in the expired sitemap', async () => {
+    writeExpiredSitemap('/cerca-lavoro/job/');
+    await expect(closeBundle()).resolves.toBeUndefined();
   });
 });
