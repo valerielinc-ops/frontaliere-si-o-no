@@ -97,6 +97,14 @@ const entries = [
     introducedAt: '2026-11-21T12:05:00Z',
     inputs: { dry_run: 'false' },
   },
+  {
+    id: 'corpus-section-nightly-restage',
+    repo: 'corpus',
+    workflow: 'fast-publish-section-nightly.yml',
+    everyMinutes: 60,
+    introducedAt: '2026-12-06T00:00:00Z',
+    inputs: { dry_run: 'false' },
+  },
   { id: 'site-loop-clock-observer', repo: 'site', workflow: 'orchestrator-heartbeat.yml', everyMinutes: 30 },
   // Walks every CDN script and stylesheet the live pages reference. Its native
   // `*/15` cron delivers a handful of runs a day and its deploy triggers are
