@@ -175,6 +175,9 @@ export async function launchStealthOrChromium({
   };
 
   let reason;
+  // The key the last launch used: a retry after installing system libraries
+  // must not fall back to the dedicated key the vendor already refused.
+  let activeKey = config.licenseKey;
   try {
     const browser = await attempt();
     log(`[stealth-browser] ${purpose}: CloakBrowser`);
@@ -185,7 +188,8 @@ export async function launchStealthOrChromium({
     if (reason === 'license_invalid' && config.fallbackLicenseKey) {
       log(`[stealth-browser] ${purpose}: its own license key was refused (license_invalid) → trying the shared key`);
       try {
-        const browser = await attempt(config.fallbackLicenseKey);
+        activeKey = config.fallbackLicenseKey;
+        const browser = await attempt(activeKey);
         log(`[stealth-browser] ${purpose}: CloakBrowser (shared key)`);
         return mark(browser, 'cloakbrowser');
       } catch (sharedError) {
@@ -197,7 +201,7 @@ export async function launchStealthOrChromium({
     if (reason === 'missing_system_libs') {
       try {
         await (deps.ensureChromiumInstalled || ensureChromiumInstalled)();
-        const browser = await attempt();
+        const browser = await attempt(activeKey);
         log(`[stealth-browser] ${purpose}: CloakBrowser (after installing system libraries)`);
         return mark(browser, 'cloakbrowser');
       } catch (retryError) {

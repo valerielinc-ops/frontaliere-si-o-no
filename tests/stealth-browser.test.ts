@@ -127,6 +127,17 @@ describe('launchStealthOrChromium', () => {
       expect(lines.join('\n')).not.toContain(OTHER);
     });
 
+    it('keeps the shared key for the retry after installing system libraries', async () => {
+      const { deps: d } = deps({ launch: async () => fakeBrowser('cloak') });
+      d.cloak.launch
+        .mockImplementationOnce(async () => { throw new Error(INVALID); })
+        .mockImplementationOnce(async () => { throw new Error('error while loading shared libraries: libnss3.so: cannot open shared object file'); });
+      const browser = await launchStealthOrChromium({ purpose: 'crawler', env: both, deps: d, log: () => {} });
+      expect(d.ensureChromiumInstalled).toHaveBeenCalledTimes(1);
+      expect(d.cloak.launch.mock.calls.map((call: any[]) => call[0].licenseKey)).toEqual([KEY, OTHER, OTHER]);
+      expect(browserEngine(browser).engine).toBe('cloakbrowser');
+    });
+
     it('does not borrow the shared key when its own seat is merely busy', async () => {
       const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(SESSION_LIMIT); } });
       const browser = await launchStealthOrChromium({ purpose: 'crawler', env: both, deps: d, log: () => {} });
