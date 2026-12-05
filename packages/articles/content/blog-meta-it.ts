@@ -13783,6 +13783,9 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.lpp-prelievo-frontalieri-2026.title': 'Come prelevare il secondo pilastro LPP per i frontalieri',
     'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.',
     'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.tutela-maternita-contributi-svizzeri.title': 'Cassazione tutela la maternità con contributi svizzeri',
+    'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'La pronuncia n. 2204, depositata il 2 febbraio 2026, chiarisce che, in presenza di determinati requisiti, l’indennità di maternità italiana può spettare anche alle lavoratrici residenti in Italia e occupate esclusivamente in Svizzera.',
+    'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaIt;
