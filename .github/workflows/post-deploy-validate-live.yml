@@ -317,6 +317,33 @@ jobs:
           fi
           node scripts/cf-purge-cache.mjs "--files=$purge_urls"
 
+      # The step above purges the home and the sitemap index only. The other
+      # sitemap files the index lists are Pages passthrough (the Worker serves
+      # only EDGE_PUSHED_FILES from R2, and publish-edge-files refreshes those),
+      # so a continuation such as sitemap-jobs-legacy-001.xml kept its previous
+      # copy at the edge for up to s-maxage=86400: right at origin, a day old at
+      # the canonical URL (V1/F15, 2026-12-05). The list is the index-derived
+      # manifest written by the IT finalizer into the sitemaps bundle. The
+      # script re-reads each file from the origin (?v=) and purges nothing until
+      # the origin serves the build's bytes, then purges only the files whose
+      # edge copy still differs. Fail-open: a stale sitemap must not fail the
+      # live validation, and an older build without the script or manifest is a
+      # notice.
+      - name: Purge stale sitemap files at the edge (changed continuations only)
+        if: steps.propagation.outcome == 'success'
+        continue-on-error: true
+        env:
+          CF_ZONE_ID: 435c32ec15993fe826d2bb5eb62d3d43
+          LIVE_BASE_URL: https://frontaliereticino.ch
+        run: |
+          set -euo pipefail
+          if [ ! -f scripts/ci/purge-stale-sitemap-edge.mjs ]; then
+            echo "::notice::scripts/ci/purge-stale-sitemap-edge.mjs is not in this build (SHA predates it) — no sitemap purge"
+            exit 0
+          fi
+          node scripts/ci/purge-stale-sitemap-edge.mjs --purge \
+            --manifest=/tmp/sitemaps-bundle/sitemap-edge-manifest.json
+
       - name: Verify CDN-offloaded bundle serves live
         id: cdn-gate
         env:
