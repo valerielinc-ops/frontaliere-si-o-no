@@ -34,6 +34,7 @@ import {
 } from './lib/dedicated-crawler-common.mjs';
 import {
   parseGracePublicationLabel,
+  parseGraceHoteljobEntries,
   selectGraceDescription,
   parseDeclaredJobTotal,
   reconcileGraceListings,
@@ -41,6 +42,7 @@ import {
   resolveGraceJobBody,
   clearGraceInventedSlots,
 } from './lib/grace-job-parser.mjs';
+import { htmlToTextLines } from './lib/html-to-text-lines.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { getCompanyDefaults } from './lib/crawler-location-config.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
@@ -652,6 +654,7 @@ function mergeJobs(discoveredJobs) {
     const merged = {
       ...prev,
       ...job,
+      url: prev.url || job.url,
       ...mergeSourcePostingDates(prev, job),
       titleByLocale: mergeLocaleTextMap(prev.titleByLocale, job.titleByLocale, 3),
       descriptionByLocale: mergeLocaleTextMap(prev.descriptionByLocale, job.descriptionByLocale, 30, job.sourceLang),
@@ -683,11 +686,47 @@ function mergeJobs(discoveredJobs) {
 // Main
 // ──────────────────────────────────────────────────────────────
 
+export function buildGraceHoteljobSnapshot(html, existing) {
+  const priorById = new Map(existing.filter(isTargetJob).map((job) => [
+    String(job.url || '').match(/(?:-|\/)(\d+)(?:[?#].*)?$/)?.[1],
+    job,
+  ]));
+  return parseGraceHoteljobEntries(html).map((entry) => {
+    const prior = priorById.get(entry.id);
+    const detailUrl = `https://hoteljob.ch/job/${entry.id}`;
+    const description = [entry.tasksHeading, entry.tasks, entry.profileHeading, entry.profile]
+      .map(htmlToTextLines)
+      .filter(Boolean)
+      .join('\n\n');
+    if (!meetsSourceBodyFloor(description) && !prior) {
+      throw new Error(`Grace Hoteljob entry ${entry.id} has no usable source text`);
+    }
+    const job = buildJobFromDetail({
+      title: entry.positionTitle,
+      href: prior?.url || detailUrl,
+      empType: Array.isArray(entry.employment) ? entry.employment.join(' ') : '',
+    }, { description });
+    return {
+      ...job,
+      applyUrl: detailUrl,
+      ...sourcePostingDateFields(typeof entry.date === 'string' ? entry.date.slice(0, 10) : ''),
+    };
+  });
+}
+
+async function fetchGraceHoteljobSnapshot() {
+  const url = 'https://hoteljob.ch/company/grace-la-margna-st-moritz';
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: 'error' });
+  if (!response.ok) throw new Error(`Grace Hoteljob profile returned HTTP ${response.status}`);
+  const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
+  return buildGraceHoteljobSnapshot(await response.text(), existing);
+}
+
 async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'grace');
   console.log(`\n🏨 Grace La Margna St. Moritz — Dedicated Job Crawler`);
-  console.log(`   Source: hotelcareer.com (Playwright browser-based)`);
+  console.log('   Source: Hoteljob.ch (Hotelcareer employer profile)');
   console.log(`   Company key: ${COMPANY_KEY}\n`);
 
   // Validate adapter
@@ -697,17 +736,13 @@ async function main() {
     process.exit(0);
   }
 
-  // Phase 1 — Discover listings
-  console.log('═══════════════════════════════════════');
-  console.log('Phase 1: Discover listings');
-  console.log('═══════════════════════════════════════');
-  const listings = await discoverListings();
-
-  // Phase 2 — Fetch detail pages
-  console.log('\n═══════════════════════════════════════');
-  console.log('Phase 2: Fetch job details');
-  console.log('═══════════════════════════════════════');
-  const jobs = await fetchJobDetails(listings);
+  let jobs;
+  try {
+    jobs = await fetchGraceHoteljobSnapshot();
+  } catch (error) {
+    console.warn(`Hoteljob profile unavailable: ${error.message}. Checking the Hotelcareer listing.`);
+    jobs = await fetchJobDetails(await discoverListings());
+  }
 
   console.log(`\n📊 Detail results: ${jobs.length} jobs built`);
 
