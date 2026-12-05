@@ -13781,6 +13781,9 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.lpp-prelievo-frontalieri-2026.title': 'Wie Grenzgänger die zweite Säule (BVG) beziehen können',
     'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Männer: Referenzalter 65 Jahre. Für Frauen ist der Übergang auf 65 Jahre bis 2028 vorgesehen.',
     'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.tutela-maternita-contributi-svizzeri.title': 'Kassationsgerichtshof schützt Mutterschaft mit Schweizer Beiträgen',
+    'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'Die Entscheidung Nr. 2204, die am 2. Februar 2026 hinterlegt wurde, stellt klar, dass das italienische Mutterschaftsgeld unter bestimmten Voraussetzungen auch Arbeitnehmerinnen zustehen kann, die in Italien wohnen und ausschließlich in der Schweiz beschäftigt sind.',
+    'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaDe;
