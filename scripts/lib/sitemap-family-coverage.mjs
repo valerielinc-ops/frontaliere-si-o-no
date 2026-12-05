@@ -92,6 +92,20 @@ export const SITEMAP_FAMILY_RETENTION_FAMILIES = Object.freeze([
 const RETENTION_ERROR_SAMPLE = 5;
 
 /**
+ * Left-out receipt: what makes retention evidence a statement about the rule.
+ * Each low-yield plugin writes, for every language, the URLs its rule decided
+ * `left-out` into `dist/assets/sitemap-left-out-<family>-<locale>.json`; the
+ * evidence builder accepts a removed URL only if it is listed there. A URL the
+ * rule kept (an impression, a fresh page, dormant evidence) and that a bug then
+ * dropped from the sitemap is not in the receipt and so gets no retention entry.
+ */
+export const SITEMAP_LEFT_OUT_RECEIPT_KIND = 'sitemap-left-out-receipt';
+export const SITEMAP_LEFT_OUT_RECEIPT_VERSION = 1;
+export function sitemapLeftOutReceiptName(family, locale) {
+  return `sitemap-left-out-${family}-${locale}.json`;
+}
+
+/**
  * Keep the family-count ratchet inside the same ownership boundary as the
  * publisher sitemap validator. Article URLs are refreshed and served by the
  * corpus repo, so their local copies cannot prove this site's coverage.

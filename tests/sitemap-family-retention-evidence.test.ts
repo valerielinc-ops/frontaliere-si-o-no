@@ -19,9 +19,16 @@ import {
 import {
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_REASON,
+  SITEMAP_LEFT_OUT_RECEIPT_KIND,
   evaluateSitemapFamilyCoverage,
+  sitemapLeftOutReceiptName,
 } from '../scripts/lib/sitemap-family-coverage.mjs';
 import { readSitemapFamilyRetentionEvidence } from '../scripts/ci/publisher-fast-gate.mjs';
+import {
+  createLowYieldSitemapRule,
+  type LowYieldSitemapEvidence,
+} from '../build-plugins/shared/lowYieldSitemapPolicy';
+import { writeLowYieldLeftOutReceipts } from '../build-plugins/shared/lowYieldLeftOutReceipt';
 
 const NO_DECLARATIONS = { version: 1, decreases: [] };
 const ORIGIN = 'https://frontaliereticino.ch';
@@ -266,6 +273,19 @@ describe('retention evidence builder', () => {
     return root;
   }
 
+  /** The receipt the plugin writes: the URLs the rule decided `left-out`, per family and language. */
+  function receipts(spec: Record<string, string[]>, family = 'events'): string {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'left-out-receipts-'));
+    roots.push(root);
+    for (const locale of ['it', 'en', 'de', 'fr']) {
+      fs.writeFileSync(path.join(root, sitemapLeftOutReceiptName(family, locale)), JSON.stringify({
+        schemaVersion: 1, kind: SITEMAP_LEFT_OUT_RECEIPT_KIND, complete: true, family, locale, urls: spec[locale] ?? [],
+      }));
+    }
+    return root;
+  }
+  const itAll = [`${ORIGIN}/eventi/b/`, `${ORIGIN}/eventi/c/`, `${ORIGIN}/eventi/d/`];
+
   const prev = snapshot({ 'sitemap-eventi-storici.xml': [`${ORIGIN}/eventi/a/`, `${ORIGIN}/eventi/b/`, `${ORIGIN}/eventi/c/`, `${ORIGIN}/eventi/d/`] });
   const curr = snapshot({ 'sitemap-eventi-storici.xml': [`${ORIGIN}/eventi/a/`] });
 
@@ -276,7 +296,7 @@ describe('retention evidence builder', () => {
       'eventi/c/index.html': page(`${ORIGIN}/eventi/c`),
       'eventi/d/index.html': page(`${ORIGIN}/eventi/d/`),
     });
-    const out = buildSitemapFamilyRetentionEvidence({ previousSnapshot: prev, currentSnapshot: curr, distDir: root });
+    const out = buildSitemapFamilyRetentionEvidence({ previousSnapshot: prev, currentSnapshot: curr, distDir: root, leftOutDir: receipts({ it: itAll }) });
     expect(out).toMatchObject({ schemaVersion: 1, kind: 'sitemap-family-retention-evidence', complete: true, notRetained: [] });
     expect(out.entries).toHaveLength(3);
     expect(out.entries[0]).toEqual({
@@ -295,7 +315,7 @@ describe('retention evidence builder', () => {
       'eventi/c/index.html': page(`${ORIGIN}/eventi/c/`, '<meta name="robots" content="noindex,follow">'),
       'eventi/d/index.html': page(`${ORIGIN}/eventi/altro/`),
     });
-    const out = buildSitemapFamilyRetentionEvidence({ previousSnapshot: prev, currentSnapshot: curr, distDir: root });
+    const out = buildSitemapFamilyRetentionEvidence({ previousSnapshot: prev, currentSnapshot: curr, distDir: root, leftOutDir: receipts({ it: itAll }) });
     expect(out.entries).toEqual([]);
     expect(out.notRetained.map((item: { reason: string }) => item.reason).sort()).toEqual([
       'page canonical is not the page itself',
@@ -308,9 +328,10 @@ describe('retention evidence builder', () => {
     const p = snapshot({ 'sitemap-eventi-storici.xml': [`${ORIGIN}/eventi/a/`, `${ORIGIN}/en/events/b/`] });
     const c = snapshot({ 'sitemap-eventi-storici.xml': [`${ORIGIN}/eventi/a/`] });
     const root = dist({ 'en/events/b/index.html': page(`${ORIGIN}/en/events/b/`) });
-    const en = buildSitemapFamilyRetentionEvidence({ previousSnapshot: p, currentSnapshot: c, distDir: root, locale: 'en' });
+    const leftOutDir = receipts({ en: [`${ORIGIN}/en/events/b/`] });
+    const en = buildSitemapFamilyRetentionEvidence({ previousSnapshot: p, currentSnapshot: c, distDir: root, locale: 'en', leftOutDir });
     expect(en.entries).toHaveLength(1);
-    const italian = buildSitemapFamilyRetentionEvidence({ previousSnapshot: p, currentSnapshot: c, distDir: root, locale: 'it' });
+    const italian = buildSitemapFamilyRetentionEvidence({ previousSnapshot: p, currentSnapshot: c, distDir: root, locale: 'it', leftOutDir });
     expect(italian.entries).toEqual([]);
     expect(italian.notRetained).toEqual([]);
   });
@@ -319,7 +340,7 @@ describe('retention evidence builder', () => {
     const p = snapshot({ 'sitemap-orphan-landings.xml': [`${ORIGIN}/o/1/`, `${ORIGIN}/o/2/`] });
     const c = snapshot({ 'sitemap-orphan-landings.xml': [`${ORIGIN}/o/1/`] });
     const root = dist({ 'o/2/index.html': page(`${ORIGIN}/o/2/`) });
-    const out = buildSitemapFamilyRetentionEvidence({ previousSnapshot: p, currentSnapshot: c, distDir: root });
+    const out = buildSitemapFamilyRetentionEvidence({ previousSnapshot: p, currentSnapshot: c, distDir: root, leftOutDir: receipts({ it: [`${ORIGIN}/o/2/`] }, 'orphan-landings') });
     expect(out.entries).toEqual([]);
   });
 
@@ -332,5 +353,159 @@ describe('retention evidence builder', () => {
     expect(hasSelfCanonical('<link rel="canonical" href="/x/">', `${ORIGIN}/x/`)).toBe(true);
     expect(hasSelfCanonical('<head></head>', `${ORIGIN}/x/`)).toBe(false);
     expect(hasSelfCanonical(`<link rel="canonical" href="${ORIGIN}/x/"><link rel="canonical" href="${ORIGIN}/y/">`, `${ORIGIN}/x/`)).toBe(false);
+  });
+});
+
+describe('retention evidence is bound to the low-yield decision', () => {
+  const roots: string[] = [];
+  afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true }); });
+  const NOW = Date.parse('2026-12-05T00:00:00Z');
+  const daysAgo = (n: number) => NOW - n * 86_400_000;
+
+  const page = (url: string) =>
+    `<!doctype html><html><head><meta name="robots" content="index,follow"><link rel="canonical" href="${url}"></head><body>ok</body></html>`;
+
+  /** Run the REAL rule, write the REAL receipts, build the evidence, ask the gate. */
+  function scenario(opts: { impressed: string[]; firstSeenDaysAgo: Record<string, number>; before: string[]; after: string[]; family?: string; sitemap?: string }) {
+    const family = opts.family ?? 'events';
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-retention-'));
+    roots.push(root);
+    const dist = path.join(root, 'dist');
+    for (const url of opts.before) {
+      const file = path.join(dist, new URL(url).pathname.replace(/^\/+/, ''), 'index.html');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, page(url));
+    }
+    const evidence: LowYieldSitemapEvidence = {
+      demand: { active: true, hasImpressions: (paths) => paths.some((p) => opts.impressed.includes(p)) },
+      firstSeenMs: (p) => (opts.firstSeenDaysAgo[p] === undefined ? undefined : daysAgo(opts.firstSeenDaysAgo[p])),
+      nowMs: NOW,
+    };
+    const rule = createLowYieldSitemapRule('eventi-storici', evidence);
+    const kept = opts.before.filter((url) => rule.keeps([new URL(url).pathname]));
+    writeLowYieldLeftOutReceipts({ distDir: dist, family, leftOutPaths: rule.leftOutPaths });
+    // `after` is what the sitemap really lists: normally `kept`, but a bug can drop more.
+    const sitemap = opts.sitemap ?? (family === 'events' ? 'sitemap-eventi-storici.xml' : 'sitemap-profession-cantons.xml');
+    const previous = snapshot({ [sitemap]: opts.before });
+    const current = snapshot({ [sitemap]: opts.after });
+    const retention = buildSitemapFamilyRetentionEvidence({
+      previousSnapshot: previous, currentSnapshot: current, distDir: dist, leftOutDir: path.join(dist, 'assets'),
+    });
+    return { kept, retention, result: evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, retention) };
+  }
+
+  const urlOf = (slug: string) => `${ORIGIN}/eventi/${slug}/`;
+  const before = ['keep-1', 'impressed', 'old-1', 'old-2'].map(urlOf);
+
+  it('a removed URL the rule LEFT OUT, with an intact indexable page, is accepted', () => {
+    const { kept, result, retention } = scenario({
+      impressed: ['/eventi/keep-1/'],
+      firstSeenDaysAgo: { '/eventi/keep-1/': 400, '/eventi/impressed/': 400, '/eventi/old-1/': 400, '/eventi/old-2/': 400 },
+      before,
+      after: [urlOf('keep-1')],
+      // the sitemap as the rule wrote it is kept only: nothing else
+    });
+    // keep-1 has an impression; impressed has none in this scenario, so only keep-1 stays
+    expect(kept).toEqual([urlOf('keep-1')]);
+    expect(retention.entries.map((entry: { url: string }) => entry.url)).toEqual([urlOf('impressed'), urlOf('old-1'), urlOf('old-2')]);
+    expect(result.regressions).toEqual([]);
+    expect(result.retained).toHaveLength(1);
+  });
+
+  it('a removed URL WITH a Search Console impression, page intact and indexable, is REFUSED', () => {
+    // The rule kept 'impressed' (impression) and a bug dropped it from the sitemap anyway.
+    const { kept, result, retention } = scenario({
+      impressed: ['/eventi/impressed/'],
+      firstSeenDaysAgo: { '/eventi/keep-1/': 400, '/eventi/impressed/': 400, '/eventi/old-1/': 400, '/eventi/old-2/': 400 },
+      before,
+      after: [urlOf('keep-1')],
+    });
+    expect(kept).toContain(urlOf('impressed'));
+    // no entry for it, although its page is in dist, index, canonical on itself
+    expect(retention.entries.map((entry: { url: string }) => entry.url)).not.toContain(urlOf('impressed'));
+    expect(retention.notRetained).toContainEqual({
+      family: 'events', url: urlOf('impressed'), reason: 'the low-yield rule did not leave this URL out',
+    });
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+    expect(result.retentionEvidenceErrors.join('\n')).toContain('no retention evidence');
+  });
+
+  it('a fresh URL dropped by a bug is refused too (kept by the 30-day window)', () => {
+    const { result } = scenario({
+      impressed: [],
+      firstSeenDaysAgo: { '/eventi/keep-1/': 400, '/eventi/impressed/': 5, '/eventi/old-1/': 400, '/eventi/old-2/': 400 },
+      before,
+      after: [urlOf('keep-1')],
+    });
+    expect(result.regressions).toHaveLength(1);
+  });
+
+  it('no receipt at all (artifact missing) refuses everything: fail closed', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bound-retention-'));
+    roots.push(root);
+    for (const url of before) {
+      const file = path.join(root, new URL(url).pathname.replace(/^\/+/, ''), 'index.html');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, page(url));
+    }
+    const previous = snapshot({ 'sitemap-eventi-storici.xml': before });
+    const current = snapshot({ 'sitemap-eventi-storici.xml': [urlOf('keep-1')] });
+    const none = buildSitemapFamilyRetentionEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: root });
+    expect(none.entries).toEqual([]);
+    expect(none.notRetained.every((item: { reason: string }) => item.reason.startsWith('no left-out receipt'))).toBe(true);
+    expect(evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, none).regressions).toHaveLength(1);
+    // a receipt of another schema or family is no receipt either
+    fs.mkdirSync(path.join(root, 'rc'));
+    fs.writeFileSync(path.join(root, 'rc', sitemapLeftOutReceiptName('events', 'it')), JSON.stringify({
+      schemaVersion: 2, kind: SITEMAP_LEFT_OUT_RECEIPT_KIND, complete: true, family: 'events', locale: 'it', urls: before,
+    }));
+    const wrong = buildSitemapFamilyRetentionEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: root, leftOutDir: path.join(root, 'rc') });
+    expect(wrong.entries).toEqual([]);
+  });
+
+  it('profession-cantons: same binding, a low-yield URL passes and an impressed one fails', () => {
+    const prof = (slug: string) => `${ORIGIN}/lavoro-zurigo-${slug}/`;
+    const profBefore = ['a', 'b', 'c'].map(prof);
+    const old = { '/lavoro-zurigo-a/': 400, '/lavoro-zurigo-b/': 400, '/lavoro-zurigo-c/': 400 };
+    const ok = scenario({ impressed: [], firstSeenDaysAgo: old, before: profBefore, after: [prof('a')], family: 'profession-cantons' });
+    // all three are left out by the rule; the sitemap still lists a, so b and c are the removed URLs
+    expect(ok.retention.entries.map((entry: { url: string }) => entry.url)).toEqual([prof('b'), prof('c')]);
+    expect(ok.result.regressions).toEqual([]);
+    expect(ok.result.retained).toHaveLength(1);
+    // the same receipts cannot excuse an emptied family
+    const emptied = scenario({ impressed: [], firstSeenDaysAgo: old, before: profBefore, after: [], family: 'profession-cantons' });
+    expect(emptied.result.retained).toEqual([]);
+    expect(emptied.result.regressions).toHaveLength(1);
+    const kept = scenario({ impressed: ['/lavoro-zurigo-a/'], firstSeenDaysAgo: old, before: profBefore, after: [prof('a')], family: 'profession-cantons' });
+    expect(kept.retention.entries.map((entry: { url: string }) => entry.url)).toEqual([prof('b'), prof('c')]);
+    expect(kept.result.retained).toHaveLength(1);
+    const buggy = scenario({ impressed: ['/lavoro-zurigo-b/'], firstSeenDaysAgo: old, before: profBefore, after: [prof('a')], family: 'profession-cantons' });
+    expect(buggy.result.retained).toEqual([]);
+    expect(buggy.result.regressions).toHaveLength(1);
+  });
+
+  it('the rule records the current path of every left-out URL, and only those', () => {
+    const rule = createLowYieldSitemapRule('x', {
+      demand: { active: true, hasImpressions: (paths) => paths.includes('/seen/') },
+      firstSeenMs: (p) => (p === '/fresh/' ? daysAgo(2) : daysAgo(400)),
+      nowMs: NOW,
+    });
+    expect(rule.keeps(['/seen/'])).toBe(true);
+    expect(rule.keeps(['/fresh/'])).toBe(true);
+    expect(rule.keeps(['/gone-1/', '/legacy/'])).toBe(false);
+    expect(rule.keeps(['/gone-2/'])).toBe(false);
+    expect(rule.leftOutPaths).toEqual(['/gone-1/', '/gone-2/']);
+  });
+
+  it('the receipt writer always writes all four languages, one URL list each', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'receipt-writer-'));
+    roots.push(root);
+    expect(writeLowYieldLeftOutReceipts({ distDir: root, family: 'events', leftOutPaths: ['/eventi/a/', '/en/events/b/', '/de/x/'] })).toBe(3);
+    const read = (locale: string) => JSON.parse(fs.readFileSync(path.join(root, 'assets', sitemapLeftOutReceiptName('events', locale)), 'utf8'));
+    expect(read('it').urls).toEqual([`${ORIGIN}/eventi/a/`]);
+    expect(read('en').urls).toEqual([`${ORIGIN}/en/events/b/`]);
+    expect(read('de').urls).toEqual([`${ORIGIN}/de/x/`]);
+    expect(read('fr')).toMatchObject({ kind: 'sitemap-left-out-receipt', complete: true, family: 'events', locale: 'fr', urls: [] });
   });
 });

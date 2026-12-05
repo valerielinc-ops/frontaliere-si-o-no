@@ -13,7 +13,10 @@ import {
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
   SITEMAP_FAMILY_RETENTION_FAMILIES,
   SITEMAP_FAMILY_RETENTION_REASON,
+  SITEMAP_LEFT_OUT_RECEIPT_KIND,
+  SITEMAP_LEFT_OUT_RECEIPT_VERSION,
   sitemapFamilyUrlDifferences,
+  sitemapLeftOutReceiptName,
 } from '../lib/sitemap-family-coverage.mjs';
 import { readAttr, scanMarkupStartTags } from '../lib/html-attr.mjs';
 
@@ -199,15 +202,52 @@ export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnap
  * entry, so the gate cannot cover it (it needs a bridge entry or an exact
  * declaration) and a page that was really lost is never covered by this receipt.
  * `complete` only says that the builder read the whole dist.
+ *
+ * Binding to the rule: a removed URL also needs to be listed in the left-out
+ * receipt the plugin wrote for its family and language (`leftOutDir`,
+ * `sitemap-left-out-<family>-<locale>.json`, URLs the rule decided `left-out`).
+ * A URL the rule KEPT (a Search Console impression, a fresh page, dormant
+ * evidence) that a bug dropped from the sitemap is not in the receipt, so it
+ * gets no entry even though its page is intact. No receipt, no entry.
  */
-export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentSnapshot, distDir, distReader, locale }) {
+export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentSnapshot, distDir, distReader, locale, leftOutDir }) {
   const reader = distReader ?? createDirectoryDistReader(distDir);
   const entries = [];
   const notRetained = [];
+  const receipts = new Map();
+  const leftOutFor = (family, urlLocale_) => {
+    const key = `${family}\0${urlLocale_}`;
+    if (receipts.has(key)) return receipts.get(key);
+    let urls = null;
+    if (leftOutDir) {
+      try {
+        const receipt = JSON.parse(fs.readFileSync(path.join(leftOutDir, sitemapLeftOutReceiptName(family, urlLocale_)), 'utf8'));
+        if (receipt?.kind === SITEMAP_LEFT_OUT_RECEIPT_KIND
+          && receipt.schemaVersion === SITEMAP_LEFT_OUT_RECEIPT_VERSION
+          && receipt.complete === true
+          && receipt.family === family
+          && receipt.locale === urlLocale_
+          && Array.isArray(receipt.urls)) {
+          urls = new Set(receipt.urls.map(String));
+        }
+      } catch { /* absent or unreadable: no receipt */ }
+    }
+    receipts.set(key, urls);
+    return urls;
+  };
   for (const family of SITEMAP_FAMILY_RETENTION_FAMILIES) {
     for (const url of familyRemovedUrls(previousSnapshot, currentSnapshot, family)) {
       if (locale && urlLocale(url) !== locale) continue;
       if (isExternallyServedUrl(url)) continue;
+      const leftOut = leftOutFor(family, urlLocale(url));
+      if (!leftOut) {
+        notRetained.push({ family, url, reason: 'no left-out receipt for this family and language' });
+        continue;
+      }
+      if (!leftOut.has(url)) {
+        notRetained.push({ family, url, reason: 'the low-yield rule did not leave this URL out' });
+        continue;
+      }
       const candidate = routeCandidates(url).find((relative) => reader.exists(relative));
       if (!candidate) {
         notRetained.push({ family, url, reason: 'page file is absent from dist' });
@@ -279,6 +319,7 @@ function main() {
       distDir: args.dist,
       ...(args['dist-tar'] !== undefined ? { distReader: createTarDistReader(args['dist-tar']) } : {}),
       ...(args.locale !== undefined ? { locale: args.locale } : {}),
+      ...(args['left-out-dir'] !== undefined ? { leftOutDir: args['left-out-dir'] } : {}),
     };
     result = buildSitemapFamilyBridgeEvidence(common);
     if (args['retention-out'] !== undefined) {

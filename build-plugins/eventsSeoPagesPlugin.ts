@@ -66,6 +66,7 @@ import { staticPagesFlushed } from './shared/buildSignals';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { dedupeUrlsetXmlByLoc } from './shared/sitemapUrlsetDedupe';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
 import {
   LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS,
   createLowYieldSitemapRule,
@@ -4877,7 +4878,16 @@ export function buildHistoricalSitemap(
    * < 30 days ago, or an event that ended < 7 days ago. The archive pages
    * (page 1 of the hub) are structural entry points and are always listed.
    */
-  lowYield?: { readonly rule: LowYieldSitemapRule; readonly nowMs: number },
+  lowYield?: {
+    readonly rule: LowYieldSitemapRule;
+    readonly nowMs: number;
+    /**
+     * Known former URLs of a detail page, keyed by its current path (the
+     * slug-migration and `previousRoutes` bridges the build already emits). An
+     * impression on one of them keeps the current URL listed.
+     */
+    readonly legacyPaths?: ReadonlyMap<string, readonly string[]>;
+  },
 ): string {
   const entries: string[] = [];
   // Only page 1 of the archive is advertised (P1 noindex plan,
@@ -4892,7 +4902,10 @@ export function buildHistoricalSitemap(
     }
     const kept = lowYieldSitemapLocales(
       LOCALES,
-      (locale) => [pathForEventDetail(locale, entry.comune, entry.slug, entry.canton)],
+      (locale) => {
+        const current = pathForEventDetail(locale, entry.comune, entry.slug, entry.canton);
+        return [current, ...(lowYield.legacyPaths?.get(current) ?? [])];
+      },
       lowYield.rule,
       { changedAtMs: lowYieldEventEndedMs(entry.event), windowDays: LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS },
     );
@@ -5706,6 +5719,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       // Event JSON-LD. The archive index supplies the inbound links that the
       // live listings cannot provide after these events expire.
       const historicalDetailEntries: HistoricalDetailEntry[] = [];
+      const historicalLegacyPaths = new Map<string, string[]>();
       for (const [canton, events] of pastEventsByCanton) {
         const byComune = groupByComune(events) as Map<string, SiteEvent[]>;
         const otherEvents = events.filter((event) => !event.comune);
@@ -5739,6 +5753,18 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
           }
           const pastSlugMigrations = changedEventSlugMigrations(list, canton, comune, pastSlugFor, reservedBaseSlugs);
           const pastHistoricalMigrations = historicalEventSlugMigrations(list, canton, comune, pastSlugFor);
+          // Former URLs of these archived pages (low-yield rule probes). Built
+          // for every language, before the shard gate below, like the sitemap.
+          for (const migration of [...pastSlugMigrations, ...pastHistoricalMigrations]) {
+            for (const locale of LOCALES) {
+              const fromPath = pathForEventDetail(locale, migration.fromComune || migration.comune, migration.fromSlug, migration.fromCanton || migration.canton);
+              const toPath = pathForEventDetail(locale, migration.comune, migration.toSlug, migration.canton);
+              if (fromPath === toPath) continue;
+              const known = historicalLegacyPaths.get(toPath);
+              if (!known) historicalLegacyPaths.set(toPath, [fromPath]);
+              else if (!known.includes(fromPath)) known.push(fromPath);
+            }
+          }
           for (const locale of LOCALES) {
             // Same shard gate as the main render loop above.
             if (!shouldEmitLocale(locale)) { skippedLocaleRenders += 1; continue; }
@@ -5827,10 +5853,12 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         'eventi-storici',
         lowYieldSitemapEvidenceFrom(getTrafficEvidenceFilter(rootDir), lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
       );
-      const lowYieldHistorical = { rule: lowYieldRule, nowMs: lowYieldSitemapNowMs(BUILD_DATE_STAMP) };
+      const lowYieldHistorical = { rule: lowYieldRule, nowMs: lowYieldSitemapNowMs(BUILD_DATE_STAMP), legacyPaths: historicalLegacyPaths };
       const historicalSitemapXml = buildHistoricalSitemap(historicalSitemapEntries, historicalArchivePageCount, lowYieldHistorical);
       console.log(`\x1b[36m[events-pages]\x1b[0m ${lowYieldRule.summary()}`);
       fs.mkdirSync(distDir, { recursive: true });
+      // Receipt of the rule's `left-out` decisions for the coverage ratchet.
+      writeLowYieldLeftOutReceipts({ distDir, family: 'events', leftOutPaths: lowYieldRule.leftOutPaths });
       fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
       if (historicalArchivePageCount > 0) {
         fs.writeFileSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), historicalSitemapXml, 'utf-8');

@@ -15,6 +15,7 @@ import np from 'node:path';
 
 import { BASE_URL, BUILD_DATE_STAMP, MIN_INDEXABLE_WORDS, countHtmlBodyWords, DRIVEBY_AD_SNIPPET } from './constants';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
 import {
   createLowYieldSitemapRule,
   lowYieldSitemapEvidenceFrom,
@@ -681,6 +682,8 @@ export async function emitProfessionCantonPages(opts: { rootDir: string; distDir
   result.sitemapPaths = result.emittedPaths.filter((p) => lowYieldRule.keeps([p]));
   // eslint-disable-next-line no-console
   console.log(`[profession-cantons] ${lowYieldRule.summary()}`);
+  // Receipt of the rule's `left-out` decisions for the coverage ratchet.
+  writeLowYieldLeftOutReceipts({ distDir: opts.distDir, family: 'profession-cantons', leftOutPaths: lowYieldRule.leftOutPaths });
   if (result.sitemapPaths.length > 0) {
     fs.writeFileSync(np.join(opts.distDir, SITEMAP_FILE), buildSitemap(result.sitemapPaths, dateStamp), 'utf-8');
     patchSitemapIndex(opts.distDir, dateStamp);

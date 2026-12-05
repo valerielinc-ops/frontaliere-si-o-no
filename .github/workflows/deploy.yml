@@ -1740,6 +1740,33 @@ jobs:
           if-no-files-found: error
           overwrite: true
 
+      # Receipts of the URLs the low-yield sitemap rule left out (events,
+      # profession-cantons): the publisher fast gate needs them to accept a
+      # sitemap decrease as "left out by the rule, page still served". They sit
+      # in dist/assets, which the shard prune below removes, so they are never
+      # published; the IT leg reads them in its own prep step instead.
+      - name: Upload sitemap left-out receipts
+        id: upload-sitemap-left-out-receipts
+        if: success() && matrix.locale != 'it'
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: sitemap-left-out-${{ matrix.locale }}-${{ github.run_id }}
+          path: dist/assets/sitemap-left-out-*-${{ matrix.locale }}.json
+          retention-days: 8
+          if-no-files-found: warn
+
+      - name: Retry upload sitemap left-out receipts
+        id: upload-sitemap-left-out-receipts-retry
+        if: success() && matrix.locale != 'it' && steps.upload-sitemap-left-out-receipts.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: sitemap-left-out-${{ matrix.locale }}-${{ github.run_id }}
+          path: dist/assets/sitemap-left-out-*-${{ matrix.locale }}.json
+          retention-days: 8
+          if-no-files-found: warn
+          overwrite: true
+
       # The in-build BUILD_LOCALE filter only gates WriteCollector writes;
       # direct-fs.writeFileSync emitters (redirect/bridge/weather/alias) still
       # write every locale. This removes the non-owned locale output the same

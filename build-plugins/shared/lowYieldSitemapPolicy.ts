@@ -123,6 +123,12 @@ export interface LowYieldSitemapRule {
   /** Total `<loc>` kept and left out so far. */
   readonly listed: number;
   readonly leftOut: number;
+  /**
+   * The current path (`paths[0]`) of every URL decided `left-out`, in decision
+   * order. This is what the build receipt for the coverage ratchet is made of:
+   * a removed URL is accepted as "left out by the rule" only if it is listed here.
+   */
+  readonly leftOutPaths: readonly string[];
   /** One log line in the shape of F4's `Expired sitemap per-language rule`. */
   summary(): string;
 }
@@ -141,14 +147,17 @@ export function createLowYieldSitemapRule(family: string, evidence: LowYieldSite
     'unknown-age': 0,
     'left-out': 0,
   };
+  const leftOutPaths: string[] = [];
   return {
     family,
     keeps(paths, recentChange) {
       const decision = lowYieldSitemapDecision(paths, evidence, recentChange);
       counts[decision.reason] += 1;
+      if (!decision.keep && paths.length > 0) leftOutPaths.push(paths[0]);
       return decision.keep;
     },
     counts,
+    leftOutPaths,
     get listed() { return listedCount(counts); },
     get leftOut() { return counts['left-out']; },
     summary() {

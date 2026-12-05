@@ -24,6 +24,7 @@ import {
 import { buildGscDemandEvidence } from '../build-plugins/shared/trafficEvidenceFilter';
 import { salaryHubLegacyPaths } from '../build-plugins/salaryHubPlugin';
 import { legacyItalianCityFuelPaths } from '../build-plugins/fuelDailyPagesPlugin';
+import { buildHistoricalSitemap, pathForEventDetail } from '../build-plugins/eventsSeoPagesPlugin';
 
 const NOW = Date.parse('2026-12-04T00:00:00Z');
 const daysAgo = (n: number) => NOW - n * 86_400_000;
@@ -238,6 +239,36 @@ describe('impressions on a known legacy path keep the current URL listed', () =>
       .toEqual(['/en/fuel-prices-switzerland/italy/como/today/']);
     // a Swiss page is not an Italian-city page
     expect(legacyItalianCityFuelPaths('/prezzi-benzina/lugano/oggi/')).toEqual([]);
+  });
+
+  it('events archive: a slug-migration or previousRoutes URL with an impression keeps the page in the languages that have it', () => {
+    const entry = { canton: 'TI', comune: 'Lugano', slug: 'concerto-nuovo', event: { startDate: '2026-01-01' } };
+    const current = (l: 'it' | 'en' | 'de' | 'fr') => pathForEventDetail(l, 'Lugano', 'concerto-nuovo', 'TI');
+    const oldIt = pathForEventDetail('it', 'Lugano', 'concerto-vecchio', 'TI');
+    const firstSeen = Object.fromEntries((['it', 'en', 'de', 'fr'] as const).map((l) => [current(l), daysAgo(31)]));
+    const mk = (impressed: string[]) => ({
+      rule: createLowYieldSitemapRule('eventi-storici', {
+        demand: { active: true, hasImpressions: (paths) => paths.some((p) => impressed.includes(p)) },
+        firstSeenMs: (p) => firstSeen[p],
+        nowMs: NOW,
+      }),
+      nowMs: NOW,
+      legacyPaths: new Map<string, string[]>([[current('it'), [oldIt]]]),
+    });
+    // no impression anywhere: the page leaves the sitemap in every language
+    expect(buildHistoricalSitemap([entry], 0, mk([]))).not.toContain('concerto-nuovo');
+    // an impression on the OLD Italian URL keeps the Italian page (and only it: the other
+    // languages have no known legacy URL, and the hreflang group shrinks to the kept one)
+    const xml = buildHistoricalSitemap([entry], 0, mk([oldIt]));
+    expect(xml).toContain(`<loc>https://frontaliereticino.ch${current('it')}</loc>`);
+    expect(xml).not.toContain(`<loc>https://frontaliereticino.ch${current('en')}</loc>`);
+    expect(xml).not.toContain('hreflang="en"');
+  });
+
+  it('events and profession-cantons write the left-out receipt for the coverage ratchet', () => {
+    const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
+    expect(read('build-plugins/eventsSeoPagesPlugin.ts')).toContain("writeLowYieldLeftOutReceipts({ distDir, family: 'events', leftOutPaths: lowYieldRule.leftOutPaths })");
+    expect(read('build-plugins/professionCantonLandings.ts')).toContain("family: 'profession-cantons', leftOutPaths: lowYieldRule.leftOutPaths");
   });
 
   it('both writers pass the legacy paths to the rule', () => {

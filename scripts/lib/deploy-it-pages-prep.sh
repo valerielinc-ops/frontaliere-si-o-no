@@ -2217,6 +2217,7 @@ step_build_sitemap_family_bridge_evidence() {
     printf '%s\n' '{"schemaVersion":1,"kind":"sitemap-family-bridge-evidence","complete":false,"entries":[],"missing":[{"reason":"sitemap snapshot or dist unavailable"}]}' > "$out"
     printf '%s\n' '{"schemaVersion":1,"kind":"sitemap-family-retention-evidence","complete":false,"entries":[],"notRetained":[{"reason":"sitemap snapshot or dist unavailable"}]}' > "$retention_out"
     echo '⚠️ sitemap family bridge evidence incomplete — snapshot or dist unavailable'
+    rm -f dist/assets/sitemap-left-out-*.json 2>/dev/null || true
     return 0
   fi
   node scripts/ci/build-sitemap-family-bridge-evidence.mjs \
@@ -2225,7 +2226,11 @@ step_build_sitemap_family_bridge_evidence() {
     --current /tmp/new-sitemap-urls.json \
     --dist dist \
     --out "$out" \
-    --retention-out "$retention_out"
+    --retention-out "$retention_out" \
+    --left-out-dir dist/assets
+  # The left-out receipts only feed the evidence above: they are not part of the
+  # published site, so they leave dist before it is packed.
+  rm -f dist/assets/sitemap-left-out-*.json
 }
 
 # ── 9. Stage sitemaps bundle (pre-deploy + new + build-id + bridge evidence) ─
