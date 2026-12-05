@@ -11420,7 +11420,7 @@
       "id": "ubs-7f9d6969ca5f",
       "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
       "slugByLocale": {
-        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich",
+        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav",
         "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
         "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
         "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
@@ -11508,7 +11508,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-02T21:18:55.848Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:19:03.882Z"
+      "firstSeenAt": "2026-12-03T21:19:03.882Z",
+      "previousSlugs": [
+        "proxy-voting-securities-specialist-temporary-ubs-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        ]
+      }
     },
     {
       "id": "ubs-b10ec935d699",

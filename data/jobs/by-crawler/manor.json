@@ -43,7 +43,6 @@
         "fr": "Collaborateur/trice caisse (Home & Ménage) 50%"
       },
       "sourceLang": "fr",
-      "needsRetranslation": true,
       "id": "manor-90548360e458",
       "salaryMin": 38800,
       "salaryMax": 59300,
@@ -105,7 +104,6 @@
         "fr": "Employé/e de caisse (Maison & ménage) 50%"
       },
       "sourceLang": "de",
-      "needsRetranslation": true,
       "id": "manor-82f9cb364d43",
       "salaryMin": 38800,
       "salaryMax": 59300,
@@ -8830,7 +8828,6 @@
         "manor-mitarbeiter-in-logistik-100-hochdorf-2-ec75dfa0",
         "manor-mitarbeiter-in-logistik-100-hochdorf-4589b29b",
         "manor-mitarbeiter-in-logistik-100-hochdorf-2-6b1b246c",
-        "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100",
         "manor-mitarbeiter-in-logistik-100-hochdorf-439f1015",
         "manor-mitarbeiter-in-logistik-100-hochdorf-2-1626168f",
         "collaboratore-trice-alla-logistica-100-manor-ag-hochdorf"
@@ -8859,14 +8856,16 @@
         ],
         "en": [
           "manor-mitarbeiter-in-logistik-100-hochdorf",
-          "logistics-employee-100-manor-ag-hochdorf-609096"
+          "logistics-employee-100-manor-ag-hochdorf-609096",
+          "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100"
         ],
         "de": [
           "manor-mitarbeiter-in-logistik-100-hochdorf"
         ],
         "fr": [
           "manor-mitarbeiter-in-logistik-100-hochdorf",
-          "collaborateur-rice-en-logistique-100-manor-ag-hochdorf"
+          "collaborateur-rice-en-logistique-100-manor-ag-hochdorf",
+          "manor-mitarbeiter-in-logistik-100-hochdorf-mitarbeiterin-logistik-100"
         ]
       },
       "firstSeenAt": "2026-08-24T10:34:00.052Z",

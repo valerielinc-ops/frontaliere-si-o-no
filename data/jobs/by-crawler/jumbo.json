@@ -21067,7 +21067,6 @@
           "• Die Kundenkontakt und die Teamarbeit bereiten dir Freude."
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -21159,7 +21158,6 @@
           "• Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team."
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -21245,7 +21243,6 @@
           "• Die Kundenkontakt und die Teamarbeit bereiten dir Freude."
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -21341,7 +21338,6 @@
           "• Am liebsten arbeitest du mit Menschen. In deinem Team – und genauso gern mit der Kundschaft."
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
@@ -21437,7 +21433,6 @@
           "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -21523,7 +21518,6 @@
           "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
         ]
       },
-      "needsRetranslation": true,
       "_enrichedFromDetail": true,
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -21645,7 +21639,7 @@
       "slug": "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea",
       "slugByLocale": {
         "de": "verkaufer-in-food-jumbo-thalwil",
-        "it": "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea",
+        "it": "vendita-prodotti-alimentari-jumbo-thalwil",
         "en": "seller-food-jumbo-thalwil",
         "fr": "vendeur-e-dans-l-alimentation-jumbo-thalwil"
       },
@@ -21709,13 +21703,11 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufer-in-food-jumbo-thalwil",
-        "vendita-prodotti-alimentari-jumbo-thalwil"
+        "verkaufer-in-food-jumbo-thalwil"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufer-in-food-jumbo-thalwil",
-          "vendita-prodotti-alimentari-jumbo-thalwil"
+          "verkaufer-in-food-jumbo-thalwil"
         ]
       },
       "firstSeenAt": "2026-10-06T21:17:46.449Z",
@@ -21806,11 +21798,15 @@
         "it": [
           "verkaufer-in-kassen-services-jumbo-stans",
           "vendita-cassetti-servizi-jumbo-stans"
+        ],
+        "de": [
+          "verkaufer-in-kassen-services-jumbo-stans-iwdkbb"
         ]
       },
       "previousSlugs": [
         "verkaufer-in-kassen-services-jumbo-stans",
-        "vendita-cassetti-servizi-jumbo-stans"
+        "vendita-cassetti-servizi-jumbo-stans",
+        "verkaufer-in-kassen-services-jumbo-stans-iwdkbb"
       ],
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -21836,7 +21832,7 @@
       "slug": "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425",
       "slugByLocale": {
         "de": "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-        "it": "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425",
+        "it": "addetto-a-alle-vendite-admin-kudi-jumbo-stans",
         "en": "associate-sales-admin-kudi-jumbo-stans",
         "fr": "collaborateur-trice-vente-admin-kudi-jumbo-stans"
       },
@@ -21899,13 +21895,11 @@
       },
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-        "addetto-a-alle-vendite-admin-kudi-jumbo-stans"
+        "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-          "addetto-a-alle-vendite-admin-kudi-jumbo-stans"
+          "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans"
         ]
       },
       "firstSeenAt": "2026-10-06T09:18:16.313Z",
@@ -22195,12 +22189,16 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "verkaufer-in-kassen-services-jumbo-stans",
-        "vendita-cassetti-servizi-jumbo-stans-5b9be95181"
+        "vendita-cassetti-servizi-jumbo-stans-5b9be95181",
+        "verkaufer-in-kassen-services-jumbo-stans-05dlzx"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-kassen-services-jumbo-stans",
           "vendita-cassetti-servizi-jumbo-stans-5b9be95181"
+        ],
+        "de": [
+          "verkaufer-in-kassen-services-jumbo-stans-05dlzx"
         ]
       },
       "firstSeenAt": "2026-10-06T09:18:16.310Z",

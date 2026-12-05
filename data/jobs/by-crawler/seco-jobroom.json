@@ -537,7 +537,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-m-w-d-alters-und-pflegeheim-region-graubunden-chur-1ca9d3a5"
@@ -1187,7 +1186,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "leiter-karriereberatung-und-praktikumswesen-m-w-d-muntener-thomas-personal-und-5ee4335a"
@@ -1892,7 +1890,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-fage-efz-m-w-d-alters-und-pflegeheim-region-graubunden-984facf4"
@@ -1976,7 +1973,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 70500,
       "salaryMax": 98500,
       "salarySource": "estimated",
@@ -2300,7 +2296,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-verkauf-und-vermietung-80-100-sport-und-kiosk-marcel-hagen-d45a5aab"
@@ -3397,7 +3392,6 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "needsRetranslation": true,
       "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
     },
     {
@@ -28944,7 +28938,7 @@
       "slugByLocale": {
         "it": "tecnico-del-servizio-graubunden-m-f-d-work-selection-chur-b2f9ef0d",
         "en": "service-technician-graubunden-m-f-d-work-selection-chur-b2f9ef0d",
-        "de": "servicetechniker-graubunden-m-w-d-work-selection-chur",
+        "de": "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d",
         "fr": "technicien-de-service-graubunden-h-f-d-work-selection-chur-b2f9ef0d"
       },
       "slugDisambiguator": "b2f9ef0d",
@@ -28992,14 +28986,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d"
+        "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d",
+        "servicetechniker-graubunden-m-w-d-work-selection-chur"
       ],
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d"
         ],
         "de": [
-          "servicetechniker-graubunden-m-w-d-work-selection-chur-b2f9ef0d"
+          "servicetechniker-graubunden-m-w-d-work-selection-chur"
         ]
       },
       "firstSeenAt": "2026-12-02T15:27:25.387Z",
@@ -29859,7 +29854,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -29945,7 +29939,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -32812,7 +32805,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -79402,7 +79394,6 @@
       "validThrough": "2027-01-18T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "ausiliario-logistica-randstad-svizzera-sa-bellinzona-701d8754"
@@ -94869,7 +94860,6 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:41:00.028Z",
-      "needsRetranslation": true,
       "salaryMin": 58000,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -109402,7 +109392,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-15T09:41:18.172Z",
-      "needsRetranslation": true,
       "salaryMin": 58000,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -143862,7 +143851,6 @@
         ]
       },
       "firstSeenAt": "2026-11-08T09:36:50.440Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",

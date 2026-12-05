@@ -13019,9 +13019,9 @@
       "slug": "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg",
       "slugByLocale": {
         "de": "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg",
-        "it": "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg",
-        "en": "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg",
-        "fr": "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg"
+        "it": "camion-driver-uso-ipersonal-ag-schanis-sg",
+        "en": "truck-driver-euse-ipersonal-ag-schanis-sg",
+        "fr": "conducteur-utilisateur-de-camion-ipersonal-ag-schanis-sg"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13079,16 +13079,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:54:20.536Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:54:20.536Z"
+      "firstSeenAt": "2026-12-04T21:54:20.536Z",
+      "previousSlugs": [
+        "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg"
+        ],
+        "fr": [
+          "lastwagenchauffeur-euse-ipersonal-ag-schanis-sg"
+        ]
+      }
     },
     {
       "id": "med-ipersonal-7e963512526c",
       "slug": "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg",
       "slugByLocale": {
         "de": "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg",
-        "it": "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg",
-        "en": "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg",
-        "fr": "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg"
+        "it": "montatore-trice-di-sistemi-di-refrigerazione-ipersonal-ag-rotkreuz-zg",
+        "en": "refrigeration-systems-technician-ipersonal-ag-rotkreuz-zg",
+        "fr": "monteur-euse-en-systemes-frigorifiques-ipersonal-ag-rotkreuz-zg"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13129,7 +13140,6 @@
       "postedDate": "2026-12-04",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/kaeltesystem-monteur-in-rotkreuz-i-2026-0107/",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -13147,16 +13157,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:54:20.234Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:54:20.234Z"
+      "firstSeenAt": "2026-12-04T21:54:20.234Z",
+      "previousSlugs": [
+        "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg"
+        ],
+        "fr": [
+          "kaltesystem-monteur-in-ipersonal-ag-rotkreuz-zg"
+        ]
+      }
     },
     {
       "id": "med-ipersonal-3bf231497f04",
       "slug": "heizungsinstallateur-in-cfc-ipersonal-ag-rotkreuz-zg",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-efz-ipersonal-ag-rotkreuz-zg",
-        "it": "heizungsinstallateur-in-cfc-ipersonal-ag-rotkreuz-zg",
-        "en": "heizungsinstallateur-in-efz-ipersonal-ag-rotkreuz-zg",
-        "fr": "heizungsinstallateur-in-efz-ipersonal-ag-rotkreuz-zg"
+        "it": "installatore-trice-di-impianti-di-riscaldamento-afc-ipersonal-ag-rotkreuz-zg",
+        "en": "heating-installer-efz-ipersonal-ag-rotkreuz-zg",
+        "fr": "installateur-trice-en-chauffage-cfc-ipersonal-ag-rotkreuz-zg"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13197,7 +13218,6 @@
       "postedDate": "2026-12-04",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/heizungsinstallateur-in-efz-100-rotkreuz-i-2026-0108/",
-      "needsRetranslation": true,
       "salaryMin": 69500,
       "salaryMax": 106000,
       "salarySource": "estimated",
@@ -13219,6 +13239,12 @@
       "previousSlugsByLocale": {
         "it": [
           "heizungsinstallateur-in-efz-ipersonal-ag-rotkreuz-zg"
+        ],
+        "en": [
+          "heizungsinstallateur-in-efz-ipersonal-ag-rotkreuz-zg"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-efz-ipersonal-ag-rotkreuz-zg"
         ]
       },
       "previousSlugs": [
@@ -13230,9 +13256,9 @@
       "slug": "anlagen-e-apparatebauer-in-cfc-ipersonal-ag-region-erlen-tg",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-efz-ipersonal-ag-region-erlen-tg",
-        "it": "anlagen-e-apparatebauer-in-cfc-ipersonal-ag-region-erlen-tg",
-        "en": "anlagen-und-apparatebauer-in-efz-ipersonal-ag-region-erlen-tg",
-        "fr": "anlagen-und-apparatebauer-in-efz-ipersonal-ag-region-erlen-tg"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-afc-ipersonal-ag-region-erlen-tg",
+        "en": "plant-and-apparatus-builder-efz-ipersonal-ag-region-erlen-tg",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-cfc-ipersonal-ag-region-erlen-tg"
       },
       "company": "iPersonal AG",
       "companyKey": "med-ipersonal",
@@ -13272,11 +13298,16 @@
       "postedDate": "2026-12-04",
       "postingDateSource": "reported",
       "applyUrl": "https://www.ipersonal.ch/jobs/anlagen-und-apparatebauer-in-efz-100-erlen-i-2026-0104/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-efz-ipersonal-ag-region-erlen-tg",
           "anlagen-e-apparatebauer-in-cfc-ipersonal-ag-erlen"
+        ],
+        "en": [
+          "anlagen-und-apparatebauer-in-efz-ipersonal-ag-region-erlen-tg"
+        ],
+        "fr": [
+          "anlagen-und-apparatebauer-in-efz-ipersonal-ag-region-erlen-tg"
         ]
       },
       "previousSlugs": [

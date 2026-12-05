@@ -169,8 +169,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T21:16:02.745Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "tether-28879691614e",
@@ -255,8 +254,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:16:02.737Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "tether-227e89d8c69f",
@@ -1241,7 +1239,6 @@
         ]
       },
       "firstSeenAt": "2026-10-06T21:11:06.004Z",
-      "needsRetranslation": true,
       "salaryMin": 79500,
       "salaryMax": 120500,
       "salarySource": "estimated",
@@ -1749,7 +1746,6 @@
         ]
       },
       "firstSeenAt": "2026-10-13T09:13:36.533Z",
-      "needsRetranslation": true,
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
