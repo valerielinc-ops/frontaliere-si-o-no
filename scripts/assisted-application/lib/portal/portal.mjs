@@ -2429,6 +2429,7 @@ function comparablePortalRoute(value, base = '') {
 
 const GENERIC_FIELDLESS_JOB_DETAIL_PATH_RE = /^(?:\/[a-zA-Z0-9%._-]+)?\/job\/[^/]+(?:\/[^/]+)?\/?$/i;
 const MIGROS_JOB_DETAIL_PATH_RE = /^\/(?:de|fr|it|en)\/unsere-unternehmen\/job\/[^/]+\/[^/]+\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/?$/iu;
+const FACHKRAFT_JOB_DETAIL_PATH_RE = /^\/stellen\/[^/]+\/?$/iu;
 
 /**
  * A fieldless job detail can expose only a script Apply CTA. Keep the generic
@@ -2443,8 +2444,10 @@ function isFieldlessJobDetailRoute(value) {
     const url = new URL(String(value || ''));
     return url.protocol === 'https:'
       && !url.username && !url.password
-      && url.hostname.toLowerCase() === 'jobs.migros.ch'
-      && MIGROS_JOB_DETAIL_PATH_RE.test(route.pathname);
+      && ((url.hostname.toLowerCase() === 'jobs.migros.ch'
+        && MIGROS_JOB_DETAIL_PATH_RE.test(route.pathname))
+        || (url.hostname.toLowerCase() === 'www.fachkraft.ch'
+          && FACHKRAFT_JOB_DETAIL_PATH_RE.test(route.pathname)));
   } catch {
     return false;
   }

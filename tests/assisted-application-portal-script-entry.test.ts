@@ -45,6 +45,42 @@ describe('verified posting script entry (#17253)', () => {
     })).toEqual([]);
   });
 
+  it('opens Fachkraft’s sole Apply CTA on the selected fieldless /stellen/ detail (#21068)', () => {
+    const postingUrl = 'https://www.fachkraft.ch/stellen/17189-stazh/';
+    const fachkraftButtons = [
+      { text: 'Jetzt bewerben!' },
+      { text: 'Auf Merkliste' },
+      { text: 'Zustimmung verwalten' },
+    ];
+    const snapshot = { url: postingUrl, buttons: fachkraftButtons, fields: [] };
+    const context = {
+      postingUrl,
+      applyUrl: postingUrl,
+      selectedPostingIsApplicationUrl: true,
+      allowSingleExternalApplicationEntry: true,
+    };
+
+    expect(applicationEntryControls(snapshot, context)).toEqual([fachkraftButtons[0]]);
+    expect(pageControls(fachkraftButtons, { nextButtons: [], finalButtons: [] }, postingUrl, {
+      snapshot,
+      applyUrl: postingUrl,
+    })).toMatchObject({ submit: null, next: null });
+
+    const otherHostUrl = postingUrl.replace('www.fachkraft.ch', 'jobs.example.test');
+    expect(applicationEntryControls({ ...snapshot, url: otherHostUrl }, {
+      ...context, postingUrl: otherHostUrl, applyUrl: otherHostUrl,
+    })).toEqual([]);
+    const listingUrl = 'https://www.fachkraft.ch/stellen/';
+    expect(applicationEntryControls({ ...snapshot, url: listingUrl }, {
+      ...context, postingUrl: listingUrl, applyUrl: listingUrl,
+    })).toEqual([]);
+    expect(applicationEntryControls({ ...snapshot, fields: [{ inputType: 'email' }] }, context)).toEqual([]);
+    expect(applicationEntryControls({
+      ...snapshot,
+      buttons: [...fachkraftButtons, { text: 'Jetzt bewerben' }],
+    }, context)).toEqual([]);
+  });
+
   it('accepts a unique script Apply control on the exact selected posting route without vendor identity', () => {
     const postingUrl = 'https://jobs.example.test/job/synthetic-role/42/';
     const apply = { text: 'Apply now', frame: 0 };
