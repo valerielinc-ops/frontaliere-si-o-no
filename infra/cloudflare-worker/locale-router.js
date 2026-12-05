@@ -283,18 +283,10 @@ export const SECTION_ORIGIN = {
     de: 'origin-sangallo-de.frontaliereticino.ch',
     fr: 'origin-sangallo-fr.frontaliereticino.ch',
   },
-  articolifrontaliere: {
-    it: 'origin-articolifrontaliere-it.frontaliereticino.ch',
-    en: 'origin-articolifrontaliere-en.frontaliereticino.ch',
-    de: 'origin-articolifrontaliere-de.frontaliereticino.ch',
-    fr: 'origin-articolifrontaliere-fr.frontaliereticino.ch',
-  },
-  articolisvizzera: {
-    it: 'origin-articolisvizzera-it.frontaliereticino.ch',
-    en: 'origin-articolisvizzera-en.frontaliereticino.ch',
-    de: 'origin-articolisvizzera-de.frontaliereticino.ch',
-    fr: 'origin-articolisvizzera-fr.frontaliereticino.ch',
-  },
+  // articolifrontaliere / articolisvizzera are deliberately NOT here: the two
+  // editorial sections are served (and probed) from the corpus project pages,
+  // see CORPUS_PAGES_OWNER and editorialPagesPath(). No origin-articoli* host
+  // is ever contacted.
 };
 
 // Section path prefixes → which section + locale's shard + 404-recovery to use.
@@ -913,8 +905,7 @@ export async function serveUnknownSearchCluster(request, response, dispatch) {
       statusText: response.statusText,
       headers,
     });
-    // Same answer, rebuilt: keep its provenance (offline section bridge).
-    return isGithubOriginAbsent(response) ? markGithubOriginAbsent(stripped) : stripped;
+    return stripped;
   }
   if (response.status !== 404 || (request.method !== 'GET' && request.method !== 'HEAD')) return response;
   const { pathname } = new URL(request.url);
@@ -994,26 +985,31 @@ const CANTON_ROOT_GUARD_TIMEOUT_MS = 2000;
 // for the same reason it exists elsewhere: bounds a 404-vs-200 flip around a
 // deploy without inventing a parallel TTL knob.
 // `probe`, when given, receives why the answer was 'unavailable' (log only).
-async function redirectTargetAvailability(pathname, origin, probe = null, scope = null) {
-  if (isShardMirrorEnabled() && isOfflineSectionOrigin(origin)) {
-    // The R2 mirror answers for these origins; null means the unit's pointer is
-    // off and the cutoff is not active, so the previous origin probe applies.
-    const viaMirror = await shardMirrorTargetAvailability(pathname, origin, probe, scope);
-    if (viaMirror !== null) return viaMirror;
-  }
-  if (isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin)) {
-    // These shard origins are unavailable while the cutoff is active: answer
-    // 'missing' without sending a recovery probe to them.
-    return 'missing';
-  }
+async function redirectTargetAvailability(pathname, origin, probe = null) {
+  return probeAvailability(new URL(pathname, `https://${origin}`), {
+    cf: publicOriginCacheOptions(ORIGIN_CACHE_TTL),
+  }, probe);
+}
+
+// The same question for a page of an EDITORIAL section, asked to the source
+// that renders it: the corpus project pages (see editorialPagesPath). Same
+// classification and timeout as the canton probe, and the same fetch shape as
+// the editorial rendering (fetchOriginOnce): no Worker cache, so a probe never
+// reads an older answer than the page itself would get, and a redirect is not
+// followed (a 3xx is not proof of presence, so it is `unavailable`).
+async function editorialPagesAvailability(route, pathname, probe = null) {
+  return probeAvailability(
+    new URL(editorialPagesPath(route, pathname), `https://${EDITORIAL_PROJECT_PAGES_HOST}`),
+    { cache: 'no-store', redirect: 'manual' },
+    probe,
+  );
+}
+
+async function probeAvailability(upstream, fetchInit, probe) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), CANTON_ROOT_GUARD_TIMEOUT_MS);
   try {
-    const upstream = new URL(pathname, `https://${origin}`);
-    const resp = await fetch(upstream.toString(), {
-      signal: controller.signal,
-      cf: publicOriginCacheOptions(ORIGIN_CACHE_TTL),
-    });
+    const resp = await fetch(upstream.toString(), { signal: controller.signal, ...fetchInit });
     if (resp.status === 200) return 'live';
     if (resp.status === 404 || resp.status === 410) return 'missing';
     if (probe) Object.assign(probe, { cause: 'http-status', upstreamStatus: resp.status });
@@ -1026,10 +1022,25 @@ async function redirectTargetAvailability(pathname, origin, probe = null, scope 
   }
 }
 
+// Availability of an alias target in an editorial section. Pages is asked
+// first: it is the source of the page and always has the current articles. Only
+// when Pages cannot prove the target AND the R2 mirror already stands in for
+// Pages on this request (`mirrorWasLive`), the mirror is the second opinion, as
+// it is for the page itself. A target Pages serves is therefore never lost to
+// an older mirror release, and with the mirror off the answer is Pages' alone.
+async function editorialTargetAvailability(target, route, probe, mirrorWasLive, scope) {
+  const viaPages = await editorialPagesAvailability(route, target, probe);
+  if (viaPages === 'live' || !mirrorWasLive) return viaPages;
+  const mirrorProbe = {};
+  const viaMirror = await shardMirrorTargetAvailability(target, route, mirrorProbe, scope);
+  if (viaMirror === 'unavailable') Object.assign(probe, mirrorProbe);
+  return viaMirror;
+}
+
 // Ancestor guesses still need a positive 200 before any redirect. Exact
 // registry aliases additionally distinguish transient failure from absence.
-async function redirectTargetIsLive(pathname, origin, scope = null) {
-  return (await redirectTargetAvailability(pathname, origin, null, scope)) === 'live';
+async function redirectTargetIsLive(pathname, origin) {
+  return (await redirectTargetAvailability(pathname, origin)) === 'live';
 }
 
 // Why a verification fetch or its JSON parse threw. Only the error class is
@@ -1226,18 +1237,16 @@ export function articleAliasTarget(pathname, registry) {
   return target;
 }
 
-async function recoverArticleAlias(url, origin, corpusEntry = null, mirrorWasLive = false) {
-  // While the origin cutoff is active the slug registry is not read for any
-  // path. Its answer is currently 404, which already resolves to `null`
-  // (no redirect) below, so skipping the fetch keeps the same outcome.
-  const mirrorServesArticles = mirrorWasLive || await shardMirrorServesArticles(url);
-  if (isOfflineSectionOriginCutoffActive() && !mirrorServesArticles) return null;
+// `origin` is kept for the shared recovery signature; an editorial section has
+// no origin host of its own, and its target is probed through
+// editorialTargetAvailability, never through `origin`.
+async function recoverArticleAlias(url, _origin, corpusEntry = null, mirrorWasLive = false) {
   const route = corpusEntry ? matchCorpusSection(url.pathname) : matchSection(url.pathname);
   if (corpusEntry ? corpusEntry.status !== 'live'
-    : !['articolifrontaliere', 'articolisvizzera'].includes(route?.section)) return null;
+    : !EDITORIAL_SECTIONS.has(route?.section)) return null;
   if (!route) return null;
   const articlePath = url.pathname.slice(route.prefix.length);
-  const nationalArticleSection = ['articolifrontaliere', 'articolisvizzera'].includes(route.section);
+  const nationalArticleSection = EDITORIAL_SECTIONS.has(route.section);
   if (!/^\/[^/]+\/?$/.test(articlePath)
     && !(nationalArticleSection && /^\/[^/]+\/.+\/?$/.test(articlePath))) return null;
   const controller = new AbortController();
@@ -1273,10 +1282,11 @@ async function recoverArticleAlias(url, origin, corpusEntry = null, mirrorWasLiv
   }
   if (targetEntry && (targetEntry.gone.has(target) || targetEntry.redirects.has(target))) return null;
   const probe = {};
-  const availability = mirrorWasLive
-    ? await shardMirrorTargetAvailability(target, origin, probe, url)
-    : await redirectTargetAvailability(targetRoute ? corpusSectionCdnKey(target) : target,
-      targetRoute ? new URL(CDN_BASE).hostname : origin, probe, url);
+  // A target in a corpus canton section lives on the CDN; a target in the same
+  // editorial section lives on the project pages that render it.
+  const availability = targetRoute
+    ? await redirectTargetAvailability(corpusSectionCdnKey(target), new URL(CDN_BASE).hostname, probe)
+    : await editorialTargetAvailability(target, route, probe, mirrorWasLive, url);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'article-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, {
@@ -1339,7 +1349,7 @@ async function recoverOrphanQueryAlias(url, origin, originIsLive = false) {
   } finally { clearTimeout(timer); }
   if (!target) return null;
   const probe = {};
-  const availability = await redirectTargetAvailability(target, origin, probe, url);
+  const availability = await redirectTargetAvailability(target, origin, probe);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'orphan-query-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, { status: 301, headers: { Location: target + url.search, 'Cache-Control': RETIRED_MOVED_CACHE_CONTROL } });
@@ -1364,7 +1374,7 @@ async function recoverEmployerProfileAlias(url, origin) {
   const target = `${match[1]}${EMPLOYER_PROFILE_ALIAS_SLUGS[match[2]]}/`;
   if (lookupRetired(target) !== undefined) return null;
   const probe = {};
-  const availability = await redirectTargetAvailability(target, origin, probe, url);
+  const availability = await redirectTargetAvailability(target, origin, probe);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'employer-profile-target', probe);
   if (availability !== 'live') return null;
   return new Response(null, { status: 301, headers: { Location: target + url.search, 'Cache-Control': RETIRED_MOVED_CACHE_CONTROL } });
@@ -1614,7 +1624,7 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
     const fannedSections = await sectionTreeLayoutReader.sections({ ctx });
     const probe = {};
     for (const physical of sectionShardPhysicalPaths(canonical, route, fannedSections)) {
-      const state = await redirectTargetAvailability(physical, targetOrigin, probe, url);
+      const state = await redirectTargetAvailability(physical, targetOrigin, probe);
       if (state === 'live') { availability = 'live'; break; }
       if (state === 'unavailable') availability = 'unavailable';
     }
@@ -1708,7 +1718,7 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
 //   'sync'       — this repo's sync-articles-sitemaps.yml, which both pulls
 //                  the file into public/ AND pushes it to R2 itself with an
 //                  explicit `--only=` naming it (see that workflow).
-//   'corpus'     — nanakokyobashi-rgb/frontaliere-articles' publish-api.yml
+//   'corpus'     — the corpus repo's (CORPUS_PAGES_OWNER) publish-api.yml
 //                  PUTs it straight to the SAME `edge/<name>` R2 key from its
 //                  own job, cross-repo, on every push to its main that
 //                  touches content/. This repo's checkout only ever carries a
@@ -2828,7 +2838,7 @@ export async function upgradeLegacyStub(request, response, refetchAsGet) {
 //
 // The 24 canton article sections (22 cantons + APPENZELLO + BASILEA, × 4
 // locales) are NOT served from GitHub Pages shards. The corpus repo
-// (nanakokyobashi-rgb/frontaliere-articles) prerenders every page with the
+// (CORPUS_PAGES_OWNER/frontaliere-articles) prerenders every page with the
 // shared engine and PUTs it to R2 under `edge/sections/<path>/index.html`; it
 // also publishes `edge/sections/registry.json`, which says which section is
 // `live`, `draft` or `retired`. This Worker owns only the RULE that applies
@@ -3486,7 +3496,7 @@ async function recoverPrunedCompanyHub(url, locale, origin) {
   // deterministic same-resource swap, not a guess) by recoverCrossLocaleCompanyPrefix above.
   if (lastSeg !== `${correct}-${pm[1]}`) return null;
   const sectionRoot = `${routePrefix}/`;
-  if (!(await redirectTargetIsLive(sectionRoot, origin, url))) return null; // unverified → soft 404
+  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → soft 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3523,7 +3533,7 @@ function recoverLegacyPagination(url) {
 async function recoverFuelStationAlias(url, origin) {
   const station = resolveFuelStation(url.pathname);
   if (!station) return null;
-  if (!(await redirectTargetIsLive(station.canonicalPath, origin, url))) return null;
+  if (!(await redirectTargetIsLive(station.canonicalPath, origin))) return null;
   const location = station.canonicalPath + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3576,7 +3586,7 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId, requestMap = 
   const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap);
   if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
   if (slugState !== 'known') return null; // unknown slug → real 404, not a soft one
-  if (!(await redirectTargetIsLive(sectionRoot, origin, url))) return null; // unverified → 404
+  if (!(await redirectTargetIsLive(sectionRoot, origin))) return null; // unverified → 404
   const location = sectionRoot + url.search + url.hash;
   return new Response(null, {
     status: 301,
@@ -3610,7 +3620,34 @@ export function isDocumentPath(pathname) {
   return DOCUMENT_PATH_RE.test(String(pathname || ''));
 }
 
-const EDITORIAL_PROJECT_PAGES_HOST = 'consolatoliechtenstein-art.github.io';
+// The ONE place that names the account holding the editorial corpus and its
+// eight article shards (articolifrontaliere / articolisvizzera x it/en/de/fr).
+// Everything below derives from it: the Pages host the two editorial sections
+// are rendered and probed from, and the base of the corpus JSON API. A change
+// of account is this one line. tests/locale-router-corpus-pages-owner.test.ts
+// pins it to the owner in scripts/lib/section-shard-owners.json (the single
+// source of the shard owners) and to the default API base of the site.
+export const CORPUS_PAGES_OWNER = 'consolatoliechtenstein-art';
+const EDITORIAL_PROJECT_PAGES_HOST = `${CORPUS_PAGES_OWNER}.github.io`;
+
+// The editorial sections are project pages of that account:
+// https://<owner>.github.io/frontaliere-<section>-<locale>/<public path>.
+// Rendering (serveShardFromOrigin) and every probe (editorialPagesAvailability)
+// build their URL from this one pair, so a probe can never ask a different
+// source than the one that renders.
+const EDITORIAL_SECTIONS = new Set(['articolifrontaliere', 'articolisvizzera']);
+
+function editorialPagesPath(route, pathname) {
+  return `/frontaliere-${route.section}-${route.locale}${pathname}`;
+}
+
+// Host a section request is sent to: the shard origin of a canton section, the
+// project-pages host of an editorial one (which has no origin-* host).
+function sectionUpstreamHost(route) {
+  return EDITORIAL_SECTIONS.has(route.section)
+    ? EDITORIAL_PROJECT_PAGES_HOST
+    : SECTION_ORIGIN[route.section][route.locale];
+}
 
 async function fetchOriginOnce(upstream, request, cfOpts) {
   const controller = new AbortController();
@@ -4116,164 +4153,22 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
   }
 }
 
-// ── Offline section bridge: data and provenance ─────────────────────────────
-// Temporary 503 bridge plus an origin-fetch cutoff (2026-11-29): these shard
-// origins are unavailable and GitHub Pages answers their URLs with its own
-// «Site not found» 404. The Worker synthesizes that marked 404 and does not
-// contact those origins while the cutoff is true; before the deadline it
-// answers 503 + Retry-After so crawlers keep the URLs.
-//
-// The bridge ends by itself at OFFLINE_SECTIONS_503_UNTIL_MS: a long 503 leads
-// to deindexing too, so from then on the previous 404 is served again. The
-// origin-fetch cutoff does not expire with that deadline: re-enabling origin
-// fetches requires changing the single switch below in a PR and deploying it.
-//
-// PROVENANCE CONTRACT. Only a 404 marked with markGithubOriginAbsent() may
-// become a 503. The shard pipeline marks one after reading GitHub's «Site not
-// found» page from an allowed origin, or when the single cutoff synthesizes
-// that exact response for one of the declared suspended origins. Every other
-// 404 (R2, a Worker route, a published site's own 404.html) is unmarked and
-// stays a 404. A branch serving these sections from another source therefore
-// needs to do nothing, and must never call markGithubOriginAbsent(). The mark
-// lives in memory: it never reaches the wire and no upstream header can forge it.
-//
-// Kept in this file, not in a module of its own: the article replay loads the
-// router (article-chunk-publish-freshness.mjs lists what it reaches).
-// tests/locale-router-offline-sections.test.ts pins the list to
-// scripts/lib/section-shard-slugs.json and section-shard-owners.json.
-
-export const OFFLINE_SECTIONS_503_UNTIL_MS = Date.parse('2026-12-06T00:00:00Z');
-/**
- * Single production value of the origin-fetch cutoff for the unavailable shard
- * origins. To restore origin fetches, change this value in a PR and deploy it;
- * do not add a date, environment or remote-flag fallback. The 503 deadline
- * above is intentionally separate and may expire while the cutoff stays active.
- */
-export const OFFLINE_SECTION_ORIGIN_CUTOFF = true;
-
-let offlineSectionOriginCutoffForTests = OFFLINE_SECTION_ORIGIN_CUTOFF;
-
-export function isOfflineSectionOriginCutoffActive() {
-  return offlineSectionOriginCutoffForTests;
-}
-
-/** Test seam: switch the cutoff; no argument restores the production value. */
-export function setOfflineSectionOriginCutoffForTests(enabled = OFFLINE_SECTION_ORIGIN_CUTOFF) {
-  offlineSectionOriginCutoffForTests = Boolean(enabled);
-}
-const OFFLINE_SECTION_RETRY_AFTER_SECONDS = 3600;
-export const OFFLINE_SECTION_HEADER = 'x-frontaliere-offline-section';
-
-export const OFFLINE_SECTION_PREFIXES = Object.freeze({
-  uri: Object.freeze([
-    '/cerca-lavoro-uri',
-    '/en/find-jobs-uri',
-    '/de/jobs-in-uri',
-    '/fr/trouver-emploi-uri',
-  ]),
-  vaud: Object.freeze([
-    '/cerca-lavoro-vaud',
-    '/en/find-jobs-vaud',
-    '/de/jobs-in-der-waadt',
-    '/fr/trouver-emploi-vaud',
-  ]),
-  vallese: Object.freeze([
-    '/cerca-lavoro-vallese',
-    '/en/find-jobs-valais',
-    '/de/jobs-im-wallis',
-    '/fr/trouver-emploi-valais',
-  ]),
-  articolifrontaliere: Object.freeze([
-    '/articoli-frontaliere',
-    '/en/cross-border-articles',
-    '/de/grenzgaenger-artikel',
-    '/fr/articles-frontalier',
-  ]),
-  articolisvizzera: Object.freeze([
-    '/articoli-svizzera',
-    '/en/swiss-articles',
-    '/de/schweiz-artikel',
-    '/fr/articles-suisse',
-  ]),
-});
-
-// These shards have returned to Pages. Editorial shards retain their R2
-// mirror as a fallback if Pages cannot serve the request.
-const RESTORED_PAGES_SECTIONS = new Set([
-  'uri', 'vaud', 'vallese', 'articolifrontaliere', 'articolisvizzera',
-]);
-let restoredPagesSections = RESTORED_PAGES_SECTIONS;
-
-export function setRestoredPagesSectionsForTests(sections) {
-  restoredPagesSections = sections === undefined ? RESTORED_PAGES_SECTIONS : new Set(sections);
-}
-
-const OFFLINE_SECTION_ORIGINS = new Map(
-  Object.keys(OFFLINE_SECTION_PREFIXES).flatMap((section) =>
-    Object.values(SECTION_ORIGIN[section] || {}).map((origin) => [origin, section])),
-);
-
-function isOfflineSectionOrigin(origin) {
-  const section = OFFLINE_SECTION_ORIGINS.get(String(origin || '').toLowerCase());
-  return section !== undefined && !restoredPagesSections.has(section);
-}
-
-function isOfflineSectionBridgeActive(now = Date.now()) {
-  return now < OFFLINE_SECTIONS_503_UNTIL_MS;
-}
-
-/** Section root, its flat .html form, or anything under it. */
-export function isOfflineSectionPath(pathname) {
-  return Object.entries(OFFLINE_SECTION_PREFIXES).some(([section, prefixes]) =>
-    !restoredPagesSections.has(section) && prefixes.some((prefix) =>
-      pathname === prefix || pathname === `${prefix}.html` || pathname.startsWith(`${prefix}/`)));
-}
-
-const githubOriginAbsentResponses = new WeakSet();
-
-export function markGithubOriginAbsent(response) {
-  githubOriginAbsentResponses.add(response);
-  return response;
-}
-
-function isGithubOriginAbsent(response) {
-  return githubOriginAbsentResponses.has(response);
-}
-
-// Both strings of the GitHub Pages page served when no site owns the host. A
-// missing page inside a published site serves that site's own 404.html instead.
-function isGithubPagesSiteNotFound(body) {
-  return body.includes('<title>Site not found &middot; GitHub Pages</title>')
-    && body.includes("There isn't a GitHub Pages site here.");
-}
-
-const GITHUB_SITE_NOT_FOUND_HTML = '<html><head><title>Site not found &middot; GitHub Pages</title></head>'
-  + "<body><p><strong>There isn't a GitHub Pages site here.</strong></p></body></html>";
-
-function syntheticGithubOriginAbsentResponse(request) {
-  const response = new Response(request.method === 'HEAD' ? null : GITHUB_SITE_NOT_FOUND_HTML, {
-    status: 404,
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
-  });
-  return markGithubOriginAbsent(response);
-}
-
-// ── R2 mirror of the unavailable shard origins ──────────────────────────────
-// Each of the 20 units (<section>-<locale>, the same prefixes as
-// OFFLINE_SECTION_PREFIXES) can be served from immutable R2 copies on the CDN
-// host instead of its shard origin. Two switches:
-//   1. SHARD_MIRROR_ENABLED (code): off means none of the code below runs, no
-//      request goes to /edge/shard-mirror/, and every answer is the cutoff
-//      answer above. It is on; turning it off is a one-line PR (false + deploy).
-//   2. The unit's pointer on the CDN (data): absent or `status: off` keeps the
-//      cutoff answer for that unit; `live` serves the release it names.
+// ── R2 mirror of the editorial sections (fallback of the project pages) ─────
+// Each of the 8 units (<section>-<locale> of articolifrontaliere and
+// articolisvizzera) can be served from immutable R2 copies on the CDN host when
+// the corpus project pages cannot answer (status >= 400 or no answer). A
+// healthy Pages response never reads the mirror. Two switches:
+//   1. SHARD_MIRROR_ENABLED (code): off means none of the code below runs and
+//      no request goes to /edge/shard-mirror/; the project pages answer alone.
+//      It is on; turning it off is a one-line PR (false + deploy).
+//   2. The unit's pointer on the CDN (data): absent or `status: off` leaves the
+//      project pages' answer for that unit; `live` serves the release it names
+//      when Pages cannot.
 // Contract:
-//  - No origin-* host of the 20 units is contacted for a unit whose pointer is
-//    live: not for the page, not for any recovery probe.
-//  - R2 404 is the only miss, and an unmarked 404 (markGithubOriginAbsent()
-//    is never called here), so it stays a 404 before and after the 503
-//    deadline. Timeout, 5xx, 403, 429 and 3xx are errors: last-good copy, else
-//    a 503 without OFFLINE_SECTION_HEADER.
+//  - No origin-articoli* host exists any more: neither the page nor any probe
+//    reaches one (see CORPUS_PAGES_OWNER).
+//  - R2 404 is the only miss, and it stays a 404. Timeout, 5xx, 403, 429 and 3xx
+//    are errors: last-good copy, else a 503.
 //  - The pointer is read once per request; the isolate keeps the last valid
 //    value (an unreadable or 404 pointer after `live` does not switch the unit
 //    off, only `status: off` does); no promise is shared between requests.
@@ -4309,7 +4204,6 @@ const SHARD_MIRROR_RELEASE_RE = /^\d{8}T\d{4}(?:\d{2})?-[A-Za-z0-9][A-Za-z0-9._-
 const SHARD_MIRROR_SHA256_RE = /^[0-9a-f]{64}$/;
 const SHARD_MIRROR_TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/;
 const SHARD_MIRROR_DOCUMENT_CACHE_CONTROL = 'public, max-age=600, s-maxage=600';
-const SHARD_MIRROR_ARTICLE_SECTIONS = new Set(['articolifrontaliere', 'articolisvizzera']);
 
 // Only the 200 is stored for a day. Every other status is never stored (a 403
 // or 429 must not become a day of absence) except the 404, kept short.
@@ -4323,25 +4217,18 @@ const SHARD_MIRROR_POINTER_CF = shardMirrorCacheOptions(30, 30);
 const SHARD_MIRROR_MARKER_CF = shardMirrorCacheOptions(60, 60);
 const SHARD_MIRROR_OBJECT_CF = shardMirrorCacheOptions(86400, 3600);
 
-// unit -> route and origin host -> {unit, route}, derived from SECTION_ROUTES
-// (no slug literal of its own).
+// unit -> route, derived from SECTION_ROUTES (no slug literal of its own).
 const SHARD_MIRROR_UNITS = new Map();
-const SHARD_MIRROR_ORIGIN_UNITS = new Map();
 for (const route of SECTION_ROUTES) {
-  if (!(OFFLINE_SECTION_PREFIXES[route.section] || []).includes(route.prefix)) continue;
-  const unit = `${route.section}-${route.locale}`;
-  SHARD_MIRROR_UNITS.set(unit, route);
-  const origin = SECTION_ORIGIN[route.section]?.[route.locale];
-  if (origin) SHARD_MIRROR_ORIGIN_UNITS.set(origin.toLowerCase(), { unit, route });
+  if (EDITORIAL_SECTIONS.has(route.section)) SHARD_MIRROR_UNITS.set(`${route.section}-${route.locale}`, route);
 }
 
 export function shardMirrorUnits() {
-  return [...SHARD_MIRROR_UNITS].filter(([, route]) => !restoredPagesSections.has(route.section)).map(([unit]) => unit);
+  return [...SHARD_MIRROR_UNITS.keys()];
 }
 
-function shardMirrorUnitForRoute(route, pathname, allowRestoredRoute = false) {
-  if (!route) return null;
-  if (allowRestoredRoute ? matchSection(pathname) !== route : !isOfflineSectionPath(pathname)) return null;
+function shardMirrorUnitForRoute(route, pathname) {
+  if (!route || matchSection(pathname) !== route) return null;
   const unit = `${route.section}-${route.locale}`;
   return SHARD_MIRROR_UNITS.has(unit) ? unit : null;
 }
@@ -4734,15 +4621,14 @@ async function fetchShardMirror(request, url, sectionRoute, pointer) {
 }
 
 function shardMirrorMissResponse(request) {
-  // Not marked: bridgeOfflineSection never turns it into a 503.
   return new Response(request.method === 'HEAD' ? null : 'Not found\n', {
     status: 404,
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 }
 
-// Never the offline header and never marked: a mirror failure must not be
-// mistaken for the planned outage by the smoke or the 5xx watchdog.
+// A mirror failure is an ordinary 503 (Retry-After, no-store), reported by the
+// 5xx watchdog like any other.
 async function shardMirrorUnavailable(request, url, cause, unit) {
   const reason = `shard-mirror-${cause}`;
   if (request.method === 'GET') {
@@ -4814,14 +4700,15 @@ async function finishShardMirrorHit(request, url, ctx, got, pointer, origin) {
   return new Response(body, { status: resp.status, headers });
 }
 
-// Same question as the origin probe, answered from R2. Returns 'live',
-// 'missing', 'unavailable', or null when the unit is off and the origin-fetch
-// cutoff is not active (the caller then asks the origin, as before).
-async function shardMirrorTargetAvailability(pathname, origin, probe, scope) {
-  const ref = SHARD_MIRROR_ORIGIN_UNITS.get(String(origin || '').toLowerCase());
-  if (!ref) return isOfflineSectionOriginCutoffActive() ? 'missing' : null;
+// Same question as the project-pages probe, answered from R2 for the unit of
+// `route`. Returns 'live', 'missing' or 'unavailable'; a unit whose pointer is
+// off has nothing to say, which is 'missing'.
+async function shardMirrorTargetAvailability(pathname, route, probe, scope) {
+  const unit = `${route.section}-${route.locale}`;
+  const ref = SHARD_MIRROR_UNITS.has(unit) ? { unit, route: SHARD_MIRROR_UNITS.get(unit) } : null;
+  if (!ref) return 'missing';
   const state = await shardMirrorState(ref.unit, scope);
-  if (state.kind === 'off') return isOfflineSectionOriginCutoffActive() ? 'missing' : null;
+  if (state.kind === 'off') return 'missing';
   if (state.kind === 'error') {
     if (probe) Object.assign(probe, { cause: 'mirror-pointer' });
     return 'unavailable';
@@ -4853,16 +4740,6 @@ async function shardMirrorTargetAvailability(pathname, origin, probe, scope) {
   return 'missing';
 }
 
-// The slug registry of the two national article sections moves to the CDN only
-// while the mirror serves the unit the request belongs to.
-async function shardMirrorServesArticles(url) {
-  if (!isShardMirrorEnabled()) return false;
-  const route = matchSection(url.pathname);
-  if (!route || !SHARD_MIRROR_ARTICLE_SECTIONS.has(route.section)) return false;
-  const unit = shardMirrorUnitForRoute(route, url.pathname);
-  return unit !== null && (await shardMirrorState(unit, url)).kind === 'live';
-}
-
 /**
  * Public view of every unit's pointer for scripts that run in CI (the 5xx
  * watchdog): 'live', 'off' (also an absent pointer) or 'unreadable'. One small
@@ -4890,128 +4767,16 @@ export async function readShardMirrorPublicPointers(fetchImpl = fetch) {
   return states;
 }
 
-const OFFLINE_SECTION_COPY = {
-  it: {
-    title: 'Sezione temporaneamente non disponibile',
-    message: 'Questa sezione è temporaneamente non disponibile e tornerà presto.',
-    home: 'Torna alla home',
-    otherSections: 'Esplora altre sezioni',
-  },
-  en: {
-    title: 'Section temporarily unavailable',
-    message: 'This section is temporarily unavailable and will be back soon.',
-    home: 'Back to the home page',
-    otherSections: 'Explore other sections',
-  },
-  de: {
-    title: 'Bereich vorübergehend nicht verfügbar',
-    message: 'Dieser Bereich ist vorübergehend nicht verfügbar und bald wieder da.',
-    home: 'Zur Startseite',
-    otherSections: 'Andere Bereiche entdecken',
-  },
-  fr: {
-    title: 'Section temporairement indisponible',
-    message: 'Cette section est temporairement indisponible et sera bientôt de retour.',
-    home: "Retour à l'accueil",
-    otherSections: "Découvrir d'autres sections",
-  },
-};
-
-const OFFLINE_SECTION_LABELS = {
-  it: { ticino: 'Ticino', svizzera: 'Svizzera', zurigo: 'Zurigo', argovia: 'Argovia' },
-  en: { ticino: 'Ticino', svizzera: 'Switzerland', zurigo: 'Zurich', argovia: 'Aargau' },
-  de: { ticino: 'Tessin', svizzera: 'Schweiz', zurigo: 'Zürich', argovia: 'Aargau' },
-  fr: { ticino: 'Tessin', svizzera: 'Suisse', zurigo: 'Zurich', argovia: 'Argovie' },
-};
-
-function capitalizeWords(text) {
-  return text.replace(/(^|\s)(\p{L})/gu, (_, space, letter) => space + letter.toLocaleUpperCase());
-}
-
-const OFFLINE_SECTION_STYLE = 'body{margin:0;padding:24px 16px;font:16px/1.5 system-ui,-apple-system,sans-serif;'
-  + 'color:#1a1a1a;background:#fff}main{max-width:36rem;margin:0 auto}h1{font-size:1.5rem;line-height:1.25}'
-  + 'h2{font-size:1.125rem;margin-top:2rem}ul{padding-left:1.25rem}li{margin:.5rem 0}a{color:#0b5cad}';
-
-function offlineSectionLinks(locale) {
-  const seen = new Set();
-  return [...SECTION_ROUTES, ...CORPUS_SECTION_ROUTES]
-    .filter((route) => route.locale === locale && !isOfflineSectionPath(route.prefix))
-    .map((route) => ({
-      href: `${route.prefix}/`,
-      label: OFFLINE_SECTION_LABELS[locale]?.[route.section.replace(/^canton-/, '')]
-        || capitalizeWords(route.section.replace(/^canton-/, '').replace(/-/g, ' ')),
-    }))
-    .filter(({ href }) => {
-      if (seen.has(href)) return false;
-      seen.add(href);
-      return true;
-    })
-    .slice(0, 4);
-}
-
-function renderOfflineSectionPage(locale) {
-  const copy = OFFLINE_SECTION_COPY[locale] || OFFLINE_SECTION_COPY.it;
-  const links = offlineSectionLinks(locale)
-    .map(({ href, label }) => `<li><a href="${escapeHtmlText(href)}">${escapeHtmlText(label)}</a></li>`)
-    .join('');
-  const home = NOT_FOUND_COPY[locale]?.links.home || '/';
-  return '<!doctype html>'
-    + `<html lang="${escapeHtmlText(locale)}"><head><meta charset="utf-8">`
-    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
-    + `<title>${escapeHtmlText(copy.title)}</title><style>${OFFLINE_SECTION_STYLE}</style></head><body><main>`
-    + `<h1>${escapeHtmlText(copy.title)}</h1>`
-    + `<p>${escapeHtmlText(copy.message)}</p>`
-    + `<p><a href="${escapeHtmlText(home)}">${escapeHtmlText(copy.home)}</a></p>`
-    + `<h2>${escapeHtmlText(copy.otherSections)}</h2><ul>${links}</ul>`
-    + '</main></body></html>';
-}
-
-const OFFLINE_ORIGIN_HEAD_PROBE_TIMEOUT_MS = 2000;
-
-/**
- * Whether this origin 404 is GitHub's «Site not found» page. A GET reads the
- * body it already holds (no extra subrequest); it is buffered and rebuilt for
- * the recovery chain. A HEAD has no body, so it costs one GET of the same URL
- * under the same one-minute negative cache. Anything unreadable is not proof.
- */
-async function inspectBridgedOrigin404(request, resp, upstream, cfOpts) {
-  if (request.method === 'GET') {
-    try {
-      const bytes = await resp.arrayBuffer();
-      return {
-        resp: new Response(bytes, resp),
-        githubOriginAbsent: isGithubPagesSiteNotFound(new TextDecoder().decode(bytes)),
-      };
-    } catch {
-      return { resp: new Response(null, resp), githubOriginAbsent: false };
-    }
-  }
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), OFFLINE_ORIGIN_HEAD_PROBE_TIMEOUT_MS);
-  try {
-    const probe = await fetch(upstream.toString(), { signal: controller.signal, cf: cfOpts });
-    return { resp, githubOriginAbsent: probe.status === 404 && isGithubPagesSiteNotFound(await probe.text()) };
-  } catch {
-    return { resp, githubOriginAbsent: false };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 // Cache-Control stamping, apex-keyed fail-open warmup on 200s, and the job-orphan
 // 301 recoveries on 404s. `recoveryLocale` (it|en|de|fr) selects which
 // within-locale recovery map/board to use — for an IT section subtree it is
 // 'it', so only the canton-drift map recovery (which has IT entries) can fire and
 // the en/de/fr-only company/cluster/board recoveries safely no-op.
 async function serveShard(request, url, origin, recoveryLocale, ctx, sectionRoute = null, fannedSections = STATIC_SECTION_TREE_FANOUT) {
-  const evidence = { githubOriginAbsent: false };
-  const response = await serveShardFromOrigin(
-    request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections, evidence,
-  );
-  return evidence.githubOriginAbsent && response.status === 404 ? markGithubOriginAbsent(response) : response;
+  return serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections);
 }
 
-async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections, evidence) {
+async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, sectionRoute, fannedSections) {
   // Verification requests deliberately render the published edge record even
   // while the section is inactive and its static file still exists. This lets
   // rollout checks validate the exact Worker HTML before static suppression.
@@ -5037,23 +4802,17 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   const storagePaths = sectionShardPhysicalPaths(url.pathname, sectionRoute, fannedSections);
   const upstream = new URL(request.url);
   upstream.hostname = origin; // rewrite Host only; path + query preserved
-  const articleSection = sectionRoute?.section === 'articolifrontaliere'
-    || sectionRoute?.section === 'articolisvizzera';
-  // A bridged section keeps origin 404s for one minute only, so a recovered
-  // origin is not hidden behind a two-hour negative entry.
-  const bridged = isOfflineSectionBridgeActive() && isOfflineSectionPath(url.pathname);
-  const shortNegativeTtl = articleSection || bridged;
-  const originCacheOptions = shortNegativeTtl ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
-  const offlineOriginCutoff = isOfflineSectionOriginCutoffActive() && isOfflineSectionOrigin(origin);
+  // An editorial section has no origin host: every request for it, whatever
+  // its method, goes to the corpus project pages (editorialPagesPath).
+  const articleSection = EDITORIAL_SECTIONS.has(sectionRoute?.section);
+  const originCacheOptions = articleSection ? ARTICLE_SHARD_ORIGIN_FETCH_CF : SHARD_ORIGIN_FETCH_CF;
 
-  const pagesPreferred = articleSection && !offlineOriginCutoff
-    && isShardMirrorEnabled() && (request.method === 'GET' || request.method === 'HEAD');
-  const projectPagesPreferred = pagesPreferred && restoredPagesSections.has(sectionRoute.section);
-  const pagesPrefix = projectPagesPreferred ? `/frontaliere-${sectionRoute.section}-${sectionRoute.locale}` : '';
-  const originRequest = projectPagesPreferred
+  const pagesPreferred = articleSection && isShardMirrorEnabled()
+    && (request.method === 'GET' || request.method === 'HEAD');
+  const originRequest = articleSection
     ? new Request(request.url, { method: request.method, redirect: 'manual' })
     : request;
-  if (projectPagesPreferred) {
+  if (articleSection) {
     upstream.hostname = EDITORIAL_PROJECT_PAGES_HOST;
     upstream.search = '';
   }
@@ -5061,7 +4820,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   async function readOrigin() {
     let response;
     for (const pathname of storagePaths) {
-      upstream.pathname = pagesPrefix + pathname;
+      upstream.pathname = articleSection ? editorialPagesPath(sectionRoute, pathname) : pathname;
       response = await fetchOriginWithRetry(upstream, originRequest, originCacheOptions);
       if (response.status !== 404) break;
     }
@@ -5076,15 +4835,15 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   // Keep the editorial mirror available after switching Pages back on. A
   // healthy Pages response needs no R2 pointer lookup.
   let mirror = null;
-  if (isShardMirrorEnabled() && (!resp || resp.status >= 400)) {
-    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname, projectPagesPreferred);
+  if (pagesPreferred && (!resp || resp.status >= 400)) {
+    const mirrorUnit = shardMirrorUnitForRoute(sectionRoute, url.pathname);
     if (mirrorUnit) {
       const mirrorState = await shardMirrorState(mirrorUnit, url);
       if (mirrorState.kind === 'error') return shardMirrorUnavailable(request, url, 'pointer', mirrorUnit);
       if (mirrorState.kind === 'live') mirror = mirrorState.pointer;
     }
   }
-  const localizedNotFound = isShardMirrorEnabled() && (mirror !== null || offlineOriginCutoff);
+  const localizedNotFound = isShardMirrorEnabled() && mirror !== null;
 
   if (mirror) {
     void resp?.body?.cancel().catch(() => {});
@@ -5099,9 +4858,6 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     // fetch the origin host.
     if (got.kind === 'hit') return finishShardMirrorHit(request, url, ctx, got, mirror, origin);
     resp = shardMirrorMissResponse(request);
-  } else if (offlineOriginCutoff) {
-    resp = syntheticGithubOriginAbsentResponse(request);
-    evidence.githubOriginAbsent = isGithubOriginAbsent(resp);
   } else if (!resp) {
     if (!pagesPreferred) {
       try { resp = await readOrigin(); } catch { /* Handled below. */ }
@@ -5128,13 +4884,6 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     if (stale) return stale;
   } else if (resp.status >= 500) {
     logUpstreamFailure(`origin-${resp.status}`, url, resp);
-  }
-
-  if (!offlineOriginCutoff && !mirror && bridged && resp.status === 404
-    && (request.method === 'GET' || request.method === 'HEAD')) {
-    const inspected = await inspectBridgedOrigin404(originRequest, resp, upstream, originCacheOptions);
-    resp = inspected.resp;
-    evidence.githubOriginAbsent = inspected.githubOriginAbsent;
   }
 
   // Only consult the compact edge archive after the shard confirms the page is
@@ -5254,7 +5003,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   // Article identity and destination verification use GET subrequests for
   // both methods, so a HEAD must advertise the same permanent redirect.
   if ((request.method === 'GET' || request.method === 'HEAD') && (resp.status === 404 || resp.status === 410)) {
-    const articleRedirect = await recoverArticleAlias(url, origin, null, projectPagesPreferred && mirror !== null);
+    const articleRedirect = await recoverArticleAlias(url, origin, null, mirror !== null);
     if (articleRedirect) return articleRedirect;
   }
 
@@ -5446,7 +5195,7 @@ export function stripStaleAssetIntegrity(request, response) {
 // runs and the pipeline is byte-identical to the one above. The configured
 // origin is deployed by the corpus publish-api workflow.
 export const ARTICLES_API_BASE_INJECTION_ENABLED = true;
-export const ARTICLES_API_BASE_INJECTED_URL = 'https://consolatoliechtenstein-art.github.io/frontaliere-articles';
+export const ARTICLES_API_BASE_INJECTED_URL = `https://${EDITORIAL_PROJECT_PAGES_HOST}/frontaliere-articles`;
 const ARTICLES_API_BASE_APEX_HOST = 'frontaliereticino.ch';
 
 let articlesApiBaseInjectionForTests = ARTICLES_API_BASE_INJECTION_ENABLED;
@@ -5756,7 +5505,7 @@ export const router = {
           headers,
         });
       }
-      return serveShard(request, url, SECTION_ORIGIN[sec.section][sec.locale], sec.locale, ctx, sec, fannedSections);
+      return serveShard(request, url, sectionUpstreamHost(sec), sec.locale, ctx, sec, fannedSections);
     }
 
     const match = url.pathname.match(LOCALE_RE);
@@ -5823,51 +5572,6 @@ export const router = {
     return serveShard(request, url, SHARD_ORIGIN[match[1]], match[1], ctx);
   },
 };
-
-// ── Offline section bridge (data and contract above) ────────────────────────
-/**
- * Runs LAST, on the answer the whole router settled on: only a final 404 that
- * carries the provenance mark changes, so 200s, redirects, 410s, the
- * search-cluster fallback and every 404 from another source stay as they are.
- * No subrequest here.
- */
-export function bridgeOfflineSection(request, url, response) {
-  if (!isOfflineSectionOriginCutoffActive()) {
-    // Cutoff off: the answer of the previous bridge, unchanged.
-    if (response.status !== 404 || !isGithubOriginAbsent(response)) return response;
-    return edgeFailureResponse(
-      url,
-      'origin-offline-section',
-      request.method === 'HEAD' ? null : 'Temporarily unavailable',
-      {
-        'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'no-store',
-        'Retry-After': String(OFFLINE_SECTION_RETRY_AFTER_SECONDS),
-        [OFFLINE_SECTION_HEADER]: '1',
-      },
-      { status: 503 },
-    );
-  }
-  if (!isOfflineSectionBridgeActive()
-    || !isOfflineSectionPath(url.pathname)
-    || (request.method !== 'GET' && request.method !== 'HEAD')
-    || response.status !== 404
-    || !isGithubOriginAbsent(response)) return response;
-  const locale = matchSection(url.pathname)?.locale || 'it';
-  return edgeFailureResponse(
-    url,
-    'origin-offline-section',
-    request.method === 'HEAD' ? null : renderOfflineSectionPage(locale),
-    {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Content-Language': locale,
-      'Cache-Control': 'no-store',
-      'Retry-After': String(OFFLINE_SECTION_RETRY_AFTER_SECONDS),
-      [OFFLINE_SECTION_HEADER]: '1',
-    },
-    { status: 503 },
-  );
-}
 
 // sitemap-new-jobs.xml must never carry a row past its 72-hour window, whichever
 // layer produced the answer: the R2 copy (already pruned in servePushedEdgeFile),
@@ -5997,7 +5701,7 @@ async function handleRouterRequest(inbound, env, ctx) {
     );
     return await pruneNewJobsSitemapResponse(
       request,
-      stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served)),
+      stripStaleAssetIntegrity(request, served),
     );
   } catch (error) {
     if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {

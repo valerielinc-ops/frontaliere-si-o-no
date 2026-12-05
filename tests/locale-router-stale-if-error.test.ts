@@ -16,10 +16,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker from '../infra/cloudflare-worker/locale-router.js';
-import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
 import { useShardMirrorOff } from './helpers/shardMirrorOff';
 
-useOfflineSectionCutoffOff();
 useShardMirrorOff();
 
 const APEX = 'https://frontaliereticino.ch';

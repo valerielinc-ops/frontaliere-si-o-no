@@ -24,9 +24,6 @@ import {
   shardOriginForApexUrl,
   workerRouteForUrl,
 } from '../scripts/lib/cf-worker-routes.mjs';
-import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
-
-useOfflineSectionCutoffOff();
 
 const {
   CORPUS_CANTON_SECTION_SLUGS,
