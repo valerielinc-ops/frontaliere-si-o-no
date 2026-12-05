@@ -50,10 +50,18 @@ describe('#5130 — events-seo-pages does not render locales this shard discards
     expect(renderSectionStart).toBeGreaterThan(-1);
     expect(renderSectionEnd).toBeGreaterThan(renderSectionStart);
     const renderSection = CODE.slice(renderSectionStart, renderSectionEnd);
-    const renderLoops = renderSection.match(/for \(const locale of LOCALES\) \{/g) ?? [];
-    const gatedRenderLoops = renderSection.match(
-      /for \(const locale of LOCALES\) \{\s*if \(!shouldEmitLocale\(locale\)\)/g,
-    ) ?? [];
+    const localeLoopStarts = [...renderSection.matchAll(/for \(const locale of LOCALES\) \{/g)]
+      .map((match) => match.index ?? -1)
+      .filter((index) => index >= 0);
+    const localeLoopSegments = localeLoopStarts.map((start, index) =>
+      renderSection.slice(start, localeLoopStarts[index + 1] ?? renderSection.length),
+    );
+    // The loop that only prepares former paths for the low-yield lookup is
+    // intentionally ungated; it does not render or emit a page.
+    const renderLoops = localeLoopSegments.filter((segment) => segment.includes('await emit(() => render'));
+    const gatedRenderLoops = renderLoops.filter((segment) =>
+      /^for \(const locale of LOCALES\) \{\s*if \(!shouldEmitLocale\(locale\)\)/.test(segment),
+    );
     expect(renderLoops).toHaveLength(4);
     expect(gatedRenderLoops).toHaveLength(renderLoops.length);
 
@@ -89,7 +97,7 @@ describe('#5130 — events-seo-pages does not render locales this shard discards
     // docblock warns about. They are built from perCantonSitemap/detailSlugs,
     // never inside a gated loop.
     const sitemapAt = CODE.indexOf('const sitemapXml = buildSitemap(');
-    const historicalSitemapAt = CODE.indexOf('const historicalSitemapXml = buildHistoricalSitemap(');
+    const historicalSitemapAt = CODE.indexOf('const historicalSitemapShards = buildHistoricalSitemapShards(');
     const gateAt = CODE.indexOf('if (!shouldEmitLocale(locale))');
     expect(sitemapAt).toBeGreaterThan(-1);
     expect(historicalSitemapAt).toBeGreaterThan(-1);
@@ -152,15 +160,16 @@ describe('#5130 — the gate is a no-op on the default all-locale build', () => 
     // write before doing anything else, so the render was pure waste. Asserted
     // against the source so a future change to that order is caught here.
     const batch = fs.readFileSync(path.join(REPO_ROOT, 'build-plugins/batchWrite.ts'), 'utf8');
-    const addAt = batch.indexOf('add(filePath: string, content: string) {');
+    expect(batch).toContain('this.addWithClaim(filePath, content, claim);');
+    const addAt = batch.indexOf('private addWithClaim(');
     expect(addAt).toBeGreaterThan(-1);
     // Bound the window by the end of add() instead of a fixed char count:
     // #9131 grew the comments above the existence check past 2000 chars.
     const addEnd = batch.indexOf('\n /**', addAt);
     expect(addEnd).toBeGreaterThan(addAt);
     const body = batch.slice(addAt, addEnd);
-    const dropAt = body.indexOf('!shouldEmitPath(filePath, this._distDir)');
-    const claimAt = body.indexOf('= claim(filePath');
+    const dropAt = body.indexOf('!EMIT_ALL_LOCALES && !shouldEmitPath(filePath, this._distDir)');
+    const claimAt = body.indexOf('claimOutput(filePath, this._pluginName, content)');
     const existsAt = body.indexOf('fs.existsSync(filePath)');
     expect(dropAt).toBeGreaterThan(-1);
     expect(claimAt).toBeGreaterThan(-1);

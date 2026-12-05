@@ -41,11 +41,12 @@ describe('sitemap family URL coverage ratchet', () => {
       'sitemap-topics-svizzera.xml': ['https://frontaliereticino.ch/topic/b/', 'https://frontaliereticino.ch/topic/shared/'],
       'sitemap-eventi.xml': ['https://frontaliereticino.ch/eventi/futuro/', 'https://frontaliereticino.ch/eventi/archivio/'],
       'sitemap-eventi-storici.xml': ['https://frontaliereticino.ch/eventi/passato/', 'https://frontaliereticino.ch/eventi/archivio/'],
+      'sitemap-eventi-storici-002.xml': ['https://frontaliereticino.ch/en/events/past/'],
       'sitemap-pages.xml': ['https://frontaliereticino.ch/una-pagina/'],
     }));
 
     expect(counts.topics).toBe(3);
-    expect(counts.events).toBe(3);
+    expect(counts.events).toBe(4);
     expect(counts['job-market']).toBe(0);
   });
 

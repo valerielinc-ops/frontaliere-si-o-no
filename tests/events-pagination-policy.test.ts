@@ -12,10 +12,13 @@ import { BUILD_DATE_STAMP } from '../build-plugins/constants';
 import {
   buildSitemap,
   buildHistoricalSitemap,
+  buildHistoricalSitemapShards,
   historicalEventsArchivePath,
+  pathForEventDetail,
   overflowLadderPath,
   renderHistoricalEventsArchivePage,
 } from '../build-plugins/eventsSeoPagesPlugin';
+import { SITEMAP_SHARD_CAP } from '../scripts/lib/sitemap-limits.mjs';
 
 const roots: string[] = [];
 afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true }); });
@@ -56,5 +59,29 @@ describe('events pagination policy (P1)', () => {
     }
     expect(upcomingXml).not.toContain(overflowLadderPath('it', 'TI', undefined, 2));
     expect(historicalXml).not.toContain(overflowLadderPath('it', 'TI', undefined, 2));
+  });
+
+  it('caps historical sitemap shards while keeping each event locale group together', () => {
+    const historicalEntries = Array.from({ length: Math.floor(SITEMAP_SHARD_CAP / 4) + 1 }, (_, index) => ({
+      canton: 'TI',
+      comune: 'Lugano',
+      slug: `historical-${index}`,
+    }));
+    const shards = buildHistoricalSitemapShards(historicalEntries, 1);
+
+    expect(shards.map(({ filename }) => filename)).toEqual([
+      'sitemap-eventi-storici.xml',
+      'sitemap-eventi-storici-002.xml',
+    ]);
+    expect(shards.map(({ urlCount }) => urlCount)).toEqual([SITEMAP_SHARD_CAP, 8]);
+    expect(shards.every(({ urlCount }) => urlCount <= SITEMAP_SHARD_CAP)).toBe(true);
+    expect(shards.map(({ xml, urlCount }) => (xml.match(/<url>/g) ?? []).length)).toEqual(shards.map(({ urlCount }) => urlCount));
+
+    const finalSlug = historicalEntries.at(-1)!.slug;
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const loc = `https://frontaliereticino.ch${pathForEventDetail(locale, 'Lugano', finalSlug, 'TI')}`;
+      expect(shards[1].xml).toContain(`<loc>${loc}</loc>`);
+      expect(shards[0].xml).not.toContain(`<loc>${loc}</loc>`);
+    }
   });
 });

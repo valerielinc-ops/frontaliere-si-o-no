@@ -25,9 +25,9 @@
  *     Aggregate pages expose an ItemList of event URLs,
  *     not partial nested Event objects.
  *   - BreadcrumbList + FAQPage JSON-LD, full hreflang (it/en/de/fr + x-default)
- *   - own future sitemap-eventi.xml and separate sitemap-eventi-storici.xml
- *     (picked up automatically by sitemapAliasPlugin) — single un-sharded
- *     files; see the size-evaluation comment on buildSitemap
+ *   - own future sitemap-eventi.xml and separate, capped
+ *     sitemap-eventi-storici*.xml shards (picked up automatically by
+ *     sitemapAliasPlugin)
  *   - BFS reachability: inbound links injected into the /vivere-in-ticino/ and
  *     /vivere-in-ticino/comuni-di-frontiera/ hubs (TI, always present) point
  *     to the TI canton hub (unchanged, pre-#3645 link) — every OTHER canton
@@ -79,6 +79,7 @@ import {
 } from './shared/lowYieldSitemapPolicy';
 import { isPaginationNoindex, isPaginationSitemapEligible } from './shared/paginationIndexPolicy';
 import { retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
+import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 // Shared with the crawler + assembler + tests (AGENTS.md §6 — one source of truth).
 import {
   loadEventsDataset,
@@ -517,6 +518,7 @@ function eventVenue(event: SiteEvent): string {
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'] as const;
 const SITEMAP_NAME = 'sitemap-eventi.xml';
 const HISTORICAL_SITEMAP_NAME = 'sitemap-eventi-storici.xml';
+const HISTORICAL_SITEMAP_STEM = HISTORICAL_SITEMAP_NAME.slice(0, -'.xml'.length);
 const SOURCE = EVENT_SOURCES['tio-agenda'];
 
 function isIndexableWordCount(wordCount: number): boolean {
@@ -4863,13 +4865,100 @@ export function buildSitemap(
   return dedupeUrlsetXmlByLoc(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
 }
 
+interface LocalizedSitemapUrlBlock {
+  loc: string;
+  xml: string;
+}
+
+type HistoricalSitemapEntry = {
+  canton: string;
+  comune: string;
+  slug: string;
+  imageUrl?: string;
+  event?: Pick<SiteEvent, 'endDate' | 'startDate'>;
+};
+
+type HistoricalSitemapLowYield = {
+  readonly rule: LowYieldSitemapRule;
+  readonly nowMs: number;
+  /**
+   * Known former URLs of a detail page, keyed by its current path (the
+   * slug-migration and `previousRoutes` bridges the build already emits). An
+   * impression on one of them keeps the current URL listed.
+   */
+  readonly legacyPaths?: ReadonlyMap<string, readonly string[]>;
+};
+
+function historicalSitemapUrlGroups(
+  historicalEntries: ReadonlyArray<HistoricalSitemapEntry>,
+  historicalArchivePageCount: number,
+  lowYield?: HistoricalSitemapLowYield,
+): LocalizedSitemapUrlBlock[][] {
+  const groups: LocalizedSitemapUrlBlock[][] = [];
+  // Only page 1 of the archive is advertised (P1 noindex plan,
+  // paginationIndexPolicy); page 2+ is reached through its pager.
+  for (let page = 1; page <= historicalArchivePageCount; page += 1) {
+    if (isPaginationSitemapEligible(page)) {
+      groups.push(localeUrlBlockEntries(
+        (locale) => historicalEventsArchivePath(locale, page),
+        '    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>',
+      ));
+    }
+  }
+
+  for (const entry of historicalEntries) {
+    const keptLocales = lowYield
+      ? lowYieldSitemapLocales(
+        LOCALES,
+        (locale) => {
+          const current = pathForEventDetail(locale, entry.comune, entry.slug, entry.canton);
+          return [current, ...(lowYield.legacyPaths?.get(current) ?? [])];
+        },
+        lowYield.rule,
+        { changedAtMs: lowYieldEventEndedMs(entry.event), windowDays: LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS },
+      )
+      : LOCALES;
+    if (keptLocales.length === 0) continue;
+    groups.push(localeUrlBlockEntries(
+      (locale) => pathForEventDetail(locale, entry.comune, entry.slug, entry.canton),
+      eventDetailSitemapTags(entry.imageUrl),
+      keptLocales,
+    ));
+  }
+
+  // Keep-first across the whole family before sharding, matching the previous
+  // single-file `dedupeUrlsetXmlByLoc` contract even when duplicate <loc>s land
+  // on opposite sides of a shard boundary.
+  const seenLocs = new Set<string>();
+  return groups
+    .map((group) => group.filter(({ loc }) => {
+      const key = loc.trim();
+      if (!key || seenLocs.has(key)) return false;
+      seenLocs.add(key);
+      return true;
+    }))
+    .filter((group) => group.length > 0);
+}
+
+function historicalUrlset(blocks: ReadonlyArray<LocalizedSitemapUrlBlock>): string {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${blocks.map(({ xml }) => xml).join('\n')}\n</urlset>\n`;
+}
+
+function isHistoricalSitemapShardFilename(filename: string): boolean {
+  if (filename === HISTORICAL_SITEMAP_NAME) return true;
+  const prefix = `${HISTORICAL_SITEMAP_STEM}-`;
+  if (!filename.startsWith(prefix) || !filename.endsWith('.xml')) return false;
+  const index = filename.slice(prefix.length, -'.xml'.length);
+  return index.length > 0 && [...index].every((character) => character >= '0' && character <= '9');
+}
+
 /**
- * Sitemap for indexable archived event details and the first archive page.
- * Event dates are source dates; sitemap lastmod stays absent because an event
- * date is not the page's modification date.
+ * Single-file form retained for small callers and unit fixtures. Production
+ * emission uses `buildHistoricalSitemapShards`; fail closed if this helper is
+ * ever asked to serialize more than the shared per-file cap.
  */
 export function buildHistoricalSitemap(
-  historicalEntries: ReadonlyArray<{ canton: string; comune: string; slug: string; imageUrl?: string; event?: Pick<SiteEvent, 'endDate' | 'startDate'> }>,
+  historicalEntries: ReadonlyArray<HistoricalSitemapEntry>,
   historicalArchivePageCount = 0,
   /**
    * Low-yield rule (F8b). Absent = every detail is listed in all four locales
@@ -4878,40 +4967,53 @@ export function buildHistoricalSitemap(
    * < 30 days ago, or an event that ended < 7 days ago. The archive pages
    * (page 1 of the hub) are structural entry points and are always listed.
    */
-  lowYield?: {
-    readonly rule: LowYieldSitemapRule;
-    readonly nowMs: number;
-    /**
-     * Known former URLs of a detail page, keyed by its current path (the
-     * slug-migration and `previousRoutes` bridges the build already emits). An
-     * impression on one of them keeps the current URL listed.
-     */
-    readonly legacyPaths?: ReadonlyMap<string, readonly string[]>;
-  },
+  lowYield?: HistoricalSitemapLowYield,
 ): string {
-  const entries: string[] = [];
-  // Only page 1 of the archive is advertised (P1 noindex plan,
-  // paginationIndexPolicy); page 2+ is reached through its pager.
-  for (let page = 1; page <= historicalArchivePageCount; page += 1) {
-    if (isPaginationSitemapEligible(page)) entries.push(historicalEventsArchiveSitemapUrl(page));
+  const shards = buildHistoricalSitemapShards(historicalEntries, historicalArchivePageCount, lowYield);
+  if (shards.length > 1) {
+    throw new Error(`Historical event sitemap needs ${shards.length} files; use buildHistoricalSitemapShards`);
   }
-  for (const entry of historicalEntries) {
-    if (!lowYield) {
-      entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl));
-      continue;
+  return shards[0]?.xml ?? historicalUrlset([]);
+}
+
+export interface HistoricalSitemapShard {
+  filename: string;
+  urlCount: number;
+  xml: string;
+}
+
+/** Build size-capped archive sitemap files without splitting a locale group. */
+export function buildHistoricalSitemapShards(
+  historicalEntries: ReadonlyArray<HistoricalSitemapEntry>,
+  historicalArchivePageCount = 0,
+  lowYield?: HistoricalSitemapLowYield,
+): HistoricalSitemapShard[] {
+  const groups = historicalSitemapUrlGroups(historicalEntries, historicalArchivePageCount, lowYield);
+  const shards: HistoricalSitemapShard[] = [];
+  let currentBlocks: LocalizedSitemapUrlBlock[] = [];
+  let currentUrlCount = 0;
+
+  const finishShard = () => {
+    if (currentBlocks.length === 0) return;
+    const shardIndex = shards.length + 1;
+    const filename = shardIndex === 1
+      ? HISTORICAL_SITEMAP_NAME
+      : `${HISTORICAL_SITEMAP_STEM}-${padShardIndex(shardIndex)}.xml`;
+    shards.push({ filename, urlCount: currentUrlCount, xml: historicalUrlset(currentBlocks) });
+    currentBlocks = [];
+    currentUrlCount = 0;
+  };
+
+  for (const group of groups) {
+    if (group.length > SITEMAP_SHARD_CAP) {
+      throw new Error(`Historical event locale group (${group.length} URLs) exceeds sitemap shard cap ${SITEMAP_SHARD_CAP}`);
     }
-    const kept = lowYieldSitemapLocales(
-      LOCALES,
-      (locale) => {
-        const current = pathForEventDetail(locale, entry.comune, entry.slug, entry.canton);
-        return [current, ...(lowYield.legacyPaths?.get(current) ?? [])];
-      },
-      lowYield.rule,
-      { changedAtMs: lowYieldEventEndedMs(entry.event), windowDays: LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS },
-    );
-    if (kept.length > 0) entries.push(eventDetailSitemapUrl(entry.canton, entry.comune, entry.slug, entry.imageUrl, kept));
+    if (currentUrlCount > 0 && currentUrlCount + group.length > SITEMAP_SHARD_CAP) finishShard();
+    currentBlocks.push(...group);
+    currentUrlCount += group.length;
   }
-  return dedupeUrlsetXmlByLoc(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
+  finishShard();
+  return shards;
 }
 
 /**
@@ -4924,29 +5026,47 @@ export function buildHistoricalSitemap(
  * were in no sitemap (SEO audit 2026-10-31). Listing the four locales is the
  * pattern of the other multilingual families (#3499, #5110).
  */
-function localeUrlBlocks(pathOf: (locale: Locale) => string, tags: string, keptLocales: readonly Locale[] = LOCALES): string {
+function localeUrlBlockEntries(
+  pathOf: (locale: Locale) => string,
+  tags: string,
+  keptLocales: readonly Locale[] = LOCALES,
+): LocalizedSitemapUrlBlock[] {
+  const pathByLocale = new Map(keptLocales.map((locale) => [locale, pathOf(locale)]));
+  const pathForLocale = (locale: Locale): string => pathByLocale.get(locale) ?? pathOf(locale);
   // A group that lost languages (low-yield rule) annotates only the kept ones,
   // so it stays reciprocal; the full group is byte-identical to before.
   const alternates = keptLocales.length === LOCALES.length
-    ? LOCALES.map((locale) => `    <xhtml:link rel="alternate" hreflang="${locale}" href="${BASE_URL}${pathOf(locale)}" />`)
-      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${pathOf('it')}" />`)
+    ? LOCALES.map((locale) => `    <xhtml:link rel="alternate" hreflang="${locale}" href="${BASE_URL}${pathForLocale(locale)}" />`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}${pathForLocale('it')}" />`)
       .join('\n')
-    : lowYieldSitemapAlternates(keptLocales, (locale) => `${BASE_URL}${pathOf(locale)}`, { xDefaultLocale: 'it' })
+    : lowYieldSitemapAlternates(keptLocales, (locale) => `${BASE_URL}${pathForLocale(locale)}`, { xDefaultLocale: 'it' })
       .replace(/"\/>/g, '" />');
-  return keptLocales
-    .map((locale) => `  <url>\n    <loc>${BASE_URL}${pathOf(locale)}</loc>\n${alternates ? `${alternates}\n` : ''}${tags}\n  </url>`)
-    .join('\n');
+  return keptLocales.map((locale) => {
+    const loc = `${BASE_URL}${pathForLocale(locale)}`;
+    return {
+      loc,
+      xml: `  <url>\n    <loc>${loc}</loc>\n${alternates ? `${alternates}\n` : ''}${tags}\n  </url>`,
+    };
+  });
 }
 
-function historicalEventsArchiveSitemapUrl(page: number): string {
-  return localeUrlBlocks((locale) => historicalEventsArchivePath(locale, page), '    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>');
+function localeUrlBlocks(pathOf: (locale: Locale) => string, tags: string, keptLocales: readonly Locale[] = LOCALES): string {
+  return localeUrlBlockEntries(pathOf, tags, keptLocales).map(({ xml }) => xml).join('\n');
 }
 
-function eventDetailSitemapUrl(canton: string, comune: string, slug: string, imageUrl?: string, keptLocales?: readonly Locale[]): string {
+function eventDetailSitemapTags(imageUrl?: string): string {
   const image = imageUrl && (imageUrl.startsWith('/images/events/library/') || imageUrl.startsWith('/images/events/openagenda-'))
     ? `    <image:image><image:loc>${BASE_URL}${imageUrl}</image:loc></image:image>\n`
     : '';
-  return localeUrlBlocks((locale) => pathForEventDetail(locale, comune, slug, canton), `${image}    <changefreq>weekly</changefreq>\n    <priority>0.4</priority>`, keptLocales);
+  return `${image}    <changefreq>weekly</changefreq>\n    <priority>0.4</priority>`;
+}
+
+function eventDetailSitemapUrl(canton: string, comune: string, slug: string, imageUrl?: string, keptLocales?: readonly Locale[]): string {
+  return localeUrlBlocks(
+    (locale) => pathForEventDetail(locale, comune, slug, canton),
+    eventDetailSitemapTags(imageUrl),
+    keptLocales,
+  );
 }
 
 function digestSitemapUrl(canton: string, slug: Record<Locale, string>): string {
@@ -5854,16 +5974,20 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         lowYieldSitemapEvidenceFrom(getTrafficEvidenceFilter(rootDir), lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
       );
       const lowYieldHistorical = { rule: lowYieldRule, nowMs: lowYieldSitemapNowMs(BUILD_DATE_STAMP), legacyPaths: historicalLegacyPaths };
-      const historicalSitemapXml = buildHistoricalSitemap(historicalSitemapEntries, historicalArchivePageCount, lowYieldHistorical);
+      const historicalSitemapShards = buildHistoricalSitemapShards(historicalSitemapEntries, historicalArchivePageCount, lowYieldHistorical);
       console.log(`\x1b[36m[events-pages]\x1b[0m ${lowYieldRule.summary()}`);
       fs.mkdirSync(distDir, { recursive: true });
       // Receipt of the rule's `left-out` decisions for the coverage ratchet.
       writeLowYieldLeftOutReceipts({ distDir, family: 'events', leftOutPaths: lowYieldRule.leftOutPaths });
       fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
-      if (historicalArchivePageCount > 0) {
-        fs.writeFileSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), historicalSitemapXml, 'utf-8');
-      } else {
-        fs.rmSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), { force: true });
+      const currentHistoricalSitemapFiles = new Set(historicalSitemapShards.map(({ filename }) => filename));
+      for (const shard of historicalSitemapShards) {
+        fs.writeFileSync(path.join(distDir, shard.filename), shard.xml, 'utf-8');
+      }
+      for (const filename of fs.readdirSync(distDir).filter(isHistoricalSitemapShardFilename)) {
+        if (!currentHistoricalSitemapFiles.has(filename)) {
+          fs.rmSync(path.join(distDir, filename), { force: true });
+        }
       }
 
       const staleSlugRedirects = pruneStaleEventSlugRedirects(distDir, expectedSlugRedirectPaths);

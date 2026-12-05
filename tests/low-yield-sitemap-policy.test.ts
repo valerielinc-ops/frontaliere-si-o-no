@@ -308,7 +308,7 @@ describe('writers use the rule on the sitemap only', () => {
     const events = read('build-plugins/eventsSeoPagesPlugin.ts');
     expect(events).toContain("createLowYieldSitemapRule(\n        'eventi-storici'");
     // the full, unfiltered list is still what the archive pages are built from
-    expect(events).toContain('buildHistoricalSitemap(historicalSitemapEntries, historicalArchivePageCount, lowYieldHistorical)');
+    expect(events).toContain('buildHistoricalSitemapShards(historicalSitemapEntries, historicalArchivePageCount, lowYieldHistorical)');
     const profession = read('build-plugins/professionCantonLandings.ts');
     expect(profession).toContain("'profession-cantons',\n    lowYieldSitemapEvidenceFrom");
     // the links plugin still receives every emitted page, not the sitemap subset
