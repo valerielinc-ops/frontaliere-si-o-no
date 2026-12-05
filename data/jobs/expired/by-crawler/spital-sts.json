@@ -28,33 +28,38 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-04T09:24:42.066Z",
-    "previousSlugs": [
-      "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
-      "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b",
+        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun-5d049b14",
         "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
         "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
       ],
       "en": [
+        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b",
+        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
         "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
       ],
       "fr": [
+        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b",
+        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
         "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun"
+      ],
+      "de": [
+        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
+        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun": "BE",
-        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b": "BE"
+        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b": "BE",
+        "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun-5d049b14": "BE"
       },
       "en": {
-        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun": "BE"
+        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b": "BE"
       },
       "fr": {
-        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun": "BE"
+        "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b": "BE"
       },
       "de": {
         "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun-9314a94b": "BE"
@@ -67,7 +72,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://ohws.prospective.ch/public/v1/redirect/f405c1bd-ce9f-4c06-aebf-032a1f91fc40/ats",
-    "firstSeenAt": "2026-11-06T21:30:46.354Z"
+    "firstSeenAt": "2026-11-06T21:30:46.354Z",
+    "previousSlugs": [
+      "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun",
+      "pflegefachfachperson-dipl-oder-fage-als-springer-in-chirurgie-spital-sts-thun",
+      "pflegefachfachperson-dipl-o-fage-come-springer-in-chirurgie-spital-sts-thun-5d049b14"
+    ]
   },
   {
     "id": "spital-sts-13fe63a96ec4",
@@ -231,6 +241,7 @@
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea",
         "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
         "responsable-adjoint-e-des-soins-en-oncologie-spital-sts-thun",
+        "deputy-head-of-nursing-oncology-spital-sts-thun-824dda0f",
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun",
         "deputy-head-of-nursing-oncology-spital-sts-thun"
       ],
@@ -238,13 +249,15 @@
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea",
         "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
         "deputy-head-of-nursing-oncology-spital-sts-thun",
+        "responsable-adjoint-e-des-soins-en-oncologie-spital-sts-thun-99c69637",
         "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun",
         "responsable-adjoint-e-des-soins-en-oncologie-spital-sts-thun"
       ],
       "de": [
         "stellvertretende-r-responsabile-pflege-onkologie-spital-sts-thun",
         "deputy-head-of-nursing-oncology-spital-sts-thun",
-        "responsable-adjoint-e-des-soins-en-oncologie-spital-sts-thun"
+        "responsable-adjoint-e-des-soins-en-oncologie-spital-sts-thun",
+        "stellvertretende-r-leiter-in-pflege-onkologie-spital-sts-thun-2fdc85ea"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -858,6 +871,7 @@
       "en": [
         "salute-professionale-spital-sts-thun",
         "sante-professionnelle-spital-sts-thun",
+        "professional-health-spital-sts-thun-442a730e",
         "professional-health-spital-sts-thun"
       ],
       "de": [
@@ -868,6 +882,7 @@
       "fr": [
         "salute-professionale-spital-sts-thun",
         "professional-health-spital-sts-thun",
+        "sante-professionnelle-spital-sts-thun-aa5800e3",
         "sante-professionnelle-spital-sts-thun"
       ]
     },
@@ -2911,14 +2926,14 @@
       "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen",
       "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen-7c112ebb",
       "dipl-nursing-specialist-hf-fh-oncology-spital-sts-thun",
-      "specialist-in-radiology-spital-sts-thun",
       "specialist-in-radiology-spital-sts-thun-078a7f77",
       "specialista-in-radiologia-spital-sts-thun",
       "specialista-in-radiologia-spital-sts-thun-75f34e40",
       "specialiste-en-radiologie-spital-sts-thun",
       "specialiste-en-radiologie-spital-sts-thun-ed1bda1b",
       "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
-      "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun"
+      "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
+      "specialist-in-radiology-spital-sts-thun"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2951,11 +2966,11 @@
         "dipl-specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-thun-862ba5aa",
         "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen",
         "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen",
-        "specialist-in-radiology-spital-sts-thun",
         "specialista-in-radiologia-spital-sts-thun",
         "specialiste-en-radiologie-spital-sts-thun",
         "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
-        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun"
+        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
+        "specialist-in-radiology-spital-sts-thun"
       ],
       "fr": [
         "dipl-specialiste-de-radiologie-hf-spital-sts-thun-112f6dd5",
@@ -2971,10 +2986,10 @@
         "dipl-radiology-specialist-radiology-specialist-hf-spital-sts-thun-402d141d",
         "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen",
         "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen",
-        "specialist-in-radiology-spital-sts-thun",
         "specialista-in-radiologia-spital-sts-thun",
         "specialiste-en-radiologie-spital-sts-thun-ed1bda1b",
-        "dipl-specialista-hf-fh-oncologia-spital-sts-thun"
+        "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
+        "specialist-in-radiology-spital-sts-thun"
       ],
       "de": [
         "dipl-pflegefachfrau-pflegefachmann-hf-fh-onkologie-spital-sts-thun-cdb150c2",
@@ -2989,11 +3004,11 @@
         "specialista-di-radiologia-specialista-di-radiologia-hf-spital-sts-zweisimmen",
         "radiology-specialist-radiology-specialist-hf-spital-sts-zweisimmen",
         "specialiste-en-radiologie-specialiste-en-radiologie-hf-spital-sts-zweisimmen",
-        "specialist-in-radiology-spital-sts-thun",
         "specialista-in-radiologia-spital-sts-thun",
         "specialiste-en-radiologie-spital-sts-thun",
         "dipl-specialista-hf-fh-oncologia-spital-sts-thun",
-        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun"
+        "dipl-specialiste-des-soins-infirmiers-hf-fh-oncologie-spital-sts-thun",
+        "specialist-in-radiology-spital-sts-thun"
       ]
     },
     "postalCode": "3600",

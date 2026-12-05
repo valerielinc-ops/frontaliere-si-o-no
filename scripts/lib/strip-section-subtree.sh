@@ -70,17 +70,7 @@ fi
 
 marker="${RUNNER_TEMP:-/tmp}/shard-ok-$section-$loc"
 push_failed=0
-quarantined=0
-source "$(dirname "${BASH_SOURCE[0]}")/section-origin-quarantine.sh"
-if [ ! -f "$marker" ] && section_origin_quarantined "$section" "$loc"; then
-  # IT is stripped only once its publication copy is staged for the artifacts.
-  if [ "$loc" = it ] && [ ! -f "$(section_origin_quarantine_marker "${RUNNER_TEMP:-/tmp}" "$section" "$loc")" ]; then
-    echo "::warning::$loc $section is in origin quarantine but has no staged copy — KEEPING the subtree in dist"
-    exit 0
-  fi
-  quarantined=1
-  echo "::warning title=Origin quarantine::stripping $loc $section from dist without a push: the Worker reads this section from its own origin only, which is absent. Nothing remote is deleted."
-elif [ ! -f "$marker" ]; then
+if [ ! -f "$marker" ]; then
   if [ "$loc" = it ]; then
     # IT keeps the subtree: the apex Pages origin is what answers when the
     # Worker is bypassed (request_limit_fail_open), so the copy is reachable.
@@ -137,9 +127,7 @@ acc_dir="${RUNNER_TEMP:-/tmp}/shard-stripped-$loc.d"
 mkdir -p "$acc_dir"
 printf '%s' "$n_stripped" > "$acc_dir/$section"
 bash "$(dirname "${BASH_SOURCE[0]}")/tally-stripped-sections.sh" "$loc" >/dev/null 2>&1 || true
-if [ "$quarantined" = 1 ]; then
-  echo "stripped $dist_dir/$sub from dist ($n_stripped files; $section-$loc in origin quarantine, NOT published)"
-elif [ "$push_failed" = 1 ]; then
+if [ "$push_failed" = 1 ]; then
   echo "stripped $dist_dir/$sub from dist ($n_stripped files; push failed this run — the $section-$loc shard keeps serving its previous push via the Worker)"
 else
   echo "stripped $dist_dir/$sub from dist ($n_stripped files; now served by the $section-$loc shard via the Worker)"

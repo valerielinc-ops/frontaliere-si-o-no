@@ -40,20 +40,28 @@
       "it": [
         "sanitarfachperson-in-der-hauswartung-100-pigna-kloten-8dfa43d4",
         "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten-8ebba591",
+        "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten",
+        "personne-sanitaire-en-menage-100-stiftung-pigna-kloten",
         "sanitarfachperson-in-der-hauswartung-100-pigna-kloten",
         "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten"
       ],
       "en": [
         "sanitarfachperson-in-der-hauswartung-100-pigna-kloten",
         "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten",
+        "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten-8946bfa6",
+        "personne-sanitaire-en-menage-100-stiftung-pigna-kloten",
         "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten"
       ],
       "de": [
-        "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten"
+        "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten",
+        "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten",
+        "personne-sanitaire-en-menage-100-stiftung-pigna-kloten"
       ],
       "fr": [
         "sanitarfachperson-in-der-hauswartung-100-pigna-kloten",
         "persona-sanitaria-in-pulizia-100-stiftung-pigna-kloten",
+        "personne-sanitaire-en-menage-100-stiftung-pigna-kloten-f30de3cf",
+        "sanitary-person-in-housekeeping-100-stiftung-pigna-kloten",
         "personne-sanitaire-en-menage-100-stiftung-pigna-kloten"
       ]
     },
@@ -977,7 +985,10 @@
       "personne-operationnelle-avec-representation-administrative-de-l-equipe-d-option-60-90-stiftung-pigna-kloten-8bed8089",
       "betreuungsperson-mit-option-teamleitung-stellvertretung-60-90-pigna-kloten-8c1aadb3",
       "operation-person-with-option-teamling-administrative-representation-60-90-stiftung-pigna-kloten",
-      "personne-operationnelle-representation-administrative-de-l-equipe-60-90-stiftung-pigna-kloten"
+      "personne-operationnelle-representation-administrative-de-l-equipe-60-90-stiftung-pigna-kloten",
+      "addetto-a-all-assistenza-con-possibilita-di-ricoprire-il-ruolo-di-vice-responsabile-del-team-60-90-stiftung-pigna-kloten",
+      "personale-operativo-con-la-rappresentazione-amministrativa-aperativa-60-90-stiftung-pigna-kloten",
+      "betreuungsperson-con-option-teamleitung-stellvertretung-60-90-stiftung-pigna-kloten"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1054,7 +1065,12 @@
         "betreuungsperson-mit-option-teamleitung-stellvertretung-60-90-pigna-kloten",
         "operational-person-with-option-teamling-administrative-representation-60-90-stiftung-pigna-kloten-283dadc6",
         "personne-operationnelle-avec-representation-administrative-de-l-equipe-d-option-60-90-stiftung-pigna-kloten-8bed8089",
-        "betreuungsperson-mit-option-teamleitung-stellvertretung-60-90-pigna-kloten-8c1aadb3"
+        "betreuungsperson-mit-option-teamleitung-stellvertretung-60-90-pigna-kloten-8c1aadb3",
+        "addetto-a-all-assistenza-con-possibilita-di-ricoprire-il-ruolo-di-vice-responsabile-del-team-60-90-stiftung-pigna-kloten",
+        "personale-operativo-con-la-rappresentazione-amministrativa-aperativa-60-90-stiftung-pigna-kloten",
+        "operation-person-with-option-teamling-administrative-representation-60-90-stiftung-pigna-kloten",
+        "personne-operationnelle-representation-administrative-de-l-equipe-60-90-stiftung-pigna-kloten",
+        "betreuungsperson-con-option-teamleitung-stellvertretung-60-90-stiftung-pigna-kloten"
       ],
       "en": [
         "operational-person-with-option-teamling-administrative-representation-60-90-stiftung-pigna-kloten-98941d0a",
@@ -1384,7 +1400,12 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "betreuungsperson-mit-option-teamleitung-stellvertretung-60-90-pigna-kloten": "ZH"
+        "betreuungsperson-mit-option-teamleitung-stellvertretung-60-90-pigna-kloten": "ZH",
+        "addetto-a-all-assistenza-con-possibilita-di-ricoprire-il-ruolo-di-vice-responsabile-del-team-60-90-stiftung-pigna-kloten": "ZH",
+        "personale-operativo-con-la-rappresentazione-amministrativa-aperativa-60-90-stiftung-pigna-kloten": "ZH",
+        "operation-person-with-option-teamling-administrative-representation-60-90-stiftung-pigna-kloten": "ZH",
+        "personne-operationnelle-representation-administrative-de-l-equipe-60-90-stiftung-pigna-kloten": "ZH",
+        "betreuungsperson-con-option-teamleitung-stellvertretung-60-90-stiftung-pigna-kloten": "ZH"
       },
       "en": {
         "operational-person-with-option-teamling-administrative-representation-60-90-stiftung-pigna-kloten": "ZH"

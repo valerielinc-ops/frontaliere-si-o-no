@@ -1,7 +1,7 @@
 {
   "key": "mpa-praxisstellen-ch",
   "label": "mpa-praxisstellen",
-  "generatedAt": "2026-12-04T21:17:09.737Z",
+  "generatedAt": "2026-12-05T09:35:33.500Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -40,63 +40,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4881,
-  "avgDurationMs": 4881,
+  "durationMs": 4999,
+  "avgDurationMs": 4999,
   "durationHistory": [
-    4881
+    4999
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "mpa-praxisstellen-ch-876d78ae4997",
-      "slug": "dichiarante-doganale-import-export-50-che-si-tratti-di-importazione-esportazione-o-documento-doganale-qui-manterra-il",
-      "company": "mpa-praxisstellen",
-      "companyKey": "mpa-praxisstellen-ch",
-      "companyDomain": "pks-personal.ch",
-      "title": "Zolldeklarant/in Import & Export 50% - ob Import, Export oder Zollpapier, den Überblick behalten Sie hier.",
-      "location": "4102 Binningen",
-      "canton": "BL",
-      "url": "https://www.pks-personal.ch/stellen/zolldeklarant-in-import-export-50/basel/logistik-spedition/74191d9a",
-      "source": "mpa-praxisstellen Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-03T09:17:32.039Z",
-      "addressLocality": "Binningen",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4102",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.pks-personal.ch/stellen/zolldeklarant-in-import-export-50/basel/logistik-spedition/74191d9a",
-      "firstSeenAt": "2026-10-28T20:15:18.584Z",
-      "salaryMin": 31000,
-      "salaryMax": 47000,
-      "salarySource": "estimated",
-      "streetAddress": "Binningen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:17:32.039Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "mpa-praxisstellen-ch-445577b9d250",
@@ -110,7 +63,7 @@
       "url": "https://www.pks-personal.ch/stellen/disponent-internationale-landverkehre-100-basel/basel/logistik-spedition/90afef0b",
       "source": "mpa-praxisstellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:16:50.758Z",
+      "crawledAt": "2026-12-05T09:35:19.068Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -133,7 +86,7 @@
       "salarySource": "estimated",
       "streetAddress": "Binningen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:16:50.758Z",
+      "validThrough": "2027-01-27T09:35:19.068Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -144,5 +97,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

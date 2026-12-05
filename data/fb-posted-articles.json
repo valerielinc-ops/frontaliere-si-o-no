@@ -2,12 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "turismo-varesotto-2026-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/turismo-varesotto-2026-frontalieri/",
-      "ts": "2026-05-07T18:47:16.303Z",
-      "seed": true
-    },
-    {
       "id": "filtri-pfas-san-antonino-2024",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/filtri-pfas-san-antonino-2024/",
       "ts": "2026-05-07T18:59:03.678Z",
@@ -6605,6 +6599,23 @@
       "url": "https://frontaliereticino.ch/articoli-frontaliere/lpp-prelievo-frontalieri-2026/",
       "ts": "2026-12-05T01:56:59.797Z",
       "fbPostId": "951226518080080_122133225303272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "4ebae0a661472ede",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità tra Italia e Svizzera: quale domanda porta alla fonte giusta?",
+      "copyCta": "Consulta la guida."
+    },
+    {
+      "id": "tutela-maternita-contributi-svizzeri",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/tutela-maternita-contributi-svizzeri/",
+      "ts": "2026-12-05T10:55:24.797Z",
+      "fbPostId": "951226518080080_122133256113272498",
       "copyMode": "codex",
       "copySlot": "article",
       "copyPromptVersion": "frontaliere-social-copy-v5",

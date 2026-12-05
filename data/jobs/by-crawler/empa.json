@@ -1,7 +1,7 @@
 {
   "crawlerKey": "empa",
-  "assembledAt": "2026-12-04T21:55:29.519Z",
-  "runId": "47427528348",
+  "assembledAt": "2026-12-05T09:31:14.112Z",
+  "runId": "47503678333",
   "jobs": [
     {
       "id": "empa-684bd7cd8e78",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/673276/2223/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.122Z",
+      "crawledAt": "2026-12-05T09:30:41.874Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -110,7 +110,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.122Z",
+      "validThrough": "2027-01-04T09:30:41.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -144,7 +144,7 @@
       "url": "https://apply.refline.ch/673276/2228/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.121Z",
+      "crawledAt": "2026-12-05T09:30:41.873Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -189,7 +189,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.121Z",
+      "validThrough": "2027-01-04T09:30:41.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "url": "https://apply.refline.ch/673276/2233/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.120Z",
+      "crawledAt": "2026-12-05T09:30:41.872Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -268,7 +268,86 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.120Z",
+      "validThrough": "2027-01-04T09:30:41.872Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "empa-606a70e8b53e",
+      "slug": "ricercatore-post-dottorato-nello-sviluppo-di-pellicole-sottili-e-processi-di-deposizione-utilizzando-intelligenza",
+      "slugByLocale": {
+        "it": "ricercatore-post-dottorato-nello-sviluppo-di-pellicole-sottili-e-processi-di-deposizione-utilizzando-intelligenza",
+        "en": "postdoctoral-researcher-in-the-development-of-thin-films-and-deposition-processes-using",
+        "de": "postdoktorandin-in-der-entwicklung-von-dunnfilmen-und-abscheidungsprozessen-mit-kunstlicher-intelligenz-und-autonomen",
+        "fr": "chercheur-postdoctoral-dans-le-developpement-de-films-minces-et-de-processus-de-depot-utilisant-l-intelligence"
+      },
+      "company": "Empa",
+      "companyKey": "empa",
+      "companyDomain": "empa.ch",
+      "title": "Postdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.",
+      "titleByLocale": {
+        "it": "Ricercatore post-dottorato nello sviluppo di pellicole sottili e processi di deposizione utilizzando intelligenza artificiale e esperimenti autonomi.",
+        "en": "Postdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.",
+        "de": "Postdoktorandin in der Entwicklung von Dünnfilmen und Abscheidungsprozessen mit künstlicher Intelligenz und autonomen Experimenten.",
+        "fr": "Chercheur postdoctoral dans le développement de films minces et de processus de dépôt utilisant l'intelligence artificielle et des expériences autonomes."
+      },
+      "description": "Materials science and technology are our passion. With our cutting-edge research, Empa's around 1,100 employees make essential contributions to the well-being of society for a future worth living. Empa is a research institution of the ETH Domain.\n\nPostdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.\n\nThe Coating Technologies Group in Empa's Laboratory for Surface Science & Coating Technologies develops next-generation functional thin films through innovative deposition processes and high-throughput materials screening.\n The opportunity\n Contribute to groundbreaking research on accelerated thin-film and process development for emerging applications such as ferroelectric memory, photonic integrated circuits and next-generation telecommunications. You'll work at the exciting intersection of experimental materials science and materials informatics, collaborating in an interdisciplinary team.\n\nYour tasks\n\n• Conduct physical vapor deposition experiments using advanced PVD processes such as synchronized HiPIMS\n\n• Perform in-depth materials characterization and surface analysis\n\n• Apply and improve high-throughput experimental workflows including closed-loop thin-film optimization\n\n• Apply AI and Machine Learning for data analysis and modelling\n\n• Develop, improve and implement HW/SW concepts and components to automate experiments and enable autonomous experiments\n\nThe focus of this position is to use advanced PVD processes to develop state-of-the art thin films, such as piezoelectric and ferroelectric nitrides. You will use synchronized HiPIMS processes to tune the properties and performance of the films. The experiments will be informed by in-situ surface and interface analysis.\n\nYour work will make use of our group's unique comprehensive infrastructure for materials and device characterization. In addition, the work will benefit from a unique self-driving thin-film laboratory. This laboratory is currently in development and will include sputter deposition and in-situ surface analysis techniques such as RHEED, AES and XPS. Part of the work is also to optimize the workflows in this laboratory in collaboration with the team.\n\nYour profile\n\n• PhD degree in physics, materials science, chemistry, electrical engineering or a related discipline\n\n• Knowledge of UHV and thin-film technology\n\n• Prior experience in PVD and surface science\n\n• Prior experience with piezoelectric- or ferroelectric nitrides is an advantage\n\n• Knowledge of PVD process development and pulsed sputtering is an advantage\n\n• Proficiency in Python programming\n\n• Interest in lab-automation and working with agentic AI (e.g. Claude Code, Codex)\n\n• Excellent communication skills in English\n\n• Strong academic track-record and publication history\n\nThe ability to collaborate in a multidisciplinary research environment is essential. Personal initiative, ability to work systematically, reliability, responsibility, teamwork and communication skills are a must.\n\nOur offer\n\n• Collaborative, international research environment\n\n• Challenging projects bridging fundamental research and applied research for industry\n\n• Access to cutting-edge research facilities and equipment including unique thin-film deposition infrastructure\n\n• Opportunities for professional growth and networking\n\n• Competitive salary and benefits package\n\nThe contract duration is initially for two years with the possibility of extension and a long-term perspective in the team. The position is available from 1 December 2026 or later upon agreement.\n\nWe live a culture of inclusion and respect. We welcome all people who are interested in innovative, sustainable and meaningful activities - that's what counts.\n\nWe look forward to receiving your complete online application including a letter of motivation, CV, certificates, diplomas and contact details of two reference persons. Please submit these exclusively via our job portal. Applications by e-mail and by post will not be considered.",
+      "descriptionByLocale": {
+        "it": "La scienza dei materiali e la tecnologia sono la nostra passione. Con la nostra ricerca all'avanguardia, i circa 1.100 dipendenti di Empa danno un contributo essenziale al benessere della società per un futuro che vale la pena di vivere. Empa è un'istituzione di ricerca del dominio ETH.\n\nRicercatore post-dottorato nello sviluppo di pellicole sottili e processi di deposizione utilizzando intelligenza artificiale e esperimenti autonomi.\n\nIl Gruppo Coating Technologies nel Laboratorio Empa per le Tecnologie Superficie e Rivestimento sviluppa film sottili funzionali di nuova generazione attraverso processi di deposizione innovativi e screening dei materiali ad alto rendimento.\nL'opportunità\nContribuire alla ricerca innovativa sullo sviluppo accelerato del film sottile e del processo per applicazioni emergenti come la memoria ferroelettrica, i circuiti integrati fotonici e le telecomunicazioni di prossima generazione. Potrai lavorare all'emozionante intersezione della scienza dei materiali sperimentali e dell'informatica dei materiali, collaborando in un team interdisciplinare.\n\nI tuoi compiti\n\n• Condurre esperimenti di deposizione del vapore fisico utilizzando processi PVD avanzati come HiPIMS sincronizzati\n\n• Eseguire la caratterizzazione dei materiali e l'analisi delle superfici\n\n• Applicare e migliorare i flussi di lavoro sperimentali ad alto rendimento, tra cui l'ottimizzazione a film sottile a ciclo chiuso\n\n• Applicare AI e Machine Learning per l'analisi e la modellazione dei dati\n\n• Sviluppare, migliorare e implementare concetti e componenti HW/SW per automatizzare gli esperimenti e consentire esperimenti autonomi\n\nL'obiettivo di questa posizione è quello di utilizzare processi PVD avanzati per sviluppare film sottili, come i nitridi piezoelettrici e ferroelettrici. Userai processi HiPIMS sincronizzati per sincronizzare le proprietà e le prestazioni dei film. Gli esperimenti saranno informati mediante analisi della superficie e dell'interfaccia in-situ.\n\nIl vostro lavoro utilizzerà l'infrastruttura completa unica del nostro gruppo per la caratterizzazione dei materiali e dei dispositivi. Inoltre, il lavoro beneficerà di un unico laboratorio auto-guida di film sottile. Questo laboratorio è attualmente in sviluppo e comprenderà le tecniche di deposizione e analisi delle superfici in-situ come RHEED, AES e XPS. Parte del lavoro è anche quello di ottimizzare i flussi di lavoro in questo laboratorio in collaborazione con il team.\n\nIl tuo profilo\n\n• Laurea in fisica, scienza dei materiali, chimica, ingegneria elettrica o una disciplina correlata\n\n• Conoscenza della tecnologia UHV e film sottile\n\n• Esperienza prioritaria in PVD e scienze superficiali\n\n• Esperienza prioritaria con nitridi piezoelettrici o ferroelettrici è un vantaggio\n\n• La conoscenza dello sviluppo del processo PVD e dello sputtering pulsato è un vantaggio\n\n• Proficienza nella programmazione Python\n\n• Interessi in laboratorio-automazione e lavoro con agentic AI (ad esempio Claude Code, Codex)\n\n• Eccellente capacità di comunicazione in inglese\n\n• Forte curriculum accademico e storia della pubblicazione\n\nLa capacità di collaborare in un ambiente di ricerca multidisciplinare è essenziale. L'iniziativa personale, la capacità di lavorare sistematicamente, l'affidabilità, la responsabilità, il lavoro di squadra e le capacità di comunicazione sono un must.\n\nLa nostra offerta\n\n• Ambiente di ricerca collaborativo e internazionale\n\n• Progetti stimolanti che corrompono la ricerca fondamentale e la ricerca applicata per l'industria\n\n• Accesso a strutture di ricerca all'avanguardia e attrezzature tra cui un'infrastruttura di deposizione sottile unica\n\n• Opportunità di crescita professionale e networking\n\n• Competizione del pacchetto salari e benefici\n\nLa durata del contratto è inizialmente per due anni con la possibilità di prolungamento e una prospettiva a lungo termine nella squadra. La posizione è disponibile a partire dal 1o dicembre 2026 o successivamente a seguito di un accordo.\n\nViviamo una cultura di inclusione e rispetto. Diamo il benvenuto a tutte le persone che sono interessate a attività innovative, sostenibili e significative - questo è ciò che conta.\n\nNon vediamo l'ora di ricevere la tua candidatura online completa, tra cui una lettera di motivazione, CV, certificati, diplomi e dettagli di contatto di due persone di riferimento. Si prega di inviare questi esclusivamente tramite il nostro portale di lavoro. Le domande per e-mail e per posta non saranno considerate.",
+        "en": "Materials science and technology are our passion. With our cutting-edge research, Empa's around 1,100 employees make essential contributions to the well-being of society for a future worth living. Empa is a research institution of the ETH Domain.\n\nPostdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.\n\nThe Coating Technologies Group in Empa's Laboratory for Surface Science & Coating Technologies develops next-generation functional thin films through innovative deposition processes and high-throughput materials screening.\nThe opportunity\nContribute to groundbreaking research on accelerated thin-film and process development for emerging applications such as ferroelectric memory, photonic integrated circuits and next-generation telecommunications. You'll work at the exciting intersection of experimental materials science and materials informatics, collaborating in an interdisciplinary team.\n\nYour tasks\n\n• Conduct physical vapor deposition experiments using advanced PVD processes such as synchronized HiPIMS\n\n• Perform in-depth materials characterization and surface analysis\n\n• Apply and improve high-throughput experimental workflows including closed-loop thin-film optimization\n\n• Apply AI and Machine Learning for data analysis and modelling\n\n• Develop, improve and implement HW/SW concepts and components to automate experiments and enable autonomous experiments\n\nThe focus of this position is to use advanced PVD processes to develop state-of-the art thin films, such as piezoelectric and ferroelectric nitrides. You will use synchronized HiPIMS processes to tune the properties and performance of the films. The experiments will be informed by in-situ surface and interface analysis.\n\nYour work will make use of our group's unique comprehensive infrastructure for materials and device characterization. In addition, the work will benefit from a unique self-driving thin-film laboratory. This laboratory is currently in development and will include sputter deposition and in-situ surface analysis techniques such as RHEED, AES and XPS. Part of the work is also to optimize the workflows in this laboratory in collaboration with the team.\n\nYour profile\n\n• PhD degree in physics, materials science, chemistry, electrical engineering or a related discipline\n\n• Knowledge of UHV and thin-film technology\n\n• Prior experience in PVD and surface science\n\n• Prior experience with piezoelectric- or ferroelectric nitrides is an advantage\n\n• Knowledge of PVD process development and pulsed sputtering is an advantage\n\n• Proficiency in Python programming\n\n• Interest in lab-automation and working with agentic AI (e.g. Claude Code, Codex)\n\n• Excellent communication skills in English\n\n• Strong academic track-record and publication history\n\nThe ability to collaborate in a multidisciplinary research environment is essential. Personal initiative, ability to work systematically, reliability, responsibility, teamwork and communication skills are a must.\n\nOur offer\n\n• Collaborative, international research environment\n\n• Challenging projects bridging fundamental research and applied research for industry\n\n• Access to cutting-edge research facilities and equipment including unique thin-film deposition infrastructure\n\n• Opportunities for professional growth and networking\n\n• Competitive salary and benefits package\n\nThe contract duration is initially for two years with the possibility of extension and a long-term perspective in the team. The position is available from 1 December 2026 or later upon agreement.\n\nWe live a culture of inclusion and respect. We welcome all people who are interested in innovative, sustainable and meaningful activities - that's what counts.\n\nWe look forward to receiving your complete online application including a letter of motivation, CV, certificates, diplomas and contact details of two reference persons. Please submit these exclusively via our job portal. Applications by e-mail and by post will not be considered.",
+        "de": "Materialwissenschaft und Technologie sind unsere Leidenschaft. Mit unserer Spitzenforschung leisten die rund 1.100 Mitarbeiter der Empa wesentliche Beiträge zum Wohl der Gesellschaft für eine lebenswerte Zukunft. Die Empa ist eine Forschungseinrichtung des ETH-Bereichs.\n\nPostdoktorandin in der Entwicklung von Dünnfilmen und Abscheidungsprozessen mit künstlicher Intelligenz und autonomen Experimenten.\n\nDie Coating Technologies Group im Labor für Oberflächenwissenschaft & Beschichtungstechnologien der Empa entwickelt funktionale Dünnschichten der nächsten Generation durch innovative Abscheidungsverfahren und Hochdurchsatz-Materialsiebung.\nDie Chance\nBeitrag zur bahnbrechenden Forschung zur beschleunigten Dünnschicht- und Prozessentwicklung für neue Anwendungen wie ferroelektrische Speicher, photonische integrierte Schaltungen und Telekommunikation der nächsten Generation. Sie arbeiten an der spannenden Schnittstelle zwischen experimenteller Materialwissenschaft und Materialinformatik und arbeiten in einem interdisziplinären Team zusammen.\n\nIhre Aufgaben\n\n• Durchführung von physikalischen Dampfabscheidungsexperimenten mit fortschrittlichen PVD-Prozessen wie synchronisierten HiPIMS\n\n• Durchführung einer eingehenden Materialcharakterisierung und Oberflächenanalyse\n\n• Anwenden und Verbessern von experimentellen Hochdurchsatz-Workflows einschließlich Closed-Loop-Dünnfilmoptimierung\n\n• Anwendung von KI und Machine Learning für Datenanalyse und -modellierung\n\n• Entwicklung, Verbesserung und Implementierung von HW/SW-Konzepten und -Komponenten zur Automatisierung von Experimenten und zur Ermöglichung autonomer Experimente\n\nDer Schwerpunkt dieser Position liegt auf dem Einsatz fortschrittlicher PVD-Prozesse zur Entwicklung von Dünnfilmen des Stands der Technik wie piezoelektrischen und ferroelektrischen Nitriden. Sie verwenden synchronisierte HiPIMS-Prozesse, um die Eigenschaften und die Leistung der Filme abzustimmen. Die Experimente werden durch In-situ-Oberflächen- und Grenzflächenanalyse informiert.\n\nIhre Arbeit nutzt die einzigartige umfassende Infrastruktur unserer Gruppe für die Charakterisierung von Materialien und Geräten. Darüber hinaus wird die Arbeit von einem einzigartigen selbstfahrenden Dünnfilmlabor profitieren. Dieses Labor befindet sich derzeit in der Entwicklung und wird Sputterabscheidung und In-situ-Oberflächenanalysetechniken wie RHEED, AES und XPS umfassen. Ein Teil der Arbeit besteht auch darin, die Arbeitsabläufe in diesem Labor in Zusammenarbeit mit dem Team zu optimieren.\n\nDein Profil\n\n• PhD-Abschluss in Physik, Materialwissenschaften, Chemie, Elektrotechnik oder einer verwandten Disziplin\n\n• Kenntnisse in UHV und Dünnschichttechnologie\n\n• Vorkenntnisse in PVD und Oberflächenwissenschaften\n\n• Erfahrungen mit piezoelektrischen oder ferroelektrischen Nitriden sind von Vorteil\n\n• Kenntnisse der PVD-Prozessentwicklung und des gepulsten Sputterns sind von Vorteil\n\n• Kenntnisse in Python-Programmierung\n\n• Interesse an Laborautomation und Arbeit mit Agentic AI (z.B. Claude Code, Codex)\n\n• Hervorragende Kommunikationsfähigkeiten in Englisch\n\n• Starke akademische Track-Record und Publikationsgeschichte\n\nDie Fähigkeit zur Zusammenarbeit in einem multidisziplinären Forschungsumfeld ist unerlässlich. Eigeninitiative, Systematik, Zuverlässigkeit, Verantwortung, Teamwork und Kommunikationsfähigkeit sind ein Muss.\n\nUnser Angebot\n\n• Gemeinsames, internationales Forschungsumfeld\n\n• Herausfordernde Projekte überbrücken Grundlagenforschung und angewandte Forschung für die Industrie\n\n• Zugang zu Spitzenforschungseinrichtungen und -ausrüstung, einschließlich einzigartiger Dünnschicht-Abscheidungsinfrastruktur\n\n• Möglichkeiten für berufliches Wachstum und Networking\n\n• Wettbewerbsfähiges Gehalts- und Leistungspaket\n\nDie Vertragslaufzeit beträgt zunächst zwei Jahre mit der Möglichkeit der Verlängerung und einer langfristigen Perspektive im Team. Die Position ist ab dem 1. Dezember 2026 oder später nach Vereinbarung verfügbar.\n\nWir leben eine Kultur der Integration und des Respekts. Wir begrüßen alle Menschen, die sich für innovative, nachhaltige und sinnvolle Aktivitäten interessieren – das zählt.\n\nWir freuen uns auf Ihre vollständige Online-Bewerbung mit Motivationsschreiben, Lebenslauf, Zertifikaten, Diplomen und Kontaktdaten von zwei Referenzpersonen. Bitte senden Sie diese ausschließlich über unser Jobportal. Bewerbungen per E-Mail und Post werden nicht berücksichtigt.",
+        "fr": "La science et la technologie des matériaux sont notre passion. Grâce à nos recherches de pointe, les quelque 1 100 employés d'Empa apportent une contribution essentielle au bien-être de la société pour un avenir digne d'être vécu. Empa est une institution de recherche du domaine ETH.\n\nChercheur postdoctoral dans le développement de films minces et de processus de dépôt utilisant l'intelligence artificielle et des expériences autonomes.\n\nLe Groupe des technologies de revêtement du Laboratoire des sciences de la surface et des technologies de revêtement d'Empa développe des films minces fonctionnels de nouvelle génération grâce à des processus de dépôt innovants et à un filtrage des matériaux à haut débit.\nL'opportunité\nContribuer à des recherches novatrices sur l'élaboration accélérée de films minces et de procédés pour des applications émergentes comme la mémoire ferroélectrique, les circuits intégrés photoniques et les télécommunications de prochaine génération. Vous travaillerez à l'intersection passionnante de la science des matériaux expérimentaux et de l'informatique des matériaux, en collaborant dans une équipe interdisciplinaire.\n\nVos tâches\n\n• Effectuer des expériences physiques de dépôt de vapeur à l'aide de procédés avancés de PVD tels que HiPIMS synchronisés\n\n• Effectuer une caractérisation approfondie des matériaux et une analyse de surface\n\n• Appliquer et améliorer les flux de travail expérimentaux à haut débit, y compris l'optimisation des films minces en boucle fermée\n\n• Appliquer l'IA et l'apprentissage automatique pour l'analyse et la modélisation des données\n\n• Développer, améliorer et mettre en œuvre des concepts et composants HW/SW pour automatiser les expériences et permettre des expériences autonomes\n\nLe but de cette position est d'utiliser des procédés avancés de PVD pour développer des films minces de pointe, comme les nitrides piézoélectriques et ferroélectriques. Vous utiliserez des processus HiPIMS synchronisés pour régler les propriétés et les performances des films. Les expériences seront éclairées par une analyse de surface et d'interface in situ.\n\nVotre travail fera appel à l'infrastructure complète unique de notre groupe pour la caractérisation des matériaux et des appareils. De plus, le travail bénéficiera d'un laboratoire de film mince autoconducteur unique. Ce laboratoire est en cours de mise au point et comprendra des techniques de dépôt par pulvérisation et d'analyse de surface in situ telles que RHEED, AES et XPS. Une partie du travail consiste également à optimiser les flux de travail dans ce laboratoire en collaboration avec l'équipe.\n\nVotre profil\n\n• Doctorat en physique, sciences des matériaux, chimie, génie électrique ou discipline connexe\n\n• Connaissance de l'UHV et de la technologie du film mince\n\n• Expérience antérieure en PVD et en sciences de la surface\n\n• Une expérience antérieure avec les nitrides piézoélectriques ou ferroélectriques est un avantage\n\n• La connaissance du développement des processus de PVD et de la pulvérisation pulsée est un avantage\n\n• Compétence en programmation Python\n\n• Intérêt pour l'automatisation en laboratoire et le travail avec l'IA agentique (p. ex. Claude Code, Codex)\n\n• Excellentes compétences en communication en anglais\n\n• Forte histoire des titres universitaires et de la publication\n\nLa capacité de collaborer dans un environnement de recherche multidisciplinaire est essentielle. L'initiative personnelle, la capacité de travailler de façon systématique, la fiabilité, la responsabilité, le travail d'équipe et les compétences en communication sont une nécessité.\n\nNotre offre\n\n• Cadre de collaboration et de recherche internationale\n\n• Projets de recherche fondamentale et de recherche appliquée pour l'industrie\n\n• Accès à des installations et à du matériel de recherche de pointe, y compris une infrastructure unique de dépôt de minces films\n\n• Possibilités de croissance professionnelle et de mise en réseau\n\n• Traitements et avantages concurrentiels\n\nLa durée du contrat est initialement de deux ans avec possibilité de prolongation et une perspective à long terme dans l'équipe. Le poste est disponible à partir du 1er décembre 2026 ou après accord.\n\nNous vivons une culture d'inclusion et de respect. Nous accueillons toutes les personnes qui s'intéressent à des activités novatrices, durables et significatives - c'est ce qui compte.\n\nNous sommes impatients de recevoir votre candidature en ligne complète comprenant une lettre de motivation, CV, certificats, diplômes et coordonnées de deux personnes de référence. Veuillez les soumettre exclusivement via notre portail d'emploi. Les demandes par courrier électronique et par la poste ne seront pas prises en considération."
+      },
+      "location": "Dübendorf",
+      "canton": "ZH",
+      "url": "https://apply.refline.ch/673276/2234/pub/1/index.html",
+      "source": "Empa Dedicated Parser (Refline 673276)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-05T09:30:41.870Z",
+      "addressLocality": "Dübendorf",
+      "addressRegion": "ZH",
+      "streetAddress": "Ueberlandstrasse 129",
+      "postalCode": "8600",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ricerca",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Università / Ricerca",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-18T08:19:04.183520+00:00",
+      "postedDate": "2026-09-18T08:19:04.183520+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://apply.refline.ch/673276/2234/pub/1/index.html",
+      "hiringOrganizationName": "Empa",
+      "jobReqId": "2234",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "postdoctoral-researcher-in-the-development-of-thin-films-and-deposition-processes-using"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-researcher-in-the-development-of-thin-films-and-deposition-processes-using"
+        ]
+      },
+      "firstSeenAt": "2026-09-19T23:08:47.411Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-04T09:30:41.870Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +381,7 @@
       "url": "https://apply.refline.ch/673276/2244/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.118Z",
+      "crawledAt": "2026-12-05T09:30:41.868Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -355,86 +434,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.118Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "empa-606a70e8b53e",
-      "slug": "ricercatore-post-dottorato-nello-sviluppo-di-pellicole-sottili-e-processi-di-deposizione-utilizzando-intelligenza",
-      "slugByLocale": {
-        "it": "ricercatore-post-dottorato-nello-sviluppo-di-pellicole-sottili-e-processi-di-deposizione-utilizzando-intelligenza",
-        "en": "postdoctoral-researcher-in-the-development-of-thin-films-and-deposition-processes-using",
-        "de": "postdoktorandin-in-der-entwicklung-von-dunnfilmen-und-abscheidungsprozessen-mit-kunstlicher-intelligenz-und-autonomen",
-        "fr": "chercheur-postdoctoral-dans-le-developpement-de-films-minces-et-de-processus-de-depot-utilisant-l-intelligence"
-      },
-      "company": "Empa",
-      "companyKey": "empa",
-      "companyDomain": "empa.ch",
-      "title": "Postdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.",
-      "titleByLocale": {
-        "it": "Ricercatore post-dottorato nello sviluppo di pellicole sottili e processi di deposizione utilizzando intelligenza artificiale e esperimenti autonomi.",
-        "en": "Postdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.",
-        "de": "Postdoktorandin in der Entwicklung von Dünnfilmen und Abscheidungsprozessen mit künstlicher Intelligenz und autonomen Experimenten.",
-        "fr": "Chercheur postdoctoral dans le développement de films minces et de processus de dépôt utilisant l'intelligence artificielle et des expériences autonomes."
-      },
-      "description": "Materials science and technology are our passion. With our cutting-edge research, Empa's around 1,100 employees make essential contributions to the well-being of society for a future worth living. Empa is a research institution of the ETH Domain.\n\nPostdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.\n\nThe Coating Technologies Group in Empa's Laboratory for Surface Science & Coating Technologies develops next-generation functional thin films through innovative deposition processes and high-throughput materials screening.\n The opportunity\n Contribute to groundbreaking research on accelerated thin-film and process development for emerging applications such as ferroelectric memory, photonic integrated circuits and next-generation telecommunications. You'll work at the exciting intersection of experimental materials science and materials informatics, collaborating in an interdisciplinary team.\n\nYour tasks\n\n• Conduct physical vapor deposition experiments using advanced PVD processes such as synchronized HiPIMS\n\n• Perform in-depth materials characterization and surface analysis\n\n• Apply and improve high-throughput experimental workflows including closed-loop thin-film optimization\n\n• Apply AI and Machine Learning for data analysis and modelling\n\n• Develop, improve and implement HW/SW concepts and components to automate experiments and enable autonomous experiments\n\nThe focus of this position is to use advanced PVD processes to develop state-of-the art thin films, such as piezoelectric and ferroelectric nitrides. You will use synchronized HiPIMS processes to tune the properties and performance of the films. The experiments will be informed by in-situ surface and interface analysis.\n\nYour work will make use of our group's unique comprehensive infrastructure for materials and device characterization. In addition, the work will benefit from a unique self-driving thin-film laboratory. This laboratory is currently in development and will include sputter deposition and in-situ surface analysis techniques such as RHEED, AES and XPS. Part of the work is also to optimize the workflows in this laboratory in collaboration with the team.\n\nYour profile\n\n• PhD degree in physics, materials science, chemistry, electrical engineering or a related discipline\n\n• Knowledge of UHV and thin-film technology\n\n• Prior experience in PVD and surface science\n\n• Prior experience with piezoelectric- or ferroelectric nitrides is an advantage\n\n• Knowledge of PVD process development and pulsed sputtering is an advantage\n\n• Proficiency in Python programming\n\n• Interest in lab-automation and working with agentic AI (e.g. Claude Code, Codex)\n\n• Excellent communication skills in English\n\n• Strong academic track-record and publication history\n\nThe ability to collaborate in a multidisciplinary research environment is essential. Personal initiative, ability to work systematically, reliability, responsibility, teamwork and communication skills are a must.\n\nOur offer\n\n• Collaborative, international research environment\n\n• Challenging projects bridging fundamental research and applied research for industry\n\n• Access to cutting-edge research facilities and equipment including unique thin-film deposition infrastructure\n\n• Opportunities for professional growth and networking\n\n• Competitive salary and benefits package\n\nThe contract duration is initially for two years with the possibility of extension and a long-term perspective in the team. The position is available from 1 December 2026 or later upon agreement.\n\nWe live a culture of inclusion and respect. We welcome all people who are interested in innovative, sustainable and meaningful activities - that's what counts.\n\nWe look forward to receiving your complete online application including a letter of motivation, CV, certificates, diplomas and contact details of two reference persons. Please submit these exclusively via our job portal. Applications by e-mail and by post will not be considered.",
-      "descriptionByLocale": {
-        "it": "La scienza dei materiali e la tecnologia sono la nostra passione. Con la nostra ricerca all'avanguardia, i circa 1.100 dipendenti di Empa danno un contributo essenziale al benessere della società per un futuro che vale la pena di vivere. Empa è un'istituzione di ricerca del dominio ETH.\n\nRicercatore post-dottorato nello sviluppo di pellicole sottili e processi di deposizione utilizzando intelligenza artificiale e esperimenti autonomi.\n\nIl Gruppo Coating Technologies nel Laboratorio Empa per le Tecnologie Superficie e Rivestimento sviluppa film sottili funzionali di nuova generazione attraverso processi di deposizione innovativi e screening dei materiali ad alto rendimento.\nL'opportunità\nContribuire alla ricerca innovativa sullo sviluppo accelerato del film sottile e del processo per applicazioni emergenti come la memoria ferroelettrica, i circuiti integrati fotonici e le telecomunicazioni di prossima generazione. Potrai lavorare all'emozionante intersezione della scienza dei materiali sperimentali e dell'informatica dei materiali, collaborando in un team interdisciplinare.\n\nI tuoi compiti\n\n• Condurre esperimenti di deposizione del vapore fisico utilizzando processi PVD avanzati come HiPIMS sincronizzati\n\n• Eseguire la caratterizzazione dei materiali e l'analisi delle superfici\n\n• Applicare e migliorare i flussi di lavoro sperimentali ad alto rendimento, tra cui l'ottimizzazione a film sottile a ciclo chiuso\n\n• Applicare AI e Machine Learning per l'analisi e la modellazione dei dati\n\n• Sviluppare, migliorare e implementare concetti e componenti HW/SW per automatizzare gli esperimenti e consentire esperimenti autonomi\n\nL'obiettivo di questa posizione è quello di utilizzare processi PVD avanzati per sviluppare film sottili, come i nitridi piezoelettrici e ferroelettrici. Userai processi HiPIMS sincronizzati per sincronizzare le proprietà e le prestazioni dei film. Gli esperimenti saranno informati mediante analisi della superficie e dell'interfaccia in-situ.\n\nIl vostro lavoro utilizzerà l'infrastruttura completa unica del nostro gruppo per la caratterizzazione dei materiali e dei dispositivi. Inoltre, il lavoro beneficerà di un unico laboratorio auto-guida di film sottile. Questo laboratorio è attualmente in sviluppo e comprenderà le tecniche di deposizione e analisi delle superfici in-situ come RHEED, AES e XPS. Parte del lavoro è anche quello di ottimizzare i flussi di lavoro in questo laboratorio in collaborazione con il team.\n\nIl tuo profilo\n\n• Laurea in fisica, scienza dei materiali, chimica, ingegneria elettrica o una disciplina correlata\n\n• Conoscenza della tecnologia UHV e film sottile\n\n• Esperienza prioritaria in PVD e scienze superficiali\n\n• Esperienza prioritaria con nitridi piezoelettrici o ferroelettrici è un vantaggio\n\n• La conoscenza dello sviluppo del processo PVD e dello sputtering pulsato è un vantaggio\n\n• Proficienza nella programmazione Python\n\n• Interessi in laboratorio-automazione e lavoro con agentic AI (ad esempio Claude Code, Codex)\n\n• Eccellente capacità di comunicazione in inglese\n\n• Forte curriculum accademico e storia della pubblicazione\n\nLa capacità di collaborare in un ambiente di ricerca multidisciplinare è essenziale. L'iniziativa personale, la capacità di lavorare sistematicamente, l'affidabilità, la responsabilità, il lavoro di squadra e le capacità di comunicazione sono un must.\n\nLa nostra offerta\n\n• Ambiente di ricerca collaborativo e internazionale\n\n• Progetti stimolanti che corrompono la ricerca fondamentale e la ricerca applicata per l'industria\n\n• Accesso a strutture di ricerca all'avanguardia e attrezzature tra cui un'infrastruttura di deposizione sottile unica\n\n• Opportunità di crescita professionale e networking\n\n• Competizione del pacchetto salari e benefici\n\nLa durata del contratto è inizialmente per due anni con la possibilità di prolungamento e una prospettiva a lungo termine nella squadra. La posizione è disponibile a partire dal 1o dicembre 2026 o successivamente a seguito di un accordo.\n\nViviamo una cultura di inclusione e rispetto. Diamo il benvenuto a tutte le persone che sono interessate a attività innovative, sostenibili e significative - questo è ciò che conta.\n\nNon vediamo l'ora di ricevere la tua candidatura online completa, tra cui una lettera di motivazione, CV, certificati, diplomi e dettagli di contatto di due persone di riferimento. Si prega di inviare questi esclusivamente tramite il nostro portale di lavoro. Le domande per e-mail e per posta non saranno considerate.",
-        "en": "Materials science and technology are our passion. With our cutting-edge research, Empa's around 1,100 employees make essential contributions to the well-being of society for a future worth living. Empa is a research institution of the ETH Domain.\n\nPostdoctoral Researcher in the Development of Thin Films and Deposition Processes using Artificial Intelligence and Autonomous Experiments.\n\nThe Coating Technologies Group in Empa's Laboratory for Surface Science & Coating Technologies develops next-generation functional thin films through innovative deposition processes and high-throughput materials screening.\nThe opportunity\nContribute to groundbreaking research on accelerated thin-film and process development for emerging applications such as ferroelectric memory, photonic integrated circuits and next-generation telecommunications. You'll work at the exciting intersection of experimental materials science and materials informatics, collaborating in an interdisciplinary team.\n\nYour tasks\n\n• Conduct physical vapor deposition experiments using advanced PVD processes such as synchronized HiPIMS\n\n• Perform in-depth materials characterization and surface analysis\n\n• Apply and improve high-throughput experimental workflows including closed-loop thin-film optimization\n\n• Apply AI and Machine Learning for data analysis and modelling\n\n• Develop, improve and implement HW/SW concepts and components to automate experiments and enable autonomous experiments\n\nThe focus of this position is to use advanced PVD processes to develop state-of-the art thin films, such as piezoelectric and ferroelectric nitrides. You will use synchronized HiPIMS processes to tune the properties and performance of the films. The experiments will be informed by in-situ surface and interface analysis.\n\nYour work will make use of our group's unique comprehensive infrastructure for materials and device characterization. In addition, the work will benefit from a unique self-driving thin-film laboratory. This laboratory is currently in development and will include sputter deposition and in-situ surface analysis techniques such as RHEED, AES and XPS. Part of the work is also to optimize the workflows in this laboratory in collaboration with the team.\n\nYour profile\n\n• PhD degree in physics, materials science, chemistry, electrical engineering or a related discipline\n\n• Knowledge of UHV and thin-film technology\n\n• Prior experience in PVD and surface science\n\n• Prior experience with piezoelectric- or ferroelectric nitrides is an advantage\n\n• Knowledge of PVD process development and pulsed sputtering is an advantage\n\n• Proficiency in Python programming\n\n• Interest in lab-automation and working with agentic AI (e.g. Claude Code, Codex)\n\n• Excellent communication skills in English\n\n• Strong academic track-record and publication history\n\nThe ability to collaborate in a multidisciplinary research environment is essential. Personal initiative, ability to work systematically, reliability, responsibility, teamwork and communication skills are a must.\n\nOur offer\n\n• Collaborative, international research environment\n\n• Challenging projects bridging fundamental research and applied research for industry\n\n• Access to cutting-edge research facilities and equipment including unique thin-film deposition infrastructure\n\n• Opportunities for professional growth and networking\n\n• Competitive salary and benefits package\n\nThe contract duration is initially for two years with the possibility of extension and a long-term perspective in the team. The position is available from 1 December 2026 or later upon agreement.\n\nWe live a culture of inclusion and respect. We welcome all people who are interested in innovative, sustainable and meaningful activities - that's what counts.\n\nWe look forward to receiving your complete online application including a letter of motivation, CV, certificates, diplomas and contact details of two reference persons. Please submit these exclusively via our job portal. Applications by e-mail and by post will not be considered.",
-        "de": "Materialwissenschaft und Technologie sind unsere Leidenschaft. Mit unserer Spitzenforschung leisten die rund 1.100 Mitarbeiter der Empa wesentliche Beiträge zum Wohl der Gesellschaft für eine lebenswerte Zukunft. Die Empa ist eine Forschungseinrichtung des ETH-Bereichs.\n\nPostdoktorandin in der Entwicklung von Dünnfilmen und Abscheidungsprozessen mit künstlicher Intelligenz und autonomen Experimenten.\n\nDie Coating Technologies Group im Labor für Oberflächenwissenschaft & Beschichtungstechnologien der Empa entwickelt funktionale Dünnschichten der nächsten Generation durch innovative Abscheidungsverfahren und Hochdurchsatz-Materialsiebung.\nDie Chance\nBeitrag zur bahnbrechenden Forschung zur beschleunigten Dünnschicht- und Prozessentwicklung für neue Anwendungen wie ferroelektrische Speicher, photonische integrierte Schaltungen und Telekommunikation der nächsten Generation. Sie arbeiten an der spannenden Schnittstelle zwischen experimenteller Materialwissenschaft und Materialinformatik und arbeiten in einem interdisziplinären Team zusammen.\n\nIhre Aufgaben\n\n• Durchführung von physikalischen Dampfabscheidungsexperimenten mit fortschrittlichen PVD-Prozessen wie synchronisierten HiPIMS\n\n• Durchführung einer eingehenden Materialcharakterisierung und Oberflächenanalyse\n\n• Anwenden und Verbessern von experimentellen Hochdurchsatz-Workflows einschließlich Closed-Loop-Dünnfilmoptimierung\n\n• Anwendung von KI und Machine Learning für Datenanalyse und -modellierung\n\n• Entwicklung, Verbesserung und Implementierung von HW/SW-Konzepten und -Komponenten zur Automatisierung von Experimenten und zur Ermöglichung autonomer Experimente\n\nDer Schwerpunkt dieser Position liegt auf dem Einsatz fortschrittlicher PVD-Prozesse zur Entwicklung von Dünnfilmen des Stands der Technik wie piezoelektrischen und ferroelektrischen Nitriden. Sie verwenden synchronisierte HiPIMS-Prozesse, um die Eigenschaften und die Leistung der Filme abzustimmen. Die Experimente werden durch In-situ-Oberflächen- und Grenzflächenanalyse informiert.\n\nIhre Arbeit nutzt die einzigartige umfassende Infrastruktur unserer Gruppe für die Charakterisierung von Materialien und Geräten. Darüber hinaus wird die Arbeit von einem einzigartigen selbstfahrenden Dünnfilmlabor profitieren. Dieses Labor befindet sich derzeit in der Entwicklung und wird Sputterabscheidung und In-situ-Oberflächenanalysetechniken wie RHEED, AES und XPS umfassen. Ein Teil der Arbeit besteht auch darin, die Arbeitsabläufe in diesem Labor in Zusammenarbeit mit dem Team zu optimieren.\n\nDein Profil\n\n• PhD-Abschluss in Physik, Materialwissenschaften, Chemie, Elektrotechnik oder einer verwandten Disziplin\n\n• Kenntnisse in UHV und Dünnschichttechnologie\n\n• Vorkenntnisse in PVD und Oberflächenwissenschaften\n\n• Erfahrungen mit piezoelektrischen oder ferroelektrischen Nitriden sind von Vorteil\n\n• Kenntnisse der PVD-Prozessentwicklung und des gepulsten Sputterns sind von Vorteil\n\n• Kenntnisse in Python-Programmierung\n\n• Interesse an Laborautomation und Arbeit mit Agentic AI (z.B. Claude Code, Codex)\n\n• Hervorragende Kommunikationsfähigkeiten in Englisch\n\n• Starke akademische Track-Record und Publikationsgeschichte\n\nDie Fähigkeit zur Zusammenarbeit in einem multidisziplinären Forschungsumfeld ist unerlässlich. Eigeninitiative, Systematik, Zuverlässigkeit, Verantwortung, Teamwork und Kommunikationsfähigkeit sind ein Muss.\n\nUnser Angebot\n\n• Gemeinsames, internationales Forschungsumfeld\n\n• Herausfordernde Projekte überbrücken Grundlagenforschung und angewandte Forschung für die Industrie\n\n• Zugang zu Spitzenforschungseinrichtungen und -ausrüstung, einschließlich einzigartiger Dünnschicht-Abscheidungsinfrastruktur\n\n• Möglichkeiten für berufliches Wachstum und Networking\n\n• Wettbewerbsfähiges Gehalts- und Leistungspaket\n\nDie Vertragslaufzeit beträgt zunächst zwei Jahre mit der Möglichkeit der Verlängerung und einer langfristigen Perspektive im Team. Die Position ist ab dem 1. Dezember 2026 oder später nach Vereinbarung verfügbar.\n\nWir leben eine Kultur der Integration und des Respekts. Wir begrüßen alle Menschen, die sich für innovative, nachhaltige und sinnvolle Aktivitäten interessieren – das zählt.\n\nWir freuen uns auf Ihre vollständige Online-Bewerbung mit Motivationsschreiben, Lebenslauf, Zertifikaten, Diplomen und Kontaktdaten von zwei Referenzpersonen. Bitte senden Sie diese ausschließlich über unser Jobportal. Bewerbungen per E-Mail und Post werden nicht berücksichtigt.",
-        "fr": "La science et la technologie des matériaux sont notre passion. Grâce à nos recherches de pointe, les quelque 1 100 employés d'Empa apportent une contribution essentielle au bien-être de la société pour un avenir digne d'être vécu. Empa est une institution de recherche du domaine ETH.\n\nChercheur postdoctoral dans le développement de films minces et de processus de dépôt utilisant l'intelligence artificielle et des expériences autonomes.\n\nLe Groupe des technologies de revêtement du Laboratoire des sciences de la surface et des technologies de revêtement d'Empa développe des films minces fonctionnels de nouvelle génération grâce à des processus de dépôt innovants et à un filtrage des matériaux à haut débit.\nL'opportunité\nContribuer à des recherches novatrices sur l'élaboration accélérée de films minces et de procédés pour des applications émergentes comme la mémoire ferroélectrique, les circuits intégrés photoniques et les télécommunications de prochaine génération. Vous travaillerez à l'intersection passionnante de la science des matériaux expérimentaux et de l'informatique des matériaux, en collaborant dans une équipe interdisciplinaire.\n\nVos tâches\n\n• Effectuer des expériences physiques de dépôt de vapeur à l'aide de procédés avancés de PVD tels que HiPIMS synchronisés\n\n• Effectuer une caractérisation approfondie des matériaux et une analyse de surface\n\n• Appliquer et améliorer les flux de travail expérimentaux à haut débit, y compris l'optimisation des films minces en boucle fermée\n\n• Appliquer l'IA et l'apprentissage automatique pour l'analyse et la modélisation des données\n\n• Développer, améliorer et mettre en œuvre des concepts et composants HW/SW pour automatiser les expériences et permettre des expériences autonomes\n\nLe but de cette position est d'utiliser des procédés avancés de PVD pour développer des films minces de pointe, comme les nitrides piézoélectriques et ferroélectriques. Vous utiliserez des processus HiPIMS synchronisés pour régler les propriétés et les performances des films. Les expériences seront éclairées par une analyse de surface et d'interface in situ.\n\nVotre travail fera appel à l'infrastructure complète unique de notre groupe pour la caractérisation des matériaux et des appareils. De plus, le travail bénéficiera d'un laboratoire de film mince autoconducteur unique. Ce laboratoire est en cours de mise au point et comprendra des techniques de dépôt par pulvérisation et d'analyse de surface in situ telles que RHEED, AES et XPS. Une partie du travail consiste également à optimiser les flux de travail dans ce laboratoire en collaboration avec l'équipe.\n\nVotre profil\n\n• Doctorat en physique, sciences des matériaux, chimie, génie électrique ou discipline connexe\n\n• Connaissance de l'UHV et de la technologie du film mince\n\n• Expérience antérieure en PVD et en sciences de la surface\n\n• Une expérience antérieure avec les nitrides piézoélectriques ou ferroélectriques est un avantage\n\n• La connaissance du développement des processus de PVD et de la pulvérisation pulsée est un avantage\n\n• Compétence en programmation Python\n\n• Intérêt pour l'automatisation en laboratoire et le travail avec l'IA agentique (p. ex. Claude Code, Codex)\n\n• Excellentes compétences en communication en anglais\n\n• Forte histoire des titres universitaires et de la publication\n\nLa capacité de collaborer dans un environnement de recherche multidisciplinaire est essentielle. L'initiative personnelle, la capacité de travailler de façon systématique, la fiabilité, la responsabilité, le travail d'équipe et les compétences en communication sont une nécessité.\n\nNotre offre\n\n• Cadre de collaboration et de recherche internationale\n\n• Projets de recherche fondamentale et de recherche appliquée pour l'industrie\n\n• Accès à des installations et à du matériel de recherche de pointe, y compris une infrastructure unique de dépôt de minces films\n\n• Possibilités de croissance professionnelle et de mise en réseau\n\n• Traitements et avantages concurrentiels\n\nLa durée du contrat est initialement de deux ans avec possibilité de prolongation et une perspective à long terme dans l'équipe. Le poste est disponible à partir du 1er décembre 2026 ou après accord.\n\nNous vivons une culture d'inclusion et de respect. Nous accueillons toutes les personnes qui s'intéressent à des activités novatrices, durables et significatives - c'est ce qui compte.\n\nNous sommes impatients de recevoir votre candidature en ligne complète comprenant une lettre de motivation, CV, certificats, diplômes et coordonnées de deux personnes de référence. Veuillez les soumettre exclusivement via notre portail d'emploi. Les demandes par courrier électronique et par la poste ne seront pas prises en considération."
-      },
-      "location": "Dübendorf",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/673276/2234/pub/1/index.html",
-      "source": "Empa Dedicated Parser (Refline 673276)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.118Z",
-      "addressLocality": "Dübendorf",
-      "addressRegion": "ZH",
-      "streetAddress": "Ueberlandstrasse 129",
-      "postalCode": "8600",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ricerca",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Università / Ricerca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-18T08:19:04.183520+00:00",
-      "postedDate": "2026-09-18T08:19:04.183520+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/673276/2234/pub/1/index.html",
-      "hiringOrganizationName": "Empa",
-      "jobReqId": "2234",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "postdoctoral-researcher-in-the-development-of-thin-films-and-deposition-processes-using"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "postdoctoral-researcher-in-the-development-of-thin-films-and-deposition-processes-using"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T23:08:47.411Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.118Z",
+      "validThrough": "2027-01-04T09:30:41.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +468,7 @@
       "url": "https://apply.refline.ch/673276/2238/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.117Z",
+      "crawledAt": "2026-12-05T09:30:41.867Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -513,7 +513,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.117Z",
+      "validThrough": "2027-01-04T09:30:41.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +547,7 @@
       "url": "https://apply.refline.ch/673276/2248/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.114Z",
+      "crawledAt": "2026-12-05T09:30:41.864Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -600,7 +600,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:55:03.114Z",
+      "validThrough": "2027-01-20T09:30:41.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -634,7 +634,7 @@
       "url": "https://apply.refline.ch/673276/2249/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.113Z",
+      "crawledAt": "2026-12-05T09:30:41.862Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -687,7 +687,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:55:03.113Z",
+      "validThrough": "2027-01-21T09:30:41.862Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -721,7 +721,7 @@
       "url": "https://apply.refline.ch/673276/2251/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.111Z",
+      "crawledAt": "2026-12-05T09:30:41.860Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -772,7 +772,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:55:03.111Z",
+      "validThrough": "2027-01-26T09:30:41.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -806,7 +806,7 @@
       "url": "https://apply.refline.ch/673276/2253/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.109Z",
+      "crawledAt": "2026-12-05T09:30:41.858Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -857,7 +857,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T21:55:03.109Z",
+      "validThrough": "2027-02-05T09:30:41.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +891,7 @@
       "url": "https://apply.refline.ch/673276/2257/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.108Z",
+      "crawledAt": "2026-12-05T09:30:41.857Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -929,7 +929,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:55:03.108Z",
+      "validThrough": "2027-02-18T09:30:41.857Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -963,7 +963,7 @@
       "url": "https://apply.refline.ch/673276/2258/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.106Z",
+      "crawledAt": "2026-12-05T09:30:41.854Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Lerchenfeldstrasse 5",
@@ -1014,7 +1014,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:55:03.106Z",
+      "validThrough": "2027-02-18T09:30:41.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1048,7 +1048,7 @@
       "url": "https://apply.refline.ch/673276/2256/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.104Z",
+      "crawledAt": "2026-12-05T09:30:41.851Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1099,7 +1099,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:55:03.104Z",
+      "validThrough": "2027-02-18T09:30:41.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1133,7 +1133,7 @@
       "url": "https://apply.refline.ch/673276/2254/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.101Z",
+      "crawledAt": "2026-12-05T09:30:41.848Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1184,7 +1184,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T21:55:03.101Z",
+      "validThrough": "2027-02-05T09:30:41.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1218,7 +1218,7 @@
       "url": "https://apply.refline.ch/673276/2220/pub/3/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.100Z",
+      "crawledAt": "2026-12-05T09:30:41.846Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1294,7 +1294,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.100Z",
+      "validThrough": "2027-01-04T09:30:41.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1328,7 +1328,7 @@
       "url": "https://apply.refline.ch/673276/2199/pub/2/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.098Z",
+      "crawledAt": "2026-12-05T09:30:41.844Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1403,7 +1403,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.098Z",
+      "validThrough": "2027-01-04T09:30:41.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,7 +1437,7 @@
       "url": "https://apply.refline.ch/673276/2197/pub/3/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:55:03.097Z",
+      "crawledAt": "2026-12-05T09:30:41.842Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Feuerwerkerstrasse 39",
@@ -1509,7 +1509,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:55:03.097Z",
+      "validThrough": "2027-01-04T09:30:41.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1543,7 @@
       "url": "https://apply.refline.ch/673276/2261/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.093Z",
+      "crawledAt": "2026-12-05T09:30:41.841Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Feuerwerkerstrasse 39",
@@ -1594,7 +1594,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:55:03.093Z",
+      "validThrough": "2027-03-02T09:30:41.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1628,7 +1628,7 @@
       "url": "https://apply.refline.ch/673276/2260/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.089Z",
+      "crawledAt": "2026-12-05T09:30:41.838Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1680,7 +1680,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:55:03.089Z",
+      "validThrough": "2027-02-25T09:30:41.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1714,7 +1714,7 @@
       "url": "https://apply.refline.ch/673276/2259/pub/1/index.html",
       "source": "Empa Dedicated Parser (Refline 673276)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:03.084Z",
+      "crawledAt": "2026-12-05T09:30:41.833Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "streetAddress": "Ueberlandstrasse 129",
@@ -1765,7 +1765,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T21:55:03.084Z",
+      "validThrough": "2027-02-24T09:30:41.833Z",
       "validThroughSource": "last-observed-window"
     }
   ]

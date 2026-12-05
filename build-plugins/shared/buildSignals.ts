@@ -33,6 +33,8 @@
  * underlying Promise resolves to the first value passed.
  */
 
+import type { ExpiredArchiveRow } from './expiredArchiveIndex';
+
 function makeSignal(): { promise: Promise<void>; resolve: () => void } {
   let resolveFn: () => void = () => {};
   const promise = new Promise<void>((resolve) => {
@@ -86,6 +88,7 @@ let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
 let homeNewJobsBlocks: Readonly<Record<string, string>> | null = null;
+let expiredArchiveRows: Readonly<Record<string, readonly ExpiredArchiveRow[]>> | null = null;
 const sectorPagesSignal = makeSignal();
 const professionCantonsSignal = makeValueSignal<readonly string[]>();
 const professionCitiesSignal = makeValueSignal<readonly string[]>();
@@ -367,6 +370,22 @@ export function setHomeNewJobsBlocks(blocks: Readonly<Record<string, string>> | 
 
 export function getHomeNewJobsBlocks(): Readonly<Record<string, string>> | null {
   return homeNewJobsBlocks;
+}
+
+/**
+ * Rows of the expired-jobs archive (BFS-1), per language, collected by
+ * jobsSeoPagesPlugin at the exact point where it decides which `<loc>` the
+ * expired sitemap lists, and consumed by expiredArchiveIndexPlugin and
+ * homeNewJobsPlugin after `jobsSeoPagesFlushed`. `null` = the producer did not
+ * run (FAST_BUILD, fast lane, no expired sweep): nothing is emitted and the
+ * home page gets no archive link.
+ */
+export function setExpiredArchiveRows(rows: Readonly<Record<string, readonly ExpiredArchiveRow[]>> | null): void {
+  expiredArchiveRows = rows;
+}
+
+export function getExpiredArchiveRows(): Readonly<Record<string, readonly ExpiredArchiveRow[]>> | null {
+  return expiredArchiveRows;
 }
 
 /**

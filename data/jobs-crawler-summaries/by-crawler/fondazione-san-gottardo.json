@@ -1,7 +1,7 @@
 {
   "key": "fondazione-san-gottardo",
   "label": "Fondazione San Gottardo",
-  "generatedAt": "2026-12-04T21:18:48.532Z",
+  "generatedAt": "2026-12-05T09:35:09.404Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 34975,
-  "avgDurationMs": 34975,
+  "durationMs": 42781,
+  "avgDurationMs": 42781,
   "durationHistory": [
-    34975
+    42781
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -43,7 +43,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/106-03-12-2026-concorso-cuoco-a-souschef",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T21:18:05.927Z",
+      "crawledAt": "2026-12-05T09:34:06.645Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:18:05.927Z",
+      "validThrough": "2027-03-04T09:34:06.645Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -89,7 +89,7 @@
       "url": "https://www.fsangottardo.ch/lavoro",
       "source": "Fondazione San Gottardo Dedicated Parser (Internship Opportunity)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T21:18:03.059Z",
+      "crawledAt": "2026-12-05T09:34:04.838Z",
       "category": "Altro",
       "contract": "internship",
       "employmentType": "INTERN",
@@ -107,7 +107,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:18:03.059Z",
+      "validThrough": "2027-01-04T09:34:04.838Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -118,5 +118,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

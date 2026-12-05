@@ -55,11 +55,6 @@ on:
         required: false
         type: string
         default: '[]'
-      origin_quarantine:
-        description: 'Comma list of <section>-<locale> shards the publisher proved absent (scripts/lib/section-origin-quarantine.mjs). Their URLs are not live-validated.'
-        required: false
-        type: string
-        default: ''
     outputs:
       # Lets the caller (deploy.yml) distinguish a PROPAGATION-TIMEOUT failure
       # (our build-id never went live within the window — the live site is an
@@ -81,8 +76,6 @@ jobs:
       contents: read    # read-only — winners git push moved to publish.yml
       actions: read     # for download-artifact same-run
       issues: write     # for github-issue-creator on validation failure (run 26592389280 surfaced "Resource not accessible by integration (createIssue)")
-    env:
-      SECTION_ORIGIN_QUARANTINE: ${{ inputs.origin_quarantine }}
     steps:
       - name: Checkout (build SHA via deploy_ref, else caller default)
         uses: actions/checkout@v7

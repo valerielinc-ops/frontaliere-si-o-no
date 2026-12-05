@@ -1,7 +1,7 @@
 {
   "crawlerKey": "decathlon",
-  "assembledAt": "2026-12-04T21:46:43.683Z",
-  "runId": "47427179408",
+  "assembledAt": "2026-12-05T10:06:06.999Z",
+  "runId": "47503496431",
   "jobs": [
     {
       "id": "decathlon-00b691867916",
@@ -34,7 +34,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/3885171-store-leader-incubation-mwd-ost-und-zentralschweiz-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:09.949Z",
+      "crawledAt": "2026-12-05T10:05:24.057Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:09.949Z",
+      "validThrough": "2027-01-04T10:05:24.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4067317-sports-leader-verkaufsberater-mwd-50-70-decathlon-spreitenbach-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:09.355Z",
+      "crawledAt": "2026-12-05T10:05:23.402Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -184,7 +184,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:09.355Z",
+      "validThrough": "2027-01-04T10:05:23.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4278405-store-leader-incubation-mwd-nord-und-westschweiz-bern",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:08.738Z",
+      "crawledAt": "2026-12-05T10:05:22.662Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -275,7 +275,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:08.738Z",
+      "validThrough": "2027-01-04T10:05:22.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4505065-conseiller-ere-sportif-futur-team-leader-velo-routegravel-hf-cdi-80-avry-matran",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:46:08.132Z",
+      "crawledAt": "2026-12-05T10:05:21.945Z",
       "addressLocality": "Matran",
       "postalCode": "1753",
       "addressRegion": "FR",
@@ -351,7 +351,7 @@
       },
       "streetAddress": "Matran",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:08.132Z",
+      "validThrough": "2027-01-04T10:05:21.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +385,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4522013-befristet-sport-leader-verkaufsberater-mwd-50-auf-stundenlohnbasis-3800-interlaken",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:07.510Z",
+      "crawledAt": "2026-12-05T10:05:21.248Z",
       "addressLocality": "Interlaken",
       "postalCode": "3800",
       "addressRegion": "BE",
@@ -486,7 +486,7 @@
       },
       "streetAddress": "Interlaken",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:07.510Z",
+      "validThrough": "2027-01-04T10:05:21.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,7 +520,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4542241-conseiller-ere-sportif-montagne-ski-hf-cdi-30-yverdon-1442-montagny-pres-yverdon",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:46:06.904Z",
+      "crawledAt": "2026-12-05T10:05:20.575Z",
       "addressLocality": "Montagny-près-Yverdon",
       "postalCode": "1442",
       "addressRegion": "VD",
@@ -562,7 +562,7 @@
       },
       "streetAddress": "Montagny-près-Yverdon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:06.904Z",
+      "validThrough": "2027-01-04T10:05:20.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +596,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4550115-stagiaire-cycle-atelier-location-hf-stage-6-mois-martigny-1920-martigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:46:06.265Z",
+      "crawledAt": "2026-12-05T10:05:19.896Z",
       "addressLocality": "Martigny",
       "postalCode": "1920",
       "addressRegion": "VS",
@@ -671,7 +671,7 @@
       },
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:06.265Z",
+      "validThrough": "2027-01-04T10:05:19.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -705,7 +705,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577437-sport-leader-verkaufsberater-mwd-befristet-50-wintersport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:05.643Z",
+      "crawledAt": "2026-12-05T10:05:19.173Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -749,7 +749,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:05.643Z",
+      "validThrough": "2027-01-04T10:05:19.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4577465-sport-leader-verkaufsberater-mwd-befristet-40-outdoorsport-heimberg-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:04.964Z",
+      "crawledAt": "2026-12-05T10:05:18.424Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -827,7 +827,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:04.964Z",
+      "validThrough": "2027-01-04T10:05:18.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4599639-verkaufsberaterin-ski-20-40-befristet-bern-shoppyland-3321-urtenen-schonbuhl",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:04.335Z",
+      "crawledAt": "2026-12-05T10:05:17.679Z",
       "addressLocality": "Urtenen-Schönbühl",
       "postalCode": "3322",
       "addressRegion": "BE",
@@ -916,7 +916,7 @@
       },
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:04.335Z",
+      "validThrough": "2027-01-04T10:05:17.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -950,7 +950,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4603695-sport-leader-verkaufsberater-mwd-40-decathlon-rickenbach-befristet-9532-rickenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:03.752Z",
+      "crawledAt": "2026-12-05T10:05:16.989Z",
       "addressLocality": "Rickenbach",
       "postalCode": "9532",
       "addressRegion": "GE",
@@ -994,7 +994,7 @@
       },
       "streetAddress": "Rickenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:03.752Z",
+      "validThrough": "2027-01-04T10:05:16.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1028,7 +1028,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4527715-mecanicien-ne-technicien-ne-cycle-et-sports-hf-cdi-80-100-1763-granges-paccot",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:46:03.160Z",
+      "crawledAt": "2026-12-05T10:05:16.329Z",
       "addressLocality": "Granges-Paccot",
       "postalCode": "1763",
       "addressRegion": "FR",
@@ -1084,7 +1084,7 @@
       },
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:03.160Z",
+      "validThrough": "2027-01-04T10:05:16.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1118,7 +1118,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4629007-conseiller-ere-sportif-avec-cfc-hf-cdi-100-agglomeration-de-geneve-1214-vernier",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:46:02.537Z",
+      "crawledAt": "2026-12-05T10:05:15.686Z",
       "addressLocality": "Vernier",
       "postalCode": "1214",
       "addressRegion": "GE",
@@ -1160,7 +1160,7 @@
       },
       "streetAddress": "Vernier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:46:02.537Z",
+      "validThrough": "2027-01-04T10:05:15.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1194,7 +1194,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4654991-sport-leader-verkaufsberater-mwd-befristet-80-brig-3902-brig-glis",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:01.932Z",
+      "crawledAt": "2026-12-05T10:05:14.969Z",
       "addressLocality": "Brig-Glis",
       "postalCode": "3902",
       "addressRegion": "VS",
@@ -1244,7 +1244,7 @@
       },
       "streetAddress": "Brig-Glis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:46:01.932Z",
+      "validThrough": "2027-01-18T10:05:14.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1278,7 +1278,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4669909-sport-leader-verkaufsberater-mwd-fitness-outdoor-80-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:01.352Z",
+      "crawledAt": "2026-12-05T10:05:14.352Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -1323,7 +1323,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:46:01.352Z",
+      "validThrough": "2027-01-27T10:05:14.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1357,7 +1357,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4670115-befristet-sport-leader-verkaufsberater-mwd-werkstatt-velo-ski-80-3627-heimberg",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:00.784Z",
+      "crawledAt": "2026-12-05T10:05:13.695Z",
       "addressLocality": "Heimberg",
       "postalCode": "3627",
       "addressRegion": "BE",
@@ -1407,7 +1407,7 @@
       },
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:46:00.784Z",
+      "validThrough": "2027-01-27T10:05:13.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1441,7 +1441,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4674097-team-leader-abteilungsleiter-mwd-100-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:46:00.103Z",
+      "crawledAt": "2026-12-05T10:05:12.938Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1489,7 +1489,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:46:00.103Z",
+      "validThrough": "2027-01-31T10:05:12.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1523,7 +1523,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689623-team-leader-abteilungsleiter-mwd-100-fitness-running-6020-emmen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:59.548Z",
+      "crawledAt": "2026-12-05T10:05:12.268Z",
       "addressLocality": "Emmen",
       "postalCode": "6032",
       "addressRegion": "LU",
@@ -1572,7 +1572,7 @@
       },
       "streetAddress": "Emmen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:45:59.548Z",
+      "validThrough": "2027-02-10T10:05:12.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1606,7 +1606,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4689679-velo-und-werkstattmechanikerin-mwd-100-6340-baar",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:58.979Z",
+      "crawledAt": "2026-12-05T10:05:11.557Z",
       "addressLocality": "Baar",
       "postalCode": "6340",
       "addressRegion": "ZG",
@@ -1656,7 +1656,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:45:58.979Z",
+      "validThrough": "2027-02-10T10:05:11.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1690,7 +1690,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4690595-sport-leader-verkaufsberater-mwd-befristet-20-st-gallen-9015-st-gallen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:58.350Z",
+      "crawledAt": "2026-12-05T10:05:10.859Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -1740,7 +1740,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:45:58.350Z",
+      "validThrough": "2027-02-10T10:05:10.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1774,7 +1774,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4690653-sport-leader-verkaufsberater-mwd-befristet-40-60-st-gallen-9015-st-gallen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:57.659Z",
+      "crawledAt": "2026-12-05T10:05:10.160Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -1831,7 +1831,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:45:57.659Z",
+      "validThrough": "2027-02-10T10:05:10.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1865,7 +1865,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4692367-hr-specialist-personaladministration-mwd-100-befristet-bis-august-2027-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:57.017Z",
+      "crawledAt": "2026-12-05T10:05:09.433Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -1913,7 +1913,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:45:57.017Z",
+      "validThrough": "2027-02-11T10:05:09.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1947,7 +1947,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4692843-velo-und-werkstattmechanikerin-mwd-60-unbefristet-hinwil-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:56.333Z",
+      "crawledAt": "2026-12-05T10:05:08.821Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -1997,7 +1997,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:45:56.333Z",
+      "validThrough": "2027-02-11T10:05:08.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2031,7 +2031,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4694733-sport-leader-verkaufsberater-mwd-80-hiking-und-camping-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:55.621Z",
+      "crawledAt": "2026-12-05T10:05:08.143Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2083,7 +2083,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:45:55.621Z",
+      "validThrough": "2027-02-14T10:05:08.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2117,7 +2117,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4701239-conseiller-ere-randonneeski-hf-cdd-20-a-50-granges-paccot-1763-granges-paccot",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:45:54.963Z",
+      "crawledAt": "2026-12-05T10:05:07.388Z",
       "addressLocality": "Granges-Paccot",
       "postalCode": "1763",
       "addressRegion": "FR",
@@ -2171,7 +2171,7 @@
       },
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:45:54.963Z",
+      "validThrough": "2027-02-17T10:05:07.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2205,7 +2205,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704157-sport-leader-sportberater-mwd-teamsport-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:54.359Z",
+      "crawledAt": "2026-12-05T10:05:06.702Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2256,7 +2256,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:45:54.359Z",
+      "validThrough": "2027-02-21T10:05:06.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2290,7 +2290,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704201-sport-leader-verkaufsberater-mwd-winter-wassersport-80-100-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:53.683Z",
+      "crawledAt": "2026-12-05T10:05:05.970Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2340,7 +2340,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:45:53.683Z",
+      "validThrough": "2027-02-21T10:05:05.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2374,7 +2374,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704219-sports-leader-verkaufsberater-mwd-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:52.939Z",
+      "crawledAt": "2026-12-05T10:05:05.223Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2423,7 +2423,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:45:52.939Z",
+      "validThrough": "2027-02-21T10:05:05.223Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2457,7 +2457,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704235-sports-leader-verkaufsberater-mwd-fitnessrunning-50-stundenlohnvertrag-8957-spreitenbach",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:52.236Z",
+      "crawledAt": "2026-12-05T10:05:04.453Z",
       "addressLocality": "Spreitenbach",
       "postalCode": "8957",
       "addressRegion": "AG",
@@ -2506,7 +2506,7 @@
       },
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:45:52.236Z",
+      "validThrough": "2027-02-21T10:05:04.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2540,7 +2540,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4704403-sport-leader-verkaufsberater-bike-mwd-50-decathlon-basel-am-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:51.555Z",
+      "crawledAt": "2026-12-05T10:05:03.610Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2589,7 +2589,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:45:51.555Z",
+      "validThrough": "2027-02-21T10:05:03.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2623,7 +2623,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4707053-befristet-sport-leader-verkaufsberater-mwd-40-8001-zurich",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:50.890Z",
+      "crawledAt": "2026-12-05T10:05:02.837Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -2673,7 +2673,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:45:50.890Z",
+      "validThrough": "2027-02-22T10:05:02.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2707,7 +2707,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4712804-conseiller-ere-services-et-experiences-client-kundenservice-und-kundenerlebnis-2504-biel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:49.583Z",
+      "crawledAt": "2026-12-05T10:05:01.380Z",
       "addressLocality": "Biel",
       "postalCode": "2504",
       "addressRegion": "BE",
@@ -2752,7 +2752,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T21:45:49.583Z",
+      "validThrough": "2027-02-26T10:05:01.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2786,7 +2786,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713443-verkaufsberater-mwd-befristet-60-80-marz-bis-august-basel-dreispitz-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:48.981Z",
+      "crawledAt": "2026-12-05T10:05:00.731Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2837,7 +2837,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:45:48.981Z",
+      "validThrough": "2027-02-28T10:05:00.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2871,7 +2871,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4713479-sport-leader-mwd-80-decathlon-basel-winter-wassersport-4053-basel",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:48.416Z",
+      "crawledAt": "2026-12-05T10:05:00.028Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -2916,7 +2916,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:45:48.416Z",
+      "validThrough": "2027-02-28T10:05:00.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2950,7 +2950,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4714825-verkaufsberater-in-50-fahrrad-teamsport-fitness-running-8207-schaffhausen",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:47.704Z",
+      "crawledAt": "2026-12-05T10:04:59.260Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressRegion": "SH",
@@ -2998,7 +2998,7 @@
       },
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:45:47.704Z",
+      "validThrough": "2027-02-28T10:04:59.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3032,7 +3032,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4715467-conseiller-ere-sportif-cycle-workshop-hf-cdi-80-lausanne-bel-air-1003-lausanne",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:45:47.111Z",
+      "crawledAt": "2026-12-05T10:04:58.603Z",
       "addressLocality": "Lausanne",
       "postalCode": "1003",
       "addressRegion": "VD",
@@ -3077,7 +3077,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:45:47.111Z",
+      "validThrough": "2027-03-01T10:04:58.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3111,7 +3111,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4715983-conseiller-ere-sportif-ve-20-a-60-cdd-location-ski-cycle-decathlon-yverdon-1442-montagny-pres-yverdon",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:45:46.479Z",
+      "crawledAt": "2026-12-05T10:04:57.946Z",
       "addressLocality": "Montagny-près-Yverdon",
       "postalCode": "1442",
       "addressRegion": "VD",
@@ -3159,7 +3159,7 @@
       },
       "streetAddress": "Montagny-près-Yverdon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:45:46.479Z",
+      "validThrough": "2027-03-01T10:04:57.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3193,7 +3193,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4717035-conseiller-ere-cycle-atelier-location-hf-contrat-horaire-40-martigny-1920-martigny",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:45:45.865Z",
+      "crawledAt": "2026-12-05T10:04:57.317Z",
       "addressLocality": "Martigny",
       "postalCode": "1920",
       "addressRegion": "VS",
@@ -3241,7 +3241,7 @@
       },
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:45:45.865Z",
+      "validThrough": "2027-03-01T10:04:57.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3275,7 +3275,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4720863-team-leader-abteilungsleiter-mwd-100-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:45.241Z",
+      "crawledAt": "2026-12-05T10:04:56.660Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -3293,6 +3293,14 @@
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4720863-team-leader-abteilungsleiter-mwd-100-5034-suhr",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2"
+        ]
+      },
+      "previousSlugs": [
+        "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2"
+      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-02T21:39:00.099Z",
       "salaryMin": 85500,
@@ -3310,13 +3318,8 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:45:45.241Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "fr": [
-          "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2"
-        ]
-      }
+      "validThrough": "2027-03-03T10:04:56.660Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "decathlon-48ee77e34a7c",
@@ -3349,7 +3352,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4721101-befristet-sport-leader-verkaufsberater-mwd-kasse-40-60-8340-hinwil",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:44.627Z",
+      "crawledAt": "2026-12-05T10:04:55.985Z",
       "addressLocality": "Hinwil",
       "postalCode": "8340",
       "addressRegion": "ZH",
@@ -3399,16 +3402,16 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:45:44.627Z",
+      "validThrough": "2027-03-03T10:04:55.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "decathlon-25e0daaaaeb0",
       "slug": "leader-sportivo-temporaneo-consulente-commerciale-m-f-d-fitness-80-decathlon-suhr",
       "slugByLocale": {
-        "de": "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-ch",
         "it": "leader-sportivo-temporaneo-consulente-commerciale-m-f-d-fitness-80-decathlon-suhr",
         "en": "temporary-sports-leader-sales-advisor-m-f-d-fitness-80-decathlon-suhr",
+        "de": "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-ch",
         "fr": "leader-sportif-temporaire-conseiller-commercial-h-f-d-fitness-80-decathlon-suhr"
       },
       "company": "Decathlon",
@@ -3416,16 +3419,16 @@
       "companyDomain": "decathlon.ch",
       "title": "Befristet Sport Leader / Verkaufsberater (m/w/d) Fitness - 80%",
       "titleByLocale": {
-        "de": "Befristet Sport Leader / Verkaufsberater (m/w/d) Fitness - 80%",
         "it": "Leader sportivo temporaneo / consulente commerciale (m/f/d) Fitness - 80 %",
         "en": "Temporary Sports Leader / Sales Advisor (m/f/d) Fitness - 80 %",
+        "de": "Befristet Sport Leader / Verkaufsberater (m/w/d) Fitness - 80%",
         "fr": "Leader sportif temporaire / conseiller commercial (h/f/d) Fitness - 80 %"
       },
       "description": "Mission Deine tägliche Action auf der Verkaufsfläche Du suchst keinen 08/15-Schreibtischjob, sondern willst deine Sportleidenschaft teilen? Das erwartet dich:\n• Mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du berätst Einsteiger:innen wie Profis und findest das perfekte Equipment.\n• Tatkräftig anpacken: Vom Wareneingang über die ansprechende Warenpräsentation (\"Facing\") bis hin zur blitzschnellen Vorbereitung von Click & Collect -Bestellungen.\n• Kreislaufwirtschaft leben: Du \"verkaufst\" nicht nur, sondern begeisterst auch für unsere nachhaltigen Miet- und Second-Life-Angebote. Praktische Infos:\n• Vertragsart: Befristet bis Ende März\n• Stellenantritt: Per sofort oder nach Vereinbarung\n• Arbeitsort: Suhr, AG Dieser Job ist NICHTS für dich, wenn...\n• Du am liebsten den ganzen Tag still hinter einem Bildschirm sitzt.\n• Es dir schwerfällt, offen und aktiv auf Menschen zuzugehen.\n• Du denkst, dass Paletten auspacken und Regale einräumen \"nicht dein Job\" sind.\n• Du samstags grundsätzlich lieber frei haben möchtest. Profil Das bringst du mit\n• Sportler-DNA & Macher-Mentalität: Du bist selbst aktiv, mutig und hast Lust, täglich mit anzupacken.\n• Kundenfokus: Ausgezeichnete Umgangsformen und ein echtes Gespür für Service.\n• Sprachkompetenz: Perfektes Deutsch (Dialekt-Verständnis ist ein Plus). Gute Englisch- oder Französischkennnisse sind ein toller Bonus. Das bieten wir dir (bei 100% Pensum)\n• Attraktiver Lohn: Ein festes Bruttogehalt zwischen CHF 4'100 und CHF 5'000 (ausgezahlt in 13 Monatslöhnen) plus monatlicher Teambonus (bis zu 10% des Gehalts).\n• Decathlon-Rabatt: 25% Rabatt auf alle unsere Produkte.\n• Dein Fuss in der Tür: Auch als befristetes Teammitglied sammelst du wertvolle Erfahrung in einer stark wachsenden, globalen Sport-Brand – wer weiss, was sich daraus ergibt! Der Bewerbungsprozess: Schnell & unkompliziert Kein langes Motivationsschreiben nötig! Schicke uns einfach deinen CV , beantworte ein paar kurze Fragen und mach unseren 30-minütigen Personality-Check (AssessFirst) . Danach treffen wir uns direkt im Store, um zu sehen, ob die Chemie stimmt. Bereit für die Herausforderung? Dann klicke auf \"Jetzt bewerben\" und starte mit uns durch!",
       "descriptionByLocale": {
-        "de": "Mission Deine tägliche Action auf der Verkaufsfläche Du suchst keinen 08/15-Schreibtischjob, sondern willst deine Sportleidenschaft teilen? Das erwartet dich:\n• Mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du berätst Einsteiger:innen wie Profis und findest das perfekte Equipment.\n• Tatkräftig anpacken: Vom Wareneingang über die ansprechende Warenpräsentation (\"Facing\") bis hin zur blitzschnellen Vorbereitung von Click & Collect -Bestellungen.\n• Kreislaufwirtschaft leben: Du \"verkaufst\" nicht nur, sondern begeisterst auch für unsere nachhaltigen Miet- und Second-Life-Angebote. Praktische Infos:\n• Vertragsart: Befristet bis Ende März\n• Stellenantritt: Per sofort oder nach Vereinbarung\n• Arbeitsort: Suhr, AG Dieser Job ist NICHTS für dich, wenn...\n• Du am liebsten den ganzen Tag still hinter einem Bildschirm sitzt.\n• Es dir schwerfällt, offen und aktiv auf Menschen zuzugehen.\n• Du denkst, dass Paletten auspacken und Regale einräumen \"nicht dein Job\" sind.\n• Du samstags grundsätzlich lieber frei haben möchtest. Profil Das bringst du mit\n• Sportler-DNA & Macher-Mentalität: Du bist selbst aktiv, mutig und hast Lust, täglich mit anzupacken.\n• Kundenfokus: Ausgezeichnete Umgangsformen und ein echtes Gespür für Service.\n• Sprachkompetenz: Perfektes Deutsch (Dialekt-Verständnis ist ein Plus). Gute Englisch- oder Französischkennnisse sind ein toller Bonus. Das bieten wir dir (bei 100% Pensum)\n• Attraktiver Lohn: Ein festes Bruttogehalt zwischen CHF 4'100 und CHF 5'000 (ausgezahlt in 13 Monatslöhnen) plus monatlicher Teambonus (bis zu 10% des Gehalts).\n• Decathlon-Rabatt: 25% Rabatt auf alle unsere Produkte.\n• Dein Fuss in der Tür: Auch als befristetes Teammitglied sammelst du wertvolle Erfahrung in einer stark wachsenden, globalen Sport-Brand – wer weiss, was sich daraus ergibt! Der Bewerbungsprozess: Schnell & unkompliziert Kein langes Motivationsschreiben nötig! Schicke uns einfach deinen CV , beantworte ein paar kurze Fragen und mach unseren 30-minütigen Personality-Check (AssessFirst) . Danach treffen wir uns direkt im Store, um zu sehen, ob die Chemie stimmt. Bereit für die Herausforderung? Dann klicke auf \"Jetzt bewerben\" und starte mit uns durch!",
         "it": "Missione La tua azione quotidiana sul piano di vendita Non stai cercando un lavoro da scrivania 08/15, ma vuoi condividere la tua passione per lo sport? Questo è ciò che vi aspetta:\n• Nel mezzo dell'azione: La vostra vita quotidiana si svolge al 100% sul piano di vendita. Si consiglia ai principianti: all'interno e ai professionisti e trovare l'attrezzatura perfetta.\n• Azione: Dalla merce in entrata alla presentazione attraente di merci (\"di fronte\") alla preparazione rapida del fulmine di click & raccogliere ordini.\n• Vivere un'economia circolare: non solo \"vendere\" ma anche ispirare le nostre offerte di noleggio e di seconda vita sostenibili. Informazioni pratiche:\n• Tipo di contratto: Temporaneo fino alla fine di marzo\n• Lavoro: immediato o di accordo\n• Posizione: Suhr, AG Questo lavoro NON sta per voi se...\n• Si preferisce sedersi tranquillamente dietro uno schermo tutto il giorno.\n• È difficile per voi avvicinare le persone apertamente e attivamente.\n• Pensi che disfare pallet e mettere ripiani è “non il tuo lavoro”.\n• Preferiresti avere il sabato libero. Profilo che porti con te\n• Athlete DNA & Maker mentality: Lei è attivo, coraggioso e si sente come affrontare ogni giorno.\n• Focus del cliente: ottime maniere e un vero senso di servizio.\n• Competenza linguistica: Tedesco perfetto (la comprensione vocale è un plus). Buone abilità inglesi o francesi sono un grande bonus. Questo è ciò che vi offriamo (al 100% Pensum)\n• stipendio attraente: uno stipendio lordo fisso tra CHF 4.100 e CHF 5000 (pagato in 13 stipendi mensili) più un bonus mensile di squadra (fino al 10% dello stipendio).\n• Decathlon sconto: 25% di sconto su tutti i nostri prodotti.\n• Il tuo piede nella porta: anche come membro del team temporaneo, ottieni un'esperienza preziosa in un marchio sportivo globale in rapida crescita – che sa quali risultati! Il processo di applicazione: Veloce & semplice Non è necessaria una lunga lettera di motivazione! Basta inviare il tuo CV, rispondere a qualche breve domanda e fare il nostro 30 minuti Personality Check (AssessFirst). Successivamente ci incontriamo direttamente nel negozio per vedere se la chimica ha ragione. Pronto per la sfida? Quindi fare clic su \"Applica ora\" e iniziare con noi!",
         "en": "Mission Your daily action on the sales floor You are not looking for an 08/15 desk job, but want to share your passion for sports? This is what awaits you:\n• In the middle of the action: Your everyday life takes place 100% on the sales floor. You advise beginners: inside and professionals and find the perfect equipment.\n• Taking action: From incoming goods to the attractive presentation of goods (\"facing\") to the lightning-fast preparation of click & collect orders.\n• Living a circular economy: You not only \"sell\" but also inspire our sustainable rental and second-life offers. Practical information:\n• Contract type: Temporary until the end of March\n• Job: By immediate or by agreement\n• Location: Suhr, AG This job is NOTHING for you if...\n• You prefer to sit quietly behind a screen all day.\n• It is difficult for you to approach people openly and actively.\n• You think unpacking pallets and putting up shelves is “not your job.”\n• You would rather have free Saturdays. Profile that you bring with you\n• Athlete DNA & Maker mentality: You are active, courageous and feel like tackling it every day.\n• Customer focus: Excellent manners and a real sense of service.\n• Language competence: Perfect German (dialect understanding is a plus). Good English or French skills are a great bonus. This is what we offer you (at 100% Pensum)\n• Attractive salary: A fixed gross salary between CHF 4,100 and CHF 5,000 (paid out in 13 monthly wages) plus a monthly team bonus (up to 10% of the salary).\n• Decathlon discount: 25% discount on all our products.\n• Your foot in the door: Even as a temporary team member, you gain valuable experience in a fast-growing, global sports brand – who knows what results from it! The application process: Fast & uncomplicated No long letter of motivation necessary! Just send us your CV, answer a few short questions and do our 30-minute Personality Check (AssessFirst). Afterwards we meet directly in the store to see if the chemistry is right. Ready for the challenge? Then click on \"Apply now\" and start with us!",
+        "de": "Mission Deine tägliche Action auf der Verkaufsfläche Du suchst keinen 08/15-Schreibtischjob, sondern willst deine Sportleidenschaft teilen? Das erwartet dich:\n• Mitten im Geschehen: Dein Alltag findet zu 100% auf der Verkaufsfläche statt. Du berätst Einsteiger:innen wie Profis und findest das perfekte Equipment.\n• Tatkräftig anpacken: Vom Wareneingang über die ansprechende Warenpräsentation (\"Facing\") bis hin zur blitzschnellen Vorbereitung von Click & Collect -Bestellungen.\n• Kreislaufwirtschaft leben: Du \"verkaufst\" nicht nur, sondern begeisterst auch für unsere nachhaltigen Miet- und Second-Life-Angebote. Praktische Infos:\n• Vertragsart: Befristet bis Ende März\n• Stellenantritt: Per sofort oder nach Vereinbarung\n• Arbeitsort: Suhr, AG Dieser Job ist NICHTS für dich, wenn...\n• Du am liebsten den ganzen Tag still hinter einem Bildschirm sitzt.\n• Es dir schwerfällt, offen und aktiv auf Menschen zuzugehen.\n• Du denkst, dass Paletten auspacken und Regale einräumen \"nicht dein Job\" sind.\n• Du samstags grundsätzlich lieber frei haben möchtest. Profil Das bringst du mit\n• Sportler-DNA & Macher-Mentalität: Du bist selbst aktiv, mutig und hast Lust, täglich mit anzupacken.\n• Kundenfokus: Ausgezeichnete Umgangsformen und ein echtes Gespür für Service.\n• Sprachkompetenz: Perfektes Deutsch (Dialekt-Verständnis ist ein Plus). Gute Englisch- oder Französischkennnisse sind ein toller Bonus. Das bieten wir dir (bei 100% Pensum)\n• Attraktiver Lohn: Ein festes Bruttogehalt zwischen CHF 4'100 und CHF 5'000 (ausgezahlt in 13 Monatslöhnen) plus monatlicher Teambonus (bis zu 10% des Gehalts).\n• Decathlon-Rabatt: 25% Rabatt auf alle unsere Produkte.\n• Dein Fuss in der Tür: Auch als befristetes Teammitglied sammelst du wertvolle Erfahrung in einer stark wachsenden, globalen Sport-Brand – wer weiss, was sich daraus ergibt! Der Bewerbungsprozess: Schnell & unkompliziert Kein langes Motivationsschreiben nötig! Schicke uns einfach deinen CV , beantworte ein paar kurze Fragen und mach unseren 30-minütigen Personality-Check (AssessFirst) . Danach treffen wir uns direkt im Store, um zu sehen, ob die Chemie stimmt. Bereit für die Herausforderung? Dann klicke auf \"Jetzt bewerben\" und starte mit uns durch!",
         "fr": "Mission Votre action quotidienne sur l'étage de vente Vous ne cherchez pas un emploi de bureau 08/15, mais souhaitez partager votre passion pour le sport? Voilà ce qui vous attend :\n• Au milieu de l'action: Votre vie quotidienne se déroule à 100% sur le plancher de vente. Vous conseillez les débutants : à l'intérieur et les professionnels et trouvez l'équipement parfait.\n• Prendre des mesures: De la marchandise entrante à la présentation attrayante de la marchandise (« face ») à la préparation rapide de clics et de collecte des commandes.\n• Vivre une économie circulaire : non seulement vous « vendez » mais aussi vous inspirez nos offres de location durable et de seconde vie. Informations pratiques:\n• Type de contrat: Temporaire jusqu'à fin mars\n• Emploi: Par accord immédiat ou par accord\n• Lieu: Suhr, AG Ce travail n'est rien pour vous si...\n• Tu préfères rester tranquille derrière un écran toute la journée.\n• Il est difficile pour vous d'approcher les gens ouvertement et activement.\n• Vous pensez que déballer des palettes et mettre des étagères n'est pas votre travail.\n• Vous préféreriez avoir des samedis libres. Profil que vous apportez avec vous\n• L'ADN des athlètes et la mentalité des créateurs: Vous êtes actif, courageux et vous sentez comme s'y attaquer tous les jours.\n• Focus client: Excellentes manières et un vrai sens du service.\n• Compétence linguistique : L'allemand parfait (la compréhension dialectale est un plus). De bonnes compétences en anglais ou en français sont un excellent bonus. C'est ce que nous vous proposons (à 100% Pensum)\n• Salaire attractif : Un salaire brut fixe compris entre CHF 4 100 et CHF 5 000 (payé en 13 salaires mensuels) plus une prime d'équipe mensuelle (jusqu'à 10% du salaire).\n• Réduction décathlon : 25% de réduction sur tous nos produits.\n• Votre pied dans la porte: Même en tant que membre temporaire de l'équipe, vous gagnez une expérience précieuse dans une marque sportive mondiale en croissance rapide – qui sait ce qu'il en résulte! Le processus de candidature: Fast & uncomplicated Pas de longue lettre de motivation nécessaire! Envoyez-nous votre CV, répondez à quelques petites questions et faites notre vérification de 30 minutes (AssessFirst). Ensuite nous nous rencontrons directement dans le magasin pour voir si la chimie est correcte. Prêt pour le défi ? Puis cliquez sur \"Appliquer maintenant\" et commencez avec nous!"
       },
       "location": "Suhr",
@@ -3433,7 +3436,7 @@
       "url": "https://joinus.decathlon.ch/fr_CH/annonce/4722711-befristet-sport-leader-verkaufsberater-mwd-fitness-80-5034-suhr",
       "source": "Decathlon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:45:44.027Z",
+      "crawledAt": "2026-12-05T10:04:55.294Z",
       "addressLocality": "Suhr",
       "postalCode": "5034",
       "addressRegion": "AG",
@@ -3450,9 +3453,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://joinus.decathlon.ch/fr_CH/annonce/4722711-befristet-sport-leader-verkaufsberater-mwd-fitness-80-5034-suhr",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-ch",
+        "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-suhr"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-ch",
@@ -3465,10 +3470,7 @@
           "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-ch"
         ]
       },
-      "previousSlugs": [
-        "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-ch",
-        "befristet-sport-leader-verkaufsberater-m-w-d-fitness-80-decathlon-suhr"
-      ],
+      "firstSeenAt": "2026-12-04T21:45:44.027Z",
       "salaryMin": 59200,
       "salaryMax": 90800,
       "salarySource": "estimated",
@@ -3484,9 +3486,8 @@
       },
       "streetAddress": "Suhr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:45:44.027Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-04T21:45:44.027Z"
+      "validThrough": "2027-03-04T10:04:55.294Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "decathlon-07fe77e6085c",
@@ -3563,7 +3564,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T09:39:18.471Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     },
     {
       "id": "decathlon-441d5d7bcbaa",
@@ -3646,7 +3647,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-03T09:39:13.758Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 2
     }
   ]
 }

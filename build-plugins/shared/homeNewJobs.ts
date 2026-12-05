@@ -23,6 +23,7 @@
 
 import { JOB_RECENCY_LANDING_SLUGS } from '../jobRecencyLanding';
 import { SECTION_LEGACY_TI_PATH, type CantonLocale } from './cantonSection';
+import { expiredArchiveHomeLinkCopy, expiredArchiveIndexPath } from './expiredArchiveIndex';
 
 export type HomeNewJobsLocale = CantonLocale;
 
@@ -209,4 +210,54 @@ export function applyHomeNewJobsBlock(html: string, block: string): { html: stri
   // The switch must be the section's own first child, not a later element.
   const at = sw && rest.slice(0, sw.index).trim() === '' ? afterOpen + sw.index + sw[0].length : afterOpen;
   return { html: `${html.slice(0, at)}${block}${html.slice(at)}`, outcome: 'inserted' };
+}
+
+/** Marker of the archive link (idempotent re-runs, tests, live checks). */
+export const HOME_EXPIRED_ARCHIVE_ID = 'hp-expired-archive';
+
+/**
+ * Link from a language home page to the expired-jobs archive index (BFS-1):
+ * the first hop of `/` -> `/en/` -> archive index -> archive page -> job. The
+ * text is translated for the four locales (IT included although the archive is
+ * emitted for EN/DE/FR only); the markup reuses `hp-new-jobs-all`, already
+ * styled with a 44px tap target.
+ */
+export function renderHomeExpiredArchiveLink(locale: HomeNewJobsLocale): string {
+  const copy = expiredArchiveHomeLinkCopy(locale);
+  return `<p class="hp-new-jobs-archive" id="${HOME_EXPIRED_ARCHIVE_ID}">`
+    + `<a class="hp-new-jobs-all" href="${esc(expiredArchiveIndexPath(locale))}">${esc(copy.label)}</a>`
+    + `<span class="hp-new-jobs-lede"> ${esc(copy.note)}</span>`
+    + `</p>`;
+}
+
+const ARCHIVE_LINK_RE = new RegExp(`<p\\b[^>]*\\bid="${HOME_EXPIRED_ARCHIVE_ID}"[^>]*>[\\s\\S]*?</p>`);
+
+/**
+ * Splice `link` into a homepage document: replace an existing one, else insert
+ * it right after the "just added" block, else (no block today) right after the
+ * language switch / the opening of `#homepage-discovery`, exactly where that
+ * block would go. An empty `link` removes a stale one.
+ */
+export function applyHomeExpiredArchiveLink(html: string, link: string): { html: string; outcome: HomeNewJobsOutcome } {
+  const existing = ARCHIVE_LINK_RE.exec(html);
+  if (existing) {
+    if (existing[0] === link) return { html, outcome: 'unchanged' };
+    return {
+      html: `${html.slice(0, existing.index)}${link}${html.slice(existing.index + existing[0].length)}`,
+      outcome: link ? 'replaced' : 'cleared',
+    };
+  }
+  if (!link) return { html, outcome: 'unchanged' };
+  const block = BLOCK_RE.exec(html);
+  if (block) {
+    const at = block.index + block[0].length;
+    return { html: `${html.slice(0, at)}${link}${html.slice(at)}`, outcome: 'inserted' };
+  }
+  const open = DISCOVERY_OPEN_RE.exec(html);
+  if (!open) return { html, outcome: 'no-anchor' };
+  const afterOpen = open.index + open[0].length;
+  const rest = html.slice(afterOpen);
+  const sw = LANG_SWITCH_RE.exec(rest);
+  const at = sw && rest.slice(0, sw.index).trim() === '' ? afterOpen + sw.index + sw[0].length : afterOpen;
+  return { html: `${html.slice(0, at)}${link}${html.slice(at)}`, outcome: 'inserted' };
 }

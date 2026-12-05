@@ -28,6 +28,7 @@ import { withBuildStopAfter } from './build-plugins/buildStopAfterPlugin';
 import { withBuildAbortOnError } from './build-plugins/shared/buildAbortOnError';
 import jobOgImagesPlugin from './build-plugins/jobOgImagesPlugin';
 import { jobRecencyPagesPlugin } from './build-plugins/jobRecencyPagesPlugin';
+import { expiredArchiveIndexPlugin } from './build-plugins/expiredArchiveIndexPlugin';
 import { jobSectorPagesPlugin } from './build-plugins/jobSectorPagesPlugin';
 import { orphanQueryLandingPlugin } from './build-plugins/orphanQueryLandingPlugin';
 import { relatedSearchClustersPlugin } from './build-plugins/relatedSearchClustersPlugin';
@@ -250,6 +251,10 @@ export default defineConfig(({ mode, command }) => {
  // archived-listing card for historical URLs.
  ...(process.env.SKIP_JOB_OG_IMAGES !== '1' ? [jobOgImagesPlugin()] : []),
  jobRecencyPagesPlugin(__dirname),
+ // Expired-jobs archive (BFS-1): index + canton x month pages that give the
+ // `sitemap-jobs-expired-*` URLs an internal path (depth 4 from `/`). Awaits
+ // jobsSeoPagesFlushed (the rows are collected there), so it stays AFTER it.
+ expiredArchiveIndexPlugin(__dirname),
  jobSectorPagesPlugin(__dirname),
  autoSectorHubPagesPlugin(__dirname),
  fuelDailyPagesPlugin(__dirname),

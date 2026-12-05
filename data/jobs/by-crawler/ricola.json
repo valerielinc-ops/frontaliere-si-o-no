@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ricola",
-  "assembledAt": "2026-12-04T21:56:50.690Z",
-  "runId": "47428084586",
+  "assembledAt": "2026-12-05T09:54:40.925Z",
+  "runId": "47503961170",
   "jobs": [
     {
       "id": "ricola-6e3762cab55f",
@@ -34,7 +34,7 @@
       "url": "https://career.ricola.com/Vacancies/1062/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:56:00.557Z",
+      "crawledAt": "2026-12-05T09:54:35.123Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:56:00.557Z",
+      "validThrough": "2027-01-04T09:54:35.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://career.ricola.com/Vacancies/1065/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:56:00.178Z",
+      "crawledAt": "2026-12-05T09:54:34.711Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -167,7 +167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:56:00.178Z",
+      "validThrough": "2027-01-05T09:54:34.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://career.ricola.com/Vacancies/1070/Description/2",
       "source": "Ricola Dedicated Parser (Umantis listing tenant 2747)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-04T21:55:59.758Z",
+      "crawledAt": "2026-12-05T09:54:34.292Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "streetAddress": "Baselstrasse 31",
@@ -222,7 +222,9 @@
       "applyUrl": "https://career.ricola.com/Vacancies/1070/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-04T09:48:40.579Z",
+      "previousSlugs": [
+        "senior-group-accountant-100-ricola-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "senior-group-accountant-100-ricola-ch"
@@ -234,9 +236,7 @@
           "senior-group-accountant-100-ricola-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-group-accountant-100-ricola-ch"
-      ],
+      "firstSeenAt": "2026-12-04T09:48:40.579Z",
       "salaryMin": 85500,
       "salaryMax": 129500,
       "salarySource": "estimated",
@@ -251,7 +251,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:55:59.758Z",
+      "validThrough": "2027-03-04T09:54:34.292Z",
       "validThroughSource": "last-observed-window"
     }
   ]

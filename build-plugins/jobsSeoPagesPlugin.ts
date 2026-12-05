@@ -47,6 +47,13 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
 import { EXPIRED_JOB_SITEMAP_GRACE_DAYS, expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
+import {
+  EXPIRED_ARCHIVE_LOCALES,
+  expiredArchiveCantonKey,
+  expiredSitemapClusterLocales,
+  type ExpiredArchiveLocale,
+  type ExpiredArchiveRow,
+} from './shared/expiredArchiveIndex';
 import { jobSitemapLastmodDay, renderJobSitemapLastmod } from './shared/jobSitemapLastmod';
 import { decodeHtmlText } from '../packages/articles/engine/shared/htmlEntities';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries';
@@ -128,9 +135,9 @@ import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEv
 import { augmentExpiredSliceIndex, ExpiredSliceOverflow } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
 import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
-import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
 import {
  archiveOwnedRoutePath,
+ resolveArchiveRouteCanton,
  expiredRouteLedgerKey,
  expiredRoutePrefix,
 } from './shared/expiredArchiveRoute';
@@ -435,7 +442,7 @@ import {
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
 import { registerJobsSeoPagesProducer, setExpiredRoutePrefixes } from './shared/buildSignals';
-import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
+import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
@@ -967,7 +974,7 @@ export function expiredArchiveRouteReplacesRegistry(
  nativeJobPrefixByLocaleAndSlug: NativeJobPrefixIndex,
  archiveRoute: string | null,
 ): boolean {
- if (locale === 'it' || !archiveRoute) return false;
+ if (!archiveRoute) return false;
  const canon = (path: string): string => canonicalGermanRoutePath(locale, normalizedRoutePath(path));
  const emitted = canon(relPath);
  if (canon(archiveRoute) !== emitted) return false;
@@ -2220,6 +2227,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let expiredDemandNoindexCount = 0;
  // `<loc>` left out of sitemap-jobs-expired* by the per-language demand rule.
  let expiredSitemapLocaleDemandDropped = 0;
+ // Rows of the expired archive (BFS-1): the `<loc>` this build's sitemap rule keeps
+ // for en/de/fr, collected where that rule decides. Each language shard collects
+ // its own language, the main build all three, from the same predicate.
+ const expiredArchiveRowsByLocale: Record<ExpiredArchiveLocale, ExpiredArchiveRow[]> = { en: [], de: [], fr: [] };
  let bridgeFullCount = 0;
  let bridgeThinCount = 0;
  let softLandingFullCount = 0;
@@ -15778,7 +15789,7 @@ ${staticAnalyticsHtml}
  const trackedPaths = tracking[slug];
  const routeAwarePaths = { ...trackedPaths };
  for (const locale of localeList) {
-  const routeCanton = resolveExpiredRouteCanton(expiredRouteOwner, locale, slug);
+  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug);
   if (routeCanton) routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
  }
  let paths = routeAwarePaths;
@@ -15970,6 +15981,37 @@ ${staticAnalyticsHtml}
  // the canton display name varies by locale (e.g. GR → "Grigioni" it,
  // "Graubünden" de/en, "Grisons" fr) — resolved per-locale in the loop below.
 
+ // Search Console paths of ONE language for the per-language sitemap rule.
+ // Shared by the F4 decision further down and by the archive anchor below so
+ // the two read the same evidence.
+ const __slSitemapDemandPathsFor = (locale: typeof localeList[number]): string[] => {
+  const ownPaths: string[] = [];
+  if (paths?.[locale]) ownPaths.push(paths[locale]);
+  ownPaths.push(`/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/'));
+  // Same widening as the P1 verdict above: the sitemap never lists a language
+  // whose page P1 would noindex.
+  ownPaths.push(...(__slExtraDemandByLocale[locale] ?? []));
+  return ownPaths;
+ };
+ // BFS-1: a language shard (no IT) lists a job in its archive only when the
+ // main build lists it in `sitemap-jobs-expired-*`, and that group decision is
+ // anchored on the IT page (content floor + robots). The shard therefore also
+ // renders the IT body, decision-only (no shell, no write), for the jobs whose
+ // language the sitemap rule keeps; every other job costs nothing.
+ const archiveItAnchorNeeded = !shouldEmitLocale('it')
+  && hasRealTitle
+  && expiredDemandIndexable
+  && expiredSitemapCandidateLocales.has('it')
+  && EXPIRED_ARCHIVE_LOCALES.some((archiveLocale) => shouldEmitLocale(archiveLocale)
+   && expiredSitemapCandidateLocales.has(archiveLocale)
+   && expiredJobSitemapLocales(
+    { expiredAt: __slExpiredAt },
+    new Set([archiveLocale]),
+    __slSitemapDemandPathsFor,
+    gscDemand,
+    p1TodayMs,
+   ).has(archiveLocale));
+
  for (const locale of localeList) {
  const relPath = paths[locale];
  if (!relPath) continue;
@@ -16055,7 +16097,9 @@ ${staticAnalyticsHtml}
   && hasRealTitle
   && expiredDemandIndexable
   && itBodyWordCount >= MIN_INDEXABLE_WORDS;
- if (!localeOwned && !decideSiblingIndexability) continue;
+ // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
+ const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
+ if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
  const __tExpiredSoftLanding = startTimer();
  const __tEjpTitle = phaseTimer();
  const selfUrl = `${BASE_URL}${withSlash(relPath)}`;
@@ -16852,34 +16896,44 @@ ${staticAnalyticsHtml}
  const expiredSitemapLocales = expiredJobSitemapLocales(
   { expiredAt: __slExpiredAt },
   expiredIndexableSitemapLocales,
-  (locale) => {
-   const ownPaths: string[] = [];
-   if (paths?.[locale]) ownPaths.push(paths[locale]);
-   ownPaths.push(`/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/'));
-   // Same widening as the P1 verdict above: the sitemap never lists a language
-   // whose page P1 would noindex.
-   ownPaths.push(...(__slExtraDemandByLocale[locale] ?? []));
-   return ownPaths;
-  },
+  __slSitemapDemandPathsFor,
   gscDemand,
   p1TodayMs,
  );
- for (const locale of expiredIndexableSitemapLocales) {
-  // Count only `<loc>` that buildExpiredSitemapClusterEntries would have written.
-  if (!expiredSitemapLocales.has(locale) && paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) {
-   expiredSitemapLocaleDemandDropped++;
-  }
+ // BFS-1: the archive lists exactly the non-IT languages this block writes a
+ // `<loc>` for (same membership as buildExpiredSitemapClusterEntries below).
+ for (const archiveLocale of expiredSitemapClusterLocales(paths, expiredClusterClaim, expiredSitemapLocales)) {
+  if (archiveLocale === 'it' || (!shouldEmitLocale(archiveLocale) && !shouldEmitLocale('it'))) continue;
+  const archiveRowPath = withSlash(paths[archiveLocale] ?? '');
+  expiredArchiveRowsByLocale[archiveLocale].push({
+   path: archiveRowPath,
+   title: stripLiteralMarkdownFromTitle(String(recordedTitleForLocale(archiveLocale) || recordedJobTitle || slug)),
+   company: jobCompany,
+   location: jobLocation,
+   canton: jobCanton === AGGREGATE_KEY ? '' : expiredArchiveCantonKey(jobCanton),
+   expiredAt: String(__slExpiredAt ?? ''),
+  });
  }
- const lastmod = renderSitemapLastmod(ejData?.expiredAt);
- appendExpiredSitemapEntries(
-  buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
-   eligibleLocales: expiredSitemapLocales,
-   emitAlternates: expiredClusterHasHreflang,
-   hrefFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
-   locFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
-   lastmod,
-  }),
- );
+ // A language shard runs this block only for the archive anchor: the expired
+ // sitemap stays the main build's, exactly as before (no shard ever wrote one).
+ if (shouldEmitLocale('it')) {
+  for (const locale of expiredIndexableSitemapLocales) {
+   // Count only `<loc>` that buildExpiredSitemapClusterEntries would have written.
+   if (!expiredSitemapLocales.has(locale) && paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) {
+    expiredSitemapLocaleDemandDropped++;
+   }
+  }
+  const lastmod = renderSitemapLastmod(ejData?.expiredAt);
+  appendExpiredSitemapEntries(
+   buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
+    eligibleLocales: expiredSitemapLocales,
+    emitAlternates: expiredClusterHasHreflang,
+    hrefFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
+    locFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
+    lastmod,
+   }),
+  );
+ }
  }
  releaseExpiredSweepSlug(slug, expiredSlugIndex);
  // Bound the WriteCollector background-flush backlog INSIDE this
@@ -16932,6 +16986,9 @@ ${staticAnalyticsHtml}
  // eligible entries: the cleanup above may have removed stale shards, so the
  // index must drop their references on an empty incremental build as well.
  patchExpiredSitemapIndex(dateStamp);
+ // BFS-1: hand the archive rows over once the sweep is complete. A fast lane
+ // never runs the sweep, so it publishes nothing (consumers then emit nothing).
+ if (!options.fastLane && !options.fastLaneSitemapOnly) setExpiredArchiveRows(expiredArchiveRowsByLocale);
 
  if (expiredCount > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Generated ${expiredCount} soft-landing pages for ${expiredSlugs.length} expired jobs`);
@@ -17054,7 +17111,7 @@ ${staticAnalyticsHtml}
  // not let a job bridge occupy `/azienda-*` and produce a page without the
  // company-hub canonical contract (issue #2976).
  if (isCompanyHubNamespaceSlug(foreignSlug, baseLocale)) continue;
- const routeCanton = resolveExpiredRouteCanton(ej, baseLocale, foreignSlug);
+ const routeCanton = resolveArchiveRouteCanton(ej, baseLocale, foreignSlug);
  const trackedPath = routeCanton
   ? buildCanonicalJobDetailPath(baseLocale, routeCanton, foreignSlug)
   : `${localePrefix[baseLocale]}/${sectionByLocale[baseLocale]}/${foreignSlug}`.replace(/\/+/g, '/');

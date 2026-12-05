@@ -1,7 +1,7 @@
 {
   "key": "sonnweid",
   "label": "Pflegezentrum Sonnweid",
-  "generatedAt": "2026-12-04T21:12:56.908Z",
+  "generatedAt": "2026-12-05T09:37:49.262Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 7693,
-  "avgDurationMs": 7693,
+  "unchangedCount": 3,
+  "durationMs": 8295,
+  "avgDurationMs": 8295,
   "durationHistory": [
-    7693
+    8295
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "sonnweid-1c414d3bb8dd",
       "slug": "operatore-sanitario-o-assistenziale-pflegezentrum-sonnweid-wetzikon",
@@ -31,13 +33,12 @@
       "companyKey": "sonnweid",
       "companyDomain": "sonnweid.ch",
       "title": "Fachperson Gesundheit oder Betreuung Langzeitpflege EFZ",
-      "needsRetranslation": true,
       "location": "Wetzikon",
       "canton": "ZH",
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-oder-betreuung-efz/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:12:37.170Z",
+      "crawledAt": "2026-12-05T09:37:31.087Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:12:37.170Z",
+      "validThrough": "2027-01-04T09:37:31.087Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -77,13 +78,13 @@
       "companyKey": "sonnweid",
       "companyDomain": "sonnweid.ch",
       "title": "Fachperson Gesundheit oder Betreuung Langzeitpflege für die Oase",
-      "needsRetranslation": true,
+      "needsRetranslation": false,
       "location": "Wetzikon",
       "canton": "ZH",
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-fuer-die-oase/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:12:36.396Z",
+      "crawledAt": "2026-12-05T09:37:30.436Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -106,7 +107,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:12:36.396Z",
+      "validThrough": "2027-01-04T09:37:30.436Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -115,10 +116,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "sonnweid-b9f771afc509",
       "slug": "diplomato-a-della-cura-hf-pflegezentrum-sonnweid-wetzikon",
@@ -132,7 +130,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/dipl-pflegefachperson-hf/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:12:35.647Z",
+      "crawledAt": "2026-12-05T09:37:29.784Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -155,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:12:35.647Z",
+      "validThrough": "2027-01-04T09:37:29.784Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -166,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

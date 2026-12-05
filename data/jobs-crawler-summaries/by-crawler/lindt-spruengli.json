@@ -1,7 +1,7 @@
 {
   "key": "lindt-spruengli",
   "label": "Lindt & Sprüngli",
-  "generatedAt": "2026-12-04T21:18:43.515Z",
+  "generatedAt": "2026-12-05T10:04:06.695Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
   "workdayRateLimit": {
     "tenant": "https://lindtspruengli.wd103.myworkdayjobs.com/wday/cxs/lindtspruengli/LindtSpruengliGroupCareers",
     "firstRateLimitedAt": "2026-11-27T21:23:27.673Z",
-    "lastRateLimitedAt": "2026-12-03T21:22:07.777Z",
-    "consecutiveRuns": 5,
-    "nextAttemptAfter": "2026-12-04T21:22:07.777Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T10:04:06.700Z",
+    "consecutiveRuns": 6,
+    "nextAttemptAfter": "2026-12-06T10:04:06.700Z",
+    "outcome": "rate-limited"
   }
 }
