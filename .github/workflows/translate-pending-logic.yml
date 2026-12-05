@@ -60,7 +60,7 @@
 # the SAME repo, and orchestrate-crawlers.yml stays on frontaliere-si-o-no
 # (it dispatches the crawler-group callers cross-repo, but is not itself
 # migrated). Replicated instead by orchestrate-crawlers.yml's dispatch job
-# firing the frontaliere-articles caller directly (same corpus-owner PAT
+# firing the frontaliere-articles caller directly (same GITHUB_PAT_NANAKO
 # cross-repo dispatch already used for every crawler-group target) as its
 # last step, `if: always()` — same timing as the old workflow_run (which
 # fired on `types: [completed]`, i.e. as soon as the orchestrator job itself
