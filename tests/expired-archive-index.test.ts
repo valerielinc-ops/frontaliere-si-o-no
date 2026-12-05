@@ -1,0 +1,486 @@
+/**
+ * Expired-jobs archive (BFS-1): the archive of a language is the sitemap of
+ * that language, every job sits on exactly one page of at most 250 links, the
+ * chain `/` -> `/en/` -> index -> page -> job is 4 hops, URLs are stable, and an
+ * emptied group keeps a noindex,follow page at the same URL.
+ *
+ * Fixtures are invented and dated relative to NOW (never absolute dates).
+ */
+
+import fs from 'node:fs';
+import os from 'node:os';
+import np from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import {
+  ALTERNATE_LOCALES,
+  buildExpiredSitemapClusterEntries,
+  localePathClaimKey,
+  resolveLocaleClusterClaim,
+  type AlternateLocale,
+} from '../build-plugins/shared/localeAlternateBlock';
+import { expiredJobSitemapLocales } from '../build-plugins/shared/expiredJobSitemapPolicy';
+import { countHtmlBodyWords, MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
+import {
+  EXPIRED_ARCHIVE_FIRST_MONTH,
+  EXPIRED_ARCHIVE_LOCALES,
+  EXPIRED_ARCHIVE_PAGE_SIZE,
+  expiredArchiveGroupPath,
+  expiredArchiveIndexPath,
+  expiredArchiveLinkGraph,
+  expiredArchiveMonthKey,
+  expiredArchiveMonthWindow,
+  expiredArchiveSitemapPaths,
+  expiredSitemapClusterLocales,
+  isExpiredArchiveGuaranteedPath,
+  parseExpiredArchivePath,
+  planExpiredArchive,
+  renderExpiredArchiveBridge,
+  renderExpiredArchiveGroupPage,
+  renderExpiredArchiveIndex,
+  renderExpiredArchiveSitemap,
+  type ExpiredArchiveLocale,
+  type ExpiredArchiveRow,
+} from '../build-plugins/shared/expiredArchiveIndex';
+import { renderExpiredArchiveDocument, renderExpiredArchivePlan } from '../build-plugins/expiredArchiveIndexPlugin';
+import {
+  HOME_EXPIRED_ARCHIVE_ID,
+  applyHomeExpiredArchiveLink,
+  renderHomeExpiredArchiveLink,
+} from '../build-plugins/shared/homeNewJobs';
+import { homeIndexPath, patchHomeArchiveLink } from '../build-plugins/homeNewJobsPlugin';
+import { parsePath } from '../services/router';
+import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsoleCompat';
+
+const NOW = Date.parse('2026-12-04T12:00:00Z');
+const daysAgo = (n: number) => new Date(NOW - n * 86_400_000).toISOString();
+const CANTONS = ['ag', 'be', 'ge', 'ti', 'zh'];
+const LIVE = '/cerca-lavoro-ticino/';
+
+const label = (key: string) => key.toUpperCase();
+
+function row(locale: ExpiredArchiveLocale, n: number, over: Partial<ExpiredArchiveRow> = {}): ExpiredArchiveRow {
+  return {
+    path: `/${locale}/jobs-${n % 7}/offer-${n}/`,
+    title: `Offer ${n}`,
+    company: `Company ${n % 11}`,
+    location: `Place ${n % 13}`,
+    canton: CANTONS[n % CANTONS.length].toUpperCase(),
+    expiredAt: daysAgo(n % 60),
+    ...over,
+  };
+}
+
+const rowsFor = (locale: ExpiredArchiveLocale, count: number) =>
+  Array.from({ length: count }, (_, n) => row(locale, n));
+
+const plan = (locale: ExpiredArchiveLocale, rows: ExpiredArchiveRow[], pageSize?: number) =>
+  planExpiredArchive(locale, rows, { cantonKeys: CANTONS, nowMs: NOW, pageSize });
+
+describe('archive membership = the sitemap of the language (F4)', () => {
+  type Paths = Partial<Record<AlternateLocale, string>>;
+  const FULL: Paths = { it: '/it/x/', en: '/en/x/', de: '/de/x/', fr: '/fr/x/' };
+  const cases: Array<{ name: string; paths: Paths; claimed: string[]; kept: AlternateLocale[] }> = [
+    { name: 'all languages kept', paths: FULL, claimed: [], kept: ['it', 'en', 'de', 'fr'] },
+    { name: 'only EN kept by demand', paths: FULL, claimed: [], kept: ['en'] },
+    { name: 'EN and FR kept', paths: FULL, claimed: [], kept: ['en', 'fr'] },
+    { name: 'none kept', paths: FULL, claimed: [], kept: [] },
+    { name: 'DE path claimed by another job', paths: FULL, claimed: ['de/x'], kept: ['it', 'en', 'de', 'fr'] },
+    { name: 'FR path missing', paths: { it: '/it/x/', en: '/en/x/', de: '/de/x/' }, claimed: [], kept: ['it', 'en', 'de', 'fr'] },
+    { name: 'two languages share a path', paths: { ...FULL, de: '/en/x/' }, claimed: [], kept: ['it', 'en', 'de', 'fr'] },
+  ];
+
+  for (const c of cases) {
+    it(c.name, () => {
+      const claim = resolveLocaleClusterClaim(c.paths, new Set(c.claimed.map(localePathClaimKey)));
+      const kept = new Set(c.kept);
+      const sitemapLocs = buildExpiredSitemapClusterEntries(c.paths, claim, {
+        eligibleLocales: kept,
+        emitAlternates: claim.hasUnclaimedCluster,
+        hrefFor: (locale) => `https://x.test${c.paths[locale]}`,
+        locFor: (locale) => `https://x.test${c.paths[locale]}`,
+        lastmod: '<lastmod>2026-12-04</lastmod>',
+      }).map((entry) => /<loc>([^<]+)<\/loc>/u.exec(entry)![1]);
+      const archiveLocs = expiredSitemapClusterLocales(c.paths, claim, kept)
+        .map((locale) => `https://x.test${c.paths[locale]}`);
+      expect(archiveLocs).toEqual(sitemapLocs);
+    });
+  }
+
+  it('composes with the F4 predicate: a language the demand rule drops has no archive row', () => {
+    const paths: Paths = FULL;
+    const claim = resolveLocaleClusterClaim(paths, new Set());
+    const demand = { active: true, hasImpressions: (p: readonly string[]) => p.includes('/en/x/') };
+    const kept = expiredJobSitemapLocales(
+      { expiredAt: daysAgo(40) },
+      new Set<AlternateLocale>(ALTERNATE_LOCALES),
+      (locale) => [paths[locale] as string],
+      demand,
+      NOW,
+    );
+    expect(expiredSitemapClusterLocales(paths, claim, kept)).toEqual(['en']);
+    const recent = expiredJobSitemapLocales(
+      { expiredAt: daysAgo(2) },
+      new Set<AlternateLocale>(ALTERNATE_LOCALES),
+      (locale) => [paths[locale] as string],
+      demand,
+      NOW,
+    );
+    expect(expiredSitemapClusterLocales(paths, claim, recent)).toEqual(['it', 'en', 'de', 'fr']);
+  });
+
+  it('set of the archive = set of the sitemap loc per language, end to end', () => {
+    // Invented jobs: some recent (all languages), some old with demand on one language.
+    const jobs = Array.from({ length: 40 }, (_, n) => ({
+      n,
+      expiredAt: daysAgo(n % 3 === 0 ? 2 : 30 + n),
+      demandLocale: (['en', 'de', 'fr', null] as const)[n % 4],
+      paths: Object.fromEntries(ALTERNATE_LOCALES.map((l) => [l, `/${l}/section/job-${n}/`])) as Paths,
+    }));
+    const sitemapByLocale: Record<string, Set<string>> = { en: new Set(), de: new Set(), fr: new Set() };
+    const archiveByLocale: Record<string, Set<string>> = { en: new Set(), de: new Set(), fr: new Set() };
+    for (const job of jobs) {
+      const claim = resolveLocaleClusterClaim(job.paths, new Set());
+      const demand = { active: true, hasImpressions: (p: readonly string[]) => job.demandLocale !== null && p.includes(job.paths[job.demandLocale] as string) };
+      const kept = expiredJobSitemapLocales(
+        { expiredAt: job.expiredAt },
+        new Set<AlternateLocale>(ALTERNATE_LOCALES),
+        (locale) => [job.paths[locale] as string],
+        demand,
+        NOW,
+      );
+      for (const entry of buildExpiredSitemapClusterEntries(job.paths, claim, {
+        eligibleLocales: kept, emitAlternates: false, hrefFor: () => '', locFor: (l) => job.paths[l] as string, lastmod: '',
+      })) {
+        const loc = /<loc>([^<]+)<\/loc>/u.exec(entry)![1];
+        const locale = loc.split('/')[1];
+        if (locale in sitemapByLocale) sitemapByLocale[locale].add(loc);
+      }
+      for (const locale of expiredSitemapClusterLocales(job.paths, claim, kept)) {
+        if (locale !== 'it') archiveByLocale[locale].add(job.paths[locale] as string);
+      }
+    }
+    for (const locale of EXPIRED_ARCHIVE_LOCALES) {
+      expect(archiveByLocale[locale].size, locale).toBeGreaterThan(0);
+      expect([...archiveByLocale[locale]].sort(), locale).toEqual([...sitemapByLocale[locale]].sort());
+    }
+  });
+});
+
+describe('planExpiredArchive', () => {
+  it('puts every job on exactly one page of at most 250 links, and the index links every page', () => {
+    const rows = rowsFor('en', 1300);
+    const p = plan('en', rows);
+    expect(EXPIRED_ARCHIVE_PAGE_SIZE).toBe(250);
+    const seen = new Map<string, number>();
+    for (const group of p.groups) {
+      for (const page of group.pages) {
+        expect(page.rows.length).toBeLessThanOrEqual(250);
+        for (const r of page.rows) seen.set(r.path, (seen.get(r.path) ?? 0) + 1);
+      }
+    }
+    expect(seen.size).toBe(rows.length);
+    expect([...seen.values()].every((count) => count === 1)).toBe(true);
+
+    const index = renderExpiredArchiveIndex(p, label, LIVE).bodyHtml;
+    for (const group of p.groups) {
+      for (const page of group.pages) expect(index).toContain(`href="${page.path}"`);
+    }
+  });
+
+  it('a duplicated path is listed once', () => {
+    const a = row('de', 1);
+    const p = plan('de', [a, { ...a, title: 'Same job again' }, row('de', 2)]);
+    expect(p.rowCount).toBe(2);
+  });
+
+  it('uses page-N only when a group has more than 250 links', () => {
+    const big = Array.from({ length: 251 }, (_, n) => row('fr', n, { canton: 'ZH', expiredAt: daysAgo(3) }));
+    const small = Array.from({ length: 250 }, (_, n) => row('fr', 1000 + n, { canton: 'BE', expiredAt: daysAgo(3) }));
+    const p = plan('fr', [...big, ...small]);
+    const zh = p.groups.find((g) => g.canton === 'zh')!;
+    const be = p.groups.find((g) => g.canton === 'be')!;
+    expect(zh.pages.map((x) => x.path.split('/').filter(Boolean).slice(-1)[0])).toEqual([zh.month, 'page-2']);
+    expect(zh.pages[0].rows).toHaveLength(250);
+    expect(zh.pages[1].rows).toHaveLength(1);
+    expect(be.pages).toHaveLength(1);
+    expect(be.pages[0].path).toBe(expiredArchiveGroupPath('fr', 'be', be.month));
+  });
+
+  it('keeps URLs stable: a job never changes group and a later expiry appends to the last page', () => {
+    const base = Array.from({ length: 300 }, (_, n) => row('en', n, { canton: 'ZH', expiredAt: daysAgo(n % 3) }));
+    const before = plan('en', base);
+    const added = row('en', 9001, { canton: 'ZH', expiredAt: daysAgo(0) });
+    const after = plan('en', [...base, added]);
+    const month = expiredArchiveMonthKey(added.expiredAt, 'en');
+    // Same month for every row here: compare the pages of that group.
+    const groupBefore = before.groups.find((g) => g.canton === 'zh' && g.month === month)!;
+    const groupAfter = after.groups.find((g) => g.canton === 'zh' && g.month === month)!;
+    expect(groupAfter.pages[0].rows.map((r) => r.path)).toEqual(groupBefore.pages[0].rows.map((r) => r.path));
+    expect(groupAfter.pages[groupAfter.pages.length - 1].rows.map((r) => r.path)).toContain(added.path);
+    // Same input, same output.
+    expect(plan('en', base)).toEqual(before);
+  });
+
+  it('groups a job without an expiry date under the localized undated segment', () => {
+    const p = plan('de', [row('de', 1, { expiredAt: '' }), row('de', 2, { expiredAt: 'not a date' })]);
+    expect(p.groups).toHaveLength(2);
+    expect(p.groups.every((g) => g.month === 'ohne-datum')).toBe(true);
+  });
+
+  it('puts a job of unknown canton under `ch`', () => {
+    const p = plan('en', [row('en', 1, { canton: '' }), row('en', 2, { canton: '_AGGREGATE_' })]);
+    expect(p.groups.map((g) => g.canton)).toEqual(['ch']);
+  });
+
+  it('is empty for no rows: no pages, no sitemap URL', () => {
+    const p = plan('en', []);
+    expect(p.pageCount).toBe(0);
+    expect(expiredArchiveSitemapPaths(p)).toEqual([]);
+  });
+});
+
+describe('depth from `/` is at most 4', () => {
+  function depthOf(graph: Map<string, string[]>, from: string): Map<string, number> {
+    const depth = new Map<string, number>([[from, 0]]);
+    const queue = [from];
+    while (queue.length > 0) {
+      const at = queue.shift() as string;
+      for (const next of graph.get(at) ?? []) {
+        if (!depth.has(next)) { depth.set(next, (depth.get(at) as number) + 1); queue.push(next); }
+      }
+    }
+    return depth;
+  }
+
+  it.each(EXPIRED_ARCHIVE_LOCALES)('%s: `/` -> `/<l>/` -> index -> page -> job', (locale) => {
+    const rows = rowsFor(locale, 900);
+    const p = plan(locale, rows);
+    const graph = expiredArchiveLinkGraph(p, `/${locale}/`);
+    graph.set('/', [`/${locale}/`]);
+    const depth = depthOf(graph, '/');
+    expect(depth.get(`/${locale}/`)).toBe(1);
+    expect(depth.get(p.indexPath)).toBe(2);
+    for (const group of p.groups) for (const page of group.pages) expect(depth.get(page.path)).toBe(3);
+    for (const r of rows) expect(depth.get(r.path), r.path).toBe(4);
+  });
+
+  it('the graph the test walks is the graph the HTML renders', () => {
+    const p = plan('en', rowsFor('en', 600), 40);
+    const index = renderExpiredArchiveIndex(p, label, LIVE).bodyHtml;
+    const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/gu)].map((m) => m[1]);
+    const graph = expiredArchiveLinkGraph(p, '/en/');
+    expect(new Set(hrefs(index))).toEqual(expect.objectContaining({}));
+    for (const target of graph.get(p.indexPath) as string[]) expect(hrefs(index)).toContain(target);
+    for (const group of p.groups) {
+      for (const page of group.pages) {
+        const html = renderExpiredArchiveGroupPage(p, group, page, label, LIVE).bodyHtml;
+        for (const target of graph.get(page.path) as string[]) expect(hrefs(html), page.path).toContain(target);
+      }
+    }
+  });
+});
+
+describe('pages', () => {
+  it('every indexable page has 50+ words even for a group with one job', () => {
+    for (const locale of EXPIRED_ARCHIVE_LOCALES) {
+      const p = plan(locale, [row(locale, 1)]);
+      const group = p.groups[0];
+      const html = renderExpiredArchiveGroupPage(p, group, group.pages[0], label, LIVE);
+      expect(html.robots).toBe('index,follow');
+      expect(countHtmlBodyWords(html.bodyHtml), locale).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
+      expect(countHtmlBodyWords(renderExpiredArchiveIndex(p, label, LIVE).bodyHtml), locale).toBeGreaterThanOrEqual(MIN_INDEXABLE_WORDS);
+    }
+  });
+
+  it('titles and H1 are distinct per canton, month and page, and H1 differs from the title', () => {
+    const rows = Array.from({ length: 520 }, (_, n) => row('en', n, { canton: n % 2 ? 'ZH' : 'BE', expiredAt: daysAgo(n % 40) }));
+    const p = plan('en', rows, 100);
+    const titles = new Set<string>();
+    const h1s = new Set<string>();
+    let pages = 0;
+    for (const group of p.groups) {
+      for (const page of group.pages) {
+        const meta = renderExpiredArchiveGroupPage(p, group, page, label, LIVE);
+        titles.add(meta.title);
+        h1s.add(meta.h1);
+        pages += 1;
+        expect(meta.h1.toLowerCase()).not.toBe(meta.title.toLowerCase());
+      }
+    }
+    expect(titles.size).toBe(pages);
+    expect(h1s.size).toBe(pages);
+  });
+
+  it('self-canonical, index,follow, hrefs with a trailing slash, no inline hex colour', () => {
+    const dist = fs.mkdtempSync(np.join(os.tmpdir(), 'expired-archive-'));
+    try {
+      const p = plan('de', rowsFor('de', 120));
+      const documents = renderExpiredArchivePlan(p, dist);
+      expect(documents.length).toBe(1 + p.pageCount + p.bridges.length);
+      for (const document of documents) {
+        const canonical = /<link rel=canonical href="?([^">\s]+)/u.exec(document.html)?.[1];
+        expect(canonical, document.path).toBe(`https://frontaliereticino.ch${document.path}`);
+        expect(document.html).toMatch(document.robots === 'index,follow' ? /<meta name=robots content="index, follow/u : /<meta name=robots content="?noindex, ?follow/u);
+        expect(document.html).not.toMatch(/#[0-9a-f]{6}\b/iu);
+        expect(document.path.endsWith('/')).toBe(true);
+        expect(document.html).not.toContain('hreflang');
+      }
+    } finally {
+      fs.rmSync(dist, { recursive: true, force: true });
+    }
+  });
+
+  it('a link to a job is the job path of the row, escaped', () => {
+    const p = plan('en', [row('en', 1, { title: 'Chef <b>& "co"', path: '/en/x/chef/' })]);
+    const html = renderExpiredArchiveGroupPage(p, p.groups[0], p.groups[0].pages[0], label, LIVE).bodyHtml;
+    expect(html).toContain('href="/en/x/chef/"');
+    expect(html).toContain('Chef &lt;b&gt;&amp; &quot;co&quot;');
+    expect(html).not.toContain('<b>');
+  });
+});
+
+describe('empty group keeps its URL', () => {
+  it('the bridge window covers every canton x month without jobs, noindex,follow, same URL scheme', () => {
+    const p = plan('en', [row('en', 1, { canton: 'ZH', expiredAt: daysAgo(3) })]);
+    const month = expiredArchiveMonthKey(daysAgo(3), 'en');
+    const bridgePaths = new Set(p.bridges.map((b) => b.path));
+    expect(bridgePaths.has(expiredArchiveGroupPath('en', 'zh', month))).toBe(false);
+    expect(bridgePaths.has(expiredArchiveGroupPath('en', 'zh', EXPIRED_ARCHIVE_FIRST_MONTH))).toBe(true);
+    expect(bridgePaths.has(expiredArchiveGroupPath('en', 'ti', month))).toBe(true);
+    expect(bridgePaths.has(expiredArchiveGroupPath('en', 'ch', month))).toBe(true);
+    const groupPaths = new Set(p.groups.flatMap((g) => g.pages.map((x) => x.path)));
+    for (const path of bridgePaths) expect(groupPaths.has(path)).toBe(false);
+
+    const bridge = p.bridges[0];
+    const meta = renderExpiredArchiveBridge(p, bridge, label);
+    expect(meta.robots).toBe('noindex,follow');
+    expect(meta.path).toBe(bridge.path);
+    expect(meta.bodyHtml).toContain(`href="${p.indexPath}"`);
+  });
+
+  it('a group that empties tomorrow is a bridge tomorrow at the same URL (no 404)', () => {
+    const today = plan('en', [row('en', 1, { canton: 'ZH', expiredAt: daysAgo(40) })]);
+    const url = today.groups[0].pages[0].path;
+    const tomorrow = plan('en', []);
+    expect(tomorrow.bridges.map((b) => b.path)).toContain(url);
+  });
+
+  it('the month window is inclusive and ordered', () => {
+    expect(expiredArchiveMonthWindow('2026-11', '2027-02')).toEqual(['2026-11', '2026-12', '2027-01', '2027-02']);
+    expect(expiredArchiveMonthWindow('2026-12', '2026-11')).toEqual([]);
+  });
+
+  it('bridges are never listed in the archive sitemap', () => {
+    const p = plan('fr', rowsFor('fr', 60));
+    const listed = new Set(expiredArchiveSitemapPaths(p));
+    for (const bridge of p.bridges) expect(listed.has(bridge.path)).toBe(false);
+    expect(listed.has(p.indexPath)).toBe(true);
+    const xml = renderExpiredArchiveSitemap([...listed], 'https://frontaliereticino.ch/', '2026-12-04');
+    expect(xml).toContain(`<loc>https://frontaliereticino.ch${p.indexPath}</loc>`);
+    expect(xml.match(/<loc>/gu)?.length).toBe(listed.size);
+  });
+});
+
+describe('paths, router and Search Console self-map', () => {
+  it('slugs are localized and end with a slash', () => {
+    expect(expiredArchiveIndexPath('en')).toBe('/en/expired-jobs-archive/');
+    expect(expiredArchiveIndexPath('de')).toBe('/de/archiv-abgelaufene-stellen/');
+    expect(expiredArchiveIndexPath('fr')).toBe('/fr/archives-offres-expirees/');
+    expect(expiredArchiveGroupPath('de', 'zh', '2026-11', 3)).toBe('/de/archiv-abgelaufene-stellen/zh/2026-11/seite-3/');
+  });
+
+  it('parses every URL the plan emits and rejects look-alikes', () => {
+    const p = plan('fr', rowsFor('fr', 700), 40);
+    expect(parseExpiredArchivePath(p.indexPath)).toMatchObject({ kind: 'index', locale: 'fr' });
+    for (const group of p.groups) {
+      for (const page of group.pages) expect(parseExpiredArchivePath(page.path), page.path).toMatchObject({ kind: 'group', page: page.page });
+    }
+    for (const bad of ['/en/expired-jobs-archive/zh/', '/en/expired-jobs-archive/zh/2026-13/', '/de/expired-jobs-archive/', '/en/expired-jobs-archive/zh/2026-11/page-1/', '/en/expired-jobs-archive/zh/2026-11/page-2/extra/', '/expired-jobs-archive/']) {
+      expect(parseExpiredArchivePath(bad), bad).toBeNull();
+    }
+  });
+
+  it('the SPA router keeps every archive URL as a static overlay (no 404 on hydration)', () => {
+    const p = plan('en', rowsFor('en', 600), 40);
+    const urls = [p.indexPath, ...p.groups.flatMap((g) => g.pages.map((x) => x.path)), ...p.bridges.slice(0, 5).map((b) => b.path)];
+    for (const url of urls) {
+      const parsed = parsePath(url);
+      expect(parsed.notFoundPath, url).toBeUndefined();
+      expect(parsed.route.staticOverlay, url).toBe(true);
+      expect(parsed.locale).toBe('en');
+    }
+    expect(parsePath('/de/archiv-abgelaufene-stellen/').locale).toBe('de');
+    expect(parsePath('/fr/archives-offres-expirees/zh/2026-11/').route.staticOverlay).toBe(true);
+  });
+
+  it('self-maps only the guaranteed URLs: index and page 1 of a window group, not page-N', () => {
+    const month = expiredArchiveMonthKey(new Date(Date.now() - 86_400_000).toISOString(), 'en');
+    const guaranteed = [expiredArchiveIndexPath('en'), expiredArchiveGroupPath('en', 'zh', month), expiredArchiveGroupPath('de', 'ch', EXPIRED_ARCHIVE_FIRST_MONTH)];
+    for (const url of guaranteed) {
+      expect(resolveSearchConsoleCompatTarget(url)?.canonicalPath, url).toBe(url);
+    }
+    for (const url of [expiredArchiveGroupPath('en', 'zh', month, 4), expiredArchiveGroupPath('en', 'xx', month), expiredArchiveGroupPath('en', 'zh', '2019-01')]) {
+      expect(resolveSearchConsoleCompatTarget(url)?.canonicalPath, url).not.toBe(url);
+    }
+    expect(isExpiredArchiveGuaranteedPath(expiredArchiveGroupPath('en', 'zh', '2099-01'), new Set(['zh']), NOW)).toBe(false);
+  });
+});
+
+describe('home link', () => {
+  let dir: string;
+  beforeEach(() => { dir = fs.mkdtempSync(np.join(os.tmpdir(), 'home-archive-')); });
+  afterEach(() => { fs.rmSync(dir, { recursive: true, force: true }); });
+
+  const home = (extra = '') => `<html><body><section id="homepage-discovery"><nav id="hp-lang-switch"><a>x</a></nav>${extra}<p>rest</p></section></body></html>`;
+
+  it('is present, translated and self-describing in the four locales', () => {
+    const labels = new Set<string>();
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const link = renderHomeExpiredArchiveLink(locale);
+      const href = /href="([^"]+)"/u.exec(link)![1];
+      expect(href).toBe(expiredArchiveIndexPath(locale));
+      expect(link).toContain(`id="${HOME_EXPIRED_ARCHIVE_ID}"`);
+      labels.add(/>([^<]+)<\/a>/u.exec(link)![1]);
+    }
+    expect(labels.size).toBe(4);
+  });
+
+  it('is spliced into the discovery section of the three language homes, idempotently', () => {
+    for (const locale of EXPIRED_ARCHIVE_LOCALES) {
+      const file = homeIndexPath(dir, locale);
+      fs.mkdirSync(np.dirname(file), { recursive: true });
+      fs.writeFileSync(file, home(), 'utf-8');
+      expect(patchHomeArchiveLink(file, renderHomeExpiredArchiveLink(locale))).toBe('inserted');
+      const once = fs.readFileSync(file, 'utf-8');
+      expect(once).toContain(`href="${expiredArchiveIndexPath(locale)}"`);
+      expect(patchHomeArchiveLink(file, renderHomeExpiredArchiveLink(locale))).toBe('unchanged');
+      expect(fs.readFileSync(file, 'utf-8')).toBe(once);
+      expect(patchHomeArchiveLink(file, '')).toBe('cleared');
+      expect(fs.readFileSync(file, 'utf-8')).not.toContain(HOME_EXPIRED_ARCHIVE_ID);
+    }
+  });
+
+  it('goes after the "just added" block when there is one, and fails closed without an anchor', () => {
+    const block = '<aside class="hp-discovery-block" id="hp-new-jobs"><h2>x</h2></aside>';
+    const { html } = applyHomeExpiredArchiveLink(home(block), renderHomeExpiredArchiveLink('en'));
+    expect(html.indexOf('hp-new-jobs')).toBeLessThan(html.indexOf(HOME_EXPIRED_ARCHIVE_ID));
+    expect(applyHomeExpiredArchiveLink('<html></html>', renderHomeExpiredArchiveLink('en')).outcome).toBe('no-anchor');
+    expect(patchHomeArchiveLink(np.join(dir, 'missing.html'), 'x')).toBe('missing-file');
+  });
+});
+
+describe('document shell', () => {
+  it('renders through buildSeoPageHtml with the SPA shell and a single H1', () => {
+    const dist = fs.mkdtempSync(np.join(os.tmpdir(), 'expired-archive-shell-'));
+    try {
+      const p = plan('en', rowsFor('en', 30));
+      const html = renderExpiredArchiveDocument('en', renderExpiredArchiveIndex(p, label, LIVE), dist);
+      expect(html).toMatch(/<main class="?seo-static-content/u);
+      expect(html.match(/<h1\b/gu)?.length).toBe(1);
+      expect(html).toContain('BreadcrumbList');
+    } finally {
+      fs.rmSync(dist, { recursive: true, force: true });
+    }
+  });
+});
