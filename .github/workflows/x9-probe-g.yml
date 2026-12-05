@@ -1,0 +1,15 @@
+name: x9 probe g permissions write-all-needed full set
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  actions: write
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo probe
