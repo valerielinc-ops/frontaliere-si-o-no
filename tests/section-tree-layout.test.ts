@@ -864,4 +864,166 @@ describe('automatic section tree fan-out policy', () => {
     expect((await reader.sections({ requireRegistry: true })).has('lucerna')).toBe(true);
     expect(calls).toBe(2);
   });
+
+  describe('stale-while-revalidate with the request context (F16 M4)', () => {
+    const registryWith = (...sections: string[]) => new Response(JSON.stringify({
+      version: 1,
+      sections: Object.fromEntries(sections.map((section) => [section, {
+        layout: 'hash-v1',
+        since: '2026-11-12T00:00:00.000Z',
+        reason: { locale: 'de', pct: 44.2 },
+      }])),
+    }), { status: 200 });
+    const contextOf = () => {
+      const tasks: Promise<unknown>[] = [];
+      return { ctx: { waitUntil: (task: Promise<unknown>) => { tasks.push(task); } }, tasks };
+    };
+
+    it('reads the registry through the Cloudflare edge cache for a minute, not with no-store', async () => {
+      let init: Record<string, unknown> | undefined;
+      const reader = createSectionTreeLayoutReader({
+        url: 'https://cdn.example/edge/section-tree-layout.json',
+        fetchImpl: async (_url: string, options: Record<string, unknown>) => {
+          init = options;
+          return registryWith();
+        },
+      });
+      await reader.sections();
+      expect(init?.cf).toEqual({ cacheEverything: true, cacheTtl: 60 });
+      expect(init).not.toHaveProperty('cache');
+    });
+
+    it('serves the last good value after the TTL and refreshes in ctx.waitUntil', async () => {
+      let now = 0;
+      let calls = 0;
+      let releaseRefresh: (response: Response) => void = () => {};
+      const reader = createSectionTreeLayoutReader({
+        url: 'https://cdn.example/edge/section-tree-layout.json',
+        now: () => now,
+        fetchImpl: () => {
+          calls += 1;
+          if (calls === 1) return Promise.resolve(registryWith());
+          return new Promise<Response>((resolve) => { releaseRefresh = resolve; });
+        },
+      });
+      const { ctx, tasks } = contextOf();
+      expect((await reader.sections({ ctx })).has('lucerna')).toBe(false); // cold start: inline
+      expect(calls).toBe(1);
+      expect(tasks).toHaveLength(0);
+
+      now += SECTION_TREE_LAYOUT_CACHE_TTL_MS + 1;
+      const stale = await reader.sections({ ctx }); // resolves while the refresh is still pending
+      expect(stale.has('lucerna')).toBe(false);
+      expect(calls).toBe(2);
+      expect(tasks).toHaveLength(1);
+
+      // A second request in the same window neither waits nor starts another refresh.
+      expect((await reader.sections({ ctx })).has('lucerna')).toBe(false);
+      expect(calls).toBe(2);
+
+      releaseRefresh(registryWith('lucerna'));
+      await Promise.all(tasks);
+      const fresh = await reader.sections({ ctx });
+      expect(fresh.has('lucerna')).toBe(true);
+      expect(calls).toBe(2);
+    });
+
+    it('keeps serving the last good value when the background refresh fails, and retries after the retry window', async () => {
+      let now = 0;
+      let calls = 0;
+      const reader = createSectionTreeLayoutReader({
+        url: 'https://cdn.example/edge/section-tree-layout.json',
+        now: () => now,
+        retryMs: 30_000,
+        fetchImpl: async () => {
+          calls += 1;
+          if (calls === 1) return registryWith('lucerna');
+          throw new Error('offline');
+        },
+      });
+      const { ctx, tasks } = contextOf();
+      await reader.sections({ ctx });
+      now += SECTION_TREE_LAYOUT_CACHE_TTL_MS + 1;
+      expect((await reader.sections({ ctx })).has('lucerna')).toBe(true);
+      await Promise.all(tasks.splice(0));
+      expect(calls).toBe(2);
+
+      now += 1_000; // still inside the 30 s retry window: no new fetch
+      expect((await reader.sections({ ctx })).has('lucerna')).toBe(true);
+      expect(calls).toBe(2);
+
+      now += 30_000;
+      expect((await reader.sections({ ctx })).has('lucerna')).toBe(true);
+      await Promise.all(tasks.splice(0));
+      expect(calls).toBe(3);
+    });
+
+    it('waits inline without a context, as before', async () => {
+      let now = 0;
+      let calls = 0;
+      const reader = createSectionTreeLayoutReader({
+        url: 'https://cdn.example/edge/section-tree-layout.json',
+        now: () => now,
+        fetchImpl: async () => {
+          calls += 1;
+          return calls === 1 ? registryWith() : registryWith('lucerna');
+        },
+      });
+      await reader.sections();
+      now += SECTION_TREE_LAYOUT_CACHE_TTL_MS + 1;
+      expect((await reader.sections()).has('lucerna')).toBe(true);
+      expect(calls).toBe(2);
+    });
+
+    it('waits inline when the context refuses the task', async () => {
+      let now = 0;
+      let calls = 0;
+      const reader = createSectionTreeLayoutReader({
+        url: 'https://cdn.example/edge/section-tree-layout.json',
+        now: () => now,
+        fetchImpl: async () => {
+          calls += 1;
+          return calls === 1 ? registryWith() : registryWith('lucerna');
+        },
+      });
+      const refusing = { waitUntil: () => { throw new Error('context closed'); } };
+      await reader.sections({ ctx: refusing });
+      now += SECTION_TREE_LAYOUT_CACHE_TTL_MS + 1;
+      expect((await reader.sections({ ctx: refusing })).has('lucerna')).toBe(true);
+      expect(calls).toBe(2);
+    });
+
+    it('lets a lost refresh be started again after the guard window and keeps no promise between requests', async () => {
+      let now = 0;
+      let calls = 0;
+      const reader = createSectionTreeLayoutReader({
+        url: 'https://cdn.example/edge/section-tree-layout.json',
+        now: () => now,
+        cacheTtlMs: 100,
+        fetchImpl: () => {
+          calls += 1;
+          return calls === 1 ? Promise.resolve(registryWith()) : new Promise<Response>(() => {});
+        },
+      });
+      const { ctx } = contextOf();
+      await reader.sections({ ctx });
+      now += 101;
+      await reader.sections({ ctx }); // refresh #1 never settles (its request was cancelled)
+      now += 1_000;
+      await reader.sections({ ctx });
+      expect(calls).toBe(2); // still inside the guard window
+      now += 5_000;
+      await reader.sections({ ctx });
+      expect(calls).toBe(3);
+    });
+
+    it('still refuses to infer a layout without a last good value, even with a context', async () => {
+      const reader = createSectionTreeLayoutReader({
+        url: 'https://cdn.example/edge/section-tree-layout.json',
+        fetchImpl: async () => { throw new Error('offline'); },
+      });
+      const { ctx } = contextOf();
+      await expect(reader.sections({ requireRegistry: true, ctx })).rejects.toThrow(/registry is unavailable/u);
+    });
+  });
 });

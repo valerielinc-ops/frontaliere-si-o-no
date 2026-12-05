@@ -1129,6 +1129,9 @@ async function fetchJobCanonBuildId() {
 export const CDN_BASE = SECTION_TREE_LAYOUT_CDN_BASE;
 export const sectionTreeLayoutReader = createSectionTreeLayoutReader({
   url: SECTION_TREE_LAYOUT_REGISTRY_URL,
+  // Through the counting wrapper below, so the registry read is a counted
+  // subrequest like every other one.
+  fetchImpl: (...args) => fetch(...args),
 });
 
 // Test harnesses reset the isolate-local registry cache between mocked R2
@@ -1437,6 +1440,24 @@ async function fetchJobCanonMap(slug, buildId) {
   }
 }
 
+// One request's read of the job-canon map. `recoverCantonDriftOrphan` and
+// `jobCanonSlugState` read the same URL for the same slug in the same 404
+// chain; the first result travels to the second as a plain object owned by the
+// request (a parameter, not module state). Only a settled answer is reused: an
+// `unavailable` read is attempted again, exactly as before.
+async function fetchJobCanonMapForRequest(slug, buildId, requestMap) {
+  if (requestMap && requestMap.slug === slug && requestMap.buildId === buildId && requestMap.result) {
+    return requestMap.result;
+  }
+  const result = await fetchJobCanonMap(slug, buildId);
+  if (requestMap && result.kind !== 'unavailable') {
+    requestMap.slug = slug;
+    requestMap.buildId = buildId;
+    requestMap.result = result;
+  }
+  return result;
+}
+
 // Returns a 301 Response to the slug's current canonical page when the requested
 // path is a job-detail orphan whose slug is in the map (with a prefix for the
 // request's `locale`) AND the canonical differs from the requested path;
@@ -1552,12 +1573,12 @@ async function readJobAliasCacheResult(request, url, locale, sectionRoute, key) 
 }
 
 // (en|de|fr) so the 301 stays within-locale, never cross-locale to IT.
-async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId) {
+async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId, requestMap = null) {
   const m = url.pathname.match(JOB_DETAIL_RE);
   if (!m) return null;
   if (!isValidJobCanonBuildId(buildId)) return CANTON_DRIFT_CANONICAL_NULL;
   const slug = lowerSegment(m[1]);
-  const mapResult = await fetchJobCanonMap(slug, buildId);
+  const mapResult = await fetchJobCanonMapForRequest(slug, buildId, requestMap);
   if (mapResult.kind === 'missing') return CANTON_DRIFT_CANONICAL_NULL;
   if (mapResult.kind === 'unavailable') {
     return aliasVerificationUnavailable(url, 'job-canon-map', mapResult.failure);
@@ -1590,7 +1611,7 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
     const targetOrigin = SECTION_ORIGIN[route.section]?.[locale];
     if (!targetOrigin) return null;
     let availability = 'missing';
-    const fannedSections = await sectionTreeLayoutReader.sections();
+    const fannedSections = await sectionTreeLayoutReader.sections({ ctx });
     const probe = {};
     for (const physical of sectionShardPhysicalPaths(canonical, route, fannedSections)) {
       const state = await redirectTargetAvailability(physical, targetOrigin, probe, url);
@@ -3516,9 +3537,9 @@ async function recoverFuelStationAlias(url, origin) {
 // recoverCantonDriftOrphan, so on the 404 chain this is an edge-cache hit.
 // 'unknown' = the shard is absent or has no row for the slug; 'unavailable' =
 // the registry could not be read, which must not be mistaken for absence.
-async function jobCanonSlugState(slug, buildId, probe = null) {
+async function jobCanonSlugState(slug, buildId, probe = null, requestMap = null) {
   if (!isValidJobCanonBuildId(buildId)) return 'unknown';
-  const mapResult = await fetchJobCanonMap(slug, buildId);
+  const mapResult = await fetchJobCanonMapForRequest(slug, buildId, requestMap);
   if (mapResult.kind === 'missing') return 'unknown';
   if (mapResult.kind === 'unavailable' || !isPlainObject(mapResult.map)) {
     if (probe) Object.assign(probe, mapResult.failure ?? { cause: 'invalid-shape' });
@@ -3541,7 +3562,7 @@ async function jobCanonSlugState(slug, buildId, probe = null) {
 // (renderNotFoundPage). Guarded by redirectTargetIsLive because the canton
 // segment is free-form. Runs LAST in the 404 chain — JOB_DETAIL_RE also matches
 // company-hub shaped slugs, handled (more specifically) above.
-async function recoverExpiredJobToCantonRoot(url, origin, buildId) {
+async function recoverExpiredJobToCantonRoot(url, origin, buildId, requestMap = null) {
   const m = url.pathname.match(JOB_DETAIL_RE);
   // Numeric-suffix aliases require a registry-confirmed vacancy above; an
   // unknown slug must not turn into a guessed directory/board redirect.
@@ -3552,7 +3573,7 @@ async function recoverExpiredJobToCantonRoot(url, origin, buildId) {
   // beyond the section root), kept for parity with the sibling recoveries.
   if (url.pathname.replace(/\/+$/, '') + '/' === sectionRoot) return null;
   const probe = {};
-  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe);
+  const slugState = await jobCanonSlugState(lowerSegment(m[1]), buildId, probe, requestMap);
   if (slugState === 'unavailable') return aliasVerificationUnavailable(url, 'expired-job-slug', probe);
   if (slugState !== 'known') return null; // unknown slug → real 404, not a soft one
   if (!(await redirectTargetIsLive(sectionRoot, origin, url))) return null; // unverified → 404
@@ -3913,6 +3934,98 @@ const EXPIRED_JOB_EDGE_MANIFEST_CACHE_TTL = 60;
 const EXPIRED_JOB_EDGE_SHARD_CACHE_TTL = 3600;
 const EXPIRED_JOB_EDGE_VERIFY_HEADER = 'x-frontaliere-expired-job-edge-verify';
 
+// Isolate memo of the soft-landing manifest, one entry per locale. The manifest
+// changes once per publication (hours) and is `activeSections: []` while the
+// feature is off, yet every 404 of a job page used to fetch and parse it. Only
+// resolved, already validated values are kept (never a promise, so nothing is
+// shared between requests: #19188, #20078): the manifest itself for at most a
+// minute, and a genuine HTTP 404 (feature not published) for at most 15 s. A
+// failed read (5xx, timeout, bad JSON, wrong shape) is never memoized, so an
+// error cannot turn into a remembered `disabled`. The explicit verification
+// request neither reads nor writes the memo.
+const EXPIRED_JOB_EDGE_MANIFEST_MEMO_TTL_MS = 60 * 1000;
+const EXPIRED_JOB_EDGE_MANIFEST_MEMO_MISSING_TTL_MS = 15 * 1000;
+const EXPIRED_JOB_EDGE_MANIFEST_MEMO_MAX_ENTRIES = 8;
+const expiredJobEdgeManifestMemo = new Map();
+
+export function resetExpiredJobEdgeManifestMemoForTests() {
+  expiredJobEdgeManifestMemo.clear();
+}
+
+function readExpiredJobEdgeManifestMemo(locale, nowMs) {
+  const entry = expiredJobEdgeManifestMemo.get(locale);
+  if (!entry) return null;
+  if (nowMs >= entry.expiresAt) {
+    expiredJobEdgeManifestMemo.delete(locale);
+    return null;
+  }
+  return entry;
+}
+
+function writeExpiredJobEdgeManifestMemo(locale, nowMs, entry) {
+  if (!expiredJobEdgeManifestMemo.has(locale)
+    && expiredJobEdgeManifestMemo.size >= EXPIRED_JOB_EDGE_MANIFEST_MEMO_MAX_ENTRIES) {
+    for (const [key, value] of expiredJobEdgeManifestMemo) {
+      if (nowMs >= value.expiresAt) expiredJobEdgeManifestMemo.delete(key);
+    }
+    if (expiredJobEdgeManifestMemo.size >= EXPIRED_JOB_EDGE_MANIFEST_MEMO_MAX_ENTRIES) {
+      expiredJobEdgeManifestMemo.delete(expiredJobEdgeManifestMemo.keys().next().value);
+    }
+  }
+  expiredJobEdgeManifestMemo.set(locale, { ...entry, expiresAt: nowMs + entry.ttlMs });
+}
+
+// One manifest read: { kind: 'ok', manifest } | { kind: 'disabled' } (HTTP 404)
+// | { kind: 'unavailable' }. Does not throw.
+async function readExpiredJobEdgeManifest(locale, signal, { useMemo }) {
+  const nowMs = Date.now();
+  if (useMemo) {
+    const memoized = readExpiredJobEdgeManifestMemo(locale, nowMs);
+    if (memoized) {
+      return memoized.manifest ? { kind: 'ok', manifest: memoized.manifest } : { kind: 'disabled' };
+    }
+  }
+  try {
+    const manifestUrl = new URL(`${EXPIRED_JOB_EDGE_DATASET_PREFIX}/${locale}/manifest.json`, CDN_BASE);
+    const manifestResponse = await fetch(manifestUrl.toString(), {
+      signal,
+      cf: publicOriginCacheOptions(EXPIRED_JOB_EDGE_MANIFEST_CACHE_TTL, 15),
+    });
+    if (manifestResponse.status === 404) {
+      if (useMemo) {
+        writeExpiredJobEdgeManifestMemo(locale, nowMs, {
+          manifest: null,
+          ttlMs: EXPIRED_JOB_EDGE_MANIFEST_MEMO_MISSING_TTL_MS,
+        });
+      }
+      return { kind: 'disabled' };
+    }
+    if (!manifestResponse.ok) return { kind: 'unavailable' };
+
+    let manifest;
+    try {
+      manifest = await manifestResponse.json();
+    } catch {
+      return { kind: 'unavailable' };
+    }
+    // An empty active list is the safe off state even when its evidence is
+    // incomplete. Validate the full coverage contract only for a section the
+    // manifest is asking the Worker to serve.
+    if (!manifest || manifest.locale !== locale || !Array.isArray(manifest.activeSections)) {
+      return { kind: 'unavailable' };
+    }
+    if (useMemo) {
+      writeExpiredJobEdgeManifestMemo(locale, nowMs, {
+        manifest,
+        ttlMs: EXPIRED_JOB_EDGE_MANIFEST_MEMO_TTL_MS,
+      });
+    }
+    return { kind: 'ok', manifest };
+  } catch {
+    return { kind: 'unavailable' };
+  }
+}
+
 /**
  * Load one small R2 shard and render an edge soft landing only when the
  * build-published manifest activates this section, except for explicit
@@ -3931,26 +4044,12 @@ async function lookupExpiredJobEdgePage(request, url, sectionRoute, { allowInact
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), EXPIRED_JOB_EDGE_FETCH_TIMEOUT_MS);
   try {
-    const manifestUrl = new URL(`${EXPIRED_JOB_EDGE_DATASET_PREFIX}/${locale}/manifest.json`, CDN_BASE);
-    const manifestResponse = await fetch(manifestUrl.toString(), {
-      signal: controller.signal,
-      cf: publicOriginCacheOptions(EXPIRED_JOB_EDGE_MANIFEST_CACHE_TTL, 15),
+    const manifestRead = await readExpiredJobEdgeManifest(locale, controller.signal, {
+      useMemo: !allowInactiveForVerification,
     });
-    if (manifestResponse.status === 404) return { kind: 'disabled' };
-    if (!manifestResponse.ok) return { kind: 'unavailable' };
-
-    let manifest;
-    try {
-      manifest = await manifestResponse.json();
-    } catch {
-      return { kind: 'unavailable' };
-    }
-    // An empty active list is the safe off state even when its evidence is
-    // incomplete. Validate the full coverage contract only for a section the
-    // manifest is asking the Worker to serve.
-    if (!manifest || manifest.locale !== locale || !Array.isArray(manifest.activeSections)) {
-      return { kind: 'unavailable' };
-    }
+    if (manifestRead.kind === 'disabled') return { kind: 'disabled' };
+    if (manifestRead.kind !== 'ok') return { kind: 'unavailable' };
+    const manifest = manifestRead.manifest;
     if (!allowInactiveForVerification && !manifest.activeSections.includes(sectionRoute.section)) {
       return { kind: 'disabled' };
     }
@@ -5167,6 +5266,9 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
   let negativeAliasCacheCandidate = false;
   let jobAliasCacheKey = null;
   let jobCanonMarkerUnavailable = false;
+  // Owned by this request: the map read by the drift recovery is reused by the
+  // expired-slug check further down the same chain.
+  const jobCanonRequestMap = {};
   if ((request.method === 'GET' || request.method === 'HEAD') && resp.status === 404) {
     const queryRedirect = await recoverOrphanQueryAlias(url, origin);
     if (queryRedirect) return queryRedirect;
@@ -5202,6 +5304,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
         jobAliasCacheKey,
         ctx,
         jobCanonBuildId,
+        jobCanonRequestMap,
       );
       if (redirect === CANTON_DRIFT_CANONICAL_NULL) negativeAliasCacheCandidate = true;
       else if (redirect) return redirect;
@@ -5223,7 +5326,7 @@ async function serveShardFromOrigin(request, url, origin, recoveryLocale, ctx, s
     // canton drift, not a company/pagination shape) — guarded 301 to the canton
     // section root. Unknown slugs (and unknown `ricerca-*` clusters) stay 404.
     const expiredJobRedirect = jobCanonMarker?.kind === 'available'
-      ? await recoverExpiredJobToCantonRoot(url, origin, jobCanonBuildId)
+      ? await recoverExpiredJobToCantonRoot(url, origin, jobCanonBuildId, jobCanonRequestMap)
       : null;
     if (expiredJobRedirect) return expiredJobRedirect;
   }
@@ -5632,7 +5735,7 @@ export const router = {
     // also brings other IT paths through the !match passthrough below.
     const sec = matchSection(url.pathname);
     if (sec) {
-      const fannedSections = await sectionTreeLayoutReader.sections();
+      const fannedSections = await sectionTreeLayoutReader.sections({ ctx });
       const layoutProbeKey = `__frontaliere_${sec.section}_tree_layout`;
       const genericLayoutProbe = (url.pathname === sec.prefix || url.pathname === `${sec.prefix}/`)
         && url.searchParams.get('__frontaliere_section_tree_layout') === 'hash-v1'
@@ -5789,42 +5892,131 @@ export async function pruneNewJobsSitemapResponse(request, response, nowMs = Dat
   return new Response(pruneNewJobsSitemapForServing(xml, nowMs), { status: 200, headers });
 }
 
+// ── Request profile (F16, phase 0): class + subrequest count per request ────
+// One structured line per invocation, `request_profile`. Workers Logs already
+// samples invocations at `head_sampling_rate` (wrangler.toml), and console
+// output of an unsampled invocation is dropped, so this adds no volume beyond
+// that sampling and no sampling of its own. Path and query never reach the log.
+//
+// `subrequests` counts the `fetch` calls made while the request was in flight.
+// The Worker has no AsyncLocalStorage (no nodejs_als/nodejs_compat flag, and
+// wrangler.toml is out of scope here), so a call cannot be attributed to its
+// request when requests overlap inside one isolate: the count is exact only if
+// no other request overlapped (`overlapped: false`), otherwise it is null.
+// Fetches started by ctx.waitUntil after the response is returned are not
+// counted. Every `fetch(...)` in this module goes through the wrapper below,
+// which forwards its arguments unchanged to the global at call time.
+let requestProfileFetchTotal = 0;
+const requestProfilesInFlight = new Set();
+
+function fetch(...args) {
+  requestProfileFetchTotal += 1;
+  return globalThis.fetch(...args);
+}
+
+function beginRequestProfile() {
+  const profile = { startTotal: requestProfileFetchTotal, overlapped: requestProfilesInFlight.size > 0 };
+  for (const other of requestProfilesInFlight) other.overlapped = true;
+  requestProfilesInFlight.add(profile);
+  return profile;
+}
+
+const PROFILE_ASSET_EXTENSION_RE = /\.[a-z0-9]{2,5}$/iu;
+
+/**
+ * Request class for the profile log: annuncio (job page served), alias (job URL
+ * answered with a redirect to another job page), scaduto (job URL answered with
+ * a 404/410, a soft landing or a redirect to a section root: expired and
+ * unknown slugs are told apart by `status`, not here), hub (any other section
+ * path), home, sitemap, asset, public-config, altro.
+ */
+export function requestProfileClass(url, response) {
+  const path = url.pathname;
+  if (path === PUBLIC_CONFIG_PATH) return 'public-config';
+  if (/sitemap[^/]*\.xml$/u.test(path)) return 'sitemap';
+  if (path === '/' || /^\/(?:en|de|fr)(?:\.html)?\/?$/u.test(path)) return 'home';
+  if (JOB_DETAIL_RE.test(path) && matchSection(path)) {
+    const status = response?.status ?? 0;
+    if (status === 404 || status === 410) return 'scaduto';
+    if (status >= 300 && status < 400) {
+      try {
+        const location = new URL(response.headers.get('location') ?? '', url);
+        return JOB_DETAIL_RE.test(location.pathname) ? 'alias' : 'scaduto';
+      } catch {
+        return 'alias';
+      }
+    }
+    if (status === 200 && /noindex/iu.test(response.headers.get('x-robots-tag') ?? '')) return 'scaduto';
+    return 'annuncio';
+  }
+  if (matchSection(path)) return 'hub';
+  if (PROFILE_ASSET_EXTENSION_RE.test(path) && !/\.html$/iu.test(path)) return 'asset';
+  return 'altro';
+}
+
+function endRequestProfile(profile, url, response) {
+  requestProfilesInFlight.delete(profile);
+  try {
+    console.info({
+      event: 'request_profile',
+      class: requestProfileClass(url, response),
+      subrequests: profile.overlapped ? null : requestProfileFetchTotal - profile.startTotal,
+      overlapped: profile.overlapped,
+      status: response?.status ?? null,
+    });
+  } catch {
+    // Observability must never change or block a response.
+  }
+}
+
 export default {
   async fetch(inbound, env, ctx) {
-    const request = withoutConditionalHeaders(inbound);
-    const url = new URL(request.url);
+    const url = new URL(inbound.url);
+    const profile = beginRequestProfile();
+    let response;
     try {
-      const response = await upgradeLegacyStub(
-        request,
-        await router.fetch(request, env, ctx),
-        () => router.fetch(new Request(request, { method: 'GET' }), env, ctx),
-      );
-      const served = await serveUnknownSearchCluster(request, response, (boardRequest) =>
-        router.fetch(boardRequest, env, ctx),
-      );
-      return await pruneNewJobsSitemapResponse(
-        request,
-        stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served)),
-      );
-    } catch (error) {
-      if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
-        logEdgeFailure('public-config', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });
-        return publicConfigFailOpenResponse();
-      }
-      return edgeFailureResponse(
-        url,
-        'router-exception',
-        'Origin unavailable',
-        { 'Retry-After': '30', 'Cache-Control': 'no-store' },
-        {
-          status: 503,
-          stage: 'router',
-          error: error instanceof Error ? error.name : 'NonErrorThrow',
-          // `errorMessage`, not `message`: Workers Logs would promote the latter
-          // to `$metadata.message`.
-          errorMessage: sanitizeErrorMessage(error),
-        },
-      );
+      response = await handleRouterRequest(inbound, env, ctx);
+      return response;
+    } finally {
+      endRequestProfile(profile, url, response);
     }
   },
 };
+
+async function handleRouterRequest(inbound, env, ctx) {
+  const request = withoutConditionalHeaders(inbound);
+  const url = new URL(request.url);
+  try {
+    const response = await upgradeLegacyStub(
+      request,
+      await router.fetch(request, env, ctx),
+      () => router.fetch(new Request(request, { method: 'GET' }), env, ctx),
+    );
+    const served = await serveUnknownSearchCluster(request, response, (boardRequest) =>
+      router.fetch(boardRequest, env, ctx),
+    );
+    return await pruneNewJobsSitemapResponse(
+      request,
+      stripStaleAssetIntegrity(request, bridgeOfflineSection(request, url, served)),
+    );
+  } catch (error) {
+    if (request.method === 'GET' && url.pathname === PUBLIC_CONFIG_PATH) {
+      logEdgeFailure('public-config', url, { stage: 'router', errorMessage: sanitizeErrorMessage(error) });
+      return publicConfigFailOpenResponse();
+    }
+    return edgeFailureResponse(
+      url,
+      'router-exception',
+      'Origin unavailable',
+      { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+      {
+        status: 503,
+        stage: 'router',
+        error: error instanceof Error ? error.name : 'NonErrorThrow',
+        // `errorMessage`, not `message`: Workers Logs would promote the latter
+        // to `$metadata.message`.
+        errorMessage: sanitizeErrorMessage(error),
+      },
+    );
+  }
+}
