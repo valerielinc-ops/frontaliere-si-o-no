@@ -5,7 +5,8 @@ name: Orchestrate Job Crawlers
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger_source == 'cloud-scheduler' && inputs.dry_run != 'true' && format('Orchestrate Job Crawlers [cloud-scheduler {0}]', inputs.scheduled_slot) || 'Orchestrate Job Crawlers' }}
 
 on:
-  # Twice daily at 09:00 and 21:00 UTC, dispatched by Cloud Scheduler through
+  # Once a day at 21:00 UTC (owner decision 2026-12-05; it used to run at 09:00
+  # and 21:00), dispatched by Cloud Scheduler through
   # dispatchCrawlerOrchestrator in functions/index.js
   # (functions/src/orchestratorCronDispatch.js). GitHub's native `schedule:`
   # was removed after it created these runs 306 min (09:00) and 148 min

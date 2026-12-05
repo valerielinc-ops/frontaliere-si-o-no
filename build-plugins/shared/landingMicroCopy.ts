@@ -12,25 +12,25 @@ export const EMPTY_FEATURED_JOBS: Record<MicroCopyLocale, ReadonlyArray<string>>
     'Per ora nessuna offerta: torna lunedì, le aziende caricano dopo il weekend.',
     'Categoria silenziosa oggi. Iscriviti alla newsletter per essere il primo a saperlo.',
     'Zero annunci freschi qui — ma il tuo CV potrebbe già fare la differenza.',
-    'Niente da mostrare ora. I crawler passano due volte al giorno, ripassa più tardi.',
+    'Niente da mostrare ora. I crawler passano una volta al giorno, ripassa più tardi.',
   ],
   en: [
     "No openings right now — come back Monday, employers post after the weekend.",
     'Quiet category today. Subscribe to the newsletter to hear it first.',
     "Zero fresh listings here — your CV could still be the right answer.",
-    'Nothing to show now. Our crawlers run twice a day, check back later.',
+    'Nothing to show now. Our crawlers run once a day, check back later.',
   ],
   de: [
     'Aktuell keine Stellen — Montag schauen die Firmen meist neue Angebote rein.',
     'Heute ruhige Kategorie. Newsletter abonnieren und als Erster erfahren.',
     'Keine frischen Anzeigen — dein CV könnte trotzdem die Antwort sein.',
-    'Gerade nichts. Unsere Crawler laufen zweimal täglich, später wiederkommen.',
+    'Gerade nichts. Unsere Crawler laufen einmal täglich, später wiederkommen.',
   ],
   fr: [
     "Aucune offre pour l'instant — repassez lundi, les entreprises publient après le weekend.",
     "Catégorie calme aujourd'hui. Inscrivez-vous à la newsletter pour être averti.",
     'Zéro annonce fraîche ici — votre CV peut quand même faire mouche.',
-    'Rien à montrer maintenant. Les crawlers passent deux fois par jour.',
+    'Rien à montrer maintenant. Les crawlers passent une fois par jour.',
   ],
 };
 

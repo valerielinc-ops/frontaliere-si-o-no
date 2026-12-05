@@ -85,6 +85,11 @@ function mergePreservingTranslations(freshJobs, existingJobs) {
   const retained = [];
   for (const [id, ex] of existingById) {
     if (matchedIds.has(id)) continue;
+    // An empty parse observed nothing: keep the stored row, streak untouched.
+    if (freshJobs.length === 0) {
+      retained.push(ex);
+      continue;
+    }
     const missStreak = (Number(ex.crawlerMissStreak) || 0) + 1;
     if (missStreak > CRAWLER_GRACE_PERIOD_MAX_MISSES) continue;
     retained.push({ ...ex, crawlerMissStreak: missStreak });

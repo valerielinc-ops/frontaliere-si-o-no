@@ -14,6 +14,7 @@ import {
 import { evaluateAuthoritativeSnapshot, slugify } from '../scripts/lib/crawler-template.mjs';
 import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { verifyShrinkAgainstSource } from '../scripts/assemble-jobs-dataset.mjs';
+import { CRAWLER_GRACE_PERIOD_MAX_MISSES } from '../scripts/lib/crawler-grace-policy.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OPEN_APPLICATION_FIXTURE = fs.readFileSync(
@@ -157,7 +158,7 @@ describe('Chicco d\u2019Oro crawler parser', () => {
     };
 
     let existing = [goneJob];
-    for (let run = 1; run <= 3; run++) {
+    for (let run = 1; run <= CRAWLER_GRACE_PERIOD_MAX_MISSES + 1; run++) {
       // parsedJobs is never empty across these runs — the crawl never proves
       // a complete zero, so authoritativeSnapshotVerified stays false and the
       // runner never sets retainMissingJobs: false (mirrors the mergeOpts
@@ -175,7 +176,7 @@ describe('Chicco d\u2019Oro crawler parser', () => {
         ...(authoritativeSnapshotVerified ? { retainMissingJobs: false } : {}),
       });
 
-      if (run < 3) {
+      if (run <= CRAWLER_GRACE_PERIOD_MAX_MISSES) {
         expect(existing.find((j) => j.id === goneJob.id)).toBeDefined();
       }
     }

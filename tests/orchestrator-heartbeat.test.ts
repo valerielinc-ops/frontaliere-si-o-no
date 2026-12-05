@@ -33,22 +33,52 @@ const run = (createdAt: string, overrides: Record<string, unknown> = {}) => ({
 });
 
 describe('orchestrator heartbeat', () => {
-  it('parses and orders the two UTC slots', () => {
-    expect(parseScheduleSlot('09:00')).toEqual({ hour: 9, minute: 0, label: '09:00' });
-    expect(latestDueSlot(new Date('2026-09-14T10:00:00Z'))).toMatchObject({
+  it('parses the UTC slot and finds the single daily wave (owner decision 2026-12-05)', () => {
+    expect(parseScheduleSlot('21:00')).toEqual({ hour: 21, minute: 0, label: '21:00' });
+    expect(latestDueSlot(new Date('2026-09-14T22:00:00Z'))).toMatchObject({
+      slot: '21:00',
+      at: new Date('2026-09-14T21:00:00.000Z'),
+      nextAt: new Date('2026-09-15T21:00:00.000Z'),
+    });
+    // The morning is still judged against the previous night's wave: there is
+    // no 09:00 slot to find.
+    expect(latestDueSlot(new Date('2026-09-14T09:30:00Z'))).toMatchObject({
+      slot: '21:00',
+      at: new Date('2026-09-13T21:00:00.000Z'),
+      nextAt: new Date('2026-09-14T21:00:00.000Z'),
+    });
+  });
+
+  it('still orders several slots when a caller passes them explicitly', () => {
+    const slots = ['21:00', '09:00'];
+    expect(latestDueSlot(new Date('2026-09-14T10:00:00Z'), slots)).toMatchObject({
       slot: '09:00',
       at: new Date('2026-09-14T09:00:00.000Z'),
       nextAt: new Date('2026-09-14T21:00:00.000Z'),
     });
-    expect(latestDueSlot(new Date('2026-09-14T08:59:59Z'))).toMatchObject({
+    expect(latestDueSlot(new Date('2026-09-14T08:59:59Z'), slots)).toMatchObject({
       slot: '21:00',
       at: new Date('2026-09-13T21:00:00.000Z'),
     });
   });
 
+  it('does not page at 09:00 for a slot that no longer exists, and judges last night wave', () => {
+    const lastNight = run('2026-12-05T21:00:04Z', {
+      event: 'workflow_dispatch',
+      display_title: 'Orchestrate Job Crawlers [cloud-scheduler 2026-12-05T21:00:00.000Z]',
+    });
+    const observed = classifyHeartbeat({ now: new Date('2026-12-06T09:30:00Z'), runs: [lastNight] });
+    expect(observed).toMatchObject({ state: 'observed', alert: false });
+    expect(observed.expectedSlot.label).toBe('21:00');
+    const missing = classifyHeartbeat({ now: new Date('2026-12-06T09:30:00Z'), runs: [] });
+    expect(missing).toMatchObject({ state: 'missing', alert: true, reason: 'no_scheduled_run_for_due_slot' });
+    expect(missing.expectedSlot.at).toBe('2026-12-05T21:00:00.000Z');
+    expect(missing.expectedSlot.nextSlotAt).toBe('2026-12-06T21:00:00.000Z');
+  });
+
   it('does not page inside the grace window', () => {
     const report = classifyHeartbeat({
-      now: new Date('2026-09-14T10:30:00Z'),
+      now: new Date('2026-09-14T22:30:00Z'),
       runs: [],
     });
     expect(report.state).toBe('within_grace');
@@ -58,10 +88,10 @@ describe('orchestrator heartbeat', () => {
 
   it('pages two hours after the slot now that Cloud Scheduler owns the clock', () => {
     // 600 minutes absorbed the ~4 h GitHub cron delay (issue 9541); the cron
-    // is gone, so a slot still empty at 11:00 is a real hole.
+    // is gone, so a slot still empty at 23:00 is a real hole.
     expect(DEFAULT_GRACE_MINUTES).toBe(120);
-    expect(classifyHeartbeat({ now: new Date('2026-09-22T10:59:59Z'), runs: [] }).state).toBe('within_grace');
-    expect(classifyHeartbeat({ now: new Date('2026-09-22T11:00:01Z'), runs: [] }).state).toBe('missing');
+    expect(classifyHeartbeat({ now: new Date('2026-09-22T22:59:59Z'), runs: [] }).state).toBe('within_grace');
+    expect(classifyHeartbeat({ now: new Date('2026-09-22T23:00:01Z'), runs: [] }).state).toBe('missing');
   });
 
   it('pages only after a due slot has no scheduled run', () => {
@@ -72,7 +102,7 @@ describe('orchestrator heartbeat', () => {
     expect(report.state).toBe('missing');
     expect(report.alert).toBe(true);
     expect(report.reason).toBe('no_scheduled_run_for_due_slot');
-    expect(report.expectedSlot.label).toBe('09:00');
+    expect(report.expectedSlot.label).toBe('21:00');
   });
 
   it('accepts a running or completed run of the slot, never a wrong workflow/event', () => {
@@ -88,14 +118,14 @@ describe('orchestrator heartbeat', () => {
     // unmarked manual or dry-run dispatch does not prove the wave ran.
     expect(classifyHeartbeat({
       now,
-      runs: [run('2026-09-14T09:00:04Z', {
+      runs: [run('2026-09-13T21:00:04Z', {
         event: 'workflow_dispatch',
-        display_title: 'Orchestrate Job Crawlers [cloud-scheduler 2026-09-14T09:00:00.000Z]',
+        display_title: 'Orchestrate Job Crawlers [cloud-scheduler 2026-09-13T21:00:00.000Z]',
       })],
     }).state).toBe('observed');
     expect(classifyHeartbeat({
       now,
-      runs: [run('2026-09-14T09:00:04Z', { event: 'workflow_dispatch', display_title: 'Orchestrate Job Crawlers' })],
+      runs: [run('2026-09-13T21:00:04Z', { event: 'workflow_dispatch', display_title: 'Orchestrate Job Crawlers' })],
     }).state).toBe('missing');
     expect(classifyHeartbeat({
       now,
@@ -104,15 +134,15 @@ describe('orchestrator heartbeat', () => {
   });
 
   it('shares the minute-normalized scheduler marker with the dispatcher', () => {
-    const slot = normalizeOrchestratorSlot('2026-09-14T09:00:03.022Z').toISOString();
+    const slot = normalizeOrchestratorSlot('2026-09-13T21:00:03.022Z').toISOString();
     const report = classifyHeartbeat({
       now: new Date('2026-09-14T19:01:00Z'),
-      runs: [run('2026-09-14T09:00:04Z', {
+      runs: [run('2026-09-13T21:00:04Z', {
         event: 'workflow_dispatch',
         display_title: `Orchestrate Job Crawlers [cloud-scheduler ${slot}]`,
       })],
     });
-    expect(slot).toBe('2026-09-14T09:00:00.000Z');
+    expect(slot).toBe('2026-09-13T21:00:00.000Z');
     expect(report.state).toBe('observed');
   });
 
@@ -203,9 +233,9 @@ describe('orchestrator heartbeat', () => {
           event: 'workflow_dispatch',
           display_title: 'Send Job Alert Emails [cloud-scheduler 2026-11-28T05:00:00.000Z]',
         })]
-        : [run('2026-11-28T09:00:04Z', {
+        : [run('2026-11-27T21:00:04Z', {
           event: 'workflow_dispatch',
-          display_title: 'Orchestrate Job Crawlers [cloud-scheduler 2026-11-28T09:00:00.000Z]',
+          display_title: 'Orchestrate Job Crawlers [cloud-scheduler 2026-11-27T21:00:00.000Z]',
         })];
       return new Response(JSON.stringify({ total_count: runs.length, workflow_runs: runs }), { status: 200 });
     };
@@ -234,7 +264,7 @@ describe('orchestrator heartbeat', () => {
   it('keeps stable issue identities in the reporting contract', () => {
     expect(MISSING_ISSUE_TITLE).toBe('Orchestrator heartbeat: scheduled run missing');
     expect(API_ISSUE_TITLE).toBe('Orchestrator heartbeat: Actions API unavailable');
-    expect(DEFAULT_SCHEDULE_SLOTS).toEqual(['09:00', '21:00']);
+    expect(DEFAULT_SCHEDULE_SLOTS).toEqual(['21:00']);
     expect(JOB_ALERT_SCHEDULE_SLOTS).toEqual(['05:00']);
     expect(JOB_ALERT_MISSING_ISSUE_TITLE).toBe('Job alert heartbeat: primary scheduled run missing');
     expect(JOB_ALERT_API_ISSUE_TITLE).toBe('Job alert heartbeat: Actions API unavailable');

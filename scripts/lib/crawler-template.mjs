@@ -1403,6 +1403,10 @@ export async function runStandardCrawlerPipeline(config) {
   const mergeOpts = {
     ...(matchKey ? { matchKey } : {}),
     ...(authoritativeSnapshotVerified ? { retainMissingJobs: false } : {}),
+    // A partial listing that reports a failed fetch (anti-bot block, selector
+    // drift, exhausted retries, ...) did not observe the whole source: its
+    // unmatched stored jobs keep their miss streak instead of being charged.
+    ...(reportedFetchOutcome != null ? { fetchOutcome: reportedFetchOutcome } : {}),
   };
   const confirmedOmissions = new Set((weisseArenaOmissionProof || []).map(({ job }) => job.url));
   const mergeBaseline = confirmedOmissions.size > 0

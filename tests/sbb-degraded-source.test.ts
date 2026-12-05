@@ -159,7 +159,7 @@ describe('SBB secondary-source degraded contract (#6970)', () => {
     ).sbbJobs;
     expect(jobs.find((job) => job.url === LOGIN_URL)).not.toHaveProperty('crawlerMissStreak');
 
-    for (const expectedMissStreak of [1, 2]) {
+    for (const expectedMissStreak of [1]) {
       jobs = mergeSbbJobsWithDiscoveryState(
         jobs,
         [makeAemJob()],
@@ -192,7 +192,8 @@ describe('SBB secondary-source degraded contract (#6970)', () => {
     });
 
     let healthyJobs = existing;
-    for (let run = 0; run < 3; run += 1) {
+    // One grace miss, then the second confirmed miss retires it.
+    for (let run = 0; run < 2; run += 1) {
       healthyJobs = mergeSbbJobsWithDiscoveryState(
         healthyJobs,
         [makeAemJob()],

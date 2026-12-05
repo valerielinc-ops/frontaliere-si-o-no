@@ -1017,3 +1017,68 @@ afterEach(() => {
   __testables.setCompanyAdaptersForTests(new Map());
   vi.restoreAllMocks();
 });
+
+describe('pruneStaleCrawlerJobs — only a successful crawl may charge a missed observation', () => {
+  const { pruneStaleCrawlerJobs } = __testables;
+  const host = 'careers.example.test';
+  const stored = (over: Record<string, unknown> = {}) => ({
+    id: 'stored',
+    companyKey: 'acme',
+    source: 'Company Careers Crawler',
+    url: `https://${host}/jobs/stored-role`,
+    ...over,
+  });
+  const listed = { url: `https://${host}/jobs/listed-role`, companyKey: 'acme', source: 'Company Careers Crawler' };
+  const run = (over: Record<string, unknown> = {}) => ({
+    companyKey: 'acme',
+    companyDomain: host,
+    processedCandidates: 1,
+    scrapedJobPages: 1,
+    sourceFetchFailures: 0,
+    ...over,
+  });
+  const streakOf = (rows: Array<Record<string, unknown>>) => rows.find((job) => job.id === 'stored')?.crawlerMissStreak;
+
+  it('charges one miss to a job a successful crawl did not list, and retires it on the next', () => {
+    const first = pruneStaleCrawlerJobs([stored()], [listed], [run()]);
+    expect(streakOf(first.prunedExisting)).toBe(1);
+    expect(first.removed).toBe(0);
+    const second = pruneStaleCrawlerJobs(first.prunedExisting, [listed], [run()]);
+    expect(second.removed).toBe(1);
+    expect(second.prunedExisting.some((job: { id?: string }) => job.id === 'stored')).toBe(false);
+  });
+
+  it.each([
+    ['a failed transport / timeout / block counted by the run', { sourceFetchFailures: 2 }],
+    ['a failure fetchOutcome of a feed', { fetchOutcome: 'connection_error' }],
+    ['an anti-bot block outcome', { fetchOutcome: 'anti_bot_block' }],
+    ['an unavailable feed endpoint', { fetchOutcome: 'feed_endpoint_unavailable' }],
+  ])('keeps the job and its streak untouched after %s', (_label, over) => {
+    const clean = pruneStaleCrawlerJobs([stored()], [listed], [run(over)]);
+    expect(clean.removed).toBe(0);
+    expect(clean.prunedExisting.find((job: { id?: string }) => job.id === 'stored')).not.toHaveProperty('crawlerMissStreak');
+
+    const atCeiling = pruneStaleCrawlerJobs([stored({ crawlerMissStreak: 1 })], [listed], [run(over)]);
+    expect(atCeiling.removed).toBe(0);
+    expect(streakOf(atCeiling.prunedExisting)).toBe(1);
+  });
+
+  it('does not touch the jobs of a company whose run observed nothing at all (empty parse)', () => {
+    const { prunedExisting, removed } = pruneStaleCrawlerJobs(
+      [stored({ crawlerMissStreak: 1 })],
+      [],
+      [run({ processedCandidates: 0, scrapedJobPages: 0, discardedCount: 0, sourceFetchFailures: 1 })],
+    );
+    expect(removed).toBe(0);
+    expect(streakOf(prunedExisting)).toBe(1);
+  });
+
+  it('still clears the streak of a job a later run lists again, even if that run had failed requests', () => {
+    const { prunedExisting } = pruneStaleCrawlerJobs(
+      [stored({ crawlerMissStreak: 1 })],
+      [{ ...listed, url: `https://${host}/jobs/stored-role` }],
+      [run({ sourceFetchFailures: 1 })],
+    );
+    expect(prunedExisting.find((job: { id?: string }) => job.id === 'stored')).not.toHaveProperty('crawlerMissStreak');
+  });
+});

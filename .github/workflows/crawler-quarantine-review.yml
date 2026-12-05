@@ -12,9 +12,9 @@ name: crawler-quarantine-review
 # Se una decisione cambia registro o gruppi apre UNA PR (mai due insieme), che
 # il ciclo del repo revisiona e mergia su `## LGTM`.
 #
-# Ogni 6 ore: le ondate partono alle 09:00 e alle 21:00 UTC con ore di ritardo,
-# e il gruppo chiude dopo 1-3 ore; una lettura ogni 6 ore vede ogni ondata una
-# volta senza inseguirla.
+# Ogni 6 ore: l'ondata parte alle 21:00 UTC (fino al 2026-12-05 anche alle
+# 09:00) con ore di ritardo, e il gruppo chiude dopo 1-3 ore; una lettura ogni
+# 6 ore vede ogni ondata una volta senza inseguirla.
 
 on:
   schedule:
