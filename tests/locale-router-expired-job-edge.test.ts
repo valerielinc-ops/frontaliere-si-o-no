@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
-import worker from '../infra/cloudflare-worker/locale-router.js';
+import worker, { resetExpiredJobEdgeManifestMemoForTests } from '../infra/cloudflare-worker/locale-router.js';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — runtime-neutral dataset helpers have no separate declarations.
 import {
@@ -47,6 +47,8 @@ let datasetMode: 'hit' | 'missing' | 'unavailable' | 'disabled' | 'inactive' = '
 let fetchedPaths: string[];
 
 beforeEach(() => {
+  // The manifest is memoized in the isolate; every test sets its own dataset.
+  resetExpiredJobEdgeManifestMemoForTests();
   originStatus = 404;
   datasetMode = 'hit';
   fetchedPaths = [];
