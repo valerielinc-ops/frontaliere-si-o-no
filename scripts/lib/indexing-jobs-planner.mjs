@@ -37,6 +37,7 @@ import {
   JOB_BOARD_COMPANY_HUB_PATH_RX,
 } from './jobBoardSections.mjs';
 import { DAILY_BUDGET } from './indexing-api-quota.mjs';
+import { ASCII_NAMED_REFS } from './html-ascii-named-refs.mjs';
 
 export const LEDGER_VERSION = 1;
 export { DAILY_BUDGET };
@@ -45,10 +46,21 @@ export const PRIORITY_RESUBMIT_DAYS = 3;
 /**
  * A never-notified job is "new" (top tier) while its sitemap lastmod — the
  * job's datePosted/update date — or the day the ledger first saw it in the
- * sitemaps is at most this many days old. One day = "posted in the last 24h"
- * at the date-only resolution of a sitemap lastmod.
+ * sitemaps is at most this many days old. Three days = 72 hours at the
+ * date-only resolution of a sitemap lastmod: on a day when the 200 requests
+ * run out (2026-12-01: 200/200 with new jobs still waiting) the leftovers stay
+ * in the top tier the next day instead of dropping to the backlog.
  */
-export const NEW_JOB_DAYS = 1;
+export const NEW_JOB_DAYS = 3;
+/**
+ * Share of every run's budget kept for the priority tier (the GSC monitor's
+ * rich-result recovery queue) while new jobs are waiting: new jobs take the
+ * rest first, and what exceeds the share comes after the priority URLs.
+ * Measured 2026-12-01..04: the queue carried 0-2 URLs per day, so the share
+ * only matters on a day the monitor finds hundreds.
+ */
+export const PRIORITY_RESERVE_SHARE = 0.2;
+const LOCALE_ORDER = ['it', 'en', 'de', 'fr'];
 /** A URL that failed the live JobPosting check is re-checked after this many days. */
 export const NOT_JOB_RECHECK_DAYS = 7;
 /**
@@ -130,9 +142,48 @@ export function parseSitemapUrlset(xml) {
     const loc = /<loc>\s*([^<\s]+)\s*<\/loc>/.exec(m[1])?.[1];
     if (!loc) continue;
     const lastmod = /<lastmod>\s*([^<\s]+)\s*<\/lastmod>/.exec(m[1])?.[1] || null;
-    out.push({ loc: decodeXmlEntities(loc), lastmod: lastmod ? lastmod.slice(0, 10) : null });
+    const entry = { loc: decodeXmlEntities(loc), lastmod: lastmod ? lastmod.slice(0, 10) : null };
+    const group = sitemapGroupKey(m[1]);
+    if (group) entry.group = group;
+    out.push(entry);
   }
   return out;
+}
+
+/**
+ * Identity of the job a `<url>` block belongs to: the hreflang `x-default`
+ * alternate (the Italian URL), else the `it` alternate. The four locale URLs
+ * of one job list the same alternates, so they share this key.
+ */
+function sitemapGroupKey(block) {
+  const links = [...block.matchAll(/<xhtml:link\b[^>]*>/g)].map((m) => m[0]);
+  const href = (lang) => {
+    const tag = links.find((t) => new RegExp(`hreflang=["']${lang}["']`).test(t));
+    const h = tag && /href=["']([^"']+)["']/.exec(tag)?.[1];
+    return h ? decodeXmlEntities(h) : null;
+  };
+  return href('x-default') || href('it');
+}
+
+/** Locale of a job URL: `en`/`de`/`fr` by prefix, Italian otherwise. */
+export function urlLocale(url) {
+  return /^https:\/\/[^/]+\/(en|de|fr)\//.exec(url)?.[1] || 'it';
+}
+
+/**
+ * url → `{key, sourceLang}` for every entry that says which job it belongs to
+ * (`group`, see sitemapGroupKey / datasetJobEntries) and, when known, the
+ * language the job was written in. Entries without a `group` stay their own
+ * job, so a source that does not know the grouping behaves as before.
+ * @param {Array<{loc: string, group?: string|null, sourceLang?: string|null}>} entries
+ */
+export function buildJobGroups(entries) {
+  const groups = new Map();
+  for (const { loc, group, sourceLang } of entries) {
+    if (!group) continue;
+    groups.set(loc, { key: group, sourceLang: LOCALE_ORDER.includes(sourceLang) ? sourceLang : null });
+  }
+  return groups;
 }
 
 /** Sub-sitemap URLs of the job family listed in a sitemap index. */
@@ -140,6 +191,42 @@ export function parseJobSitemapIndex(xml) {
   const locs = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
   // The expired-jobs sitemap lists pages that must NOT be URL_UPDATED.
   return locs.filter((l) => /\/sitemap-jobs(?:-[a-z0-9-]+)?\.xml$/.test(l) && !/sitemap-jobs-expired(?:-\d+)?\.xml$/.test(l));
+}
+
+/**
+ * Character references of an HTML attribute value, per the WHATWG tokenizer
+ * ("character reference state"). Numeric references take their digits greedily
+ * and the `;` is optional (`no&#105ndex` is `noindex`); code point 0, above
+ * U+10FFFF or a surrogate becomes U+FFFD. Named references use the longest name
+ * of the spec table; without `;` a name decodes only if it is a legacy one and
+ * the next character is not `=` or an ASCII alphanumeric.
+ *
+ * Only names whose value is entirely ASCII are decoded (table vendored in
+ * html-ascii-named-refs.mjs); the C1 remap of 0x80-0x9F is left out too. This
+ * is equivalent for robots: directives are split on ASCII whitespace/commas and
+ * lower-cased on ASCII only, so a non-ASCII character and the literal `&name;`
+ * are both just a token that differs from `noindex`/`none`. The longest-match
+ * rule agrees as well: an ASCII legacy name that is a prefix of a longer
+ * non-ASCII one is always followed by an alphanumeric and stays literal.
+ */
+export function decodeHtmlText(s) {
+  return s.replace(/&(?:#([0-9]+);?|#[xX]([0-9a-fA-F]+);?|([A-Za-z0-9]+)(;?))/g, (whole, dec, hex, run, semi, offset, str) => {
+    if (run === undefined) {
+      const cp = dec ? Number(dec) : parseInt(hex, 16);
+      return cp === 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) ? '�' : String.fromCodePoint(cp);
+    }
+    if (semi && Object.hasOwn(ASCII_NAMED_REFS, `${run};`)) return ASCII_NAMED_REFS[`${run};`];
+    for (let n = run.length; n > 0; n--) {
+      const name = run.slice(0, n);
+      if (!Object.hasOwn(ASCII_NAMED_REFS, name)) continue;
+      // Legacy name (no `;` in the table). Inside an attribute it is literal when an
+      // alphanumeric (a longer run) or `=` follows.
+      if (n < run.length) return whole;
+      const next = semi ? ';' : str[offset + whole.length];
+      return next === '=' ? whole : ASCII_NAMED_REFS[name] + semi;
+    }
+    return whole;
+  });
 }
 
 function decodeXmlEntities(s) {
@@ -240,55 +327,114 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
 
 /**
  * Ordered work list. Tiers (first wins):
- *   1. priority — active URLs the GSC monitor found without a Jobs rich
+ *   1. new — never notified, posted (lastmod) or first seen in the sitemaps
+ *      within NEW_JOB_DAYS. ONE URL per job (see below); a dataset-only entry
+ *      (`o`) counts by lastmod alone: its lastmod already includes the job's
+ *      firstSeenAt, while the ledger's first-seen day is only the day this
+ *      source was switched on (2026-11-12: every offer posted since the
+ *      sitemaps froze would otherwise be "new" at once);
+ *   2. priority — active URLs the GSC monitor found without a Jobs rich
  *      result (`job-rich-missing`), re-notified at most every
- *      PRIORITY_RESUBMIT_DAYS;
- *   2. new — never notified, posted (lastmod) or first seen in the sitemaps
- *      within NEW_JOB_DAYS; Italian URL before its EN/DE/FR alternates. A
- *      dataset-only entry (`o`) counts by lastmod alone: its lastmod already
- *      includes the job's firstSeenAt, while the ledger's first-seen day is
- *      only the day this source was switched on (2026-11-12: every offer
- *      posted since the sitemaps froze would otherwise be "new" at once);
+ *      PRIORITY_RESUBMIT_DAYS. PRIORITY_RESERVE_SHARE of the budget is
+ *      guaranteed: new jobs fill the budget minus that share, then the
+ *      priority URLs, then whatever new jobs are left;
  *   3. delete — dropped from the sitemaps after the ledger saw it there, never
- *      URL_DELETED-notified (the caller still verifies 404/410/noindex). A
+ *      URL_DELETED-notified (the caller still verifies 404/410/noindex: an
+ *      expired job that is still served as 200 is never deleted). A
  *      dataset-only entry never notified is skipped: Google was never told
  *      about it, by a sitemap or by us;
  *   4. updated — sitemap lastmod newer than the last notification;
- *   5. backlog — never notified, newest lastmod first.
+ *   5. backlog — never notified, newest lastmod first; the URLs that are not
+ *      the representative of their job (below) come after all the others.
+ * One URL per job: `groups` (buildJobGroups) says which locale URLs are the
+ * same job. A job is notified through a single URL — the one in its source
+ * language, else the Italian one, else the first locale that is still a
+ * candidate; Google finds the other locales through hreflang and the
+ * sitemaps. Once any URL of the job was notified the job is covered: its
+ * other locales leave the new tier and wait at the end of the backlog.
  * Never planned: an URL+type already notified whose lastmod has not moved,
  * unless it is due in the rich-result recovery queue, or a priority URL that
  * is not an active sitemap job.
  *
  * @param {object} ledger
- * @param {{today: string, max: number, priority?: string[]}} opts
+ * @param {{today: string, max: number, priority?: string[], groups?: Map<string, {key: string, sourceLang?: string|null}>|null}} opts
  * @returns {Array<{url: string, type: 'URL_UPDATED'|'URL_DELETED', tier: string}>}
  */
-export function planSubmissions(ledger, { today, max, priority = [] }) {
+export function planSubmissions(ledger, { today, max, priority = [], groups = null }) {
   if (!(max > 0)) return [];
   const out = [];
   const taken = new Set();
+  // One request per job in the notify-as-UPDATED tiers: a job already chosen
+  // by an earlier tier (new, priority, updated) is not chosen again through
+  // another locale. Backlog siblings and URL_DELETED are deliberately exempt.
+  const chosenJobs = new Set();
+  const jobKeyOf = (url) => groups?.get(url)?.key ?? url;
+  const ONE_PER_JOB = new Set(['new', 'priority', 'updated']);
   const push = (url, type, tier) => {
     if (taken.has(url)) return;
+    if (ONE_PER_JOB.has(tier)) {
+      const key = jobKeyOf(url);
+      if (chosenJobs.has(key)) return;
+      chosenJobs.add(key);
+    }
     taken.add(url);
     out.push({ url, type, tier });
   };
   const fresh = (e) => isFreshEntry(e, today);
   const entries = Object.entries(ledger.urls);
 
-  for (const url of priority) {
-    const e = ledger.urls[url];
-    if (!e || !fresh(e) || !isPriorityDue(e, today)) continue;
-    push(url, 'URL_UPDATED', 'priority');
+  // Jobs: ledger URLs grouped by the job they belong to.
+  const jobs = new Map();
+  for (const [url, e] of entries) {
+    const key = groups?.get(url)?.key ?? url;
+    const job = jobs.get(key) || jobs.set(key, { urls: [], covered: false, sourceLang: null }).get(key);
+    job.urls.push(url);
+    if (e.s) job.covered = true;
+    const lang = groups?.get(url)?.sourceLang;
+    if (lang) job.sourceLang = lang;
+  }
+  const representativeOf = (job) => {
+    const candidates = job.urls.filter((u) => fresh(ledger.urls[u]));
+    for (const lang of [job.sourceLang, ...LOCALE_ORDER]) {
+      const hit = lang && candidates.find((u) => urlLocale(u) === lang);
+      if (hit) return hit;
+    }
+    return candidates[0] || null;
+  };
+  const representatives = new Set();
+  for (const job of jobs.values()) {
+    if (job.covered) continue;
+    job.rep = representativeOf(job);
+    if (job.rep) representatives.add(job.rep);
   }
 
   const isNew = (e) => fresh(e) && !e.s && (
     (e.m && daysBetween(e.m, today) <= NEW_JOB_DAYS)
     || (!e.o && e.f > ledger.createdAt && daysBetween(e.f, today) <= NEW_JOB_DAYS)
   );
-  entries
-    .filter(([, e]) => isNew(e))
-    .sort(([ua, a], [ub, b]) => newRank(ua) - newRank(ub) || (b.m || '').localeCompare(a.m || ''))
-    .forEach(([url]) => push(url, 'URL_UPDATED', 'new'));
+  // Jobs the source grouped rank by canton alone (their representative is the
+  // chosen locale); URLs without group metadata keep the Italian-first ranking.
+  const rank = (url) => (groups?.has(url) ? ticinoRank(url) : newRank(url));
+  const newUrls = [...jobs.values()]
+    .filter((job) => job.rep && job.urls.some((u) => isNew(ledger.urls[u])))
+    .map((job) => job.rep)
+    .sort((ua, ub) => rank(ua) - rank(ub) || (ledger.urls[ub].m || '').localeCompare(ledger.urls[ua].m || ''));
+
+  const priorityJobs = new Set();
+  const priorityUrls = [...new Set(priority)].filter((url) => {
+    const e = ledger.urls[url];
+    if (!e || !fresh(e) || !isPriorityDue(e, today)) return false;
+    const key = jobKeyOf(url);
+    if (priorityJobs.has(key)) return false;
+    priorityJobs.add(key);
+    return true;
+  });
+  const reserved = Math.min(priorityUrls.length, Math.floor(max * PRIORITY_RESERVE_SHARE));
+  const newHead = Math.max(0, max - reserved);
+  newUrls.slice(0, newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
+  priorityUrls.slice(0, reserved).forEach((url) => push(url, 'URL_UPDATED', 'priority'));
+  newUrls.slice(newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
+  priorityUrls.slice(reserved).forEach((url) => push(url, 'URL_UPDATED', 'priority'));
 
   entries
     .filter(([, e]) => e.gone && !e.d && !(e.o && !e.s) && !(e.g && daysBetween(e.g, today) < GONE_RECHECK_DAYS))
@@ -300,7 +446,8 @@ export function planSubmissions(ledger, { today, max, priority = [] }) {
   }
   const backlog = entries
     .filter(([, e]) => fresh(e) && !e.s)
-    .sort(([ua, a], [ub, b]) => (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
+    .sort(([ua, a], [ub, b]) => Number(representatives.has(ub)) - Number(representatives.has(ua))
+      || (b.m || '').localeCompare(a.m || '') || backlogRank(ua) - backlogRank(ub));
   for (const [url] of backlog) push(url, 'URL_UPDATED', 'backlog');
 
   return out;
@@ -332,6 +479,12 @@ export function newRank(url) {
   const localized = /^\/(?:en|de|fr)\//.test(path) ? 2 : 0;
   const ticino = /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
   return localized + ticino;
+}
+
+/** New-tier order for a job notified through one URL: Ticino first. */
+function ticinoRank(url) {
+  const path = url.slice(SITE_ORIGIN.length);
+  return /^(?:\/(?:en|de|fr))?\/[a-z-]*-(?:ticino|tessin)\//.test(path) ? 0 : 1;
 }
 
 /**
@@ -372,6 +525,190 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
   }
 }
 
+
+const isWs = (c) => c === ' ' || c === '\t' || c === '\n' || c === '\f' || c === '\r';
+/** ASCII-only lower-casing: `toLowerCase()` would map U+212A (Kelvin) to `k`. */
+const asciiLower = (s) => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
+
+/** Elements whose content is text, not markup, up to the matching end tag (`noscript` with scripting on). */
+const RAW_TEXT_TAGS = new Set(['style', 'textarea', 'title', 'xmp', 'iframe', 'noembed', 'noframes', 'noscript']);
+
+/**
+ * Tokenize the start/end tag opened at `html[i]` like the WHATWG tokenizer:
+ * the tag name ends at whitespace, `/` or `>`; an attribute name ends at
+ * whitespace, `/`, `>` or `=` (a leading `=` belongs to the name); an unquoted
+ * value ends ONLY at ASCII whitespace or `>` (so `noindex/` keeps its slash);
+ * the first occurrence of a repeated attribute wins. Values are returned raw.
+ * Returns null when the document ends inside the tag (a browser drops it).
+ * @returns {{name: string, closing: boolean, attrs: Map<string, string>, end: number, selfClosing: boolean} | null}
+ */
+function readTag(html, i) {
+  const n = html.length;
+  let k = i + 1;
+  const closing = html[k] === '/';
+  if (closing) k++;
+  const nameStart = k;
+  while (k < n && !isWs(html[k]) && html[k] !== '/' && html[k] !== '>') k++;
+  const name = asciiLower(html.slice(nameStart, k));
+  const attrs = new Map();
+  let selfClosing = false;
+  for (;;) {
+    while (k < n && (isWs(html[k]) || html[k] === '/')) {
+      if (html[k] === '/' && html[k + 1] === '>') selfClosing = true;
+      k++;
+    }
+    if (k >= n) return null;
+    if (html[k] === '>') return { name, closing, attrs, end: k, selfClosing };
+    const nameFrom = k++;
+    while (k < n && !isWs(html[k]) && html[k] !== '/' && html[k] !== '>' && html[k] !== '=') k++;
+    const attrName = asciiLower(html.slice(nameFrom, k));
+    let q = k;
+    while (q < n && isWs(html[q])) q++;
+    let value = '';
+    if (html[q] === '=') {
+      q++;
+      while (q < n && isWs(html[q])) q++;
+      const c = html[q];
+      if (c === '"' || c === "'") {
+        const close = html.indexOf(c, q + 1);
+        if (close === -1) return null;
+        value = html.slice(q + 1, close);
+        q = close + 1;
+      } else {
+        const from = q;
+        while (q < n && !isWs(html[q]) && html[q] !== '>') q++;
+        if (q >= n) return null;
+        value = html.slice(from, q);
+      }
+    }
+    if (!attrs.has(attrName)) attrs.set(attrName, value);
+    k = q;
+  }
+}
+
+/**
+ * Index just after the end of a `<script>` element whose start tag ended at
+ * `from - 1`, or -1 if it never closes. Follows the script data states: after
+ * `<!--` the element is "escaped", and a `<script` inside it opens a "double
+ * escaped" section in which `</script>` does NOT close the element, until `-->`.
+ */
+function scriptEnd(html, from) {
+  const re = /<!--->|<!-->|<!--|-->|<(\/?)script(?=[\t\n\f\r />])/gi;
+  re.lastIndex = from;
+  let state = 0; // 0 plain, 1 escaped, 2 double escaped
+  for (let m = re.exec(html); m; m = re.exec(html)) {
+    if (m[0] === '<!--->' || m[0] === '<!-->' || m[0] === '-->') state = 0;
+    else if (m[0] === '<!--') { if (state === 0) state = 1; }
+    else if (!m[1]) { if (state === 1) state = 2; }
+    else if (state === 2) state = 1;
+    else {
+      const tag = readTag(html, m.index);
+      return tag ? tag.end + 1 : -1;
+    }
+  }
+  return -1;
+}
+
+/**
+ * The attributes of the real `<meta>` start tags of a document, as an HTML
+ * parser with scripting enabled (Googlebot) sees them. The dangerous error is
+ * counting a `<meta>` the parser would not treat as an element: it turns an
+ * indexable page into a URL_DELETED. A missed meta costs at most an extra
+ * URL_UPDATED or a deferred delete, so in doubt a meta is not counted, and an
+ * inert context that is never closed swallows the rest of the document.
+ * Not markup: comments (also unclosed, `<!-->`, `<!--->`), bogus comments, the
+ * contents of raw-text/RCDATA elements (script, style, textarea, title, xmp,
+ * iframe, noembed, noframes, and `noscript`, which is raw text when scripting
+ * is on), everything after `<plaintext>`, a document with a `<frameset>` (the
+ * parser may drop the body built so far or ignore the tags after it, so nothing
+ * is counted), and metas inside `<template>`
+ * (inert fragment), `<select>` (the parser ignores a meta start tag there) or
+ * `<svg>`/`<math>` (foreign elements, not HTML). Template, select and foreign
+ * content are tracked with a depth, so inner comments and raw-text are still
+ * handled. Foreign content is coarser than the parser (an HTML integration
+ * point such as `foreignObject` is not re-entered), which only errs on the safe
+ * side. One linear pass, no dependencies.
+ * @param {string} html
+ * @returns {Map<string, string>[]} raw attribute values of each counted meta
+ */
+function metaElements(html) {
+  const metas = [];
+  let template = 0;
+  let foreign = 0;
+  let select = false;
+  let i = html.indexOf('<');
+  while (i !== -1 && i < html.length) {
+    if (html.startsWith('<!--', i)) {
+      if (html.startsWith('<!-->', i)) { i += 5; }
+      else if (html.startsWith('<!--->', i)) { i += 6; }
+      else {
+        const close = /--!?>/g; // one scan, stops at the first `-->` or `--!>`
+        close.lastIndex = i + 4;
+        const m = close.exec(html);
+        if (!m) break; // unclosed comment runs to the end of the document
+        i = m.index + m[0].length;
+      }
+    } else if (html[i + 1] === '!' || html[i + 1] === '?' || (html[i + 1] === '/' && !/[a-zA-Z]/.test(html[i + 2] ?? ''))) {
+      // Bogus comment (`<!DOCTYPE`, `<![CDATA[`, `<?`, `</` + non-letter): runs to the first `>`, or to the end of the document. `</>` is just ignored.
+      if (html.startsWith('</>', i)) { i += 3; }
+      else {
+        const e = html.indexOf('>', i + 2);
+        if (e === -1) break;
+        i = e + 1;
+      }
+    } else if (/^<\/?[a-zA-Z]/.test(html.slice(i, i + 3))) {
+      const tag = readTag(html, i);
+      if (!tag) break;
+      const { name, closing } = tag;
+      i = tag.end + 1;
+      if (name === 'template') template = closing ? Math.max(0, template - 1) : template + 1;
+      else if (name === 'select') select = !closing;
+      else if (name === 'svg' || name === 'math') foreign = closing ? Math.max(0, foreign - 1) : foreign + (tag.selfClosing ? 0 : 1);
+      else if (closing) { /* other end tags are not markup we track */ }
+      else if (name === 'plaintext') break; // the rest of the document is text
+      else if (name === 'frameset') return []; // the parser may drop the body, or ignore every meta after it: count nothing
+      else if (name === 'script') {
+        const e = scriptEnd(html, i);
+        if (e === -1) break;
+        i = e;
+      } else if (RAW_TEXT_TAGS.has(name)) {
+        const closer = new RegExp(`</${name}(?=[\\t\\n\\f\\r />])`, 'ig');
+        closer.lastIndex = i;
+        const m = closer.exec(html);
+        if (!m) break; // unclosed raw-text element swallows the rest
+        const end = readTag(html, m.index);
+        if (!end) break;
+        i = end.end + 1;
+      } else if (name === 'meta' && !template && !select && !foreign) metas.push(tag.attrs);
+    } else {
+      i += 1;
+    }
+    i = html.indexOf('<', i);
+  }
+  return metas;
+}
+
+/**
+ * True when a `<meta name=robots|googlebot>` tag of the document carries a
+ * `noindex` (or `none`) directive. Reads each tag's attributes the way the
+ * HTML tokenizer does — double-quoted, single-quoted or UNQUOTED values, in any
+ * attribute order — because the published HTML is minified and drops the
+ * quotes (`<meta name=robots content=noindex,follow>`, seen live on
+ * 2026-12-04). Directives are split on ASCII whitespace and commas and compared
+ * as whole ASCII-lower-cased tokens, so `index, follow, max-snippet:-1` is not
+ * noindex and neither is `noindex` with a trailing non-ASCII character.
+ * @param {string} html
+ */
+export function hasRobotsNoindex(html) {
+  for (const attrs of metaElements(String(html))) {
+    const name = asciiLower(decodeHtmlText(attrs.get('name') ?? ''));
+    if (name !== 'robots' && name !== 'googlebot') continue;
+    const content = asciiLower(decodeHtmlText(attrs.get('content') ?? ''));
+    if (content.split(/[\t\n\f\r ,]+/).some((d) => d === 'noindex' || d === 'none')) return true;
+  }
+  return false;
+}
+
 /**
  * Classify a live response for the planned notification type.
  * URL_UPDATED requires a 200 job page carrying JobPosting and no noindex.
@@ -384,8 +721,7 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
  */
 export function judgeLive(type, { status, html = '' }) {
   if (status === 429 || status >= 500) return 'transient';
-  const noindex = /<meta[^>]+name=["']?robots["']?[^>]*content=["'][^"']*noindex/i.test(html)
-    || /<meta[^>]+content=["'][^"']*noindex[^"']*["'][^>]*name=["']?robots/i.test(html);
+  const noindex = hasRobotsNoindex(html);
   if (type === 'URL_DELETED') {
     if (status === 404 || status === 410) return 'ok';
     if (status === 200 && noindex) return 'ok';

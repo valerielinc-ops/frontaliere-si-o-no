@@ -7,6 +7,7 @@ import { flatString } from './lib/flat-string.mjs';
 import { findHreflangReciprocityFailures } from './lib/hreflang-reciprocity.mjs';
 import { isExternallyServedUrl } from './lib/externally-served-paths.mjs';
 import { extractHreflangAlternates as extractAlternates } from './lib/hreflang-alternates.mjs';
+import { hasRobotsNoindex } from './lib/indexing-jobs-planner.mjs';
 
 const DIST = path.resolve('dist');
 const BASE_URL = 'https://frontaliereticino.ch';
@@ -45,8 +46,7 @@ function sitemapPages() {
 }
 
 function isNoindexPage(html) {
- return /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)
-  || /<meta\b[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i.test(html);
+ return hasRobotsNoindex(html);
 }
 
 const pages = sitemapPages();

@@ -22,7 +22,9 @@
  * the section shards were in no sitemap, hence never notified. A dataset-only
  * URL is sent only after its live page proves to be the ACTIVE detail page of
  * that job (judgeDatasetLive); if the dataset cannot be read the run warns
- * and uses the sitemaps alone. What to send and in which order
+ * and uses the sitemaps alone. What to send and in which order (new jobs
+ * first, ONE URL per job — the hreflang alternates of the sitemaps and the
+ * dataset tell which locale URLs are the same job)
  * is decided by scripts/lib/indexing-jobs-planner.mjs against a persistent
  * ledger (`--ledger`, pulled from / pushed to Firestore around this script by
  * scripts/lib/indexing-ledger-store.mjs) that also carries the per-day
@@ -68,6 +70,7 @@ import {
   loadLedger,
   observeSitemap,
   planSubmissions,
+  buildJobGroups,
   countDedupSkipped,
   recordOutcome,
   reserveQuota,
@@ -401,7 +404,7 @@ async function main() {
       ? `${priority.length} priority URL(s) without Jobs rich result from ${args.priorityFile}`
       : `No ${args.priorityFile} (the GSC monitor did not run in this workflow run)`);
   }
-  const plan = planSubmissions(ledger, { today, max: runBudget, priority });
+  const plan = planSubmissions(ledger, { today, max: runBudget, priority, groups: buildJobGroups(merged.entries) });
   if (plan.length === 0) { save(); report('Nothing to notify'); return; }
 
   const token = args.dryRun ? null : await resolveOwnerToken(plan[0].url);
