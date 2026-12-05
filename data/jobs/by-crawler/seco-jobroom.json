@@ -164614,9 +164614,9 @@
     },
     {
       "id": "seco-jobroom-88945018-0fbd-4bad-8e40-3825d64c483a",
-      "slug": "collab-en-comptabilite-et-ressources-humaines-bilingue-fr-de-mitarb-buchhaltung-88945018",
+      "slug": "collaboratore-trice-in-contabilita-e-risorse-umane-bilingue-fr-de-collaboratore-trice-in-contabilita-e-risorse-88945018",
       "slugByLocale": {
-        "it": "collab-en-comptabilite-et-ressources-humaines-bilingue-fr-de-mitarb-buchhaltung-88945018",
+        "it": "collaboratore-trice-in-contabilita-e-risorse-umane-bilingue-fr-de-collaboratore-trice-in-contabilita-e-risorse-88945018",
         "en": "collab-in-accounting-and-human-resources-bilingual-en-de-mitarb-buchhaltung-und-personalwesen-zweisprachig-en-88945018",
         "de": "collab-in-rechnungswesen-und-personalwesen-zweisprachig-en-de-mitarb-buchhaltung-und-personalwesen-zweisprachig-88945018",
         "fr": "collab-en-comptabilite-et-ressources-humaines-bilingue-fr-de-mitarb-buchhaltung-88945018"
@@ -164683,7 +164683,12 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "collab-en-comptabilite-et-ressources-humaines-bilingue-fr-de-mitarb-buchhaltung-88945018"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-8a5466bf-a675-46a4-8e58-e66f4a25ef45",
@@ -164877,7 +164882,7 @@
         "it": "technicen-bois-es-001-un-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-acces-personnel-sa-sion-8d9c94f4",
         "en": "technicien-bois-es-001-un-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-o-acces-personnel-sa-sion-8d9c94f4",
         "de": "technicien-bois-es-pour-un-engagement-fixe-au-sein-de-la-societe-acces-personnel-8d9c94f4",
-        "fr": "technicien-bois-es-pour-un-engagement-fixe-au-sein-de-la-societe-acces-personnel-8d9c94f4"
+        "fr": "technicien-bois-es-pour-un-poste-a-duree-indeterminee-au-sein-de-l-entreprise-acces-personnel-sa-sion-8d9c94f4"
       },
       "slugDisambiguator": "8d9c94f4",
       "company": "Accès Personnel SA",
@@ -164932,6 +164937,9 @@
         ],
         "en": [
           "technicien-bois-es-pour-un-engagement-fixe-au-sein-de-la-societe-acces-personnel-8d9c94f4"
+        ],
+        "fr": [
+          "technicien-bois-es-pour-un-engagement-fixe-au-sein-de-la-societe-acces-personnel-8d9c94f4"
         ]
       },
       "firstSeenAt": "2026-11-04T21:49:10.043Z",
@@ -164951,8 +164959,8 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "translationHoldSince": "2026-11-04T21:52:09.772Z",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "translationHoldReleasedAt": "2026-12-05T19:11:44.989Z"
     },
     {
       "id": "seco-jobroom-8dd68cd0-f9b8-4c47-8c6a-b64d7a635814",
