@@ -1743,13 +1743,15 @@ const JOB_SITEMAP_CANTON_SLUGS = new Set([
 ]);
 const JOB_FAST_SITEMAP_ENTRIES = Object.fromEntries([
   '/sitemap-jobs.xml',
-  '/sitemap-index.xml',
   // Active jobs first seen in the last 72 hours (scripts/lib/new-jobs-sitemap.mjs).
   // Written by the fast lane after each batch and by the full publish; pruned to
   // the window at serve time, so it is never older than 72 hours whatever the
   // pipeline is doing.
   NEW_JOBS_SITEMAP_PATH,
-  ...[...JOB_SITEMAP_CANTON_SLUGS].flatMap((canton) =>
+  // No producer emits sitemap-jobs-svizzera-{en,de,fr}.xml (never indexed, 404
+  // since forever), so they are not registered. Numbered shards still resolve
+  // via resolveEdgePushedFileEntry.
+  ...[...JOB_SITEMAP_CANTON_SLUGS].filter((canton) => canton !== 'svizzera').flatMap((canton) =>
     ['en', 'de', 'fr'].map((locale) => `/sitemap-jobs-${canton}-${locale}.xml`)),
 ].map((pathname) => [pathname, {
   cdnKey: `/edge${pathname}`,
