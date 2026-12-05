@@ -82,6 +82,21 @@ export function corpusCloneUrl(repo = CORPUS_REPO, owner = CORPUS_OWNER) {
   return `https://github.com/${owner}/${repo}.git`;
 }
 
+/**
+ * True when this file is the entry point. `process.argv[1]` is not always a
+ * path: a script piped to `node -` (the `node --input-type=module - <<'NODE'`
+ * heredocs in the workflows) or run with `-e` leaves `-` there, and
+ * `realpathSync('-')` throws ENOENT at import time. Not resolvable = not main.
+ */
+function isMainModule() {
+  try {
+    return Boolean(process.argv[1])
+      && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
 function main(argv) {
   try {
     const [field] = argv;
@@ -94,6 +109,6 @@ function main(argv) {
   }
 }
 
-if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
+if (isMainModule()) {
   main(process.argv.slice(2));
 }

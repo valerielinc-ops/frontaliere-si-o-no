@@ -89,7 +89,12 @@ export function generationWorkflowSupportsOrigin(source, origin = 'editorial_sig
     && contract.dispatchOrigins.includes(origin);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+// Imported by generationSlotDispatch: a `node -` caller leaves argv[1] === '-', which realpathSync rejects.
+const invokedDirectly = process.argv[1] && (() => {
+  try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; }
+})();
+
+if (invokedDirectly) {
   let source;
   try {
     source = readFileSync(0, 'utf8');

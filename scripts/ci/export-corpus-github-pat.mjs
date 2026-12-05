@@ -39,7 +39,17 @@ export async function exportCorpusGitHubPat({
   return true;
 }
 
-if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
+/** Entry-point check that survives `node -` (argv[1] === '-'): see scripts/lib/corpus-identity.mjs. */
+function isMainModule() {
+  try {
+    return Boolean(process.argv[1])
+      && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
+if (isMainModule()) {
   exportCorpusGitHubPat({ optional: process.argv.includes('--optional') }).catch((error) => {
     process.stderr.write(`::error::${error instanceof Error ? error.message : 'corpus_pat_export_failed'}\n`);
     process.exitCode = 1;

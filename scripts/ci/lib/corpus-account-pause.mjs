@@ -35,7 +35,17 @@ export function filterCorpusTargets(raw, paused = CORPUS_ACCOUNT_PAUSED) {
   ).join(' ');
 }
 
-if (realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] || '')) {
+/** Entry-point check that survives `node -` (argv[1] === '-'): see scripts/lib/corpus-identity.mjs. */
+function isMainModule() {
+  try {
+    return Boolean(process.argv[1])
+      && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]);
+  } catch {
+    return false;
+  }
+}
+
+if (isMainModule()) {
   const paused = process.argv[2] === '--consolato-sync' ? CONSOLATO_SYNC_PAUSED : CORPUS_ACCOUNT_PAUSED;
   console.log(paused ? 'true' : 'false');
 }
