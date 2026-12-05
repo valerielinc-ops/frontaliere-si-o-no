@@ -5,6 +5,7 @@ import {
   jobRoomExternalAdTarget,
   namesAnotherEmployer,
   resolvedPostingUrlForIdentity,
+  withoutPortalControlLabels,
 } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 describe('application form posting identity', () => {
@@ -92,19 +93,25 @@ describe('application form posting identity', () => {
       formControlLabels: [...buttons, 'SEARCH', 'Search jobs'],
     })).toBe('match');
 
-    // The control-label filter uses whole labels and leaves explicit employer evidence intact.
-    expect(formPostingMatch(`${text}\nBewerbung bei Siemens AG`, job, {
+    // Same-segment evidence for a second employer must not be mistaken for site chrome.
+    const selectedEmployerControl = `${job.company} BERUFSGRUPPE`;
+    expect(withoutPortalControlLabels(selectedEmployerControl, [selectedEmployerControl], job).trim())
+      .toBe('');
+    const conflictingEmployerControl = `${job.company} and Siemens AG`;
+    expect(withoutPortalControlLabels(conflictingEmployerControl, [conflictingEmployerControl], job))
+      .toContain('Siemens AG');
+    expect(formPostingMatch(`${text}\n${conflictingEmployerControl}`, job, {
       ...context,
-      formControlLabels: buttons,
+      formControlLabels: [...buttons, conflictingEmployerControl],
     })).toBe('mismatch');
-    expect(formPostingMatch(`${text}\n${job.company} Apply to Siemens AG`, job, {
-      ...context,
-      formControlLabels: [...buttons, 'Apply to Siemens AG'],
-    })).toBe('mismatch');
-    expect(formPostingMatch(`${job.title}\n${job.company} searchfulness`, job, {
-      ...context,
-      formControlLabels: ['search'],
-    })).toBe('mismatch');
+    expect(withoutPortalControlLabels('Bewerbung bei Siemens AG', ['Bewerbung bei Siemens AG'], job))
+      .toContain('Siemens AG');
+    expect(withoutPortalControlLabels('Apply to Siemens AG', ['Apply to Siemens AG'], job))
+      .toContain('Siemens AG');
+    expect(withoutPortalControlLabels('Do not apply to Siemens AG', ['Do not apply to Siemens AG'], job).trim())
+      .toBe('');
+    expect(withoutPortalControlLabels(`${job.company} searchfulness`, ['search'], job))
+      .toBe(`${job.company} searchfulness`);
     expect(formPostingMatch(`${job.title}\n${job.company} Do not apply to Siemens`, job, {
       ...context,
       formControlLabels: ['Do not apply to Siemens'],

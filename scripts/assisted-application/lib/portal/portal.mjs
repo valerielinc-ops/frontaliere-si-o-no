@@ -6818,11 +6818,16 @@ function isEmployerIdentityEvidence(value, job = {}) {
   ].filter((identity) => identity.length > 0);
   const ownSegment = (segment) => {
     const words = new Set(nameWords(segment));
-    return ownIdentities.some((identity) => identity.every((word) => words.has(word)));
+    const containsOwnIdentity = ownIdentities.some((identity) => identity.every((word) => words.has(word)));
+    if (!containsOwnIdentity) return false;
+    // A control can name the selected employer and a second employer in one
+    // segment. Treat it as own only when the segment contains no contrary
+    // employer evidence; otherwise the name of the posting would mask it.
+    return !foreignEmployerEvidence(segment, { neutral, job, ownSegment: () => false });
   };
   const neutral = new Set([
     ...NOT_A_NAME, ...FORM_VOCABULARY, ...FILLER_WORDS, ...EMPLOYER_COPY_WORDS,
-    ...CORPORATE_DESCRIPTOR_WORDS, ...CORPORATE_GROUP_WORDS, ...companyWords,
+    ...CORPORATE_DESCRIPTOR_WORDS, ...CORPORATE_GROUP_WORDS, ...LEGAL_FORM_TOKENS, ...companyWords,
     ...jobTitleCandidates(job).flatMap(nameWords),
   ]);
   return Boolean(foreignEmployerEvidence(text, { neutral, job, ownSegment }));
@@ -6834,8 +6839,23 @@ function normalizedPortalControlLabel(value) {
     .replace(/\s+/gu, ' ').trim();
 }
 
+function observedPortalControlLabels(snapshot = {}) {
+  const controls = [
+    ...(Array.isArray(snapshot.buttons) ? snapshot.buttons : []),
+    ...(Array.isArray(snapshot.links) ? snapshot.links : []),
+  ];
+  return controls
+    .filter((control) => typeof control === 'string'
+      || (control && typeof control === 'object'
+        && control.ariaHidden !== true && control.behindDialog !== true))
+    .flatMap((control) => typeof control === 'string'
+      ? [control]
+      : [control.text, control.label, control.ariaLabel, control.title])
+    .filter((label) => typeof label === 'string' && label.trim());
+}
+
 /** Remove only observed, non-identity field/control labels from the text used by the employer conflict guard. */
-function withoutPortalControlLabels(value, labels = [], job = {}) {
+export function withoutPortalControlLabels(value, labels = [], job = {}) {
   let text = String(value || '').normalize('NFKC').replace(/\p{Cf}/gu, '');
   const normalized = new Set();
   for (const label of Array.isArray(labels) ? labels : []) {
@@ -13221,6 +13241,7 @@ export async function readPortalRequirements(ctx) {
         pageHeadings,
         formSections: snapshot.fields.map(field => field.section),
         formFieldLabels: snapshot.fields.map(field => field.label),
+        formControlLabels: observedPortalControlLabels(snapshot),
         postingRouteProof: ctx.postingRouteProof,
         applyUrl: ctx.applyUrl,
       });
@@ -14035,10 +14056,7 @@ export async function submitViaPortal(ctx) {
         pageHeadings,
         formSections: current.fields.map(field => field.section),
         formFieldLabels: current.fields.map(field => field.label),
-        formControlLabels: [...(current.buttons || []), ...(current.links || [])]
-          .filter(control => control?.ariaHidden !== true && control?.behindDialog !== true)
-          .flatMap(control => [control?.text, control?.label, control?.ariaLabel, control?.title])
-          .filter(Boolean),
+        formControlLabels: observedPortalControlLabels(current),
         postingRouteProof: ctx.postingRouteProof,
         applyUrl: ctx.applyUrl,
         diagnostics: bindingDiag,
