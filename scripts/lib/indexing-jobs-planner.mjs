@@ -516,7 +516,7 @@ export function recordOutcome(ledger, item, outcome, today, { quotaReserved = fa
   }
 }
 
-const RAW_TEXT_TAGS = /^<(script|style|textarea|title|xmp|iframe|noembed|noframes)(?=[\s/>])/i;
+const RAW_TEXT_TAGS = /^<(script|style|textarea|title|xmp|iframe|noembed|noframes|noscript)(?=[\s/>])/i;
 
 /** Index of the `>` ending the tag opened at `i`, skipping quoted attribute values (`a>b`); -1 if unclosed. */
 function tagEnd(html, i) {
@@ -540,16 +540,27 @@ function tagEnd(html, i) {
 }
 
 /**
- * The real `<meta>` start tags of a document, as an HTML parser sees them: text
- * inside comments (also unclosed ones and the short forms `<!-->`, `<!--->`) and
- * inside raw-text/RCDATA elements (script, style, textarea, title, xmp, iframe,
- * noembed, noframes) is not markup. `noscript` stays normal markup on purpose:
- * it is what the initial HTML scan sees. One linear pass, no dependencies.
+ * The real `<meta>` start tags of a document, as an HTML parser with scripting
+ * enabled (Googlebot) sees them. The dangerous error is counting a `<meta>` the
+ * parser would not treat as an element: it turns an indexable page into a
+ * URL_DELETED. A missed meta costs at most an extra URL_UPDATED or a deferred
+ * delete, so in doubt a meta is not counted, and an inert context that is never
+ * closed swallows the rest of the document.
+ * Not markup: comments (also unclosed, `<!-->`, `<!--->`), bogus comments, the
+ * contents of raw-text/RCDATA elements (script, style, textarea, title, xmp,
+ * iframe, noembed, noframes, and `noscript`, which is raw text when scripting
+ * is on), everything after `<plaintext>`, and metas inside `<template>`
+ * (inert fragment) or `<select>` (the parser ignores a meta start tag there).
+ * Template and select are tracked with a depth, so inner comments and raw-text
+ * are still handled. SVG/MathML foreign content is left alone: it can only err
+ * on the safe side. One linear pass, no dependencies.
  * @param {string} html
  * @returns {string[]}
  */
 function metaElements(html) {
   const metas = [];
+  let template = 0;
+  let select = false;
   let i = html.indexOf('<');
   while (i !== -1 && i < html.length) {
     if (html.startsWith('<!--', i)) {
@@ -573,7 +584,12 @@ function metaElements(html) {
     } else if (/^<\/?[a-zA-Z]/.test(html.slice(i, i + 3))) {
       const end = tagEnd(html, i);
       if (end === -1) break;
-      const raw = html[i + 1] === '/' ? null : RAW_TEXT_TAGS.exec(html.slice(i, i + 12));
+      const closing = html[i + 1] === '/';
+      const name = /^<\/?([a-zA-Z][a-zA-Z0-9]*)/.exec(html.slice(i, i + 24))[1].toLowerCase();
+      if (name === 'plaintext' && !closing) break; // the rest of the document is text
+      if (name === 'template') template = closing ? Math.max(0, template - 1) : template + 1;
+      if (name === 'select') select = !closing;
+      const raw = closing ? null : RAW_TEXT_TAGS.exec(html.slice(i, i + 12));
       if (raw) {
         const closer = new RegExp(`</${raw[1]}(?=[\\s/>])`, 'ig');
         closer.lastIndex = end + 1;
@@ -583,7 +599,7 @@ function metaElements(html) {
         if (e2 === -1) break;
         i = e2 + 1;
       } else {
-        if (/^<meta(?=[\s/>])/i.test(html.slice(i, i + 6))) metas.push(html.slice(i, end + 1));
+        if (name === 'meta' && !closing && !template && !select) metas.push(html.slice(i, end + 1));
         i = end + 1;
       }
     } else {

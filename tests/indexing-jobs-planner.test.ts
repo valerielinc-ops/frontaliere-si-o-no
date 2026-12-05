@@ -491,6 +491,8 @@ describe('judgeLive — never notify a non-job page, never delete a live one', (
       '<!-- note --><meta name=robots content=noindex>',
       '<script>x</script><meta name=robots content=noindex>',
       '<!DOCTYPE html><meta name=robots content=noindex>',
+      '<template></template><meta name=robots content=noindex>',
+      '<noscript></noscript><meta name=robots content=noindex>',
       '<meta name=robots data-x="a>b" content=noindex>',
     ]) expect(hasRobotsNoindex(tag), tag).toBe(true);
     for (const tag of [
@@ -503,6 +505,11 @@ describe('judgeLive — never notify a non-job page, never delete a live one', (
       // Only real elements count: comments and raw-text/RCDATA contents are not markup.
       '<!-- <meta name=robots content=noindex> -->',
       '<!-- <meta name=robots content=noindex>',
+      '<body><noscript><meta name=robots content=noindex></noscript><plaintext><meta name=robots content=noindex>',
+      '<template><meta name=robots content=noindex></template>',
+      '<template><template></template><meta name=robots content=noindex></template>',
+      '<select><meta name=robots content=noindex></select>',
+      '<plaintext></plaintext><meta name=robots content=noindex>',
       '<?x <meta name=robots content=noindex>',
       '<![CDATA[ <meta name=robots content=noindex> ]]>',
       '</ <meta name=robots content=noindex>',
