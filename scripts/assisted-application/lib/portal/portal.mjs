@@ -5633,12 +5633,15 @@ const PORTAL_CHROME_WORDS = new Set([
   'agenzie', 'informazioni', 'azienda', 'attivita', 'ginevra', 'zurigo', 'esperienza', 'livello', 'data',
   'pubblicato', 'riferimento', 'descrizione', 'candidati', 'preferiti', 'consenso', 'gestire',
 ]);
-function isEmployerIdentityEvidence(word, neutral, job = {}) {
+function isEmployerIdentityEvidence(word, neutral, job = {}, phrase = '') {
   const token = normalizeWords(String(word || '')).trim();
   if (!token || neutral.has(token)) return false;
   if (!PORTAL_CHROME_WORDS.has(token)) return true;
-  return (Array.isArray(job.otherEmployerNames) ? job.otherEmployerNames : [])
+  const hasLegalForm = collapseDottedLegalForms(phrase).split(/\s+/u)
+    .some((part) => LEGAL_FORM_TOKENS.has(part.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')));
+  const knownOtherEmployer = (Array.isArray(job.otherEmployerNames) ? job.otherEmployerNames : [])
     .some((name) => normalizeWords(name).split(' ').includes(token));
+  return hasLegalForm || knownOtherEmployer;
 }
 const HIRING_VERBS = new Set(['sucht', 'cerca', 'recherche', 'recrute', 'engagiert', 'embauche']);
 const HIRING_SUBJECT_NON_NAMES = new Set(['wir', 'noi', 'nous', 'we', 'firma', 'unternehmen', 'azienda', 'societe', 'company', 'team', 'betrieb', 'arbeitgeber']);
@@ -6013,7 +6016,7 @@ export function namesAnotherEmployer(formText, job = {}, { allowPostingLocation 
           const far = words[farAt];
           if (far === undefined || neutral.has(far) || filler(far) || NOT_A_NAME.has(far) || CORPORATE_GROUP_WORDS.has(far) || proseWord(farAt)) continue;
         }
-        if (isEmployerIdentityEvidence(words[at], neutral, job) && !labels?.has(words[at])
+        if (isEmployerIdentityEvidence(words[at], neutral, job, phrase) && !labels?.has(words[at])
           && !(EMPLOYER_KIND_CLASS.has(words[at]) && ourKinds.has(EMPLOYER_KIND_CLASS.get(words[at])))
           && !isSelectOneLabelToken(words, at)
           && !(agencyOrder && isAgencyVariantWord(words[at]) && !isAgencyVariantWord(word))) return hit('name_next_to_ours', `${words[at]} next to ${word}`, phrase);
