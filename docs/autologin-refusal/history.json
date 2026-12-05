@@ -16,35 +16,6 @@
   },
   "days": [
     {
-      "date": "2026-10-04",
-      "windowHours": 24,
-      "counts": {
-        "accepted": 264,
-        "lockout": 0,
-        "optout": 0,
-        "clock": 1,
-        "noise": 1,
-        "unknown": 0
-      },
-      "byReason": {
-        "invalid_auth_code": 1,
-        "auth_code_not_yet_valid": 1
-      },
-      "graded": 264,
-      "lockoutRate": 0,
-      "acceptedByScheme": {
-        "v1": 264
-      },
-      "ageDaysP50": 0,
-      "ageDaysP95": 5,
-      "observedPolicy": {
-        "mintScheme": "v1",
-        "ttlDays": 30,
-        "legacySunset": null
-      },
-      "findings": []
-    },
-    {
       "date": "2026-10-05",
       "windowHours": 24,
       "counts": {
@@ -1812,6 +1783,36 @@
       "acceptedByScheme": {
         "legacy": 361,
         "v1": 3
+      },
+      "ageDaysP50": 0,
+      "ageDaysP95": 0,
+      "observedPolicy": {
+        "mintScheme": "v1",
+        "ttlDays": 30,
+        "legacySunset": null
+      },
+      "findings": []
+    },
+    {
+      "date": "2026-12-05",
+      "windowHours": 24,
+      "counts": {
+        "accepted": 236,
+        "lockout": 0,
+        "optout": 0,
+        "clock": 1,
+        "noise": 1,
+        "unknown": 0
+      },
+      "byReason": {
+        "invalid_auth_code": 1,
+        "auth_code_not_yet_valid": 1
+      },
+      "graded": 236,
+      "lockoutRate": 0,
+      "acceptedByScheme": {
+        "legacy": 235,
+        "v1": 1
       },
       "ageDaysP50": 0,
       "ageDaysP95": 0,
