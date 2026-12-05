@@ -6,6 +6,7 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 
@@ -23,7 +24,9 @@ import {
 } from '../build-plugins/shared/lowYieldSitemapPolicy';
 import { buildGscDemandEvidence } from '../build-plugins/shared/trafficEvidenceFilter';
 import { salaryHubLegacyPaths } from '../build-plugins/salaryHubPlugin';
-import { legacyItalianCityFuelPaths } from '../build-plugins/fuelDailyPagesPlugin';
+import { legacyItalianCityFuelPaths, legacyItalianFuelPaths } from '../build-plugins/fuelDailyPagesPlugin';
+import { writeLowYieldLeftOutReceipts } from '../build-plugins/shared/lowYieldLeftOutReceipt';
+import { loadSitemapLeftOutReceipts } from '../scripts/lib/sitemap-family-coverage.mjs';
 import { buildHistoricalSitemap, pathForEventDetail } from '../build-plugins/eventsSeoPagesPlugin';
 
 const NOW = Date.parse('2026-12-04T00:00:00Z');
@@ -274,7 +277,7 @@ describe('impressions on a known legacy path keep the current URL listed', () =>
   it('both writers pass the legacy paths to the rule', () => {
     const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, '..', rel), 'utf8');
     expect(read('build-plugins/salaryHubPlugin.ts')).toContain('[pathFor(locale), ...salaryHubLegacyPaths(pathFor(locale))]');
-    expect(read('build-plugins/fuelDailyPagesPlugin.ts')).toContain('lowYieldRule.keeps([p, ...legacyItalianCityFuelPaths(p)])');
+    expect(read('build-plugins/fuelDailyPagesPlugin.ts')).toContain('lowYieldRule.keeps([p, ...legacyItalianFuelPaths(p)])');
   });
 });
 
@@ -297,8 +300,8 @@ describe('writers use the rule on the sitemap only', () => {
     expect(src).toContain("'fuel-italian-cities'");
     // emittedFuelPaths (index pages) is built from the unfiltered list
     expect(src).toMatch(/const emittedFuelPaths = new Set<string>\(\[[^\]]*\.\.\.italianCitySitemapPaths/);
-    // only the Italian-cities sitemap gets a rule
-    expect(src.match(/createLowYieldSitemapRule\(/g)).toHaveLength(1);
+    // only the Italian-cities and Italian-stations sitemaps get a rule (F8c)
+    expect(src.match(/createLowYieldSitemapRule\(/g)).toHaveLength(2);
   });
 
   it('events and profession cantons use the rule (F8b) on the sitemap write only', () => {
@@ -313,8 +316,77 @@ describe('writers use the rule on the sitemap only', () => {
     expect(profession).toContain('buildSitemap(result.sitemapPaths, dateStamp)');
   });
 
-  it('fuel italian stations are NOT touched yet (blocked until #21056 is merged)', () => {
+  it('fuel italian stations: the rule filters the sitemap write only, the pages and the indexes use the unfiltered list (F8c)', () => {
     const fuel = read('build-plugins/fuelDailyPagesPlugin.ts');
-    expect(fuel).not.toMatch(/writeSitemap\(\s*italianStationSitemapPaths[^;]*lowYield/);
+    expect(fuel).toContain("createLowYieldSitemapRule('fuel-italian-stations', lowYieldFuelEvidence)");
+    expect(fuel).toContain('writeSitemap(italianStationSitemapPaths, fuelItalianStationsSitemapFile, \'daily\', italianStationRule)');
+    // the receipt for the coverage ratchet comes from the same rule instance
+    expect(fuel).toContain("writeLowYieldLeftOutReceipts({ distDir, family: 'fuel-italian-stations', leftOutPaths: italianStationRule.leftOutPaths })");
+    // every station page is still emitted as index and still in the browse indexes
+    expect(fuel).toContain("assertFuelSitemapCanonical(path, html, 'italian-station');");
+    expect(fuel).toContain('italianStationSitemapPaths.push(path);');
+    expect(fuel).toMatch(/const emittedFuelPaths = new Set<string>\(\[[^\]]*\.\.\.italianStationSitemapPaths/);
+    // the station manifest is built from the unfiltered list
+    expect(fuel).toContain('buildItalianStationPagesManifest(italianStationSitemapPaths');
+    // the availability bridges (price lost) never go through the rule
+    expect(fuel).toMatch(/for \(const \[path, html\] of Object\.entries\(italianStationAvailabilityBridges\)\) \{\s*const outDir[^}]*bridgesWritten\+\+;/);
+  });
+});
+
+describe('fuel italian stations (F8c)', () => {
+  const STATION = '/prezzi-benzina/italia/como/stazioni/api-ip-via-del-dos-14-22100-como-co/';
+
+  it('a low-yield station leaves the sitemap and the receipt of its language records it', () => {
+    const rule = createLowYieldSitemapRule('fuel-italian-stations', evidence({ firstSeen: { [STATION]: daysAgo(90) } }));
+    const kept = '/prezzi-diesel/italia/como/stazioni/tenuta/';
+    const other = '/de/benzinpreis-schweiz/italien/como/stationen/x/';
+    const ruleWithKept = createLowYieldSitemapRule('fuel-italian-stations', evidence({
+      impressed: [kept],
+      firstSeen: { [STATION]: daysAgo(90), [kept]: daysAgo(90), [other]: daysAgo(90) },
+    }));
+    expect(rule.keeps([STATION, ...legacyItalianFuelPaths(STATION)])).toBe(false);
+    expect(ruleWithKept.keeps([STATION, ...legacyItalianFuelPaths(STATION)])).toBe(false);
+    expect(ruleWithKept.keeps([kept, ...legacyItalianFuelPaths(kept)])).toBe(true);
+    expect(ruleWithKept.keeps([other, ...legacyItalianFuelPaths(other)])).toBe(false);
+    expect(ruleWithKept.leftOutPaths).toEqual([STATION, other]);
+
+    const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'fuel-stations-receipt-'));
+    try {
+      expect(writeLowYieldLeftOutReceipts({ distDir: dist, family: 'fuel-italian-stations', leftOutPaths: ruleWithKept.leftOutPaths })).toBe(2);
+      const files = fs.readdirSync(path.join(dist, 'assets')).sort();
+      expect(files).toEqual(['it', 'en', 'de', 'fr'].sort().map((l) => `sitemap-left-out-fuel-italian-stations-${l}.json`));
+      const loaded = loadSitemapLeftOutReceipts(path.join(dist, 'assets'));
+      expect([...loaded.get('fuel-italian-stations')!.get('it')!]).toEqual([`https://frontaliereticino.ch${STATION}`]);
+      expect([...loaded.get('fuel-italian-stations')!.get('de')!]).toEqual([`https://frontaliereticino.ch${other}`]);
+      expect(loaded.get('fuel-italian-stations')!.get('en')!.size).toBe(0);
+    } finally { fs.rmSync(dist, { recursive: true, force: true }); }
+  });
+
+  it('an impression on a retired-section station URL keeps the current URL listed', () => {
+    const legacy = legacyItalianFuelPaths(STATION);
+    expect(legacy).toEqual([
+      '/prezzi-benzina-svizzera/italia/como/stazioni/api-ip-via-del-dos-14-22100-como-co/',
+      '/prezzi-carburante-svizzera/italia/como/stazioni/api-ip-via-del-dos-14-22100-como-co/',
+    ]);
+    // the retired path is exactly the 4-segment shape the legacy resolver handles
+    const old = (impressed: string[]) => evidence({ impressed, firstSeen: { [STATION]: daysAgo(90) } });
+    expect(createLowYieldSitemapRule('fuel-italian-stations', old([])).keeps([STATION, ...legacy])).toBe(false);
+    const rule = createLowYieldSitemapRule('fuel-italian-stations', old([legacy[1]]));
+    expect(rule.keeps([STATION, ...legacy])).toBe(true);
+    expect(rule.counts.impressions).toBe(1);
+    expect(rule.leftOutPaths).toEqual([]);
+    // an impression on the legacy path of ANOTHER station says nothing about this one
+    const another = legacyItalianFuelPaths('/prezzi-benzina/italia/como/stazioni/altra/');
+    expect(createLowYieldSitemapRule('fuel-italian-stations', old(another)).keeps([STATION, ...legacy])).toBe(false);
+    // the other locales use their own retired section, and only that one
+    expect(legacyItalianFuelPaths('/fr/prix-gasoil-suisse/italie/como/stations/x/'))
+      .toEqual(['/fr/prix-diesel-suisse/italie/como/stations/x/']);
+    expect(legacyItalianFuelPaths('/prezzi-diesel/italia/como/stazioni/x/')).toEqual([]);
+  });
+
+  it('a fresh station, dormant evidence and an unknown age all stay listed (a broken pull never empties the family)', () => {
+    expect(createLowYieldSitemapRule('fuel-italian-stations', evidence({ firstSeen: { [STATION]: daysAgo(3) } })).keeps([STATION])).toBe(true);
+    expect(createLowYieldSitemapRule('fuel-italian-stations', evidence({ active: false, firstSeen: { [STATION]: daysAgo(90) } })).keeps([STATION])).toBe(true);
+    expect(createLowYieldSitemapRule('fuel-italian-stations', evidence({})).keeps([STATION])).toBe(true);
   });
 });

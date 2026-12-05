@@ -86,9 +86,16 @@ export const SITEMAP_FAMILY_RETENTION_REASON = 'low-yield-sitemap-left-out';
  * still-published page out of the sitemap. A family joins this list in the same
  * commit that wires the rule into its plugin; any other family keeps the old
  * contract (tolerance with bridge, or an exact declaration).
+ *
+ * `fuel-italian-stations` (F8c) is also in SITEMAP_FAMILY_CHURN_TOLERANCE: a
+ * station that loses its price becomes a noindex,follow bridge (bridge
+ * evidence), a station the rule leaves out stays `index` (retention evidence).
+ * A decrease may mix the two: every removed URL is covered by exactly one of
+ * them (retention first; the bridge share stays under the tolerance bound).
  */
 export const SITEMAP_FAMILY_RETENTION_FAMILIES = Object.freeze([
   'events',
+  'fuel-italian-stations',
   'profession-cantons',
 ]);
 const RETENTION_ERROR_SAMPLE = 5;
