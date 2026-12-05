@@ -17,7 +17,9 @@
  * key.
  */
 import { describe, it, expect } from 'vitest';
-import { jobMatchKey } from '../scripts/update-grace-jobs.mjs';
+import fs from 'node:fs';
+import { fetchJobDetails, jobMatchKey } from '../scripts/update-grace-jobs.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 
 describe('Grace La Margna jobMatchKey', () => {
   it('produces a distinct key per hotelcareer job-id, not the shared company-page id', () => {
@@ -53,5 +55,18 @@ describe('Grace La Margna jobMatchKey', () => {
 
   it('falls back to the job slug when the URL is empty', () => {
     expect(jobMatchKey({ url: '', slug: 'My-Slug' })).toBe('my-slug');
+  });
+
+  it('preserves Hotelcareer zero evidence through details and the bespoke slice writer', async () => {
+    const sourceZero = markAuthoritativeEmptySnapshot([], 'Hotelcareer confirms zero Grace offers');
+    await expect(fetchJobDetails(sourceZero)).resolves.toBe(sourceZero);
+    expect(isAuthoritativeEmptySnapshot(sourceZero)).toBe(true);
+
+    const source = fs.readFileSync(new URL('../scripts/update-grace-jobs.mjs', import.meta.url), 'utf8');
+    expect(source).toContain('markAuthoritativeEmptySnapshot([], zeroEvidence)');
+    expect(source).toContain('authoritativeEmptyJobs: authoritativeEmptyEvidence ? targetExisting : []');
+    expect(source).toContain('failWhenNoJobs: !stats.authoritativeEmptyEvidence');
+    expect(source).toContain('housekeepingProof: sourceZeroHousekeepingProof');
+    expect(source).toContain('authoritativeEmptySnapshot: Boolean(stats.authoritativeEmptyEvidence)');
   });
 });

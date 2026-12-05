@@ -13,6 +13,12 @@ const VEREINA_PAGE = fixture('hotel-vereina-52746-no-vacancy.html');
 const BLATTER_PAGE = fixture('blatter-s-hotel-arosa-4340-one-vacancy.html');
 const VEREINA_PATH = '/jobs/hotel-vereina-52746';
 const BLATTER_PATH = '/jobs/blatter-s-hotel-arosa-4340';
+const GRACE_FR_PATH = '/emploi/grace-la-margna-st-moritz-120155';
+const GRACE_FR_ZERO_PAGE = `<html><head><link REL='canonical' href='https://fr.hotelcareer.ch${GRACE_FR_PATH}/'></head><body>
+  <ul id='companyProfileTabBar'><li data-js-tab='jobs'>Offres</li></ul>
+  <div ID='companyProfileJobsSmall'><div class='companyProfileHeading'>Offres</div><div class='companyProfileContent'>
+  Nous n&#39;avons aucune offre d&apos;emploi qui corresponde &agrave; vos crit&egrave;res pour le moment. Lorsque ce sera le cas, elles seront affich&eacute;es ici.
+  </div></div></body></html>`;
 
 describe('hotelcareerEmptyEmployerPageEvidence', () => {
   it('reads the employer page empty-state statement as the source zero', () => {
@@ -55,5 +61,57 @@ describe('hotelcareerEmptyEmployerPageEvidence', () => {
       + '<meta name="sec-cpt-if" content="provider=crypto"></body></html>';
     expect(hotelcareerEmptyEmployerPageEvidence(challenge, VEREINA_PATH)).toBeNull();
     expect(hotelcareerEmptyEmployerPageEvidence('', VEREINA_PATH)).toBeNull();
+  });
+
+  it('recognizes the French employer-profile empty state for the exact employer path', () => {
+    const evidence = hotelcareerEmptyEmployerPageEvidence(GRACE_FR_ZERO_PAGE, GRACE_FR_PATH);
+    expect(evidence).toContain(`https://fr.hotelcareer.ch${GRACE_FR_PATH}`);
+    expect(evidence).toContain("Nous n'avons aucune offre d'emploi qui corresponde à vos critères");
+  });
+
+  it('does not accept the same French message for another employer', () => {
+    expect(hotelcareerEmptyEmployerPageEvidence(GRACE_FR_ZERO_PAGE, '/emploi/another-hotel-120155')).toBeNull();
+  });
+
+  it('does not read a zero sentence outside the employer jobs box', () => {
+    const outsideBox = GRACE_FR_ZERO_PAGE
+      .replace(/<div ID='companyProfileJobsSmall'[\s\S]*?<\/div><\/div>/, '<div ID="companyProfileJobsSmall"><div class="companyProfileContent">Offres</div></div>')
+      .replace('</body>', '<p>Nous n\'avons aucune offre d\'emploi qui corresponde à vos critères pour le moment</p></body>');
+    expect(hotelcareerEmptyEmployerPageEvidence(outsideBox, GRACE_FR_PATH)).toBeNull();
+  });
+
+  it('rejects conflicting canonical URLs and duplicate jobs boxes', () => {
+    const conflictingCanonical = GRACE_FR_ZERO_PAGE.replace(
+      '</head>', '<link rel="canonical" href="https://fr.hotelcareer.ch/emploi/another-hotel-120155"></head>',
+    );
+    const duplicateJobsBox = GRACE_FR_ZERO_PAGE.replace(
+      '</body>', '<div id="companyProfileJobsSmall">duplicate</div></body>',
+    );
+    expect(hotelcareerEmptyEmployerPageEvidence(conflictingCanonical, GRACE_FR_PATH)).toBeNull();
+    expect(hotelcareerEmptyEmployerPageEvidence(duplicateJobsBox, GRACE_FR_PATH)).toBeNull();
+  });
+
+  it('ignores canonical-looking markup in comments and rejects a truncated jobs box', () => {
+    const commentedCanonical = GRACE_FR_ZERO_PAGE.replace(
+      '</head>', '<!-- <link rel="canonical" href="https://fr.hotelcareer.ch/emploi/another-hotel-120155"> --></head>',
+    );
+    const truncatedJobsBox = GRACE_FR_ZERO_PAGE.replace('</div></div></body>', '</div></body>');
+    expect(hotelcareerEmptyEmployerPageEvidence(commentedCanonical, GRACE_FR_PATH)).not.toBeNull();
+    expect(hotelcareerEmptyEmployerPageEvidence(truncatedJobsBox, GRACE_FR_PATH)).toBeNull();
+  });
+
+  it('rejects the French empty state when a vacancy link exists below the employer path', () => {
+    const withVacancy = GRACE_FR_ZERO_PAGE.replace(
+      '</body>', `<a href="${GRACE_FR_PATH}/receptionist-3814645">Receptionist</a></body>`,
+    );
+    expect(hotelcareerEmptyEmployerPageEvidence(withVacancy, GRACE_FR_PATH)).toBeNull();
+  });
+
+  it('rejects unknown French wording instead of treating any empty-looking message as proof', () => {
+    const unknown = GRACE_FR_ZERO_PAGE.replace(
+      "Nous n&#39;avons aucune offre d&apos;emploi qui corresponde &agrave; vos crit&egrave;res pour le moment",
+      'Les offres sont en cours de chargement',
+    );
+    expect(hotelcareerEmptyEmployerPageEvidence(unknown, GRACE_FR_PATH)).toBeNull();
   });
 });

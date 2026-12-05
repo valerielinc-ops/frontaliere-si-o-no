@@ -33,14 +33,18 @@ import {
   captureLostSlugs,
 } from './lib/dedicated-crawler-common.mjs';
 import {
+  GRACE_HOTELCAREER_PROFILE_PATH,
   parseGracePublicationLabel,
   selectGraceDescription,
   parseDeclaredJobTotal,
+  canUseGraceEmployerPageZero,
+  graceListingZeroEvidence,
   reconcileGraceListings,
   classifyGraceProbe,
   resolveGraceJobBody,
   clearGraceInventedSlots,
 } from './lib/grace-job-parser.mjs';
+import { isAuthoritativeEmptySnapshot, markAuthoritativeEmptySnapshot } from './lib/authoritative-empty-snapshot.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { getCompanyDefaults } from './lib/crawler-location-config.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
@@ -64,6 +68,7 @@ const COMPANY_DOMAIN = 'gracehotels.com';
 const COMPANY_HOST = 'www.gracehotels.com';
 const HQ = getCompanyDefaults(COMPANY_KEY);
 const CAREERS_URL = 'https://www.hotelcareer.com/jobs/grace-la-margna-st-moritz-120155';
+const GRACE_EMPLOYER_PROFILE_URL = `https://fr.hotelcareer.ch${GRACE_HOTELCAREER_PROFILE_PATH}/`;
 const BASE_URL = 'https://www.hotelcareer.com';
 const LOCALES = ['it', 'en', 'de', 'fr'];
 
@@ -322,9 +327,34 @@ async function discoverListings() {
     // Completeness gate (#5200). A non-zero count is NOT evidence the parse
     // worked: the previous code only rejected a literally empty result, so an
     // extraction of 1-out-of-14 exited 0 and looked exactly like a legitimate
-    // shrink. Reconciling against the source-declared total makes a partial
-    // extraction fail here, loudly, instead of downstream at the shrink guard.
+    // shrink. Reconcile against the source-declared total. If that tab has no
+    // numeric count, only Grace's own canonical Hotelcareer profile can prove
+    // the empty state; a missing/invalid page still fails closed below.
     const declaredTotal = parseDeclaredJobTotal(declaredTotalRaw);
+    let employerPageHtml = '';
+    if (canUseGraceEmployerPageZero({ extracted: listings, declaredTotal, declaredTotalRaw })) {
+      try {
+        const response = await gotoGracePage(page, GRACE_EMPLOYER_PROFILE_URL);
+        if (response?.status() === 200) {
+          await page.waitForSelector('#companyProfileJobsSmall', { timeout: 10000 }).catch(() => {});
+          employerPageHtml = await page.content();
+        }
+      } catch (error) {
+        console.warn(`⚠️ Could not read Grace's Hotelcareer employer profile for zero proof: ${error?.message || error}`);
+      }
+    }
+    const zeroEvidence = graceListingZeroEvidence({
+      extracted: listings,
+      declaredTotal,
+      declaredTotalRaw,
+      employerPageHtml,
+    });
+    if (zeroEvidence) {
+      console.log(`🧩 Hotelcareer source-proven zero: ${zeroEvidence}`);
+      await page.close();
+      return markAuthoritativeEmptySnapshot([], zeroEvidence);
+    }
+
     const reconciliation = reconcileGraceListings({
       extracted: listings,
       declaredTotal,
@@ -349,6 +379,10 @@ async function discoverListings() {
 // ──────────────────────────────────────────────────────────────
 
 export async function fetchJobDetails(listings) {
+  // Keep the source proof attached to the empty batch; mergeJobs needs it to
+  // pass the same evidence to the shrink-guard archival path.
+  if (isAuthoritativeEmptySnapshot(listings)) return listings;
+
   return withBrowser(async (context) => {
     const jobs = [];
 
@@ -623,6 +657,9 @@ export function buildJobFromDetail(listing, detail) {
 // ──────────────────────────────────────────────────────────────
 
 function mergeJobs(discoveredJobs) {
+  const authoritativeEmptyEvidence = isAuthoritativeEmptySnapshot(discoveredJobs)
+    ? discoveredJobs.authoritativeEmptyEvidence
+    : '';
   const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
   const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
   const targetExisting = existing.filter(isTargetJob);
@@ -676,7 +713,15 @@ function mergeJobs(discoveredJobs) {
   printCrawlChangeSummary(diff, COMPANY_NAME);
   writeCrawlChangeSummaryToGH(diff, COMPANY_NAME);
 
-  return { total: allJobs.length, added, updated, targetCount: mergedTarget.length, diff };
+  return {
+    total: allJobs.length,
+    added,
+    updated,
+    targetCount: mergedTarget.length,
+    diff,
+    authoritativeEmptyEvidence,
+    authoritativeEmptyJobs: authoritativeEmptyEvidence ? targetExisting : [],
+  };
 }
 
 // ──────────────────────────────────────────────────────────────
@@ -768,7 +813,7 @@ async function main() {
     dataJobsPath: DATA_JOBS,
     isTargetJob,
     locales: LOCALES,
-    failWhenNoJobs: true,
+    failWhenNoJobs: !stats.authoritativeEmptyEvidence,
     noJobsMessage: 'No Grace La Margna jobs found after dedicated crawl.',
   });
 
@@ -791,12 +836,24 @@ async function main() {
   // 403'd by hotelcareer.com's Cloudflare protection, so probing needs the
   // same Playwright browser this crawler already uses for the listing/detail
   // pages — see verifyGraceJobUrlsBrowser above.
-  await writeJobsCrawlerSliceVerified(COMPANY_KEY, _sliceJobs, { validate: verifyGraceJobUrlsBrowser, isTargetJob });
+  const sourceZeroHousekeepingProof = stats.authoritativeEmptyEvidence
+    ? stats.authoritativeEmptyJobs.map((job) => ({
+      job,
+      reason: stats.authoritativeEmptyEvidence,
+      definitive: true,
+    }))
+    : undefined;
+  await writeJobsCrawlerSliceVerified(COMPANY_KEY, _sliceJobs, {
+    validate: verifyGraceJobUrlsBrowser,
+    isTargetJob,
+    ...(sourceZeroHousekeepingProof ? { housekeepingProof: sourceZeroHousekeepingProof } : {}),
+  });
   writeSummaryCrawlerSlice({
     key: COMPANY_KEY,
     label: 'grace',
     generatedAt: new Date().toISOString(),
     total: _sliceJobs.length,
+    authoritativeEmptySnapshot: Boolean(stats.authoritativeEmptyEvidence),
     newCount: diff.newJobs.length,
     updatedCount: diff.updatedJobs.length,
     removedCount: diff.removedJobs.length,
