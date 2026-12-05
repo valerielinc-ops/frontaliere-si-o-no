@@ -276,7 +276,7 @@ export async function purgeStaleSitemapEdge({
 }) {
   const out = normalizeLogger(log);
   const origin = baseUrl.replace(/\/+$/u, '');
-  const summary = { total: manifest.files.length, originNotLive: [], fresh: [], stale: [], purged: [], notPurged: [], failedBatches: 0 };
+  const summary = { total: manifest.files.length, originNotLive: [], fresh: [], stale: [], edgeErrors: [], edgeErrorStatus: [], purged: [], notPurged: [], failedBatches: 0 };
 
   // 1. Origin first: the new bytes must be served before any purge.
   let pending = manifest.files;
@@ -299,13 +299,28 @@ export async function purgeStaleSitemapEdge({
     out(`::warning title=Sitemap origin not live::${pending.length} sitemap file(s) are not served by the origin with the build's bytes after ${Math.round(originWaitMs / 1000)}s, so they were NOT purged (a purge now would re-cache the old copy): ${summary.originNotLive.slice(0, 20).join(', ')}`);
   }
 
-  // 2. Edge: purge only what still differs from the new build.
+  // 2. Edge: the origin has confirmed the build's bytes, so anything the edge
+  // answers other than those exact bytes is wrong and is purged: different
+  // bytes, and also a cached 4xx/5xx. A cached 404 is the case of a family
+  // requested before it existed (the expired archive): crawlers would never
+  // reach a sitemap the edge keeps answering 404 for. A network error toward
+  // the edge proves nothing about its copy, so it is counted and logged, and
+  // the file is purged anyway because the origin side is confirmed.
   const edge = await mapPool(live, async (entry) => ({ entry, result: await fetchSha256(`${origin}${entry.path}`, { fetchImpl }) }));
   for (const { entry, result } of edge) {
-    if (result.sha256 === entry.sha256) summary.fresh.push(entry.path);
-    // Only a 200 with different bytes is a stale copy; a redirect, 404 or error
-    // at the edge is not something this purge can fix.
-    else if (result.status === 200) summary.stale.push(entry.path);
+    if (result.sha256 === entry.sha256) {
+      summary.fresh.push(entry.path);
+      continue;
+    }
+    if (result.status === null) summary.edgeErrors.push(`${entry.path} (${result.error ?? 'network error'})`);
+    else if (result.status !== 200) summary.edgeErrorStatus.push(`${entry.path} (${result.status})`);
+    summary.stale.push(entry.path);
+  }
+  if (summary.edgeErrors.length > 0) {
+    out(`::warning title=Sitemap edge unreachable::${summary.edgeErrors.length} edge read(s) failed; purging those files anyway because the origin serves the build: ${summary.edgeErrors.slice(0, 20).join(', ')}`);
+  }
+  if (summary.edgeErrorStatus.length > 0) {
+    out(`[sitemap-edge] edge answered a non-200 for ${summary.edgeErrorStatus.length} file(s), purged: ${summary.edgeErrorStatus.slice(0, 20).join(', ')}`);
   }
   out(`[sitemap-edge] ${summary.total} listed Pages-served sitemap file(s): ${summary.fresh.length} already fresh at the edge, ${summary.stale.length} stale, ${summary.originNotLive.length} origin not live`);
   if (summary.stale.length === 0) return summary;

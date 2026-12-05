@@ -192,12 +192,52 @@ describe('purgeStaleSitemapEdge', () => {
     expect(eventually.originNotLive).toEqual([]);
   });
 
-  it('never purges a file the edge answers with a non-200', async () => {
-    const manifest = { files: [entry('/sitemap-a.xml', 'new')] };
-    const net = fakeNetwork(() => ({ '/sitemap-a.xml': 'new' }), () => ({ '/sitemap-a.xml': 301 }));
+  it('purges a file the edge still answers 404 or 5xx for once the origin serves the build', async () => {
+    const manifest = { files: [entry('/sitemap-new-family.xml', 'new'), entry('/sitemap-b.xml', 'new')] };
+    const net = fakeNetwork(
+      () => ({ '/sitemap-new-family.xml': 'new', '/sitemap-b.xml': 'new' }),
+      () => ({ '/sitemap-b.xml': 503 }),
+    );
     const purged: string[][] = [];
-    await purgeStaleSitemapEdge({ manifest: manifest as never, baseUrl: HOST, fetchImpl: net.fetchImpl, purgeBatch: (u) => { purged.push(u); return true; }, ...silent });
+    const summary = await purgeStaleSitemapEdge({ manifest: manifest as never, baseUrl: HOST, fetchImpl: net.fetchImpl, purgeBatch: (u) => { purged.push(u); return true; }, ...silent });
+    expect(purged).toEqual([[`${HOST}/sitemap-new-family.xml`, `${HOST}/sitemap-b.xml`]]);
+    expect(summary.edgeErrorStatus).toEqual(['/sitemap-new-family.xml (404)', '/sitemap-b.xml (503)']);
+  });
+
+  it('does not purge a file the edge answers 404 for while the origin is not on the build', async () => {
+    const manifest = { files: [entry('/sitemap-new-family.xml', 'new')] };
+    let now = 0;
+    const net = fakeNetwork(() => ({ '/sitemap-new-family.xml': 'old' }), () => ({}));
+    const purged: string[][] = [];
+    const summary = await purgeStaleSitemapEdge({
+      manifest: manifest as never,
+      baseUrl: HOST,
+      fetchImpl: net.fetchImpl,
+      purgeBatch: (u) => { purged.push(u); return true; },
+      now: () => now,
+      sleep: async (ms) => { now += ms; },
+      originWaitMs: 60_000,
+      originPollMs: 30_000,
+      ...silent,
+    });
     expect(purged).toEqual([]);
+    expect(summary.originNotLive).toEqual(['/sitemap-new-family.xml']);
+    // The edge is never even read for a file the origin has not confirmed.
+    expect(net.calls.filter((call) => call.startsWith('edge '))).toEqual([]);
+  });
+
+  it('counts and logs an edge network error, and purges the file because the origin is confirmed', async () => {
+    const manifest = { files: [entry('/sitemap-a.xml', 'new')] };
+    const lines: string[] = [];
+    const fetchImpl = (async (input: string | URL) => {
+      if (new URL(String(input)).search.startsWith('?v=')) return new Response('new', { status: 200 });
+      throw new Error('socket hang up');
+    }) as unknown as typeof fetch;
+    const purged: string[][] = [];
+    const summary = await purgeStaleSitemapEdge({ manifest: manifest as never, baseUrl: HOST, fetchImpl, purgeBatch: (u) => { purged.push(u); return true; }, log: (line: string) => lines.push(line) });
+    expect(purged).toEqual([[`${HOST}/sitemap-a.xml`]]);
+    expect(summary.edgeErrors).toEqual(['/sitemap-a.xml (socket hang up)']);
+    expect(lines.some((line) => line.includes('Sitemap edge unreachable'))).toBe(true);
   });
 
   it('batches by the Cloudflare cap and caps the run, reporting what it left', async () => {
