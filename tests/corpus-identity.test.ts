@@ -128,9 +128,12 @@ describe('parity for constants that cannot import the identity', () => {
     expect(CORPUS_GITHUB_PAT_KEY).toBe(identity.patRemoteConfig.key);
   });
 
-  it('the Cloudflare Worker injects the Pages base of the identity', () => {
+  it('the Cloudflare Worker owns the corpus Pages owner and derives the injected Pages base from it', async () => {
     expect(read('infra/cloudflare-worker/locale-router.js'))
-      .toContain(`ARTICLES_API_BASE_INJECTED_URL = '${identity.pagesBase}'`);
+      .toContain(`export const CORPUS_PAGES_OWNER = '${identity.owner}';`);
+    const router = await import('../infra/cloudflare-worker/locale-router.js');
+    expect(router.CORPUS_PAGES_OWNER).toBe(identity.owner);
+    expect(router.ARTICLES_API_BASE_INJECTED_URL).toBe(identity.pagesBase);
   });
 
   it('section-shard-owners.json: editorial sections use the identity owner, job sections stay on valerielinc-ops', () => {
