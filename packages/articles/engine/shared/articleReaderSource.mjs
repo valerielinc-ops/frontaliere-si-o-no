@@ -35,9 +35,12 @@ function malformed(message) {
  * source file as optional must handle the file's absence before calling this
  * parser.
  *
+ * Rows may omit non-Italian locales (a partially published article); the
+ * returned row then holds only the locales that are present. `it` is required.
+ *
  * @param {string} source
  * @param {string} slugConst
- * @returns {Record<string, Record<string, string>>}
+ * @returns {Record<string, Partial<Record<string, string>>>}
  */
 export function parseArticleUrlSlugs(source, slugConst) {
   if (typeof source !== 'string' || source.trim().length === 0) invalidArgument('source');
@@ -112,11 +115,42 @@ export function parseArticleUrlSlugs(source, slugConst) {
       fields[locale] = value;
     }
 
-    const missing = LOCALES.filter((locale) => !Object.prototype.hasOwnProperty.call(fields, locale));
-    if (missing.length > 0) {
-      malformed(`incomplete locale map for ${articleId}; missing ${missing.join(', ')}`);
+    // Italian is the source language of every article and stays mandatory. The
+    // other locales may be absent while a translation is still being resumed
+    // (partial publish): the row then carries only the locales that exist, and
+    // consumers must treat a missing locale as "no page, no hreflang" instead
+    // of falling back to the article id or to Italian.
+    if (!Object.prototype.hasOwnProperty.call(fields, 'it')) {
+      malformed(`incomplete locale map for ${articleId}; missing it`);
     }
-    out[articleId] = Object.fromEntries(LOCALES.map((locale) => [locale, fields[locale]]));
+    out[articleId] = Object.fromEntries(
+      LOCALES.filter((locale) => Object.prototype.hasOwnProperty.call(fields, locale))
+        .map((locale) => [locale, fields[locale]]),
+    );
   }
   return out;
+}
+
+/**
+ * Whether an article has a published page in `locale`.
+ *
+ * `row` is the article's entry from {@link parseArticleUrlSlugs}. A row that
+ * lacks the locale (or carries an empty value) means the translation is not
+ * published yet: the article has no page, no hreflang and no inbound link in
+ * that locale, and callers must skip it instead of falling back to the article
+ * id or to the Italian slug (both would point at a page that does not exist).
+ *
+ * An article with NO row at all is a different case: the registry simply does
+ * not describe it (absent or older registry), and callers keep their
+ * historical behaviour for it, so the generated output of a complete registry
+ * is byte-identical to what it was before partial rows were allowed.
+ *
+ * @param {Partial<Record<string, string>> | undefined} row
+ * @param {string} locale
+ * @returns {boolean}
+ */
+export function isArticleLocalePublished(row, locale) {
+  if (!row) return true;
+  const slug = row[locale];
+  return typeof slug === 'string' && slug.trim().length > 0;
 }

@@ -825,7 +825,10 @@ function reinstateLocalArticles(name, xml) {
     if (shadowed.has(slugs.it)) continue;
     const canonical = `${cfg.bases.it}${slugs.it}/`;
     if (present.has(canonical)) continue;
+    // Only the locales that have a page: a translation not published yet gets
+    // no alternate (the URL would be `undefined`).
     const alts = ['it', 'en', 'de', 'fr']
+      .filter((l) => slugs[l])
       .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${cfg.bases[l]}${slugs[l]}/" />`)
       .join('\n');
     blocks.push(

@@ -72,6 +72,13 @@ export interface RenderArticleHubCardsArgs {
   /** id → slug for `locale`. Falls back to the id when absent, as the site does. */
   readonly resolveSlug: (id: string) => string | undefined;
   /**
+   * False for an article that has no page in `locale` (its translation is not
+   * published yet): it gets no card, and the next article takes its place, so
+   * the grid never links a missing page and still shows `limit` cards. Absent =
+   * every article is listed, as before.
+   */
+  readonly hasLocalePage?: (id: string) => boolean;
+  /**
    * Card title + description. The site passes its SEO map keyed by path; the
    * corpus passes its `blog-meta-<locale>` lookup keyed by id. Returning null
    * makes the card fall back to a de-slugified id, exactly as before.
@@ -137,10 +144,11 @@ function stripHubMarkdown(value: string): string {
  * in `public/assets/seo-static.css`, already linked on these pages.
  */
 export function renderArticleHubCards(args: RenderArticleHubCardsArgs): string {
-  const { articles, locale, sectionSlug, localePrefix, resolveSlug, resolveMeta, resolveHref } = args;
+  const { articles, locale, sectionSlug, localePrefix, resolveSlug, resolveMeta, resolveHref, hasLocalePage } = args;
   const limit = args.limit ?? ARTICLE_HUB_CARD_LIMIT;
+  const listed = hasLocalePage ? articles.filter((art) => hasLocalePage(art.id)) : articles;
 
-  return articles.slice(0, limit).map((art, idx) => {
+  return listed.slice(0, limit).map((art, idx) => {
     const artSlug = resolveSlug(art.id) ?? art.id;
     // Trailing slash: the canonical form. The renderer passes both the stable
     // article id and the final path to `resolveMeta`: callers may resolve

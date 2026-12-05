@@ -1,12 +1,25 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { type Locale, getLocale, setLocale, onLocaleChange, LOCALE_LABELS } from '@/services/i18n';
-import { ensureJobSlugMapForPath, updatePathForLocale } from '@/services/router';
+import { ensureJobSlugMapForPath, isArticleRouteAvailableInLocale, parsePath, updatePathForLocale } from '@/services/router';
 import { Analytics } from '@/services/analytics';
 
-const locales = Object.keys(LOCALE_LABELS) as Locale[];
+const allLocales = Object.keys(LOCALE_LABELS) as Locale[];
+
+/**
+ * The locales offered for the page on screen: an article whose translation is
+ * not published yet has no page in that language, so the language is hidden
+ * instead of leading to a missing page. Every other page offers all locales.
+ */
+function localesForCurrentPage(): Locale[] {
+ if (typeof window === 'undefined') return allLocales;
+ const { route } = parsePath(window.location.pathname);
+ return allLocales.filter((locale) => isArticleRouteAvailableInLocale(route, locale));
+}
 
 const LanguageSelector: React.FC = () => {
  const [isOpen, setIsOpen] = useState(false);
+ // Recomputed each time the menu opens, so it follows the page on screen.
+ const locales = React.useMemo(() => (isOpen ? localesForCurrentPage() : allLocales), [isOpen]);
  const [current, setCurrent] = useState<Locale>(getLocale());
  const [focusIdx, setFocusIdx] = useState(-1);
  const dropdownRef = useRef<HTMLDivElement>(null);
@@ -87,7 +100,7 @@ const LanguageSelector: React.FC = () => {
  setFocusIdx(locales.length - 1);
  break;
  }
- }, [isOpen, focusIdx, handleSelect]);
+ }, [isOpen, focusIdx, handleSelect, locales]);
 
  const currentLabel = LOCALE_LABELS[current];
 

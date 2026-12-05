@@ -30,6 +30,10 @@ vi.mock('@/services/i18n', () => ({
 vi.mock('@/services/router', () => ({
   ensureJobSlugMapForPath: ensureJobSlugMapForPathMock,
   updatePathForLocale: updatePathForLocaleMock,
+  // The selector hides the languages an article is not published in; a job
+  // page is not an article, so every locale stays available.
+  parsePath: () => ({ route: { activeTab: 'jobs' } }),
+  isArticleRouteAvailableInLocale: () => true,
 }));
 
 vi.mock('@/services/analytics', () => ({

@@ -63,6 +63,7 @@ import { LOCALE_OG, cantonMethodologyAccordionHtml, cantonTopicHubLinks } from '
 import { rewriteBlogImageRefs } from './blogImageCdnFinalize';
 import { readArticleRegistryMetadata } from './shared/articleRegistryMetadata';
 import { readArticleDates, readArticleMetadata, readBlogUrlSlugs } from './shared/articleReaders';
+import { isArticleLocalePublished } from './shared/articleReaderSource.mjs';
 import { httpsUrlOrNull } from './shared/httpsUrl.mjs';
 import type { ArticleSection } from '../articleSections';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
@@ -531,6 +532,8 @@ export function readCantonSectionLandingArticles(
   for (const r of registry) {
     const itTitle = itTitles.get(r.id);
     if (!itTitle) continue;
+    // Translation not published yet: no page in this locale, so no listing.
+    if (!isArticleLocalePublished(urlSlugs[r.id], locale)) continue;
     out.push({
       id: r.id,
       slug: urlSlugs[r.id]?.[locale],

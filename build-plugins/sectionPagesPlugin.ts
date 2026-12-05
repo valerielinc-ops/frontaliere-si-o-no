@@ -850,7 +850,10 @@ function pickLatestArticles(
     if (!isSlugMatch(a.id, section.keywords)) continue;
     const slugRow = BLOG_SLUGS[a.id as BlogArticleId];
     if (!slugRow) continue;
-    const localeSlug = slugRow[locale] ?? slugRow.it ?? a.id;
+    // No Italian-slug or id fallback: a locale whose translation is not
+    // published yet has no page for this article, so it is not listed there.
+    const localeSlug = slugRow[locale];
+    if (!localeSlug) continue;
     matched.push({
       id: a.id as BlogArticleId,
       date: a.date,

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocalePublished, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import { readBlogUrlSlugs } from '../packages/articles/engine/shared/articleReaders';
 import {
   readStaticObjectEntries,
@@ -49,9 +49,35 @@ describe('parseArticleUrlSlugs', () => {
     expect(() => parseArticleUrlSlugs(REORDERED_SOURCE, '   ')).toThrow(/slugConst.*non-empty string/i);
   });
 
-  it('signals a slug entry whose locale map is partial', () => {
-    const partial = REORDERED_SOURCE.replace("fr: 'article-1-fr',", '');
-    expect(() => parseArticleUrlSlugs(partial, 'BLOG_SLUGS')).toThrow(/article-1.*fr/i);
+  it('returns only the locales that are present when a translation is not published yet', () => {
+    const noFrench = REORDERED_SOURCE.replace("fr: 'article-1-fr',", '');
+    const noGerman = REORDERED_SOURCE.replace("de: 'article-1-de',", '');
+    const onlyItalian = `const BLOG_SLUGS = { 'article-1': { it: 'article-1-it' } };`;
+    expect(parseArticleUrlSlugs(noFrench, 'BLOG_SLUGS')).toEqual({
+      'article-1': { it: 'article-1-it', en: 'article-1-en', de: 'article-1-de' },
+    });
+    const withoutGerman = parseArticleUrlSlugs(noGerman, 'BLOG_SLUGS')['article-1'];
+    expect(withoutGerman).toEqual({ it: 'article-1-it', en: 'article-1-en', fr: 'article-1-fr' });
+    expect(Object.prototype.hasOwnProperty.call(withoutGerman, 'de')).toBe(false);
+    expect(parseArticleUrlSlugs(onlyItalian, 'BLOG_SLUGS')).toEqual({ 'article-1': { it: 'article-1-it' } });
+  });
+
+  it('keeps the Italian slug mandatory and still rejects an empty translation value', () => {
+    const noItalian = REORDERED_SOURCE.replace("it: 'article-1-it',", '');
+    expect(() => parseArticleUrlSlugs(noItalian, 'BLOG_SLUGS')).toThrow(/article-1.*missing it/i);
+    const emptyGerman = REORDERED_SOURCE.replace("'article-1-de'", "''");
+    expect(() => parseArticleUrlSlugs(emptyGerman, 'BLOG_SLUGS')).toThrow(/empty locale de/i);
+  });
+
+  it('reports which rows have a page in a locale and treats a missing row as unchanged behaviour', () => {
+    const row = { it: 'a-it', en: 'a-en' };
+    expect(isArticleLocalePublished(row, 'it')).toBe(true);
+    expect(isArticleLocalePublished(row, 'en')).toBe(true);
+    expect(isArticleLocalePublished(row, 'de')).toBe(false);
+    expect(isArticleLocalePublished({ it: 'a-it', de: '  ' }, 'de')).toBe(false);
+    // No row at all: the registry does not describe the article, so callers
+    // keep what they did before partial rows existed.
+    expect(isArticleLocalePublished(undefined, 'de')).toBe(true);
   });
 
   it('rejects duplicate top-level article ids instead of overwriting the first URL map', () => {

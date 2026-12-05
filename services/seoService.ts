@@ -11,7 +11,7 @@ import { localizeArticlePageIdentity } from './seo/article-page-identity';
  */
 
 import { getLocale, setLocale, t, getCantonI18nParams, loadLocalePageChunk, loadArticleBody, getLoadedArticleBody, type Locale } from './i18n';
-import { parsePath, buildPath, buildAllLocalePaths, ensureJobSlugEntriesLoaded, getJobMetaForSlug, getApplicationConciergePath, isApplicationConciergePath, type AppRoute } from './router';
+import { parsePath, buildPath, buildAllLocalePaths, isArticleRouteAvailableInLocale, ensureJobSlugEntriesLoaded, getJobMetaForSlug, getApplicationConciergePath, isApplicationConciergePath, type AppRoute } from './router';
 import { ALL_GLOSSARY_TERM_IDS, ALL_BORDER_CROSSING_IDS } from './router';
 import { fetchJobsForCanton } from './jobsService';
 import { JOB_CANTON_MANIFEST_PATH, resolveCantonShardKey, type CantonShardManifest } from './jobCantonShards';
@@ -2381,7 +2381,10 @@ function updateHreflangTags(
  // Build hreflang entries, filtering out any with empty lang or empty path.
  // Semrush flags empty hreflang codes as conflicts; this guard ensures we
  // never emit one even if `paths` ends up with a missing/empty locale.
+ // An article whose translation is not published yet has no page in that
+ // locale: no hreflang for it (the path would only be the section hub).
  const hreflangEntries = (['it', 'en', 'de', 'fr'] as const)
+ .filter((lang) => isArticleRouteAvailableInLocale(route, lang))
  .map((lang) => ({ lang, href: paths[lang] ? `${BASE_URL}${withTrailingSlashPath(paths[lang])}${querySuffix}` : '' }))
  .filter((h) => h.lang && h.lang.length > 0 && h.href && h.href.length > 0);
 

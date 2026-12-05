@@ -35,7 +35,7 @@ import {
   registerActiveArticleSections,
   SITE_RENDERED_ARTICLE_SECTIONS,
 } from './shared/articleSectionCore.mjs';
-import { parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
+import { isArticleLocalePublished, parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
 import { parseStaticArticleTranslationSource, parseStaticBlogBodySource } from './shared/articleStaticSource.mjs';
 import {
   findAllSeoEntryMatches,
@@ -443,6 +443,9 @@ function renderFeed(section, locale, articles, slugs, titles, excerpts, bodies, 
   const items = [];
   for (const [articleId, article] of articles) {
     const locSlugs = slugs.get(articleId);
+    // A translation that is not published yet has no page in this locale: it
+    // is left out of the locale's feed instead of linking a missing URL.
+    if (!isArticleLocalePublished(locSlugs, locale)) continue;
     // Section-aware slug fallback: frontaliere → IT-slug then id; svizzera → id.
     const slug =
       locSlugs?.[locale] ||

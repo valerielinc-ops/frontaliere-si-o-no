@@ -13,7 +13,7 @@ import { fuelPriceVariantForArticle, shouldShowFuelTableAfterSingleSegment } fro
 import { runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import type { Locale } from '@/services/i18n';
-import { buildPath, preloadBlogData, learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs } from '@/services/router';
+import { buildPath, isArticleRouteAvailableInLocale, preloadBlogData, learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs } from '@/services/router';
 import { resolveJobCanton } from '@/build-plugins/shared/cantonSection';
 import {
  normalizeArticleExcerptPlain,
@@ -1983,14 +1983,18 @@ function BlogArticlesContent({
  }, []);
 
  const filteredArticles = useMemo(() => {
- const listSource = isCantonArticleSection(section)
+ const sectionArticles = isCantonArticleSection(section)
   ? articles.filter(article => cantonRuntimeIds.has(article.id))
   : articles;
+ // An article whose translation is not published yet has no page in this
+ // language: leave it out of the list instead of linking a missing page.
+ const listSource = sectionArticles.filter(article =>
+  isArticleRouteAvailableInLocale(buildArticleLinkRoute(article.id), locale));
  const filtered = selectedCategory === 'all'
  ? [...listSource]
  : listSource.filter(a => a.category === selectedCategory);
  return filtered.sort(compareArticleSourceDates);
- }, [selectedCategory, articles, section, cantonRuntimeIds]);
+ }, [selectedCategory, articles, section, cantonRuntimeIds, buildArticleLinkRoute, locale, blogReady]);
 
  const totalPages = Math.max(1, Math.ceil(filteredArticles.length / ARTICLES_PER_PAGE));
  const desktopPageArticles = filteredArticles.slice(
