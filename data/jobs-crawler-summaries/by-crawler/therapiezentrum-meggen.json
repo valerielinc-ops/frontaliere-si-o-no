@@ -1,7 +1,7 @@
 {
   "key": "therapiezentrum-meggen",
   "label": "Therapiezentrum Meggen",
-  "generatedAt": "2026-12-04T21:16:21.719Z",
+  "generatedAt": "2026-12-05T09:33:54.773Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4573,
-  "avgDurationMs": 4573,
+  "durationMs": 4489,
+  "avgDurationMs": 4489,
   "durationHistory": [
-    4573
+    4489
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,7 +40,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:15:53.795Z",
+      "crawledAt": "2026-12-05T09:33:30.834Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:15:53.795Z",
+      "validThrough": "2027-01-04T09:33:30.834Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -73,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

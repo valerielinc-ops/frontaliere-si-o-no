@@ -1,7 +1,7 @@
 {
   "key": "gipo",
   "label": "GIPO GISLER POWER AG",
-  "generatedAt": "2026-12-04T21:41:46.081Z",
+  "generatedAt": "2026-12-05T09:29:58.304Z",
   "total": 1,
   "discovered": 15,
   "parsed": 1,
@@ -98,10 +98,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 21426,
-  "avgDurationMs": 21426,
+  "durationMs": 20710,
+  "avgDurationMs": 20710,
   "durationHistory": [
-    21426
+    20710
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -120,7 +120,7 @@
       "url": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:41:29.341Z",
+      "crawledAt": "2026-12-05T09:29:47.810Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -143,7 +143,7 @@
       "salaryMax": 162500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:41:29.341Z",
+      "validThrough": "2027-01-04T09:29:47.810Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -154,5 +154,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

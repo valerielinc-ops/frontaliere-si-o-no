@@ -66,13 +66,23 @@
     "expiredAt": "2026-11-15T09:21:54.648Z",
     "previousSlugsByLocale": {
       "it": [
-        "cuisinier-70-fondation-domus-ch-ed973076"
+        "cuisinier-70-fondation-domus-ch-ed973076",
+        "fornello-70-fondation-domus-ardon",
+        "cuisinier-70-fondation-domus-ch"
       ],
       "en": [
-        "cuisinier-70-fondation-domus-ch-a268101e"
+        "cuisinier-70-fondation-domus-ch-a268101e",
+        "cooker-70-fondation-domus-ardon",
+        "cuisinier-70-fondation-domus-ch"
       ],
       "de": [
-        "cuisinier-70-fondation-domus-ch-a268101e"
+        "cuisinier-70-fondation-domus-ch-a268101e",
+        "kocher-70-fondation-domus-ardon",
+        "cuisinier-70-fondation-domus-ch"
+      ],
+      "fr": [
+        "cuisinier-70-fondation-domus-ch",
+        "cuisinier-70-fondation-domus-ardon"
       ]
     },
     "postalCode": "1957",
@@ -84,8 +94,31 @@
     "sourceIdentity": "url:https://www.jobup.ch/en/jobs/detail/cebd98e1-a150-49a5-ad6c-4858edba3422?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3ajobup%7ctg%3ab2c%7ccn%3ach%7clg%3a%7cmg%3ajob-application%2cnonbrand%2cjob%7ccd%3akombi",
     "firstSeenAt": "2026-11-02T21:30:16.456Z",
     "previousSlugs": [
-      "cuisinier-70-fondation-domus-ch-ed973076"
-    ]
+      "cuisinier-70-fondation-domus-ch-ed973076",
+      "fornello-70-fondation-domus-ardon",
+      "cuisinier-70-fondation-domus-ch",
+      "cooker-70-fondation-domus-ardon",
+      "kocher-70-fondation-domus-ardon",
+      "cuisinier-70-fondation-domus-ardon"
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "fornello-70-fondation-domus-ardon": "VS",
+        "cuisinier-70-fondation-domus-ch": "VS"
+      },
+      "en": {
+        "cooker-70-fondation-domus-ardon": "VS",
+        "cuisinier-70-fondation-domus-ch": "VS"
+      },
+      "de": {
+        "kocher-70-fondation-domus-ardon": "VS",
+        "cuisinier-70-fondation-domus-ch": "VS"
+      },
+      "fr": {
+        "cuisinier-70-fondation-domus-ch": "VS",
+        "cuisinier-70-fondation-domus-ardon": "VS"
+      }
+    }
   },
   {
     "slug": "fornello-70-fondation-domus-ardon-23884348",

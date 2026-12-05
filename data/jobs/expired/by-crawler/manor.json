@@ -1815,7 +1815,7 @@
     ]
   },
   {
-    "slug": "manor-mitarbeiter-in-verkauf-50-emmen",
+    "slug": "manor-mitarbeiter-in-verkauf-50-emmen-09e79157",
     "title": "Mitarbeiter*in Verkauf 50%",
     "titleByLocale": {
       "it": "Mitarbeiter*in Verkauf 50%"
@@ -1829,7 +1829,7 @@
       "de": "nicht zwingend nötig.\n\n## Über Manor\nWas wir unseren Kundinnen und Kunden versprechen, gilt auch für unsere Mitarbeitenden: Bei Manor ist jeder Tag besonders. In unseren Arbeitswelten erlebt man Vielfältigkeit und Abwechslung, und dies in 56 Warenhäusern, 21 Food Märkten, 23 Restaurants, 3 Verteilzentralen sowie am Hauptsitz in Basel.\n\n## Deine Benefits bei Manor\nDen Erfolg von Manor verdanken wir dem Engagement unserer Mitarbeiterinnen und Mitarbeiter. Diesen Einsatz honorieren wir mit attraktiven Angeboten.\n\n**ANSTELLUNGSBEDINGUNGEN** — Wir setzen uns für gute und faire Arbeitsbedingungen ein.\n- Mindestlohn von CHF 4'200\n- 5–7 Wochen Ferien\n- Attraktive Treueprämien alle 5 Dienstjahre\n- Spannende leistungsbezogene Prämien (monatliche Sales Challenges für Mitarbeitende, jährliche Bonus Programme für Kader)\n\n**PERSONALRABATTE** — Für unsere Mitarbeitenden sind wir noch attraktiver.\n- 10–25% Manor Non Food\n- 25% Manora Restaurants\n- 10% Manor Food\n- Spezialrabatte auf Kleidung für Verkaufsmitarbeiter"
     },
     "slugByLocale": {
-      "it": "manor-mitarbeiter-in-verkauf-50-emmen"
+      "it": "manor-mitarbeiter-in-verkauf-50-emmen-09e79157"
     },
     "sector": "",
     "expiredAt": "2026-12-02T15:03:48.661Z",
@@ -1848,7 +1848,12 @@
         "title": "Mitarbeiter*in Verkauf 50%",
         "firstSeenAt": "2026-10-05T21:46:14.997Z"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "manor-mitarbeiter-in-verkauf-50-emmen-09e79157": "LU"
+      }
+    }
   },
   {
     "slug": "manor-mitarbeiter-in-verkauf-pme-legend-20-zurich",
@@ -18792,31 +18797,39 @@
     "firstSeenAt": "2026-11-20T09:41:57.285Z",
     "previousSlugsByLocale": {
       "it": [
+        "studente-20-manor-ag-geneve-79b90906",
+        "student-20-manor-ag-geneve",
         "studente-20-manor-ag-geneve"
       ],
       "en": [
-        "student-20-manor-ag-geneve",
-        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve"
+        "student-20-manor-ag-geneve-8ba120e6",
+        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve",
+        "studente-20-manor-ag-geneve",
+        "student-20-manor-ag-geneve"
       ],
       "de": [
-        "student-20-manor-ag-geneve",
-        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve"
+        "student-20-manor-ag-geneve-8ba120e6",
+        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve",
+        "studente-20-manor-ag-geneve",
+        "student-20-manor-ag-geneve"
       ],
       "fr": [
-        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve"
+        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve",
+        "studente-20-manor-ag-geneve",
+        "student-20-manor-ag-geneve"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "studente-20-manor-ag-geneve": "GE"
+        "studente-20-manor-ag-geneve-79b90906": "GE"
       },
       "en": {
-        "student-20-manor-ag-geneve": "GE",
-        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve": "GE"
+        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve": "GE",
+        "student-20-manor-ag-geneve-8ba120e6": "GE"
       },
       "de": {
-        "student-20-manor-ag-geneve": "GE",
-        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve": "GE"
+        "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve": "GE",
+        "student-20-manor-ag-geneve-8ba120e6": "GE"
       },
       "fr": {
         "manor-collaborateur-trice-vente-bijouterie-etudiant-e-20-geneve": "GE"
@@ -18824,7 +18837,9 @@
     },
     "previousSlugs": [
       "studente-20-manor-ag-geneve",
-      "student-20-manor-ag-geneve"
+      "student-20-manor-ag-geneve",
+      "studente-20-manor-ag-geneve-79b90906",
+      "student-20-manor-ag-geneve-8ba120e6"
     ]
   },
   {
@@ -27954,7 +27969,8 @@
     "previousSlugs": [
       "collaboratore-caisse-home-household-50-manor-ag-biel",
       "collaborator-caisse-home-household-50-manor-ag-biel",
-      "mitarbeiter-caisse-home-household-50-manor-ag-biel"
+      "mitarbeiter-caisse-home-household-50-manor-ag-biel",
+      "manor-collaborateur-trice-caisse-home-menage-50-biel"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -27972,6 +27988,7 @@
         "manor-collaborateur-trice-caisse-home-menage-50-biel"
       ],
       "fr": [
+        "manor-collaborateur-trice-caisse-home-menage-50-biel-3d81e99c",
         "manor-collaborateur-trice-caisse-home-menage-50-biel"
       ]
     },
@@ -37094,12 +37111,60 @@
     "previousSlugs": [
       "manor-collaborateur-trice-supermarche-boulangerie-50-geneve-2",
       "manor-collaborateur-trice-supermarche-boulangerie-50-geneve",
-      "addetto-a-al-supermercato-panetteria-50-manor-ag-geneve"
+      "addetto-a-al-supermercato-panetteria-50-manor-ag-geneve",
+      "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve",
+      "collaboratore-trice-supermercato-panificio-50-manor-ag-geneve-8ce872",
+      "collaboratore-boulangerie-50-manor-ag-geneve-8ce872",
+      "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-8ce872",
+      "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve",
+      "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-fc34a8509a",
+      "manor-collaborateur-trice-supermarche-boulangerie-50-geneve-4",
+      "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-b3613f",
+      "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-6c71644608",
+      "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-e30465",
+      "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-0cb185db30",
+      "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-48252a",
+      "collaboratore-boulangerie-50-manor-ag-geneve-48252a",
+      "collaboratore-boulangerie-50-manor-ag-geneve",
+      "supermarket-employee-bakery-50-manor-ag-geneve-8ce872",
+      "supermarket-collaborator-boulangerie-50-manor-ag-geneve-b3613f",
+      "supermarket-collaborator-boulangerie-50-manor-ag-geneve",
+      "supermarket-collaborator-boulangerie-50-manor-ag-geneve-48252a",
+      "collaborator-boulangerie-50-manor-ag-geneve",
+      "mitarbeiter-in-supermarkt-backerei-50-manor-ag-geneve-8ce872",
+      "mitarbeiter-boulangerie-50-manor-ag-geneve"
     ],
     "previousSlugsByLocale": {
       "it": [
         "manor-collaborateur-trice-supermarche-boulangerie-50-geneve-2",
-        "addetto-a-al-supermercato-panetteria-50-manor-ag-geneve"
+        "addetto-a-al-supermercato-panetteria-50-manor-ag-geneve",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve",
+        "collaboratore-trice-supermercato-panificio-50-manor-ag-geneve-8ce872",
+        "collaboratore-boulangerie-50-manor-ag-geneve-8ce872",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-8ce872",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-fc34a8509a",
+        "manor-collaborateur-trice-supermarche-boulangerie-50-geneve-4",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-b3613f",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-6c71644608",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-e30465",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-0cb185db30",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-48252a",
+        "collaboratore-boulangerie-50-manor-ag-geneve-48252a",
+        "collaboratore-boulangerie-50-manor-ag-geneve"
+      ],
+      "en": [
+        "supermarket-employee-bakery-50-manor-ag-geneve-8ce872",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve-b3613f",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve-48252a",
+        "collaborator-boulangerie-50-manor-ag-geneve"
+      ],
+      "de": [
+        "mitarbeiter-in-supermarkt-backerei-50-manor-ag-geneve-8ce872",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve-48252a",
+        "mitarbeiter-boulangerie-50-manor-ag-geneve"
       ]
     },
     "salaryMin": 32800,
@@ -37133,7 +37198,34 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "addetto-a-al-supermercato-panetteria-50-manor-ag-geneve": "GE"
+        "addetto-a-al-supermercato-panetteria-50-manor-ag-geneve": "GE",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve": "GE",
+        "collaboratore-trice-supermercato-panificio-50-manor-ag-geneve-8ce872": "GE",
+        "collaboratore-boulangerie-50-manor-ag-geneve-8ce872": "GE",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-8ce872": "GE",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve": "GE",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-fc34a8509a": "GE",
+        "manor-collaborateur-trice-supermarche-boulangerie-50-geneve-4": "GE",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-b3613f": "GE",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-6c71644608": "GE",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-e30465": "GE",
+        "collaborateur-trice-supermarche-boulangerie-50-manor-ag-geneve-0cb185db30": "GE",
+        "collaboratore-del-supermercato-boulangerie-50-manor-ag-geneve-48252a": "GE",
+        "collaboratore-boulangerie-50-manor-ag-geneve-48252a": "GE",
+        "collaboratore-boulangerie-50-manor-ag-geneve": "GE"
+      },
+      "en": {
+        "supermarket-employee-bakery-50-manor-ag-geneve-8ce872": "GE",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve-b3613f": "GE",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve": "GE",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve-48252a": "GE",
+        "collaborator-boulangerie-50-manor-ag-geneve": "GE"
+      },
+      "de": {
+        "mitarbeiter-in-supermarkt-backerei-50-manor-ag-geneve-8ce872": "GE",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve": "GE",
+        "supermarket-collaborator-boulangerie-50-manor-ag-geneve-48252a": "GE",
+        "mitarbeiter-boulangerie-50-manor-ag-geneve": "GE"
       }
     }
   },

@@ -1,7 +1,7 @@
 {
   "key": "swiss-life",
   "label": "Swiss Life",
-  "generatedAt": "2026-12-04T21:18:41.974Z",
+  "generatedAt": "2026-12-05T10:05:06.748Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3",
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11",
   "workdayRateLimit": {
     "tenant": "https://swisslife.wd3.myworkdayjobs.com/wday/cxs/swisslife/Swiss_Life_Career_Site",
     "firstRateLimitedAt": "2026-11-27T21:23:26.726Z",
-    "lastRateLimitedAt": "2026-12-03T21:22:06.913Z",
-    "consecutiveRuns": 5,
-    "nextAttemptAfter": "2026-12-04T21:22:06.913Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-05T10:05:06.753Z",
+    "consecutiveRuns": 6,
+    "nextAttemptAfter": "2026-12-06T10:05:06.753Z",
+    "outcome": "rate-limited"
   }
 }

@@ -606,6 +606,17 @@ export class TrafficEvidenceFilter {
     return this.gscDemandEvidence;
   }
 
+  /**
+   * Epoch ms of the first day `urlPath` reached a sitemap (url-first-seen
+   * ledger), or `undefined` when the ledger has no entry for it or has been
+   * released. Positive proof of age only: callers must read `undefined` as
+   * "unknown", never as "old" (see lowYieldSitemapPolicy.ts).
+   */
+  firstSeenMs(urlPath: string): number | undefined {
+    if (this.released) return undefined;
+    return this.firstSeen.get(normalizePath(urlPath));
+  }
+
   /** Clear large path indexes once every build-time consumer has finished. */
   releaseRetainedEvidence(): void {
     if (this.released) return;

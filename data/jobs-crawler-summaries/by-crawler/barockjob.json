@@ -1,7 +1,7 @@
 {
   "key": "barockjob",
   "label": "Barock Job AG",
-  "generatedAt": "2026-12-04T21:49:26.228Z",
+  "generatedAt": "2026-12-05T10:11:31.072Z",
   "total": 1,
   "discovered": 25,
   "parsed": 21,
@@ -131,22 +131,23 @@
   "detailCandidates": 25,
   "detailGone": 0,
   "detailRejected": 0,
-  "resurrectedJobs": 0,
+  "resurrectedJobs": 1,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
-  "removedCount": 1,
+  "newCount": 0,
+  "updatedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 34362,
-  "avgDurationMs": 34362,
+  "durationMs": 32817,
+  "avgDurationMs": 32817,
   "durationHistory": [
-    34362
+    32817
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "barockjob-2d00a72cdeec",
-      "slug": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
+      "slug": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
       "company": "Barock Job AG",
       "companyKey": "barockjob",
       "companyDomain": "barockjob.ch",
@@ -156,7 +157,7 @@
       "url": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
       "source": "Barock Job AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:48:52.024Z",
+      "crawledAt": "2026-12-05T10:11:07.386Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -174,61 +175,12 @@
       "postedDate": "2026-08-10T09:53:23+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
-      "needsRetranslation": true,
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:48:52.024Z",
-      "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-17T21:46:58.341Z",
-      "_qualityScore": 84,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 16,
-        "completeness": 25
-      }
-    }
-  ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "barockjob-62794a403cfe",
-      "slug": "meccanico-operativo-meccanica-di-mantenimento-barock-job-ag-olten-ch-so",
-      "company": "Barock Job AG",
-      "companyKey": "barockjob",
-      "companyDomain": "barockjob.ch",
-      "title": "Betriebsmechaniker / Unterhaltsmechaniker",
-      "location": "Olten, CH-SO",
-      "canton": "SO",
-      "url": "https://barockjob.ch/jobs/2026/08/28/betriebsmechaniker-unterhaltsmechaniker",
-      "source": "Barock Job AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:49:18.834Z",
-      "addressLocality": "Olten",
-      "addressRegion": "SO",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4600",
-      "streetAddress": "Olten",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-10T09:53:23+02:00",
-      "postedDate": "2026-08-10T09:53:23+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://barockjob.ch/jobs/2026/08/28/betriebsmechaniker-unterhaltsmechaniker",
-      "firstSeenAt": "2026-11-23T21:48:33.398Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:49:18.834Z",
+      "validThrough": "2027-01-04T10:11:07.386Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -239,6 +191,7 @@
       }
     }
   ],
+  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

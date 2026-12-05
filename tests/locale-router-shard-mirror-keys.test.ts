@@ -1,11 +1,11 @@
 /**
- * R2 mirror of the unavailable shard origins: the pure functions that turn a
+ * R2 mirror of the editorial sections: the pure functions that turn a
  * public path into an object key. Decoded once, rejected when it could leave
  * the unit, re-encoded one segment at a time, resolved with Pages semantics.
  * Real non-ASCII article URLs come from the blog sitemap (85 of them are raw
  * NFC characters a client sends as %C3%A9 and the like).
  */
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
@@ -20,9 +20,6 @@ const {
   shardMirrorUnitForPath,
   shardMirrorUnits,
 } = router;
-
-beforeEach(() => router.setRestoredPagesSectionsForTests([]));
-afterEach(() => router.setRestoredPagesSectionsForTests());
 
 const route = (prefix: string) => SECTION_ROUTES.find((candidate: any) => candidate.prefix === prefix);
 const IT = route('/cerca-lavoro-uri');
@@ -200,13 +197,20 @@ describe('resolveShardMirrorTarget (Pages semantics)', () => {
     expect(keys('/cerca-lavoro-uri/a/b/c/d/e/f/g/')).not.toBeNull();
   });
 
-  it('knows the 20 units and who owns a path', () => {
-    expect(shardMirrorUnits()).toHaveLength(20);
-    expect(shardMirrorUnitForPath('/cerca-lavoro-uri/x/')).toBe('uri-it');
-    expect(shardMirrorUnitForPath('/de/jobs-im-wallis.html')).toBe('vallese-de');
+  it('knows the 8 editorial units and who owns a path', () => {
+    expect(shardMirrorUnits().slice().sort()).toEqual(
+      ['articolifrontaliere', 'articolisvizzera']
+        .flatMap((section) => ['it', 'en', 'de', 'fr'].map((locale) => `${section}-${locale}`))
+        .sort(),
+    );
+    expect(shardMirrorUnitForPath('/articoli-frontaliere/x/')).toBe('articolifrontaliere-it');
+    expect(shardMirrorUnitForPath('/de/grenzgaenger-artikel.html')).toBe('articolifrontaliere-de');
     expect(shardMirrorUnitForPath('/fr/articles-suisse/x/')).toBe('articolisvizzera-fr');
+    // The canton sections have no mirror: Pages (or their own R2 tree) answers.
+    expect(shardMirrorUnitForPath('/cerca-lavoro-uri/x/')).toBeNull();
+    expect(shardMirrorUnitForPath('/de/jobs-im-wallis.html')).toBeNull();
     expect(shardMirrorUnitForPath('/cerca-lavoro-ticino/')).toBeNull();
-    expect(shardMirrorUnitForPath('/cerca-lavoro-uri-altro/')).toBeNull();
+    expect(shardMirrorUnitForPath('/articoli-frontaliere-altro/')).toBeNull();
     expect(shardMirrorUnitForPath('/')).toBeNull();
   });
 });

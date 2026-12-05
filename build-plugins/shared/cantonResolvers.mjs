@@ -219,24 +219,54 @@ export function createCantonResolvers({ cantonSlugFile, municipalitiesFile }) {
     return null;
   }
 
+  // A canton NAME cut short by a source field width ("Walli", "Lucer") names
+  // its canton when exactly one canton has a localized name starting with it.
+  // A prefix shared by two cantons ("Basel", "Appen") stays unresolved, and
+  // anything shorter than TRUNCATED_NAME_MIN_LENGTH is too weak to be a name.
+  const TRUNCATED_NAME_MIN_LENGTH = 5;
+  const cantonCodesByNamePrefix = (() => {
+    const names = [];
+    for (const [code, entry] of Object.entries(cantons)) {
+      for (const [key, value] of Object.entries(entry)) {
+        if (key === 'dePrefix' || typeof value !== 'string') continue;
+        names.push([normalizeCityKey(value), code]);
+      }
+    }
+    return names;
+  })();
+
+  function resolveTruncatedCantonName(raw) {
+    const prefix = normalizeCityKey(raw);
+    if (prefix.length < TRUNCATED_NAME_MIN_LENGTH || !/^[a-z]+$/.test(prefix)) return null;
+    const owners = new Set(
+      cantonCodesByNamePrefix
+        .filter(([name]) => name.startsWith(prefix))
+        .map(([, code]) => resolveCantonGroup(code)),
+    );
+    return owners.size === 1 ? [...owners][0] : null;
+  }
+
+  /** A known canton code, or the unique canton a truncated name points to. */
+  function resolveExplicitCanton(rawCanton) {
+    const explicit = String(rawCanton || '').toUpperCase().trim();
+    if (!explicit) return null;
+    if (cantons[explicit] || memberToGroup[explicit]) return resolveCantonGroup(explicit);
+    return resolveTruncatedCantonName(explicit);
+  }
+
   function resolveKnownJobCanton(job) {
-    const explicit = String(job.canton || '').toUpperCase().trim();
-    if (explicit) {
+    if (String(job.canton || '').trim()) {
       // An invalid explicit value is evidence of an unresolved/conflicting
       // record. Do not replace it with a location-based guess.
-      return cantons[explicit] || memberToGroup[explicit]
-        ? resolveCantonGroup(explicit)
-        : null;
+      return resolveExplicitCanton(job.canton);
     }
     return resolveJobLocationCanton(job);
   }
 
   function resolveJobCanton(job) {
-    const explicit = String(job.canton || '').toUpperCase().trim();
-    if (explicit && (cantons[explicit] || memberToGroup[explicit])) {
-      return resolveCantonGroup(explicit);
-    }
-    return resolveJobLocationCanton(job) || 'TI';
+    return resolveExplicitCanton(job.canton)
+      || resolveJobLocationCanton(job)
+      || 'TI';
   }
 
   const ALL_CANTON_CODES = Object.freeze(Object.keys(cantons).sort());

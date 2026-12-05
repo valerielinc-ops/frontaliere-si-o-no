@@ -224,3 +224,37 @@ describe('fetchAllMarriottJobs — listing without a vacancy body', () => {
     for (const job of jobs) expect(job.description).not.toMatch(/— Marriott International$/);
   }, 20_000);
 });
+
+// The Paradox payload sometimes carries a truncated state NAME in `stateAbbr`
+// ("Walli", "Lucer"). It used to be written verbatim as the record's canton,
+// which no resolver recognises.
+describe('fetchAllMarriottJobs — canton from the state field', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps only a valid canton code and infers the canton otherwise', async () => {
+    const body = '<p>Welcome guests at the front desk and handle check-in and check-out. You work closely with colleagues from several departments, document your work carefully and help us improve our processes. We offer a modern workplace, flexible working hours, further training and an open team culture in a growing international company. Good English skills and a structured way of working complete your profile.</p>';
+    const item = (id: string, city: string, state: string, stateAbbr: string) => ({
+      title: `Guest Service Agent ${id}`, uniqueID: id, originalURL: `https://careers.marriott.com/job/${id}`, description: body,
+      brandName: 'W Hotels', accountName: 'W Hotel', employmentType: 'Full-Time', customFields: [],
+      locations: [{ city, state, stateAbbr, zipCode: '' }],
+    });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (String(url).includes('/api/get-jobs')) {
+        return new Response(JSON.stringify({
+          jobs: [
+            item('27001', 'Verbier', 'Wallis', 'Walli'),
+            item('27002', 'Luzern', 'Luzern', 'Lucer'),
+            item('27003', 'Genève', 'Genève', 'GE'),
+          ],
+          totalJob: 3,
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      return new Response('<html></html>', { status: 200, headers: { 'set-cookie': 'sid=1; Path=/' } });
+    }));
+
+    const jobs = await fetchAllMarriottJobs();
+    expect(jobs.map((job) => job.canton)).toEqual(['VS', 'LU', 'GE']);
+  }, 20_000);
+});

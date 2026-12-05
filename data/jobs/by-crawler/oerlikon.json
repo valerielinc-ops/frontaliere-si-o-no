@@ -1,7 +1,7 @@
 {
   "crawlerKey": "oerlikon",
-  "assembledAt": "2026-12-04T21:50:45.252Z",
-  "runId": "47428265828",
+  "assembledAt": "2026-12-05T09:44:27.122Z",
+  "runId": "47504055160",
   "jobs": [
     {
       "id": "oerlikon-70e9507b0b14",
@@ -34,7 +34,7 @@
       "url": "https://careers.oerlikon.com/job/Marketing-Specialist/105306-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T21:50:02.444Z",
+      "crawledAt": "2026-12-05T09:44:20.059Z",
       "addressLocality": "Mendrisio, TI",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -77,16 +77,16 @@
       },
       "streetAddress": "Mendrisio, TI",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:50:02.444Z",
+      "validThrough": "2027-02-08T09:44:20.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "oerlikon-13b8c32252ce",
       "slug": "campo-di-prova-tecnico-gn-oerlikon-wohlen",
       "slugByLocale": {
-        "de": "techniker-gn-pruffeld-oerlikon-ch",
         "it": "campo-di-prova-tecnico-gn-oerlikon-wohlen",
         "en": "technician-gn-test-field-oerlikon-wohlen",
+        "de": "techniker-gn-pruffeld-oerlikon-ch",
         "fr": "champ-d-essai-du-technicien-gn-oerlikon-wohlen"
       },
       "company": "Oerlikon",
@@ -111,7 +111,7 @@
       "url": "https://careers.oerlikon.com/job/Techniker-%28gn%29-Pr%C3%BCffeld/104518-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:50:01.778Z",
+      "crawledAt": "2026-12-05T09:44:19.484Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -130,6 +130,21 @@
       "applyUrl": "https://careers.oerlikon.com/job/Techniker-%28gn%29-Pr%C3%BCffeld/104518-en_US",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "techniker-gn-pruffeld-oerlikon-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "techniker-gn-pruffeld-oerlikon-ch"
+        ],
+        "en": [
+          "techniker-gn-pruffeld-oerlikon-ch"
+        ],
+        "fr": [
+          "techniker-gn-pruffeld-oerlikon-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-24T00:08:37.769Z",
       "salaryMin": 72500,
       "salaryMax": 110500,
       "salarySource": "estimated",
@@ -145,23 +160,8 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:50:01.778Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T00:08:37.769Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "techniker-gn-pruffeld-oerlikon-ch"
-        ],
-        "en": [
-          "techniker-gn-pruffeld-oerlikon-ch"
-        ],
-        "fr": [
-          "techniker-gn-pruffeld-oerlikon-ch"
-        ]
-      },
-      "previousSlugs": [
-        "techniker-gn-pruffeld-oerlikon-ch"
-      ]
+      "validThrough": "2027-01-04T09:44:19.484Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "oerlikon-c069cd7605a4",
@@ -194,7 +194,7 @@
       "url": "https://careers.oerlikon.com/job/Technischer-Redakteur-%28gn%29/105119-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:50:01.113Z",
+      "crawledAt": "2026-12-05T09:44:18.933Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -243,7 +243,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:50:01.113Z",
+      "validThrough": "2027-03-04T09:44:18.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,7 +277,7 @@
       "url": "https://careers.oerlikon.com/job/Konstruktionsingenieur-%28gn%29/104466-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:50:00.466Z",
+      "crawledAt": "2026-12-05T09:44:18.366Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -331,7 +331,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:50:00.466Z",
+      "validThrough": "2027-02-20T09:44:18.366Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -365,7 +365,7 @@
       "url": "https://careers.oerlikon.com/job/Project-Manager-%28gn%29/104915-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:49:59.806Z",
+      "crawledAt": "2026-12-05T09:44:17.810Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -414,7 +414,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:49:59.806Z",
+      "validThrough": "2027-02-23T09:44:17.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +448,7 @@
       "url": "https://careers.oerlikon.com/job/Automatiker-%28gn%29-im-Anlagenbau/103438-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:49:59.150Z",
+      "crawledAt": "2026-12-05T09:44:17.149Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:49:59.150Z",
+      "validThrough": "2027-01-04T09:44:17.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +532,7 @@
       "url": "https://careers.oerlikon.com/job/Team-Lead-Electrical-Engineering-%28gn%29/105195-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:49:58.507Z",
+      "crawledAt": "2026-12-05T09:44:16.573Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -581,7 +581,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:49:58.507Z",
+      "validThrough": "2027-01-29T09:44:16.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,7 +615,7 @@
       "url": "https://careers.oerlikon.com/job/Servicetechniker-%28gn%29/104661-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:49:57.846Z",
+      "crawledAt": "2026-12-05T09:44:16.041Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -669,7 +669,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:49:57.846Z",
+      "validThrough": "2027-02-09T09:44:16.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -703,7 +703,7 @@
       "url": "https://careers.oerlikon.com/job/Project-Contract-Manager-%28gn%29/104392-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:49:57.113Z",
+      "crawledAt": "2026-12-05T09:44:15.496Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -748,7 +748,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:49:57.113Z",
+      "validThrough": "2027-01-04T09:44:15.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -782,7 +782,7 @@
       "url": "https://careers.oerlikon.com/job/Inbetriebnahme-%28gn%29-Engineer/104461-en_US",
       "source": "Oerlikon Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:49:56.288Z",
+      "crawledAt": "2026-12-05T09:44:14.817Z",
       "addressLocality": "Wohlen",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -832,7 +832,7 @@
       },
       "streetAddress": "Wohlen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:49:56.288Z",
+      "validThrough": "2027-01-04T09:44:14.817Z",
       "validThroughSource": "last-observed-window"
     }
   ]

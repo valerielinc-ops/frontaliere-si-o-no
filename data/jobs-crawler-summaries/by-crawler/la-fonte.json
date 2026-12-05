@@ -1,67 +1,20 @@
 {
   "key": "la-fonte",
   "label": "La Fonte",
-  "generatedAt": "2026-12-04T21:20:19.222Z",
-  "total": 5,
+  "generatedAt": "2026-12-05T10:04:34.854Z",
+  "total": 3,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 2530,
-  "avgDurationMs": 2530,
+  "removedCount": 2,
+  "unchangedCount": 3,
+  "durationMs": 2097,
+  "avgDurationMs": 2097,
   "durationHistory": [
-    2530
+    2097
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
-    {
-      "title": "Operatrice/tore socioassistenziale 50%-70% presso Fonte 3",
-      "slug": "operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio",
-      "company": "Fondazione La Fonte",
-      "companyKey": "la-fonte",
-      "location": "Neggio",
-      "canton": "TI",
-      "country": "CH",
-      "url": "https://www.lafonte.ch/inizia-con-noi?role=operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio#:~:text=Operatrice%2Ftore%20socioassistenziale%2050%25%2D70%25%20presso%20Fonte%203",
-      "applyUrl": "https://www.lafonte.ch/inizia-con-noi?role=operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio#:~:text=Operatrice%2Ftore%20socioassistenziale%2050%25%2D70%25%20presso%20Fonte%203",
-      "category": "social-services",
-      "sector": "Servizi sociali / Non-profit",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "ENTRY",
-      "source": "la-fonte-crawler",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "sourceLang": "it",
-      "_targetScope": {
-        "canton": "TI",
-        "location": "Lugano"
-      },
-      "crawledAt": "2026-12-04T21:20:07.109Z",
-      "id": "fondazione-la-fonte-c3f68b4580e1",
-      "salaryMin": 34700,
-      "salaryMax": 52500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "addressLocality": "Neggio",
-      "addressRegion": "TI",
-      "postalCode": "6991",
-      "streetAddress": "Neggio",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:20:07.109Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T09:29:15.469Z",
-      "sourceIdentity": "url:https://www.lafonte.ch/inizia-con-noi?role=operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio",
-      "_qualityScore": 94,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 20
-      }
-    },
+  "removedJobs": [
     {
       "title": "Vegliatrice/tore 50%-60% presso Fonte 3",
       "slug": "vegliatrice-tore-50-60-presso-fonte-3-la-fonte-neggio",
@@ -153,6 +106,54 @@
         "translation": 23,
         "completeness": 20
       }
+    }
+  ],
+  "unchangedJobs": [
+    {
+      "title": "Operatrice/tore socioassistenziale 50%-70% presso Fonte 3",
+      "slug": "operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio",
+      "company": "Fondazione La Fonte",
+      "companyKey": "la-fonte",
+      "location": "Neggio",
+      "canton": "TI",
+      "country": "CH",
+      "url": "https://www.lafonte.ch/inizia-con-noi?role=operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio#:~:text=Operatrice%2Ftore%20socioassistenziale%2050%25%2D70%25%20presso%20Fonte%203",
+      "applyUrl": "https://www.lafonte.ch/inizia-con-noi?role=operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio#:~:text=Operatrice%2Ftore%20socioassistenziale%2050%25%2D70%25%20presso%20Fonte%203",
+      "category": "social-services",
+      "sector": "Servizi sociali / Non-profit",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "ENTRY",
+      "source": "la-fonte-crawler",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "sourceLang": "it",
+      "_targetScope": {
+        "canton": "TI",
+        "location": "Lugano"
+      },
+      "crawledAt": "2026-12-05T10:04:25.105Z",
+      "id": "fondazione-la-fonte-c3f68b4580e1",
+      "salaryMin": 34700,
+      "salaryMax": 52500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "addressLocality": "Neggio",
+      "addressRegion": "TI",
+      "postalCode": "6991",
+      "streetAddress": "Neggio",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-04T10:04:25.105Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-06T09:29:15.469Z",
+      "sourceIdentity": "url:https://www.lafonte.ch/inizia-con-noi?role=operatrice-tore-socioassistenziale-50-70-presso-fonte-3-la-fonte-neggio",
+      "_qualityScore": 94,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 20
+      }
     },
     {
       "title": "Stagiaire",
@@ -177,7 +178,7 @@
         "canton": "TI",
         "location": "Lugano"
       },
-      "crawledAt": "2026-12-04T21:20:07.109Z",
+      "crawledAt": "2026-12-05T10:04:25.105Z",
       "id": "fondazione-la-fonte-8ea3b422c946",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -189,7 +190,7 @@
       "firstSeenAt": "2026-05-17T10:35:50.358Z",
       "streetAddress": "Luganese, Malcantone",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:20:07.109Z",
+      "validThrough": "2027-01-04T10:04:25.105Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.lafonte.ch/inizia-con-noi?role=stagiaire-la-fonte-luganese-malcantone",
       "_qualityScore": 92,
@@ -223,7 +224,7 @@
         "canton": "TI",
         "location": "Lugano"
       },
-      "crawledAt": "2026-12-04T21:20:07.109Z",
+      "crawledAt": "2026-12-05T10:04:25.105Z",
       "id": "fondazione-la-fonte-485211a481ee",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -235,7 +236,7 @@
       "addressRegion": "TI",
       "firstSeenAt": "2026-05-17T10:35:50.358Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T21:20:07.109Z",
+      "validThrough": "2027-01-04T10:04:25.105Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.lafonte.ch/inizia-con-noi?role=apprendisti-e-operatori-trici-socioassistenziali-afc-la-fonte-lugano-neggio",
       "_qualityScore": 92,
@@ -247,5 +248,5 @@
       }
     }
   ],
-  "codeCommit": "24d443e78cb8fcab87494a2fefe2e90447ee8bb3"
+  "codeCommit": "49a7bf309c8ae1deca73a3b992c5bfda7a371b11"
 }

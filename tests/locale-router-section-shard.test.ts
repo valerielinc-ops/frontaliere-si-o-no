@@ -24,14 +24,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker, {
+  CORPUS_PAGES_OWNER,
   resetSectionTreeLayoutCacheForTests,
   SECTION_ROUTES,
   SECTION_TREE_FANOUT_SECTIONS,
 } from '../infra/cloudflare-worker/locale-router.js';
-import { useOfflineSectionCutoffOff } from './helpers/offlineSectionCutoffOff';
 import { useShardMirrorOff } from './helpers/shardMirrorOff';
 
-useOfflineSectionCutoffOff();
 useShardMirrorOff();
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — runtime-neutral Worker helper has no separate declarations.
@@ -615,8 +614,11 @@ describe('locale-router Berna-section shard routing', () => {
 // name above. Iterated straight from the real table (named-exported solely
 // for this) instead of a hand-copied list, so a future section addition
 // can't silently go untested.
+// The two editorial sections have no origin host any more: they are rendered
+// from the corpus project pages and are covered by the article-shard block.
+const EDITORIAL_SECTION_NAMES = ['articolifrontaliere', 'articolisvizzera'];
 const REMAINING_SECTION_ROUTES = SECTION_ROUTES.filter(
-  (r: { section: string }) => !['ticino', 'svizzera', 'zurigo'].includes(r.section),
+  (r: { section: string }) => !['ticino', 'svizzera', 'zurigo', ...EDITORIAL_SECTION_NAMES].includes(r.section),
 );
 
 describe('locale-router remaining-section shard routing (all cantons + article hubs)', () => {
@@ -630,7 +632,13 @@ const ARTICLE_SECTION_ROUTES = SECTION_ROUTES.filter(
   (route: { section: string }) => ['articolifrontaliere', 'articolisvizzera'].includes(route.section),
 );
 
-describe.each(ARTICLE_SECTION_ROUTES)('article shard $prefix', ({ prefix }: { prefix: string }) => {
+describe.each(ARTICLE_SECTION_ROUTES)('article shard $prefix', ({ prefix, section, locale }: { prefix: string; section: string; locale: string }) => {
+  it('is rendered from the corpus project pages, never from an origin-* host', async () => {
+    await worker.fetch(new Request(`${APEX}${prefix}/some-page/`), {}, ctx);
+    expect(lastUpstreamHost).toBe(`${CORPUS_PAGES_OWNER}.github.io`);
+    expect(lastUpstreamPath).toBe(`/frontaliere-${section}-${locale}${prefix}/some-page/`);
+  });
+
   it.each(['GET', 'HEAD'])('caches a missing article for at most one minute (%s)', async (method) => {
     upstreamHandler = () => new Response(null, { status: 404 });
     const response = await worker.fetch(new Request(`${APEX}${prefix}/pending-article/`, { method }), {}, ctx);
@@ -639,9 +647,9 @@ describe.each(ARTICLE_SECTION_ROUTES)('article shard $prefix', ({ prefix }: { pr
     expect(response.headers.get('Cache-Control')).toBe('public, max-age=60, s-maxage=60');
     const originRequest = vi.mocked(fetch).mock.calls.find(([input]) =>
       input instanceof Request && input.url.includes('/pending-article/'));
-    expect(originRequest?.[1]).toMatchObject({
-      cf: { cacheTtlByStatus: { '200-299': 7200, '400-427': 60 } },
-    });
+    // The corpus project pages are read uncached at the edge (cache: no-store),
+    // so the one-minute negative lifetime above is what the apex stamps.
+    expect(originRequest?.[1]).toMatchObject({ cache: 'no-store' });
   });
 });
 

@@ -18,13 +18,19 @@ import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
 import {
+  getExpiredArchiveRows,
   getHomeNewJobsBlocks,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
   staticPagesFlushed,
 } from './shared/buildSignals';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
-import { applyHomeNewJobsBlock, type HomeNewJobsOutcome } from './shared/homeNewJobs';
+import {
+  applyHomeExpiredArchiveLink,
+  applyHomeNewJobsBlock,
+  renderHomeExpiredArchiveLink,
+  type HomeNewJobsOutcome,
+} from './shared/homeNewJobs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 
@@ -38,6 +44,18 @@ export function patchHomeFile(indexPath: string, block: string): HomeNewJobsOutc
   if (!fs.existsSync(indexPath)) return 'missing-file';
   const html = fs.readFileSync(indexPath, 'utf-8');
   const { html: next, outcome } = applyHomeNewJobsBlock(html, block);
+  if (next !== html) fs.writeFileSync(indexPath, next, 'utf-8');
+  return outcome;
+}
+
+/**
+ * Patch one homepage root with the expired-archive link (or remove a stale one
+ * when `link` is ''). Exported for tests.
+ */
+export function patchHomeArchiveLink(indexPath: string, link: string): HomeNewJobsOutcome | 'missing-file' {
+  if (!fs.existsSync(indexPath)) return 'missing-file';
+  const html = fs.readFileSync(indexPath, 'utf-8');
+  const { html: next, outcome } = applyHomeExpiredArchiveLink(html, link);
   if (next !== html) fs.writeFileSync(indexPath, next, 'utf-8');
   return outcome;
 }
@@ -63,7 +81,23 @@ export function homeNewJobsPlugin(rootDir: string): Plugin {
         outcome: patchHomeFile(homeIndexPath(distDir, locale), blocks[locale] ?? ''),
       }));
       console.log(`\x1b[36m[home-new-jobs]\x1b[0m ${results.map((r) => `${r.locale}=${r.outcome}`).join(' ')}`);
-      const failures = results.filter((r) => r.outcome === 'missing-file' || r.outcome === 'no-anchor');
+      // BFS-1: the language homes (EN/DE/FR) link the expired-jobs archive index
+      // when that language has an archive. The IT home never does (no archive is
+      // emitted for IT); a language without rows has no index, so no link.
+      const archiveRows = getExpiredArchiveRows();
+      const archiveResults = (['en', 'de', 'fr'] as const)
+        .filter((locale) => shouldEmitLocale(locale) && archiveRows !== null)
+        .map((locale) => ({
+          locale,
+          outcome: patchHomeArchiveLink(
+            homeIndexPath(distDir, locale),
+            (archiveRows?.[locale]?.length ?? 0) > 0 ? renderHomeExpiredArchiveLink(locale) : '',
+          ),
+        }));
+      if (archiveResults.length > 0) {
+        console.log(`\x1b[36m[home-new-jobs]\x1b[0m archive link ${archiveResults.map((r) => `${r.locale}=${r.outcome}`).join(' ')}`);
+      }
+      const failures = [...results, ...archiveResults].filter((r) => r.outcome === 'missing-file' || r.outcome === 'no-anchor');
       if (failures.length > 0) {
         throw new Error(
           `[home-new-jobs] ${failures.map((r) => `${r.locale}=${r.outcome}`).join(', ')}: ` +

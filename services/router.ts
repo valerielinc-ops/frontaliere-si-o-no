@@ -114,6 +114,7 @@ import {
   parseAustrianBorderMunicipalityHubPath,
   parseAustrianBorderMunicipalityPath,
 } from '../build-plugins/austrianBorderMunicipalityData';
+import { parseExpiredArchivePath } from '../build-plugins/shared/expiredArchiveIndex';
 import {
   COST_OF_LIVING_LANDING_ROUTES,
   isCostOfLivingLandingPath,
@@ -2611,6 +2612,19 @@ export function parsePath(pathname: string): ParseResult {
    const parsed = parseAustrianBorderMunicipalityPath(pathname);
    if (parsed) {
      return { route: { activeTab: 'vita', staticOverlay: true }, locale: parsed.locale as Locale };
+   }
+ }
+
+ // Expired-jobs archive (BFS-1, build-plugins/expiredArchiveIndexPlugin.ts):
+ // the index, the canton x month pages and the empty-group bridges
+ // (/en/expired-jobs-archive/zh/2026-11/ and the DE/FR twins) are real HTML on
+ // disk. Without staticOverlay the SPA falls through to notFoundPath on hydrate
+ // and replaces the archive with the 404 screen. Routed to the job board, whose
+ // archive of postings these pages are, with no job slug.
+ {
+   const parsed = parseExpiredArchivePath(pathname);
+   if (parsed) {
+     return { route: { activeTab: 'job-board', jobBoardCanton: 'TI', staticOverlay: true }, locale: parsed.locale as Locale };
    }
  }
 
