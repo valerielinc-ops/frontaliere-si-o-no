@@ -20,7 +20,7 @@
  * to that tmp dir, then write controlled slice files there.
  */
 
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import {
   mkdtempSync,
   mkdirSync,
@@ -29,6 +29,7 @@ import {
   utimesSync,
   cpSync,
   existsSync,
+  chmodSync,
   readFileSync,
   realpathSync,
 } from 'node:fs';
@@ -48,6 +49,8 @@ let computeAssembleCacheKey;
 let shouldSkipSlugReconciliation;
 let isAssembleCacheManifestValid;
 let assembleOutputCacheVersion;
+let assembleJobsDataset;
+let repairOffensiveExpiredSlices;
 
 beforeAll(async () => {
   // Build a minimal repo-shaped tmp dir so the script's `ROOT = path.resolve(__dirname, '..')`
@@ -118,6 +121,8 @@ beforeAll(async () => {
   shouldSkipSlugReconciliation = mod.shouldSkipSlugReconciliation;
   isAssembleCacheManifestValid = mod.isAssembleCacheManifestValid;
   assembleOutputCacheVersion = mod.ASSEMBLE_OUTPUT_CACHE_VERSION;
+  assembleJobsDataset = mod.assembleJobsDataset;
+  repairOffensiveExpiredSlices = mod.repairOffensiveExpiredSlices;
 });
 
 afterAll(() => {
@@ -415,5 +420,197 @@ describe('isAssembleCacheManifestValid', () => {
     expect(isAssembleCacheManifestValid([], expected)).toBe(false);
     expect(isAssembleCacheManifestValid({ ...manifest, fileCount: 4.5 }, expected)).toBe(false);
     expect(isAssembleCacheManifestValid({ ...manifest, snapshotFiles: ['jobs.json', 'unknown.json'] }, expected)).toBe(false);
+  });
+});
+
+// K7c: the cache restores the assembled aggregates but not the expired slices
+// that a full run repaired in place; the deploy ships those slices to the
+// soft-landing pages and `sitemap-jobs-expired-*`. Fixtures are invented and
+// follow the shape of the K7b cases (harmless source title, bad translation).
+describe('offensive_repair on expired slices when assemble-jobs hits its cache', () => {
+  const SLICE = 'data/jobs/expired/by-crawler/k7c-sample.json';
+  const CLEAN_SLICE = 'data/jobs/expired/by-crawler/k7c-clean.json';
+  const code = path.join('scripts', 'lib', 'offensive-term-guard.mjs');
+
+  function expiredRecord(overrides = {}) {
+    return {
+      id: 'k7c-sample-aaaa00000001',
+      title: 'Aiuto muratore',
+      slug: 'aiuto-muratore-sample-sa-lugano-e09d893f',
+      company: 'Sample SA',
+      companyKey: 'k7c-sample',
+      location: 'Lugano',
+      addressLocality: 'Lugano',
+      sourceLang: 'it',
+      expiredAt: '2026-10-01T00:00:00.000Z',
+      titleByLocale: { it: 'Aiuto muratore', en: 'Murder aid', de: 'Mordbeihilfe', fr: 'Aide au meurtre' },
+      slugByLocale: {
+        it: 'aiuto-muratore-sample-sa-lugano-e09d893f',
+        en: 'murder-aid-sample-sa-lugano-ee236903',
+        de: 'mordbeihilfe-sample-sa-lugano-45708d8b',
+        fr: 'aide-au-meurtre-sample-sa-lugano-06f025bc',
+      },
+      ...overrides,
+    };
+  }
+
+  function seedExpiredSlices() {
+    writeSlice(SLICE, JSON.stringify([expiredRecord()]));
+    writeSlice(CLEAN_SLICE, JSON.stringify([expiredRecord({
+      id: 'k7c-clean-aaaa00000002',
+      slug: 'customer-analytics-officer-sample-sa-lugano',
+      title: 'Customer Analytics Officer',
+      titleByLocale: { it: 'Customer Analytics Officer', en: 'Customer Analytics Officer' },
+      slugByLocale: { it: 'customer-analytics-officer-sample-sa-lugano', en: 'customer-analytics-officer-sample-sa-lugano' },
+    })]));
+  }
+
+  function seedCache() {
+    const { inputFingerprint, cacheKey, includeTranslationHeld } = computeAssembleCacheKey({});
+    const dir = path.join(tmpRoot, '.cache', 'assemble-jobs', cacheKey);
+    mkdirSync(dir, { recursive: true });
+    const files = ['jobs.json', 'jobs-meta.json', 'expired-jobs.json', 'jobs-crawler-summaries.json'];
+    for (const name of files) writeFileSync(path.join(dir, name), name === 'jobs-meta.json' ? '{}' : '[]', 'utf8');
+    writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify({
+      inputFingerprint,
+      cacheKey,
+      outputCacheVersion: assembleOutputCacheVersion,
+      nodeMajor: process.versions.node.split('.')[0],
+      includeTranslationHeld,
+      withStats: false,
+      withSummaries: true,
+      withExpired: true,
+      projectionOnly: false,
+      snapshotFiles: files,
+      offensiveRepair: { records: 7, slugs: 11 },
+      fileCount: files.length,
+    }), 'utf8');
+  }
+
+  function cleanup() {
+    for (const rel of [SLICE, CLEAN_SLICE, '.cache', 'data/jobs.json', 'data/jobs-meta.json', 'data/expired-jobs.json', 'data/jobs-crawler-summaries.json', 'public']) {
+      rmSync(path.join(tmpRoot, rel), { recursive: true, force: true });
+    }
+  }
+
+  it('repairs a stale expired slice, with a one-hop redirect from every old slug', () => {
+    seedExpiredSlices();
+    try {
+      const cleanBefore = readFileSync(path.join(tmpRoot, CLEAN_SLICE), 'utf8');
+      const result = repairOffensiveExpiredSlices();
+      expect(result).toMatchObject({ slices: 1, records: 1, slugs: 3 });
+      const [job] = JSON.parse(readFileSync(path.join(tmpRoot, SLICE), 'utf8'));
+      for (const locale of ['en', 'de', 'fr']) {
+        expect(job.slugByLocale[locale]).toBe('aiuto-muratore-sample-sa-lugano-e09d893f');
+        expect(job.previousSlugsByLocale[locale]).not.toContain(job.slugByLocale[locale]);
+      }
+      expect(job.previousSlugsByLocale.en).toContain('murder-aid-sample-sa-lugano-ee236903');
+      expect(job.previousSlugsByLocale.de).toContain('mordbeihilfe-sample-sa-lugano-45708d8b');
+      expect(job.previousSlugsByLocale.fr).toContain('aide-au-meurtre-sample-sa-lugano-06f025bc');
+      // a clean slice is left byte-identical, and a second pass is a no-op
+      expect(readFileSync(path.join(tmpRoot, CLEAN_SLICE), 'utf8')).toBe(cleanBefore);
+      expect(repairOffensiveExpiredSlices()).toMatchObject({ slices: 0, records: 0, slugs: 0 });
+    } finally {
+      cleanup();
+    }
+  });
+
+  it('a cache HIT repairs the expired slices and prints the offensive_repair line', async () => {
+    seedExpiredSlices();
+    const logs: string[] = [];
+    const logSpy = vi.spyOn(console, 'log').mockImplementation((...args) => { logs.push(args.join(' ')); });
+    try {
+      seedCache();
+
+      await assembleJobsDataset();
+
+      const out = logs.join('\n');
+      expect(out).toContain('assemble-jobs cache HIT');
+      expect(out).toContain('offensive_repair (cache hit, expired slices): 1 records, 3 slugs in 1 slices');
+      expect(out).toContain('offensive_repair: 7 records, 11 slugs');
+      const [job] = JSON.parse(readFileSync(path.join(tmpRoot, SLICE), 'utf8'));
+      expect(job.slugByLocale.fr).toBe('aiuto-muratore-sample-sa-lugano-e09d893f');
+      expect(job.previousSlugsByLocale.fr).toContain('aide-au-meurtre-sample-sa-lugano-06f025bc');
+    } finally {
+      logSpy.mockRestore();
+      cleanup();
+    }
+  });
+
+  it('a write failure on an expired slice during a cache HIT rejects assembleJobsDataset', async () => {
+    seedExpiredSlices();
+    const sliceDir = path.dirname(path.join(tmpRoot, SLICE));
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      seedCache();
+      // A read-only directory makes the atomic rewrite of the slice fail.
+      chmodSync(sliceDir, 0o555);
+      let writable = true;
+      try { writeFileSync(path.join(sliceDir, '.probe'), ''); rmSync(path.join(sliceDir, '.probe')); } catch { writable = false; }
+      if (writable) return; // running as root: permissions cannot be enforced
+      await expect(assembleJobsDataset()).rejects.toThrow(/offensive_repair: cannot persist expired slice k7c-sample\.json/);
+      // nothing was published: the slice still carries the old slug
+      const [job] = JSON.parse(readFileSync(path.join(tmpRoot, SLICE), 'utf8'));
+      expect(job.slugByLocale.fr).toBe('aide-au-meurtre-sample-sa-lugano-06f025bc');
+    } finally {
+      chmodSync(sliceDir, 0o755);
+      logSpy.mockRestore();
+      warnSpy.mockRestore();
+      cleanup();
+    }
+  });
+
+  it('an unreadable expired slice during a cache HIT rejects instead of being skipped', async () => {
+    seedExpiredSlices();
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      seedCache();
+      await expect(assembleJobsDataset()).resolves.toBeUndefined();
+      writeSlice(SLICE, '{ not json');
+      expect(() => repairOffensiveExpiredSlices()).toThrow(/k7c-sample\.json is unreadable or not an array/);
+    } finally {
+      logSpy.mockRestore();
+      cleanup();
+    }
+  });
+
+  it('is idempotent: a second pass changes no byte and a second HIT prints no new repair', async () => {
+    seedExpiredSlices();
+    const logs: string[] = [];
+    const logSpy = vi.spyOn(console, 'log').mockImplementation((...args) => { logs.push(args.join(' ')); });
+    try {
+      seedCache();
+      await assembleJobsDataset();
+      const afterFirst = readFileSync(path.join(tmpRoot, SLICE), 'utf8');
+      expect(repairOffensiveExpiredSlices()).toMatchObject({ slices: 0, records: 0, slugs: 0 });
+      expect(readFileSync(path.join(tmpRoot, SLICE), 'utf8')).toBe(afterFirst);
+      // The repair changed the slice bytes after the key was computed, so the
+      // key of the NEXT process differs: seed that cache and hit it again.
+      logs.length = 0;
+      seedCache();
+      await assembleJobsDataset();
+      const out = logs.join('\n');
+      expect(out).toContain('assemble-jobs cache HIT');
+      expect(out).not.toContain('offensive_repair (cache hit, expired slices)');
+      expect(readFileSync(path.join(tmpRoot, SLICE), 'utf8')).toBe(afterFirst);
+    } finally {
+      logSpy.mockRestore();
+      cleanup();
+    }
+  });
+
+  it('the cache key moves when the repair logic changes', () => {
+    const guard = path.join(tmpRoot, code);
+    expect(listAssembleCodeClosure()).toContain(realpathSync(guard));
+    const original = readFileSync(guard, 'utf8');
+    const before = computeAssembleCacheKey({}).cacheKey;
+    try {
+      writeFileSync(guard, `${original}\n// touched\n`, 'utf8');
+      expect(computeAssembleCacheKey({}).cacheKey).not.toEqual(before);
+    } finally {
+      writeFileSync(guard, original, 'utf8');
+    }
+    expect(computeAssembleCacheKey({}).cacheKey).toEqual(before);
   });
 });
