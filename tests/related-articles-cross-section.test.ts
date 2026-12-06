@@ -139,6 +139,56 @@ describe('relevance: specific subject, not the skeleton of a templated title', (
     expect(pickCrossSectionRelated(source('ottico'), templated)).toEqual([]);
   });
 
+  it('filters a title template repeated throughout a five-document locale pool', () => {
+    expect(pickCrossSectionRelated(source('ottico'), templated.slice(0, 5))).toEqual([]);
+  });
+
+  it('filters five copies of the same headline when only the template is shared', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => filler(i, templated[0].locales.it!.title));
+    expect(pickCrossSectionRelated(source('ottico'), copies)).toEqual([]);
+  });
+
+  it('requires evidence outside a repeated headline even with a shared title entity', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => national({
+      articleId: `health-${i}`, href: `/blog/health-${i}/`,
+    }));
+    expect(pickCrossSectionRelated(cantonSource, copies)).toHaveLength(1);
+    const sourceWithoutIndependentContext = { ...cantonSource, excerpt: cantonSource.title };
+    expect(pickCrossSectionRelated(sourceWithoutIndependentContext, copies)).toEqual([]);
+  });
+
+  it('uses the same excerpt evidence for typographic variants of a repeated headline', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => national({
+      articleId: `health-${i}`, href: `/blog/health-${i}/`,
+      title: i === 0 ? 'Cassa malati frontalieri — la franchigia giusta  nel 2027!' : undefined,
+    }));
+    expect(pickCrossSectionRelated(cantonSource, copies)).toHaveLength(1);
+    expect(pickCrossSectionRelated({ ...cantonSource, excerpt: cantonSource.title }, copies)).toEqual([]);
+  });
+
+  it('does not count a word covered by a title entity as independent excerpt evidence', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => national({
+      articleId: `health-${i}`, href: `/blog/health-${i}/`,
+      title: 'Cassa malati frontalieri: scegliere la franchigia assicurativa',
+    }));
+    for (const candidate of copies) candidate.locales.it!.excerpt = 'Cassa.';
+    const src = { ...cantonSource, title: 'Cassa malati in Ticino: la franchigia assicurativa', excerpt: 'Cassa.' };
+    expect(pickCrossSectionRelated(src, copies)).toEqual([]);
+  });
+
+  it('treats a shared subject in one document as evidence rather than a template', () => {
+    const topic = 'Cassa malati: fisioterapia riabilitativa';
+    const src = { ...cantonSource, title: topic, excerpt: undefined };
+    expect(pickCrossSectionRelated(src, [filler(0, topic)]).map((link) => link.articleId)).toEqual(['pool-0']);
+  });
+
+  it('retains a subject shared by only part of a five-document locale pool', () => {
+    const topic = 'Cassa malati: fisioterapia riabilitativa';
+    const src = { ...cantonSource, title: topic, excerpt: undefined };
+    const unrelated = templated.slice(0, 4);
+    expect(pickCrossSectionRelated(src, [...unrelated, filler(99, topic)]).map((link) => link.articleId)).toEqual(['pool-99']);
+  });
+
   it('retains the terms of a minority topic in the locale pool', () => {
     const topic = 'Cassa malati: fisioterapia riabilitativa';
     const cluster = Array.from({ length: 12 }, (_, i) => filler(i, topic));

@@ -557,6 +557,7 @@ function relativeTemplateDocumentFrequencyCeiling(documentCount: number, ratio: 
   const prevalenceLimit = 1 / (1 + (documentCount / TEMPLATE_PREVALENCE_SCALE) ** TEMPLATE_PREVALENCE_DECAY);
   return Math.max(Math.ceil(documentCount * ratio), Math.ceil(documentCount * prevalenceLimit) + 1);
 }
+
 /**
  * Tokens shared anywhere (title, tags, excerpt) that must corroborate a title
  * match: a single shared word in the titles, with nothing else in common, is
@@ -593,6 +594,12 @@ interface LocaleIndex {
   templateTokens: Set<string>;
   /** The same for the tokens of the whole context (title, tags, excerpt). */
   templateContext: Set<string>;
+  /** One repeatedly observed headline in a pool whose frequency limit was capped. */
+  repeatedHeadline: boolean;
+}
+
+function boundedTemplateFrequencyCeiling(documentCount: number, ceiling: number): number {
+  return Math.max(2, Math.min(documentCount, ceiling));
 }
 
 const localeIndexes = new WeakMap<readonly CrossSectionCandidate[], Map<CrossSectionLocale, LocaleIndex>>();
@@ -628,17 +635,30 @@ function indexFor(candidates: readonly CrossSectionCandidate[], locale: CrossSec
     }
     for (const token of profile.contextTokens) contextDf.set(token, (contextDf.get(token) ?? 0) + 1);
   }
-  const ceiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_TEMPLATE_DF_RATIO);
+  const rawCeiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_TEMPLATE_DF_RATIO);
+  const ceiling = boundedTemplateFrequencyCeiling(docs.length, rawCeiling);
   const templateTokens = new Set<string>();
   for (const [token, df] of tokenDf) if (df >= ceiling) templateTokens.add(token);
   // Excerpts are long prose: their ordinary words are common, so the ceiling for the
   // corroborating context is wider than the one for title tokens.
-  const contextCeiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_CONTEXT_DF_RATIO);
+  const rawContextCeiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_CONTEXT_DF_RATIO);
+  const contextCeiling = boundedTemplateFrequencyCeiling(docs.length, rawContextCeiling);
   const templateContext = new Set<string>();
   for (const [token, df] of contextDf) if (df >= contextCeiling) templateContext.add(token);
-  const index = { docs, postings, templateTokens, templateContext };
+  const firstHeadline = docs.length >= 2 && (ceiling < rawCeiling || contextCeiling < rawContextCeiling)
+    ? tokenize(docs[0].version.title).join(' ')
+    : '';
+  const repeatedHeadline = firstHeadline !== ''
+    && docs.every(({ version }) => tokenize(version.title).join(' ') === firstHeadline);
+  const index = { docs, postings, templateTokens, templateContext, repeatedHeadline };
   perLocale.set(locale, index);
   return index;
+}
+
+function passesCrossSectionFloor(result: ReturnType<typeof scoreSharedKeywords>): boolean {
+  return result.score >= CROSS_SECTION_MIN_SCORE && result.anchored && result.tokenCount >= 1
+    && result.contextCount >= CROSS_SECTION_MIN_CONTEXT_TOKENS
+    && (result.titleEntity || (result.tokenCount >= 2 && result.score >= CROSS_SECTION_STRONG_SCORE));
 }
 
 /**
@@ -665,14 +685,29 @@ export function pickCrossSectionRelated(
   for (const id of sourceProfile.entities.keys()) for (const at of index.postings.get(`e:${id}`) ?? []) touched.add(at);
   for (const token of specific.keys()) for (const at of index.postings.get(`t:${token}`) ?? []) touched.add(at);
 
+  const sourceTitleTokens = index.repeatedHeadline ? new Set(tokenize(source.title)) : null;
+  const independentSourceTerms = sourceTitleTokens
+    ? [...profileOf(source.locale, { title: '', excerpt: source.excerpt }).contextTokens]
+      .filter((token) => !sourceTitleTokens.has(token))
+    : [];
   const scored: Array<CrossSectionLink & { date: string }> = [];
   for (const at of touched) {
     const { candidate: c, version, profile } = index.docs[at];
     if (c.section === source.section) continue;
-    const result = scoreSharedKeywords(sourceProfile, profile);
-    if (result.score < CROSS_SECTION_MIN_SCORE || !result.anchored || result.tokenCount < 1) continue;
-    if (result.contextCount < CROSS_SECTION_MIN_CONTEXT_TOKENS) continue;
-    if (!result.titleEntity && !(result.tokenCount >= 2 && result.score >= CROSS_SECTION_STRONG_SCORE)) continue;
+    let result = scoreSharedKeywords(sourceProfile, profile);
+    if (!passesCrossSectionFloor(result)) {
+      if (independentSourceTerms.length === 0 || !version.excerpt || !result.titleEntity) continue;
+      // Repeated identical headlines alone cannot distinguish a template from
+      // a genuinely shared topic. Require a shared term in both excerpts
+      // outside those headlines, as well as an entity in both titles.
+      const targetExcerpt = profileOf(source.locale, { title: '', excerpt: version.excerpt });
+      const targetTitleTokens = new Set(tokenize(version.title));
+      const corroborated = independentSourceTerms.some((token) =>
+        targetExcerpt.contextTokens.has(token) && !targetTitleTokens.has(token));
+      if (!corroborated) continue;
+      result = scoreSharedKeywords(full, profile);
+      if (!passesCrossSectionFloor(result)) continue;
+    }
     scored.push({
       articleId: c.articleId,
       section: c.section,
