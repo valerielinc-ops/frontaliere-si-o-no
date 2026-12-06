@@ -102,9 +102,12 @@ function isNumberedListRun(line, leading, inlineMarkers) {
     if (Number.parseInt(literal, 10) !== firstNumber + index || literal.at(-1) !== delimiter) return false;
     if (delimiter !== '.') return true;
     const entry = line.slice(marker.index + marker.length, markers[index + 1]?.index);
-    const words = entry.match(/\p{L}+/gu) || [];
+    // Parenthetical labels such as "Frist Ende" annotate dates; they are not
+    // evidence that a dotted date range is a list of translated entries.
+    const dateRelevantEntry = entry.replace(/\([^)]*\)/gu, ' ').trimStart();
+    const words = dateRelevantEntry.match(/\p{L}+/gu) || [];
     // Date punctuation ends the month token; a compound such as «März-Launch» does not.
-    const [firstToken] = entry.split(/[\s.,;:!?()[\]]/u, 1);
+    const [firstToken] = dateRelevantEntry.split(/[\s.,;:!?()[\]]/u, 1);
     // A span with a shared month can also start with just a range separator.
     return !MONTH_WORD_RE.test(firstToken)
       && words.some((word) => !DATE_RANGE_WORD_RE.test(word) && !MONTH_WORD_RE.test(word));
