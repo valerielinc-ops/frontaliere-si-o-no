@@ -173,8 +173,7 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:12:11.839Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "sulzer-4e522629e0c6",
@@ -597,8 +596,7 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://sulzer.wd502.myworkdayjobs.com/en-us/sulzerjobs/job/winterthur/digital-internal-communications-working-student--trainee-_jr105047",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:12:12.685Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-05T22:12:12.685Z"
     }
   ]
 }

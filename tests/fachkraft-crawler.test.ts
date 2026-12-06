@@ -892,6 +892,37 @@ describe('fachkraft.ch GmbH crawler parser', () => {
       })).rejects.toThrow(/detail/i);
     });
 
+    it('publishes the Fachkraft form URL only when the posting reference proves the link', async () => {
+      const title = 'Holzbau Planer Spezialprojekte';
+      const slug = 'holzbau-planer-spezialprojekte-456';
+      const vacancyUrl = `https://www.fachkraft.ch/stellen/${slug}/`;
+      const expected = 'https://www.fachkraft.ch/bewerbung-handwerker/?job-id=621-DEMO';
+      const html = detailHtml({ title, description: words(50), datePosted: '2025-01-15' }).replace('</body>', `
+        <section class="ff-detail-page">
+          <div class="ff-detail__job-internal-job-id"><strong>Referenz</strong><p>621</p></div>
+          <ul class="ff-sidebar__actions">
+            <li><a href="/bewerbung-handwerker/">Jetzt bewerben</a></li>
+            <li><a href="/bewerbung-handwerker/?job-id=621-DEMO"><span>Jetzt bewerben!</span></a></li>
+          </ul>
+        </section></body>`);
+      for (const [body, applyUrl] of [
+        [html, expected],
+        [html.replace('621-DEMO', '622-DEMO'), vacancyUrl],
+        [html.replace('621-DEMO', '621-DEMO&amp;job-id=621-OTHER'), vacancyUrl],
+        [html.replace('href="/bewerbung-handwerker/?', 'href="https://elsewhere.test/bewerbung-handwerker/?'), vacancyUrl],
+      ]) {
+        clearPoliteFetchStateForTests();
+        const fetchImpl = async (target: string) => {
+          if (target.endsWith('/robots.txt')) return new Response('', { status: 200 });
+          if (target === vacancyUrl) return new Response(body, { status: 200 });
+          return new Response(listingHtml(listingCard({ title, path: slug })), { status: 200 });
+        };
+        const jobs = await fetchAllFachkraftJobs({ ...runtimeOptions, fetchImpl, existingJobs: [] });
+        expect(jobs).toHaveLength(1);
+        expect(jobs[0]).toMatchObject({ url: vacancyUrl, applyUrl });
+      }
+    });
+
     it('publishes only source descriptions at or above 50 words and accounts for soft landings', async () => {
       const goodTitle = 'Polymechaniker/in';
       const thinTitle = 'Montage-Elektriker/in';

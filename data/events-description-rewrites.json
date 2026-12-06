@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-06T16:55:29.987Z",
+  "generatedAt": "2026-12-06T19:24:34.521Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -29588,6 +29588,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T19:24:23.754Z"
     },
+    "guidle:A2wtPVy::e3974fb90bfabc5cdf0ab652b1a16eaa1019f71641bf08950f07e5d5fbb4a358": {
+      "id": "guidle:A2wtPVy",
+      "sourceDescriptionHash": "e3974fb90bfabc5cdf0ab652b1a16eaa1019f71641bf08950f07e5d5fbb4a358",
+      "description": "L’appuntamento pasquale si svolge al Panoramaplatz di Grindelwald. Vi si trovano bancarelle di esercenti del posto, prodotti regionali e un servizio di ristorazione.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento pasquale si svolge al Panoramaplatz di Grindelwald. Vi si trovano bancarelle di esercenti del posto, prodotti regionali e un servizio di ristorazione.",
+        "en": "The Easter market is held at Panoramaplatz in Grindelwald. Its stalls bring together local sellers and regional foods, with catering also available.",
+        "de": "Der Markt zu Ostern findet auf dem Panoramaplatz in Grindelwald statt. An den Ständen werden Erzeugnisse aus der Region angeboten; zudem gibt es eine Festwirtschaft.",
+        "fr": "Le marché pascal prend place au Panoramaplatz, à Grindelwald. Des vendeurs locaux proposent des produits du terroir, et un service de restauration est également proposé."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:34:35.562Z"
+    },
     "guidle:A2wU1ZU::baa0801f15de289dc722850222677f8a917aeb6cc7d16e3214a0db0a8a55d117": {
       "id": "guidle:A2wU1ZU",
       "sourceDescriptionHash": "baa0801f15de289dc722850222677f8a917aeb6cc7d16e3214a0db0a8a55d117",
@@ -29727,6 +29741,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T15:27:54.707Z"
+    },
+    "guidle:A33EGge::5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b": {
+      "id": "guidle:A33EGge",
+      "sourceDescriptionHash": "5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b",
+      "description": "Il pomeriggio è dedicato a lavori manuali tessili, tra cui maglia, uncinetto, cucito, riparazioni e intrecci. Si possono preparare manufatti per un bazar benefico oppure seguire un progetto personale, chiedendo supporto quando serve; i materiali restano a carico di chi li utilizza.",
+      "descriptionByLocale": {
+        "it": "Il pomeriggio è dedicato a lavori manuali tessili, tra cui maglia, uncinetto, cucito, riparazioni e intrecci. Si possono preparare manufatti per un bazar benefico oppure seguire un progetto personale, chiedendo supporto quando serve; i materiali restano a carico di chi li utilizza.",
+        "en": "The afternoon focuses on textile crafts such as knitting, crochet, sewing, mending and knotting. Participants can make items for a charity bazaar or work on personal projects, with help available when needed and materials paid for individually.",
+        "de": "Im Zentrum stehen textile Handarbeiten wie Strick-, Häkel- und Näharbeiten sowie Reparieren und Knüpfen. Die Arbeiten können für einen Basar mit gemeinnützigem Zweck entstehen oder einem eigenen Vorhaben gelten; bei Schwierigkeiten ist Unterstützung möglich, während die Materialkosten selbst getragen werden.",
+        "fr": "L’après-midi porte sur des travaux manuels liés au textile : tricot, crochet, couture, réparations et nouage. Les objets réalisés peuvent être destinés à un bazar au profit d’une bonne cause ou relever d’un projet personnel, avec de l’aide possible en cas de difficulté et les matériaux à la charge de chacun."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:32:57.757Z"
     },
     "guidle:A33XV1M::94c7c1bc07f579e988d07ba9c595d67425bca24347330f5664420a7e96848aac": {
       "id": "guidle:A33XV1M",
@@ -38436,6 +38464,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-23T14:15:17.340Z"
     },
+    "guidle:Aay4Z3E::cb312df95ba2a9f06bb997e81de005b1c44e8d0f8af7d02710ba09535e3b4c0c": {
+      "id": "guidle:Aay4Z3E",
+      "sourceDescriptionHash": "cb312df95ba2a9f06bb997e81de005b1c44e8d0f8af7d02710ba09535e3b4c0c",
+      "description": "Un brunch vegano è servito a bordo di un’imbarcazione con partenza da Schaffhausen. L’evento unisce una gita sul Reno a un pasto vegano.",
+      "descriptionByLocale": {
+        "it": "Un brunch vegano è servito a bordo di un’imbarcazione con partenza da Schaffhausen. L’evento unisce una gita sul Reno a un pasto vegano.",
+        "en": "A vegan brunch is served aboard a boat departing from Schaffhausen. The event combines a boat trip on the Rhine with vegan food.",
+        "de": "Auf einem Schiff ab Schaffhausen wird ein veganer Brunch angeboten. Die Veranstaltung verbindet eine Fahrt auf dem Rhein mit veganer Küche.",
+        "fr": "Un brunch végétalien est proposé à bord d’un bateau au départ de Schaffhouse. L’événement associe une excursion sur le Rhin à un repas végétalien."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:23:20.182Z"
+    },
     "guidle:AAZic7b::b491055b30fa36607c8e0ca52661a38881ea80a838b70dd1d8179e8a97e408fa": {
       "id": "guidle:AAZic7b",
       "sourceDescriptionHash": "b491055b30fa36607c8e0ca52661a38881ea80a838b70dd1d8179e8a97e408fa",
@@ -44918,6 +44960,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T08:39:08.340Z"
     },
+    "guidle:Adx4nVJ::17bd95e16d027c5ea0ea4d7ff5e358f60c238bb7226c0dc3985a5292ac253929": {
+      "id": "guidle:Adx4nVJ",
+      "sourceDescriptionHash": "17bd95e16d027c5ea0ea4d7ff5e358f60c238bb7226c0dc3985a5292ac253929",
+      "description": "A Weinfelden, nel Canton Turgovia, si svolge una fiera dedicata al vino e al piacere gastronomico. L’evento rientra nella categoria delle fiere commerciali.",
+      "descriptionByLocale": {
+        "it": "A Weinfelden, nel Canton Turgovia, si svolge una fiera dedicata al vino e al piacere gastronomico. L’evento rientra nella categoria delle fiere commerciali.",
+        "en": "Weinfelden in the canton of Thurgau hosts a fair devoted to wine and culinary enjoyment. The event is classified as a trade fair.",
+        "de": "In Weinfelden im Kanton Thurgau findet eine Messe rund um Wein und Genuss statt. Die Veranstaltung ist als Gewerbemesse eingeordnet.",
+        "fr": "Une foire consacrée au vin et aux plaisirs de la table se tient à Weinfelden, dans le canton de Thurgovie. L’événement est classé parmi les foires commerciales."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:29:52.881Z"
+    },
     "guidle:AdXhTx4::3d3035ff9a13bccf46aa036e94bda14265fcef9afb70d844c1703c9cfd60e16b": {
       "id": "guidle:AdXhTx4",
       "sourceDescriptionHash": "3d3035ff9a13bccf46aa036e94bda14265fcef9afb70d844c1703c9cfd60e16b",
@@ -49789,6 +49845,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-27T12:30:29.823Z"
+    },
+    "guidle:AGdA4Li::5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b": {
+      "id": "guidle:AGdA4Li",
+      "sourceDescriptionHash": "5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b",
+      "description": "Il pomeriggio di lavori manuali organizzato dall’associazione femminile a Urdorf permette di dedicarsi al cucito, alla maglia, alle riparazioni o a progetti personali, con la possibilità di ricevere aiuto. Si possono anche preparare manufatti per un bazar a scopo benefico; il materiale per i progetti personali è a carico dei partecipanti.",
+      "descriptionByLocale": {
+        "it": "Il pomeriggio di lavori manuali organizzato dall’associazione femminile a Urdorf permette di dedicarsi al cucito, alla maglia, alle riparazioni o a progetti personali, con la possibilità di ricevere aiuto. Si possono anche preparare manufatti per un bazar a scopo benefico; il materiale per i progetti personali è a carico dei partecipanti.",
+        "en": "The women’s association’s handicrafts afternoon in Urdorf offers time for sewing, knitting, repairs, or personal projects, with help available if needed. Participants can also make items for a bazaar supporting a good cause; materials for personal projects are paid for by the participants.",
+        "de": "Der vom Frauenverein organisierte Handarbeitsnachmittag in Urdorf bietet Raum für Näh-, Strick- und Reparaturarbeiten sowie eigene Projekte; bei Bedarf ist Unterstützung möglich. Außerdem können Gegenstände für einen Basar zugunsten eines guten Zwecks entstehen, während das Material für persönliche Projekte selbst bezahlt wird.",
+        "fr": "L’après-midi d’activités manuelles organisé par l’association féminine à Urdorf permet de coudre, tricoter, réparer ou avancer sur des projets personnels, avec une aide possible en cas de difficulté. Des objets peuvent aussi être confectionnés pour un bazar au profit d’une bonne cause ; les participants paient eux-mêmes le matériel de leurs projets personnels."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:34:29.333Z"
     },
     "guidle:AGDDjq5::2d5edd9aaec6ca8b0b8c9e88b3e7bdc25e680f212805cead6f250d09efec702a": {
       "id": "guidle:AGDDjq5",
@@ -57322,6 +57392,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T17:31:23.322Z"
     },
+    "guidle:AKkt9pG::1deda6be99fecf99b86d68ea9bf5412d81c9b4ac479e88bde8ef078c94a5eeb9": {
+      "id": "guidle:AKkt9pG",
+      "sourceDescriptionHash": "1deda6be99fecf99b86d68ea9bf5412d81c9b4ac479e88bde8ef078c94a5eeb9",
+      "description": "Lo Château Mercier di Sierre ospita un concerto del conservatorio cantonale. Al termine dell’esibizione viene offerta una bevanda.",
+      "descriptionByLocale": {
+        "it": "Lo Château Mercier di Sierre ospita un concerto del conservatorio cantonale. Al termine dell’esibizione viene offerta una bevanda.",
+        "en": "A concert by the cantonal conservatory is held at Château Mercier in Sierre. A drink is offered after the performance.",
+        "de": "Ein Konzert des kantonalen Konservatoriums findet im Château Mercier in Sierre statt. Nach der Aufführung wird ein Getränk angeboten.",
+        "fr": "Un concert du conservatoire cantonal a lieu au Château Mercier, à Sierre. Une boisson est proposée après la représentation."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:26:03.922Z"
+    },
     "guidle:AkKtjFS::9ff4a887a2ac7320e9ffed36b9169efa5da9d19a67c536450a0dda5df8b016d7": {
       "id": "guidle:AkKtjFS",
       "sourceDescriptionHash": "9ff4a887a2ac7320e9ffed36b9169efa5da9d19a67c536450a0dda5df8b016d7",
@@ -58035,6 +58119,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-11T21:15:31.794Z"
+    },
+    "guidle:AkTHNF1::e5249e4c1c8f107139597dccad4f99f169bc87532e3878e5b6ac96120a11d4ce": {
+      "id": "guidle:AkTHNF1",
+      "sourceDescriptionHash": "e5249e4c1c8f107139597dccad4f99f169bc87532e3878e5b6ac96120a11d4ce",
+      "description": "Al Rock- & Pop-Museum Niederbüren, la visita si svolge in autonomia. Ogni persona può scegliere quali oggetti approfondire e quanto tempo dedicare alla visita; le guide presenti possono spiegare i singoli reperti.",
+      "descriptionByLocale": {
+        "it": "Al Rock- & Pop-Museum Niederbüren, la visita si svolge in autonomia. Ogni persona può scegliere quali oggetti approfondire e quanto tempo dedicare alla visita; le guide presenti possono spiegare i singoli reperti.",
+        "en": "At the Rock- & Pop-Museum Niederbüren, visitors can explore independently. They choose which exhibits to focus on and how much time to spend, with guides on site to explain individual objects.",
+        "de": "Im Rock- & Pop-Museum Niederbüren erkunden Besucher die Sammlung eigenständig. Sie entscheiden, welchen Exponaten sie besondere Aufmerksamkeit widmen und wie lange sie verweilen; Guides vor Ort erläutern einzelne Stücke auf Wunsch.",
+        "fr": "Au Rock- & Pop-Museum Niederbüren, la découverte se fait de manière autonome. Les visiteurs choisissent les éléments qui les intéressent et leur rythme, tandis que des guides sur place peuvent expliquer certaines pièces."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:25:20.165Z"
     },
     "guidle:AKTJwTc::b56d6c7241d55ba38992567c04d46ba43f95217ff7ab3cf583e2a43af1d2681b": {
       "id": "guidle:AKTJwTc",
@@ -59589,6 +59687,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-06T16:17:59.793Z"
+    },
+    "guidle:AM5eQDf::9367a449975cca977d17f18a5c4d6817cf51c53d695d2c8fa6ee1322b8156e83": {
+      "id": "guidle:AM5eQDf",
+      "sourceDescriptionHash": "9367a449975cca977d17f18a5c4d6817cf51c53d695d2c8fa6ee1322b8156e83",
+      "description": "L’incontro affronta la storia, la situazione attuale e le prospettive future dei Rom in Svizzera. È una giornata d’azione incentrata sul riconoscimento dei Rom nel paese.",
+      "descriptionByLocale": {
+        "it": "L’incontro affronta la storia, la situazione attuale e le prospettive future dei Rom in Svizzera. È una giornata d’azione incentrata sul riconoscimento dei Rom nel paese.",
+        "en": "The event considers Roma history in Switzerland alongside their present circumstances and future prospects. It is an action day focused on recognition of Roma in the country.",
+        "de": "Die Veranstaltung behandelt die Geschichte der Roma in der Schweiz sowie ihre heutige Situation und Zukunftsperspektiven. Der Aktionstag setzt den Schwerpunkt auf ihre Anerkennung im Land.",
+        "fr": "L’événement examine l’histoire des Roms en Suisse, leur situation actuelle et leurs perspectives d’avenir. Cette journée d’action met l’accent sur leur reconnaissance dans le pays."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:34:29.343Z"
     },
     "guidle:AM64VMd::bcf4bb9171712313d467b4be2276ce81b3454ad623705b81fb998b115bb4f4f3": {
       "id": "guidle:AM64VMd",
@@ -66870,6 +66982,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T13:13:37.604Z"
     },
+    "guidle:AQvPGve::2cca6f20ecf873cfd845c02cbc6e2045f6480c13ee190d88526db0c85668a50c": {
+      "id": "guidle:AQvPGve",
+      "sourceDescriptionHash": "2cca6f20ecf873cfd845c02cbc6e2045f6480c13ee190d88526db0c85668a50c",
+      "description": "L’AMA è una fiera commerciale ricorrente nel Canton Argovia. Si svolge a Schachen, ad Aarau.",
+      "descriptionByLocale": {
+        "it": "L’AMA è una fiera commerciale ricorrente nel Canton Argovia. Si svolge a Schachen, ad Aarau.",
+        "en": "AMA is a recurring trade fair in the canton of Aargau. It takes place at Schachen in Aarau.",
+        "de": "Die AMA ist eine wiederkehrende Messe im Kanton Aargau. Sie findet in Schachen in Aarau statt.",
+        "fr": "L’AMA est une foire commerciale récurrente dans le canton d’Argovie. Elle se tient à Schachen, à Aarau."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:31:59.232Z"
+    },
     "guidle:AqvvtGp::bc4f174bc2cad49d09d6f043c17c2ac04f1111eee030707ceba5d343d3d4606d": {
       "id": "guidle:AqvvtGp",
       "sourceDescriptionHash": "bc4f174bc2cad49d09d6f043c17c2ac04f1111eee030707ceba5d343d3d4606d",
@@ -71643,6 +71769,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-19T14:32:12.173Z"
+    },
+    "guidle:At886xP::08dfb3d0885dc033090934fb23fa726ba2d184e7fd312541cd8eb26d43f64096": {
+      "id": "guidle:At886xP",
+      "sourceDescriptionHash": "08dfb3d0885dc033090934fb23fa726ba2d184e7fd312541cd8eb26d43f64096",
+      "description": "La borsa di scambio di vestiti al Röm.-kath. Kirchenzentrum Christkönig di Kloten è gratuita. L’evento è dedicato alla moda sostenibile e permette di rinnovare il guardaroba attraverso lo scambio di capi.",
+      "descriptionByLocale": {
+        "it": "La borsa di scambio di vestiti al Röm.-kath. Kirchenzentrum Christkönig di Kloten è gratuita. L’evento è dedicato alla moda sostenibile e permette di rinnovare il guardaroba attraverso lo scambio di capi.",
+        "en": "A free clothing-swap event takes place at the Röm.-kath. Kirchenzentrum Christkönig in Kloten. It centers on reusing clothing as a way to update a wardrobe more sustainably.",
+        "de": "Die Kleidertauschbörse im Röm.-kath. Kirchenzentrum Christkönig in Kloten ist kostenlos. Sie stellt den Austausch von Kleidung als nachhaltige Möglichkeit dar, den eigenen Kleiderschrank zu erneuern.",
+        "fr": "Une bourse gratuite d’échange de vêtements est organisée au Röm.-kath. Kirchenzentrum Christkönig, à Kloten. Le rendez-vous associe le renouvellement de sa garde-robe à une approche de la mode durable."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:18:15.355Z"
     },
     "guidle:At8sRBx::f0c90d434cf26d8c584ac720aeb5fd8d291cdf62d931d7405cbc0c490b863b98": {
       "id": "guidle:At8sRBx",
@@ -82199,6 +82339,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v1",
       "rewrittenAt": "2026-10-06T10:42:05.831Z"
+    },
+    "guidle:Ayhvnxp::5d9eb9d48fa080ee6a65d4cc7a819f86fdf725fdb8d65c8bb0a4ef947de574b2": {
+      "id": "guidle:Ayhvnxp",
+      "sourceDescriptionHash": "5d9eb9d48fa080ee6a65d4cc7a819f86fdf725fdb8d65c8bb0a4ef947de574b2",
+      "description": "Durante l’attività, i partecipanti possono levigare una pietra per ottenere una gemma personale. L’evento si svolge alla stazione Bahnhof RhB Versam-Safien; è necessaria l’iscrizione.",
+      "descriptionByLocale": {
+        "it": "Durante l’attività, i partecipanti possono levigare una pietra per ottenere una gemma personale. L’evento si svolge alla stazione Bahnhof RhB Versam-Safien; è necessaria l’iscrizione.",
+        "en": "During the activity, participants can grind a stone to create a gemstone of their own. The event takes place at Bahnhof RhB Versam-Safien, and registration is required.",
+        "de": "Bei der Veranstaltung können Teilnehmende einen Stein zu einem eigenen Edelstein schleifen. Sie findet am Bahnhof RhB Versam-Safien statt; eine Anmeldung ist erforderlich.",
+        "fr": "Pendant l’activité, les participants peuvent polir une pierre pour obtenir leur propre gemme. Le rendez-vous a lieu à la gare Bahnhof RhB Versam-Safien ; une inscription est nécessaire."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:35:39.369Z"
     },
     "guidle:AYHxsQu::6927dc5184a2ede81dda4895a38054c69cb8d34597d04aef81d756bbefe2a31d": {
       "id": "guidle:AYHxsQu",
@@ -144108,6 +144262,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T03:21:43.473Z"
     },
+    "myswitzerland:829c61b3b5a94f3a9a516a51d615121f::6ad0f3446d2b6dc35c9c08b9951ab3061eaae37611e7eb7b319400b2d55c44d4": {
+      "id": "myswitzerland:829c61b3b5a94f3a9a516a51d615121f",
+      "sourceDescriptionHash": "6ad0f3446d2b6dc35c9c08b9951ab3061eaae37611e7eb7b319400b2d55c44d4",
+      "description": "A Berna si svolge un mercatino di Natale ricorrente in Waisenhausplatz. Wiehnachtsgüezi è indicato come interprete.",
+      "descriptionByLocale": {
+        "it": "A Berna si svolge un mercatino di Natale ricorrente in Waisenhausplatz. Wiehnachtsgüezi è indicato come interprete.",
+        "en": "A recurring Christmas market takes place at Waisenhausplatz in Bern. Wiehnachtsgüezi is listed as a performer.",
+        "de": "In Bern findet auf dem Waisenhausplatz ein wiederkehrender Weihnachtsmarkt statt. Wiehnachtsgüezi ist als Künstler aufgeführt.",
+        "fr": "Un marché de Noël récurrent se tient sur la place Waisenhausplatz, à Berne. Wiehnachtsgüezi est indiqué comme interprète."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:21:50.161Z"
+    },
     "myswitzerland:82a5c076b1fd401a96915787bca41748::9a8ca0c21025510dfc7d01ac8cb19f332d95079b181a966d92f2916f1487956d": {
       "id": "myswitzerland:82a5c076b1fd401a96915787bca41748",
       "sourceDescriptionHash": "9a8ca0c21025510dfc7d01ac8cb19f332d95079b181a966d92f2916f1487956d",
@@ -144374,6 +144542,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T05:15:34.026Z"
     },
+    "myswitzerland:831d7bcdcd2a4dc59e52101b4285ec57::ac072cd0e8dc5cbcaeff6868f954de743f2f11617212827d6fbb95bc7a50073f": {
+      "id": "myswitzerland:831d7bcdcd2a4dc59e52101b4285ec57",
+      "sourceDescriptionHash": "ac072cd0e8dc5cbcaeff6868f954de743f2f11617212827d6fbb95bc7a50073f",
+      "description": "A Bad Ragaz si tiene un mercato dedicato all’Avvento. L’offerta comprende vin brulé, specialità culinarie e decorazioni natalizie.",
+      "descriptionByLocale": {
+        "it": "A Bad Ragaz si tiene un mercato dedicato all’Avvento. L’offerta comprende vin brulé, specialità culinarie e decorazioni natalizie.",
+        "en": "Bad Ragaz hosts an Advent market during the seasonal period. Its offer includes mulled wine, culinary specialties and Christmas decorations.",
+        "de": "In Bad Ragaz findet ein Adventsmarkt statt. Dort gehören Glühwein, kulinarische Spezialitäten und Weihnachtsdekoration zum Angebot.",
+        "fr": "Bad Ragaz accueille un marché de l’Avent. On y trouve du vin chaud, des spécialités culinaires et des décorations de Noël."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:21:36.720Z"
+    },
     "myswitzerland:83264e5a8ef54b92b82045443b744bb3::76ad12bc6ed242efd99f67fb0aa21e066862b655771b139d013c0afa591da8fc": {
       "id": "myswitzerland:83264e5a8ef54b92b82045443b744bb3",
       "sourceDescriptionHash": "76ad12bc6ed242efd99f67fb0aa21e066862b655771b139d013c0afa591da8fc",
@@ -144443,6 +144625,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-15T08:41:07.290Z"
+    },
+    "myswitzerland:83513adde1bd42afaae8b542226b5d4f::de6da3a481ddf7f17c56036aa4e5744448245b1b971ca5bc1931fbade537782c": {
+      "id": "myswitzerland:83513adde1bd42afaae8b542226b5d4f",
+      "sourceDescriptionHash": "de6da3a481ddf7f17c56036aa4e5744448245b1b971ca5bc1931fbade537782c",
+      "description": "A Coira, numerosi murales decorano le facciate. Queste opere aggiungono colore e carattere alla città.",
+      "descriptionByLocale": {
+        "it": "A Coira, numerosi murales decorano le facciate. Queste opere aggiungono colore e carattere alla città.",
+        "en": "Chur has numerous murals on its façades. These works bring colour to the town and contribute to its character.",
+        "de": "In Chur gibt es zahlreiche Wandbilder an den Fassaden. Sie bringen Farbe in die Stadt und tragen zu ihrem Charakter bei.",
+        "fr": "Les façades de Coire sont ornées de nombreuses peintures murales. Ces œuvres apportent de la couleur à la ville et contribuent à son caractère."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:20:46.860Z"
     },
     "myswitzerland:835af6be3f4f4c3ca220444eb73d0b53::d9bc7dae5c0903cf04c7f79aef2e134cd69ab2cddc071a4bc14ae7893d3b13b1": {
       "id": "myswitzerland:835af6be3f4f4c3ca220444eb73d0b53",
@@ -145591,6 +145787,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-09T21:15:22.107Z"
+    },
+    "myswitzerland:86582f29cd3745d59eb4f3c81ebc9b3b::07c128e807bf7206a5580e09bf5c17bf1aaa87d2257986ac76e25c7c88086546": {
+      "id": "myswitzerland:86582f29cd3745d59eb4f3c81ebc9b3b",
+      "sourceDescriptionHash": "07c128e807bf7206a5580e09bf5c17bf1aaa87d2257986ac76e25c7c88086546",
+      "description": "L’appuntamento è un mercatino natalizio in un contesto di castello a Wildegg. Si svolge a Möriken-Wildegg, nel Canton Argovia.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento è un mercatino natalizio in un contesto di castello a Wildegg. Si svolge a Möriken-Wildegg, nel Canton Argovia.",
+        "en": "The event is a Christmas market in a castle setting in Wildegg. It takes place in Möriken-Wildegg, in the canton of Aargau.",
+        "de": "Die Veranstaltung ist ein Weihnachtsmarkt in einem Schlossambiente in Wildegg. Sie findet in Möriken-Wildegg im Kanton Aargau statt.",
+        "fr": "Il s’agit d’un marché de Noël dans un cadre de château à Wildegg. L’événement se déroule à Möriken-Wildegg, dans le canton d’Argovie."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T18:34:56.612Z"
     },
     "myswitzerland:865898f1d649406f8bca8cd9fca829d7::642c339e75e1cb0beb983c11a470524fb071d45ead9a3a3fda8ac0edddfc1118": {
       "id": "myswitzerland:865898f1d649406f8bca8cd9fca829d7",
@@ -221366,30 +221576,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:A2wtPVy::e3974fb90bfabc5cdf0ab652b1a16eaa1019f71641bf08950f07e5d5fbb4a358": {
-      "id": "guidle:A2wtPVy",
-      "sourceDescriptionHash": "e3974fb90bfabc5cdf0ab652b1a16eaa1019f71641bf08950f07e5d5fbb4a358",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:41:44.447Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:A32Bk1F::32a99b64242665fef43370df5590c2f93e550028b6b52ad10fccd510a6c57d24": {
       "id": "guidle:A32Bk1F",
       "sourceDescriptionHash": "32a99b64242665fef43370df5590c2f93e550028b6b52ad10fccd510a6c57d24",
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-29T01:20:29.042Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:A33EGge::5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b": {
-      "id": "guidle:A33EGge",
-      "sourceDescriptionHash": "5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:36:01.820Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221577,8 +221769,8 @@
       "id": "guidle:A6M5xtM",
       "sourceDescriptionHash": "1848ed6f5a7e2b3dc38b8b14bd7e457f107cb8a0c108b41ede95178f9abdfdb6",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:34:59.490Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T19:20:25.149Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221784,17 +221976,17 @@
       "id": "guidle:AABLJ7a",
       "sourceDescriptionHash": "ddbf1ec8980ab5494460223f9056e3649c0b66104a2ad2d17feab6ca448c8834",
       "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:28:08.782Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:26:24.893Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
     "guidle:AacE9rU::40b8ca2be2af6be557eec60d8238a25516e4dd9e3ff9de4a599f8385d6f20282": {
       "id": "guidle:AacE9rU",
       "sourceDescriptionHash": "40b8ca2be2af6be557eec60d8238a25516e4dd9e3ff9de4a599f8385d6f20282",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:41:57.176Z",
+      "code": "sentence-count",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:29:39.646Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221840,15 +222032,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T13:46:34.574Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:Aay4Z3E::cb312df95ba2a9f06bb997e81de005b1c44e8d0f8af7d02710ba09535e3b4c0c": {
-      "id": "guidle:Aay4Z3E",
-      "sourceDescriptionHash": "cb312df95ba2a9f06bb997e81de005b1c44e8d0f8af7d02710ba09535e3b4c0c",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:31:49.913Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -221937,8 +222120,8 @@
       "id": "guidle:ACB7s98",
       "sourceDescriptionHash": "ca968d0f5617fd26aa91ebda158e5beaaa374137ea9ab5d6e2a2925e6c595ecb",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:24:36.163Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:20:33.482Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222137,15 +222320,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T07:26:19.262Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:Adx4nVJ::17bd95e16d027c5ea0ea4d7ff5e358f60c238bb7226c0dc3985a5292ac253929": {
-      "id": "guidle:Adx4nVJ",
-      "sourceDescriptionHash": "17bd95e16d027c5ea0ea4d7ff5e358f60c238bb7226c0dc3985a5292ac253929",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:31:08.792Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222383,15 +222557,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AGdA4Li::5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b": {
-      "id": "guidle:AGdA4Li",
-      "sourceDescriptionHash": "5c007310a307dc4877d0637159a63e372634d2e89e3527b40deaf5a742d63a8b",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:48:20.086Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AggxPNp::2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869": {
       "id": "guidle:AggxPNp",
       "sourceDescriptionHash": "2158349787639acb907e8c5471138af9ec9feaea0d548226c81e1e30c4ede869",
@@ -222567,8 +222732,8 @@
       "id": "guidle:Aia4jJa",
       "sourceDescriptionHash": "e1fef9fb9da00449f2f3f158513ae8bc0cc27b84ebc1b622928928b607221c93",
       "code": "promotional-language",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:48:57.966Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:35:19.618Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222734,15 +222899,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AKkt9pG::1deda6be99fecf99b86d68ea9bf5412d81c9b4ac479e88bde8ef078c94a5eeb9": {
-      "id": "guidle:AKkt9pG",
-      "sourceDescriptionHash": "1deda6be99fecf99b86d68ea9bf5412d81c9b4ac479e88bde8ef078c94a5eeb9",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:38:50.540Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AkLHc5y::5fbfb5f9f3701980223da4878b3753ffc2e3f6fcac5fa7079514bd1feb3987db": {
       "id": "guidle:AkLHc5y",
       "sourceDescriptionHash": "5fbfb5f9f3701980223da4878b3753ffc2e3f6fcac5fa7079514bd1feb3987db",
@@ -222803,15 +222959,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-11-29T00:21:57.861Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AkTHNF1::e5249e4c1c8f107139597dccad4f99f169bc87532e3878e5b6ac96120a11d4ce": {
-      "id": "guidle:AkTHNF1",
-      "sourceDescriptionHash": "e5249e4c1c8f107139597dccad4f99f169bc87532e3878e5b6ac96120a11d4ce",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:27:21.340Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222941,15 +223088,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AM5eQDf::9367a449975cca977d17f18a5c4d6817cf51c53d695d2c8fa6ee1322b8156e83": {
-      "id": "guidle:AM5eQDf",
-      "sourceDescriptionHash": "9367a449975cca977d17f18a5c4d6817cf51c53d695d2c8fa6ee1322b8156e83",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:47:18.741Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AM7JyMU::798afe60d3a966cb9c1f8342a64863e38b55bc118b47cba13ec0f8e5672595ac": {
       "id": "guidle:AM7JyMU",
       "sourceDescriptionHash": "798afe60d3a966cb9c1f8342a64863e38b55bc118b47cba13ec0f8e5672595ac",
@@ -222971,9 +223109,9 @@
     "guidle:AmcMutP::291516f9645740a2c601caed63e927ef14314fa1af4c9510f71856143670bfea": {
       "id": "guidle:AmcMutP",
       "sourceDescriptionHash": "291516f9645740a2c601caed63e927ef14314fa1af4c9510f71856143670bfea",
-      "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:30:50.256Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:34:09.699Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223116,8 +223254,8 @@
       "id": "guidle:AMy2Xae",
       "sourceDescriptionHash": "34a8f15412b3a39a0d9c10cff65ed6aa2a7aaca09b8559b586c78146daf4b0fa",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:50:40.741Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:37:00.919Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223454,15 +223592,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AQvPGve::2cca6f20ecf873cfd845c02cbc6e2045f6480c13ee190d88526db0c85668a50c": {
-      "id": "guidle:AQvPGve",
-      "sourceDescriptionHash": "2cca6f20ecf873cfd845c02cbc6e2045f6480c13ee190d88526db0c85668a50c",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:44:59.520Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AqwGft2::e9f6be6c70b8196f27b610baaa304509308a9be21f5691310acc772c8e9611a9": {
       "id": "guidle:AqwGft2",
       "sourceDescriptionHash": "e9f6be6c70b8196f27b610baaa304509308a9be21f5691310acc772c8e9611a9",
@@ -223733,15 +223862,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:At886xP::08dfb3d0885dc033090934fb23fa726ba2d184e7fd312541cd8eb26d43f64096": {
-      "id": "guidle:At886xP",
-      "sourceDescriptionHash": "08dfb3d0885dc033090934fb23fa726ba2d184e7fd312541cd8eb26d43f64096",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:31:53.581Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AtAkWcv::ac79ce197f7229b117c70d2b1868ffeeb38efc72ccc3c2a0a4f8481d3ec24538": {
       "id": "guidle:AtAkWcv",
       "sourceDescriptionHash": "ac79ce197f7229b117c70d2b1868ffeeb38efc72ccc3c2a0a4f8481d3ec24538",
@@ -223998,8 +224118,8 @@
       "id": "guidle:AV85FwM",
       "sourceDescriptionHash": "4716a842c4d615f1cb557eb81c002b54e1ec0b5fd8281ab2d7b746ee4dcdcd1d",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:26:00.068Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:20:19.152Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224015,9 +224135,9 @@
     "guidle:AVbLwNs::af4b7adedfbfc28ab93581ef6efe8dd7b5877874001f9261d811d32da58bbaf2": {
       "id": "guidle:AVbLwNs",
       "sourceDescriptionHash": "af4b7adedfbfc28ab93581ef6efe8dd7b5877874001f9261d811d32da58bbaf2",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:32:57.480Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:24:29.767Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224051,9 +224171,9 @@
     "guidle:Avg1J95::7fa3040c4acba4096622e0e64a9bc76ee459a6ae3af5b84da03d4c18605d8498": {
       "id": "guidle:Avg1J95",
       "sourceDescriptionHash": "7fa3040c4acba4096622e0e64a9bc76ee459a6ae3af5b84da03d4c18605d8498",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:32:51.037Z",
+      "code": "new-name",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:19:22.367Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224196,8 +224316,8 @@
       "id": "guidle:AWMSMMA",
       "sourceDescriptionHash": "498bae2ca7a66b0e60e195ce05ef28d7ece2e64f0d4ce5b56bab4de10d17be75",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:25:04.669Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:20:12.178Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224223,8 +224343,8 @@
       "id": "guidle:AWsRaNP",
       "sourceDescriptionHash": "41378c1fd32df68e3ff8e8ff7d8976367031c254af8fcba5729976f741e6d55f",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:21:59.630Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:21:01.988Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224430,8 +224550,8 @@
       "id": "guidle:AxrRj16",
       "sourceDescriptionHash": "8b555382eaa877540537708ab5786d25166fd2b9b0918c12c9461aa675fbf51a",
       "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:44:05.021Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:31:09.833Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224507,21 +224627,12 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:Ayhvnxp::5d9eb9d48fa080ee6a65d4cc7a819f86fdf725fdb8d65c8bb0a4ef947de574b2": {
-      "id": "guidle:Ayhvnxp",
-      "sourceDescriptionHash": "5d9eb9d48fa080ee6a65d4cc7a819f86fdf725fdb8d65c8bb0a4ef947de574b2",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:44:49.799Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:AYmXdB6::d8cbb369dd0af8043dcc7a6d32b04af9832e6eeaf4a0f97e66da47e9f9c08ad2": {
       "id": "guidle:AYmXdB6",
       "sourceDescriptionHash": "d8cbb369dd0af8043dcc7a6d32b04af9832e6eeaf4a0f97e66da47e9f9c08ad2",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:28:03.425Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:19:39.566Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226766,15 +226877,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:83513adde1bd42afaae8b542226b5d4f::de6da3a481ddf7f17c56036aa4e5744448245b1b971ca5bc1931fbade537782c": {
-      "id": "myswitzerland:83513adde1bd42afaae8b542226b5d4f",
-      "sourceDescriptionHash": "de6da3a481ddf7f17c56036aa4e5744448245b1b971ca5bc1931fbade537782c",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:20:01.675Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:84b51903f55e49f69da5f567396ee88f::20b391850c5fd91110b9f5952334f2d3d62cd72349d4d769552f96fa72c2b85c": {
       "id": "myswitzerland:84b51903f55e49f69da5f567396ee88f",
       "sourceDescriptionHash": "20b391850c5fd91110b9f5952334f2d3d62cd72349d4d769552f96fa72c2b85c",
@@ -226797,8 +226899,8 @@
       "id": "myswitzerland:8501e638f6ae404f8e43e9ec75f8ead5",
       "sourceDescriptionHash": "da2e617243e8c0b8d5863fffe009155ed0a84288803fe9171af9858112862aa1",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:21:08.763Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:22:47.190Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226826,15 +226928,6 @@
       "code": "sentence-count",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-17T22:13:57.109Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "myswitzerland:86582f29cd3745d59eb4f3c81ebc9b3b::07c128e807bf7206a5580e09bf5c17bf1aaa87d2257986ac76e25c7c88086546": {
-      "id": "myswitzerland:86582f29cd3745d59eb4f3c81ebc9b3b",
-      "sourceDescriptionHash": "07c128e807bf7206a5580e09bf5c17bf1aaa87d2257986ac76e25c7c88086546",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:48:15.045Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229173,8 +229266,8 @@
       "id": "tio-agenda:63676",
       "sourceDescriptionHash": "cbcfaa126e418f2f4d016a16bbab0897e18db9c2e84e9ef45cd88b3e0193fada",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-06T16:20:00.868Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-06T18:21:34.683Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },

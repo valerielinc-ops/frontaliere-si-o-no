@@ -18,7 +18,10 @@
  *    the top-K of BOTH endpoints (mutual k-NN) removes the bridging edges
  *    that fuse unrelated clusters. At k=4 / 0.20 the largest component drops
  *    to 7,6% and 55 components of 8+ cover 1.365 articles. That is why
- *    {@link TOPIC_MUTUAL_K} exists.
+ *    {@link TOPIC_MUTUAL_K} exists. On a growing corpus, single reciprocal
+ *    edges can still chain otherwise unrelated neighbourhoods together. A
+ *    third article among both lists of strongest neighbours corroborates an
+ *    edge before it can join two neighbourhoods.
  *
  * 2. A component cannot NAME itself. Labelling each component by its
  *    dominant TF-IDF token produced, on this corpus: stems rather than words
@@ -119,7 +122,7 @@ export interface TopicAssignment {
 }
 
 /**
- * Mutual-kNN connected components over the corpus model.
+ * Connected components over corroborated mutual-kNN edges.
  *
  * Exported because the component structure is worth asserting on directly in
  * tests (percolation is a property of the corpus, not of this code, and a
@@ -171,7 +174,39 @@ export function buildTopicComponents(
     );
   }
 
-  // Union-find over the surviving (mutual) edges.
+  const reciprocal = new Map<string, Set<string>>();
+  for (const [id, neighbours] of strongest) {
+    reciprocal.set(id, new Set([...neighbours].filter((other) => strongest.get(other)?.has(id))));
+  }
+  const supportedEdges = edges.filter(({ a, b }) => {
+    if (!reciprocal.get(a)?.has(b)) return false;
+    const nearA = strongest.get(a)!;
+    const nearB = strongest.get(b)!;
+    return [...nearA].some((id) => nearB.has(id));
+  });
+  const supportedNodes = new Set(supportedEdges.flatMap(({ a, b }) => [a, b]));
+
+  // An article outside the corroborated graph can join its strongest
+  // reciprocal neighbour inside it. Use the original supported node set so
+  // these attachments cannot form a new chain between two groups.
+  const attachments: Array<{ a: string; b: string }> = [];
+  for (const [id, neighbours] of reciprocal) {
+    if (supportedNodes.has(id)) continue;
+    const anchor = [...neighbours].find((neighbour) => supportedNodes.has(neighbour));
+    if (anchor !== undefined) attachments.push({ a: id, b: anchor });
+  }
+  const anchoredNodes = new Set(attachments.map(({ a }) => a));
+  const isUnattached = (id: string): boolean => !supportedNodes.has(id) && !anchoredNodes.has(id);
+
+  // Keep the remaining mutual first choices as isolated pairs. An endpoint
+  // has at most one first choice, so these edges cannot form chains.
+  const pairs = edges.filter(({ a, b }) => (
+    isUnattached(a) && isUnattached(b) &&
+    strongest.get(a)?.values().next().value === b &&
+    strongest.get(b)?.values().next().value === a
+  ));
+
+  // Union-find over the cohesive graph and its one-hop attachments.
   const parent = new Map(ids.map((id) => [id, id]));
   const find = (x: string): string => {
     let cur = x;
@@ -181,8 +216,7 @@ export function buildTopicComponents(
     }
     return cur;
   };
-  for (const e of edges) {
-    if (!strongest.get(e.a)?.has(e.b) || !strongest.get(e.b)?.has(e.a)) continue;
+  for (const e of [...supportedEdges, ...attachments, ...pairs]) {
     const ra = find(e.a);
     const rb = find(e.b);
     // Smaller id always becomes the root, so the root is a stable function of

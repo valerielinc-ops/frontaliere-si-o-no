@@ -37,6 +37,7 @@ import {
   fetchHtmlViaJinaWithRetry,
   looksLikeAntiBotChallenge,
 } from './jina-proxy.mjs';
+import { fachkraftApplicationFromPosting, sameFachkraftPostingRoute, verifiedFachkraftApplicationUrl } from './fachkraft-application-route.mjs';
 import { WAF_IP_BLOCK_STATUS } from './transient-fetch.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -356,6 +357,9 @@ function reusableExistingListing(row, existing) {
     ...preGeography,
     ...geography,
     description,
+    // A cached application URL is only a candidate: its key must be checked
+    // against the reference on the current detail page before it is emitted.
+    applyUrl: '',
     // Cached legacy/crawl dates are not evidence of employer publication.
     postedDate: resolveReportedPostingDate(existing),
     employmentType: existing.employmentType || existing.contract || '',
@@ -376,6 +380,8 @@ function freshDetailListing(row, page) {
     title: normalizeSpace(detail.title || row.title),
     description,
     postedDate: detail.postedDate || null,
+    applyUrl: sameFachkraftPostingRoute(page.url || row.url, row.url)
+      ? fachkraftApplicationFromPosting(page.body, row.url) : '',
     employmentType: detail.employmentType || '',
   };
 }
@@ -716,9 +722,15 @@ export async function fetchFachkraftSnapshot(options = {}) {
     const pending = [];
     let reused = 0;
     for (const [index, row] of rows.entries()) {
-      const cached = reusableExistingListing(row, existingByUrl.get(row.url));
+      const existing = existingByUrl.get(row.url);
+      const cached = reusableExistingListing(row, existing);
       if (cached) {
-        cacheCandidates.push({ index, row, cached });
+        cacheCandidates.push({
+          index,
+          row,
+          cached,
+          revalidateApplicationUrl: Boolean(verifiedFachkraftApplicationUrl(existing?.applyUrl, row.url)),
+        });
       } else {
         pending.push({ index, row });
       }
@@ -741,14 +753,32 @@ export async function fetchFachkraftSnapshot(options = {}) {
         throwIfAborted(runController.signal, 'fachkraft cached detail probe aborted');
         const item = cacheCandidates[cacheProbeNext++];
         try {
-          await probeFachkraftDetail(
-            item.row.url,
-            transport,
-            urlPolicy,
-            runController.signal,
-            `cached detail ${item.index + 1}/${rows.length}`,
-          );
-          enriched[item.index] = item.cached;
+          const label = `cached detail ${item.index + 1}/${rows.length}`;
+          if (item.revalidateApplicationUrl) {
+            const page = await fetchFachkraftPage(
+              item.row.url,
+              transport,
+              urlPolicy,
+              runController.signal,
+              label,
+              fetchJinaImpl,
+              fetchBrowserImpl,
+            );
+            enriched[item.index] = {
+              ...item.cached,
+              applyUrl: sameFachkraftPostingRoute(page.url || item.row.url, item.row.url)
+                ? fachkraftApplicationFromPosting(page.body, item.row.url) : '',
+            };
+          } else {
+            await probeFachkraftDetail(
+              item.row.url,
+              transport,
+              urlPolicy,
+              runController.signal,
+              label,
+            );
+            enriched[item.index] = item.cached;
+          }
           reused++;
         } catch (error) {
           if (runController.signal.aborted) throw runController.signal.reason || error;
@@ -1080,7 +1110,7 @@ export async function fetchAllFachkraftJobs(options = {}) {
       // Source JSON-LD can advertise a future date. Keep publication unknown
       // until valid; crawledAt remains the independent collection timestamp.
       ...sourcePostingDateFields(listing.postedDate),
-      applyUrl: publicUrl,
+      applyUrl: listing.applyUrl || publicUrl,
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
     };

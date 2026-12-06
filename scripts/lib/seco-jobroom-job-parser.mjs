@@ -40,6 +40,7 @@ import { fileURLToPath } from 'node:url';
 import {
   normalizeDescriptionSpace,
   normalizeSpace,
+  restoreExistingSlugIdentity,
   slugify,
   stripHtml,
 } from './crawler-template.mjs';
@@ -47,6 +48,7 @@ import { normalizeJobUrl } from './crawler-source-hosts.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { PART_TIME_MAX_WORKLOAD } from './employment-workload.mjs';
 import { assertExtractionComplete } from './extraction-completeness.mjs';
+import { transferSlugHistory } from './expired-jobs-archive.mjs';
 import { identicalAdvertisementKey } from './identical-posting-dedupe.mjs';
 import { absoluteJobUrl } from './job-url-host.mjs';
 import { isKnownAggregatorDomain } from './known-aggregator-domains.mjs';
@@ -54,9 +56,11 @@ import { companyLogoKeyFromEmployer } from './company-logo-key.mjs';
 import { isHttpsUrl } from './https-url.mjs';
 import { normalizeCompanyName } from './prospector/coverage.mjs';
 import { registrableDomain } from './prospector/registrable.mjs';
+import { politeFetch } from './prospector/polite-fetch.mjs';
 import { fetchSecoAdSnapshot } from './prospector/sources/seco-jobroom.mjs';
 import { buildCorpusIndex, comparableTitle, matchCorpus } from './seco-jobroom-corpus-index.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { hasPublishableTitles } from './translation-publication-hold.mjs';
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
 
 export const SECO_JOBROOM_KEY = 'seco-jobroom';
@@ -64,6 +68,9 @@ export const SECO_JOBROOM_COMPANY_NAME = 'SECO Job-Room';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const JOB_ROOM_ORIGIN = 'https://www.job-room.ch';
+const JOB_ROOM_SEARCH_URL = `${JOB_ROOM_ORIGIN}/job-search/`;
+const JOB_ROOM_DETAIL_PATH = '/api/jobAdvertisements/';
+const RECONCILED_SLICES = new WeakSet();
 
 /**
  * Canton scope. The 26 cantons held 75,683 ads on 2026-10-31, 2.5 times the
@@ -323,7 +330,7 @@ export function classifyAdvertisement(row, now) {
     : detectLang(description || title, 'de');
   const id = String(advertisement.id);
   const postalCode = normalizeSpace(location.postalCode || '');
-  const url = `${JOB_ROOM_ORIGIN}/job-search/${id}`;
+  const url = `${JOB_ROOM_SEARCH_URL}${id}`;
   const slugDisambiguator = id.replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase();
   const slug = `${slugify(`${title} ${employer.name} ${city}`, 80)}-${slugDisambiguator}`;
   const street = workplaceStreet(employer.address, postalCode);
@@ -515,6 +522,148 @@ async function readCompleteSnapshot(cantons, fetchOptions) {
   }
 }
 
+/**
+ * The 30-day search does not cover absences. Only a response for the exact
+ * previously published advertisement can confirm a withdrawal.
+ */
+async function readOmittedAdvertisement(job, { cantons, now, fetchOptions = {} }) {
+  const id = job.url?.startsWith(JOB_ROOM_SEARCH_URL) ? job.url.slice(JOB_ROOM_SEARCH_URL.length) : '';
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
+
+  const { fetchImpl, sleepImpl, lookupImpl } = fetchOptions;
+  const detailPath = `${JOB_ROOM_DETAIL_PATH}${id}`;
+  const response = await politeFetch(`${JOB_ROOM_ORIGIN}/jobadservice${detailPath}`, {
+    accept: 'application/json', ignoreRobots: true, maxRedirects: 0, fetchImpl, sleepImpl, lookupImpl,
+  });
+  let advertisement;
+  try { advertisement = JSON.parse(response.body); } catch { return null; }
+  if (!advertisement || typeof advertisement !== 'object') return null;
+
+  // A generic 404, proxy response or redirect is not the native ID verdict.
+  if (response.status === 404
+    && advertisement.type === 'https://job-room.ch/problem/entity-not-found'
+    && advertisement.status === 404
+    && advertisement.path === detailPath
+    && advertisement.aggregateName === 'JobAdvertisement'
+    && advertisement.aggregateId === id) return { reason: 'job-room-not-found' };
+  if (!response.ok || advertisement.id !== id) return null;
+
+  const { status, publication } = advertisement;
+  if (status === 'ARCHIVED' || status === 'CANCELLED') return { reason: `job-room-${status.toLowerCase()}` };
+  if (status === 'PUBLISHED_RESTRICTED' || (status === 'PUBLISHED_PUBLIC' && publication?.publicDisplay === false)) {
+    return { reason: 'job-room-no-longer-public' };
+  }
+  if (status !== 'PUBLISHED_PUBLIC' || publication?.publicDisplay !== true) return null;
+
+  const end = publication.endDate;
+  if (end != null && end !== '') {
+    const time = Date.parse(`${end}T00:00:00Z`);
+    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== end) return null;
+    if (end < zurichDay(now)) return { reason: 'job-room-publication-ended' };
+  }
+  const canton = advertisement.jobContent?.location?.cantonCode;
+  if (!cantons.includes(canton)) return null;
+  const verdict = classifyAdvertisement({ jobAdvertisement: advertisement }, now);
+  return verdict.candidate ? { job: verdict.candidate.job } : null;
+}
+
+async function reconcileSecoOmissions(jobs, existingJobs, options) {
+  const selected = new Set(jobs.map((job) => job.url));
+  const omitted = existingJobs.filter((job) => !selected.has(job.url));
+  const retiredSourceProof = [];
+  const reconciliation = { omitted: omitted.length, recovered: 0, retired: {} };
+  // Use the shared host throttle. Stop on the first inconclusive detail so an
+  // outage does not probe the entire baseline or publish a partial slice.
+  for (const previous of omitted) {
+    const evidence = await readOmittedAdvertisement(previous, options);
+    if (!evidence) {
+      const remaining = omitted.length - reconciliation.recovered - retiredSourceProof.length;
+      throw new Error(`[${SECO_JOBROOM_KEY}] incomplete omission reconciliation ${JSON.stringify({
+        ...reconciliation, unresolved: remaining, preservedSlice: existingJobs.length,
+      })}`);
+    }
+    if (evidence.job) {
+      jobs.push(evidence.job);
+      reconciliation.recovered++;
+    } else {
+      const { reason } = evidence;
+      retiredSourceProof.push({ job: previous, reason, definitive: true });
+      reconciliation.retired[reason] = (reconciliation.retired[reason] || 0) + 1;
+    }
+  }
+  return { reconciliation, retiredSourceProof };
+}
+
+function restoreSecoRecoveryRoutes(job, previous, archived) {
+  // The archive or historical route seed must name this exact advertisement.
+  // Keep the new source payload, including geography and publication dates.
+  if (previous.companyKey !== SECO_JOBROOM_KEY || previous.url !== job.url || previous.id !== job.id) return null;
+  if (previous.canton !== job.canton || job.postingDateSource !== 'reported') return null;
+  // An archive collision repair can leave a new alias without a default
+  // canton. Use the exact historical Italian route to verify its canton, and
+  // retain both sets of routes when the manifest had to supply the old canon.
+  const priorRoute = previous.slugByLocale?.it || previous.slug;
+  const archivedRouteCanton = !archived?.canton ? archived?.previousSlugCantonByLocale?.it?.[priorRoute] : undefined;
+  if (archivedRouteCanton && archivedRouteCanton !== previous.canton) return null;
+  const [restored] = restoreExistingSlugIdentity([
+    { ...previous, slugDisambiguator: job.slugDisambiguator },
+  ], [job], { source: 'seco-jobroom-verified-recovery' }).jobs;
+  const historyOptions = { preserveAllExpiredRoutes: true, skipSelfCanonical: true };
+  transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', historyOptions);
+  if (archived?.slug && !archived.canton) {
+    // Canton evidence for the original route comes from both the historical
+    // slice and the archive map, not the current publication date or address.
+    const archiveRoutes = archivedRouteCanton ? { ...archived, canton: archivedRouteCanton } : archived;
+    transferSlugHistory(restored, archiveRoutes, 'seco-jobroom-verified-recovery', historyOptions);
+  }
+  const sourceLang = job.sourceLang;
+  if (archived?.titleByLocale?.[sourceLang] === job.title && job.title) {
+    restored.titleByLocale = { ...archived.titleByLocale, ...job.titleByLocale };
+  }
+  if (archived?.descriptionByLocale?.[sourceLang] === job.description && job.description) {
+    restored.descriptionByLocale = { ...archived.descriptionByLocale, ...job.descriptionByLocale };
+  }
+  return { ...restored, ...(previous.firstSeenAt ? { firstSeenAt: previous.firstSeenAt } : {}) };
+}
+
+async function recoverPreviouslyRetiredSecoJobs(jobs, existingJobs, recoveryRows, archiveRows, options) {
+  const live = new Set(existingJobs.map((job) => job.url));
+  const published = new Map(jobs.map((job, index) => [job.url, index]));
+  const exactArchiveRows = new Map();
+  for (const archived of archiveRows) {
+    if (archived?.companyKey !== SECO_JOBROOM_KEY || typeof archived.sourceIdentity !== 'string'
+      || !archived.sourceIdentity.startsWith(`url:${JOB_ROOM_SEARCH_URL}`)) continue;
+    const url = archived.sourceIdentity.slice('url:'.length);
+    exactArchiveRows.set(url, exactArchiveRows.has(url) ? null : archived);
+  }
+  const recovery = { alreadyActive: 0, recovered: 0, titlesReady: 0, closed: 0, unresolved: 0 };
+  for (const candidate of recoveryRows) {
+    if (live.has(candidate.url)) { recovery.alreadyActive++; continue; }
+    const index = published.get(candidate.url);
+    // A row in the verified public listing already has the source payload.
+    const evidence = index === undefined ? await readOmittedAdvertisement(candidate, options) : { job: jobs[index] };
+    if (evidence?.reason) { recovery.closed++; continue; }
+    const archived = exactArchiveRows.get(candidate.url);
+    const exactArchive = archived && (!archived.id || archived.id === candidate.id) ? archived : null;
+    const previous = exactArchive?.slug && exactArchive?.canton
+      ? { ...exactArchive, url: candidate.url, id: candidate.id }
+      : candidate;
+    const restored = evidence?.job && restoreSecoRecoveryRoutes(evidence.job, previous, exactArchive);
+    if (!restored) { recovery.unresolved++; continue; }
+    if (index === undefined) {
+      published.set(restored.url, jobs.length);
+      jobs.push(restored);
+    } else jobs[index] = restored;
+    recovery.recovered++;
+    if (hasPublishableTitles(restored)) recovery.titlesReady++;
+  }
+  return recovery;
+}
+
+export function validateReconciledSecoSnapshot(jobs) {
+  return RECONCILED_SLICES.has(jobs);
+}
+
 export function cantonsFromEnv(env = process.env) {
   const configured = String(env.SECO_JOBROOM_CANTONS || '').split(',')
     .map((code) => code.trim().toUpperCase()).filter(Boolean);
@@ -522,7 +671,7 @@ export function cantonsFromEnv(env = process.env) {
 }
 
 /**
- * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, fetchOptions?: object }} [opts]
+ * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, fetchOptions?: object, existingJobs?: object[], recoveryRows?: object[], archiveRows?: object[] }} [opts]
  */
 export async function fetchAllSecoJobroomJobs(opts = {}) {
   const now = opts.now || new Date();
@@ -533,7 +682,16 @@ export async function fetchAllSecoJobroomJobs(opts = {}) {
     || buildCorpusIndex(opts.root || ROOT, { excludeKey: SECO_JOBROOM_KEY });
   const { jobs, stats } = selectPublishableJobs(snapshot.rows, { corpusIndex, now });
   console.log(formatRunCounters(stats));
-  return { jobs, discoveredCount: stats.read, fetchOutcome: 'ok', stats };
+  const existingJobs = opts.existingJobs || [];
+  const source = { cantons, now, fetchOptions: opts.fetchOptions };
+  const { reconciliation, retiredSourceProof } = await reconcileSecoOmissions(jobs, existingJobs, source);
+  const recovery = opts.recoveryRows?.length ? await recoverPreviouslyRetiredSecoJobs(jobs, existingJobs, opts.recoveryRows, opts.archiveRows || [], source) : null;
+  if (recovery) console.log(`[${SECO_JOBROOM_KEY}] retired ID recovery ${JSON.stringify(recovery)}`);
+  RECONCILED_SLICES.add(jobs);
+  console.log(`[${SECO_JOBROOM_KEY}] omission reconciliation ${JSON.stringify(reconciliation)}`);
+  const discoveredIds = new Set(snapshot.rows.map(({ jobAdvertisement }) => String(jobAdvertisement?.id)));
+  for (const job of jobs) discoveredIds.add(job.url.slice(JOB_ROOM_SEARCH_URL.length));
+  return { jobs, discoveredCount: discoveredIds.size, fetchOutcome: 'ok', stats, reconciliation, retiredSourceProof, recovery };
 }
 
 export function isSecoJobroomJob(job) {
