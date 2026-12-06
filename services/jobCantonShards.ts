@@ -124,6 +124,13 @@ export interface CantonShardManifest {
   readonly total: number;
   readonly locales: ReadonlyArray<string>;
   readonly byCanton: Readonly<Record<string, number>>;
+  /**
+   * sha256 (hex) of the exact bytes of every shard file of THIS build, keyed
+   * by file name without `.json` (`<cantonKey>-<locale>`). Proves a shard and
+   * the manifest come from the same build, which `byCanton` counts cannot.
+   * Optional: manifests published before the field existed lack it.
+   */
+  readonly sha256?: Readonly<Record<string, string>>;
 }
 
 /**

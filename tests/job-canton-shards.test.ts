@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -333,6 +334,34 @@ describe('end-to-end: the real plugin actually writes the files to dist/data/', 
     expect(manifest.byCanton.TI).toBe(1);
     expect(manifest.byCanton.JU).toBe(0);
     expect(manifest.locales).toEqual(['it', 'en', 'de', 'fr']);
+  });
+
+  it('the manifest carries the sha256 of the exact bytes of every shard file on disk', () => {
+    // Build identity is proved by content, not by row count: a CDN serving a
+    // shard of the previous deploy next to a new manifest with the same total
+    // would pass a count check and fail this one.
+    const manifest = JSON.parse(fs.readFileSync(path.join(shardDir, 'manifest.json'), 'utf-8'));
+    const shardFiles = fs.readdirSync(shardDir).filter((f) => f !== 'manifest.json');
+    // Keys are `<cantonKey>-<locale>`, exactly one per file, all locales.
+    expect(Object.keys(manifest.sha256).sort()).toEqual(
+      shardFiles.map((f) => f.replace(/\.json$/, '')).sort(),
+    );
+    expect(Object.keys(manifest.sha256).length).toBe(24 * 4);
+    for (const file of shardFiles) {
+      const onDisk = crypto
+        .createHash('sha256')
+        .update(fs.readFileSync(path.join(shardDir, file)))
+        .digest('hex');
+      expect(manifest.sha256[file.replace(/\.json$/, '')], `${file} sha256`).toBe(onDisk);
+    }
+    // The key is the one cantonShardFileName produces, so the corpus cannot drift.
+    for (const key of CANTON_SHARD_KEYS) {
+      for (const locale of ['it', 'en', 'de', 'fr']) {
+        expect(manifest.sha256).toHaveProperty(cantonShardFileName(key, locale).replace(/\.json$/, ''));
+      }
+    }
+    // Different content must give a different hash (BASILEA holds a job, JU is empty).
+    expect(manifest.sha256['BASILEA-it']).not.toBe(manifest.sha256['JU-it']);
   });
 });
 
