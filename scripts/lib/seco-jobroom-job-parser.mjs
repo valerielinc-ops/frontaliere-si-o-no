@@ -40,6 +40,7 @@ import { fileURLToPath } from 'node:url';
 import {
   normalizeDescriptionSpace,
   normalizeSpace,
+  restoreExistingSlugIdentity,
   slugify,
   stripHtml,
 } from './crawler-template.mjs';
@@ -47,6 +48,7 @@ import { normalizeJobUrl } from './crawler-source-hosts.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { PART_TIME_MAX_WORKLOAD } from './employment-workload.mjs';
 import { assertExtractionComplete } from './extraction-completeness.mjs';
+import { transferSlugHistory } from './expired-jobs-archive.mjs';
 import { identicalAdvertisementKey } from './identical-posting-dedupe.mjs';
 import { absoluteJobUrl } from './job-url-host.mjs';
 import { isKnownAggregatorDomain } from './known-aggregator-domains.mjs';
@@ -58,6 +60,7 @@ import { politeFetch } from './prospector/polite-fetch.mjs';
 import { fetchSecoAdSnapshot } from './prospector/sources/seco-jobroom.mjs';
 import { buildCorpusIndex, comparableTitle, matchCorpus } from './seco-jobroom-corpus-index.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { hasPublishableTitles } from './translation-publication-hold.mjs';
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
 
 export const SECO_JOBROOM_KEY = 'seco-jobroom';
@@ -591,6 +594,61 @@ async function reconcileSecoOmissions(jobs, existingJobs, options) {
   return { reconciliation, retiredSourceProof };
 }
 
+function restoreSecoRecoveryRoutes(job, previous, archived) {
+  // The archive or historical route seed must name this exact advertisement.
+  // Keep the new source payload, including geography and publication dates.
+  if (previous.companyKey !== SECO_JOBROOM_KEY || previous.url !== job.url || previous.id !== job.id) return null;
+  if (previous.canton !== job.canton || job.postingDateSource !== 'reported') return null;
+  const [restored] = restoreExistingSlugIdentity([
+    { ...previous, slugDisambiguator: job.slugDisambiguator },
+  ], [job], { source: 'seco-jobroom-verified-recovery' }).jobs;
+  transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', {
+    preserveAllExpiredRoutes: true, skipSelfCanonical: true,
+  });
+  const sourceLang = job.sourceLang;
+  if (archived?.titleByLocale?.[sourceLang] === job.title && job.title) {
+    restored.titleByLocale = { ...archived.titleByLocale, ...job.titleByLocale };
+  }
+  if (archived?.descriptionByLocale?.[sourceLang] === job.description && job.description) {
+    restored.descriptionByLocale = { ...archived.descriptionByLocale, ...job.descriptionByLocale };
+  }
+  return { ...restored, ...(previous.firstSeenAt ? { firstSeenAt: previous.firstSeenAt } : {}) };
+}
+
+async function recoverPreviouslyRetiredSecoJobs(jobs, existingJobs, recoveryRows, archiveRows, options) {
+  const live = new Set(existingJobs.map((job) => job.url));
+  const published = new Map(jobs.map((job, index) => [job.url, index]));
+  const exactArchiveRows = new Map();
+  for (const archived of archiveRows) {
+    if (archived?.companyKey !== SECO_JOBROOM_KEY || typeof archived.sourceIdentity !== 'string'
+      || !archived.sourceIdentity.startsWith(`url:${JOB_ROOM_SEARCH_URL}`)) continue;
+    const url = archived.sourceIdentity.slice('url:'.length);
+    exactArchiveRows.set(url, exactArchiveRows.has(url) ? null : archived);
+  }
+  const recovery = { alreadyActive: 0, recovered: 0, titlesReady: 0, closed: 0, unresolved: 0 };
+  for (const candidate of recoveryRows) {
+    if (live.has(candidate.url)) { recovery.alreadyActive++; continue; }
+    const index = published.get(candidate.url);
+    // A row in the verified public listing already has the source payload.
+    const evidence = index === undefined ? await readOmittedAdvertisement(candidate, options) : { job: jobs[index] };
+    if (evidence?.reason) { recovery.closed++; continue; }
+    const archived = exactArchiveRows.get(candidate.url);
+    const exactArchive = archived && (!archived.id || archived.id === candidate.id) ? archived : null;
+    const previous = exactArchive?.slug && exactArchive?.canton
+      ? { ...exactArchive, url: candidate.url, id: candidate.id }
+      : candidate;
+    const restored = evidence?.job && restoreSecoRecoveryRoutes(evidence.job, previous, exactArchive);
+    if (!restored) { recovery.unresolved++; continue; }
+    if (index === undefined) {
+      published.set(restored.url, jobs.length);
+      jobs.push(restored);
+    } else jobs[index] = restored;
+    recovery.recovered++;
+    if (hasPublishableTitles(restored)) recovery.titlesReady++;
+  }
+  return recovery;
+}
+
 export function validateReconciledSecoSnapshot(jobs) {
   return RECONCILED_SLICES.has(jobs);
 }
@@ -602,7 +660,7 @@ export function cantonsFromEnv(env = process.env) {
 }
 
 /**
- * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, fetchOptions?: object, existingJobs?: object[] }} [opts]
+ * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, fetchOptions?: object, existingJobs?: object[], recoveryRows?: object[], archiveRows?: object[] }} [opts]
  */
 export async function fetchAllSecoJobroomJobs(opts = {}) {
   const now = opts.now || new Date();
@@ -613,14 +671,16 @@ export async function fetchAllSecoJobroomJobs(opts = {}) {
     || buildCorpusIndex(opts.root || ROOT, { excludeKey: SECO_JOBROOM_KEY });
   const { jobs, stats } = selectPublishableJobs(snapshot.rows, { corpusIndex, now });
   console.log(formatRunCounters(stats));
-  const { reconciliation, retiredSourceProof } = await reconcileSecoOmissions(jobs, opts.existingJobs || [], {
-    cantons, now, fetchOptions: opts.fetchOptions,
-  });
+  const existingJobs = opts.existingJobs || [];
+  const source = { cantons, now, fetchOptions: opts.fetchOptions };
+  const { reconciliation, retiredSourceProof } = await reconcileSecoOmissions(jobs, existingJobs, source);
+  const recovery = opts.recoveryRows?.length ? await recoverPreviouslyRetiredSecoJobs(jobs, existingJobs, opts.recoveryRows, opts.archiveRows || [], source) : null;
+  if (recovery) console.log(`[${SECO_JOBROOM_KEY}] retired ID recovery ${JSON.stringify(recovery)}`);
   RECONCILED_SLICES.add(jobs);
   console.log(`[${SECO_JOBROOM_KEY}] omission reconciliation ${JSON.stringify(reconciliation)}`);
   const discoveredIds = new Set(snapshot.rows.map(({ jobAdvertisement }) => String(jobAdvertisement?.id)));
   for (const job of jobs) discoveredIds.add(job.url.slice(JOB_ROOM_SEARCH_URL.length));
-  return { jobs, discoveredCount: discoveredIds.size, fetchOutcome: 'ok', stats, reconciliation, retiredSourceProof };
+  return { jobs, discoveredCount: discoveredIds.size, fetchOutcome: 'ok', stats, reconciliation, retiredSourceProof, recovery };
 }
 
 export function isSecoJobroomJob(job) {

@@ -563,6 +563,50 @@ describe('fetchAllSecoJobroomJobs', () => {
     expect(result.retiredSourceProof).toEqual([]);
   });
 
+  it('restores a previously retired exact ID using current publication and historical routes', async () => {
+    const [active, closed, unknown] = ['7', '8', '9'].map(storedId);
+    const recoveryRow = (id: string) => ({
+      ...storedJob(id), id: `seco-jobroom-${id}`, canton: 'TI', slug: `historical-${id}`,
+      slugByLocale: { de: `historisch-${id}`, it: `storico-${id}` },
+      previousSlugsByLocale: { de: [`historisch-alt-${id}`] },
+      previousSlugCantonByLocale: { de: { [`historisch-alt-${id}`]: 'GR' } },
+      firstSeenAt: `${day(-60)}T08:00:00Z`,
+    });
+    const recoveryRows = [active, closed, unknown].map(recoveryRow);
+    const fresh = ad(active, {
+      publication: { startDate: day(-35) },
+    }).jobAdvertisement;
+    const result = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([
+        [active, [200, fresh]], [closed, [404, notFound(closed)]],
+        [unknown, [200, { id: closed, status: 'PUBLISHED_PUBLIC' }]],
+      ]))), recoveryRows: recoveryRows.map(({ id, url, companyKey }) => ({ id, url, companyKey })),
+      archiveRows: [{
+        ...recoveryRows[0], sourceIdentity: `url:${recoveryRows[0].url}`,
+        titleByLocale: { de: `Techniker ${active}`, it: 'Ingegnere elettrico', fr: 'Électrotechnicien', en: 'Electrical technician' },
+        descriptionByLocale: { de: 'Texto antiguo', it: 'Descrizione vecchia' },
+      }],
+    });
+    expect(result.recovery).toEqual({ recovered: 1, titlesReady: 1, closed: 1, unresolved: 1, alreadyActive: 0 });
+    expect(result.retiredSourceProof).toEqual([]);
+    expect(result.jobs.find((job: any) => job.id === recoveryRows[0].id)).toMatchObject({
+      slug: recoveryRows[0].slug, slugByLocale: recoveryRows[0].slugByLocale,
+      previousSlugsByLocale: recoveryRows[0].previousSlugsByLocale,
+      previousSlugCantonByLocale: recoveryRows[0].previousSlugCantonByLocale,
+      firstSeenAt: recoveryRows[0].firstSeenAt, datePosted: day(-35), postingDateSource: 'reported',
+      titleByLocale: { it: 'Ingegnere elettrico', fr: 'Électrotechnicien', en: 'Electrical technician' },
+    });
+
+    expect(result.jobs.find((job: any) => job.id === recoveryRows[0].id)?.descriptionByLocale?.it).toBeUndefined();
+
+    const rerun = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map(), jobRoom([{ id: active, age: 1 }]))),
+      existingJobs: [storedJob(active)], recoveryRows: [recoveryRows[0]],
+    });
+    expect(rerun.recovery).toMatchObject({ recovered: 0, alreadyActive: 1 });
+    expect(rerun.jobs).toHaveLength(1);
+  });
+
   it('does not convert a reconciled zero into a bypass of the shrink guard', async () => {
     const id = storedId('1');
     const result = await fetchAllSecoJobroomJobs({
