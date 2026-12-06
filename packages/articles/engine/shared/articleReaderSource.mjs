@@ -191,6 +191,9 @@ export function isArticleLocalePageEmitted(slug, hasLocaleBody, treeHasBodies, i
 
 export const LEGACY_FALLBACK_BODY_ARTICLES_FILENAME = 'legacy-fallback-body-articles.json';
 
+/** Article ids in the legacy list are matched exactly: lowercase, digits, dashes. */
+const CANONICAL_ARTICLE_ID_RE = /^[a-z0-9-]+$/;
+
 /**
  * @param {string} raw content of `legacy-fallback-body-articles.json`
  * @returns {ReadonlySet<string>} the article ids
@@ -204,6 +207,13 @@ export function parseLegacyFallbackBodyArticles(raw) {
   for (const row of parsed.articles) {
     if (typeof row?.id !== 'string' || !row.id.trim() || typeof row?.reason !== 'string' || !row.reason.trim()) {
       throw new Error(`legacy-fallback-body-articles: row without id/reason: ${JSON.stringify(row)}`);
+    }
+    // The set is matched by exact article id: an id with edge spaces or other
+    // non-canonical characters would pass a trim() check and then never match,
+    // silently taking the article's localized pages away. Same rule as the
+    // corpus loader (scripts/lib/corpus-sections.mjs).
+    if (!CANONICAL_ARTICLE_ID_RE.test(row.id)) {
+      throw new Error(`legacy-fallback-body-articles: non-canonical id ${JSON.stringify(row.id)} (only [a-z0-9-], no edge spaces)`);
     }
     if (ids.has(row.id)) throw new Error(`legacy-fallback-body-articles: duplicate id ${row.id}`);
     ids.add(row.id);

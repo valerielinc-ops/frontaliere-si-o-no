@@ -239,6 +239,12 @@ describe('the closed legacy list: no body in any language, served by the fallbac
     expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"a"}]}')).toThrow(/id\/reason/);
     expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"a","reason":"x"},{"id":"a","reason":"y"}]}')).toThrow(/duplicate/);
     expect([...parseLegacyFallbackBodyArticles('{"articles":[{"id":"a","reason":"x"}]}')]).toEqual(['a']);
+    // Non-canonical ids would pass trim() and never match: rejected as a file error.
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":" a","reason":"x"}]}')).toThrow(/non-canonical/);
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"a ","reason":"x"}]}')).toThrow(/non-canonical/);
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"Articolo-A","reason":"x"}]}')).toThrow(/non-canonical/);
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"articolo_a","reason":"x"}]}')).toThrow(/non-canonical/);
+    expect([...parseLegacyFallbackBodyArticles('{"articles":[{"id":"articolo-a-2026","reason":"x"}]}')]).toEqual(['articolo-a-2026']);
   });
 
   it('a legacy article with no body follows the slug in every language; another one does not', () => {
