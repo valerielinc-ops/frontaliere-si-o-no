@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-gut",
-  "assembledAt": "2026-12-05T21:41:06.808Z",
-  "runId": "47571358068",
+  "assembledAt": "2026-12-06T21:33:18.999Z",
+  "runId": "47702469125",
   "jobs": [
     {
       "id": "klinik-gut-4367-59b216f06dc4",
@@ -35,7 +35,7 @@
       "url": "https://www.klinik-gut.ch/de/offene-stellen#drz-accordion-id-4367",
       "source": "Klinik Gut Dedicated Parser (Drupal accordion)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:41:01.325Z",
+      "crawledAt": "2026-12-06T21:33:11.446Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -89,7 +89,7 @@
       },
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:41:01.325Z",
+      "validThrough": "2027-01-05T21:33:11.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://www.klinik-gut.ch/de/offene-stellen#drz-accordion-id-5620",
       "source": "Klinik Gut Dedicated Parser (Drupal accordion)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:41:01.323Z",
+      "crawledAt": "2026-12-06T21:33:11.444Z",
       "addressLocality": "Fläsch",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -173,7 +173,7 @@
       },
       "streetAddress": "Fläsch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:41:01.323Z",
+      "validThrough": "2027-02-18T21:33:11.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://www.klinik-gut.ch/de/offene-stellen#drz-accordion-id-1581",
       "source": "Klinik Gut Dedicated Parser (Drupal accordion)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:41:01.321Z",
+      "crawledAt": "2026-12-06T21:33:11.438Z",
       "addressLocality": "Fläsch",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -259,7 +259,7 @@
       },
       "streetAddress": "Fläsch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:41:01.321Z",
+      "validThrough": "2027-01-05T21:33:11.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -293,7 +293,7 @@
       "url": "https://www.klinik-gut.ch/de/offene-stellen#drz-accordion-id-1575",
       "source": "Klinik Gut Dedicated Parser (Drupal accordion)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:41:01.319Z",
+      "crawledAt": "2026-12-06T21:33:11.435Z",
       "addressLocality": "Fläsch",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -338,7 +338,7 @@
       },
       "streetAddress": "Fläsch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:41:01.319Z",
+      "validThrough": "2027-01-05T21:33:11.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -373,7 +373,7 @@
       "url": "https://www.klinik-gut.ch/de/offene-stellen#drz-accordion-id-2110",
       "source": "Klinik Gut Dedicated Parser (Drupal accordion)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:41:01.308Z",
+      "crawledAt": "2026-12-06T21:33:11.420Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
       },
       "streetAddress": "Via Paracelsus 2a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:41:01.308Z",
+      "validThrough": "2027-01-05T21:33:11.420Z",
       "validThroughSource": "last-observed-window"
     }
   ]

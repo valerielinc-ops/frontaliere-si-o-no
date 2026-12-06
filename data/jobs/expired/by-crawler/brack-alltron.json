@@ -79,16 +79,14 @@
     "slugByLocale": {
       "it": "meccanica-industriale-brack-alltron-ag-willisau",
       "en": "industrial-mechanical-brack-alltron-ag-willisau",
-      "de": "industrial-mechanic-brack-alltron-willisau",
+      "de": "industrial-mechanic-brack-alltron-willisau-8d49eb1e",
       "fr": "mecanicien-industriel-brack-alltron-ag-willisau"
     },
     "sector": "E-commerce / Distribuzione elettronica",
     "expiredAt": "2026-11-25T09:19:55.903Z",
-    "previousSlugs": [
-      "industrial-mechanic-brack-alltron-willisau"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "industrial-mechanic-brack-alltron-willisau-8d49eb1e",
         "industrial-mechanic-brack-alltron-willisau"
       ],
       "en": [
@@ -96,6 +94,9 @@
       ],
       "fr": [
         "industrial-mechanic-brack-alltron-willisau"
+      ],
+      "de": [
+        "industrial-mechanic-brack-alltron-willisau-8d49eb1e"
       ]
     },
     "postalCode": "6130",
@@ -109,15 +110,21 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "industrial-mechanic-brack-alltron-willisau": "LU"
+        "industrial-mechanic-brack-alltron-willisau-8d49eb1e": "LU"
       },
       "en": {
         "industrial-mechanic-brack-alltron-willisau": "LU"
       },
       "fr": {
         "industrial-mechanic-brack-alltron-willisau": "LU"
+      },
+      "de": {
+        "industrial-mechanic-brack-alltron-willisau-8d49eb1e": "LU"
       }
-    }
+    },
+    "previousSlugs": [
+      "industrial-mechanic-brack-alltron-willisau"
+    ]
   },
   {
     "id": "brack-alltron-6a9a7f3061b2",
@@ -738,16 +745,14 @@
     "slugByLocale": {
       "it": "specialista-in-logistica-dei-materiali-di-consumo-brack-alltron-ag-willisau",
       "en": "logistics-consumables-specialist-brack-alltron-ag-willisau",
-      "de": "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau",
+      "de": "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau-46db03cb",
       "fr": "specialiste-logistique-consommables-brack-alltron-ag-willisau"
     },
     "sector": "E-commerce / Distribuzione elettronica",
     "expiredAt": "2026-11-23T09:29:12.020Z",
-    "previousSlugs": [
-      "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau-46db03cb",
         "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau"
       ],
       "en": [
@@ -755,6 +760,9 @@
       ],
       "fr": [
         "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau"
+      ],
+      "de": [
+        "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau-46db03cb"
       ]
     },
     "postalCode": "6130",
@@ -767,13 +775,16 @@
     "firstSeenAt": "2026-08-04T11:48:19.906Z",
     "previousSlugCantonByLocale": {
       "it": {
-        "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau": "LU"
+        "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau-46db03cb": "LU"
       },
       "en": {
         "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau": "LU"
       },
       "fr": {
         "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau": "LU"
+      },
+      "de": {
+        "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau-46db03cb": "LU"
       }
     },
     "sourceIdentityHistory": [
@@ -787,6 +798,9 @@
         "firstSeenAt": "2026-08-04T11:48:19.906Z",
         "title": "Fachperson Logistik Verbrauchsmaterialien"
       }
+    ],
+    "previousSlugs": [
+      "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau"
     ]
   },
   {
@@ -1560,16 +1574,14 @@
     "slugByLocale": {
       "it": "vendita-tecnica-datacenter-brack-alltron-ag-magenwil",
       "en": "technical-sales-data-center-brack-alltron-ag-magenwil",
-      "de": "technical-sales-datacenter-brack-alltron-magenwil",
+      "de": "technical-sales-datacenter-brack-alltron-magenwil-5978258e",
       "fr": "donnees-techniques-de-vente-brack-alltron-ag-magenwil"
     },
     "sector": "E-commerce / Distribuzione elettronica",
     "expiredAt": "2026-11-11T09:28:55.230Z",
-    "previousSlugs": [
-      "technical-sales-datacenter-brack-alltron-magenwil"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "technical-sales-datacenter-brack-alltron-magenwil-5978258e",
         "technical-sales-datacenter-brack-alltron-magenwil"
       ],
       "en": [
@@ -1577,6 +1589,9 @@
       ],
       "fr": [
         "technical-sales-datacenter-brack-alltron-magenwil"
+      ],
+      "de": [
+        "technical-sales-datacenter-brack-alltron-magenwil-5978258e"
       ]
     },
     "postalCode": "5506",
@@ -1590,15 +1605,21 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "technical-sales-datacenter-brack-alltron-magenwil": "AG"
+        "technical-sales-datacenter-brack-alltron-magenwil-5978258e": "AG"
       },
       "en": {
         "technical-sales-datacenter-brack-alltron-magenwil": "AG"
       },
       "fr": {
         "technical-sales-datacenter-brack-alltron-magenwil": "AG"
+      },
+      "de": {
+        "technical-sales-datacenter-brack-alltron-magenwil-5978258e": "AG"
       }
-    }
+    },
+    "previousSlugs": [
+      "technical-sales-datacenter-brack-alltron-magenwil"
+    ]
   },
   {
     "slug": "parrucchiere-a-afc-60-100-wallisellen-brack-alltron-ag-zurich",
@@ -3270,11 +3291,13 @@
       "en": [
         "lehrstelle-als-polymechaniker-in-efz-brack-alltron-willisau",
         "apprentissage-en-tant-que-polymecanique-en-efz-brack-alltron-ag-willisau",
+        "apprenticeship-as-a-polymechanic-in-efz-brack-alltron-ag-willisau-64a82f03",
         "apprenticeship-as-a-polymechanic-in-efz-brack-alltron-ag-willisau"
       ],
       "fr": [
         "lehrstelle-als-polymechaniker-in-efz-brack-alltron-willisau",
         "apprenticeship-as-a-polymechanic-in-efz-brack-alltron-ag-willisau",
+        "apprentissage-en-tant-que-polymecanique-en-efz-brack-alltron-ag-willisau-e6d84292",
         "apprentissage-en-tant-que-polymecanique-en-efz-brack-alltron-ag-willisau"
       ],
       "de": [
