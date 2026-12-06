@@ -3441,7 +3441,7 @@ export async function waitForNonBlankPage(page) {
 }
 
 async function settle(page) {
-  await waitForNonBlankPage(page);
+  if (!await waitForNonBlankPage(page)) throw blankPageNeverNavigated();
   await page.waitForLoadState('domcontentloaded').catch(() => {});
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
 }
@@ -3636,7 +3636,7 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
 
 /**
  * A window the click opened is adopted only once it has left about:blank: Chromium announces it before its first
- * navigation, and settle() waits the full POPUP_WAIT_TIMEOUT_MS for that. One that is still blank after that wait
+ * navigation, and waitForNonBlankPage() waits the full POPUP_WAIT_TIMEOUT_MS for that. One that is still blank after that wait
  * never answered (the portal_needs_candidate on an empty /blank page): it is closed and the link's own http(s)
  * address (a relative href resolved against the origin URL captured before the click, since the click may move the
  * origin) is opened once in the page the click came from, where it loads or fails as a navigation
@@ -3648,14 +3648,14 @@ async function adoptOpenedPage(origin, opened, { href = '', baseUrl = '' } = {})
   if (await waitForNonBlankPage(opened)) return opened;
   await opened.close?.().catch?.(() => {});
   const target = linkNavigationTarget(href, baseUrl || origin.url());
-  if (!target) throw blankPopupNeverNavigated();
+  if (!target) throw blankPageNeverNavigated();
   await origin.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-  if (origin.url() === 'about:blank') throw blankPopupNeverNavigated();
+  if (origin.url() === 'about:blank') throw blankPageNeverNavigated();
   return origin;
 }
 
-function blankPopupNeverNavigated() {
-  const error = new Error('popup_never_navigated: the window the application entry opened stayed about:blank');
+function blankPageNeverNavigated() {
+  const error = new Error('popup_never_navigated: the application page stayed about:blank');
   error.code = 'popup_never_navigated';
   return error;
 }

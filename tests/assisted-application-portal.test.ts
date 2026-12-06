@@ -5,8 +5,9 @@ import { isIdentityEmailConfirmation } from '../functions/src/lib/identityEmail.
 import { CONFIRM_RE, NEXT_RE, SUBMIT_RE, VALIDATION_RE, applyActions, chooseFiles, findButton, nationalityOptionLabel, phoneCountryOptionLabel, residenceCountryOptionLabel, searchHolds, separatePhonePrefixMetadata, uniqueNormalizedOptionIndex, uploadReceipt } from '../scripts/assisted-application/lib/portal/fill.mjs';
 import { verificationIsPending, verificationOutcome } from '../scripts/assisted-application/lib/portal/account.mjs';
 import { applicationStage } from '../scripts/assisted-application/lib/portal/stages.mjs';
+import { navigationHandoffFor } from '../scripts/assisted-application/lib/submit.mjs';
 import { navigationInfrastructureFailure } from '../functions/src/assistedApplicationTransportRetryPolicy.js';
-import { autoAnswersForPortalQuestions, candidateForForm, clickPortalLink, COVER_LETTER_UPLOAD_RE, CV_UPLOAD_RE, dedupePortalQuestions, dialogFileInput, failedConsentRequiresHandoff, formPostingMatch, handleAuth, hasApplicationSurface, hasNewValidationText, isOtpVerificationPage, isWorkdayBareLocaleSearchShell, needsPortalOptionRead, openFormSections, portalQuestionId, portalQuestionKey, portalRequirementsFromMissingRequired, postingMatch, PREREAD_CHANNELS, profileDateQuestionsCanUseProfile, profileEntriesForSection, profileEntryAnswer, removalsOf, shouldReopenAfterAuth, slugId, uploadButtonCandidatesFor, uploadButtonFor, uploadTriggerKey, waitForFileRemoval, waitForNonBlankPage, WAVE1_CHANNELS, workdayProfileControl } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { autoAnswersForPortalQuestions, candidateForForm, clickPortalLink, COVER_LETTER_UPLOAD_RE, CV_UPLOAD_RE, dedupePortalQuestions, dialogFileInput, failedConsentRequiresHandoff, formPostingMatch, handleAuth, hasApplicationSurface, hasNewValidationText, isOtpVerificationPage, isWorkdayBareLocaleSearchShell, needsPortalOptionRead, openFormSections, portalQuestionId, portalQuestionKey, portalRequirementsFromMissingRequired, postingMatch, PREREAD_CHANNELS, profileDateQuestionsCanUseProfile, profileEntriesForSection, profileEntryAnswer, removalsOf, shouldReopenAfterAuth, slugId, submitViaPortal, uploadButtonCandidatesFor, uploadButtonFor, uploadTriggerKey, waitForFileRemoval, waitForNonBlankPage, WAVE1_CHANNELS, workdayProfileControl } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { addressQuestionAnswer, residenceCountryCode, resolveResidenceAddress } from '../scripts/assisted-application/lib/portal/residence-address.mjs';
 import { personalValuesOf } from '../scripts/assisted-application/lib/secure-run.mjs';
 import { markOptionalAutofillDeclineInPage } from '../scripts/assisted-application/lib/portal/optional-autofill.mjs';
@@ -838,6 +839,78 @@ describe('portal popup navigation', () => {
 
     await expect(waitForNonBlankPage(page as any)).resolves.toBe(true);
     expect(page.waitForURL).not.toHaveBeenCalled();
+  });
+});
+
+describe('portal entry navigation', () => {
+  const applyUrl = 'https://careers.example.test/apply/42';
+
+  function runEntry({ navigateOnWait = false } = {}) {
+    let currentUrl = 'about:blank';
+    const onBeforeSubmit = vi.fn();
+    const inspectedUrls: string[] = [];
+    const goto = vi.fn(async () => ({ status: () => 410 }));
+    const waitForURL = vi.fn(async (predicate: (url: URL) => boolean) => {
+      if (!navigateOnWait) throw new Error('URL wait timed out');
+      if (predicate(new URL(applyUrl))) currentUrl = applyUrl;
+    });
+    const page = {
+      url: () => currentUrl,
+      goto,
+      waitForURL,
+      waitForLoadState: vi.fn(async () => {}),
+      evaluate: vi.fn(async () => 'Chrome'),
+      frames: () => {
+        inspectedUrls.push(currentUrl);
+        return [];
+      },
+      on: () => {},
+      off: () => {},
+    };
+    const closeContext = vi.fn(async () => {});
+    const context = {
+      newPage: async () => page,
+      pages: () => [page],
+      close: closeContext,
+      on: () => {},
+      off: () => {},
+    };
+    const browser = { newContext: async () => context, close: async () => {}, version: () => '151' };
+    const run = () => submitViaPortal({
+      applyUrl,
+      language: 'en',
+      job: { title: 'Synthetic role' },
+      candidate: { identity: {}, profile: {} },
+      files: {},
+      launch: async () => browser,
+      onBeforeSubmit,
+    });
+
+    return { run, goto, waitForURL, inspectedUrls, onBeforeSubmit, closeContext };
+  }
+
+  it('routes a main page stuck on about:blank to the pre-submit navigation retry', async () => {
+    const { run, goto, waitForURL, inspectedUrls, onBeforeSubmit, closeContext } = runEntry();
+    const error = await run().catch(caught => caught);
+
+    expect(error).toMatchObject({ code: 'popup_never_navigated' });
+    expect(navigationHandoffFor(error)).toEqual({ type: 'submit_handoff', reason: 'navigation_unavailable' });
+    expect(goto).toHaveBeenCalledWith(applyUrl, expect.objectContaining({ waitUntil: 'domcontentloaded' }));
+    expect(waitForURL).toHaveBeenCalledOnce();
+    expect(inspectedUrls).toEqual([]);
+    expect(onBeforeSubmit).not.toHaveBeenCalled();
+    expect(closeContext).toHaveBeenCalledOnce();
+  });
+
+  it('classifies the destination once a late main page navigation resolves', async () => {
+    const { run, waitForURL, inspectedUrls, onBeforeSubmit } = runEntry({ navigateOnWait: true });
+    const result = await run();
+
+    expect(result.event).toMatchObject({ type: 'posting_closed' });
+    expect(waitForURL).toHaveBeenCalledOnce();
+    expect(inspectedUrls.length).toBeGreaterThan(0);
+    expect(new Set(inspectedUrls)).toEqual(new Set([applyUrl]));
+    expect(onBeforeSubmit).not.toHaveBeenCalled();
   });
 });
 
