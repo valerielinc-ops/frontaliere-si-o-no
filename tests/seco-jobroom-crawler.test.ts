@@ -607,6 +607,34 @@ describe('fetchAllSecoJobroomJobs', () => {
     expect(rerun.jobs).toHaveLength(1);
   });
 
+  it('recovers the exact GR route and its archive alias when the archive has no default canton', async () => {
+    const id = storedId('10');
+    const live = ad(id, { jobContent: {
+      location: { city: 'Chur', postalCode: '7000', cantonCode: 'GR', countryIsoCode: 'CH' },
+    } }).jobAdvertisement;
+    const prior = {
+      ...storedJob(id), id: `seco-jobroom-${id}`, canton: 'GR', slug: 'historical-gr',
+      slugByLocale: { it: 'historical-gr', de: 'historisch-gr' },
+    };
+    const archived = {
+      companyKey: 'seco-jobroom', sourceIdentity: `url:${prior.url}`, id: prior.id,
+      slug: 'archived-gr-alias', slugByLocale: { it: 'archived-gr-alias' },
+      previousSlugsByLocale: { it: ['historical-gr'] },
+      previousSlugCantonByLocale: { it: { 'historical-gr': 'GR' } },
+    };
+    const feed = jobRoom([{ id: 'fresh', age: 1 }]);
+    const result = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([[id, [200, live]]]), feed)), cantons: ['TI', 'GR'],
+      recoveryRows: [prior], archiveRows: [archived],
+    });
+    expect(result.recovery).toMatchObject({ recovered: 1, unresolved: 0 });
+    expect(result.jobs.find((job: any) => job.id === prior.id)).toMatchObject({
+      canton: 'GR', slug: 'historical-gr', datePosted: live.publication.startDate,
+      previousSlugsByLocale: { it: ['archived-gr-alias'] },
+      previousSlugCantonByLocale: { it: { 'archived-gr-alias': 'GR' } },
+    });
+  });
+
   it('does not convert a reconciled zero into a bypass of the shrink guard', async () => {
     const id = storedId('1');
     const result = await fetchAllSecoJobroomJobs({

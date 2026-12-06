@@ -599,12 +599,23 @@ function restoreSecoRecoveryRoutes(job, previous, archived) {
   // Keep the new source payload, including geography and publication dates.
   if (previous.companyKey !== SECO_JOBROOM_KEY || previous.url !== job.url || previous.id !== job.id) return null;
   if (previous.canton !== job.canton || job.postingDateSource !== 'reported') return null;
+  // An archive collision repair can leave a new alias without a default
+  // canton. Use the exact historical Italian route to verify its canton, and
+  // retain both sets of routes when the manifest had to supply the old canon.
+  const priorRoute = previous.slugByLocale?.it || previous.slug;
+  const archivedRouteCanton = !archived?.canton ? archived?.previousSlugCantonByLocale?.it?.[priorRoute] : undefined;
+  if (archivedRouteCanton && archivedRouteCanton !== previous.canton) return null;
   const [restored] = restoreExistingSlugIdentity([
     { ...previous, slugDisambiguator: job.slugDisambiguator },
   ], [job], { source: 'seco-jobroom-verified-recovery' }).jobs;
-  transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', {
-    preserveAllExpiredRoutes: true, skipSelfCanonical: true,
-  });
+  const historyOptions = { preserveAllExpiredRoutes: true, skipSelfCanonical: true };
+  transferSlugHistory(restored, previous, 'seco-jobroom-verified-recovery', historyOptions);
+  if (archived?.slug && !archived.canton) {
+    // Canton evidence for the original route comes from both the historical
+    // slice and the archive map, not the current publication date or address.
+    const archiveRoutes = archivedRouteCanton ? { ...archived, canton: archivedRouteCanton } : archived;
+    transferSlugHistory(restored, archiveRoutes, 'seco-jobroom-verified-recovery', historyOptions);
+  }
   const sourceLang = job.sourceLang;
   if (archived?.titleByLocale?.[sourceLang] === job.title && job.title) {
     restored.titleByLocale = { ...archived.titleByLocale, ...job.titleByLocale };
