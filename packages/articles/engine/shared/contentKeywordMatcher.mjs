@@ -96,7 +96,7 @@ export function rankContentDestinations(match, { title = '', excerpt = '', body 
   return [...scores].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, score]) => ({ id, score }));
 }
 
-// German examples can begin with capitalized nouns (e.g. «z. B. Lebenshaltungskosten»).
+// Examples can begin with proper nouns; German also capitalizes common nouns.
 const INTRODUCING_ABBREVIATION = {
   it: /(?:^|[^\p{L}\p{M}\p{N}])(?:ad[^\S\r\n]+es|p\.[^\S\r\n]*es)\.$/iu,
   en: /(?:^|[^\p{L}\p{M}\p{N}])(?:e\.[^\S\r\n]*g|i\.[^\S\r\n]*e)\.$/iu,
@@ -109,6 +109,15 @@ const LIST_ABBREVIATION = {
   en: /(?:^|[^\p{L}\p{M}\p{N}])etc\.$/iu,
   de: /(?:^|[^\p{L}\p{M}\p{N}])usw\.$/iu,
   fr: /(?:^|[^\p{L}\p{M}\p{N}])etc\.$/iu,
+};
+
+// Capitalization alone cannot separate a proper noun from a new sentence.
+// Keep ambiguous examples in the preceding sentence so negation is retained.
+const SENTENCE_STARTERS = {
+  it: new Set(['Il', 'La', 'I', 'Gli', 'Le', 'Un', 'Una', 'Questo', 'Questa', 'Tuttavia']),
+  en: new Set(['The', 'A', 'An', 'This', 'These', 'Those', 'However', 'It', 'We', 'They']),
+  de: new Set(['Der', 'Die', 'Das', 'Ein', 'Eine', 'Es', 'Er', 'Sie', 'Wir', 'Ihr', 'Man', 'Jedoch']),
+  fr: new Set(['Le', 'La', 'Les', 'Un', 'Une', 'Ce', 'Cette', 'Ces', 'Il', 'Elle', 'Cependant']),
 };
 
 function isAbbreviationPeriod(text, period, after, locale) {
@@ -126,10 +135,8 @@ function isAbbreviationPeriod(text, period, after, locale) {
     const continuation = tail.match(/^[^\S\r\n]*[(«“‘"']*([\p{L}\p{N}]+)/u)?.[1];
     if (!continuation) return false;
     if (/^\p{Ll}/u.test(continuation) || /^\p{N}/u.test(continuation)) return true;
-    // German nouns are capitalized within sentences; a leading article or
-    // pronoun instead signals the start of a new sentence.
-    return after === period + 1 && locale === 'de'
-      && !/^(?:Der|Die|Das|Ein|Eine|Es|Er|Sie|Wir|Ihr|Man)\b/u.test(continuation);
+    if (after !== period + 1) return false;
+    return !SENTENCE_STARTERS[locale].has(continuation);
   }
   return LIST_ABBREVIATION[locale].test(before) && /^[^\S\r\n]*\p{Ll}/u.test(tail);
 }

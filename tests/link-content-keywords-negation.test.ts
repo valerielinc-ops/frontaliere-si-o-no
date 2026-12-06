@@ -43,6 +43,10 @@ describe('negated mentions do not become nav links', () => {
     ['en', 'The cost of living includes food, transport, etc. but does not include rent in this report.'],
     ['de', 'Der Bericht nennt keine Werte, z. B. Lebenshaltungskosten im Tessin.'],
     ['fr', 'Le rapport ne chiffre pas, p. ex. le coût de la vie à Lugano.'],
+    ['it', 'Il rapporto non quantifica, ad es. Lugano e il costo della vita.'],
+    ['en', "The report does not quantify, e.g. Lugano's cost of living."],
+    ['de', 'Der Bericht nennt keine Werte, z. B. Lugano und die Lebenshaltungskosten.'],
+    ['fr', 'Le rapport ne chiffre pas, p. ex. Lugano et le coût de la vie.'],
   ])('keeps the negation across an abbreviation [%s]', (locale, sentence) => {
     expect(link(sentence, locale)).toBe(sentence);
   });
