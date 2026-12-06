@@ -236,7 +236,7 @@ async function observeStoredTalentRows(spec, rows, evidence, runtime) {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllChJobs({ existingJobs, ...runtime } = {}) {
+export async function fetchAllChJobs({ existingJobs, expiredSliceDir, ...runtime } = {}) {
   console.log(`🔍 Fetching Global Sana jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
@@ -339,8 +339,15 @@ export async function fetchAllChJobs({ existingJobs, ...runtime } = {}) {
   }
 
   console.log(`\n📋 Total Global Sana jobs discovered: ${jobs.length}`);
-  if (!Array.isArray(existingJobs) || !jobs.length) return copySpecFetchMetadata(jobs, listings);
-  const legacyArchive = readExpiredSliceRows(CH_KEY).filter((row) => row.employerAttribution == null);
+  // A listing can be empty without a transport error. Only separate
+  // per-posting observations can authorize retiring its stored rows.
+  const listingOutcome = listings.fetchOutcome ?? null;
+  if (!Array.isArray(existingJobs)
+    || ![null, 'ok', 'filtered_empty', 'selector_miss'].includes(listingOutcome)) {
+    return copySpecFetchMetadata(jobs, listings);
+  }
+  const legacyArchive = readExpiredSliceRows(CH_KEY, { dir: expiredSliceDir })
+    .filter((row) => row.employerAttribution == null);
   await observeStoredTalentRows(spec, [...existingJobs, ...legacyArchive], evidence, runtime);
   const plan = reconcileTalentEmployerEvidence(existingJobs, jobs, evidence);
   console.log(`  🧾 Talent.com: ${plan.retiredSourceProof.length} definitively out of scope, `

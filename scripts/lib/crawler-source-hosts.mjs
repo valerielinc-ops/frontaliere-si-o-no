@@ -511,6 +511,10 @@ export function dropForeignOwnedVacancies(crawlerKey, jobs, ownership) {
   const dropped = [];
   const kept = [];
   for (const job of jobs) {
+    if (isEmployerAttributionHeld(job)) {
+      kept.push(job);
+      continue;
+    }
     const url = normalizeJobUrl(job?.url || '');
     const owner = url ? owners.get(url) : undefined;
     // Only a NEW claim is refused. If this key already publishes the vacancy,

@@ -41,15 +41,15 @@ function structuredHtml(...nodes: ReturnType<typeof posting>[]) {
   return `<script type="application/ld+json">${JSON.stringify(nodes)}</script>`;
 }
 
-function response(url: string, body: string) {
+function response(url: string, body: string, status = 200) {
   return {
-    ok: true,
-    status: 200,
+    ok: status >= 200 && status < 300,
+    status,
     url,
     headers: { get: () => null },
     body: { cancel: vi.fn() },
     text: async () => body,
-    clone: () => response(url, body),
+    clone: () => response(url, body, status),
   } as any;
 }
 
@@ -107,6 +107,58 @@ describe('Talent.com employer reconciliation', () => {
   let dir: string;
   beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'talent-employer-')); });
   afterEach(() => { rmSync(dir, { recursive: true, force: true }); });
+
+  it('checks individual stored IDs with an empty listing and preserves the listing receipt', async () => {
+    clearPoliteFetchStateForTests();
+    const foreign = stored('9002');
+    const gone = stored('9003');
+    const unknown = stored('9004');
+    const legacy = stored('9005');
+    writeFileSync(join(dir, 'ch.json'), JSON.stringify([archive(legacy)]));
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url === `${origin}/robots.txt`) return response(url, 'User-agent: *\nAllow: /');
+      if (url === seedUrl) return response(url, '<main>No vacancy cards</main>');
+      if (url === foreign.url) return response(url, structuredHtml(posting('9002', 'Other AG', foreign.url)));
+      if (url === legacy.url) return response(url, structuredHtml(posting('9005', 'Other AG', legacy.url)));
+      if (url === gone.url) return response(url, 'Gone', 410);
+      if (url === unknown.url) return response(url, 'Unavailable', 503);
+      throw new Error('unexpected fixture URL');
+    });
+    const jobs = await fetchAllChJobs({
+      existingJobs: [foreign, gone, unknown], expiredSliceDir: dir,
+      fetchImpl, disableWafProxy: true, retries: 0,
+      lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+      sleepImpl: async () => {},
+    });
+
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toMatchObject({ id: unknown.id, company: '', employerAttributionHold: true });
+    expect(publishedOnNextDeploy(jobs)).toEqual([]);
+    expect(jobs).toHaveProperty('retiredSourceProof', [
+      { job: foreign, reason: 'talent-different-employer', definitive: true },
+      { job: gone, reason: 'talent-posting-gone', definitive: true },
+    ]);
+    expect(jobs).toHaveProperty('fetchReceipt', expect.any(Object));
+    expect(jobs).toHaveProperty('discoveredCount', 0);
+    expect(jobs).toHaveProperty('observedJobs', []);
+    const projection = Reflect.get(jobs, 'projectArchiveRow');
+    expect(projection(archive(legacy))).toMatchObject({ company: 'Other AG', employerAttribution: 'verified' });
+  });
+
+  it('returns the original failure without deriving proof from a failed listing', async () => {
+    clearPoliteFetchStateForTests();
+    const job = stored('9005');
+    const fetchImpl = vi.fn(async (url: string) => url.endsWith('/robots.txt')
+      ? response(url, 'User-agent: *\nAllow: /')
+      : response(url, 'Unavailable', 503));
+    await expect(fetchAllChJobs({
+      existingJobs: [job], expiredSliceDir: dir,
+      fetchImpl, disableWafProxy: true, retries: 0,
+      lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+      sleepImpl: async () => {},
+    })).rejects.toMatchObject({ specFetchReceipt: expect.any(Object) });
+    expect(fetchImpl).not.toHaveBeenCalledWith(job.url, expect.anything());
+  });
 
   it('distinguishes confirmed retirements from unverified active rows', () => {
     const confirmed = stored('1');

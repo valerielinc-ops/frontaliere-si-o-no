@@ -3248,7 +3248,8 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
 
   // Boilerplate guard: detect parsers that silently fell back to generic descriptions.
   if (!process.env.SKIP_BOILERPLATE_GUARD) {
-    const bpReport = detectBoilerplateDescriptions(jobs, crawlerKey);
+    const visibleJobs = jobs.filter((job) => !isEmployerAttributionHeld(job));
+    const bpReport = detectBoilerplateDescriptions(visibleJobs, crawlerKey);
     const systemic = isSystemicBoilerplateFailure(bpReport);
 
     if (bpReport.boilerplateCount > 0 && !systemic) {
@@ -3269,7 +3270,8 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
       // (including legitimate naturally-short low_unique_words ones) still
       // commit unchanged.
       const beforeQuarantine = jobs.length;
-      jobs = quarantineBoilerplateJobs(jobs, bpReport.boilerplateJobs);
+      const kept = new Set(quarantineBoilerplateJobs(visibleJobs, bpReport.boilerplateJobs));
+      jobs = jobs.filter((job) => isEmployerAttributionHeld(job) || kept.has(job));
       if (jobs.length < beforeQuarantine) {
         console.warn(
           `🧹 [boilerplate-guard] ${crawlerKey} quarantined ${beforeQuarantine - jobs.length} marker-phrase boilerplate job(s) from the slice (${beforeQuarantine} → ${jobs.length}) — never persisted/indexed.`
