@@ -1733,13 +1733,14 @@ export function anonymizePath(url) {
  * `empty`, `email`, `name`, `mismatch:name`…), and `readback` the runner's
  * own comparison of what it typed with what the page kept (`truncated`).
  */
-export function stopReportFrom({ url, reason, step, seen, agent = [], readback = [], bindingGuard = '' }) {
+export function stopReportFrom({ url, reason, step, seen, agent = [], readback = [], bindingGuard = '', accountFailure: rawAccountFailure = null }) {
   let host = '';
   try {
     host = new URL(url).hostname;
   } catch {
     host = '';
   }
+  const accountFailure = serializeAccountFailure(rawAccountFailure);
   return {
     host,
     path: anonymizePath(url),
@@ -1753,6 +1754,7 @@ export function stopReportFrom({ url, reason, step, seen, agent = [], readback =
     errors: (seen?.errors || []).slice(0, 8),
     agent: agent.map((item) => ({ hint: item.hint, status: item.status })),
     ...(/^[a-z][a-z_]{2,47}$/.test(String(bindingGuard || '')) ? { bindingGuard } : {}),
+    ...(accountFailure ? { accountFailure } : {}),
   };
 }
 
@@ -13700,6 +13702,7 @@ export async function submitViaPortal(ctx) {
       if (!metadata.retryAfterMs && xhrRateLimit.retryAfterMs) metadata = { ...metadata, retryAfterMs: xhrRateLimit.retryAfterMs };
       evidence.rateLimit = { host: xhrRateLimit.host, path: xhrRateLimit.path, status: xhrRateLimit.status };
     }
+    const failure = serializeAccountFailure(metadata.accountFailure);
     if (page) {
       if (ctx.portalReplay !== true) evidence.handoffScreenshot = (await page.screenshot({ fullPage: true }).catch(() => Buffer.from(''))).toString('base64');
       // What a fixer needs to teach the runner this page (level 3); a CAPTCHA
@@ -13711,10 +13714,9 @@ export async function submitViaPortal(ctx) {
         const bindingGuard = reason === 'posting_unbound'
           ? evidence.steps.findLast?.((entry) => entry?.bindingDiagnostics)?.bindingDiagnostics?.guard
           : reason === 'posting_mismatch' ? evidence.formMatchDiagnostics?.guard : '';
-        evidence.stopReport = stopReportFrom({ url: page.url(), reason, step: evidence.steps.length, seen, agent: evidence.steps.at(-1)?.agent || [], readback: metadata.valueShapes || [], bindingGuard });
+        evidence.stopReport = stopReportFrom({ url: page.url(), reason, step: evidence.steps.length, seen, agent: evidence.steps.at(-1)?.agent || [], readback: metadata.valueShapes || [], bindingGuard, accountFailure: failure });
       }
     }
-    const failure = serializeAccountFailure(metadata.accountFailure);
     return { event: { type: 'submit_handoff', reason, ...(failure ? { accountFailure: failure } : {}),
       ...(reason === 'portal_rate_limited' && metadata.retryAfterMs ? { retryAfterMs: metadata.retryAfterMs } : {}),
       ...(metadata.applicationExists ? { applicationExists: metadata.applicationExists } : {}) }, evidence };

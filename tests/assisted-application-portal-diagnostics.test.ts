@@ -1,6 +1,7 @@
 import { EventEmitter } from 'node:events';
 import { describe, expect, it, vi } from 'vitest';
 import { diagnosticLocation, diagnosticText, isChallengeRequest, portalHandoffReason, portalXhrRateLimit, responseErrors, startPortalDiagnostics } from '../scripts/assisted-application/lib/portal/diagnostics.mjs';
+import { redactStopReport, stopIssue } from '../scripts/assisted-application/lib/portal/stop-report.mjs';
 
 function fixture() {
   const page = Object.assign(new EventEmitter(), {
@@ -134,6 +135,43 @@ describe('encrypted portal diagnostics', () => {
     await diagnostics.finish();
     expect(large.body).not.toHaveBeenCalled();
     expect(diagnostics.data.responses[0].bodySkipped).toBe('size_not_bounded');
+  });
+});
+
+describe('diagnostic account subcauses in public stop reports', () => {
+  const report = (patch: Record<string, unknown> = {}) => ({
+    host: 'career2.successfactors.eu',
+    path: '/career',
+    reason: 'account',
+    channel: 'successfactors',
+    step: 2,
+    buttons: ['Konto anlegen'],
+    fields: [],
+    errors: [],
+    agent: [],
+    ...patch,
+  });
+
+  it('keeps only the allowlisted account code and stage so the next stop has a verifiable cause', () => {
+    const clean = redactStopReport(report({ accountFailure: { code: 'no_create_button', stage: 'login' } }));
+    expect(clean.accountFailure).toEqual({ code: 'no_create_button', stage: 'login' });
+    expect(stopIssue(clean).description).toContain('**Sottocausa account:** `no_create_button` (fase `login`)');
+
+    const verification = redactStopReport(report({
+      reason: 'account_verification',
+      accountFailure: { code: 'verification_unobserved', stage: 'verification' },
+    }));
+    expect(verification.accountFailure).toEqual({ code: 'verification_unobserved', stage: 'verification' });
+  });
+
+  it.each([
+    ['unknown code', { code: 'candidate@example.test', stage: 'login' }, 'account'],
+    ['unknown stage', { code: 'no_create_button', stage: 'candidate@example.test' }, 'account'],
+    ['extra candidate data', { code: 'no_create_button', stage: 'login', email: 'candidate@example.test' }, 'account'],
+  ])('does not publish an invalid account subcause (%s)', (_name, accountFailure, reason) => {
+    const clean = redactStopReport(report({ accountFailure, reason }));
+    expect(clean).not.toHaveProperty('accountFailure');
+    expect(stopIssue(clean).description).not.toContain('Sottocausa account');
   });
 });
 

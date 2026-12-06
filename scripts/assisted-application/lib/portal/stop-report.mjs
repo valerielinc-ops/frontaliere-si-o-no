@@ -20,6 +20,7 @@
 import { isoDateOf } from '../../../../functions/src/lib/cvPeriod.js';
 import { publicValueShape } from './value-shape.mjs';
 import { PORTAL_STOP_REASONS } from '../../../../functions/src/lib/portalStopCodes.js';
+import { serializeAccountFailure } from '../../../../functions/src/assistedApplicationSubmissionGuard.js';
 
 const STRUCK = '[dato del candidato]';
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
@@ -121,6 +122,7 @@ export function redactStopReport(report, values = []) {
     return out.replace(EMAIL_RE, '[email]').replace(PHONE_RE, '[telefono]');
   };
   const receipt = postingMismatchReceipt(report, strike);
+  const accountFailure = serializeAccountFailure(report.accountFailure);
   return {
     host: String(report.host || ''),
     path: receiptPath(report.path || report.receipt?.url || '', strike),
@@ -136,6 +138,7 @@ export function redactStopReport(report, values = []) {
     agent: (report.agent || []).map((item) => ({ hint: String(item.hint || ''), status: String(item.status || '') })),
     // The stable name of the binding guard that decided a posting stop: never a text of the page.
     ...(/^[a-z][a-z_]{2,47}$/.test(String(report.bindingGuard || '')) ? { bindingGuard: String(report.bindingGuard) } : {}),
+    ...(accountFailure ? { accountFailure } : {}),
     ...(receipt ? { receipt } : {}),
   };
 }
@@ -196,6 +199,7 @@ const valueShapeText = (shape) => {
 /** Title, body and de-duplication key of the issue (one issue per host, reason and page). */
 export function stopIssue(report, runUrl = '') {
   const reason = REASONS[report.reason] || report.reason || 'stop';
+  const accountFailure = serializeAccountFailure(report.accountFailure);
   const title = `[portal-stop] ${report.host}: ${reason} su ${report.path || '/'}`;
   const lines = [
     '## Il runner del portale si è fermato',
@@ -203,6 +207,7 @@ export function stopIssue(report, runUrl = '') {
     `- **Portale:** ${code(report.host)}${report.channel ? ` (canale ${code(report.channel)})` : ''}`,
     `- **Pagina:** ${code(report.path || '/')} (passo ${report.step})`,
     `- **Motivo:** ${code(report.reason)}`,
+    ...(accountFailure ? [`- **Sottocausa account:** ${code(accountFailure.code)} (fase ${code(accountFailure.stage)})`] : []),
     ...(report.bindingGuard ? [`- **Guardia del binding:** ${code(report.bindingGuard)}`] : []),
     `- **Ripiego agentico:** ${report.agent.length ? report.agent.map((item) => `${item.hint} → ${item.status}`).join('; ') : 'non usato'}`,
     ...(runUrl ? [`- **Run:** ${runUrl}`] : []),
