@@ -1,7 +1,7 @@
 {
   "key": "igroove",
   "label": "iGroove AG",
-  "generatedAt": "2026-12-05T22:28:59.638Z",
+  "generatedAt": "2026-12-06T21:43:02.268Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 3480,
-  "avgDurationMs": 3480,
+  "durationMs": 3770,
+  "avgDurationMs": 3770,
   "durationHistory": [
-    3480
+    3770
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://igroove.jobs.personio.de/job/2902398",
       "source": "iGroove Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:28:46.440Z",
+      "crawledAt": "2026-12-06T21:42:43.144Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "streetAddress": "Churerstrasse 135",
@@ -62,7 +62,7 @@
       "salaryMax": 195000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:28:46.440Z",
+      "validThrough": "2027-02-22T21:42:43.144Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://igroove.jobs.personio.de/job/2839848",
       "source": "iGroove Dedicated Parser (Personio)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:28:46.425Z",
+      "crawledAt": "2026-12-06T21:42:43.119Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "streetAddress": "Churerstrasse 135",
@@ -109,7 +109,7 @@
       "salaryMax": 146000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-11T22:28:46.425Z",
+      "validThrough": "2027-01-11T21:42:43.119Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -120,5 +120,5 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }

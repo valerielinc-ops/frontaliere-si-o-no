@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rfsm-fribourg",
-  "assembledAt": "2026-12-06T14:48:05.526Z",
-  "runId": "47572181935",
+  "assembledAt": "2026-12-06T21:42:54.095Z",
+  "runId": "47703377082",
   "jobs": [
     {
       "id": "rfsm-fribourg-8c1a6f1a97d0",
@@ -35,7 +35,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Direktionssekret%C3%A4rin%2C-%C3%84rztliche-Direktion-Sektor-II-Erwachsenen%2C-FNPG-Marsens-und-VsG-Grey/1377975557/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:32:09.767Z",
+      "crawledAt": "2026-12-06T21:42:02.730Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:32:09.767Z",
+      "validThrough": "2027-02-18T21:42:02.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Oberarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350362257/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:32:08.995Z",
+      "crawledAt": "2026-12-06T21:42:01.918Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -179,7 +179,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:32:08.995Z",
+      "validThrough": "2027-01-05T21:42:01.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -188,7 +188,7 @@
       "slugByLocale": {
         "it": "salute-professionale-fnpg-stazione-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "en": "professional-health-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
-        "de": "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens",
+        "de": "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens",
         "fr": "sante-professionnelle-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
@@ -214,7 +214,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-FachfrauFachmann-Gesundheit%2C-FNPG%2C-Station-Merkur-Grey/1377986657/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:32:08.221Z",
+      "crawledAt": "2026-12-06T21:42:01.111Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -233,23 +233,24 @@
       "applyUrl": "https://jobs.fr.ch/job/Marsens%2C-CH-FachfrauFachmann-Gesundheit%2C-FNPG%2C-Station-Merkur-Grey/1377986657/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
+        ],
         "it": [
           "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
         ],
         "en": [
           "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
         ],
-        "de": [
-          "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
-        ],
         "fr": [
           "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens"
         ]
       },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-fribourg-marsens",
+        "fachfrau-fachmann-gesundheit-fnpg-station-merkur-rfsm-reseau-fribourgeois-sante-mentale-marsens"
+      ],
       "firstSeenAt": "2026-11-20T09:46:38.412Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -266,7 +267,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:32:08.221Z",
+      "validThrough": "2027-02-18T21:42:01.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +301,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Assistenzarzt-%C3%A4rztin-FNPG-Bereich-Erwachsenenpsychiatrie-und-psychotherapie-Grey/1350361957/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:32:07.475Z",
+      "crawledAt": "2026-12-06T21:42:00.303Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -365,7 +366,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:32:07.475Z",
+      "validThrough": "2027-01-05T21:42:00.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +375,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-fnpg-villars-sur-glane-reparto-saturno-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "en": "ward-manager-fnpg-villars-sur-glane-ward-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
-        "de": "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
+        "de": "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane",
         "fr": "responsable-de-station-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
@@ -399,7 +400,7 @@
       "url": "https://jobs.fr.ch/job/Villars-sur-Gl%C3%A2ne%2C-CH-Stationsleiterin%2C-FNPG-Villars-sur-_Gl%C3%A2ne-Station-Saturn-Saan/1377404557/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:32:06.709Z",
+      "crawledAt": "2026-12-06T21:41:59.494Z",
       "addressLocality": "Villars-sur-Glâne",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -418,10 +419,10 @@
       "applyUrl": "https://jobs.fr.ch/job/Villars-sur-Gl%C3%A2ne%2C-CH-Stationsleiterin%2C-FNPG-Villars-sur-_Gl%C3%A2ne-Station-Saturn-Saan/1377404557/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+        ],
         "it": [
           "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
         ],
@@ -430,11 +431,12 @@
         ],
         "fr": [
           "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
-        ],
-        "de": [
-          "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
         ]
       },
+      "previousSlugs": [
+        "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane",
+        "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+      ],
       "firstSeenAt": "2026-11-13T09:36:55.365Z",
       "salaryMin": 115000,
       "salaryMax": 160000,
@@ -451,7 +453,7 @@
       },
       "streetAddress": "Villars-sur-Glâne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:32:06.709Z",
+      "validThrough": "2027-02-11T21:41:59.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -486,7 +488,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Pflegefachperson-FNPG-Marsens-und-Villars-sur-Gl%C3%A2ne-f%C3%BCr-Spontanbewerbungen-Grey/1349950857/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:32:05.955Z",
+      "crawledAt": "2026-12-06T21:41:58.682Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -540,7 +542,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:32:05.955Z",
+      "validThrough": "2027-01-05T21:41:58.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -575,7 +577,7 @@
       "url": "https://jobs.fr.ch/job/Givisiez%2C-CH-Psychologue-psychoth%C3%A9rapeute%2C-RFSM-Givisiez-CPP-Clinique-de-jour-Sari/1374701757/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:32:05.183Z",
+      "crawledAt": "2026-12-06T21:41:57.892Z",
       "addressLocality": "Givisiez",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -634,7 +636,7 @@
       },
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T22:32:05.183Z",
+      "validThrough": "2027-01-14T21:41:57.892Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +646,7 @@
         "it": "infermiera-rfsm-marsens-hermes-unit-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "en": "nurse-rfsm-marsens-hermes-unit-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "de": "krankenschwester-rfsm-marsens-einheit-hermes-rfsm-reseau-fribourgeois-sante-mentale-marsens",
-        "fr": "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-reseau-fribourgeois-sante-mentale-marsens"
+        "fr": "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
       "companyKey": "rfsm-fribourg",
@@ -668,7 +670,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Infirmier-%C3%A8re%2C-RFSM-Marsens-Unit%C3%A9-Herm%C3%A8s-Gruy/1377412757/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:32:04.403Z",
+      "crawledAt": "2026-12-06T21:41:57.104Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -687,10 +689,10 @@
       "applyUrl": "https://jobs.fr.ch/job/Marsens%2C-CH-Infirmier-%C3%A8re%2C-RFSM-Marsens-Unit%C3%A9-Herm%C3%A8s-Gruy/1377412757/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-reseau-fribourgeois-sante-mentale-marsens"
+        ],
         "it": [
           "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
         ],
@@ -699,11 +701,12 @@
         ],
         "de": [
           "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
-        ],
-        "fr": [
-          "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
         ]
       },
+      "previousSlugs": [
+        "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens",
+        "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-reseau-fribourgeois-sante-mentale-marsens"
+      ],
       "firstSeenAt": "2026-11-13T09:36:50.646Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -720,7 +723,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:32:04.403Z",
+      "validThrough": "2027-02-11T21:41:57.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -730,7 +733,7 @@
         "it": "icus-rfsm-villars-sur-glane-unita-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "en": "icus-rfsm-villars-sur-glane-saturn-unit-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "de": "icus-rfsm-villars-sur-glane-saturn-unit-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
-        "fr": "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+        "fr": "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
       "companyKey": "rfsm-fribourg",
@@ -754,7 +757,7 @@
       "url": "https://jobs.fr.ch/job/Villars-sur-Gl%C3%A2ne%2C-CH-ICUS%2C-RFSM-Villars-sur-Gl%C3%A2ne-Unit%C3%A9-Saturn-Sari/1377404457/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:32:03.620Z",
+      "crawledAt": "2026-12-06T21:41:56.289Z",
       "addressLocality": "Villars-sur-Glâne",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -773,10 +776,10 @@
       "applyUrl": "https://jobs.fr.ch/job/Villars-sur-Gl%C3%A2ne%2C-CH-ICUS%2C-RFSM-Villars-sur-Gl%C3%A2ne-Unit%C3%A9-Saturn-Sari/1377404457/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+        ],
         "it": [
           "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
         ],
@@ -785,11 +788,12 @@
         ],
         "de": [
           "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
-        ],
-        "fr": [
-          "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
         ]
       },
+      "previousSlugs": [
+        "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane",
+        "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
+      ],
       "firstSeenAt": "2026-11-13T09:36:49.884Z",
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -806,7 +810,7 @@
       },
       "streetAddress": "Villars-sur-Glâne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T22:32:03.620Z",
+      "validThrough": "2027-02-11T21:41:56.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -841,7 +845,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Chef-fe-de-clinique%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350362157/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:32:02.842Z",
+      "crawledAt": "2026-12-06T21:41:55.481Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -902,7 +906,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:32:02.842Z",
+      "validThrough": "2027-01-05T21:41:55.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -936,7 +940,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-M%C3%A9decin-assistant-e%2C-RFSM-Secteur-psychiatrie-et-psychoth%C3%A9rapie-adulte-Gruy/1350361857/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:32:02.043Z",
+      "crawledAt": "2026-12-06T21:41:54.672Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1015,7 +1019,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:32:02.043Z",
+      "validThrough": "2027-01-05T21:41:54.672Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1049,7 +1053,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Assistant-e-en-soins-et-sant%C3%A9-communautaire%2C-RFSM-Villars-sur-Gl%C3%A2ne-Unit%C3%A9-Merkur-Gruy/1377986557/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:32:01.267Z",
+      "crawledAt": "2026-12-06T21:41:53.865Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1100,7 +1104,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:32:01.267Z",
+      "validThrough": "2027-02-18T21:41:53.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1135,7 +1139,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Secr%C3%A9taire-de-direction%2C-Direction-m%C3%A9dicale-Secteur-II-Adultes%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-Gruy/1377975457/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:32:00.489Z",
+      "crawledAt": "2026-12-06T21:41:53.055Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1184,7 +1188,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:32:00.489Z",
+      "validThrough": "2027-02-18T21:41:53.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1219,7 +1223,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Infirmier-%C3%A8re%2C-RFSM-Marsens-et-Villars-sur-Gl%C3%A2ne-pour-les-candidatures-spontan%C3%A9es-Gruy/1349950757/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:31:59.723Z",
+      "crawledAt": "2026-12-06T21:41:52.222Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1276,7 +1280,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:31:59.723Z",
+      "validThrough": "2027-01-05T21:41:52.222Z",
       "validThroughSource": "last-observed-window"
     }
   ]

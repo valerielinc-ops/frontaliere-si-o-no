@@ -1,7 +1,7 @@
 {
   "crawlerKey": "visionapartments",
-  "assembledAt": "2026-12-05T22:31:28.956Z",
-  "runId": "47572181935",
+  "assembledAt": "2026-12-06T21:37:56.185Z",
+  "runId": "47703377082",
   "jobs": [
     {
       "id": "visionapartments-0f19e6b85eb7",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "risorse-umane-payroll-specialista-schweiz-100-vision-management-services-gmbh-zurich",
         "en": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich",
-        "de": "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich",
+        "de": "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
         "fr": "ressources-humaines-payroll-specialiste-schweiz-100-vision-management-services-gmbh-zurich"
       },
       "company": "Vision Management Services GmbH",
@@ -35,7 +35,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "source": "VISIONAPARTMENTS Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:31:24.241Z",
+      "crawledAt": "2026-12-06T21:37:49.078Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -55,22 +55,22 @@
       "applyUrl": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
-        "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+        ],
         "it": [
           "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
           "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
-        ],
-        "de": [
-          "hr-payroll-specialist-schweiz-100-visionapartments-zurich"
         ],
         "fr": [
           "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
         ]
       },
+      "previousSlugs": [
+        "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
+        "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+      ],
       "firstSeenAt": "2026-11-27T09:56:37.788Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:31:24.241Z",
+      "validThrough": "2027-02-25T21:37:49.078Z",
       "validThroughSource": "last-observed-window"
     }
   ]

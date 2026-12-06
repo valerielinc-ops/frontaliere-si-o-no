@@ -304,17 +304,25 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-07-31T22:18:18.062Z",
     "previousSlugs": [
-      "fachmitarbeiter-in-probenannahme-medics-labor-bern"
+      "fachmitarbeiter-in-probenannahme-medics-labor-bern",
+      "specialista-nell-accettazione-dei-campioni-medics-labor-ag-bern",
+      "sample-intake-specialist-medics-labor-ag-bern",
+      "collaborateur-specialise-collaboratrice-specialisee-a-la-reception-des-echantillons-medics-labor-ag-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "fachmitarbeiter-in-probenannahme-medics-labor-bern"
+        "fachmitarbeiter-in-probenannahme-medics-labor-bern",
+        "specialista-nell-accettazione-dei-campioni-medics-labor-ag-bern",
+        "specialist-for-sampling-medics-labor-ag-bern",
+        "specialiste-pour-l-echantillonnage-medics-labor-ag-bern"
       ],
       "en": [
-        "fachmitarbeiter-in-probenannahme-medics-labor-bern"
+        "fachmitarbeiter-in-probenannahme-medics-labor-bern",
+        "sample-intake-specialist-medics-labor-ag-bern"
       ],
       "fr": [
-        "fachmitarbeiter-in-probenannahme-medics-labor-bern"
+        "fachmitarbeiter-in-probenannahme-medics-labor-bern",
+        "collaborateur-specialise-collaboratrice-specialisee-a-la-reception-des-echantillons-medics-labor-ag-bern"
       ]
     },
     "postalCode": "3001",
@@ -323,7 +331,20 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://app.reflinejobs.io/1474/0147/pub/109/index.html",
-    "firstSeenAt": "2026-11-21T21:37:07.539Z"
+    "firstSeenAt": "2026-11-21T21:37:07.539Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "specialista-nell-accettazione-dei-campioni-medics-labor-ag-bern": "BE",
+        "specialist-for-sampling-medics-labor-ag-bern": "BE",
+        "specialiste-pour-l-echantillonnage-medics-labor-ag-bern": "BE"
+      },
+      "en": {
+        "sample-intake-specialist-medics-labor-ag-bern": "BE"
+      },
+      "fr": {
+        "collaborateur-specialise-collaboratrice-specialisee-a-la-reception-des-echantillons-medics-labor-ag-bern": "BE"
+      }
+    }
   },
   {
     "slug": "responsabile-analista-biomedico-a-medico-a-microbiologia-medics-labor-ag-bern",

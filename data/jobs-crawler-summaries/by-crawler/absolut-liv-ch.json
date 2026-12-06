@@ -1,7 +1,7 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-05T22:33:09.609Z",
+  "generatedAt": "2026-12-06T21:45:32.569Z",
   "total": 1,
   "discovered": 116,
   "parsed": 8,
@@ -60,6 +60,10 @@
       },
       {
         "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100002-59-1"
+      },
+      {
+        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100002-57-1"
       },
       {
@@ -69,10 +73,6 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100082-9-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100002-59-1"
       },
       {
         "status": 200,
@@ -128,6 +128,10 @@
       },
       {
         "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100013-25-1"
+      },
+      {
+        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100150-3-1"
       },
       {
@@ -140,7 +144,11 @@
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100013-25-1"
+        "url": "https://absolut-liv.ch/jobs/2240-100034-40-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100071-7-1"
       },
       {
         "status": 200,
@@ -152,15 +160,11 @@
       },
       {
         "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100014-47-1"
+      },
+      {
+        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100011-30-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100034-40-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100071-7-1"
       },
       {
         "status": 200,
@@ -168,19 +172,15 @@
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100014-47-1"
-      },
-      {
-        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100005-126-1"
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-119-1"
+        "url": "https://absolut-liv.ch/jobs/2240-100005-127-1"
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100005-127-1"
+        "url": "https://absolut-liv.ch/jobs/2240-100005-119-1"
       },
       {
         "status": 200,
@@ -200,6 +200,10 @@
       },
       {
         "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100054-13-1"
+      },
+      {
+        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100005-117-1"
       },
       {
@@ -209,10 +213,6 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100011-31-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100054-13-1"
       }
     ],
     "listingTerminalStatus": 200,
@@ -231,18 +231,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 133555,
-  "avgDurationMs": 133555,
+  "unchangedCount": 0,
+  "durationMs": 163371,
+  "avgDurationMs": 163371,
   "durationHistory": [
-    133555
+    163371
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "absolut-liv-ch-2472e9498cb1",
       "slug": "personalita-in-payroll-regione-del-baden-80-100-absolutliv-ag-baden",
@@ -255,7 +253,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100021-40-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:32:58.022Z",
+      "crawledAt": "2026-12-06T21:45:18.427Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -278,7 +276,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:32:58.022Z",
+      "validThrough": "2027-01-05T21:45:18.427Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -289,5 +287,7 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
