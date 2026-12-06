@@ -1,4 +1,4 @@
-import { buildArchivedJobPosting } from '../build-plugins/shared/archivedJobPosting';
+import { buildArchivedJobPosting, resolveArchivedEmployer } from '../build-plugins/shared/archivedJobPosting';
 import { renderJobDescriptionContent, renderJobPostingDescription } from '../build-plugins/shared/jobDescriptionContent';
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
@@ -85,7 +85,7 @@ describe('recorded versus URL-inferred job identity', () => {
       'UNVERIFIED_JOB_SOCIAL_PREVIEW', 'stripLeadingSectionLabel',
       'renderJobDescriptionContent', 'renderJobPostingDescription',
       'historicalArchiveHeading', 'inlineScriptJson', 'cantonSectionName',
-      'getCantonDisplayLabel', 'buildArchivedJobPosting', 'knownEmployerProfileSlugs',
+      'getCantonDisplayLabel', 'buildArchivedJobPosting', 'resolveArchivedEmployer', 'knownEmployerProfileSlugs',
       'countHtmlBodyWords', 'MIN_INDEXABLE_WORDS', 'ROBOTS_INDEX_ENHANCED',
       'ROBOTS_NOINDEX_FOLLOW', 'buildSoftLandingHtml', rendererCode,
     )(
@@ -113,6 +113,7 @@ describe('recorded versus URL-inferred job identity', () => {
       (_locale: string, label: string) => `Jobs in ${label}`,
       () => 'Zürich',
       () => null,
+      resolveArchivedEmployer,
       new Set(),
       () => 100,
       50,
@@ -176,7 +177,7 @@ describe('recorded versus URL-inferred job identity', () => {
       expect.soft(normalHtml).toContain(path);
       expect.soft(normalHtml).toContain(expectedLabel);
       const historicalHtml = execute(`${safety}\nreturn buildHistoricalArchiveHtml('url-reference', '/historical-reference/', locale, archive);`, {
-        ...bindings, archive, UNVERIFIED_JOB_SOCIAL_PREVIEW: socialPreview, unverifiedJobCopy, buildArchivedJobPosting, renderJobDescriptionContent, renderJobPostingDescription, jobTitleLocaleQualifiers, knownEmployerProfileSlugs: new Set(),
+        ...bindings, archive, UNVERIFIED_JOB_SOCIAL_PREVIEW: socialPreview, unverifiedJobCopy, buildArchivedJobPosting, resolveArchivedEmployer, renderJobDescriptionContent, renderJobPostingDescription, jobTitleLocaleQualifiers, knownEmployerProfileSlugs: new Set(),
         finalizeJobBoardTitle: String, jobDisplayTitle: (job: { title?: string } | null | undefined) => job?.title || '',
         expiredDemandIndexable: true,
         historicalArchiveCopy: { [locale]: { notice: 'Archived', original: 'Original', next: 'Browse', cta: 'Browse', details: 'Details' } },
@@ -221,12 +222,28 @@ describe('recorded versus URL-inferred job identity', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     const start = source.indexOf('const pickLocaleEntry =');
     const end = source.indexOf('const expiredWindowData =', start);
+    const employerStart = source.indexOf('const employerAttribution = ejData?.employerAttribution;');
+    const employerEnd = source.indexOf('const jobLocation =', employerStart);
     expect(start).toBeGreaterThan(-1);
     expect(end).toBeGreaterThan(start);
-    const code = ts.transpileModule(`${source.slice(start, end)} return expiredDataObj;`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
-    const run = new Function('hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'relPath', 'slug', 'jobCompany', 'jobLocation', 'recordedTitleForLocale', 'jobContract', 'jobDatePosted', 'jobSalaryMin', 'jobSalaryMax', 'jobSalaryCurrency', 'jobSalarySource', code);
+    expect(employerStart).toBeGreaterThan(-1);
+    expect(employerEnd).toBeGreaterThan(employerStart);
+    const code = ts.transpileModule(`${source.slice(employerStart, employerEnd)}\n${source.slice(start, end)} return expiredDataObj;`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
+    const run = new Function('hasRealTitle', 'ejData', 'gscInfo', 'slugInfo', 'locale', 'relPath', 'slug', 'resolveArchivedEmployer', 'jobLocation', 'recordedTitleForLocale', 'jobContract', 'jobDatePosted', 'jobSalaryMin', 'jobSalaryMax', 'jobSalaryCurrency', 'jobSalarySource', code);
     const info = { title: 'Locale role', titleByLocale: { en: 'Locale role' }, descriptionByLocale: { en: 'Locale description' }, slugByLocale: { fr: 'another-reference' }, sector: 'Unverified sector' };
-    const seed = run(hasRealTitle, null, info, { companyKey: 'url-employer' }, 'en', '/en/find-jobs-zurich/own-route/', 'tracking-key', 'URL employer', 'URL place', (loc: string) => info.titleByLocale[loc as 'en'] || info.title);
+    const seedFor = (archive: Parameters<typeof resolveArchivedEmployer>[0]) => run(
+      hasRealTitle, archive, info, { company: 'URL employer', companyKey: 'url-employer' },
+      'en', '/en/find-jobs-zurich/own-route/', 'tracking-key',
+      resolveArchivedEmployer, 'URL place', (loc: string) => info.titleByLocale[loc as 'en'] || info.title,
+    );
+    const seed = seedFor(undefined);
+    expect(seed).toMatchObject({ company: 'URL employer', companyKey: 'url-employer' });
+    const unverifiedSeed = seedFor({ employerAttribution: 'unverified', company: 'Talent.com', companyKey: 'talent-com' });
+    expect(unverifiedSeed.employerAttribution).toBe('unverified');
+    expect(unverifiedSeed).not.toHaveProperty('company');
+    expect(unverifiedSeed).not.toHaveProperty('companyKey');
+    expect(seedFor({ employerAttribution: 'verified', company: 'Recorded employer', companyKey: 'recorded-employer' }))
+      .toMatchObject({ employerAttribution: 'verified', company: 'Recorded employer', companyKey: 'recorded-employer' });
     if (hasRealTitle) {
       expect(seed.titleByLocale).toEqual(info.titleByLocale);
       expect(seed.descriptionByLocale).toEqual(info.descriptionByLocale);
@@ -319,10 +336,10 @@ describe('recorded versus URL-inferred job identity', () => {
     const schemaBlock = source.slice(start, end);
     expect(schemaBlock).not.toMatch(/if \(!hasRealTitle\) \{\s+currentJobPostingLd = '';/);
     expect(schemaBlock).toContain("postingDateSource: hasRealTitle ? ejData?.postingDateSource : 'unknown'");
-    expect(schemaBlock).toContain('companyKey: hasRealTitle ?');
+    expect(schemaBlock).toContain('companyKey: recordedEmployer ? expiredCompanyKey : hasRealTitle ?');
     expect(schemaBlock).toContain('buildArchivedJobPosting(expiredInput');
-    // P1 noindex soft landings carry no JobPosting (expiredJobIndexPolicy.ts).
-    expect(schemaBlock).toMatch(/if \(!expiredDemandIndexable\) \{\s+currentJobPostingLd = '';/);
+    // P1 noindex pages and archives with unverified attribution omit JobPosting.
+    expect(schemaBlock).toMatch(/if \(!expiredDemandIndexable \|\| unverifiedEmployer\) \{\s+currentJobPostingLd = '';/);
     const search = source.slice(source.indexOf('// --- Search suggestions ---'), source.indexOf('// --- Frontalier info section:'));
     expect(search.match(/hasRealTitle && jobLocation/g)).toHaveLength(4);
     expect(source).toContain("${recordedIdentity ? `${copy.nextBody} ` : ''}");

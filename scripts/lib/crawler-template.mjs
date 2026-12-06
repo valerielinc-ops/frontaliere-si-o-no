@@ -188,7 +188,7 @@ import {
 import { hasSourceBodyFailure, sourceBodyFailureRecord } from './source-body-failure.mjs';
 import { archiveRemovedJobsToSlice, readExpiredSlice } from './expired-jobs-archive.mjs';
 import { countResurrectedJobs, flapSummaryFields } from './crawler-flap.mjs';
-import { publishedOnNextDeploy } from './translation-publication-hold.mjs';
+import { isEmployerAttributionHeld, publishedOnNextDeploy } from './translation-publication-hold.mjs';
 import {
   RETRYABLE_STATUS,
   WAF_IP_BLOCK_STATUS,
@@ -1197,7 +1197,17 @@ export async function runStandardCrawlerPipeline(config) {
   }
   // Set before every early return below, so a soft-exit slice written by the
   // exit guard carries the same evidence a published one would.
-  counts.parsed = Array.isArray(parsedJobs) ? parsedJobs.length : 0;
+  const projectArchiveRow = fetchMetadata?.projectArchiveRow;
+  const sourceProof = fetchMetadata?.retiredSourceProof;
+  const projectsAttribution = Array.isArray(parsedJobs) && typeof projectArchiveRow === 'function';
+  const attributionHolds = projectsAttribution ? parsedJobs.filter(isEmployerAttributionHeld) : [];
+  const visibleCandidates = projectsAttribution
+    ? parsedJobs.filter((job) => !isEmployerAttributionHeld(job))
+    : parsedJobs;
+  const attributionOnly = projectsAttribution && visibleCandidates.length === 0;
+  counts.parsed = projectsAttribution && Array.isArray(fetchMetadata.observedJobs)
+    ? fetchMetadata.observedJobs.length
+    : Array.isArray(parsedJobs) ? parsedJobs.length : 0;
   counts.sourceBodyFailures = (
     Array.isArray(fetchMetadata?.sourceBodyFailures)
       ? fetchMetadata.sourceBodyFailures
@@ -1271,6 +1281,7 @@ export async function runStandardCrawlerPipeline(config) {
   const filteredEmptySnapshot = Array.isArray(parsedJobs)
     && parsedJobs.length === 0
     && !authoritativeEmptySnapshot
+    && !projectsAttribution
     && Number.isFinite(counts.discovered)
     && counts.discovered > 0
     && isSuccessfulFilteredEmptyOutcome(
@@ -1314,7 +1325,7 @@ export async function runStandardCrawlerPipeline(config) {
     return;
   }
 
-  if (!parsedJobs || (parsedJobs.length === 0 && !authoritativeEmptySnapshot)) {
+  if (!parsedJobs || (parsedJobs.length === 0 && !authoritativeEmptySnapshot && !attributionOnly)) {
     console.log(`\n⚠️ No ${companyLabel} jobs discovered. Keeping existing jobs.`);
     return finishWithoutPublish({
       kind: 'no-jobs-parsed',
@@ -1324,6 +1335,8 @@ export async function runStandardCrawlerPipeline(config) {
 
   if (authoritativeEmptySnapshot) {
     console.log(`\n🧩 ${companyLabel}: authoritative empty snapshot verified. Retiring stale jobs...\n`);
+  } else if (attributionOnly) {
+    console.log(`\n🧩 ${companyLabel}: applying employer evidence to the stored slice.`);
   } else if (partialSnapshotValidated) {
     console.log(
       `\n🧩 ${companyLabel}: ${parsedJobs.length} jobs parsed from a validated PARTIAL snapshot; `
@@ -1342,7 +1355,7 @@ export async function runStandardCrawlerPipeline(config) {
     : companyExisting;
   const sourceBodyMatchKey = matchKey || mergeJobIdentity;
   const sourceBodyJobs = keepStoredSourceBodiesByKey(
-    parsedJobs,
+    visibleCandidates,
     mergeExisting,
     sourceBodyMatchKey,
   );
@@ -1351,7 +1364,7 @@ export async function runStandardCrawlerPipeline(config) {
     parsedJobs,
     sourceBodyMatchKey,
   );
-  if (!authoritativeEmptySnapshot && sourceBodyJobs.length === 0) {
+  if (!authoritativeEmptySnapshot && !attributionOnly && sourceBodyJobs.length === 0) {
     const allRowsFailedExtraction = Array.isArray(parsedJobs)
       && parsedJobs.length > 0
       && parsedJobs.every(hasSourceBodyFailure);
@@ -1368,7 +1381,9 @@ export async function runStandardCrawlerPipeline(config) {
     }
     return finishWithoutPublish({
       kind: allRowsFailedExtraction ? 'source-extraction-failed' : 'thin-source-all',
-      rewriteStoredJobs: () => rewritePreparedStoredJobs({
+      // A quality failure supplies no employer evidence. Do not send
+      // attribution-held rows through a thin-body retirement path.
+      rewriteStoredJobs: projectsAttribution ? null : () => rewritePreparedStoredJobs({
         // The hook has already run above; reuse its prepared array so a
         // no-publishable run does not invoke a mutating hook twice.
         prepare: () => mergeExisting,
@@ -1389,9 +1404,9 @@ export async function runStandardCrawlerPipeline(config) {
     });
   }
 
-  if (!authoritativeEmptySnapshot) {
+  if (!authoritativeEmptySnapshot && !attributionOnly) {
     console.log(
-      `  ✅ ${companyLabel}: ${sourceBodyJobs.length}/${parsedJobs.length} parsed job(s) have `
+      `  ✅ ${companyLabel}: ${sourceBodyJobs.length}/${visibleCandidates.length} parsed job(s) have `
       + 'a publishable source body (stored source bodies may replace thin reads).\n',
     );
   }
@@ -1408,10 +1423,14 @@ export async function runStandardCrawlerPipeline(config) {
     // unmatched stored jobs keep their miss streak instead of being charged.
     ...(reportedFetchOutcome != null ? { fetchOutcome: reportedFetchOutcome } : {}),
   };
-  const confirmedOmissions = new Set((weisseArenaOmissionProof || []).map(({ job }) => job.url));
-  const mergeBaseline = confirmedOmissions.size > 0
-    ? mergeExistingForSourceBodies.filter((job) => !confirmedOmissions.has(job.url))
-    : mergeExistingForSourceBodies;
+  const confirmedOmissions = new Set([
+    ...(weisseArenaOmissionProof || []),
+    ...(projectsAttribution ? selectRetiredSourceProof(companyExisting, sourceProof).proof : []),
+  ].map(({ job }) => job.url));
+  const heldUrls = new Set(attributionHolds.map((job) => job.url));
+  const mergeBaseline = mergeExistingForSourceBodies.filter(
+    (job) => !confirmedOmissions.has(job.url) && !heldUrls.has(job.url),
+  );
   const merged = mergePreserveLocaleData(mergeBaseline, sourceBodyJobs, mergeOpts);
   const slugStableMerge = preserveExistingSlugs
     ? restoreExistingSlugIdentity(companyExisting, merged).jobs
@@ -1440,7 +1459,7 @@ export async function runStandardCrawlerPipeline(config) {
   writeJsonAtomic(DATA_JOBS, clean);
 
   // ─── Step 4: Diff reporting ─────────────────────────────────
-  const afterMergeSnapshot = snapshotJobSlugs(clean);
+  const afterMergeSnapshot = snapshotJobSlugs([...clean, ...attributionHolds]);
   const diff = computeCrawlDiff(beforeSnapshot, afterMergeSnapshot);
   printCrawlChangeSummary(diff, companyLabel);
   writeCrawlChangeSummaryToGH(diff, companyLabel);
@@ -1472,10 +1491,13 @@ export async function runStandardCrawlerPipeline(config) {
   // Invoke the helper even when no job disappeared: it also persists repairs
   // to legacy entries already present in the expired slice.
   const retainedLive = [];
-  const archived = archiveRemovedJobsToSlice(diff.removedJobs, companyKey, {
-    activeJobs: clean,
-    retainedLive,
-  });
+  // An attribution repair must never publish an archive from an unverified
+  // candidate. The verified writer handles routes and projection together.
+  const archived = typeof projectArchiveRow === 'function' ? 0
+    : archiveRemovedJobsToSlice(diff.removedJobs, companyKey, {
+      activeJobs: clean,
+      retainedLive,
+    });
   if (archived > 0) {
     console.log(
       `📦 Archived ${archived} removed jobs → data/jobs/expired/by-crawler/${companyKey}.json`,
@@ -1496,7 +1518,7 @@ export async function runStandardCrawlerPipeline(config) {
   // Translates titles + descriptions to all 4 locales via AI.
   // Uses translation cache (SHA256-based) for ~90% hit rate on re-runs.
   // Sets needsRetranslation=true for jobs that couldn't be translated.
-  if (authoritativeEmptySnapshot) {
+  if (authoritativeEmptySnapshot || attributionOnly) {
     console.log(`\n🌐 ${companyLabel}: no active jobs to localize.`);
   } else {
     console.log(`\n🌐 Running AI localization for ${companyLabel} jobs...`);
@@ -1520,7 +1542,7 @@ export async function runStandardCrawlerPipeline(config) {
     dataJobsPath: DATA_JOBS,
     isTargetJob: isCompanyJob,
     failOnMissingJobsFile: true,
-    failWhenNoJobs: !authoritativeEmptySnapshot,
+    failWhenNoJobs: !authoritativeEmptySnapshot && !attributionOnly,
     noJobsMessage: `No ${companyLabel} jobs found after crawl.`,
     detectSourceLang: (text) => detectLang(text, defaultSourceLang),
     deriveSlug: deriveLocalizedSlug,
@@ -1554,10 +1576,9 @@ export async function runStandardCrawlerPipeline(config) {
   // previousSlug matching an active slug — defense against all upstream bugs.
   const durationMs = getCrawlerElapsedMs();
   const sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
-  const sliceJobs = Array.isArray(sliceRaw) ? sliceRaw.filter(isCompanyJob) : [];
-  const removedWithoutDetailProof = confirmedOmissions.size > 0
-    ? diff.removedJobs.filter((job) => !confirmedOmissions.has(job.url))
-    : diff.removedJobs;
+  const sliceJobs = [...(Array.isArray(sliceRaw) ? sliceRaw.filter(isCompanyJob) : []), ...attributionHolds];
+  const independentlyProvenOmissions = new Set((weisseArenaOmissionProof || []).map(({ job }) => job.url));
+  const removedWithoutDetailProof = diff.removedJobs.filter((job) => !independentlyProvenOmissions.has(job.url));
   const thinHousekeepingProof = buildThinSourceHousekeepingProof(
     removedWithoutDetailProof,
     thinSourceJobs,
@@ -1574,7 +1595,7 @@ export async function runStandardCrawlerPipeline(config) {
   // removal, so a job is never named twice.
   const retiredSource = selectRetiredSourceProof(
     removedWithoutDetailProof,
-    fetchMetadata?.retiredSourceProof,
+    sourceProof,
   );
   const alreadyProvenUrls = new Set([
     ...(weisseArenaOmissionProof || []),
@@ -1582,7 +1603,7 @@ export async function runStandardCrawlerPipeline(config) {
     ...(sourceFailureHousekeepingProof || []),
   ].map(({ job }) => job?.url));
   const retiredSourceProof = retiredSource.proof.filter(({ job }) => !alreadyProvenUrls.has(job.url));
-  const housekeepingProof = [
+  const housekeepingProof = projectsAttribution ? retiredSource.proof : [
     ...(weisseArenaOmissionProof || []),
     ...(thinHousekeepingProof || []),
     ...(sourceFailureHousekeepingProof || []),
@@ -1601,6 +1622,9 @@ export async function runStandardCrawlerPipeline(config) {
   await writeJobsCrawlerSliceVerified(companyKey, sliceJobs, {
     isTargetJob: isCompanyJob,
     preserveExistingSlugs,
+    ...(typeof projectArchiveRow === 'function'
+      ? { projectArchiveRow, observedJobs: fetchMetadata.observedJobs }
+      : {}),
     ...(housekeepingProof.length > 0 ? { housekeepingProof } : {}),
     ...(sourceFailureHousekeepingProof || (retiredSourceProof.length > 0 && !retiredSource.coversAll)
       ? { verifyUnprovenHousekeeping: true }
@@ -1615,7 +1639,7 @@ export async function runStandardCrawlerPipeline(config) {
     // Only an explicit authoritative zero may bypass it directly. This still
     // catches source or parser regressions such as a complete board collapsing
     // to a handful of rows (#9398).
-    skipShrinkGuard: authoritativeEmptySnapshot && authoritativeSnapshotVerified,
+    skipShrinkGuard: !projectsAttribution && authoritativeEmptySnapshot && authoritativeSnapshotVerified,
   });
   writeSummaryCrawlerSlice({
     key: companyKey,

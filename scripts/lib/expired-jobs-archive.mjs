@@ -767,13 +767,28 @@ export function mergeExpiredRouteEvidence(
     previousSlugsByLocale: candidate.previousSlugsByLocale,
     previousSlugCantonByLocale: candidate.previousSlugCantonByLocale,
   });
-  if (before !== after) {
+  // Cleanup, history recovery and route collapse can prefer a newer copy
+  // written before this source's employer was checked. The proof stays with
+  // the exact posting even when the chosen archive payload changes.
+  const inheritEmployerEvidence = !candidate.employerAttribution
+    && ['verified', 'unverified'].includes(historical.employerAttribution)
+    && candidate.sourceIdentity && candidate.sourceIdentity === historical.sourceIdentity;
+  if (inheritEmployerEvidence) {
+    candidate.employerAttribution = historical.employerAttribution;
+    candidate.company = historical.company || '';
+    candidate.companyKey = historical.companyKey || '';
+    for (const key of ['companySlug', 'companyWebsite', 'companyDomain', 'companyLogoUrl']) {
+      if (historical[key]) candidate[key] = historical[key];
+      else delete candidate[key];
+    }
+  }
+  if (before !== after || inheritEmployerEvidence) {
     for (const key of Object.keys(survivor)) {
       if (!(key in candidate)) delete survivor[key];
     }
     Object.assign(survivor, candidate);
   }
-  return before !== after;
+  return before !== after || Boolean(inheritEmployerEvidence);
 }
 
 /**
@@ -1260,6 +1275,13 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
       bySlug.set(entry.slug, entry);
       identityIndex.add(entry);
       added++;
+    } else if (opts.projectRow && entry.sourceIdentity && entry.sourceIdentity === prev.sourceIdentity) {
+      // Attribution repairs preserve the archive's original closure date and
+      // payload. The existing owner only needs any missing route evidence.
+      metadataChanged = identityIndex.update(prev, () => {
+        const routeChanged = mergeExpiredRouteEvidence(prev, entry, 'archive-removed-jobs-to-slice');
+        return mergeSourceIdentityHistory(prev, entry) || routeChanged;
+      }) || metadataChanged;
     } else if (compareExpiredAt(entry.expiredAt, prev.expiredAt) >= 0) {
       let routeCapRefused = false;
       const routeEvidenceMerged = mergeExpiredRouteEvidence(
@@ -1315,10 +1337,48 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   const routeChanged = collapsed.collapsed > 0
     || collapsed.repairedRoutes > 0
     || routeRepair.changed > 0;
-  if (!needsArchiveWrite && !routeChanged) return 0;
+  if (!needsArchiveWrite && !routeChanged && !opts.projectRow) return 0;
   // Per-file 90 MB ceiling + shard placement (expired-slice-store.mjs).
-  writeExpiredSliceRows(crawlerKey, archived, { dir, existing: shards });
+  writeExpiredSliceRows(crawlerKey, opts.projectRow ? archived.map(opts.projectRow) : archived, {
+    dir, existing: shards, onBeforeWrite: opts.onBeforeWrite,
+  });
   return added;
+}
+
+/**
+ * Commit an attribution projection with the guarded active slice. The byte
+ * guard runs before the first archive mutation. If publishing either file
+ * fails, restore the archive files the transaction touched.
+ */
+export function writeSliceWithArchiveProjection(file, payload, {
+  housekeepingProof = null, retiringRoutes, visible, projectRow, dir = DEFAULT_EXPIRED_SLICES_DIR,
+}) {
+  const archiveJournal = new Map();
+  try {
+    writeJsonAtomic(file, payload, {
+      housekeepingProof,
+      beforeReplace() {
+        archiveRemovedJobsToSlice(retiringRoutes, payload.crawlerKey, {
+          activeJobs: visible,
+          projectRow,
+          dir,
+          onBeforeWrite(file) {
+            archiveJournal.set(file, fs.existsSync(file) ? fs.readFileSync(file) : null);
+          },
+        });
+      },
+    });
+  } catch (error) {
+    for (const [file, bytes] of archiveJournal) {
+      if (bytes === null) fs.rmSync(file, { force: true });
+      else {
+        const rollback = `${file}.${process.pid}.rollback`;
+        fs.writeFileSync(rollback, bytes);
+        fs.renameSync(rollback, file);
+      }
+    }
+    throw error;
+  }
 }
 
 /** Every locale-qualified URL token served by an active or expired record. */

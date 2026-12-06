@@ -333,7 +333,7 @@ describe('iPersonal sister crawlers authoritative snapshots', () => {
     expect(template).toMatch(
       /const\s*\{\s*authoritativeSnapshotVerified\s*,\s*authoritativeEmptySnapshot\b[^}]*\}\s*=\s*evaluateAuthoritativeSnapshot\(/,
     );
-    expect(template).toContain('skipShrinkGuard: authoritativeEmptySnapshot && authoritativeSnapshotVerified');
+    expect(template).toContain('skipShrinkGuard: !projectsAttribution && authoritativeEmptySnapshot && authoritativeSnapshotVerified');
     expect(template).toContain('...(authoritativeSnapshotVerified ? { retainMissingJobs: false } : {}),');
   });
 });
