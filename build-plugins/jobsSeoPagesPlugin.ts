@@ -16420,6 +16420,7 @@ ${staticAnalyticsHtml}
   // enter the expired sitemap; skip its full body, cache entry and shard write.
   recordEmit('expired-job-edge-static-skip', __tExpiredSoftLanding);
   expiredCount++;
+  retainUnclaimedArchiveRoutes(slug, expiredRouteOwner);
   continue;
  }
  const __tEjpDecide = phaseTimer();
