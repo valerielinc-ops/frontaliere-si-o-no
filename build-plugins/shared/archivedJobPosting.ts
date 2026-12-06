@@ -19,7 +19,25 @@ import { jobDescriptionPlainText } from '../../services/jobs/descriptionPreview'
  * whose expiry has not happened yet is not an archive): that verdict changes
  * once, when the date passes, not at every build.
  */
-export function buildArchivedJobPosting(job: JobInput, notice: string, options: BuildJobPostingOptions) {
+export type ArchivedEmployer = {
+  employerAttribution?: 'verified' | 'unverified';
+  company?: string | null;
+  companyKey?: string | null;
+};
+
+/** Corrected archive records are authoritative over search caches and URL hints. */
+export function resolveArchivedEmployer(row: ArchivedEmployer | undefined, fallback: ArchivedEmployer) {
+  if (row?.employerAttribution === 'unverified') return { company: '', companyKey: '' };
+  if (row?.employerAttribution === 'verified') {
+    return { company: String(row.company || ''), companyKey: String(row.companyKey || '') };
+  }
+  return { company: String(fallback.company || ''), companyKey: String(fallback.companyKey || '') };
+}
+
+export function buildArchivedJobPosting(
+  job: JobInput & ArchivedEmployer, notice: string, options: BuildJobPostingOptions,
+) {
+  if (job.employerAttribution === 'unverified') return null;
   const clock = options.now || new Date();
   const now = clock.getTime();
   const archiveDates = [job.expiredAt, job.crawledAt, job.datePosted, job.postedDate]

@@ -8,7 +8,7 @@ import {
   partitionSitemapUrlBlocks,
   syncAuthoritativeJobSitemapIndex,
 } from '../scripts/lib/sitemap-shard.mjs';
-import { buildArchivedJobPosting } from './shared/archivedJobPosting';
+import { buildArchivedJobPosting, resolveArchivedEmployer, type ArchivedEmployer } from './shared/archivedJobPosting';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
@@ -14563,7 +14563,7 @@ ${staticAnalyticsHtml}
  // expired indexes are released below. If the active bridge later succeeds it
  // overwrites this fallback; if it does not, the historical URL still gets the
  // same useful archive content instead of a generic noindex tombstone.
- type HistoricalArchiveFallback = JobInput & {
+ type HistoricalArchiveFallback = JobInput & ArchivedEmployer & {
   requirements?: string[];
   recordedIdentity?: boolean;
   title?: string;
@@ -15989,7 +15989,13 @@ ${staticAnalyticsHtml}
  // of redundant work across the expired-soft-landing build phase.
  const gscInfo = orphanGscData.get(slug);
  const hasRealTitle = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true;
- const jobCompany = String(hasRealTitle ? ejData?.company || gscInfo?.company || slugInfo?.company || '' : slugInfo?.company || '');
+ const employerAttribution = ejData?.employerAttribution;
+ const recordedEmployer = employerAttribution === 'verified' || employerAttribution === 'unverified';
+ const unverifiedEmployer = employerAttribution === 'unverified';
+ const { company: jobCompany, companyKey: expiredCompanyKey } = resolveArchivedEmployer(ejData, {
+  company: hasRealTitle ? ejData?.company || gscInfo?.company || slugInfo?.company : slugInfo?.company,
+  companyKey: hasRealTitle ? ejData?.companyKey || gscInfo?.companyKey || slugInfo?.companyKey : slugInfo?.companyKey,
+ });
  const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : slugInfo?.location || '');
  // A partial record (or URL-derived place) cannot establish a job's canton.
  const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
@@ -16087,6 +16093,7 @@ ${staticAnalyticsHtml}
   );
   historicalArchiveFallbacks.set(historicalArchivePath, {
    recordedIdentity: hasRealTitle,
+   employerAttribution,
    title: String(recordedTitleForLocale(locale) || slugInfo?.title || ''),
    company: jobCompany,
    location: jobLocation,
@@ -16098,7 +16105,7 @@ ${staticAnalyticsHtml}
    description: fallbackDescription,
    requirements: hasRealTitle ? (ejData?.requirementsByLocale?.[locale] || ejData?.requirements || gscInfo?.requirementsByLocale?.[locale] || gscInfo?.requirements || []) : [],
    postingDateSource: ejData?.postingDateSource || gscInfo?.postingDateSource,
-   companyKey: ejData?.companyKey || gscInfo?.companyKey,
+   companyKey: expiredCompanyKey,
    companyWebsite: ejData?.companyWebsite,
    companyDomain: ejData?.companyDomain,
    employmentType: ejData?.employmentType,
@@ -16259,7 +16266,6 @@ ${staticAnalyticsHtml}
   ? recordedTitleForLocale(locale)
   : '';
  const expiredCompany = jobCompany;
- const expiredCompanyKey = hasRealTitle ? ejData?.companyKey || gscInfo?.companyKey || slugInfo?.companyKey || '' : slugInfo?.companyKey || '';
  const expiredLocation = jobLocation;
  const expiredTitleByLocale = hasRealTitle ? pickLocaleEntry(ejData?.titleByLocale || gscInfo?.titleByLocale, locale) : {};
  const expiredDescriptionByLocale = hasRealTitle ? pickLocaleEntry(ejData?.descriptionByLocale || gscInfo?.descriptionByLocale, locale) : {};
@@ -16277,6 +16283,7 @@ ${staticAnalyticsHtml}
  if (hasRealTitle && ejData?.description) expiredDataObj.description = ejData.description;
  if (expiredTitle) expiredDataObj.title = expiredTitle;
  if (Object.keys(expiredTitleByLocale).length > 0) expiredDataObj.titleByLocale = expiredTitleByLocale;
+ if (recordedEmployer) expiredDataObj.employerAttribution = employerAttribution;
  if (expiredCompany) expiredDataObj.company = expiredCompany;
  if (expiredCompanyKey) expiredDataObj.companyKey = expiredCompanyKey;
  if (expiredLocation) expiredDataObj.location = expiredLocation;
@@ -16503,7 +16510,7 @@ ${staticAnalyticsHtml}
   // a past validThrough, and a noindex page cannot use it in Search anyway;
   // the WebPage + BreadcrumbList blocks stay. The verdict is per job and part
   // of the reuse manifest (`demandIndexable`), so a reused page flips with it.
-  if (!expiredDemandIndexable) {
+  if (!expiredDemandIndexable || unverifiedEmployer) {
    currentJobPostingLd = '';
    return currentJobPostingLd;
   }
@@ -16512,8 +16519,9 @@ ${staticAnalyticsHtml}
   // (buildArchivedJobPosting returns null without any archive date), but
   // their parsed slug is not an employer or job identity source.
   const realTitle = String(recordedTitleForLocale(locale)).trim();
-  const realCompany = String(ejData?.company || gscInfo?.company || '').trim();
-  const expiredInput: JobInput = {
+  const realCompany = (recordedEmployer ? jobCompany : String(ejData?.company || gscInfo?.company || '')).trim();
+  const expiredInput: JobInput & ArchivedEmployer = {
+   employerAttribution,
    id: hasRealTitle ? ejData?.id : undefined,
    slug: hasRealTitle ? slug : undefined,
    title: hasRealTitle ? realTitle : undefined,
@@ -16521,8 +16529,8 @@ ${staticAnalyticsHtml}
     ? renderJobPostingDescription(jobDescription, locale, jobRequirements)
     : undefined,
    company: hasRealTitle ? realCompany : undefined,
-   companyKey: hasRealTitle ? ejData?.companyKey || slugInfo?.companyKey : undefined,
-   companySlug: hasRealTitle ? ejData?.companySlug || ejData?.companyKey || slugInfo?.companyKey : undefined,
+   companyKey: recordedEmployer ? expiredCompanyKey : hasRealTitle ? ejData?.companyKey || slugInfo?.companyKey : undefined,
+   companySlug: recordedEmployer ? expiredCompanyKey : hasRealTitle ? ejData?.companySlug || ejData?.companyKey || slugInfo?.companyKey : undefined,
    companyWebsite: hasRealTitle ? ejData?.companyWebsite : undefined,
    companyDomain: hasRealTitle ? ejData?.companyDomain : undefined,
    companyLogoUrl: hasRealTitle ? ejData?.companyLogoUrl : undefined,
@@ -16873,7 +16881,7 @@ ${staticAnalyticsHtml}
      slug: ejData?.slug || '',
      sourceIdentity: ejData?.sourceIdentity || '',
      title: jobDisplayTitle(ejData) || '',
-     company: ejData?.company || '',
+     company: recordedEmployer ? jobCompany : ejData?.company || '',
      expiredAt: ejData?.expiredAt || '',
     },
    });
@@ -18152,7 +18160,10 @@ ${staticAnalyticsHtml}
   const notice = recordedIdentity ? copy.notice : unknownCopy.banner;
   const slugInfo = extractInfoFromSlug(slugKey);
   const titleRaw = recordedIdentity ? stripLiteralMarkdownFromTitle(String(archive?.title || copy.original)) : unknownCopy.title;
-  const company = String(recordedIdentity ? archive?.company || slugInfo.company || '' : slugInfo.company || '');
+  const employerAttribution = archive?.employerAttribution;
+  const { company } = resolveArchivedEmployer(archive, {
+   company: recordedIdentity ? archive?.company || slugInfo.company : slugInfo.company,
+  });
   const location = String(recordedIdentity ? archive?.location || slugInfo.location || '' : slugInfo.location || '');
   const canton = recordedIdentity ? String(archive?.canton || sharedResolveJobCanton({ location }) || DEFAULT_CANTON) : AGGREGATE_KEY;
   const section = buildCantonAwareSection(locale, canton);
@@ -18196,6 +18207,7 @@ ${staticAnalyticsHtml}
    slug: recordedIdentity ? slugKey : relPath.replace(/\/+$/, '').split('/').pop() || slugKey,
    title: recordedIdentity ? titleRaw : undefined,
    company,
+   employerAttribution,
    location,
    descriptionByLocale: recordedIdentity && description ? { [locale]: description } : undefined,
    requirements: recordedIdentity ? archive?.requirements : undefined,

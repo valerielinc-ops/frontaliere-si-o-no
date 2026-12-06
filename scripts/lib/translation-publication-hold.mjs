@@ -144,7 +144,16 @@ export function hasPublishableTitles(job) {
  * @param {object} job
  * @returns {boolean}
  */
+// This is an independent admission requirement and translation cannot release it.
+export function isEmployerAttributionHeld(job) {
+  return job?.employerAttributionHold === true;
+}
+
 export function isHeldFromPublication(job) {
+  return isEmployerAttributionHeld(job) || isHeldForTranslation(job);
+}
+
+function isHeldForTranslation(job) {
   return isTranslationGatedJob(job)
     && Boolean(job?.[TRANSLATION_HOLD_FIELD])
     && !hasPublishableTitles(job);
@@ -319,6 +328,7 @@ export function loadTranslationHoldPriorIndex({
 export function createAwaitingAdmissionCheck({ slicesDir } = {}) {
   const indexes = new Map();
   return (job) => {
+    if (isEmployerAttributionHeld(job)) return true;
     if (!isTranslationGatedJob(job)) return false;
     if (job?.[TRANSLATION_HOLD_FIELD]) return true;
     const key = normalizeKey(job.companyKey);
@@ -342,7 +352,9 @@ export function createAwaitingAdmissionCheck({ slicesDir } = {}) {
  */
 export function publishedOnNextDeploy(jobs, { slicesDir } = {}) {
   const awaiting = createAwaitingAdmissionCheck(slicesDir ? { slicesDir } : {});
-  return (Array.isArray(jobs) ? jobs : []).filter((job) => !(awaiting(job) && !hasPublishableTitles(job)));
+  return (Array.isArray(jobs) ? jobs : []).filter(
+    (job) => !isEmployerAttributionHeld(job) && !(awaiting(job) && !hasPublishableTitles(job)),
+  );
 }
 
 /**
@@ -437,7 +449,7 @@ export function summarizeTranslationHold(jobs, { nowMs = Date.now() } = {}) {
   let oldestMs = null;
   let oldestHeldSince = null;
   for (const job of Array.isArray(jobs) ? jobs : []) {
-    if (!isHeldFromPublication(job)) continue;
+    if (!isHeldForTranslation(job)) continue;
     held++;
     const key = normalizeKey(job.companyKey);
     byCrawler[key] = (byCrawler[key] || 0) + 1;

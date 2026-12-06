@@ -1408,7 +1408,13 @@ export async function runStandardCrawlerPipeline(config) {
     // unmatched stored jobs keep their miss streak instead of being charged.
     ...(reportedFetchOutcome != null ? { fetchOutcome: reportedFetchOutcome } : {}),
   };
-  const confirmedOmissions = new Set((weisseArenaOmissionProof || []).map(({ job }) => job.url));
+  const projectArchiveRow = fetchMetadata?.projectArchiveRow;
+  const sourceProof = fetchMetadata?.retiredSourceProof;
+  const confirmedOmissions = new Set([
+    ...(weisseArenaOmissionProof || []),
+    ...(typeof projectArchiveRow === 'function'
+      ? selectRetiredSourceProof(companyExisting, sourceProof).proof : []),
+  ].map(({ job }) => job.url));
   const mergeBaseline = confirmedOmissions.size > 0
     ? mergeExistingForSourceBodies.filter((job) => !confirmedOmissions.has(job.url))
     : mergeExistingForSourceBodies;
@@ -1472,10 +1478,13 @@ export async function runStandardCrawlerPipeline(config) {
   // Invoke the helper even when no job disappeared: it also persists repairs
   // to legacy entries already present in the expired slice.
   const retainedLive = [];
-  const archived = archiveRemovedJobsToSlice(diff.removedJobs, companyKey, {
-    activeJobs: clean,
-    retainedLive,
-  });
+  // An attribution repair must never publish an archive from an unverified
+  // candidate. The verified writer handles routes and projection together.
+  const archived = typeof projectArchiveRow === 'function' ? 0
+    : archiveRemovedJobsToSlice(diff.removedJobs, companyKey, {
+      activeJobs: clean,
+      retainedLive,
+    });
   if (archived > 0) {
     console.log(
       `📦 Archived ${archived} removed jobs → data/jobs/expired/by-crawler/${companyKey}.json`,
@@ -1555,9 +1564,8 @@ export async function runStandardCrawlerPipeline(config) {
   const durationMs = getCrawlerElapsedMs();
   const sliceRaw = fs.existsSync(DATA_JOBS) ? readJsonFile(DATA_JOBS) : [];
   const sliceJobs = Array.isArray(sliceRaw) ? sliceRaw.filter(isCompanyJob) : [];
-  const removedWithoutDetailProof = confirmedOmissions.size > 0
-    ? diff.removedJobs.filter((job) => !confirmedOmissions.has(job.url))
-    : diff.removedJobs;
+  const independentlyProvenOmissions = new Set((weisseArenaOmissionProof || []).map(({ job }) => job.url));
+  const removedWithoutDetailProof = diff.removedJobs.filter((job) => !independentlyProvenOmissions.has(job.url));
   const thinHousekeepingProof = buildThinSourceHousekeepingProof(
     removedWithoutDetailProof,
     thinSourceJobs,
@@ -1574,7 +1582,7 @@ export async function runStandardCrawlerPipeline(config) {
   // removal, so a job is never named twice.
   const retiredSource = selectRetiredSourceProof(
     removedWithoutDetailProof,
-    fetchMetadata?.retiredSourceProof,
+    sourceProof,
   );
   const alreadyProvenUrls = new Set([
     ...(weisseArenaOmissionProof || []),
@@ -1582,7 +1590,7 @@ export async function runStandardCrawlerPipeline(config) {
     ...(sourceFailureHousekeepingProof || []),
   ].map(({ job }) => job?.url));
   const retiredSourceProof = retiredSource.proof.filter(({ job }) => !alreadyProvenUrls.has(job.url));
-  const housekeepingProof = [
+  const housekeepingProof = typeof projectArchiveRow === 'function' ? retiredSource.proof : [
     ...(weisseArenaOmissionProof || []),
     ...(thinHousekeepingProof || []),
     ...(sourceFailureHousekeepingProof || []),
@@ -1601,6 +1609,7 @@ export async function runStandardCrawlerPipeline(config) {
   await writeJobsCrawlerSliceVerified(companyKey, sliceJobs, {
     isTargetJob: isCompanyJob,
     preserveExistingSlugs,
+    ...(typeof projectArchiveRow === 'function' ? { projectArchiveRow } : {}),
     ...(housekeepingProof.length > 0 ? { housekeepingProof } : {}),
     ...(sourceFailureHousekeepingProof || (retiredSourceProof.length > 0 && !retiredSource.coversAll)
       ? { verifyUnprovenHousekeeping: true }
