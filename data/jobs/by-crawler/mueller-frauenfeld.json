@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mueller-frauenfeld",
-  "assembledAt": "2026-12-05T21:50:35.998Z",
+  "assembledAt": "2026-12-06T14:42:45.539Z",
   "runId": "47571770954",
   "jobs": [
     {
@@ -169,7 +169,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:50:11.240Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mueller-frauenfeld-13a6bfffa913",
@@ -675,11 +676,11 @@
     },
     {
       "id": "mueller-frauenfeld-bc137754dace",
-      "slug": "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau",
+      "slug": "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld",
       "slugByLocale": {
-        "it": "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau",
+        "it": "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld",
         "en": "track-builder-m-f-d-mueller-frauenfeld-frauenfeld-thurgau",
-        "de": "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch",
+        "de": "gleisbauer-m-w-d-mueller-frauenfeld-frauenfeld",
         "fr": "constructeur-de-piste-h-f-d-mueller-frauenfeld-frauenfeld-thurgau"
       },
       "company": "mueller-frauenfeld",
@@ -725,16 +726,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
+        "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch",
+        "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
+          "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch",
+          "tracciatore-m-f-d-mueller-frauenfeld-frauenfeld-thurgau"
         ],
         "en": [
           "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
         ],
         "fr": [
+          "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
+        ],
+        "de": [
           "gleisbauer-m-w-d-frauenfeld-thurgau-mueller-frauenfeld-ch"
         ]
       },
@@ -754,7 +760,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:50:11.236Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mueller-frauenfeld-9ddb1e4a3758",

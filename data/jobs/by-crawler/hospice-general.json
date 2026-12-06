@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hospice-general",
-  "assembledAt": "2026-12-05T21:34:00.433Z",
+  "assembledAt": "2026-12-06T14:32:25.549Z",
   "runId": "47570539682",
   "jobs": [
     {
@@ -257,9 +257,9 @@
     },
     {
       "id": "hospice-general-0713b8f45fa7",
-      "slug": "un-civilista-aiuta-l-animatore-100-min-4-mesi-presso-cad-un-centro-di-animazione-per-anziani-a-lancy-hospice-f2de58",
+      "slug": "un-civilista-aiuta-l-animatore-100-min-4-mesi-presso-cad-un-centro-di-animazione-per-anziani-a-lancy-hospice-general",
       "slugByLocale": {
-        "it": "un-civilista-aiuta-l-animatore-100-min-4-mesi-presso-cad-un-centro-di-animazione-per-anziani-a-lancy-hospice-f2de58",
+        "it": "un-civilista-aiuta-l-animatore-100-min-4-mesi-presso-cad-un-centro-di-animazione-per-anziani-a-lancy-hospice-general",
         "en": "a-civilist-helps-animator-100-min-4-months-at-cad-an-animation-centre-for-seniors-in-lancy-hospice-general-lancy-f2de58",
         "de": "ein-zivilist-hilft-animator-100-min-4-monate-bei-cad-einem-animationszentrum-fur-senioren-in-lancy-hospice-f2de58",
         "fr": "un-civiliste-aide-animateur-100-min-4-mois-au-cad-centre-d-animation-pour-les-seniors-a"
@@ -308,11 +308,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "un-civiliste-aide-animateur-100-min-4-mois-au-cad-centre-d-animation-pour-les-seniors-a"
+        "un-civiliste-aide-animateur-100-min-4-mois-au-cad-centre-d-animation-pour-les-seniors-a",
+        "un-civilista-aiuta-l-animatore-100-min-4-mesi-presso-cad-un-centro-di-animazione-per-anziani-a-lancy-hospice-f2de58"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "un-civiliste-aide-animateur-100-min-4-mois-au-cad-centre-d-animation-pour-les-seniors-a"
+          "un-civiliste-aide-animateur-100-min-4-mois-au-cad-centre-d-animation-pour-les-seniors-a",
+          "un-civilista-aiuta-l-animatore-100-min-4-mesi-presso-cad-un-centro-di-animazione-per-anziani-a-lancy-hospice-f2de58"
         ],
         "en": [
           "un-civiliste-aide-animateur-100-min-4-mois-au-cad-centre-d-animation-pour-les-seniors-a"
@@ -423,7 +425,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:33:53.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hospice-general-131476839382",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hpjob-ch",
-  "assembledAt": "2026-12-05T21:40:09.132Z",
+  "assembledAt": "2026-12-06T14:33:19.471Z",
   "runId": "47570755471",
   "jobs": [
     {
@@ -98,7 +98,7 @@
       "slugByLocale": {
         "it": "logistiker-cfc-hp-job-gmbh-trubbach",
         "en": "efz-logistics-hp-job-gmbh-trubbach-st-gallen",
-        "de": "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch",
+        "de": "logistiker-efz-hp-job-gmbh-trubbach",
         "fr": "efz-logistique-hp-job-gmbh-trubbach-st-gallen"
       },
       "company": "HP Job GmbH",
@@ -156,6 +156,9 @@
         ],
         "fr": [
           "logistiker-efz-hp-job-gmbh-trubbach"
+        ],
+        "de": [
+          "logistiker-efz-trubbach-st-gallen-hpjob-ch-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T21:20:47.388Z",
@@ -174,7 +177,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:40:03.949Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hpjob-ch-ece60e3b7801",
@@ -536,7 +540,7 @@
       "slugByLocale": {
         "it": "progettista-tecnico-per-la-gestione-del-prodotto-hp-job-gmbh-au-st-gallen",
         "en": "design-engineer-technician-for-product-management-hp-job-gmbh-au-st-gallen",
-        "de": "konstrukteur-techniker-fur-produktmanagement-au-st-gallen-hpjob-ch-ch",
+        "de": "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au",
         "fr": "ingenieur-de-conception-technicien-pour-la-gestion-des-produits-hp-job-gmbh-au-st-gallen"
       },
       "company": "HP Job GmbH",
@@ -595,7 +599,7 @@
           "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au"
         ],
         "de": [
-          "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au"
+          "konstrukteur-techniker-fur-produktmanagement-au-st-gallen-hpjob-ch-ch"
         ],
         "fr": [
           "konstrukteur-techniker-fur-produktmanagement-hp-job-gmbh-au"

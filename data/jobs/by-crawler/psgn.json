@@ -1,6 +1,6 @@
 {
   "crawlerKey": "psgn",
-  "assembledAt": "2026-12-05T21:59:44.354Z",
+  "assembledAt": "2026-12-06T14:47:09.178Z",
   "runId": "47570858554",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "servizio-notturno-fage-psychiatrie-st-gallen-pfafers",
         "en": "fage-night-service-psychiatrie-st-gallen-pfafers",
-        "de": "fage-nachtdienst-psgn-pfafers",
+        "de": "fage-nachtdienst-psychiatrie-st-gallen-pfafers",
         "fr": "fage-service-de-nuit-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -54,8 +54,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "fage-nachtdienst-psgn-pfafers",
-        "fage-nachtdienst-psychiatrie-st-gallen-pfafers"
+        "fage-nachtdienst-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -65,7 +64,7 @@
           "fage-nachtdienst-psgn-pfafers"
         ],
         "de": [
-          "fage-nachtdienst-psychiatrie-st-gallen-pfafers"
+          "fage-nachtdienst-psgn-pfafers"
         ],
         "fr": [
           "fage-nachtdienst-psgn-pfafers"
@@ -88,7 +87,8 @@
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:59:39.844Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-c2f7cd8fc5ec",
@@ -96,7 +96,7 @@
       "slugByLocale": {
         "it": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers",
         "en": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
-        "de": "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
+        "de": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
         "fr": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -155,7 +155,7 @@
           "assistant-psychologist-assistant-psychologist-psychiatrie-st-gallen-pfafers"
         ],
         "de": [
-          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+          "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
         ],
         "fr": [
           "assistant-psychologue-assistant-psychologue-psychiatrie-st-gallen-pfafers"
@@ -178,7 +178,8 @@
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:59:39.377Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-be27829085dd",
@@ -276,7 +277,7 @@
       "slugByLocale": {
         "it": "project-manager-project-manager-building-technology-psychiatrie-st-gallen-pfafers",
         "en": "project-manager-project-manager-building-technology-psychiatrie-st-gallen-pfafers",
-        "de": "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers",
+        "de": "projektleiterin-projektleiter-gebaudetechnik-psychiatrie-st-gallen-pfafers",
         "fr": "gestionnaire-de-projet-gestionnaire-de-projet-technologie-de-construction-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -321,15 +322,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers",
-        "projektleiterin-projektleiter-gebaudetechnik-psychiatrie-st-gallen-pfafers"
+        "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers"
         ],
         "de": [
-          "projektleiterin-projektleiter-gebaudetechnik-psychiatrie-st-gallen-pfafers"
+          "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers"
         ]
       },
       "firstSeenAt": "2026-11-21T21:27:55.768Z",
@@ -349,7 +349,8 @@
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:59:38.315Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-d29e48782aec",
@@ -357,7 +358,7 @@
       "slugByLocale": {
         "it": "terapeuta-dello-sport-terapeuta-dello-sport-psychiatrie-st-gallen-wil",
         "en": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
-        "de": "sporttherapeutin-sporttherapeut-psgn-wil",
+        "de": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
         "fr": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -403,12 +404,23 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "sporttherapeutin-sporttherapeut-psgn-wil",
-        "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
+        "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
+        "sports-therapist-sport-therapist-psychiatrie-st-gallen-wil",
+        "therapeute-sportotherapeute-psychiatrie-st-gallen-wil"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sporttherapeutin-sporttherapeut-psgn-wil",
           "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
+        ],
+        "en": [
+          "sports-therapist-sport-therapist-psychiatrie-st-gallen-wil"
+        ],
+        "fr": [
+          "therapeute-sportotherapeute-psychiatrie-st-gallen-wil"
+        ],
+        "de": [
+          "sporttherapeutin-sporttherapeut-psgn-wil"
         ]
       },
       "firstSeenAt": "2026-10-19T21:17:23.189Z",
@@ -428,7 +440,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:59:37.727Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-5afa840089b9",
@@ -517,7 +530,7 @@
       "slugByLocale": {
         "it": "impiegata-o-di-segreteria-psychiatrie-st-gallen-wil",
         "en": "secretariat-employee-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiter-in-sekretariat-psgn-wil",
+        "de": "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil",
         "fr": "collaborateur-collaboratrice-au-secretariat-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -576,6 +589,9 @@
         ],
         "fr": [
           "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
+        ],
+        "de": [
+          "mitarbeiter-in-sekretariat-psgn-wil"
         ]
       },
       "firstSeenAt": "2026-12-03T09:16:39.392Z",
@@ -595,7 +611,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:59:36.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-10fa0e07fb41",
@@ -603,7 +620,7 @@
       "slugByLocale": {
         "it": "salute-professionale-psychiatrie-st-gallen-wil",
         "en": "health-professional-psychiatrie-st-gallen-wil",
-        "de": "fachperson-gesundheit-psgn-wil",
+        "de": "fachperson-gesundheit-psychiatrie-st-gallen-wil",
         "fr": "professionnels-de-la-sante-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -660,6 +677,9 @@
         ],
         "fr": [
           "fachperson-gesundheit-psgn-wil"
+        ],
+        "de": [
+          "fachperson-gesundheit-psgn-wil"
         ]
       },
       "firstSeenAt": "2026-11-26T21:28:40.620Z",
@@ -687,7 +707,7 @@
       "slugByLocale": {
         "it": "addetta-o-alla-logistica-psychiatrie-st-gallen-wil",
         "en": "employee-employee-logistics-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiterin-mitarbeiter-logistik-psgn-wil",
+        "de": "mitarbeiterin-mitarbeiter-logistik-psychiatrie-st-gallen-wil",
         "fr": "logistique-des-employes-employes-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -746,6 +766,9 @@
         ],
         "fr": [
           "mitarbeiterin-mitarbeiter-logistik-psychiatrie-st-gallen-wil"
+        ],
+        "de": [
+          "mitarbeiterin-mitarbeiter-logistik-psgn-wil"
         ]
       },
       "firstSeenAt": "2026-12-03T09:16:38.174Z",
@@ -765,7 +788,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:59:35.369Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "psgn-585505e1fdb5",

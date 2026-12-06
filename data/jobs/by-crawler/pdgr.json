@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pdgr",
-  "assembledAt": "2026-12-05T22:23:26.774Z",
+  "assembledAt": "2026-12-06T14:45:08.434Z",
   "runId": "47571871035",
   "jobs": [
     {
@@ -82,7 +82,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:23:16.808Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-f5bd59e961b0",
@@ -178,7 +179,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:23:15.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-a093480a1d37",
@@ -674,7 +676,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:23:09.181Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-14b4c467e91e",
@@ -962,7 +965,24 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:23:05.320Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "medico-senior-medico-senior-psychiatrische-dienste-graubunden-chur": "GR",
+          "oberarztin-oberarzt-pdgr-ch-2": "GR"
+        },
+        "en": {
+          "senior-physician-senior-physician-psychiatrische-dienste-graubunden-chur": "GR",
+          "oberarztin-oberarzt-pdgr-ch-2": "GR"
+        },
+        "de": {
+          "oberarztin-oberarzt-pdgr-ch": "GR"
+        },
+        "fr": {
+          "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-chur": "GR",
+          "oberarztin-oberarzt-pdgr-ch-2": "GR"
+        }
+      }
     },
     {
       "id": "pdgr-8e8d960206c6",
@@ -970,7 +990,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psychiatrische-dienste-graubunden-cazis",
         "en": "senior-physician-senior-physician-psychiatrische-dienste-graubunden-cazis",
-        "de": "oberarztin-oberarzt-pdgr-ch",
+        "de": "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis",
         "fr": "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-cazis"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -1019,8 +1039,7 @@
       "pensumMax": 100,
       "pensum": "60 - 100%",
       "previousSlugs": [
-        "oberarztin-oberarzt-pdgr-ch",
-        "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis"
+        "oberarztin-oberarzt-pdgr-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1030,7 +1049,7 @@
           "oberarztin-oberarzt-pdgr-ch"
         ],
         "de": [
-          "oberarztin-oberarzt-psychiatrische-dienste-graubunden-cazis"
+          "oberarztin-oberarzt-pdgr-ch"
         ],
         "fr": [
           "oberarztin-oberarzt-pdgr-ch"
@@ -1349,7 +1368,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:22:57.613Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-039f9e3594ea",
@@ -1879,7 +1899,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:22:48.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-de1a80dcb27b",
@@ -2052,7 +2073,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:22:46.405Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-3d7333a27d5b",
@@ -2134,7 +2156,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:22:45.133Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-6718300e4f28",
@@ -2330,7 +2353,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-13T22:22:42.712Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-4f0f1b737a84",
@@ -2338,7 +2362,7 @@
       "slugByLocale": {
         "it": "infermiere-a-diplomato-a-sss-per-il-turno-di-notte-psychiatrische-dienste-graubunden-chur",
         "en": "dipl-nurse-hf-for-the-night-watch-psychiatrische-dienste-graubunden-chur",
-        "de": "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch",
+        "de": "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur",
         "fr": "dipl-infirmiere-hf-pour-la-veille-de-nuit-psychiatrische-dienste-graubunden-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -2418,7 +2442,7 @@
           "dipl-nurse-hf-for-the-night-watch-psychiatrische-dienste-graubunden-chur-b01284"
         ],
         "de": [
-          "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur"
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur",
@@ -2454,7 +2478,22 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T22:22:41.460Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "dipl-pflegefachperson-hf-per-la-nachtwache-psychiatrische-dienste-graubunden-chur": "GR",
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch-2": "GR"
+        },
+        "en": {
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur": "GR"
+        },
+        "de": {
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch": "GR"
+        },
+        "fr": {
+          "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur": "GR"
+        }
+      }
     },
     {
       "id": "pdgr-4ea604a5bda9",
@@ -2646,7 +2685,7 @@
       "slugByLocale": {
         "it": "psicologo-a-assistente-o-specialista-psychiatrische-dienste-graubunden-davos",
         "en": "assistant-or-specialist-psychologist-psychiatrische-dienste-graubunden-davos",
-        "de": "assistenz-oder-fachpsychologe-in-pdgr-ch",
+        "de": "assistenz-oder-fachpsychologe-in-psychiatrische-dienste-graubunden-davos",
         "fr": "psychologue-assistant-e-ou-specialiste-psychiatrische-dienste-graubunden-davos"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -2696,8 +2735,7 @@
       "pensum": "40 - 100%",
       "previousSlugs": [
         "assistenz-oder-fachpsychologe-in-pdgr-ch",
-        "assistenz-o-fachpsychologe-in-psychiatrische-dienste-graubunden-davos",
-        "assistenz-oder-fachpsychologe-in-psychiatrische-dienste-graubunden-davos"
+        "assistenz-o-fachpsychologe-in-psychiatrische-dienste-graubunden-davos"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2708,7 +2746,7 @@
           "assistenz-oder-fachpsychologe-in-pdgr-ch"
         ],
         "de": [
-          "assistenz-oder-fachpsychologe-in-psychiatrische-dienste-graubunden-davos"
+          "assistenz-oder-fachpsychologe-in-pdgr-ch"
         ],
         "fr": [
           "assistenz-oder-fachpsychologe-in-pdgr-ch"
@@ -2832,105 +2870,12 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "pdgr-0a446d3e0fd5",
-      "slug": "dipl-pflegefachperson-hf-per-la-nachtwache-psychiatrische-dienste-graubunden-chur",
-      "slugByLocale": {
-        "it": "dipl-pflegefachperson-hf-per-la-nachtwache-psychiatrische-dienste-graubunden-chur",
-        "en": "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur",
-        "de": "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch",
-        "fr": "dipl-pflegefachperson-hf-fur-die-nachtwache-psychiatrische-dienste-graubunden-chur"
-      },
-      "company": "Psychiatrische Dienste Graubünden",
-      "companyKey": "pdgr",
-      "companyDomain": "pdgr.ch",
-      "title": "Dipl. Pflegefachperson HF für die Nachtwache",
-      "titleByLocale": {
-        "it": "Dipl. Infermieristica Specialista HF per la Guardia Notturna",
-        "en": "Dipl. Nurse HF for the Night Watch",
-        "de": "Dipl. Pflegefachperson HF für die Nachtwache",
-        "fr": "Dipl. Infirmière HF pour la veille nocturne"
-      },
-      "description": "Ihre Umgebung:\nDie Jugendstation richtet sich an Jugendliche ab etwa 13 Jahren und bietet einen geschützten Ort für Kriseninterventionen, diagnostische Abklärungen und therapeutische Aufenthalte. Sie kann offen oder geschlossen geführt werden und verfügt über sieben Behandlungsplätze.\n\nIhre Aufgaben:\n- Sie sind verantwortlich für die Überwachung und Betreuung in der Nacht\n\n- Sie sind mitverantwortlich für das milieutherapeutische Angebot auf der Station\n\n- Sie sind in der Entwicklung, Umsetzung und laufenden Anpassung der Behandlungsplanung, im Sinne der lösungs-, ziel- und systemorientierten Sozialpädagogik und des Pflegefachs, beteiligt\n\nUnser Anforderungsprofil:\n- Sie sind Dipl. Pflegefachfrau HF oder Dipl. Pflegefachmann HF\n\n- Sie haben idealerweise Berufserfahrung in der Kinder- und Jugendpsychiatrie und arbeiten patientenorientiert\n\n- Sie sind flexibel, belastbar, konfliktfähig und übernehmen gerne Verantwortung\n\nWir bieten Ihnen:\n- Abwechslungsreiche interdisziplinäre Zusammenarbeit in einem professionellen Team\n\n- Wir arbeiten nach lösungs- und ressourcenorientierten systemischen Ansätzen, sowie milieu- und soziotherapeutischen Grundsätzen\n\n- Fachliche und persönliche Fort- und Weiterbildungsmöglichkeiten – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Mit Teilzeitarbeitsmodellen, frühzeitiger Dienstplanung und unbezahlten Urlauben eine optimale Work-Life-Balance",
-      "descriptionByLocale": {
-        "it": "Il suo ambiente:\nIl reparto per adolescenti si rivolge a giovani a partire da circa 13 anni e offre un luogo protetto per interventi di crisi, valutazioni diagnostiche e soggiorni terapeutici. Può essere gestito in regime aperto o chiuso e dispone di sette posti di trattamento.\n\nLe sue mansioni:\n- È responsabile della sorveglianza e dell’assistenza durante la notte\n\n- È corresponsabile dell’offerta terapeutica ambientale nel reparto\n\n- Partecipa allo sviluppo, all’attuazione e all’adeguamento continuo della pianificazione del trattamento, secondo i principi della pedagogia sociale orientata alle soluzioni, agli obiettivi e ai sistemi e dell’assistenza infermieristica\n\nIl nostro profilo dei requisiti:\n- È infermiera diplomata SSS o infermiere diplomato SSS\n\n- Idealmente, ha esperienza professionale in psichiatria infantile e adolescenziale e lavora con un approccio orientato al paziente\n\n- È flessibile, resistente allo stress, capace di gestire i conflitti e si assume volentieri delle responsabilità\n\nLe offriamo:\n- Una collaborazione interdisciplinare varia in un team professionale\n\n- Lavoriamo secondo approcci sistemici orientati alle soluzioni e alle risorse, nonché secondo principi milieu-terapeutici e socioterapeutici\n\n- Possibilità di formazione e perfezionamento professionale e personale – sosteniamo anche le sue richieste di formazione esterna\n\n- Condizioni di lavoro all’avanguardia\n\n- Modelli di lavoro a tempo parziale, pianificazione anticipata dei turni e congedi non retribuiti per un equilibrio ottimale tra lavoro e vita privata",
-        "en": "Your setting:\nThe youth unit is for young people aged around 13 and over and provides a safe place for crisis intervention, diagnostic assessments and therapeutic stays. It can be run as an open or closed unit and has seven treatment places.\n\nYour responsibilities:\n- You are responsible for monitoring and caring for patients at night\n\n- You share responsibility for the milieu therapy program on the unit\n\n- You are involved in developing, implementing and continuously adapting treatment plans in line with solution-focused, goal-oriented and systemic social pedagogy and nursing practice\n\nOur requirements:\n- You are a qualified nurse with an HF diploma\n\n- Ideally, you have professional experience in child and adolescent psychiatry and take a patient-oriented approach\n\n- You are flexible, resilient and able to manage conflict, and you are happy to take responsibility\n\nWe offer you:\n- Varied interdisciplinary collaboration within a professional team\n\n- We work according to solution- and resource-oriented systemic approaches, as well as milieu- and sociotherapeutic principles\n\n- Professional and personal opportunities for continuing education and training – we also support your external training needs\n\n- Progressive working conditions\n\n- An optimal work-life balance with part-time work models, early scheduling, and unpaid leave",
-        "de": "Ihre Umgebung:\nDie Jugendstation richtet sich an Jugendliche ab etwa 13 Jahren und bietet einen geschützten Ort für Kriseninterventionen, diagnostische Abklärungen und therapeutische Aufenthalte. Sie kann offen oder geschlossen geführt werden und verfügt über sieben Behandlungsplätze.\n\nIhre Aufgaben:\n- Sie sind verantwortlich für die Überwachung und Betreuung in der Nacht\n\n- Sie sind mitverantwortlich für das milieutherapeutische Angebot auf der Station\n\n- Sie sind in der Entwicklung, Umsetzung und laufenden Anpassung der Behandlungsplanung, im Sinne der lösungs-, ziel- und systemorientierten Sozialpädagogik und des Pflegefachs, beteiligt\n\nUnser Anforderungsprofil:\n- Sie sind Dipl. Pflegefachfrau HF oder Dipl. Pflegefachmann HF\n\n- Sie haben idealerweise Berufserfahrung in der Kinder- und Jugendpsychiatrie und arbeiten patientenorientiert\n\n- Sie sind flexibel, belastbar, konfliktfähig und übernehmen gerne Verantwortung\n\nWir bieten Ihnen:\n- Abwechslungsreiche interdisziplinäre Zusammenarbeit in einem professionellen Team\n\n- Wir arbeiten nach lösungs- und ressourcenorientierten systemischen Ansätzen, sowie milieu- und soziotherapeutischen Grundsätzen\n\n- Fachliche und persönliche Fort- und Weiterbildungsmöglichkeiten – wir unterstützen auch Ihre externen Fortbildungsanliegen\n\n- Fortschrittliche Arbeitsbedingungen\n\n- Mit Teilzeitarbeitsmodellen, frühzeitiger Dienstplanung und unbezahlten Urlauben eine optimale Work-Life-Balance",
-        "fr": "Votre environnement :\nL’unité pour adolescents s’adresse aux jeunes à partir d’environ 13 ans et offre un lieu protégé pour des interventions de crise, des évaluations diagnostiques et des séjours thérapeutiques. Elle peut fonctionner en mode ouvert ou fermé et dispose de sept places de traitement.\n\nVos tâches :\n- Vous êtes responsable de la surveillance et de la prise en charge durant la nuit\n\n- Vous partagez la responsabilité de l’offre thérapeutique en milieu institutionnel au sein de l’unité\n\n- Vous participez à l’élaboration, à la mise en œuvre et à l’adaptation continue de la planification des traitements, dans l’esprit d’une pédagogie sociale et des soins infirmiers orientés vers les solutions, les objectifs et le système.\n\nNotre profil recherché :\n- Vous êtes infirmière diplômée ES ou infirmier diplômé ES.\n\n- Vous avez idéalement une expérience professionnelle en psychiatrie de l’enfant et de l’adolescent et travaillez selon une approche centrée sur le patient.\n\n- Vous faites preuve de flexibilité et de résistance, savez gérer les conflits et aimez assumer des responsabilités.\n\nNous vous offrons :\n- Une collaboration interdisciplinaire variée au sein d’une équipe professionnelle.\n\n- Nous travaillons selon des approches systémiques orientées vers les solutions et les ressources, ainsi que selon des principes de thérapie par le milieu et de sociothérapie.\n\n- Des possibilités de formation continue et de perfectionnement sur les plans professionnel et personnel – nous soutenons également vos projets de formation continue externes.\n\n- Des conditions de travail modernes.\n\n- Grâce à des modèles de travail à temps partiel, à une planification anticipée des horaires et à des congés non rémunérés, un équilibre optimal entre vie professionnelle et vie privée."
-      },
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fuer-die-nachtwache-2-13/",
-      "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:22:35.182Z",
-      "addressLocality": "Chur",
-      "postalCode": "7000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Infermieristica",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Psichiatria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-30",
-      "postedDate": "2026-10-30",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.pdgr.ch/jobs/dipl-pflegefachperson-hf-fuer-die-nachtwache-2-13/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Kinder- und Jugendpsychiatrie",
-      "facility": "Jugendstation",
-      "pensumMin": 20,
-      "pensumMax": 40,
-      "pensum": "20 - 40%",
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-hf-fur-die-nachtwache-pdgr-ch-2"
-        ]
-      },
-      "firstSeenAt": "2026-04-14T10:28:30.371Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Psychiatrische Dienste Graubünden",
-        "streetAddress": "Loëstrasse 220",
-        "postalCode": "7000",
-        "addressLocality": "Chur",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:50:16.545Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Loëstrasse 220",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T22:22:35.182Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "pdgr-db829fb379da",
       "slug": "terapista-dello-sport-psychiatrische-dienste-graubunden-cazis-chur",
       "slugByLocale": {
         "it": "terapista-dello-sport-psychiatrische-dienste-graubunden-cazis-chur",
         "en": "sports-therapist-psychiatrische-dienste-graubunden-cazis-chur",
-        "de": "sporttherapeut-in-pdgr-ch",
+        "de": "sporttherapeut-in-psychiatrische-dienste-graubunden-cazis-chur",
         "fr": "therapeute-du-sport-psychiatrische-dienste-graubunden-cazis-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -2979,8 +2924,7 @@
       "pensumMax": 10,
       "pensum": "10%",
       "previousSlugs": [
-        "sporttherapeut-in-pdgr-ch",
-        "sporttherapeut-in-psychiatrische-dienste-graubunden-cazis-chur"
+        "sporttherapeut-in-pdgr-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2990,7 +2934,7 @@
           "sporttherapeut-in-pdgr-ch"
         ],
         "de": [
-          "sporttherapeut-in-psychiatrische-dienste-graubunden-cazis-chur"
+          "sporttherapeut-in-pdgr-ch"
         ],
         "fr": [
           "sporttherapeut-in-pdgr-ch"
@@ -3013,7 +2957,8 @@
       "streetAddress": "Cazis / Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:22:33.997Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-a87434f6e16d",
@@ -3200,106 +3145,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:22:31.611Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "pdgr-4e69f437387b",
-      "slug": "medico-senior-medico-senior-psychiatrische-dienste-graubunden-chur",
-      "slugByLocale": {
-        "it": "medico-senior-medico-senior-psychiatrische-dienste-graubunden-chur",
-        "en": "senior-physician-senior-physician-psychiatrische-dienste-graubunden-chur",
-        "de": "oberarztin-oberarzt-pdgr-ch",
-        "fr": "medecin-superieur-medecin-superieur-psychiatrische-dienste-graubunden-chur"
-      },
-      "company": "Psychiatrische Dienste Graubünden",
-      "companyKey": "pdgr",
-      "companyDomain": "pdgr.ch",
-      "title": "Oberärztin / Oberarzt",
-      "titleByLocale": {
-        "it": "medico senior / medico senior",
-        "en": "Senior physician / senior physician",
-        "de": "Oberärztin / Oberarzt",
-        "fr": "Médecin supérieur / Médecin supérieur"
-      },
-      "description": "Ihre Umgebung:\nniederprozentig, schwerpunktmässig Wochenende (tagsüber)\n\nEine Funktion für (erfahrene) Fachärztinnen / Fachärzte, die eine klar strukturierte, planbare klinische Aufgabe mit hoher Eigenverantwortung suchen – gut vereinbar mit einer Praxistätigkeit oder weiteren beruflichen Verpflichtungen. Die AKI ist eng mit stationären und ambulanten Angeboten vernetzt und Teil einer modernen, integrierten Versorgungsstruktur.\n\nIhre Aufgaben:\n- Sie übernehmen akutpsychiatrische Beurteilungen und Kriseninterventionen im ambulanten Setting\n\n- Sie behandeln Walk-in Patientinnen und Patienten\n\n- Sie führen konsiliarische Beurteilungen durch, bei Bedarf auch aufsuchende Krisenintervention\n\n- Sie engagieren sich in der Aus- und Weiterbildung jüngerer Kolleginnen und Kollegen und supervidieren Assistenzärztinnen / Assistenzärzten und Psychologinnen / Psychologen\n\n- Sie arbeiten mit erfahrenen Pflegefachpersonen in der Triage zusammen und übernehmen die Fallführung\n\n- Sie entwickeln gemeinsam pragmatische und tragfähige Behandlungspläne\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Studium der Humanmedizin und haben die Facharztausbildung in Psychiatrie und Psychotherapie abgeschlossen\n\n- Sie bringen Sicherheit in der Einschätzung akuter psychiatrischer Situationen mit\n\n- Sie haben Freude an selbständigem Arbeiten bei gleichzeitig enger Teamabstimmung\n\n- Sie verfügen über eine klare Entscheidungsfindung und einen kollegialen Kommunikationsstil\n\nWir bieten Ihnen:\n- Eine planbare Wochenendtätigkeit tagsüber ohne Nachtverpflichtung\n\n- Hohe Flexibilität und individuelle Gestaltungsmöglichkeiten in der Dienstplanung\n\n- Ein Arbeitspensum, das sich gut mit einer Praxistätigkeit oder anderen Verpflichtungen kombinieren lässt\n\n- Eine gezielte Ergänzung eines etablierten, gut eingespielten Teams\n\n- Kurze Entscheidungswege und direkte Zusammenarbeit mit Pflege und ärztlicher Leitung\n\n- Einbettung in die moderne Versorgungsstruktur der PDGR",
-      "descriptionByLocale": {
-        "it": "Il suo contesto:\ncon un basso grado d'impiego, prevalentemente nei fine settimana (di giorno)\n\nUn ruolo per mediche specialiste / medici specialisti (con esperienza) che desiderano svolgere un'attività clinica ben strutturata e pianificabile, con un elevato grado di autonomia, compatibile con l'attività in uno studio o con altri impegni professionali. L'AKI è strettamente collegata ai servizi di degenza e ambulatoriali e fa parte di una moderna struttura di assistenza integrata.\n\nLe sue mansioni:\n- Si occupa di valutazioni psichiatriche in fase acuta e di interventi di crisi in ambito ambulatoriale\n\n- Assiste pazienti che si presentano senza appuntamento\n\n- Effettua valutazioni consulenziali e, se necessario, anche interventi di crisi sul territorio\n\n- Si impegna nella formazione e nell'aggiornamento di colleghe e colleghi più giovani e supervisiona mediche assistenti / medici assistenti e psicologhe / psicologi\n\n- Collabora con personale infermieristico esperto nel triage e assume la gestione dei casi\n\n- Sviluppa insieme piani terapeutici pragmatici e sostenibili\n\nIl nostro profilo richiesto:\n- Ha completato gli studi in medicina umana e la formazione specialistica in psichiatria e psicoterapia\n\n- Sa valutare con sicurezza situazioni psichiatriche acute\n\n- Le piace lavorare in autonomia, mantenendo al tempo stesso uno stretto coordinamento con il team\n\n- Dispone di una chiara capacità decisionale e di uno stile comunicativo collegiale\n\nLe offriamo:\n- Un'attività lavorativa programmabile nei fine settimana, durante il giorno e senza obbligo di turni notturni\n\n- Elevata flessibilità e possibilità di personalizzare la pianificazione dei turni\n\n- Un carico di lavoro facilmente conciliabile con un'attività in studio o altri impegni\n\n- Un'integrazione mirata in un team affermato e ben affiatato\n\n- Percorsi decisionali brevi e collaborazione diretta con il personale infermieristico e la direzione medica\n\n- Inserimento nella moderna rete di assistenza della PDGR",
-        "en": "Your environment:\nlow percentage workload, mainly weekends (during the day)\n\nA role for (experienced) specialists seeking a clearly structured, predictable clinical position with a high degree of autonomy—well suited to combining with a medical practice or other professional commitments. AKI is closely connected with inpatient and outpatient services and is part of a modern, integrated care structure.\n\nYour responsibilities:\n- You conduct acute psychiatric assessments and crisis interventions in an outpatient setting\n\n- You treat walk-in patients\n\n- You conduct consultations, including outreach crisis interventions when needed\n\n- You contribute to the education and training of junior colleagues and supervise residents and psychologists\n\n- You work with experienced nursing staff in triage and take responsibility for case management\n\n- You jointly develop pragmatic and sustainable treatment plans\n\nOur requirements:\n- You have completed a degree in human medicine and specialist training in psychiatry and psychotherapy\n\n- You are confident in assessing acute psychiatric situations\n\n- You enjoy working independently while coordinating closely with the team\n\n- You make clear decisions and communicate collegially\n\nWe offer you:\n- A predictable daytime weekend role with no night shifts\n\n- A high degree of flexibility and the opportunity to tailor your work schedule\n\n- A workload that can be easily combined with a practice role or other commitments\n\n- A targeted addition to an established, well-coordinated team\n\n- Short decision-making paths and direct collaboration with nursing staff and medical leadership\n\n- Integration into PDGR's modern care structure",
-        "de": "Ihre Umgebung:\nniederprozentig, schwerpunktmässig Wochenende (tagsüber)\n\nEine Funktion für (erfahrene) Fachärztinnen / Fachärzte, die eine klar strukturierte, planbare klinische Aufgabe mit hoher Eigenverantwortung suchen – gut vereinbar mit einer Praxistätigkeit oder weiteren beruflichen Verpflichtungen. Die AKI ist eng mit stationären und ambulanten Angeboten vernetzt und Teil einer modernen, integrierten Versorgungsstruktur.\n\nIhre Aufgaben:\n- Sie übernehmen akutpsychiatrische Beurteilungen und Kriseninterventionen im ambulanten Setting\n\n- Sie behandeln Walk-in Patientinnen und Patienten\n\n- Sie führen konsiliarische Beurteilungen durch, bei Bedarf auch aufsuchende Krisenintervention\n\n- Sie engagieren sich in der Aus- und Weiterbildung jüngerer Kolleginnen und Kollegen und supervidieren Assistenzärztinnen / Assistenzärzten und Psychologinnen / Psychologen\n\n- Sie arbeiten mit erfahrenen Pflegefachpersonen in der Triage zusammen und übernehmen die Fallführung\n\n- Sie entwickeln gemeinsam pragmatische und tragfähige Behandlungspläne\n\nUnser Anforderungsprofil:\n- Sie verfügen über ein abgeschlossenes Studium der Humanmedizin und haben die Facharztausbildung in Psychiatrie und Psychotherapie abgeschlossen\n\n- Sie bringen Sicherheit in der Einschätzung akuter psychiatrischer Situationen mit\n\n- Sie haben Freude an selbständigem Arbeiten bei gleichzeitig enger Teamabstimmung\n\n- Sie verfügen über eine klare Entscheidungsfindung und einen kollegialen Kommunikationsstil\n\nWir bieten Ihnen:\n- Eine planbare Wochenendtätigkeit tagsüber ohne Nachtverpflichtung\n\n- Hohe Flexibilität und individuelle Gestaltungsmöglichkeiten in der Dienstplanung\n\n- Ein Arbeitspensum, das sich gut mit einer Praxistätigkeit oder anderen Verpflichtungen kombinieren lässt\n\n- Eine gezielte Ergänzung eines etablierten, gut eingespielten Teams\n\n- Kurze Entscheidungswege und direkte Zusammenarbeit mit Pflege und ärztlicher Leitung\n\n- Einbettung in die moderne Versorgungsstruktur der PDGR",
-        "fr": "Votre environnement :\nÀ faible taux d’activité, principalement le week-end (en journée)\n\nUn poste destiné à des médecins spécialistes (expérimentés) qui recherchent une activité clinique clairement structurée et planifiable, avec une grande responsabilité individuelle, facilement compatible avec une activité en cabinet ou d’autres obligations professionnelles. L’AKI est étroitement reliée aux offres stationnaires et ambulatoires et fait partie d’une structure de soins intégrée moderne.\n\nVos tâches :\n- Vous prenez en charge des évaluations psychiatriques aiguës et des interventions de crise dans un cadre ambulatoire\n\n- Vous prenez en charge les patients sans rendez-vous\n\n- Vous réalisez des évaluations à titre consultatif et, si nécessaire, des interventions de crise à domicile\n\n- Vous vous investissez dans la formation initiale et continue de jeunes collègues, et supervisez des médecins assistants et des psychologues\n\n- Vous collaborez avec des professionnels expérimentés des soins infirmiers au triage et assurez le suivi des cas\n\n- Vous élaborez ensemble des plans de traitement pragmatiques et viables\n\nNotre profil recherché :\n- Vous êtes titulaire d’un diplôme en médecine humaine et avez achevé votre formation de spécialiste en psychiatrie et psychothérapie\n\n- Vous savez évaluer avec assurance les situations psychiatriques aiguës\n\n- Vous aimez travailler de manière autonome tout en assurant une étroite coordination avec l’équipe\n\n- Vous prenez des décisions avec assurance et communiquez de manière collégiale\n\nNous vous offrons :\n- Une activité planifiable le week-end, en journée, sans obligation de travailler la nuit\n\n- Une grande flexibilité et des possibilités d’aménagement individuel de la planification des services\n\n- Un taux d’activité qui se combine facilement avec une activité en cabinet ou d’autres engagements\n\n- Un renfort ciblé au sein d’une équipe établie et bien rodée\n\n- Des circuits de décision courts et une collaboration directe avec les équipes soignantes et la direction médicale\n\n- Une intégration dans la structure de soins moderne de PDGR"
-      },
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-4-8/",
-      "source": "Psychiatrische Dienste Graubünden Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:22:30.410Z",
-      "addressLocality": "Chur",
-      "postalCode": "7000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Medicina",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Psichiatria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12",
-      "postedDate": "2026-11-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.pdgr.ch/jobs/oberaerztin-oberarzt-4-8/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Erwachsenenpsychiatrie",
-      "facility": "Zentrum für Krisenintervention und Psychotische Erkrankungen",
-      "pensumMin": 20,
-      "pensumMax": 50,
-      "pensum": "20 - 50%",
-      "previousSlugs": [
-        "oberarztin-oberarzt-pdgr-ch-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "oberarztin-oberarzt-pdgr-ch-2"
-        ],
-        "en": [
-          "oberarztin-oberarzt-pdgr-ch-2"
-        ],
-        "fr": [
-          "oberarztin-oberarzt-pdgr-ch-2"
-        ]
-      },
-      "firstSeenAt": "2026-04-14T10:28:30.371Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Psychiatrische Dienste Graubünden",
-        "streetAddress": "Loëstrasse 220",
-        "postalCode": "7000",
-        "addressLocality": "Chur",
-        "addressRegion": "GR",
-        "checkedAt": "2026-10-31T20:50:16.545Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Loëstrasse 220",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T22:22:30.410Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-4b268df8a15d",
@@ -3307,7 +3154,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachperson-hf-fh-o-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur",
         "en": "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur",
-        "de": "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-pdgr-ch",
+        "de": "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur",
         "fr": "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -3356,15 +3203,14 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-pdgr-ch",
-        "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur"
+        "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-pdgr-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-pdgr-ch"
         ],
         "de": [
-          "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-psychiatrische-dienste-graubunden-chur"
+          "dipl-pflegefachperson-hf-fh-oder-dipl-sozialpadagoge-in-hf-fh-pdgr-ch"
         ]
       },
       "firstSeenAt": "2026-11-17T09:19:24.550Z",
@@ -3505,7 +3351,7 @@
       "slugByLocale": {
         "it": "cuocere-cucinare-psychiatrische-dienste-graubunden-cazis",
         "en": "cook-cook-psychiatrische-dienste-graubunden-cazis",
-        "de": "kochin-koch-pdgr-ch",
+        "de": "kochin-koch-psychiatrische-dienste-graubunden-cazis",
         "fr": "cuisiniere-psychiatrische-dienste-graubunden-cazis"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -3553,8 +3399,7 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "kochin-koch-pdgr-ch",
-        "kochin-koch-psychiatrische-dienste-graubunden-cazis"
+        "kochin-koch-pdgr-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3564,7 +3409,7 @@
           "kochin-koch-pdgr-ch"
         ],
         "de": [
-          "kochin-koch-psychiatrische-dienste-graubunden-cazis"
+          "kochin-koch-pdgr-ch"
         ],
         "fr": [
           "kochin-koch-pdgr-ch"
@@ -3588,7 +3433,8 @@
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:22:26.718Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-554046eb0602",
@@ -3596,7 +3442,7 @@
       "slugByLocale": {
         "it": "cuocere-cucinare-psychiatrische-dienste-graubunden-chur",
         "en": "cook-psychiatrische-dienste-graubunden-chur",
-        "de": "kochin-koch-pdgr-ch",
+        "de": "kochin-koch-psychiatrische-dienste-graubunden-chur",
         "fr": "cuisiniere-psychiatrische-dienste-graubunden-chur"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -3647,7 +3493,7 @@
         "kochin-koch-pdgr-ch-hbmsql",
         "kochin-koch-pdgr-ch-2",
         "cook-cook-psychiatrische-dienste-graubunden-chur",
-        "kochin-koch-psychiatrische-dienste-graubunden-chur"
+        "kochin-koch-pdgr-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3659,7 +3505,7 @@
         ],
         "de": [
           "kochin-koch-pdgr-ch-hbmsql",
-          "kochin-koch-psychiatrische-dienste-graubunden-chur"
+          "kochin-koch-pdgr-ch"
         ],
         "fr": [
           "kochin-koch-pdgr-ch-2"
@@ -3694,7 +3540,8 @@
       "streetAddress": "Loëstrasse 220",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-22T22:22:25.511Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pdgr-84768395e5d1",
@@ -3702,7 +3549,7 @@
       "slugByLocale": {
         "it": "assistente-o-psicologo-a-specialista-psychiatrische-dienste-graubunden-cazis",
         "en": "assistant-or-specialist-psychologist-psychiatrische-dienste-graubunden-cazis",
-        "de": "assistenz-oder-fachpsychologe-in-pdgr-ch",
+        "de": "assistenz-oder-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis",
         "fr": "psychologue-assistant-e-ou-specialise-e-psychiatrische-dienste-graubunden-cazis"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -3752,7 +3599,7 @@
       "previousSlugs": [
         "assistenz-oder-fachpsychologe-in-pdgr-ch-2",
         "assistenz-o-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis",
-        "assistenz-oder-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis"
+        "assistenz-oder-fachpsychologe-in-pdgr-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3763,7 +3610,7 @@
           "assistenz-oder-fachpsychologe-in-pdgr-ch-2"
         ],
         "de": [
-          "assistenz-oder-fachpsychologe-in-psychiatrische-dienste-graubunden-cazis"
+          "assistenz-oder-fachpsychologe-in-pdgr-ch"
         ],
         "fr": [
           "assistenz-oder-fachpsychologe-in-pdgr-ch-2"
@@ -3997,7 +3844,7 @@
       "slugByLocale": {
         "it": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
         "en": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
-        "de": "dipl-pflegefachperson-hf-pdgr-ch",
+        "de": "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
         "fr": "dipl-soins-professionnels-hf-psychiatrische-dienste-graubunden-cazis"
       },
       "company": "Psychiatrische Dienste Graubünden",
@@ -4047,7 +3894,8 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "dipl-pflegefachperson-hf-pdgr-ch-2",
-        "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis"
+        "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis",
+        "dipl-pflegefachperson-hf-pdgr-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4055,6 +3903,9 @@
         ],
         "fr": [
           "dipl-pflegefachperson-hf-psychiatrische-dienste-graubunden-cazis"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-pdgr-ch"
         ]
       },
       "firstSeenAt": "2026-05-17T10:52:07.219Z",

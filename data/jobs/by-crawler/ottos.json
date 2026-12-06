@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ottos",
-  "assembledAt": "2026-12-05T22:29:50.106Z",
+  "assembledAt": "2026-12-06T14:44:28.481Z",
   "runId": "47572181935",
   "jobs": [
     {
@@ -103,7 +103,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee",
         "en": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-sursee",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee",
         "fr": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -155,15 +155,14 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
         ],
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-food-non-food-ottos-sursee",
-        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-sursee"
+        "verkaufsmitarbeiter-in-food-non-food-ottos-sursee"
       ],
       "firstSeenAt": "2026-08-18T10:02:07.066Z",
       "salaryMin": 79000,
@@ -593,7 +592,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld",
         "en": "sales-associate-with-all-round-responsibilities-otto-s-ag-frauenfeld",
-        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld",
+        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld",
         "fr": "collaborateur-trice-de-vente-avec-fonction-polyvalente-otto-s-ag-frauenfeld"
       },
       "company": "OTTO'S AG",
@@ -644,7 +643,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-frauenfeld"
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld"
         ],
         "it": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-frauenfeld"
@@ -677,7 +676,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:29:36.949Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-3879e83da7f2",
@@ -1077,7 +1077,8 @@
       "streetAddress": "Thal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:29:34.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-c08ee26549e7",
@@ -1299,7 +1300,8 @@
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-13T22:29:32.930Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-15fcbb7a47a6",
@@ -1900,7 +1902,8 @@
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:29:28.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-f9bc2f963c16",
@@ -2576,7 +2579,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-food-non-food-otto-s-ag-langnau",
         "en": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-langnau",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau",
         "fr": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau"
       },
       "company": "OTTO'S AG",
@@ -2628,7 +2631,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-langnau"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-langnau"
         ],
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-langnau",
@@ -3514,7 +3517,8 @@
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-28T22:29:15.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-c7b7dc006cf1",
@@ -4181,7 +4185,8 @@
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:29:10.011Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-8c569b5b7dd2",
@@ -4189,7 +4194,7 @@
       "slugByLocale": {
         "it": "addetto-a-di-supporto-alla-vendita-di-articoli-sportivi-otto-s-ag-gamsen-brig",
         "en": "temporary-sports-goods-salesperson-otto-s-ag-gamsen-brig",
-        "de": "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig",
+        "de": "aushilfe-sportartikelverkaufer-in-ottos-gamsen-brig",
         "fr": "auxiliaire-vendeur-euse-d-articles-de-sport-otto-s-ag-gamsen-brig"
       },
       "company": "OTTO'S AG",
@@ -4252,7 +4257,7 @@
           "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
         ],
         "de": [
-          "aushilfe-sportartikelverkaufer-in-ottos-gamsen-brig"
+          "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
         ],
         "fr": [
           "aushilfe-sportartikelverkaufer-in-otto-s-ag-gamsen-brig"
@@ -4585,7 +4590,7 @@
         "it": "manager-m-f-otto-s-ag-lausanne",
         "en": "manager-m-f-otto-s-ag-lausanne",
         "de": "manager-m-w-otto-s-ag-lausanne",
-        "fr": "gerant-h-f-ottos-lausanne"
+        "fr": "gerant-h-f-otto-s-ag-lausanne"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -4635,8 +4640,8 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "fr": [
-          "gerant-h-f-otto-s-ag-lausanne",
-          "gerant-m-w-d-otto-s-ag-lausanne"
+          "gerant-m-w-d-otto-s-ag-lausanne",
+          "gerant-h-f-ottos-lausanne"
         ],
         "it": [
           "gerant-h-f-ottos-lausanne",
@@ -4651,8 +4656,7 @@
       },
       "previousSlugs": [
         "gerant-h-f-ottos-lausanne",
-        "gerant-m-w-d-otto-s-ag-lausanne",
-        "gerant-h-f-otto-s-ag-lausanne"
+        "gerant-m-w-d-otto-s-ag-lausanne"
       ],
       "firstSeenAt": "2026-11-11T09:45:21.664Z",
       "salaryMin": 101500,
@@ -4671,7 +4675,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:29:06.622Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-032d7a86b90f",
@@ -4963,7 +4968,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil",
         "en": "sales-associate-with-all-round-duties-otto-s-ag-amriswil",
-        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-amriswil",
+        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil",
         "fr": "employe-e-de-vente-polyvalent-e-otto-s-ag-amriswil"
       },
       "company": "OTTO'S AG",
@@ -5015,7 +5020,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-amriswil"
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-amriswil"
         ],
         "it": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-amriswil"
@@ -5240,7 +5245,8 @@
       "streetAddress": "Obfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:29:02.952Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-0a417f6333ae",
@@ -6853,7 +6859,7 @@
       "slugByLocale": {
         "it": "junior-branch-manager-otto-s-ag-biel",
         "en": "junior-branch-manager-otto-s-ag-biel",
-        "de": "nachwuchskraft-filialleiter-in-ottos-biel",
+        "de": "nachwuchskraft-filialleiter-in-otto-s-ag-biel",
         "fr": "directeur-junior-de-succursale-otto-s-ag-biel"
       },
       "company": "OTTO'S AG",
@@ -6904,7 +6910,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "nachwuchskraft-filialleiter-in-otto-s-ag-biel"
+          "nachwuchskraft-filialleiter-in-ottos-biel"
         ],
         "it": [
           "nachwuchskraft-filialleiter-in-ottos-biel",
@@ -6938,7 +6944,8 @@
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:28:51.325Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-9a57f6d1ed7c",
@@ -8384,7 +8391,8 @@
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:28:41.245Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-c7aa87e7bd9d",
@@ -9049,7 +9057,8 @@
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:28:36.920Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-030297a37556",
@@ -9057,7 +9066,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee",
         "en": "sales-associate-with-an-all-round-role-otto-s-ag-sursee",
-        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee",
+        "de": "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee",
         "fr": "collaborateur-trice-de-vente-polyvalent-e-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -9109,7 +9118,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "verkaufsmitarbeiter-in-mit-allroundfunktion-otto-s-ag-sursee"
+          "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee"
         ],
         "it": [
           "verkaufsmitarbeiter-in-mit-allroundfunktion-ottos-sursee"
@@ -10019,7 +10028,7 @@
       "slugByLocale": {
         "it": "meccanico-a-di-biciclette-jolly-otto-s-ag-sursee",
         "en": "relief-bike-mechanic-otto-s-ag-sursee",
-        "de": "springer-in-bikemechaniker-in-otto-s-ag-sursee",
+        "de": "springer-in-bikemechaniker-in-ottos-sursee",
         "fr": "remplacant-e-mecanicien-ne-velo-otto-s-ag-sursee"
       },
       "company": "OTTO'S AG",
@@ -10102,7 +10111,7 @@
           "springer-bikemechanic-otto-s-ag-sursee"
         ],
         "de": [
-          "springer-in-bikemechaniker-in-ottos-sursee"
+          "springer-in-bikemechaniker-in-otto-s-ag-sursee"
         ],
         "fr": [
           "springer-in-bikemechaniker-in-ottos-sursee",
@@ -10137,7 +10146,8 @@
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:28:30.136Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-8205a83cc760",
@@ -11201,7 +11211,7 @@
       "slugByLocale": {
         "it": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-chur",
         "en": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-chur",
-        "de": "verkaufsmitarbeiter-in-food-non-food-ottos-chur",
+        "de": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-chur",
         "fr": "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-chur"
       },
       "company": "OTTO'S AG",
@@ -11253,7 +11263,7 @@
       "pensum": "100%",
       "previousSlugsByLocale": {
         "de": [
-          "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-chur"
+          "verkaufsmitarbeiter-in-food-non-food-ottos-chur"
         ],
         "it": [
           "verkaufsmitarbeiter-in-food-non-food-ottos-chur"
@@ -11264,8 +11274,7 @@
       },
       "previousSlugs": [
         "verkaufsmitarbeiter-in-food-non-food-ottos-chur",
-        "sales-associate-food-non-food-otto-s-ag-chur",
-        "verkaufsmitarbeiter-in-food-non-food-otto-s-ag-chur"
+        "sales-associate-food-non-food-otto-s-ag-chur"
       ],
       "salaryMin": 68500,
       "salaryMax": 105000,
@@ -11657,7 +11666,8 @@
       "streetAddress": "Wassermatte 3",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:28:19.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-349720ad0af2",
@@ -11933,7 +11943,8 @@
       "streetAddress": "Cham",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:28:17.155Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ottos-1d75bad64dde",

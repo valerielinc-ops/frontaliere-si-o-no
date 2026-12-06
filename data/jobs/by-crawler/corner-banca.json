@@ -1,6 +1,6 @@
 {
   "crawlerKey": "corner-banca",
-  "assembledAt": "2026-12-05T22:10:35.199Z",
+  "assembledAt": "2026-12-06T14:21:58.206Z",
   "runId": "47572375700",
   "jobs": [
     {
@@ -412,7 +412,8 @@
       "applyUrl": "https://jobs.corner.ch/o/senior-security-grc-governance-risk-compliance-banking-ref-1109",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:10:28.187Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "corner-banca-52516f88eb90",
@@ -515,7 +516,8 @@
       "applyUrl": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-11161136",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:10:28.186Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "corner-banca-d340d5737202",
@@ -607,7 +609,8 @@
       "applyUrl": "https://jobs.corner.ch/o/online-campaign-manager-ref-1102",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:10:28.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "corner-banca-818f31e62d5e",
@@ -816,7 +819,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:10:28.180Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "corner-banca-626d48511569",
@@ -1013,7 +1017,7 @@
       "slug": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
       "slugByLocale": {
         "it": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
-        "en": "customer-advisor-100-team-zurich-corner-banca-wallisellen",
+        "en": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen",
         "de": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen",
         "fr": "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen"
       },
@@ -1074,14 +1078,15 @@
       "sourceLang": "en",
       "crawledAt": "2026-12-05T22:10:28.176Z",
       "previousSlugs": [
-        "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854"
+        "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854",
+        "customer-advisor-100-team-zurich-corner-banca-wallisellen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "customer-consulente-100-team-zurich-corner-banca-wallisellen-fafdbb3854"
         ],
         "en": [
-          "customer-advisor-100-team-zurich-ref-1133-corner-banca-wallisellen"
+          "customer-advisor-100-team-zurich-corner-banca-wallisellen"
         ]
       },
       "firstSeenAt": "2026-10-22T09:42:14.142Z",
@@ -1105,7 +1110,8 @@
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:10:28.176Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "corner-banca-9e0217f08292",
@@ -1196,7 +1202,8 @@
       "applyUrl": "https://jobs.corner.ch/o/customer-advisor-100-team-lugano-ref-1142",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T22:10:28.175Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "corner-banca-ee753601a92f",
@@ -1390,7 +1397,8 @@
       "applyUrl": "https://jobs.corner.ch/o/fi-administration-business-support-100-ref-1138",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:10:28.172Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "corner-banca-0cb732116e8a",

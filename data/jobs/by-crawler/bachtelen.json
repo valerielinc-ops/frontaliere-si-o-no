@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bachtelen",
-  "assembledAt": "2026-12-05T22:10:56.184Z",
+  "assembledAt": "2026-12-06T14:18:41.749Z",
   "runId": "47572375700",
   "jobs": [
     {
@@ -182,7 +182,7 @@
       "slugByLocale": {
         "it": "educatore-trice-sociale-sup-sss-70-80-stiftung-bachtelen-hagendorf",
         "en": "social-educator-fh-hf-70-80-stiftung-bachtelen-hagendorf",
-        "de": "sozialpadagog-in-fh-hf-70-80-bachtelen-hagendorf",
+        "de": "sozialpadagog-in-fh-hf-70-80-stiftung-bachtelen-hagendorf",
         "fr": "educateur-trice-social-e-hes-es-70-80-stiftung-bachtelen-hagendorf"
       },
       "company": "Stiftung Bachtelen",
@@ -236,7 +236,8 @@
           "sozialpadagog-in-fh-hf-70-80-bachtelen-grenchen"
         ],
         "de": [
-          "sozialpadagog-in-fh-hf-70-80-bachtelen-grenchen"
+          "sozialpadagog-in-fh-hf-70-80-bachtelen-grenchen",
+          "sozialpadagog-in-fh-hf-70-80-bachtelen-hagendorf"
         ]
       },
       "firstSeenAt": "2026-05-26T22:06:40.650Z",
@@ -256,7 +257,8 @@
       "streetAddress": "Hägendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:10:49.680Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachtelen-80970a31d42e",
@@ -350,7 +352,8 @@
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:10:49.677Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachtelen-ccc1394f236d",
@@ -935,7 +938,8 @@
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:10:49.649Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachtelen-abc435bde353",

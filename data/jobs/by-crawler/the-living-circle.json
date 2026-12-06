@@ -1,6 +1,6 @@
 {
   "crawlerKey": "the-living-circle",
-  "assembledAt": "2026-12-05T21:39:50.138Z",
+  "assembledAt": "2026-12-06T14:56:55.664Z",
   "runId": "47571063164",
   "jobs": [
     {
@@ -1481,7 +1481,8 @@
       "crawledAtSource": "slice-writer",
       "streetAddress": "Val Terbi",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Servicemitarbeiter Frühstück Saisonstelle 20-40% Château de Raymontpierre (all genders)",
@@ -1859,7 +1860,7 @@
     },
     {
       "title": "Kids Club Mitarbeiter/-in 100%",
-      "slug": "kids-club-collaboratore-trice-in-100-the-living-circle-ascona",
+      "slug": "addetto-a-kids-club-100-the-living-circle-ascona",
       "url": "https://jobs.thelivingcircle.ch/jobs/69188737/Kids-Club-Mitarbeiter--in-100/",
       "applyUrl": "https://jobs.thelivingcircle.ch/jobs/69188737/Kids-Club-Mitarbeiter--in-100/",
       "company": "The Living Circle",
@@ -1895,18 +1896,20 @@
         "fr": "The Living Circle recrute à Ascona. Découvrez les détails du poste et postulez en ligne.\n\n## À propos de nous\n- The Living Circle ist die führende, innovativste und wohl vielfältigste Hospitality-Gruppe der Schweiz, die Luxus neu definiert: Naturnah, regional, geschichtsträchtig und authentisch. Zur Gruppe, die sich in Schweizer Familienbesitz befindet, gehören sechs Hotels: das Castello del Sole Beach Resort & Spa in Ascona, mit Weingut Cantina alla Maggia, das Widder Hotel und das Hotel Storchen in Zürich sowie das Alex Lake Zürich in Thalwil und das private Hideaway Château de Raymontpierre im Jura und Bergwelt Grindelwald in Grindelwald. Ergänzt wird unser Portfolio durch das Restaurant Buech in Herrliberg und den Landwirtschaftsbetrieb Schlattgut in Herrliberg.\n\n## Ce qui t'attend\n- Für unseren Kids Club suchen wir für die nächste Sommersaison Unterstützung. Du liebst Kinder, sprichst Ihre Sprache und hast Freude daran, Ihre Welt mit Begeisterung zu entdecken? Dann suchen wir genau Dich!\n\n## Ton profil\n- Freude in der Animation und tägliche Kindern- und Jugendbetreuung stehen bei dir an erste Stelle?\n- Du bist für die Ordnung und die Sauberkeit im gesamten Kinderbereich sowie konsequente Sicherstellung der vorgegebenen Qualitätsstandards verantwortlich.\n- Einhaltung und Verantwortung für die Aufsichtspflicht sind für dich kein Fremdwort?\n- Du weisst dich in Deutsch, Englisch, Französisch und Italienisch auszudrücken?\n- Du hast Erfahrung in einer vergleichbaren Position in der Luxushotellerie?\n- Du bist pflichtbewusst, belastbar, flexibel und begeisterungsfähig?\n- Gute Teamarbeit ist dir wichtig?\n\n## UNSERE WERTE...\n- Wir vereinen Kulturen aus aller Welt und teilen dieselbe Leidenschaft: Als Famiglia kreieren wir mit Achtsamkeit und Passion WOW. Momente für unsere Gäste und Mitarbeitenden.\n\n## Avantages\n- 🛍Einkaufen zum Einkaufspreis und attraktive Rabatte in unseren Outlets\n- 🎁Persönliche Geschenke zu besonderen Anlässen\n- 🤎Friends & Family Rate – Teile unsere Gastfreundschaft mit deinen Liebsten\n- Wir nehmen nicht nur unsere Gäste auf eine spannende Reise, sondern auch unsere Mitarbeitenden. Wohin die Reise geht, bestimmst du mit. Bist du bereit für ein neues Abenteuer? Dann freuen wir uns auf deine online Bewerbung."
       },
       "slugByLocale": {
-        "it": "kids-club-collaboratore-trice-in-100-the-living-circle-ascona",
+        "it": "addetto-a-kids-club-100-the-living-circle-ascona",
         "en": "kids-club-mitarbeiter-in-100-the-living-circle-ascona",
         "de": "kids-club-mitarbeiter-in-100-the-living-circle-ascona",
         "fr": "kids-club-mitarbeiter-in-100-the-living-circle-ascona"
       },
       "id": "the-living-circle-f4b9e14c0fe1",
       "previousSlugs": [
-        "kids-club-mitarbeiter-in-100-the-living-circle-ascona"
+        "kids-club-mitarbeiter-in-100-the-living-circle-ascona",
+        "kids-club-collaboratore-trice-in-100-the-living-circle-ascona"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "kids-club-mitarbeiter-in-100-the-living-circle-ascona"
+          "kids-club-mitarbeiter-in-100-the-living-circle-ascona",
+          "kids-club-collaboratore-trice-in-100-the-living-circle-ascona"
         ]
       },
       "needsRetranslation": true,

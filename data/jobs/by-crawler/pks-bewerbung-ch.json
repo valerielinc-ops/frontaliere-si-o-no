@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pks-bewerbung-ch",
-  "assembledAt": "2026-12-05T22:13:12.938Z",
+  "assembledAt": "2026-12-06T14:45:53.735Z",
   "runId": "47572375700",
   "jobs": [
     {
@@ -90,7 +90,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:13:07.997Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pks-bewerbung-ch-af13ce13eccb",
@@ -187,7 +188,7 @@
       "slugByLocale": {
         "it": "hr-business-partner-80-90-m-f-d-questioni-di-personale-questioni-di-leadership-il-vostro-palcoscenico-punto-pks",
         "en": "hr-business-partner-80-90-m-f-d-personnel-matters-leadership-matters-your-stage-period-pks-bewerbung-4102-binningen",
-        "de": "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102",
+        "de": "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-pks-bewerbung-binningen",
         "fr": "partenaire-rh-80-90-h-f-d-questions-de-personnel-questions-de-leadership-votre-scene-point-pks-bewerbung-4102-binningen"
       },
       "company": "pks-bewerbung",
@@ -234,8 +235,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
-        "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102",
-        "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-pks-bewerbung-binningen"
+        "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -247,7 +247,7 @@
         ],
         "de": [
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen",
-          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-pks-bewerbung-binningen"
+          "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-punkt-4102"
         ],
         "fr": [
           "hr-business-partner-80-90-m-w-d-personalfragen-fuhrungsfragen-ihre-buhne-4102-binningen"

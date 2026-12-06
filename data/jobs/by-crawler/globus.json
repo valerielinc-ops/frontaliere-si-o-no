@@ -1,6 +1,6 @@
 {
   "crawlerKey": "globus",
-  "assembledAt": "2026-12-05T21:29:18.418Z",
+  "assembledAt": "2026-12-06T14:30:35.632Z",
   "runId": "47570338685",
   "jobs": [
     {
@@ -159,7 +159,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:29:08.306Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "globus-98f1f9c1da27",
@@ -658,7 +659,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T21:29:08.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "globus-a6d0c8e7e797",
@@ -1241,7 +1243,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:29:08.272Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "globus-c497a8d01bde",
@@ -1498,7 +1501,7 @@
       "slugByLocale": {
         "it": "consulente-alle-vendite-per-il-reparto-freschi-60-m-f-d-globus-wallisellen",
         "en": "fresh-foods-sales-advisor-60-m-f-d-globus-wallisellen",
-        "de": "verkaufsberater-in-frische-60-w-m-d-globus-ch",
+        "de": "verkaufsberater-in-frische-60-w-m-d-globus-wallisellen",
         "fr": "conseiller-ere-de-vente-produits-frais-60-h-f-d-globus-wallisellen"
       },
       "company": "Globus",
@@ -1557,6 +1560,9 @@
         ],
         "fr": [
           "verkaufsberater-in-frische-60-w-m-d-globus-wallisellen"
+        ],
+        "de": [
+          "verkaufsberater-in-frische-60-w-m-d-globus-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:50:26.136Z",

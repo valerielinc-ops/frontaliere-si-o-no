@@ -1,6 +1,6 @@
 {
   "crawlerKey": "med-ipersonal",
-  "assembledAt": "2026-12-05T22:16:55.019Z",
+  "assembledAt": "2026-12-06T14:40:56.156Z",
   "runId": "47572375700",
   "jobs": [
     {
@@ -199,7 +199,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-region-oberdorf-ipersonal-ag-oberdorf-nidwalden",
         "en": "electrical-installer-oberdorf-region-ipersonal-ag-oberdorf-nidwalden",
-        "de": "elektroinstallateur-ipersonal-ag-oberdorf-nidwalden",
+        "de": "elektroinstallateur-ipersonal-ag-oberdorf",
         "fr": "installation-electrique-region-d-oberdorf-ipersonal-ag-oberdorf-nidwalden"
       },
       "company": "iPersonal AG",
@@ -256,7 +256,8 @@
           "elektroinstallateur-region-oberdorf-ipersonal-ag-oberdorf-nidwalden"
         ],
         "de": [
-          "elektroinstallateur-region-oberdorf-ipersonal-ag-oberdorf-nidwalden"
+          "elektroinstallateur-region-oberdorf-ipersonal-ag-oberdorf-nidwalden",
+          "elektroinstallateur-ipersonal-ag-oberdorf-nidwalden"
         ],
         "fr": [
           "elektroinstallateur-region-oberdorf-ipersonal-ag-oberdorf-nidwalden"
@@ -279,7 +280,8 @@
       "streetAddress": "Oberdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:16:41.135Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-afc598e6c858",
@@ -663,11 +665,11 @@
     },
     {
       "id": "med-ipersonal-6d910b1df11a",
-      "slug": "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-und-umgebung",
+      "slug": "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch",
       "slugByLocale": {
-        "it": "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-und-umgebung",
+        "it": "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch",
         "en": "sanitary-installer-salgesch-region-ipersonal-ag-salgesch-und-umgebung",
-        "de": "sanitarinstallateur-ipersonal-ag-salgesch-und-umgebung",
+        "de": "sanitarinstallateur-ipersonal-ag-salgesch",
         "fr": "installateur-sanitaire-region-de-salgesch-ipersonal-ag-salgesch-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -713,20 +715,23 @@
         "sanitarinstallateur-ipersonal-ag-salgesch-und-umgebung",
         "sanitary-installer-salgesch-region-ipersonal-ag-salgesch-wallis",
         "installateur-sanitaire-region-de-salgesch-ipersonal-ag-salgesch-wallis",
-        "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-wallis"
+        "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-wallis",
+        "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "sanitarinstallateur-region-salgesch-ipersonal-ag-salgesch-wallis",
           "sanitarinstallateur-ipersonal-ag-salgesch-und-umgebung",
-          "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-wallis"
+          "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-wallis",
+          "installatore-sanitario-regione-salgesch-ipersonal-ag-salgesch-und-umgebung"
         ],
         "en": [
           "sanitarinstallateur-region-salgesch-ipersonal-ag-salgesch-wallis",
           "sanitary-installer-salgesch-region-ipersonal-ag-salgesch-wallis"
         ],
         "de": [
-          "sanitarinstallateur-region-salgesch-ipersonal-ag-salgesch-wallis"
+          "sanitarinstallateur-region-salgesch-ipersonal-ag-salgesch-wallis",
+          "sanitarinstallateur-ipersonal-ag-salgesch-und-umgebung"
         ],
         "fr": [
           "sanitarinstallateur-region-salgesch-ipersonal-ag-salgesch-wallis",
@@ -751,7 +756,8 @@
       "streetAddress": "Salgesch",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:16:39.629Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-03bc9fb47bc9",
@@ -1205,7 +1211,8 @@
       "streetAddress": "Gächlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:16:38.123Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-953dbed8638f",
@@ -1293,7 +1300,8 @@
       "streetAddress": "Buchberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:16:37.822Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-970a1bb37b8b",
@@ -1480,11 +1488,11 @@
     },
     {
       "id": "med-ipersonal-c023eea47435",
-      "slug": "falegname-regione-schonengrund-ipersonal-ag-schonengrund-und-umgebung",
+      "slug": "falegname-regione-schonengrund-ipersonal-ag-schonengrund",
       "slugByLocale": {
-        "it": "falegname-regione-schonengrund-ipersonal-ag-schonengrund-und-umgebung",
+        "it": "falegname-regione-schonengrund-ipersonal-ag-schonengrund",
         "en": "carpenter-schonengrund-region-ipersonal-ag-schonengrund-und-umgebung",
-        "de": "schreiner-ipersonal-ag-schonengrund-und-umgebung",
+        "de": "schreiner-ipersonal-ag-schonengrund",
         "fr": "menuisier-region-schonengrund-ipersonal-ag-schonengrund-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1530,20 +1538,23 @@
         "schreiner-ipersonal-ag-schonengrund-und-umgebung",
         "carpenter-schonengrund-region-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
         "menuisier-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
-        "falegname-regione-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden"
+        "falegname-regione-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
+        "falegname-regione-schonengrund-ipersonal-ag-schonengrund-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
           "schreiner-ipersonal-ag-schonengrund-und-umgebung",
-          "falegname-regione-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden"
+          "falegname-regione-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
+          "falegname-regione-schonengrund-ipersonal-ag-schonengrund-und-umgebung"
         ],
         "en": [
           "schreiner-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
           "carpenter-schonengrund-region-ipersonal-ag-schonengrund-appenzell-ausserrhoden"
         ],
         "de": [
-          "schreiner-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden"
+          "schreiner-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
+          "schreiner-ipersonal-ag-schonengrund-und-umgebung"
         ],
         "fr": [
           "schreiner-region-schonengrund-ipersonal-ag-schonengrund-appenzell-ausserrhoden",
@@ -1568,15 +1579,16 @@
       "streetAddress": "Schönengrund",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:36.919Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-88e928df3412",
-      "slug": "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-und-umgebung",
+      "slug": "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg",
       "slugByLocale": {
-        "it": "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-und-umgebung",
+        "it": "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg",
         "en": "carpenter-lutzenberg-region-ipersonal-ag-lutzenberg-und-umgebung",
-        "de": "schreiner-ipersonal-ag-lutzenberg-und-umgebung",
+        "de": "schreiner-ipersonal-ag-lutzenberg",
         "fr": "menuisier-region-de-lutzenberg-ipersonal-ag-lutzenberg-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -1622,20 +1634,23 @@
         "schreiner-ipersonal-ag-lutzenberg-und-umgebung",
         "carpenter-lutzenberg-region-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
         "menuisier-region-de-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
-        "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden"
+        "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
+        "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-region-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
           "schreiner-ipersonal-ag-lutzenberg-und-umgebung",
-          "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden"
+          "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
+          "falegname-regione-di-lutzenberg-ipersonal-ag-lutzenberg-und-umgebung"
         ],
         "en": [
           "schreiner-region-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
           "carpenter-lutzenberg-region-ipersonal-ag-lutzenberg-appenzell-ausserrhoden"
         ],
         "de": [
-          "schreiner-region-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden"
+          "schreiner-region-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
+          "schreiner-ipersonal-ag-lutzenberg-und-umgebung"
         ],
         "fr": [
           "schreiner-region-lutzenberg-ipersonal-ag-lutzenberg-appenzell-ausserrhoden",
@@ -1660,7 +1675,8 @@
       "streetAddress": "Lutzenberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:36.617Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-7528e07fe410",
@@ -2044,9 +2060,9 @@
     },
     {
       "id": "med-ipersonal-713c74ca64c3",
-      "slug": "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-und-umgebung",
+      "slug": "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute",
       "slugByLocale": {
-        "it": "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-und-umgebung",
+        "it": "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute",
         "en": "carpenter-schwende-rute-region-ipersonal-ag-schwende-rute-und-umgebung",
         "de": "schreiner-ipersonal-ag-schwende-rute-und-umgebung",
         "fr": "menuisier-region-schwende-rute-ipersonal-ag-schwende-rute-und-umgebung"
@@ -2094,13 +2110,15 @@
         "schreiner-ipersonal-ag-schwende-rute-und-umgebung",
         "carpenter-schwende-rute-region-ipersonal-ag-schwende-rute-appenzell-innerrhoden",
         "menuisier-region-schwende-rute-ipersonal-ag-schwende-rute-appenzell-innerrhoden",
-        "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-appenzell-innerrhoden"
+        "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-appenzell-innerrhoden",
+        "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-region-schwende-rute-ipersonal-ag-schwende-rute-appenzell-innerrhoden",
           "schreiner-ipersonal-ag-schwende-rute-und-umgebung",
-          "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-appenzell-innerrhoden"
+          "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-appenzell-innerrhoden",
+          "falegname-regione-schwende-rute-ipersonal-ag-schwende-rute-und-umgebung"
         ],
         "en": [
           "schreiner-region-schwende-rute-ipersonal-ag-schwende-rute-appenzell-innerrhoden",
@@ -2132,15 +2150,16 @@
       "streetAddress": "Schwende-Rüte",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:35.111Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-1f9428673af7",
-      "slug": "falegname-regione-oberegg-ipersonal-ag-oberegg-und-umgebung",
+      "slug": "falegname-regione-oberegg-ipersonal-ag-oberegg",
       "slugByLocale": {
-        "it": "falegname-regione-oberegg-ipersonal-ag-oberegg-und-umgebung",
+        "it": "falegname-regione-oberegg-ipersonal-ag-oberegg",
         "en": "carpenter-oberegg-region-ipersonal-ag-oberegg-und-umgebung",
-        "de": "schreiner-ipersonal-ag-oberegg-und-umgebung",
+        "de": "schreiner-ipersonal-ag-oberegg",
         "fr": "menuisier-region-d-oberegg-ipersonal-ag-oberegg-und-umgebung"
       },
       "company": "iPersonal AG",
@@ -2186,20 +2205,23 @@
         "schreiner-ipersonal-ag-oberegg-und-umgebung",
         "carpenter-oberegg-region-ipersonal-ag-oberegg-appenzell-innerrhoden",
         "menuisier-region-d-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
-        "falegname-regione-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden"
+        "falegname-regione-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
+        "falegname-regione-oberegg-ipersonal-ag-oberegg-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schreiner-region-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
           "schreiner-ipersonal-ag-oberegg-und-umgebung",
-          "falegname-regione-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden"
+          "falegname-regione-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
+          "falegname-regione-oberegg-ipersonal-ag-oberegg-und-umgebung"
         ],
         "en": [
           "schreiner-region-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
           "carpenter-oberegg-region-ipersonal-ag-oberegg-appenzell-innerrhoden"
         ],
         "de": [
-          "schreiner-region-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden"
+          "schreiner-region-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
+          "schreiner-ipersonal-ag-oberegg-und-umgebung"
         ],
         "fr": [
           "schreiner-region-oberegg-ipersonal-ag-oberegg-appenzell-innerrhoden",
@@ -2224,7 +2246,8 @@
       "streetAddress": "Oberegg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:34.810Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-33ff23a6aa51",
@@ -2579,7 +2602,8 @@
       "streetAddress": "Näfels",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:16:33.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-3097a47151f2",
@@ -2760,7 +2784,8 @@
       "streetAddress": "Hölstein",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:16:33.003Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-02c78087ac94",
@@ -4464,9 +4489,9 @@
     },
     {
       "id": "med-ipersonal-419751bda71d",
-      "slug": "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-und-umgebung",
+      "slug": "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon",
       "slugByLocale": {
-        "it": "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-und-umgebung",
+        "it": "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon",
         "en": "allrounder-office-dietlikon-region-ipersonal-ag-dietlikon-und-umgebung",
         "de": "allrounder-buro-ipersonal-ag-dietlikon-und-umgebung",
         "fr": "allrounder-bureau-region-dietlikon-ipersonal-ag-dietlikon-und-umgebung"
@@ -4514,13 +4539,15 @@
         "allrounder-buro-ipersonal-ag-dietlikon-und-umgebung",
         "allrounder-office-dietlikon-region-ipersonal-ag-dietlikon-zurich",
         "allrounder-bureau-region-dietlikon-ipersonal-ag-dietlikon-zurich",
-        "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-zurich"
+        "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-zurich",
+        "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "allrounder-buro-region-dietlikon-ipersonal-ag-dietlikon-zurich",
           "allrounder-buro-ipersonal-ag-dietlikon-und-umgebung",
-          "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-zurich"
+          "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-zurich",
+          "allrounder-ufficio-regione-dietlikon-ipersonal-ag-dietlikon-und-umgebung"
         ],
         "en": [
           "allrounder-buro-region-dietlikon-ipersonal-ag-dietlikon-zurich",
@@ -4552,7 +4579,8 @@
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:16:27.279Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-617c828566ba",
@@ -5477,7 +5505,8 @@
       "streetAddress": "Näfels",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:24.267Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-4e7301dc6485",
@@ -5661,9 +5690,9 @@
     },
     {
       "id": "med-ipersonal-81f4febf06e7",
-      "slug": "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-und-umgebung",
+      "slug": "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen",
       "slugByLocale": {
-        "it": "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-und-umgebung",
+        "it": "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen",
         "en": "automotive-mechatronics-specialist-dudingen-region-ipersonal-ag-dudingen-und-umgebung",
         "de": "automobil-mechatroniker-ipersonal-ag-dudingen-und-umgebung",
         "fr": "specialiste-mecatronique-automobile-region-de-dudingen-ipersonal-ag-dudingen-und-umgebung"
@@ -5711,13 +5740,15 @@
         "automobil-mechatroniker-ipersonal-ag-dudingen-und-umgebung",
         "automotive-mechatronics-specialist-dudingen-region-ipersonal-ag-dudingen-freiburg",
         "specialiste-mecatronique-automobile-region-de-dudingen-ipersonal-ag-dudingen-freiburg",
-        "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-freiburg"
+        "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-freiburg",
+        "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "automobil-mechatroniker-region-dudingen-ipersonal-ag-dudingen-freiburg",
           "automobil-mechatroniker-ipersonal-ag-dudingen-und-umgebung",
-          "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-freiburg"
+          "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-freiburg",
+          "automotive-meccatronica-specialista-regione-dudingen-ipersonal-ag-dudingen-und-umgebung"
         ],
         "en": [
           "automobil-mechatroniker-region-dudingen-ipersonal-ag-dudingen-freiburg",
@@ -5749,7 +5780,8 @@
       "streetAddress": "Düdingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:23.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-c6dc4a5df5e5",
@@ -6129,9 +6161,9 @@
     },
     {
       "id": "med-ipersonal-5631ba20cf41",
-      "slug": "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-und-umgebung",
+      "slug": "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil",
       "slugByLocale": {
-        "it": "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-und-umgebung",
+        "it": "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil",
         "en": "automotive-mechatronics-specialist-allschwil-region-ipersonal-ag-allschwil-und-umgebung",
         "de": "automobil-mechatroniker-ipersonal-ag-allschwil-und-umgebung",
         "fr": "specialiste-mecatronique-automobile-region-d-allschwil-ipersonal-ag-allschwil-und-umgebung"
@@ -6179,13 +6211,15 @@
         "automobil-mechatroniker-ipersonal-ag-allschwil-und-umgebung",
         "automotive-mechatronics-specialist-allschwil-region-ipersonal-ag-allschwil-basel-landschaft",
         "specialiste-mecatronique-automobile-region-d-allschwil-ipersonal-ag-allschwil-basel-landschaft",
-        "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-basel-landschaft"
+        "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-basel-landschaft",
+        "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "automobil-mechatroniker-region-allschwil-ipersonal-ag-allschwil-basel-landschaft",
           "automobil-mechatroniker-ipersonal-ag-allschwil-und-umgebung",
-          "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-basel-landschaft"
+          "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-basel-landschaft",
+          "automotive-meccatronica-specialista-regione-allschwil-ipersonal-ag-allschwil-und-umgebung"
         ],
         "en": [
           "automobil-mechatroniker-region-allschwil-ipersonal-ag-allschwil-basel-landschaft",
@@ -6217,7 +6251,8 @@
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:21.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-37ecabc22c47",
@@ -7067,9 +7102,9 @@
     },
     {
       "id": "med-ipersonal-c37071e41e64",
-      "slug": "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-und-umgebung",
+      "slug": "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten",
       "slugByLocale": {
-        "it": "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-und-umgebung",
+        "it": "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten",
         "en": "automotive-mechatronics-specialist-region-altstatten-ipersonal-ag-altstatten-und-umgebung",
         "de": "automobil-mechatroniker-ipersonal-ag-altstatten-und-umgebung",
         "fr": "specialiste-mecatronique-automobile-region-altstatten-ipersonal-ag-altstatten-und-umgebung"
@@ -7117,13 +7152,15 @@
         "automobil-mechatroniker-ipersonal-ag-altstatten-und-umgebung",
         "automotive-mechatronics-specialist-region-altstatten-ipersonal-ag-altstatten-st-gallen",
         "specialiste-mecatronique-automobile-region-altstatten-ipersonal-ag-altstatten-st-gallen",
-        "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-st-gallen"
+        "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-st-gallen",
+        "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "automobil-mechatroniker-region-altstatten-ipersonal-ag-altstatten-st-gallen",
           "automobil-mechatroniker-ipersonal-ag-altstatten-und-umgebung",
-          "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-st-gallen"
+          "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-st-gallen",
+          "automotive-meccatronica-specialista-regione-altstatten-ipersonal-ag-altstatten-und-umgebung"
         ],
         "en": [
           "automobil-mechatroniker-region-altstatten-ipersonal-ag-altstatten-st-gallen",
@@ -7155,7 +7192,8 @@
       "streetAddress": "Altstätten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:16:18.844Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-f7132c00d759",
@@ -7347,9 +7385,9 @@
     },
     {
       "id": "med-ipersonal-562c7cca7422",
-      "slug": "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat-ems-und-umgebung",
+      "slug": "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat",
       "slugByLocale": {
-        "it": "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat-ems-und-umgebung",
+        "it": "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat",
         "en": "automotive-mechatronics-specialist-domat-ems-region-ipersonal-ag-domat-ems-und-umgebung",
         "de": "automobil-mechatroniker-ipersonal-ag-domat-ems-und-umgebung",
         "fr": "specialiste-mecatronique-automobile-region-domat-ems-ipersonal-ag-domat-ems-und-umgebung"
@@ -7397,13 +7435,15 @@
         "automobil-mechatroniker-ipersonal-ag-domat-ems-und-umgebung",
         "specialiste-mecatronique-automobile-region-domat-ems-ipersonal-ag-domat-ems-graubunden",
         "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat-ems-graubunden",
-        "automotive-mechatronics-specialist-domat-ems-region-ipersonal-ag-domat-ems-graubunden"
+        "automotive-mechatronics-specialist-domat-ems-region-ipersonal-ag-domat-ems-graubunden",
+        "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat-ems-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
           "automobil-mechatroniker-region-domat-ems-ipersonal-ag-domat-ems-graubunden",
           "automobil-mechatroniker-ipersonal-ag-domat-ems-und-umgebung",
-          "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat-ems-graubunden"
+          "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat-ems-graubunden",
+          "specialista-di-meccatronica-automobilistica-regione-di-domat-ems-ipersonal-ag-domat-ems-und-umgebung"
         ],
         "en": [
           "automobil-mechatroniker-region-domat-ems-ipersonal-ag-domat-ems-graubunden",
@@ -10102,7 +10142,8 @@
       "streetAddress": "Au SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:16:08.891Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-d620dfbae155",
@@ -10266,7 +10307,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:16:08.288Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-4ac13da7e9ed",
@@ -10441,7 +10483,8 @@
       "streetAddress": "Meinisberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:16:07.685Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-cd8bd47dc605",
@@ -10714,7 +10757,8 @@
       "streetAddress": "Allenwinden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T22:16:06.781Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-b943c7243898",
@@ -10795,7 +10839,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T22:16:06.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-bc325a3d49b4",
@@ -11561,7 +11606,8 @@
       "streetAddress": "Benken SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:16:04.069Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-3276b3a57977",
@@ -11646,7 +11692,8 @@
       "streetAddress": "Grosshöchstetten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:16:03.768Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-cf2d83b93d4a",
@@ -11729,7 +11776,8 @@
       "streetAddress": "Lyss",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:16:03.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-cbdba212fdb0",
@@ -11892,7 +11940,8 @@
       "streetAddress": "Region Herisau (AR)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:16:02.864Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-284ec98b9100",
@@ -12154,7 +12203,8 @@
       "streetAddress": "Dulliken",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:16:01.959Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-bb3f90603912",
@@ -12409,7 +12459,8 @@
       "streetAddress": "Untersiggenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:16:01.055Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-10c0bed9f821",
@@ -12492,7 +12543,8 @@
       "streetAddress": "Naters",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:16:00.754Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-112cd32d841f",
@@ -12575,7 +12627,8 @@
       "streetAddress": "Dachsen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:16:00.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-fd7b9db90d64",
@@ -12658,7 +12711,8 @@
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:16:00.151Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-453c71e00696",
@@ -12741,7 +12795,8 @@
       "streetAddress": "Rümlang",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:59.850Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-132a7c6f3e5c",
@@ -12824,7 +12879,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:59.548Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-002dc667c3ed",
@@ -12909,7 +12965,8 @@
       "streetAddress": "Kestenholz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:59.247Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-dc0cf6157f6c",
@@ -12992,7 +13049,8 @@
       "streetAddress": "Moosseedorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:15:58.946Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-f75a46f934c0",
@@ -13237,7 +13295,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:15:58.041Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "med-ipersonal-a7c33e8e4ff1",
@@ -13322,7 +13381,8 @@
       "streetAddress": "Erlen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:15:57.739Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

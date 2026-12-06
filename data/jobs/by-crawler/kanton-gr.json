@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-gr",
-  "assembledAt": "2026-12-05T21:32:13.998Z",
+  "assembledAt": "2026-12-06T14:33:54.042Z",
   "runId": "47570338685",
   "jobs": [
     {
@@ -274,7 +274,8 @@
       "streetAddress": "Scuol",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:32:05.292Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-60840280f0cd",
@@ -359,7 +360,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:32:04.626Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-ea5060ea169e",
@@ -445,7 +447,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:32:03.297Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-52bf8e0cfd90",
@@ -739,7 +742,7 @@
       "slugByLocale": {
         "it": "apprendistato-come-automobil-mechatroniker-in-cfc-personenwagen-kantonale-verwaltung-graubunden-scuol",
         "en": "apprenticeship-as-an-automotive-mechatronics-engineer-in-efz-passenger-car-kantonale-verwaltung-graubunden-scuol",
-        "de": "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol",
+        "de": "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch",
         "fr": "apprentissage-en-tant-qu-ingenieur-mecatronique-automobile-en-efz-voiture-de-tourisme-kantonale-verwaltung-graubunden"
       },
       "company": "Kantonale Verwaltung Graubünden",
@@ -785,7 +788,8 @@
       "department": "Tiefbauamt Graubünden, Bezirk 4 Scuol",
       "applicationDeadline": "2027-07-31",
       "previousSlugs": [
-        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
+        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch",
+        "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -795,7 +799,7 @@
           "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
         ],
         "de": [
-          "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
+          "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kantonale-verwaltung-graubunden-scuol"
         ],
         "fr": [
           "lehrstelle-als-automobil-mechatroniker-in-efz-personenwagen-kanton-gr-ch"
@@ -819,7 +823,8 @@
       "streetAddress": "Scuol",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:58.582Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-fda9c768b026",
@@ -1093,7 +1098,7 @@
       "companyDomain": "gr.ch",
       "title": "Fachperson Grafik und Szenografie im Rätischen Museum",
       "titleByLocale": {
-        "it": "Fachperson Grafik e Szenografie im Rätischen Museum",
+        "it": "Specialista in grafica e scenografia presso il Museo retico",
         "en": "Specialist Graphics and Scenography at the Rätische Museum",
         "de": "Fachperson Grafik und Szenografie im Rätischen Museum",
         "fr": "Spécialiste en graphisme et scénographie au Musée rhétique"
@@ -1684,7 +1689,8 @@
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:31:51.930Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-2478ccd6712d",
@@ -1937,7 +1943,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:31:49.938Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-ce9ac1cc9cdd",
@@ -2226,7 +2233,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:31:46.696Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-gr-eb6fb0a4ba3e",
@@ -3343,7 +3351,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:38.057Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }
