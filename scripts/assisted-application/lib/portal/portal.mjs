@@ -2769,8 +2769,14 @@ function successFactorsCustomPostingControlBelongs(control, snapshot, context = 
     postingUrl: context.postingUrl,
     postingRouteProof: context.postingRouteProof,
   })) return true;
-  return sameSuccessFactorsModuleAddress(context.applyUrl, href)
-    || sameSuccessFactorsTenantContinuation(context.applyUrl, href);
+  if (sameSuccessFactorsModuleAddress(context.applyUrl, href)) {
+    return isSuccessFactorsPostingEntry({
+      applyUrl: href,
+      postingUrl: context.postingUrl,
+      postingRouteProof: context.postingRouteProof,
+    });
+  }
+  return sameSuccessFactorsTenantContinuation(context.applyUrl, href);
 }
 
 function successFactorsCustomPostingEntries(snapshot, context) {

@@ -809,6 +809,25 @@ describe('runner final guard across three application stages', () => {
       return { ...f, applyNowClick };
     }
 
+    function customPostingReplay(proof?: any) {
+      const customPosting = {
+        ...snapshot(postingUrl, `${job.company} · ${job.title}`, buttons),
+        title: job.title,
+        heading: job.title,
+      };
+      const applyNowClick = vi.fn(async () => { state.snapshot = registration; });
+      const f = fixture(customPosting, null, review, null, {
+        applyUrl: moduleUrl,
+        postingUrl,
+        postingRouteProof: proof,
+        channelType: 'successfactors',
+        job,
+        applySnapshot: registration,
+        buttonTransitions: { '[data-aa-id="apply-now"]': applyNowClick },
+      });
+      return { ...f, applyNowClick };
+    }
+
     it('opens the module only after the posting redirects to the proven requisition', async () => {
       const f = replay(postingRouteProof);
 
@@ -830,6 +849,34 @@ describe('runner final guard across three application stages', () => {
       expect(result.event).toMatchObject({ type: 'submit_handoff' });
       expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl]);
       expect(f.applyNowClick).not.toHaveBeenCalled();
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+
+    it('does not follow a custom-domain Apply now CTA from a matching numeric route without proof', async () => {
+      const f = customPostingReplay();
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl]);
+      expect(state.snapshot.url).toBe(postingUrl);
+      expect(f.applyNowClick).not.toHaveBeenCalled();
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+
+    it('follows the same custom-domain Apply now CTA only with matching route proof', async () => {
+      const f = customPostingReplay(postingRouteProof);
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl]);
+      expect(state.snapshot.url).toBe(moduleUrl);
+      expect(f.applyNowClick).toHaveBeenCalledOnce();
       expect(f.guard).not.toHaveBeenCalled();
       expect(f.click).not.toHaveBeenCalled();
       expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
