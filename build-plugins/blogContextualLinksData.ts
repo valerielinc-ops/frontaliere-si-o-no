@@ -225,6 +225,36 @@ const RULES_IT: readonly BlogContextualLinkRule[] = [
     targetUrl: '/concorsi-pubblici-lugano/',
     priority: 8,
   },
+  // Pillar `/frontaliere/` (F11 C). Search Console 2026-11: for the query
+  // `frontaliere` Google preferred the pillar to the home for two weeks
+  // (09-22 Nov) and then went back to the home; neither the home nor any of
+  // the sampled articles linked the pillar. These rules give the INFORMATIVE
+  // intent ("come si lavora / si diventa frontaliere, che cos'e' il permesso
+  // G") a clear destination and leave the home to the calculator.
+  //
+  // Only phrases with an explicit intent: the bare word «frontaliere» is in
+  // nearly every article and must never be an anchor. Priority 6 sits below
+  // every other IT rule (lowest is 7), and the injector picks by priority
+  // under a cap of 3 links per article, so these rules only fill slots the
+  // LAMal / job / hub rules left free: they cannot push one of them out.
+  {
+    id: 'it.pillar.lavorare-come-frontaliere',
+    keywordPattern: /\b(?:lavorare|lavora|lavorano|lavoro)\s+(?:come|da)\s+frontalier[ei]\b/i,
+    targetUrl: '/frontaliere/',
+    priority: 6,
+  },
+  {
+    id: 'it.pillar.diventare-frontaliere',
+    keywordPattern: /\b(?:diventare|diventa|diventi|diventato)\s+(?:un\s+)?frontalier[ei]\b|\bfare\s+il\s+frontaliere\b/i,
+    targetUrl: '/frontaliere/',
+    priority: 6,
+  },
+  {
+    id: 'it.pillar.permesso-g',
+    keywordPattern: /\bpermesso\s+G\b/i,
+    targetUrl: '/frontaliere/',
+    priority: 6,
+  },
 ];
 
 /**
@@ -347,6 +377,28 @@ const RULES_EN: readonly BlogContextualLinkRule[] = [
     targetUrl: '/en/chf-eur-exchange/',
     priority: 10,
   },
+
+  // Pillar `/en/cross-border-worker/` (F11 C): explicit-intent phrases only,
+  // never the bare words. Priority 6 < every other EN rule (lowest 7), so the
+  // rules only use slots left free under the cap of 3 links per article.
+  {
+    id: 'en.pillar.work-as-cross-border-worker',
+    keywordPattern: /\b(?:work|works|working)\s+as\s+(?:a\s+)?(?:cross[- ]border\s+worker|frontalier[ei]?)\b/i,
+    targetUrl: '/en/cross-border-worker/',
+    priority: 6,
+  },
+  {
+    id: 'en.pillar.become-cross-border-worker',
+    keywordPattern: /\b(?:become|becomes|becoming)\s+(?:a\s+)?(?:cross[- ]border\s+worker|frontalier[ei]?)\b/i,
+    targetUrl: '/en/cross-border-worker/',
+    priority: 6,
+  },
+  {
+    id: 'en.pillar.g-permit',
+    keywordPattern: /\b(?:G\s+permit|permit\s+G)\b/i,
+    targetUrl: '/en/cross-border-worker/',
+    priority: 6,
+  },
 ];
 
 /**
@@ -468,6 +520,29 @@ const RULES_DE: readonly BlogContextualLinkRule[] = [
     targetUrl: '/de/franken-euro-kurs/',
     priority: 10,
   },
+
+  // Pillar `/de/grenzgaenger/` (F11 C): explicit-intent phrases only, never
+  // the bare word «Grenzgänger». Priority 6 < every other DE rule (lowest 7).
+  // `\b` does not see umlauts, so the edges that touch one use Unicode
+  // look-arounds (flag `u`).
+  {
+    id: 'de.pillar.als-grenzgaenger-arbeiten',
+    keywordPattern: /(?<!\p{L})(?:als\s+Grenzgänger(?:in)?\s+arbeiten|arbeiten\s+als\s+Grenzgänger(?:in)?)(?!\p{L})/iu,
+    targetUrl: '/de/grenzgaenger/',
+    priority: 6,
+  },
+  {
+    id: 'de.pillar.grenzgaenger-werden',
+    keywordPattern: /(?<!\p{L})(?:(?:zum|zur)\s+)?Grenzgänger(?:in)?\s+werden(?!\p{L})/iu,
+    targetUrl: '/de/grenzgaenger/',
+    priority: 6,
+  },
+  {
+    id: 'de.pillar.grenzgaengerbewilligung-g',
+    keywordPattern: /(?<!\p{L})(?:Grenzgängerbewilligung(?:\s+G)?|Bewilligung\s+G|G[- ]Bewilligung|Ausweis\s+G)(?!\p{L})/iu,
+    targetUrl: '/de/grenzgaenger/',
+    priority: 6,
+  },
 ];
 
 /**
@@ -578,6 +653,29 @@ const RULES_FR: readonly BlogContextualLinkRule[] = [
     keywordPattern: /\bfrancs?\s+(?:suisses?\s+)?en\s+euros?\b/i,
     targetUrl: '/fr/change-franc-euro/',
     priority: 10,
+  },
+
+  // Pillar `/fr/frontalier/` (F11 C): explicit-intent phrases only, never the
+  // bare word «frontalier». Priority 6 < every other FR rule (lowest 7).
+  // `\b` does not see accents («frontalière»), so every edge uses Unicode
+  // look-arounds (flag `u`).
+  {
+    id: 'fr.pillar.travailler-comme-frontalier',
+    keywordPattern: /(?<!\p{L})travailler\s+comme\s+frontali(?:er|ère|ere)s?(?!\p{L})/iu,
+    targetUrl: '/fr/frontalier/',
+    priority: 6,
+  },
+  {
+    id: 'fr.pillar.devenir-frontalier',
+    keywordPattern: /(?<!\p{L})devenir\s+(?:un\s+|une\s+)?frontali(?:er|ère|ere)s?(?!\p{L})/iu,
+    targetUrl: '/fr/frontalier/',
+    priority: 6,
+  },
+  {
+    id: 'fr.pillar.permis-g',
+    keywordPattern: /(?<!\p{L})permis\s+G(?!\p{L})/iu,
+    targetUrl: '/fr/frontalier/',
+    priority: 6,
   },
 ];
 
