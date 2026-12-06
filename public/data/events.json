@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T18:56:25.788Z",
+  "generatedAt": "2026-12-06T21:48:27.510Z",
   "totalEvents": 19816,
   "events": [
     {
@@ -736430,7 +736430,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Vevey, questo incontro per persone anziane offre un’occasione di conversazione con una bevanda e biscotti. Il personale della biblioteca presenta inoltre una selezione di libri e DVD.",
+      "descriptionByLocale": {
+        "it": "A Vevey, questo incontro per persone anziane offre un’occasione di conversazione con una bevanda e biscotti. Il personale della biblioteca presenta inoltre una selezione di libri e DVD.",
+        "en": "This gathering for older adults in Vevey combines conversation with a drink and biscuits. Library staff also introduce a selection of books and DVDs.",
+        "de": "Das Treffen für ältere Menschen in Vevey verbindet Gespräche mit einem Getränk und Keksen. Das Bibliotheksteam stellt zudem ausgewählte Bücher und DVDs vor.",
+        "fr": "À Vevey, cette rencontre pour les personnes âgées associe les échanges à une boisson et à des biscuits. L’équipe de la bibliothèque présente également un choix de livres et de DVD."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ACJim39",
@@ -737242,7 +737250,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’attività si svolge alla biblioteca mediatica comunale di Vevey e riguarda giochi creativi e di logica. È pensata per bambini e ragazzi, che possono scoprire giochi da provare da soli o con gli amici.",
+      "descriptionByLocale": {
+        "it": "L’attività si svolge alla biblioteca mediatica comunale di Vevey e riguarda giochi creativi e di logica. È pensata per bambini e ragazzi, che possono scoprire giochi da provare da soli o con gli amici.",
+        "en": "This activity at the municipal media library in Vevey focuses on creative and puzzle games. It is intended for children, who can explore games to play on their own or with friends.",
+        "de": "In der kommunalen Mediathek von Vevey dreht sich die Veranstaltung um kreative Spiele und Knobelspiele. Sie richtet sich an Kinder, die Spiele allein oder gemeinsam mit Freunden kennenlernen und ausprobieren können.",
+        "fr": "À la bibliothèque-médiathèque municipale de Vevey, cette activité invite les enfants à découvrir des jeux faisant appel à la créativité et à la réflexion. Certains peuvent se pratiquer seul ou avec des amis."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AETa8FQ",
