@@ -683,20 +683,25 @@ export function pickCrossSectionRelated(
   for (const id of sourceProfile.entities.keys()) for (const at of index.postings.get(`e:${id}`) ?? []) touched.add(at);
   for (const token of specific.keys()) for (const at of index.postings.get(`t:${token}`) ?? []) touched.add(at);
 
-  const sourceExcerpt = index.repeatedHeadline ? profileOf(source.locale, { title: '', excerpt: source.excerpt }) : null;
+  const sourceTitleTokens = index.repeatedHeadline ? new Set(tokenize(source.title)) : null;
+  const independentSourceTerms = sourceTitleTokens
+    ? [...profileOf(source.locale, { title: '', excerpt: source.excerpt }).contextTokens]
+      .filter((token) => !sourceTitleTokens.has(token))
+    : [];
   const scored: Array<CrossSectionLink & { date: string }> = [];
   for (const at of touched) {
     const { candidate: c, version, profile } = index.docs[at];
     if (c.section === source.section) continue;
     let result = scoreSharedKeywords(sourceProfile, profile);
     if (!passesCrossSectionFloor(result)) {
-      if (!sourceExcerpt?.contextTokens.size || !version.excerpt || !result.titleEntity) continue;
+      if (independentSourceTerms.length === 0 || !version.excerpt || !result.titleEntity) continue;
       // Repeated identical headlines alone cannot distinguish a template from
       // a genuinely shared topic. Require a shared term in both excerpts
       // outside those headlines, as well as an entity in both titles.
       const targetExcerpt = profileOf(source.locale, { title: '', excerpt: version.excerpt });
-      const corroborated = [...sourceExcerpt.contextTokens].some((token) =>
-        targetExcerpt.contextTokens.has(token) && !full.titleKeys.has(`t:${token}`) && !profile.titleKeys.has(`t:${token}`));
+      const targetTitleTokens = new Set(tokenize(version.title));
+      const corroborated = independentSourceTerms.some((token) =>
+        targetExcerpt.contextTokens.has(token) && !targetTitleTokens.has(token));
       if (!corroborated) continue;
       result = scoreSharedKeywords(full, profile);
       if (!passesCrossSectionFloor(result)) continue;

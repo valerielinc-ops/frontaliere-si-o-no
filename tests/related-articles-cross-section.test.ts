@@ -166,6 +166,16 @@ describe('relevance: specific subject, not the skeleton of a templated title', (
     expect(pickCrossSectionRelated({ ...cantonSource, excerpt: cantonSource.title }, copies)).toEqual([]);
   });
 
+  it('does not count a word covered by a title entity as independent excerpt evidence', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => national({
+      articleId: `health-${i}`, href: `/blog/health-${i}/`,
+      title: 'Cassa malati frontalieri: scegliere la franchigia assicurativa',
+    }));
+    for (const candidate of copies) candidate.locales.it!.excerpt = 'Cassa.';
+    const src = { ...cantonSource, title: 'Cassa malati in Ticino: la franchigia assicurativa', excerpt: 'Cassa.' };
+    expect(pickCrossSectionRelated(src, copies)).toEqual([]);
+  });
+
   it('treats a shared subject in one document as evidence rather than a template', () => {
     const topic = 'Cassa malati: fisioterapia riabilitativa';
     const src = { ...cantonSource, title: topic, excerpt: undefined };
