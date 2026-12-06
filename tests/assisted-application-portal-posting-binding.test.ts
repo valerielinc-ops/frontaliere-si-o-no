@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { formPostingMatch, isVerifiedPostingEntry, namesAnotherEmployer } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import {
+  applicationEntryControls,
+  formPostingMatch,
+  hasVacancySpecificPostingEvidence,
+  isVerifiedPostingEntry,
+  namesAnotherEmployer,
+} from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 describe('portal form binding identity', () => {
   it('uses the exact employer-site application entry as the binding discriminator', () => {
@@ -86,6 +92,106 @@ describe('portal form binding identity', () => {
       postingUrl,
       postingRouteProof: proof,
     })).toBe(false);
+  });
+
+  it('binds the exact Oerlikon job route and ignores a different group company in page body text', () => {
+    const postingUrl = 'https://careers.oerlikon.com/job/Process-Engineer/12345-en_US/';
+    const job = {
+      title: 'Process Engineer',
+      company: 'Oerlikon Surface Solutions AG',
+      companyKey: 'oerlikon',
+      companyDomain: 'oerlikon.com',
+      url: postingUrl,
+    };
+    const pageText = [
+      'Process Engineer',
+      'Oerlikon Balzers AG',
+      'Job Alerts Link',
+      'Apply now',
+      postingUrl,
+    ].join('\n');
+    const pageHeading = 'Process Engineer';
+    const diagnostics = {};
+
+    expect(formPostingMatch(pageText, job, {
+      pageUrl: postingUrl,
+      postingUrl,
+      paidPostingUrl: postingUrl,
+      applyUrl: postingUrl,
+      pageHeading,
+      pageHeadings: [pageHeading],
+      diagnostics,
+    })).toBe('match');
+    expect(diagnostics).toEqual({});
+    expect(hasVacancySpecificPostingEvidence(pageText, job, {
+      pageUrl: postingUrl,
+      pageTitle: job.title,
+      pageHeading,
+      postingUrl,
+      uniqueApplicationEntryProven: true,
+    })).toBe(true);
+
+    const alerts = { text: 'Job Alerts Link', frame: 0 };
+    const apply = { text: 'Apply now', frame: 0 };
+    expect(applicationEntryControls({
+      url: postingUrl,
+      fields: [],
+      buttons: [alerts, apply],
+    }, {
+      applyUrl: postingUrl,
+      postingUrl,
+      job,
+      allowSingleExternalApplicationEntry: true,
+    })).toEqual([apply]);
+  });
+
+  it('keeps Oerlikon binding fail-closed for another requisition, an unclear source, and a conflicting heading', () => {
+    const postingUrl = 'https://careers.oerlikon.com/job/Process-Engineer/12345-en_US/';
+    const job = {
+      title: 'Process Engineer',
+      company: 'Oerlikon Surface Solutions AG',
+      companyKey: 'oerlikon',
+      companyDomain: 'oerlikon.com',
+      url: postingUrl,
+    };
+    const otherPostingUrl = postingUrl.replace('12345-en_US', '12346-en_US');
+    const otherPostingText = `Process Engineer\nOerlikon Balzers AG\nJob Alerts Link\nApply now\n${otherPostingUrl}`;
+    const otherPostingDiagnostics = {};
+
+    expect(formPostingMatch(otherPostingText, job, {
+      pageUrl: otherPostingUrl,
+      postingUrl,
+      paidPostingUrl: postingUrl,
+      pageHeading: job.title,
+      diagnostics: otherPostingDiagnostics,
+    })).toBe('mismatch');
+    expect(otherPostingDiagnostics.guard).toBe('oerlikon_posting_route_conflict');
+    expect(hasVacancySpecificPostingEvidence(otherPostingText, job, {
+      pageUrl: otherPostingUrl,
+      pageTitle: job.title,
+      pageHeading: job.title,
+      postingUrl,
+      uniqueApplicationEntryProven: true,
+    })).toBe(false);
+
+    expect(formPostingMatch('Process Engineer\nJob Alerts Link\nApply now', {
+      title: job.title,
+      company: job.company,
+      companyKey: job.companyKey,
+      companyDomain: job.companyDomain,
+    }, {
+      pageUrl: postingUrl,
+      pageHeading: job.title,
+    })).toBe('unknown');
+
+    const conflictingHeading = 'Process Engineer | Oerlikon Balzers AG';
+    expect(formPostingMatch(`${conflictingHeading}\nJob Alerts Link\nApply now\n${postingUrl}`, job, {
+      pageUrl: postingUrl,
+      postingUrl,
+      paidPostingUrl: postingUrl,
+      pageHeading: conflictingHeading,
+      pageHeadings: [conflictingHeading],
+    })).toBe('mismatch');
   });
 
   it('does not treat the selected role after a separator as another employer', () => {

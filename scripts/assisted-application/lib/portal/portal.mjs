@@ -1543,6 +1543,37 @@ export function isPostingRouteBound({ pageUrl, postingUrl, postingRouteProof } =
     || isVerifiedPostingEntry({ applyUrl: pageUrl, postingUrl, postingRouteProof });
 }
 
+const OERLIKON_JOB_DETAIL_ROUTE_RE = /^\/job\/[^/]+\/\d+-[a-z]{2}_[a-z]{2}\/?$/iu;
+
+/**
+ * Oerlikon publishes a custom SuccessFactors job page whose full route carries
+ * the requisition id. Trust it only when the source record names Oerlikon and
+ * every available selected-posting URL resolves to that exact address.
+ */
+function oerlikonSelectedPostingRouteStatus({ pageUrl = '', postingUrl = '', paidPostingUrl = '', job = {} } = {}) {
+  let page;
+  try {
+    page = new URL(String(pageUrl || ''));
+  } catch {
+    return null;
+  }
+  if (page.hostname.toLowerCase() !== 'careers.oerlikon.com' || !/^\/job(?:\/|$)/iu.test(page.pathname)) return null;
+  if (page.protocol !== 'https:' || page.username || page.password || page.search || page.hash
+    || !OERLIKON_JOB_DETAIL_ROUTE_RE.test(page.pathname)) return 'unknown';
+
+  const companyKey = String(job.companyKey || '').trim().toLowerCase();
+  const companyDomain = String(job.companyDomain || '').trim().toLowerCase();
+  const company = companyIdentityWords(job.company);
+  if (!companyKey || !companyDomain || !String(job.company || '').trim()) return 'unknown';
+  if (companyKey !== 'oerlikon' || companyDomain !== 'oerlikon.com' || !company.includes('oerlikon')) return 'mismatch';
+
+  const selectedRoutes = [postingUrl, paidPostingUrl, job.url]
+    .map((value) => String(value || '').trim())
+    .filter(Boolean);
+  if (!selectedRoutes.length) return 'unknown';
+  return selectedRoutes.every((route) => samePostingAddress(page.href, route)) ? 'match' : 'mismatch';
+}
+
 /** A same-site Jobs2Web redirect can expose the module's requisition in the canonical posting path. */
 export function successFactorsRedirectedPostingTarget({ entryUrl, landedUrl, applyUrl, postingRouteProof } = {}) {
   if (!isSuccessFactorsPostingEntry({ applyUrl, postingUrl: entryUrl, postingRouteProof })) return '';
@@ -6261,7 +6292,10 @@ export function hasVacancySpecificPostingEvidence(pageText, job = {}, {
   if (company && !hasDistinctiveCompanyIdentity(company)) return false;
   const organizationCompatible = !job?.company || !job?.organization
     || sameEmployerFamily(job.organization, job.company);
-  const routeBound = samePostingAddress(pageUrl, postingUrl)
+  const oerlikonRouteStatus = oerlikonSelectedPostingRouteStatus({ pageUrl, postingUrl, job });
+  if (oerlikonRouteStatus && oerlikonRouteStatus !== 'match') return false;
+  const oerlikonRouteBound = oerlikonRouteStatus === 'match';
+  const routeBound = oerlikonRouteBound || samePostingAddress(pageUrl, postingUrl)
     || isPostingRouteBound({ pageUrl, postingUrl, postingRouteProof });
   // On an exact selected-posting route the rendered text may start with
   // navigation chrome. The page's H1 remains authoritative when present. With
@@ -6282,7 +6316,9 @@ export function hasVacancySpecificPostingEvidence(pageText, job = {}, {
   const routeTitleLine = routeBound
     ? (renderedHeading || (noHeadingPostingIdentityProven ? documentTitle : ''))
     : '';
-  const conflictText = routeBound ? (routeTitleLine ? `${routeTitleLine}\n${pageText}` : pageText) : sourceText;
+  const conflictText = oerlikonRouteBound
+    ? routeTitleLine
+    : routeBound ? (routeTitleLine ? `${routeTitleLine}\n${pageText}` : pageText) : sourceText;
   const hostBrandWords = postingHostBrandWords({ pageUrl, postingUrl, job });
   if (!organizationCompatible || namesAnotherEmployer(conflictText, job, {
     allowPostingLocation: routeBound,
@@ -7022,6 +7058,10 @@ export function formPostingMatch(formText, job = {}, {
     ? currentPageUrl
     : currentPageUrl ? '' : String(formText || '').match(/https:\/\/[^\s"'<>]+/iu)?.[0]?.replace(/[),.;]+$/u, '') || '';
   const formPostingUrl = umantisFormPostingUrl(pageUrl, postingUrl);
+  const oerlikonRouteStatus = oerlikonSelectedPostingRouteStatus({ pageUrl, postingUrl, paidPostingUrl, job });
+  if (oerlikonRouteStatus === 'mismatch') return decide('oerlikon_posting_route_conflict');
+  if (oerlikonRouteStatus === 'unknown') return 'unknown';
+  const oerlikonRouteBound = oerlikonRouteStatus === 'match';
   const brassRingPrivacyGateForm = Boolean(
     currentPageUrl
       && isBrassRingPrivacyGateText(formText)
@@ -7064,7 +7104,7 @@ export function formPostingMatch(formText, job = {}, {
     routeKind: workdayRouteExpected ? 'workday' : brassRingRouteExpected ? 'brassring' : bound ? 'ats-route' : '',
     routeExpected: workdayRouteExpected || brassRingRouteExpected,
     routeBound: bound || workdayRouteBound || brassRingRouteBound,
-    selectedPostingRoute: Boolean(postingMatched
+    selectedPostingRoute: oerlikonRouteBound || Boolean(postingMatched
       && (samePostingAddress(pageUrl, formPostingUrl)
         || sameBrassRingPostingAddress(pageUrl, formPostingUrl))),
     applicationEntryUrl,
@@ -7076,7 +7116,7 @@ export function formPostingMatch(formText, job = {}, {
   // without carrying a requisition key. That proof is enough to classify the
   // posting's own location in the title as metadata, but it must not weaken
   // the separate employer/role conflict checks below.
-  const postingLocationBound = bound || roleOnlyPostingBound;
+  const postingLocationBound = bound || roleOnlyPostingBound || oerlikonRouteBound;
   const verifiedApplicationEntryRoute = applicationEntry === true && applicationEntryRouteBound && Boolean(applicationEntryUrl)
     && (samePostingAddress(pageUrl, applicationEntryUrl)
       || sameBrassRingPostingAddress(pageUrl, applicationEntryUrl));
@@ -7185,9 +7225,11 @@ export function formPostingMatch(formText, job = {}, {
   const allowBoundEmployerLocation = postingLocationBound
     || (direct === 'match' && [formPostingUrl, applyUrl, paidPostingUrl]
       .some((url) => Boolean(url) && samePostingAddress(pageUrl, url)));
-  const employerConflictText = (sameBoundPosting || isJobRoomPostingRoute({ pageUrl, postingUrl: formPostingUrl }))
-    ? boundPostingConflictText(employerTextWithoutNativeQuestionLines, job, { pageUrl, postingUrl: formPostingUrl })
-    : employerTextWithoutNativeQuestionLines;
+  const employerConflictText = oerlikonRouteBound
+    ? [...headingCandidates, rawFormTitleLine].filter(Boolean).join('\n')
+    : (sameBoundPosting || isJobRoomPostingRoute({ pageUrl, postingUrl: formPostingUrl }))
+      ? boundPostingConflictText(employerTextWithoutNativeQuestionLines, job, { pageUrl, postingUrl: formPostingUrl })
+      : employerTextWithoutNativeQuestionLines;
   const boundPinpointApplication = bound && isPinpointPostingEntry({ applyUrl: pageUrl, postingUrl: postingUrl || paidPostingUrl });
   if (headingConflict && !trustedUmantisApplication && !sameBoundPosting && !successFactorsBound) return decide('heading_conflict');
   if (direct === 'match' && !talentSoftAlias
@@ -7279,7 +7321,7 @@ export function formPostingMatch(formText, job = {}, {
     allowPostingLocation: allowBoundEmployerLocation,
     hostBrandWords,
   })
-    || (/\bhttps?:\/\//iu.test(formText)
+    || (!oerlikonRouteBound && /\bhttps?:\/\//iu.test(formText)
       && !formTextMentionsEmployerHost(formText, job)
       && namesAnotherEmployer(formText, job, {
         allowPostingLocation: allowBoundEmployerLocation,
