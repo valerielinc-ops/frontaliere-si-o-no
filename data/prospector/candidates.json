@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-06T15:26:37.261Z",
+  "updatedAt": "2026-12-06T15:27:08.021Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -4714,12 +4714,12 @@
     },
     "4b": {
       "key": "4b",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-23T04:06:00.229Z",
-      "updatedAt": "2026-12-06T12:05:54.193Z",
+      "updatedAt": "2026-12-06T15:27:07.973Z",
       "name": "4B AG",
       "city": "",
       "zip": "",
@@ -5011,7 +5011,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21205",
+      "promotionBranch": "prospector/promote-2026-12-06"
     },
     "4b@hochdorf": {
       "key": "4b@hochdorf",
@@ -356036,12 +356038,12 @@
     },
     "climeco@bern": {
       "key": "climeco@bern",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-22T08:45:15.483Z",
-      "updatedAt": "2026-11-29T14:38:53.305Z",
+      "updatedAt": "2026-12-06T15:27:07.973Z",
       "name": "Climeco AG",
       "city": "Bern",
       "zip": "3006",
@@ -356430,7 +356432,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21205",
+      "promotionBranch": "prospector/promote-2026-12-06"
     },
     "clindailes.ch": {
       "key": "clindailes.ch",
@@ -388799,12 +388803,12 @@
     },
     "corealis-consulting@zurich": {
       "key": "corealis-consulting@zurich",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:31:50.699Z",
-      "updatedAt": "2026-12-03T05:43:48.820Z",
+      "updatedAt": "2026-12-06T15:27:07.973Z",
       "name": "Corealis Consulting AG",
       "city": "Zürich",
       "zip": "8005",
@@ -389184,7 +389188,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21205",
+      "promotionBranch": "prospector/promote-2026-12-06"
     },
     "coredump.ch": {
       "key": "coredump.ch",
@@ -839030,12 +839036,12 @@
     },
     "jobmatch-pro@blonay": {
       "key": "jobmatch-pro@blonay",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:30:49.600Z",
-      "updatedAt": "2026-11-29T14:38:28.514Z",
+      "updatedAt": "2026-12-06T15:27:07.973Z",
       "name": "JobMatch Pro Sàrl",
       "city": "Blonay",
       "zip": "1807",
@@ -840451,7 +840457,9 @@
       "emailDomainHints": [
         "jobmatchpro.ch"
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21205",
+      "promotionBranch": "prospector/promote-2026-12-06"
     },
     "jobpoint@zurich": {
       "key": "jobpoint@zurich",
@@ -2141422,12 +2141430,12 @@
     },
     "verein-berner-tagesschulen": {
       "key": "verein-berner-tagesschulen",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-11-04T11:05:55.894Z",
-      "updatedAt": "2026-12-02T00:16:07.454Z",
+      "updatedAt": "2026-12-06T15:27:07.973Z",
       "name": "Verein Berner Tagesschulen",
       "secoEmployerName": "Verein Berner Tagesschulen",
       "secoEmployerClassification": "direct",
@@ -2141801,7 +2141809,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "21205",
+      "promotionBranch": "prospector/promote-2026-12-06"
     },
     "montessori-kinderhaus-lorraine": {
       "key": "montessori-kinderhaus-lorraine",
