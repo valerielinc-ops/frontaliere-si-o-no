@@ -73,9 +73,42 @@ function stripHtmlForStructure(value = '') {
 const LIST_ITEM_LINE_RE = /^\s*(?:[-•*][ \t]+|\d+[.)][ \t]+)/u;
 const INLINE_LIST_ITEM_RE = /\s+([-•*]|\d+[.)])[ \t]+/gu;
 const INLINE_LIST_ITEM_START_RE = /^(?:[\p{Lu}\dÀ-ÖØ-Þ]|[•*])/u;
+const HAS_MARKUP_RE = /<[a-z][^>]*>/i;
+const NUMBERED_MARKER_RE = /^\d+[.)]$/u;
+const DATE_RANGE_WORD_RE = /^(?:und|oder|bis|zum|einschlie(?:ß|ss)lich|inklusive|and|or|to|through|including|et|ou|au|inclus|e|o|a|al|compreso|incluso)$/iu;
+const MONTH_WORD_RE = /^(?:januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember|january|february|march|may|june|july|october|december|janvier|février|mars|avril|juin|juillet|août|septembre|octobre|novembre|décembre|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|dicembre)s?$/iu;
+
+function markerText(line, { index, length }) {
+  return line.slice(index, index + length);
+}
 
 function isNumberedHeading(line, marker) {
   return /^\s*\d+[.)][ \t]+/.test(marker) && /:\s*$/u.test(line.slice(marker.length));
+}
+
+/** A numbered prefix or colon anchors a sequence. Dotted dates are ambiguous. */
+function isNumberedListRun(line, leading, inlineMarkers) {
+  const inlineNumbers = inlineMarkers.filter((marker) => NUMBERED_MARKER_RE.test(markerText(line, marker).trim()));
+  const startsNumbered = leading && NUMBERED_MARKER_RE.test(leading.trim()) && !isNumberedHeading(line, leading);
+  if (!startsNumbered && (!inlineNumbers.length || !/:\s*$/u.test(line.slice(0, inlineNumbers[0].index)))) return false;
+
+  const markers = startsNumbered ? [{ index: 0, length: leading.length }, ...inlineNumbers] : inlineNumbers;
+  if (markers.length < 2) return false;
+  const firstMarker = markerText(line, markers[0]).trim();
+  const firstNumber = Number.parseInt(firstMarker, 10);
+  const delimiter = firstMarker.at(-1);
+  return markers.every((marker, index) => {
+    const literal = markerText(line, marker).trim();
+    if (Number.parseInt(literal, 10) !== firstNumber + index || literal.at(-1) !== delimiter) return false;
+    if (delimiter !== '.') return true;
+    const entry = line.slice(marker.index + marker.length, markers[index + 1]?.index);
+    const words = entry.match(/\p{L}+/gu) || [];
+    // Date punctuation ends the month token; a compound such as «März-Launch» does not.
+    const [firstToken] = entry.split(/[\s.,;:!?()[\]]/u, 1);
+    // A span with a shared month can also start with just a range separator.
+    return !MONTH_WORD_RE.test(firstToken)
+      && words.some((word) => !DATE_RANGE_WORD_RE.test(word) && !MONTH_WORD_RE.test(word));
+  });
 }
 
 /**
@@ -118,6 +151,8 @@ function scanListLines(lines) {
     const contentOffset = lineMarker ? lineMarker[0].length : 0;
     const content = line.slice(contentOffset);
     const inlineMarkers = [...content.matchAll(INLINE_LIST_ITEM_RE)];
+    const allInlineMarkers = inlineMarkers.map((marker) => ({ index: contentOffset + marker.index, length: marker[0].length }));
+    const numberedRun = isNumberedListRun(line, lineMarker?.[0], allInlineMarkers);
     const firstInlineBefore = inlineMarkers.length > 0
       ? content.slice(0, inlineMarkers[0].index).trimEnd()
       : '';
@@ -135,7 +170,8 @@ function scanListLines(lines) {
         && (standaloneInlineRun || INLINE_LIST_ITEM_START_RE.test(after));
       const explicitGlyph = marker[1] === '•' || marker[1] === '*';
 
-      if ((strongBoundary && (listContext || standaloneInlineRun))
+      if ((numberedRun && NUMBERED_MARKER_RE.test(marker[1]))
+        || (strongBoundary && (listContext || standaloneInlineRun))
         || repeatedListRun
         || (explicitGlyph && (listContext || standaloneInlineRun))) {
         count += 1;
@@ -150,11 +186,42 @@ function scanListLines(lines) {
       inlineMarkers: counted,
       // Every inline marker of the line, counted or not: whether one counts
       // can depend on the others (`repeatedListRun` needs two).
-      allInlineMarkers: inlineMarkers.map((marker) => ({ index: contentOffset + marker.index, length: marker[0].length })),
+      allInlineMarkers,
+      numberedRun,
     });
   }
 
   return result;
+}
+
+/**
+ * Put confirmed inline list markers at the start of a line so a line-based
+ * translator can keep them outside the text sent to its model.
+ */
+export function expandInlineListEntries(source) {
+  const lines = source.split(/\r\n?|\n/u);
+  const scanned = scanListLines(lines);
+  let edited = false;
+  const expanded = lines.map((line, index) => {
+    const { inlineMarkers, numberedRun } = scanned[index];
+    if (!inlineMarkers.length || HAS_MARKUP_RE.test(line)) return line;
+
+    let output = '';
+    let cursor = 0;
+    for (const marker of inlineMarkers) {
+      const literal = markerText(line, marker);
+      if (NUMBERED_MARKER_RE.test(literal.trim()) && !numberedRun) continue;
+      output += line.slice(cursor, marker.index) + '\n' + literal.trimStart();
+      cursor = marker.index + marker.length;
+    }
+    if (cursor === 0) return line;
+    edited = true;
+    return output + line.slice(cursor);
+  }).join('\n');
+
+  // Line breaks can change how following lines are classified. Use the
+  // rewrite only when the original and expanded descriptions count equally.
+  return edited && countListItems(expanded) === countListItems(source) ? expanded : source;
 }
 
 /**
@@ -220,7 +287,6 @@ export async function preserveStructuredTranslation(text, translateLine, { concu
   // counts `<li>` on tag-stripped text, whose lines do not map onto these —
   // only those lines: the other lines of the same text are still split.
   const scanned = scanListLines(lines);
-  const hasMarkup = (line) => /<[a-z][^>]*>/i.test(line);
   const translateSegment = async (segment, { keepEntryShape = false } = {}) => {
     const content = segment.trim();
     if (!content || !HAS_LETTERS_RE.test(content)) return segment;
@@ -240,7 +306,7 @@ export async function preserveStructuredTranslation(text, translateLine, { concu
     if (!content.trim() || !HAS_LETTERS_RE.test(content)) {
       return line;
     }
-    const markers = hasMarkup(line)
+    const markers = HAS_MARKUP_RE.test(line)
       ? []
       // A line with counted entries is split at ALL its inline markers, kept
       // verbatim: a counted entry can depend on an uncounted marker beside it

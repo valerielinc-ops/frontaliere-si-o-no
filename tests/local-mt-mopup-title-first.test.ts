@@ -2,7 +2,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildMopupRequest, orderMopupRequestsTitleFirst } from '../scripts/local-mt-mopup.mjs';
+import { countListItems } from '../scripts/lib/translation-quality.mjs';
+import { buildMopupRequest, classifyMopupStructure, orderMopupRequestsTitleFirst } from '../scripts/local-mt-mopup.mjs';
 
 /**
  * The Argos mop-up batch puts every title before every description.
@@ -94,17 +95,20 @@ describe('orderMopupRequestsTitleFirst()', () => {
 
 /**
  * Runs translate_stream() of the real worker with LOCAL_MT_WORKERS=1 and a fake
- * `argostranslate.translate` that records every text it is asked for. Returns
- * the recorded texts, warm-up calls ("test") excluded.
+ * `argostranslate.translate` that flattens inline delimiters and records
+ * every text it is asked for, excluding warm-up calls ("test").
  */
-function argosCallOrder(requests: Array<{ id: string }>): string[] {
+function runArgosWorker(requests: Array<{ id: string }>): {
+  calls: string[];
+  responses: Array<{ id: string; text?: string }>;
+} {
   const worker = path.join(__dirname, '..', 'scripts', 'local-mt-translate.py');
   const program = `
 import importlib.util, io, json, sys, types
 seen = []
 def fake(text, frm, to):
     seen.append(text)
-    return "[" + to + "] " + text
+    return "[" + to + "] " + text.replace(" - ", ", ").replace(" 1) ", ": ").replace(" 2) ", ", ")
 mod_t = types.ModuleType("argostranslate.translate")
 mod_t.translate = fake
 sys.modules["argostranslate"] = types.ModuleType("argostranslate")
@@ -113,10 +117,14 @@ spec = importlib.util.spec_from_file_location("local_mt_translate", sys.argv[1])
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 real_stdout = sys.stdout
-sys.stdout = io.StringIO()
+output = io.StringIO()
+sys.stdout = output
 mod.translate_stream()
 sys.stdout = real_stdout
-print(json.dumps([s for s in seen if s != "test"]))
+print(json.dumps({
+    "calls": [s for s in seen if s != "test"],
+    "responses": [json.loads(row) for row in output.getvalue().splitlines()],
+}))
 `;
   const proc = spawnSync('python3', ['-c', program, worker], {
     input: requests.map((r) => JSON.stringify(r)).join('\n') + '\n',
@@ -134,7 +142,7 @@ describe('local-mt-translate.py translates in request order', () => {
 
   it('reaches every title before any description unit when the batch is title-first', () => {
     const { requests, fieldOf } = buildBatch(SLOTS);
-    const calls = argosCallOrder(orderMopupRequestsTitleFirst(requests, fieldOf));
+    const { calls } = runArgosWorker(orderMopupRequestsTitleFirst(requests, fieldOf));
 
     expect(calls.length).toBeGreaterThan(titleTexts.length);
     const firstDescription = calls.findIndex((text) => !isTitleUnit(text));
@@ -144,10 +152,103 @@ describe('local-mt-translate.py translates in request order', () => {
 
   it('interleaves titles behind description units when the batch is built job by job', () => {
     const { requests } = buildBatch(SLOTS);
-    const calls = argosCallOrder(requests);
+    const { calls } = runArgosWorker(requests);
 
     const lastTitle = calls.map(isTitleUnit).lastIndexOf(true);
     const firstDescription = calls.findIndex((text) => !isTitleUnit(text));
     expect(firstDescription).toBeLessThan(lastTitle);
+  });
+});
+
+describe('Argos description structure', () => {
+  it('passes the source list through request preparation, the Python worker and the write guard', () => {
+    const source = [
+      '• Aufgaben im Service für unseren Auftraggeber',
+      'Tätigkeiten - Störungsanalyse an Maschinen - Wartungen von Anlagen - Individuelle Trainings für Kunden',
+      '',
+      'Wir bieten dir ein kollegiales Team, moderne Arbeitsplätze und ein vielseitiges Aufgabengebiet.',
+    ].join('\n');
+    const { request, protectedTokens } = buildMopupRequest({ id: 'list', text: source, from: 'de', to: 'it', field: 'description' });
+    const { calls, responses } = runArgosWorker([request, { ...request, id: 'old', text: source }]);
+    const job = { sourceLang: 'de', description: source, descriptionByLocale: { de: source, it: source } };
+    const classify = (id: string) => classifyMopupStructure({
+      job, locale: 'it', field: 'description', rawText: responses.find((row) => row.id === id)?.text, protectedTokens,
+    });
+
+    expect(countListItems(source)).toBe(4);
+    expect(calls).toContain('Störungsanalyse an Maschinen');
+    expect(classify('old').decision).toBe('skip:structure-flattened');
+    const result = classify('list');
+    expect(result.decision).toBe('write');
+    expect(countListItems(result.incoming)).toBe(4);
+    expect(result.sourceText).toBe(source);
+  });
+
+  it('retains numbered entries and leaves HTML and ordinary hyphens intact', () => {
+    const prose = 'Bouchère - Boucher / Charcutière - Charcutier avec expérience en magasin.';
+    const html = '<p>Programme : 1) Analyser 2) Réparer</p><ul><li>Contrôler</li></ul>';
+    const prepare = (text: string) => buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' }).request;
+    expect(prepare(prose).text).toBe(prose);
+    expect(prepare(html).text).toBe(html);
+    for (const delimiter of [')', '.']) {
+      const prepared = prepare('Ablauf: 1' + delimiter + ' Anlagen testen 2' + delimiter + ' Berichte schreiben');
+      expect(prepared.text).toBe('Ablauf:\n1' + delimiter + ' Anlagen testen\n2' + delimiter + ' Berichte schreiben');
+      const { responses } = runArgosWorker([prepared]);
+      expect(countListItems(responses[0].text)).toBe(2);
+    }
+  });
+
+  it.each([
+    ['1. Alpha 2. Beta', '1. Alpha\n2. Beta'],
+    ['3) Anlagen testen 4) Berichte schreiben', '3) Anlagen testen\n4) Berichte schreiben'],
+    ['Requisiti: 3. Alpha 4. Beta', 'Requisiti:\n3. Alpha\n4. Beta'],
+  ])('expands exactly two numbered entries in %s', (source, expected) => {
+    const { request } = buildMopupRequest({ id: 'list', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(expected);
+    expect(countListItems(source)).toBe(2);
+    expect(countListItems(runArgosWorker([request]).responses[0].text)).toBe(2);
+  });
+
+  it('passes a numbered list with a month-based compound to Argos as separate entries', () => {
+    const source = 'Plan: 1. Vorbereitung 2. März-Launch 3. Abschluss';
+    const { request } = buildMopupRequest({ id: 'list', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe('Plan:\n1. Vorbereitung\n2. März-Launch\n3. Abschluss');
+    expect(countListItems(source)).toBe(3);
+    const { calls, responses } = runArgosWorker([request]);
+    expect(calls).toEqual(['Plan:', 'Vorbereitung', 'März-Launch', 'Abschluss']);
+    expect(countListItems(responses[0].text)).toBe(3);
+  });
+
+  it.each([
+    'Termine: 1. bis einschließlich 2. Dezember',
+    '1. Dezember bis 2. Januar',
+    'Termine: 3. Dezember bis 4. Januar',
+  ])('keeps the ordinal date range %s inline', (source) => {
+    const { request } = buildMopupRequest({ id: 'list', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(source);
+  });
+
+  it.each([
+    'Termine: 1. Januar (Frist Ende) und 2. Februar (Beginn)',
+    'Termine: 3. Dezember im Betrieb und 4. Januar im Büro',
+    'Termine: 1. Januar, Frist Ende, und 2. Februar, Beginn',
+  ])('passes annotated dates to Argos as one translation unit: %s', (source) => {
+    const { request } = buildMopupRequest({ id: 'dates', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(source);
+    const { calls, responses } = runArgosWorker([request]);
+    expect(calls).toEqual([source]);
+    expect(countListItems(responses[0].text)).toBe(countListItems(source));
+  });
+
+  it.each(['24. & 31.', '1. & 2.', '1. und 2.'])('keeps the dates %s in the same prose line', (dates) => {
+    const text = '• Einsatz am ' + dates + ' Dezember im Betrieb';
+    const { request } = buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(text);
+  });
+
+  it.each(['und', '&'])('keeps a date introduced by a colon and joined by %s on one line', (joiner) => {
+    const text = '• Termine: 1. ' + joiner + ' 2. Dezember';
+    const { request } = buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(text);
   });
 });

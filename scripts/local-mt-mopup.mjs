@@ -82,7 +82,7 @@ import {
   normalizeProtectedTokenSentinels,
 } from './lib/translation-glossary.mjs';
 import { buildTrafficPriority, formatPriorityReport, isFreshJob, TRAFFIC_SOURCE_PATH } from './lib/job-traffic-priority.mjs';
-import { isModelMetaAnswer, isStructureFlattenedCopy, MIN_TITLE_CHARS } from './lib/translation-quality.mjs';
+import { expandInlineListEntries, isModelMetaAnswer, isStructureFlattenedCopy, MIN_TITLE_CHARS } from './lib/translation-quality.mjs';
 import { isTranslationQueueStale } from './lib/translation-queue-age.mjs';
 import { translateWithLocalOpusMt } from './lib/local-opus-mt.mjs';
 import {
@@ -481,12 +481,16 @@ function normalizeArgosText(text, from, field) {
     : text;
 }
 
+function prepareArgosRequestText(text, from, field) {
+  return field === 'description' ? expandInlineListEntries(text) : normalizeArgosText(text, from, field);
+}
+
 /**
  * @returns {{ request: {id: string, text: string, from: string, to: string},
  *             protectedTokens: Array }}
  */
 export function buildMopupRequest({ id, text, from, to, field = 'title' }) {
-  const sourceText = normalizeArgosText(text, from, field);
+  const sourceText = prepareArgosRequestText(text, from, field);
   const { text: masked, tokens: protectedTokens } = maskProtectedTokens(sourceText);
   return { request: { id, text: masked, from, to }, protectedTokens };
 }
@@ -854,7 +858,7 @@ export function queueableMopupSlots(job, slots, negativeCache, now = Date.now())
     const srcLang = mopupSourceLang(job, field);
     const text = field === 'title' ? sourceTitle : sourceDesc;
     if (!text) return false;
-    const normalizedText = normalizeArgosText(text, srcLang, field);
+    const normalizedText = prepareArgosRequestText(text, srcLang, field);
     const existing = field === 'title'
       ? String(tbl[locale] || '').trim()
       : String(dbl[locale] || '').trim();
@@ -1642,7 +1646,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
       const srcLang = field === 'title' ? titleSrcLang : descriptionSrcLang;
       const text = field === 'title' ? sourceTitle : sourceDesc;
       if (!text) continue;
-      const normalizedText = normalizeArgosText(text, srcLang, field);
+      const normalizedText = prepareArgosRequestText(text, srcLang, field);
       const existing = field === 'title'
         ? String(tbl[locale] || '').trim()
         : String(dbl[locale] || '').trim();
