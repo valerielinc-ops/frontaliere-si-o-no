@@ -553,6 +553,13 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     reason: 'il test crea le slice data/jobs/by-crawler solo sotto mkdtemp e passa quella root sintetica al loader; non legge le slice vive del checkout',
   },
   {
+    file: 'tests/article-locale-page-emission.test.ts',
+    roots: ['packages/articles/content/', 'services/locales/'],
+    since: '2026-12-06',
+    evidence: 'review',
+    reason: 'the page-emission cases build their registry, slugs and bodies in mkdtemp roots; the checkout read is one contract check, that each id of the closed legacy list (engine/shared/legacy-fallback-body-articles.json) is in blog-articles-data and owns no body, skipped where content/ is not materialized',
+  },
+  {
     file: 'tests/sync-published-blog-covers.test.ts',
     roots: ['packages/articles/content/'],
     since: '2026-10-08',

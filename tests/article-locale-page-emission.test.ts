@@ -28,7 +28,10 @@ import {
 import { readBlogUrlSlugs } from '../packages/articles/engine/shared/articleReaders';
 import {
   isArticleLocaleEmitted,
+  isArticleLocalePageEmitted,
+  parseLegacyFallbackBodyArticles,
   readArticleBodyIds,
+  readLegacyFallbackBodyArticleIds,
 } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import {
   ARTICLE_SECTION_CORE_ALL,
@@ -207,6 +210,78 @@ describe('an article with no body in any language', () => {
     const bodyIds = readArticleBodyIds(fs, path, path.join(rootDir, 'services/locales/blog-body'));
     const row = ORPHAN.slugs;
     expect(LOCALES.map((l) => isArticleLocaleEmitted(row, l, ORPHAN.id, bodyIds))).toEqual([true, false, false, false]);
+  });
+});
+
+const LEGACY_IDS = ['permesso-g-pro-contro-2026', 'iniziativa-salari-ticino', 'cantieri-traffico-a9-ticino'];
+
+describe('the closed legacy list: no body in any language, served by the fallback renderer', () => {
+  const ids = (it: string[], en: string[], de: string[], fr: string[]) => ({
+    it: new Set(it), en: new Set(en), de: new Set(de), fr: new Set(fr),
+  });
+  const LEGACY: FixtureArticle = {
+    id: LEGACY_IDS[2],
+    date: '2026-11-06',
+    slugs: { it: 'a9-it', en: 'a9-en', de: 'a9-de', fr: 'a9-fr' },
+    bodies: [],
+  };
+
+  it('the file holds the three articles, each with a reason', () => {
+    expect([...readLegacyFallbackBodyArticleIds()].sort()).toEqual([...LEGACY_IDS].sort());
+    const raw = fs.readFileSync(
+      path.resolve(__dirname, '../packages/articles/engine/shared/legacy-fallback-body-articles.json'), 'utf8',
+    );
+    for (const row of JSON.parse(raw).articles) expect(row.reason.length, row.id).toBeGreaterThan(20);
+  });
+
+  it('validates the file: array, id and reason on every row, no duplicates', () => {
+    expect(() => parseLegacyFallbackBodyArticles('{}')).toThrow(/articles/);
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"a"}]}')).toThrow(/id\/reason/);
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"a","reason":"x"},{"id":"a","reason":"y"}]}')).toThrow(/duplicate/);
+    expect([...parseLegacyFallbackBodyArticles('{"articles":[{"id":"a","reason":"x"}]}')]).toEqual(['a']);
+  });
+
+  it('a legacy article with no body follows the slug in every language; another one does not', () => {
+    const row = { it: 'a-it', en: 'a-en', de: 'a-de', fr: 'a-fr' };
+    const full = ids(['b'], ['b'], ['b'], ['b']);
+    const legacy = new Set(['a']);
+    for (const locale of LOCALES) {
+      expect(isArticleLocaleEmitted(row, locale, 'a', full, legacy), `legacy ${locale}`).toBe(true);
+    }
+    expect(LOCALES.map((l) => isArticleLocaleEmitted(row, l, 'a', full, new Set()))).toEqual([true, false, false, false]);
+    // The list never lends a slug that is not there.
+    expect(isArticleLocaleEmitted({ it: 'a-it' }, 'de', 'a', full, legacy)).toBe(false);
+    expect(isArticleLocalePageEmitted('a-de', false, true, true)).toBe(true);
+    expect(isArticleLocalePageEmitted(undefined, false, true, true)).toBe(false);
+    expect(isArticleLocalePageEmitted('a-de', false, true)).toBe(false);
+  });
+
+  it('through the real list: pages in four languages for the legacy article, only Italian for the others', async () => {
+    const rootDir = makeRoot([ALPHA, LEGACY, ORPHAN]);
+    const result = await renderArticlePages({ rootDir, distDir: path.join(rootDir, 'dist'), section: 'frontaliere' });
+    const pathsOf = (id: string) => Object.keys(result.entries.find((entry) => entry.articleId === id)!.paths).sort();
+    expect(pathsOf(LEGACY.id)).toEqual(['de', 'en', 'fr', 'it']);
+    expect(pathsOf(ORPHAN.id)).toEqual(['it']);
+    expect(pathsOf(ALPHA.id)).toEqual(['de', 'en', 'fr', 'it']);
+    const ticker = computeTickerArticles(fs, path, rootDir, [
+      { id: ORPHAN.id, date: ORPHAN.date }, { id: LEGACY.id, date: LEGACY.date }, { id: ALPHA.id, date: ALPHA.date },
+    ] as never, { hubLocales: LOCALES });
+    expect(ticker.map((item) => item.id)).toEqual([LEGACY.id, ALPHA.id]);
+  }, 120_000);
+
+  const root = path.resolve(__dirname, '..');
+  const registry = path.join(root, 'packages/articles/content/blog-articles-data.ts');
+  const bodyRoot = path.join(root, 'packages/articles/content/blog-body');
+  const hasRealData = fs.existsSync(registry) && fs.existsSync(path.join(bodyRoot, 'it'))
+    && fs.readdirSync(path.join(bodyRoot, 'it')).length > 1000;
+
+  it.skipIf(!hasRealData)('real data: every listed id is in the registry and has no body in any language', () => {
+    const source = fs.readFileSync(registry, 'utf8');
+    const bodies = readArticleBodyIds(fs, path, bodyRoot);
+    for (const id of readLegacyFallbackBodyArticleIds()) {
+      expect(source, `${id} in blog-articles-data`).toContain(`'${id}'`);
+      for (const locale of LOCALES) expect(bodies[locale].has(id), `${id} has a ${locale} body: take it off the list`).toBe(false);
+    }
   });
 });
 

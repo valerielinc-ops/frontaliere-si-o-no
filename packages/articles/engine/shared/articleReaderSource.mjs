@@ -9,6 +9,7 @@
  * keys, calls, spreads and partial dynamic values fail closed.
  */
 
+import nodeFs from 'node:fs';
 import {
   findTopLevelVariable,
   isObjectLiteral,
@@ -161,9 +162,12 @@ export function isArticleLocalePublished(row, locale) {
  * A slug whose body is missing is not published: the page would carry the
  * Italian text under another language's URL, so it is not emitted at all.
  *
- * The slug alone answers only for a tree that carries no body at all
+ * The slug alone answers only for (a) a tree that carries no body at all
  * (`treeHasBodies` false: a checkout without the corpus bodies, which cannot
- * judge). Once the tree holds bodies it is judged complete, and an article
+ * judge) and (b) an article of the closed legacy list
+ * ({@link readLegacyFallbackBodyArticleIds}): no body in any language, served
+ * by the fallback renderer, whose live pages are not removed by this rule.
+ * Once the tree holds bodies it is judged complete, and any other article
  * without its own body in the locale has no page, whatever the other locales
  * hold, even when it has no body in ANY locale. A locale directory that is
  * missing while the others are present is a defect to see, not a reason to
@@ -177,11 +181,55 @@ export function isArticleLocalePublished(row, locale) {
  * @param {string | undefined} slug the locale's slug from the article's row
  * @param {boolean} hasLocaleBody the article owns a body in this locale
  * @param {boolean} treeHasBodies the tree owns at least one body, in any locale
+ * @param {boolean} [isLegacyFallback] the article is in the closed legacy list
  * @returns {boolean}
  */
-export function isArticleLocalePageEmitted(slug, hasLocaleBody, treeHasBodies) {
+export function isArticleLocalePageEmitted(slug, hasLocaleBody, treeHasBodies, isLegacyFallback = false) {
   if (typeof slug !== 'string' || slug.trim().length === 0) return false;
-  return hasLocaleBody || !treeHasBodies;
+  return hasLocaleBody || !treeHasBodies || isLegacyFallback;
+}
+
+export const LEGACY_FALLBACK_BODY_ARTICLES_FILENAME = 'legacy-fallback-body-articles.json';
+
+/**
+ * @param {string} raw content of `legacy-fallback-body-articles.json`
+ * @returns {ReadonlySet<string>} the article ids
+ */
+export function parseLegacyFallbackBodyArticles(raw) {
+  const parsed = JSON.parse(raw);
+  if (!parsed || !Array.isArray(parsed.articles)) {
+    throw new Error('legacy-fallback-body-articles: missing the `articles` array');
+  }
+  const ids = new Set();
+  for (const row of parsed.articles) {
+    if (typeof row?.id !== 'string' || !row.id.trim() || typeof row?.reason !== 'string' || !row.reason.trim()) {
+      throw new Error(`legacy-fallback-body-articles: row without id/reason: ${JSON.stringify(row)}`);
+    }
+    if (ids.has(row.id)) throw new Error(`legacy-fallback-body-articles: duplicate id ${row.id}`);
+    ids.add(row.id);
+  }
+  return ids;
+}
+
+/** @type {ReadonlySet<string> | undefined} */
+let legacyFallbackIds;
+
+/**
+ * The closed list of legacy articles (no body in any language, served by the
+ * fallback renderer), read once per process from the file next to this module
+ * (`engine/shared/` in the corpus, `packages/articles/engine/shared/` in the
+ * site). An absent file is an empty list; a present but malformed one throws,
+ * because an empty list would silently take live pages away.
+ *
+ * @returns {ReadonlySet<string>}
+ */
+export function readLegacyFallbackBodyArticleIds() {
+  if (legacyFallbackIds) return legacyFallbackIds;
+  const file = new URL(LEGACY_FALLBACK_BODY_ARTICLES_FILENAME, import.meta.url);
+  legacyFallbackIds = nodeFs.existsSync(file)
+    ? parseLegacyFallbackBodyArticles(nodeFs.readFileSync(file, 'utf-8'))
+    : new Set();
+  return legacyFallbackIds;
 }
 
 /** `<root>/<locale>` listings already read, keyed by body root. */
@@ -259,7 +307,9 @@ export function readArticleBodyIds(fs, path, bodyRoot) {
  *   judged against `bodyIds`. A tree without any body (sparse checkout) cannot
  *   be judged and keeps the slug-only answer; a tree with bodies is complete,
  *   so an article missing from the locale's set has no page, including an
- *   article with no body in any locale.
+ *   article with no body in any locale. The one exception is the closed
+ *   legacy list ({@link readLegacyFallbackBodyArticleIds}): those articles
+ *   follow the slug in every language, as they do today.
  *
  * Every build of the site and of the corpus runs on a body tree that is either
  * complete or absent (full checkout, corpus overlay, sparse checkout without
@@ -273,9 +323,10 @@ export function readArticleBodyIds(fs, path, bodyRoot) {
  * @param {string} locale
  * @param {string} articleId
  * @param {ArticleBodyIds} bodyIds
+ * @param {ReadonlySet<string>} [legacyIds] the closed legacy list (default: the file)
  * @returns {boolean}
  */
-export function isArticleLocaleEmitted(row, locale, articleId, bodyIds) {
+export function isArticleLocaleEmitted(row, locale, articleId, bodyIds, legacyIds = readLegacyFallbackBodyArticleIds()) {
   if (!row) return true;
   if (!isArticleLocalePublished(row, locale)) return false;
   if (locale === 'it') return true;
@@ -283,5 +334,6 @@ export function isArticleLocaleEmitted(row, locale, articleId, bodyIds) {
     row[locale],
     Boolean(bodyIds[/** @type {'en' | 'de' | 'fr'} */ (locale)]?.has(articleId)),
     LOCALES.some((l) => (bodyIds[l]?.size ?? 0) > 0),
+    legacyIds.has(articleId),
   );
 }
