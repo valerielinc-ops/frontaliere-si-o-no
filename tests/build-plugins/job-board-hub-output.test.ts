@@ -1,5 +1,5 @@
 import { SECTOR_HUB_SLUG } from '../../build-plugins/jobSectorLanding';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,8 +11,10 @@ import { normalizeCitySlug } from '../../build-plugins/shared/cantonCities';
 import { employerProfilePagesPlugin } from '../../build-plugins/employerProfilePagesPlugin';
 import { localeJobsSplitPlugin } from '../../build-plugins/localeJobsSplitPlugin';
 import { getActiveJobCountsByLocale } from '../../build-plugins/jobBoardSeo';
-import { resolveCantonSection as buildCantonAwareSection } from '../../build-plugins/shared/cantonSection';
+import { AGGREGATE_KEY, resolveCantonSection as buildCantonAwareSection } from '../../build-plugins/shared/cantonSection';
+import { GSC_DEMAND_MIN_IMPRESSED_PATHS } from '../../build-plugins/shared/trafficEvidenceFilter';
 import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
+import { EXPIRED_JOB_EDGE_DATASET_PREFIX, expiredJobEdgeShardId } from '../../scripts/lib/expired-job-edge-dataset.mjs';
 import { selectJobBoardInventory } from '../../services/jobBoardInventory';
 import { runActiveJobPostingCoverageGate } from '../../scripts/ci/assert-active-jobposting-coverage.mjs';
 import { buildJobBoardListingMetadata } from '../../services/seo/jobBoardListingMetadata';
@@ -55,7 +57,17 @@ const archiveRecord = (id: string, overrides: Record<string, unknown> = {}) => (
   crawledAt: archiveDates.crawled, expiredAt: archiveDates.expired, ...overrides,
 });
 const noPostingDates = { datePosted: undefined, postedDate: undefined, crawledAt: undefined, expiredAt: undefined };
+const edgeArchiveTitle = 'Coordinatore dell’archivio logistico';
+const edgeArchiveDetail = 'Conservare il registro delle consegne originali.';
+const edgeArchive = archiveRecord('archived-edge-position', {
+  title: edgeArchiveTitle, titleByLocale: {},
+  description: `${semanticDescription} ${edgeArchiveDetail}`, descriptionByLocale: {},
+  datePosted: daysAgo(60), postedDate: daysAgo(60), crawledAt: daysAgo(45), expiredAt: daysAgo(40),
+});
+const edgeCanonicalPath = archivePath('it', edgeArchive.id);
+const edgeTrackingPath = `${hubPath('it', AGGREGATE_KEY)}${edgeArchive.slug}/`;
 const archivedJobs = [
+  edgeArchive,
   archiveRecord('archived-audit-position'),
   archiveRecord('archived-unverified', { postingDateSource: 'unknown' }),
   archiveRecord('archived-crawl-only', { ...noPostingDates, crawledAt: archiveDates.crawled }),
@@ -109,7 +121,10 @@ beforeAll(async () => {
   ] }));
   writeAllKnownJobSlugs(Object.fromEntries([
     ...archivedJobs.map(({ slug }) => [slug,
-      Object.fromEntries(locales.map((locale) => [locale, `${hubPath(locale, 'TI')}${slug}`])),
+      Object.fromEntries(locales.map((locale) => [
+        locale,
+        slug === edgeArchive.slug && locale === 'it' ? edgeTrackingPath : `${hubPath(locale, 'TI')}${slug}`,
+      ])),
     ]),
     // The historical registry can retain a former canton section while the
     // current snapshot already places the job in ZH. Canton archive cards must
@@ -117,11 +132,26 @@ beforeAll(async () => {
     ['snapshot-zh-0', Object.fromEntries(locales.map((locale) => [locale, `${hubPath(locale, 'TI')}snapshot-zh-0/`]))],
   ]), root);
   fs.writeFileSync(path.join(root, 'data/expired-jobs.json'), JSON.stringify(archivedJobs));
+  fs.writeFileSync(path.join(root, 'data/evidence-index.json'), JSON.stringify({
+    windowDays: 90,
+    gsc: { pages: Object.fromEntries(Array.from({ length: GSC_DEMAND_MIN_IMPRESSED_PATHS }, (_, i) => [`/impressed-${i}/`, 1])) },
+    expiredJobGa4Traffic: {
+      generatedAt: daysAgo(0),
+      dateRange: { startDate: daysAgo(90).slice(0, 10), endDate: daysAgo(1).slice(0, 10) },
+      pages: {},
+      coverage: { complete: true, returnedRows: 0, reportedRows: 0 },
+    },
+  }));
   coverageSidecar = path.join(root, 'jobposting-coverage.json');
   process.env.JOBPOSTING_COVERAGE_OUT = coverageSidecar;
   await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
   (localeJobsSplitPlugin(root).closeBundle as () => void)();
-  await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+  vi.stubEnv('EXPIRED_JOB_EDGE_SECTIONS', 'ticino');
+  try {
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+  } finally {
+    vi.unstubAllEnvs();
+  }
   emitSeoHubs({ rootDir: root, distDir: path.join(root, 'dist'), fs, np: path, entryJs: '/assets/index-test.js', entryCss: '', hasSpaBundle: false, qw: (file, html) => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, html);
@@ -145,6 +175,19 @@ function allTypes(value: any): string[] {
 }
 
 describe('job-board emitted output', () => {
+  it('self-heals the verified tracking route when its canonical archive is served at the edge', () => {
+    const edgeDir = path.join(root, 'dist', EXPIRED_JOB_EDGE_DATASET_PREFIX, 'it');
+    const manifest = JSON.parse(fs.readFileSync(path.join(edgeDir, 'manifest.json'), 'utf8'));
+    expect(manifest.activeSections).toContain('ticino');
+    const shard = JSON.parse(fs.readFileSync(path.join(edgeDir, manifest.generation, `${expiredJobEdgeShardId(edgeCanonicalPath)}.json`), 'utf8'));
+    expect(shard.pages[edgeCanonicalPath]?.title).toBe(edgeArchiveTitle);
+    expect(fs.existsSync(path.join(root, 'dist', edgeCanonicalPath, 'index.html'))).toBe(false);
+
+    const fallback = htmlDoc(edgeTrackingPath);
+    expect(fallback.querySelector('h1')?.textContent).toContain(edgeArchiveTitle);
+    expect(fallback.querySelector('[data-job-description-full]')?.textContent).toContain(edgeArchiveDetail);
+  });
+
   it.each(locales)('links the emitted TI company hub from the canton company index in %s', (locale) => {
     const index = htmlDoc(hubSlugFor('TI', locale, 'aziende'));
     const companyPrefix = { it: 'azienda', en: 'company', de: 'unternehmen', fr: 'entreprise' }[locale];
