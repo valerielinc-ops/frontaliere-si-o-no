@@ -434,11 +434,12 @@ function escapedRegExp(value) {
  * as one string as well; that may miss a real call, but can never turn prose into
  * completion evidence.
  */
-function maskNonExecutableJavaScript(source) {
+function maskNonExecutableJavaScript(source, { onStringLiteral } = {}) {
   const text = String(source || '');
   const out = text.split('');
   let state = 'code';
   let quote = '';
+  let literalStart = -1;
   let escaped = false;
   let regexClass = false;
 
@@ -531,8 +532,15 @@ function maskNonExecutableJavaScript(source) {
           }
         }
       } else if (ch === quote) {
+        onStringLiteral?.({
+          start: literalStart,
+          end: i + 1,
+          quote,
+          raw: text.slice(literalStart + 1, i),
+        });
         state = 'code';
         quote = '';
+        literalStart = -1;
       }
       continue;
     }
@@ -556,6 +564,7 @@ function maskNonExecutableJavaScript(source) {
       blank(i);
       state = ch === '`' ? 'template' : 'string';
       quote = ch;
+      literalStart = i;
       escaped = false;
     }
   }
@@ -589,6 +598,87 @@ function isInsideTypeDeclaration(source, index) {
   return false;
 }
 
+function nearestOpenBrace(source, index) {
+  let depth = 0;
+  for (let i = index - 1; i >= 0; i -= 1) {
+    if (source[i] === '}') depth += 1;
+    else if (source[i] === '{') {
+      if (depth === 0) return i;
+      depth -= 1;
+    }
+  }
+  return -1;
+}
+
+function matchingArrayEnd(source, openIndex) {
+  let depth = 0;
+  for (let i = openIndex; i < source.length; i += 1) {
+    if (source[i] === '[') depth += 1;
+    else if (source[i] === ']') {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function isTopLevelCodePosition(source, index) {
+  let depth = 0;
+  for (let i = 0; i < index; i += 1) {
+    if (source[i] === '{') depth += 1;
+    else if (source[i] === '}') depth -= 1;
+  }
+  return depth === 0;
+}
+
+function operationalLoopClockEntriesArray(source) {
+  const exportedTable = /\bexport\s+const\s+LOOP_CLOCK_ENTRIES\s*=\s*Object\.freeze\s*\(\s*([A-Za-z_$][\w$]*)\.map\s*\(/u.exec(source);
+  if (!exportedTable) return null;
+
+  const entriesName = exportedTable[1];
+  const declaration = new RegExp(`\\bconst\\s+${escapedRegExp(entriesName)}\\s*=\\s*\\[`, 'gu');
+  for (const match of source.matchAll(declaration)) {
+    const declarationStart = match.index ?? 0;
+    if (!isTopLevelCodePosition(source, declarationStart)) continue;
+    const openIndex = declarationStart + match[0].lastIndexOf('[');
+    const closeIndex = matchingArrayEnd(source, openIndex);
+    if (closeIndex >= 0) return { openIndex, closeIndex };
+  }
+  return null;
+}
+
+function isDirectArrayElementObject(source, arrayRange, objectStart) {
+  if (objectStart <= arrayRange.openIndex || objectStart >= arrayRange.closeIndex) return false;
+  let bracketDepth = 0;
+  let braceDepth = 0;
+  let parenDepth = 0;
+  for (let i = arrayRange.openIndex + 1; i < objectStart; i += 1) {
+    if (source[i] === '[') bracketDepth += 1;
+    else if (source[i] === ']') bracketDepth -= 1;
+    else if (source[i] === '{') braceDepth += 1;
+    else if (source[i] === '}') braceDepth -= 1;
+    else if (source[i] === '(') parenDepth += 1;
+    else if (source[i] === ')') parenDepth -= 1;
+  }
+  if (bracketDepth !== 0 || braceDepth !== 0 || parenDepth !== 0) return false;
+
+  let previous = objectStart - 1;
+  while (previous > arrayRange.openIndex && /\s/u.test(source[previous])) previous -= 1;
+  return source[previous] === '[' || source[previous] === ',';
+}
+
+function isObjectLiteralOpeningBrace(source, index) {
+  const before = source.slice(0, index).trimEnd();
+  if (/(?:=|\(|\[|,)\s*$/u.test(before) || /\b(?:return|yield|default)\s*$/u.test(before)) {
+    return true;
+  }
+  // Nested object values follow a property colon. Require the containing brace
+  // itself to be an object literal so a labelled/block statement cannot satisfy it.
+  if (!/:\s*$/u.test(before)) return false;
+  const parent = nearestOpenBrace(source, index);
+  return parent >= 0 && isObjectLiteralOpeningBrace(source, parent);
+}
+
 function isDeclarationCall(source, nameStart, closeIndex) {
   const beforeName = source.slice(0, nameStart);
   if (/\bfunction\s*\*?\s*$/u.test(beforeName)) return true;
@@ -616,6 +706,36 @@ function isDeclarationCall(source, nameStart, closeIndex) {
  */
 function codeTokenMatches(content, token) {
   const emptyCall = /^([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\(\)$/u.exec(token);
+  const literalProperty = /^([A-Za-z_$][\w$]*)\s*:\s*(['"])([^'"\\\r\n]*)\2$/u.exec(token);
+  if (literalProperty) {
+    // Data tokens can include a string value. Keep the executable source masked,
+    // then pair only a real literal with its code-side object-property prefix.
+    // `workflow` is the only literal-valued key with a documented operational
+    // context today; other keys need their own consumer-specific discriminator.
+    const [, property, , value] = literalProperty;
+    if (property !== 'workflow') return false;
+
+    const stringLiterals = [];
+    const executable = maskNonExecutableJavaScript(content, {
+      onStringLiteral: (literal) => stringLiterals.push(literal),
+    });
+    // A workflow property is evidence only as a direct row in the array that
+    // LOOP_CLOCK_ENTRIES exports to the dispatcher. Same-shaped objects elsewhere
+    // in the source are examples or dead data, not proof of an active dispatch.
+    const loopClockArray = operationalLoopClockEntriesArray(executable);
+    if (!loopClockArray) return false;
+    const propertyPrefix = new RegExp(`(?:^|[,{])\\s*${escapedRegExp(property)}\\s*:\\s*$`, 'u');
+    for (const literal of stringLiterals) {
+      if (literal.raw !== value || literal.raw.includes('${')) continue;
+      const before = executable.slice(0, literal.start);
+      if (!propertyPrefix.test(before) || isInsideTypeDeclaration(executable, literal.start)) continue;
+      const openBrace = nearestOpenBrace(executable, literal.start);
+      if (openBrace < 0 || !isObjectLiteralOpeningBrace(executable, openBrace)) continue;
+      if (!isDirectArrayElementObject(executable, loopClockArray, openBrace)) continue;
+      return true;
+    }
+    return false;
+  }
   const executable = maskNonExecutableJavaScript(content);
   if (!emptyCall) return executable.includes(token);
   const callRe = new RegExp(`(^|[^A-Za-z0-9_$])${escapedRegExp(emptyCall[1])}\\s*\\(`, 'gu');
