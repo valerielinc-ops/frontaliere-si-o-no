@@ -889,7 +889,7 @@ describe('runner final guard across three application stages', () => {
       expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
     });
 
-    it.each(['', 'http://careers.oerlikon.com/job/senior-project-manager/2048/', moduleUrl])(
+    it.each(['', 'http://careers.oerlikon.com/job/senior-project-manager/2048/', moduleUrl, `${moduleUrl}#apply`])(
       'does not enter or recheck an unproven module without a safe posting (%s)',
       async (unavailablePosting) => {
         const f = fixture(posting, null, review, null, {

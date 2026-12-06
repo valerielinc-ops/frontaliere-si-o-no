@@ -1606,7 +1606,8 @@ function unprovenSuccessFactorsPostingEntryUrl({ applyUrl, postingUrl, postingRo
     const posting = new URL(String(postingUrl || ''));
     if (!isSecureOrLocalhostUrl(posting) || posting.username || posting.password) return '';
     if (successFactorsPostingRouteBound({ targetUrl: apply.href, applyUrl: apply.href, postingUrl: posting.href, postingRouteProof })) return null;
-    if (isSuccessFactorsCareerPath(posting.href)) return '';
+    if (isSuccessFactorsPortalUrl(posting)
+      && SUCCESS_FACTORS_CAREER_PATHS.has(posting.pathname.replace(/\/+$/, ''))) return '';
     return posting.href;
   } catch {
     return '';

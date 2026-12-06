@@ -52,10 +52,11 @@ describe('SuccessFactors Career Site Builder employer-domain posting entries', (
     ], { url: postingUrl.replace('990021', '990022') }), context)).toEqual([]);
   });
 
-  it('also requires the selected title or employer when no resolver route proof exists', () => {
+  it('requires resolver route proof even when the title and employer match the posting', () => {
     const noRouteProof = { applyUrl, postingUrl, job };
     const apply = { id: 'apply', text: 'Postuler »»', vacancyContext: 'Fictional Employer GmbH Customer Success Manager', chrome: true };
-    expect(applicationEntryControls(postingSnapshot([apply]), noRouteProof)).toEqual([apply]);
+    expect(applicationEntryControls(postingSnapshot([apply]), noRouteProof)).toEqual([]);
+    expect(applicationEntryControls(postingSnapshot([{ ...apply, href: postingUrl }]), noRouteProof)).toEqual([]);
     expect(applicationEntryControls(postingSnapshot([apply], {
       text: 'Another Employer\nOffice Coordinator',
       title: 'Another Employer careers',
