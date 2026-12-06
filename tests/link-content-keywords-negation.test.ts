@@ -37,6 +37,11 @@ describe('negated mentions do not become nav links', () => {
   });
 
   it.each([
+    ['it', 'Il rapporto non considera, secondo il Dr. Rossi, il costo della vita.'],
+    ['it', 'Il rapporto non quantifica, ad es. Il costo della vita a Lugano.'],
+    ['en', 'The report does not quantify, e.g. The cost of living in Lugano.'],
+    ['de', 'Der Bericht nennt keine Werte, z. B. Die Lebenshaltungskosten im Tessin.'],
+    ['fr', 'Le rapport ne chiffre pas, p. ex. Le coût de la vie à Lugano.'],
     ['it', 'Il rapporto non quantifica, ad es. il costo della vita a Lugano.'],
     ['it', 'Il costo della vita, ad es. non viene quantificato.'],
     ['en', 'The report does not quantify, e.g. the cost of living in Lugano.'],
@@ -59,6 +64,7 @@ describe('negated mentions do not become nav links', () => {
     'The report does not quantify e.g. The cost of living rose.',
     'The report does not quantify e.g. “The cost of living rose.”',
     'The report does not use the abbreviation “e.g.” The cost of living rose.',
+    'The report does not identify a Dr. The cost of living rose.',
     'The report does not mention IETC. The cost of living rose.',
   ])('lets the next sentence link: %s', (text) => {
     expect(ids(link(text, 'en'))).toEqual(['cost-of-living']);

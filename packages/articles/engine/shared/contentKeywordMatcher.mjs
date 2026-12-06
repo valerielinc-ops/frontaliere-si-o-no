@@ -120,6 +120,23 @@ const SENTENCE_STARTERS = {
   fr: new Set(['Le', 'La', 'Les', 'Un', 'Une', 'Ce', 'Cette', 'Ces', 'Il', 'Elle', 'Cependant']),
 };
 
+const PERSONAL_TITLE = /(?:^|[^\p{L}\p{M}\p{N}])(?:Dr|Prof|Dott|Dott\.ssa|Mr|Mrs|Ms|M|Mme)\.$/u;
+
+function isAbbreviationContinuation(before, tail, after, period, locale, exampleIndex) {
+  const continuation = tail.match(/^[^\S\r\n]*[(«“‘"']*([\p{L}\p{M}\p{N}]+)/u)?.[1];
+  if (!continuation) return false;
+  const sentenceStarter = SENTENCE_STARTERS[locale].has(continuation);
+  if (exampleIndex !== undefined) {
+    if (/^[\p{Ll}\p{N}]/u.test(continuation)) return true;
+    // A comma immediately before the example marker ties it to the clause.
+    // A quoted abbreviation can itself be the last word of the sentence.
+    const introducedByComma = /,[^\S\r\n]*$/u.test(before.slice(0, exampleIndex + 1));
+    return !sentenceStarter || (after === period + 1 && introducedByComma);
+  }
+  return after === period + 1 && PERSONAL_TITLE.test(before)
+    && /^[^\S\r\n]+\p{Lu}/u.test(tail) && !sentenceStarter;
+}
+
 function isAbbreviationPeriod(text, period, after, locale) {
   const introducing = INTRODUCING_ABBREVIATION[locale];
   if (!introducing) return false;
@@ -130,13 +147,8 @@ function isAbbreviationPeriod(text, period, after, locale) {
     const nextPart = tail.match(/^[^\S\r\n]+\p{L}{1,2}\./u)?.[0];
     if (nextPart && introducing.test(before + nextPart)) return true;
   }
-  if (introducing.test(before)) {
-    // The boundary scan has already advanced past closing quotes/parentheses.
-    const continuation = tail.match(/^[^\S\r\n]*[(«“‘"']*([\p{L}\p{N}]+)/u)?.[1];
-    if (!continuation) return false;
-    if (/^\p{Ll}/u.test(continuation) || /^\p{N}/u.test(continuation)) return true;
-    return !SENTENCE_STARTERS[locale].has(continuation);
-  }
+  const example = introducing.exec(before);
+  if (isAbbreviationContinuation(before, tail, after, period, locale, example?.index)) return true;
   return LIST_ABBREVIATION[locale].test(before) && /^[^\S\r\n]*\p{Ll}/u.test(tail);
 }
 
