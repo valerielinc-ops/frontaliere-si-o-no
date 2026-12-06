@@ -85,6 +85,16 @@ export default meta;
 export default body;
 `,
     );
+    // Beta owns a body too: an article with no body in any language is not a page
+    // in a tree that carries bodies, so the fixture must say it is complete.
+    fs.writeFileSync(
+      path.join(bodyDir, 'beta.ts'),
+      `const body: Record<string, string> = {
+ 'blog.article.beta.body1': 'Beta body text in ${locale}, long enough to clear the fifty character minimum.',
+};
+export default body;
+`,
+    );
   }
 
   return root;
