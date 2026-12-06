@@ -162,7 +162,7 @@ describe('cf-purge-cache.mjs as a process (fake fetch)', () => {
           CF_ZONE_ID: zoneId,
           CF_PURGE_ZONE_WIDE: '1',
           ...(options.settle === undefined ? {} : { CF_PURGE_SETTLE_MS: options.settle }),
-          FAKE_CF_TIMERS: timers,
+          ...(name.startsWith('settle-') ? { FAKE_CF_TIMERS: timers } : {}),
           FAKE_CF_PLAN: JSON.stringify(plan),
           FAKE_CF_LOG: log,
         },
