@@ -136,6 +136,15 @@ describe('isArticleLocaleEmitted · the one rule', () => {
     expect(isArticleLocaleEmitted({ it: 'a-it', de: '  ' }, 'de', 'a', ids(['a'], [], ['a'], []))).toBe(false);
   });
 
+  it('a body in any locale proves the bodies are present: the slug-only fallback does not apply', () => {
+    // EN body, no IT and no FR body: the FR slug has no page behind it.
+    const bodies = ids([], ['a'], [], []);
+    expect(isArticleLocaleEmitted({ en: 'a-en', fr: 'a-fr' }, 'fr', 'a', bodies)).toBe(false);
+    expect(isArticleLocaleEmitted({ en: 'a-en', fr: 'a-fr' }, 'en', 'a', bodies)).toBe(true);
+    // No body of this article anywhere (sparse tree, other articles present): slug-only.
+    expect(isArticleLocaleEmitted({ it: 'a-it', fr: 'a-fr' }, 'fr', 'a', ids(['b'], ['b'], ['b'], ['b']))).toBe(true);
+  });
+
   it('keeps the historical answers: no row lists, Italian needs no body, an empty tree judges by the slug', () => {
     expect(isArticleLocaleEmitted(undefined, 'de', 'a', ids([], [], [], []))).toBe(true);
     expect(isArticleLocaleEmitted(row, 'it', 'a', ids([], [], [], []))).toBe(true);

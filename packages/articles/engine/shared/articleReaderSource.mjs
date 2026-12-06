@@ -221,7 +221,8 @@ export function readArticleBodyIds(fs, path, bodyRoot) {
  *
  * `bodyIds` is required: a caller that has no body availability must read it
  * ({@link readArticleBodyIds}) instead of falling back to the slug alone. Only
- * an empty availability (no body in the tree at all) degrades to slug-only.
+ * an availability without any body of this article (no locale at all)
+ * degrades to slug-only.
  *
  * @param {Partial<Record<string, string>> | undefined} row
  * @param {string} locale
@@ -233,9 +234,14 @@ export function isArticleLocaleEmitted(row, locale, articleId, bodyIds) {
   if (!row) return true;
   if (!isArticleLocalePublished(row, locale)) return false;
   if (locale === 'it') return true;
+  // The slug-only fallback is for a tree that carries none of this article's
+  // bodies (sparse or partial checkout). A body in ANY locale proves the
+  // article's bodies are present here, so the locale's own body is then
+  // required: an EN body without the IT one must not let an FR slug through.
+  const bodyPresent = LOCALES.some((l) => Boolean(bodyIds[l]?.has(articleId)));
   return isArticleLocalePageEmitted(
     row[locale],
-    Boolean(bodyIds.it?.has(articleId)),
+    bodyPresent,
     Boolean(bodyIds[/** @type {'en' | 'de' | 'fr'} */ (locale)]?.has(articleId)),
   );
 }
