@@ -166,6 +166,30 @@ describe('relevance: specific subject, not the skeleton of a templated title', (
     expect(pickCrossSectionRelated({ ...cantonSource, excerpt: cantonSource.title }, copies)).toEqual([]);
   });
 
+  it('uses excerpt corroboration when a two-document pool filters shared context', () => {
+    const source: CrossSectionSource = {
+      articleId: 'src', section: 'svizzera', locale: 'it',
+      title: 'Cassa malati in Ticino: scegliere la franchigia',
+      excerpt: 'Rimborso e fisioterapia aiutano a confrontare i premi annuali.',
+    };
+    const reducedPool = [
+      national({
+        articleId: 'pool-health-1', section: 'frontaliere', href: '/blog/health-1/',
+        title: 'Cassa malati frontalieri: franchigia e premio nel 2027',
+      }),
+      national({
+        articleId: 'pool-health-2', section: 'canton-ti', href: '/blog/health-2/',
+        title: 'Cassa malati in Ticino: confronto della franchigia',
+      }),
+    ];
+    reducedPool[0].locales.it!.excerpt = 'Rimborso e fisioterapia per cure e premi annuali.';
+    reducedPool[1].locales.it!.excerpt = 'Rimborso e fisioterapia durante le cure e il confronto dei premi.';
+
+    const links = pickCrossSectionRelated(source, reducedPool);
+    expect(links).toHaveLength(2);
+    expect(links.map((link) => link.articleId)).toEqual(expect.arrayContaining(['pool-health-1', 'pool-health-2']));
+  });
+
   it('does not count a word covered by a title entity as independent excerpt evidence', () => {
     const copies = Array.from({ length: 5 }, (_, i) => national({
       articleId: `health-${i}`, href: `/blog/health-${i}/`,

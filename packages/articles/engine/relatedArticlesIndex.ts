@@ -685,10 +685,12 @@ export function pickCrossSectionRelated(
   for (const id of sourceProfile.entities.keys()) for (const at of index.postings.get(`e:${id}`) ?? []) touched.add(at);
   for (const token of specific.keys()) for (const at of index.postings.get(`t:${token}`) ?? []) touched.add(at);
 
-  const sourceTitleTokens = index.repeatedHeadline ? new Set(tokenize(source.title)) : null;
-  const independentSourceTerms = sourceTitleTokens
+  const excerptFallbackTitleTokens = index.repeatedHeadline || index.docs.length <= 2
+    ? new Set(tokenize(source.title))
+    : null;
+  const independentSourceTerms = excerptFallbackTitleTokens
     ? [...profileOf(source.locale, { title: '', excerpt: source.excerpt }).contextTokens]
-      .filter((token) => !sourceTitleTokens.has(token))
+      .filter((token) => !excerptFallbackTitleTokens.has(token))
     : [];
   const scored: Array<CrossSectionLink & { date: string }> = [];
   for (const at of touched) {
@@ -697,9 +699,9 @@ export function pickCrossSectionRelated(
     let result = scoreSharedKeywords(sourceProfile, profile);
     if (!passesCrossSectionFloor(result)) {
       if (independentSourceTerms.length === 0 || !version.excerpt || !result.titleEntity) continue;
-      // Repeated identical headlines alone cannot distinguish a template from
-      // a genuinely shared topic. Require a shared term in both excerpts
-      // outside those headlines, as well as an entity in both titles.
+      // A small pool can filter all of its shared context just like a repeated
+      // headline can. Require a shared term in both excerpts outside the
+      // headlines, as well as an entity in both titles.
       const targetExcerpt = profileOf(source.locale, { title: '', excerpt: version.excerpt });
       const targetTitleTokens = new Set(tokenize(version.title));
       const corroborated = independentSourceTerms.some((token) =>
