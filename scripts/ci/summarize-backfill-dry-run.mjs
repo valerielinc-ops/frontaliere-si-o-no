@@ -155,6 +155,7 @@ export function summarizeBackfillDryRun({
   const expected = uniqueStrings(expectedKeys, 'expectedKeys', errors);
   const expectedSet = new Set(expected);
   if (expectedSet.size !== expected.length) errors.push('expectedKeys contains duplicates');
+  if (expected.length === 0) errors.push('expected workset is empty');
 
   if (!Array.isArray(reports)) errors.push('reports must be an array');
   const reportByKey = new Map();

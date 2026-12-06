@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { processSlice } from '../scripts/backfill-expired-from-history.mjs';
+import { processSlice, routeOwnerIdentity } from '../scripts/backfill-expired-from-history.mjs';
 
 // A defective collapse: it silently discards an already-served record.
 vi.mock('../scripts/lib/expired-jobs-archive.mjs', async (importOriginal) => {
@@ -74,5 +74,22 @@ describe('history backfill: route-loss refusal', () => {
       vi.restoreAllMocks();
       rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe('history backfill: route-owner evidence', () => {
+  it('requires a company scope for bare IDs and rejects ambiguous identities', () => {
+    expect(routeOwnerIdentity({ id: 'posting-1' })).toBeNull();
+    expect(routeOwnerIdentity({ id: 'posting-1', companyKey: 'acme' })).toContain('acme');
+    expect(routeOwnerIdentity(
+      { id: 'posting-1', companyKey: 'acme' },
+      (identity) => identity === 'id:posting-1',
+    )).toBeNull();
+  });
+
+  it('uses a validated source URL as domain-scoped posting evidence', () => {
+    expect(routeOwnerIdentity({ url: 'https://jobs.example.invalid/vacancy/1' }))
+      .toContain('host:jobs.example.invalid');
+    expect(routeOwnerIdentity({ url: 'javascript:alert(1)', id: 'posting-1' })).toBeNull();
   });
 });

@@ -54,9 +54,13 @@ import {
   readExpiredSliceShards,
   writeExpiredSliceRows,
 } from './lib/expired-slice-store.mjs';
-import { historySinceArgs } from './ci/prefetch-history-blobs.mjs';
+import { historyCrawlerKeys, historySinceArgs } from './ci/prefetch-history-blobs.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
-import { archiveRecordSourceIdentities, buildStableJobIdentity } from './lib/job-identity.mjs';
+import {
+  archiveRecordSourceIdentities,
+  buildStableJobIdentity,
+  sourcePostingUrlHref,
+} from './lib/job-identity.mjs';
 import { ambiguousJobIdentities, createFirstSeenMetadataIndex } from './lib/first-seen-history.mjs';
 import { isHeldFromPublication } from './lib/translation-publication-hold.mjs';
 
@@ -70,10 +74,7 @@ const DRY_RUN = process.env.DRY_RUN === '1';
 const MAX_COMMITS = process.env.MAX_COMMITS ? Number(process.env.MAX_COMMITS) : 0;
 
 const argv = process.argv.slice(2).filter((a) => !a.startsWith('-'));
-const envKeys = String(process.env.CRAWLER_KEYS || '')
-  .split(/[\s,]+/u)
-  .map((key) => key.trim())
-  .filter(Boolean);
+const envKeys = historyCrawlerKeys(process.env.CRAWLER_KEYS || '');
 const onlyKeys = new Set([...argv, ...envKeys]);
 
 function git(args, { quiet = false, cwd = ROOT } = {}) {
@@ -97,24 +98,49 @@ function readJobsFromSlice(blob) {
   return [];
 }
 
-function routeOwnerIdentity(record) {
+export function routeOwnerIdentity(record, isAmbiguousIdentity = () => false) {
   if (!record || typeof record !== 'object' || Array.isArray(record)) return null;
-  const companyKey = typeof record.companyKey === 'string' ? record.companyKey.trim() : '';
-  const sourceIdentity = typeof record.sourceIdentity === 'string' ? record.sourceIdentity.trim() : '';
-  const url = typeof record.url === 'string' ? record.url.trim() : '';
-  const rawId = record.id || record.externalId || record.jobId;
-  const postingIdentity = sourceIdentity
-    || (url ? buildStableJobIdentity({ url }) : '')
-    || (typeof rawId === 'string' && rawId.trim() ? `id:${rawId.trim().toLowerCase()}` : '');
+  const companyKey = typeof record.companyKey === 'string'
+    ? record.companyKey.trim().toLowerCase()
+    : '';
+  const identities = [...archiveRecordSourceIdentities(record)];
+  const rawDeclaredIdentity = typeof record.sourceIdentity === 'string'
+    ? record.sourceIdentity.trim()
+    : '';
+  let declaredIdentity = rawDeclaredIdentity;
+  if (/^id:/iu.test(rawDeclaredIdentity)) {
+    declaredIdentity = `id:${rawDeclaredIdentity.slice(3).trim().toLowerCase()}`;
+  } else if (/^url:/iu.test(rawDeclaredIdentity)) {
+    const href = sourcePostingUrlHref(rawDeclaredIdentity.slice(4));
+    if (href) declaredIdentity = buildStableJobIdentity({ url: href });
+  }
+  const orderedIdentities = declaredIdentity
+    ? [declaredIdentity, ...identities.filter((identity) => identity !== declaredIdentity)]
+    : identities;
+  const postingIdentity = orderedIdentities.find((identity) => {
+    if (!identity || isAmbiguousIdentity(identity)) return false;
+    if (identity.startsWith('url:')) return Boolean(sourcePostingUrlHref(identity.slice(4)));
+    if (identity.startsWith('id:')) return Boolean(companyKey);
+    // Slugs and title/location fallbacks cannot prove posting ownership.
+    return Boolean(companyKey) && !identity.startsWith('slug:') && !identity.startsWith('fallback:');
+  });
   if (!postingIdentity) return null;
-  return `${companyKey || 'company:unknown'}\u001f${postingIdentity}`;
+
+  let ownerScope = companyKey;
+  if (!ownerScope && postingIdentity.startsWith('url:')) {
+    const href = sourcePostingUrlHref(postingIdentity.slice(4));
+    if (!href) return null;
+    ownerScope = `host:${new URL(href).hostname.toLowerCase()}`;
+  }
+  if (!ownerScope) return null;
+  return `${ownerScope}\u001f${postingIdentity}`;
 }
 
-function routeOwnersByKey(records) {
+function routeOwnersByKey(records, isAmbiguousIdentity) {
   const ownersByRoute = new Map();
   const unknownOwnerRoutes = new Set();
   for (const record of records) {
-    const owner = routeOwnerIdentity(record);
+    const owner = routeOwnerIdentity(record, isAmbiguousIdentity);
     for (const route of localeRouteKeys(record || {})) {
       if (!owner) {
         unknownOwnerRoutes.add(route);
@@ -133,9 +159,9 @@ function routeOwnersByKey(records) {
   };
 }
 
-function routeEquivalenceEvidence(beforeRecords, afterRecords) {
-  const before = routeOwnersByKey(beforeRecords);
-  const after = routeOwnersByKey(afterRecords);
+function routeEquivalenceEvidence(beforeRecords, afterRecords, isAmbiguousIdentity) {
+  const before = routeOwnersByKey(beforeRecords, isAmbiguousIdentity);
+  const after = routeOwnersByKey(afterRecords, isAmbiguousIdentity);
   const beforeByRoute = new Map(before.routes.map(({ route, owners }) => [route, new Set(owners)]));
   const afterByRoute = new Map(after.routes.map(({ route, owners }) => [route, new Set(owners)]));
   const beforeRoutes = new Set([...beforeByRoute.keys(), ...before.unknownOwnerRoutes]);
@@ -627,6 +653,7 @@ export function processSlice(sliceFile, {
       routeEvidence: routeEquivalenceEvidence(
         routesBeforeRecords,
         [...bySlug.values(), ...currentJobs],
+        listingIdentities.isAmbiguous,
       ),
     };
   }
@@ -660,6 +687,7 @@ export function processSlice(sliceFile, {
       routeEvidence: routeEquivalenceEvidence(
         routesBeforeRecords,
         [...archived, ...currentJobs],
+        listingIdentities.isAmbiguous,
       ),
     };
   }
@@ -678,6 +706,7 @@ export function processSlice(sliceFile, {
     routeEvidence: routeEquivalenceEvidence(
       routesBeforeRecords,
       [...archived, ...currentJobs],
+      listingIdentities.isAmbiguous,
     ),
   };
 }

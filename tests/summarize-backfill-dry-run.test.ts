@@ -111,6 +111,13 @@ describe('summarize expired-backfill dry-run evidence', () => {
     expect(summary.errors).toContain('missing crawler reports: coop-ticino');
   });
 
+  it('rejects an empty expected workset instead of treating zero reports as complete', () => {
+    const summary = summarizeBackfillDryRun({ expectedKeys: [], reports: [] });
+
+    expect(summary.complete).toBe(false);
+    expect(summary.errors).toContain('expected workset is empty');
+  });
+
   it('rejects a route that would be lost from the active plus expired route set', () => {
     const summary = summarizeBackfillDryRun({
       expectedKeys: ['coop-ticino'],
@@ -145,5 +152,18 @@ describe('summarize expired-backfill dry-run evidence', () => {
     expect(summary.unknownOwnerRoutes).toEqual([
       { crawlerKey: 'coop-ticino', phase: 'before', route: 'it:ambiguous-route' },
     ]);
+  });
+
+  it('rejects route metrics that do not match the full before/after snapshots', () => {
+    const incomplete = report('coop-ticino', { 'it:kept-route': ['coop:posting-1'] }, {});
+    incomplete.result.routeEvidence.lost = [];
+    const summary = summarizeBackfillDryRun({
+      expectedKeys: ['coop-ticino'],
+      reports: [incomplete],
+    });
+
+    expect(summary.complete).toBe(false);
+    expect(summary.errors).toContain('coop-ticino.lost does not match the route snapshots');
+    expect(summary.lostRoutes).toEqual([{ crawlerKey: 'coop-ticino', route: 'it:kept-route' }]);
   });
 });

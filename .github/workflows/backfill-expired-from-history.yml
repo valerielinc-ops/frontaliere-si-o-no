@@ -95,15 +95,27 @@ jobs:
           set -euo pipefail
           report_root="$RUNNER_TEMP/backfill-expired-dry-run"
           mkdir -p "$report_root/reports"
-          if [ -n "$CRAWLER_KEYS" ]; then
-            keys="$(printf '%s\n' "$CRAWLER_KEYS" | sed 's/[[:space:],][[:space:],]*/\n/g' | sed '/^$/d' | sort -u)"
-          else
-            keys="$(find data/jobs/by-crawler -maxdepth 1 -type f -name '*.json' -print | sed 's#^.*/##; s#\.json$##' | sort -u)"
-          fi
-          printf '%s\n' "$keys" > "$report_root/expected-keys.txt"
-          key_count="$(printf '%s\n' "$keys" | sed '/^$/d' | wc -l | tr -d ' ')"
+          node --input-type=module - "$report_root/expected-keys.txt" <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { historyCrawlerKeys } from './scripts/ci/prefetch-history-blobs.mjs';
+          import { listSliceFileNames } from './scripts/lib/crawler-slice-files.mjs';
+
+          const requested = String(process.env.CRAWLER_KEYS || '').trim();
+          const requestedKeys = historyCrawlerKeys(requested);
+          if (requested && requestedKeys.length === 0) {
+            throw new Error('crawler_keys was provided but produced an empty workset');
+          }
+          const keys = requested
+            ? requestedKeys
+            : listSliceFileNames(path.resolve('data/jobs/by-crawler'))
+              .map((file) => path.basename(file, '.json'));
+          if (keys.length === 0) throw new Error('no crawler slices found for the dry-run workset');
+          fs.writeFileSync(process.argv[2], `${[...new Set(keys)].sort().join('\n')}\n`);
+          console.log(`Dry-run workset: ${new Set(keys).size} crawler key(s)`);
+          NODE
+          key_count="$(wc -l < "$report_root/expected-keys.txt" | tr -d ' ')"
           echo "expected_count=$key_count" >> "$GITHUB_OUTPUT"
-          echo "Dry-run workset: $key_count crawler key(s)"
 
       - name: Run dry-run route-equivalence backfill
         id: backfill_dry_run
