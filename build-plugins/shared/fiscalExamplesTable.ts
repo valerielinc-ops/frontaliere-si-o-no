@@ -39,7 +39,7 @@ const COPY: Record<LandingLocale, TableCopy> = {
       'lone-parent-1kid-60': 'Genitore solo, 1 figlio',
     },
     assumptions: (fx, age, date) =>
-      `Ipotesi: nuovo frontaliere con comune entro i 20 km, ${age} anni, 12 mensilità, nessun premio sanitario né spesa, figli minorenni, addizionale IRPEF al 2%, cambio ${fx} CHF/EUR, imposta alla fonte dalla tariffa ufficiale del Ticino 2026 (codici R, S, T, U), assegni familiari di 2.580 CHF per figlio nella base della tariffa, LPP sul salario coordinato (minimo legale: molte casse assicurano di più). Stime senza arrotondamento a 5 centesimi né variante con imposta di culto. Parametri aggiornati al ${date}.`,
+      `Ipotesi: nuovo frontaliere con comune entro i 20 km, ${age} anni, 12 mensilità, nessun premio sanitario né spesa, figli minorenni, addizionale IRPEF al 2%, cambio ${fx} CHF/EUR (cambio illustrativo fisso, senza data di mercato), imposta alla fonte dalla tariffa ufficiale del Ticino 2026 (codici R, S, T, U), assegni familiari di 2.580 CHF per figlio nella base della tariffa, LPP sul salario coordinato (minimo legale: molte casse assicurano di più). Stime senza arrotondamento a 5 centesimi né variante con imposta di culto. Parametri aggiornati al ${date}.`,
   },
   en: {
     heading: 'Examples: what is left of a gross salary in CHF',
@@ -56,7 +56,7 @@ const COPY: Record<LandingLocale, TableCopy> = {
       'lone-parent-1kid-60': 'Single parent, 1 child',
     },
     assumptions: (fx, age, date) =>
-      `Assumptions: new cross-border worker living in a municipality within 20 km, age ${age}, 12 monthly salaries, no health premium or expenses, minor children, 2% IRPEF surcharge, exchange rate ${fx} CHF/EUR, withholding tax from the official Ticino 2026 tariff (codes R, S, T, U), family allowances of CHF 2,580 per child in the tariff base, LPP on the coordinated salary (legal minimum: many pension funds insure more). Estimates without rounding to 5 centimes and without the church-tax variant. Parameters updated on ${date}.`,
+      `Assumptions: new cross-border worker living in a municipality within 20 km, age ${age}, 12 monthly salaries, no health premium or expenses, minor children, 2% IRPEF surcharge, exchange rate ${fx} CHF/EUR (a fixed illustrative rate, with no market date), withholding tax from the official Ticino 2026 tariff (codes R, S, T, U), family allowances of CHF 2,580 per child in the tariff base, LPP on the coordinated salary (legal minimum: many pension funds insure more). Estimates without rounding to 5 centimes and without the church-tax variant. Parameters updated on ${date}.`,
   },
   de: {
     heading: 'Beispiele: was vom Bruttolohn in CHF übrig bleibt',
@@ -73,7 +73,7 @@ const COPY: Record<LandingLocale, TableCopy> = {
       'lone-parent-1kid-60': 'Alleinerziehend, 1 Kind',
     },
     assumptions: (fx, age, date) =>
-      `Annahmen: neuer Grenzgänger mit Wohnsitz in einer Gemeinde innerhalb von 20 km, ${age} Jahre, 12 Monatslöhne, keine Krankenkassenprämie und keine Ausgaben, minderjährige Kinder, IRPEF-Zuschlag 2 %, Kurs ${fx} CHF/EUR, Quellensteuer nach dem offiziellen Tessiner Tarif 2026 (Codes R, S, T, U), Familienzulagen von CHF 2.580 pro Kind in der Tarifbasis, BVG auf dem koordinierten Lohn (gesetzliches Minimum: viele Kassen versichern mehr). Schätzungen ohne Rundung auf 5 Rappen und ohne Variante mit Kirchensteuer. Parameter aktualisiert am ${date}.`,
+      `Annahmen: neuer Grenzgänger mit Wohnsitz in einer Gemeinde innerhalb von 20 km, ${age} Jahre, 12 Monatslöhne, keine Krankenkassenprämie und keine Ausgaben, minderjährige Kinder, IRPEF-Zuschlag 2 %, Kurs ${fx} CHF/EUR (fester Beispielkurs, ohne Marktdatum), Quellensteuer nach dem offiziellen Tessiner Tarif 2026 (Codes R, S, T, U), Familienzulagen von CHF 2.580 pro Kind in der Tarifbasis, BVG auf dem koordinierten Lohn (gesetzliches Minimum: viele Kassen versichern mehr). Schätzungen ohne Rundung auf 5 Rappen und ohne Variante mit Kirchensteuer. Parameter aktualisiert am ${date}.`,
   },
   fr: {
     heading: 'Exemples : ce qu\'il reste d\'un salaire brut en CHF',
@@ -90,7 +90,7 @@ const COPY: Record<LandingLocale, TableCopy> = {
       'lone-parent-1kid-60': 'Parent seul, 1 enfant',
     },
     assumptions: (fx, age, date) =>
-      `Hypothèses : nouveau frontalier résidant dans une commune à moins de 20 km, ${age} ans, 12 mensualités, aucune prime maladie ni dépense, enfants mineurs, additionnelle IRPEF de 2 %, taux ${fx} CHF/EUR, impôt à la source selon le barème officiel du Tessin 2026 (codes R, S, T, U), allocations familiales de CHF 2 580 par enfant dans la base du barème, LPP sur le salaire coordonné (minimum légal : beaucoup de caisses assurent davantage). Estimations sans arrondi à 5 centimes et sans la variante avec impôt ecclésiastique. Paramètres mis à jour le ${date}.`,
+      `Hypothèses : nouveau frontalier résidant dans une commune à moins de 20 km, ${age} ans, 12 mensualités, aucune prime maladie ni dépense, enfants mineurs, additionnelle IRPEF de 2 %, taux ${fx} CHF/EUR (taux illustratif fixe, sans date de marché), impôt à la source selon le barème officiel du Tessin 2026 (codes R, S, T, U), allocations familiales de CHF 2 580 par enfant dans la base du barème, LPP sur le salaire coordonné (minimum légal : beaucoup de caisses assurent davantage). Estimations sans arrondi à 5 centimes et sans la variante avec impôt ecclésiastique. Paramètres mis à jour le ${date}.`,
   },
 };
 

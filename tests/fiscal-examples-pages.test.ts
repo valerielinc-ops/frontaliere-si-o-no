@@ -100,6 +100,30 @@ describe('FAQ della simulazione nuovi frontalieri', () => {
     expect(formatted.length).toBeGreaterThan(0);
   });
 
+  it.each(LOCALES)('imposta sostitutiva R19 (%s): origine D.L. 113/2024, finestra 2018-2023, niente "in vigore dal 2024" per il D.Lgs.', (locale) => {
+    const text = buildSimulationFaq(locale)[4].a;
+    expect(text).toMatch(/113\/2024/);
+    expect(text).toMatch(/art\. 6|Art\. 6/);
+    expect(text).toMatch(/221/);
+    expect(text).toMatch(/117\/2026/);
+    expect(text).toMatch(/Allegato H|Annex H|Anlage H|annexe H/);
+    expect(text).toMatch(/17\.? (?:luglio|July|Juli|juillet) 2023/);
+    expect(text).toMatch(/31\.? (?:dicembre|December|Dezember|décembre) 2018/);
+    expect(text).not.toMatch(/in vigore dal 2024|in force since 2024|seit 2024 in Kraft|en vigueur depuis 2024/);
+    expect(text).not.toMatch(/già prima del 17|already working before 17|schon vor dem 17|déjà avant le 17/);
+  });
+
+  it('francese: importi con spazio non separabile, mai con spazio normale tra le migliaia', () => {
+    for (const item of buildSimulationFaq('fr')) expect(item.a).not.toMatch(/\d \d{3}\b/);
+    expect(renderFiscalExamplesTable('fr')).not.toMatch(/\d \d{3}\b/);
+  });
+
+  it.each(LOCALES)('tabella %s: il cambio 1,0841 e dichiarato illustrativo fisso, senza data di mercato', (locale) => {
+    const html = renderFiscalExamplesTable(locale);
+    expect(html).toMatch(/illustrativo fisso|fixed illustrative|fester Beispielkurs|illustratif fixe/);
+    expect(buildSimulationFaq(locale)[0].a).toMatch(/illustrativo fisso|fixed illustrative|fester Beispielkurs|illustratif fixe/);
+  });
+
   it('il 2027 distingue la legge dalle proposte', () => {
     const text = buildSimulationFaq('it')[3].a;
     expect(text).toMatch(/proposta/);
@@ -117,7 +141,7 @@ describe('FAQ della simulazione nuovi frontalieri', () => {
     for (const [index, name] of translated.entries()) expect(name).not.toBe(names[index]);
     // Stessi importi (l'ordine delle parole cambia da una lingua all'altra): confronto tra insiemi ordinati.
     const digits = (text: string) =>
-      (text.replace(/https?:\/\/\S+/g, '').match(/\d+(?:[.,’ ]\d{3})*/g) ?? [])
+      (text.replace(/https?:\/\/\S+/g, '').match(/\d+(?:[.,’ \u00a0]\d{3})*/g) ?? [])
         .map((token) => token.replace(/\D/g, ''))
         .filter((token) => token.length >= 4)
         .sort();
