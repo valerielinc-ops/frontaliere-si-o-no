@@ -154,6 +154,8 @@ describe('job-canon v2 alias recovery — bounded and fail-closed', () => {
     expect(jobCanonAliasTarget(target, 'en')).toBe(target);
     expect(jobCanonAliasTarget(target, 'de')).toBeNull();
     expect(jobCanonAliasTarget('/en/find-jobs-zurich//wrong', 'en')).toBeNull();
+    expect(jobCanonAliasTarget('/de/jobs-in-unknown/job/', 'de')).toBeNull();
+    expect(jobCanonAliasTarget('/de/grenzgaenger-artikel/job/', 'de')).toBeNull();
     expect(jobCanonAliasTarget('/en/../de/other', 'en')).toBeNull();
     expect(jobCanonAliasTarget('https://example.test/en/other', 'en')).toBeNull();
   });
@@ -165,6 +167,27 @@ describe('job-canon v2 alias recovery — bounded and fail-closed', () => {
 
     expect(recoverJobCanonAliases([source], new Set([target]), maps)).toEqual({
       recovered: [{ source, locale: 'en', slug, target, bucket }],
+      remaining: [],
+    });
+    expect(recoverJobCanonAliases([source], new Set(), maps)).toEqual({
+      recovered: [],
+      remaining: [source],
+    });
+  });
+
+  it.each([
+    ['/de/jobs-im-aargau/old-slug/', '/de/jobs-in-zug/new-slug/', { alias: { de: '/de/jobs-in-zug/new-slug/' } }],
+    ['/de/jobs-im-tessin/old-slug/', '/de/jobs-im-wallis/old-slug/', { de: '/de/jobs-im-wallis' }],
+    ['/de/jobs-im-jura/old-slug/', '/de/jobs-im-thurgau/new-slug/', { alias: { de: '/de/jobs-im-thurgau/new-slug/' } }],
+  ] as const)('recovers %s when %s is served', (source, target, entry) => {
+    const { jobCanonV2ShardKey, recoverJobCanonAliases } = loadHelpers();
+    const slug = 'old-slug';
+    const bucket = jobCanonV2ShardKey(slug);
+    const maps = new Map([[bucket, { [slug]: entry }]]);
+
+    const servedTarget = target.replace(/\/$/, '');
+    expect(recoverJobCanonAliases([source], new Set([servedTarget]), maps)).toEqual({
+      recovered: [{ source, locale: 'de', slug, target: servedTarget, bucket }],
       remaining: [],
     });
     expect(recoverJobCanonAliases([source], new Set(), maps)).toEqual({
