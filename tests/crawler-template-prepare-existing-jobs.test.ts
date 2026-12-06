@@ -602,6 +602,21 @@ describe('employer evidence with no publishable listing rows', () => {
     }));
   });
 
+  it('does not turn a thin visible candidate into retirement proof for stored attribution holds', async () => {
+    const [existing] = mocks.readExistingCrawlerJobs();
+    const held = { ...existing, employerAttributionHold: true };
+    const thin = { ...existing, id: 'thin-new', slug: 'thin-new', url: 'https://example.com/thin-new' };
+    mocks.readExistingCrawlerJobs.mockReturnValueOnce([held]);
+    await runPipeline({
+      fetchJobs: async () => ({
+        jobs: [held, thin], observedJobs: [thin],
+        projectArchiveRow: (row: unknown) => row, retiredSourceProof: [],
+      }),
+    });
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+    expect(mocks.archiveRemovedJobsToSlice).not.toHaveBeenCalled();
+  });
+
   it('leaves the slice and archive alone after a failed listing fetch', async () => {
     const receipt = { phase: 'listing', httpStatuses: [{ status: 503 }] };
     await runPipeline({

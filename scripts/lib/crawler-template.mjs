@@ -1381,7 +1381,9 @@ export async function runStandardCrawlerPipeline(config) {
     }
     return finishWithoutPublish({
       kind: allRowsFailedExtraction ? 'source-extraction-failed' : 'thin-source-all',
-      rewriteStoredJobs: () => rewritePreparedStoredJobs({
+      // A quality failure supplies no employer evidence. Do not send
+      // attribution-held rows through a thin-body retirement path.
+      rewriteStoredJobs: projectsAttribution ? null : () => rewritePreparedStoredJobs({
         // The hook has already run above; reuse its prepared array so a
         // no-publishable run does not invoke a mutating hook twice.
         prepare: () => mergeExisting,
