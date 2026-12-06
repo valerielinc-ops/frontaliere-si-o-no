@@ -204,7 +204,14 @@ export function stripInlineJsCode(text = '') {
   return cut > 0 ? text.slice(0, cut).trimEnd() : text;
 }
 
-export async function fetchHtml(url, { timeoutMs, includeStatus = false } = {}) {
+export async function fetchHtml(
+  url,
+  {
+    timeoutMs,
+    includeStatus = false,
+    accept = 'text/html,application/xhtml+xml,application/xml,application/rss+xml,*/*',
+  } = {},
+) {
   const t = timeoutMs || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   try {
     const response = await fetchWithRetry(async () => {
@@ -212,7 +219,7 @@ export async function fetchHtml(url, { timeoutMs, includeStatus = false } = {}) 
       const timer = setTimeout(() => controller.abort(), t);
       try {
         const res = await fetch(url, {
-          headers: { Accept: 'text/html,application/xhtml+xml,application/xml,application/rss+xml,*/*', 'User-Agent': USER_AGENT },
+          headers: { Accept: accept, 'User-Agent': USER_AGENT },
           signal: controller.signal,
         });
         if (!res.ok) {

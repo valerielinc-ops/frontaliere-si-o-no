@@ -26,11 +26,10 @@ import {
   decodeEntities,
   normalizeSpace,
   htmlToText,
-  USER_AGENT,
+  fetchHtml as fetchHospitalHtml,
 } from './hospital-custom-html-helpers.mjs';
 import { sourcePostingDateFields, sourceRssPostingDateFields } from './source-posting-date.mjs';
 import { extractJobPostingLd } from './jsonld-jobposting.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { readMetaContent } from './html-attr.mjs';
 
 // eRecruit hosts (Apache + custom CGI) reset the connection if the Accept
@@ -38,25 +37,7 @@ import { readMetaContent } from './html-attr.mjs';
 // strict Accept negotiated per call.
 async function fetchErecruitText(url, accept) {
   const t = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
-  return fetchWithRetry(async () => {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), t);
-    try {
-      const res = await fetch(url, {
-        headers: { Accept: accept, 'User-Agent': USER_AGENT },
-        signal: controller.signal,
-      });
-      if (!res.ok) {
-        const err = new Error(`HTTP ${res.status} from ${url}`);
-        err.status = res.status;
-        err.retryable = RETRYABLE_STATUS.has(res.status);
-        throw err;
-      }
-      return await res.text();
-    } finally {
-      clearTimeout(timer);
-    }
-  }, { label: `erecruit ${url}` });
+  return fetchHospitalHtml(url, { timeoutMs: t, accept });
 }
 
 /**
