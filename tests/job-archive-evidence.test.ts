@@ -7,6 +7,9 @@ import { hasRecordedJobIdentity, unverifiedJobCopy } from '../build-plugins/shar
 import { resolveCantonSection, resolveJobCanton } from '../build-plugins/shared/cantonSection';
 import { jobTitleLocaleQualifiers } from '../build-plugins/shared/jobTitleLocaleCollision';
 import { resolveExpiredEmitPath } from '../build-plugins/shared/expiredEmitPath';
+import { ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
+import { verifiedExpiredArchiveRoute } from '../build-plugins/shared/expiredArchiveOwner';
+import { demandRouteSlug } from '../build-plugins/shared/expiredDemandRoutes';
 
 describe('recorded versus URL-inferred job identity', () => {
   it('uses the original German alias key for archived identity while rendering at the canonical path', () => {
@@ -16,17 +19,13 @@ describe('recorded versus URL-inferred job identity', () => {
     expect(selfHealingStart).toBeGreaterThan(-1);
     expect(selfHealingEnd).toBeGreaterThan(selfHealingStart);
     const selfHealing = source.slice(selfHealingStart, selfHealingEnd);
-    const lookupStart = selfHealing.indexOf('const archive = historicalArchiveFallbacks.get(');
-    const lookupEnd = selfHealing.indexOf(';', lookupStart) + 1;
+    const lookupStart = selfHealing.indexOf('const job = historicalArchivePayloads.take(');
+    const lookupEnd = selfHealing.indexOf('const hreflangLinks =', lookupStart);
     expect(lookupStart).toBeGreaterThan(-1);
+    expect(lookupEnd).toBeGreaterThan(lookupStart);
     const lookup = selfHealing.slice(lookupStart, lookupEnd);
-    expect(lookup).toBe('const archive = historicalArchiveFallbacks.get(trackedPath);');
 
-    const archiveKeyStatement = 'const historicalArchivePath = trackedPaths[locale] || relPath;';
-    expect(source).toContain(archiveKeyStatement);
-    expect(source).toContain('historicalArchiveFallbacks.set(historicalArchivePath, {');
-
-    const slug = 'archived-zurich-role';
+    const slug = 'archived-role-zurich';
     const trackedPath = `/de/jobs-im-zurich/${slug}/`;
     const resolution = resolveExpiredEmitPath({
       locale: 'de',
@@ -41,33 +40,47 @@ describe('recorded versus URL-inferred job identity', () => {
       canonicalizedLegacySection: true,
     });
     if (resolution.kind !== 'emit') throw new Error('expected a free canonical legacy-section target');
-    const archiveKey = new Function(
-      'trackedPaths', 'locale', 'relPath', `${archiveKeyStatement}\nreturn historicalArchivePath;`,
-    )({ de: trackedPath }, 'de', resolution.path);
-    expect(archiveKey).toBe(trackedPath);
-
-    const recordedArchive = {
-      recordedIdentity: true,
+    const record = {
+      slug,
       title: 'Verifizierter Archivberuf',
       company: 'Beispiel Arbeitgeber',
       location: 'Zürich',
       canton: 'ZH',
-      description: 'Gespeicherte Beschreibung aus dem Archiv.',
+      descriptionByLocale: { de: 'Gespeicherte Beschreibung aus dem Archiv.' },
     };
-    const lookupCode = ts.transpileModule(`${lookup}\nreturn archive;`, {
+    const retainStart = source.indexOf('const retainUnclaimedArchiveRoutes =');
+    const retainEnd = source.indexOf('for (const slug of deferredArchiveSlugs)', retainStart);
+    const retain = source.slice(retainStart, retainEnd);
+    expect(retainStart).toBeGreaterThan(-1);
+    expect(retainEnd).toBeGreaterThan(retainStart);
+    const overflow = new ExpiredSliceOverflow<typeof record>();
+    const historicalArchivePayloads = new HistoricalArchivePayloads(overflow);
+    const transpile = (code: string) => ts.transpileModule(code, {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
     }).outputText;
-    const archive = new Function(
-      'historicalArchiveFallbacks',
-      'trackedPath',
-      'relPath',
-      lookupCode,
-    )(
-      new Map([[archiveKey, recordedArchive]]),
-      trackedPath,
-      resolution.path,
-    );
-    expect(archive).toBe(recordedArchive);
+    const execute = (code: string, bindings: Record<string, unknown>) =>
+      new Function(...Object.keys(bindings), transpile(code))(...Object.values(bindings));
+    const localePathClaimKey = (value: string) => value.replace(/^\/+|\/+$/g, '');
+    let archive: Record<string, unknown>;
+    try {
+      // Execute the producer against an unclaimed path without any active bridge.
+      execute(`${retain}\nretainUnclaimedArchiveRoutes(slug, record);`, {
+        tracking: { [slug]: { de: trackedPath } }, selfHealLocales: ['de'], slug, record,
+        isSelfHealTrackingPathClaimed: () => false, localePathClaimKey, historicalArchivePayloads,
+        recordWasVerifiedForRoute: (job: typeof record, pathname: string, locale: string, _slug: string, exactOnly: boolean) =>
+          verifiedExpiredArchiveRoute(job, demandRouteSlug(pathname), locale, exactOnly),
+        _expiredJobRecency: () => 0,
+      });
+      expect(historicalArchivePayloads.take(localePathClaimKey(resolution.path))).toBeUndefined();
+      archive = execute(`${lookup}\nreturn archive;`, {
+        historicalArchivePayloads, trackedPath, localePathClaimKey, locale: 'de',
+        localizedJobDisplayTitle: (value: typeof record) => value.title,
+        jobDisplayTitle: (value: typeof record) => value.title,
+        sharedResolveJobCanton: resolveJobCanton, resolveRolloutPostingDate: () => '',
+      });
+      expect(archive).toMatchObject({ recordedIdentity: true, title: record.title, description: record.descriptionByLocale.de });
+      expect(historicalArchivePayloads.take(localePathClaimKey(trackedPath))).toBeUndefined();
+    } finally { overflow.close(); }
 
     const rendererStart = source.indexOf('const buildHistoricalArchiveHtml = (');
     const rendererEnd = source.indexOf('// Iterate the large registry directly', rendererStart);
@@ -124,8 +137,8 @@ describe('recorded versus URL-inferred job identity', () => {
     const html = renderHistoricalArchive(slug, resolution.path, 'de', archive);
 
     expect(html).toContain(resolution.path);
-    expect(html).toContain(recordedArchive.title);
-    expect(html).toContain(recordedArchive.description);
+    expect(html).toContain(record.title);
+    expect(html).toContain(record.descriptionByLocale.de);
     expect(html).not.toContain(trackedPath);
     expect(html).not.toContain(unverifiedJobCopy.de.title);
   });
@@ -294,7 +307,8 @@ describe('recorded versus URL-inferred job identity', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
     expect(source).toContain('if (hasRecordedJobIdentity(null, entry)) data.recordedIdentity = true');
     expect(source).toContain('const hasRealTitle = hasRecordedJobIdentity(ejData) || gscInfo?.recordedIdentity === true');
-    expect(source).toContain('recordedIdentity: hasRealTitle');
+    expect(source).toContain('recordWasVerifiedForRoute(job, path, locale, slug, true)');
+    expect(source).toContain('const archive: HistoricalArchiveFallback | undefined = job && {');
     expect(source).toContain('const recordedIdentity = archive?.recordedIdentity === true');
     expect(source).toContain('title: recordedIdentity ? titleRaw : undefined');
     expect(source).toContain('slug: hasRealTitle ? slug : routeSlug');

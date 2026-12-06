@@ -19,7 +19,7 @@ import {
   buildLocaleAlternateBlock,
   resolveLocaleClusterClaim,
 } from '../build-plugins/shared/localeAlternateBlock';
-import { augmentExpiredSliceIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
+import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
 import { sanitizeSitemapHreflangReciprocity } from '../build-plugins/sitemapAliasPlugin';
 
 type Locale = (typeof JOB_SEO_LOCALES)[number];
@@ -416,23 +416,23 @@ describe('native job route ownership with interned prefixes', () => {
   });
 
   it('recovers a native alias retained only in expired slice overflow', () => {
-    const primary = new Map<string, { slug: string; slugByLocale: { de: string } }>();
-    const overflow = new ExpiredSliceOverflow<{ slug: string; slugByLocale: { de: string } }>();
-    const late = { slug: 'late-master-slug', slugByLocale: { de: 'late-locale-slug' } };
-    const emittedSlugs = new Set(['late-master-slug', 'late-locale-slug']);
+    const late = { slug: 'late-master-lausanne', slugByLocale: { de: 'late-locale-lausanne' }, title: 'Archived role', location: 'Lausanne', canton: 'VD' };
+    const primary = new Map<string, typeof late>();
+    const overflow = new ExpiredSliceOverflow<typeof late>();
+    const emittedSlugs = new Set(['late-master-lausanne', 'late-locale-lausanne']);
     try {
-      augmentExpiredSliceIndex([late], emittedSlugs, primary, overflow, 1, () => 0);
-      expect([...overflow.keys()]).toEqual(['late-locale-slug']);
+      new ExpiredArchiveOwnerIndex(primary, overflow, (slug) => emittedSlugs.has(slug)).add([late], 1, () => 0);
+      expect([...overflow.keys()]).toEqual(['late-locale-lausanne']);
       const candidates = new Set([...primary.keys(), ...overflow.keys()]);
       const tracking: Tracking = {
-        'late-master-slug': { de: '/de/jobs-in-der-waadt/late-locale-slug' },
+        'late-master-lausanne': { de: '/de/jobs-in-der-waadt/late-locale-lausanne' },
       };
       const index = buildNativeJobPrefixIndex(tracking, prefixes, sections, candidates);
-      tracking['late-locale-slug'] = { de: '/de/jobs-im-tessin/late-locale-slug' };
+      tracking['late-locale-lausanne'] = { de: '/de/jobs-im-tessin/late-locale-lausanne' };
       expect(nativeJobPathRecoveredByWorker(
         'de',
-        'late-locale-slug',
-        '/de/jobs-im-tessin/late-locale-slug',
+        'late-locale-lausanne',
+        '/de/jobs-im-tessin/late-locale-lausanne',
         tracking,
         index,
       )).toBe(true);

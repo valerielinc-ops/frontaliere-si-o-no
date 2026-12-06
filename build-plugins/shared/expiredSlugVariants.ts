@@ -11,15 +11,17 @@
  * variants identically or the long-tail augmentation would key differently than
  * the primary index and silently miss matches.
  *
- * Order is stable and meaningful: the canonical `slug` comes first so
- * first-write-wins consumers prefer it as the map's representative entry.
+ * Order is stable: the canonical `slug` comes first. Consumers that select
+ * a payload separately check the provenance of each variant.
  */
-export function expiredJobSlugVariants(job: {
+export type ExpiredJobSlugs = {
   slug?: string;
   slugByLocale?: Record<string, unknown> | null;
   previousSlugs?: unknown[] | null;
   previousSlugsByLocale?: Record<string, unknown> | null;
-}): string[] {
+};
+
+export function expiredJobSlugVariants(job: ExpiredJobSlugs): string[] {
   const variants: string[] = [];
   const seen = new Set<string>();
   const push = (s: unknown) => {
