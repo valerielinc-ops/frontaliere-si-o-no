@@ -44,7 +44,7 @@ import {
   AUDIT_SOURCES,
   KNOWN_LEGACY_LEAKS,
   extractRegistrySlugs,
-  extractSitemapSlugs,
+  extractAuditSourceSlugs,
   findDeadAllowlistEntries,
 } from '../scripts/audit-slug-prompt-leaks.mjs';
 import { findSlugPromptLeak } from '../scripts/lib/slug-prompt-leak-guard.mjs';
@@ -57,11 +57,12 @@ function scanSources() {
   const scanned: { path: string; kind: string; slugs: number }[] = [];
   const leaked = new Set<string>();
 
-  for (const { path: rel, kind } of AUDIT_SOURCES) {
+  for (const source of AUDIT_SOURCES) {
+    const { path: rel, kind } = source;
     const abs = resolve(ROOT, rel);
     if (!existsSync(abs)) continue;
     const src = readFileSync(abs, 'utf8');
-    const slugs = kind === 'registry' ? extractRegistrySlugs(src) : extractSitemapSlugs(src);
+    const slugs = extractAuditSourceSlugs(src, source);
     scanned.push({ path: rel, kind, slugs: slugs.length });
     for (const slug of slugs) if (findSlugPromptLeak(slug)) leaked.add(slug);
   }
@@ -160,8 +161,8 @@ describe('findDeadAllowlistEntries — the verdict logic itself', () => {
     const rel = 'packages/articles/content/routerBlogData.ts';
     const src = readFileSync(resolve(ROOT, rel), 'utf8');
     const padded = `// a comment\n\n${src}\n// another comment\n`;
-    const before = new Set(extractRegistrySlugs(src).filter((s) => findSlugPromptLeak(s)));
-    const after = new Set(extractRegistrySlugs(padded).filter((s) => findSlugPromptLeak(s)));
+    const before = new Set(extractRegistrySlugs(src, 'BLOG_SLUGS').filter((s) => findSlugPromptLeak(s)));
+    const after = new Set(extractRegistrySlugs(padded, 'BLOG_SLUGS').filter((s) => findSlugPromptLeak(s)));
     expect([...after].sort()).toEqual([...before].sort());
   });
 });

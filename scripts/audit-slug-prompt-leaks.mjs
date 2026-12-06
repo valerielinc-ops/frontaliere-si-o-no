@@ -31,7 +31,7 @@ import { realpathSync } from 'node:fs';
  * Exit codes:
  *   0 — no leaked slug outside the documented legacy set
  *   1 — at least one NEW leaked slug found
- *   2 — no source could be read (fail-closed; see readSource)
+ *   2 — a required article registry could not be read completely
  */
 
 import { readFileSync, existsSync } from 'node:fs';
@@ -39,6 +39,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 
+import { countRegistryRows, parseSlugRegistry } from './lib/article-slug-registry.mjs';
 import { findSlugPromptLeak } from './lib/slug-prompt-leak-guard.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -157,8 +158,8 @@ export const KNOWN_LEGACY_LEAKS = Object.freeze(new Set([
  * which is what makes the fail-closed check below satisfiable everywhere.
  */
 const SOURCES = [
-  { path: 'packages/articles/content/routerBlogData.ts', kind: 'registry' },
-  { path: 'packages/articles/content/routerSwissData.ts', kind: 'registry' },
+  { path: 'packages/articles/content/routerBlogData.ts', kind: 'registry', constName: 'BLOG_SLUGS' },
+  { path: 'packages/articles/content/routerSwissData.ts', kind: 'registry', constName: 'SWISS_SLUGS' },
   { path: 'public/sitemap-blog.xml', kind: 'sitemap' },
   { path: 'public/sitemap-blog-ch.xml', kind: 'sitemap' },
 ];
@@ -171,9 +172,30 @@ const SOURCES = [
  */
 export const AUDIT_SOURCES = Object.freeze(SOURCES.map((s) => Object.freeze({ ...s })));
 
-/** Slug-shaped tokens from a registry file: every quoted `'a-b-c'` literal. */
-export function extractRegistrySlugs(src) {
-  return [...src.matchAll(/'([a-z0-9][a-z0-9-]*)'/g)].map((m) => m[1]);
+/**
+ * Article ids and published locale values from the declared slug map.
+ * @param {string} src
+ * @param {string} constName
+ */
+export function extractRegistrySlugs(src, constName) {
+  const entries = Object.entries(parseSlugRegistry(src, constName));
+  const rows = countRegistryRows(src, constName);
+  if (rows === 0 || entries.length !== rows) {
+    throw new Error(`${constName}: registro incompleto (${entries.length}/${rows} righe estratte)`);
+  }
+  return entries.flatMap(([id, locales]) => [id, ...Object.values(locales)]);
+}
+
+/**
+ * @param {string} src
+ * @param {{ kind: string, constName?: string }} source
+ */
+export function extractAuditSourceSlugs(src, source) {
+  if (source.kind === 'sitemap') return extractSitemapSlugs(src);
+  if (source.kind === 'registry' && source.constName) {
+    return extractRegistrySlugs(src, source.constName);
+  }
+  throw new Error('audit-slug-prompt-leaks: sorgente senza contratto di estrazione');
 }
 
 /** Last non-empty path segment of every `<loc>` in a sitemap. */
@@ -240,29 +262,30 @@ function main() {
   /** @type {Map<string, Set<string>>} slug → sources it appeared in */
   const leaks = new Map();
 
-  for (const { path: rel, kind } of SOURCES) {
+  for (const source of SOURCES) {
+    const { path: rel, kind } = source;
     const abs = resolve(ROOT, rel);
     if (!existsSync(abs)) {
+      if (kind === 'registry') {
+        console.error(`❌ audit-slug-prompt-leaks: registro richiesto assente: ${rel}`);
+        process.exit(2);
+      }
       missing.push(rel);
       continue;
     }
-    const src = readFileSync(abs, 'utf8');
-    const slugs = kind === 'registry' ? extractRegistrySlugs(src) : extractSitemapSlugs(src);
+    let slugs;
+    try {
+      slugs = extractAuditSourceSlugs(readFileSync(abs, 'utf8'), source);
+    } catch (error) {
+      console.error(`❌ audit-slug-prompt-leaks: ${rel}: ${error.message}`);
+      process.exit(2);
+    }
     scanned.push({ path: rel, kind, slugs: slugs.length });
     for (const slug of slugs) {
       if (!findSlugPromptLeak(slug)) continue;
       if (!leaks.has(slug)) leaks.set(slug, new Set());
       leaks.get(slug).add(rel);
     }
-  }
-
-  // Fail-closed. Zero readable sources means the audit proved nothing, and an
-  // audit that proves nothing must not report success — that is the shape of
-  // the bug this whole issue is about.
-  if (scanned.length === 0) {
-    console.error('❌ audit-slug-prompt-leaks: nessuna sorgente leggibile — audit non eseguito.');
-    console.error(`   attese: ${SOURCES.map((s) => s.path).join(', ')}`);
-    process.exit(2);
   }
 
   const fresh = [...leaks.keys()].filter((s) => !KNOWN_LEGACY_LEAKS.has(s));
@@ -332,7 +355,7 @@ function main() {
 }
 
 // Run only when executed as a CLI. The vitest sweep imports KNOWN_LEGACY_LEAKS
-// and the two extractors from this file so it cannot drift from the audit;
+// and the source extractor from this file so it cannot drift from the audit;
 // importing must not also run the audit and call process.exit() inside the test
 // worker.
 if (process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) {
