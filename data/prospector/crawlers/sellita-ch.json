@@ -1,0 +1,27 @@
+{
+  "companyKey": "sellita-ch",
+  "companyName": "Sellita Watch Co S.A.",
+  "companyHost": "sellita.ch",
+  "verifiedEmployerDomain": "sellita.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://sellita.ch/index.php/fr/emplois"
+  ],
+  "detailTemplate": "/index.php/fr/emplois/offres-emplois/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 14,
+  "sampleTitles": [
+    "OPERATEUR DE MACHINE AUTOMATISÉE (H/F)",
+    "CONSTRUCTEUR MOUVEMENT MECANIQUE (H/F)",
+    "CONSTRUCTEUR CAO - INVENTOR 3D (H/F)",
+    "CONSTRUCTEUR SENIOR - ENGINEERING CAO (H/F)",
+    "AUTOMATICIEN CABLEUR MACHINE (H/F)"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-06T14:51:01.187Z",
+  "candidateKey": "sellita-watch-s-a@le-cret-du-locle"
+}

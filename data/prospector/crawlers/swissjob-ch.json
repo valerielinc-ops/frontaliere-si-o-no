@@ -1,0 +1,27 @@
+{
+  "companyKey": "swissjob-ch",
+  "companyName": "swissjob service AG",
+  "companyHost": "swissjob.ch",
+  "verifiedEmployerDomain": "swissjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://swissjob.ch/job-openings/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Allrounder im Bau- Wetzikon (ZH)",
+    "Sanitär EFZ – Wetzikon (ZH)",
+    "Gärtner in Schaffhausen",
+    "Metallbauer – Region Winterthur / Schaffhausen",
+    "Schreiner EFZ – Zürich"
+  ],
+  "canton": "SH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-06T15:00:32.272Z",
+  "candidateKey": "swissjob-service@uster"
+}
