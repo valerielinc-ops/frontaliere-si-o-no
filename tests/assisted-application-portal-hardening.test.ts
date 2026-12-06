@@ -963,7 +963,9 @@ describe('portal runner hardening (career-ops apply.md)', () => {
     // The external module's requisition id is not the public posting id. URL
     // shape alone is therefore deliberately not enough to bind the routes.
     expect(isVerifiedPostingEntry({ applyUrl: moduleUrl, postingUrl })).toBe(false);
-    expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl })).toBe(moduleUrl);
+    expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl })).toBe(postingUrl);
+    expect(portalEntryUrl({ applyUrl: moduleUrl })).toBe('');
+    expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl: moduleUrl })).toBe('');
     expect(isVerifiedPostingEntry({ applyUrl: moduleWithoutQuery, postingUrl, postingRouteProof: proof })).toBe(false);
     expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl, postingRouteProof: proof })).toBe(postingUrl);
     const normalizedModuleUrl = 'https://career5.successfactors.eu/career?career_ns=job_application&career_job_req_id=34525&company=helsana&login_ns=login';
@@ -994,6 +996,11 @@ describe('portal runner hardening (career-ops apply.md)', () => {
       postingUrl: postingUrl.replace('1426391333', '1426391334'),
       postingRouteProof: proof,
     })).toBe(false);
+  });
+
+  it('keeps the original entry for a direct non-SuccessFactors application without a posting URL', () => {
+    const applyUrl = 'https://jobs.fictional-employer.test/opening/42/application';
+    expect(portalEntryUrl({ applyUrl })).toBe(applyUrl);
   });
 
   it('binds a legacy SuccessFactors module when career_ns is omitted', () => {

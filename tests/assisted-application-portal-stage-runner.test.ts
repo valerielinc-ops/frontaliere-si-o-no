@@ -828,9 +828,9 @@ describe('runner final guard across three application stages', () => {
       return { ...f, applyNowClick };
     }
 
-    function continuationReplay(continuationUrl: string, proof?: any) {
+    function continuationReplay(continuationUrl: string, proof?: any, href = continuationUrl) {
       const continuationButtons = buttons.map(button => button.id === 'apply-now'
-        ? { ...button, href: continuationUrl }
+        ? { ...button, href, vacancyContext: `${job.company} · ${job.title}` }
         : button);
       const customPosting = {
         ...snapshot(postingUrl, `${job.company} · ${job.title}`, continuationButtons),
@@ -850,6 +850,65 @@ describe('runner final guard across three application stages', () => {
       });
       return { ...f, applyNowClick };
     }
+
+    it.each([
+      { kind: 'absent', proof: undefined },
+      { kind: 'another posting', proof: { ...postingRouteProof, postingUrl: redirectedPostingUrl } },
+      { kind: 'another requisition', proof: { ...postingRouteProof, applyUrl: moduleUrl.replace('4723', '4724') } },
+    ])('stops at the posting when a no-href CTA has $kind proof', async ({ proof }) => {
+      const tenantUrl = 'https://career5.successfactors.eu/careers?company=OERLIKON';
+      const f = continuationReplay(tenantUrl, proof, '');
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_unbound' });
+      expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl]);
+      expect(state.snapshot.url).toBe(postingUrl);
+      expect(f.applyNowClick).not.toHaveBeenCalled();
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { tenant: 'OERLIKON', matches: true },
+      { tenant: 'AnotherEmployer', matches: false },
+    ])('checks the tenant after a proven no-href CTA lands on $tenant', async ({ tenant, matches }) => {
+      const tenantUrl = `https://career5.successfactors.eu/careers?company=${tenant}`;
+      const f = continuationReplay(tenantUrl, postingRouteProof, '');
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      expect(f.applyNowClick).toHaveBeenCalledOnce();
+      const visited = f.page.goto.mock.calls.map(([url]: [string]) => url);
+      expect(visited[0]).toBe(postingUrl);
+      if (matches) expect(visited).toEqual([postingUrl, moduleUrl]);
+      else expect(visited).not.toContain(moduleUrl);
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+
+    it.each(['', 'http://careers.oerlikon.com/job/senior-project-manager/2048/', moduleUrl])(
+      'does not enter or recheck an unproven module without a safe posting (%s)',
+      async (unavailablePosting) => {
+        const f = fixture(posting, null, review, null, {
+          applyUrl: moduleUrl,
+          postingUrl: unavailablePosting,
+          channelType: 'successfactors',
+          job,
+          applySnapshot: registration,
+        });
+
+        const result = await f.run();
+
+        expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_unbound' });
+        expect(f.page.goto).not.toHaveBeenCalled();
+        expect(f.openClick).not.toHaveBeenCalled();
+        expect(f.guard).not.toHaveBeenCalled();
+        expect(f.click).not.toHaveBeenCalled();
+      },
+    );
 
     it('opens the module only after the posting redirects to the proven requisition', async () => {
       const f = replay(postingRouteProof);

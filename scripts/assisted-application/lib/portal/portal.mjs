@@ -1573,6 +1573,8 @@ export function successFactorsRedirectedPostingTarget({ entryUrl, landedUrl, app
 
 export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
   const directUrl = String(applyUrl || '');
+  const unprovenSuccessFactorsEntry = unprovenSuccessFactorsPostingEntryUrl({ applyUrl, postingUrl, postingRouteProof });
+  if (unprovenSuccessFactorsEntry !== null) return unprovenSuccessFactorsEntry;
   const fachkraftPosting = fachkraftPostingUrl(postingUrl);
   if (fachkraftPosting && fachkraftApplicationUrl(directUrl)?.origin === fachkraftPosting.origin) {
     return fachkraftPosting.href;
@@ -1591,15 +1593,20 @@ export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {})
   return umantisApplicationEntryUrl({ applyUrl: directUrl, postingUrl }) || directUrl;
 }
 
-/** Use the selected posting as the browser entry when a SuccessFactors module lacks source-route proof. */
+/** Return the selected posting for an unproven module, or an empty entry if no safe posting exists. */
 function unprovenSuccessFactorsPostingEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
-  if (!postingUrl) return '';
+  let apply;
   try {
-    const apply = new URL(String(applyUrl || ''));
-    const posting = new URL(String(postingUrl));
-    if (!isSuccessFactorsModuleRoute(apply)
-      || !isSecureOrLocalhostUrl(posting)
-      || isSuccessFactorsPostingEntry({ applyUrl: apply.href, postingUrl: posting.href, postingRouteProof })) return '';
+    apply = new URL(String(applyUrl || ''));
+  } catch {
+    return null;
+  }
+  if (!isSuccessFactorsModuleRoute(apply)) return null;
+  try {
+    const posting = new URL(String(postingUrl || ''));
+    if (!isSecureOrLocalhostUrl(posting) || posting.username || posting.password) return '';
+    if (successFactorsPostingRouteBound({ targetUrl: apply.href, applyUrl: apply.href, postingUrl: posting.href, postingRouteProof })) return null;
+    if (isSuccessFactorsCareerPath(posting.href)) return '';
     return posting.href;
   } catch {
     return '';
@@ -2759,6 +2766,13 @@ function isSuccessFactorsCustomPostingRoute(snapshot = {}, context = {}) {
 
 function successFactorsCustomPostingControlBelongs(control, snapshot, context = {}) {
   const href = String(control?.href || '').trim();
+  const moduleBound = successFactorsPostingRouteBound({
+    targetUrl: context.applyUrl,
+    applyUrl: context.applyUrl,
+    postingUrl: context.postingUrl,
+    postingRouteProof: context.postingRouteProof,
+  });
+  if (!moduleBound) return false;
   if (!href) {
     const localContext = [control?.vacancyContext, control?.section, control?.context]
       .filter(Boolean)
@@ -5092,17 +5106,12 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       page = (await clickPortalLink(page, link, { context })) || page;
     }
     await settle(page);
-    if (customSuccessFactorsEntry && stageContext?.applyUrl && isSuccessFactorsModuleRoute(new URL(stageContext.applyUrl))) {
-      try {
-        const landed = new URL(page.url());
-        const target = new URL(stageContext.applyUrl);
-        if (landed.origin === target.origin && !landed.searchParams.has('career_job_req_id') && target.searchParams.has('career_job_req_id')) {
-          await page.goto(target.href, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-          await settle(page);
-        }
-      } catch {
-        // Ignore malformed redirect URLs; standard route checks below handle fallback.
-      }
+    if (customSuccessFactorsEntry
+      && sameSuccessFactorsTenantContinuation(stageContext.applyUrl, page.url())
+      && successFactorsCustomPostingDestinationMatches(page.url(), sourceUrl, stageContext)
+      && ![...new URL(page.url()).searchParams.keys()].some((key) => key.toLowerCase() === 'career_job_req_id')) {
+      await page.goto(stageContext.applyUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+      await settle(page);
     }
     if (!await ensurePortalChallenge()) return result({ handoff: 'captcha' });
     snapshot = await extractFields(page, NAVIGATION);
@@ -13104,6 +13113,7 @@ export async function readPortalRequirements(ctx) {
   // SuccessFactors hostname. Only pre-read those when the validated same-ID
   // posting route above proves that this is the matching application flow.
   const verifiedJobs2WebEntry = ctx.channelType === 'employer_site'
+    && unprovenSuccessFactorsPostingEntryUrl(ctx) === null
     && entryUrl !== String(ctx.applyUrl || '')
     && !fachkraftApplicationUrl(ctx.applyUrl);
   const jobRoomSourceProven = jobRoomApiEntryProven(ctx);
@@ -13123,7 +13133,7 @@ export async function readPortalRequirements(ctx) {
     applyUrl: stageApplyUrl,
     verifiedPostingEntry,
   });
-  if (!readAhead || !ctx.applyUrl) {
+  if (!readAhead || !entryUrl || !ctx.applyUrl) {
     return {
       questions: [],
       documents: [],
@@ -13976,10 +13986,8 @@ export async function submitViaPortal(ctx) {
     // virtual screen or headless, and the user agent it sent.
     evidence.browser = { headed: headedBrowser(), engine: browserEngine(browser).engine, userAgent: await page.evaluate(() => navigator.userAgent).catch(() => '') };
     let entryUrl = portalEntryUrl(ctx);
-    // A module route with no resolver proof is not the selected posting: warm
-    // the selected public page and let only its proved same-requisition
-    // redirect open the module.
-    entryUrl = unprovenSuccessFactorsPostingEntryUrl(ctx) || entryUrl;
+    const unprovenSuccessFactorsEntry = unprovenSuccessFactorsPostingEntryUrl(ctx) !== null;
+    if (!entryUrl) return await handoff('posting_unbound');
     await diagnostics.beginAttempt();
     let response = await page.goto(entryUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     workdayApplicationEntryProven = isWorkdayApplicationRouteBound(entryUrl, ctx.applyUrl);
@@ -14053,6 +14061,12 @@ export async function submitViaPortal(ctx) {
     if (isHardClosed(rendered)) return { event: { type: 'posting_closed', reason: rendered.code }, evidence };
     const initialHandoff = initialPortalHandoffReason({ snapshot, liveness: rendered });
     if (initialHandoff) return await handoff(initialHandoff);
+    if (unprovenSuccessFactorsEntry) {
+      // The public posting was already checked above. A recovery cannot
+      // supply the missing resolver proof and must never open the module.
+      unboundPostingRecheckUsed = true;
+      return await handoff('posting_unbound');
+    }
     // The posting itself, before its apply button: where the company is read
     // when the form behind the button names only the role (formPostingMatch).
     let postingUrl = jobRoomExternalAd?.target || ctx.job?.jobRoomExternalUrl || page.url();
