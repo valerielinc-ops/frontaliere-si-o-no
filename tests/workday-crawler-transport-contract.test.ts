@@ -1,6 +1,116 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createWorkdayRequestContext, WorkdayApiError, WorkdayRateLimitError } from '../scripts/lib/ats-clients/workday-client.mjs';
+import { fetchAllArxadaJobs } from '../scripts/lib/arxada-job-parser.mjs';
+import { fetchAllFielmannJobs } from '../scripts/lib/fielmann-job-parser.mjs';
+import { fetchAllHuntsmanJobs } from '../scripts/lib/huntsman-job-parser.mjs';
+import { fetchAllSiegfriedJobs } from '../scripts/lib/siegfried-job-parser.mjs';
+import { fetchAllSwissLifeJobs, fetchSwissListings } from '../scripts/lib/swiss-life-job-parser.mjs';
+import { fetchBraccoJobs } from '../scripts/update-bracco-jobs.mjs';
+import { fetchCapriHoldingsJobs } from '../scripts/update-capri-holdings-jobs.mjs';
+import { fetchFnzJobs } from '../scripts/update-fnz-jobs.mjs';
+import { fetchJuliusBaerJobs } from '../scripts/update-julius-baer-jobs.mjs';
+import { fetchOtisJobs } from '../scripts/update-otis-jobs.mjs';
+import { fetchSwisscomJobs } from '../scripts/update-swisscom-jobs.mjs';
+import { fetchTrumpfJobs } from '../scripts/update-trumpf-jobs.mjs';
+
+vi.mock('../scripts/lib/ats-clients/workday-client.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/lib/ats-clients/workday-client.mjs')>(),
+  createWorkdayRequestContext: vi.fn(),
+}));
+
+const createContext = vi.mocked(createWorkdayRequestContext);
+const injectedFnzBrowserFallback = vi.fn();
+
+const contextCallers = [
+  {
+    name: 'FNZ',
+    run: () => fetchFnzJobs({ browserFallback: injectedFnzBrowserFallback }),
+    sitePaths: ['/fnz_careers'],
+    options: { browserFallback: injectedFnzBrowserFallback },
+  },
+  {
+    name: 'TRUMPF',
+    run: fetchTrumpfJobs,
+    sitePaths: ['/TRUMPF_Graduates_and_Professionals', '/TRUMPF_Apprenticeships'],
+    options: undefined,
+  },
+  {
+    name: 'Otis',
+    run: fetchOtisJobs,
+    sitePaths: ['/REC_Ext_Gateway'],
+    options: undefined,
+  },
+  {
+    name: 'Capri Holdings',
+    run: fetchCapriHoldingsJobs,
+    sitePaths: ['/Michael_Kors'],
+    options: undefined,
+  },
+  { name: 'Arxada', run: fetchAllArxadaJobs, sitePaths: ['/Arxada_Careers'] },
+  { name: 'Fielmann', run: fetchAllFielmannJobs, sitePaths: ['/External'] },
+  { name: 'Huntsman', run: fetchAllHuntsmanJobs, sitePaths: ['/Huntsman'] },
+  { name: 'Siegfried', run: fetchAllSiegfriedJobs, sitePaths: ['/external'] },
+  { name: 'Swiss Life', run: fetchAllSwissLifeJobs, sitePaths: ['/Swiss_Life_Career_Site'] },
+  {
+    name: 'Bracco',
+    run: () => fetchBraccoJobs({ browserFallback: null }),
+    sitePaths: ['/BraccoCareers'],
+    options: { browserFallback: null },
+  },
+  { name: 'Julius Baer', run: fetchJuliusBaerJobs, sitePaths: ['/External'] },
+  { name: 'Swisscom', run: fetchSwisscomJobs, sitePaths: ['/SwisscomExternalCareers'] },
+];
+
+function mockContexts({ listingError, failOnDetail = false }: { listingError?: Error; failOnDetail?: boolean } = {}) {
+  const contexts: Array<{
+    apiBase: string;
+    options: unknown;
+    detailPath: string;
+    request: ReturnType<typeof vi.fn>;
+    close: ReturnType<typeof vi.fn>;
+  }> = [];
+  const rateLimitError = new WorkdayRateLimitError('https://workday.example/jobs', {
+    consecutiveFailures: 3,
+    retryAfterMs: 0,
+    circuitOpen: true,
+  });
+
+  createContext.mockImplementation((apiBase, options) => {
+    const detailPath = `/job/Zurich/Engineer_R${contexts.length + 1}`;
+    const detail = {
+      jobPostingInfo: {
+        title: 'Engineer',
+        location: 'Zurich',
+        jobDescription: '<p>Build and maintain manufacturing equipment.</p>',
+      },
+    };
+    const close = vi.fn().mockResolvedValue(undefined);
+    const request = vi.fn(async (url: string, opts?: { method?: string }) => {
+      expect(close).not.toHaveBeenCalled();
+      if (url === `${apiBase}/jobs`) {
+        expect(opts?.method).toBe('POST');
+        if (listingError) throw listingError;
+        return {
+          total: 1,
+          jobPostings: [{ title: 'Engineer', locationsText: 'Zurich, Switzerland', externalPath: detailPath }],
+        };
+      }
+      expect(url).toBe(`${apiBase}${detailPath}`);
+      if (failOnDetail) throw rateLimitError;
+      return detail;
+    });
+    contexts.push({ apiBase, options, detailPath, request, close });
+    return { request, close };
+  });
+
+  return { contexts, rateLimitError };
+}
+
+afterEach(() => {
+  createContext.mockReset();
+});
 
 const cxsCallers = [
   {
@@ -27,5 +137,57 @@ describe('Workday CXS crawler transport', () => {
 
     for (const helper of helpers) expect(source).toContain(helper);
     expect(source).not.toMatch(/\bawait\s+fetch\s*\(/);
+  });
+});
+
+describe('Workday request context lifecycle', () => {
+  it.each(contextCallers)('$name reuses the context for details from the same CXS base', async ({ run, sitePaths, options }) => {
+    const { contexts } = mockContexts();
+
+    await run();
+
+    expect(contexts).toHaveLength(sitePaths.length);
+    for (const [index, sitePath] of sitePaths.entries()) {
+      const context = contexts[index];
+      expect(context.apiBase.endsWith(sitePath)).toBe(true);
+      expect(context.options).toEqual(options);
+      expect(context.request.mock.calls.map(([url]) => url)).toContain(`${context.apiBase}/jobs`);
+      expect(context.request).toHaveBeenLastCalledWith(`${context.apiBase}${context.detailPath}`, expect.any(Object));
+      expect(context.close).toHaveBeenCalledOnce();
+    }
+  });
+
+  it.each(contextCallers)('$name propagates a detail 429 and closes every opened context', async ({ run, sitePaths }) => {
+    const { contexts, rateLimitError } = mockContexts({ failOnDetail: true });
+
+    await expect(run()).rejects.toBe(rateLimitError);
+
+    expect(contexts).toHaveLength(sitePaths.length);
+    for (const context of contexts) expect(context.close).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Workday listing context lifecycle', () => {
+  it.each(contextCallers)('$name closes its context when the first listing request fails', async ({ run }) => {
+    const listingError = Object.assign(
+      new WorkdayApiError('Workday listing unavailable', 503, 'https://workday.example/jobs'),
+      { retryExhausted: true },
+    );
+    const { contexts } = mockContexts({ listingError });
+
+    await expect(run()).rejects.toBe(listingError);
+    expect(contexts).toHaveLength(1);
+    expect(contexts[0].close).toHaveBeenCalledOnce();
+  });
+
+  it('keeps the custom browser fallback on the stand-alone Swiss Life listing', async () => {
+    const browserFallback = vi.fn();
+    const { contexts } = mockContexts();
+
+    await expect(fetchSwissListings({ browserFallback })).resolves.toHaveLength(1);
+    expect(contexts).toHaveLength(1);
+    expect(contexts[0].options).toEqual({ browserFallback });
+    expect(contexts[0].request).toHaveBeenCalledOnce();
+    expect(contexts[0].close).toHaveBeenCalledOnce();
   });
 });

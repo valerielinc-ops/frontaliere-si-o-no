@@ -27,7 +27,7 @@ import { resolveLocalityAddress } from './swiss-structured-address.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferAnyCanton, isKnownSwissCity, isSwissLocationText, isTargetSwissLocation } from './target-swiss-locations.mjs';
-import { fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -155,7 +155,7 @@ function detectEmploymentType(timeType = '') {
  * Fetch JSON from the Workday API with timeout handling and bounded retries for
  * transient responses such as rate limits.
  */
-async function fetchJson(url, options = {}, browserFallback) {
+async function fetchJson(url, requestContext, options = {}) {
   const {
     timeoutMs: configuredTimeoutMs,
     method = 'GET',
@@ -171,7 +171,7 @@ async function fetchJson(url, options = {}, browserFallback) {
       retries: 3,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
-      ...(browserFallback === undefined ? {} : { browserFallback }),
+      requestContext,
     });
   } catch (err) {
     if (shouldPropagateWorkdayFetchError(err, throwOnError)) throw err;
@@ -215,6 +215,15 @@ export function assertSwissLifeNationalReadComplete({
  * declared total; an incomplete read fails closed.
  */
 export async function fetchSwissListings({ browserFallback } = {}) {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE, { browserFallback });
+  try {
+    return await fetchSwissListingsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchSwissListingsWithContext(requestContext) {
   const seen = new Map();
   const seenSourceRecordKeys = new Set();
   let offset = 0;
@@ -226,7 +235,7 @@ export async function fetchSwissListings({ browserFallback } = {}) {
 
   while (true) {
     console.log(`  📄 Fetching postings at offset ${offset}...`);
-    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, {
+    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, requestContext, {
       method: 'POST',
       body: JSON.stringify({
         appliedFacets: {},
@@ -235,7 +244,7 @@ export async function fetchSwissListings({ browserFallback } = {}) {
         searchText: '',
       }),
       throwOnError: true,
-    }, browserFallback);
+    });
 
     if (!data || !Array.isArray(data.jobPostings)) {
       if (offset === 0) console.warn('  ⚠️ Failed to fetch Workday listings.');
@@ -305,8 +314,8 @@ export async function fetchSwissListings({ browserFallback } = {}) {
 /**
  * Fetch full detail for a single job from Workday.
  */
-async function fetchJobDetail(externalPath) {
-  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`);
+async function fetchJobDetail(externalPath, requestContext) {
+  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`, requestContext);
 }
 
 /* ── Location helpers ─────────────────────────────────────── */
@@ -367,11 +376,20 @@ export function resolveSwissLifeLocation(info = {}, listingLocText = '') {
  * by the AI localization step and translate-pending pipeline.
  */
 export async function fetchAllSwissLifeJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllSwissLifeJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchAllSwissLifeJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Swiss Life jobs from Workday API`);
   console.log(`   API: ${WORKDAY_API_BASE}/jobs`);
   console.log(`   Keeping Swiss locations across all 26 cantons by location text\n`);
 
-  const listings = await fetchSwissListings();
+  const listings = await fetchSwissListingsWithContext(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];
@@ -385,7 +403,7 @@ export async function fetchAllSwissLifeJobs() {
     if (!externalPath) continue;
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
-    const detail = await fetchJobDetail(externalPath);
+    const detail = await fetchJobDetail(externalPath, requestContext);
 
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
