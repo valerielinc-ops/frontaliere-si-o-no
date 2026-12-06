@@ -1,7 +1,7 @@
 {
   "key": "zermatt-bergbahnen",
   "label": "Zermatt Bergbahnen",
-  "generatedAt": "2026-12-05T22:11:39.350Z",
+  "generatedAt": "2026-12-06T21:33:32.947Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 5318,
-  "avgDurationMs": 5318,
+  "durationMs": 5852,
+  "avgDurationMs": 5852,
   "durationHistory": [
-    5318
+    5852
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/kuechenchef-kuechenchefin-im-tagesbetrieb_job_5225639",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:11:23.574Z",
+      "crawledAt": "2026-12-06T21:33:18.942Z",
       "firstSeenAt": "2026-10-05T21:36:24.260Z",
       "salaryMin": 88000,
       "salaryMax": 110500,
@@ -75,7 +75,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T22:11:23.574Z",
+      "validThrough": "2027-01-05T21:33:18.942Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -112,7 +112,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-metallbauer-in-efz_job_4602024",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:11:23.019Z",
+      "crawledAt": "2026-12-06T21:33:18.340Z",
       "firstSeenAt": "2026-11-21T21:31:18.507Z",
       "salaryMin": 49000,
       "salaryMax": 74500,
@@ -134,7 +134,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:11:23.019Z",
+      "validThrough": "2027-02-19T21:33:18.340Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -171,7 +171,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-seilbahnmechatroniker-in-efz_job_3704876",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:11:22.475Z",
+      "crawledAt": "2026-12-06T21:33:17.812Z",
       "firstSeenAt": "2026-11-18T21:45:52.335Z",
       "salaryMin": 49000,
       "salaryMax": 74500,
@@ -193,7 +193,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T22:11:22.475Z",
+      "validThrough": "2027-02-17T21:33:17.812Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -230,7 +230,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-polymechaniker-in-produktionsmechaniker-in_job_3700464",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:11:21.922Z",
+      "crawledAt": "2026-12-06T21:33:17.201Z",
       "firstSeenAt": "2026-11-21T21:31:16.771Z",
       "salaryMin": 49000,
       "salaryMax": 74500,
@@ -252,7 +252,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:11:21.922Z",
+      "validThrough": "2027-02-19T21:33:17.201Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -289,7 +289,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/mitarbeitende-r-unterhalt-revision-gletscherlifte_job_3001261",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:11:21.312Z",
+      "crawledAt": "2026-12-06T21:33:16.637Z",
       "firstSeenAt": "2026-08-31T17:33:46.526Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -311,7 +311,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T22:11:21.312Z",
+      "validThrough": "2027-01-05T21:33:16.637Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -322,5 +322,5 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
