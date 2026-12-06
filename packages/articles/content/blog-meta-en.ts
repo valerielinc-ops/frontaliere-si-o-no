@@ -13788,6 +13788,9 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.ticino-deduzioni-figli-gennaio.title': 'Ticino cancels child deductions starting in January',
     'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno reports that Canton Ticino is cancelling child deductions from January; the headline does not indicate the year, amounts, or affected population.',
     'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.visibilita-stipendi-fisco-2027.title': 'Cross-border commuters’ salaries visible to the tax authorities from 2027',
+    'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno headlines the tax authorities’ access to cross-border commuters’ salaries from 2027, but the headline does not specify the authorities, arrangements, or population involved.',
+    'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaEn;

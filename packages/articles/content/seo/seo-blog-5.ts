@@ -115551,6 +115551,45 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-visibilita-stipendi-fisco-2027': {
+    title: 'Stipendi dei frontalieri visibili al Fisco dal 2027',
+    description: 'Il Giorno titola sulla visibilità al Fisco degli stipendi dei frontalieri dal 2027, senza precisare autorità, modalità o platea coinvolta.',
+    keywords: 'frontalieri, ticino, svizzera, italia, stipendi, visibili, fisco, giorno',
+    ogTitle: 'Stipendi frontalieri visibili al Fisco dal 2027',
+    ogDescription: 'Il titolo de Il Giorno indica il 2027 come decorrenza per la visibilità al Fisco degli stipendi dei frontalieri, ma non specifica quale autorità sia interessata né come avvenga la comunicazione. Il quadro fiscale verificato è un piano distinto.',
+    canonicalPath: '/articoli-frontaliere/visibilita-stipendi-fisco-2027/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Stipendi dei frontalieri visibili al Fisco dal 2027",
+      "description": "Il Giorno titola sulla visibilità al Fisco degli stipendi dei frontalieri dal 2027, senza precisare autorità, modalità o platea coinvolta.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-aumenti-stipendi-frontalieri-2027.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-06T13:42:55+00:00",
+      "dateModified": "2026-12-06T13:42:55+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/marco-ferrari/#person",
+        "name": "Marco Ferrari",
+        "url": "https://frontaliereticino.ch/autori/marco-ferrari/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/visibilita-stipendi-fisco-2027/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_SEO_METADATA_5;
