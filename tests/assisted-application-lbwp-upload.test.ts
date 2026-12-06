@@ -87,16 +87,18 @@ function fixture() {
     return { input, complete, state };
   };
   const httpOk = () => {
+    const status = 200;
     const request = { method: () => 'POST', headers: () => ({ 'content-type': 'multipart/form-data; boundary=fixture' }) };
     events.emit('request', request);
-    events.emit('response', { request: () => request, status: () => 200 });
+    events.emit('response', { request: () => request, status: () => status });
     events.emit('requestfinished', request);
+    return status;
   };
   return {
     slot, page, selection, widgetReads, finishAfterWait, httpOk,
     apply: (chosen = actions) => applyActions(page as any, fields, chosen, files, { pause: async () => {} }),
-    receipt: (id: string, acceptedResponse: boolean) => uploadReceipt(page as any, locator(`[data-aa-id="${id}"]`) as any,
-      [files[actions.find(({ fieldId }) => fieldId === id)!.document as keyof typeof files]], { acceptedResponse, timeoutMs: 0 }),
+    receipt: (id: string, options: Parameters<typeof uploadReceipt>[3]) => uploadReceipt(page as any, locator(`[data-aa-id="${id}"]`) as any,
+      [files[actions.find(({ fieldId }) => fieldId === id)!.document as keyof typeof files]], { ...options, timeoutMs: 0 }),
   };
 }
 
@@ -111,7 +113,7 @@ describe('LBWP upload receipt', () => {
     expect(results).toEqual(fields.map(({ id }) => ({ fieldId: id, ok: true, files: 1, uploadAccepted: true })));
     for (const result of results) {
       expect(f.slot(result.fieldId).input.files).toHaveLength(0);
-      expect(await f.receipt(result.fieldId, true)).toBe(true);
+      expect(await f.receipt(result.fieldId, { selection: result })).toBe(true);
     }
     expect(JSON.stringify(results)).not.toContain('receipt-');
   });
@@ -122,7 +124,7 @@ describe('LBWP upload receipt', () => {
     f.selection.set('cv', () => { f.httpOk(); f.slot('document').complete('other-slot', true); });
     const [result] = await f.apply(actions.slice(0, 1));
     expect(result).toEqual({ fieldId: 'cv', ok: false, error: 'upload_not_confirmed' });
-    expect(await f.receipt('cv', false)).toBe(false);
+    expect(await f.receipt('cv', { acceptedResponse: false })).toBe(false);
   });
 
   it.each([
@@ -177,16 +179,39 @@ describe('LBWP upload receipt', () => {
     expect(click).not.toHaveBeenCalled();
   });
 
-  it('does not select a file when the initial widget read fails', async () => {
+  it('rejects a stale LBWP receipt after an unreadable initial widget even with an HTTP 200', async () => {
     const f = fixture();
+    const old = f.slot('cv');
+    old.complete('old-reference', true);
     const select = vi.fn(f.httpOk);
     f.selection.set('cv', select);
-    f.widgetReads.set('cv', () => { throw new Error('upload control unavailable'); });
+    f.widgetReads.set('cv', () => {
+      f.widgetReads.delete('cv');
+      throw new Error('upload control unavailable');
+    });
     expect(await f.apply(actions.slice(0, 1))).toEqual([
       { fieldId: 'cv', ok: false, error: 'upload_widget_unreadable' },
     ]);
     expect(select).not.toHaveBeenCalled();
-    expect(await f.receipt('cv', true)).toBe(false);
+    // A later inspection sees the old success marker. An HTTP success
+    // supplied to the receipt check must not authenticate that marker.
+    expect(old.input.closest('.file-uploaded')).not.toBeNull();
+    const status = f.httpOk();
+    expect(await f.receipt('cv', { acceptedResponse: status >= 200 && status < 300 })).toBe(false);
+  });
+
+  it('cannot reuse another selection’s receipt, even if the currently displayed widget reports success', async () => {
+    const f = fixture();
+    const cv = f.slot('cv');
+    f.selection.set('cv', () => cv.complete('new-reference', true));
+    const [selection] = await f.apply(actions.slice(0, 1));
+    expect(await f.receipt('cv', { selection })).toBe(true);
+    f.slot('document').complete('new-reference', true);
+    expect(await f.receipt('document', { selection })).toBe(false);
+    cv.complete('replacement-reference', true);
+    expect(await f.receipt('cv', { selection })).toBe(false);
+    cv.input.closest('form')?.classList.remove('lbwp-form');
+    expect(await f.receipt('cv', { selection })).toBe(false);
   });
 
   it('distinguishes an application rejection after HTTP 200 from a file selection error', async () => {

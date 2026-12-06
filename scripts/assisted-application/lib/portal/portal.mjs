@@ -9898,7 +9898,7 @@ async function uploadThroughDialog(page, trigger, file, triggerFrame = 0, trace 
       if (trace) trace.chooserElement = inputs.length > 0;
       let received = false;
       for (const input of inputs) {
-        if (await uploadReceipt(page, input, [file], { acceptedResponse: receipt.accepted })) {
+        if (await uploadReceipt(page, input, [file], { selection: receipt })) {
           received = true;
           break;
         }
@@ -9973,7 +9973,7 @@ async function uploadThroughExistingFileField(page, field, file, trace = null, c
       return 'unavailable';
     }
     const confirmed = await uploadReceipt(page, locator, [file], {
-      acceptedResponse: result.uploadAccepted === true,
+      selection: result,
     });
     if (trace) trace.portalReceipt = confirmed;
     return confirmed ? 'uploaded' : 'uploaded_unconfirmed';
@@ -11771,7 +11771,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     const selectedPaths = documentPaths(ctx.files, action.document).slice(0, Number(result.files) || 1);
     if (!selectedPaths.length) return false;
     const confirmed = await uploadReceipt(page, locatorFor(page, field), selectedPaths, {
-      acceptedResponse: result.uploadAccepted === true,
+      selection: result,
     }).catch(() => false);
     if (!confirmed) return false;
     appliedRegistrationUploads.set(action.fieldId, uploadControlKey(field));
@@ -15616,7 +15616,7 @@ export async function submitViaPortal(ctx) {
             const field = snapshot.fields.find((item) => item.id === action.fieldId);
             const files = selectedUploads.get(action.fieldId) || [];
             const confirmed = result?.ok && field
-              && await uploadReceipt(page, locatorFor(page, field), files, { acceptedResponse: result.uploadAccepted === true });
+              && await uploadReceipt(page, locatorFor(page, field), files, { selection: result });
             if (!confirmed) {
               // A generated cover letter is optional. If its upload is not
               // confirmed, omit it and continue; a missing required file still
