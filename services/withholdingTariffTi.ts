@@ -27,6 +27,7 @@
  * modellato (scarto massimo 0,30 CHF/anno).
  */
 import { tariffs as RAW_TARIFFS, taxYear } from '../data/withholding-tax/ti-2026.json';
+import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
 
 export type TicinoTariffLetter = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U';
 export type TicinoMaritalStatus = 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED';
@@ -80,6 +81,17 @@ export function ticinoTariffRateForMonthly(code: string, monthlyIncomeCHF: numbe
     else hi = mid - 1;
   }
   return flat[lo * 2 + 1] / 10000;
+}
+
+/**
+ * Reddito annuo soggetto all'imposta alla fonte: salario lordo + assegni
+ * familiari (215 CHF/mese per figlio). L'AFC li tratta come salario imponibile
+ * (circolare UFAS n. 1033-1034): la riga di tariffa si cerca su QUESTA base,
+ * mai sul solo lordo. Unica definizione, usata dal motore e dai calcolatori.
+ */
+export function ticinoSourceTaxableIncomeCHF(annualGrossCHF: number, children: number): number {
+  const kids = Math.max(0, Math.floor(Number.isFinite(children) ? children : 0));
+  return annualGrossCHF + kids * SWISS_CHILD_ALLOWANCE_ANNUAL;
 }
 
 /** Aliquota per un reddito ANNUO soggetto (lordo + assegni familiari), letta sul mese medio. */

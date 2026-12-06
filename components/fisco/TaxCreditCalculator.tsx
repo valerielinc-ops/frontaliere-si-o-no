@@ -19,7 +19,8 @@ import { unlockAchievement } from '@/services/gamificationService';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { getTicinoTaxRate, calculateLombardiaRegionale, calculateItalianFrontierTax, normalizeChildrenAges } from '@/services/calculationService';
 import { lppEmployeeContributionCHF } from '@/services/pensionParameters';
-import { DEFAULT_TECH_PARAMS, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL } from '@/constants';
+import { DEFAULT_TECH_PARAMS, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
+import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
 
 // ─── Constants ───────────────────────────────────────────────
 
@@ -120,7 +121,7 @@ const TaxCreditCalculator: React.FC = () => {
  // motore principale. Entro 20 km tariffa R/S/T/U (gia' all'80%, nessun fattore
  // ulteriore); oltre 20 km tariffa ordinaria A/B/C/H. La base soggetta include gli
  // assegni familiari (2.580 CHF/figlio), che non sono invece reddito IRPEF.
- const sourceTaxableCHF = grossSalaryCHF + children * SWISS_CHILD_ALLOWANCE_ANNUAL;
+ const sourceTaxableCHF = ticinoSourceTaxableIncomeCHF(grossSalaryCHF, children);
  const { rate: effectiveSwissRate, tableCode } = getTicinoTaxRate(sourceTaxableCHF, maritalStatus, children, spouseWorks, withinTwentyKm);
  const swissTaxCHF = sourceTaxableCHF * effectiveSwissRate;
  const paidSourceTaxCHF = swissTaxCHF;

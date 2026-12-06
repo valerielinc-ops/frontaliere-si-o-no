@@ -9,7 +9,7 @@ const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'
 import { AD_SLOTS } from '@/services/adsenseSlots';
 import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS, DEFAULT_INPUTS } from '@/constants';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from '@/services/pensionParameters';
-import { ticinoTariffCode, ticinoTariffRate } from '@/services/withholdingTariffTi';
+import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { BONUS_CHILDREN_MAX, BONUS_CHILDREN_MIN, parseProfileChildren } from './bonusProfilePrefill';
 
@@ -47,10 +47,11 @@ function getLppRate(age: number): number {
 // semplificata). Profilo del simulatore = quello di default del motore, nuovo
 // frontaliere entro 20 km: tariffa R (single, U con figli) o S (coniugato con
 // un solo reddito), che incorporano gia' il tetto dell'80% dell'Accordo. La busta
-// paga qui non mostra gli assegni familiari, quindi la base e' il solo lordo.
-function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number): number {
+// paga qui non mostra gli assegni familiari, ma la riga si cerca sulla base imponibile
+// dell'AFC e del motore: lordo + assegni (ticinoSourceTaxableIncomeCHF).
+export function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number): number {
  const code = ticinoTariffCode({ maritalStatus: maritalStatus === 'married' ? 'MARRIED' : 'SINGLE', children, spouseWorks: false, newFrontierWithin20km: true });
- return ticinoTariffRate(code, annualGross);
+ return ticinoTariffRate(code, ticinoSourceTaxableIncomeCHF(annualGross, children));
 }
 
 interface PayslipResult {

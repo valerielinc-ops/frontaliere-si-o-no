@@ -2,7 +2,7 @@ import { estimateAnnualFrontierSsnEUR, normalizeFrontierSsnRate } from './fronti
 import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, ExpenseItem } from '../types';
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
-import { ticinoTariffCode, ticinoTariffRate } from './withholdingTariffTi';
+import { ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF } from './withholdingTariffTi';
 
 // --- Imposta alla fonte svizzera: tariffa ufficiale AFC (Ticino 2026) ---
 // Le aliquote NON si calcolano piu' da punti interpolati: stanno nella tariffa
@@ -67,7 +67,7 @@ const calculateTicinoWealthTax = (netWealth: number): number => {
 };
 
 export const calculateSimulation = (inputs: SimulationInputs): SimulationResult => {
- const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges } = inputs;
+ const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR } = inputs;
  const EXCHANGE_RATE = customExchangeRate;
 
  const avsAmount = annualIncomeCHF * avsRate;
@@ -86,8 +86,8 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  // Assegni familiari TI: 215 CHF/mese per figlio (2.580/anno). Sono soggetti
  // all'imposta alla fonte (circolare UFAS n. 1033-1034) e quindi entrano nella
  // base della tariffa, ma NON sono reddito IRPEF italiano (L. 83/2023 art. 6).
- const annualFamilyAllowanceCHF = children * SWISS_CHILD_ALLOWANCE_ANNUAL;
- const sourceTaxableIncomeCHF = annualIncomeCHF + annualFamilyAllowanceCHF;
+ const sourceTaxableIncomeCHF = ticinoSourceTaxableIncomeCHF(annualIncomeCHF, children);
+ const annualFamilyAllowanceCHF = sourceTaxableIncomeCHF - annualIncomeCHF;
 
  // Tariffa ordinaria A/B/C/H (residente in Svizzera, vecchio frontaliere, nuovo frontaliere oltre 20 km).
  const { table: appliedTable, tableCode, rate: effectiveTaxRateCH, code: ordinaryTariffCode } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks);
@@ -231,6 +231,7 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
   addizionaleEUR: addizionali,
   maritalStatus,
   spouseWorks,
+  spouseAnnualIncomeEUR,
   childrenAges: normalizeChildrenAges(children, childrenAges),
  });
  const irpefGross = italianTax.irpefGrossEUR;
@@ -419,6 +420,11 @@ export function calculateChildrenDeduction(taxableBaseEUR: number, childrenAges:
  return sharedWithWorkingSpouse ? total / 2 : total;
 }
 
+/** Art. 12 c. 2 TUIR: limite di reddito annuo del coniuge a carico (EUR). */
+export const SPOUSE_DEPENDENT_INCOME_LIMIT_EUR = 2840.51;
+/** Istruzioni IRPEF 2026, addizionali (quadro RV): soglia di IRPEF residua sotto cui non sono dovute (EUR). */
+export const ADDIZIONALI_MIN_IRPEF_EUR = 10.33;
+
 export interface ItalianFrontierTaxInput {
  /** Reddito complessivo italiano (EUR): lordo CH meno contributi sociali meno franchigia, assegni familiari esclusi (L. 83/2023 art. 6). */
  taxableBaseEUR: number;
@@ -430,6 +436,13 @@ export interface ItalianFrontierTaxInput {
  addizionaleEUR: number;
  maritalStatus: string;
  spouseWorks: boolean;
+ /**
+ * Reddito annuo del coniuge (EUR). Il coniuge e' a carico (detrazione art. 12 c. 2
+ * TUIR) solo se non supera 2.840,51 EUR (art. 12 c. 2); uguale al limite = a carico.
+ * Se fornito decide lui; se assente: `spouseWorks` false => ASSUNTO 0 (coniuge a carico),
+ * `spouseWorks` true => nessuna detrazione.
+ */
+ spouseAnnualIncomeEUR?: number;
  childrenAges?: ReadonlyArray<number>;
  /** Imponibile del solo reddito da frontaliere se diverso da `taxableBaseEUR` (scenario con NASpI): numeratore del credito. */
  creditBaseEUR?: number;
@@ -452,7 +465,7 @@ export interface ItalianFrontierTax {
  creditUsedEUR: number;
  /** IRPEF residua dopo il credito. */
  irpefDueEUR: number;
- /** Addizionali dovute: solo se resta IRPEF dopo detrazioni e crediti (D.Lgs. 446/1997 art. 50 c.2). */
+ /** Addizionali dovute: solo se l'IRPEF dopo detrazioni e crediti supera 10,33 EUR (D.Lgs. 446/1997 art. 50 c.2; istruzioni 2026). */
  addizionaleDueEUR: number;
  totalEUR: number;
 }
@@ -462,7 +475,7 @@ export interface ItalianFrontierTax {
  * principale, da `calculateMunicipalityTaxImpact` e dallo scenario stagionale:
  * IRPEF per scaglioni, detrazioni (lavoro dipendente, coniuge, figli), credito
  * per l'imposta svizzera sottratto dall'IRPEF NETTA e non dalle addizionali,
- * addizionali dovute solo se resta IRPEF. Cio' che puo' differire tra i
+ * addizionali dovute solo se l'IRPEF residua supera 10,33 EUR. Cio' che puo' differire tra i
  * chiamanti e' l'importo delle addizionali (aliquota unica modificabile
  * dall'utente, oppure scaglioni lombardi + comune).
  */
@@ -470,7 +483,11 @@ export function calculateItalianFrontierTax(input: ItalianFrontierTaxInput): Ita
  const base = Math.max(0, input.taxableBaseEUR);
  const irpefGrossEUR = calculateIrpefGross(base);
  const workDeductionEUR = calculateEmployeeDeduction(base);
- const spouseDependent = input.maritalStatus === 'MARRIED' && !input.spouseWorks;
+ // Art. 12 c. 2 TUIR: coniuge a carico se il suo reddito annuo non supera 2.840,51 EUR.
+ // Reddito fornito: decide lui. Non fornito: spouseWorks false => assunto 0 (a carico);
+ // spouseWorks true => coniuge con reddito proprio, nessuna detrazione.
+ const spouseIncomeEUR = input.spouseAnnualIncomeEUR !== undefined ? Math.max(0, input.spouseAnnualIncomeEUR) : (input.spouseWorks ? Infinity : 0);
+ const spouseDependent = input.maritalStatus === 'MARRIED' && spouseIncomeEUR <= SPOUSE_DEPENDENT_INCOME_LIMIT_EUR;
  const spouseDeductionEUR = spouseDependent ? calculateSpouseDeduction(base) : 0;
  const sharedChildren = input.maritalStatus === 'MARRIED' && input.spouseWorks;
  const childrenDeductionEUR = calculateChildrenDeduction(base, input.childrenAges ?? [], sharedChildren);
@@ -481,7 +498,9 @@ export function calculateItalianFrontierTax(input: ItalianFrontierTaxInput): Ita
  const creditCapEUR = input.creditCapShare === undefined ? irpefNetEUR : irpefNetEUR * Math.min(1, Math.max(0, input.creditCapShare));
  const creditUsedEUR = Math.min(creditCapEUR, creditAvailableEUR);
  const irpefDueEUR = irpefNetEUR - creditUsedEUR;
- const addizionaleDueEUR = irpefDueEUR > 0 ? Math.max(0, input.addizionaleEUR) : 0;
+ // Istruzioni dichiarazione redditi 2026 (addizionali, quadro RV): nessuna addizionale se
+ // l'IRPEF dopo detrazioni e crediti per imposte estere non supera 10,33 EUR.
+ const addizionaleDueEUR = irpefDueEUR > ADDIZIONALI_MIN_IRPEF_EUR ? Math.max(0, input.addizionaleEUR) : 0;
  return { irpefGrossEUR, workDeductionEUR, spouseDeductionEUR, childrenDeductionEUR, extraDeductionsEUR, deductionsEUR, irpefNetEUR, creditUsedEUR, irpefDueEUR, addizionaleDueEUR, totalEUR: irpefDueEUR + addizionaleDueEUR };
 }
 
@@ -780,6 +799,8 @@ export interface SeasonalScenarioInput {
   children: number;
   /** Eta' dei figli (una per figlio); se assente i figli sono minorenni: nessuna detrazione IRPEF per figli. */
   childrenAges?: number[];
+  /** Reddito annuo del coniuge (EUR) per la detrazione art. 12 c. 2 TUIR; se assente e `spouseWorks` e' false si assume 0. */
+  spouseAnnualIncomeEUR?: number;
   /** Scoped to the post-2024-Accordo "nuovo frontaliere" concurrent-taxation regime only. */
   distanceZone: 'WITHIN_20KM' | 'OVER_20KM';
   /** e.g. 0.55 for a 0.55% addizionale comunale IRPEF. */
@@ -868,7 +889,7 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   // l'aliquota si applica a quanto percepito nei mesi lavorati, assegni compresi
   // (soggetti all'imposta alla fonte). Entro 20 km vale la tariffa R/S/T/U,
   // gia' all'80% dell'ordinaria (Accordo 2020 art. 3): nessun fattore ulteriore.
-  const annualizedSourceBaseCHF = annualizedGrossCHF + children * SWISS_CHILD_ALLOWANCE_ANNUAL;
+  const annualizedSourceBaseCHF = ticinoSourceTaxableIncomeCHF(annualizedGrossCHF, children);
   const { rate: effectiveTaxRateCH } = getTicinoTaxRate(annualizedSourceBaseCHF, maritalStatus, children, spouseWorks, distanceZone === 'WITHIN_20KM');
   const swissSourceTaxCHF = (grossWorkedCHF + familyAllowanceCHF) * effectiveTaxRateCH;
   const netSwissSalaryCHF = grossWorkedCHF + familyAllowanceCHF - swissSocialContributionsCHF - swissSourceTaxCHF;
@@ -901,6 +922,7 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
     addizionaleEUR: addizionaleRegionaleEUR + addizionaleComunaleEUR,
     maritalStatus,
     spouseWorks,
+    spouseAnnualIncomeEUR: input.spouseAnnualIncomeEUR,
     childrenAges: normalizeChildrenAges(children, input.childrenAges),
     extraDeductionsEUR: pensionDeductionEUR,
   });

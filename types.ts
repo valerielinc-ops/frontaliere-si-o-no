@@ -20,6 +20,8 @@ export interface SimulationInputs {
  spouseWorks: boolean;
  /** Eta' dei figli a carico (una per figlio). Se assente i figli sono minorenni: nessuna detrazione IRPEF per figli (TUIR art. 12 c.1 lett. c). */
  childrenAges?: number[];
+ /** Reddito annuo del coniuge (EUR), solo parametro del motore: serve alla detrazione coniuge (limite 2.840,51 EUR). Assente con spouseWorks=false => 0. */
+ spouseAnnualIncomeEUR?: number;
  // Custom Expenses
  expensesCH: ExpenseItem[];
  expensesIT: ExpenseItem[];
