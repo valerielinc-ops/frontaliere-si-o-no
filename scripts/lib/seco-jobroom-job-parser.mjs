@@ -618,7 +618,9 @@ export async function fetchAllSecoJobroomJobs(opts = {}) {
   });
   RECONCILED_SLICES.add(jobs);
   console.log(`[${SECO_JOBROOM_KEY}] omission reconciliation ${JSON.stringify(reconciliation)}`);
-  return { jobs, discoveredCount: stats.read + reconciliation.recovered, fetchOutcome: 'ok', stats, reconciliation, retiredSourceProof };
+  const discoveredIds = new Set(snapshot.rows.map(({ jobAdvertisement }) => String(jobAdvertisement?.id)));
+  for (const job of jobs) discoveredIds.add(job.url.slice(JOB_ROOM_SEARCH_URL.length));
+  return { jobs, discoveredCount: discoveredIds.size, fetchOutcome: 'ok', stats, reconciliation, retiredSourceProof };
 }
 
 export function isSecoJobroomJob(job) {
