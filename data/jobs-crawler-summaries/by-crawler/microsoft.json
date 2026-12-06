@@ -1,7 +1,7 @@
 {
   "key": "microsoft",
   "label": "Microsoft",
-  "generatedAt": "2026-12-05T21:29:39.384Z",
+  "generatedAt": "2026-12-06T21:13:26.898Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 9576,
-  "avgDurationMs": 9576,
+  "durationMs": 8656,
+  "avgDurationMs": 8656,
   "durationHistory": [
-    9576
+    8656
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557072640",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:29:13.286Z",
+      "crawledAt": "2026-12-06T21:13:15.721Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:29:13.286Z",
+      "validThrough": "2027-02-17T21:13:15.721Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557114532",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:29:13.284Z",
+      "crawledAt": "2026-12-06T21:13:15.719Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:29:13.284Z",
+      "validThrough": "2027-03-04T21:13:15.719Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -129,7 +129,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557021004",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:29:13.277Z",
+      "crawledAt": "2026-12-06T21:13:15.718Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -152,7 +152,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T21:29:13.277Z",
+      "validThrough": "2027-01-07T21:13:15.718Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -174,7 +174,7 @@
       "url": "https://apply.careers.microsoft.com/careers/job/1970393557020996",
       "source": "Microsoft Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:29:13.275Z",
+      "crawledAt": "2026-12-06T21:13:15.716Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -197,7 +197,7 @@
       "streetAddress": "The Circle 02",
       "postalCode": "8001",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:29:13.275Z",
+      "validThrough": "2027-02-21T21:13:15.716Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -208,5 +208,5 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }

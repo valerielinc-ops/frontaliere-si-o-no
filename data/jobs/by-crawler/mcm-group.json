@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mcm-group",
-  "assembledAt": "2026-12-06T14:40:55.085Z",
-  "runId": "47570338685",
+  "assembledAt": "2026-12-06T21:12:44.663Z",
+  "runId": "47701327268",
   "jobs": [
     {
       "id": "mcm-group-f97b21c3a139",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "team-leader-mpa-80-100-chur-medizinisches-center-bonaduz-chur",
         "en": "team-leader-mpa-80-100-chur-medizinisches-center-bonaduz-chur",
-        "de": "teamleitung-mpa-80-100-chur-medizinisches-center-bonaduz-chur",
+        "de": "teamleitung-mpa-80-100-chur-chur-mcm-group-ch",
         "fr": "chef-d-equipe-mpa-80-100-chur-medizinisches-center-bonaduz-chur"
       },
       "company": "Medizinisches Center Bonaduz",
@@ -34,7 +34,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-2",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:33:27.163Z",
+      "crawledAt": "2026-12-06T21:12:39.386Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -52,10 +52,10 @@
       "applyUrl": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "teamleitung-mpa-80-100-chur-chur-mcm-group-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "teamleitung-mpa-80-100-chur-medizinisches-center-bonaduz-chur"
+        ],
         "it": [
           "teamleitung-mpa-80-100-chur-chur-mcm-group-ch"
         ],
@@ -64,11 +64,12 @@
         ],
         "fr": [
           "teamleitung-mpa-80-100-chur-chur-mcm-group-ch"
-        ],
-        "de": [
-          "teamleitung-mpa-80-100-chur-chur-mcm-group-ch"
         ]
       },
+      "previousSlugs": [
+        "teamleitung-mpa-80-100-chur-chur-mcm-group-ch",
+        "teamleitung-mpa-80-100-chur-medizinisches-center-bonaduz-chur"
+      ],
       "firstSeenAt": "2026-11-10T21:29:13.449Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -86,7 +87,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:33:27.163Z",
+      "validThrough": "2027-02-08T21:12:39.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "assistente-medico-mpa-80-100-generale-medicina-malans-gr-medizinisches-center-bonaduz-malans",
         "en": "medical-practice-assistant-mpa-80-100-general-medicine-malans-gr-medizinisches-center-bonaduz-malans",
-        "de": "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-medizinisches-center-bonaduz-malans",
+        "de": "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-malans-mcm-group-ch",
         "fr": "assistant-e-medical-e-mpa-80-100-general-medecine-malans-gr-medizinisches-center-bonaduz-malans"
       },
       "company": "Medizinisches Center Bonaduz",
@@ -120,7 +121,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:33:27.162Z",
+      "crawledAt": "2026-12-06T21:12:39.379Z",
       "addressLocality": "Malans",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -138,11 +139,10 @@
       "applyUrl": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-malans-mcm-group-ch",
-        "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-medizinisches-center-bonaduz-malans"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-medizinisches-center-bonaduz-malans"
+        ],
         "it": [
           "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-malans-mcm-group-ch",
           "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-medizinisches-center-bonaduz-malans"
@@ -152,11 +152,12 @@
         ],
         "fr": [
           "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-medizinisches-center-bonaduz-malans"
-        ],
-        "de": [
-          "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-malans-mcm-group-ch"
         ]
       },
+      "previousSlugs": [
+        "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-malans-mcm-group-ch",
+        "med-praxisassistent-in-mpa-80-100-allg-medizin-malans-gr-medizinisches-center-bonaduz-malans"
+      ],
       "firstSeenAt": "2026-11-10T21:29:13.448Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -174,7 +175,7 @@
       "postalCode": "7208",
       "streetAddress": "Malans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:33:27.162Z",
+      "validThrough": "2027-02-08T21:12:39.379Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -183,7 +184,7 @@
       "slugByLocale": {
         "it": "assistente-medico-a-am-80-100-medicina-generale-coira-medizinisches-center-bonaduz-chur",
         "en": "medical-practice-assistant-mpa-80-100-general-medicine-chur-medizinisches-center-bonaduz-chur",
-        "de": "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-medizinisches-center-bonaduz-chur",
+        "de": "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-chur-mcm-group-ch",
         "fr": "assistant-e-medical-e-am-80-100-medecine-generale-coire-medizinisches-center-bonaduz-chur"
       },
       "company": "Medizinisches Center Bonaduz",
@@ -208,7 +209,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:33:27.162Z",
+      "crawledAt": "2026-12-06T21:12:39.378Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -226,15 +227,10 @@
       "applyUrl": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-chur-mcm-group-ch",
-        "assistente-di-studio-medico-mpa-80-100-medicina-generale-chur-medizinisches-center-bonaduz-chur",
-        "assistant-e-medical-e-mpa-80-100-medecine-generale-coire-medizinisches-center-bonaduz-chur",
-        "assistente-di-studio-medico-mpa-80-100-medicina-generale-coira-medizinisches-center-bonaduz-chur",
-        "assistant-e-medical-e-mpa-80-100-medecine-generale-chur-medizinisches-center-bonaduz-chur",
-        "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-medizinisches-center-bonaduz-chur"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-medizinisches-center-bonaduz-chur"
+        ],
         "it": [
           "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-chur-mcm-group-ch",
           "assistente-di-studio-medico-mpa-80-100-medicina-generale-chur-medizinisches-center-bonaduz-chur",
@@ -248,11 +244,16 @@
           "assistant-e-medical-e-mpa-80-100-medecine-generale-coire-medizinisches-center-bonaduz-chur",
           "assistant-e-medical-e-mpa-80-100-medecine-generale-chur-medizinisches-center-bonaduz-chur",
           "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-medizinisches-center-bonaduz-chur"
-        ],
-        "de": [
-          "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-chur-mcm-group-ch"
         ]
       },
+      "previousSlugs": [
+        "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-chur-mcm-group-ch",
+        "assistente-di-studio-medico-mpa-80-100-medicina-generale-chur-medizinisches-center-bonaduz-chur",
+        "assistant-e-medical-e-mpa-80-100-medecine-generale-coire-medizinisches-center-bonaduz-chur",
+        "assistente-di-studio-medico-mpa-80-100-medicina-generale-coira-medizinisches-center-bonaduz-chur",
+        "assistant-e-medical-e-mpa-80-100-medecine-generale-chur-medizinisches-center-bonaduz-chur",
+        "med-praxisassistent-in-mpa-80-100-allg-medizin-chur-medizinisches-center-bonaduz-chur"
+      ],
       "firstSeenAt": "2026-11-19T21:19:00.717Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -270,7 +271,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:33:27.162Z",
+      "validThrough": "2027-01-05T21:12:39.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,7 +280,7 @@
       "slugByLocale": {
         "it": "dottore-di-famiglia-medico-di-famiglia-50-100-medizinisches-center-bonaduz-mannedorf",
         "en": "family-doctor-family-doctor-50-100-medizinisches-center-bonaduz-mannedorf",
-        "de": "hausarztin-hausarzt-50-100-mannedorf-medizinisches-center-bonaduz-mannedorf",
+        "de": "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch",
         "fr": "medecin-de-famille-medecin-de-famille-50-100-medizinisches-center-bonaduz-mannedorf"
       },
       "company": "Medizinisches Center Bonaduz",
@@ -304,7 +305,7 @@
       "url": "https://mcm-group.ch/jobs/hausaerztin-hausarzt-50-100-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:33:27.161Z",
+      "crawledAt": "2026-12-06T21:12:39.377Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -324,11 +325,11 @@
       "applyUrl": "https://mcm-group.ch/jobs/hausaerztin-hausarzt-50-100-1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch",
-        "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch",
+          "hausarztin-hausarzt-50-100-mannedorf-medizinisches-center-bonaduz-mannedorf"
+        ],
         "it": [
           "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch",
           "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch"
@@ -336,14 +337,15 @@
         "en": [
           "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch"
         ],
-        "de": [
-          "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch",
-          "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch"
-        ],
         "fr": [
           "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch"
         ]
       },
+      "previousSlugs": [
+        "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch",
+        "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch",
+        "hausarztin-hausarzt-50-100-mannedorf-medizinisches-center-bonaduz-mannedorf"
+      ],
       "firstSeenAt": "2026-09-19T22:50:18.023Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -359,7 +361,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:33:27.161Z",
+      "validThrough": "2027-01-05T21:12:39.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +395,7 @@
       "url": "https://mcm-group.ch/jobs/hausarzt-hausaerztin",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:33:27.158Z",
+      "crawledAt": "2026-12-06T21:12:39.373Z",
       "addressLocality": "Bonaduz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -444,7 +446,7 @@
       "postalCode": "7402",
       "streetAddress": "Bonaduz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:33:27.158Z",
+      "validThrough": "2027-01-05T21:12:39.373Z",
       "validThroughSource": "last-observed-window"
     }
   ]
