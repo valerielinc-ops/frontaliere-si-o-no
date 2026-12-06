@@ -1,12 +1,17 @@
 // scripts/lib/job-page-url.mjs
 //
-// L'URL della pagina annuncio sul sito (`<base>/<locale>/<sezione cantone>/<slug>`),
+// L'URL della pagina annuncio sul sito (`<base>/<locale>/<sezione cantone>/<slug>/`, con lo slash finale
+// come lo serve il sito: senza, ogni link in email costa un 301 in piu'),
 // quella che il build emette e che il manifest delle pagine pubblicate elenca.
 // Estratto da `jobPageUrl` di scripts/send-job-alerts.mjs, che ora usa questa stessa
 // funzione: anche il sender delle CompanyAlert deve sapere se la pagina di un annuncio
 // e' online prima di spedire, e deve costruire lo STESSO URL. Una sola implementazione:
 // due copie divergerebbero in silenzio. I dati sono iniettati per non trascinare
 // il sender intero come dipendenza.
+//
+// Il manifest elenca i percorsi senza slash finale, ma `lookup.has()` normalizza
+// (normalizeJobPagePath) sia chi scrive sia chi legge: lo slash qui non rompe il
+// confronto «pagina online». Test: tests/job-page-url.test.ts.
 //
 // Pura: nessuna lettura di file. Chi la chiama passa i due JSON dei cantoni.
 
@@ -27,6 +32,6 @@ export function createJobPageUrlResolver({ cantonSlugFile, municipalitiesFile, b
     const jobBoardPath = resolveCantonSection(locale, cantonCode);
     const localizedJobBoardPath = `${localePathPrefix(locale)}/${jobBoardPath}`;
     const slug = job.slugByLocale?.[locale] || job.slugByLocale?.it || job.slug || '';
-    return slug ? `${baseUrl}${localizedJobBoardPath}/${slug}` : null;
+    return slug ? `${baseUrl}${localizedJobBoardPath}/${slug}/` : null;
   };
 }
