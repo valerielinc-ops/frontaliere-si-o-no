@@ -326,7 +326,8 @@ function fakePortal() {
       <label for="hear">How did you hear about us? *</label><select id="hear" name="hear"><option value="">Please select</option><option value="home">Company homepage</option><option value="board">Online job board</option><option value="misc">Miscellaneous</option></select>
       <label><input type="checkbox" name="employee"> I am a current employee of your company</label>
       <fieldset><legend>Data release *</legend><label><input type="radio" name="release" value="keep"> ${PORTAL_TEST_DATA_RETENTION_KEEP_OPTION}</label><label><input type="radio" name="release" value="delete"> ${PORTAL_TEST_DATA_RETENTION_ANSWER}</label></fieldset>
-      <label><input type="checkbox" name="privacy"> I agree to the Privacy Policy Statement *</label>
+      <label><input type="checkbox" id="privacy" name="privacy"> I agree to the Privacy Policy Statement *</label>
+      <div id="privacy-follow-up"></div>
       <input type="hidden" id="letter_stored" name="letter_stored" value=""><input type="hidden" id="cv_stored" name="cv_stored" value="">
       <button type="submit">Submit final application</button>`, true)}
     <script>
@@ -343,6 +344,14 @@ function fakePortal() {
         fetch('/umantis-upload', { method: 'POST', body: event.target.id, signal: upload.signal })
           .then(() => { document.getElementById(stored).value = '1'; if (travelling === upload) travelling = null; })
           .catch(() => {});
+      });
+      // This portal reveals a required work-authorization question after the
+      // applicant accepts the privacy statement. The runner must re-read and
+      // re-plan the changed form, carrying the semantic consent answer forward.
+      document.getElementById('privacy').addEventListener('change', (event) => {
+        document.getElementById('privacy-follow-up').innerHTML = event.target.checked
+          ? '<label for="permit">Do you hold a valid work permit?</label><select id="permit" name="permit" required><option value="">Select</option><option>Yes</option><option>No</option></select>'
+          : '';
       });
       ${closed ? `document.getElementById('expand').addEventListener('click', (event) => {
         document.getElementById('photo-section').innerHTML = ${JSON.stringify(umantisPhoto)};
@@ -1500,7 +1509,7 @@ function fakePortal() {
       const sent = (name) => new RegExp(`name="${name}"; filename="[^"]+"`).test(raw);
       const password = value('pwd');
       const weak = password.length < 7 || !/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/\d/.test(password) || !/[^A-Za-z0-9]/.test(password);
-      const missing = ['title', 'first', 'last', 'mail', 'phone', 'hear', 'release', 'privacy'].filter((name) => !value(name));
+      const missing = ['title', 'first', 'last', 'mail', 'phone', 'hear', 'release', 'privacy', 'permit'].filter((name) => !value(name));
       // A file chosen but not stored yet never arrives with the application.
       const problems = [...missing, weak && 'password', (!sent('cv') || !value('cv_stored')) && 'resume', sent('letter') && !value('letter_stored') && 'cover letter'].filter(Boolean);
       if (problems.length) {
@@ -1509,7 +1518,7 @@ function fakePortal() {
       }
       umantis.accounts.set(value('mail'), password);
       umantis.applications.push({
-        first: value('first'), title: value('title'), hear: value('hear'), release: value('release'), employee: Boolean(value('employee')),
+        first: value('first'), title: value('title'), hear: value('hear'), release: value('release'), permit: value('permit'), employee: Boolean(value('employee')),
         cv: new RegExp(`name="cv"; filename="${PORTAL_E2E_CV_FILENAME}"`).test(raw), letter: sent('letter'), photo: sent('photo'), other: sent('other'),
       });
       return redirect(`/thank-you${url.search}`);
@@ -1646,8 +1655,9 @@ async function fakeCodex({ prompt }) {
   }
   const request = JSON.parse(prompt.slice(prompt.lastIndexOf('{"form"'), prompt.lastIndexOf('\n\nReturn exactly')));
   const { form, candidate } = request;
-  if ((candidate?.portalQuestionsAnswered || []).some((item) => /privacy policy statement/i.test(item.question || '')
-    && String(item.answer || '').trim().toLowerCase() === 'ja')) plannerSawPrivacyCheckboxJa = true;
+  if (form.fields.some((field) => /valid work permit/i.test(field.label))
+    && (candidate?.portalQuestionsAnswered || []).some((item) => /privacy policy statement/i.test(item.question || '')
+      && String(item.answer || '').trim().toLowerCase() === 'ja')) plannerSawPrivacyCheckboxJa = true;
   if (form.fields.some((field) => /password|kennwort/i.test(field.label))) plannerSawPassword = true;
   const actions = form.fields.map((field) => {
     const act = (action, value = '', extra = {}) => ({ fieldId: field.id, action, value, document: 'none', source: 'identity', ...extra });
@@ -2627,6 +2637,7 @@ async function main() {
     const noHeadingOtherTitle = await run({ applyUrl: `${base}${HOTEL_NO_H1_OTHER_TITLE_PATH}`, job: hotelJob, accounts: hotelAccounts, skipReceiptJobBinding: true });
     check('umantis: a no-h1 posting whose document title names another role stops before its form', noHeadingOtherTitle.event.type === 'submit_handoff'
       && noHeadingOtherTitle.event.reason === 'posting_mismatch' && umantis.applications.length === 0, stopContext(noHeadingOtherTitle));
+    plannerSawPrivacyCheckboxJa = false;
     const hotelDry = await run({ applyUrl: `${base}/hotel-job`, job: hotelJob, accounts: hotelAccounts, dryRun: true, skipReceiptJobBinding: true });
     check('umantis: a dry run fills the form that asks for its own password up to the send button, and keeps no account', hotelDry.event.type === 'dry_run_ready'
       && !hotelDry.event.stage && hotelDry.evidence.finalButton?.label === 'Submit final application' && hotelSaved.size === 0 && umantis.applications.length === 0
@@ -2640,7 +2651,8 @@ async function main() {
     const hotelPassword = hotelSaved.get(hotelHost)?.password || '';
     check('umantis: the form is sent once behind the submission guard, with the CV and the letter stored one after the other in their own fields, and no photo', hotel.event.type === 'submit_succeeded'
       && guardCalls === 1 && umantis.applications.length === 1 && umantis.refused.length === 0 && sentToHotel.cv && sentToHotel.letter && !sentToHotel.photo && !sentToHotel.other
-      && sentToHotel.first === 'Luca' && sentToHotel.title === 'mr' && sentToHotel.hear === 'board' && sentToHotel.release === 'delete' && !sentToHotel.employee,
+      && sentToHotel.first === 'Luca' && sentToHotel.title === 'mr' && sentToHotel.hear === 'board' && sentToHotel.release === 'delete'
+      && sentToHotel.permit === 'Yes' && !sentToHotel.employee,
     { ...stopContext(hotel), guardCalls, applicationCount: umantis.applications.length, refusalReasons: umantis.refused.slice(-2), receiptKeyPreserved: hasCurrentReceiptKey(hotel.evidence.finalUrl) });
     check('umantis: the account is the order’s (alias, the stored password) and is marked created', hotelPassword.length >= 7
       && umantis.accounts.get(ALIAS) === hotelPassword && hotelSaved.get(hotelHost)?.status === 'created',
@@ -3229,7 +3241,8 @@ async function main() {
     // Review of #11015: a lost first click gets its own 8 s retry window.
     const slowBrowser = await launchChromium({ headless: true, executablePath });
     const slowPage = await slowBrowser.newPage();
-    await slowPage.setContent(`<form><a role="button" tabindex="0" id="t">Datenschutzerklärung lesen und akzeptieren.</a>
+    const slowUrl = `${base}/privacy-lost-first-click`;
+    await slowPage.route(slowUrl, route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: `<form><a role="button" tabindex="0" id="t">Datenschutzerklärung lesen und akzeptieren.</a>
       <input type="hidden" id="v" value=""><button type="button">Konto anlegen</button></form>
       <div role="dialog" id="d" hidden><h2>Datenschutzerklärung</h2><button type="button" id="ok">Akzeptieren</button></div>
       <script>
@@ -3237,7 +3250,8 @@ async function main() {
         let clicks = 0;
         document.getElementById('t').addEventListener('click', () => { clicks += 1; if (clicks === 2) setTimeout(() => { document.getElementById('d').hidden = false; }, 6000); });
         document.getElementById('ok').addEventListener('click', () => { document.getElementById('v').value = '1'; document.getElementById('d').hidden = true; });
-      </script>`);
+      </script>` }));
+    await slowPage.goto(slowUrl);
     const slow = await acceptPrivacyStatement(slowPage, await extractFields(slowPage, { listboxOptions: false }));
     check('a lost first privacy click is retried with a fresh 8 s window', slow === 'accepted' && await slowPage.locator('#v').inputValue() === '1');
     await slowBrowser.close();
