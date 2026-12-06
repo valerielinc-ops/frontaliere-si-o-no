@@ -31,6 +31,7 @@ import { DEFAULT_INPUTS, DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } fro
 import { MUNICIPALITIES } from '../../data/municipalities';
 import { buildReferenceNetScenario } from '../../services/referenceNetScenario';
 import { HEALTH_HREF, JOBS_HREF } from './comparatorHref';
+import { OVER20_FAQ } from '../../services/seo/over20Faq';
 
 export type SalaryLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -406,15 +407,15 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'Imposta alla fonte CH', value: '100%', tone: 'accent' },
         { label: 'Quota ai comuni IT', value: '0%', tone: 'neutral' },
         { label: 'Costo medio extra', value: over20ExtraTile('it'), tone: 'warning' },
-        { label: 'Da quando', value: 'dal 17.07.2023', tone: 'neutral' },
+        { label: 'Accordo in vigore', value: 'dal 17.07.2023', tone: 'neutral' },
       ],
       advice: over20Advice('it'),
       ctaPrimary: { label: 'Calcola il tuo netto oltre 20 km', href: '/calcola-stipendio/?tipo=NEW&zona=OVER_20KM' },
       ctaSecondary: { label: 'Vai al confronto in tabella', href: '#salary-table-caption' },
       table: over20Table('it'),
       faqs: [
-        { q: 'Chi rientra tra i nuovi frontalieri oltre 20 km?', a: 'Chi ha iniziato il rapporto di lavoro transfrontaliero dal 17 luglio 2023 in poi e risiede in un comune italiano oltre 20 km dalla frontiera svizzera.' },
-        { q: 'Cosa cambia rispetto a chi vive entro 20 km?', a: 'Per i nuovi frontalieri oltre 20 km la Svizzera trattiene il 100% dell\'imposta alla fonte. Entro 20 km la Svizzera trattiene l\'80% e l\'Italia tassa il reddito con credito per le imposte già pagate.' },
+        OVER20_FAQ.it[0],
+        OVER20_FAQ.it[1],
         { q: 'Questa pagina sostituisce la consulenza fiscale?', a: 'No. Aiuta a capire scenari e ordini di grandezza, ma per casi particolari resta consigliabile una verifica con un professionista fiscale specializzato in frontalieri.' },
       ],
     },
@@ -425,15 +426,15 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'Swiss withholding', value: '100%', tone: 'accent' },
         { label: 'Italian commune share', value: '0%', tone: 'neutral' },
         { label: 'Median extra cost', value: over20ExtraTile('en'), tone: 'warning' },
-        { label: 'Effective since', value: 'from 17 Jul 2023', tone: 'neutral' },
+        { label: 'Agreement in force', value: 'from 17 Jul 2023', tone: 'neutral' },
       ],
       advice: over20Advice('en'),
       ctaPrimary: { label: 'Calculate your net over 20 km', href: '/en/calculate-salary/?tipo=NEW&zona=OVER_20KM' },
       ctaSecondary: { label: 'Jump to the comparison table', href: '#salary-table-caption' },
       table: over20Table('en'),
       faqs: [
-        { q: 'Who qualifies as a new cross-border worker over 20 km?', a: 'Anyone who began cross-border employment on or after 17 July 2023 and lives in an Italian municipality more than 20 km from the Swiss border.' },
-        { q: 'What changes vs living within 20 km?', a: 'For new workers over 20 km, Switzerland withholds 100% of source tax. Within 20 km, Switzerland withholds 80% and Italy taxes the income with credit for taxes already paid.' },
+        OVER20_FAQ.en[0],
+        OVER20_FAQ.en[1],
         { q: 'Does this page replace tax advice?', a: 'No. It helps you understand scenarios and orders of magnitude. For specific cases, consult a tax professional specialised in cross-border workers.' },
       ],
     },
@@ -444,15 +445,15 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'Schweizer Quellensteuer', value: '100%', tone: 'accent' },
         { label: 'Anteil an IT-Gemeinden', value: '0%', tone: 'neutral' },
         { label: 'Median-Mehrkosten', value: over20ExtraTile('de'), tone: 'warning' },
-        { label: 'Gilt seit', value: 'ab 17.07.2023', tone: 'neutral' },
+        { label: 'Abkommen in Kraft', value: 'ab 17.07.2023', tone: 'neutral' },
       ],
       advice: over20Advice('de'),
       ctaPrimary: { label: 'Netto über 20 km berechnen', href: '/de/gehalt-berechnen/?tipo=NEW&zona=OVER_20KM' },
       ctaSecondary: { label: 'Zur Vergleichstabelle springen', href: '#salary-table-caption' },
       table: over20Table('de'),
       faqs: [
-        { q: 'Wer gehört zu den neuen Grenzgängern über 20 km?', a: 'Wer das grenzüberschreitende Arbeitsverhältnis ab dem 17. Juli 2023 aufgenommen hat und in einer italienischen Gemeinde über 20 km von der Grenze wohnt.' },
-        { q: 'Was ändert sich gegenüber bis 20 km?', a: 'Für neue Grenzgänger über 20 km behält die Schweiz 100 % der Quellensteuer ein. Bis 20 km behält die Schweiz 80 %, und Italien besteuert das Einkommen mit Anrechnung der bereits gezahlten Steuern.' },
+        OVER20_FAQ.de[0],
+        OVER20_FAQ.de[1],
         { q: 'Ersetzt diese Seite eine Steuerberatung?', a: 'Nein. Sie hilft, Szenarien einzuschätzen. Für Einzelfälle empfiehlt sich ein auf Grenzgänger spezialisierter Steuerberater.' },
       ],
     },
@@ -463,15 +464,15 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
         { label: 'Impôt à la source CH', value: '100%', tone: 'accent' },
         { label: 'Part aux communes IT', value: '0%', tone: 'neutral' },
         { label: 'Coût médian extra', value: over20ExtraTile('fr'), tone: 'warning' },
-        { label: 'En vigueur depuis', value: 'le 17.07.2023', tone: 'neutral' },
+        { label: 'Accord en vigueur', value: 'depuis le 17.07.2023', tone: 'neutral' },
       ],
       advice: over20Advice('fr'),
       ctaPrimary: { label: 'Calculer votre net plus de 20 km', href: '/fr/calculer-salaire/?tipo=NEW&zona=OVER_20KM' },
       ctaSecondary: { label: 'Aller au tableau de comparaison', href: '#salary-table-caption' },
       table: over20Table('fr'),
       faqs: [
-        { q: 'Qui est nouveau frontalier au-delà de 20 km ?', a: 'Toute personne ayant débuté son emploi transfrontalier dès le 17 juillet 2023 et résidant dans une commune italienne à plus de 20 km de la frontière suisse.' },
-        { q: 'Qu\'est-ce qui change vs moins de 20 km ?', a: 'Pour les nouveaux frontaliers au-delà de 20 km, la Suisse retient 100 % de l\'impôt à la source. Sous 20 km, la Suisse retient 80 % et l\'Italie impose avec crédit pour les impôts déjà payés.' },
+        OVER20_FAQ.fr[0],
+        OVER20_FAQ.fr[1],
         { q: 'Cette page remplace-t-elle un conseil fiscal ?', a: 'Non. Elle aide à comprendre les scénarios. Pour les cas particuliers, consultez un fiscaliste spécialisé frontaliers.' },
       ],
     },
@@ -1199,13 +1200,18 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
   fonteTile: string;
   irpefTile: string;
   tableLabel: string;
+  // Tariffe dei nuovi frontalieri entro 20 km (R/S/T/U); `tableLabel` vale per gli altri casi.
+  tableLabelNew: string;
   fxLabel: string;
   rateTile: string;
-  adviceTpl: (gross: number, net: number, netEUR: number) => string;
+  adviceTpl: (gross: string, net: number, netEUR: number) => string;
+  // Lordo come lo scrive la pagina: la sola RAL, oppure RAL + assegni familiari = base della
+  // tariffa (la RAL e' quella del titolo; la somma e' il calcolo vero del motore).
+  grossPhrase: (ral: number, allowance: number, total: number) => string;
   // `profile` is the variant-aware parenthetical (e.g. "single A0, Lugano" for
   // base, "vecchio frontaliere, Lugano" for old) so the caption never claims
   // "single A0" on an `old`/`married` page (issue #1137).
-  tableCaption: (gross: number, profile: string) => string;
+  tableCaption: (gross: string, profile: string) => string;
   // Base profile descriptor for the table caption (locale-specific), reused for
   // base/new/within20/over20; variant suffixes override it for old/married.
   captionProfileBase: string;
@@ -1213,7 +1219,7 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
   th: ReadonlyArray<string>;
   rowLabels: { gross: string; social: string; source: string; italian: string; net: string };
   footnote: string;
-  faqQ1: string; faqA1: (gross: number) => string;
+  faqQ1: string; faqA1: (gross: string) => string;
   faqQ2: string; faqA2: string;
   faqQ3: string; faqA3: string;
   variantSuffix: Record<TierVariant, string>;
@@ -1224,18 +1230,20 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     netTile: 'Netto annuo',
     fonteTile: 'Fonte cantonale',
     irpefTile: 'Franchigia IT',
-    tableLabel: 'Tabella A · B · C',
+    tableLabel: 'Tabella A · B · C · H',
+    tableLabelNew: 'Tariffa R · S · T · U',
     fxLabel: `Cambio ${REFERENCE_FX.it} (${REFERENCE_FX_DATE})`,
     rateTile: 'Cambio CHF/EUR',
-    adviceTpl: (g, n, e) => `Su CHF ${g.toLocaleString('it-CH')} di lordo, ti restano circa CHF ${n.toLocaleString('it-CH')} netti — equivalenti a EUR ${e.toLocaleString('it-CH')} al tasso di riferimento del ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.it}).`,
-    tableCaption: (g, p) => `Decomposizione: lordo CHF ${g.toLocaleString('it-CH')} (${p})`,
+    adviceTpl: (g, n, e) => `Su ${g} di lordo, ti restano circa CHF ${n.toLocaleString('it-CH')} netti — equivalenti a EUR ${e.toLocaleString('it-CH')} al tasso di riferimento del ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.it}).`,
+    tableCaption: (g, p) => `Decomposizione: lordo ${g} (${p})`,
     captionProfileBase: 'single A0, Lugano',
+    grossPhrase: (r, a, t) => a > 0 ? `CHF ${r.toLocaleString('it-CH')} più CHF ${a.toLocaleString('it-CH')} di assegni familiari (CHF ${t.toLocaleString('it-CH')} nella base dell\'imposta alla fonte)` : `CHF ${t.toLocaleString('it-CH')}`,
     grossAllowanceLabel: 'Lordo + assegni familiari',
     th: ['Voce', 'Importo annuo (CHF)', 'Importo annuo (EUR)'],
     rowLabels: { gross: 'Lordo (RAL)', social: 'Contributi sociali', source: 'Imposta alla fonte TI', italian: 'IRPEF residua (post-franchigia)', net: 'Netto stimato' },
     footnote: 'Stima per scopi indicativi. Per il tuo caso esatto usa il simulatore con i tuoi parametri.',
     faqQ1: 'Come si calcola il netto da questa RAL?',
-    faqA1: (g) => `Da CHF ${g.toLocaleString('it-CH')} lordi si sottraggono prima i contributi sociali (~11-17% secondo l\'età), poi l'imposta alla fonte Ticino, infine l'IRPEF italiana residua post-franchigia 10.000 EUR.`,
+    faqA1: (g) => `Da ${g} lordi si sottraggono prima i contributi sociali (~11-17% secondo l\'età), poi l'imposta alla fonte Ticino, infine l'IRPEF italiana residua post-franchigia 10.000 EUR.`,
     faqQ2: 'Quanto incide la fascia LPP?',
     faqA2: 'Tanto: il LPP varia dal 7% (25-34 anni) al 18% (55-65 anni) del salario coordinato. Un over-50 con lo stesso lordo prende ~CHF 4.000/anno netti in meno.',
     faqQ3: 'Il netto è in CHF o EUR?',
@@ -1255,18 +1263,20 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     netTile: 'Annual net',
     fonteTile: 'Cantonal source',
     irpefTile: 'IT allowance',
-    tableLabel: 'Table A · B · C',
+    tableLabel: 'Table A · B · C · H',
+    tableLabelNew: 'Tariff R · S · T · U',
     fxLabel: `Rate ${REFERENCE_FX.en} (${REFERENCE_FX_DATE})`,
     rateTile: 'CHF/EUR rate',
-    adviceTpl: (g, n, e) => `On CHF ${g.toLocaleString('en-US')} gross, about CHF ${n.toLocaleString('en-US')} net remains — equivalent to EUR ${e.toLocaleString('en-US')} at the reference rate of ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.en}).`,
-    tableCaption: (g, p) => `Breakdown: gross CHF ${g.toLocaleString('en-US')} (${p})`,
+    adviceTpl: (g, n, e) => `On ${g} gross, about CHF ${n.toLocaleString('en-US')} net remains — equivalent to EUR ${e.toLocaleString('en-US')} at the reference rate of ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.en}).`,
+    tableCaption: (g, p) => `Breakdown: gross ${g} (${p})`,
     captionProfileBase: 'single A0, Lugano',
+    grossPhrase: (r, a, t) => a > 0 ? `CHF ${r.toLocaleString('en-US')} plus CHF ${a.toLocaleString('en-US')} of family allowances (CHF ${t.toLocaleString('en-US')} in the withholding-tax base)` : `CHF ${t.toLocaleString('en-US')}`,
     grossAllowanceLabel: 'Gross + family allowance',
     th: ['Line', 'Annual amount (CHF)', 'Annual amount (EUR)'],
     rowLabels: { gross: 'Gross (RAL)', social: 'Social contributions', source: 'Ticino source tax', italian: 'Residual IRPEF (post-allowance)', net: 'Estimated net' },
     footnote: 'Indicative estimate. For your exact case use the simulator with your parameters.',
     faqQ1: 'How is the net calculated from this gross?',
-    faqA1: (g) => `From CHF ${g.toLocaleString('en-US')} gross we first subtract social contributions (~11-17% depending on age), then Ticino source tax, then residual Italian IRPEF after the EUR 10,000 allowance.`,
+    faqA1: (g) => `From ${g} gross we first subtract social contributions (~11-17% depending on age), then Ticino source tax, then residual Italian IRPEF after the EUR 10,000 allowance.`,
     faqQ2: 'How much does the LPP bracket matter?',
     faqA2: 'A lot: LPP ranges from 7% (age 25-34) to 18% (age 55-65) of the coordinated salary. An over-50 worker with the same gross takes home ~CHF 4,000/year less.',
     faqQ3: 'Is the net in CHF or EUR?',
@@ -1286,18 +1296,20 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     netTile: 'Jahresnetto',
     fonteTile: 'Kantonale Quelle',
     irpefTile: 'IT-Freibetrag',
-    tableLabel: 'Tabelle A · B · C',
+    tableLabel: 'Tabelle A · B · C · H',
+    tableLabelNew: 'Tarif R · S · T · U',
     fxLabel: `Kurs ${REFERENCE_FX.de} (${REFERENCE_FX_DATE})`,
     rateTile: 'CHF/EUR-Kurs',
-    adviceTpl: (g, n, e) => `Bei CHF ${g.toLocaleString('de-CH')} brutto bleiben rund CHF ${n.toLocaleString('de-CH')} netto — entspricht EUR ${e.toLocaleString('de-CH')} zum Referenzkurs vom ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.de}).`,
-    tableCaption: (g, p) => `Aufschlüsselung: Brutto CHF ${g.toLocaleString('de-CH')} (${p})`,
+    adviceTpl: (g, n, e) => `Bei ${g} brutto bleiben rund CHF ${n.toLocaleString('de-CH')} netto — entspricht EUR ${e.toLocaleString('de-CH')} zum Referenzkurs vom ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.de}).`,
+    tableCaption: (g, p) => `Aufschlüsselung: Brutto ${g} (${p})`,
     captionProfileBase: 'ledig A0, Lugano',
+    grossPhrase: (r, a, t) => a > 0 ? `CHF ${r.toLocaleString('de-CH')} plus CHF ${a.toLocaleString('de-CH')} Familienzulagen (CHF ${t.toLocaleString('de-CH')} in der Quellensteuerbasis)` : `CHF ${t.toLocaleString('de-CH')}`,
     grossAllowanceLabel: 'Brutto + Familienzulagen',
     th: ['Position', 'Jahresbetrag (CHF)', 'Jahresbetrag (EUR)'],
     rowLabels: { gross: 'Brutto (RAL)', social: 'Sozialabgaben', source: 'Tessiner Quellensteuer', italian: 'IRPEF-Rest (nach Freibetrag)', net: 'Geschätztes Netto' },
     footnote: 'Richtwert. Für Ihren konkreten Fall den Simulator mit Ihren Parametern nutzen.',
     faqQ1: 'Wie wird das Netto aus diesem Brutto berechnet?',
-    faqA1: (g) => `Von CHF ${g.toLocaleString('de-CH')} brutto werden zuerst Sozialabgaben (~11-17 % je nach Alter) abgezogen, dann die Tessiner Quellensteuer, dann die italienische IRPEF nach EUR 10.000 Freibetrag.`,
+    faqA1: (g) => `Von ${g} brutto werden zuerst Sozialabgaben (~11-17 % je nach Alter) abgezogen, dann die Tessiner Quellensteuer, dann die italienische IRPEF nach EUR 10.000 Freibetrag.`,
     faqQ2: 'Wie stark wirkt die BVG-Altersgruppe?',
     faqA2: 'Stark: BVG reicht von 7 % (25-34) bis 18 % (55-65) des koordinierten Lohns. Ein Über-50 mit gleichem Brutto erhält ~CHF 4.000/Jahr weniger netto.',
     faqQ3: 'Ist das Netto in CHF oder EUR?',
@@ -1317,18 +1329,20 @@ const SALARY_TIER_LABELS: Record<SalaryLocale, {
     netTile: 'Net annuel',
     fonteTile: 'Source cantonale',
     irpefTile: 'Franchise IT',
-    tableLabel: 'Barème A · B · C',
+    tableLabel: 'Barème A · B · C · H',
+    tableLabelNew: 'Barème R · S · T · U',
     fxLabel: `Taux ${REFERENCE_FX.fr} (${REFERENCE_FX_DATE})`,
     rateTile: 'Taux CHF/EUR',
-    adviceTpl: (g, n, e) => `Sur CHF ${g.toLocaleString('fr-CH')} brut, il reste ~CHF ${n.toLocaleString('fr-CH')} nets — soit EUR ${e.toLocaleString('fr-CH')} au taux de référence du ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.fr}).`,
-    tableCaption: (g, p) => `Décomposition : brut CHF ${g.toLocaleString('fr-CH')} (${p})`,
+    adviceTpl: (g, n, e) => `Sur ${g} brut, il reste ~CHF ${n.toLocaleString('fr-CH')} nets — soit EUR ${e.toLocaleString('fr-CH')} au taux de référence du ${REFERENCE_FX_DATE} (CHF 1 = EUR ${REFERENCE_FX.fr}).`,
+    tableCaption: (g, p) => `Décomposition : brut ${g} (${p})`,
     captionProfileBase: 'célibataire A0, Lugano',
+    grossPhrase: (r, a, t) => a > 0 ? `CHF ${r.toLocaleString('fr-CH')} plus CHF ${a.toLocaleString('fr-CH')} d\'allocations familiales (CHF ${t.toLocaleString('fr-CH')} dans la base de l\'impôt à la source)` : `CHF ${t.toLocaleString('fr-CH')}`,
     grossAllowanceLabel: 'Brut + allocations familiales',
     th: ['Poste', 'Montant annuel (CHF)', 'Montant annuel (EUR)'],
     rowLabels: { gross: 'Brut (RAL)', social: 'Cotisations sociales', source: 'Impôt à la source TI', italian: 'IRPEF résiduel (post-franchise)', net: 'Net estimé' },
     footnote: 'Estimation indicative. Pour votre cas exact, utilisez le simulateur avec vos paramètres.',
     faqQ1: 'Comment se calcule le net depuis ce brut ?',
-    faqA1: (g) => `De CHF ${g.toLocaleString('fr-CH')} brut on déduit d\'abord les cotisations sociales (~11-17 % selon l\'âge), puis l\'impôt à la source du Tessin, puis l\'IRPEF italien résiduel après la franchise EUR 10 000.`,
+    faqA1: (g) => `De ${g} brut on déduit d\'abord les cotisations sociales (~11-17 % selon l\'âge), puis l\'impôt à la source du Tessin, puis l\'IRPEF italien résiduel après la franchise EUR 10 000.`,
     faqQ2: 'Combien impacte la tranche LPP ?',
     faqA2: 'Beaucoup : la LPP va de 7 % (25-34 ans) à 18 % (55-65 ans) du salaire coordonné. Un 50+ avec le même brut touche ~CHF 4 000/an de moins.',
     faqQ3: 'Le net est en CHF ou EUR ?',
@@ -1448,21 +1462,24 @@ function buildSalaryTierData(cfg: TierConfig, locale: SalaryLocale): SalaryLandi
   // For `married`, the gross line includes the CH family allowance, so label it
   // accordingly to keep the decomposition honest.
   const grossRowLabel = d.allowance > 0 ? labels.grossAllowanceLabel : labels.rowLabels.gross;
+  // Nuovo frontaliere entro 20 km: tariffe R/S/T/U; vecchio frontaliere e oltre 20 km: A/B/C/H.
+  const newTariff = cfg.variant !== 'old' && cfg.variant !== 'over20';
+  const grossText = labels.grossPhrase(ralCHF, d.allowance, grossCHF);
 
   return {
     eyebrow: `${labels.eyebrow}${labels.variantSuffix[cfg.variant]}`,
     tagline: `${labels.taglinePrefix} CHF ${ralCHF.toLocaleString(locale === 'en' ? 'en-US' : locale === 'fr' ? 'fr-CH' : 'de-CH')}.`,
     tiles: [
       { label: labels.netTile, value: `~CHF ${netCHF.toLocaleString(locale === 'en' ? 'en-US' : 'de-CH')}`, tone: 'accent' },
-      { label: labels.fonteTile, value: labels.tableLabel, tone: 'success' },
+      { label: labels.fonteTile, value: newTariff ? labels.tableLabelNew : labels.tableLabel, tone: 'success' },
       { label: labels.irpefTile, value: 'EUR 10.000', tone: 'warning' },
       { label: labels.rateTile, value: labels.fxLabel, tone: 'neutral' },
     ],
-    advice: labels.adviceTpl(grossCHF, netCHF, netEUR),
+    advice: labels.adviceTpl(grossText, netCHF, netEUR),
     ctaPrimary: { label: pack.ctaPrimary, href: pack.simulatorHref },
     ctaSecondary: { label: pack.ctaSecondary, href: pack.whatIfHref },
     table: {
-      caption: labels.tableCaption(grossCHF, captionProfile),
+      caption: labels.tableCaption(grossText, captionProfile),
       headers: labels.th,
       rows: [
         { cells: [grossRowLabel, grossCHF.toLocaleString('de-CH'), `~${eur(grossCHF).toLocaleString('de-CH')}`] },
@@ -1474,7 +1491,7 @@ function buildSalaryTierData(cfg: TierConfig, locale: SalaryLocale): SalaryLandi
       footnote: labels.footnote,
     },
     faqs: [
-      { q: labels.faqQ1, a: labels.faqA1(grossCHF) },
+      { q: labels.faqQ1, a: labels.faqA1(grossText) },
       { q: labels.faqQ2, a: labels.faqA2 },
       { q: labels.faqQ3, a: labels.faqA3 },
     ],

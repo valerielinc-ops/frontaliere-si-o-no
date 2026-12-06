@@ -46,6 +46,15 @@ const fmtPct = (n: number): string => (n * 100).toFixed(1);
  * template call sites so the munging can't drift again; anything that isn't
  * a clean single table letter falls back to 'A' (the pre-existing default).
  */
+/**
+ * Lettera della tariffa che il motore legge per lo scenario: i nuovi frontalieri
+ * entro 20 km usano R/S/T/U (A->R, B->S, C->T, H->U), tutti gli altri A/B/C/H.
+ */
+const frontierTariffLetter = (s: SalaryHubScenario, ordinary: string): string =>
+  s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM'
+    ? ({ A: 'R', B: 'S', C: 'T', H: 'U' } as Record<string, string>)[ordinary] ?? ordinary
+    : ordinary;
+
 const taxTableCode = (source?: string): string => {
   const code = (source ?? '').replace(/^calc\.table/, '');
   return /^[A-Z]$/.test(code) ? code : 'A';
@@ -233,12 +242,12 @@ const IT: Labels = {
     // 29 anni, quella per il coniuge a carico dipende dal reddito (fino a 690 EUR).
     const perChild = s.children > 0 ? fmtCHF(r.chResident.familyAllowance / s.children) : '0';
     if (s.maritalStatus === 'MARRIED' && s.children > 0)
-      return `Essendo sposato/a con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, l'imposta alla fonte si legge nella tariffa ufficiale ${r.chResident.details.source?.includes('B') ? 'B' : 'C'} per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, che include già l'effetto dei figli. Gli assegni familiari svizzeri ammontano a CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni; per il coniuge a carico la detrazione è fino a EUR 690, in base al reddito.`;
+      return `Essendo sposato/a con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, l'imposta alla fonte si legge nella tariffa ufficiale ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, che include già l'effetto dei figli. Gli assegni familiari svizzeri ammontano a CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni; per il coniuge a carico la detrazione è fino a EUR 690, in base al reddito.`;
     if (s.children > 0)
-      return `Con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'} a carico, l'imposta alla fonte si legge nella tariffa ufficiale H (genitore solo con figli) per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}. Gli assegni familiari svizzeri sono di CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni.`;
+      return `Con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'} a carico, l'imposta alla fonte si legge nella tariffa ufficiale ${frontierTariffLetter(s, 'H')} (genitore solo con figli) per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}. Gli assegni familiari svizzeri sono di CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni.`;
     if (s.maritalStatus === 'MARRIED')
-      return `Come persona sposata senza figli, si applica la tabella B (coniuge non lavoratore) che offre un'aliquota più bassa rispetto alla tabella A dei single. In Italia, la detrazione per coniuge a carico è fino a EUR 690, in base al reddito.`;
-    return `Come persona single senza figli, si applica la tabella A dell'imposta alla fonte, la più standard. Non sono previsti assegni familiari né detrazioni per carichi di famiglia.`;
+      return `Come persona sposata senza figli, si applica la tariffa ufficiale ${frontierTariffLetter(s, 'B')} (coniuge non lavoratore), con un'aliquota più bassa della tariffa ${frontierTariffLetter(s, 'A')} dei single. In Italia, la detrazione per coniuge a carico è fino a EUR 690, in base al reddito.`;
+    return `Come persona single senza figli, si applica la tariffa ${frontierTariffLetter(s, 'A')} dell'imposta alla fonte, la più standard. Non sono previsti assegni familiari né detrazioni per carichi di famiglia.`;
   },
   distanceExplain: (s, _r) => {
     if (s.distanceZone !== 'WITHIN_20KM') return `Chi risiede oltre la fascia dei 20 km non è frontaliere ai sensi dell'Accordo: ritenuta alla fonte ordinaria in Svizzera e tassazione in Italia con credito per l'imposta svizzera. La franchigia di €10.000 non è esclusa dalla sola distanza, se ne ricorrono i requisiti.`;
@@ -359,8 +368,8 @@ const EN: Labels = {
   },
   familyExplain: (s, r) =>
     s.maritalStatus === 'MARRIED'
-      ? `As a married person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, tax table ${r.chResident.details.source?.includes('B') ? 'B' : 'C'} applies with reduced rates. Swiss family allowances amount to CHF ${fmtCHF(r.chResident.familyAllowance)}/year.`
-      : `As a single person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, tax table ${s.children > 0 ? 'H' : 'A'} applies. ${s.children > 0 ? `Swiss family allowances: CHF ${fmtCHF(r.chResident.familyAllowance)}/year.` : 'No family allowances apply.'}`,
+      ? `As a married person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, tariff ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} applies with reduced rates, and the number of children is already part of the tariff code. Swiss family allowances amount to CHF ${fmtCHF(r.chResident.familyAllowance)}/year: they are subject to Swiss withholding tax and are not Italian IRPEF income.`
+      : `As a single person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, tariff ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')} applies. ${s.children > 0 ? `Swiss family allowances: CHF ${fmtCHF(r.chResident.familyAllowance)}/year, subject to Swiss withholding tax and not Italian IRPEF income.` : 'No family allowances apply.'}`,
   distanceExplain: (s, _r) => {
     if (s.distanceZone !== 'WITHIN_20KM') return `Living beyond the 20 km zone, you are not a cross-border worker under the agreement: ordinary Swiss withholding tax, and taxation in Italy with a credit for Swiss tax. The €10,000 exemption is not ruled out by distance alone, where its requirements are met.`;
     if (s.frontierType === 'OLD') return `The status requires residence in a municipality on the official list, with territory at least partly inside the 20 km zone, and a return home that is in principle daily. The cantons of Ticino, Graubünden and Valais pay Italy a 40% compensation through tax year 2033: it does not change your net pay.`;
@@ -430,10 +439,10 @@ const DE: Labels = {
   },
   familyExplain: (s, r) => {
     const kids = s.children > 0 ? ` mit ${s.children} ${s.children === 1 ? 'Kind' : 'Kindern'}` : '';
-    const allowance = s.children > 0 ? ` Schweizer Familienzulagen: CHF ${fmtCHF(r.chResident.familyAllowance)}/Jahr.` : '';
+    const allowance = s.children > 0 ? ` Schweizer Familienzulagen: CHF ${fmtCHF(r.chResident.familyAllowance)}/Jahr; sie unterliegen der Schweizer Quellensteuer und sind kein italienisches IRPEF-Einkommen.` : '';
     return s.maritalStatus === 'MARRIED'
-      ? `Für verheiratete Personen${kids} gilt Tabelle ${r.chResident.details.source?.includes('B') ? 'B' : 'C'} mit reduzierten Sätzen.${allowance}`
-      : `Für ledige Personen${kids} gilt Tabelle ${s.children > 0 ? 'H' : 'A'}.${allowance}`;
+      ? `Für verheiratete Personen${kids} gilt Tarif ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} mit reduzierten Sätzen; die Kinderzahl steckt bereits im Tarifcode.${allowance}`
+      : `Für ledige Personen${kids} gilt Tarif ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')}.${allowance}`;
   },
   distanceExplain: (s, _r) => {
     if (s.distanceZone !== 'WITHIN_20KM') return `Wer ausserhalb der 20-km-Zone wohnt, ist kein Grenzgänger im Sinne des Abkommens: ordentliche Quellensteuer in der Schweiz und Besteuerung in Italien mit Anrechnung der Schweizer Steuer. Der Freibetrag von €10.000 ist nicht allein wegen der Distanz ausgeschlossen, sofern seine Voraussetzungen erfüllt sind.`;
@@ -535,10 +544,10 @@ const FR: Labels = {
   },
   familyExplain: (s, r) => {
     const kids = s.children > 0 ? ` avec ${s.children} ${s.children === 1 ? 'enfant' : 'enfants'}` : '';
-    const allowance = s.children > 0 ? ` Allocations familiales suisses : CHF ${fmtCHF(r.chResident.familyAllowance)}/an.` : '';
+    const allowance = s.children > 0 ? ` Allocations familiales suisses : CHF ${fmtCHF(r.chResident.familyAllowance)}/an ; elles sont soumises à l'impôt à la source suisse et ne sont pas un revenu IRPEF italien.` : '';
     return s.maritalStatus === 'MARRIED'
-      ? `Pour une personne mariée${kids}, le barème ${r.chResident.details.source?.includes('B') ? 'B' : 'C'} s'applique avec des taux réduits.${allowance}`
-      : `Pour une personne célibataire${kids}, le barème ${s.children > 0 ? 'H' : 'A'} s'applique.${allowance}`;
+      ? `Pour une personne mariée${kids}, le barème ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C')} s'applique avec des taux réduits ; le nombre d'enfants est déjà dans le code du barème.${allowance}`
+      : `Pour une personne célibataire${kids}, le barème ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A')} s'applique.${allowance}`;
   },
   distanceExplain: (s, _r) => {
     if (s.distanceZone !== 'WITHIN_20KM') return `Qui réside au-delà de la zone des 20 km n'est pas frontalier au sens de l'accord : impôt à la source ordinaire en Suisse et imposition en Italie avec crédit pour l'impôt suisse. La franchise de 10 000 € n'est pas exclue par la seule distance, si ses conditions sont remplies.`;

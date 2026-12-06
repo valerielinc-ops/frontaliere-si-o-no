@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const deWhatsnew: Record<string, string> = {
+  'whatsNew.v31023.title': 'Der Rechner folgt den Steuerregeln 2026',
+  'whatsNew.v31023.fiscal2026.title': 'Quellensteuer, Zulagen und Abzüge aktualisiert',
+  'whatsNew.v31023.fiscal2026.desc': 'Der Rechner verwendet den offiziellen Quellensteuertarif des Tessins 2026, Familienzulagen von 2.580 CHF, die italienischen Abzüge für Kinder und Ehepartner und die BVG auf dem gesetzlichen Minimum. Die Simulationsseiten zeigen acht Beispiele vom Brutto zum Netto.',
   'whatsNew.v31022.title': 'Mehr Kontrolle über Bewerbungs-E-Mails',
   'whatsNew.v31022.inbound-forward.title': 'Nachrichten bei nötiger Aktion weiterleiten',
   'whatsNew.v31022.inbound-forward.desc': 'Automatische Eingangsbestätigungen und Portalhinweise bleiben in Application Concierge. Nachrichten, die eine Aktion des Kandidaten erfordern, werden weitergeleitet; unklare automatische Mitteilungen werden vor dem Versand geprüft.',

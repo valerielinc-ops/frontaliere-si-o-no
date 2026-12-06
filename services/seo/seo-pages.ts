@@ -1046,7 +1046,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "applicationCategory": "FinanceApplication",
  "operatingSystem": "Web",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
- "dateModified": "2026-07-04T00:00:00+02:00",
+ "dateModified": "2026-12-06T00:00:00+01:00",
  "provider": {
  "@type": "Organization",
  "name": "Frontaliere Ticino",
@@ -1061,8 +1061,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT2M",
  "step": [
  { "@type": "HowToStep", "position": 1, "name": "Inserisci lo stipendio lordo annuo in CHF", "text": "Inserisci il tuo stipendio lordo annuo in franchi svizzeri. Il simulatore lo userà per calcolare contributi sociali (AVS 5,3%, LPP, AC 1,1%) e imposta alla fonte.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
- { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e numero di figli", "text": "Scegli stato civile (celibe/nubile, coniugato, genitore solo) e indica i figli a carico. Questi dati determinano la tabella d'imposta alla fonte (A, B, C o H) e le detrazioni IRPEF.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
- { "@type": "HowToStep", "position": 3, "name": "Indica il comune di residenza in Italia", "text": "Indica il Comune per considerare eventuali addizionali italiane. Per il regime dell'accordo contano anche l'inclusione nell'elenco ufficiale, il lavoro nei Cantoni previsti e il rientro abituale; la distanza da sola non determina l'aliquota.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
+ { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e numero di figli", "text": "Scegli stato civile (celibe/nubile, coniugato, genitore solo) e indica i figli a carico. Questi dati determinano la tariffa d'imposta alla fonte (R, S, T o U per i nuovi frontalieri con comune entro i 20 km; A, B, C o H negli altri casi) e le detrazioni IRPEF.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
+ { "@type": "HowToStep", "position": 3, "name": "Scegli il tipo di frontaliere e la zona di residenza", "text": "Indica se sei un nuovo o un vecchio frontaliere e se risiedi entro o oltre i 20 km; la percentuale di addizionale IRPEF si può modificare. Per il regime dell'accordo contano anche l'inclusione del comune nell'elenco ufficiale, il lavoro nei Cantoni previsti e il rientro abituale; la distanza da sola non determina l'aliquota.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
  { "@type": "HowToStep", "position": 4, "name": "Leggi il risultato: netto mensile in EUR", "text": "Il simulatore stima imposta alla fonte, imposta italiana e credito quando applicabili. Il trattamento dipende dallo status fiscale e dai requisiti della legge italiana per l'eventuale deduzione di 10.000 €; verifica i risultati con le autorità competenti.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` }
  ]
  },
@@ -1099,7 +1099,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come calcolo lo stipendio netto come nuovo frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Usa il simulatore gratuito: inserisci lo stipendio lordo annuo in CHF, stato civile, figli e comune di residenza. Il calcolatore applica automaticamente contributi svizzeri (AVS, LPP, AC), imposta alla fonte Ticino, IRPEF con franchigia e credito d'imposta, mostrando il netto mensile in EUR."
+ "text": "Usa il simulatore gratuito: inserisci lo stipendio lordo annuo in CHF, stato civile, figli, tipo di frontaliere e zona di residenza. Il calcolatore applica automaticamente contributi svizzeri (AVS, LPP, AC), imposta alla fonte del Ticino dalla tariffa ufficiale 2026 (R, S, T, U per i nuovi frontalieri), IRPEF con franchigia e credito d'imposta, mostrando il netto mensile in EUR."
  }
  },
  {
@@ -1107,15 +1107,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcolano le tasse per i nuovi frontalieri 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il calcolo segue tre fasi: prima si sottraggono i contributi sociali svizzeri (AVS 5,3%, AC 1,1%, LPP in base all'età), poi si applica l'imposta alla fonte cantonale al 80% dell'aliquota ordinaria in base alla tabella A/B/C/H, infine si calcola l'IRPEF italiana sul reddito convertito in EUR meno la franchigia di €10.000, detraendo il credito d'imposta per le tasse già versate in Svizzera."
- }
- },
- {
- "@type": "Question",
- "name": "Qual è la franchigia per nuovi frontalieri?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "L'articolo 4 della legge 83/2023 fissa a 10.000 € la soglia esclusa dall'imposizione per redditi di lavoro dipendente qualificati, se ricorrono i requisiti previsti; non è una franchigia determinata dalla sola data di assunzione. Fonte: https://documenti.camera.it/leg19/dossier/testi/FI0093.htm"
+ "text": "Il calcolo segue tre fasi: prima si sottraggono i contributi sociali svizzeri (AVS 5,3%, AC 1,1%, LPP in base all'età), poi si legge l'imposta alla fonte nella tariffa ufficiale del Ticino 2026 (R, S, T o U per i nuovi frontalieri, che include già il tetto dell'80% dell'aliquota ordinaria), infine si calcola l'IRPEF italiana sul reddito convertito in EUR meno la franchigia di €10.000, detraendo il credito d'imposta per le tasse già versate in Svizzera."
  }
  },
  {
@@ -1125,7 +1117,12 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Answer",
  "text": "Per i vecchi frontalieri qualificati dall’articolo 9 il salario coperto dal regime è imponibile soltanto in Svizzera. Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’imposta alla fonte ordinaria e l’Italia tassa il reddito con credito per l’imposta svizzera. L’attività qualificante tra il 31 dicembre 2018 e il 17 luglio 2023, la residenza e il rientro distinguono gli status: la differenza netta va simulata sul caso concreto. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
  }
- }
+ },
+ { "@type": "Question", "name": "Esempio: quanto resta di 60.000 e 80.000 CHF lordi come nuovo frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Un nuovo frontaliere single con comune entro i 20 km (30 anni, nessun figlio, nessun premio sanitario, cambio 1,0841) con 60.000 CHF lordi ne trattiene circa 40.062 netti all'anno (43.432 euro) e con 80.000 CHF lordi circa 49.289 (53.434 euro). Un coniugato con un solo reddito e due figli, con 80.000 CHF lordi, ne trattiene circa 55.809 (60.502 euro). Sono stime del calcolatore con le regole 2026, con LPP sul salario coordinato (minimo legale); la tabella con tutti gli otto profili è su questa pagina." } },
+ { "@type": "Question", "name": "Quali tariffe R, S, T e U dell'imposta alla fonte si applicano ai nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri con comune entro i 20 km la tariffa ufficiale del Ticino 2026 usa i codici R (persona sola senza figli), S (coniugato con un solo reddito), T (coniugato con due redditi) e U (persona sola con figli); la cifra dopo la lettera è il numero di figli, per esempio R0, S2, T2, U1. Queste tariffe includono già il tetto dell'80% dell'accordo: non si applica nessun ulteriore sconto. Gli altri casi (vecchi frontalieri, residenti, oltre i 20 km) restano su A, B, C e H. Esempi del calcolatore: 80.000 CHF lordi, single (R0): 7.120 CHF di imposta alla fonte; coniugato con un reddito e due figli (S2): 1.448 CHF; genitore solo con un figlio e 60.000 CHF lordi (U1): 1.314 CHF. Fonte: https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme" } },
+ { "@type": "Question", "name": "Gli assegni familiari si tassano per un nuovo frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "In Svizzera sì, in Italia no. Gli assegni familiari ticinesi (215 CHF al mese per figlio, 268 in formazione; il simulatore usa 2.580 CHF all'anno per figlio) sono soggetti all'imposta alla fonte svizzera e quindi entrano nella base della tariffa: con due figli, 80.000 CHF lordi diventano una base di 85.160 CHF. Per i frontalieri non sono reddito IRPEF italiano (L. 83/2023, art. 6). Fonti: https://sozialversicherungen.admin.ch/it/d/6423/download e https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2023-06-13;83" } },
+ { "@type": "Question", "name": "Cosa cambia nel 2027 per la tassazione dei nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Dal 1° gennaio 2027 si applica il nuovo testo unico italiano delle imposte sui redditi (D.Lgs. 117/2026, art. 377); la franchigia di 10.000 € passa all'art. 217. Una proposta della legge di bilancio (A.C. 3174-bis, art. 9) porterebbe il secondo scaglione IRPEF al 33% fino a 55.000 € e una tassa salute fissa di 30-150 € al mese: sono proposte, non legge. Al 5 dicembre 2026 la tariffa ticinese 2027 dell'imposta alla fonte (tar27ti) non era ancora pubblicata, quindi il simulatore mantiene le regole 2026 finché quelle del 2027 non sono definitive. Fonti: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117 e https://documenti.camera.it/leg19/dossier/Pdf/ID0016vol1.pdf" } },
+ { "@type": "Question", "name": "Cos'è l'imposta sostitutiva al 25% per i frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i frontalieri di certi comuni che lavoravano già prima del 17 luglio 2023, l'art. 221 del nuovo testo unico (in vigore dal 2024) prevede un'opzione per un'imposta sostitutiva pari al 25% delle imposte svizzere. Il simulatore non la modella: verifica i requisiti per il tuo comune e la tua situazione prima di farci affidamento. Fonte: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117" } }
  ]
  }
  ]

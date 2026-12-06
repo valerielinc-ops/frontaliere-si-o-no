@@ -6,6 +6,7 @@
 // Keep the same format as BASE_SEO_METADATA entries.
 
 import type { SEOMetadata } from '../seoService';
+import { OVER20_FAQ } from './over20Faq';
 
 const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -411,18 +412,18 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  mainEntity: [
  {
  '@type': 'Question',
- name: 'Chi rientra tra i nuovi frontalieri oltre 20 km?',
+ name: OVER20_FAQ.it[0].q,
  acceptedAnswer: {
  '@type': 'Answer',
- text: 'Rientra in questo caso chi ha iniziato il rapporto di lavoro transfrontaliero dal 17 luglio 2023 in poi e risiede in un comune italiano oltre 20 km dalla frontiera svizzera.',
+ text: OVER20_FAQ.it[0].a,
  },
  },
  {
  '@type': 'Question',
- name: 'Cosa cambia rispetto a chi vive entro 20 km?',
+ name: OVER20_FAQ.it[1].q,
  acceptedAnswer: {
  '@type': 'Answer',
- text: 'Oltre 20 km si applica la ritenuta svizzera ordinaria, entro 20 km la Svizzera trattiene l’80% di quella ordinaria. In entrambi i casi l’Italia tassa il reddito con credito per l’imposta svizzera.',
+ text: OVER20_FAQ.it[1].a,
  },
  },
  {

@@ -1,0 +1,184 @@
+/**
+ * F12 PR 2: pagine, FAQ ed esempi alle regole 2026.
+ *
+ * Fissa che (1) la tabella degli otto esempi esce dal motore e coincide con la
+ * colonna «2026 con LPP coordinata» della scheda F12 (tolleranza 5 EUR), (2) il
+ * file derivato delle FAQ e' quello del motore, (3) le FAQ della pagina di
+ * simulazione sono senza doppioni e identiche nelle quattro lingue per struttura,
+ * (4) i testi corretti dalla scheda (D7) non tornano.
+ */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import examples from '../data/fiscal-examples-2026.json';
+import SEO_PAGES_METADATA from '../services/seo/seo-pages';
+import { translateFaqPage } from '../services/seo/faq-translations';
+import { buildSimulationFaq } from '../services/seo/simulationFaq';
+import { OVER20_FAQ } from '../services/seo/over20Faq';
+import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
+import { FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
+import { formatUpdatedDate } from '../build-plugins/shared/humanDate';
+import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExamplesTable';
+import { injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
+import { _internal as shell } from '../build-plugins/shared/salaryLandingShell';
+
+type Locale = 'it' | 'en' | 'de' | 'fr';
+const LOCALES: Locale[] = ['it', 'en', 'de', 'fr'];
+
+/** Colonna «2026 con LPP coordinata» (EUR) della sezione 3 della scheda F12, nell'ordine della tabella. */
+const REPORT_NET_EUR = [34261, 43432, 53434, 63690, 54399, 59265, 60502, 46925];
+
+function tableNumbers(html: string): number[][] {
+  const body = html.slice(html.indexOf('<tbody>'), html.indexOf('</tbody>'));
+  return [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((row) =>
+    [...row[1].matchAll(/<td[^>]*>([^<]*)<\/td>/g)]
+      .map((cell) => cell[1])
+      .filter((text) => /\d/.test(text) && !/^[RSTU]\d$/.test(text))
+      .map((text) => Number(text.replace(/[^\d-]/g, ''))),
+  );
+}
+
+describe('tabella degli otto esempi', () => {
+  it('il file derivato coincide col motore (nessuna cifra scritta a mano)', () => {
+    const rows = buildFiscalExamples2026();
+    expect(examples.fx).toBe(FISCAL_EXAMPLES_FX);
+    expect(examples.rows).toHaveLength(8);
+    examples.rows.forEach((row, index) => {
+      expect(row.id).toBe(rows[index].id);
+      expect(row.tariff).toBe(rows[index].tariff);
+      expect(row.sourceTaxCHF).toBe(Math.round(rows[index].sourceTaxCHF));
+      expect(row.netAnnualCHF).toBe(Math.round(rows[index].netAnnualCHF));
+      expect(row.netAnnualEUR).toBe(Math.round(rows[index].netAnnualEUR));
+    });
+  });
+
+  it.each(LOCALES)('la tabella %s riporta i netti della scheda (tolleranza 5 EUR) e le ipotesi', (locale) => {
+    const html = renderFiscalExamplesTable(locale);
+    const rows = tableNumbers(html);
+    expect(rows).toHaveLength(8);
+    rows.forEach(([gross, netCHF, netEUR], index) => {
+      expect(gross).toBe(examples.rows[index].grossCHF);
+      expect(Math.abs(netEUR - REPORT_NET_EUR[index])).toBeLessThanOrEqual(5);
+      expect(Math.abs(netCHF * FISCAL_EXAMPLES_FX - REPORT_NET_EUR[index])).toBeLessThanOrEqual(5 + FISCAL_EXAMPLES_FX);
+    });
+    expect(html).toContain(locale === 'en' ? '1.0841' : '1,0841');
+    expect(html).toContain(formatUpdatedDate(FISCAL_PARAMS_UPDATED_AT, locale));
+    expect(html).toMatch(/R, S, T, U/);
+    expect(html).not.toMatch(/#[0-9a-f]{6}/i);
+  });
+
+  it.each(LOCALES)('/calcola-stipendio/ (%s) mostra la tabella e non parla piu di tabella F', (locale) => {
+    const out = injectCalculatorSeoContent('<html><body><main></main></body></html>', locale);
+    expect(out).toContain('id="calc-seo-block"');
+    expect(out).toContain('R0');
+    expect(out).toContain('T2');
+    expect(out).not.toMatch(/A\/B\/C\/F/);
+    expect(out).not.toMatch(/\bF \((?:frontaliere italiano|Italian cross-border|italienischer Grenzgänger|frontalier italien)/);
+    expect(out).not.toMatch(/(?:tabella ridotta|reduced table|reduzierten Tabelle|barème réduit)/);
+  });
+});
+
+describe('FAQ della simulazione nuovi frontalieri', () => {
+  const entry = (SEO_PAGES_METADATA as Record<string, { structuredData: Array<Record<string, any>> }>).newFrontierTaxSim;
+  const faqPage = entry.structuredData.find((node) => node['@type'] === 'FAQPage')!;
+  const names: string[] = faqPage.mainEntity.map((item: any) => item.name);
+
+  it('nessun doppione di domanda o di risposta', () => {
+    expect(new Set(names).size).toBe(names.length);
+    const answers: string[] = faqPage.mainEntity.map((item: any) => item.acceptedAnswer.text);
+    expect(new Set(answers).size).toBe(answers.length);
+  });
+
+  it('contiene le cinque domande nuove con i numeri del motore', () => {
+    for (const { q, a } of buildSimulationFaq('it')) {
+      const found = faqPage.mainEntity.find((item: any) => item.name === q);
+      expect(found?.acceptedAnswer.text).toBe(a);
+    }
+    const first = buildSimulationFaq('it')[0].a;
+    const single60 = examples.rows.find((row) => row.id === 'single-60')!;
+    const formatted = single60.netAnnualEUR.toLocaleString('it-IT').replace(/ /g, '.');
+    expect(first.replace(/\./g, '')).toContain(String(single60.netAnnualEUR));
+    expect(formatted.length).toBeGreaterThan(0);
+  });
+
+  it('il 2027 distingue la legge dalle proposte', () => {
+    const text = buildSimulationFaq('it')[3].a;
+    expect(text).toMatch(/proposta/);
+    expect(text).toMatch(/non legge/);
+    expect(text).toMatch(/tar27ti/);
+  });
+
+  it.each(['en', 'de', 'fr'] as const)('traduzione %s: stesse domande, nessun doppione, stessi numeri', (locale) => {
+    const clone = JSON.parse(JSON.stringify(faqPage));
+    translateFaqPage(clone, locale);
+    const translated: string[] = clone.mainEntity.map((item: any) => item.name);
+    expect(new Set(translated).size).toBe(translated.length);
+    expect(translated).toHaveLength(names.length);
+    // Ogni domanda e' stata tradotta: nessuna resta in italiano.
+    for (const [index, name] of translated.entries()) expect(name).not.toBe(names[index]);
+    // Stessi importi (l'ordine delle parole cambia da una lingua all'altra): confronto tra insiemi ordinati.
+    const digits = (text: string) =>
+      (text.replace(/https?:\/\/\S+/g, '').match(/\d+(?:[.,’ ]\d{3})*/g) ?? [])
+        .map((token) => token.replace(/\D/g, ''))
+        .filter((token) => token.length >= 4)
+        .sort();
+    const itAnswers = buildSimulationFaq('it').map((item) => digits(item.a));
+    const localAnswers = buildSimulationFaq(locale).map((item) => digits(item.a));
+    expect(localAnswers).toEqual(itAnswers);
+  });
+
+  it('nessuna FAQ, HowTo o testo parla di comune di residenza ne di tabelle A/B/C/H per i nuovi', () => {
+    const serialized = JSON.stringify(entry.structuredData);
+    expect(serialized).not.toMatch(/comune di residenza/i);
+    expect(serialized).not.toMatch(/tabella A\/B\/C\/H/);
+    expect(serialized).not.toMatch(/\(A, B, C o H\)\./);
+    expect(serialized).toMatch(/R, S, T/);
+    const webPage = entry.structuredData.find((node) => node['@type'] === 'WebPage')!;
+    expect(webPage.dateModified.slice(0, 10)).toBe(FISCAL_PARAMS_UPDATED_AT);
+  });
+
+  it('il testo visibile contiene tutte le domande: nessun limite di 5 per questa pagina', () => {
+    expect(visibleFaqLimit('/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/')).toBe(Number.POSITIVE_INFINITY);
+    expect(visibleFaqLimit('/tasse-e-pensione/credito-imposta/')).toBe(5);
+    expect(names.length).toBeGreaterThan(5);
+  });
+});
+
+describe('correzioni D7 sulle altre pagine', () => {
+  it('80.000 sposato 2 figli: titolo, testo e calcolo coerenti (lordo + assegni nella base)', () => {
+    const { data } = shell.resolveScenarioData('/calcola-stipendio/stipendio-netto-80000-chf-sposato-2-figli');
+    const allowance = 2 * 2580;
+    const base = 80000 + allowance;
+    const flat = (text: string) => text.replace(/[’'.\s ]/g, '');
+    expect(flat(data.advice)).toContain(String(base));
+    expect(flat(data.advice)).toContain('80000');
+    expect(flat(data.table!.caption)).toContain('80000');
+    expect(flat(data.table!.caption)).toContain(String(allowance));
+    expect(flat(data.faqs[0].a)).toContain('80000');
+    // Le tariffe dei nuovi frontalieri sono R/S/T/U.
+    expect(data.tiles.map((tile) => tile.value).join(' ')).toMatch(/R · S · T · U/);
+  });
+
+  it('oltre 20 km: nessuna definizione per data di inizio, visibile e dati strutturati identici', () => {
+    for (const locale of LOCALES) {
+      for (const item of OVER20_FAQ[locale]) expect(item.a).not.toMatch(/17 luglio 2023 in poi|on or after 17 July|ab dem 17\. Juli|dès le 17 juillet/);
+    }
+    const { data } = shell.resolveScenarioData('/calcola-stipendio/nuovi-frontalieri-oltre-20-km');
+    expect(data.faqs.slice(0, 2)).toEqual([...OVER20_FAQ.it]);
+    const source = readFileSync(new URL('../services/seo/seo-landing.ts', import.meta.url), 'utf8');
+    expect(source).toContain('OVER20_FAQ.it[0].q');
+    expect(source).toContain('OVER20_FAQ.it[1].a');
+  });
+
+  it('il componente NewFrontierTaxSimHub parla di tariffe R, S, T, U e non chiede il comune', () => {
+    const source = readFileSync(new URL('../components/fisco/NewFrontierTaxSimHub.tsx', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/\(A, B, C o H\)|\(A, B, C or H\)|\(A, B, C ou H\)|\(A, B, C oder H\)/);
+    expect(source).not.toMatch(/comune di residenza|and municipality to get|Wohngemeinde ein|commune de residence pour/);
+    expect(source.match(/R, S, T/g)!.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it('salaryHubArticles usa gli assegni 2.580 del motore, non 3.000', () => {
+    const source = readFileSync(new URL('../build-plugins/salaryHubArticles.ts', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/CHF 250|3'000|3,000 per year/);
+    expect(source).toContain('SWISS_CHILD_ALLOWANCE_ANNUAL');
+  });
+});
