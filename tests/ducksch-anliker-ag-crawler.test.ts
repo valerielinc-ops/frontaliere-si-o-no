@@ -24,8 +24,12 @@ describe('Ducksch Anliker AG crawler parser', () => {
       expect(isDuckschAnlikerAgJob({ company: 'Ducksch Anliker AG' })).toBe(true);
     });
 
-    it('matches by URL domain', () => {
-      expect(isDuckschAnlikerAgJob({ url: 'https://my.jobalino.ch/jobs/123' })).toBe(true);
+    it('rejects another employer on the shared ATS host', () => {
+      expect(isDuckschAnlikerAgJob({
+        companyKey: 'other-employer',
+        company: 'Other AG',
+        url: 'https://my.jobalino.ch/job/x',
+      })).toBe(false);
     });
 
     it('rejects unrelated jobs', () => {

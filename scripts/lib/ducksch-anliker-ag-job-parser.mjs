@@ -56,13 +56,11 @@ export function isDuckschAnlikerAgJob(job) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
 
   return (
     key === DUCKSCH_ANLIKER_AG_KEY ||
     key.startsWith('ducksch-anliker-ag-') ||
-    company.includes('ducksch anliker ag') ||
-    url.includes('my.jobalino.ch')
+    company.includes('ducksch anliker ag')
   );
 }
 

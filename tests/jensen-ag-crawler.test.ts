@@ -24,8 +24,12 @@ describe('Jensen AG crawler parser', () => {
       expect(isJensenAgJob({ company: 'Jensen AG' })).toBe(true);
     });
 
-    it('matches by URL domain', () => {
-      expect(isJensenAgJob({ url: 'https://link.ostendis.com/jobs/123' })).toBe(true);
+    it('rejects another employer on the shared ATS host', () => {
+      expect(isJensenAgJob({
+        companyKey: 'other-employer',
+        company: 'Other AG',
+        url: 'https://link.ostendis.com/publication/x',
+      })).toBe(false);
     });
 
     it('rejects unrelated jobs', () => {

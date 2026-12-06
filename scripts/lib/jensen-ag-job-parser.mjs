@@ -56,13 +56,11 @@ export function isJensenAgJob(job) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
   const company = normalize(job?.company || '');
-  const url = normalize(job?.url || '');
 
   return (
     key === JENSEN_AG_KEY ||
     key.startsWith('jensen-ag-') ||
-    company.includes('jensen ag') ||
-    url.includes('link.ostendis.com')
+    company.includes('jensen ag')
   );
 }
 
