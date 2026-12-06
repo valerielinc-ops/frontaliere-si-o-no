@@ -1,7 +1,7 @@
 {
   "crawlerKey": "freestarinformatik",
-  "assembledAt": "2026-12-06T14:29:04.473Z",
-  "runId": "47572573661",
+  "assembledAt": "2026-12-06T21:38:44.279Z",
+  "runId": "47703830325",
   "jobs": [
     {
       "id": "freestarinformatik-99396ec48bbb",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "service-desk-collaboratore-trice-a-100-ref-2554-freestar-informatik-ag-bern",
         "en": "service-desk-mitarbeiter-in-a-100-ref-2554-freestar-informatik-ag-bern",
-        "de": "service-desk-mitarbeiter-in-a-100-ref-2554-freestar-informatik-ag-bern",
+        "de": "service-desk-mitarbeiter-in-a-100-ref-2554-raum-bern-bern-inkl-so-ju-freestarinformatik-ch",
         "fr": "service-desk-mitarbeiter-in-a-100-ref-2554-freestar-informatik-ag-bern"
       },
       "company": "Freestar-Informatik AG",
@@ -34,7 +34,7 @@
       "url": "https://freestarinformatik.hr4you.org/job/view/464/service-desk-mitarbeiter-in-a-100-ref-2554?page_lang=de",
       "source": "Freestar-Informatik AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:03.086Z",
+      "crawledAt": "2026-12-06T21:38:30.160Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -52,17 +52,18 @@
       "applyUrl": "https://freestarinformatik.hr4you.org/job/view/464/service-desk-mitarbeiter-in-a-100-ref-2554?page_lang=de",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "service-desk-mitarbeiter-in-a-100-ref-2554-raum-bern-bern-inkl-so-ju-freestarinformatik-ch"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "service-desk-mitarbeiter-in-a-100-ref-2554-raum-bern-bern-inkl-so-ju-freestarinformatik-ch"
-        ],
         "de": [
+          "service-desk-mitarbeiter-in-a-100-ref-2554-freestar-informatik-ag-bern"
+        ],
+        "it": [
           "service-desk-mitarbeiter-in-a-100-ref-2554-raum-bern-bern-inkl-so-ju-freestarinformatik-ch"
         ]
       },
+      "previousSlugs": [
+        "service-desk-mitarbeiter-in-a-100-ref-2554-raum-bern-bern-inkl-so-ju-freestarinformatik-ch",
+        "service-desk-mitarbeiter-in-a-100-ref-2554-freestar-informatik-ag-bern"
+      ],
       "firstSeenAt": "2026-11-08T09:38:20.328Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
@@ -80,7 +81,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:59:03.086Z",
+      "validThrough": "2027-02-04T21:38:30.160Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "unidistance-ch",
-  "assembledAt": "2026-12-05T21:58:43.463Z",
-  "runId": "47572573661",
+  "assembledAt": "2026-12-06T21:36:09.964Z",
+  "runId": "47703830325",
   "jobs": [
     {
       "id": "unidistance-ch-a0fe6cb42cc1",
@@ -34,7 +34,7 @@
       "url": "https://fernuni.ch/jobs/mehr/faculty-manager-geschichte-befristet",
       "source": "UniDistance Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:58:37.442Z",
+      "crawledAt": "2026-12-06T21:35:57.149Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:58:37.442Z",
+      "validThrough": "2027-02-07T21:35:57.149Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,14 +1,14 @@
 {
   "crawlerKey": "prodyna-com",
-  "assembledAt": "2026-12-05T21:59:44.288Z",
-  "runId": "47572573661",
+  "assembledAt": "2026-12-06T21:39:09.567Z",
+  "runId": "47703830325",
   "jobs": [
     {
       "id": "prodyna-com-227cd4ac5dec",
       "slug": "senior-data-ingegnere-all-genders-prodyna-schweiz-ag-basel",
       "slugByLocale": {
         "it": "senior-data-ingegnere-all-genders-prodyna-schweiz-ag-basel",
-        "en": "senior-data-engineer-all-genders-prodyna-schweiz-ag-basel",
+        "en": "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch",
         "de": "senior-data-ingenieur-all-genders-prodyna-schweiz-ag-basel",
         "fr": "senior-data-ingenieur-all-genders-prodyna-schweiz-ag-basel"
       },
@@ -34,7 +34,7 @@
       "url": "https://www.prodyna.com/jobs/senior-data-engineer-athens",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:59:32.681Z",
+      "crawledAt": "2026-12-06T21:38:57.278Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -54,14 +54,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/senior-data-engineer-athens",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
-        ],
         "en": [
+          "senior-data-engineer-all-genders-prodyna-schweiz-ag-basel"
+        ],
+        "it": [
           "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
         ],
         "de": [
@@ -71,6 +68,10 @@
           "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch"
         ]
       },
+      "previousSlugs": [
+        "senior-data-engineer-all-genders-4052-basel-prodyna-com-ch",
+        "senior-data-engineer-all-genders-prodyna-schweiz-ag-basel"
+      ],
       "firstSeenAt": "2026-11-10T22:03:29.808Z",
       "salaryMin": 99500,
       "salaryMax": 151000,
@@ -86,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:59:32.681Z",
+      "validThrough": "2027-02-09T21:38:57.278Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -94,7 +95,7 @@
       "slug": "senior-java-sviluppatore-all-genders-prodyna-schweiz-ag-basel",
       "slugByLocale": {
         "it": "senior-java-sviluppatore-all-genders-prodyna-schweiz-ag-basel",
-        "en": "senior-java-developer-all-genders-prodyna-schweiz-ag-basel",
+        "en": "senior-java-developer-all-genders-4052-basel-prodyna-com-ch",
         "de": "senior-java-entwickler-all-genders-prodyna-schweiz-ag-basel",
         "fr": "senior-java-developpeur-all-genders-prodyna-schweiz-ag-basel"
       },
@@ -120,7 +121,7 @@
       "url": "https://www.prodyna.com/jobs/senior-java-developer-athens",
       "source": "PRODYNA (Schweiz) AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:59:32.671Z",
+      "crawledAt": "2026-12-06T21:38:57.273Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -140,14 +141,11 @@
       "applyUrl": "https://www.prodyna.com/jobs/senior-java-developer-athens",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
-        ],
         "en": [
+          "senior-java-developer-all-genders-prodyna-schweiz-ag-basel"
+        ],
+        "it": [
           "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
         ],
         "de": [
@@ -157,6 +155,10 @@
           "senior-java-developer-all-genders-4052-basel-prodyna-com-ch"
         ]
       },
+      "previousSlugs": [
+        "senior-java-developer-all-genders-4052-basel-prodyna-com-ch",
+        "senior-java-developer-all-genders-prodyna-schweiz-ag-basel"
+      ],
       "firstSeenAt": "2026-11-10T22:03:29.802Z",
       "salaryMin": 99500,
       "salaryMax": 169500,
@@ -172,7 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:59:32.671Z",
+      "validThrough": "2027-02-09T21:38:57.273Z",
       "validThroughSource": "last-observed-window"
     }
   ]
