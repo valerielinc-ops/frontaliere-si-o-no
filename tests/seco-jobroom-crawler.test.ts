@@ -544,6 +544,25 @@ describe('fetchAllSecoJobroomJobs', () => {
     expect(existingJobs.map(({ url }) => url)).toEqual([storedJob(id).url, storedJob(storedId('2')).url]);
   });
 
+  it('does not retire a previous exact ID from a corpus title and workplace match alone', async () => {
+    const id = storedId('1');
+    const corpusIndex = emptyCorpusIndex();
+    addJobsToCorpusIndex(corpusIndex, 'another-crawler', [{
+      company: `Acme ${id} AG`, title: `Techniker ${id}`, postalCode: '6900', location: 'Lugano',
+      url: 'https://other.example/jobs/12345',
+    }]);
+    const feed = jobRoom([{ id, age: 1 }]);
+    const detail = ad(id).jobAdvertisement;
+    const result = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([[id, [200, detail]]]), feed)),
+      corpusIndex, existingJobs: [storedJob(id)],
+    });
+    expect(result.stats.deduplicated.title).toBe(1);
+    expect(result.discoveredCount).toBe(1);
+    expect(result.jobs.map((job: any) => job.id)).toEqual([`seco-jobroom-${id}`]);
+    expect(result.retiredSourceProof).toEqual([]);
+  });
+
   it('does not convert a reconciled zero into a bypass of the shrink guard', async () => {
     const id = storedId('1');
     const result = await fetchAllSecoJobroomJobs({
