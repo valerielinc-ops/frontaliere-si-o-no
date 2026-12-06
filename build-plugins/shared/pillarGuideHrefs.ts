@@ -34,13 +34,15 @@
  * structurally impossible, the same way `buildFaqHubPath()` made the DE FAQ
  * 404 impossible in #5509.
  *
- * Leaf module by design: it imports only `routeSlugs.data` (pure data, one
- * type-only import) so it can never take part in a plugin import cycle — see
+ * Leaf module by design: it imports only `routeSlugs.data` and
+ * `frontalierePillarData` (both pure data, no imports of their own) plus one
+ * type-only import, so it can never take part in a plugin import cycle — see
  * the cycle post-mortem in `shared/calcHref.ts`.
  */
 
 import { SLUG_TABLES, type SlugTable } from '../../services/routeSlugs.data';
 import type { Locale } from '../../services/i18n';
+import { buildFrontalierePillarPath } from '../frontalierePillarData';
 
 export type PillarGuideLocale = Locale;
 
@@ -125,4 +127,13 @@ const LAMAL_PILLAR_LEAF: Record<PillarGuideLocale, string> = {
 
 export const LAMAL_PILLAR_HREF: Record<PillarGuideLocale, string> = byLocale(
   (locale) => `${sectionHref(locale, 'guida')}${LAMAL_PILLAR_LEAF[locale]}/`,
+);
+
+/**
+ * The «frontaliere» pillar (`/frontaliere/`, `/en/cross-border-worker/`,
+ * `/de/grenzgaenger/`, `/fr/frontalier/`). Derived from the pillar's own slug
+ * table, which is also what the router and the build plugin read.
+ */
+export const FRONTALIERE_PILLAR_HREF: Record<PillarGuideLocale, string> = byLocale(
+  (locale) => buildFrontalierePillarPath(locale),
 );

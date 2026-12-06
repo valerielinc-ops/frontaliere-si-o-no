@@ -148,6 +148,7 @@ import { buildPlateAuctionPath } from '../services/plateAuctions/paths';
 // that existed (#5428).
 import {
  COMPLETE_WORK_GUIDE_HREF,
+ FRONTALIERE_PILLAR_HREF,
  LAMAL_PILLAR_HREF,
  NEW_FRONTIER_TAX_SIM_HREF,
  TAXATION_HUB_HREF,
@@ -1373,12 +1374,19 @@ function buildHomepageCantonNavHtml(locale: HpSeoLocale): string {
 // calculator landing, and the job-board landing — three pages every
 // user/crawler hits early in the funnel.
 //
+// The first pill of every locale is the «frontaliere» pillar (F11 C): the home
+// had no link to it, and Google swapped it with the home for the query
+// `frontaliere` (09-22 Nov 2026). The IT home reaches it from its own static
+// guide lists in `index.html`; the locale roots and the calculator and
+// job-board landings reach it from this rail.
+//
 // Mobile-first (CLAUDE.md #15/#16): rendered below the fold via the
 // `</body>` injection point, sibling of #root, never above interactive
 // content. Anchor text uses the target's actual title (no "leggi di
 // piu" or "tutte" boilerplate — Squirrel a11y identical-links-same-purpose).
 export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; label: string }>> = {
  it: [
+  { href: FRONTALIERE_PILLAR_HREF.it, label: 'Frontaliere in Svizzera: la guida completa' },
   { href: TAXATION_HUB_HREF.it, label: 'Guida tassazione frontalieri 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.it, label: 'Guida completa lavoro frontaliere Svizzera 2026' },
   { href: WITHHOLDING_RATES_HREF.it, label: 'Aliquote imposta alla fonte Ticino 2026' },
@@ -1394,6 +1402,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
   { href: '/salario-minimo/', label: 'Salario minimo in Svizzera: cantoni e CCL' },
  ],
  en: [
+  { href: FRONTALIERE_PILLAR_HREF.en, label: 'Cross-border worker in Switzerland: the complete guide' },
   { href: TAXATION_HUB_HREF.en, label: 'Cross-border taxation guide 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.en, label: 'Complete cross-border work guide Switzerland 2026' },
   { href: WITHHOLDING_RATES_HREF.en, label: 'Withholding-tax rates Ticino 2026' },
@@ -1407,6 +1416,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
   { href: '/en/minimum-wage/', label: 'Minimum wage in Switzerland: cantons and CCL' },
  ],
  de: [
+  { href: FRONTALIERE_PILLAR_HREF.de, label: 'Grenzgänger in der Schweiz: der komplette Ratgeber' },
   { href: TAXATION_HUB_HREF.de, label: 'Leitfaden Grenzgänger-Besteuerung 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.de, label: 'Vollständiger Grenzgänger-Leitfaden Schweiz 2026' },
   { href: WITHHOLDING_RATES_HREF.de, label: 'Quellensteuersätze Tessin 2026' },
@@ -1420,6 +1430,7 @@ export const ORPHAN_PILLAR_LINKS: Record<HpSeoLocale, Array<{ href: string; labe
   { href: '/de/mindestlohn/', label: 'Mindestlohn in der Schweiz: Kantone und GAV' },
  ],
  fr: [
+  { href: FRONTALIERE_PILLAR_HREF.fr, label: 'Frontalier en Suisse : le guide complet' },
   { href: TAXATION_HUB_HREF.fr, label: 'Guide imposition frontaliers 2026' },
   { href: COMPLETE_WORK_GUIDE_HREF.fr, label: 'Guide complet travail frontalier Suisse 2026' },
   { href: WITHHOLDING_RATES_HREF.fr, label: 'Taux d’impôt à la source Tessin 2026' },
