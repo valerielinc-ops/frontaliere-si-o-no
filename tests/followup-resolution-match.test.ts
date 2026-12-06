@@ -412,6 +412,85 @@ describe('detectAlreadyResolved (end-to-end matcher)', () => {
   });
 });
 
+describe('literal property Acceptance tokens', () => {
+  const token = "workflow: 'fast-publish-section-nightly.yml'";
+  const file = 'functions/src/loopClockTable.js';
+  const body = [
+    `- Target file: \`${file}\``,
+    `- Suggested action: add \`${token}\` to the nightly dispatch table`,
+    `- Acceptance token: \`${token}\``,
+  ].join('\n');
+
+  const detect = (source: string) => detectAlreadyResolved(body, {
+    fileExists: (path) => path === file,
+    readFile: (path) => path === file ? source : null,
+  }, { acceptanceToken: token });
+
+  const operationalTable = (row: string, before = '') => [
+    before,
+    'const entries = [',
+    `  ${row},`,
+    '];',
+    'export const LOOP_CLOCK_ENTRIES = Object.freeze(entries.map((entry) => Object.freeze(entry)));',
+  ].filter(Boolean).join('\n');
+
+  it('matches a literal-valued property in executable object code', () => {
+    const source = operationalTable(
+      "{ id: 'corpus-section-nightly-restage', repo: 'corpus', workflow: 'fast-publish-section-nightly.yml', everyMinutes: 60 }",
+    );
+
+    expect(detect(source)).toMatchObject({
+      resolved: true,
+      evidence: [{ file, tok: token }],
+    });
+  });
+
+  it('matches the same literal value when the source uses double quotes', () => {
+    const source = operationalTable("{ id: 'corpus-section-nightly-restage', workflow: \"fast-publish-section-nightly.yml\" }");
+    expect(detect(source).resolved).toBe(true);
+  });
+
+  it.each([
+    ['a comment', operationalTable("{ /* workflow: 'fast-publish-section-nightly.yml' */ workflow: 'other.yml' }")],
+    ['a string literal', operationalTable(`{ note: ${JSON.stringify(token)}, workflow: 'other.yml' }`)],
+    ['a template string', operationalTable("{ note: `workflow: 'fast-publish-section-nightly.yml'`, workflow: 'other.yml' }")],
+    ['a regular-expression literal', operationalTable("{ pattern: /workflow: 'fast-publish-section-nightly\\.yml'/, workflow: 'other.yml' }")],
+    ['a type declaration', operationalTable("{ workflow: 'other.yml' }", "interface Runner { workflow: 'fast-publish-section-nightly.yml' }")],
+    [
+      'a type alias',
+      operationalTable("{ workflow: 'other.yml' }", "type Runner = { workflow: 'fast-publish-section-nightly.yml' };"),
+    ],
+    [
+      'a block label',
+      operationalTable("{ workflow: 'other.yml' }", "if (enabled) { workflow: 'fast-publish-section-nightly.yml'; }"),
+    ],
+    ['a different property', operationalTable("{ workflowName: 'fast-publish-section-nightly.yml' }")],
+    ['a different literal value', operationalTable("{ workflow: 'fast-publish-section-hourly.yml' }")],
+    [
+      'a disconnected object outside the dispatch table',
+      operationalTable("{ workflow: 'other.yml' }", "const unrelated = { workflow: 'fast-publish-section-nightly.yml' };"),
+    ],
+  ])('does not match token-like text in %s', (_description, source) => {
+    expect(detect(source).resolved).toBe(false);
+  });
+
+  it('fails closed for unsupported literal-property tokens in a disconnected object', () => {
+    const statusToken = "status: 'active'";
+    const statusBody = [
+      `- Target file: \`${file}\``,
+      `- Suggested action: preserve the active state with \`${statusToken}\``,
+      `- Acceptance token: \`${statusToken}\``,
+    ].join('\n');
+    const result = detectAlreadyResolved(statusBody, {
+      fileExists: (path) => path === file,
+      readFile: () => "const unrelated = { status: 'active' };",
+    }, { acceptanceToken: statusToken });
+
+    expect(result.resolved).toBe(false);
+    expect(result.evidence).toEqual([]);
+  });
+});
+
 describe('closingMergedPr (explicit done-but-open via merged PR cross-ref)', () => {
   it('flags the multi-issue `Closes #a #b #c` gotcha — GitHub closed only #a, #b/#c stay open', () => {
     const prs = [{ number: 1320, title: 'fix: x', body: 'Closes #100 #2035 #2036' }];
