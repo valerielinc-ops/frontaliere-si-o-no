@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "eb1e7010aa2e5c29a4d216bfede0bd57e73cc228",
+  "commit": "9f409e6bc254545044d49f0a3cbe0a48c79f6ae8",
   "files": {
     "data/discovery-articles.json": 5284
   },
@@ -13,7 +13,7 @@
     "entries": {
       "fiscalita-svizzera-tre-livelli": {
         "signature": "ad9101339f459afddaba061806f579e90e3880fcb9381258825b331c3305fc53",
-        "verifiedAt": "2026-12-06T14:52:19.701Z",
+        "verifiedAt": "2026-12-06T14:40:00.111Z",
         "locales": [
           "de",
           "en"
@@ -21,14 +21,14 @@
       },
       "pamini-contributi-salari-svizzera": {
         "signature": "5c40d0c1a89e4bed3e17bfcc9ea0ad34cb8badb4924ab47969089f8ac2df7e91",
-        "verifiedAt": "2026-12-06T14:52:19.701Z",
+        "verifiedAt": "2026-12-06T14:40:00.111Z",
         "locales": [
           "fr"
         ]
       },
       "telelavoro-frontaliere-quadro-svizzero": {
         "signature": "7157045b25b9b1b165ba723def85e51f972bdef0e3c02f4d74c698d8177d4ed1",
-        "verifiedAt": "2026-12-06T14:52:19.701Z",
+        "verifiedAt": "2026-12-06T14:40:00.111Z",
         "locales": [
           "it"
         ]
