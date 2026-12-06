@@ -6,6 +6,67 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/csem-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { extractRuntimeDetailFields } from '../scripts/lib/prospector/detail-extract.mjs';
+import { resolveDetailOrListingSwissGeography } from '../scripts/lib/prospector/location-evidence.mjs';
+
+const vacancyUrl = (id: string) => `https://www.csem.ch/en/jobs/${id}/`;
+const locationItem = (place: string) => `
+  <div class="info-item"><span><svg><path d="M8.5 0C3.806 0 0 3.882"></path></svg></span>
+    <span>${place}</span></div>`;
+
+function csemDetail(id: string, locations: string[]) {
+  return `
+    <main>
+      <div class="head-container flex">
+        <div><h1>Research engineer</h1>
+          <div class="info-group">
+            <div class="info-item"><span>100%</span></div>
+            <div class="info-item"><span>Permanent</span></div>
+            ${locations.map(locationItem).join('')}
+          </div>
+        </div>
+        <div><a href="https://apps.csem.ch/jobs/register.aspx?jobId=${id}">Apply</a></div>
+      </div>
+    </main>
+    <footer><div class="info-group">${locationItem('Neuchâtel')}</div></footer>`;
+}
+
+function csemGeography(id: string, locations: string[], recordId = id, responseId = id) {
+  const listing = { url: vacancyUrl(recordId), location: 'Neuchâtel', title: 'Research engineer' };
+  const detail = extractRuntimeDetailFields({ companyKey: CSEM_KEY }, csemDetail(id, locations),
+    vacancyUrl(responseId), { recordUrl: listing.url, recordTitle: listing.title });
+  return resolveDetailOrListingSwissGeography(detail, listing).geography;
+}
+
+describe('CSEM vacancy workplace', () => {
+  it.each([
+    ['199549', 'Landquart', 'GR'],
+    ['199192', 'Alpnach', 'OW'],
+    ['199588', 'Neuch&acirc;tel', 'NE'],
+  ])('publishes the workplace declared by vacancy %s', (id, location, canton) => {
+    expect(csemGeography(id, [location])).toMatchObject({
+      canton,
+      location: location === 'Neuch&acirc;tel' ? 'Neuchâtel' : location,
+    });
+  });
+
+  it('rejects a response or apply link for another vacancy', () => {
+    expect(csemGeography('199549', ['Landquart'], '199192')).toBeNull();
+    expect(csemGeography('199549', ['Landquart'], '199192', '199192')).toBeNull();
+  });
+
+  it.each([
+    [],
+    [''],
+    ['Buchs'],
+    ['Landquart or Alpnach'],
+    ['Bern / Neuchâtel'],
+    ['Neuchâtel, France'],
+    ['Landquart', 'Alpnach'],
+  ].map((locations) => ({ locations })))('rejects an unresolved workplace ($locations)', ({ locations }) => {
+    expect(csemGeography('199549', locations)).toBeNull();
+  });
+});
 
 describe('CSEM Landquart crawler parser', () => {
   // ── Constants ──
