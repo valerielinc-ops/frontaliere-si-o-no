@@ -11,6 +11,8 @@
  *   - slugify() / stripHtml()     — Re-exported from crawler-template.mjs
  */
 import { createHash } from 'node:crypto';
+import { parse } from 'parse5';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { canonicalizeJobUrl, detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
@@ -112,9 +114,54 @@ function detectEmploymentType(text = '') {
  * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
  * template degli URL di dettaglio, appresi dalla pagina reale.
  */
+export function hasVerifiedEmptyPoliceLavauxListing(html) {
+  if (typeof html !== 'string' || !/^\s*<!doctype\s+html/i.test(html)
+      || !/<\/body\s*>\s*<\/html\s*>\s*$/i.test(html)) return false;
+  const document = parse(html, { sourceCodeLocationInfo: true });
+  const nodes = [];
+  const visit = (node) => { nodes.push(node); for (const child of node.childNodes || []) visit(child); };
+  visit(document);
+  const attr = (node, name) => node.attrs?.find((item) => item.name === name)?.value || '';
+  const classes = (node) => attr(node, 'class').split(/\s+/);
+  const text = (node) => node.nodeName === '#text' ? node.value : (node.childNodes || []).map(text).join('');
+  const headings = nodes.filter((node) => node.tagName === 'h4'
+    && /découvrez nos offres emplois ci-dessous\s*:/i.test(text(node).replace(/\s+/g, ' ')));
+  if (headings.length !== 1) return false;
+  const siblings = headings[0].parentNode?.childNodes || [];
+  const sections = siblings.slice(siblings.indexOf(headings[0]) + 1)
+    .filter((node) => node.tagName === 'section' && classes(node).includes('news-home-section'));
+  if (sections.length !== 1 || !sections[0].sourceCodeLocation?.endTag) return false;
+  const descendants = [];
+  const collect = (node) => { descendants.push(node); for (const child of node.childNodes || []) collect(child); };
+  collect(sections[0]);
+  const accordions = descendants.filter((node) => node.tagName === 'div' && classes(node).includes('accordion'));
+  if (accordions.length !== 1 || !accordions[0].sourceCodeLocation?.endTag) return false;
+  if (descendants.some((node) => node.nodeName === '#text' ? node.value.trim() :
+    node.tagName && !['section', 'div', 'h4'].includes(node.tagName))) return false;
+  return accordions[0].childNodes.every((node) => node.nodeName === '#text' && !node.value.trim());
+}
+
 async function fetchJobListings() {
   const spec = loadSpec(POLICELAVAUX_CH_KEY);
-  return runSpecInProduction(spec);
+  let listingPage = null;
+  const listings = await runSpecInProduction(spec, {
+    onPageFetched(page, requestedUrl) {
+      if (requestedUrl === CAREER_URL && page?.url === CAREER_URL && page?.status === 200) listingPage = page.body;
+    },
+  });
+  if (listings.length === 0 && listings.listingCompletion === 'incomplete'
+      && (listings.fetchOutcome == null || listings.fetchOutcome === 'ok')
+      && listings.fetchReceipt?.listingTerminalStatus === 200
+      && hasVerifiedEmptyPoliceLavauxListing(listingPage)) {
+    const evidence = `Police Lavaux: empty official offers accordion at ${CAREER_URL}`;
+    const result = copySpecFetchMetadata([], listings);
+    copySpecFetchMetadata(result, {
+      fetchOutcome: 'ok', listingCompletion: 'complete',
+      fetchReceipt: { ...listings.fetchReceipt, listingCompletion: 'complete', fetchOutcome: 'ok' },
+    });
+    return markAuthoritativeEmptySnapshot(result, evidence);
+  }
+  return listings;
 }
 
 /**
@@ -131,7 +178,7 @@ export async function fetchAllPolicelavauxChJobs() {
   const listings = await fetchJobListings();
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
-    return copySpecFetchMetadata([], listings || []);
+    return listings || [];
   }
 
   console.log(`  📋 Listings found: ${listings.length}`);
