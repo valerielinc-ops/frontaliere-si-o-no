@@ -463,12 +463,19 @@ const JOB_CANON_ALIAS_MAX_CONCURRENCY = 4;
 const JOB_CANON_ALIAS_FETCH_TIMEOUT_MS = 5_000;
 const JOB_DETAIL_RE =
   /^(?:\/(?:en|de|fr))?\/(?:cerca-lavoro|find-jobs|jobs-im|jobs-in|trouver-emploi|job-search|jobsuche|recherche-emploi)-[a-z-]+\/([^/]+)(?:\/(\d+))?\/?$/;
-const JOB_DETAIL_PREFIXES_BY_LOCALE = {
-  it: [`/${SECTION_BY_LOCALE.it.replace(/ticino$/, '')}`],
-  en: [`/en/${SECTION_BY_LOCALE.en.replace(/ticino$/, '')}`],
-  de: ['/de/jobs-in-', `${LOCALE_PREFIX.de}/${SECTION_BY_LOCALE.de}/`],
-  fr: [`/fr/${SECTION_BY_LOCALE.fr.replace(/tessin$/, '')}`],
-};
+// Canonical job-detail roots follow the route registry used by the section
+// shards. Derive them from that registry so alias targets in every canton
+// remain verifiable when their route uses a localized `jobs-im-*` prefix.
+const JOB_DETAIL_PREFIXES_BY_LOCALE = Object.fromEntries(
+  ['it', 'en', 'de', 'fr'].map((locale) => [
+    locale,
+    Object.entries(SECTION_SLUGS)
+      .filter(([section, routes]) => !section.startsWith('_') && typeof routes?.[locale] === 'string')
+      .map(([, routes]) => locale === 'it'
+        ? `/${routes[locale]}/`
+        : `/${locale}/${routes[locale]}/`),
+  ]),
+);
 
 function isValidJobCanonBuildId(value) {
   return typeof value === 'string' && value.length > 0 && value.length <= 20

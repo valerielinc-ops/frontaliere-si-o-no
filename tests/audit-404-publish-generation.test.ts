@@ -152,10 +152,39 @@ describe('job-canon v2 alias recovery — bounded and fail-closed', () => {
     const { jobCanonAliasTarget } = loadHelpers();
 
     expect(jobCanonAliasTarget(target, 'en')).toBe(target);
+    expect(jobCanonAliasTarget(
+      '/de/jobs-im-wallis/medical-assistant-sion',
+      'de',
+    )).toBe('/de/jobs-im-wallis/medical-assistant-sion');
     expect(jobCanonAliasTarget(target, 'de')).toBeNull();
     expect(jobCanonAliasTarget('/en/find-jobs-zurich//wrong', 'en')).toBeNull();
+    expect(jobCanonAliasTarget('/de/jobs-im-not-a-canton/medical-assistant-sion', 'de')).toBeNull();
     expect(jobCanonAliasTarget('/en/../de/other', 'en')).toBeNull();
     expect(jobCanonAliasTarget('https://example.test/en/other', 'en')).toBeNull();
+  });
+
+  it('recovers a verified alias whose canonical target uses a registered `jobs-im-*` route', () => {
+    const { jobCanonV2ShardKey, recoverJobCanonAliases } = loadHelpers();
+    const oldSource = '/de/jobs-im-tessin/medical-assistant-sion';
+    const canonicalTarget = '/de/jobs-im-wallis/medical-assistant-sion';
+    const oldSlug = 'medical-assistant-sion';
+    const bucket = jobCanonV2ShardKey(oldSlug);
+    const maps = new Map([[bucket, { [oldSlug]: { de: '/de/jobs-im-wallis' } }]]);
+
+    expect(recoverJobCanonAliases([oldSource], new Set([canonicalTarget]), maps)).toEqual({
+      recovered: [{
+        source: oldSource,
+        locale: 'de',
+        slug: oldSlug,
+        target: canonicalTarget,
+        bucket,
+      }],
+      remaining: [],
+    });
+    expect(recoverJobCanonAliases([oldSource], new Set(), maps)).toEqual({
+      recovered: [],
+      remaining: [oldSource],
+    });
   });
 
   it('recovers only an alias whose destination is already served', () => {
