@@ -157,6 +157,15 @@ describe('relevance: specific subject, not the skeleton of a templated title', (
     expect(pickCrossSectionRelated(sourceWithoutIndependentContext, copies)).toEqual([]);
   });
 
+  it('uses the same excerpt evidence for typographic variants of a repeated headline', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => national({
+      articleId: `health-${i}`, href: `/blog/health-${i}/`,
+      title: i === 0 ? 'Cassa malati frontalieri — la franchigia giusta  nel 2027!' : undefined,
+    }));
+    expect(pickCrossSectionRelated(cantonSource, copies)).toHaveLength(1);
+    expect(pickCrossSectionRelated({ ...cantonSource, excerpt: cantonSource.title }, copies)).toEqual([]);
+  });
+
   it('treats a shared subject in one document as evidence rather than a template', () => {
     const topic = 'Cassa malati: fisioterapia riabilitativa';
     const src = { ...cantonSource, title: topic, excerpt: undefined };

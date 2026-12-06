@@ -643,8 +643,11 @@ function indexFor(candidates: readonly CrossSectionCandidate[], locale: CrossSec
   const contextCeiling = boundedTemplateFrequencyCeiling(docs.length, rawContextCeiling);
   const templateContext = new Set<string>();
   for (const [token, df] of contextDf) if (df >= contextCeiling) templateContext.add(token);
-  const repeatedHeadline = docs.length >= 2 && (ceiling < rawCeiling || contextCeiling < rawContextCeiling)
-    && docs.every(({ version }) => version.title === docs[0].version.title);
+  const firstHeadline = docs.length >= 2 && (ceiling < rawCeiling || contextCeiling < rawContextCeiling)
+    ? tokenize(docs[0].version.title).join(' ')
+    : '';
+  const repeatedHeadline = firstHeadline !== ''
+    && docs.every(({ version }) => tokenize(version.title).join(' ') === firstHeadline);
   const index = { docs, postings, templateTokens, templateContext, repeatedHeadline };
   perLocale.set(locale, index);
   return index;
