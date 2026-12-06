@@ -4547,6 +4547,36 @@ export function normalizeAndPersistExpiredSlice(slicePath, entries, options = {}
 }
 
 /**
+ * offensive_repair (K7) for the persisted expired slices, on their own.
+ *
+ * A cache HIT restores only the assembled aggregates; the repair that a full
+ * run persists into `data/jobs/expired/by-crawler/*.json` is NOT in the cache,
+ * and the deploy ships those slices (prepared snapshot) to the soft-landing
+ * pages and `sitemap-jobs-expired-*`. Without this pass an offensive slug of an
+ * archived record stays published for as long as the cache keeps hitting. Same
+ * pure repair, same per-slice claims as `normalizeAndPersistExpiredSlice`, so
+ * the result equals what the full run persisted. Idempotent; a clean slice is
+ * not rewritten.
+ *
+ * @returns {{ slices: number, records: number, slugs: number, titles: number }}
+ */
+export function repairOffensiveExpiredSlices({ sliceDir = EXPIRED_SLICES_DIR } = {}) {
+  const total = { slices: 0, records: 0, slugs: 0, titles: 0 };
+  for (const slicePath of listSliceFiles(sliceDir)) {
+    const entries = readJson(slicePath, null);
+    if (!Array.isArray(entries)) continue;
+    const repaired = repairOffensiveJobsInPlace(entries);
+    if (repaired.records === 0) continue;
+    writeJson(slicePath, entries);
+    total.slices += 1;
+    total.records += repaired.records;
+    total.slugs += repaired.slugs;
+    total.titles += repaired.titles;
+  }
+  return total;
+}
+
+/**
  * Repair persisted expired routes after active assembly has established the
  * current route owners. The caller runs this before aggregate assembly and
  * applies the same pure repair to the in-memory aggregate for legacy entries
@@ -5436,6 +5466,20 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       }
       const dt = ((Date.now() - t0) / 1000).toFixed(2);
       console.log(`✅ assemble-jobs cache HIT (key=${cacheKey.slice(0, 12)}..., restored ${restorePairs.length} files in ${dt}s)`);
+      // K7c: the aggregates are repaired, the expired slices of this checkout
+      // are not (the cache does not carry them): repair them before the deploy
+      // snapshot packs `data/`. Then the same line the full run prints.
+      if (withExpired) {
+        try {
+          const onHit = repairOffensiveExpiredSlices();
+          if (onHit.records > 0) {
+            console.log(`  🛡️  offensive_repair (cache hit, expired slices): ${onHit.records} records, ${onHit.slugs} slugs in ${onHit.slices} slices`);
+          }
+        } catch (err) {
+          console.warn(`⚠️  offensive_repair on cache hit failed: ${err.message}`);
+        }
+      }
+      console.log(`  🛡️  ${formatOffensiveRepairLog({ records: manifest.offensiveRepair?.records ?? 0, slugs: manifest.offensiveRepair?.slugs ?? 0 })} (from the cache manifest)`);
       finishRestoreTiming();
       finishDatasetTiming();
       return;
@@ -5835,6 +5879,8 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       withExpired,
       projectionOnly,
       snapshotFiles,
+      // Totals of this run's offensive_repair, so a cache HIT can print them.
+      offensiveRepair: (({ records, slugs }) => ({ records, slugs }))(getOffensiveRepairStats()),
       snapshotAt: new Date().toISOString(),
       fileCount: snapshotFiles.length,
     }, null, 2));
