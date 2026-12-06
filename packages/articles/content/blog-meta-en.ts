@@ -13785,6 +13785,9 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.tutela-maternita-contributi-svizzeri.title': 'Court of Cassation safeguards maternity with Swiss contributions',
     'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'Ruling No. 2204, filed on February 2, 2026, clarifies that, subject to certain requirements, the Italian maternity allowance may also be payable to workers residing in Italy and employed exclusively in Switzerland.',
     'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.ticino-deduzioni-figli-gennaio.title': 'Ticino cancels child deductions starting in January',
+    'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno reports that Canton Ticino is cancelling child deductions from January; the headline does not indicate the year, amounts, or affected population.',
+    'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaEn;

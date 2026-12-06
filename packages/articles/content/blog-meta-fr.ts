@@ -13787,6 +13787,9 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.tutela-maternita-contributi-svizzeri.title': 'La Cour de cassation protège la maternité grâce aux cotisations suisses',
     'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'La décision n° 2204, déposée le 2 février 2026, précise que, sous réserve de certaines conditions, l’indemnité de maternité italienne peut également être accordée aux travailleuses résidant en Italie et exerçant une activité exclusivement en Suisse.',
     'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.ticino-deduzioni-figli-gennaio.title': 'Le Tessin supprime les déductions pour enfants à partir de janvier',
+    'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno rapporte que le canton du Tessin supprime à partir de janvier les déductions pour enfants ; le titre n’indique ni année, ni montants, ni public concerné.',
+    'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaFr;

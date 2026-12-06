@@ -15,10 +15,10 @@
       "2": 197,
       "3": 0,
       "4": 0,
-      "5": 1268,
+      "5": 1275,
       "6": 5062
     },
-    "publishedCovers": 8011,
+    "publishedCovers": 8018,
     "publishedWithExistingOrInheritedRecord": 1769,
     "publishedReplacements": 1,
     "inheritedRecordsMaterialized": 197,
@@ -221981,6 +221981,237 @@
         "provider": "openai-codex",
         "assetId": "article-voto-federale-iniziative-referendum",
         "imageUrl": "/images/blog/article-voto-federale-iniziative-referendum.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-argovia-uso-gomma-polizia": {
+      "cover": "/images/blog/article-argovia-uso-gomma-polizia.webp",
+      "hash": "44cb3dfc497d5143a2db7dadf5b5db06c439cb298841edf53a06d71fc6e46434",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ag",
+          "id": "argovia-uso-gomma-polizia",
+          "category": "novita",
+          "date": "2026-12-06T00:41:33.458Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-argovia-uso-gomma-polizia.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-06",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-argovia-uso-gomma-polizia",
+        "imageUrl": "/images/blog/article-argovia-uso-gomma-polizia.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-foreste-friburghesi-sicurezza-rischi": {
+      "cover": "/images/blog/article-foreste-friburghesi-sicurezza-rischi.webp",
+      "hash": "106eb032463a31b3aedb8108a46369e63368c062a5115343625298edce904acc",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-fr",
+          "id": "foreste-friburghesi-sicurezza-rischi",
+          "category": "novita",
+          "date": "2026-12-06T02:04:24.797Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-foreste-friburghesi-sicurezza-rischi.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-06",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-foreste-friburghesi-sicurezza-rischi",
+        "imageUrl": "/images/blog/article-foreste-friburghesi-sicurezza-rischi.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-glarona-fattorie-calo": {
+      "cover": "/images/blog/article-glarona-fattorie-calo.webp",
+      "hash": "d71a5eac52b9cffb143a1b45c31974510f7f52d6ba122d16f189e261a8bd6a36",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-gl",
+          "id": "glarona-fattorie-calo",
+          "category": "novita",
+          "date": "2026-12-06T01:30:21.888Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-glarona-fattorie-calo.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-06",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-glarona-fattorie-calo",
+        "imageUrl": "/images/blog/article-glarona-fattorie-calo.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-hess-ortopedia-ospedali-fmi": {
+      "cover": "/images/blog/article-hess-ortopedia-ospedali-fmi.webp",
+      "hash": "f6e25055d8af2f7d36d406333d0b20b0748513866b0684df1326f5c1432ef63b",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-be",
+          "id": "hess-ortopedia-ospedali-fmi",
+          "category": "novita",
+          "date": "2026-12-06T00:47:14.548Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-hess-ortopedia-ospedali-fmi.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-06",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-hess-ortopedia-ospedali-fmi",
+        "imageUrl": "/images/blog/article-hess-ortopedia-ospedali-fmi.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-iniziativa-amministrazione-appenzello": {
+      "cover": "/images/blog/article-iniziativa-amministrazione-appenzello.webp",
+      "hash": "b249b740af6a84c26c8334c06f1ba525c57acc8af55ff06e4d91e985b5b2aaf5",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-appenzello",
+          "id": "iniziativa-amministrazione-appenzello",
+          "category": "novita",
+          "date": "2026-12-06T01:10:12.339Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-iniziativa-amministrazione-appenzello.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-06",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-iniziativa-amministrazione-appenzello",
+        "imageUrl": "/images/blog/article-iniziativa-amministrazione-appenzello.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-thielle-pfas-lucci-siluri": {
+      "cover": "/images/blog/article-thielle-pfas-lucci-siluri.webp",
+      "hash": "0d07d9eeb4539ebf06fe00d9ea76d77009917e9f48427e5d5e2b559ec4e8daca",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ne",
+          "id": "thielle-pfas-lucci-siluri",
+          "category": "pratico",
+          "date": "2026-12-06T03:16:16.786Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-thielle-pfas-lucci-siluri.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-06",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-thielle-pfas-lucci-siluri",
+        "imageUrl": "/images/blog/article-thielle-pfas-lucci-siluri.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-ticino-deduzioni-figli-gennaio": {
+      "cover": "/images/blog/article-ticino-deduzioni-figli-gennaio.webp",
+      "hash": "f7cd15a9ea3ae70daca63d0261d58c0efcf6cfc0d0225bc4e6b0737348221468",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "ticino-deduzioni-figli-gennaio",
+          "category": "fiscale",
+          "date": "2026-12-06T08:40:56.646Z",
+          "updatedAt": null,
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-ticino-deduzioni-figli-gennaio.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-06",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-ticino-deduzioni-figli-gennaio",
+        "imageUrl": "/images/blog/article-ticino-deduzioni-figli-gennaio.webp",
         "evidence": "generated-engine-record"
       }
     }

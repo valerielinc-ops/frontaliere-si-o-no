@@ -13786,6 +13786,9 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.tutela-maternita-contributi-svizzeri.title': 'Cassazione tutela la maternità con contributi svizzeri',
     'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'La pronuncia n. 2204, depositata il 2 febbraio 2026, chiarisce che, in presenza di determinati requisiti, l’indennità di maternità italiana può spettare anche alle lavoratrici residenti in Italia e occupate esclusivamente in Svizzera.',
     'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.ticino-deduzioni-figli-gennaio.title': 'Ticino cancella le deduzioni per i figli da gennaio',
+    'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.',
+    'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaIt;
