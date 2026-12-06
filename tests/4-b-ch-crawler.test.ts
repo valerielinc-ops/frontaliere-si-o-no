@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
-  4_B_CH_KEY,
-  4_B_CH_COMPANY_NAME,
+  FOUR_B_CH_KEY,
+  FOUR_B_CH_COMPANY_NAME,
   isC4BChJob,
   isTrustedDomain,
 } from '../scripts/lib/4-b-ch-job-parser.mjs';
@@ -10,8 +10,8 @@ import { slugify } from '../scripts/lib/crawler-template.mjs';
 describe('4B AG crawler parser', () => {
   // ── Constants ──
   it('exports valid company key and name', () => {
-    expect(4_B_CH_KEY).toBe('4-b-ch');
-    expect(4_B_CH_COMPANY_NAME).toBe('4B AG');
+    expect(FOUR_B_CH_KEY).toBe('4-b-ch');
+    expect(FOUR_B_CH_COMPANY_NAME).toBe('4B AG');
   });
 
   // ── isCompanyJob ──

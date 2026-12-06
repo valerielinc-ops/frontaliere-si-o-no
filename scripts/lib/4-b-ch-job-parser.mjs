@@ -27,9 +27,9 @@ import {
 
 /* ── Constants ─────────────────────────────────────────────── */
 
-export const 4_B_CH_KEY = '4-b-ch';
-export const 4_B_CH_COMPANY_NAME = '4B AG';
-export const 4_B_CH_COMPANY_DOMAIN = 'jobs.4-b.ch';
+export const FOUR_B_CH_KEY = '4-b-ch';
+export const FOUR_B_CH_COMPANY_NAME = '4B AG';
+export const FOUR_B_CH_COMPANY_DOMAIN = 'jobs.4-b.ch';
 
 const CAREER_URL = 'https://jobs.4-b.ch/Fachspezialist-Payroll-mwd-40-im-Job-Sharing-de-j736.html';
 
@@ -59,7 +59,7 @@ export function isC4BChJob(job) {
   const url = normalize(job?.url || '');
 
   return (
-    key === 4_B_CH_KEY ||
+    key === FOUR_B_CH_KEY ||
     key.startsWith('4-b-ch-') ||
     company.includes('4b ag') ||
     url.includes('jobs.4-b.ch')
@@ -117,7 +117,7 @@ function detectEmploymentType(text = '') {
  * template degli URL di dettaglio, appresi dalla pagina reale.
  */
 async function fetchJobListings() {
-  const spec = loadSpec(4_B_CH_KEY);
+  const spec = loadSpec(FOUR_B_CH_KEY);
   return runSpecInProduction(spec);
 }
 
@@ -190,9 +190,9 @@ export async function fetchAllC4BChJobs() {
       id: `4-b-ch-${urlHash}`,
       slug: jobSlug,
       slugByLocale: { [sourceLang]: jobSlug },
-      company: 4_B_CH_COMPANY_NAME,
-      companyKey: 4_B_CH_KEY,
-      companyDomain: 4_B_CH_COMPANY_DOMAIN,
+      company: FOUR_B_CH_COMPANY_NAME,
+      companyKey: FOUR_B_CH_KEY,
+      companyDomain: FOUR_B_CH_COMPANY_DOMAIN,
       title,
       titleByLocale: { [sourceLang]: title },
       description: descriptionText,

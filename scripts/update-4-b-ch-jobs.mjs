@@ -12,16 +12,16 @@ import {
   fetchAllC4BChJobs,
   isC4BChJob,
   isTrustedDomain,
-  4_B_CH_KEY,
-  4_B_CH_COMPANY_NAME,
+  FOUR_B_CH_KEY,
+  FOUR_B_CH_COMPANY_NAME,
 } from './lib/4-b-ch-job-parser.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 runStandardCrawlerPipeline({
-  companyKey: 4_B_CH_KEY,
-  companyLabel: 4_B_CH_COMPANY_NAME,
+  companyKey: FOUR_B_CH_KEY,
+  companyLabel: FOUR_B_CH_COMPANY_NAME,
   root: ROOT,
   fetchJobs: fetchAllC4BChJobs,
   isCompanyJob: isC4BChJob,
