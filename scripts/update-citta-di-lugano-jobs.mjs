@@ -293,6 +293,10 @@ async function main() {
   if (discoveredJobs.length === 0) {
     const abortKind = 'no-jobs-parsed';
     if (CRAWLER_ABORT_KINDS.has(abortKind)) summaryCounts.abortKind = abortKind;
+    if (fetchResult.fetchOutcome === 'selector_miss') {
+      console.log('ℹ️  Incomplete competition observation — keeping the stored slice.');
+      return;
+    }
     console.log('ℹ️  No job listings found — skipping crawl.');
     // The stored jobs are kept, without the text the crawler once wrote
     // into them (the merge would have removed it).

@@ -50,6 +50,11 @@ function customEntry(id: string, repo: 'site' | 'corpus' = 'site') {
 }
 
 describe('loop clock table and cadence', () => {
+  it('dispatches the nightly section restage hourly on the corpus with dry_run off', () => {
+    const entry = LOOP_CLOCK_ENTRIES.find((candidate) => candidate.workflow === 'fast-publish-section-nightly.yml');
+    expect(entry).toMatchObject({ repo: 'corpus', everyMinutes: 60, inputs: { dry_run: 'false' } });
+  });
+
   it('keeps a frozen table with unique ids and cadences on the scheduler grid', () => {
     expect(Object.isFrozen(LOOP_CLOCK_ENTRIES)).toBe(true);
     expect(LOOP_CLOCK_ENTRIES.every((entry) => Object.isFrozen(entry))).toBe(true);
