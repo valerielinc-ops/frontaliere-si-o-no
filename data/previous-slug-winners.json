@@ -750,7 +750,7 @@
     "winnerJobIdentifier": "ksa-6cf6025271ef",
     "winnerCanonical": "healthcare-professional-kantonsspital-aarau-ksa-aarau",
     "decidedAt": "2026-12-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-01T00:00:00.000Z",
+    "lastSeenAt": "2026-12-05T00:00:00.000Z",
     "score": 0.375,
     "candidatesCount": 1,
     "canton": "AG"
@@ -1389,7 +1389,7 @@
     "winnerJobIdentifier": "ksa-6cf6025271ef",
     "winnerCanonical": "specialiste-de-la-sante-kantonsspital-aarau-ksa-aarau",
     "decidedAt": "2026-12-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-01T00:00:00.000Z",
+    "lastSeenAt": "2026-12-05T00:00:00.000Z",
     "score": 0.3,
     "candidatesCount": 1,
     "canton": "AG"
@@ -2466,11 +2466,11 @@
     "canton": "AG"
   },
   "AG::it::dipl-pflegefachfrau-pflegefachmann-ksa-ch": {
-    "winnerJobIdentifier": "ksa-543b30ee0258",
-    "winnerCanonical": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
+    "winnerJobIdentifier": "ksa-ed9eb4d484f7",
+    "winnerCanonical": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau-971f25",
     "decidedAt": "2026-12-05T00:00:00.000Z",
     "lastSeenAt": "2026-12-05T00:00:00.000Z",
-    "score": 0.8333,
+    "score": 0.2,
     "candidatesCount": 1,
     "canton": "AG"
   },
@@ -2601,11 +2601,11 @@
     "canton": "AG"
   },
   "AG::it::fachfrau-fachmann-gesundheit-ksa-ch": {
-    "winnerJobIdentifier": "ksa-265719dc65e8",
-    "winnerCanonical": "salute-professionale-kantonsspital-aarau-ksa-aarau-917953",
-    "decidedAt": "2026-12-02T00:00:00.000Z",
+    "winnerJobIdentifier": "ksa-6cf6025271ef",
+    "winnerCanonical": "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau",
+    "decidedAt": "2026-12-05T00:00:00.000Z",
     "lastSeenAt": "2026-12-05T00:00:00.000Z",
-    "score": 0.1,
+    "score": 0.0909,
     "candidatesCount": 1,
     "canton": "AG"
   },
@@ -3164,6 +3164,15 @@
     "decidedAt": "2026-11-28T00:00:00.000Z",
     "lastSeenAt": "2026-12-05T00:00:00.000Z",
     "score": 0.05,
+    "candidatesCount": 2,
+    "canton": "AG"
+  },
+  "AG::it::med-praxisassistent-in-oder-fachfrau-fachmann-gesundheit-ksa-ch-2": {
+    "winnerJobIdentifier": "ksa-3f282f6b5d41",
+    "winnerCanonical": "assistente-di-studio-medico-o-operatrice-operatore-sociosanitario-kantonsspital-aarau-ksa-aarau-83d4fa8013",
+    "decidedAt": "2026-12-05T00:00:00.000Z",
+    "lastSeenAt": "2026-12-05T00:00:00.000Z",
+    "score": 0.0476,
     "candidatesCount": 2,
     "canton": "AG"
   },
@@ -3837,7 +3846,7 @@
     "winnerJobIdentifier": "ksa-6cf6025271ef",
     "winnerCanonical": "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau",
     "decidedAt": "2026-12-01T00:00:00.000Z",
-    "lastSeenAt": "2026-12-01T00:00:00.000Z",
+    "lastSeenAt": "2026-12-05T00:00:00.000Z",
     "score": 0.3333,
     "candidatesCount": 1,
     "canton": "AG"
@@ -48446,6 +48455,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::de::addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich-4cwncx": {
+    "winnerJobIdentifier": "aldi-suisse-642b1b1da8fb",
+    "winnerCanonical": "mitarbeiter-verkauf-m-w-d-aldi-suisse-xk73dg",
+    "decidedAt": "2026-12-05T00:00:00.000Z",
+    "lastSeenAt": "2026-12-05T00:00:00.000Z",
+    "score": 0.3571,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::de::advanced-practice-nurse-apn-alterspsychiatrie-konsiliar-e-liaisondienst-psychiatrische-universitatsklinik-zurich": {
     "winnerJobIdentifier": "puk-zuerich-76cd9ec3c3f3",
     "winnerCanonical": "dipl-pflegefachfrau-pflegefachmann-akutstation-jugendliche-a0-puk-zuerich-zurich",
@@ -50702,6 +50720,15 @@
     "decidedAt": "2026-11-20T00:00:00.000Z",
     "lastSeenAt": "2026-12-05T00:00:00.000Z",
     "score": 0.3333,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::en::addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich-4cwncx": {
+    "winnerJobIdentifier": "aldi-suisse-c9754e21ee2a",
+    "winnerCanonical": "sales-associate-m-w-d-aldi-suisse-zurich-76da52",
+    "decidedAt": "2026-12-05T00:00:00.000Z",
+    "lastSeenAt": "2026-12-05T00:00:00.000Z",
+    "score": 0.4286,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -53600,6 +53627,15 @@
     "decidedAt": "2026-11-20T00:00:00.000Z",
     "lastSeenAt": "2026-12-05T00:00:00.000Z",
     "score": 0.3333,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::fr::addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich-4cwncx": {
+    "winnerJobIdentifier": "aldi-suisse-c9754e21ee2a",
+    "winnerCanonical": "vendeur-se-m-w-d-aldi-suisse-zurich-76da52",
+    "decidedAt": "2026-12-05T00:00:00.000Z",
+    "lastSeenAt": "2026-12-05T00:00:00.000Z",
+    "score": 0.4286,
     "candidatesCount": 2,
     "canton": "ZH"
   },
