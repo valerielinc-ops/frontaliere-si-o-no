@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildArchivedJobPosting, resolveArchivedEmployer } from '../build-plugins/shared/archivedJobPosting';
 import { assembleExpiredJobs, normalizeParsedJobsForSlice } from '../scripts/assemble-jobs-dataset.mjs';
-import { localeRouteKeys, writeSliceWithArchiveProjection } from '../scripts/lib/expired-jobs-archive.mjs';
+import { carryReplacedExpiredEntry, localeRouteKeys, writeSliceWithArchiveProjection } from '../scripts/lib/expired-jobs-archive.mjs';
 import { isHeldFromPublication, publishedOnNextDeploy } from '../scripts/lib/translation-publication-hold.mjs';
 import { fetchAllChJobs, reconcileTalentEmployerEvidence } from '../scripts/lib/ch-job-parser.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
@@ -202,6 +202,19 @@ describe('Talent.com employer reconciliation', () => {
     }
     expect(readFileSync(slice, 'utf8')).toBe(activeBytes);
     expect(readFileSync(archived, 'utf8')).toBe(archivedBytes);
+  });
+
+  it('carries attribution when a later archival writer selects a newer copy of the same posting', () => {
+    const historical = archive(stored('2'));
+    const unverified = reconcileTalentEmployerEvidence([], [], new Map()).projectArchiveRow(historical);
+    const replay = { ...historical, expiredAt: date(1), companyDomain: 'old-employer.example.test' };
+    expect(carryReplacedExpiredEntry(replay, unverified, 'cleanup-fixture')).toBe(true);
+    expect(replay).toMatchObject({ company: '', companyKey: '', employerAttribution: 'unverified' });
+    expect(replay).not.toHaveProperty('companyDomain');
+    const other = archive(stored('3'));
+    expect(carryReplacedExpiredEntry(other, unverified, 'cleanup-fixture')).toBe(true);
+    expect(other.company).toBe('Global Sana');
+    expect(other).not.toHaveProperty('employerAttribution');
   });
 
   it('keeps archive attribution authoritative while retaining routes cached in the aggregate', () => {

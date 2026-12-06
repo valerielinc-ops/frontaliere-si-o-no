@@ -767,13 +767,28 @@ export function mergeExpiredRouteEvidence(
     previousSlugsByLocale: candidate.previousSlugsByLocale,
     previousSlugCantonByLocale: candidate.previousSlugCantonByLocale,
   });
-  if (before !== after) {
+  // Cleanup, history recovery and route collapse can prefer a newer copy
+  // written before this source's employer was checked. The proof stays with
+  // the exact posting even when the chosen archive payload changes.
+  const inheritEmployerEvidence = !candidate.employerAttribution
+    && ['verified', 'unverified'].includes(historical.employerAttribution)
+    && candidate.sourceIdentity && candidate.sourceIdentity === historical.sourceIdentity;
+  if (inheritEmployerEvidence) {
+    candidate.employerAttribution = historical.employerAttribution;
+    candidate.company = historical.company || '';
+    candidate.companyKey = historical.companyKey || '';
+    for (const key of ['companySlug', 'companyWebsite', 'companyDomain', 'companyLogoUrl']) {
+      if (historical[key]) candidate[key] = historical[key];
+      else delete candidate[key];
+    }
+  }
+  if (before !== after || inheritEmployerEvidence) {
     for (const key of Object.keys(survivor)) {
       if (!(key in candidate)) delete survivor[key];
     }
     Object.assign(survivor, candidate);
   }
-  return before !== after;
+  return before !== after || Boolean(inheritEmployerEvidence);
 }
 
 /**
