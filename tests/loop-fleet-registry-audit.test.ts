@@ -10,7 +10,7 @@ function writeFixture(root: string, { hardcoded = false } = {}) {
     loops: Array<{
       loopId: string;
       actionPolicy: Record<string, string>;
-      binding: { workflow: string; producer: string };
+      binding: { workflow: string; producer: string; publicWorkflowMode?: string };
     }>;
   };
   fs.mkdirSync(path.join(root, 'data', 'loop-fleet'), { recursive: true });
@@ -20,13 +20,15 @@ function writeFixture(root: string, { hardcoded = false } = {}) {
   for (const loop of registry.loops) {
     const { loopId } = loop;
     const lower = loopId.toLowerCase();
-    const workflow = loopId === 'L11'
+    const statusOnly = Boolean(loop.binding.publicWorkflowMode);
+    const workflow = statusOnly ? loop.binding.workflow : loopId === 'L11'
       ? 'technical-operations-supervisor.yml'
       : `loop-${lower}-fixture.yml`;
     const producer = loopId === 'L11'
       ? 'record-loop-fleet-evidence.mjs'
       : `loop-${lower}-fixture.mjs`;
     loop.binding = {
+      ...loop.binding,
       workflow,
       producer: `scripts/ci/${producer}`,
     };
@@ -36,7 +38,9 @@ function writeFixture(root: string, { hardcoded = false } = {}) {
     const workflowRunner = loopId === 'L11'
       ? 'node scripts/ci/technical-operations-audit.mjs'
       : `node scripts/ci/${producer}`;
-    fs.writeFileSync(path.join(root, '.github', 'workflows', workflow), [
+    const workflowFile = path.join(root, '.github', 'workflows', workflow);
+    if (statusOnly) fs.copyFileSync(path.join('.github', 'workflows', workflow), workflowFile);
+    else fs.writeFileSync(workflowFile, [
       'name: fixture',
       'on: [workflow_dispatch]',
       'jobs:',
@@ -91,6 +95,49 @@ describe('loop fleet registry binding audit', () => {
       },
     });
     expect(report.findings).toEqual([]);
+  });
+
+  it.each([
+    { loopId: 'L8', mode: undefined },
+    { loopId: 'L9', mode: 'status-artifact' },
+    { loopId: 'L7', mode: 'status-summary' },
+  ])('segnala una modalità pubblica assente o incoerente per $loopId', ({ loopId, mode }) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-fleet-registry-audit-'));
+    const registryFile = path.join(root, 'data', 'loop-fleet', 'loop-registry.json');
+    try {
+      writeFixture(root);
+      const registry = JSON.parse(fs.readFileSync(registryFile, 'utf8'));
+      registry.loops.find((loop: { loopId: string }) => loop.loopId === loopId).binding.publicWorkflowMode = mode;
+      fs.writeFileSync(registryFile, JSON.stringify(registry));
+      expect(auditLoopFleetBindings({ root }).findings).toContainEqual(expect.objectContaining({
+        file: 'data/loop-fleet/loop-registry.json',
+        rule: 'loop-registry.public-workflow-mode',
+        message: expect.stringContaining(loopId),
+      }));
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it.each([
+    ['loop-l8-revenue-attribution.yml', 'l8-public/loop-fleet-evidence.json', 'private/export.json'],
+    ['loop-l9-employer-activation.yml', 'GITHUB_STEP_SUMMARY', 'RUNNER_TEMP'],
+    ['loop-l9-employer-activation.yml', 'run: echo', 'run: node scripts/ci/private-producer.mjs && echo'],
+  ])('rifiuta il drift del workflow pubblico %s (%s)', (workflow, from, to) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-fleet-registry-audit-'));
+    try {
+      writeFixture(root);
+      const file = path.join(root, '.github', 'workflows', workflow);
+      const source = fs.readFileSync(file, 'utf8');
+      expect(source).toContain(from);
+      fs.writeFileSync(file, source.replace(from, to));
+      expect(auditLoopFleetBindings({ root }).findings).toContainEqual(expect.objectContaining({
+        file: `.github/workflows/${workflow}`,
+        rule: 'loop-registry.public-status-binding',
+      }));
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it('fallisce chiuso se il registry canonico non esiste', () => {

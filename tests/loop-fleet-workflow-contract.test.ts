@@ -1068,7 +1068,7 @@ describe('loop fleet workflow contract', () => {
     // #11106, #11108 and L6's producer).
     // Failure title: "Workflow L6: produttore di verdetti non cablato o fuori sparse-checkout".
     let checkedJobs = 0;
-    for (const name of numberedLoopWorkflows()) {
+    for (const name of [...numberedLoopWorkflows(), 'technical-operations-supervisor.yml']) {
       for (const [job, steps] of workflowJobs(name)) {
         const patterns = sparsePatterns(steps);
         if (!patterns) continue;
