@@ -38,6 +38,7 @@ const ROOT = path.resolve(__dirname, '..');
 // the related-test selector links the fixture to this file.
 const CREDIT_FIXTURE = 'tests/__fixtures__/published-image-policy/blog-credit.json';
 const EVENT_LIBRARY_FIXTURE = 'tests/__fixtures__/license-audit/event-image-library.json';
+const EVENT_POLICY_FIXTURE_ASSET_ID = 'event-cinema-alpi-montagna-autunno-inverno';
 const BLOG_EVIDENCE_SNAPSHOT = 'data/og-published-blog-generated-image-evidence.json';
 const LEDGER_BLOG_EVIDENCE_SNAPSHOT = 'data/published-blog-generated-image-evidence.json';
 
@@ -102,7 +103,15 @@ function withControlledEventLibrary<T>(run: (root: string, records: {
   return withPinnedRoot((root) => {
     const registryPath = path.join(root, 'data/event-image-library.json');
     const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
-    const generated = registry.assets[0];
+    const generated = registry.assets.find((asset: Record<string, any>) => (
+      asset.assetId === EVENT_POLICY_FIXTURE_ASSET_ID
+      && asset.scope === 'event-library'
+      && asset.provider === 'openai-codex'
+      && asset.license === 'generated-provider'
+    ));
+    if (!generated) {
+      throw new Error(`Published-image-policy fixture is missing generated event asset ${EVENT_POLICY_FIXTURE_ASSET_ID}`);
+    }
     const validPhoto = {
       ...generated,
       assetId: 'policy-test-licensed-photo',
