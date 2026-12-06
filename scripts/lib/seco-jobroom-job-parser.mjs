@@ -54,6 +54,7 @@ import { companyLogoKeyFromEmployer } from './company-logo-key.mjs';
 import { isHttpsUrl } from './https-url.mjs';
 import { normalizeCompanyName } from './prospector/coverage.mjs';
 import { registrableDomain } from './prospector/registrable.mjs';
+import { politeFetch } from './prospector/polite-fetch.mjs';
 import { fetchSecoAdSnapshot } from './prospector/sources/seco-jobroom.mjs';
 import { buildCorpusIndex, comparableTitle, matchCorpus } from './seco-jobroom-corpus-index.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -64,6 +65,9 @@ export const SECO_JOBROOM_COMPANY_NAME = 'SECO Job-Room';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const JOB_ROOM_ORIGIN = 'https://www.job-room.ch';
+const JOB_ROOM_SEARCH_URL = `${JOB_ROOM_ORIGIN}/job-search/`;
+const JOB_ROOM_DETAIL_PATH = '/api/jobAdvertisements/';
+const RECONCILED_SLICES = new WeakSet();
 
 /**
  * Canton scope. The 26 cantons held 75,683 ads on 2026-10-31, 2.5 times the
@@ -323,7 +327,7 @@ export function classifyAdvertisement(row, now) {
     : detectLang(description || title, 'de');
   const id = String(advertisement.id);
   const postalCode = normalizeSpace(location.postalCode || '');
-  const url = `${JOB_ROOM_ORIGIN}/job-search/${id}`;
+  const url = `${JOB_ROOM_SEARCH_URL}${id}`;
   const slugDisambiguator = id.replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase();
   const slug = `${slugify(`${title} ${employer.name} ${city}`, 80)}-${slugDisambiguator}`;
   const street = workplaceStreet(employer.address, postalCode);
@@ -515,6 +519,82 @@ async function readCompleteSnapshot(cantons, fetchOptions) {
   }
 }
 
+/**
+ * The 30-day search does not cover absences. Only a response for the exact
+ * previously published advertisement can confirm a withdrawal.
+ */
+async function readOmittedAdvertisement(job, { cantons, now, fetchOptions = {} }) {
+  const id = job.url?.startsWith(JOB_ROOM_SEARCH_URL) ? job.url.slice(JOB_ROOM_SEARCH_URL.length) : '';
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return null;
+
+  const { fetchImpl, sleepImpl, lookupImpl } = fetchOptions;
+  const detailPath = `${JOB_ROOM_DETAIL_PATH}${id}`;
+  const response = await politeFetch(`${JOB_ROOM_ORIGIN}/jobadservice${detailPath}`, {
+    accept: 'application/json', ignoreRobots: true, maxRedirects: 0, fetchImpl, sleepImpl, lookupImpl,
+  });
+  let advertisement;
+  try { advertisement = JSON.parse(response.body); } catch { return null; }
+  if (!advertisement || typeof advertisement !== 'object') return null;
+
+  // A generic 404, proxy response or redirect is not the native ID verdict.
+  if (response.status === 404
+    && advertisement.type === 'https://job-room.ch/problem/entity-not-found'
+    && advertisement.status === 404
+    && advertisement.path === detailPath
+    && advertisement.aggregateName === 'JobAdvertisement'
+    && advertisement.aggregateId === id) return { reason: 'job-room-not-found' };
+  if (!response.ok || advertisement.id !== id) return null;
+
+  const { status, publication } = advertisement;
+  if (status === 'ARCHIVED' || status === 'CANCELLED') return { reason: `job-room-${status.toLowerCase()}` };
+  if (status === 'PUBLISHED_RESTRICTED' || (status === 'PUBLISHED_PUBLIC' && publication?.publicDisplay === false)) {
+    return { reason: 'job-room-no-longer-public' };
+  }
+  if (status !== 'PUBLISHED_PUBLIC' || publication?.publicDisplay !== true) return null;
+
+  const end = publication.endDate;
+  if (end != null && end !== '') {
+    const time = Date.parse(`${end}T00:00:00Z`);
+    if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== end) return null;
+    if (end < zurichDay(now)) return { reason: 'job-room-publication-ended' };
+  }
+  const canton = advertisement.jobContent?.location?.cantonCode;
+  if (!cantons.includes(canton)) return null;
+  const verdict = classifyAdvertisement({ jobAdvertisement: advertisement }, now);
+  return verdict.candidate ? { job: verdict.candidate.job } : null;
+}
+
+async function reconcileSecoOmissions(jobs, existingJobs, options) {
+  const selected = new Set(jobs.map((job) => job.url));
+  const omitted = existingJobs.filter((job) => !selected.has(job.url));
+  const retiredSourceProof = [];
+  const reconciliation = { omitted: omitted.length, recovered: 0, retired: {} };
+  // Use the shared host throttle. Stop on the first inconclusive detail so an
+  // outage does not probe the entire baseline or publish a partial slice.
+  for (const previous of omitted) {
+    const evidence = await readOmittedAdvertisement(previous, options);
+    if (!evidence) {
+      const remaining = omitted.length - reconciliation.recovered - retiredSourceProof.length;
+      throw new Error(`[${SECO_JOBROOM_KEY}] incomplete omission reconciliation ${JSON.stringify({
+        ...reconciliation, unresolved: remaining, preservedSlice: existingJobs.length,
+      })}`);
+    }
+    if (evidence.job) {
+      jobs.push(evidence.job);
+      reconciliation.recovered++;
+    } else {
+      const { reason } = evidence;
+      retiredSourceProof.push({ job: previous, reason, definitive: true });
+      reconciliation.retired[reason] = (reconciliation.retired[reason] || 0) + 1;
+    }
+  }
+  return { reconciliation, retiredSourceProof };
+}
+
+export function validateReconciledSecoSnapshot(jobs) {
+  return RECONCILED_SLICES.has(jobs);
+}
+
 export function cantonsFromEnv(env = process.env) {
   const configured = String(env.SECO_JOBROOM_CANTONS || '').split(',')
     .map((code) => code.trim().toUpperCase()).filter(Boolean);
@@ -522,7 +602,7 @@ export function cantonsFromEnv(env = process.env) {
 }
 
 /**
- * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, fetchOptions?: object }} [opts]
+ * @param {{ root?: string, cantons?: string[], now?: Date, corpusIndex?: object, fetchOptions?: object, existingJobs?: object[] }} [opts]
  */
 export async function fetchAllSecoJobroomJobs(opts = {}) {
   const now = opts.now || new Date();
@@ -533,7 +613,12 @@ export async function fetchAllSecoJobroomJobs(opts = {}) {
     || buildCorpusIndex(opts.root || ROOT, { excludeKey: SECO_JOBROOM_KEY });
   const { jobs, stats } = selectPublishableJobs(snapshot.rows, { corpusIndex, now });
   console.log(formatRunCounters(stats));
-  return { jobs, discoveredCount: stats.read, fetchOutcome: 'ok', stats };
+  const { reconciliation, retiredSourceProof } = await reconcileSecoOmissions(jobs, opts.existingJobs || [], {
+    cantons, now, fetchOptions: opts.fetchOptions,
+  });
+  RECONCILED_SLICES.add(jobs);
+  console.log(`[${SECO_JOBROOM_KEY}] omission reconciliation ${JSON.stringify(reconciliation)}`);
+  return { jobs, discoveredCount: stats.read + reconciliation.recovered, fetchOutcome: 'ok', stats, reconciliation, retiredSourceProof };
 }
 
 export function isSecoJobroomJob(job) {

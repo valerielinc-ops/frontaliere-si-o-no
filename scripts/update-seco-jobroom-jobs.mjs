@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runStandardCrawlerPipeline } from './lib/crawler-template.mjs';
 import {
   fetchAllSecoJobroomJobs,
+  validateReconciledSecoSnapshot,
   isSecoJobroomJob,
   isTrustedDomain,
   SECO_JOBROOM_KEY,
@@ -21,7 +22,8 @@ runStandardCrawlerPipeline({
   companyKey: SECO_JOBROOM_KEY,
   companyLabel: SECO_JOBROOM_COMPANY_NAME,
   root: ROOT,
-  fetchJobs: () => fetchAllSecoJobroomJobs({ root: ROOT }),
+  fetchJobs: ({ existingJobs }) => fetchAllSecoJobroomJobs({ root: ROOT, existingJobs }),
+  validateAuthoritativeSnapshot: validateReconciledSecoSnapshot,
   isCompanyJob: isSecoJobroomJob,
   isTrustedDomain,
   defaultSourceLang: 'de',

@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildJobPostingSchema } from '../build-plugins/shared/jobPostingSchema';
+import { evaluateAuthoritativeSnapshot } from '../scripts/lib/crawler-template.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
 import { fetchSecoAdSnapshot, fetchSecoEmployers, readSecoSearchPage } from '../scripts/lib/prospector/sources/seco-jobroom.mjs';
 import {
@@ -19,6 +20,7 @@ import {
   isTrustedDomain,
   scrubContactData,
   selectPublishableJobs,
+  validateReconciledSecoSnapshot,
 } from '../scripts/lib/seco-jobroom-job-parser.mjs';
 import { isTranslationHoldCrawlerKey } from '../scripts/lib/translation-publication-hold.mjs';
 
@@ -480,6 +482,77 @@ describe('fetchAllSecoJobroomJobs', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
   });
   afterEach(() => vi.restoreAllMocks());
+
+  const storedId = (suffix: string) => `22116633-4444-5555-6666-${suffix.padStart(12, '0')}`;
+  const storedJob = (id: string, validThrough = day(10)) => ({
+    url: `https://www.job-room.ch/job-search/${id}`,
+    companyKey: 'seco-jobroom', datePosted: day(-45), validThrough,
+  });
+  const detailOrSearch = (responses: Map<string, [number, unknown]>, feed = jobRoom([{ id: 'fresh', age: 1 }])) => (
+    async (url: unknown, init: any) => {
+      const target = new URL(String(url));
+      if (target.pathname.endsWith('/_search')) return feed.fetchImpl(url, init);
+      expect(init.method).toBe('GET');
+      expect(target.pathname).toMatch(/^\/jobadservice\/api\/jobAdvertisements\//);
+      const response = responses.get(target.pathname.split('/').at(-1)!);
+      if (!response) throw new Error('unexpected advertisement lookup');
+      return feedResponse(String(url), response[0], JSON.stringify(response[1]));
+    }
+  );
+  const notFound = (id: string) => ({
+    type: 'https://job-room.ch/problem/entity-not-found',
+    status: 404, path: `/api/jobAdvertisements/${id}`, aggregateId: id, aggregateName: 'JobAdvertisement',
+  });
+
+  it('reconciles omitted IDs before admitting the snapshot or proving retirements', async () => {
+    const [active, archived, cancelled, absent, expired, restricted] = ['1', '2', '3', '4', '5', '6'].map(storedId);
+    const existingJobs = [active, archived, cancelled, absent, expired, restricted].map((id) => storedJob(id));
+    const result = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([
+        [active, [200, ad(active, { publication: { startDate: day(-45) } }).jobAdvertisement]],
+        [archived, [200, { id: archived, status: 'ARCHIVED' }]],
+        [cancelled, [200, { id: cancelled, status: 'CANCELLED' }]],
+        [absent, [404, notFound(absent)]],
+        [expired, [200, ad(expired, { publication: { endDate: day(-1) } }).jobAdvertisement]],
+        [restricted, [200, { id: restricted, status: 'PUBLISHED_RESTRICTED' }]],
+      ]))),
+      existingJobs,
+    });
+    expect(result.jobs.map((job: any) => job.id)).toEqual(['seco-jobroom-fresh', `seco-jobroom-${active}`]);
+    expect(result.reconciliation).toEqual({ omitted: 6, recovered: 1, retired: {
+      'job-room-archived': 1, 'job-room-cancelled': 1, 'job-room-not-found': 1,
+      'job-room-publication-ended': 1, 'job-room-no-longer-public': 1,
+    } });
+    expect(result.retiredSourceProof.map(({ job, definitive }) => [job.url, definitive]))
+      .toEqual(existingJobs.slice(1).map(({ url }) => [url, true]));
+    expect(validateReconciledSecoSnapshot(result.jobs)).toBe(true);
+    expect(validateReconciledSecoSnapshot([...result.jobs])).toBe(false);
+  });
+
+  it.each([
+    [404, { status: 404 }], [404, notFound(storedId('wrong'))], [410, { status: 410 }],
+    [403, {}], [503, {}], [200, { id: storedId('2'), status: 'ARCHIVED' }],
+    [200, { id: storedId('1'), status: 'UNKNOWN' }],
+    [200, ad(storedId('1'), { publication: { endDate: '2000-02-31' } }).jobAdvertisement],
+    [200, ad(storedId('1'), { jobContent: { location: { cantonCode: 'ZH' } } }).jobAdvertisement],
+  ])('refuses the whole slice when an omitted ID lacks conclusive evidence (%s)', async (status, data) => {
+    const id = storedId('1');
+    const existingJobs = [storedJob(id, day(-1)), storedJob(storedId('2'))];
+    await expect(fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([[id, [status, data]]]))), existingJobs,
+    })).rejects.toThrow(/incomplete omission reconciliation.*"unresolved":2,"preservedSlice":2/);
+    expect(existingJobs.map(({ url }) => url)).toEqual([storedJob(id).url, storedJob(storedId('2')).url]);
+  });
+
+  it('does not convert a reconciled zero into a bypass of the shrink guard', async () => {
+    const id = storedId('1');
+    const result = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([[id, [404, notFound(id)]]]), jobRoom([]))),
+      existingJobs: [storedJob(id)],
+    });
+    expect(evaluateAuthoritativeSnapshot(result.jobs, { validateAuthoritativeSnapshot: validateReconciledSecoSnapshot }))
+      .toEqual({ authoritativeSnapshotVerified: true, authoritativeEmptySnapshot: false });
+  });
 
   it('reads a feed that fits one window in one request and logs the counters', async () => {
     const feed = jobRoom([{ id: 'f1', age: 1 }, { id: 'f2', age: 2 }, { id: 'f3', age: 3 }]);
