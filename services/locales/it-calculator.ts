@@ -266,7 +266,7 @@ const translations: Record<string, string> = {
  'calc.socialContributions': 'Sociali (AVS/AC/LAA/IJM)',
  'calc.socialContributionsDesc': 'Assicurazioni sociali (AVS, disoccupazione, infortuni)',
  'calc.pension': 'Pensione (LPP)',
- 'calc.pensionDesc': 'Secondo pilastro (Previdenza professionale)',
+ 'calc.pensionDesc': 'Secondo pilastro (Previdenza professionale). LPP calcolata sul minimo legale (salario coordinato); molte casse assicurano di più',
  'calc.totalTaxes': 'Imposte Totali',
  'calc.totalTaxesDesc': 'Imposta cantonale e federale stimata',
  'calc.healthInsurance': 'Cassa Malati',

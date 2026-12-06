@@ -512,16 +512,16 @@ describe('calculateSeasonalScenario', () => {
     expect(impliedRate8).toBeCloseTo(impliedRate12, 6);
   });
 
-  it('applies the 80% WITHIN_20KM chTaxShare to the displayed Swiss source tax, not just the IT credit basis', () => {
+  it('uses the official R tariff within 20 km and the ordinary A tariff beyond, with no further 80% factor', () => {
     // Regression for a reviewer-caught bug: swissSourceTaxCHF (net CH salary + the
-    // "Imposta alla fonte svizzera" UI card) was computed at the FULL 100% rate while
-    // only paidSourceTaxEUR (the IT tax-credit basis) applied chTaxShare — overstating
-    // the displayed Swiss withholding by 25% (100/80) for new frontalieri within 20km.
+    // "Imposta alla fonte svizzera" UI card) must follow the same tariff as the IT credit
+    // basis. Since F12 the 80% cap of the Accordo 2020 is NOT applied as a factor: tariffs
+    // R/S/T/U of the AFC already embed it. Values read from the official AFC TI 2026 file
+    // (tar26ti) at monthly CHF 4300: R0N row = 5.60%, A0N row = 7.10%.
     const within20km = calculateSeasonalScenario({ ...base, distanceZone: 'WITHIN_20KM' });
     const over20km = calculateSeasonalScenario({ ...base, distanceZone: 'OVER_20KM' });
-    expect(within20km.swissSourceTaxCHF / over20km.swissSourceTaxCHF).toBeCloseTo(0.8, 6);
-    // Concrete figures from the reviewer's default scenario (Sumirago, CHF 4300/month, 12 months).
-    expect(within20km.swissSourceTaxCHF).toBeCloseTo(2642, 0);
+    expect(within20km.swissSourceTaxCHF).toBeCloseTo(51600 * 0.056, 2);
+    expect(over20km.swissSourceTaxCHF).toBeCloseTo(51600 * 0.071, 2);
     expect(within20km.netSwissSalaryCHF).toBeGreaterThan(over20km.netSwissSalaryCHF);
   });
 });

@@ -1365,7 +1365,7 @@ const VARIANT_CALC_INPUTS: Record<TierVariant, CalcInputOverride> = {
   // Grandfathered worker — exclusively Swiss taxation, no residual IT IRPEF.
   old:      { children: 0, familyMembers: 1, maritalStatus: 'SINGLE',  spouseWorks: false, frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' },
   // Married + 2 children, both spouses working — Table C + CH child allowance
-  // (CHF 3.000/child) inflates the gross beyond the RAL, so the decomposition
+  // (CHF 2.580/child) inflates the gross beyond the RAL, so the decomposition
   // uses gross = RAL + allowance rather than gross = RAL.
   married:  { children: 2, familyMembers: 4, maritalStatus: 'MARRIED', spouseWorks: true,  frontierWorkerType: 'NEW', distanceZone: 'WITHIN_20KM' },
 };

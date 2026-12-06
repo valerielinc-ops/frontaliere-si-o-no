@@ -219,16 +219,16 @@ describe('salaryLandingShell · buildSalaryLandingBody', () => {
     }
 
     expect(_internal.ralNetRows('it-IT')[1].cells).toEqual([
-      '80.000', '~CHF 4.000', '~CHF 48.600', '~EUR 53.200',
+      '80.000', '~CHF 4.100', '~CHF 49.200', '~EUR 53.900',
     ]);
     expect(_internal.ralNetRows('en-US')[1].cells).toEqual([
-      '80,000', '~CHF 4,000', '~CHF 48,600', '~EUR 53,200',
+      '80,000', '~CHF 4,100', '~CHF 49,200', '~EUR 53,900',
     ]);
     expect(_internal.ralNetRows('de-DE')[1].cells).toEqual([
-      '80.000', '~CHF 4.000', '~CHF 48.600', '~EUR 53.200',
+      '80.000', '~CHF 4.100', '~CHF 49.200', '~EUR 53.900',
     ]);
     expect(_internal.ralNetRows('fr-FR')[1].cells).toEqual([
-      '80\u202f000', '~CHF 4\u202f000', '~CHF 48\u202f600', '~EUR 53\u202f200',
+      '80\u202f000', '~CHF 4\u202f100', '~CHF 49\u202f200', '~EUR 53\u202f900',
     ]);
   });
 
@@ -253,12 +253,14 @@ describe('salaryLandingShell · buildSalaryLandingBody', () => {
       navHtml: '',
     });
     expect(html).toMatch(/80['. \s]?000/);
-    // Net is now derived from calculateSimulation (single-A0 base variant,
-    // WITHIN_20KM): CHF 48'557 net / EUR 53'218, matching the over-20km hub.
-    // 2026 IRPEF second bracket at 33% (L. 199/2025): EUR 440 less IRPEF than
-    // with 35% (was CHF 48'156 / EUR 52'779).
-    expect(html).toMatch(/48['. \s]?557/);
-    expect(html).toMatch(/53['. \s]?218/);
+    // Net is derived from calculateSimulation (single base variant, WITHIN_20KM, tariff
+    // R0 of the official AFC TI 2026 file, LPP on the coordinated salary): CHF 49'175 net /
+    // EUR 53'896 at FX 1.096. Re-derived independently from the raw AFC file: source tax
+    // 80'000 x 8.90% = 7'120 (monthly 6'666.67 falls in the 8.90% row of R0N), social
+    // 8'193.90 (LPP 3.5% x (80'000 - 26'460)), IRPEF residual EUR 17'001 after the
+    // proportional Swiss credit.
+    expect(html).toMatch(/49['. \s]?175/);
+    expect(html).toMatch(/53['. \s]?896/);
   });
 
   it('shipsh bespoke data for the 4 new orphan hubs', () => {
@@ -309,10 +311,10 @@ describe('salaryLandingShell · salary-tier variants derive from calculateSimula
         // The CHF decomposition reconciles exactly (rounding tolerance ±2 CHF).
         expect(Math.abs(d.gross - d.social - d.source - d.italian - d.net)).toBeLessThanOrEqual(2);
         // `married` (2 children) is the only variant whose gross exceeds the RAL
-        // by the CH family allowance (CHF 3.000/child); all others gross == RAL.
+        // by the CH family allowance (CHF 2.580/child: 215 CHF/month, IAS Ticino); all others gross == RAL.
         if (variant === 'married') {
-          expect(d.allowance).toBe(6000);
-          expect(d.gross).toBe(ral + 6000);
+          expect(d.allowance).toBe(5160);
+          expect(d.gross).toBe(ral + 5160);
         } else {
           expect(d.allowance).toBe(0);
           expect(d.gross).toBe(ral);
@@ -350,8 +352,12 @@ describe('salaryLandingShell · salary-tier variants derive from calculateSimula
     const marriedNet = _internal.tierDecomposition(ral, 'married').net;
     expect(oldNet).toBeGreaterThan(newNet); // grandfathered keeps more
     // Spot-check the exact calculator-derived figures (guards against drift).
-    expect(oldNet).toBe(61840);
-    expect(marriedNet).toBe(54290); // 53888 with the pre-2026 35% bracket (+EUR 440 / 1.096)
+    // Independently re-derived from the raw AFC TI 2026 file (python, no repo code):
+    // old = 80'000 - 8'193.90 social - 8'960 (A0N: 11.20%) = 62'846.
+    expect(oldNet).toBe(62846);
+    // married (2 children, both working) = tariff T2N on 80'000 + 5'160 allowances,
+    // allowances excluded from IRPEF, no child deduction (minors): 54'550.
+    expect(marriedNet).toBe(54550);
   });
 
   it('table caption is variant-aware (no "single A0" on old/married pages)', () => {

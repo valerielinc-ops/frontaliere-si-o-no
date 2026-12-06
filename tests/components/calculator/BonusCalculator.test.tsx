@@ -22,7 +22,8 @@ vi.mock('@/services/lazyRetry', () => ({
 }));
 
 vi.mock('@/services/calculationService', () => ({
- calculateProgressiveWorkDeduction: () => 0,
+ calculateEmployeeDeduction: () => 0,
+ getTicinoTaxRate: () => ({ rate: 0, table: 'calc.tableR', tableCode: 'R', code: 'R0' }),
  calculateProportionalTaxCredit: () => 0,
  calculateIrpefGross: () => 0,
  irpefMarginalRate: () => 0.23,

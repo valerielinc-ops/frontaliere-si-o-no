@@ -1,53 +1,42 @@
 import { estimateAnnualFrontierSsnEUR, normalizeFrontierSsnRate } from './frontierHealthContribution';
 import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, ExpenseItem } from '../types';
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
+import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
+import { ticinoTariffCode, ticinoTariffRate } from './withholdingTariffTi';
 
-// Accordo 2020 art. 3: Switzerland levies at most this share of the ordinary CH
-// source tax for a "nuovo frontaliere" resident within 20km of the border. The
-// remaining 20% is not withheld by anyone and is not transferred: it is a ceiling
-// on the Swiss levy. Italy taxes the income on its own, with a credit for the
-// Swiss tax. Single source of truth — previously duplicated as a bare 0.8 literal
-// in three places (issue #5374).
-export const NEW_FRONTIER_WITHIN_20KM_CH_SHARE = 0.8;
+// --- Imposta alla fonte svizzera: tariffa ufficiale AFC (Ticino 2026) ---
+// Le aliquote NON si calcolano piu' da punti interpolati: stanno nella tariffa
+// ufficiale (`services/withholdingTariffTi.ts`, dato in
+// `data/withholding-tax/ti-2026.json`). I nuovi frontalieri entro 20 km usano le
+// tariffe R/S/T/U, che incorporano gia' il tetto dell'80% dell'Accordo 2020
+// art. 3 (non esiste piu' un fattore 0,8 da applicare in piu'); i figli sono
+// gia' nel codice tariffa (A0..A5, H1..H5, ...), quindi nessuna riduzione per
+// figlio va applicata a mano. La base soggetta e' lordo + assegni familiari.
 
-// --- DATA: TAX TABLES 2026 (Approximation via Interpolation Points) ---
-const TABLE_A_POINTS = [[0, 0], [17000, 0.20], [25000, 2.00], [30000, 3.20], [40000, 5.20], [50000, 6.00], [60000, 8.50], [80000, 11.30], [100000, 13.20], [120000, 14.90], [130000, 15.70], [135000, 16.00], [140000, 16.50], [150000, 17.20], [180000, 18.90], [200000, 19.40], [250000, 22.80], [300000, 24.50], [500000, 28.30], [1000000, 31.50]];
-const TABLE_B_POINTS = [[0, 0], [25000, 0.30], [30000, 0.70], [40000, 1.10], [50000, 1.50], [60000, 2.50], [80000, 5.10], [100000, 8.70], [120000, 10.70], [140000, 12.80], [160000, 14.40], [180000, 15.60], [200000, 16.50], [250000, 20.20], [300000, 22.80], [500000, 26.50]];
-const TABLE_C_POINTS = [[0, 0], [20000, 0.20], [30000, 1.90], [40000, 4.40], [50000, 6.20], [60000, 8.20], [80000, 11.20], [100000, 13.10], [120000, 14.90], [140000, 16.40], [160000, 17.60], [180000, 18.90], [200000, 19.50], [250000, 22.90], [300000, 25.10], [500000, 28.50]];
-const TABLE_H_POINTS = [[0, 0], [35000, 0.20], [40000, 1.10], [50000, 1.80], [60000, 2.50], [80000, 4.70], [100000, 7.10], [120000, 9.30], [140000, 11.70], [160000, 13.50], [180000, 14.90], [200000, 16.00], [250000, 19.40], [300000, 21.70]];
-
-const interpolate = (value: number, points: number[][]): number => {
- if (value <= points[0][0]) return points[0][1];
- if (value >= points[points.length - 1][0]) return points[points.length - 1][1];
- for (let i = 0; i < points.length - 1; i++) {
- const [x0, y0] = points[i];
- const [x1, y1] = points[i + 1];
- if (value >= x0 && value < x1) return y0 + (value - x0) * (y1 - y0) / (x1 - x0);
- }
- return 0;
+/**
+ * Aliquota di imposta alla fonte (frazione) e codice tariffa per un reddito
+ * ANNUO soggetto (salario lordo + assegni familiari: l'aliquota si legge sul
+ * mese medio, annuo / 12). `newFrontierWithin20km` seleziona R/S/T/U al posto di
+ * A/B/C/H.
+ */
+export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean, newFrontierWithin20km: boolean = false): { rate: number, table: string, tableCode: string, code: string } => {
+ const code = ticinoTariffCode({ maritalStatus: marital, children, spouseWorks, newFrontierWithin20km });
+ const letter = code.charAt(0);
+ return { rate: ticinoTariffRate(code, income), table: `calc.table${letter}`, tableCode: letter, code };
 };
 
-export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean): { rate: number, table: string, tableCode: string } => {
- if (['SINGLE', 'DIVORCED', 'WIDOWED'].includes(marital)) {
- if (children > 0) return { rate: interpolate(income, TABLE_H_POINTS) / 100, table: "calc.tableH", tableCode: "H" };
- else return { rate: interpolate(income, TABLE_A_POINTS) / 100, table: "calc.tableA", tableCode: "A" };
- }
- if (marital === 'MARRIED') {
- if (spouseWorks) return { rate: interpolate(income, TABLE_C_POINTS) / 100, table: "calc.tableC", tableCode: "C" };
- else return { rate: interpolate(income, TABLE_B_POINTS) / 100, table: "calc.tableB", tableCode: "B" };
- }
- return { rate: 0.10, table: "calc.tableStandard", tableCode: "A" };
-};
-
-export const adjustRateForChildren = (baseRate: number, tableCode: string, children: number): number => {
- if (children === 0) return baseRate;
- let discountPerChild = 0;
- if (tableCode === 'A') return baseRate;
- if (tableCode === 'H') discountPerChild = 0.015;
- if (tableCode === 'B') discountPerChild = 0.025;
- if (tableCode === 'C') discountPerChild = 0.021;
- return Math.max(0.005, baseRate - (discountPerChild * children));
-};
+/**
+ * Eta' dei figli a carico, una per figlio. Quelle non indicate (o non valide)
+ * valgono 0: minorenni, che non danno la detrazione IRPEF per figli
+ * (TUIR art. 12 c.1 lett. c: solo da 21 a 29 anni).
+ */
+export function normalizeChildrenAges(children: number, childrenAges?: ReadonlyArray<number>): number[] {
+ const count = Math.max(0, Math.floor(Number.isFinite(children) ? children : 0));
+ return Array.from({ length: count }, (_, i) => {
+  const age = childrenAges?.[i];
+  return typeof age === 'number' && Number.isFinite(age) && age >= 0 ? age : 0;
+ });
+}
 
 const calcExpensesTotal = (expenses: ExpenseItem[]): number => {
  return expenses.reduce((acc, exp) => acc + (exp.frequency === 'MONTHLY' ? exp.amount * 12 : exp.amount), 0);
@@ -78,7 +67,7 @@ const calculateTicinoWealthTax = (netWealth: number): number => {
 };
 
 export const calculateSimulation = (inputs: SimulationInputs): SimulationResult => {
- const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF } = inputs;
+ const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges } = inputs;
  const EXCHANGE_RATE = customExchangeRate;
 
  const avsAmount = annualIncomeCHF * avsRate;
@@ -86,18 +75,23 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  const laaAmount = annualIncomeCHF * laaRate;
  const ijmAmount = annualIncomeCHF * ijmRate;
  
- let lppRate = lppRate25_34;
- if (age >= 35 && age <= 44) lppRate = lppRate35_44;
- if (age >= 45 && age <= 54) lppRate = lppRate45_54;
- if (age >= 55) lppRate = lppRate55_plus;
- const lppAmount = annualIncomeCHF * lppRate;
+ // LPP: quota del dipendente sul SALARIO COORDINATO (minimo legale: lordo
+ // limitato al massimo assicurato meno la deduzione di coordinamento, con il
+ // minimo coordinato; sotto la soglia d'ingresso nulla), non sul lordo intero.
+ // Molte casse assicurano di piu': e' una stima prudente. Stessa funzione del
+ // PayslipSimulator (services/pensionParameters.ts).
+ const lppAmount = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus });
 
  const totalSocialDeductions = avsAmount + acAmount + laaAmount + ijmAmount + lppAmount;
+ // Assegni familiari TI: 215 CHF/mese per figlio (2.580/anno). Sono soggetti
+ // all'imposta alla fonte (circolare UFAS n. 1033-1034) e quindi entrano nella
+ // base della tariffa, ma NON sono reddito IRPEF italiano (L. 83/2023 art. 6).
  const annualFamilyAllowanceCHF = children * SWISS_CHILD_ALLOWANCE_ANNUAL;
+ const sourceTaxableIncomeCHF = annualIncomeCHF + annualFamilyAllowanceCHF;
 
- const { rate: baseRate, table: appliedTable, tableCode } = getTicinoTaxRate(annualIncomeCHF, maritalStatus, children, spouseWorks);
- const effectiveTaxRateCH = adjustRateForChildren(baseRate, tableCode, children);
- const totalTaxCH = annualIncomeCHF * effectiveTaxRateCH;
+ // Tariffa ordinaria A/B/C/H (residente in Svizzera, vecchio frontaliere, nuovo frontaliere oltre 20 km).
+ const { table: appliedTable, tableCode, rate: effectiveTaxRateCH, code: ordinaryTariffCode } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks);
+ const totalTaxCH = sourceTaxableIncomeCHF * effectiveTaxRateCH;
  const healthAnnualCH = healthInsuranceCHF * inputs.familyMembers * 12;
  const expensesTotalCH = calcExpensesTotal(expensesCH);
  const wealthTaxCH = calculateTicinoWealthTax(netWealthCHF || 0);
@@ -121,8 +115,13 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  details: { regime: "calc.regime.chResident", effectiveRate: (totalTaxCH / grossTotalCH) * 100, source: appliedTable, notes: [`calc.notes.standardRates`, `calc.notes.taxTable|${tableCode}`] }
  };
 
- let chTaxShare = (frontierWorkerType === 'NEW' && distanceZone === 'WITHIN_20KM') ? NEW_FRONTIER_WITHIN_20KM_CH_SHARE : 1.0;
- const taxWithheldInCH_CHF = totalTaxCH * chTaxShare;
+ // Nuovo frontaliere entro 20 km: tariffe R/S/T/U (gia' all'80%, Accordo 2020
+ // art. 3); tutti gli altri casi: tariffa ordinaria A/B/C/H al 100%.
+ const newFrontierWithin20km = frontierWorkerType === 'NEW' && distanceZone === 'WITHIN_20KM';
+ const withheldTariff = newFrontierWithin20km
+ ? getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, true)
+ : { rate: effectiveTaxRateCH, code: ordinaryTariffCode };
+ const taxWithheldInCH_CHF = sourceTaxableIncomeCHF * withheldTariff.rate;
  const expensesTotalIT = calcExpensesTotal(expensesIT);
  const expensesTotalIT_CHF = expensesTotalIT / EXCHANGE_RATE; // Convert EUR to CHF
 
@@ -219,28 +218,38 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  };
  } else {
  franchigiaUsed = FRANCHIGIA_NUOVI_FRONTALIERI;
- const italianTaxableBaseEUR = Math.max(0, grossIncomeEUR + allowanceEUR - socialEUR - franchigiaUsed);
- const irpefGross = calculateIrpefGross(italianTaxableBaseEUR);
-
- const progressiveWorkDeduction = calculateProgressiveWorkDeduction(italianTaxableBaseEUR);
- const itDeductions = progressiveWorkDeduction + (maritalStatus === 'MARRIED' && !spouseWorks ? 690 : 0) + (children * 950);
+ // Gli assegni familiari esteri sono ESCLUSI dall'IRPEF (L. 83/2023 art. 6; dal
+ // 2027 art. 219 TU): la base e' lordo meno contributi sociali meno franchigia.
+ const italianTaxableBaseEUR = Math.max(0, grossIncomeEUR - socialEUR - franchigiaUsed);
  const addizionali = italianTaxableBaseEUR * itAddizionaleRate;
- const itLiability = Math.max(0, irpefGross + addizionali - itDeductions);
- // Proportional foreign tax credit per Art. 165 c.10 TUIR + Ris. 38/E/2017
- const usableTaxCredit = calculateProportionalTaxCredit(paidSourceTaxEUR, italianTaxableBaseEUR, grossIncomeEUR + allowanceEUR);
- finalItTaxEUR = Math.max(0, itLiability - usableTaxCredit);
+ // Regola unica (calculateItalianFrontierTax): detrazioni lavoro/coniuge/figli,
+ // credito svizzero sull'IRPEF netta, addizionali solo se resta IRPEF.
+ const italianTax = calculateItalianFrontierTax({
+  taxableBaseEUR: italianTaxableBaseEUR,
+  paidSourceTaxEUR,
+  grossForeignIncomeEUR: grossIncomeEUR + allowanceEUR,
+  addizionaleEUR: addizionali,
+  maritalStatus,
+  spouseWorks,
+  childrenAges: normalizeChildrenAges(children, childrenAges),
+ });
+ const irpefGross = italianTax.irpefGrossEUR;
+ const progressiveWorkDeduction = italianTax.workDeductionEUR;
+ const itDeductions = italianTax.deductionsEUR;
+ const usableTaxCredit = italianTax.creditUsedEUR;
+ finalItTaxEUR = italianTax.totalEUR;
  const finalItTaxCHF = finalItTaxEUR / EXCHANGE_RATE;
 
- irpefDetails = { taxableBaseEUR: italianTaxableBaseEUR, grossTaxEUR: irpefGross, deductionsEUR: itDeductions, workDeductionEUR: progressiveWorkDeduction, addizionaliEUR: addizionali, creditSwissTaxEUR: usableTaxCredit, finalNetTaxEUR: finalItTaxEUR };
+ irpefDetails = { taxableBaseEUR: italianTaxableBaseEUR, grossTaxEUR: irpefGross, deductionsEUR: itDeductions, workDeductionEUR: progressiveWorkDeduction, addizionaliEUR: italianTax.addizionaleDueEUR, creditSwissTaxEUR: usableTaxCredit, finalNetTaxEUR: finalItTaxEUR };
  notesIT = ["calc.regime.newFrontier", "calc.notes.concurrentTax", "calc.notes.franchiseApplied"];
 
  // Build IRPEF sub-items for expandable breakdown
  const irpefSubItems = [
  { label: 'calc.irpefGross', amountEUR: irpefGross },
- { label: 'calc.irpefAddizionali', amountEUR: addizionali },
+ { label: 'calc.irpefAddizionali', amountEUR: italianTax.addizionaleDueEUR },
  { label: 'calc.irpefWorkDeduction', amountEUR: -progressiveWorkDeduction },
- ...(maritalStatus === 'MARRIED' && !spouseWorks ? [{ label: 'calc.irpefSpouseDeduction', amountEUR: -690 }] : []),
- ...(children > 0 ? [{ label: 'calc.irpefChildrenDeduction', amountEUR: -(children * 950) }] : []),
+ ...(italianTax.spouseDeductionEUR > 0 ? [{ label: 'calc.irpefSpouseDeduction', amountEUR: -italianTax.spouseDeductionEUR }] : []),
+ ...(italianTax.childrenDeductionEUR > 0 ? [{ label: 'calc.irpefChildrenDeduction', amountEUR: -italianTax.childrenDeductionEUR }] : []),
  { label: 'calc.irpefSwissCredit', amountEUR: -usableTaxCredit },
  ];
 
@@ -248,7 +257,7 @@ export const calculateSimulation = (inputs: SimulationInputs): SimulationResult 
  { label: 'calc.grossIncome', amount: annualIncomeCHF, amountEUR: grossIncomeEUR, percentage: (annualIncomeCHF/grossTotalCH)*100, description: 'calc.grossIncomeDesc' },
  { label: 'calc.familyAllowanceCH', amount: annualFamilyAllowanceCHF, amountEUR: allowanceEUR, percentage: (annualFamilyAllowanceCHF/grossTotalCH)*100, description: 'calc.familyAllowanceCHDesc2' },
  { label: 'calc.socialContributionsCH', amount: -totalSocialDeductions, amountEUR: -socialEUR, percentage: (totalSocialDeductions/grossTotalCH)*100, description: 'calc.socialContributionsCHDeductibleDesc' },
- { label: `calc.sourceCHPartial|${Math.round(chTaxShare * 100)}`, amount: -taxWithheldInCH_CHF, amountEUR: -paidSourceTaxEUR, percentage: (taxWithheldInCH_CHF/grossTotalCH)*100, description: 'calc.sourceCHPartialDesc' },
+ { label: `calc.sourceCHPartial|${withheldTariff.code}`, amount: -taxWithheldInCH_CHF, amountEUR: -paidSourceTaxEUR, percentage: (taxWithheldInCH_CHF/grossTotalCH)*100, description: 'calc.sourceCHPartialDesc' },
  { label: 'calc.irpefBalance', amount: -finalItTaxCHF, amountEUR: -finalItTaxEUR, percentage: (finalItTaxCHF/grossTotalCH)*100, description: 'calc.irpefBalanceDesc', subItems: irpefSubItems },
  { label: 'calc.personalExpensesIT', amount: -expensesTotalIT_CHF, amountEUR: -expensesTotalIT, percentage: (expensesTotalIT_CHF/grossTotalCH)*100, description: 'calc.personalExpensesITDesc' },
  ];
@@ -332,13 +341,14 @@ export function calculateIrpefGross(taxableBase: number): number {
 }
 
 /**
- * Progressive work deduction (detrazione lavoro dipendente) per Art. 13 TUIR.
- * The deduction decreases as income increases and reaches zero above €50,000.
- * 2024-2026 brackets (post D.Lgs. 216/2023 reform):
+ * Progressive work deduction (detrazione lavoro dipendente) per Art. 13 c.1 TUIR
+ * (stesso articolo nel T.U. IRPEF D.Lgs. 117/2026, in vigore dal 1/1/2027): SOLO il
+ * comma 1. The deduction decreases as income increases and reaches zero above €50,000:
  * - Up to €15,000: €1,955
  * - €15,001–€28,000: €1,910 + 1,190 × (28,000 − reddito) / 13,000
  * - €28,001–€50,000: €1,910 × (50,000 − reddito) / 22,000
  * - Over €50,000: €0
+ * I calcolatori devono usare `calculateEmployeeDeduction`, che aggiunge i commi 2 e 10.
  */
 export function calculateProgressiveWorkDeduction(taxableBaseEUR: number): number {
  if (taxableBaseEUR <= 0) return 0;
@@ -346,6 +356,133 @@ export function calculateProgressiveWorkDeduction(taxableBaseEUR: number): numbe
  if (taxableBaseEUR <= 28000) return 1910 + 1190 * (28000 - taxableBaseEUR) / 13000;
  if (taxableBaseEUR <= 50000) return 1910 * (50000 - taxableBaseEUR) / 22000;
  return 0;
+}
+
+/**
+ * Detrazione totale del lavoratore dipendente, TUIR art. 13: comma 1
+ * (`calculateProgressiveWorkDeduction`) piu'
+ *  - comma 2: +65 EUR se il reddito complessivo e' tra 25.000 (escluso) e 35.000 (incluso);
+ *  - comma 10: ulteriore detrazione di 1.000 EUR tra 20.000 (escluso) e 32.000, poi
+ *    1.000 x (40.000 - R) / 8.000 fino a 40.000, zero oltre.
+ * R e' il reddito complessivo, qui la base imponibile italiana (dopo contributi e
+ * franchigia). Non applica il minimo di 690/1.380 EUR del comma 1 lett. a, che
+ * riguarda rapporti inferiori all'anno.
+ */
+export function calculateEmployeeDeduction(taxableBaseEUR: number): number {
+ const r = taxableBaseEUR;
+ if (!(r > 0)) return 0;
+ const plus65 = r > 25000 && r <= 35000 ? 65 : 0;
+ const additional = r > 20000 && r <= 32000 ? 1000 : r > 32000 && r <= 40000 ? 1000 * (40000 - r) / 8000 : 0;
+ return calculateProgressiveWorkDeduction(r) + plus65 + additional;
+}
+
+/**
+ * Detrazione per il coniuge a carico, TUIR art. 12 c.1 lett. a) e b): 800 EUR
+ * diminuiti di 110 x R / 15.000 fino a 15.000; 690 fino a 40.000; 690 x
+ * (80.000 - R) / 40.000 fino a 80.000; maggiorazioni di 10/20/30/20/10 EUR tra
+ * 29.000 e 35.200 (lett. b). Il chiamante la applica solo se il coniuge e' a
+ * carico (reddito proprio non oltre 2.840,51 EUR, art. 12 c.2).
+ */
+export function calculateSpouseDeduction(taxableBaseEUR: number): number {
+ const r = taxableBaseEUR;
+ if (!(r > 0)) return 0;
+ let d: number;
+ if (r <= 15000) d = 800 - 110 * r / 15000;
+ else if (r <= 40000) d = 690;
+ else if (r <= 80000) d = 690 * (80000 - r) / 40000;
+ else d = 0;
+ if (d <= 0) return 0;
+ if (r > 29000 && r <= 29200) d += 10;
+ else if (r > 29200 && r <= 34700) d += 20;
+ else if (r > 34700 && r <= 35000) d += 30;
+ else if (r > 35000 && r <= 35100) d += 20;
+ else if (r > 35100 && r <= 35200) d += 10;
+ return d;
+}
+
+/**
+ * Detrazione per figli a carico, TUIR art. 12 c.1 lett. c): 950 EUR per ogni
+ * figlio di eta' da 21 a 29 anni (i minori di 21 anni non danno detrazione IRPEF,
+ * ricevono l'assegno unico; i figli con disabilita' non sono modellati), ridotta
+ * in proporzione (95.000 + 15.000 per ogni figlio oltre il primo - R) / lo stesso
+ * importo. Ripartita al 50% tra i genitori quando entrambi lavorano.
+ * `childrenAges` ha un valore per figlio; i figli senza eta' indicata sono
+ * considerati minorenni (nessuna detrazione).
+ */
+export function calculateChildrenDeduction(taxableBaseEUR: number, childrenAges: ReadonlyArray<number> = [], sharedWithWorkingSpouse = false): number {
+ const eligible = childrenAges.filter((age) => Number.isFinite(age) && age >= 21 && age < 30).length;
+ if (eligible === 0 || !(taxableBaseEUR >= 0)) return 0;
+ const ceiling = 95000 + 15000 * (eligible - 1);
+ const ratio = (ceiling - taxableBaseEUR) / ceiling;
+ if (!(ratio > 0)) return 0;
+ const total = 950 * eligible * Math.min(1, ratio);
+ return sharedWithWorkingSpouse ? total / 2 : total;
+}
+
+export interface ItalianFrontierTaxInput {
+ /** Reddito complessivo italiano (EUR): lordo CH meno contributi sociali meno franchigia, assegni familiari esclusi (L. 83/2023 art. 6). */
+ taxableBaseEUR: number;
+ /** Imposta svizzera effettivamente trattenuta (EUR), assegni familiari compresi (circolare UFAS n. 1033-1034). */
+ paidSourceTaxEUR: number;
+ /** Reddito estero lordo assoggettato a imposta svizzera (EUR): denominatore del credito proporzionale, art. 185 c.10 TU (ex art. 165 TUIR). */
+ grossForeignIncomeEUR: number;
+ /** Addizionali regionale + comunale (EUR) sull'imponibile. */
+ addizionaleEUR: number;
+ maritalStatus: string;
+ spouseWorks: boolean;
+ childrenAges?: ReadonlyArray<number>;
+ /** Imponibile del solo reddito da frontaliere se diverso da `taxableBaseEUR` (scenario con NASpI): numeratore del credito. */
+ creditBaseEUR?: number;
+ /** Altre detrazioni dall'imposta (es. previdenza complementare), EUR. */
+ extraDeductionsEUR?: number;
+ /** Quota di reddito estero sul reddito complessivo: il credito non supera l'IRPEF netta x questa quota (art. 185 c.1 TU). Se omessa nessun tetto oltre l'IRPEF netta. */
+ creditCapShare?: number;
+}
+
+export interface ItalianFrontierTax {
+ irpefGrossEUR: number;
+ workDeductionEUR: number;
+ spouseDeductionEUR: number;
+ childrenDeductionEUR: number;
+ extraDeductionsEUR: number;
+ deductionsEUR: number;
+ /** IRPEF dopo le detrazioni, prima del credito per imposte estere. */
+ irpefNetEUR: number;
+ /** Credito per l'imposta svizzera effettivamente usato (non oltre l'IRPEF netta). */
+ creditUsedEUR: number;
+ /** IRPEF residua dopo il credito. */
+ irpefDueEUR: number;
+ /** Addizionali dovute: solo se resta IRPEF dopo detrazioni e crediti (D.Lgs. 446/1997 art. 50 c.2). */
+ addizionaleDueEUR: number;
+ totalEUR: number;
+}
+
+/**
+ * UNICA regola dell'imposta italiana del nuovo frontaliere, usata dal motore
+ * principale, da `calculateMunicipalityTaxImpact` e dallo scenario stagionale:
+ * IRPEF per scaglioni, detrazioni (lavoro dipendente, coniuge, figli), credito
+ * per l'imposta svizzera sottratto dall'IRPEF NETTA e non dalle addizionali,
+ * addizionali dovute solo se resta IRPEF. Cio' che puo' differire tra i
+ * chiamanti e' l'importo delle addizionali (aliquota unica modificabile
+ * dall'utente, oppure scaglioni lombardi + comune).
+ */
+export function calculateItalianFrontierTax(input: ItalianFrontierTaxInput): ItalianFrontierTax {
+ const base = Math.max(0, input.taxableBaseEUR);
+ const irpefGrossEUR = calculateIrpefGross(base);
+ const workDeductionEUR = calculateEmployeeDeduction(base);
+ const spouseDependent = input.maritalStatus === 'MARRIED' && !input.spouseWorks;
+ const spouseDeductionEUR = spouseDependent ? calculateSpouseDeduction(base) : 0;
+ const sharedChildren = input.maritalStatus === 'MARRIED' && input.spouseWorks;
+ const childrenDeductionEUR = calculateChildrenDeduction(base, input.childrenAges ?? [], sharedChildren);
+ const extraDeductionsEUR = Math.max(0, input.extraDeductionsEUR ?? 0);
+ const deductionsEUR = workDeductionEUR + spouseDeductionEUR + childrenDeductionEUR + extraDeductionsEUR;
+ const irpefNetEUR = Math.max(0, irpefGrossEUR - deductionsEUR);
+ const creditAvailableEUR = calculateProportionalTaxCredit(input.paidSourceTaxEUR, input.creditBaseEUR ?? base, input.grossForeignIncomeEUR);
+ const creditCapEUR = input.creditCapShare === undefined ? irpefNetEUR : irpefNetEUR * Math.min(1, Math.max(0, input.creditCapShare));
+ const creditUsedEUR = Math.min(creditCapEUR, creditAvailableEUR);
+ const irpefDueEUR = irpefNetEUR - creditUsedEUR;
+ const addizionaleDueEUR = irpefDueEUR > 0 ? Math.max(0, input.addizionaleEUR) : 0;
+ return { irpefGrossEUR, workDeductionEUR, spouseDeductionEUR, childrenDeductionEUR, extraDeductionsEUR, deductionsEUR, irpefNetEUR, creditUsedEUR, irpefDueEUR, addizionaleDueEUR, totalEUR: irpefDueEUR + addizionaleDueEUR };
 }
 
 /**
@@ -549,6 +686,14 @@ export function calculateLombardiaRegionale(taxableBaseEUR: number): number {
 /**
  * Lightweight IRPEF calculation for a new frontaliere in a given municipality.
  * Used to compare tax impact across municipalities without running the full simulation.
+ *
+ * Stesse regole del motore principale (nessuna seconda risposta sullo stesso
+ * sito): LPP sul salario coordinato, tariffa ufficiale AFC (R0 entro 20 km, A0
+ * oltre), detrazioni art. 13, credito svizzero sull'IRPEF netta, addizionali
+ * dovute solo se resta IRPEF (`calculateItalianFrontierTax`). Cio' che e'
+ * specifico del comune sono le addizionali: scaglioni regionali lombardi +
+ * aliquota comunale, al posto dell'aliquota unica modificabile del simulatore.
+ * Profilo: persona sola, senza figli.
  */
 export function calculateMunicipalityTaxImpact(
  annualIncomeCHF: number,
@@ -557,12 +702,10 @@ export function calculateMunicipalityTaxImpact(
  fascia: '1' | '1A' | '2',
  age: number = 35,
 ): MunicipalityTaxResult {
- const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itWorkDeduction } = DEFAULT_TECH_PARAMS;
+ const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus } = DEFAULT_TECH_PARAMS;
 
- // LPP rate by age
- const lppRate = age < 25 ? 0 : age <= 34 ? lppRate25_34 : age <= 44 ? lppRate35_44 : age <= 54 ? lppRate45_54 : lppRate55_plus;
- const totalSocialRate = avsRate + acRate + laaRate + ijmRate + lppRate;
- const socialDeductionsCHF = annualIncomeCHF * totalSocialRate;
+ const lppAmountCHF = lppEmployeeContributionCHF(annualIncomeCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus });
+ const socialDeductionsCHF = annualIncomeCHF * (avsRate + laaRate + ijmRate) + Math.min(annualIncomeCHF, AC_SALARY_CAP_CHF) * acRate + lppAmountCHF;
  const socialDeductionsEUR = socialDeductionsCHF * exchangeRate;
 
  // Gross income in EUR
@@ -570,52 +713,45 @@ export function calculateMunicipalityTaxImpact(
 
  // Franchigia: €10k for all frontalieri (Art. 1 c.175 L.147/2013, modified by Art. 4 L.83/2023)
  const franchigia = FRANCHIGIA_NUOVI_FRONTALIERI;
- const distanceZone = (fascia === '1' || fascia === '1A') ? 'WITHIN_20KM' : 'OVER_20KM';
+ const withinTwenty = fascia === '1' || fascia === '1A';
 
  // Italian taxable base
  const italianTaxableBaseEUR = Math.max(0, grossIncomeEUR - socialDeductionsEUR - franchigia);
 
- // IRPEF gross (2026 scaglioni)
- const irpefGross = calculateIrpefGross(italianTaxableBaseEUR);
-
  // Addizionali
  const addizionaleRegionale = calculateLombardiaRegionale(italianTaxableBaseEUR);
  const addizionaleComunale = italianTaxableBaseEUR * (addizionaleComunalePercent / 100);
- const totalAddizionali = addizionaleRegionale + addizionaleComunale;
 
- // Progressive work deduction (Art. 13 TUIR) — single, no children baseline
- const deductions = calculateProgressiveWorkDeduction(italianTaxableBaseEUR);
-
- // IRPEF net before Swiss credit
- const irpefNet = Math.max(0, irpefGross + totalAddizionali - deductions);
-
- // Swiss withholding tax (source tax)
- // For new frontalieri within 20km: CH levies 80% of the ordinary tax, the other 20% is not levied
- // For over 20km: ordinary withholding (100%), outside the Agreement
- const ticinoRate = getTicinoTaxRate(annualIncomeCHF, 'SINGLE', 0, false);
+ // Swiss withholding tax (official tariff): entro 20 km la tariffa R (gia' all'80%
+ // dell'ordinaria, Accordo 2020 art. 3); oltre i 20 km si e' fuori dall'Accordo e
+ // vale l'ordinaria A al 100%.
+ const ticinoRate = getTicinoTaxRate(annualIncomeCHF, 'SINGLE', 0, false, withinTwenty);
  const swissTaxCHF = annualIncomeCHF * ticinoRate.rate;
- const chTaxShare = distanceZone === 'WITHIN_20KM' ? NEW_FRONTIER_WITHIN_20KM_CH_SHARE : 1.0;
- const paidSourceTaxEUR = (swissTaxCHF * chTaxShare) * exchangeRate;
+ const paidSourceTaxEUR = swissTaxCHF * exchangeRate;
 
- // Proportional foreign tax credit per Art. 165 c.10 TUIR + Ris. 38/E/2017
- const swissTaxCredit = calculateProportionalTaxCredit(paidSourceTaxEUR, italianTaxableBaseEUR, grossIncomeEUR);
- const finalItalianTaxEUR = Math.max(0, irpefNet - swissTaxCredit);
+ const it = calculateItalianFrontierTax({
+  taxableBaseEUR: italianTaxableBaseEUR,
+  paidSourceTaxEUR,
+  grossForeignIncomeEUR: grossIncomeEUR,
+  addizionaleEUR: addizionaleRegionale + addizionaleComunale,
+  maritalStatus: 'SINGLE',
+  spouseWorks: false,
+ });
 
  // Total tax burden in EUR (Swiss portion paid + Italian portion)
- const swissTaxEUR = swissTaxCHF * exchangeRate;
- const totalTaxEUR = swissTaxEUR + finalItalianTaxEUR;
+ const totalTaxEUR = paidSourceTaxEUR + it.totalEUR;
 
  return {
  italianTaxableBaseEUR,
- irpefGross,
+ irpefGross: it.irpefGrossEUR,
  addizionaleRegionale,
  addizionaleComunale,
- totalAddizionali,
- deductions,
- irpefNet,
+ totalAddizionali: addizionaleRegionale + addizionaleComunale,
+ deductions: it.deductionsEUR,
+ irpefNet: it.irpefNetEUR,
  swissTaxCHF,
- swissTaxCredit,
- finalItalianTaxEUR,
+ swissTaxCredit: it.creditUsedEUR,
+ finalItalianTaxEUR: it.totalEUR,
  totalTaxEUR,
  };
 }
@@ -642,6 +778,8 @@ export interface SeasonalScenarioInput {
   maritalStatus: 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED';
   spouseWorks: boolean;
   children: number;
+  /** Eta' dei figli (una per figlio); se assente i figli sono minorenni: nessuna detrazione IRPEF per figli. */
+  childrenAges?: number[];
   /** Scoped to the post-2024-Accordo "nuovo frontaliere" concurrent-taxation regime only. */
   distanceZone: 'WITHIN_20KM' | 'OVER_20KM';
   /** e.g. 0.55 for a 0.55% addizionale comunale IRPEF. */
@@ -708,7 +846,6 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   } = input;
 
   const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus } = DEFAULT_TECH_PARAMS;
-  const lppRate = age < 25 ? 0 : age <= 34 ? lppRate25_34 : age <= 44 ? lppRate35_44 : age <= 54 ? lppRate45_54 : lppRate55_plus;
 
   // ── Swiss side: actual gross earned in the worked months ──
   const grossWorkedCHF = grossMonthlyCHF * monthsWorked;
@@ -722,18 +859,18 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   const acAmount = Math.min(grossWorkedCHF, AC_SALARY_CAP_CHF) * acRate;
   const laaAmount = grossWorkedCHF * laaRate;
   const ijmAmount = grossWorkedCHF * ijmRate;
-  const lppAmount = grossWorkedCHF * lppRate;
+  // LPP sul salario coordinato annualizzato, per i mesi lavorati (stessa regola di calculateSimulation).
+  const lppAmount = lppEmployeeContributionCHF(annualizedGrossCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus }) * (monthsWorked / 12);
   const swissSocialContributionsCHF = avsAmount + acAmount + laaAmount + ijmAmount + lppAmount;
 
-  const { rate: baseRate, tableCode } = getTicinoTaxRate(annualizedGrossCHF, maritalStatus, children, spouseWorks);
-  const effectiveTaxRateCH = adjustRateForChildren(baseRate, tableCode, children);
-  // New frontalieri within 20km: only 80% of the ordinary source-tax rate is
-  // withheld in CH (Accordo 2024 concurrent-taxation split) — applied once,
-  // upfront, matching calculateSimulation's convention (taxWithheldInCH_CHF,
-  // line 116) so every downstream figure (net CH salary, displayed source
-  // tax, IT tax credit) is consistent with the actual withholding.
-  const chTaxShare = distanceZone === 'WITHIN_20KM' ? NEW_FRONTIER_WITHIN_20KM_CH_SHARE : 1.0;
-  const swissSourceTaxCHF = grossWorkedCHF * effectiveTaxRateCH * chTaxShare; // family allowance is source-tax-exempt in CH
+  // Tariffa ufficiale AFC: la riga si sceglie sul mese medio annualizzato (come
+  // per ogni busta paga svizzera) incluso l'assegno familiare mensile, e
+  // l'aliquota si applica a quanto percepito nei mesi lavorati, assegni compresi
+  // (soggetti all'imposta alla fonte). Entro 20 km vale la tariffa R/S/T/U,
+  // gia' all'80% dell'ordinaria (Accordo 2020 art. 3): nessun fattore ulteriore.
+  const annualizedSourceBaseCHF = annualizedGrossCHF + children * SWISS_CHILD_ALLOWANCE_ANNUAL;
+  const { rate: effectiveTaxRateCH } = getTicinoTaxRate(annualizedSourceBaseCHF, maritalStatus, children, spouseWorks, distanceZone === 'WITHIN_20KM');
+  const swissSourceTaxCHF = (grossWorkedCHF + familyAllowanceCHF) * effectiveTaxRateCH;
   const netSwissSalaryCHF = grossWorkedCHF + familyAllowanceCHF - swissSocialContributionsCHF - swissSourceTaxCHF;
 
   const grossWorkedEUR = grossWorkedCHF * exchangeRate;
@@ -749,20 +886,30 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   const naspiTotalGrossEUR = naspi.rows.slice(0, naspiMonthsPaid).reduce((sum, r) => sum + r.gross, 0);
 
   // ── Italian side: franchigia applies only to the frontaliere-sourced base (not NASpI) ──
-  const frontaliereTaxableBaseEUR = Math.max(0, grossWorkedEUR + allowanceEUR - socialEUR - FRANCHIGIA_NUOVI_FRONTALIERI);
+  // Gli assegni familiari esteri non concorrono all'IRPEF (L. 83/2023 art. 6).
+  const frontaliereTaxableBaseEUR = Math.max(0, grossWorkedEUR - socialEUR - FRANCHIGIA_NUOVI_FRONTALIERI);
   const combinedTaxableBaseEUR = frontaliereTaxableBaseEUR + naspiTotalGrossEUR;
 
-  const irpefGrossEUR = calculateIrpefGross(combinedTaxableBaseEUR);
   const addizionaleRegionaleEUR = calculateLombardiaRegionale(combinedTaxableBaseEUR);
   const addizionaleComunaleEUR = combinedTaxableBaseEUR * (addizionaleComunalePercent / 100);
-  const workDeductionEUR = calculateProgressiveWorkDeduction(combinedTaxableBaseEUR);
-  const maritalDeductionEUR = (maritalStatus === 'MARRIED' && !spouseWorks) ? 690 : 0;
-  const childrenDeductionEUR = children * 950;
   const pensionDeductionEUR = Math.min(Math.max(0, pensionContributionEUR), PENSION_FUND_DEDUCTION_CAP_EUR);
-
-  const itLiabilityGross = Math.max(0, irpefGrossEUR + addizionaleRegionaleEUR + addizionaleComunaleEUR - workDeductionEUR - maritalDeductionEUR - childrenDeductionEUR - pensionDeductionEUR);
-  const swissTaxCreditEUR = calculateProportionalTaxCredit(paidSourceTaxEUR, frontaliereTaxableBaseEUR, grossWorkedEUR + allowanceEUR);
-  const finalItalianTaxEUR = Math.max(0, itLiabilityGross - swissTaxCreditEUR);
+  const it = calculateItalianFrontierTax({
+    taxableBaseEUR: combinedTaxableBaseEUR,
+    creditBaseEUR: frontaliereTaxableBaseEUR,
+    paidSourceTaxEUR,
+    grossForeignIncomeEUR: grossWorkedEUR + allowanceEUR,
+    addizionaleEUR: addizionaleRegionaleEUR + addizionaleComunaleEUR,
+    maritalStatus,
+    spouseWorks,
+    childrenAges: normalizeChildrenAges(children, input.childrenAges),
+    extraDeductionsEUR: pensionDeductionEUR,
+  });
+  const irpefGrossEUR = it.irpefGrossEUR;
+  const workDeductionEUR = it.workDeductionEUR;
+  const maritalDeductionEUR = it.spouseDeductionEUR;
+  const childrenDeductionEUR = it.childrenDeductionEUR;
+  const swissTaxCreditEUR = it.creditUsedEUR;
+  const finalItalianTaxEUR = it.totalEUR;
 
   const netAnnualEUR = grossWorkedEUR + allowanceEUR - socialEUR - paidSourceTaxEUR + naspiTotalGrossEUR
     - finalItalianTaxEUR - Math.max(0, pensionContributionEUR);

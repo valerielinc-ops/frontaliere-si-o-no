@@ -258,7 +258,7 @@ const deCalculator: Record<string, string> = {
  'calc.socialContributions': 'Sozialabgaben (AHV/ALV/UVG/KTG)',
  'calc.socialContributionsDesc': 'Sozialversicherungen (AHV, Arbeitslosenversicherung, Unfallversicherung)',
  'calc.pension': 'Pension (BVG)',
- 'calc.pensionDesc': 'Zweite Säule (Berufliche Vorsorge)',
+ 'calc.pensionDesc': 'Zweite Säule (Berufliche Vorsorge). BVG auf dem gesetzlichen Minimum (koordinierter Lohn) berechnet; viele Kassen versichern mehr',
  'calc.totalTaxes': 'Gesamtsteuern',
  'calc.totalTaxesDesc': 'Geschätzte Kantons- und Bundessteuer',
  'calc.healthInsurance': 'Krankenkasse',

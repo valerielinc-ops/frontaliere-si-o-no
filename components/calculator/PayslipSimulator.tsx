@@ -8,7 +8,8 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
 import { AD_SLOTS } from '@/services/adsenseSlots';
 import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS, DEFAULT_INPUTS } from '@/constants';
-import { LPP_COORDINATION_DEDUCTION_CHF, LPP_ENTRY_THRESHOLD_CHF } from '@/services/pensionParameters';
+import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from '@/services/pensionParameters';
+import { ticinoTariffCode, ticinoTariffRate } from '@/services/withholdingTariffTi';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { BONUS_CHILDREN_MAX, BONUS_CHILDREN_MIN, parseProfileChildren } from './bonusProfilePrefill';
 
@@ -19,60 +20,37 @@ const AD_CAP = AC_SALARY_CAP_CHF; // AD salary cap (constants.ts, locked to the 
 const AINF_RATE = DEFAULT_TECH_PARAMS.laaRate;
 const IJM_RATE = DEFAULT_TECH_PARAMS.ijmRate;
 
-// LPP age-bracketed contribution rates (employee share) from shared constants
+// LPP: stessa funzione del motore (`calculateSimulation`): aliquota del
+// dipendente per eta' x salario COORDINATO, il minimo legale (soglia, deduzione
+// di coordinamento, massimo assicurato e minimo coordinato da
+// services/pensionParameters.ts). Molte casse assicurano di piu'.
+const LPP_AGE_RATES = {
+ lppRate25_34: DEFAULT_TECH_PARAMS.lppRate25_34,
+ lppRate35_44: DEFAULT_TECH_PARAMS.lppRate35_44,
+ lppRate45_54: DEFAULT_TECH_PARAMS.lppRate45_54,
+ lppRate55_plus: DEFAULT_TECH_PARAMS.lppRate55_plus,
+};
+
+// Fasce d'eta' mostrate nel riquadro informativo (le aliquote sono quelle del motore).
 const LPP_RATES: { minAge: number; maxAge: number; rate: number }[] = [
- { minAge: 25, maxAge: 34, rate: DEFAULT_TECH_PARAMS.lppRate25_34 },
- { minAge: 35, maxAge: 44, rate: DEFAULT_TECH_PARAMS.lppRate35_44 },
- { minAge: 45, maxAge: 54, rate: DEFAULT_TECH_PARAMS.lppRate45_54 },
- { minAge: 55, maxAge: 65, rate: DEFAULT_TECH_PARAMS.lppRate55_plus },
+ { minAge: 25, maxAge: 34, rate: LPP_AGE_RATES.lppRate25_34 },
+ { minAge: 35, maxAge: 44, rate: LPP_AGE_RATES.lppRate35_44 },
+ { minAge: 45, maxAge: 54, rate: LPP_AGE_RATES.lppRate45_54 },
+ { minAge: 55, maxAge: 65, rate: LPP_AGE_RATES.lppRate55_plus },
 ];
 
-// LPP coordination deduction & entry threshold from the official dataset
-// (services/pensionParameters.ts): they move with the AVS maximum pension.
-const LPP_COORD_DEDUCTION = LPP_COORDINATION_DEDUCTION_CHF;
-const LPP_ENTRY_THRESHOLD = LPP_ENTRY_THRESHOLD_CHF;
-
-// Simplified Ticino withholding tax tables (A=single, B=married)
-// Rates interpolated from cantonal barème for common salary ranges
-function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number): number {
- const monthly = annualGross / 12;
- let baseRate: number;
-
- if (maritalStatus === 'single') {
- // Barème A (single)
- if (monthly <= 3000) baseRate = 0.02;
- else if (monthly <= 4000) baseRate = 0.04;
- else if (monthly <= 5000) baseRate = 0.06;
- else if (monthly <= 6000) baseRate = 0.08;
- else if (monthly <= 7000) baseRate = 0.10;
- else if (monthly <= 8000) baseRate = 0.11;
- else if (monthly <= 9000) baseRate = 0.12;
- else if (monthly <= 10000) baseRate = 0.13;
- else if (monthly <= 12000) baseRate = 0.14;
- else if (monthly <= 15000) baseRate = 0.15;
- else baseRate = 0.16;
- } else {
- // Barème B (married)
- if (monthly <= 5000) baseRate = 0.02;
- else if (monthly <= 6000) baseRate = 0.04;
- else if (monthly <= 7000) baseRate = 0.06;
- else if (monthly <= 8000) baseRate = 0.07;
- else if (monthly <= 9000) baseRate = 0.08;
- else if (monthly <= 10000) baseRate = 0.09;
- else if (monthly <= 12000) baseRate = 0.10;
- else if (monthly <= 15000) baseRate = 0.12;
- else baseRate = 0.14;
- }
-
- // Per-child reduction (approx. 1% per child)
- const childReduction = Math.min(children * 0.01, baseRate * 0.5);
- return Math.max(baseRate - childReduction, 0);
+function getLppRate(age: number): number {
+ return lppEmployeeRateForAge(age, LPP_AGE_RATES);
 }
 
-function getLppRate(age: number): number {
- if (age < 25) return 0;
- const bracket = LPP_RATES.find(b => age >= b.minAge && age <= b.maxAge);
- return bracket ? bracket.rate : 0;
+// Imposta alla fonte: tariffa ufficiale AFC del Ticino (non piu' una tabella
+// semplificata). Profilo del simulatore = quello di default del motore, nuovo
+// frontaliere entro 20 km: tariffa R (single, U con figli) o S (coniugato con
+// un solo reddito), che incorporano gia' il tetto dell'80% dell'Accordo. La busta
+// paga qui non mostra gli assegni familiari, quindi la base e' il solo lordo.
+function getWithholdingRate(annualGross: number, maritalStatus: 'single' | 'married', children: number): number {
+ const code = ticinoTariffCode({ maritalStatus: maritalStatus === 'married' ? 'MARRIED' : 'SINGLE', children, spouseWorks: false, newFrontierWithin20km: true });
+ return ticinoTariffRate(code, annualGross);
 }
 
 interface PayslipResult {
@@ -97,13 +75,8 @@ function calculatePayslip(grossAnnual: number, age: number, maritalStatus: 'sing
  const ainf = grossMonthly * AINF_RATE;
  const ijm = grossMonthly * IJM_RATE;
 
- // LPP (coordinated salary)
- const lppRate = getLppRate(age);
- let lpp = 0;
- if (grossAnnual > LPP_ENTRY_THRESHOLD && lppRate > 0) {
- const coordinatedSalary = Math.max(grossAnnual - LPP_COORD_DEDUCTION, 0);
- lpp = (coordinatedSalary * lppRate) / 12;
- }
+ // LPP (salario coordinato, stessa funzione del motore)
+ const lpp = lppEmployeeContributionCHF(grossAnnual, age, LPP_AGE_RATES) / 12;
 
  // Withholding tax
  const taxRate = getWithholdingRate(grossAnnual, maritalStatus, children);

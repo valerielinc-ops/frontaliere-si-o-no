@@ -35,3 +35,43 @@ export const LPP_MIN_CONVERSION_RATE: number = federal.lpp.minConversionRatePct 
 /** Massimali annui deducibili del pilastro 3a. */
 export const PILLAR_3A_MAX_WITH_LPP_CHF: number = federal.pillar3a.maxWithLppCHF;
 export const PILLAR_3A_MAX_WITHOUT_LPP_CHF: number = federal.pillar3a.maxWithoutLppCHF;
+
+/**
+ * Salario coordinato LPP (art. 8 LPP), il MINIMO LEGALE: salario annuo limitato
+ * al massimo assicurato meno la deduzione di coordinamento, con il minimo
+ * coordinato; zero se il salario annuo non supera la soglia d'ingresso (art. 7).
+ * Molte casse pensioni assicurano di piu' del minimo legale: la quota calcolata
+ * qui e' una stima prudente, non il valore della cassa del singolo lavoratore.
+ * Fonte dei valori: UFAS (cifre 2026: 22'680 / 26'460 / 3'780 / 90'720).
+ */
+export function lppCoordinatedSalaryCHF(grossAnnualCHF: number): number {
+  if (!(grossAnnualCHF > LPP_ENTRY_THRESHOLD_CHF)) return 0;
+  const insured = Math.min(grossAnnualCHF, LPP_MAX_INSURED_SALARY_CHF);
+  return Math.max(insured - LPP_COORDINATION_DEDUCTION_CHF, LPP_MIN_COORDINATED_SALARY_CHF);
+}
+
+/** Aliquote del dipendente (quota al 50% della bonifica di vecchiaia) per fascia d'eta'. */
+export interface LppEmployeeAgeRates {
+  lppRate25_34: number;
+  lppRate35_44: number;
+  lppRate45_54: number;
+  lppRate55_plus: number;
+}
+
+/** Aliquota del dipendente per eta': sotto i 25 anni nessuna bonifica di vecchiaia. */
+export function lppEmployeeRateForAge(age: number, rates: LppEmployeeAgeRates): number {
+  if (!(age >= 25)) return 0;
+  if (age <= 34) return rates.lppRate25_34;
+  if (age <= 44) return rates.lppRate35_44;
+  if (age <= 54) return rates.lppRate45_54;
+  return rates.lppRate55_plus;
+}
+
+/**
+ * Contributo LPP annuo del dipendente: aliquota per eta' x salario coordinato.
+ * UNICA funzione per motore (`calculateSimulation`, municipale, stagionale) e
+ * `PayslipSimulator`: i due devono dare lo stesso valore.
+ */
+export function lppEmployeeContributionCHF(grossAnnualCHF: number, age: number, rates: LppEmployeeAgeRates): number {
+  return lppCoordinatedSalaryCHF(grossAnnualCHF) * lppEmployeeRateForAge(age, rates);
+}
