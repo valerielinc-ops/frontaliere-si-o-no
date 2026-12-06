@@ -97,6 +97,7 @@ export function writeJsonAtomic(
     dedupReferenceJobs = null,
     housekeepingProof = null,
     expiredGhostProof = null,
+    beforeReplace = null,
   } = {},
 ) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -133,6 +134,7 @@ export function writeJsonAtomic(
   try {
     if (streamArray) writeLargeArraySync(tmp, value, compact);
     else fs.writeFileSync(tmp, content, 'utf8');
+    beforeReplace?.();
     fs.renameSync(tmp, filePath);
   } catch (err) {
     try { fs.unlinkSync(tmp); } catch { /* best-effort cleanup */ }

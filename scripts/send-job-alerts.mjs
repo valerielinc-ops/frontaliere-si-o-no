@@ -1673,25 +1673,24 @@ function escHtml(s) {
  *
  * @returns {Promise<{ref: object, data: object, options: object}|null>} null senza destinatario
  */
-export async function buildJobAlertDeliveryWrite(item, sendResult) {
+export async function buildJobAlertDeliveryWrite(item, sendResult, acceptedAt = new Date()) {
   const email = item.recipient?.email?.toLowerCase().trim();
   const alertId = String(item.meta?.alertId || '').trim();
   const consentProof = item.meta?.consentProof || null;
   if (!email) return null;
   const db = await getFirestoreAdmin();
   const rankingDeliveryId = item.meta?.rankingDeliveryId || null;
-  const sentAt = new Date();
   // The audience filter may run long before a provider accepts this item
   // (especially when a scheduled send waits in the cascade). Preserve the
   // timestamp captured by that filter alongside the already-evaluated allow
-  // decision and its basis. `sentAt` is the provider-accepted boundary, not
+  // decision and its basis. `acceptedAt` is the provider-accepted boundary, not
   // a consent read, so it must never replace the filter timestamp.
   const consentCheckedAt = consentProof?.checkedAt || null;
   // A successful provider send must remain observable even if an upstream
   // item lost its alert id. The null campaign_id keeps attribution closed;
   // the provider id/time fallback prevents two unknown sends collapsing into
   // one Firestore document and lets the exporter report missingAlertId.
-  const deliveryKey = rankingDeliveryId || alertId || uniqueUnknownFallback(sendResult?.messageId, sentAt.toISOString());
+  const deliveryKey = rankingDeliveryId || alertId || uniqueUnknownFallback(sendResult?.messageId, acceptedAt.toISOString());
   const deliveryDocId = buildDeliveryDocId(deliveryKey, email);
   return {
     ref: db.collection('job_alert_subscribers').doc(email)
@@ -1732,14 +1731,14 @@ export async function buildJobAlertDeliveryWrite(item, sendResult) {
       consent_basis: consentProof?.basis || null,
       consent_checked_at: consentCheckedAt,
       is_operator_verification: !!item.meta?.isOperatorVerification,
-      sent_at: sentAt,
+      sent_at: acceptedAt,
     },
   };
 }
 
-export async function persistJobAlertDelivery(item, sendResult) {
+export async function persistJobAlertDelivery(item, sendResult, acceptedAt = new Date()) {
   try {
-    const write = await buildJobAlertDeliveryWrite(item, sendResult);
+    const write = await buildJobAlertDeliveryWrite(item, sendResult, acceptedAt);
     if (write) await write.ref.set(write.data, write.options);
   } catch (e) {
     console.warn('⚠️ Job-alert delivery persist failed:', redactEmailAddresses(e?.message));
@@ -1750,6 +1749,8 @@ export async function persistJobAlertDelivery(item, sendResult) {
 // side effects here so both call sites (sendBatch, processRetryQueue) wire the
 // same behavior via one named reference.
 async function onSentComposed(item, sendResult) {
+  // Capture provider acceptance before discovery or alert writes can delay persistence.
+  const acceptedAt = new Date();
   if (item.meta?.discoveryClaim) {
     try {
       const db = await getFirestoreAdmin();
@@ -1766,13 +1767,13 @@ async function onSentComposed(item, sendResult) {
   let deliveryWrite = null;
   if (!item.meta?.isOperatorVerification) {
     try {
-      deliveryWrite = await buildJobAlertDeliveryWrite(item, sendResult);
+      deliveryWrite = await buildJobAlertDeliveryWrite(item, sendResult, acceptedAt);
     } catch (error) {
       console.warn('⚠️ Job-alert delivery persist failed:', redactEmailAddresses(error?.message));
     }
   }
   if (!deliveryWrite) {
-    await persistJobAlertDelivery(item, sendResult);
+    await persistJobAlertDelivery(item, sendResult, acceptedAt);
     await finalizeJobAlertDeliveryAttempt(item, 'accepted', sendResult);
     return;
   }
@@ -4949,6 +4950,7 @@ export {
   persistJobAlertProviderAttemptTx,
   finalizeJobAlertDeliveryAttempt,
   finalizeJobAlertDeliveryAttemptTx,
+  onSentComposed,
   filterLiveJobs,
   jobPageUrl,
   createJobLivenessPrefetcher,

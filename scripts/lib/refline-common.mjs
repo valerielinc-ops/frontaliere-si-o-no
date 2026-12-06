@@ -410,6 +410,9 @@ function extractPensum(text = '') {
  *                                                `positions_grouped.html`.
  * @param {string} [config.sector='Sanità / Ospedali']
  * @param {string} [config.sourceLabel]
+ * @param {function(object):Promise<?string>} [config.verifyEmptyListing]
+ *           — optional tenant proof, receives listingHtml, listingUrl,
+ *             existingJobs and timeoutMs. An empty reason preserves the slice.
  * @param {function(string):{ city:string, canton:string, postal:string }} [config.locationHintsFor]
  *           — optional mapper from workplace string → location hints. Default
  *             behaviour: infer canton from workplace text using
@@ -438,6 +441,7 @@ export function createReflineParser(config) {
     sector = 'Sanità / Ospedali',
     sourceLabel,
     locationHintsFor,
+    verifyEmptyListing,
     // Legacy Refline crawlers intentionally degrade an unreadable listing to
     // an empty result. New sources can opt into propagating the error so the
     // standard crawler pipeline can classify the failed source explicitly.
@@ -505,7 +509,7 @@ export function createReflineParser(config) {
 
   const pickHints = typeof locationHintsFor === 'function' ? locationHintsFor : defaultLocationHints;
 
-  async function fetchAllJobs() {
+  async function fetchAllJobs({ existingJobs } = {}) {
     const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
     console.log(`🏥 Fetching ${companyName} jobs`);
     console.log(`   Source: ${listingUrl} (Refline tenant ${tenantStr})\n`);
@@ -528,7 +532,16 @@ export function createReflineParser(config) {
     // Preserve a parser-stamped authoritative zero. Returning a fresh `[]`
     // here would discard the source proof and turn an explicit no-results page
     // back into the generic no-jobs-parsed exit-guard path.
-    if (!listings.length) return listings;
+    if (!listings.length) {
+      if (!verifyEmptyListing) return listings;
+      try {
+        const evidence = await verifyEmptyListing({ listingHtml, listingUrl, existingJobs, timeoutMs });
+        if (evidence) return markAuthoritativeEmptySnapshot([], evidence);
+      } catch (err) {
+        console.warn(`⚠️ Refline empty listing could not be verified: ${err?.message || err}`);
+      }
+      return [];
+    }
 
     const jobs = [];
     let withoutBody = 0;

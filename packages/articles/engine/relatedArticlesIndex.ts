@@ -536,14 +536,25 @@ export interface CrossSectionLink {
 export const CROSS_SECTION_MIN_SCORE = 4;
 /** Score that lets two specific shared tokens pass without an entity in both titles. */
 export const CROSS_SECTION_STRONG_SCORE = 5;
-/**
- * A token present in more than this share of the candidates of a locale (and in
- * at least {@link CROSS_SECTION_TEMPLATE_MIN_DOCS} of them) is template, not subject.
- * Computed from the pool itself: nothing is listed by hand.
- */
+/** Large-pool document frequency ratios for title/tag tokens and full context. */
 export const CROSS_SECTION_TEMPLATE_DF_RATIO = 0.003;
-export const CROSS_SECTION_TEMPLATE_MIN_DOCS = 12;
 export const CROSS_SECTION_CONTEXT_DF_RATIO = 0.01;
+// Calibrated against the 12/200 topic and 20/200 title template, then
+// replayed at corpus scale to preserve the existing template exclusions.
+const TEMPLATE_PREVALENCE_SCALE = 22;
+const TEMPLATE_PREVALENCE_DECAY = 1.15;
+
+/**
+ * Small pools need stronger evidence of a template: topical neighbours alone
+ * can repeat a term many times there. Require a share above the small-pool
+ * prevalence limit (about 7.3% at 200 docs), rounded up before testing the count.
+ * The limit approaches zero with pool size, leaving the corpus-scale ratio in
+ * control. A single observation cannot establish recurrence.
+ */
+function relativeTemplateDocumentFrequencyCeiling(documentCount: number, ratio: number): number {
+  const prevalenceLimit = 1 / (1 + (documentCount / TEMPLATE_PREVALENCE_SCALE) ** TEMPLATE_PREVALENCE_DECAY);
+  return Math.max(Math.ceil(documentCount * ratio), Math.ceil(documentCount * prevalenceLimit) + 1);
+}
 /**
  * Tokens shared anywhere (title, tags, excerpt) that must corroborate a title
  * match: a single shared word in the titles, with nothing else in common, is
@@ -615,12 +626,12 @@ function indexFor(candidates: readonly CrossSectionCandidate[], locale: CrossSec
     }
     for (const token of profile.contextTokens) contextDf.set(token, (contextDf.get(token) ?? 0) + 1);
   }
-  const ceiling = Math.max(CROSS_SECTION_TEMPLATE_MIN_DOCS, Math.ceil(docs.length * CROSS_SECTION_TEMPLATE_DF_RATIO));
+  const ceiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_TEMPLATE_DF_RATIO);
   const templateTokens = new Set<string>();
   for (const [token, df] of tokenDf) if (df >= ceiling) templateTokens.add(token);
   // Excerpts are long prose: their ordinary words are common, so the ceiling for the
   // corroborating context is wider than the one for title tokens.
-  const contextCeiling = Math.max(CROSS_SECTION_TEMPLATE_MIN_DOCS, Math.ceil(docs.length * CROSS_SECTION_CONTEXT_DF_RATIO));
+  const contextCeiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_CONTEXT_DF_RATIO);
   const templateContext = new Set<string>();
   for (const [token, df] of contextDf) if (df >= contextCeiling) templateContext.add(token);
   const index = { docs, postings, templateTokens, templateContext };

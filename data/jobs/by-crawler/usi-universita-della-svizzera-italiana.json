@@ -370,9 +370,6 @@
         "postdoc-position-usi-lugano",
         "postdoc-in-posizione-usi-lugano"
       ],
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 6710,
-      "retranslationAttempts": 3,
       "firstSeenAt": "2026-06-30T23:23:38.579Z",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -392,8 +389,7 @@
       "postalCode": "6900",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
-      "sourceIdentity": "url:https://content.usi.ch/sites/default/files/storage/attachments/ials/ials-idsia-postdoc-saturna-2026.pdf",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://content.usi.ch/sites/default/files/storage/attachments/ials/ials-idsia-postdoc-saturna-2026.pdf"
     },
     {
       "url": "https://content.usi.ch/sites/default/files/storage/attachments/ials/ials-idsia-phd-saturna-2026.pdf",
@@ -924,8 +920,7 @@
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "postalCode": "6850",
-      "sourceIdentity": "url:https://content.usi.ch/sites/default/files/storage/attachments/arc/arc-postdoc-isat-2025.pdf",
-      "needsRetranslation": true
+      "sourceIdentity": "url:https://content.usi.ch/sites/default/files/storage/attachments/arc/arc-postdoc-isat-2025.pdf"
     }
   ]
 }

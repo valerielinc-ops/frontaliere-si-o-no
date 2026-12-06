@@ -1,11 +1,13 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { read } from './helpers/senders';
 import {
   __setFirestoreAdminForTest,
   ensureJobAlertConsentProof,
+  onSentComposed,
   persistJobAlertDelivery,
 } from '../scripts/send-job-alerts.mjs';
-import { readDeliveryConsentEvidence } from '../scripts/ci/export-loop-outcomes.mjs';
+import { L4_DELIVERY_CONSENT_WINDOW_MS, readDeliveryConsentEvidence } from '../scripts/ci/export-loop-outcomes.mjs';
+import { jobDedupKey } from '../scripts/lib/alert-sent-jobs.mjs';
 import {
   evaluateJobAlertConsent,
   hasStoredJobAlertConsent,
@@ -53,6 +55,7 @@ function createConsentRevalidationFakeDb({ root = {}, newsletter = {}, alert = {
 
 afterEach(() => {
   __setFirestoreAdminForTest(null);
+  vi.useRealTimers();
 });
 
 const SILENT_AUTH_SUBSCRIBER = {
@@ -290,6 +293,57 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
       status: 'valid',
       basis: 'subscription',
     });
+  });
+
+  it.each([
+    { proofAgeMs: 60_000, expectedStatus: 'valid' },
+    { proofAgeMs: L4_DELIVERY_CONSENT_WINDOW_MS + 1, expectedStatus: 'missing' },
+    { proofAgeMs: null, expectedStatus: 'missing' },
+  ])('keeps acceptance time before delayed discovery finalization (proof age: $proofAgeMs)', async ({ proofAgeMs, expectedStatus }) => {
+    const acceptedAt = Date.now();
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(acceptedAt);
+    const { db, sets } = createDeliveryFakeDb();
+    const job = { id: 'job-1' };
+    const attemptId = 'attempt-1';
+    const deliveryRef = db.collection('job_alert_subscribers').doc('seeker@example.test')
+      .collection('alerts').doc('alert-1');
+    const finalizeDiscovery = vi.fn(() => {
+      vi.setSystemTime(acceptedAt + L4_DELIVERY_CONSENT_WINDOW_MS + 60_000);
+    });
+    __setFirestoreAdminForTest({
+      ...db,
+      runTransaction: async (run: (tx: object) => unknown) => run({
+        get: async (ref: object) => ({
+          exists: true,
+          data: () => ref === deliveryRef
+            ? { deliveryLedger: { [jobDedupKey(job)]: { state: 'ambiguous', claimId: attemptId, at: acceptedAt } } }
+            : { discovery: { state: 'pending', attemptId } },
+        }),
+        set: finalizeDiscovery,
+        update: () => {},
+      }),
+    });
+    const checkedAt = proofAgeMs === null ? null : new Date(acceptedAt - proofAgeMs).toISOString();
+
+    await onSentComposed({
+      recipient: { email: 'seeker@example.test' },
+      deliveryRef,
+      meta: {
+        alertId: 'alert-1',
+        deliveryAttemptId: attemptId,
+        discoveryClaim: { attemptId },
+        rankingJobs: [job],
+        consentProof: checkedAt && { allowed: true, basis: 'subscription', checkedAt },
+      },
+    }, { provider: 'maileroo', messageId: 'ref-delayed', ack: 'identified' });
+
+    expect(finalizeDiscovery).toHaveBeenCalledOnce();
+    expect(sets).toHaveLength(1);
+    const written = sets[0].data;
+    expect(written.sent_at).toEqual(new Date(acceptedAt));
+    expect(written.consent_checked_at).toBe(checkedAt);
+    expect(readDeliveryConsentEvidence(written, written.sent_at)).toMatchObject({ status: expectedStatus });
   });
 
   it('still blocks an explicit cross-channel stop', () => {

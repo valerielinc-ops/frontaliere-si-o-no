@@ -108,6 +108,8 @@ import { absoluteJobUrl } from './lib/job-url-host.mjs';
 import {
   archiveFilteredJobsToSlices,
   archiveRemovedJobsToSlice,
+  carryReplacedExpiredEntry,
+  writeSliceWithArchiveProjection,
   collapseDuplicateRouteEntries,
   normalizeExpiredAtEntries,
   createActiveRouteOwnersIndex,
@@ -133,6 +135,7 @@ import {
   applyTranslationHold,
   formatTranslationHoldSummary,
   includeTranslationHeldFromEnv,
+  isEmployerAttributionHeld,
   partitionHeldFromPublication,
   summarizeTranslationHold,
 } from './lib/translation-publication-hold.mjs';
@@ -735,7 +738,9 @@ export function normalizeParsedJobsForSlice(jobs) {
       }
     }
 
-    if (typeof job.company === 'string') {
+    if (isEmployerAttributionHeld(job)) {
+      job.company = '';
+    } else if (typeof job.company === 'string') {
       const cleanedCompany = sanitizeJobCompanyField(job.company, humanizeCompanyKey(job.companyKey));
       if (cleanedCompany !== job.company) {
         job.company = cleanedCompany;
@@ -770,7 +775,7 @@ export function normalizeParsedJobsForSlice(jobs) {
       regionDefaulted++;
     }
 
-    if (!job.companyRegisteredAddress) {
+    if (!isEmployerAttributionHeld(job) && !job.companyRegisteredAddress) {
       const registered = cachedRegisteredCompanyAddress(job, addressCache);
       if (registered) job.companyRegisteredAddress = registered;
     }
@@ -1769,6 +1774,7 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
   } = options;
   const hasRequestedHousekeepingProof = Array.isArray(requestedHousekeepingProof)
     && requestedHousekeepingProof.length > 0;
+  const projectedArchive = typeof writeOptions.projectArchiveRow === 'function';
   const definitiveProofJobs = hasRequestedHousekeepingProof
     ? requestedHousekeepingProof
       .filter((entry) => entry?.definitive === true && entry.job?.slug)
@@ -1791,7 +1797,7 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
       // not a parser failure.
       deferShrinkGuardIssue: true,
     });
-    if (hasRequestedHousekeepingProof) {
+    if (hasRequestedHousekeepingProof && !projectedArchive) {
       const archived = archiveRemovedJobsToSlice(definitiveProofJobs, crawlerKey);
       if (archived > 0) {
         console.warn(`  📦 Archived ${archived} housekeeping job(s) → data/jobs/expired/by-crawler/${crawlerKey}.json (soft-landing pages preserved).`);
@@ -1828,6 +1834,12 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
       measured.finalJobs,
       requestedHousekeepingProof,
     );
+    if (projectedArchive && !suppliedVerdict) {
+      // An attribution repair requires the crawler's own evidence bound to
+      // every identity. A liveness probe cannot establish an employer.
+      _createShrinkGuardIssue(crawlerKey, shrinkReport);
+      throw err;
+    }
     const providedProofIds = new Set(
       (Array.isArray(requestedHousekeepingProof) ? requestedHousekeepingProof : [])
         .filter((entry) => entry?.definitive === true && entry.job)
@@ -1918,7 +1930,7 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
     // still-active posting has taken over is judged from the slice itself: the
     // record's own routes or another record's. Otherwise the route is merged back
     // and the assembly repair moves it to the alias the record already holds.
-    const archived = archiveRemovedJobsToSlice(verdict.disappearedJobs, crawlerKey);
+    const archived = projectedArchive ? 0 : archiveRemovedJobsToSlice(verdict.disappearedJobs, crawlerKey);
     if (archived > 0) {
       console.warn(`  📦 Archived ${archived} expired job(s) → data/jobs/expired/by-crawler/${crawlerKey}.json (soft-landing pages preserved).`);
     }
@@ -3236,7 +3248,8 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
 
   // Boilerplate guard: detect parsers that silently fell back to generic descriptions.
   if (!process.env.SKIP_BOILERPLATE_GUARD) {
-    const bpReport = detectBoilerplateDescriptions(jobs, crawlerKey);
+    const visibleJobs = jobs.filter((job) => !isEmployerAttributionHeld(job));
+    const bpReport = detectBoilerplateDescriptions(visibleJobs, crawlerKey);
     const systemic = isSystemicBoilerplateFailure(bpReport);
 
     if (bpReport.boilerplateCount > 0 && !systemic) {
@@ -3257,7 +3270,8 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
       // (including legitimate naturally-short low_unique_words ones) still
       // commit unchanged.
       const beforeQuarantine = jobs.length;
-      jobs = quarantineBoilerplateJobs(jobs, bpReport.boilerplateJobs);
+      const kept = new Set(quarantineBoilerplateJobs(visibleJobs, bpReport.boilerplateJobs));
+      jobs = jobs.filter((job) => isEmployerAttributionHeld(job) || kept.has(job));
       if (jobs.length < beforeQuarantine) {
         console.warn(
           `🧹 [boilerplate-guard] ${crawlerKey} quarantined ${beforeQuarantine - jobs.length} marker-phrase boilerplate job(s) from the slice (${beforeQuarantine} → ${jobs.length}) — never persisted/indexed.`
@@ -3681,7 +3695,9 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   const callerArchivedKeys = new Set((options.callerArchivedJobs || []).map(shrinkJobKey));
   // `finalJobs` is the payload written below, so a route carried onto an active
   // twin of a removed row (same posting, new slug) is persisted with it.
-  const archived = options.skipRetiredArchive
+  const projectArchiveRow = options.projectArchiveRow;
+  const projectedArchive = typeof projectArchiveRow === 'function';
+  const archived = options.skipRetiredArchive || projectedArchive
     ? 0
     : archiveRemovedJobsToSlice(
       removedJobs.filter((job) => !callerArchivedKeys.has(shrinkJobKey(job))),
@@ -3701,7 +3717,25 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     runId: process.env.GITHUB_RUN_ID ? String(process.env.GITHUB_RUN_ID) : null,
     jobs: finalJobs,
   };
-  writeJson(slicePath, payload, { housekeepingProof: options.housekeepingProof || null });
+  if (projectedArchive) {
+    const proven = new Set((options.housekeepingProof || [])
+      .filter((entry) => entry.definitive === true)
+      .map((entry) => shrinkJobKey(entry.job)));
+    const dropped = removedJobsForArchive(priorJobs, finalJobs);
+    if (dropped.some((job) => !proven.has(shrinkJobKey(job)))) {
+      throw new Error(`[employer-attribution] ${crawlerKey}: declining to retire jobs without definitive evidence`);
+    }
+    const visible = finalJobs.filter((job) => !isEmployerAttributionHeld(job));
+    const retiringRoutes = retiredSliceRows(priorJobs, visible, ownershipHandedOver);
+    writeSliceWithArchiveProjection(slicePath, payload, {
+      housekeepingProof: options.housekeepingProof,
+      retiringRoutes,
+      visible,
+      projectRow: projectArchiveRow,
+    });
+  } else {
+    writeJson(slicePath, payload, { housekeepingProof: options.housekeepingProof || null });
+  }
   // A normal atomic write must run first so its anti-loss guard can preserve
   // any history the fresh payload would otherwise drop. The ownership pass is
   // intentionally second: removing a confirmed foreign route before that
@@ -3753,7 +3787,10 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   }
   // `currentEntry.slice.jobs` is the array decontamination rewrote in place:
   // exactly the jobs now in the slice file.
-  recordPublishedSlice(crawlerKey, { beforeJobs: beforeJobsForSummary, afterJobs: currentEntry.slice.jobs });
+  recordPublishedSlice(crawlerKey, {
+    beforeJobs: beforeJobsForSummary?.filter((job) => !isEmployerAttributionHeld(job)),
+    afterJobs: currentEntry.slice.jobs.filter((job) => !isEmployerAttributionHeld(job)),
+  });
   // ── Retired rows → expired archive ────────────────────────────────────
   // A row of the previous run that this write no longer carries leaves the
   // site. Without an archive record its indexed URL is served as the noindex
@@ -3767,7 +3804,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // (2026-11-10, d2f9db568bf6) dropped postings with GSC clicks that never
   // reached data/jobs/expired/by-crawler. The archive merges by slug, so the
   // callers that already archived see an idempotent write.
-  if (!options.skipRetiredArchive) {
+  if (!options.skipRetiredArchive && !projectedArchive) {
     archiveRetiredSliceRows(
       crawlerKey, priorJobs, currentEntry.slice.jobs, ownershipHandedOver, callerArchivedKeys,
     );
@@ -3912,6 +3949,9 @@ async function assembleJobs({ projectionOnly = false } = {}) {
       malformed.push(`${path.basename(slicePath)}${reason}`);
       continue;
     }
+    // Keep an unverified posting in its raw slice for future proof, but keep
+    // it out of deduplication so it cannot absorb a verified live posting.
+    slice.jobs = slice.jobs.filter((job) => !isEmployerAttributionHeld(job));
     slices.push(slice);
     console.log(`  📄 ${path.basename(slicePath)}: ${slice.jobs.length} jobs (assembledAt: ${slice.assembledAt || '?'})`);
   }
@@ -4732,6 +4772,7 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
   // reconcile-job-slugs.mjs for issue #3734).
   const expiredKey = (entry) => `${entry.companyKey || ''}::${entry.slug}`;
   const bySlug = new Map();
+  const projectedArchiveIdentities = new Map();
   let totalSliceEntries = 0;
   const malformedExpired = [];
 
@@ -4770,6 +4811,11 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
     });
     for (const entry of entries) {
       if (!entry.slug) continue;
+      if (entry.sourceIdentity && entry.employerAttribution) {
+        const owners = projectedArchiveIdentities.get(entry.sourceIdentity) || [];
+        owners.push(entry);
+        projectedArchiveIdentities.set(entry.sourceIdentity, owners);
+      }
       const key = expiredKey(entry);
       const existing = bySlug.get(key);
       // Keep the most recently expired entry for each slug
@@ -4789,7 +4835,17 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
   if (Array.isArray(existingAgg)) {
     normalizeExpiredAtEntries(existingAgg, { source: 'assemble/existing-aggregate' });
     for (const entry of existingAgg) {
+      // The owning slice's evidence supersedes a cached copy of this posting.
+      // Move its historical routes even when the cache still has an older slug.
       if (!entry.slug) continue;
+      const projectedOwners = projectedArchiveIdentities.get(entry.sourceIdentity);
+      const projected = projectedOwners?.find((row) => row.slug === entry.slug) || projectedOwners?.[0];
+      if (projected) {
+        if (!carryReplacedExpiredEntry(projected, entry, 'assemble/expired-employer-attribution')) {
+          throw new Error(`Cannot retain historical routes for repaired archive entry ${projected.slug}`);
+        }
+        continue;
+      }
       const key = expiredKey(entry);
       const existing = bySlug.get(key);
       if (!existing || compareExpiredAt(entry.expiredAt, existing.expiredAt) >= 0) {
@@ -5528,8 +5584,9 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
   if (assembledAll !== null) {
     const hold = partitionHeldFromPublication(assembledAll);
     publishedJobs = hold.published;
-    if (!includeHeld) assembled = hold.published;
-    holdSummary = { ...summarizeTranslationHold(hold.held), populationSlots: countPopulationSlots(hold.held) };
+    const translationHeld = hold.held.filter((job) => !isEmployerAttributionHeld(job));
+    assembled = includeHeld ? assembledAll.filter((job) => !isEmployerAttributionHeld(job)) : hold.published;
+    holdSummary = { ...summarizeTranslationHold(translationHeld), populationSlots: countPopulationSlots(translationHeld) };
     console.log(`  ${formatTranslationHoldSummary(holdSummary)}${includeHeld ? ' — inclusi in data/jobs.json per translate-pending' : ''}`);
   }
   if (assembled !== null) {

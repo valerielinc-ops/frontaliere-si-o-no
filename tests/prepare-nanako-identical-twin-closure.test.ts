@@ -41,16 +41,28 @@ function manifestWithTransportedTwins() {
         baseline: { site: 'cccc', corpus: 'dddd', alignedAt: '2026-10-16' },
       },
       {
+        path: 'scripts/ci/followup-candidate-bullets.mjs',
+        sitePath: 'scripts/ci/followup-candidate-bullets.mjs',
+        mode: 'identical',
+        baseline: { site: 'eeee', corpus: 'ffff', alignedAt: '2026-10-16' },
+      },
+      {
         path: 'scripts/ci/mint-app-token.mjs',
         sitePath: 'scripts/ci/mint-app-token.mjs',
         mode: 'identical',
-        baseline: { site: 'eeee', corpus: 'ffff', alignedAt: '2026-10-16' },
+        baseline: { site: 'gggg', corpus: 'hhhh', alignedAt: '2026-10-16' },
+      },
+      {
+        path: 'scripts/ci/orphan-pr-custodian.mjs',
+        sitePath: 'scripts/ci/orphan-pr-custodian.mjs',
+        mode: 'identical',
+        baseline: { site: 'iiii', corpus: 'jjjj', alignedAt: '2026-10-16' },
       },
       {
         path: 'host/shell-contract-fingerprint.json',
         sitePath: 'tests/articles-shell-contract-fingerprint.json',
         mode: 'identical',
-        baseline: { site: 'gggg', corpus: 'hhhh', alignedAt: '2026-10-16' },
+        baseline: { site: 'kkkk', corpus: 'llll', alignedAt: '2026-10-16' },
       },
       {
         path: 'generator/scripts/lib/article-factuality-gates.mjs',
@@ -110,6 +122,21 @@ describe('prepare-nanako-identical-twin-closure', () => {
       ...ADAPTED_TWIN_DISPOSITIONS.map(({ sitePath }) => sitePath),
     ]);
     expect(second.manifest).toEqual(first.manifest);
+  });
+
+  it('keeps callers with adapted imports out of identical transport', () => {
+    const bySitePath = new Map(ADAPTED_TWIN_DISPOSITIONS.map((entry) => [entry.sitePath, entry]));
+
+    expect(bySitePath.get('scripts/ci/followup-candidate-bullets.mjs')).toMatchObject({
+      corpusPath: 'scripts/ci/followup-candidate-bullets.mjs',
+      adaptationIssue: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/issues/144',
+      reason: expect.stringContaining('followup-has-candidates.mjs'),
+    });
+    expect(bySitePath.get('scripts/ci/orphan-pr-custodian.mjs')).toMatchObject({
+      corpusPath: 'scripts/ci/orphan-pr-custodian.mjs',
+      adaptationIssue: 'https://github.com/consolatoliechtenstein-art/frontaliere-articles/issues/144',
+      reason: expect.stringContaining('scripts/ci/lib/constants.mjs'),
+    });
   });
 
   it('fails closed when an adapted boundary is missing or an identical entry is duplicated', () => {

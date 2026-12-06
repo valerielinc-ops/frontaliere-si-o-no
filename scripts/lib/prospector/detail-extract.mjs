@@ -15,19 +15,20 @@
  */
 
 import { extractDetailFields, isSufficientVacancyDescription, textOf } from './extract.mjs';
+import { decodeEntities } from './entities.mjs';
 import {
   dedupeLocationCandidates,
   resolveSourceBackedSwissGeography,
 } from './location-evidence.mjs';
 import { extractPageExecutiveDetailFields } from './pageexecutive-detail.mjs';
 import { extractUmantisDetailFields, umantisDetailFallbackUrl } from './umantis-detail.mjs';
-import { readAttr } from '../html-attr.mjs';
+import { readAttr, scanMarkupStartTags } from '../html-attr.mjs';
 import { extractBalancedTagBlockWithStatus } from '../hospital-custom-html-helpers.mjs';
 import {
   resolveSwissPostalCodeCanton,
   resolveSwissPostalCodePlace,
 } from '../swiss-locality-directory.mjs';
-import { normalizeSwissCantonCode } from '../target-swiss-locations.mjs';
+import { normalizeSwissCantonCode, swissMunicipalityCantons } from '../target-swiss-locations.mjs';
 import { parseYoustyApprenticeshipHtml } from '../yousty-job-parser.mjs';
 
 const PHYSIOSWISS_ACCESSIBLE_TITLE_RX = /^Stellenanzeige\s+(.+?)\s+öffnen\.?$/iu;
@@ -35,6 +36,51 @@ const EQE_COMPANY_KEY = 'eqe-ch';
 const EQE_VACANCY_CONTENT_OPEN_RX = /<div\b[^>]*\bclass\s*=\s*(["'])[^"']*\bcontentblock-contenttext\b[^"']*\1[^>]*>/giu;
 const EQE_OLTEN_WORKPLACE_RX = /\bzur\s+Verstärkung\s+unserer\s+Fertigung\s+in\s+Olten\b/iu;
 const EQE_NORTHWEST_REGION_RX = /\bin\s+der\s+Region\s+Nordwestschweiz\b/iu;
+const CSEM_VACANCY_PATH_RX = /^\/en\/jobs\/(\d+)\/?$/u;
+// In CSEM's vacancy header this SVG pin distinguishes the workplace from
+// the neighboring workload and contract type fields.
+const CSEM_LOCATION_PIN_PREFIX = 'M8.5 0C3.806 0 0 3.882';
+
+function csemVacancyId(value = '') {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || !['csem.ch', 'www.csem.ch'].includes(url.host)
+      || url.username || url.password) return '';
+    return CSEM_VACANCY_PATH_RX.exec(url.pathname)?.[1] || '';
+  } catch {
+    return '';
+  }
+}
+
+function csemBlocks(html, className) {
+  return scanMarkupStartTags(html, 'div')
+    .filter(({ raw }) => readAttr(raw, 'class').split(/\s+/u).includes(className))
+    .map(({ end }) => extractBalancedTagBlockWithStatus(html.slice(end), 'div'))
+    .filter(({ complete }) => complete)
+    .map(({ html: content }) => content);
+}
+
+function extractCsemVacancyLocation(html, url, recordUrl) {
+  const requestedId = csemVacancyId(recordUrl || url);
+  if (!requestedId || csemVacancyId(url) !== requestedId) return '';
+  const mainTags = scanMarkupStartTags(html, 'main');
+  if (mainTags.length !== 1) return '';
+  const mainSource = html.slice(mainTags[0].end);
+  const main = extractBalancedTagBlockWithStatus(mainSource, 'main', mainSource.length);
+  if (!main.complete) return '';
+  const headers = csemBlocks(main.html, 'head-container').filter((header) =>
+    scanMarkupStartTags(header, 'h1').length === 1
+      && scanMarkupStartTags(header, 'a').some(({ raw }) =>
+        readAttr(raw, 'href') === `https://apps.csem.ch/jobs/register.aspx?jobId=${requestedId}`));
+  if (headers.length !== 1) return '';
+  const workplaces = csemBlocks(headers[0], 'info-group')
+    .flatMap((group) => csemBlocks(group, 'info-item'))
+    .filter((item) => scanMarkupStartTags(item, 'path').some(({ raw }) =>
+      readAttr(raw, 'd').startsWith(CSEM_LOCATION_PIN_PREFIX)));
+  if (workplaces.length !== 1) return '';
+  const location = decodeEntities(textOf(workplaces[0])).trim();
+  return swissMunicipalityCantons(location).length === 1 ? location : '';
+}
 
 /**
  * Remove Physioswiss's accessible action wrapper from a listing title before
@@ -285,7 +331,7 @@ function normalizeSourcePostalLocation(detail, spec) {
 }
 
 /**
- * @param {{ platform?: string }} spec
+ * @param {{ platform?: string, companyKey?: string, detailPostalCodeLocation?: boolean, detailLocationLabel?: string }} spec
  * @param {string} html
  * @param {string} url
  * @param {{ detailExtractor?: (html: string, url: string, opts?: { recordUrl?: string, recordTitle?: string }) => any, recordUrl?: string, recordTitle?: string }} [opts]
@@ -304,6 +350,23 @@ export function extractRuntimeDetailFields(spec, html, url, opts = {}) {
     allowPostalCodeOnly: spec?.detailPostalCodeLocation === true,
   });
   detail = normalizeSourcePostalLocation(detail, spec);
+  if (spec?.companyKey === 'csem') {
+    const location = extractCsemVacancyLocation(html, url, opts.recordUrl);
+    // The vacancy header supplies the complete location verdict. A missing
+    // or ambiguous place must also suppress generic and listing evidence.
+    return {
+      ...detail,
+      location,
+      locationCandidates: location ? [{ location, addressLocality: location }] : [],
+      addressLocality: location,
+      addressRegion: '',
+      addressCountry: '',
+      country: '',
+      postalCode: '',
+      streetAddress: '',
+      authoritativeLocationConflict: !location,
+    };
+  }
   if (spec?.companyKey === EQE_COMPANY_KEY) {
     const eqeLocation = extractEqeVacancyLocation(html, recordTitle);
     const [candidate] = eqeLocation.locationCandidates;

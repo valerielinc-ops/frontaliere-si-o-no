@@ -1,19 +1,13 @@
 /**
  * Concordia crawler parser tests.
  *
- * Concordia (jobs.concordia.ch) is a Prospective.ch "careercenter" tenant
- * (id 1000725) served directly on the corporate subdomain as server-rendered
- * HTML with GET-based offset pagination and a per-job schema.org/JobPosting
- * JSON-LD block. Unlike the `medium`-scoped Prospective tenants, this
- * tenant's JSON listing API (`ohws.prospective.ch/public/v1/medium/1000725/jobs`)
- * returns HTTP 400 (verified live 2026-07-03), so this parser scrapes the
- * listing HTML + JSON-LD detail pages directly instead of going through
- * `prospective-ch-job-parser-common.mjs`.
+ * The Concordia board uses the public Prospective medium 1000725 for
+ * paginated listings and serves each JobPosting on jobs.concordia.ch.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 
 import {
   CONCORDIA_KEY,
@@ -22,8 +16,6 @@ import {
   fetchConcordiaListingUrls,
   isConcordiaJob,
   isTrustedDomain,
-  parseConcordiaListing,
-  parseConcordiaListingTotal,
   resolveCanton,
   resolveConcordiaAddress,
   detectCategory,
@@ -88,57 +80,130 @@ describe('Concordia crawler parser', () => {
     });
   });
 
-  // ── parseConcordiaListing ──
-  describe('parseConcordiaListing', () => {
-    const LISTING_FIXTURE = `
-      <div class="job">
-        <a href="https://jobs.concordia.ch/offene-stellen/agenturleiter-in-in-zug/68c71b34-b782-45cc-93da-6e2f5c6e73df" class="job-title">Agenturleiter/in in Zug</a>
-      </div>
-      <div class="job">
-        <a href="/offene-stellen/lehrstelle-kauffrau-oder-kaufmann-efz-in-horw/1927e1ec-c4e4-44db-b2c7-953571d7b0f1" class="job-title">Lehrstelle</a>
-      </div>
-    `;
-
-    it('extracts absolute detail URLs', () => {
-      const urls = parseConcordiaListing(LISTING_FIXTURE);
-      expect(urls).toContain(
-        'https://jobs.concordia.ch/offene-stellen/agenturleiter-in-in-zug/68c71b34-b782-45cc-93da-6e2f5c6e73df',
-      );
+  describe('Prospective listing API', () => {
+    const listingJob = (id: number) => {
+      const viewkey = `00000000-0000-4000-8000-${String(id).padStart(12, '0')}`;
+      return {
+        id: String(id),
+        viewkey,
+        links: { directlink: `https://jobs.concordia.ch/offene-stellen/job-${id}/${viewkey}` },
+      };
+    };
+    const listingPage = (offset: number, total: number) => ({
+      medium_id: '1000725',
+      total,
+      offset,
+      jobs: Array.from({ length: Math.min(20, total - offset) }, (_, index) => listingJob(offset + index)),
+    });
+    const listingFor = (detailUrl: string) => ({
+      ...listingPage(0, 1),
+      jobs: [{
+        ...listingJob(0),
+        viewkey: detailUrl.split('/').at(-1),
+        links: { directlink: detailUrl },
+      }],
     });
 
-    it('resolves root-relative hrefs to absolute URLs', () => {
-      const urls = parseConcordiaListing(LISTING_FIXTURE);
-      expect(urls).toContain(
-        'https://jobs.concordia.ch/offene-stellen/lehrstelle-kauffrau-oder-kaufmann-efz-in-horw/1927e1ec-c4e4-44db-b2c7-953571d7b0f1',
-      );
+    it('reads all 42 offers from offsets 0, 20 and 40, preserving directlinks', async () => {
+      const offsets: number[] = [];
+      const urls = await fetchConcordiaListingUrls({
+        fetchListing: async (url) => {
+          const endpoint = new URL(url);
+          expect(endpoint.origin + endpoint.pathname).toBe('https://ohws.prospective.ch/public/v1/medium/1000725/jobs');
+          expect(endpoint.searchParams.get('lang')).toBe('de');
+          expect(endpoint.searchParams.get('limit')).toBe('20');
+          const offset = Number(endpoint.searchParams.get('offset'));
+          offsets.push(offset);
+          return listingPage(offset, 42);
+        },
+        delayMs: 0,
+      });
+      expect(offsets).toEqual([0, 20, 40]);
+      expect(urls).toEqual(Array.from({ length: 42 }, (_, id) => listingJob(id).links.directlink));
     });
 
-    it('deduplicates repeated hrefs', () => {
-      const dup = `${LISTING_FIXTURE}${LISTING_FIXTURE}`;
-      const urls = parseConcordiaListing(dup);
-      expect(urls).toHaveLength(2);
+    it('accepts a source total of zero with the correct medium, offset and empty array', async () => {
+      const fetchPage = vi.fn();
+      await expect(fetchAllConcordiaJobs({
+        fetchListing: async () => listingPage(0, 0), fetchPage, delayMs: 0,
+      })).resolves.toEqual([]);
+      expect(fetchPage).not.toHaveBeenCalled();
     });
 
-    it('returns [] for empty/unrelated HTML', () => {
-      expect(parseConcordiaListing('')).toEqual([]);
-      expect(parseConcordiaListing('<p>no jobs here</p>')).toEqual([]);
+    it.each([
+      ['missing total', { total: undefined }],
+      ['foreign medium', { medium_id: '9999999' }],
+      ['stale offset', { offset: 20 }],
+      ['missing jobs array', { jobs: undefined }],
+    ])('rejects invalid page metadata: %s', async (_label, patch) => {
+      await expect(fetchConcordiaListingUrls({
+        fetchListing: async () => ({ ...listingPage(0, 20), ...patch }),
+        delayMs: 0,
+      })).rejects.toThrow(/Invalid Concordia listing response/);
     });
 
-    it('reads the total declared by the listing board', () => {
-      expect(parseConcordiaListingTotal('<div class="total-jobs">51 Jobs</div>')).toBe(51);
-      expect(parseConcordiaListingTotal('<div class="total-jobs">1\'234 Jobs</div>')).toBe(1234);
-      expect(parseConcordiaListingTotal('<div class="total-jobs">1’234 Jobs</div>')).toBe(1234);
-      expect(parseConcordiaListingTotal('<div class="total-jobs">1&nbsp;234 Jobs</div>')).toBe(1234);
-      expect(parseConcordiaListingTotal('<div data-testid="count" class="total-jobs"><strong>1&nbsp;234</strong> Jobs</div>')).toBe(1234);
-      expect(parseConcordiaListingTotal('<div class="jobs">no total</div>')).toBeNull();
+    it.each([
+      ['truncated page', listingPage(20, 42).jobs.slice(0, 15), /pagination incomplete/],
+      ['repeated page', listingPage(0, 42).jobs, /Duplicate Concordia listing identity/],
+    ] as const)('rejects a %s before fetching details', async (_label, jobs, message) => {
+      const fetchPage = vi.fn();
+      await expect(fetchAllConcordiaJobs({
+        fetchListing: async (url) => new URL(url).searchParams.get('offset') === '0'
+          ? listingPage(0, 42)
+          : { ...listingPage(20, 42), jobs },
+        fetchPage,
+        delayMs: 0,
+      })).rejects.toThrow(message);
+      expect(fetchPage).not.toHaveBeenCalled();
+    });
+
+    it('rejects a total that changes between pages', async () => {
+      await expect(fetchConcordiaListingUrls({
+        fetchListing: async (url) => new URL(url).searchParams.get('offset') === '0'
+          ? listingPage(0, 42)
+          : listingPage(20, 43),
+        delayMs: 0,
+      })).rejects.toThrow(/total changed/);
+    });
+
+    it.each([
+      ['lookalike hostname', (url: string) => url.replace('concordia.ch', 'concordia.ch.example.org')],
+      ['non-job path', (url: string) => url.replace('offene-stellen', 'stellenarchiv')],
+      ['mismatched viewkey', (url: string) => url.replace(/0$/, '1')],
+    ] as const)('rejects a directlink with %s', async (_label, mutate) => {
+      const job = listingJob(0);
+      job.links.directlink = mutate(job.links.directlink);
+      await expect(fetchConcordiaListingUrls({
+        fetchListing: async () => ({ ...listingPage(0, 1), jobs: [job] }),
+        delayMs: 0,
+      })).rejects.toThrow(/Invalid Concordia listing identity/);
+    });
+
+    it('rejects a declared total beyond the bounded page count', async () => {
+      await expect(fetchConcordiaListingUrls({
+        fetchListing: async () => listingPage(0, 42),
+        maxPages: 2,
+        delayMs: 0,
+      })).rejects.toThrow(/safety bound \(2 pages\)/);
+    });
+
+    it('propagates a listing transport failure before fetching details', async () => {
+      const fetchPage = vi.fn();
+      await expect(fetchAllConcordiaJobs({
+        fetchListing: async () => { throw new Error('HTTP 503 from Prospective'); },
+        fetchPage,
+        delayMs: 0,
+      })).rejects.toThrow(/HTTP 503/);
+      expect(fetchPage).not.toHaveBeenCalled();
     });
 
     it('fails closed when a declared detail page cannot be read', async () => {
       const detailUrl = 'https://jobs.concordia.ch/offene-stellen/job/00000000-0000-4000-8000-000000000000';
       await expect(fetchAllConcordiaJobs({
+        fetchListing: async () => listingFor(detailUrl),
         fetchPage: async (url: string) => {
           if (url === detailUrl) throw new Error('synthetic detail outage');
-          return `<div class="total-jobs">1 Jobs</div><a href="${detailUrl}">Job</a>`;
+          throw new Error(`Unexpected detail URL: ${url}`);
         },
         delayMs: 0,
       })).rejects.toThrow(/refusing to publish a partial dataset/);
@@ -152,9 +217,11 @@ describe('Concordia crawler parser', () => {
       );
       const detailUrl = 'https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-zuerich/9bdc7a5b-47fa-4d7c-8ab7-e29d8e8198bb';
       const jobs = await fetchAllConcordiaJobs({
-        fetchPage: async (url: string) => (
-          url === detailUrl ? html : `<div class="total-jobs">1 Jobs</div><a href="${detailUrl}">Job</a>`
-        ),
+        fetchListing: async () => listingFor(detailUrl),
+        fetchPage: async (url: string) => {
+          expect(url).toBe(detailUrl);
+          return html;
+        },
         delayMs: 0,
       });
 
@@ -175,40 +242,23 @@ describe('Concordia crawler parser', () => {
     it('fails closed when a detail page lacks JobPosting data', async () => {
       const detailUrl = 'https://jobs.concordia.ch/offene-stellen/job/00000000-0000-4000-8000-000000000001';
       await expect(fetchAllConcordiaJobs({
+        fetchListing: async () => listingFor(detailUrl),
         fetchPage: async (url: string) => {
           if (url === detailUrl) return '<html><body>missing structured data</body></html>';
-          return `<div class="total-jobs">1 Jobs</div><a href="${detailUrl}">Job</a>`;
+          throw new Error(`Unexpected detail URL: ${url}`);
         },
         delayMs: 0,
-      })).rejects.toThrow(/failed or lacked JobPosting/);
+      })).rejects.toThrow(/missing JobPosting=1/);
     });
 
-    it('fails closed when the board repeats a full page without advancing the offset', async () => {
-      const page = Array.from({ length: 100 }, (_, index) => (
-        `<a href="/offene-stellen/job-${index}/00000000-0000-4000-8000-${String(index).padStart(12, '0')}">Job</a>`
-      )).join('');
-      let calls = 0;
-
-      await expect(fetchConcordiaListingUrls({
-        fetchPage: async () => {
-          calls += 1;
-          return page;
-        },
+    it('rejects a detail for an unrelated employer', async () => {
+      const detailUrl = listingJob(0).links.directlink;
+      const ld = { '@type': 'JobPosting', title: 'Fachperson Beratung', hiringOrganization: { name: 'Another employer' } };
+      await expect(fetchAllConcordiaJobs({
+        fetchListing: async () => listingFor(detailUrl),
+        fetchPage: async () => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
         delayMs: 0,
-      })).rejects.toThrow(/did not advance/);
-      expect(calls).toBe(2);
-    });
-
-    it('fails closed when full pages reach the pagination safety bound', async () => {
-      const page = (offset: number) => Array.from({ length: 100 }, (_, index) => (
-        `<a href="/offene-stellen/job-${offset + index}/00000000-0000-4000-8000-${String(offset + index).padStart(12, '0')}">Job</a>`
-      )).join('');
-
-      await expect(fetchConcordiaListingUrls({
-        fetchPage: async (url) => page(Number(new URL(url).searchParams.get('offset') || 0)),
-        maxPages: 2,
-        delayMs: 0,
-      })).rejects.toThrow(/safety bound \(2 pages\)/);
+      })).rejects.toThrow(/unexpected employers=1/);
     });
   });
 

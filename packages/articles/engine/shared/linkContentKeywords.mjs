@@ -73,7 +73,7 @@ export function linkContentKeywords(text, locale = 'it', { matcher = matchConten
  // The topic is named only to deny or exclude it («non quantifica il costo della vita»), or
  // lacks the context its generic phrase needs (`border`: «tempi di attesa» in a hospital):
  // no link, and the id stays free for a later pertinent mention.
- const sentence = sentenceAt(stripped, sStart, sEnd);
+ const sentence = sentenceAt(stripped, sStart, sEnd, locale);
  if (isNegatedSentence(sentence, locale)) continue;
  const needed = CONTENT_LINK_CONTEXT[action]?.[locale];
  if (needed && !testLeftBounded(needed, sentence)) continue;

@@ -13,7 +13,7 @@
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang, isLocationExplicitlyForeign } from './dedicated-crawler-common.mjs';
-import { fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPrimaryLocationState, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPrimaryLocationState, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
 import { recoverWorkdayPrimarySwissPlace } from './workday-swiss-job-parser-common.mjs';
@@ -119,7 +119,7 @@ function detectEmploymentType(timeType = '') {
 
 /* ── Workday API ──────────────────────────────────────────── */
 
-async function fetchJson(url, options = {}) {
+async function fetchJson(url, requestContext, options = {}) {
   const {
     timeoutMs: configuredTimeoutMs,
     method = 'GET',
@@ -132,6 +132,7 @@ async function fetchJson(url, options = {}) {
       method,
       body,
       timeoutMs,
+      requestContext,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
     });
@@ -145,7 +146,7 @@ async function fetchJson(url, options = {}) {
 /**
  * List all Swiss jobs from the Workday API with pagination.
  */
-async function listSwissJobs() {
+async function listSwissJobs(requestContext) {
   const allPostings = [];
   let offset = 0;
   let pages = 0;
@@ -160,7 +161,7 @@ async function listSwissJobs() {
       searchText: '',
     });
 
-    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, {
+    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, requestContext, {
       method: 'POST',
       body,
       // A failed first listing request is not an observed empty source. Let
@@ -197,8 +198,8 @@ async function listSwissJobs() {
 /**
  * Fetch full detail for a single job posting.
  */
-async function fetchJobDetail(externalPath) {
-  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`);
+async function fetchJobDetail(externalPath, requestContext) {
+  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`, requestContext);
 }
 
 /* ── Location & canton ────────────────────────────────────── */
@@ -298,11 +299,20 @@ function resolveSwissCity(detail, listing) {
  * by the AI localization step and translate-pending pipeline.
  */
 export async function fetchAllHuntsmanJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchAllHuntsmanJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchAllHuntsmanJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Huntsman Corporation jobs from Workday API`);
   console.log(`   API: ${WORKDAY_API_BASE}/jobs`);
   console.log(`   Filter: Switzerland (all Swiss locations)\n`);
 
-  const listings = await listSwissJobs();
+  const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];
@@ -316,7 +326,7 @@ export async function fetchAllHuntsmanJobs() {
     if (!externalPath) continue;
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
-    const detail = await fetchJobDetail(externalPath);
+    const detail = await fetchJobDetail(externalPath, requestContext);
 
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');

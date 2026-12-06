@@ -15,7 +15,9 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
-import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
+import { copySpecFetchMetadata, createSpecUrlPolicy, fetchRuntimePage, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
+import { extractDetailFields, jsonLdBlocks } from './prospector/extract.mjs';
+import { readExpiredSliceRows } from './expired-slice-store.mjs';
 import {
   resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
@@ -40,16 +42,78 @@ function normalizeSpace(s = '') {
   return String(s || '').replace(/\s+/g, ' ').trim();
 }
 
-function isGlobalSanaSourceUrl(rawUrl = '') {
+export function talentPostingId(value = '', baseUrl) {
   try {
-    const parsed = new URL(String(rawUrl || '').trim());
-    return parsed.protocol === 'https:'
-      && parsed.hostname.toLowerCase() === CH_COMPANY_DOMAIN
-      && parsed.pathname === '/view'
-      && parsed.searchParams.get('id') === CH_SOURCE_JOB_ID;
-  } catch {
-    return false;
+    const url = new URL(String(value).replace(/^url:/, ''), baseUrl);
+    const ids = url.searchParams.getAll('id');
+    if (url.origin === 'https://ch.talent.com' && !url.username && !url.password
+      && url.pathname === '/view' && ids.length === 1 && /^\d+$/.test(ids[0])) return ids[0];
+  } catch { /* malformed URL */ }
+  return '';
+}
+
+export function talentEmployerName(html, pageUrl, postingUrl) {
+  const id = talentPostingId(postingUrl);
+  if (!id || talentPostingId(pageUrl) !== id) return '';
+  const names = new Map();
+  for (const node of jsonLdBlocks(html)) {
+    const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+    if (!types.some((type) => normalize(type) === 'jobposting')
+      || node.identifier?.value !== id) continue;
+    if (node.url != null && talentPostingId(node.url, pageUrl) !== id) return '';
+    const name = typeof node.hiringOrganization?.name === 'string'
+      ? normalizeSpace(node.hiringOrganization.name) : '';
+    names.set(normalize(name), name);
   }
+  return names.size === 1 && !names.has('') ? names.values().next().value : '';
+}
+
+function isGlobalSana(name) {
+  return normalize(name) === 'global sana ag';
+}
+
+function rowPostingId(row) {
+  return talentPostingId(row?.url || row?.sourceIdentity);
+}
+
+export function reconcileTalentEmployerEvidence(existingJobs, freshJobs, evidence) {
+  const freshIds = new Set(freshJobs.map(rowPostingId));
+  const retiredSourceProof = [];
+  const retained = [];
+  for (const job of existingJobs) {
+    const id = rowPostingId(job);
+    if (id && freshIds.has(id)) continue;
+    const verdict = evidence.get(id);
+    if (verdict?.gone || (verdict?.employer && !isGlobalSana(verdict.employer))) {
+      retiredSourceProof.push({
+        job, definitive: true, reason: verdict.gone ? 'talent-posting-gone' : 'talent-different-employer',
+      });
+    } else if (isGlobalSana(verdict?.employer)) {
+      const confirmed = { ...job, company: CH_COMPANY_NAME, companyDomain: CH_COMPANY_DOMAIN };
+      delete confirmed.employerAttributionHold;
+      retained.push(confirmed);
+    } else {
+      retained.push({ ...job, company: '', companyDomain: '', employerAttributionHold: true });
+    }
+  }
+
+  return {
+    jobs: [...freshJobs, ...retained],
+    retiredSourceProof,
+    projectArchiveRow(row) {
+      const id = rowPostingId(row);
+      if (!id && row.employerAttribution == null && !isChJob(row)) return row;
+      const verified = id ? evidence.get(id)?.employer : '';
+      const company = verified || (row.employerAttribution === 'verified' ? row.company : '');
+      const { companySlug, companyWebsite, companyDomain, companyLogoUrl, ...archive } = row;
+      return {
+        ...archive,
+        company,
+        companyKey: isGlobalSana(company) ? CH_KEY : '',
+        employerAttribution: company ? 'verified' : 'unverified',
+      };
+    },
+  };
 }
 
 /* ── Company Matchers ──────────────────────────────────────── */
@@ -71,7 +135,7 @@ export function isChJob(job) {
     key === CH_KEY ||
     key.startsWith('ch-') ||
     company.includes('global sana') ||
-    (!explicitCompanyIdentity && isGlobalSanaSourceUrl(job?.url))
+    (!explicitCompanyIdentity && talentPostingId(job?.url) === CH_SOURCE_JOB_ID)
   );
 }
 
@@ -125,9 +189,44 @@ function detectEmploymentType(text = '') {
  * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
  * template degli URL di dettaglio, appresi dalla pagina reale.
  */
-async function fetchJobListings() {
-  const spec = loadSpec(CH_KEY);
-  return runSpecInProduction(spec);
+async function fetchJobListings(spec, runtime, onEmployer) {
+  return runSpecInProduction({
+    ...spec,
+    tenantScope: { nativeMarker: 'talentEmployerIdentity', expectedText: 'verified' },
+  }, {
+    ...runtime,
+    detailExtractor(html, pageUrl, options) {
+      const employer = talentEmployerName(html, pageUrl, options.recordUrl);
+      if (employer) onEmployer(talentPostingId(options.recordUrl), employer);
+      return {
+        ...extractDetailFields(html, pageUrl, options),
+        talentEmployerIdentity: isGlobalSana(employer) ? 'verified' : employer ? 'different-employer' : '',
+      };
+    },
+  });
+}
+
+async function observeStoredTalentRows(spec, rows, evidence, runtime) {
+  const urlPolicy = createSpecUrlPolicy(spec, { lookupImpl: runtime.lookupImpl });
+  for (const row of rows) {
+    const id = rowPostingId(row);
+    if (!id || evidence.has(id)) continue;
+    const url = String(row.url || row.sourceIdentity).replace(/^url:/, '');
+    let gone = false;
+    try {
+      const page = await fetchRuntimePage(url, urlPolicy, {
+        ...runtime,
+        disableWafProxy: true,
+        onPageFetchFailed(page) {
+          gone = [404, 410].includes(page.status) && talentPostingId(page.url) === id;
+        },
+      });
+      const employer = talentEmployerName(page.body, page.url, url);
+      evidence.set(id, { employer });
+    } catch {
+      evidence.set(id, { gone });
+    }
+  }
 }
 
 /**
@@ -137,16 +236,13 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllChJobs() {
+export async function fetchAllChJobs({ existingJobs, expiredSliceDir, ...runtime } = {}) {
   console.log(`🔍 Fetching Global Sana jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
-  if (!listings || listings.length === 0) {
-    console.warn('⚠️ No job listings returned.');
-    return copySpecFetchMetadata([], listings || []);
-  }
-
+  const spec = loadSpec(CH_KEY);
+  const evidence = new Map();
+  const listings = await fetchJobListings(spec, runtime, (id, employer) => evidence.set(id, { employer }));
   console.log(`  📋 Listings found: ${listings.length}`);
 
   const jobs = [];
@@ -243,5 +339,22 @@ export async function fetchAllChJobs() {
   }
 
   console.log(`\n📋 Total Global Sana jobs discovered: ${jobs.length}`);
-  return copySpecFetchMetadata(jobs, listings || []);
+  // A listing can be empty without a transport error. Only separate
+  // per-posting observations can authorize retiring its stored rows.
+  const listingOutcome = listings.fetchOutcome ?? null;
+  if (!Array.isArray(existingJobs)
+    || ![null, 'ok', 'filtered_empty', 'selector_miss'].includes(listingOutcome)) {
+    return copySpecFetchMetadata(jobs, listings);
+  }
+  const legacyArchive = readExpiredSliceRows(CH_KEY, { dir: expiredSliceDir })
+    .filter((row) => row.employerAttribution == null);
+  await observeStoredTalentRows(spec, [...existingJobs, ...legacyArchive], evidence, runtime);
+  const plan = reconcileTalentEmployerEvidence(existingJobs, jobs, evidence);
+  console.log(`  🧾 Talent.com: ${plan.retiredSourceProof.length} definitively out of scope, `
+    + `${plan.jobs.filter((job) => job.employerAttributionHold).length} held: employer unverified.`);
+  return Object.assign(copySpecFetchMetadata(plan.jobs, listings), {
+    retiredSourceProof: plan.retiredSourceProof,
+    observedJobs: jobs,
+    projectArchiveRow: plan.projectArchiveRow,
+  });
 }

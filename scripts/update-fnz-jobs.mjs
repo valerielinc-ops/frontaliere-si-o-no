@@ -61,7 +61,7 @@ import { isSwissLocationText, inferAnyCanton } from './lib/target-swiss-location
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
-import { fetchWorkdayJsonWithRetry, firstLocationSegment, WorkdayRateLimitError } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, WorkdayRateLimitError } from './lib/ats-clients/workday-client.mjs';
 import {
   isRetryBudgetExhausted,
   RETRYABLE_STATUS,
@@ -178,14 +178,14 @@ async function fetchJson(url, options = {}) {
     timeoutMs: configuredTimeoutMs,
     method = 'GET',
     body,
-    browserFallback,
+    requestContext,
   } = options;
   const timeoutMs = Number(configuredTimeoutMs) || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   try {
     return await fetchWorkdayJsonWithRetry(FNZ_API_BASE, url, {
       method,
       body,
-      browserFallback,
+      requestContext,
       timeoutMs,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
@@ -212,7 +212,7 @@ async function fetchJson(url, options = {}) {
  * posting on pages 2+). A page cap bounds the loop if a tenant never shortens,
  * but reaching that cap without a verified end is an error, not a normal stop.
  */
-async function listSwissJobs({ browserFallback } = {}) {
+async function listSwissJobs(requestContext) {
   const candidates = [];
   let discoveredCount = 0;
   let offset = 0;
@@ -232,7 +232,7 @@ async function listSwissJobs({ browserFallback } = {}) {
     const data = await fetchJson(`${FNZ_API_BASE}/jobs`, {
       method: 'POST',
       body,
-      browserFallback,
+      requestContext,
     });
 
     const rawTotal = data?.total;
@@ -308,8 +308,8 @@ async function listSwissJobs({ browserFallback } = {}) {
 /**
  * Fetch full detail for a single job via Workday API.
  */
-async function fetchJobDetail(externalPath, { browserFallback } = {}) {
-  return fetchJson(`${FNZ_API_BASE}${externalPath}`, { browserFallback });
+async function fetchJobDetail(externalPath, requestContext) {
+  return fetchJson(`${FNZ_API_BASE}${externalPath}`, { requestContext });
 }
 
 /**
@@ -451,11 +451,20 @@ function attachFetchDiagnostics(jobs, {
 /* ── Fetch and build all FNZ Swiss jobs ────────────────────── */
 
 export async function fetchFnzJobs({ browserFallback } = {}) {
+  const requestContext = createWorkdayRequestContext(FNZ_API_BASE, { browserFallback });
+  try {
+    return await fetchFnzJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchFnzJobsWithContext(requestContext) {
   console.log(`🔍 Fetching FNZ jobs from Workday API`);
   console.log(`   API: ${FNZ_API_BASE}/jobs`);
   console.log(`   Keeping Swiss locations across all 26 cantons by location text\n`);
 
-  const listings = await listSwissJobs({ browserFallback });
+  const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return attachFetchDiagnostics([], {
@@ -474,7 +483,7 @@ export async function fetchFnzJobs({ browserFallback } = {}) {
     console.log(`  📄 Fetching detail: ${listing.title}`);
     let detail;
     try {
-      detail = await fetchJobDetail(externalPath, { browserFallback });
+      detail = await fetchJobDetail(externalPath, requestContext);
     } catch (err) {
       if (!isSkippableFnzDetailError(err)) throw err;
       const status = Number(err?.statusCode ?? err?.status);

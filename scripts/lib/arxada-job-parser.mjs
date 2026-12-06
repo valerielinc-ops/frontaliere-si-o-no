@@ -15,7 +15,7 @@
  *   - isTrustedDomain()     — Validate URLs belong to this company
  *   - slugify() / stripHtml() — Re-exported from crawler-template.mjs
  */
-import { fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, shouldPropagateWorkdayFetchError, workdayPostingDateFields } from './ats-clients/workday-client.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -128,7 +128,7 @@ function detectEmploymentType(timeType = '') {
  * Call the Workday JSON API with timeout handling and bounded retries for
  * transient responses such as rate limits.
  */
-async function fetchJson(url, options = {}) {
+async function fetchJson(url, requestContext, options = {}) {
   const {
     timeoutMs: configuredTimeoutMs,
     method = 'GET',
@@ -141,6 +141,7 @@ async function fetchJson(url, options = {}) {
       method,
       body,
       timeoutMs,
+      requestContext,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
     });
@@ -178,7 +179,7 @@ function isSwissLocation(locationsText = '') {
  * Fetch all job listings from the Workday API with pagination,
  * then filter client-side for Swiss locations.
  */
-async function listSwissJobs() {
+async function listSwissJobs(requestContext) {
   const allPostings = [];
   let offset = 0;
   let pages = 0;
@@ -191,7 +192,7 @@ async function listSwissJobs() {
       searchText: '',
     });
 
-    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, {
+    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, requestContext, {
       method: 'POST',
       body,
       throwOnError: true,
@@ -232,8 +233,8 @@ async function listSwissJobs() {
 /**
  * Fetch full detail for a single job posting.
  */
-async function fetchJobDetail(externalPath) {
-  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`);
+async function fetchJobDetail(externalPath, requestContext) {
+  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`, requestContext);
 }
 
 /* ── Location & Canton ────────────────────────────────────── */
@@ -263,11 +264,20 @@ function inferCanton(location = '') {
  * Returns ParsedJob[] with source-locale fields only.
  */
 export async function fetchAllArxadaJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchArxadaJobs(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchArxadaJobs(requestContext) {
   console.log(`\ud83d\udd0d Fetching Arxada jobs from Workday API`);
   console.log(`   API: ${WORKDAY_API_BASE}/jobs`);
   console.log(`   Filter: Switzerland (all Swiss locations)\n`);
 
-  const listings = await listSwissJobs();
+  const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('\u26a0\ufe0f No Swiss job listings returned from Workday API.');
     return [];
@@ -281,7 +291,7 @@ export async function fetchAllArxadaJobs() {
     if (!externalPath) continue;
 
     console.log(`  \ud83d\udcc4 Fetching detail: ${listing.title}`);
-    const detail = await fetchJobDetail(externalPath);
+    const detail = await fetchJobDetail(externalPath, requestContext);
 
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');

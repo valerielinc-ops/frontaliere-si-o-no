@@ -565,3 +565,69 @@ describe('parser-supplied proof for jobs left on a retired source', () => {
     expect(options).not.toHaveProperty('housekeepingProof');
   });
 });
+
+describe('employer evidence with no publishable listing rows', () => {
+  it.each([true, false])('uses the verified writer when the listing is empty (hold=%s)', async (held) => {
+    const [existing] = mocks.readExistingCrawlerJobs();
+    mocks.readExistingCrawlerJobs.mockClear();
+    const foreign = { ...existing, id: 'foreign-1', slug: 'foreign', url: 'https://example.com/foreign' };
+    const gone = { ...existing, id: 'gone-1', slug: 'gone', url: 'https://example.com/gone' };
+    const unknown = { ...existing, id: 'unknown-1', slug: 'unknown', url: 'https://example.com/unknown' };
+    const jobs = held ? [{ ...unknown, description: '', descriptionByLocale: {}, employerAttributionHold: true }] : [];
+    mocks.readExistingCrawlerJobs.mockReturnValueOnce(held ? [foreign, gone, unknown] : [foreign, gone]);
+    const projectArchiveRow = vi.fn((row) => row);
+    const retiredSourceProof = [
+      { job: foreign, reason: 'talent-different-employer', definitive: true },
+      { job: gone, reason: 'talent-posting-gone', definitive: true },
+    ];
+
+    await runPipeline({
+      fetchJobs: async () => ({
+        jobs, observedJobs: [], discoveredCount: 2, fetchOutcome: 'filtered_empty',
+        fetchReceipt: { phase: 'listing', httpStatuses: [{ status: 200 }] },
+        projectArchiveRow, retiredSourceProof,
+      }),
+    });
+
+    expect(mocks.archiveRemovedJobsToSlice).not.toHaveBeenCalled();
+    expect(mocks.runDedicatedBaseCrawler).not.toHaveBeenCalled();
+    expect(mocks.writeJobsCrawlerSliceVerified).toHaveBeenCalledWith(
+      COMPANY_KEY, jobs, expect.objectContaining({
+        projectArchiveRow, housekeepingProof: retiredSourceProof, observedJobs: [], skipShrinkGuard: false,
+      }),
+    );
+    expect(mocks.writeSummaryCrawlerSlice).toHaveBeenCalledWith(expect.objectContaining({
+      parsed: 0, discovered: 2, lastFetchOutcome: 'filtered_empty', authoritativeEmptySnapshot: false,
+      fetchReceipt: expect.objectContaining({ httpStatuses: [{ status: 200 }] }),
+    }));
+  });
+
+  it('does not turn a thin visible candidate into retirement proof for stored attribution holds', async () => {
+    const [existing] = mocks.readExistingCrawlerJobs();
+    const held = { ...existing, employerAttributionHold: true };
+    const thin = { ...existing, id: 'thin-new', slug: 'thin-new', url: 'https://example.com/thin-new' };
+    mocks.readExistingCrawlerJobs.mockReturnValueOnce([held]);
+    await runPipeline({
+      fetchJobs: async () => ({
+        jobs: [held, thin], observedJobs: [thin],
+        projectArchiveRow: (row: unknown) => row, retiredSourceProof: [],
+      }),
+    });
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+    expect(mocks.archiveRemovedJobsToSlice).not.toHaveBeenCalled();
+  });
+
+  it('leaves the slice and archive alone after a failed listing fetch', async () => {
+    const receipt = { phase: 'listing', httpStatuses: [{ status: 503 }] };
+    await runPipeline({
+      fetchJobs: async () => {
+        throw Object.assign(new Error('listing unavailable'), { specListingFailure: true, specFetchReceipt: receipt });
+      },
+    });
+    expect(mocks.writeJobsCrawlerSliceVerified).not.toHaveBeenCalled();
+    expect(mocks.archiveRemovedJobsToSlice).not.toHaveBeenCalled();
+    expect(mocks.registerCrawlerSummaryGuard.mock.calls[0][2]).toMatchObject({
+      abortKind: 'source-extraction-failed', fetchReceipt: expect.objectContaining(receipt),
+    });
+  });
+});

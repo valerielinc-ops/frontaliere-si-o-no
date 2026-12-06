@@ -7,6 +7,7 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/pfister-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { isAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 
 function htmlResponse(status: number, body: string) {
   return {
@@ -21,6 +22,102 @@ afterEach(() => {
 });
 
 describe('Pfister crawler parser', () => {
+  describe('source-proven empty board', () => {
+    const refline = 'https://apply.refline.ch/424626';
+    const boardUrl = `${refline}/search.html?lang=de`;
+    const detailUrl = (id: string, revision = 1) => `${refline}/${id}/pub/${revision}/index.html`;
+    const existingJobs = ['11001', '11002'].map((externalId) => ({
+      companyKey: PFISTER_KEY, externalId, url: detailUrl(externalId),
+    }));
+    const doc = (body: string) => `<!DOCTYPE html><html lang="de"><body>${body}</body></html>`;
+    const board = doc(`<form action="${refline}/search.html?target=search" method="post">
+      <select><option value="pfister">Möbel Pfister AG</option><option value="service">Pfister Vorhang Service AG</option></select>
+      <div id="resultLenght"> </div>
+    </form>`);
+    const missing = (text: string) => doc(`<div id="content"><div id="missing">${text}</div></div>`);
+    const terminal = missing('<div>Sorry, das Inserat ist nicht verfügbar</div><div>Das Inserat ist nicht mehr publiziert</div>');
+    const alternateTerminal = missing('<div>Die Stelle ist nicht verfügbar.</div><div>Entweder&nbsp;ist der Link falsch,&nbsp;oder die Stelle wurde entfernt.</div>');
+    const zero = { totalHits: 0, currentPage: 1, numPages: 0, documents: [] };
+    const response = (url: string, body: string, status = 200) => Object.assign(htmlResponse(status, body), {
+      url,
+      json: async () => JSON.parse(body),
+    });
+
+    function stubSource(overrides: {
+      initialBoard?: string;
+      freshBoard?: string;
+      search?: (url: string) => Response;
+      detail?: (url: string) => Response;
+    } = {}) {
+      const fetchMock = vi.fn(async (url: string, options?: RequestInit) => {
+        if (url === boardUrl) {
+          const html = options?.redirect === 'error'
+            ? overrides.freshBoard ?? board
+            : overrides.initialBoard ?? board;
+          return response(url, html);
+        }
+        if (new URL(url).hostname === 'job-search-api.jobs.ch') {
+          expect(new URL(url).searchParams.get('companyIds')).toBe('102113');
+          return overrides.search?.(url) ?? response(url, JSON.stringify(zero));
+        }
+        if (url === detailUrl('11001') || url === detailUrl('11002')) {
+          return overrides.detail?.(url) ?? response(url, url === detailUrl('11001') ? terminal : alternateTerminal);
+        }
+        throw new Error(`Unexpected fixture URL: ${url}`);
+      });
+      vi.stubGlobal('fetch', fetchMock);
+      return fetchMock;
+    }
+
+    it('requires the real board, the scoped profile zero and closure of every saved job', async () => {
+      const fetchMock = stubSource();
+      const jobs = await fetchAllPfisterJobs({ existingJobs });
+      expect(jobs).toHaveLength(0);
+      expect(isAuthoritativeEmptySnapshot(jobs)).toBe(true);
+      expect(Reflect.get(jobs, 'authoritativeEmptyEvidence')).toContain('2 stored detail(s) terminal');
+      expect(fetchMock.mock.calls.filter(([url]) => url.includes('/pub/')).map(([url]) => url))
+        .toEqual(existingJobs.map(({ url }) => url));
+    });
+
+    it('re-verifies persisted zero even after the active slice has no jobs', async () => {
+      const fetchMock = stubSource();
+      expect(isAuthoritativeEmptySnapshot(await fetchAllPfisterJobs({ existingJobs: [] }))).toBe(true);
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+
+    it.each([
+      ['unknown listing shell', { initialBoard: doc('<div id="resultLenght"></div>') }],
+      ['truncated listing', { freshBoard: board.replace('</body></html>', '') }],
+      ['listing link missed by the regular parser', { freshBoard: board.replace('</form>', '<a href=./11001/pub/1/index.html>Active</a></form>') }],
+      ['profile with an active job', { search: (url: string) => response(url, JSON.stringify({ ...zero, totalHits: 1 })) }],
+      ['profile response with an inconsistent inventory', { search: (url: string) => response(url, JSON.stringify({ ...zero, documents: [{}] })) }],
+      ['profile temporarily unavailable', { search: (url: string) => response(url, '', 503) }],
+      ['profile malformed JSON', { search: (url: string) => response(url, '<html>') }],
+      ['one detail still live', { detail: (url: string) => response(url, url === detailUrl('11001') ? terminal : doc('<h1 id="bTitle">Offene Stelle</h1>')) }],
+      ['one detail temporarily unavailable', { detail: (url: string) => url === detailUrl('11001') ? response(url, terminal) : response(url, '', 503) }],
+      ['generic terminal wording outside the missing view', { detail: (url: string) => response(url, terminal.replace('id="missing"', 'data-id="missing"')) }],
+      ['contradictory live structured data', { detail: (url: string) => response(url, terminal.replace('</body>', '<script type="application/ld+json">{"@type":"JobPosting","title":"Open"}</script></body>')) }],
+      ['alternate response URL', { detail: () => response(`${refline}/positionclosed.html`, terminal) }],
+    ] satisfies Array<[string, Parameters<typeof stubSource>[0]]>)('preserves the slice on %s', async (_label, overrides) => {
+      stubSource(overrides);
+      const jobs = await fetchAllPfisterJobs({ existingJobs });
+      expect(jobs).toHaveLength(0);
+      expect(isAuthoritativeEmptySnapshot(jobs)).toBe(false);
+    });
+
+    it.each([
+      { ...existingJobs[0], externalId: '11003' },
+      { ...existingJobs[0], url: 'https://apply.refline.ch/640332/11001/pub/1/index.html' },
+      { ...existingJobs[0], url: detailUrl('11001', 2) },
+    ])('preserves the slice on a saved identity conflict', async (conflict) => {
+      const fetchMock = stubSource();
+      expect(isAuthoritativeEmptySnapshot(await fetchAllPfisterJobs({
+        existingJobs: [existingJobs[0], conflict],
+      }))).toBe(false);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
   // ── Constants ──
   it('exports valid company key and name', () => {
     expect(PFISTER_KEY).toBe('pfister');

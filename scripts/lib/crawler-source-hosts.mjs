@@ -24,6 +24,7 @@
  * Slices are scanned as TEXT, not parsed. They total ~422 MB and the two fields
  * needed are flat strings, so `JSON.parse` on each would buy nothing but latency.
  */
+import { isEmployerAttributionHeld } from './translation-publication-hold.mjs';
 import { absoluteJobUrl, canonicalJobHost } from './job-url-host.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -215,6 +216,7 @@ export function loadSourceHostOwnership(root, opts = {}) {
         }
         if (collectUrls) {
           for (const job of parsedJobs) {
+            if (isEmployerAttributionHeld(job)) continue;
             const u = normalizeJobUrl(job?.url || '');
             if (!u) continue;
             jobCount += 1;
@@ -227,6 +229,7 @@ export function loadSourceHostOwnership(root, opts = {}) {
         }
         if (collectRoutes) {
           for (const job of parsedJobs) {
+            if (isEmployerAttributionHeld(job)) continue;
             const routes = [
               job?.slug,
               ...Object.values(job?.slugByLocale || {}),
@@ -508,6 +511,10 @@ export function dropForeignOwnedVacancies(crawlerKey, jobs, ownership) {
   const dropped = [];
   const kept = [];
   for (const job of jobs) {
+    if (isEmployerAttributionHeld(job)) {
+      kept.push(job);
+      continue;
+    }
     const url = normalizeJobUrl(job?.url || '');
     const owner = url ? owners.get(url) : undefined;
     // Only a NEW claim is refused. If this key already publishes the vacancy,

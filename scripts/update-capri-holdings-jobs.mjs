@@ -19,7 +19,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
  *   5. Runs base crawler for AI localization (4 locales)
  *   6. Post-processes and validates locale coverage
  */
-import { fetchWorkdayJsonWithRetry, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -332,12 +332,13 @@ function isTrustedDomain(rawUrl = '') {
 /* ── Workday API ──────────────────────────────────────────── */
 
 async function fetchJson(url, options = {}, apiBase = WORKDAY_API_BASE) {
-  const { timeoutMs: configuredTimeoutMs, method = 'GET', body } = options;
+  const { timeoutMs: configuredTimeoutMs, method = 'GET', body, requestContext } = options;
   const timeoutMs = Number(configuredTimeoutMs) || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   try {
     return await fetchWorkdayJsonWithRetry(apiBase, url, {
       method,
       body,
+      requestContext,
       timeoutMs,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
@@ -361,6 +362,15 @@ async function fetchJson(url, options = {}, apiBase = WORKDAY_API_BASE) {
  * Uses text search + client-side location filtering since location facet IDs are not stable.
  */
 export async function listSwissJobs(site, brand) {
+  const requestContext = createWorkdayRequestContext(`${WORKDAY_API_BASE}/${site}`);
+  try {
+    return await listSwissJobsWithContext(site, brand, requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function listSwissJobsWithContext(site, brand, requestContext) {
   const apiUrl = `${WORKDAY_API_BASE}/${site}/jobs`;
   const allPostings = [];
 
@@ -384,7 +394,7 @@ export async function listSwissJobs(site, brand) {
             offset,
             expectedTotal: queryExpectedTotal,
             apiBase: `${WORKDAY_API_BASE}/${site}`,
-          });
+          }, requestContext);
           if (queryExpectedTotal === undefined) queryExpectedTotal = declaredTotal;
           const pageLength = jobPostings.length;
           // Workday's declared total and page length are the pagination
@@ -462,8 +472,8 @@ export async function listSwissJobs(site, brand) {
   return allPostings;
 }
 
-async function fetchJobDetail(site, externalPath) {
-  return fetchJson(`${WORKDAY_API_BASE}/${site}${externalPath}`, {}, `${WORKDAY_API_BASE}/${site}`);
+async function fetchJobDetail(site, externalPath, requestContext) {
+  return fetchJson(`${WORKDAY_API_BASE}/${site}${externalPath}`, { requestContext }, `${WORKDAY_API_BASE}/${site}`);
 }
 
 export function assertWorkdayPage(data, {
@@ -512,10 +522,10 @@ export function assertWorkdayPage(data, {
   return { jobPostings: data.jobPostings, declaredTotal };
 }
 
-async function fetchWorkdayPage(apiUrl, body, context) {
+async function fetchWorkdayPage(apiUrl, body, context, requestContext) {
   let retries = 0;
   while (true) {
-    const data = await fetchJson(apiUrl, { method: 'POST', body }, context.apiBase);
+    const data = await fetchJson(apiUrl, { method: 'POST', body, requestContext }, context.apiBase);
     try {
       return assertWorkdayPage(data, context);
     } catch (error) {
@@ -619,6 +629,15 @@ export function dropCapriFabricatedText(job) {
 }
 
 export async function fetchCapriHoldingsJobs() {
+  const contexts = new Map();
+  try {
+    return await fetchCapriHoldingsJobsWithContexts(contexts);
+  } finally {
+    await Promise.all([...contexts.values()].map((context) => context.close()));
+  }
+}
+
+async function fetchCapriHoldingsJobsWithContexts(contexts) {
   console.log(`🔍 Fetching Capri Holdings jobs from Workday API`);
   console.log(`   Tenant: capri.wd1.myworkdayjobs.com`);
   console.log(`   Sites: ${WORKDAY_SITES.map((s) => s.site).join(', ')}\n`);
@@ -627,7 +646,9 @@ export async function fetchCapriHoldingsJobs() {
 
   for (const { site, brand } of WORKDAY_SITES) {
     console.log(`  🏷️  Querying ${brand} (${site})...`);
-    const listings = await listSwissJobs(site, brand);
+    const requestContext = createWorkdayRequestContext(`${WORKDAY_API_BASE}/${site}`);
+    contexts.set(site, requestContext);
+    const listings = await listSwissJobsWithContext(site, brand, requestContext);
     console.log(`     Swiss-location candidates found: ${listings.length}`);
     // Tag with site for detail fetching
     for (const l of listings) l._site = site;
@@ -646,7 +667,7 @@ export async function fetchCapriHoldingsJobs() {
     if (!externalPath) continue;
 
     console.log(`  📄 Fetching detail: ${listing.title} [${listing.brand}]`);
-    const detail = await fetchJobDetail(listing._site, externalPath);
+    const detail = await fetchJobDetail(listing._site, externalPath, contexts.get(listing._site));
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) continue;

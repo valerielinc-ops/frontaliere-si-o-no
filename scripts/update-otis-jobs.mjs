@@ -45,7 +45,10 @@ import {
   slugify,
   inferEmploymentType,
   buildPublicUrl,
+  WORKDAY_API_BASE,
 } from './lib/otis-job-parser.mjs';
+import { createWorkdayRequestContext } from './lib/ats-clients/workday-client.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { safeLocationToken } from './lib/safe-location-token.mjs';
 import { exitCrawlerOnError } from './lib/crawler-template.mjs';
@@ -154,24 +157,23 @@ async function rewriteStoredJobsWithoutThinSource(storedJobs) {
   });
 }
 
-async function main() {
-  setCrawlerStartTime();
-  registerCrawlerSummaryGuard(COMPANY_KEY, 'Otis');
-  console.log(`\ud83d\udfd7 Running dedicated ${COMPANY_NAME} crawler...`);
-
-  const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
-
-  const rawJobs = await fetchOtisJobUrls();
-  if (rawJobs.length === 0) {
-    console.log('\u26a0\ufe0f No jobs found on Otis Workday portal. Keeping existing jobs.');
-    await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
-    return;
+export async function fetchOtisJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchOtisJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
   }
+}
+
+async function fetchOtisJobsWithContext(requestContext) {
+  const rawJobs = await fetchOtisJobUrls(undefined, requestContext);
+  if (rawJobs.length === 0) return [];
 
   console.log(`\ud83e\udde9 Found ${rawJobs.length} Otis job links. Fetching details...`);
   const parsedJobs = [];
   for (const raw of rawJobs) {
-    const detail = await fetchOtisDetailPage(raw.externalPath);
+    const detail = await fetchOtisDetailPage(raw.externalPath, undefined, requestContext);
     const description = detail?.description || '';
     const publicUrl = buildPublicUrl(raw.externalPath);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
@@ -229,8 +231,19 @@ async function main() {
     else console.log(`  \u26a0\ufe0f  ${raw.title}: source body below 50 words — quarantining`);
   }
 
+  return parsedJobs;
+}
+
+async function main() {
+  setCrawlerStartTime();
+  registerCrawlerSummaryGuard(COMPANY_KEY, 'Otis');
+  console.log(`\ud83d\udfd7 Running dedicated ${COMPANY_NAME} crawler...`);
+
+  const _beforeSnapshot = snapshotJobSlugs(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
+
+  const parsedJobs = await fetchOtisJobs();
   if (parsedJobs.length === 0) {
-    console.log('\u26a0\ufe0f No valid jobs parsed. Keeping existing jobs.');
+    console.log('\u26a0\ufe0f No jobs found on Otis Workday portal. Keeping existing jobs.');
     await rewriteStoredJobsWithoutThinSource(readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS).filter(isCompanyJob));
     return;
   }
@@ -290,4 +303,6 @@ async function main() {
   await assembleJobsDataset();
 }
 
-main().catch((err) => exitCrawlerOnError(err, 'Otis'));
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => exitCrawlerOnError(err, 'Otis'));
+}

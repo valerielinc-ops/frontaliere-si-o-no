@@ -4,6 +4,7 @@ import {
   fetchWorkdayJobDetail,
   fetchWorkdayJsonWithRetry,
   firstLocationSegment,
+  WorkdayRateLimitError,
 } from './ats-clients/workday-client.mjs';
 /**
  * Otis SA — Workday API job parser
@@ -288,7 +289,7 @@ export function parseOtisWorkdayDetail(detail, externalPath = '') {
  * Fetch all Swiss job listings from the Otis Workday API.
  * Uses searchText:"Switzerland" instead of facet IDs (which cause HTTP 400).
  */
-export async function fetchOtisJobUrls(timeoutMs = 15000) {
+export async function fetchOtisJobUrls(timeoutMs = 15000, requestContext) {
   try {
     const allJobs = [];
     let offset = 0;
@@ -300,6 +301,7 @@ export async function fetchOtisJobUrls(timeoutMs = 15000) {
         method: 'POST',
         timeoutMs,
         userAgent: UA,
+        requestContext,
         body: JSON.stringify({
           appliedFacets: {},
           limit,
@@ -337,14 +339,16 @@ export async function fetchOtisJobUrls(timeoutMs = 15000) {
  * Detail URL: GET {WORKDAY_API_BASE}{externalPath}
  * (externalPath already starts with /job/...)
  */
-export async function fetchOtisDetailPage(externalPath, timeoutMs = 15000) {
+export async function fetchOtisDetailPage(externalPath, timeoutMs = 15000, requestContext) {
   try {
     const data = await fetchWorkdayJobDetail(WORKDAY_API_BASE, externalPath, {
       timeoutMs,
       userAgent: UA,
+      requestContext,
     });
     return parseOtisWorkdayDetail(data, externalPath);
-  } catch {
+  } catch (err) {
+    if (err instanceof WorkdayRateLimitError) throw err;
     return null;
   }
 }

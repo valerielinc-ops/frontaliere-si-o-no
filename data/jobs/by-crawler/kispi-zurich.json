@@ -148,8 +148,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:45.666Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-f2070ffbd437",
@@ -455,7 +454,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:39.662Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-2": "ZH",
@@ -855,7 +853,6 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:32.656Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "previousSlugCantonByLocale": {
         "it": {
           "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-2": "ZH",
@@ -952,8 +949,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:30.682Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-10f82b565fd5",
@@ -1986,8 +1982,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:27:51.639Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-a7c8d95e2e4d",
@@ -2073,8 +2068,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:27:49.711Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-8ee5f49744bc",
@@ -2923,8 +2917,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:27:31.794Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-9a4dece2b049",
@@ -3504,8 +3497,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:26.015Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-979167d64818",
@@ -3591,8 +3583,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:25.056Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-f1656769d872",
@@ -3675,8 +3666,7 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:24.198Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-198fdf83b104",
@@ -3943,8 +3933,7 @@
       "validThrough": "2027-01-06T09:19:48.288Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:28:51.669Z",
-      "needsRetranslation": true
+      "crawlerMissAt": "2026-12-05T21:28:51.669Z"
     }
   ]
 }
