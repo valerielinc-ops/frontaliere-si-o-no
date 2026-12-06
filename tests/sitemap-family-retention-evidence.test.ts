@@ -19,7 +19,9 @@ import {
 } from '../scripts/ci/build-sitemap-family-bridge-evidence.mjs';
 import {
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
+  SITEMAP_FAMILY_NOINDEX_HUB_REASON,
   SITEMAP_FAMILY_RETENTION_REASON,
+  SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES,
   SITEMAP_LEFT_OUT_RECEIPT_KIND,
   evaluateSitemapFamilyCoverage,
   loadSitemapLeftOutReceipts,
@@ -776,5 +778,155 @@ describe('fuel-italian-stations: bridges (price lost) and low-yield retention in
     roots.push(dist);
     writeLowYieldLeftOutReceipts({ distDir: dist, family: FAMILY, leftOutPaths: [stationPath(1)] });
     expect([...loadSitemapLeftOutReceipts(path.join(dist, 'assets')).get(FAMILY)!.get('it')!]).toEqual([stationUrl(1)]);
+  });
+});
+
+describe('event hubs that turn noindex,follow (K10-B)', () => {
+  const roots: string[] = [];
+  afterEach(() => { for (const root of roots.splice(0)) fs.rmSync(root, { recursive: true, force: true }); });
+
+  const HUB_FAMILY = SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events;
+  const SITEMAP = 'sitemap-eventi.xml';
+  // Invented fixtures: a comune hub per language, plus one event detail page.
+  const hubPaths = { it: '/eventi/ticino/borgo-finto/', en: '/en/events/ticino/borgo-finto/', de: '/de/veranstaltungen/tessin/borgo-finto/', fr: '/fr/evenements/tessin/borgo-finto/' };
+  const hubUrls = Object.values(hubPaths).map((p) => `${ORIGIN}${p}`);
+  const detailUrl = `${ORIGIN}/eventi/ticino/borgo-finto/festa-inventata/`;
+  const keep = `${ORIGIN}/eventi/ticino/citta-finta/`;
+  const hubHtml = (url: string, robots = 'noindex,follow', canonical = url) =>
+    `<!doctype html><html><head><meta name="robots" content="${robots}"><link rel="canonical" href="${canonical}"></head><body>hub</body></html>`;
+
+  function distWith(files: Record<string, string>): string {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'hub-retention-'));
+    roots.push(root);
+    for (const [name, contents] of Object.entries(files)) {
+      const file = path.join(root, name, 'index.html');
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, contents);
+    }
+    return root;
+  }
+  const route = (url: string) => new URL(url).pathname.replace(/^\/+|\/+$/gu, '');
+
+  /** The plugin's own writer, for the hub receipt (and the low-yield one when given). */
+  function writeReceipts(root: string, hubs: string[], lowYield: string[] = []) {
+    writeLowYieldLeftOutReceipts({ distDir: root, family: HUB_FAMILY, leftOutPaths: hubs.map((u) => new URL(u).pathname) });
+    writeLowYieldLeftOutReceipts({ distDir: root, family: 'events', leftOutPaths: lowYield.map((u) => new URL(u).pathname) });
+    return path.join(root, 'assets');
+  }
+
+  function run(root: string, removed: string[]) {
+    const previous = snapshot({ [SITEMAP]: [keep, ...removed] });
+    const current = snapshot({ [SITEMAP]: [keep] });
+    const leftOutDir = path.join(root, 'assets');
+    const retention = buildSitemapFamilyRetentionEvidence({ previousSnapshot: previous, currentSnapshot: current, distDir: root, leftOutDir });
+    const leftOut = loadSitemapLeftOutReceipts(leftOutDir);
+    return { retention, result: evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, retention, leftOut) };
+  }
+
+  it('a hub that lost its last event gets a receipt entry in every language and the gate covers it (notRetained = 0)', () => {
+    const root = distWith({ ...Object.fromEntries(hubUrls.map((u) => [route(u), hubHtml(u)])) });
+    writeReceipts(root, hubUrls);
+    const { retention, result } = run(root, hubUrls);
+    expect(retention.notRetained).toEqual([]);
+    expect(retention.entries).toHaveLength(4);
+    expect(retention.entries[0]).toMatchObject({
+      family: 'events', robots: 'noindex,follow', canonicalSelf: true, reason: SITEMAP_FAMILY_NOINDEX_HUB_REASON,
+    });
+    expect(retention.entries[0].hash).toBe(crypto.createHash('sha256').update(hubHtml(retention.entries[0].url)).digest('hex'));
+    expect(result.regressions).toEqual([]);
+    expect(result.retained).toHaveLength(1);
+    expect(result.retained[0]).toMatchObject({ family: 'events', retainedCount: 4 });
+  });
+
+  it('the plugin writes the hub receipt with the same schema, folder and four languages', () => {
+    const root = distWith({});
+    writeReceipts(root, hubUrls);
+    expect(sitemapLeftOutReceiptName(HUB_FAMILY, 'de')).toBe('sitemap-left-out-events-noindex-hubs-de.json');
+    const receipt = JSON.parse(fs.readFileSync(path.join(root, 'assets', sitemapLeftOutReceiptName(HUB_FAMILY, 'de')), 'utf8'));
+    expect(receipt).toEqual({
+      schemaVersion: 1, kind: SITEMAP_LEFT_OUT_RECEIPT_KIND, complete: true, family: HUB_FAMILY, locale: 'de', urls: [`${ORIGIN}${hubPaths.de}`],
+    });
+    expect([...loadSitemapLeftOutReceipts(path.join(root, 'assets')).get(HUB_FAMILY)!.get('fr')!]).toEqual([`${ORIGIN}${hubPaths.fr}`]);
+  });
+
+  it('an event detail removed without a receipt stays notRetained, next to the covered hubs', () => {
+    const root = distWith({
+      ...Object.fromEntries(hubUrls.map((u) => [route(u), hubHtml(u)])),
+      [route(detailUrl)]: hubHtml(detailUrl, 'index,follow'),
+    });
+    writeReceipts(root, hubUrls);
+    const { retention, result } = run(root, [...hubUrls, detailUrl]);
+    expect(retention.entries).toHaveLength(4);
+    expect(retention.notRetained).toEqual([
+      { family: 'events', url: detailUrl, reason: 'the low-yield rule did not leave this URL out' },
+    ]);
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
+    expect(result.retentionEvidenceErrors.join('\n')).toContain(`1 removed URL(s) have no retention evidence (first 1: ${detailUrl})`);
+  });
+
+  it('a noindex,follow detail page is not covered by the hub receipt either', () => {
+    // Even if the hub receipt wrongly listed it, the entry would be backed by the hub family only;
+    // the plugin never lists details there, and with no listing the builder refuses it.
+    const root = distWith({ [route(detailUrl)]: hubHtml(detailUrl) });
+    writeReceipts(root, []);
+    const { retention, result } = run(root, [detailUrl]);
+    expect(retention.entries).toEqual([]);
+    expect(retention.notRetained).toHaveLength(1);
+    expect(result.regressions).toHaveLength(1);
+  });
+
+  it('a hub in the receipt whose page is indexable or absent gets no hub entry', () => {
+    const [it, en, de, fr] = hubUrls;
+    const root = distWith({
+      [route(it)]: hubHtml(it, 'index,follow'),
+      [route(de)]: hubHtml(de, 'noindex,follow', `${ORIGIN}/de/altro/`),
+    });
+    writeReceipts(root, hubUrls);
+    const { retention, result } = run(root, hubUrls);
+    expect(retention.entries).toEqual([]);
+    expect(retention.notRetained.map((n: { url: string }) => n.url).sort()).toEqual([...hubUrls].sort());
+    expect(retention.notRetained.find((n: { url: string }) => n.url === de)?.reason).toBe('page canonical is not the page itself');
+    expect(retention.notRetained.find((n: { url: string }) => n.url === en)?.reason).toBe('the low-yield rule did not leave this URL out');
+    expect(fr).toBeDefined();
+    expect(result.regressions).toHaveLength(1);
+  });
+
+  it('the validator refuses a hub entry the hub receipt does not back, and a hub reason on the wrong robots', () => {
+    const entries = hubUrls.map((url) => ({
+      family: 'events', url, path: `${route(url)}/index.html`, hash: 'c'.repeat(64),
+      robots: 'noindex,follow', canonicalSelf: true, reason: SITEMAP_FAMILY_NOINDEX_HUB_REASON,
+    }));
+    const evidence = { schemaVersion: 1, kind: SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND, complete: true, entries, notRetained: [] };
+    const previous = snapshot({ [SITEMAP]: [keep, ...hubUrls] });
+    const current = snapshot({ [SITEMAP]: [keep] });
+    // the low-yield receipt lists them, but only the hub receipt may back a hub entry
+    const lowYieldOnly = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, evidence, leftOutOf('events', hubUrls));
+    expect(lowYieldOnly.regressions).toHaveLength(1);
+    expect(lowYieldOnly.retentionEvidenceErrors.join('\n')).toContain('not backed by the left-out receipt');
+    const backed = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, evidence, leftOutOf(HUB_FAMILY, hubUrls));
+    expect(backed.regressions).toEqual([]);
+    const wrong = evaluateSitemapFamilyCoverage(
+      previous, current, NO_DECLARATIONS, null,
+      { ...evidence, entries: entries.map((entry) => ({ ...entry, robots: 'index' })) }, leftOutOf(HUB_FAMILY, hubUrls),
+    );
+    expect(wrong.regressions).toHaveLength(1);
+    expect(wrong.retentionEvidenceErrors.join('\n')).toContain('of a hub is not noindex,follow');
+  });
+
+  it('the hub reason is reserved for events: another family cannot use it', () => {
+    const urls2 = [`${ORIGIN}/lavoro/a/`, `${ORIGIN}/lavoro/b/`];
+    const evidence = {
+      schemaVersion: 1, kind: SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND, complete: true, notRetained: [],
+      entries: urls2.map((url) => ({
+        family: 'profession-cantons', url, path: `${route(url)}/index.html`, hash: 'c'.repeat(64),
+        robots: 'noindex,follow', canonicalSelf: true, reason: SITEMAP_FAMILY_NOINDEX_HUB_REASON,
+      })),
+    };
+    const previous = snapshot({ 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`, ...urls2] });
+    const current = snapshot({ 'sitemap-profession-cantons.xml': [`${ORIGIN}/lavoro/keep/`] });
+    const result = evaluateSitemapFamilyCoverage(previous, current, NO_DECLARATIONS, null, evidence, leftOutOf('profession-cantons', urls2));
+    expect(result.retained).toEqual([]);
+    expect(result.regressions).toHaveLength(1);
   });
 });
