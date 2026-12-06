@@ -3,6 +3,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { auditWorkflowText, canReportL11Issue } from '../scripts/ci/technical-operations-audit.mjs';
 
+function outputWorkflow(run: string, keys: string[]) {
+  return [
+    'name: delegated writer',
+    'on: [push]',
+    'jobs:',
+    '  observe:',
+    '    runs-on: ubuntu-latest',
+    '    steps:',
+    '      - id: writer',
+    '        run: |',
+    ...run.split('\n').map((line) => `          ${line}`),
+    `      - run: echo "${keys.map((key) => `\${{ steps.writer.outputs.${key} }}`).join(' ')}"`,
+  ].join('\n');
+}
+
 describe('technical operations issue publishing', () => {
   const repository = 'owner/repo';
   const mainRef = 'refs/heads/main';
@@ -348,6 +363,77 @@ describe('technical operations output audit', () => {
     expect(findings.filter((finding: any) => finding.rule === 'workflow.output-not-produced')).toEqual([
       expect.objectContaining({ evidence: 'steps.free_fallback.outputs.not_produced' }),
     ]);
+  });
+
+  it.each([
+    { target: 'process.env.GITHUB_OUTPUT', declaration: '', expectedUnproven: ['decoy'] },
+    { target: 'output', declaration: "const output = process.env.GITHUB_OUTPUT || '';", expectedUnproven: ['decoy'] },
+    { target: 'output', declaration: "const output = process.env.GITHUB_OUTPUT + '.log';", expectedUnproven: ['written', 'decoy'] },
+    { target: 'output', declaration: "// const output = process.env.GITHUB_OUTPUT;\nconst output = 'report.json';", expectedUnproven: ['written', 'decoy'] },
+  ])('only proves the object argument feeding the Actions output file ($target, $declaration)', ({
+    target, declaration, expectedUnproven,
+  }) => {
+    const script = 'scripts/ci/closed-over-output.mjs';
+    const source = [
+      declaration,
+      'function writeOutputs(values, metadata) {',
+      '  const lines = Object.entries(values).map(([key, value]) => `\${key}=\${value}`);',
+      '  fs.writeFileSync("metadata.json", JSON.stringify(metadata));',
+      `  fs.appendFileSync(${target}, lines.join("\\n"));`,
+      '}',
+      'writeOutputs({ written: true }, { decoy: true });',
+    ].join('\n');
+    const findings = auditWorkflowText('.github/workflows/closed-over-output.yml', outputWorkflow(
+      `node ${script}`, ['written', 'decoy'],
+    ), {
+      root: process.cwd(),
+      exists: (candidate: string) => candidate === path.resolve(script),
+      readFile: () => source,
+    });
+    expect(findings.filter((finding: any) => finding.rule === 'workflow.output-not-produced')
+      .map((finding: any) => finding.evidence))
+      .toEqual(expectedUnproven.map((key) => `steps.writer.outputs.${key}`));
+  });
+
+  it('reads the invoked writer before a preceding import and caps the reference walk at 16 files', () => {
+    const script = 'scripts/ci/actual-output-writer.mjs';
+    const imported = 'scripts/ci/imported-helper.mjs';
+    const files = new Map([
+      [path.resolve(script), 'appendFileSync(process.env.GITHUB_OUTPUT, "ready=true\\n");'],
+      [path.resolve(imported), Array.from({ length: 20 }, (_, i) => `import './extra-${i}.mjs';`).join('\n')],
+      ...Array.from({ length: 20 }, (_, i): [string, string] => [path.resolve(`scripts/ci/extra-${i}.mjs`), 'export {};']),
+    ]);
+    const read: string[] = [];
+    const findings = auditWorkflowText('.github/workflows/bounded-output.yml', outputWorkflow(
+      ["node --input-type=module <<'NODE'", `import './${imported}';`, 'NODE', `node ${script}`].join('\n'),
+      ['ready'],
+    ), {
+      root: process.cwd(),
+      exists: (candidate: string) => files.has(candidate),
+      readFile: (candidate: string) => {
+        read.push(candidate);
+        return files.get(candidate) || '';
+      },
+    });
+
+    expect(findings.filter((finding: any) => finding.rule === 'workflow.output-not-produced')).toEqual([]);
+    expect(read[0]).toBe(path.resolve(script));
+    expect(read).toHaveLength(16);
+  });
+
+  it('recognises the six output keys from the real issue-fix steps', () => {
+    const workflow = '.github/workflows/issue-fix.yml';
+    const findings = auditWorkflowText(workflow, fs.readFileSync(workflow, 'utf8'), { root: process.cwd() });
+    const outputKeys = new Set([
+      'steps.dispatch_scope.outputs.scope_fingerprint',
+      'steps.dispatch_scope.outputs.is_daily_bucket',
+      'steps.dispatch_scope.outputs.selected_item_id',
+      'steps.dispatch_scope.outputs.daily_key',
+      'steps.repair_lease.outputs.repair_point_blocked',
+      'steps.tier.outputs.is_aggregate',
+    ]);
+    expect(findings.filter((finding: any) => finding.rule === 'workflow.output-not-produced'
+      && outputKeys.has(finding.evidence))).toEqual([]);
   });
 
   it('follows async writeFile targets derived from a --github-output flag', () => {

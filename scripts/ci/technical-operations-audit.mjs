@@ -1816,15 +1816,27 @@ function objectLiteralVariableKeys(source, expression, before) {
   return result;
 }
 
+// A closed-over target may be the Actions output file itself or a const alias
+// with an empty fallback. A derived path or a shadowed parameter is unknown.
+function writesClosedOverGithubOutput(raw, writer, params) {
+  if (writer.target === 'process.env.GITHUB_OUTPUT') return !params.includes('process');
+  if (params.includes(writer.target)) return false;
+  const declaration = valueDeclarationRange(raw, writer.target, 0, writer.start, writer.start);
+  if (!declaration || !raw.startsWith('const ', declaration.start)) return false;
+  const initializer = raw.slice(declaration.initializerStart, declaration.initializerEnd).trim();
+  return /^process\.env\.GITHUB_OUTPUT(?:\s*(?:\|\||\?\?)\s*(?:''|""))?$/u.test(initializer);
+}
+
 /**
- * Follow an inline object map passed to a helper that writes `env.GITHUB_OUTPUT`.
- * The writer is intentionally proved through the function body, while the
- * output keys come from the call-site argument rather than a function name.
+ * Follow a static object map passed to a helper that writes GITHUB_OUTPUT.
+ * For a closed-over target the writer value must derive from Object.entries
+ * on that specific parameter. Other object arguments are not output contracts.
  */
 function functionOutputObjectKeys(source) {
   const raw = String(source || '');
   const keys = new Set();
-  for (const declaration of raw.matchAll(/\bfunction\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
+  const searchable = maskCommentsAndLiterals(raw);
+  for (const declaration of searchable.matchAll(/\bfunction\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
     const name = declaration[1];
     const declarationStart = declaration.index ?? 0;
     const paramsOpen = declarationStart + declaration[0].length - 1;
@@ -1835,14 +1847,26 @@ function functionOutputObjectKeys(source) {
     if (bodyOpen < 0 || bodyClose < 0) continue;
     const params = splitTopLevelArguments(raw.slice(paramsOpen + 1, paramsClose))
       .map((param) => param.text.split('=')[0].trim());
-    const writers = fileWriterCalls(raw, bodyOpen + 1, bodyClose);
+    const writers = fileWriterCalls(raw, bodyOpen + 1, bodyClose)
+      .filter((writer) => searchable[writer.start] !== ' ');
     const outputParamIndex = params.findIndex((param) => param && writers.some(
       (writer) => writer.target === `${param}.GITHUB_OUTPUT`,
     ));
-    if (outputParamIndex < 0) continue;
+    const entryParams = new Set();
+    if (outputParamIndex < 0) {
+      for (const writer of writers.filter((item) => writesClosedOverGithubOutput(raw, item, params))) {
+        for (const range of writerValueRanges(raw, writer, bodyOpen + 1, bodyClose)) {
+          const value = searchable.slice(range.start, range.end);
+          for (const [, name] of value.matchAll(/\bObject\.entries\(\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*\)/gu)) {
+            entryParams.add(name);
+          }
+        }
+      }
+      if (entryParams.size === 0) continue;
+    }
     const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const callRe = new RegExp(`(?<!\\bfunction\\s+)\\b${escapedName}\\s*\\(`, 'g');
-    for (const call of raw.matchAll(callRe)) {
+    for (const call of searchable.matchAll(callRe)) {
       const callStart = call.index ?? 0;
       if (callStart >= declarationStart && callStart < bodyClose) continue;
       const callOpen = callStart + call[0].length - 1;
@@ -1850,7 +1874,8 @@ function functionOutputObjectKeys(source) {
       if (callClose < 0) continue;
       const argumentsList = splitTopLevelArguments(raw.slice(callOpen + 1, callClose));
       for (let position = 0; position < argumentsList.length; position += 1) {
-        if (position === outputParamIndex) continue;
+        if (position === outputParamIndex
+          || (outputParamIndex < 0 && !entryParams.has(params[position]))) continue;
         const argument = argumentsList[position].text.trim();
         for (const key of objectLiteralEntryKeys(argument)) keys.add(key);
         if (!argument.startsWith('{')) {
@@ -2410,47 +2435,47 @@ function stepOutputKeys(run, {
   if (!followReferences || workingRoot === null) return keys;
   const outputFlags = outputFlagsByCommandPath(source);
   const stdoutOutputPaths = stdoutOutputPathsByCommand(source);
+  const references = extractCommandPaths(source);
+  const printed = printedQuotedRanges(source);
+  const invocations = new Set(extractInvokedCommandReferences(source)
+    .filter(({ index }) => !isShellComment(source, index)
+      && !printed.some(({ start, end }) => index >= start && index < end))
+    .map(({ path }) => path));
+  // Try the step's commands before incidental references, then follow their
+  // dependencies breadth first so one deep import cannot consume the budget.
+  const ordered = [
+    ...references.filter((candidate) => invocations.has(candidate)),
+    ...references.filter((candidate) => !invocations.has(candidate)),
+  ];
+  const pending = ordered.map((candidate) => ({
+    absolute: path.resolve(workingRoot, candidate),
+    depth: 0,
+    flags: outputFlags.get(candidate),
+    stdoutToGithubOutput: stdoutOutputPaths.has(candidate),
+  }));
   const visited = new Set();
-  const visit = (absolute, depth, flags = null, stdoutToGithubOutput = false) => {
-    if (depth > 4 || visited.size >= MAX_OUTPUT_REFERENCE_FILES || visited.has(absolute) || !exists(absolute)) return;
+  for (let index = 0; index < pending.length && visited.size < MAX_OUTPUT_REFERENCE_FILES; index += 1) {
+    const { absolute, depth, flags, stdoutToGithubOutput } = pending[index];
+    if (visited.has(absolute) || !exists(absolute)) continue;
     visited.add(absolute);
     let delegated;
     try {
       delegated = readFile(absolute, 'utf8');
     } catch {
-      // A runtime checkout or a permission failure is not proof of an output
-      // contract. Leave the key unknown so the existing warning is retained.
-      return;
+      // An unreadable runtime file cannot prove an output contract.
+      continue;
     }
-    const delegatedKeys = outputKeysFromSource(delegated, {
-      outputFlags: flags,
-      stdoutToGithubOutput,
-    });
+    const delegatedKeys = outputKeysFromSource(delegated, { outputFlags: flags, stdoutToGithubOutput });
     for (const key of delegatedKeys) keys.add(key);
-    // Once a delegated writer exposes literal keys, traversing all of its
-    // dependencies adds cost without making the contract more certain. Keep
-    // following only when the current file is itself an output-aware wrapper.
-    if (delegatedKeys.size > 0) return;
-    for (const candidate of extractInvokedCommandPaths(delegated)) {
-      const commandPath = path.resolve(workingRoot, candidate);
-      if (exists(commandPath)) visit(commandPath, depth + 1);
+    if (delegatedKeys.size > 0 || depth >= 4) continue;
+    const dependencies = [
+      ...extractInvokedCommandPaths(delegated).map((candidate) => path.resolve(workingRoot, candidate)),
+      ...extractScriptDirCommands(delegated).map((candidate) => path.resolve(path.dirname(absolute), candidate)),
+      ...extractLocalModulePaths(delegated).map((candidate) => path.resolve(path.dirname(absolute), candidate)),
+    ];
+    for (const dependency of dependencies) {
+      pending.push({ absolute: dependency, depth: depth + 1 });
     }
-    for (const candidate of extractScriptDirCommands(delegated)) {
-      const commandPath = path.resolve(path.dirname(absolute), candidate);
-      if (exists(commandPath)) visit(commandPath, depth + 1);
-    }
-    for (const candidate of extractLocalModulePaths(delegated)) {
-      const modulePath = path.resolve(path.dirname(absolute), candidate);
-      if (exists(modulePath)) visit(modulePath, depth + 1);
-    }
-  };
-  for (const candidate of extractCommandPaths(source)) {
-    visit(
-      path.resolve(workingRoot, candidate),
-      0,
-      outputFlags.get(candidate) || null,
-      stdoutOutputPaths.has(candidate),
-    );
   }
   return keys;
 }
