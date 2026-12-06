@@ -26,6 +26,7 @@ import {
   GENERATED_IMAGE_LICENSE_URLS,
   GENERATED_IMAGE_PROMPT_VERSION,
   GENERATED_IMAGE_RESTRICTIONS,
+  LICENSED_PHOTO_RESTRICTIONS,
 } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -37,6 +38,7 @@ const ROOT = path.resolve(__dirname, '..');
 // the related-test selector links the fixture to this file.
 const CREDIT_FIXTURE = 'tests/__fixtures__/published-image-policy/blog-credit.json';
 const EVENT_LIBRARY_FIXTURE = 'tests/__fixtures__/license-audit/event-image-library.json';
+const EVENT_POLICY_FIXTURE_ASSET_ID = 'event-cinema-alpi-montagna-autunno-inverno';
 const BLOG_EVIDENCE_SNAPSHOT = 'data/og-published-blog-generated-image-evidence.json';
 const LEDGER_BLOG_EVIDENCE_SNAPSHOT = 'data/published-blog-generated-image-evidence.json';
 
@@ -91,6 +93,73 @@ function withPinnedRoot<T>(run: (root: string) => T): T {
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+}
+
+function withControlledEventLibrary<T>(run: (root: string, records: {
+  generated: Record<string, any>;
+  validPhoto: Record<string, any>;
+  incompletePhoto: Record<string, any>;
+}) => T): T {
+  return withPinnedRoot((root) => {
+    const registryPath = path.join(root, 'data/event-image-library.json');
+    const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+    const generated = registry.assets.find((asset: Record<string, any>) => (
+      asset.assetId === EVENT_POLICY_FIXTURE_ASSET_ID
+      && asset.scope === 'event-library'
+      && asset.provider === 'openai-codex'
+      && asset.license === 'generated-provider'
+    ));
+    if (!generated) {
+      throw new Error(`Published-image-policy fixture is missing generated event asset ${EVENT_POLICY_FIXTURE_ASSET_ID}`);
+    }
+    const validPhoto = {
+      ...generated,
+      assetId: 'policy-test-licensed-photo',
+      kind: 'photo',
+      provider: 'wikimedia',
+      model: 'Wikimedia Commons file mirror',
+      license: 'CC BY-SA 4.0',
+      licenseFamily: 'cc-by-sa',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      sha256: 'c'.repeat(64),
+      credit: 'Ada Wikimedia · CC BY-SA 4.0',
+      author: { name: 'Ada Wikimedia', url: 'https://commons.wikimedia.org/wiki/User:Ada' },
+      sourcePageUrl: 'https://commons.wikimedia.org/wiki/File:Policy-test-licensed-photo.jpg',
+      sourceImageUrl: 'https://upload.wikimedia.org/policy-test-licensed-photo.jpg',
+      sourceWidth: 2400,
+      sourceHeight: 1600,
+      copyrightNotice: '© Ada Wikimedia',
+      acquireLicensePage: 'https://commons.wikimedia.org/wiki/File:Lago.jpg',
+      modifications: ['cropped', 'resized', 'converted-to-webp'],
+      restrictions: [...LICENSED_PHOTO_RESTRICTIONS],
+      vision: {
+        ...generated.vision,
+        contains_text: true,
+        is_photograph: true,
+        notes: 'Safe licensed landscape fixture.',
+      },
+      imageUrl: '/images/events/library/policy-test-licensed-photo.webp',
+      category: 'generico',
+      area: 'laghi',
+      season: 'primavera-estate',
+      variant: '02',
+    };
+    const incompletePhoto = {
+      ...validPhoto,
+      assetId: 'policy-test-licensed-photo-incomplete',
+      sha256: 'd'.repeat(64),
+      sourcePageUrl: 'https://commons.wikimedia.org/wiki/File:Policy-test-licensed-photo-incomplete.jpg',
+      sourceImageUrl: 'https://upload.wikimedia.org/policy-test-licensed-photo-incomplete.jpg',
+      imageUrl: '/images/events/library/policy-test-licensed-photo-incomplete.webp',
+      vision: { ...validPhoto.vision },
+    };
+    delete incompletePhoto.vision.contains_recognizable_foreground_person;
+    registry.assets.push(validPhoto, incompletePhoto);
+    registry.assetCount = registry.assets.length;
+    fs.writeFileSync(registryPath, JSON.stringify(registry), 'utf8');
+
+    return run(root, { generated, validPhoto, incompletePhoto });
+  });
 }
 
 describe('published image policy', () => {
@@ -387,42 +456,37 @@ describe('published image policy', () => {
     }
   });
 
-  it.skipIf(SKIP_LIVE_DATA)('accepts a generated event CDN URL only with its valid registry record', () => {
-    const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/event-image-library.json'), 'utf8'));
-    const policy = loadPublishedImagePolicy({ root: ROOT });
-    const record = registry.assets[0];
-    const url = `${IMAGE_CDN_ORIGIN}${record.imageUrl}`;
+  it('accepts a generated event CDN URL only with its valid registry record', () => {
+    withControlledEventLibrary((root, { generated }) => {
+      const policy = loadPublishedImagePolicy({ root, warn: () => {} });
+      const url = `${IMAGE_CDN_ORIGIN}${generated.imageUrl}`;
 
-    expect(policy.registryErrors.some((error) => error.includes('licensed-photo vision gate verdict is missing or rejected'))).toBe(true);
-    expect(policy.check(url, { requireCdn: true })).toMatchObject({
-      valid: true,
-      source: 'generated-registry',
-      path: record.imageUrl,
-    });
-    expect(policy.check(`${IMAGE_CDN_ORIGIN}/images/events/library/not-registered.webp`, { requireCdn: true })).toMatchObject({
-      valid: false,
-      reason: 'missing-generated-record',
+      expect(policy.registryErrors.some((error) => error.includes('licensed-photo vision gate verdict is missing or rejected'))).toBe(true);
+      expect(policy.check(url, { requireCdn: true })).toMatchObject({
+        valid: true,
+        source: 'generated-registry',
+        path: generated.imageUrl,
+      });
+      expect(policy.check(`${IMAGE_CDN_ORIGIN}/images/events/library/not-registered.webp`, { requireCdn: true })).toMatchObject({
+        valid: false,
+        reason: 'missing-generated-record',
+      });
     });
   });
 
-  it.skipIf(SKIP_LIVE_DATA)('accepts a verified licensed photo record through the same CDN gate', () => {
-    const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/event-image-library.json'), 'utf8'));
-    const policy = loadPublishedImagePolicy({ root: ROOT });
-    const record = registry.assets.find((asset) => asset.kind === 'photo'
-      && asset.vision?.contains_recognizable_foreground_person === false);
-    const incomplete = registry.assets.find((asset) => asset.kind === 'photo'
-      && !Object.hasOwn(asset.vision || {}, 'contains_recognizable_foreground_person'));
+  it('accepts a verified licensed photo record through the same CDN gate', () => {
+    withControlledEventLibrary((root, { validPhoto, incompletePhoto }) => {
+      const policy = loadPublishedImagePolicy({ root, warn: () => {} });
 
-    expect(record).toBeDefined();
-    expect(policy.check(`${IMAGE_CDN_ORIGIN}${record.imageUrl}`, { requireCdn: true })).toMatchObject({
-      valid: true,
-      source: 'licensed-photo-registry',
-      path: record.imageUrl,
-    });
-    expect(incomplete).toBeDefined();
-    expect(policy.check(`${IMAGE_CDN_ORIGIN}${incomplete.imageUrl}`, { requireCdn: true })).toMatchObject({
-      valid: false,
-      reason: 'missing-generated-record',
+      expect(policy.check(`${IMAGE_CDN_ORIGIN}${validPhoto.imageUrl}`, { requireCdn: true })).toMatchObject({
+        valid: true,
+        source: 'licensed-photo-registry',
+        path: validPhoto.imageUrl,
+      });
+      expect(policy.check(`${IMAGE_CDN_ORIGIN}${incompletePhoto.imageUrl}`, { requireCdn: true })).toMatchObject({
+        valid: false,
+        reason: 'missing-generated-record',
+      });
     });
   });
 
