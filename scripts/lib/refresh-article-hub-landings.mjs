@@ -28,7 +28,7 @@ import {
 import { CANONICAL_OVERRIDE_FILES } from '../../packages/articles/engine/shared/canonicalOverrideFiles.mjs';
 import { loadArticleRouteRedirects, resolveArticleRoutePath } from '../../packages/articles/engine/shared/articleRouteOwnership.mjs';
 import { loadSwissArticleCanonicalOverrides } from '../../packages/articles/engine/shared/swissArticleCanonicalOverrides.ts';
-import { isArticleLocalePublished } from '../../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, readArticleBodyIds } from '../../packages/articles/engine/shared/articleReaderSource.mjs';
 import {
   hasBlogImageLeak,
   rewriteBlogImageRefs,
@@ -213,6 +213,9 @@ export async function refreshArticleHubLandings(opts) {
     cfg.slugDataFile,
     cfg.slugConst,
   );
+  // Which locales own a body file: a page exists only with its slug AND its
+  // body, so a slug without a body must not get a card either.
+  const bodyIds = readArticleBodyIds(fs, path, path.resolve(rootDir, 'services', 'locales', cfg.bodyDir));
   const normalizedSiteBase = String(siteBase).replace(/\/$/, '');
   const articleRouteMaps = {
     redirects: loadArticleRouteRedirects(
@@ -234,12 +237,12 @@ export async function refreshArticleHubLandings(opts) {
 
   for (const locale of locales) {
     const localeLanding = `${section}/${locale}`;
-    // An article whose translation is not published yet has no page in this
-    // locale: it gets no card and the next one takes its place. An article
-    // with no slug row at all is NOT skipped; it still fails the slug check
-    // below, as before.
+    // An article whose translation is not published yet (no slug, or a slug
+    // without its body) has no page in this locale: it gets no card and the
+    // next one takes its place. An article with no slug row at all is NOT
+    // skipped; it still fails the slug check below, as before.
     const cards = articles
-      .filter((article) => !urlSlugs[article.id] || isArticleLocalePublished(urlSlugs[article.id], locale))
+      .filter((article) => isArticleLocaleEmitted(urlSlugs[article.id], locale, article.id, bodyIds))
       .slice(0, ARTICLE_HUB_CARD_LIMIT);
     const titleById = new Map(
       readArticleSlugs(fs, path, rootDir, locale, cfg.metaPrefix).map(({ slug, title }) => [slug, title]),

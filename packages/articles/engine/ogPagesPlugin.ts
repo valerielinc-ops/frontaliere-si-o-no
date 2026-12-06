@@ -45,7 +45,7 @@ import {
   staticPropertyState,
 } from './shared/seo-entry.mjs';
 export { parseStaticBlogBodySource };
-import { isArticleLocalePageEmitted, isArticleLocalePublished, parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, parseArticleUrlSlugs, readArticleBodyIds } from './shared/articleReaderSource.mjs';
 import {
  ARTICLE_DETAIL_ATF_AD_TEST_VARIANT_RC_KEY,
  ARTICLE_DETAIL_ATF_EXPERIMENT_ID,
@@ -1144,6 +1144,13 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
   );
  }
 
+ // Which locales own a body file, per article id (directory listing, so it
+ // also answers for articles whose body the bounded modes above do not parse:
+ // the related-articles list judges OTHER articles). One availability, one
+ // rule (`isArticleLocaleEmitted`) for the page emission below and for every
+ // link to a page in the related blocks.
+ const bodyIds = readArticleBodyIds(fs, np, np.resolve(rootDir, 'services', 'locales', SECTION.bodyDir));
+
  const blogBodyByLocale = {
  it: parseBlogBodyLocale('it'),
  en: parseBlogBodyLocale('en'),
@@ -1372,8 +1379,9 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  .map(id => entryById.get(id))
  .filter((e): e is typeof entries[number] => Boolean(e))
  // Never link an article that has no page in this locale (translation not
- // published yet): the link would 404 and the id is not a URL.
- .filter(e => isArticleLocalePublished(blogSlugs[e.articleId], locale));
+ // published yet, or a slug without its body): the link would 404 and the id
+ // is not a URL.
+ .filter(e => isArticleLocaleEmitted(blogSlugs[e.articleId], locale, e.articleId, bodyIds));
  const hubItem = buildTopicHubLinkHtml(currentId, locale);
  const crossLinks = source && crossSectionCandidates.length > 0 && ['it', 'en', 'de', 'fr'].includes(locale)
  ? pickCrossSectionRelated(
@@ -1423,11 +1431,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // A locale whose body is missing while the Italian one exists is not
  // published: the page would carry the Italian text under another language's
  // URL (and an hreflang that claims otherwise), so it is not emitted at all.
- const pageEmitted = isArticleLocalePageEmitted(
-  as,
-  Boolean(blogBodyByLocale.it[en.articleId]),
-  Boolean(blogBodyByLocale[l][en.articleId]),
- );
+ const pageEmitted = isArticleLocaleEmitted(locSlugs, l, en.articleId, bodyIds);
  if (bs && pageEmitted) lp[l] = `${localizedArticleSectionPath(bs, l)}/${as}`;
  }
  }

@@ -69,13 +69,20 @@ export interface RenderArticleHubCardsArgs {
   readonly sectionSlug: string;
   /** `''` for IT (served at the root), else `en` / `de` / `fr`. */
   readonly localePrefix: string;
-  /** id → slug for `locale`. Falls back to the id when absent, as the site does. */
+  /**
+   * id → slug for `locale`. An article without a slug has no page in `locale`:
+   * it gets no card, the link is never built on the id.
+   */
   readonly resolveSlug: (id: string) => string | undefined;
   /**
    * False for an article that has no page in `locale` (its translation is not
    * published yet): it gets no card, and the next article takes its place, so
-   * the grid never links a missing page and still shows `limit` cards. Absent =
-   * every article is listed, as before.
+   * the grid never links a missing page and still shows `limit` cards.
+   *
+   * Absent, the default is the slug alone: an article is listed only when
+   * `resolveSlug` gives it a slug. A caller that can tell whether the body
+   * exists should pass the page rule (`isArticleLocaleEmitted`), because a slug
+   * without its body is not a page either.
    */
   readonly hasLocalePage?: (id: string) => boolean;
   /**
@@ -146,10 +153,17 @@ function stripHubMarkdown(value: string): string {
 export function renderArticleHubCards(args: RenderArticleHubCardsArgs): string {
   const { articles, locale, sectionSlug, localePrefix, resolveSlug, resolveMeta, resolveHref, hasLocalePage } = args;
   const limit = args.limit ?? ARTICLE_HUB_CARD_LIMIT;
-  const listed = hasLocalePage ? articles.filter((art) => hasLocalePage(art.id)) : articles;
+  // Safe default: no predicate means "the slug is the page", never "every row
+  // is listed". A card whose locale has no slug is omitted instead of linking
+  // the article id, which is not a URL.
+  const slugOf = (id: string): string | undefined => {
+    const slug = resolveSlug(id);
+    return typeof slug === 'string' && slug.trim().length > 0 ? slug : undefined;
+  };
+  const listed = articles.filter((art) => slugOf(art.id) !== undefined && (!hasLocalePage || hasLocalePage(art.id)));
 
   return listed.slice(0, limit).map((art, idx) => {
-    const artSlug = resolveSlug(art.id) ?? art.id;
+    const artSlug = slugOf(art.id) as string;
     // Trailing slash: the canonical form. The renderer passes both the stable
     // article id and the final path to `resolveMeta`: callers may resolve
     // metadata by id (as the canton renderer does) or by a normalised path (as
