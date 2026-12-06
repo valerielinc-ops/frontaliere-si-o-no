@@ -48,6 +48,7 @@ import {
   TOPIC_INDEX_CANONICAL_PATHS,
 } from '../build-plugins/topicClusterHubsData';
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/paginationNoindexMarker.mjs';
+import { buildCorpusModel } from '../packages/articles/engine/relatedArticlesIndex';
 import { SKIP_LIVE_DATA } from './helpers/live-data';
 
 const SEEDS = TOPIC_CLUSTERS.map((t) => ({ key: t.key, seedText: t.seedText }));
@@ -259,6 +260,26 @@ describe('topic clustering', () => {
     expect(withA).not.toBe(withB);
     expect(withA).not.toContain('b1');
     expect(withB).not.toContain('a1');
+  });
+
+  it('keeps cohesive groups separate across a chain of reciprocal neighbours', () => {
+    const corpus = ['a1', 'a2', 'a3', 'x1', 'x2', 'b1', 'b2', 'b3', 'z1', 'z2']
+      .map((articleId) => ({ articleId, title: '', excerpt: '' }));
+    const similarities = new Map([
+      ['a1:a2', 0.9], ['a1:a3', 0.8], ['a2:a3', 0.8],
+      ['b1:b2', 0.9], ['b1:b3', 0.8], ['b2:b3', 0.8],
+      ['a3:x1', 0.5], ['x1:x2', 0.7], ['b3:x2', 0.5],
+      ['z1:z2', 0.7],
+    ]);
+    // Every nonzero edge is reciprocal under k=4; the chain is not a top-K artefact.
+    const model = {
+      ...buildCorpusModel(corpus),
+      candidatesFor: () => corpus.map(({ articleId }) => articleId),
+      cosine: (a: string, b: string) => similarities.get([a, b].sort().join(':')) ?? 0,
+    };
+    expect(buildTopicComponents(corpus, { model })).toEqual([
+      ['a1', 'a2', 'a3', 'x1'], ['b1', 'b2', 'b3', 'x2'], ['z1', 'z2'],
+    ]);
   });
 
   it('is deterministic under input reordering', () => {
