@@ -1,7 +1,7 @@
 {
   "key": "scandit",
   "label": "Scandit AG",
-  "generatedAt": "2026-12-05T22:10:43.880Z",
+  "generatedAt": "2026-12-06T21:32:34.793Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 2856,
-  "avgDurationMs": 2856,
+  "unchangedCount": 1,
+  "durationMs": 3723,
+  "avgDurationMs": 3723,
   "durationHistory": [
-    2856
+    3723
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "scandit-1ff3bd6dc0de",
       "slug": "senior-backend-engineer-python-piattaforma-di-visione-artificiale-scandit-ag-zurich",
@@ -36,7 +38,7 @@
       "url": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
       "source": "Scandit AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:10:25.606Z",
+      "crawledAt": "2026-12-06T21:32:08.962Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -51,7 +53,6 @@
       "postedDate": "2026-12-02T06:04:53-05:00",
       "postingDateSource": "reported",
       "applyUrl": "https://www.scandit.com/careers/job-description/?gh_jid=8437374",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T15:30:14.961Z",
       "salaryMin": 113500,
       "salaryMax": 172000,
@@ -60,7 +61,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:10:25.606Z",
+      "validThrough": "2027-03-02T21:32:08.962Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -71,7 +72,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
