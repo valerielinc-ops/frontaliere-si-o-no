@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchAllAsanaSpitalJobs } from '../scripts/lib/asana-spital-job-parser.mjs';
 import { fetchAllBalgristJobs } from '../scripts/lib/balgrist-job-parser.mjs';
 import { fetchAllBaloiseJobs } from '../scripts/lib/baloise-job-parser.mjs';
-import { fetchAllBrackAlltronJobs } from '../scripts/lib/brack-alltron-job-parser.mjs';
 import { fetchAllBuehlerJobs } from '../scripts/lib/buehler-job-parser.mjs';
 import { fetchAllClaraspitalJobs } from '../scripts/lib/claraspital-job-parser.mjs';
 import { fetchAllConcaraJobs } from '../scripts/lib/concara-job-parser.mjs';
@@ -37,7 +36,6 @@ const consumers = [
   ['asana-spital', fetchAllAsanaSpitalJobs, true],
   ['balgrist', fetchAllBalgristJobs, false],
   ['baloise', fetchAllBaloiseJobs, false],
-  ['brack-alltron', fetchAllBrackAlltronJobs, false],
   ['buehler', fetchAllBuehlerJobs, false],
   ['claraspital', fetchAllClaraspitalJobs, true],
   ['concara', fetchAllConcaraJobs, false],

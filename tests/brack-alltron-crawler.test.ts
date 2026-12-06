@@ -176,6 +176,52 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
     expect(jobs[0].description).toContain('Abgeschlossene Berufsausbildung.');
   });
 
+  it.each(['valid', 'missing', 'invalid', 'future'] as const)(
+    'takes publication only from the board-matched offer when published_at is %s', async (kind) => {
+      const row = offer(1);
+      const reportedTimestamp = row.published_at.replace(' ', 'T').replace(' UTC', 'Z');
+      const publishedValues = {
+        valid: row.published_at,
+        missing: undefined,
+        invalid: `${new Date().getUTCFullYear()}-02-30 12:00:00 UTC`,
+        future: new Date(Date.now() + 7 * 86_400_000).toISOString()
+          .replace('T', ' ').replace(/\.\d+Z$/, ' UTC'),
+      };
+      // These timestamps cannot prove when the board-matched offer was published.
+      const candidate = {
+        ...row,
+        published_at: publishedValues[kind],
+        created_at: row.published_at,
+        updated_at: row.published_at,
+      };
+      const other = { ...offer(2), title: row.title };
+      const transport = serve(board(1, [row]), { offers: [other, candidate] });
+
+      const jobs = await fetchAllBrackAlltronJobs();
+      expect(jobs).toHaveLength(1);
+      expect(transport).toHaveBeenCalledTimes(2);
+      expect(jobs[0]).toMatchObject({
+        id: 'brack-alltron-recruitee-1',
+        company: 'Brack.Alltron AG',
+        url: row.careers_url,
+      });
+      const expected = kind === 'valid'
+        ? { datePosted: reportedTimestamp, postedDate: reportedTimestamp, postingDateSource: 'reported' }
+        : { datePosted: '', postedDate: '', postingDateSource: 'unknown' };
+      expect(jobs[0]).toMatchObject(expected);
+      expect(Number.isFinite(Date.parse(jobs[0].crawledAt))).toBe(true);
+      const previous = {
+        ...jobs[0],
+        datePosted: reportedTimestamp,
+        postedDate: reportedTimestamp,
+        postingDateSource: 'unknown',
+      };
+      const merged = mergePreserveLocaleData([previous], jobs, { matchKey: brackAlltronMatchKey });
+      expect(merged).toHaveLength(1);
+      expect(merged[0]).toMatchObject(expected);
+    },
+  );
+
   it('uses the offer identity for a renamed link and keeps the existing localized slug', async () => {
     const first = offer(1, 'original');
     serve(board(1, [first]), { offers: [first] });
