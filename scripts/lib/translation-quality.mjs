@@ -102,9 +102,11 @@ function isNumberedListRun(line, leading, inlineMarkers) {
     if (Number.parseInt(literal, 10) !== firstNumber + index || literal.at(-1) !== delimiter) return false;
     if (delimiter !== '.') return true;
     const entry = line.slice(marker.index + marker.length, markers[index + 1]?.index);
-    // «1. bis einschließlich 2. Dezember» and «3. Dezember bis 4. Januar»
-    // have ordinals, but a range separator or month alone is not an entry.
-    return (entry.match(/\p{L}+/gu) || []).some((word) => !DATE_RANGE_WORD_RE.test(word) && !MONTH_WORD_RE.test(word));
+    const words = entry.match(/\p{L}+/gu) || [];
+    // An ordinal followed by a month is a date even if it carries a note.
+    // A span with a shared month can also start with just a range separator.
+    return !MONTH_WORD_RE.test(words[0] || '')
+      && words.some((word) => !DATE_RANGE_WORD_RE.test(word) && !MONTH_WORD_RE.test(word));
   });
 }
 

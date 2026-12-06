@@ -218,6 +218,15 @@ describe('Argos description structure', () => {
     expect(request.text).toBe(source);
   });
 
+  it.each([
+    'Termine: 1. Januar (Frist Ende) und 2. Februar (Beginn)',
+    'Termine: 3. Dezember im Betrieb und 4. Januar im Büro',
+  ])('passes annotated dates to Argos as one translation unit: %s', (source) => {
+    const { request } = buildMopupRequest({ id: 'dates', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(source);
+    expect(runArgosWorker([request]).calls).toEqual([source]);
+  });
+
   it.each(['24. & 31.', '1. & 2.', '1. und 2.'])('keeps the dates %s in the same prose line', (dates) => {
     const text = '• Einsatz am ' + dates + ' Dezember im Betrieb';
     const { request } = buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' });
