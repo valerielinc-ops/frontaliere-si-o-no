@@ -5916,6 +5916,50 @@ function withoutLegalNoticeLines(text, job = {}) {
   }).join('\n');
 }
 
+const EMPLOYER_PORTAL_UI_WORDS = new Set([
+  ...FIELD_LABEL_WORDS,
+  ...FORM_TITLE_FIELD_WORDS,
+  ...ORGANISATION_NOUNS,
+  'navigation', 'navigations', 'navigationen', 'navigazione', 'navigazioni', 'navigateur',
+  'menu', 'menus', 'menue', 'menues', 'hauptnavigation', 'hauptmenu', 'hauptmenue',
+  'menuprincipal', 'menuprincipale', 'field', 'fields', 'label', 'labels', 'feld', 'felder',
+  'champ', 'champs', 'etiquette', 'etiquettes', 'etichetta', 'etichette', 'bezeichnung',
+  'application', 'applications', 'bewerbung', 'bewerbungen', 'candidatura', 'candidature',
+  'candidate', 'candidates', 'candidat', 'candidats', 'candidato', 'candidati', 'applicant', 'applicants',
+  'personal', 'profile', 'profil', 'profilo', 'information', 'informationen', 'informazioni', 'informations',
+]);
+
+function isEmployerIdentityEvidence(value, job = {}) {
+  const line = String(value || '').normalize('NFKC').trim();
+  if (!line || NAVIGATION_TITLE_LINE_RE.test(line) || isStandaloneNextLabel(line) || isFormDateFieldLabel(line)) return false;
+  // Initials joined with an ampersand can be the complete company identity
+  // («A & B»); don't discard them as filler beside a generic application title.
+  if (/(?:^|\s)\p{Lu}\s*&\s*\p{Lu}(?:\s|$)/u.test(line)) return true;
+  const words = normalizeWords(line).split(' ').filter(Boolean);
+  if (!words.length) return false;
+
+  const ownWords = new Set([
+    ...companyIdentityWords(job.company),
+    ...companyLongFormWords(job.company),
+    ...companyShortForms(job.company).flat(),
+    ...(sameEmployerFamily(job.organization, job.company) ? companyIdentityWords(job.organization) : []),
+    ...jobTitleCandidates(job).flatMap(nameWords),
+  ]);
+  if (!words.some((word) => EMPLOYER_PORTAL_UI_WORDS.has(word))) return true;
+
+  // A selected employer or role beside only portal copy and field labels is
+  // not evidence of a second organization. Keep every unfamiliar word so a
+  // real, unrecognized name still reaches the existing fail-closed checks.
+  return words.some((word) => !EMPLOYER_PORTAL_UI_WORDS.has(word)
+    && !ownWords.has(word) && !filler(word) && !NOT_A_NAME.has(word));
+}
+
+function employerIdentityEvidenceText(value, job = {}) {
+  return String(value || '').split(/\r?\n/)
+    .map((line) => isEmployerIdentityEvidence(line, job) ? line : '')
+    .join('\n');
+}
+
 export function namesAnotherEmployer(formText, job = {}, {
   allowPostingLocation = false,
   hostBrandWords = [],
@@ -5941,7 +5985,8 @@ export function namesAnotherEmployer(formText, job = {}, {
   const ours = new Set(identityWords.filter((word) => word.length > 1));
   if (!ours.size) return false;
   const ourKinds = employerKindsOf([...ours]);
-  const text = withoutLegalNoticeLines(formText, job).replace(EMAIL_ADDRESS_RE, ' ');
+  const sourceText = withoutLegalNoticeLines(formText, job).replace(EMAIL_ADDRESS_RE, ' ');
+  const text = employerIdentityEvidenceText(sourceText, job);
   const postingLocationWords = allowPostingLocation
     ? new Set([
       ...nameWords(job.location),
@@ -5994,7 +6039,7 @@ export function namesAnotherEmployer(formText, job = {}, {
   // `formText` starts with the document title when one was observed. A blank
   // first line means the snapshot contains form body only; don't promote its
   // first field label (for example «Numero candidatura») to an employer title.
-  const titleLine = lines[0]
+  const titleLine = sourceText.split(/\r?\n/)[0]?.trim()
     ? lines.find((line) => line && !NAVIGATION_TITLE_LINE_RE.test(line) && !isStandaloneNextLabel(line)) || ''
     : '';
   const titleWordsRaw = titleLine.split(/\s+/u).filter(Boolean);
@@ -6991,15 +7036,18 @@ export function formPostingMatch(formText, job = {}, {
         }),
         // The line and the entity that made the text a conflict, with the reason (one entry per source: the page, each heading).
         conflictLines: () => [formText, ...headingCandidates].flatMap((source) => {
+          const evidenceText = employerIdentityEvidenceText(source, job);
+          if (!evidenceText.trim()) return [];
           const found = {};
-          return namesAnotherEmployer(source, job, {
+          return namesAnotherEmployer(evidenceText, job, {
             allowPostingLocation: true,
             hostBrandWords,
             evidence: found,
           })
             ? [`${found.reason}: «${found.entity}» in «${found.line}»`] : [];
         }),
-        conflictHeadings: () => headingCandidates.filter((heading) => namesAnotherEmployer(heading, job, { allowPostingLocation: true, hostBrandWords })),
+        conflictHeadings: () => headingCandidates.filter((heading) => isEmployerIdentityEvidence(heading, job)
+          && namesAnotherEmployer(heading, job, { allowPostingLocation: true, hostBrandWords })),
       });
     }
     return 'mismatch';

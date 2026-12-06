@@ -32,6 +32,52 @@ describe('a line the vocabulary does not know is not another employer', () => {
     }
   });
 
+  it.each([
+    ['EN navigation', 'ACME Navigation'],
+    ['EN employer label', 'Employer Acme'],
+    ['EN region label', 'Acme Region'],
+    ['DE employer label', 'Arbeitgeber ACME'],
+    ['DE name label', 'ACME Vorname'],
+    ['FR employer label', 'Employeur Acme'],
+    ['FR accented field label', 'ACME Région'],
+    ['IT employer label', 'Datore ACME'],
+    ['IT field label', 'ACME Regione'],
+    ['bullet-prefixed label', '• Employer ACME'],
+  ])('does not treat %s as employer identity', (_name, row) => {
+    const job = { company: 'Acme', title: 'Engineer' };
+    const url = 'https://jobs.example.test/jobs/engineer/';
+    const evidence: Record<string, string> = {};
+    expect(namesAnotherEmployer(row, job, { evidence })).toBe(false);
+    expect(evidence).toEqual({});
+    expect(formPostingMatch(`${row}\nEngineer`, job, {
+      pageUrl: url,
+      postingUrl: url,
+      postingMatched: true,
+      pageHeading: 'Engineer',
+      pageHeadings: ['Engineer'],
+    })).toBe('match');
+  });
+
+  it('keeps real organization evidence and reports only that line', () => {
+    const job = { company: 'Acme', title: 'Engineer' };
+    const url = 'https://jobs.example.test/jobs/engineer/';
+    const diagnostics: Record<string, any> = {};
+    const form = ['Bewerbung bei Siemens AG', 'Acme Navigation', 'Engineer'].join('\n');
+    expect(formPostingMatch(form, job, {
+      pageUrl: url,
+      postingUrl: url,
+      postingMatched: true,
+      pageHeading: 'Engineer',
+      pageHeadings: ['Engineer'],
+      diagnostics,
+    })).toBe('mismatch');
+    expect(diagnostics.inputs.conflictLines).toEqual([
+      'placement_preposition: «Siemens AG» in «Bewerbung bei Siemens AG»',
+    ]);
+    expect(namesAnotherEmployer('Other Employer', job)).toBe(true);
+    expect(namesAnotherEmployer('Acme Partners', job)).toBe(true);
+  });
+
   it('binds the agency posting page whose document title is only navigation words', () => {
     const pageUrl = 'https://www.sta.example/stellen/metallbauer-in-zuerich-dauerstelle-1/';
     const heading = staJob.title;
