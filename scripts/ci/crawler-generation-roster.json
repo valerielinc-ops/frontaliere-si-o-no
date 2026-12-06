@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 715,
+  "crawlerCount": 720,
   "groups": {
     "10": [
       "atec-personal",
@@ -278,6 +278,7 @@
       "etavis",
       "hofweissbad",
       "huber-suhner",
+      "jobmatchpro-ch",
       "kanton-zuerich",
       "kantonsspital-uri",
       "klinik-schloss-mammern",
@@ -303,6 +304,7 @@
       "alpiq",
       "bucher-suter",
       "convit-holding",
+      "corealis-consulting-ag",
       "cseb",
       "csl-behring",
       "forel-klinik",
@@ -338,6 +340,7 @@
       "arxada",
       "bcvs",
       "buergenstock-hotels",
+      "climeco-ch",
       "clinique-de-la-plaine",
       "csem",
       "georg-fischer",
@@ -367,6 +370,7 @@
     "21": [
       "ardian",
       "beekeeper",
+      "bernertagesschulen-ch",
       "bps-suisse",
       "cambiavalute",
       "clinique-le-noirmont",
@@ -398,6 +402,7 @@
       "vtg"
     ],
     "22": [
+      "4-b-ch",
       "alcon",
       "ariston-group",
       "bachtelen",
@@ -771,6 +776,7 @@
   },
   "primarySlices": {
     "1a-hunkeler": "data/jobs/by-crawler/1a-hunkeler.json",
+    "4-b-ch": "data/jobs/by-crawler/4-b-ch.json",
     "a-group": "data/jobs/by-crawler/a-group.json",
     "a2nails-ch": "data/jobs/by-crawler/a2nails-ch.json",
     "aarreha-schinznach": "data/jobs/by-crawler/aarreha-schinznach.json",
@@ -849,6 +855,7 @@
     "berit-klinik": "data/jobs/by-crawler/berit-klinik.json",
     "berner-klinik-montana": "data/jobs/by-crawler/berner-klinik-montana.json",
     "berner-montage": "data/jobs/by-crawler/berner-montage.json",
+    "bernertagesschulen-ch": "data/jobs/by-crawler/bernertagesschulen-ch.json",
     "bethesda-spital": "data/jobs/by-crawler/bethesda-spital.json",
     "bitfinex": "data/jobs/by-crawler/bitfinex.json",
     "bkw": "data/jobs/by-crawler/bkw.json",
@@ -903,6 +910,7 @@
     "claraspital": "data/jobs/by-crawler/claraspital.json",
     "clariant": "data/jobs/by-crawler/clariant.json",
     "clienia-ag": "data/jobs/by-crawler/clienia-ag.json",
+    "climeco-ch": "data/jobs/by-crawler/climeco-ch.json",
     "climeworks": "data/jobs/by-crawler/climeworks.json",
     "clinica-hildebrand": "data/jobs/by-crawler/clinica-hildebrand.json",
     "clinica-holistica-engiadina": "data/jobs/by-crawler/clinica-holistica-engiadina.json",
@@ -930,6 +938,7 @@
     "coop-ticino": "data/jobs/by-crawler/coop-ticino.json",
     "coopers": "data/jobs/by-crawler/coopers.json",
     "cordenpharma": "data/jobs/by-crawler/cordenpharma.json",
+    "corealis-consulting-ag": "data/jobs/by-crawler/corealis-consulting-ag.json",
     "corner-banca": "data/jobs/by-crawler/corner-banca.json",
     "creditx-ch": "data/jobs/by-crawler/creditx-ch.json",
     "croix-rouge-fribourgeoise": "data/jobs/by-crawler/croix-rouge-fribourgeoise.json",
@@ -1106,6 +1115,7 @@
     "ipw": "data/jobs/by-crawler/ipw.json",
     "jensen-ag": "data/jobs/by-crawler/jensen-ag.json",
     "jobdoor-ch": "data/jobs/by-crawler/jobdoor-ch.json",
+    "jobmatchpro-ch": "data/jobs/by-crawler/jobmatchpro-ch.json",
     "josef-mueller": "data/jobs/by-crawler/josef-mueller.json",
     "jsafrasarasin": "data/jobs/by-crawler/jsafrasarasin.json",
     "julius-baer": "data/jobs/by-crawler/julius-baer.json",
@@ -1486,5 +1496,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:812d81140e077a6b616159ec00e207d456854437bab6812ea049988b807a9830"
+  "digest": "sha256:922250ee7d788cfc340b68ef10ab46f9e2cfa48b1fa16f6e2cc6f71757640a0b"
 }
