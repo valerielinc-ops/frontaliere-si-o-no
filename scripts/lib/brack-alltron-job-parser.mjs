@@ -4,6 +4,9 @@ import { normalizeSpace, slugify, stripHtml } from './crawler-template.mjs';
 import { guessCategory } from './dedicated-crawler-common.mjs';
 import { readAttr, scanMarkupTags } from './html-attr.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
+import { resolveReportedPostingDate } from './job-posting-date.mjs';
+import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
+import { mapPool } from './prospector/polite-fetch.mjs';
 import { findSwissRecruiteeLocation } from './recruitee-country-guard.mjs';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { normalizeCantonCode } from './target-swiss-locations.mjs';
@@ -14,6 +17,7 @@ export const BRACK_ALLTRON_COMPANY_DOMAIN = 'brack.ch';
 
 const BOARD_URL = 'https://brackalltron.ch/jobs/_list';
 const RECRUITEE_ORIGIN = 'https://brackalltronag.recruitee.com';
+const RECRUITEE_ID_PREFIX = `${BRACK_ALLTRON_KEY}-recruitee-`;
 const CORPORATE_DOMAINS = ['brack.ch', 'brackalltron.ch', 'alltron.ch', 'competec.ch'];
 const EMPLOYMENT_TYPES = {
   fulltime_permanent: 'FULL_TIME',
@@ -100,17 +104,36 @@ async function fetchBoard(limit) {
   return { total, paths };
 }
 
-function hasHistoricalSourcePostingDate(existingJobs, id) {
-  return existingJobs.some((job) => {
-    if (job?.id !== id || job?.companyKey !== BRACK_ALLTRON_KEY || job?.postingDateSource !== 'reported') {
-      return false;
-    }
-    return [job.datePosted, job.postedDate]
-      .some((storedDate) => sourcePostingDateFields(storedDate).postingDateSource === 'reported');
-  });
+function historicalSourcePostingDate(existingJobs, id) {
+  const dates = new Set(existingJobs
+    .filter((job) => job?.companyKey === BRACK_ALLTRON_KEY && brackAlltronMatchKey(job) === id)
+    .map((job) => resolveReportedPostingDate(job))
+    .filter(Boolean));
+  return dates.size === 1 ? dates.values().next().value : null;
 }
 
-function buildJob(offer, path, existingJobs) {
+async function fetchPagePostingDate(job) {
+  const response = await fetchSource(job.url, 'text/html');
+  if (response.url !== job.url) return null;
+  const html = await response.text();
+  // Recruitee's live JobPosting declares its ID and title but omits `url`.
+  // The actual response URL and the canonical link attest which offer it describes.
+  const canonicals = scanMarkupTags(html).filter((tag) => tag.name === 'link' && !tag.closing
+    && readAttr(tag.raw, 'rel').toLowerCase().split(/\s+/).includes('canonical'));
+  if (canonicals.length !== 1 || httpsUrl(readAttr(canonicals[0].raw, 'href'))?.href !== job.url) return null;
+  const nodes = extractJobPostingNodes(html).filter((node) => {
+    const types = [node['@type']].flat();
+    const nativeId = node.identifier?.value;
+    return types.some((type) => type === 'JobPosting' || type === 'https://schema.org/JobPosting')
+      && (typeof nativeId === 'number' || typeof nativeId === 'string')
+      && `${RECRUITEE_ID_PREFIX}${nativeId}` === job.id
+      && typeof node.title === 'string' && normalizeSpace(node.title).normalize('NFC') === job.title.normalize('NFC')
+      && (node.url === undefined || httpsUrl(node.url)?.href === job.url);
+  });
+  return nodes.length === 1 ? sourcePostingDateFields(nodes[0].datePosted).datePosted : null;
+}
+
+function buildJob(offer, path) {
   const id = offer?.id;
   const applyUrl = httpsUrl(offer?.careers_apply_url);
   if (!Number.isSafeInteger(id) || id < 1 || offer.company_name !== BRACK_ALLTRON_COMPANY_NAME
@@ -138,10 +161,7 @@ function buildJob(offer, path, existingJobs) {
     ? offer.published_at.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) UTC$/, '$1T$2Z')
     : '';
   const postingDates = sourcePostingDateFields(publishedAt);
-  const jobId = `${BRACK_ALLTRON_KEY}-recruitee-${id}`;
-  if (postingDates.postingDateSource !== 'reported' && !hasHistoricalSourcePostingDate(existingJobs, jobId)) {
-    throw new Error(`Brack.Alltron source snapshot has no valid published_at for ${path}`);
-  }
+  const jobId = `${RECRUITEE_ID_PREFIX}${id}`;
   return {
     id: jobId,
     slug,
@@ -198,13 +218,22 @@ export async function fetchAllBrackAlltronJobs({ existingJobs = [] } = {}) {
   for (const offer of data.offers) {
     const path = detailPath(offer?.careers_url);
     if (!boardPaths.has(path)) continue;
-    const job = buildJob(offer, path, existingJobs);
+    const job = buildJob(offer, path);
     if (jobs.has(path) || ids.has(job.id)) throw new Error('Brack.Alltron duplicate Recruitee offer identity');
     jobs.set(path, job);
     ids.add(job.id);
   }
   if (jobs.size !== board.total) throw new Error('Brack.Alltron Recruitee feed does not cover the official board');
 
+  const ordered = board.paths.map((path) => jobs.get(path));
+  const missingDates = ordered.filter((job) => job.postingDateSource !== 'reported');
+  // Optional detail reads use a bounded pool. A detail outage leaves the
+  // verified listing intact, with stored source proof or unknown provenance.
+  const pageDates = await mapPool(missingDates, 4, fetchPagePostingDate);
+  for (const [index, job] of missingDates.entries()) {
+    const date = pageDates[index] || historicalSourcePostingDate(existingJobs, job.id);
+    Object.assign(job, sourcePostingDateFields(date));
+  }
   // A verified zero still follows the standard runner's empty-source guard.
-  return board.paths.map((path) => jobs.get(path));
+  return ordered;
 }

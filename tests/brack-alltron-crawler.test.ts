@@ -10,6 +10,7 @@ import {
 import { restoreExistingSlugIdentity, slugify } from '../scripts/lib/crawler-template.mjs';
 import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from '../scripts/lib/job-match-key.mjs';
+import { resolveSchemaPostingDate } from '../scripts/lib/job-posting-date.mjs';
 
 describe('Brack.Alltron AG crawler parser', () => {
   // ── Constants ──
@@ -129,11 +130,28 @@ function board(total: number, offers: ReturnType<typeof offer>[]) {
     </ul>`;
 }
 
-function serve(first: string, feed: unknown, expanded = first) {
+function detail(row: ReturnType<typeof offer>, changes: Record<string, unknown> = {}, options: {
+  canonical?: string; responseUrl?: string; ambiguous?: boolean;
+} = {}) {
+  const node = {
+    '@context': 'https://schema.org', '@type': 'JobPosting',
+    identifier: { '@type': 'PropertyValue', value: row.id },
+    title: row.title, datePosted: row.published_at.slice(0, 10), ...changes,
+  };
+  const jsonLd = options.ambiguous ? { '@graph': [node, { ...node, datePosted: '2021-11-12' }] } : node;
+  const response = new Response(`<head><link rel="canonical" href="${options.canonical || row.careers_url}">
+    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script></head>`);
+  Object.defineProperty(response, 'url', { value: options.responseUrl || row.careers_url });
+  return response;
+}
+
+function serve(first: string, feed: unknown, expanded = first, details = new Map<string, Response>()) {
   const mockFetch = vi.fn(async (input: string) => {
     if (input === `${tenant}/api/offers/`) {
       return feed instanceof Response ? feed : Response.json(feed);
     }
+    const page = details.get(input);
+    if (page) return page;
     const url = new URL(input);
     if (url.origin !== 'https://brackalltron.ch' || url.pathname !== '/jobs/_list') {
       throw new Error(`Unexpected request for ${input}`);
@@ -177,7 +195,7 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
   });
 
   it.each(['valid', 'missing', 'invalid', 'future'] as const)(
-    'uses only a valid board-matched published_at for a new offer (%s)', async (kind) => {
+    'uses the feed date or a verified board-matched JSON-LD date for a new offer (%s)', async (kind) => {
       const row = offer(1);
       const reportedTimestamp = row.published_at.replace(' ', 'T').replace(' UTC', 'Z');
       const publishedValues = {
@@ -195,37 +213,33 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
         updated_at: row.published_at,
       };
       const other = { ...offer(2), title: row.title };
-      const transport = serve(board(1, [row]), { offers: [other, candidate] });
-
-      if (kind !== 'valid') {
-        await expect(fetchAllBrackAlltronJobs()).rejects.toThrow('no valid published_at');
-        expect(transport).toHaveBeenCalledTimes(2);
-        return;
-      }
-
+      const listing = board(1, [row]);
+      const transport = serve(listing, { offers: [other, candidate] }, listing, new Map([[row.careers_url, detail(row)]]));
       const jobs = await fetchAllBrackAlltronJobs();
-      expect(transport).toHaveBeenCalledTimes(2);
+      expect(transport).toHaveBeenCalledTimes(kind === 'valid' ? 2 : 3);
+      if (kind !== 'valid') expect(transport.mock.calls.at(-1)?.[0]).toBe(row.careers_url);
+      const expectedDate = kind === 'valid' ? reportedTimestamp : reportedTimestamp.slice(0, 10);
       expect(jobs).toHaveLength(1);
       expect(jobs[0]).toMatchObject({
         id: 'brack-alltron-recruitee-1',
         company: 'Brack.Alltron AG',
         url: row.careers_url,
-        datePosted: reportedTimestamp,
-        postedDate: reportedTimestamp,
+        datePosted: expectedDate,
+        postedDate: expectedDate,
         postingDateSource: 'reported',
       });
       expect(Number.isFinite(Date.parse(jobs[0].crawledAt))).toBe(true);
     },
   );
 
-  it('keeps a known offer when published_at is missing only if its exact stored source date is valid', async () => {
+  it('emits the exact stored reported date when no source date is recoverable on the page', async () => {
     const row = offer(1);
     const reportedTimestamp = row.published_at.replace(' ', 'T').replace(' UTC', 'Z');
     const previous = {
       id: 'brack-alltron-recruitee-1',
       companyKey: BRACK_ALLTRON_KEY,
       company: 'Brack.Alltron AG',
-      url: row.careers_url,
+      url: `${tenant}/o/previous-slug`,
       datePosted: reportedTimestamp,
       postedDate: reportedTimestamp,
       postingDateSource: 'reported',
@@ -239,7 +253,7 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
     serve(board(1, [row]), { offers: [candidate] });
 
     const [fresh] = await fetchAllBrackAlltronJobs({ existingJobs: [previous] });
-    expect(fresh).toMatchObject({ datePosted: '', postedDate: '', postingDateSource: 'unknown' });
+    expect(fresh).toMatchObject({ datePosted: reportedTimestamp, postedDate: reportedTimestamp, postingDateSource: 'reported' });
 
     const merged = mergePreserveLocaleData([previous], [fresh], { matchKey: brackAlltronMatchKey });
     expect(merged).toHaveLength(1);
@@ -249,6 +263,37 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
       postingDateSource: 'reported',
     });
   });
+
+  it.each(['native ID', 'title', 'response URL', 'canonical URL', 'JSON-LD URL', 'date', 'ambiguous'])(
+    'leaves publication unknown if the detail has an invalid %s without dropping the listing', async (kind) => {
+      const row = offer(1);
+      const other = offer(2);
+      const listing = board(2, [row, other]);
+      const changes = {
+        ...(kind === 'native ID' ? { identifier: { value: other.id } } : {}),
+        ...(kind === 'title' ? { title: other.title } : {}),
+        ...(kind === 'JSON-LD URL' ? { url: other.careers_url } : {}),
+        ...(kind === 'date' ? { datePosted: '2022-02-31' } : {}),
+      };
+      const page = detail(row, changes, {
+        ...(kind === 'response URL' ? { responseUrl: other.careers_url } : {}),
+        ...(kind === 'canonical URL' ? { canonical: other.careers_url } : {}),
+        ambiguous: kind === 'ambiguous',
+      });
+      const candidate = { ...row, published_at: undefined, created_at: row.published_at, updated_at: row.published_at };
+      serve(listing, { offers: [candidate, other] }, listing, new Map([[row.careers_url, page]]));
+      const jobs = await fetchAllBrackAlltronJobs({ existingJobs: [
+        { id: 'brack-alltron-recruitee-1', companyKey: BRACK_ALLTRON_KEY, url: 'https://foreign.example/o/offerta-1', postingDateSource: 'reported', datePosted: row.published_at.slice(0, 10) },
+        { id: 'brack-alltron-recruitee-2', companyKey: BRACK_ALLTRON_KEY, url: other.careers_url, postingDateSource: 'reported', datePosted: row.published_at.slice(0, 10) },
+        { id: 'brack-alltron-recruitee-1', companyKey: 'other', url: row.careers_url, postingDateSource: 'reported', datePosted: row.published_at.slice(0, 10) },
+        { id: 'brack-alltron-recruitee-1', companyKey: BRACK_ALLTRON_KEY, url: row.careers_url, postingDateSource: 'unknown', datePosted: row.published_at.slice(0, 10) },
+      ] });
+      expect(jobs).toHaveLength(2);
+      expect(jobs[0]).toMatchObject({ datePosted: '', postedDate: '', postingDateSource: 'unknown' });
+      expect(resolveSchemaPostingDate(jobs[0])).toMatchObject({ provenance: 'observed', value: jobs[0].crawledAt });
+      expect(jobs[1].postingDateSource).toBe('reported');
+    },
+  );
 
   it('uses the offer identity for a renamed link and keeps the existing localized slug', async () => {
     const first = offer(1, 'original');
