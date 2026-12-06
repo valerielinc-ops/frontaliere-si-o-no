@@ -104128,6 +104128,524 @@
           "notes": "Generic synthetic editorial illustration of a ballot box and blank voting papers; no people, text, or logos."
         }
       }
+    },
+    "generated:article-argovia-uso-gomma-polizia": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-06T00:41:25.539Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-06",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-argovia-uso-gomma-polizia",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "8999539bc29741c02661b6bc8eefc03a5fe50d8afa862a67eb91818463ef186f",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "44cb3dfc497d5143a2db7dadf5b5db06c439cb298841edf53a06d71fc6e46434",
+        "bytes": 60142,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-06T00:41:25.539Z",
+        "verifiedAt": "2026-12-06T00:41:32.744Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-argovia-uso-gomma-polizia.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic still life of a launcher beside a case; no people, readable text, logos, or specific-event cues."
+        }
+      }
+    },
+    "generated:article-foreste-friburghesi-sicurezza-rischi": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-06T02:04:12.717Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-06",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-foreste-friburghesi-sicurezza-rischi",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "1eeb316225a8ff6712bd57137674a9b7d97e9963efcc81d8b6d89330db7c75ab",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "106eb032463a31b3aedb8108a46369e63368c062a5115343625298edce904acc",
+        "bytes": 214254,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-06T02:04:12.717Z",
+        "verifiedAt": "2026-12-06T02:04:24.250Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-foreste-friburghesi-sicurezza-rischi.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic forest scene with a woodland path and bench; no text, logos, people, or specific event."
+        }
+      }
+    },
+    "generated:article-glarona-fattorie-calo": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-06T01:30:12.644Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-06",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-glarona-fattorie-calo",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "dd9949ba4c8696d423fe4f6c2b5e4e4a7afc6197c70ce7ddacd4d6956f9f5194",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "d71a5eac52b9cffb143a1b45c31974510f7f52d6ba122d16f189e261a8bd6a36",
+        "bytes": 199802,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-06T01:30:12.644Z",
+        "verifiedAt": "2026-12-06T01:30:21.138Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-glarona-fattorie-calo.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic illustration of a farm in an alpine landscape; no visible text, logos, or people."
+        }
+      }
+    },
+    "generated:article-hess-ortopedia-ospedali-fmi": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-06T00:47:01.626Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-06",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-hess-ortopedia-ospedali-fmi",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "2ba43d7aa256f064c7390df249c4ec4cbb75685332a9723d119c173a9694fbeb",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "f6e25055d8af2f7d36d406333d0b20b0748513866b0684df1326f5c1432ef63b",
+        "bytes": 162066,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-06T00:47:01.626Z",
+        "verifiedAt": "2026-12-06T00:47:13.898Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-hess-ortopedia-ospedali-fmi.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic hospital exterior illustration; no visible text, logos, people, or specific event."
+        }
+      }
+    },
+    "generated:article-iniziativa-amministrazione-appenzello": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-06T01:10:00.607Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-06",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-iniziativa-amministrazione-appenzello",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "6cb05ef9dc61a051967a48cd0139829ea2e0cf086b8570cdf9e3dfe37d32c238",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "b249b740af6a84c26c8334c06f1ba525c57acc8af55ff06e4d91e985b5b2aaf5",
+        "bytes": 182048,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-06T01:10:00.607Z",
+        "verifiedAt": "2026-12-06T01:10:11.849Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-iniziativa-amministrazione-appenzello.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic, photorealistic illustration of a traditional Swiss administrative-style building; no visible text, logos, people, or specific event."
+        }
+      }
+    },
+    "generated:article-thielle-pfas-lucci-siluri": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-06T03:16:04.000Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-06",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-thielle-pfas-lucci-siluri",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "27f507e6ab8ba59b7fc7b47c1f197930015b91e10b49b5eca7a9408a6863c528",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "0d07d9eeb4539ebf06fe00d9ea76d77009917e9f48427e5d5e2b559ec4e8daca",
+        "bytes": 180252,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-06T03:16:04.000Z",
+        "verifiedAt": "2026-12-06T03:16:15.966Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-thielle-pfas-lucci-siluri.webp",
+        "area": "Swiss border region",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic river scene with visible fish; no text, logos, people, or signs."
+        }
+      }
+    },
+    "generated:article-ticino-deduzioni-figli-gennaio": {
+      "source": "generated-provider",
+      "commons": {
+        "title": "Generated editorial illustration",
+        "pageUrl": "https://openai.com/policies/terms-of-use/",
+        "width": 1200,
+        "height": 675,
+        "revision": "2026-12-06T08:40:43.574Z"
+      },
+      "author": {
+        "text": "frontaliereticino.ch",
+        "name": "frontaliereticino.ch",
+        "url": null,
+        "type": "Organization"
+      },
+      "attribution": null,
+      "licence": {
+        "name": "Generated media — provider terms apply",
+        "family": "other-attribution",
+        "attributionRequired": true,
+        "url": "https://openai.com/policies/terms-of-use/"
+      },
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "fetchedAt": "2026-12-06",
+      "generated": {
+        "schema": 1,
+        "assetId": "article-ticino-deduzioni-figli-gennaio",
+        "kind": "generated",
+        "provider": "openai-codex",
+        "model": "gpt-image-2",
+        "executorModel": "gpt-6-luna",
+        "promptVersion": "frontaliereticino.generated-image-policy.v1",
+        "promptHash": "84ae19f85d2e89a08d25c8bcb8b96cf1cb43516e4912afff339513f24e50fdc2",
+        "license": "generated-provider",
+        "licenseUrl": "https://openai.com/policies/terms-of-use/",
+        "credit": "frontaliereticino.ch",
+        "sha256": "f7cd15a9ea3ae70daca63d0261d58c0efcf6cfc0d0225bc4e6b0737348221468",
+        "bytes": 110192,
+        "width": 1200,
+        "height": 675,
+        "format": "webp",
+        "generatedAt": "2026-12-06T08:40:43.574Z",
+        "verifiedAt": "2026-12-06T08:40:55.354Z",
+        "restrictions": [
+          "illustrative-only",
+          "no-real-recognizable-foreground-person",
+          "no-public-figure-face",
+          "no-logo-brand-or-text",
+          "no-specific-real-event-photojournalism"
+        ],
+        "scope": "article-hero",
+        "imageUrl": "/images/blog/article-ticino-deduzioni-figli-gennaio.webp",
+        "area": "Ticino e pendolarismo transfrontaliero",
+        "season": "all seasons",
+        "variant": "article hero",
+        "vision": {
+          "ok": true,
+          "contains_text": false,
+          "contains_logo": false,
+          "contains_recognizable_face": false,
+          "contains_recognizable_foreground_person": false,
+          "looks_like_specific_real_event": false,
+          "is_photograph": false,
+          "is_topic_relevant": true,
+          "notes": "Generic synthetic fiscal still life with a folder and papers beside a window overlooking a Ticino-like town; no readable text, logos, or people."
+        }
+      }
     }
   },
   "covers": {
@@ -146099,6 +146617,34 @@
     },
     "article-voto-federale-iniziative-referendum": {
       "file": "generated:article-voto-federale-iniziative-referendum",
+      "modified": "resized"
+    },
+    "article-argovia-uso-gomma-polizia": {
+      "file": "generated:article-argovia-uso-gomma-polizia",
+      "modified": "resized"
+    },
+    "article-foreste-friburghesi-sicurezza-rischi": {
+      "file": "generated:article-foreste-friburghesi-sicurezza-rischi",
+      "modified": "resized"
+    },
+    "article-glarona-fattorie-calo": {
+      "file": "generated:article-glarona-fattorie-calo",
+      "modified": "resized"
+    },
+    "article-hess-ortopedia-ospedali-fmi": {
+      "file": "generated:article-hess-ortopedia-ospedali-fmi",
+      "modified": "resized"
+    },
+    "article-iniziativa-amministrazione-appenzello": {
+      "file": "generated:article-iniziativa-amministrazione-appenzello",
+      "modified": "resized"
+    },
+    "article-thielle-pfas-lucci-siluri": {
+      "file": "generated:article-thielle-pfas-lucci-siluri",
+      "modified": "resized"
+    },
+    "article-ticino-deduzioni-figli-gennaio": {
+      "file": "generated:article-ticino-deduzioni-figli-gennaio",
       "modified": "resized"
     }
   }

@@ -13784,6 +13784,9 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.tutela-maternita-contributi-svizzeri.title': 'Kassationsgerichtshof schützt Mutterschaft mit Schweizer Beiträgen',
     'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'Die Entscheidung Nr. 2204, die am 2. Februar 2026 hinterlegt wurde, stellt klar, dass das italienische Mutterschaftsgeld unter bestimmten Voraussetzungen auch Arbeitnehmerinnen zustehen kann, die in Italien wohnen und ausschließlich in der Schweiz beschäftigt sind.',
     'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.ticino-deduzioni-figli-gennaio.title': 'Tessin streicht ab Januar die Kinderabzüge',
+    'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno berichtet, dass der Kanton Tessin ab Januar die Kinderabzüge streicht; die Überschrift nennt weder das Jahr noch Beträge oder den betroffenen Personenkreis.',
+    'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaDe;

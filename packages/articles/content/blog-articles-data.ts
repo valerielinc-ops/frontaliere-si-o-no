@@ -48913,6 +48913,17 @@ const RAW_ARTICLES_CHUNK_19: Article[] = [
  authorSlug: 'redazione',
  authorName: 'Redazione Frontaliere Ticino',
  },
+ {
+ id: 'ticino-deduzioni-figli-gennaio',
+ category: 'fiscale',
+ date: '2026-12-06T08:40:56.646Z',
+ image: '/images/blog/article-ticino-deduzioni-figli-gennaio.webp',
+ hasCalculator: true,
+ articleType: 'news',
+ canton: ['TI'],
+ authorSlug: 'marco-ferrari',
+ authorName: 'Marco Ferrari',
+ },
 ];
 
 const RAW_ARTICLES: Article[] = [
