@@ -24,7 +24,6 @@ import { crawledAtFromObservation } from './source-crawl-observation.mjs';
 
 const HQ = getCompanyDefaults('citta-di-lugano');
 const CITTA_DI_LUGANO_CONCORSI_URL = 'https://www.lugano.ch/la-mia-citta/amministrazione/albo-comunale/concorsi.html';
-const GENERIC_LUGANO_APPLY_PATH = '/it/services/3';
 const ITALIAN_MONTHS = Object.freeze({
   gennaio: 1,
   febbraio: 2,
@@ -40,20 +39,20 @@ const ITALIAN_MONTHS = Object.freeze({
   dicembre: 12,
 });
 
-function isGenericLuganoApplyUrl(value = '') {
+function officialCompetitionDocumentUrl(value = '') {
   try {
-    const url = new URL(String(value || '').trim());
-    return url.hostname.toLowerCase() === 'egov.lugano.ch'
-      && url.pathname.replace(/\/+$/, '') === GENERIC_LUGANO_APPLY_PATH;
+    const url = new URL(decodeHTML(String(value || '').trim()), CITTA_DI_LUGANO_CONCORSI_URL);
+    if (url.protocol !== 'https:' || !['lugano.ch', 'www.lugano.ch'].includes(url.host)) return '';
+    // The CMS names current files Allegato1.pdf. The unid identifies the
+    // competition document. Older links use a unique filename in the path.
+    if (/\/downloadConcorsi$/i.test(url.pathname)
+      && /^[a-z0-9]+$/i.test(url.searchParams.get('unid') || '')
+      && /\.pdf$/i.test(url.searchParams.get('name') || '')) return url.href;
+    if (/\/downloadConcorsi\/[^/]+\.pdf$/i.test(url.pathname)) return url.href;
   } catch {
-    return false;
+    // Malformed source URL.
   }
-}
-
-function firstJobSpecificLuganoUrl(...values) {
-  return values
-    .map((value) => String(value || '').trim())
-    .find((value) => value && /^https:\/\//i.test(value) && !isGenericLuganoApplyUrl(value)) || '';
+  return '';
 }
 
 /* ── Text helpers ──────────────────────────────────────────── */
@@ -156,7 +155,7 @@ function extractListingContent(html = '') {
  *   - Job titles in <strong> or <h3>/<h4> tags within list items
  *   - Deadline dates with "Scadenza" label
  *   - PDF links to capitolati (downloadConcorsi paths)
- *   - Application links to egov.lugano.ch
+ *   - The common eGov application links do not identify competitions
  */
 export function parseListingPage(html) {
   if (!html || typeof html !== 'string') return [];
@@ -172,9 +171,13 @@ export function parseListingPage(html) {
   // regex closes at the first nested </li> and loses the vacancy container.
   for (const liHtml of extractTopLevelListItems(listingHtml)) {
     const visibleText = stripHtml(liHtml);
-    if (/\bscadenza\b/i.test(visibleText) && /downloadConcorsi|\.pdf\b/i.test(liHtml)) {
-      listingEvidenceCount += 1;
-    }
+    const pdfUrl = [...liHtml.matchAll(/<a\b[^>]*\shref\s*=\s*["']([^"']+)["']/gi)]
+      .map(([, href]) => officialCompetitionDocumentUrl(href))
+      .find(Boolean);
+    // eGov routes observed on the listing lead to the common application
+    // service. The official document is the per-competition handoff.
+    if (!pdfUrl) continue;
+    listingEvidenceCount += 1;
 
     // The CMS used to wrap titles in <strong>; the current page renders the
     // same vacancy cards as plain text (and may use a heading/span instead).
@@ -193,57 +196,31 @@ export function parseListingPage(html) {
     // Extract deadline
     const deadline = parseSwissDate(visibleText);
 
-    // Extract PDF URL (capitolato)
-    const pdfMatch = liHtml.match(/href\s*=\s*["']([^"']*downloadConcorsi[^"']*)["']/i)
-      || liHtml.match(/href\s*=\s*["']([^"']*\.pdf[^"']*)["']/i);
-    let pdfUrl = '';
-    if (pdfMatch) {
-      try {
-        pdfUrl = new URL(decodeHTML(pdfMatch[1]), CITTA_DI_LUGANO_CONCORSI_URL).href;
-      } catch { /* malformed source URL — leave the listing without a PDF handoff */ }
-    }
-
-    // Extract application URL
-    const applyMatch = liHtml.match(/href\s*=\s*["'](https?:\/\/egov\.lugano\.ch[^"']*)["']/i);
-    const linkedApplyUrl = applyMatch ? applyMatch[1] : '';
-    const applyUrl = firstJobSpecificLuganoUrl(linkedApplyUrl, pdfUrl);
-
-    // A generic e-government service page is not a vacancy handoff. Keep the
-    // record only when the listing exposes a job-specific official document or
-    // application URL; otherwise publishing it would create a false CTA.
-    if (!applyUrl) continue;
-
-    // Prefer the job-specific PDF as the canonical URL when no dedicated
-    // application URL was supplied; it contains the official instructions.
-    const jobUrl = pdfUrl || applyUrl;
-
     if (seen.has(title)) continue;
     seen.add(title);
 
     jobs.push({
       title,
-      url: jobUrl,
+      url: pdfUrl,
       pdfUrl,
-      applyUrl,
+      applyUrl: pdfUrl,
       location: 'Lugano',
       datePosted: '',
       deadline,
     });
   }
 
-  // Heading-only entries have no job-specific URL. Do not turn a section
-  // heading into a published vacancy with the generic e-government service
-  // page as its applyUrl.
-
   // Keep parser evidence on the legacy array shape so the dedicated runner can
-  // classify a zero as a selector miss without changing existing consumers.
+  // distinguish an incomplete observation from an explicit empty board.
+  const explicitlyEmpty = listingEvidenceCount === 0
+    && /^\s*Al momento non sono presenti concorsi attivi[.!]?\s*$/im.test(stripHtml(listingHtml));
   Object.defineProperties(jobs, {
     discoveredCount: {
       value: listingEvidenceCount,
       enumerable: false,
     },
     fetchOutcome: {
-      value: jobs.length > 0 || listingEvidenceCount === 0 ? 'ok' : 'selector_miss',
+      value: jobs.length > 0 || explicitlyEmpty ? 'ok' : 'selector_miss',
       enumerable: false,
     },
   });
@@ -335,7 +312,9 @@ export function buildJob(raw, { description, sourceLang = 'it' } = {}) {
   const finalDescription = description ?? listingDescription;
   const lang = sourceLang || 'it';
   const slug = slugify(`${title}-citta-di-lugano`);
-  const applyUrl = firstJobSpecificLuganoUrl(raw.applyUrl, raw.pdfUrl, raw.url);
+  const applyUrl = [raw.applyUrl, raw.pdfUrl, raw.url]
+    .map(officialCompetitionDocumentUrl)
+    .find(Boolean) || '';
 
   return {
     title,
