@@ -74,10 +74,38 @@ const LIST_ITEM_LINE_RE = /^\s*(?:[-•*][ \t]+|\d+[.)][ \t]+)/u;
 const INLINE_LIST_ITEM_RE = /\s+([-•*]|\d+[.)])[ \t]+/gu;
 const INLINE_LIST_ITEM_START_RE = /^(?:[\p{Lu}\dÀ-ÖØ-Þ]|[•*])/u;
 const HAS_MARKUP_RE = /<[a-z][^>]*>/i;
-const ORDINAL_JOINER_RE = /^(?:und|oder|bis|zum|and|or|to|through|et|ou|au|e|o|a|al)$/iu;
+const NUMBERED_MARKER_RE = /^\d+[.)]$/u;
+const DATE_RANGE_WORD_RE = /^(?:und|oder|bis|zum|einschlie(?:ß|ss)lich|inklusive|and|or|to|through|including|et|ou|au|inclus|e|o|a|al|compreso|incluso)$/iu;
+const MONTH_WORD_RE = /^(?:januar|februar|märz|maerz|april|mai|juni|juli|august|september|oktober|november|dezember|january|february|march|may|june|july|october|december|janvier|février|mars|avril|juin|juillet|août|septembre|octobre|novembre|décembre|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|dicembre)s?$/iu;
+
+function markerText(line, { index, length }) {
+  return line.slice(index, index + length);
+}
 
 function isNumberedHeading(line, marker) {
   return /^\s*\d+[.)][ \t]+/.test(marker) && /:\s*$/u.test(line.slice(marker.length));
+}
+
+/** A numbered prefix or colon anchors a sequence. Dotted dates are ambiguous. */
+function isNumberedListRun(line, leading, inlineMarkers) {
+  const inlineNumbers = inlineMarkers.filter((marker) => NUMBERED_MARKER_RE.test(markerText(line, marker).trim()));
+  const startsNumbered = leading && NUMBERED_MARKER_RE.test(leading.trim()) && !isNumberedHeading(line, leading);
+  if (!startsNumbered && (!inlineNumbers.length || !/:\s*$/u.test(line.slice(0, inlineNumbers[0].index)))) return false;
+
+  const markers = startsNumbered ? [{ index: 0, length: leading.length }, ...inlineNumbers] : inlineNumbers;
+  if (markers.length < 2) return false;
+  const firstMarker = markerText(line, markers[0]).trim();
+  const firstNumber = Number.parseInt(firstMarker, 10);
+  const delimiter = firstMarker.at(-1);
+  return markers.every((marker, index) => {
+    const literal = markerText(line, marker).trim();
+    if (Number.parseInt(literal, 10) !== firstNumber + index || literal.at(-1) !== delimiter) return false;
+    if (delimiter !== '.') return true;
+    const entry = line.slice(marker.index + marker.length, markers[index + 1]?.index);
+    // «1. bis einschließlich 2. Dezember» and «3. Dezember bis 4. Januar»
+    // have ordinals, but a range separator or month alone is not an entry.
+    return (entry.match(/\p{L}+/gu) || []).some((word) => !DATE_RANGE_WORD_RE.test(word) && !MONTH_WORD_RE.test(word));
+  });
 }
 
 /**
@@ -120,6 +148,8 @@ function scanListLines(lines) {
     const contentOffset = lineMarker ? lineMarker[0].length : 0;
     const content = line.slice(contentOffset);
     const inlineMarkers = [...content.matchAll(INLINE_LIST_ITEM_RE)];
+    const allInlineMarkers = inlineMarkers.map((marker) => ({ index: contentOffset + marker.index, length: marker[0].length }));
+    const numberedRun = isNumberedListRun(line, lineMarker?.[0], allInlineMarkers);
     const firstInlineBefore = inlineMarkers.length > 0
       ? content.slice(0, inlineMarkers[0].index).trimEnd()
       : '';
@@ -137,7 +167,8 @@ function scanListLines(lines) {
         && (standaloneInlineRun || INLINE_LIST_ITEM_START_RE.test(after));
       const explicitGlyph = marker[1] === '•' || marker[1] === '*';
 
-      if ((strongBoundary && (listContext || standaloneInlineRun))
+      if ((numberedRun && NUMBERED_MARKER_RE.test(marker[1]))
+        || (strongBoundary && (listContext || standaloneInlineRun))
         || repeatedListRun
         || (explicitGlyph && (listContext || standaloneInlineRun))) {
         count += 1;
@@ -152,7 +183,8 @@ function scanListLines(lines) {
       inlineMarkers: counted,
       // Every inline marker of the line, counted or not: whether one counts
       // can depend on the others (`repeatedListRun` needs two).
-      allInlineMarkers: inlineMarkers.map((marker) => ({ index: contentOffset + marker.index, length: marker[0].length })),
+      allInlineMarkers,
+      numberedRun,
     });
   }
 
@@ -168,39 +200,14 @@ export function expandInlineListEntries(source) {
   const scanned = scanListLines(lines);
   let edited = false;
   const expanded = lines.map((line, index) => {
-    const { inlineMarkers, allInlineMarkers } = scanned[index];
+    const { inlineMarkers, numberedRun } = scanned[index];
     if (!inlineMarkers.length || HAS_MARKUP_RE.test(line)) return line;
-
-    // Consecutive prose ordinals can also look like a list ("am 1. und 2.
-    // Dezember"). Require an existing numbered prefix or a colon introducing
-    // the first ordinal, in addition to the sequence and the common delimiter.
-    const isNumbered = (marker) => /^\d+[.)]$/u.test(marker);
-    const markerText = ({ index, length }) => line.slice(index, index + length);
-    const leading = LIST_ITEM_LINE_RE.exec(line)?.[0];
-    const inlineNumbers = allInlineMarkers.filter((marker) => isNumbered(markerText(marker).trim()));
-    const startsNumbered = leading && isNumbered(leading.trim()) && !isNumberedHeading(line, leading);
-    const firstInlineNumber = inlineNumbers[0];
-    const hasNumberedIntro = startsNumbered
-      || (firstInlineNumber && /:\s*$/u.test(line.slice(0, firstInlineNumber.index)));
-    const numberMarkers = startsNumbered ? [{ index: 0, length: leading.length }, ...inlineNumbers] : inlineNumbers;
-    const numbered = numberMarkers.map((marker) => markerText(marker).trim());
-    const first = startsNumbered ? Number.parseInt(numbered[0], 10) : 1;
-    const delimiter = numbered[0]?.at(-1);
-    const isNumberedRun = hasNumberedIntro && numbered.length >= 2 && numbered.every((marker, i) => {
-      if (Number.parseInt(marker, 10) !== first + i || marker.at(-1) !== delimiter) return false;
-      if (delimiter !== '.') return true;
-      // Dotted ordinals also occur in dates. In "Termine: 1. und 2.
-      // Dezember" or "1. & 2.", the first ordinal has no own entry text.
-      const { index, length } = numberMarkers[i];
-      const entry = line.slice(index + length, numberMarkers[i + 1]?.index);
-      return (entry.match(/\p{L}+/gu) || []).some((word) => !ORDINAL_JOINER_RE.test(word));
-    });
 
     let output = '';
     let cursor = 0;
     for (const marker of inlineMarkers) {
-      const literal = markerText(marker);
-      if (isNumbered(literal.trim()) && !isNumberedRun) continue;
+      const literal = markerText(line, marker);
+      if (NUMBERED_MARKER_RE.test(literal.trim()) && !numberedRun) continue;
       output += line.slice(cursor, marker.index) + '\n' + literal.trimStart();
       cursor = marker.index + marker.length;
     }

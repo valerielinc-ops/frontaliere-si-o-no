@@ -198,6 +198,26 @@ describe('Argos description structure', () => {
     }
   });
 
+  it.each([
+    ['1. Alpha 2. Beta', '1. Alpha\n2. Beta'],
+    ['3) Anlagen testen 4) Berichte schreiben', '3) Anlagen testen\n4) Berichte schreiben'],
+    ['Requisiti: 3. Alpha 4. Beta', 'Requisiti:\n3. Alpha\n4. Beta'],
+  ])('expands exactly two numbered entries in %s', (source, expected) => {
+    const { request } = buildMopupRequest({ id: 'list', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(expected);
+    expect(countListItems(source)).toBe(2);
+    expect(countListItems(runArgosWorker([request]).responses[0].text)).toBe(2);
+  });
+
+  it.each([
+    'Termine: 1. bis einschließlich 2. Dezember',
+    '1. Dezember bis 2. Januar',
+    'Termine: 3. Dezember bis 4. Januar',
+  ])('keeps the ordinal date range %s inline', (source) => {
+    const { request } = buildMopupRequest({ id: 'list', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(source);
+  });
+
   it.each(['24. & 31.', '1. & 2.', '1. und 2.'])('keeps the dates %s in the same prose line', (dates) => {
     const text = '• Einsatz am ' + dates + ' Dezember im Betrieb';
     const { request } = buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' });
