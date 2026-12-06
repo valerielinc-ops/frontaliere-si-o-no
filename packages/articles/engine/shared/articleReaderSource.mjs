@@ -245,7 +245,14 @@ function bodyRootSignature(fs, path, bodyRoot) {
       parts.push('-');
       continue;
     }
-    const stat = fs.statSync(dir);
+    let stat;
+    try {
+      stat = fs.statSync(dir);
+    } catch {
+      // Removed between existsSync and statSync (a dev watcher recreating the
+      // directory): no signature, so this call re-reads and caches nothing.
+      return null;
+    }
     parts.push(`${stat.mtimeMs}/${stat.ctimeMs}`);
   }
   return parts.join('|');

@@ -804,15 +804,12 @@ function readOverrideKeys(file) {
 /**
  * The locales of an article whose page is emitted: the very rule og-pages uses
  * (`isArticleLocaleEmitted`: the locale's slug AND its body, judged against the
- * body listing of the section; a tree without the bodies of a locale judges by
- * the slug). A slug without a body is not a page, so it must not be advertised
+ * body listing of the section, read once per section; a tree that carries no
+ * body at all judges by the slug). A slug without a body is not a page, so it must not be advertised
  * as an hreflang alternate. Italian is the canonical URL of the entry and is
  * always listed.
  */
-function emittedAlternateLocales(sectionName, id, slugs) {
-  const bodyDir = ARTICLE_SECTION_CORE[ARTICLE_INDEX_SECTIONS_BY_SLUG_SECTION[sectionName]].bodyDir;
-  // Memoized per body root by readArticleBodyIds: one listing for the whole loop.
-  const bodyIds = readArticleBodyIds(fs, path, path.join(ROOT, 'services', 'locales', bodyDir));
+function emittedAlternateLocales(id, slugs, bodyIds) {
   return ['it', 'en', 'de', 'fr'].filter(
     (locale) => locale === 'it' || isArticleLocaleEmitted(slugs, locale, id, bodyIds),
   );
@@ -836,6 +833,11 @@ function reinstateLocalArticles(name, xml) {
     [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()),
   );
 
+  // The body listing of the section, read once for the whole loop (four
+  // directory listings) instead of four existsSync per article.
+  const bodyDir = ARTICLE_SECTION_CORE[ARTICLE_INDEX_SECTIONS_BY_SLUG_SECTION[sectionName]].bodyDir;
+  const bodyIds = readArticleBodyIds(fs, path, path.join(ROOT, 'services', 'locales', bodyDir));
+
   const blocks = [];
   const added = [];
   for (const [id, slugs] of registry) {
@@ -845,7 +847,7 @@ function reinstateLocalArticles(name, xml) {
     if (present.has(canonical)) continue;
     // Only the locales that have a page: a translation not published yet, or
     // with a slug but no body, gets no alternate.
-    const alts = emittedAlternateLocales(sectionName, id, slugs)
+    const alts = emittedAlternateLocales(id, slugs, bodyIds)
       .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${cfg.bases[l]}${slugs[l]}/" />`)
       .join('\n');
     blocks.push(
