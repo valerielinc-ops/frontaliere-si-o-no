@@ -77,6 +77,13 @@ export const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore';
 const FIRESTORE_API = 'https://firestore.googleapis.com/v1';
 const REQUEST_TIMEOUT_MS = 30_000;
 const PULL_ATTEMPTS = 3;
+const PUSH_ATTEMPTS = 3;
+const PUSH_RETRY_DELAY_MS = 500;
+const RETRYABLE_HTTP_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
+const RETRYABLE_NETWORK_CODES = new Set([
+  'ECONNRESET', 'ECONNREFUSED', 'EAI_AGAIN', 'ETIMEDOUT', 'EPIPE',
+  'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET',
+]);
 
 export class StoreConfigError extends Error {}
 export class LedgerTooLargeError extends Error {}
@@ -264,6 +271,29 @@ export async function pullLedger(conn) {
   throw lastErr;
 }
 
+function isRetryableRequestError(err) {
+  if (RETRYABLE_HTTP_STATUSES.has(err?.status)) return true;
+  if (err?.name === 'AbortError' || err?.name === 'TimeoutError') return true;
+  for (let cause = err; cause; cause = cause.cause) {
+    if (RETRYABLE_NETWORK_CODES.has(cause.code)) return true;
+  }
+  return err instanceof TypeError && !err.status;
+}
+
+function ledgerVersionMatchesReceipt(metaDoc, receipt) {
+  if (!receipt.exists) return !metaDoc;
+  return !!metaDoc && metaDoc.updateTime === receipt.updateTime;
+}
+
+function concurrentLedgerChangeError(cause) {
+  const err = new Error(
+    'Firestore ledger changed while recovering a timed-out push; refusing to overwrite the newer version',
+    { cause },
+  );
+  err.status = 409;
+  return err;
+}
+
 /**
  * @param {{projectId: string, base: string, request: Function}} conn
  * @param {ReturnType<typeof encodeLedger>} encoded encode BEFORE connecting:
@@ -280,8 +310,35 @@ export async function pushLedger(conn, encoded, receipt, { writer, urlCount }) {
     urlCount,
   });
   assertCommitFits(writes);
-  await conn.request(`${conn.base}:commit`, { method: 'POST', body: JSON.stringify({ writes }) });
-  return { written: true, encoded };
+  let lastErr;
+  for (let attempt = 1; attempt <= PUSH_ATTEMPTS; attempt++) {
+    try {
+      await conn.request(`${conn.base}:commit`, { method: 'POST', body: JSON.stringify({ writes }) });
+      return { written: true, encoded };
+    } catch (err) {
+      if (!isRetryableRequestError(err)) throw err;
+      lastErr = err;
+
+      // A timeout can happen after Firestore committed the atomic write but
+      // before its response reached this runner. Confirm that case before
+      // retrying, and only retry while the version pulled by this run remains
+      // current. The commit precondition remains unchanged on every attempt.
+      const current = await getDoc(conn, LEDGER_DOC);
+      if (current) {
+        const meta = parseMeta(current);
+        if (meta.sha256 === encoded.sha256) return { written: true, encoded };
+        if (!receipt.exists || meta.updateTime !== receipt.updateTime) {
+          throw concurrentLedgerChangeError(err);
+        }
+      } else if (receipt.exists) {
+        throw concurrentLedgerChangeError(err);
+      }
+
+      if (attempt === PUSH_ATTEMPTS) throw lastErr;
+      await new Promise((resolve) => setTimeout(resolve, PUSH_RETRY_DELAY_MS * attempt));
+    }
+  }
+  throw lastErr;
 }
 
 export function receiptPath(ledgerPath) {
