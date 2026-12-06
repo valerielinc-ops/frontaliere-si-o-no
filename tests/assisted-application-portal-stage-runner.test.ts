@@ -1051,6 +1051,7 @@ describe('runner final guard across three application stages', () => {
 
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
     expect(result.evidence.postingMatch).toBe('mismatch');
+    expect(result.evidence.formMatchDiagnostics?.guard).toBe('heading_conflict');
     expect(f.guard).not.toHaveBeenCalled();
     expect(f.click).not.toHaveBeenCalled();
   });

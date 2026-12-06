@@ -6727,7 +6727,7 @@ const FORM_HEADING_VOCABULARY = new Set([
   ...FORM_VOCABULARY,
   ...FILLER_WORDS,
   ...JOINING_WORDS,
-  'account', 'create', 'profile', 'careers',
+  'account', 'create', 'profile', 'careers', 'my',
   'personal', 'personale', 'personali', 'information', 'informationen', 'informazioni', 'first', 'name', 'last', 'email', 'mail', 'adresse', 'address', 'phone', 'cell', 'mobile',
   'data', 'dati', 'compilazione', 'campi', 'contrassegnati', 'obbligatori', 'tipo', 'di', 'i', 'sulla', 'sul', 'sui', 'sono', 'rapporto', 'lavoro', 'con',
   'birth', 'date', 'upload', 'your', 'cv', 'resume', 'motivation', 'letter', 'degree', 'comment', 'send', 'submit',
