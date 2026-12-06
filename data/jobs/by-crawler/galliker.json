@@ -1,6 +1,6 @@
 {
   "crawlerKey": "galliker",
-  "assembledAt": "2026-12-05T21:33:39.790Z",
+  "assembledAt": "2026-12-06T14:30:18.989Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -174,7 +174,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:13.389Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-f54fe7d116b7",
@@ -310,12 +311,16 @@
       "externalId": "0225",
       "previousSlugs": [
         "lastwagenreiniger-10-30-a-galliker-altishofen",
-        "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen"
+        "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen",
+        "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lastwagenreiniger-10-30-a-galliker-altishofen",
           "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen"
+        ],
+        "de": [
+          "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen"
         ]
       },
       "firstSeenAt": "2026-11-05T09:16:42.422Z",
@@ -412,7 +417,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:12.201Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-921865899618",
@@ -496,7 +502,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:33:11.804Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-3d654ebdd74a",
@@ -551,11 +558,15 @@
       "requirementsByLocale": {},
       "externalId": "0403",
       "previousSlugs": [
-        "fahrzeugschlosser-a-galliker-altishofen"
+        "fahrzeugschlosser-a-galliker-altishofen",
+        "fahrzeugschlosser-a-galliker-transport-ag-altishofen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fahrzeugschlosser-a-galliker-altishofen"
+        ],
+        "de": [
+          "fahrzeugschlosser-a-galliker-transport-ag-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:05.250Z",
@@ -574,7 +585,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:11.410Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-d4ae36ec6cf3",
@@ -630,11 +642,15 @@
       "requirementsByLocale": {},
       "externalId": "0382",
       "previousSlugs": [
-        "betriebselektriker-a-galliker-altishofen"
+        "betriebselektriker-a-galliker-altishofen",
+        "betriebselektriker-a-galliker-transport-ag-altishofen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "betriebselektriker-a-galliker-altishofen"
+        ],
+        "de": [
+          "betriebselektriker-a-galliker-transport-ag-altishofen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:38:03.309Z",
@@ -977,7 +993,7 @@
       "slugByLocale": {
         "it": "team-leader-a-galliker-transport-ag-altishofen-31b11d3606",
         "en": "team-leader-a-galliker-transport-ag-altishofen",
-        "de": "teamleiter-a-galliker-altishofen",
+        "de": "teamleiter-a-galliker-transport-ag-altishofen",
         "fr": "chef-d-equipe-a-galliker-transport-ag-altishofen"
       },
       "company": "Galliker Transport AG",
@@ -1031,6 +1047,9 @@
         "it": [
           "teamleiter-a-galliker-altishofen",
           "team-leader-a-galliker-transport-ag-altishofen"
+        ],
+        "de": [
+          "teamleiter-a-galliker-altishofen"
         ]
       },
       "firstSeenAt": "2026-10-01T09:14:03.236Z",
@@ -1049,7 +1068,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:07.749Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-70efa752eabb",
@@ -1210,7 +1230,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:06.957Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-32c0699e8616",
@@ -1310,7 +1331,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:06.562Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-f983808128bd",
@@ -1556,7 +1578,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:05.374Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-28bb105058da",
@@ -1740,7 +1763,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T21:33:04.579Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-97994bb7ec4f",
@@ -1820,7 +1844,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:04.176Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-a2ce3b63e07c",
@@ -3479,7 +3504,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:32:56.077Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-d388462152bf",
@@ -3559,7 +3585,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:32:55.679Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "galliker-30880e088bbc",

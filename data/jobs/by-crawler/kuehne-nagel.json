@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kuehne-nagel",
-  "assembledAt": "2026-12-05T21:39:44.504Z",
+  "assembledAt": "2026-12-06T14:38:18.799Z",
   "runId": "47571358068",
   "jobs": [
     {
@@ -71,7 +71,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:39:33.892Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kuehne-nagel-fb2ffbaa014d",
@@ -159,12 +160,12 @@
     },
     {
       "id": "kuehne-nagel-d69fcc2c7b9c",
-      "slug": "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin",
+      "slug": "specialista-blue-yonder-wms-m-f-d-kuehne-nagel-embrach",
       "slugByLocale": {
-        "it": "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin",
+        "it": "specialista-blue-yonder-wms-m-f-d-kuehne-nagel-embrach",
         "en": "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin",
-        "de": "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin",
-        "fr": "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin"
+        "de": "spezialist-fur-blue-yonder-wms-m-w-d-kuehne-nagel-embrach",
+        "fr": "specialiste-blue-yonder-wms-h-f-d-kuehne-nagel-embrach"
       },
       "company": "Kuehne+Nagel",
       "companyKey": "kuehne-nagel",
@@ -214,11 +215,19 @@
           "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-embrach"
         ],
         "it": [
-          "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-embrach"
+          "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-embrach",
+          "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin"
+        ],
+        "de": [
+          "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin"
+        ],
+        "fr": [
+          "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin"
         ]
       },
       "previousSlugs": [
-        "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-embrach"
+        "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-embrach",
+        "blue-yonder-wms-specialist-m-w-d-kuehne-nagel-moehlin"
       ],
       "firstSeenAt": "2026-09-01T14:15:31.466Z",
       "salaryMin": 79000,

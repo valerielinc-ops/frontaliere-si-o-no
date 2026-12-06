@@ -1,0 +1,25 @@
+{
+  "companyKey": "fand-ch",
+  "companyName": "FAND AG",
+  "companyHost": "fand.ch",
+  "verifiedEmployerDomain": "fand.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://fand.ch/jobs/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Servicetechniker/-in Automation & Türtechnik Winterthur",
+    "Servicetechniker/-in Automation & Türtechnik Frauenfeld",
+    "Servicetechniker/-in Automation & Türtechnik Kreuzlingen"
+  ],
+  "canton": "SH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-06T15:01:25.772Z",
+  "candidateKey": "fand@schaffhausen"
+}

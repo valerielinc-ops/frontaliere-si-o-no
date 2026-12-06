@@ -1,6 +1,6 @@
 {
   "crawlerKey": "straumann",
-  "assembledAt": "2026-12-05T21:31:11.073Z",
+  "assembledAt": "2026-12-06T14:55:18.514Z",
   "runId": "47570651277",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:31:00.731Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "straumann-2c9a17a16b45",
@@ -93,7 +94,7 @@
         "it": "responsabile-di-produzione-straumann-villeret",
         "en": "leading-production-straumann-villeret",
         "de": "produktionsleiter-straumann-villeret",
-        "fr": "production-leader-straumann-ch"
+        "fr": "production-leader-straumann-villeret"
       },
       "company": "Straumann",
       "companyKey": "straumann",
@@ -147,6 +148,9 @@
           "production-leader-straumann-ch"
         ],
         "de": [
+          "production-leader-straumann-ch"
+        ],
+        "fr": [
           "production-leader-straumann-ch"
         ]
       },
@@ -244,7 +248,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:00.155Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "straumann-ac00663f66be",
@@ -321,7 +326,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:30:59.815Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "straumann-bdac7013a227",
@@ -650,7 +656,7 @@
       "slug": "quality-ingegnere-m-f-d-straumann-basel",
       "slugByLocale": {
         "it": "quality-ingegnere-m-f-d-straumann-basel",
-        "en": "quality-engineer-m-f-d-straumann-ch",
+        "en": "quality-engineer-m-f-d-straumann-basel",
         "de": "qualitat-ingenieur-m-f-d-straumann-basel",
         "fr": "qualite-ingenieur-m-f-d-straumann-basel"
       },
@@ -706,6 +712,9 @@
           "quality-engineer-m-f-d-straumann-ch"
         ],
         "fr": [
+          "quality-engineer-m-f-d-straumann-ch"
+        ],
+        "en": [
           "quality-engineer-m-f-d-straumann-ch"
         ]
       },

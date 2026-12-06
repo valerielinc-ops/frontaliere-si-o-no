@@ -1,6 +1,6 @@
 {
   "crawlerKey": "apleona-schweiz-ag",
-  "assembledAt": "2026-12-05T22:11:55.927Z",
+  "assembledAt": "2026-12-06T14:18:21.088Z",
   "runId": "47571973469",
   "jobs": [
     {
@@ -180,7 +180,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:11:24.654Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "apleona-schweiz-ag-1f866995a579",
@@ -522,15 +523,16 @@
       "streetAddress": "Basel oder Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-05T22:11:23.448Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "apleona-schweiz-ag-6c46bf489785",
-      "slug": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen",
+      "slug": "head-of-front-desk-services-m-f-d-apleona-schweiz-ag-oerlikon",
       "slugByLocale": {
-        "de": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen",
-        "it": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen",
-        "en": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen",
+        "de": "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-oerlikon",
+        "it": "head-of-front-desk-services-m-f-d-apleona-schweiz-ag-oerlikon",
+        "en": "head-of-front-desk-services-m-f-d-apleona-schweiz-ag-oerlikon",
         "fr": "chef-des-services-de-reception-h-f-d-apleona-schweiz-ag-oerlikon"
       },
       "company": "Apleona Schweiz AG",
@@ -576,6 +578,15 @@
       "previousSlugsByLocale": {
         "fr": [
           "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "it": [
+          "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "en": [
+          "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen"
+        ],
+        "de": [
+          "leiter-front-desk-services-m-w-d-apleona-schweiz-ag-wallisellen"
         ]
       },
       "previousSlugs": [
@@ -599,7 +610,8 @@
       "streetAddress": "Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:11:23.145Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "apleona-schweiz-ag-a1c59e5b22e5",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ubp",
-  "assembledAt": "2026-12-05T21:37:47.797Z",
+  "assembledAt": "2026-12-06T14:57:42.897Z",
   "runId": "47571453064",
   "jobs": [
     {
@@ -83,7 +83,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:35.729Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-e60991c9c92c",
@@ -594,7 +595,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:32.556Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-092d65342d61",
@@ -748,7 +750,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:31.508Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-37c0efe74da4",
@@ -979,7 +982,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:29.936Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-9a652946dc90",
@@ -1432,7 +1436,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:27.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-e6783bdbb8af",
@@ -1586,7 +1591,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:26.232Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-2cc8ed94324a",
@@ -1663,7 +1669,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:25.704Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-b3e458c3f352",
@@ -1912,7 +1919,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:24.102Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-c227971568cc",
@@ -1994,7 +2002,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:37:23.574Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-11d8af09ae00",
@@ -2078,7 +2087,7 @@
       "slug": "outsourcing-terze-parti-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "outsourcing-terze-parti-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch",
+        "en": "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg",
         "de": "outsourcing-risiko-und-operative-resilienz-manager-von-drittanbietern-m-w-x-union-bancaire-privee-luxembourg",
         "fr": "gestionnaire-de-la-resilience-operationnelle-du-risque-de-tiers-et-de-l-externalisation-h-f-x-union-bancaire-privee"
       },
@@ -2122,15 +2131,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch",
-        "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg"
+        "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
         ],
         "en": [
-          "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-union-bancaire-privee-luxembourg"
+          "outsourcing-third-party-risk-and-operational-resilience-manager-m-f-x-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-09T21:18:50.661Z",
@@ -2150,7 +2158,8 @@
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:37:22.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-99f8be9bec12",
@@ -2159,7 +2168,7 @@
         "it": "group-data-protection-consulente-union-bancaire-privee-geneva-switzerland",
         "en": "group-data-protection-advisor-union-bancaire-privee-geneva-switzerland",
         "de": "group-data-protection-berater-union-bancaire-privee-geneva-switzerland",
-        "fr": "group-data-protection-advisor-ubp-ch"
+        "fr": "group-data-protection-advisor-union-bancaire-privee-geneva-switzerland"
       },
       "company": "Union Bancaire Privée",
       "companyKey": "ubp",
@@ -2203,8 +2212,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "group-data-protection-advisor-ubp-ch",
-        "group-data-protection-advisor-union-bancaire-privee-geneva-switzerland"
+        "group-data-protection-advisor-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2214,7 +2222,7 @@
           "group-data-protection-advisor-ubp-ch"
         ],
         "fr": [
-          "group-data-protection-advisor-union-bancaire-privee-geneva-switzerland"
+          "group-data-protection-advisor-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-10-15T21:18:41.896Z",
@@ -2241,7 +2249,7 @@
       "slug": "java-sviluppatore-on-fees-ops-applications-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "java-sviluppatore-on-fees-ops-applications-union-bancaire-privee-geneva-switzerland",
-        "en": "java-developer-on-fees-ops-applications-ubp-ch",
+        "en": "java-developer-on-fees-ops-applications-union-bancaire-privee-geneva-switzerland",
         "de": "java-entwickler-on-fees-ops-applications-union-bancaire-privee-geneva-switzerland",
         "fr": "java-developpeur-on-fees-ops-applications-union-bancaire-privee-geneva-switzerland"
       },
@@ -2287,15 +2295,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "java-developer-on-fees-ops-applications-ubp-ch",
-        "java-developer-on-fees-ops-applications-union-bancaire-privee-geneva-switzerland"
+        "java-developer-on-fees-ops-applications-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "java-developer-on-fees-ops-applications-ubp-ch"
         ],
         "en": [
-          "java-developer-on-fees-ops-applications-union-bancaire-privee-geneva-switzerland"
+          "java-developer-on-fees-ops-applications-ubp-ch"
         ],
         "de": [
           "java-developer-on-fees-ops-applications-ubp-ch"
@@ -2409,7 +2416,7 @@
       "slug": "enterprise-solution-architetto-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "enterprise-solution-architetto-union-bancaire-privee-geneva-switzerland",
-        "en": "enterprise-solution-architect-ubp-ch",
+        "en": "enterprise-solution-architect-union-bancaire-privee-geneva-switzerland",
         "de": "enterprise-solution-architekt-union-bancaire-privee-geneva-switzerland",
         "fr": "enterprise-solution-architecte-union-bancaire-privee-geneva-switzerland"
       },
@@ -2455,15 +2462,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "enterprise-solution-architect-ubp-ch",
-        "enterprise-solution-architect-union-bancaire-privee-geneva-switzerland"
+        "enterprise-solution-architect-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "enterprise-solution-architect-ubp-ch"
         ],
         "en": [
-          "enterprise-solution-architect-union-bancaire-privee-geneva-switzerland"
+          "enterprise-solution-architect-ubp-ch"
         ],
         "de": [
           "enterprise-solution-architect-ubp-ch"
@@ -2496,7 +2502,7 @@
       "slug": "funds-processing-operation-specialista-union-bancaire-privee-geneva-switzerland-1353c2f52e",
       "slugByLocale": {
         "it": "funds-processing-operation-specialista-union-bancaire-privee-geneva-switzerland-1353c2f52e",
-        "en": "operations-specialist-funds-processing-12-months-ubp-ch",
+        "en": "operations-specialist-funds-processing-12-months-union-bancaire-privee-geneva-switzerland",
         "de": "funds-processing-operation-spezialist-union-bancaire-privee-geneva-switzerland",
         "fr": "funds-processing-operation-specialiste-union-bancaire-privee-geneva-switzerland"
       },
@@ -2560,7 +2566,8 @@
         "en": [
           "funds-processing-operation-specialist-ubp-ch",
           "funds-processing-operation-specialist-12-months-union-bancaire-privee-geneva-switzerland",
-          "funds-processing-operation-specialist-12-months-ubp-ch"
+          "funds-processing-operation-specialist-12-months-ubp-ch",
+          "operations-specialist-funds-processing-12-months-ubp-ch"
         ],
         "de": [
           "funds-processing-operation-specialist-ubp-ch"
@@ -2586,14 +2593,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:37:19.808Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-2709beaa7238",
       "slug": "auditore-interno-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "auditore-interno-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "internal-auditor-m-f-x-ubp-ch",
+        "en": "internal-auditor-m-f-x-union-bancaire-privee-luxembourg",
         "de": "interner-auditor-m-w-x-union-bancaire-privee-luxembourg",
         "fr": "auditeur-interne-h-f-x-union-bancaire-privee-luxembourg"
       },
@@ -2648,7 +2656,7 @@
           "internal-auditor-m-w-d-union-bancaire-privee-luxembourg"
         ],
         "en": [
-          "internal-auditor-m-f-x-union-bancaire-privee-luxembourg"
+          "internal-auditor-m-f-x-ubp-ch"
         ],
         "de": [
           "internal-auditor-m-f-x-ubp-ch"
@@ -2681,7 +2689,7 @@
       "slug": "it-tt-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "it-tt-union-bancaire-privee-geneva-switzerland",
-        "en": "it-treasury-trading-developer-business-analyst-ubp-ch",
+        "en": "it-treasury-trading-developer-business-analyst-union-bancaire-privee-geneva-switzerland",
         "de": "entwicklung-der-entwicklung-der-entwicklung-der-entwicklung-der-entwicklung-der-entwicklung-der-entwicklung-der",
         "fr": "tt-dev-ba-union-bancaire-privee-geneva-switzerland"
       },
@@ -2738,7 +2746,8 @@
         ],
         "en": [
           "it-tt-dev-ba-union-bancaire-privee-geneva-switzerland",
-          "it-tt-dev-ba-ubp-ch"
+          "it-tt-dev-ba-ubp-ch",
+          "it-treasury-trading-developer-business-analyst-ubp-ch"
         ],
         "de": [
           "it-tt-dev-ba-ubp-ch"
@@ -2764,14 +2773,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:37:18.755Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-1d4f559a4fcd",
       "slug": "azioni-aziendali-tradizionale-manager-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "azioni-aziendali-tradizionale-manager-union-bancaire-privee-geneva-switzerland",
-        "en": "corporate-actions-traditional-head-ubp-ch",
+        "en": "corporate-actions-traditional-head-union-bancaire-privee-geneva-switzerland",
         "de": "corporate-actions-traditionell-manager-union-bancaire-privee-geneva-switzerland",
         "fr": "actions-d-entreprise-traditionnel-gestionnaire-union-bancaire-privee-geneva-switzerland"
       },
@@ -2828,7 +2838,8 @@
         ],
         "en": [
           "corporate-actions-traditional-manager-union-bancaire-privee-geneva-switzerland",
-          "corporate-actions-traditional-manager-ubp-ch"
+          "corporate-actions-traditional-manager-ubp-ch",
+          "corporate-actions-traditional-head-ubp-ch"
         ],
         "de": [
           "corporate-actions-traditional-manager-ubp-ch"
@@ -2854,14 +2865,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:37:18.228Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-bfe5cc562848",
       "slug": "it-business-analista-legal-reporting-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "it-business-analista-legal-reporting-union-bancaire-privee-geneva-switzerland",
-        "en": "it-business-analyst-legal-reporting-ubp-ch",
+        "en": "it-business-analyst-legal-reporting-union-bancaire-privee-geneva-switzerland",
         "de": "it-business-lans-rechtsreporting-union-bancaire-privee-geneva-switzerland",
         "fr": "it-business-analyste-legal-reporting-union-bancaire-privee-geneva-switzerland"
       },
@@ -2907,15 +2919,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "it-business-analyst-legal-reporting-ubp-ch",
-        "it-business-analyst-legal-reporting-union-bancaire-privee-geneva-switzerland"
+        "it-business-analyst-legal-reporting-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "it-business-analyst-legal-reporting-ubp-ch"
         ],
         "en": [
-          "it-business-analyst-legal-reporting-union-bancaire-privee-geneva-switzerland"
+          "it-business-analyst-legal-reporting-ubp-ch"
         ],
         "fr": [
           "it-business-analyst-legal-reporting-ubp-ch"
@@ -2945,7 +2956,7 @@
       "slug": "alto-ufficiale-responsabile-esterno-della-supervisione-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "alto-ufficiale-responsabile-esterno-della-supervisione-union-bancaire-privee-geneva-switzerland",
-        "en": "senior-middle-officer-oversight-external-manager-ubp-ch",
+        "en": "senior-middle-officer-oversight-external-manager-union-bancaire-privee-geneva-switzerland",
         "de": "senior-middle-officer-aufsicht-externer-manager-union-bancaire-privee-geneva-switzerland",
         "fr": "cadre-intermediaire-superieur-gestionnaire-externe-de-la-surveillance-union-bancaire-privee-geneva-switzerland"
       },
@@ -2991,15 +3002,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "senior-middle-officer-oversight-external-manager-ubp-ch",
-        "senior-middle-officer-oversight-external-manager-union-bancaire-privee-geneva-switzerland"
+        "senior-middle-officer-oversight-external-manager-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "senior-middle-officer-oversight-external-manager-ubp-ch"
         ],
         "en": [
-          "senior-middle-officer-oversight-external-manager-union-bancaire-privee-geneva-switzerland"
+          "senior-middle-officer-oversight-external-manager-ubp-ch"
         ],
         "de": [
           "senior-middle-officer-oversight-external-manager-ubp-ch"
@@ -3025,14 +3035,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:37:17.184Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-65e31b70a837",
       "slug": "program-manager-officer-consulente-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "program-manager-officer-consulente-union-bancaire-privee-geneva-switzerland",
-        "en": "program-manager-officer-consultant-ubp-ch",
+        "en": "program-manager-officer-consultant-union-bancaire-privee-geneva-switzerland",
         "de": "program-manager-officer-berater-union-bancaire-privee-geneva-switzerland",
         "fr": "administrateur-de-programme-consultant-union-bancaire-privee-geneva-switzerland"
       },
@@ -3078,15 +3089,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "program-manager-officer-consultant-ubp-ch",
-        "program-manager-officer-consultant-union-bancaire-privee-geneva-switzerland"
+        "program-manager-officer-consultant-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "program-manager-officer-consultant-ubp-ch"
         ],
         "en": [
-          "program-manager-officer-consultant-union-bancaire-privee-geneva-switzerland"
+          "program-manager-officer-consultant-ubp-ch"
         ],
         "de": [
           "program-manager-officer-consultant-ubp-ch"
@@ -3109,14 +3119,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:37:16.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-ca3580bda537",
       "slug": "rischio-di-conformita-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "rischio-di-conformita-union-bancaire-privee-geneva-switzerland",
-        "en": "it-ba-compliance-risk-ubp-ch",
+        "en": "it-ba-compliance-risk-union-bancaire-privee-geneva-switzerland",
         "de": "it-ba-compliance-risiko-union-bancaire-privee-geneva-switzerland",
         "fr": "it-ba-risque-de-conformite-union-bancaire-privee-geneva-switzerland"
       },
@@ -3162,15 +3173,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "it-ba-compliance-risk-ubp-ch",
-        "it-ba-compliance-risk-union-bancaire-privee-geneva-switzerland"
+        "it-ba-compliance-risk-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "it-ba-compliance-risk-ubp-ch"
         ],
         "en": [
-          "it-ba-compliance-risk-union-bancaire-privee-geneva-switzerland"
+          "it-ba-compliance-risk-ubp-ch"
         ],
         "de": [
           "it-ba-compliance-risk-ubp-ch"
@@ -3203,7 +3213,7 @@
       "slug": "network-ingegnere-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "network-ingegnere-union-bancaire-privee-geneva-switzerland",
-        "en": "network-engineer-consultant-ubp-ch",
+        "en": "network-engineer-consultant-union-bancaire-privee-geneva-switzerland",
         "de": "network-ingenieur-union-bancaire-privee-geneva-switzerland",
         "fr": "network-ingenieur-union-bancaire-privee-geneva-switzerland"
       },
@@ -3250,8 +3260,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "network-engineer-ubp-ch",
-        "network-engineer-consultant-ubp-ch",
-        "network-engineer-consultant-union-bancaire-privee-geneva-switzerland"
+        "network-engineer-consultant-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3260,7 +3269,7 @@
         ],
         "en": [
           "network-engineer-ubp-ch",
-          "network-engineer-consultant-union-bancaire-privee-geneva-switzerland"
+          "network-engineer-consultant-ubp-ch"
         ],
         "de": [
           "network-engineer-ubp-ch"
@@ -3293,7 +3302,7 @@
       "slug": "business-analista-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "business-analista-union-bancaire-privee-geneva-switzerland",
-        "en": "business-analyst-ubp-ch",
+        "en": "business-analyst-union-bancaire-privee-geneva-switzerland",
         "de": "unternehmen-union-bancaire-privee-geneva-switzerland",
         "fr": "business-analyste-union-bancaire-privee-geneva-switzerland"
       },
@@ -3339,15 +3348,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "business-analyst-ubp-ch",
-        "business-analyst-union-bancaire-privee-geneva-switzerland"
+        "business-analyst-ubp-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "business-analyst-ubp-ch"
         ],
         "en": [
-          "business-analyst-union-bancaire-privee-geneva-switzerland"
+          "business-analyst-ubp-ch"
         ],
         "de": [
           "business-analyst-ubp-ch"
@@ -3380,7 +3388,7 @@
       "slug": "database-oriented-analista-sviluppatore-oracle-banking-sector-consulente-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "database-oriented-analista-sviluppatore-oracle-banking-sector-consulente-union-bancaire-privee-geneva-switzerland",
-        "en": "database-oriented-analyst-developer-oracle-banking-sector-consultant-ubp-ch",
+        "en": "database-oriented-analyst-developer-oracle-banking-sector-consultant-union-bancaire-privee-geneva-switzerland",
         "de": "database-oriented-analyst-entwickler-oracle-banking-sector-berater-union-bancaire-privee-geneva-switzerland",
         "fr": "database-oriented-analyste-developpeur-oracle-banking-sector-consultant-union-bancaire-privee-geneva-switzerland"
       },
@@ -3437,6 +3445,9 @@
         ],
         "fr": [
           "database-oriented-analyst-developer-oracle-banking-sector-consultant-ubp-ch"
+        ],
+        "en": [
+          "database-oriented-analyst-developer-oracle-banking-sector-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-16T21:17:54.789Z",
@@ -3456,14 +3467,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:37:14.341Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-cd3f765316d9",
       "slug": "investment-content-designer-investment-marketing-temporary-9-mesi-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "investment-content-designer-investment-marketing-temporary-9-mesi-union-bancaire-privee-geneva-switzerland",
-        "en": "investment-content-designer-investment-marketing-temporary-9-months-ubp-ch",
+        "en": "investment-content-designer-investment-marketing-temporary-9-months-union-bancaire-privee-geneva-switzerland",
         "de": "investment-content-designer-investment-marketing-vorubergehende-9-monate-union-bancaire-privee-geneva-switzerland",
         "fr": "designer-de-contenu-d-investissement-marketing-d-investissement-temporaire-9-mois-union-bancaire-privee-geneva"
       },
@@ -3520,6 +3532,9 @@
         ],
         "fr": [
           "investment-content-designer-investment-marketing-temporary-9-months-ubp-ch"
+        ],
+        "en": [
+          "investment-content-designer-investment-marketing-temporary-9-months-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-17T21:22:31.558Z",
@@ -3539,14 +3554,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:37:13.789Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-8b08c6bda321",
       "slug": "senior-data-protection-integration-ingegnere-consulente-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "senior-data-protection-integration-ingegnere-consulente-union-bancaire-privee-geneva-switzerland",
-        "en": "senior-data-protection-integration-engineer-consultant-ubp-ch",
+        "en": "senior-data-protection-integration-engineer-consultant-union-bancaire-privee-geneva-switzerland",
         "de": "senior-data-protection-integration-ingenieur-berater-union-bancaire-privee-geneva-switzerland",
         "fr": "senior-data-protection-integration-ingenieur-consultant-union-bancaire-privee-geneva-switzerland"
       },
@@ -3603,6 +3619,9 @@
         ],
         "fr": [
           "senior-data-protection-integration-engineer-consultant-ubp-ch"
+        ],
+        "en": [
+          "senior-data-protection-integration-engineer-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-17T21:22:30.980Z",
@@ -3631,7 +3650,7 @@
         "it": "apprendistato-dipendente-commerciale-banca-2027-2030-union-bancaire-privee-geneva-switzerland",
         "en": "apprenticeship-trade-employee-bank-2027-2030-union-bancaire-privee-geneva-switzerland",
         "de": "lehrling-handel-mitarbeiter-bank-2027-2030-union-bancaire-privee-geneva-switzerland",
-        "fr": "apprentissage-employe-e-de-commerce-banque-2027-2030-ubp-ch"
+        "fr": "apprentissage-employe-e-de-commerce-banque-2027-2030-union-bancaire-privee-geneva-switzerland"
       },
       "company": "Union Bancaire Privée",
       "companyKey": "ubp",
@@ -3688,6 +3707,9 @@
         ],
         "de": [
           "apprentissage-employe-e-de-commerce-banque-2027-2030-ubp-ch"
+        ],
+        "fr": [
+          "apprentissage-employe-e-de-commerce-banque-2027-2030-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-18T21:17:46.169Z",
@@ -3714,7 +3736,7 @@
       "slug": "atlassian-specialista-consulente-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "atlassian-specialista-consulente-union-bancaire-privee-geneva-switzerland",
-        "en": "atlassian-specialist-consultant-ubp-ch",
+        "en": "atlassian-specialist-consultant-union-bancaire-privee-geneva-switzerland",
         "de": "atlassian-spezialist-berater-union-bancaire-privee-geneva-switzerland",
         "fr": "atlassian-specialiste-consultant-union-bancaire-privee-geneva-switzerland"
       },
@@ -3771,6 +3793,9 @@
         ],
         "fr": [
           "atlassian-specialist-consultant-ubp-ch"
+        ],
+        "en": [
+          "atlassian-specialist-consultant-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-19T21:39:21.087Z",
@@ -3797,7 +3822,7 @@
       "slug": "tirocinio-6-mesi-supporto-ai-prodotti-ai-e-tirocinante-per-il-rischio-umano-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "tirocinio-6-mesi-supporto-ai-prodotti-ai-e-tirocinante-per-il-rischio-umano-union-bancaire-privee-geneva-switzerland",
-        "en": "internship-6-months-ai-product-support-human-risk-intern-ubp-ch",
+        "en": "internship-6-months-ai-product-support-human-risk-intern-union-bancaire-privee-geneva-switzerland",
         "de": "praktikum-6-monate-ki-produktsupport-praktikum-im-bereich-menschliches-risiko-union-bancaire-privee-geneva-switzerland",
         "fr": "stage-6-mois-stage-en-support-produit-ia-et-gestion-des-risques-humains-union-bancaire-privee-geneva-switzerland"
       },
@@ -3854,6 +3879,9 @@
         ],
         "fr": [
           "internship-6-months-ai-product-support-human-risk-intern-ubp-ch"
+        ],
+        "en": [
+          "internship-6-months-ai-product-support-human-risk-intern-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:27:36.284Z",
@@ -3873,14 +3901,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:37:11.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-d915cb967782",
       "slug": "responsabile-facilities-management-12-month-ftc-union-bancaire-privee-united-kingdom",
       "slugByLocale": {
         "it": "responsabile-facilities-management-12-month-ftc-union-bancaire-privee-united-kingdom",
-        "en": "head-of-facilities-management-12-month-ftc-ubp-ch",
+        "en": "head-of-facilities-management-12-month-ftc-union-bancaire-privee-united-kingdom",
         "de": "leiter-facilities-management-12-month-ftc-union-bancaire-privee-united-kingdom",
         "fr": "responsable-facilities-management-12-month-ftc-union-bancaire-privee-united-kingdom"
       },
@@ -3934,6 +3963,9 @@
           "head-of-facilities-management-12-month-ftc-ubp-ch"
         ],
         "fr": [
+          "head-of-facilities-management-12-month-ftc-ubp-ch"
+        ],
+        "en": [
           "head-of-facilities-management-12-month-ftc-ubp-ch"
         ]
       },
@@ -4038,7 +4070,7 @@
       "slug": "batch-analista-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "batch-analista-union-bancaire-privee-geneva-switzerland",
-        "en": "batch-analyst-consultant-ubp-ch",
+        "en": "batch-analyst-consultant-union-bancaire-privee-geneva-switzerland",
         "de": "batchanalyse-union-bancaire-privee-geneva-switzerland",
         "fr": "batch-analyste-union-bancaire-privee-geneva-switzerland"
       },
@@ -4093,7 +4125,8 @@
           "batch-analyst-consultant-ubp-ch"
         ],
         "en": [
-          "batch-analyst-ubp-ch"
+          "batch-analyst-ubp-ch",
+          "batch-analyst-consultant-ubp-ch"
         ],
         "de": [
           "batch-analyst-ubp-ch"
@@ -4119,14 +4152,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:37:10.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-02543241ca89",
       "slug": "funds-processing-operation-specialista-union-bancaire-privee-geneva-switzerland-190992f02a",
       "slugByLocale": {
         "it": "funds-processing-operation-specialista-union-bancaire-privee-geneva-switzerland-190992f02a",
-        "en": "funds-processing-operation-specialist-ubp-ch",
+        "en": "funds-processing-operation-specialist-union-bancaire-privee-geneva-switzerland",
         "de": "funds-processing-operation-spezialist-union-bancaire-privee-geneva-switzerland",
         "fr": "funds-processing-operation-specialiste-union-bancaire-privee-geneva-switzerland"
       },
@@ -4185,6 +4219,9 @@
         ],
         "fr": [
           "funds-processing-operation-specialist-ubp-ch"
+        ],
+        "en": [
+          "funds-processing-operation-specialist-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-11-25T21:18:04.899Z",
@@ -4204,14 +4241,15 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:37:09.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubp-0e0cb8611d9e",
       "slug": "ufficiale-di-segnalazione-regolamentare-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "ufficiale-di-segnalazione-regolamentare-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "regulatory-reporting-officer-m-f-x-ubp-ch",
+        "en": "regulatory-reporting-officer-m-f-x-union-bancaire-privee-luxembourg",
         "de": "regulatory-reporting-officer-m-w-x-union-bancaire-privee-luxembourg",
         "fr": "agent-de-la-reglementation-h-f-x-union-bancaire-privee-luxembourg"
       },
@@ -4266,6 +4304,9 @@
         ],
         "fr": [
           "regulatory-reporting-officer-m-f-x-ubp-ch"
+        ],
+        "en": [
+          "regulatory-reporting-officer-m-f-x-ubp-ch"
         ]
       },
       "needsRetranslation": true,
@@ -4293,7 +4334,7 @@
       "slug": "senior-bank-contabile-m-f-x-union-bancaire-privee-luxembourg",
       "slugByLocale": {
         "it": "senior-bank-contabile-m-f-x-union-bancaire-privee-luxembourg",
-        "en": "senior-bank-accountant-m-f-x-ubp-ch",
+        "en": "senior-bank-accountant-m-f-x-union-bancaire-privee-luxembourg",
         "de": "senior-bank-buchhalter-m-f-x-union-bancaire-privee-luxembourg",
         "fr": "senior-bank-comptable-m-f-x-union-bancaire-privee-luxembourg"
       },
@@ -4348,6 +4389,9 @@
         ],
         "fr": [
           "senior-bank-accountant-m-f-x-ubp-ch"
+        ],
+        "en": [
+          "senior-bank-accountant-m-f-x-ubp-ch"
         ]
       },
       "needsRetranslation": true,
@@ -4375,7 +4419,7 @@
       "slug": "investment-consulente-brazil-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "investment-consulente-brazil-union-bancaire-privee-geneva-switzerland",
-        "en": "investment-advisor-brazil-ubp-ch",
+        "en": "investment-advisor-brazil-union-bancaire-privee-geneva-switzerland",
         "de": "investment-berater-brazil-union-bancaire-privee-geneva-switzerland",
         "fr": "investment-conseiller-brazil-union-bancaire-privee-geneva-switzerland"
       },
@@ -4432,6 +4476,9 @@
         ],
         "fr": [
           "investment-advisor-brazil-ubp-ch"
+        ],
+        "en": [
+          "investment-advisor-brazil-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:56:06.298Z",
@@ -4458,7 +4505,7 @@
       "slug": "wealth-management-wm-ai-ingegnere-internship-2027-union-bancaire-privee-zurich-switzerland",
       "slugByLocale": {
         "it": "wealth-management-wm-ai-ingegnere-internship-2027-union-bancaire-privee-zurich-switzerland",
-        "en": "wealth-management-wm-ai-engineer-internship-2027-ubp-ch",
+        "en": "wealth-management-wm-ai-engineer-internship-2027-union-bancaire-privee-zurich-switzerland",
         "de": "wealth-management-wm-ai-ingenieur-internship-2027-union-bancaire-privee-zurich-switzerland",
         "fr": "wealth-management-wm-ai-ingenieur-internship-2027-union-bancaire-privee-zurich-switzerland"
       },
@@ -4515,6 +4562,9 @@
         ],
         "fr": [
           "wealth-management-wm-ai-engineer-internship-2027-ubp-ch"
+        ],
+        "en": [
+          "wealth-management-wm-ai-engineer-internship-2027-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:56:05.773Z",
@@ -4541,7 +4591,7 @@
       "slug": "account-manager-livello-senior-8-mesi-di-missione-temporanea-union-bancaire-privee-geneva-switzerland",
       "slugByLocale": {
         "it": "account-manager-livello-senior-8-mesi-di-missione-temporanea-union-bancaire-privee-geneva-switzerland",
-        "en": "account-manager-senior-level-8-months-temporary-mission-ubp-ch",
+        "en": "account-manager-senior-level-8-months-temporary-mission-union-bancaire-privee-geneva-switzerland",
         "de": "account-manager-senior-level-8-monate-temporare-mission-union-bancaire-privee-geneva-switzerland",
         "fr": "gestionnaire-de-comptes-niveau-superieur-8-mois-de-mission-temporaire-union-bancaire-privee-geneva-switzerland"
       },
@@ -4598,6 +4648,9 @@
         ],
         "fr": [
           "account-manager-senior-level-8-months-temporary-mission-ubp-ch"
+        ],
+        "en": [
+          "account-manager-senior-level-8-months-temporary-mission-ubp-ch"
         ]
       },
       "firstSeenAt": "2026-12-03T21:17:49.018Z",
@@ -4617,7 +4670,8 @@
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:37:06.743Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

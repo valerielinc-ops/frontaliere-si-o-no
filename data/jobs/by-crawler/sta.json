@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sta",
-  "assembledAt": "2026-12-05T22:37:12.432Z",
+  "assembledAt": "2026-12-06T14:53:51.608Z",
   "runId": "47571665559",
   "jobs": [
     {
@@ -5045,7 +5045,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:36:32.389Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z"
+      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-817f9c674d41",
@@ -5774,7 +5775,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:36:32.388Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z"
+      "translationHoldReleasedAt": "2026-11-19T08:03:27.148Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8420a06adea3",
@@ -19694,7 +19696,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:36:32.353Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-04c5c0b5f14a",
@@ -20930,7 +20933,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:36:32.351Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z"
+      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c90b0d786330",
@@ -21110,7 +21114,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:36:32.350Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0fff4cf87e6d",
@@ -21187,7 +21192,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:36:32.350Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8a26c0615e8b",
@@ -21277,7 +21283,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-09T22:36:32.350Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z"
+      "translationHoldReleasedAt": "2026-10-12T13:50:26.440Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7db3bb9805b5",
@@ -21456,7 +21463,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:36:32.349Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ffd36d31d463",
@@ -21546,7 +21554,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:36:32.349Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T03:39:03.312Z"
+      "translationHoldReleasedAt": "2026-11-03T03:39:03.312Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e82eb8117014",
@@ -21636,7 +21645,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:36:32.349Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-953a04dd8178",
@@ -21991,7 +22001,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:36:32.348Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2fbe11cb58a4",
@@ -22606,7 +22617,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:36:32.346Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f136c69b4ced",
@@ -23141,7 +23153,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:36:32.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6c87096eddeb",
@@ -23226,7 +23239,8 @@
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:36:32.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-55b3f14722c9",
@@ -23309,7 +23323,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:36:32.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7433c19ce245",
@@ -24000,7 +24015,8 @@
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:36:32.343Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5ce3e63da805",
@@ -24435,7 +24451,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:36:32.342Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-698a7878d628",
@@ -24525,7 +24542,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:36:32.342Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-bb195ef7de66",
@@ -24770,7 +24788,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-05T22:36:32.342Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z"
+      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-40d99c59c13f",
@@ -24860,7 +24879,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:36:32.341Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8e733f749612",
@@ -24950,7 +24970,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:36:32.341Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a147c927b254",
@@ -25310,7 +25331,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:32.341Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-aafb8a6ca111",
@@ -25585,7 +25607,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:36:32.340Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2f7ce4d13a48",
@@ -25675,7 +25698,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:36:32.340Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-32260ed0df0a",
@@ -33271,7 +33295,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:36:32.319Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0f0f07922cad",
@@ -33539,7 +33564,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:36:32.318Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-78c4f337e99b",
@@ -33625,7 +33651,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:36:32.318Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5e9412966d8e",
@@ -33805,7 +33832,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:36:32.318Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c5f6bdd9413c",
@@ -35614,7 +35642,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:36:32.313Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6f263e052b36",
@@ -37993,7 +38022,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:36:32.308Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z"
+      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d44615263e4a",
@@ -38608,7 +38638,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:36:32.306Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7ed4317e716e",
@@ -39148,7 +39179,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:36:32.305Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-3be64ddf05d6",
@@ -59178,7 +59210,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:36:32.255Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z"
+      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e49257edc2c1",
@@ -59268,7 +59301,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:36:32.255Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-3c3cea193ceb",
@@ -59711,7 +59745,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:36:32.254Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T15:19:23.627Z"
+      "translationHoldReleasedAt": "2026-11-10T15:19:23.627Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0a343fbdc015",
@@ -59797,7 +59832,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:32.254Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e269539ba1bb",
@@ -59887,7 +59923,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:36:32.253Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-02b94d60ad17",
@@ -72934,7 +72971,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:36:32.218Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9be146f6a609",
@@ -73030,7 +73068,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:36:32.218Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-7b183f840b92",
@@ -73120,7 +73159,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:36:32.218Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4736f0168be3",
@@ -73210,7 +73250,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:36:32.218Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-00e9fb4357c6",
@@ -73478,7 +73519,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:36:32.216Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-846a95dc63b3",
@@ -77590,7 +77632,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:36:32.205Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9528428c7282",
@@ -77676,7 +77719,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:32.205Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z"
+      "translationHoldReleasedAt": "2026-10-27T16:35:00.328Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9c32e59beb62",
@@ -77852,7 +77896,8 @@
       "streetAddress": "Wil SG",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:36:32.205Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-688fc003611d",
@@ -77949,7 +77994,7 @@
       "slugByLocale": {
         "it": "pittore-project-manager-per-progetti-di-espansione-sta-personal-ag-dielsdorf-zurich",
         "en": "painter-project-manager-for-expansion-projects-sta-personal-ag-dielsdorf-zurich",
-        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf",
+        "de": "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch",
         "fr": "peintre-chef-de-projet-pour-projets-d-expansion-sta-personal-ag-dielsdorf-zurich"
       },
       "company": "STA Personal AG",
@@ -77999,7 +78044,8 @@
         "peintre-responsable-de-projet-pour-des-projets-de-second-uvre-sta-personal-ag-dielsdorf-zurich",
         "maler-in-responsabile-di-progetto-per-ausbauprojekte-sta-personal-ag-dielsdorf",
         "maler-in-project-manager-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
-        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich"
+        "maler-in-chef-de-projet-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich",
+        "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -78013,7 +78059,7 @@
           "maler-in-project-manager-fur-ausbauprojekte-sta-personal-ag-dielsdorf-zurich"
         ],
         "de": [
-          "maler-in-projektleiter-in-fur-ausbauprojekte-dielsdorf-zurich-sta-ch"
+          "maler-in-projektleiter-in-fur-ausbauprojekte-sta-personal-ag-dielsdorf"
         ],
         "fr": [
           "peintre-responsable-de-projet-pour-des-projets-de-second-uvre-sta-personal-ag-dielsdorf-zurich",
@@ -78039,7 +78085,8 @@
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:36:32.204Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a852a47745c3",
@@ -78482,7 +78529,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:32.203Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-001a2f1abde9",
@@ -83573,7 +83621,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:36:32.190Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e47a59b5c3d1",
@@ -83843,7 +83892,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:36:32.190Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1ad9116dc4ac",
@@ -84284,7 +84334,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:36:32.189Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z"
+      "translationHoldReleasedAt": "2026-11-18T06:45:39.151Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4a863134c094",
@@ -84736,7 +84787,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:36:32.186Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a613a2832932",
@@ -84912,7 +84964,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:32.186Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-40ea0f0e6f50",
@@ -85182,7 +85235,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:36:32.185Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z"
+      "translationHoldReleasedAt": "2026-11-10T03:47:39.583Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-63d9ad2152da",
@@ -85875,7 +85929,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:36:32.183Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-626a23d807c0",
@@ -86047,7 +86102,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:36:32.183Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z"
+      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b1e588c801c1",
@@ -86135,7 +86191,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:36:32.183Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-17224109d58e",
@@ -86397,7 +86454,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:36:32.182Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-92e038206c59",
@@ -86489,7 +86547,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T22:36:32.182Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z"
+      "translationHoldReleasedAt": "2026-10-27T10:14:04.235Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-ee53512d309a",
@@ -86579,7 +86638,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:32.182Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-768213aa2664",
@@ -86669,7 +86729,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:36:32.182Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5f319dd96162",
@@ -86941,7 +87002,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:36:32.181Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a64091bf7802",
@@ -87031,7 +87093,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:36:32.181Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z"
+      "translationHoldReleasedAt": "2026-10-21T08:57:12.083Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6d6d00fac256",
@@ -87306,7 +87369,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:36:32.180Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z"
+      "translationHoldReleasedAt": "2026-11-21T12:09:35.882Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-99c58d570627",
@@ -87482,7 +87546,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:36:32.180Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-89a1ac13c0c5",
@@ -89666,7 +89731,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:36:32.172Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T14:13:35.220Z"
+      "translationHoldReleasedAt": "2026-10-14T14:13:35.220Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-dfd59dc1e3fe",
@@ -89936,7 +90002,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:36:32.169Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-0a95c5377d6b",
@@ -90635,7 +90702,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:36:32.167Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z"
+      "translationHoldReleasedAt": "2026-11-27T22:28:55.515Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-dc15c8758763",
@@ -91613,7 +91681,7 @@
       "slugByLocale": {
         "it": "giardiniere-caposquadra-con-responsabilita-in-cantiere-sta-personal-ag-bulach-zurich",
         "en": "gardener-foreman-with-construction-site-responsibility-sta-personal-ag-bulach-zurich",
-        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach",
+        "de": "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch",
         "fr": "jardinier-chef-charge-de-chantier-sta-personal-ag-bulach-zurich"
       },
       "company": "STA Personal AG",
@@ -91674,7 +91742,7 @@
           "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach"
         ],
         "de": [
-          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-bulach-zurich-sta-ch"
+          "gartner-in-vorarbeiter-in-mit-baustellenverantwortung-sta-personal-ag-bulach"
         ],
         "fr": [
           "jardinier-ere-paysagisme-chef-fe-d-equipe-avec-responsabilite-de-chantier-sta-personal-ag-bulach-zurich",
@@ -91700,7 +91768,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:36:32.165Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f1b5d975230b",
@@ -110532,7 +110601,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:36:32.116Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-60a88cc550b4",
@@ -122060,7 +122130,8 @@
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:36:32.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8d787013a50b",
@@ -122149,7 +122220,8 @@
       "streetAddress": "Zurzach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:36:32.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-32da1987af48",
@@ -122238,7 +122310,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:36:32.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-9a49aeb465a8",
@@ -122325,7 +122398,8 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:36:32.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-d8dfc458c571",
@@ -122677,7 +122751,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:32.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-51355f7c4938",
@@ -122762,7 +122837,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:36:32.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a8d778b55c5a",
@@ -122994,7 +123070,8 @@
         "electrician-as-service-technician-sta-personal-ag-zurich-zurich",
         "electricien-comme-technicien-de-service-sta-personal-ag-zurich-zurich",
         "electrical-installer-service-technician-sta-personal-ag-zurich-zurich",
-        "installateur-electricien-technicien-de-service-sta-personal-ag-zurich-zurich"
+        "installateur-electricien-technicien-de-service-sta-personal-ag-zurich-zurich",
+        "electrical-installer-as-a-service-technician-sta-personal-ag-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -123006,7 +123083,8 @@
           "electrical-installer-als-service-technician-sta-personal-ag-zurich",
           "electrician-as-service-technician-sta-personal-ag-zurich-zurich",
           "elektroinstallateur-in-als-servicetechniker-in-zurich-zurich-sta-ch",
-          "electrical-installer-service-technician-sta-personal-ag-zurich-zurich"
+          "electrical-installer-service-technician-sta-personal-ag-zurich-zurich",
+          "electrical-installer-as-a-service-technician-sta-personal-ag-zurich"
         ],
         "fr": [
           "installateur-trice-electricien-ne-en-tant-que-technicien-ne-de-service-sta-personal-ag-zurich-zurich",
@@ -124077,7 +124155,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:36:32.076Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e4a4590bf896",
@@ -125216,7 +125295,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:36:32.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b3d61dd87747",
@@ -126966,7 +127046,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:36:32.069Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-de1dd565f8bf",
@@ -137431,7 +137512,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:32.039Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f8d9964483c0",
@@ -137517,7 +137599,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:32.039Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6372dece400d",
@@ -137875,7 +137958,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:36:32.038Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b24e56d0b830",
@@ -138430,7 +138514,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:36:32.037Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a2f00667bd98",
@@ -138520,7 +138605,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:36:32.037Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-93b62e108985",
@@ -138790,7 +138876,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:36:32.036Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-414ed954a708",
@@ -138880,7 +138967,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:36:32.036Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-83e458887a71",
@@ -138970,7 +139058,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:36:32.036Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8d6311bf9800",
@@ -139060,7 +139149,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:36:32.035Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-6a1f0b3834ae",
@@ -139598,7 +139688,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:36:32.034Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-24T07:40:02.668Z"
+      "translationHoldReleasedAt": "2026-10-24T07:40:02.668Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-cdf65e8634b6",
@@ -140048,7 +140139,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:32.033Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a1e4b4d34826",
@@ -140140,7 +140232,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:36:32.033Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-73bfdfa3dbeb",
@@ -140230,7 +140323,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:36:32.033Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z"
+      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a36b4a91995c",
@@ -141042,7 +141136,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:36:32.031Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-73f280956213",
@@ -141318,7 +141413,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:32.030Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c6a623d0745d",
@@ -141674,7 +141770,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:36:32.029Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-19d13b62c830",
@@ -142303,7 +142400,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:36:32.027Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z"
+      "translationHoldReleasedAt": "2026-11-28T10:01:46.317Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-50cdfc8996d6",
@@ -142393,7 +142491,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:36:32.027Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-48b4dcc07860",
@@ -142577,7 +142676,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:36:32.014Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-29f86c7c2318",
@@ -142920,7 +143020,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:36:32.000Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z"
+      "translationHoldReleasedAt": "2026-10-17T10:12:29.900Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8fc45492d098",
@@ -143010,7 +143111,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:36:31.999Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-bbe91eaf6bca",
@@ -143100,7 +143202,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:36:31.999Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-567e2e2faa90",
@@ -143108,7 +143211,7 @@
       "slugByLocale": {
         "it": "costruttore-trice-di-impianti-e-apparecchiature-per-macchine-piegatrici-cnc-sta-personal-ag-wil-sg",
         "en": "plant-and-apparatus-builder-for-cnc-bending-machines-sta-personal-ag-wil-sg",
-        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg",
+        "de": "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
         "fr": "constructeur-trice-d-appareils-industriels-pour-machines-de-pliage-cnc-sta-personal-ag-wil-sg"
       },
       "company": "STA Personal AG",
@@ -143152,14 +143255,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch",
+        "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
         ],
         "de": [
-          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-wil-sg-st-gallen-sta-ch"
+          "anlagen-und-apparatebauer-in-fur-cnc-biegemaschinen-sta-personal-ag-wil-sg"
         ]
       },
       "firstSeenAt": "2026-10-10T10:02:03.720Z",
@@ -143181,7 +143285,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:36:31.999Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-31b9d6c51455",
@@ -143271,7 +143376,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:36:31.999Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z"
+      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-89ac1ff651cb",
@@ -143544,7 +143650,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:31.998Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2cd52a5c902f",
@@ -143720,7 +143827,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:36:31.998Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z"
+      "translationHoldReleasedAt": "2026-10-10T12:45:43.246Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a42738c947c0",
@@ -144176,7 +144284,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:36:31.996Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T14:55:43.075Z"
+      "translationHoldReleasedAt": "2026-12-05T14:55:43.075Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-b8a4e2f9d17d",
@@ -144436,7 +144545,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-13T22:36:31.996Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4c22f2777349",
@@ -144698,7 +144808,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:36:31.995Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z"
+      "translationHoldReleasedAt": "2026-10-29T02:19:54.765Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-a7aea1dc4c8a",
@@ -144788,7 +144899,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:36:31.995Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z"
+      "translationHoldReleasedAt": "2026-10-16T09:05:44.760Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5a1a1f9a04fe",
@@ -145145,7 +145257,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:36:31.994Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z"
+      "translationHoldReleasedAt": "2026-11-06T13:22:21.130Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-43be3adee705",
@@ -145231,7 +145344,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:36:31.993Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z"
+      "translationHoldReleasedAt": "2026-11-24T22:02:57.206Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-825e4b7232d5",
@@ -145503,7 +145617,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:36:31.991Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-257de84a5ba3",
@@ -145589,7 +145704,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:36:31.991Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-87919d13879f",
@@ -146121,7 +146237,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:36:31.990Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-5215745e69a6",
@@ -147532,7 +147649,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:36:31.987Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-42e0ee9cb2ea",
@@ -147796,7 +147914,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:36:31.986Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-920211faf75a",
@@ -147812,7 +147931,7 @@
       "companyDomain": "sta.jobs",
       "title": "Maler/in für Einsatz im schönen Sörenberg",
       "titleByLocale": {
-        "it": "Pittore per l'uso nella bella Sörenberg",
+        "it": "Maler/in per Einsatz im schönen Sörenberg",
         "en": "Painter for assignment in beautiful Sörenberg",
         "de": "Maler/in für Einsatz im schönen Sörenberg",
         "fr": "Peintre pour mission dans le beau Sörenberg"
@@ -148328,7 +148447,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:36:31.985Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e64354351c2c",
@@ -148951,7 +149071,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:36:31.983Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-79afbd6a1f22",
@@ -149844,7 +149965,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:36:31.981Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z"
+      "translationHoldReleasedAt": "2026-12-04T10:26:56.690Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4b53194bf4ea",
@@ -150716,7 +150838,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:36:31.979Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4757425d738a",
@@ -150892,7 +151015,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:36:31.979Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8d23692c3ab1",
@@ -152647,7 +152771,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:36:31.975Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z"
+      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-18c2db82cd80",
@@ -152731,7 +152856,8 @@
       "streetAddress": "Lenzburg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:36:31.975Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1ecdfbf778b4",
@@ -152918,7 +153044,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:36:31.974Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z"
+      "translationHoldReleasedAt": "2026-11-26T22:08:35.296Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-f5988a2716df",
@@ -153977,7 +154104,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:36:31.972Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z"
+      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-bd9b951f2e35",
@@ -154691,7 +154819,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:36:31.970Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-53e2461e598f",
@@ -155752,7 +155881,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:36:31.967Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-67d9e33c859c",
@@ -157696,7 +157826,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:36:31.961Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-e6124943c6b0",
@@ -158300,7 +158431,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:36:31.960Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1d4e8a808873",
@@ -158386,7 +158518,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:36:31.960Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-2795a468dc61",
@@ -159002,7 +159135,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:36:31.956Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-8496b9796ea5",
@@ -159521,7 +159655,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:36:31.955Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z"
+      "translationHoldReleasedAt": "2026-10-23T01:31:55.739Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-688172addb01",
@@ -160319,7 +160454,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:36:31.952Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-089fc7b1a21e",
@@ -161142,7 +161278,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:36:31.950Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z"
+      "translationHoldReleasedAt": "2026-10-15T09:13:16.258Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-4013ab88e500",
@@ -161229,7 +161366,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T22:36:31.950Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-532a9d2e5685",
@@ -162268,7 +162406,8 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:36:31.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sta-89d56fb1b94d",
@@ -162530,7 +162669,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:36:31.944Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z"
+      "translationHoldReleasedAt": "2026-10-20T07:57:40.407Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-c29500b748dd",
@@ -162706,7 +162846,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:36:31.943Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-19be502885d9",
@@ -162796,7 +162937,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:36:31.943Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z"
+      "translationHoldReleasedAt": "2026-11-18T02:55:13.032Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-1c32f0fa056a",
@@ -164142,7 +164284,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-08T02:18:10.477Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:36:32.447Z"
+      "crawlerMissAt": "2026-12-05T22:36:32.447Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-59346a237604",
@@ -164234,7 +164377,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-08T02:18:10.477Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:36:32.447Z"
+      "crawlerMissAt": "2026-12-05T22:36:32.447Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-837e4dd0ab37",
@@ -164963,7 +165107,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-30T14:16:08.202Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:36:32.447Z"
+      "crawlerMissAt": "2026-12-05T22:36:32.447Z",
+      "needsRetranslation": true
     },
     {
       "id": "sta-176d5a33a377",
@@ -165779,7 +165924,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:36:32.447Z"
+      "crawlerMissAt": "2026-12-05T22:36:32.447Z",
+      "needsRetranslation": true
     }
   ]
 }

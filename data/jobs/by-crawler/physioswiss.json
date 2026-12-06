@@ -1,6 +1,6 @@
 {
   "crawlerKey": "physioswiss",
-  "assembledAt": "2026-12-05T22:28:00.447Z",
+  "assembledAt": "2026-12-06T14:45:38.967Z",
   "runId": "47572469125",
   "jobs": [
     {
@@ -249,7 +249,8 @@
       "streetAddress": "Spiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.558Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-3ac95eb337e3",
@@ -1038,7 +1039,8 @@
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.555Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-1c91b708c3f1",
@@ -1479,7 +1481,8 @@
       "streetAddress": "WORB",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.554Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-bed715697acc",
@@ -1664,7 +1667,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-15T22:27:32.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-5fe1420c4514",
@@ -2021,7 +2025,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.552Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-aeed0e5fddb8",
@@ -2103,7 +2108,8 @@
       "streetAddress": "Vallese",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-7a0ae83fdf04",
@@ -2279,7 +2285,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-602d876a8846",
@@ -2364,7 +2371,8 @@
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.550Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9285a7347de2",
@@ -2708,7 +2716,8 @@
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.549Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-d434ec82a490",
@@ -3125,7 +3134,8 @@
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-dcb09aa677fa",
@@ -3473,7 +3483,8 @@
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:27:32.545Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-03e3aed80c05",
@@ -3729,7 +3740,8 @@
       "streetAddress": "Thusis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:27:32.544Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-2a54359ce5df",
@@ -3822,7 +3834,7 @@
       "slugByLocale": {
         "it": "fisioterapista-a-80-100-physio-swiss-st-gallen",
         "en": "physiotherapist-a-80-100-physio-swiss-st-gallen",
-        "de": "physiotherapeut-in-a-80-100-physio-swiss-st-gallen",
+        "de": "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
         "fr": "physiotherapeute-en-a-80-100-physio-swiss-st-gallen"
       },
       "company": "Physio swiss",
@@ -3867,14 +3879,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
+        "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch",
+        "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
         ],
         "de": [
-          "physiotherapeut-in-a-80-100-9001-st-gallen-physioswiss-ch"
+          "physiotherapeut-in-a-80-100-physio-swiss-st-gallen"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.657Z",
@@ -3894,7 +3907,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.544Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-852a23889284",
@@ -4064,7 +4078,8 @@
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:27:32.543Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-3f70bada1da7",
@@ -4411,7 +4426,8 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:27:32.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-b1ff10282ceb",
@@ -4858,7 +4874,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:27:32.540Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-b434f93ea74e",
@@ -5118,7 +5135,8 @@
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:27:32.540Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e9e50e749e37",
@@ -5203,7 +5221,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:27:32.539Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9b81344152e7",
@@ -5532,7 +5551,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:27:32.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-99469b62ba27",
@@ -5619,7 +5639,8 @@
       "streetAddress": "Unteriberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e65fdc64e189",
@@ -6305,7 +6326,7 @@
       "slugByLocale": {
         "it": "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach-47fd5f4dc3",
         "en": "certified-physiotherapist-40-100-in-bellach-so-physio-swiss-bellach",
-        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach",
+        "de": "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
         "fr": "dipl-physiotherapeute-dans-40-100-a-bellach-so-physio-swiss-bellach"
       },
       "company": "Physio swiss",
@@ -6351,7 +6372,7 @@
       "previousSlugsByLocale": {
         "de": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
-          "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512"
+          "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
         ],
         "it": [
           "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
@@ -6362,7 +6383,8 @@
       "previousSlugs": [
         "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-gurzelenstrasse-14a-4512",
         "dipl-terapeuta-fisica-nel-40-100-a-bellach-so-physio-swiss-bellach",
-        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch"
+        "dipl-physiotherapeut-in-40-100-in-bellach-so-omnia-physio-bellach-physioswiss-ch",
+        "dipl-physiotherapeut-in-40-100-in-bellach-so-physio-swiss-bellach"
       ],
       "firstSeenAt": "2026-10-29T14:41:46.654Z",
       "salaryMin": 68500,
@@ -6382,7 +6404,8 @@
       "streetAddress": "Bellach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.534Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a534b8d6d2a2",
@@ -6731,7 +6754,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:27:32.532Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-feacdb3eb623",
@@ -6898,7 +6922,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:27:32.532Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-be90446a4d7d",
@@ -6992,7 +7017,7 @@
       "slugByLocale": {
         "it": "fisioterapista-dipl-in-b-sc-60-100-physio-swiss-kussnacht-am-rigi",
         "en": "certified-physiotherapist-b-sc-60-100-physio-swiss-kussnacht-am-rigi",
-        "de": "dipl-physiotherapeut-in-b-sc-60-100-physio-swiss-kussnacht-am-rigi",
+        "de": "dipl-physiotherapeut-in-b-sc-60-100-6403-kussnacht-am-rigi-physioswiss-ch",
         "fr": "physiotherapeute-diplome-b-sc-60-100-physio-swiss-kussnacht-am-rigi"
       },
       "company": "Physio swiss",
@@ -7037,14 +7062,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-physiotherapeut-in-b-sc-60-100-6403-kussnacht-am-rigi-physioswiss-ch"
+        "dipl-physiotherapeut-in-b-sc-60-100-6403-kussnacht-am-rigi-physioswiss-ch",
+        "dipl-physiotherapeut-in-b-sc-60-100-physio-swiss-kussnacht-am-rigi"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-physiotherapeut-in-b-sc-60-100-6403-kussnacht-am-rigi-physioswiss-ch"
         ],
         "de": [
-          "dipl-physiotherapeut-in-b-sc-60-100-6403-kussnacht-am-rigi-physioswiss-ch"
+          "dipl-physiotherapeut-in-b-sc-60-100-physio-swiss-kussnacht-am-rigi"
         ]
       },
       "firstSeenAt": "2026-10-29T14:41:46.606Z",
@@ -7064,7 +7090,8 @@
       "streetAddress": "Küssnacht am Rigi",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.531Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-715a23c43ffe",
@@ -7560,7 +7587,8 @@
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:27:32.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-d41a3424c4fc",
@@ -7629,7 +7657,8 @@
       "streetAddress": "Agno",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:27:32.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-fc4135985647",
@@ -7698,7 +7727,8 @@
       "streetAddress": "Grono",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:27:32.528Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-432b1a866217",
@@ -7860,7 +7890,8 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:27:32.528Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-353050f0c8cc",
@@ -7959,7 +7990,8 @@
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:27:32.527Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-29729474db91",
@@ -8370,7 +8402,8 @@
       "streetAddress": "Gordola",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:27:32.526Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-24c845b39e4a",
@@ -8540,7 +8573,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:27:32.526Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-35ea79b9260c",
@@ -8708,7 +8742,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:27:32.525Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-8a7b8d12e7ee",
@@ -8883,7 +8918,8 @@
       "streetAddress": "Bottighofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:27:32.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e2cfbb5ee950",
@@ -9055,7 +9091,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:27:32.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-40b6a211844f",
@@ -10274,7 +10311,8 @@
       "streetAddress": "Knonau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:27:32.519Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-36addf6539f7",
@@ -10351,7 +10389,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:27:32.519Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-38372d70f03e",
@@ -10428,7 +10467,8 @@
       "streetAddress": "Flums",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:27:32.518Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4d2175aee961",
@@ -10672,7 +10712,8 @@
       "streetAddress": "Plaffeien",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.517Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-6b6806ca139c",
@@ -10903,7 +10944,8 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:27:32.516Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9d1219b489ca",
@@ -11134,7 +11176,8 @@
       "streetAddress": "Däniken",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:27:32.515Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-c3e1fdc50b4e",
@@ -11628,7 +11671,8 @@
       "streetAddress": "La Neuveville",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.513Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0d855fbf4239",
@@ -11705,7 +11749,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:27:32.513Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-3900585fc107",
@@ -11786,7 +11831,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:27:32.512Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-52bbc6d03e54",
@@ -12039,7 +12085,8 @@
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.511Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-00f2f6b049bb",
@@ -12122,7 +12169,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:27:32.511Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-345947273280",
@@ -12199,7 +12247,8 @@
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:27:32.511Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ded4f0348704",
@@ -12276,7 +12325,8 @@
       "streetAddress": "Bassersdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:27:32.511Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e68bf28bdcab",
@@ -12536,7 +12586,8 @@
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:27:32.510Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0d1ee1aa151c",
@@ -12721,7 +12772,8 @@
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:27:32.509Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-f20e62864336",
@@ -12895,7 +12947,8 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:27:32.508Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-5c9dc7892865",
@@ -13069,7 +13122,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:27:32.508Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-7fee83b7b71f",
@@ -13479,7 +13533,8 @@
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:27:32.505Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a8a1f8ccd333",
@@ -14457,7 +14512,8 @@
       "streetAddress": "Schinznach-Bad",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:27:32.496Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9ec7730d2124",
@@ -14709,7 +14765,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:27:32.495Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0e810ec8414b",
@@ -14786,7 +14843,8 @@
       "streetAddress": "Vallese",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:27:32.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-275d3feb5612",
@@ -14940,7 +14998,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:27:32.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-0d9b5de0641f",
@@ -15017,7 +15076,8 @@
       "streetAddress": "Bad Zurzach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:27:32.493Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-6e192fb0b5fa",
@@ -15108,7 +15168,8 @@
       "streetAddress": "Arbon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.493Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-584d5645008c",
@@ -15185,7 +15246,8 @@
       "streetAddress": "Gossau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:27:32.492Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-62a49ee5701d",
@@ -15425,7 +15487,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:27:32.491Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-2cc9268e8c65",
@@ -15579,7 +15642,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:27:32.490Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-49544e1a920e",
@@ -15656,7 +15720,8 @@
       "streetAddress": "Zwingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:27:32.490Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-421944b51f19",
@@ -15811,7 +15876,8 @@
       "streetAddress": "Lausen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:27:32.489Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a9a740b48c75",
@@ -15970,7 +16036,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.487Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-29a1b7a92a2d",
@@ -16284,7 +16351,8 @@
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.485Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-050451fc7a88",
@@ -16361,7 +16429,8 @@
       "streetAddress": "Root",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.484Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-702eec2a7b3b",
@@ -16925,16 +16994,17 @@
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-c0063d7585cb",
       "slug": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
       "slugByLocale": {
         "it": "physiotherapeutin-60-100-per-zentrum-in-aarau-gesucht-physio-swiss-aarau",
-        "en": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau",
+        "en": "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
         "de": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "fr": "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
+        "fr": "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -16978,18 +17048,17 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss",
-        "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau",
-        "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+        "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
           "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-bahnhofpl-3h-5000-aarau-physioswiss"
         ],
         "en": [
-          "physiotherapist-60-100-wanted-for-center-in-aarau-physio-swiss-aarau"
+          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
         ],
         "fr": [
-          "physiotherapeute-60-100-recherche-pour-centre-a-aarau-physio-swiss-aarau"
+          "physiotherapeutin-60-100-fur-zentrum-in-aarau-gesucht-physio-swiss-aarau"
         ]
       },
       "firstSeenAt": "2026-12-02T15:23:09.589Z",
@@ -17087,7 +17156,8 @@
       "streetAddress": "Hinterkappelen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.479Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-76994f3a7416",
@@ -17164,7 +17234,8 @@
       "streetAddress": "Rotkreuz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.479Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9b1610032600",
@@ -17401,7 +17472,8 @@
       "streetAddress": "Untervaz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.477Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e7ff5d220f6b",
@@ -17644,7 +17716,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.476Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-a9cd6ddf333f",
@@ -17721,7 +17794,8 @@
       "streetAddress": "Diessenhofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.476Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-1418bc109edd",
@@ -17798,7 +17872,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.475Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-85518ae0333f",
@@ -17877,7 +17952,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.475Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-ae176f29ae6d",
@@ -18200,7 +18276,7 @@
       "slugByLocale": {
         "it": "fisioterapeuta-physio-swiss-hasliberg-hohfluh",
         "en": "physiotherapist-m-f-physio-swiss-hasliberg-hohfluh",
-        "de": "physiotherapeut-in-physio-swiss-hasliberg-hohfluh",
+        "de": "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch",
         "fr": "physiotherapeute-physio-swiss-hasliberg-hohfluh"
       },
       "company": "Physio swiss",
@@ -18262,7 +18338,7 @@
           "physiotherapist-m-f-physio-swiss-6083-hasliberg-hohfluh"
         ],
         "de": [
-          "physiotherapeut-in-6083-hasliberg-hohfluh-physioswiss-ch"
+          "physiotherapeut-in-physio-swiss-hasliberg-hohfluh"
         ],
         "fr": [
           "physiotherapeut-in-physio-swiss-hasliberg-hohfluh",
@@ -18286,7 +18362,8 @@
       "streetAddress": "Hasliberg Hohfluh",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.473Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-558e7f98f8d8",
@@ -18520,7 +18597,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.472Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-513e0c410c43",
@@ -18760,7 +18838,8 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:27:32.470Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-9404a5e14d36",
@@ -18843,7 +18922,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:27:32.470Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-4fc9b6199171",
@@ -19235,7 +19315,8 @@
       "streetAddress": "Bottighofen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:27:32.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-1e7a3bfbf0c0",
@@ -19312,7 +19393,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:27:32.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-bc266db4745d",
@@ -19814,7 +19896,8 @@
       "streetAddress": "Tramelan",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:27:32.462Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e42626c8f186",
@@ -19891,7 +19974,8 @@
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:27:32.462Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-249206168c71",
@@ -20663,7 +20747,26 @@
       "streetAddress": "Unterägeri",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "fisioterapista-diplomato-con-funzione-dirigenziale-specialistica-80-100-physio-swiss-6314-unterageri": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri": "ZG",
+          "dipl-physiotherapeut-in-60-100-6314-unterageri-physioswiss-ch": "ZG"
+        },
+        "en": {
+          "certified-physiotherapist-with-professional-leadership-80-100-physio-swiss-6314-unterageri": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri": "ZG"
+        },
+        "de": {
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss": "ZG"
+        },
+        "fr": {
+          "dipl-physiotherapeute-avec-fonction-de-gestion-professionnelle-80-100-physio-swiss-6314-unterageri": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri": "ZG"
+        }
+      }
     },
     {
       "id": "physioswiss-effdf8f55c35",
@@ -20752,96 +20855,8 @@
       "validThrough": "2027-01-27T21:58:32.880Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:27:32.574Z"
-    },
-    {
-      "id": "physioswiss-803d49211565",
-      "slug": "fisioterapista-diplomato-con-funzione-dirigenziale-specialistica-80-100-physio-swiss-6314-unterageri",
-      "slugByLocale": {
-        "it": "fisioterapista-diplomato-con-funzione-dirigenziale-specialistica-80-100-physio-swiss-6314-unterageri",
-        "en": "certified-physiotherapist-with-professional-leadership-80-100-physio-swiss-6314-unterageri",
-        "de": "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss",
-        "fr": "dipl-physiotherapeute-avec-fonction-de-gestion-professionnelle-80-100-physio-swiss-6314-unterageri"
-      },
-      "company": "Physio swiss",
-      "companyKey": "physioswiss",
-      "companyDomain": "physioswiss.ch",
-      "title": "Dipl. Physiotherapeut:in 60-100%",
-      "titleByLocale": {
-        "it": "Fisioterapista diplomato: con funzione dirigenziale specialistica 80-100%",
-        "en": "Certified physiotherapist with professional leadership 80-100%",
-        "de": "Dipl. Physiotherapeut:in 60-100%",
-        "fr": "Dipl. Physiothérapeute: avec fonction de gestion professionnelle 80-100 %"
-      },
-      "description": "Home Stellenbörse Dipl. Physiotherapeut:in 60-100%\nZurück zur Übersicht\nNr. J-504973\n5. Oktober 2026\nDipl. Physiotherapeut:in 60-100%\nFachlich stark, menschlich top – und Lust auf mehr?\nUnterägeri, Zentralschweiz\nMitarbeit\nFestanstellung\n60–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nGeriatrie\nNeurologie\nSportmedizin\nOrthopädie / Traumatologie\nRheumatologie\nLymphologie\nElektrotherapie\nHerzkreislauftherapie\nAtemphysiotherapie\nChronische Schmerztherapie\nKiefertherapie (Craniomandibuläre Dysfunktionen)\nTriggerpunkttherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nManualtherapie\nDry Needling\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nLust auf ein cooles junges Team? Wir suchen ab Januar oder nach Absprache eine/n aufgestellte/n Physiotherapeut/in bei uns im schönen Ägerital zur Erweiterung unseres Teams, zentral im schönen Dorf Unterägeri. Ergänzend zur Physiotherapie bieten wir den Patienten einen Trainingsraum mit modernster Infrastruktur und dir einen grosszügigen Teamraum an.\nWas wir dir bieten:\n- Ein aufgestelltes junges und top ausgebildetes Therapeuten-Team\n- Grosszügige Salärbedingungen mit jährlicher Anpassung und Bonus\n- Moderne Infrastruktur mit EGYM, Sensopro und Hightech-Messgeräten\n- Exklusive Teamevents und regelmässige interne Austauschrunden\n- Fix eingeplante Adminzeiten und natürlich gemeinsame Znünipausen\n- Umfangreiche interne/externe Weiterbildungsangebote mit Zeit-/Kostenbeteiligung\n- Gratis Kaffee, Tee, Mate und gesunde Snacks - logisch!\nWas wir von dir erwarten:\n- Abgeschlossene Ausbildung als Physiotherapeut/in mit SRK-Anerkennung\n- Freude an der Zusammenarbeit im Team und mit Patienten\n- Begeisterung für aktive Therapie und Motivation, moderne, technologiegestützte Trainingsgeräte in die Behandlung zu integrieren\n- Fähigkeit, individuelle Behandlungspläne zu erstellen und evidenzbasiert umzusetzen\n- Deutsch mind. Level B2, Englisch von Vorteil\nPasst das zu dir? Dann melde dich ganz unkompliziert bei uns! Ein CV ist für den Anfang nicht nötig – schick uns einfach ein paar Zeilen per Mail an [email protected] , warum du Lust auf diese Stelle hast. Wir freuen uns auf dich!\nIhr Arbeitgeber\nPhysiotherapie Ägerital GmbH\nUnsere Physiotherapiepraxis liegt zentral im schönen Dorf Unterägeri. Wir sind ein aufgestelltes junges Physio-Team und setzen uns für die Gesundheit im Ägerital ein.\nAdresse\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite",
-      "descriptionByLocale": {
-        "it": "Home Borsa di lavoro Dipl. terapeuta fisica:in con funzione di gestione professionale 80-100 %\nTorna alla panoramica\nNo J-504973\n5. Ottobre 2026\nDipl. terapeuta fisica:in con funzione di gestione professionale 80-100 %\nProfessionalmente forte, umanamente superiore – e vuole di più?\nUnterägeri, Svizzera centrale\nCooperazione\nOccupazione permanente\n80–100%\nLavoro: Su appuntamento\nFisioterapia generale\nGeriatria\nNeurologia\nMedicina sportiva\nOrtopedia / Traumatologia\nReumatologia\nLimphologia\nElettroterapia\nTerapia cardiovascolare\nFisioterapia respiratoria\nTerapia del dolore cronica\nJaw terapia (disfunzioni granulari)\nTerapia a punto tritante\nTerapia di vertigini (disturbi di equilibrio)\nTerapia manuale\nAvvicinamento secco\nMusculoskeleton\nInformazioni di contatto\nDatori di lavoro\nFisioterapie Ägerital GmbH\nBönlistrasse\n6314 Unterägeri\nSito web\nper la descrizione del lavoro (PDF)\nTitolo del lavoro\nSei un fisio con passione, hai acquisito qualche anno di esperienza e vuoi assumerti più responsabilità? Allora sei un'ottima aggiunta alla nostra squadra! Dal gennaio 2027 o su appuntamento, stiamo cercando un Physio (m/f/d) con una funzione di gestione professionale, che non solo gode della professione, ma anche piace pensare e modellare - e può sostenere un team.\nCosa ti offriamo:\n- Una squadra giovane e altamente qualificata di terapisti\n- Condizioni salariali generose con regolazione annuale e bonus\n- Moderna infrastruttura con EGYM, Sensopro e dispositivi di misura ad alta tecnologia\n- Esclusivi eventi di squadra e regolari cambi interni\n- Orari di amministrazione fissi e naturalmente fluttuazioni comuni\n- Ampia offerta di formazione interna/esterno con condivisione di tempo/costo\n- Caffè gratuito, tè, mate e snack sani - logico!\nCosa ci aspettiamo da voi:\n- Formazione Master o CAS con riconoscimento SRC completato\n- Diversi anni di esperienza professionale e una buona sensazione per persone e team\n- Prima esperienza di leadership o la chiara motivazione per sviluppare in questo ruolo\n- Si prende su mentoring professionale, passare la vostra conoscenza e rimanere curiosi\n- Lo scambio ravvicinato con i medici: all'interno e altre aree specialistiche è una questione ovviamente per voi\nOltre al vostro lavoro terapeutico, assumete la responsabilità professionale: Siete la persona di contatto nel team, aiutate a sviluppare gli standard interni e contribuire al vostro know-how dove è necessario. Sempre con l'obiettivo che tutti – team, paziente, azienda – sviluppano ulteriormente.\nTi sta bene? Allora contattaci molto facilmente! Un CV non è necessario per l'inizio – basta inviarci alcune righe per posta a [email protected] perché si desidera questo lavoro. Non vediamo l'ora di vederti!\nIl tuo datore di lavoro\nFisioterapie Ägerital GmbH\nLa nostra pratica di fisioterapia si trova in posizione centrale nel bellissimo villaggio di Unterägeri. Siamo una squadra di fisioterapia giovane e siamo impegnati in salute in ospedale.\nIndirizzo\nFisioterapie Ägerital GmbH\nBönlistrasse\n6314 Unterägeri\nSito web",
-        "en": "Home Job Exchange Dipl. Physical therapist:in with professional management function 80-100 %\nBack to overview\nNo J-504973\n5. October 2026\nDipl. Physical therapist:in with professional management function 80-100 %\nProfessionally strong, humanly top – and want more?\nUnterägeri, Central Switzerland\nCooperation\nPermanent employment\n80–100%\nJob: By appointment\nGeneral physiotherapy\nGeriatrics\nNeurology\nSports medicine\nOrthopaedics / Traumatology\nRheumatology\nLymphology\nElectrotherapy\nCardiovascular therapy\nRespiratory physiotherapy\nChronic pain therapy\nJaw therapy (craniomandibular dysfunctions)\nTrigger point therapy\nDizziness therapy (balance disorders)\nManual therapy\nDry needling\nMusculoskeleton\nContact details\nEmployers\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nWebsite\nfor job description (PDF)\nJob title\nYou are a physio with passion, have gained a few years of experience and want to take on more responsibility? Then you are a top addition to our team! From January 2027 or by appointment, we are looking for a Physio (m/f/d) with a professional management function, who not only enjoys the profession, but also likes to think and shape - and can support a team.\nWhat we offer you:\n- A young and highly trained team of therapists\n- Generous salary conditions with annual adjustment and bonus\n- Modern infrastructure with EGYM, Sensopro and high-tech measuring devices\n- Exclusive team events and regular internal exchange rounds\n- Fixed scheduled admin times and of course common fluctuations\n- Extensive internal/external training offers with time/cost sharing\n- Free coffee, tea, mate and healthy snacks - logical!\nWhat we expect from you:\n- Master or CAS training with SRC recognition completed\n- Several years of professional experience and a good feeling for people and teams\n- First leadership experience or the clear motivation to develop into this role\n- You take on professional mentoring, pass on your knowledge and stay curious yourself\n- The close exchange with doctors: inside and other specialist areas is a matter of course for you\nIn addition to your therapeutic work, you take on professional responsibility: You are the contact person in the team, help to develop internal standards and contribute your know-how where it is needed. Always with the goal that everyone – team, patient, company – develop further.\nDoes that suit you? Then contact us very easily! A CV is not necessary for the beginning – just send us a few lines by mail to [email protected] why you want this job. We look forward to seeing you!\nYour employer\nPhysiotherapie Ägerital GmbH\nOur physiotherapy practice is centrally located in the beautiful village of Unterägeri. We are an established young physio team and are committed to health in the hospital.\nAddress\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nWebsite",
-        "de": "Home Stellenbörse Dipl. Physiotherapeut:in 60-100%\nZurück zur Übersicht\nNr. J-504973\n5. Oktober 2026\nDipl. Physiotherapeut:in 60-100%\nFachlich stark, menschlich top – und Lust auf mehr?\nUnterägeri, Zentralschweiz\nMitarbeit\nFestanstellung\n60–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nGeriatrie\nNeurologie\nSportmedizin\nOrthopädie / Traumatologie\nRheumatologie\nLymphologie\nElektrotherapie\nHerzkreislauftherapie\nAtemphysiotherapie\nChronische Schmerztherapie\nKiefertherapie (Craniomandibuläre Dysfunktionen)\nTriggerpunkttherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nManualtherapie\nDry Needling\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nLust auf ein cooles junges Team? Wir suchen ab Januar oder nach Absprache eine/n aufgestellte/n Physiotherapeut/in bei uns im schönen Ägerital zur Erweiterung unseres Teams, zentral im schönen Dorf Unterägeri. Ergänzend zur Physiotherapie bieten wir den Patienten einen Trainingsraum mit modernster Infrastruktur und dir einen grosszügigen Teamraum an.\nWas wir dir bieten:\n- Ein aufgestelltes junges und top ausgebildetes Therapeuten-Team\n- Grosszügige Salärbedingungen mit jährlicher Anpassung und Bonus\n- Moderne Infrastruktur mit EGYM, Sensopro und Hightech-Messgeräten\n- Exklusive Teamevents und regelmässige interne Austauschrunden\n- Fix eingeplante Adminzeiten und natürlich gemeinsame Znünipausen\n- Umfangreiche interne/externe Weiterbildungsangebote mit Zeit-/Kostenbeteiligung\n- Gratis Kaffee, Tee, Mate und gesunde Snacks - logisch!\nWas wir von dir erwarten:\n- Abgeschlossene Ausbildung als Physiotherapeut/in mit SRK-Anerkennung\n- Freude an der Zusammenarbeit im Team und mit Patienten\n- Begeisterung für aktive Therapie und Motivation, moderne, technologiegestützte Trainingsgeräte in die Behandlung zu integrieren\n- Fähigkeit, individuelle Behandlungspläne zu erstellen und evidenzbasiert umzusetzen\n- Deutsch mind. Level B2, Englisch von Vorteil\nPasst das zu dir? Dann melde dich ganz unkompliziert bei uns! Ein CV ist für den Anfang nicht nötig – schick uns einfach ein paar Zeilen per Mail an [email protected] , warum du Lust auf diese Stelle hast. Wir freuen uns auf dich!\nIhr Arbeitgeber\nPhysiotherapie Ägerital GmbH\nUnsere Physiotherapiepraxis liegt zentral im schönen Dorf Unterägeri. Wir sind ein aufgestelltes junges Physio-Team und setzen uns für die Gesundheit im Ägerital ein.\nAdresse\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite",
-        "fr": "Accueil Échange d'emplois Dipl. Physiothérapeute: avec fonction de gestion professionnelle 80-100 %\nRetour à l'aperçu\nNuméro J-504973\n5. Octobre 2026\nDipl. Physiothérapeute: avec fonction de gestion professionnelle 80-100 %\nProfessionnellement fort, humainement haut – et en veulent plus?\nUnterägeri, Suisse centrale\nCoopération\nEmploi permanent\n80–100%\nEmploi: Sur rendez-vous\nPhysiothérapie générale\nGériatriques\nNeurologie\nMédecine sportive\nOrthopédie / Traumatologie\nRhumatologie\nLymphologie\nÉlectrothérapie\nTraitement cardiovasculaire\nPhysiothérapie respiratoire\nTraitement de la douleur chronique\nTraitement par la mâchoire (dysfonctionnements craniomandibulaires)\nTraitement de déclenchement\nTraitement des étourdissements (troubles de l'équilibre)\nTraitement manuel\nBesoins secs\nMusculosquelette\nCoordonnées\nEmployeur\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nSite Web\npour la description de travail (PDF)\nTitre du poste\nVous êtes une physio avec passion, avez acquis quelques années d'expérience et voulez prendre plus de responsabilités? Alors, vous êtes un ajout à notre équipe! A partir de janvier 2027 ou sur rendez-vous, nous recherchons un Physio (h/f/d) avec une fonction de gestion professionnelle, qui non seulement apprécie la profession, mais aime aussi penser et façonner - et peut soutenir une équipe.\nCe que nous vous offrons:\n- Une équipe de thérapeutes jeune et hautement formée\n- Conditions de salaire généreuses avec ajustement annuel et bonus\n- Infrastructure moderne avec appareils de mesure EGYM, Sensopro et high-tech\n- Manifestations en équipe exclusives et échanges internes réguliers\n- Temps d'administration programmés fixes et, bien sûr, fluctuations courantes\n- Larges offres de formation interne/externe avec partage de temps/coûts\n- Café gratuit, thé, mate et collations saines - logique!\nCe que nous attendons de vous:\n- Formation de capitaine ou de CAS avec reconnaissance SRC terminée\n- Plusieurs années d'expérience professionnelle et un bon sentiment pour les gens et les équipes\n- Première expérience de leadership ou motivation claire à devenir ce rôle\n- Vous prenez le mentorat professionnel, transmettez vos connaissances et restez curieux vous-même\n- L'échange étroit avec les médecins: à l'intérieur et dans d'autres domaines spécialisés est une question bien sûr pour vous\nEn plus de votre travail thérapeutique, vous assumez la responsabilité professionnelle: Vous êtes la personne de contact de l'équipe, aidez à développer des normes internes et contribuez à votre savoir-faire là où il est nécessaire. Toujours dans le but que tout le monde – équipe, patient, entreprise – développe davantage.\nÇa te va? Alors contactez-nous très facilement! Un CV n'est pas nécessaire pour le début – il suffit de nous envoyer quelques lignes par courrier à [email protected] pourquoi vous voulez ce travail. Nous avons hâte de vous voir!\nVotre employeur\nPhysiotherapie Ägerital GmbH\nNotre pratique de physiothérapie est située au centre du beau village d'Unterägeri. Nous sommes une jeune équipe de physiologie établie et nous sommes attachés à la santé à l'hôpital.\nAdresse\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nSite Web"
-      },
-      "location": "6314 Unterägeri",
-      "canton": "ZG",
-      "url": "https://physioswiss.ch/stelleninserate/157019/dipl-physiotherapeutin-60-100/",
-      "source": "Physio swiss Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:58:32.878Z",
-      "addressLocality": "Unterägeri",
-      "addressRegion": "ZG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6314",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://physioswiss.ch/stelleninserate/157019/dipl-physiotherapeutin-60-100/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss",
-        "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri",
-        "dipl-physiotherapeut-in-60-100-6314-unterageri-physioswiss-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss",
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri",
-          "dipl-physiotherapeut-in-60-100-6314-unterageri-physioswiss-ch"
-        ],
-        "en": [
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri"
-        ],
-        "fr": [
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T14:41:46.625Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Unterägeri",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:58:32.878Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:27:32.574Z"
+      "crawlerMissAt": "2026-12-05T22:27:32.574Z",
+      "needsRetranslation": true
     },
     {
       "id": "physioswiss-e9d735404083",

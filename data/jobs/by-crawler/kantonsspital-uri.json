@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kantonsspital-uri",
-  "assembledAt": "2026-12-05T22:11:35.620Z",
+  "assembledAt": "2026-12-06T14:36:26.234Z",
   "runId": "47571973469",
   "jobs": [
     {
@@ -168,7 +168,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:11:01.777Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kantonsspital-uri-1e645156bde0",
@@ -331,7 +332,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:11:00.615Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kantonsspital-uri-9fa1416bad40",
@@ -523,7 +525,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:10:59.498Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kantonsspital-uri-a2e496341039",
@@ -827,7 +830,7 @@
         "de": "mitarbeiter-in-service-excellence-restaurant-w-m-d-60-kantonsspital-uri-altdorf",
         "it": "collaboratore-trice-service-excellence-restaurant-m-w-d-60-kantonsspital-uri-altdorf",
         "en": "mitarbeiter-in-service-excellence-restaurant-w-m-d-60-kantonsspital-uri-altdorf",
-        "fr": "mitarbeiter-in-service-excellence-restaurant-w-m-d-60-kantonsspital-uri-altdorf"
+        "fr": "collaborateur-trice-service-excellence-restaurant-w-m-d-60-kantonsspital-uri-altdorf"
       },
       "company": "Kantonsspital Uri",
       "companyKey": "kantonsspital-uri",
@@ -877,6 +880,9 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-service-excellence-restaurant-w-m-d-60-kantonsspital-uri-altdorf"
+        ],
+        "fr": [
+          "mitarbeiter-in-service-excellence-restaurant-w-m-d-60-kantonsspital-uri-altdorf"
         ]
       },
       "firstSeenAt": "2026-10-26T09:40:22.338Z",
@@ -895,7 +901,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T22:10:57.097Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kantonsspital-uri-dddb10f09ff4",
@@ -2306,7 +2313,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:10:47.366Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }
