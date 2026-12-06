@@ -49,7 +49,8 @@ import { assertJsonListShape } from './lib/assert-json-list-shape.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
-import { fetchWorkdayJsonWithRetry, WorkdayRateLimitError } from './lib/ats-clients/workday-client.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError } from './lib/ats-clients/workday-client.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -168,7 +169,7 @@ function mapEmploymentType(timeType = '', title = '') {
 // Workday API
 // ──────────────────────────────────────────────────────────────
 
-async function fetchPortalJobs(portal) {
+async function fetchPortalJobs(portal, requestContext) {
   const portalApiBase = `${WORKDAY_CXS}/${portal}`;
   const url = `${WORKDAY_CXS}/${portal}/jobs`;
   const PAGE_SIZE = 20;
@@ -188,6 +189,7 @@ async function fetchPortalJobs(portal) {
     const data = await fetchWorkdayJsonWithRetry(portalApiBase, url, {
       method: 'POST',
       body,
+      requestContext,
       timeoutMs: TIMEOUT_MS,
       userAgent: UA,
     });
@@ -212,13 +214,14 @@ async function fetchPortalJobs(portal) {
   return allJobs;
 }
 
-async function fetchJobDetail(portal, externalPath) {
+async function fetchJobDetail(portal, externalPath, requestContext) {
   const portalApiBase = `${WORKDAY_CXS}/${portal}`;
   const url = `${WORKDAY_CXS}/${portal}${externalPath}`;
   try {
     return await fetchWorkdayJsonWithRetry(portalApiBase, url, {
       timeoutMs: TIMEOUT_MS,
       userAgent: UA,
+      requestContext,
     });
   } catch (err) {
     if (err instanceof WorkdayRateLimitError) throw err;
@@ -355,20 +358,16 @@ function mergeJobs(discoveredJobs) {
 // Main
 // ──────────────────────────────────────────────────────────────
 
-async function main() {
-  setCrawlerStartTime();
-  registerCrawlerSummaryGuard(COMPANY_KEY, 'trumpf');
-  console.log(`\n⚡ TRUMPF Schweiz AG — Dedicated Job Crawler`);
-  console.log(`   Source: Workday ATS (trumpf.wd3.myworkdayjobs.com)`);
-  console.log(`   Company key: ${COMPANY_KEY}\n`);
-
-  // Validate adapter
-  const adapter = readJson(ADAPTER_PATH, null);
-  if (!adapter || !adapter.enabled) {
-    console.warn('⚠️ Adapter not found or disabled — exiting.');
-    process.exit(0);
+export async function fetchTrumpfJobs() {
+  const contexts = new Map();
+  try {
+    return await fetchTrumpfJobsWithContexts(contexts);
+  } finally {
+    await Promise.all([...contexts.values()].map((context) => context.close()));
   }
+}
 
+async function fetchTrumpfJobsWithContexts(contexts) {
   // Phase 1 — Fetch from all portals
   console.log('═══════════════════════════════════════');
   console.log('Phase 1: Fetch jobs from Workday portals');
@@ -376,7 +375,9 @@ async function main() {
   const allListings = [];
   for (const portal of PORTALS) {
     console.log(`\n🔍 Fetching ${portal} ...`);
-    const jobs = await fetchPortalJobs(portal);
+    const requestContext = createWorkdayRequestContext(`${WORKDAY_CXS}/${portal}`);
+    contexts.set(portal, requestContext);
+    const jobs = await fetchPortalJobs(portal, requestContext);
     console.log(`   Found ${jobs.length} Swiss results`);
     allListings.push(...jobs);
   }
@@ -403,7 +404,7 @@ async function main() {
 
   if (uniqueListings.length === 0) {
     console.log('ℹ️ No Swiss-located jobs found — nothing to update.');
-    process.exit(0);
+    return [];
   }
 
   // Phase 3 — Build + enrich from detail pages
@@ -414,7 +415,7 @@ async function main() {
   for (const listing of uniqueListings) {
     const baseJob = buildJobFromListing(listing);
     console.log(`  🔗 Fetching detail: ${listing.title} ...`);
-    const detail = await fetchJobDetail(listing.portal, listing.externalPath);
+    const detail = await fetchJobDetail(listing.portal, listing.externalPath, contexts.get(listing.portal));
     const enriched = enrichJobFromDetail(baseJob, detail);
     // Remove internal fields
     delete enriched._portal;
@@ -423,6 +424,25 @@ async function main() {
     jobs.push(enriched);
   }
   console.log(`📊 Built ${jobs.length} job objects`);
+  return jobs;
+}
+
+async function main() {
+  setCrawlerStartTime();
+  registerCrawlerSummaryGuard(COMPANY_KEY, 'trumpf');
+  console.log(`\n⚡ TRUMPF Schweiz AG — Dedicated Job Crawler`);
+  console.log(`   Source: Workday ATS (trumpf.wd3.myworkdayjobs.com)`);
+  console.log(`   Company key: ${COMPANY_KEY}\n`);
+
+  // Validate adapter
+  const adapter = readJson(ADAPTER_PATH, null);
+  if (!adapter || !adapter.enabled) {
+    console.warn('⚠️ Adapter not found or disabled — exiting.');
+    process.exit(0);
+  }
+
+  const jobs = await fetchTrumpfJobs();
+  if (jobs.length === 0) process.exit(0);
 
   // Phase 4 — Merge
   console.log('\n═══════════════════════════════════════');
@@ -482,4 +502,6 @@ async function main() {
   await assembleJobsDataset();
 }
 
-main().catch((err) => exitCrawlerOnError(err, 'TRUMPF'));
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => exitCrawlerOnError(err, 'TRUMPF'));
+}

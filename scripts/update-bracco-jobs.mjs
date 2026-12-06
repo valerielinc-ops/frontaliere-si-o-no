@@ -56,7 +56,7 @@ import {
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
-import { fetchWorkdayJsonWithRetry, firstLocationSegment, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { keepStoredSourceBodies } from './lib/stored-source-body.mjs';
@@ -166,7 +166,7 @@ function isTrustedDomain(rawUrl = '') {
 // Workday API
 // ─────────────────────────────────────────────────────────────
 
-async function fetchJson(url, options = {}, browserFallback) {
+async function fetchJson(url, requestContext, options = {}) {
   const { timeoutMs: requestedTimeoutMs, method = 'GET', body } = options;
   const timeoutMs = requestedTimeoutMs || 20000;
   try {
@@ -176,7 +176,7 @@ async function fetchJson(url, options = {}, browserFallback) {
       timeoutMs,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
-      ...(browserFallback === undefined ? {} : { browserFallback }),
+      requestContext,
     });
   } catch (err) {
     console.warn(`⚠️ Fetch failed for ${url}: ${err.message}`);
@@ -199,7 +199,7 @@ async function fetchJson(url, options = {}, browserFallback) {
  * posting on pages 2+). A very high safety cap bounds a broken tenant; reaching
  * it throws instead of publishing an unverified partial result.
  */
-async function listSwissJobs({ browserFallback } = {}) {
+async function listSwissJobs(requestContext) {
   const candidates = [];
   let offset = 0;
   let total = null;
@@ -216,10 +216,10 @@ async function listSwissJobs({ browserFallback } = {}) {
       searchText: '',
     });
 
-    const data = await fetchJson(`${BRACCO_API_BASE}/jobs`, {
+    const data = await fetchJson(`${BRACCO_API_BASE}/jobs`, requestContext, {
       method: 'POST',
       body,
-    }, browserFallback);
+    });
 
     if (!data || !Array.isArray(data.jobPostings)) {
       throw new Error('Bracco Workday listing response has no jobPostings array');
@@ -267,9 +267,9 @@ async function listSwissJobs({ browserFallback } = {}) {
 /**
  * Fetch full detail for a single job via Workday API.
  */
-async function fetchJobDetail(externalPath, browserFallback) {
+async function fetchJobDetail(externalPath, requestContext) {
   try {
-    return await fetchJson(`${BRACCO_API_BASE}${externalPath}`, {}, browserFallback);
+    return await fetchJson(`${BRACCO_API_BASE}${externalPath}`, requestContext);
   } catch (err) {
     // A detail endpoint that stays rate-limited after the shared retry budget
     // is exhausted means the snapshot is incomplete. Let main() preserve the
@@ -372,11 +372,20 @@ function buildPublicUrl(externalPath) {
 // ─────────────────────────────────────────────────────────────
 
 export async function fetchBraccoJobs({ browserFallback } = {}) {
+  const requestContext = createWorkdayRequestContext(BRACCO_API_BASE, { browserFallback });
+  try {
+    return await fetchBraccoJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchBraccoJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Bracco Suisse S.A. jobs from Workday API`);
   console.log(`   API: ${BRACCO_API_BASE}/jobs`);
   console.log(`   Keeping concrete Swiss locations across all 26 cantons by location text\n`);
 
-  const listings = await listSwissJobs({ browserFallback });
+  const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss job listings returned from Workday API.');
     return [];
@@ -393,7 +402,7 @@ export async function fetchBraccoJobs({ browserFallback } = {}) {
     if (!externalPath) continue;
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
-    const detail = await fetchJobDetail(externalPath, browserFallback);
+    const detail = await fetchJobDetail(externalPath, requestContext);
 
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');

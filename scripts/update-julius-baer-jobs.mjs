@@ -28,7 +28,8 @@ import { exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { sourceSlotTitleAndSlug, dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
 import { slugify, normalizeSpace, stripHtml, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE, COMPANY_HOST, isJuliusBaerSwissListing, resolveJuliusBaerPlace, detectCategory, detectExperienceLevel, detectEmploymentType, buildPublicUrl, dropJuliusBaerFabricatedText } from './lib/julius-baer-job-parser.mjs';
-import { fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
@@ -63,7 +64,7 @@ function isTrustedDomain(rawUrl = '') {
   catch { return false; }
 }
 
-async function fetchJson(url, options = {}) {
+async function fetchJson(url, requestContext, options = {}) {
   const {
     timeoutMs: configuredTimeoutMs,
     method = 'GET',
@@ -76,6 +77,7 @@ async function fetchJson(url, options = {}) {
       method,
       body,
       timeoutMs,
+      requestContext,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
     });
@@ -100,7 +102,7 @@ const SWISS_COUNTRY_FACET_ID = '187134fccb084a0ea9b4b95f23890dbe';
  * we capture every Swiss opening without relying on tenant-specific region
  * IDs that drift.
  */
-async function listAllJobs() {
+async function listAllJobs(requestContext) {
   const seenPaths = new Set();
   const allPostings = [];
 
@@ -114,7 +116,7 @@ async function listAllJobs() {
   let knownTotal = Infinity;
   while (true) {
     const body = JSON.stringify({ appliedFacets: { Location_Country: [SWISS_COUNTRY_FACET_ID] }, limit, offset, searchText: '' });
-    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, {
+    const data = await fetchJson(`${WORKDAY_API_BASE}/jobs`, requestContext, {
       method: 'POST',
       body,
       throwOnError: true,
@@ -133,15 +135,24 @@ async function listAllJobs() {
   return allPostings;
 }
 
-async function fetchJobDetail(externalPath) {
-  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`);
+async function fetchJobDetail(externalPath, requestContext) {
+  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`, requestContext);
 }
 
-async function fetchJuliusBaerJobs() {
+export async function fetchJuliusBaerJobs() {
+  const requestContext = createWorkdayRequestContext(WORKDAY_API_BASE);
+  try {
+    return await fetchJuliusBaerJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchJuliusBaerJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Julius Baer jobs from Workday API`);
   console.log(`   API: ${WORKDAY_API_BASE}/jobs`);
 
-  const allListings = await listAllJobs();
+  const allListings = await listAllJobs(requestContext);
   console.log(`  📋 Total listings: ${allListings.length}`);
 
   // Filter for any target Swiss canton
@@ -157,7 +168,7 @@ async function fetchJuliusBaerJobs() {
     const externalPath = listing.externalPath;
     if (!externalPath) continue;
     console.log(`  📄 Fetching detail: ${listing.title}`);
-    const detail = await fetchJobDetail(externalPath);
+    const detail = await fetchJobDetail(externalPath, requestContext);
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) continue;
@@ -318,4 +329,6 @@ async function main() {
   await assembleJobsDataset();
 }
 
-main().catch((err) => exitCrawlerOnError(err, 'Julius Baer'));
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => exitCrawlerOnError(err, 'Julius Baer'));
+}

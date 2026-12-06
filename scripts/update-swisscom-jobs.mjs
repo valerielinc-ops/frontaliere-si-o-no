@@ -47,7 +47,7 @@ import { extractStableJobId } from './lib/job-match-key.mjs';
 import { parseSwisscomJobDescription, dropSwisscomFabricatedText } from './lib/swisscom-job-parser.mjs';
 import { inferAnyCanton, isSwissLocationText } from './lib/target-swiss-locations.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
-import { fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, shouldPropagateWorkdayFetchError } from './lib/ats-clients/workday-client.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
@@ -150,6 +150,7 @@ async function fetchJson(url, options = {}) {
     method = 'GET',
     body,
     throwOnError = false,
+    requestContext,
   } = options;
   const timeoutMs = Number(configuredTimeoutMs) || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   try {
@@ -157,6 +158,7 @@ async function fetchJson(url, options = {}) {
       method,
       body,
       timeoutMs,
+      requestContext,
       userAgent: process.env.JOBS_CRAWLER_USER_AGENT ||
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
     });
@@ -176,7 +178,7 @@ async function fetchJson(url, options = {}) {
  * `length >= total` when total is 0 (that would drop every posting on pages 2+).
  * A page cap bounds the loop if a tenant never shortens.
  */
-async function listSwissJobs() {
+async function listSwissJobs(requestContext) {
   const allPostings = [];
   let offset = 0;
   const limit = 20;
@@ -196,6 +198,7 @@ async function listSwissJobs() {
       method: 'POST',
       body,
       throwOnError: true,
+      requestContext,
     });
 
     if (!data || !Array.isArray(data.jobPostings)) {
@@ -247,8 +250,8 @@ async function listSwissJobs() {
 /**
  * Fetch full detail for a single job via Workday API.
  */
-async function fetchJobDetail(externalPath) {
-  return fetchJson(`${SWISSCOM_API_BASE}${externalPath}`);
+async function fetchJobDetail(externalPath, requestContext) {
+  return fetchJson(`${SWISSCOM_API_BASE}${externalPath}`, { requestContext });
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -463,11 +466,20 @@ export function buildSwisscomJob(listing = {}, detail = {}) {
 // Fetch and build all Swisscom Swiss-canton jobs
 // ─────────────────────────────────────────────────────────────
 
-async function fetchSwisscomJobs() {
+export async function fetchSwisscomJobs() {
+  const requestContext = createWorkdayRequestContext(SWISSCOM_API_BASE);
+  try {
+    return await fetchSwisscomJobsWithContext(requestContext);
+  } finally {
+    await requestContext.close();
+  }
+}
+
+async function fetchSwisscomJobsWithContext(requestContext) {
   console.log(`🔍 Fetching Swisscom jobs from Workday API`);
   console.log(`   API: ${SWISSCOM_API_BASE}/jobs`);
 
-  const listings = await listSwissJobs();
+  const listings = await listSwissJobs(requestContext);
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No Swiss-canton job listings found.');
     return [];
@@ -479,7 +491,7 @@ async function fetchSwisscomJobs() {
     if (!externalPath) continue;
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
-    const detail = await fetchJobDetail(externalPath);
+    const detail = await fetchJobDetail(externalPath, requestContext);
     // Small delay between detail fetches
     await new Promise(r => setTimeout(r, 200));
 
