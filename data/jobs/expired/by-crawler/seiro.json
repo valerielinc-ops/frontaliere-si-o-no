@@ -3426,11 +3426,13 @@
     "expiredAt": "2026-10-31T21:45:58.432Z",
     "previousSlugs": [
       "oberarztin-oberarzt-medizinische-genetik-bern-seiro-bern-bern-seiro-ch",
-      "medecin-principal-medecin-principal-medecin-genetique-berne-seiro-seiro-gmbh-bern-bern"
+      "medecin-principal-medecin-principal-medecin-genetique-berne-seiro-seiro-gmbh-bern-bern",
+      "medico-senior-senior-medical-genetics-bern-seiro-seiro-gmbh-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "oberarztin-oberarzt-medizinische-genetik-bern-seiro-bern-bern-seiro-ch"
+        "oberarztin-oberarzt-medizinische-genetik-bern-seiro-bern-bern-seiro-ch",
+        "medico-senior-senior-medical-genetics-bern-seiro-seiro-gmbh-bern"
       ],
       "en": [
         "oberarztin-oberarzt-medizinische-genetik-bern-seiro-bern-bern-seiro-ch"
@@ -3447,7 +3449,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://seiro.ch/jobs/oberarztin-oberarzt-medizinische-genetik-bern-3612-c",
-    "firstSeenAt": "2026-10-22T21:24:10.483Z"
+    "firstSeenAt": "2026-10-22T21:24:10.483Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "medico-senior-senior-medical-genetics-bern-seiro-seiro-gmbh-bern": "BE"
+      }
+    }
   },
   {
     "slug": "medico-senior-radiologia-medico-senior-msk-diagnostica-seiro-seiro-gmbh-munchenstein",
