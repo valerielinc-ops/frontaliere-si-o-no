@@ -999,7 +999,10 @@ describe('read-only loop outcome exporters', () => {
       checkOrAllowNotTrue: 1, invalidVersion: 1, missingBasis: 1,
       invalidCheckedAt: 1, invalidSentAt: 0, outsideWindow: 1, other: 0,
     });
-    expect(Object.values(reasons).reduce((sum: number, count: any) => sum + count, 0))
+    expect(Object.values(reasons).reduce<number>((sum, count: unknown) => {
+      if (typeof count !== 'number') throw new TypeError('Consent reason count must be a number');
+      return sum + count;
+    }, 0))
       .toBe(output.export.unattributedDeliveryReasons.missingConsentEvidence);
     expect(output.export.consentChecked).toBe(false);
     expect(output.deliveredAlerts).toBe(0);
