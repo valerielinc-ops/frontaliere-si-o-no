@@ -143,6 +143,20 @@ describe('relevance: specific subject, not the skeleton of a templated title', (
     expect(pickCrossSectionRelated(source('ottico'), templated.slice(0, 5))).toEqual([]);
   });
 
+  it('filters five copies of the same headline when only the template is shared', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => filler(i, templated[0].locales.it!.title));
+    expect(pickCrossSectionRelated(source('ottico'), copies)).toEqual([]);
+  });
+
+  it('requires evidence outside a repeated headline even with a shared title entity', () => {
+    const copies = Array.from({ length: 5 }, (_, i) => national({
+      articleId: `health-${i}`, href: `/blog/health-${i}/`,
+    }));
+    expect(pickCrossSectionRelated(cantonSource, copies)).toHaveLength(1);
+    const sourceWithoutIndependentContext = { ...cantonSource, excerpt: cantonSource.title };
+    expect(pickCrossSectionRelated(sourceWithoutIndependentContext, copies)).toEqual([]);
+  });
+
   it('treats a shared subject in one document as evidence rather than a template', () => {
     const topic = 'Cassa malati: fisioterapia riabilitativa';
     const src = { ...cantonSource, title: topic, excerpt: undefined };
