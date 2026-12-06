@@ -132,7 +132,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -207,7 +206,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -698,7 +696,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-als-bauleiter-m-w-d-muntener-thomaspersonal-und-57ce7a3f"
@@ -951,7 +948,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb"
@@ -1280,7 +1276,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -1517,7 +1512,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 60500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -2853,7 +2847,6 @@
       "validThrough": "2027-02-04T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-04T21:44:37.037Z",
       "salaryMin": 57600,
       "salaryMax": 88800,
@@ -2872,7 +2865,6 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
-      "retranslationAttempts": 1,
       "previousSlugsByLocale": {
         "it": [
           "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b"
@@ -6150,7 +6142,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-04T09:44:51.335Z",
-      "needsRetranslation": true,
       "salaryMin": 58000,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -35999,7 +35990,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -36168,7 +36158,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -38133,7 +38122,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "needsRetranslation": true,
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -39022,7 +39010,6 @@
         ]
       },
       "firstSeenAt": "2026-11-28T22:03:02.089Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -63558,7 +63545,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-100-coop-pronto-maienfeld",
         "en": "associate-sales-100-coop-pronto-maienfeld-26c72b9f",
-        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld",
+        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
         "fr": "collaborateur-trice-vente-100-coop-pronto-maienfeld-26c72b9f"
       },
       "slugDisambiguator": "26c72b9f",
@@ -63606,7 +63593,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
+        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
+        "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -63619,7 +63607,7 @@
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "de": [
-          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
+          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld"
         ]
       },
       "firstSeenAt": "2026-11-23T21:46:29.279Z",
@@ -81457,7 +81445,6 @@
           "collaborateur-trice-de-maintenance-a-100-administration-communale-commune-de-da7c69e7"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-20T21:51:54.223Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -100680,7 +100667,6 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:41:00.028Z",
-      "needsRetranslation": true,
       "salaryMin": 58000,
       "salaryMax": 88000,
       "salarySource": "estimated",
@@ -130022,7 +130008,6 @@
         ]
       },
       "firstSeenAt": "2026-11-14T09:45:18.293Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
@@ -149336,7 +149321,6 @@
         ]
       },
       "firstSeenAt": "2026-11-08T09:36:50.440Z",
-      "needsRetranslation": true,
       "salaryMin": 67000,
       "salaryMax": 102000,
       "salarySource": "estimated",
