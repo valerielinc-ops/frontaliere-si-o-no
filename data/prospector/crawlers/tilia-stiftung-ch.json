@@ -1,0 +1,23 @@
+{
+  "companyKey": "tilia-stiftung-ch",
+  "companyName": "tilia Stiftung für Langzeitpflege",
+  "companyHost": "srk-bern.ch",
+  "verifiedEmployerDomain": "tilia-stiftung.ch",
+  "platform": "srk-bern.ch",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.srk-bern.ch/de/kurse/lehrgang-pflegehelfende"
+  ],
+  "detailTemplate": "/de/kurse/lehrgang-pflegehelfende",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Lehrgang Pflegehelfende – ein einfacher Einstieg"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-06T15:02:30.455Z",
+  "candidateKey": "tilia-stiftung-fur-langzeitpflege@bern"
+}

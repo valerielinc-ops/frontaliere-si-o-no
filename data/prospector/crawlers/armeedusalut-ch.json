@@ -1,0 +1,26 @@
+{
+  "companyKey": "armeedusalut-ch",
+  "companyName": "Fondation Armée du Salut Suisse",
+  "companyHost": "armeedusalut.ch",
+  "verifiedEmployerDomain": "armeedusalut.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://armeedusalut.ch/carriere/"
+  ],
+  "detailTemplate": "/carriere/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "PERSONNES SANS EXPÉRIENCE",
+    "PERSONNES AVEC EXPÉRIENCE",
+    "TRAVAILLER À L'ARMÉE DU SALUT",
+    "Tous les postes vacants"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-06T14:54:52.213Z",
+  "candidateKey": "fondation-armee-du-salut@neuchatel"
+}

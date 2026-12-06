@@ -54,11 +54,25 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch",
+          "carpentiere-carpentiera-per-costruzioni-in-legno-versatili-stellentreff-ag-luzern-luzern",
+          "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-stellentreff-ag-luzern"
+        ],
+        "en": [
+          "carpenter-for-versatile-wood-construction-work-stellentreff-ag-luzern-luzern",
+          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "charpentier-charpentiere-pour-des-travaux-de-construction-en-bois-polyvalents-stellentreff-ag-luzern-luzern",
           "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch"
         ]
       },
       "previousSlugs": [
-        "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch"
+        "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch",
+        "carpentiere-carpentiera-per-costruzioni-in-legno-versatili-stellentreff-ag-luzern-luzern",
+        "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-stellentreff-ag-luzern",
+        "carpenter-for-versatile-wood-construction-work-stellentreff-ag-luzern-luzern",
+        "charpentier-charpentiere-pour-des-travaux-de-construction-en-bois-polyvalents-stellentreff-ag-luzern-luzern"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -79,7 +93,22 @@
       "validThrough": "2027-03-04T22:33:49.217Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-08T21:56:07.738Z",
-      "translationHoldReleasedAt": "2026-11-09T01:33:50.692Z"
+      "translationHoldReleasedAt": "2026-11-09T01:33:50.692Z",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "carpentiere-carpentiera-per-costruzioni-in-legno-versatili-stellentreff-ag-luzern-luzern": "LU",
+          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch": "LU",
+          "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-stellentreff-ag-luzern": "LU"
+        },
+        "en": {
+          "carpenter-for-versatile-wood-construction-work-stellentreff-ag-luzern-luzern": "LU",
+          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch": "LU"
+        },
+        "fr": {
+          "charpentier-charpentiere-pour-des-travaux-de-construction-en-bois-polyvalents-stellentreff-ag-luzern-luzern": "LU",
+          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch": "LU"
+        }
+      }
     },
     {
       "id": "stellentreff-169185a69c07",
@@ -71981,94 +72010,6 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-05T22:33:48.907Z",
       "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
-    },
-    {
-      "id": "stellentreff-ef67dda0d6b9",
-      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-versatili-stellentreff-ag-luzern-luzern",
-      "slugByLocale": {
-        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-versatili-stellentreff-ag-luzern-luzern",
-        "en": "carpenter-for-versatile-wood-construction-work-stellentreff-ag-luzern-luzern",
-        "de": "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch",
-        "fr": "charpentier-charpentiere-pour-des-travaux-de-construction-en-bois-polyvalents-stellentreff-ag-luzern-luzern"
-      },
-      "company": "Stellentreff AG",
-      "companyKey": "stellentreff",
-      "companyDomain": "stellentreff.ch",
-      "title": "Zimmermann/Zimmerin für vielseitige Holzbauarbeiten",
-      "titleByLocale": {
-        "it": "Carpentiere/carpentiera per costruzioni in legno versatili",
-        "en": "Carpenter for versatile wood construction work",
-        "de": "Zimmermann/Zimmerin für vielseitige Holzbauarbeiten",
-        "fr": "Charpentier/charpentière pour des travaux de construction en bois polyvalents"
-      },
-      "description": "Der Betrieb bietet dir ein wertschätzendes Umfeld mit echter Teamkultur. Du kannst auf der Baustelle selbstständig arbeiten und kleinere Projekte eigenverantwortlich betreuen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Vielseitige Holzbauarbeiten eigenständig ausführen\n- Direkt auf der Baustelle mitarbeiten\n- Kleinere Baustellen eigenverantwortlich betreuen\n- Lernende in der Ausbildung unterstützen\nAnforderungen\n- Lehrabschluss als Zimmerin oder Zimmermann EFZ\n- Bezug zum Werkstoff Holz\n- Freude an praktischen Einsätzen\n- Zuverlässige und teamorientierte Arbeitsweise\n- Bereitschaft, mehr Verantwortung zu übernehmen\nAngebot\n- Wertschätzendes Umfeld mit gelebter Zusammenarbeit\n- Vielseitiges Aufgabengebiet mit Verantwortung\n- Raum für berufliche Weiterbildung",
-      "descriptionByLocale": {
-        "it": "L'azienda vi offre un ambiente apprezzativo con una vera e propria cultura del team. È possibile lavorare indipendentemente sul cantiere e prendersi cura di progetti più piccoli da soli. Per il nostro cliente stiamo cercando un\nAttività\n- Eseguire lavori di costruzione di legno versatili indipendentemente\n- Lavorare direttamente sul cantiere\n- Cura per piccoli cantieri indipendentemente\n- Sostegno agli apprendisti nella formazione\nRequisiti\n- Corso di insegnamento come Zimmerin o Zimmermann EFZ\n- Riferimento materiale legno\n- Divertimento delle missioni pratiche\n- Metodi di lavoro affidabili e orientati al team\n- La volontà di assumersi più responsabilità\nOfferta\n- Ambiente favorevole alla cooperazione vissuta\n- Versatile area di responsabilità\n- Spazio per la formazione professionale continua",
-        "en": "The company offers you an appreciative environment with a real team culture. You can work independently on the construction site and take care of smaller projects yourself. For our client we are looking for a\nActivities\n- Performing versatile wood construction work independently\n- Working directly on the construction site\n- Caring for smaller construction sites independently\n- Supporting apprentices in training\nRequirements\n- Teaching degree as Zimmerin or Zimmermann EFZ\n- Reference to wood material\n- Enjoyment of practical missions\n- Reliable and team-oriented working methods\n- Willingness to take on more responsibility\nOffer\n- Appreciative environment with lived cooperation\n- Versatile area of responsibility\n- Space for continuing vocational training",
-        "de": "Der Betrieb bietet dir ein wertschätzendes Umfeld mit echter Teamkultur. Du kannst auf der Baustelle selbstständig arbeiten und kleinere Projekte eigenverantwortlich betreuen. Für unseren Auftraggeber suchen wir eine/n\nTätigkeiten\n- Vielseitige Holzbauarbeiten eigenständig ausführen\n- Direkt auf der Baustelle mitarbeiten\n- Kleinere Baustellen eigenverantwortlich betreuen\n- Lernende in der Ausbildung unterstützen\nAnforderungen\n- Lehrabschluss als Zimmerin oder Zimmermann EFZ\n- Bezug zum Werkstoff Holz\n- Freude an praktischen Einsätzen\n- Zuverlässige und teamorientierte Arbeitsweise\n- Bereitschaft, mehr Verantwortung zu übernehmen\nAngebot\n- Wertschätzendes Umfeld mit gelebter Zusammenarbeit\n- Vielseitiges Aufgabengebiet mit Verantwortung\n- Raum für berufliche Weiterbildung",
-        "fr": "L'entreprise vous offre un environnement d'appréciation avec une véritable culture d'équipe. Vous pouvez travailler indépendamment sur le chantier et prendre soin de petits projets vous-même. Pour notre client, nous cherchons\nActivités\n- Effectuer des travaux de construction de bois polyvalents indépendamment\n- Travailler directement sur le chantier\n- Prendre soin des petits chantiers indépendamment\n- Soutenir les apprentis dans la formation\nExigences\n- Diplôme d'enseignement comme Zimmerin ou Zimmermann EFZ\n- Référence aux matériaux en bois\n- Profitez des missions pratiques\n- Méthodes de travail fiables et axées sur l ' équipe\n- Volonté d'assumer davantage de responsabilités\nOffre\n- Un environnement favorable à la coopération vécue\n- Zone de responsabilité polyvalente\n- Espace de formation professionnelle continue"
-      },
-      "location": "Luzern, Luzern",
-      "canton": "LU",
-      "url": "https://www.stellentreff.ch/stellen/zimmermann-zimmerin-luzern-dauerstelle-120802/",
-      "source": "Stellentreff AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:44:17.745Z",
-      "addressLocality": "Luzern",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-06T00:00:00+01:00",
-      "postedDate": "2026-11-06T00:00:00+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.stellentreff.ch/stellen/zimmermann-zimmerin-luzern-dauerstelle-120802/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch",
-        "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-stellentreff-ag-luzern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch",
-          "zimmermann-zimmerin-per-vielseitige-holzbauarbeiten-stellentreff-ag-luzern"
-        ],
-        "en": [
-          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch"
-        ],
-        "fr": [
-          "zimmermann-zimmerin-fur-vielseitige-holzbauarbeiten-luzern-luzern-stellentreff-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-08T21:56:07.738Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "6003",
-      "streetAddress": "Luzern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:44:17.745Z",
-      "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-09T01:33:50.692Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:33:49.248Z"
     },
     {
       "id": "stellentreff-2d82993b5fbc",

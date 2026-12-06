@@ -56,11 +56,56 @@
       "requirementsByLocale": {},
       "jobReqId": "R3505",
       "previousSlugs": [
-        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505"
+        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505",
+        "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug",
+        "verkaufsberater-m-w-d-rituals-cosmetics-ch-24",
+        "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
+        "verkaufsberater-m-w-d-rituals-cosmetics-ch",
+        "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
+        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439",
+        "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
+        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538",
+        "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2",
+        "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug",
+        "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
+        "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
+        "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2",
+        "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug",
+        "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
+        "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
+        "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505"
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505",
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-24",
+          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch",
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439",
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538",
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2"
+        ],
+        "en": [
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug",
+          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2"
+        ],
+        "de": [
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538"
+        ],
+        "fr": [
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug",
+          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2"
         ]
       },
       "firstSeenAt": "2026-07-03T22:47:40.146Z",
@@ -81,7 +126,40 @@
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:32:03.992Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-24": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch": "ZG",
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-b0433a": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439": "ZG",
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538": "ZG",
+          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505": "ZG"
+        },
+        "en": {
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug": "ZG",
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-b0433a": "ZG",
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc": "ZG",
+          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2": "ZG"
+        },
+        "de": {
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538": "ZG"
+        },
+        "fr": {
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug": "ZG",
+          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug": "ZG",
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-b0433a": "ZG",
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc": "ZG",
+          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2": "ZG"
+        }
+      }
     },
     {
       "id": "rituals-cosmetics-4cba29d49c4b",
@@ -14999,127 +15077,6 @@
       "validThrough": "2026-12-20T22:40:44.603Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/luzern-weggisgasse/verkaufsberater--m-w-d-_r3473",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:37:26.034Z"
-    },
-    {
-      "id": "rituals-cosmetics-41e90e1fa43f",
-      "slug": "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug",
-      "slugByLocale": {
-        "it": "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug",
-        "en": "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug",
-        "de": "verkaufsberater-m-w-d-rituals-cosmetics-ch",
-        "fr": "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug"
-      },
-      "company": "Rituals Cosmetics Switzerland",
-      "companyKey": "rituals-cosmetics",
-      "companyDomain": "rituals.com",
-      "title": "Verkaufsberater (m/w/d)",
-      "titleByLocale": {
-        "it": "Consulenti di vendita (m/f/d)",
-        "en": "Sales consultants (m/f/d)",
-        "de": "Verkaufsberater (m/w/d)",
-        "fr": "Consultants en vente (m/f/d)"
-      },
-      "description": "Store: Zug Metalli, ZG, Switzerland. Job ID: R3472.\n\nHappiness can be found in the smallest of things. It is our passion to turn everyday routines into more meaningful moments and connect with customers and colleagues. At Rituals, we blend a thriving culture with top talent. Join our fast growing wellbeing brand and nurture an impactful career with us.\n\n• Unterstützung der Kundschaft: Hilf unserer Kundschaft, die perfekten Produkte für ihre Routine zu entdecken, erreiche deine Verkaufsziele und sorge dafür, dass alle den Store mit einem Lächeln verlassen.\n\n• Umsetzung der Retail-Standards: Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\n• Brand Ambassador-Rolle: Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt.\n\n• Ob du vor Energie sprühst oder der ruhige, selbstbewusste Typ bist: Es zählt deine Freude am Kundenkontakt.\n\n• Idealerweise bringst du bereits Detailhandelserfahrung mit, aber auch Quereinsteiger, die sich für unsere Wellbeing- und Beauty-Marke begeistern, sind willkommen.\n\n• Du bringst Flexibilität mit – auch für Früh-, Spätschichten sowie Wochenenden und besitzt eine gültige Arbeitserlaubnis bzw. Aufenthaltsbewilligung (C-, B-, L- oder G-Permit) oder eine Schweizer Staatsbürgerschaft.\n\n• Du bist sorgfältig und achtest auf Details. Mit dir sieht der Store gut aus und die Kundschaft fühlt sich grossartig.\nMinimum Pay Range:\nMaximum Pay Range:\nHours of work:\n0 Shift Pattern:\nYou are about to take an exciting step into your journey with us.",
-      "descriptionByLocale": {
-        "it": "La felicità si trova nelle cose più piccole. È nostra passione trasformare le routine quotidiane in momenti più significativi e connettersi con clienti e colleghi. A Rituals, uniamo una cultura fiorente con i migliori talenti. Unire il nostro marchio di benessere in rapida crescita e nutrire una carriera d'impatto con noi.\n• Assistenza clienti: Aiuta i nostri clienti a scoprire i prodotti perfetti per la loro routine, raggiungere i tuoi obiettivi di vendita e assicurarsi che tutti lascino il negozio con un sorriso.\n• Attuazione degli standard di vendita al dettaglio: lavorare al checkout, prendere la consegna delle merci e garantire che la boutique è attraente e ben fornito in ogni momento.\n• Brand Ambassador ruolo: impostare il marchio perfettamente, dalla presentazione accattivante del prodotto per indossare i nostri vestiti rituali, come ogni dettaglio conta.\n• Che si tratti di spumante con energia o il tipo calmo e sicuro: Conta la tua gioia nel contatto con i clienti.\n• Idealmente, porti già esperienza al dettaglio, ma anche principianti laterali che sono entusiasti del nostro benessere e del nostro marchio di bellezza sono benvenuti.\n• Portate flessibilità – anche per i primi, i turni tardivi e i fine settimana e avete un valido permesso di lavoro o permesso di soggiorno (permesso C, B, L o G) o una cittadinanza svizzera.\n• Siete attenti e prestare attenzione ai dettagli. Il negozio sembra buono con voi e il cliente si sente grande. Gamma di pagamento minima: Gamma di pagamento massima: Ore di lavoro: 0 Modelli di spostamento: Stai per fare un passo emozionante nel tuo viaggio con noi.",
-        "en": "Happiness can be found in the smallest of things. It is our passion to turn everyday routines into more meaningful moments and connect with customers and colleagues. At Rituals, we blend a thriving culture with top talent. Join our fast growing wellbeing brand and nurture an impactful career with us.\n• Customer support: Help our customers discover the perfect products for their routine, reach your sales goals and make sure everyone leaves the store with a smile.\n• Implementation of retail standards: Work at the checkout, take delivery of goods and ensure that the boutique is attractive and well stocked at all times.\n• Brand Ambassador role: Set the brand perfectly, from the appealing product presentation to wearing our ritual clothes, as every detail counts.\n• Whether you’re sparkling with energy or the calm, self-confident type: It counts your joy in customer contact.\n• Ideally, you already bring retail experience, but also lateral beginners who are enthusiastic about our wellbeing and beauty brand are welcome.\n• You bring flexibility – also for early, late shifts and weekends and have a valid work permit or residence permit (C, B, L or G permit) or a Swiss citizenship.\n• You are careful and pay attention to details. The store looks good with you and the customer feels great. Minimum Pay Range: Maximum Pay Range: Hours of work: 0 Shift patterns: You are about to take an exciting step into your journey with us.",
-        "de": "Store: Zug Metalli, ZG, Switzerland. Job ID: R3472.\n\nHappiness can be found in the smallest of things. It is our passion to turn everyday routines into more meaningful moments and connect with customers and colleagues. At Rituals, we blend a thriving culture with top talent. Join our fast growing wellbeing brand and nurture an impactful career with us.\n\n• Unterstützung der Kundschaft: Hilf unserer Kundschaft, die perfekten Produkte für ihre Routine zu entdecken, erreiche deine Verkaufsziele und sorge dafür, dass alle den Store mit einem Lächeln verlassen.\n\n• Umsetzung der Retail-Standards: Arbeite an der Kasse, nimm Warenlieferungen entgegen und stelle sicher, dass die Boutique jederzeit ansprechend und gut bestückt ist.\n\n• Brand Ambassador-Rolle: Setze die Marke perfekt in Szene, von der ansprechenden Warenpräsentation bis hin zum Tragen unserer Rituals-Kleidung, da jedes Detail zählt.\n\n• Ob du vor Energie sprühst oder der ruhige, selbstbewusste Typ bist: Es zählt deine Freude am Kundenkontakt.\n\n• Idealerweise bringst du bereits Detailhandelserfahrung mit, aber auch Quereinsteiger, die sich für unsere Wellbeing- und Beauty-Marke begeistern, sind willkommen.\n\n• Du bringst Flexibilität mit – auch für Früh-, Spätschichten sowie Wochenenden und besitzt eine gültige Arbeitserlaubnis bzw. Aufenthaltsbewilligung (C-, B-, L- oder G-Permit) oder eine Schweizer Staatsbürgerschaft.\n\n• Du bist sorgfältig und achtest auf Details. Mit dir sieht der Store gut aus und die Kundschaft fühlt sich grossartig.\nMinimum Pay Range:\nMaximum Pay Range:\nHours of work:\n0 Shift Pattern:\nYou are about to take an exciting step into your journey with us.",
-        "fr": "Le bonheur peut être trouvé dans la plus petite des choses. C'est notre passion de transformer les routines quotidiennes en moments plus significatifs et de se connecter avec les clients et les collègues. Chez Rituals, nous mêlons une culture florissante et un talent de premier plan. Rejoignez notre marque de bien-être en croissance rapide et nourrissez une carrière impactée avec nous.\n• Assistance client: Aidez nos clients à découvrir les produits parfaits pour leur routine, atteindre vos objectifs de vente et assurez-vous que tout le monde quitte le magasin avec un sourire.\n• Mise en œuvre des normes de vente au détail: Travailler à la caisse, prendre livraison des marchandises et s'assurer que la boutique est attrayante et bien stockée en tout temps.\n• Rôle de l'ambassadeur de la marque: Définissez parfaitement la marque, de la présentation attrayante du produit au port de nos vêtements rituels, comme chaque détail compte.\n• Que vous soyez pétillant avec de l'énergie ou le calme, le type de confiance en soi: Il compte votre joie dans le contact avec le client.\n• Idéalement, vous apportez déjà de l'expérience au détail, mais aussi des débutants latéraux qui sont enthousiastes pour notre marque de bien-être et de beauté sont les bienvenus.\n• Vous apportez de la flexibilité – aussi pour les quarts de travail et les week-ends et avez un permis de travail ou de séjour valide (C, B, L ou G) ou une citoyenneté suisse.\n• Vous êtes prudent et faites attention aux détails. Le magasin semble bien avec vous et le client se sent bien. Échelle de rémunération minimale : Échelle de rémunération maximale : Heures de travail: 0 Modes de déplacement : Vous allez faire un pas passionnant dans votre voyage avec nous."
-      },
-      "needsRetranslation": false,
-      "location": "Zug",
-      "canton": "ZG",
-      "url": "https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zug-Metalli/Verkaufsberater--m-w-d-_R3472",
-      "source": "Rituals Cosmetics Switzerland Dedicated Parser (Workday)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-20T22:40:33.110Z",
-      "addressLocality": "Zug",
-      "addressRegion": "ZG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Vendite",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Cosmetica / Retail",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-03-17",
-      "postedDate": "2026-03-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://rituals.wd3.myworkdayjobs.com/en-US/Rituals/job/Zug-Metalli/Verkaufsberater--m-w-d-_R3472",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "jobReqId": "R3472",
-      "previousSlugs": [
-        "verkaufsberater-m-w-d-rituals-cosmetics-ch-24",
-        "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
-        "verkaufsberater-m-w-d-rituals-cosmetics-ch",
-        "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
-        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439",
-        "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
-        "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
-        "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
-        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538",
-        "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
-        "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
-        "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2",
-        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505",
-        "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2",
-        "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-24",
-          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch",
-          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439",
-          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538",
-          "consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2",
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505"
-        ],
-        "en": [
-          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
-          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
-          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
-          "sales-consultants-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2"
-        ],
-        "de": [
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3439",
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3538",
-          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3505"
-        ],
-        "fr": [
-          "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-zug",
-          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-b0433a",
-          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-8d1ccc",
-          "consultants-en-vente-m-f-d-rituals-cosmetics-switzerland-zug-cfe4f2"
-        ]
-      },
-      "firstSeenAt": "2026-07-03T22:47:40.146Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "6300",
-      "streetAddress": "Zug",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-20T22:40:33.110Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://rituals.wd3.myworkdayjobs.com/en-us/rituals/job/zug-metalli/verkaufsberater--m-w-d-_r3472",
       "crawlerMissStreak": 2,
       "crawlerMissAt": "2026-12-05T21:37:26.034Z"
     },

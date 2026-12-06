@@ -1310,7 +1310,8 @@
       "previousSlugs": [
         "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich",
         "developpeur-d-applications-avaloq-f-m-d-raiffeisen-zurich",
-        "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-qf2tad"
+        "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-qf2tad",
+        "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-5ymw0l"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1320,7 +1321,8 @@
           "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich"
         ],
         "de": [
-          "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-qf2tad"
+          "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-qf2tad",
+          "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-5ymw0l"
         ],
         "fr": [
           "developpeur-d-applications-avaloq-f-m-d-raiffeisen-zurich"
@@ -1342,7 +1344,21 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:33.582Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich": "ZH"
+        },
+        "en": {
+          "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich": "ZH"
+        },
+        "de": {
+          "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-5ymw0l": "ZH"
+        },
+        "fr": {
+          "developpeur-d-applications-avaloq-f-m-d-raiffeisen-zurich": "ZH"
+        }
+      }
     },
     {
       "id": "raiffeisen-69fe536381da",
@@ -1411,84 +1427,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:33.575Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "raiffeisen-ffb5899a0e6b",
-      "slug": "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich",
-      "slugByLocale": {
-        "it": "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich",
-        "en": "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich",
-        "de": "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich-5ymw0l",
-        "fr": "developpeur-d-applications-avaloq-f-m-d-raiffeisen-zurich"
-      },
-      "company": "Raiffeisen",
-      "companyKey": "raiffeisen",
-      "companyDomain": "raiffeisen.ch",
-      "title": "Avaloq Applikationsentwickler (w/m/d)",
-      "titleByLocale": {
-        "it": "Sviluppatore di applicazioni Avaloq (m/f/d)",
-        "en": "Avaloq Application Developer (m/f/d)",
-        "de": "Avaloq Applikationsentwickler (w/m/d)",
-        "fr": "Développeur d’applications Avaloq (h/f/d)"
-      },
-      "description": "08.10.2026\nZürich St. Gallen\n\n## Werde Teil unseres Teams!\nIm Team Compliance IT verantworten wir zentrale regulatorische und kundenbezogene Services unserer Core Banking Applikation. Gemeinsam treiben wir die Umsetzung, Digitalisierung und Automatisierung von regulatorischen Prozessen voran. In enger Zusammenarbeit mit den Fachbereichen entwickeln wir nachhaltige Lösungen, die eine hohe Servicequalität, regulatorische Konformität und effiziente Abläufe sicherstellen.\nFür unsere Standorte am Zürich-Flughafen und in St. Gallen suchen wir per sofort oder nach Vereinbarung eine engagierte und zuverlässige Persönlichkeit als Avaloq Applikationsentwickler (w/m/d).\n\n## Was erwartet dich?\n• Die Weiterentwicklung unserer regulatorischen Services in Avaloq und die Umsetzung von Anforderungen in den Bereichen AML, Tax und Crossborder.\n• Die Digitalisierung und Automatisierung regulatorischer Prozesse mit Fokus auf Effizienz, Qualität und Nachhaltigkeit.\n• Die Analyse fachlicher Anforderungen sowie die Konzeption und Umsetzung zukunftsfähiger technischer Lösungen gemeinsam mit Business und IT.\n• Die Mitarbeit bei der Analyse und Behebung von produktiven Incidents zur Sicherstellung eines stabilen Servicebetriebs.\n• Ein vielseitiges Umfeld mit der Möglichkeit, regulatorische Lösungen aktiv mitzugestalten und weiterzuentwickeln.\n\n## Was bringst du mit?\n• Mehrjährige Erfahrung in der Avaloq-Entwicklung, eine erfolgreich absolvierte Avaloq-Zertifizierung sowie idealweise Erfahrungen im Client Lifecycle Management (CLM).\n• Sehr gute Kenntnisse in PL/SQL und Oracle SQL.\n• Erfahrung im Umgang mit Datenmodellen, Datenmigrationen sowie der Umsetzung von Schnittstellenlösungen.\n• Kenntnisse im regulatorischen Umfeld einer Bank, insbesondere in den Themen AML, Tax, Crossborder und/oder Compliance.\n• Schnelle Auffassungsgabe für komplexe regulatorische Zusammenhänge und Abhängigkeiten sowie ausgeprägte analytische Fähigkeiten.\n• Sehr gute Deutschkenntnisse\n\"Du möchtest regulatorische Herausforderungen in technische Lösungen verwandeln, Verantwortung übernehmen und nachhaltig etwas bewegen? Dann werde Teil unseres motivierten und kollegialen Teams und gestalte die Zukunft unserer Compliance-Prozesse aktiv mit.\"\nLarissa Nuñez\nGruppenleiterin Compliance IT\nWarum Raiffeisen?\n\n## Wir bieten flexible Arbeitsmodelle\nDie Work-Life-Balance unserer Mitarbeitenden ist uns wichtig. Deshalb schaffen wir die Voraussetzungen dafür, dass die Arbeitszeit flexibel gestaltet werden kann – mit Angeboten für mobiles Arbeiten, Homeoffice und Teilzeit-Pensen.\n\n## Wir pflegen ein familiäres Umfeld\nDie genossenschaftlichen Werte sind unsere Grundpfeiler: Miteinander. Füreinander. Sie prägen unsere Zusammenarbeit und unseren Umgang miteinander. Die Du-Kultur schafft persönliche Nähe und Augenhöhe über alle Funktionsstufen hinweg.\n\n## Wir leben Vielfalt und Chancengleichheit\nWir fördern die unterschiedlichen Perspektiven, Erfahrungen und Kompetenzen in unseren Teams. Denn diese Vielfalt macht uns besonders und trägt entscheidend zu unserem Erfolg bei.\n\n## Wir bieten eine kollektive Erfolgsbeteiligung statt individuellen Boni\nWir rücken die kollektive Leistung in den Vordergrund. Deshalb gibt es bei uns eine kollektive Erfolgsbeteiligung anstelle individueller Bonuszahlungen. Das fördert eine gesunde Unternehmenskultur, in der übergeordnete Ziele gemeinsam verfolgt werden.\n\n## Wir fördern persönliche und berufliche Entwicklung\nLebenslanges Lernen ist Teil unserer Kultur. Wir schaffen Raum für individuelle fachliche und persönliche Entwicklung und unterstützen unsere Mitarbeitenden gezielt – mit einem vielfältigen internen Bildungsangebot sowie einer Kostenbeteiligung für externe Weiterbildungen.\n\n## Wir machen «gesund leben & arbeiten» zum Programm\nMit unserem ganzheitlichen Angebot «gesund leben & arbeiten» unterstützen wir unsere Mitarbeitenden dabei, eine gesunde Balance zwischen Beruf und Privatleben zu finden und langfristig zu erhalten.\n\n## Möchtest du mehr über uns erfahren?\nArbeiten bei Raiffeisen Schweiz Bewerbungsprozess\n• Raiffeisen Jobbörse",
-      "descriptionByLocale": {
-        "it": "08.10.2026\nZurigo St. Gallen\n\n## Entrate nella nostra squadra!\nNel team di Compliance IT, siamo responsabili per i servizi di regolamentazione centralizzata e relativi al cliente per la nostra applicazione core banking. Insieme, stiamo promuovendo l'implementazione, la digitalizzazione e l'automazione dei processi normativi. In stretta collaborazione con i dipartimenti, sviluppiamo soluzioni sostenibili che garantiscano un'alta qualità dei servizi, conformità alle normative e processi efficienti.\nPer le nostre sedi all'aeroporto di Zurigo e a St. Gallen, stiamo cercando una personalità impegnata e affidabile come sviluppatore di applicazioni Avaloq (m/f/d).\n\n## Cosa ti aspetta?\n• L'ulteriore sviluppo dei nostri servizi di regolamentazione a Avaloq e l'attuazione dei requisiti nei settori di AML, fiscale e transfrontaliero.\n• La digitalizzazione e l'automazione dei processi normativi con particolare attenzione all'efficienza, alla qualità e alla sostenibilità.\n• L'analisi dei requisiti professionali e la concezione e l'implementazione di soluzioni tecniche a prova di futuro insieme a business e IT.\n• Cooperazione nell'analisi e nella risoluzione degli incidenti produttivi per assicurare operazioni di servizio stabili.\n• Un ambiente versatile con l'opportunità di plasmare e sviluppare attivamente soluzioni normative.\n\n## Cosa porti?\n• Diversi anni di esperienza nello sviluppo di Avaloq, ha completato con successo la certificazione Avaloq e l'esperienza ideale nella gestione del ciclo di vita del cliente (CLM).\n• Ottima conoscenza di PL/SQL e Oracle SQL.\n• Esperienza nel trattare modelli di dati, migrazioni di dati e l'implementazione di soluzioni di interfaccia.\n• Conoscenza dell'ambiente normativo di una banca, in particolare nei temi AML, Tax, Crossborder e/o Compliance.\n• Rapida comprensione dei complessi rapporti normativi e delle dipendenze nonché delle forti competenze analitiche.\n• Molto buona conoscenza del tedesco\n\"Vuoi trasformare le sfide normative in soluzioni tecniche, assumersi la responsabilità e fare una differenza duratura?\" Diventa poi parte del nostro team motivato e collegiale e forma attivamente il futuro dei nostri processi di conformità.\nLarissa Nuñez\nCompliance Leader di Gruppo IT\nPerché Raiffeisen?\n\n## Offriamo modelli di lavoro flessibili\nIl bilancio della vita lavorativa dei nostri dipendenti è importante per noi. Ecco perché creiamo le condizioni per ore di lavoro flessibili – con offerte per il lavoro mobile, l'ufficio di casa e il lavoro part-time.\n\n## Manteniamo un ambiente familiare\nI valori cooperativi sono i nostri pilastri fondamentali: insieme. Per l'un l'altro. Formano la nostra cooperazione e la nostra interazione tra di loro. La cultura Du crea la vicinanza personale e il livello degli occhi su tutti i livelli funzionali.\n\n## Viviamo diversità e pari opportunità\nPromuoviamo le diverse prospettive, esperienze e competenze nelle nostre squadre. Perché questa diversità ci rende speciali e contribuisce in modo decisivo al nostro successo.\n\n## Offriamo una partecipazione collettiva al successo invece dei singoli bonus\nPortiamo prestazioni collettive alla ribalta. Ecco perché abbiamo una quota collettiva di successo invece dei singoli pagamenti bonus. Questo promuove una cultura aziendale sana in cui gli obiettivi di overarching sono perseguiti insieme.\n\n## Promuoviamo lo sviluppo personale e professionale\nL'apprendimento permanente fa parte della nostra cultura. Creiamo spazio per lo sviluppo personale e professionale individuale e sosteniamo i nostri dipendenti in modo mirato – con una vasta gamma di opportunità di formazione interna e una quota di costi per l'ulteriore formazione esterna.\n\n## Facciamo “vita sana e lavoro” un programma\nCon la nostra offerta olistica \"vita sana e lavoro\", sosteniamo i nostri dipendenti nella ricerca di un sano equilibrio tra lavoro e vita privata e mantenendolo a lungo termine.\n\n## Vuoi saperne di più su di noi?\nLavorare alla Raiffeisen Svizzera\n• Raiffeisen Lavoro",
-        "en": "08.10.2026\nZurich St. Gallen\n\n## Become part of our team!\nIn the Compliance IT team, we are responsible for central regulatory and customer-related services for our core banking application. Together, we are driving forward the implementation, digitalization and automation of regulatory processes. In close cooperation with the departments, we develop sustainable solutions that ensure high service quality, regulatory compliance and efficient processes.\nFor our locations at Zurich Airport and in St. Gallen, we are looking for a committed and reliable personality as an Avaloq application developer (m/f/d).\n\n## What awaits you?\n• The further development of our regulatory services in Avaloq and the implementation of requirements in the areas of AML, Tax and Crossborder.\n• The digitalization and automation of regulatory processes with a focus on efficiency, quality and sustainability.\n• The analysis of professional requirements as well as the conception and implementation of future-proof technical solutions together with business and IT.\n• Cooperation in the analysis and resolution of productive incidents to ensure stable service operations.\n• A versatile environment with the opportunity to actively shape and develop regulatory solutions.\n\n## What do you bring?\n• Several years of experience in Avaloq development, successfully completed Avaloq certification and ideally experience in client lifecycle management (CLM).\n• Very good knowledge of PL/SQL and Oracle SQL.\n• Experience in dealing with data models, data migrations and the implementation of interface solutions.\n• Knowledge of the regulatory environment of a bank, in particular in the topics AML, Tax, Crossborder and/or Compliance.\n• Rapid comprehension of complex regulatory relationships and dependencies as well as strong analytical skills.\n• Very good knowledge of German\n\"You want to turn regulatory challenges into technical solutions, take responsibility and make a lasting difference?\" Then become part of our motivated and collegial team and actively shape the future of our compliance processes.\nLarissa Nuñez\nGroup Leader Compliance IT\nWhy Raiffeisen?\n\n## We offer flexible working models\nThe work-life balance of our employees is important to us. That’s why we create the conditions for flexible working hours – with offers for mobile work, home office and part-time work.\n\n## We maintain a family environment\nCooperative values are our fundamental pillars: togetherness. For each other. They shape our cooperation and our interaction with each other. The Du culture creates personal closeness and eye level across all functional levels.\n\n## We live diversity and equal opportunities\nWe promote the different perspectives, experiences and competencies in our teams. Because this diversity makes us special and contributes decisively to our success.\n\n## We offer a collective participation in success instead of individual bonuses\nWe bring collective performance to the fore. That is why we have a collective share of success instead of individual bonus payments. This promotes a healthy corporate culture in which overarching goals are pursued together.\n\n## We promote personal and professional development\nLifelong learning is part of our culture. We create space for individual professional and personal development and support our employees in a targeted manner – with a wide range of internal training opportunities and a cost share for external further education.\n\n## We make “healthy living & working” a program\nWith our holistic offer \"healthy living & working\", we support our employees in finding a healthy balance between work and private life and maintaining it in the long term.\n\n## Would you like to know more about us?\nWorking at Raiffeisen Switzerland Application process\n• Raiffeisen Jobbörse",
-        "de": "08.10.2026\nZürich St. Gallen\n\n## Werde Teil unseres Teams!\nIm Team Compliance IT verantworten wir zentrale regulatorische und kundenbezogene Services unserer Core Banking Applikation. Gemeinsam treiben wir die Umsetzung, Digitalisierung und Automatisierung von regulatorischen Prozessen voran. In enger Zusammenarbeit mit den Fachbereichen entwickeln wir nachhaltige Lösungen, die eine hohe Servicequalität, regulatorische Konformität und effiziente Abläufe sicherstellen.\nFür unsere Standorte am Zürich-Flughafen und in St. Gallen suchen wir per sofort oder nach Vereinbarung eine engagierte und zuverlässige Persönlichkeit als Avaloq Applikationsentwickler (w/m/d).\n\n## Was erwartet dich?\n• Die Weiterentwicklung unserer regulatorischen Services in Avaloq und die Umsetzung von Anforderungen in den Bereichen AML, Tax und Crossborder.\n• Die Digitalisierung und Automatisierung regulatorischer Prozesse mit Fokus auf Effizienz, Qualität und Nachhaltigkeit.\n• Die Analyse fachlicher Anforderungen sowie die Konzeption und Umsetzung zukunftsfähiger technischer Lösungen gemeinsam mit Business und IT.\n• Die Mitarbeit bei der Analyse und Behebung von produktiven Incidents zur Sicherstellung eines stabilen Servicebetriebs.\n• Ein vielseitiges Umfeld mit der Möglichkeit, regulatorische Lösungen aktiv mitzugestalten und weiterzuentwickeln.\n\n## Was bringst du mit?\n• Mehrjährige Erfahrung in der Avaloq-Entwicklung, eine erfolgreich absolvierte Avaloq-Zertifizierung sowie idealweise Erfahrungen im Client Lifecycle Management (CLM).\n• Sehr gute Kenntnisse in PL/SQL und Oracle SQL.\n• Erfahrung im Umgang mit Datenmodellen, Datenmigrationen sowie der Umsetzung von Schnittstellenlösungen.\n• Kenntnisse im regulatorischen Umfeld einer Bank, insbesondere in den Themen AML, Tax, Crossborder und/oder Compliance.\n• Schnelle Auffassungsgabe für komplexe regulatorische Zusammenhänge und Abhängigkeiten sowie ausgeprägte analytische Fähigkeiten.\n• Sehr gute Deutschkenntnisse\n\"Du möchtest regulatorische Herausforderungen in technische Lösungen verwandeln, Verantwortung übernehmen und nachhaltig etwas bewegen? Dann werde Teil unseres motivierten und kollegialen Teams und gestalte die Zukunft unserer Compliance-Prozesse aktiv mit.\"\nLarissa Nuñez\nGruppenleiterin Compliance IT\nWarum Raiffeisen?\n\n## Wir bieten flexible Arbeitsmodelle\nDie Work-Life-Balance unserer Mitarbeitenden ist uns wichtig. Deshalb schaffen wir die Voraussetzungen dafür, dass die Arbeitszeit flexibel gestaltet werden kann – mit Angeboten für mobiles Arbeiten, Homeoffice und Teilzeit-Pensen.\n\n## Wir pflegen ein familiäres Umfeld\nDie genossenschaftlichen Werte sind unsere Grundpfeiler: Miteinander. Füreinander. Sie prägen unsere Zusammenarbeit und unseren Umgang miteinander. Die Du-Kultur schafft persönliche Nähe und Augenhöhe über alle Funktionsstufen hinweg.\n\n## Wir leben Vielfalt und Chancengleichheit\nWir fördern die unterschiedlichen Perspektiven, Erfahrungen und Kompetenzen in unseren Teams. Denn diese Vielfalt macht uns besonders und trägt entscheidend zu unserem Erfolg bei.\n\n## Wir bieten eine kollektive Erfolgsbeteiligung statt individuellen Boni\nWir rücken die kollektive Leistung in den Vordergrund. Deshalb gibt es bei uns eine kollektive Erfolgsbeteiligung anstelle individueller Bonuszahlungen. Das fördert eine gesunde Unternehmenskultur, in der übergeordnete Ziele gemeinsam verfolgt werden.\n\n## Wir fördern persönliche und berufliche Entwicklung\nLebenslanges Lernen ist Teil unserer Kultur. Wir schaffen Raum für individuelle fachliche und persönliche Entwicklung und unterstützen unsere Mitarbeitenden gezielt – mit einem vielfältigen internen Bildungsangebot sowie einer Kostenbeteiligung für externe Weiterbildungen.\n\n## Wir machen «gesund leben & arbeiten» zum Programm\nMit unserem ganzheitlichen Angebot «gesund leben & arbeiten» unterstützen wir unsere Mitarbeitenden dabei, eine gesunde Balance zwischen Beruf und Privatleben zu finden und langfristig zu erhalten.\n\n## Möchtest du mehr über uns erfahren?\nArbeiten bei Raiffeisen Schweiz Bewerbungsprozess\n• Raiffeisen Jobbörse",
-        "fr": "08.10.2026\nZurich St. Gallen\n\n## Faites partie de notre équipe!\nDans l'équipe informatique de conformité, nous sommes responsables des services centraux de réglementation et de clientèle pour notre application bancaire centrale. Ensemble, nous faisons avancer la mise en œuvre, la numérisation et l'automatisation des processus réglementaires. En étroite collaboration avec les ministères, nous développons des solutions durables qui assurent une qualité de service élevée, la conformité réglementaire et des processus efficaces.\nPour nos emplacements à l'aéroport de Zurich et à St. Gallen, nous recherchons une personnalité engagée et fiable en tant que développeur d'applications Avaloq (h/f/d).\n\n## Qu'est-ce qui vous attend?\n• La poursuite du développement de nos services de réglementation à Avaloq et la mise en œuvre des exigences dans les domaines de la LAM, de la fiscalité et des frontières.\n• La numérisation et l'automatisation des processus réglementaires en mettant l'accent sur l'efficacité, la qualité et la durabilité.\n• L'analyse des exigences professionnelles ainsi que la conception et la mise en œuvre de solutions techniques à l'épreuve de l'avenir avec les entreprises et les TI.\n• Coopération dans l'analyse et le règlement des incidents productifs pour assurer la stabilité des opérations de service.\n• Un environnement polyvalent avec la possibilité de façonner et de développer activement des solutions réglementaires.\n\n## Qu'est-ce que tu apportes?\n• Plusieurs années d'expérience dans le développement d'Avaloq, a complété avec succès la certification d'Avaloq et idéalement l'expérience en gestion du cycle de vie des clients (CLM).\n• Très bonne connaissance de PL/SQL et Oracle SQL.\n• Expérience en matière de modèles de données, de migration des données et de mise en œuvre de solutions d'interface.\n• Connaissance de l'environnement réglementaire d'une banque, en particulier dans les domaines de la LAM, de la fiscalité, de la réglementation transfrontalière et/ou de la conformité.\n• Compréhension rapide des relations et des dépendances complexes en matière de réglementation ainsi que des compétences analytiques solides.\n• Très bonne connaissance de l'allemand\n\"Vous voulez transformer les défis réglementaires en solutions techniques, prendre des responsabilités et faire une différence durable?\" Faites ensuite partie de notre équipe motivée et collégiale et façonnez activement l'avenir de nos processus de conformité.\nLarissa Nuñez\nResponsable de groupe Conformité IT\nPourquoi Raiffeisen?\n\n## Nous offrons des modèles de travail flexibles\nL'équilibre entre le travail et la vie personnelle de nos employés est important pour nous. C'est pourquoi nous créons les conditions pour des horaires de travail flexibles – avec des offres pour le travail mobile, bureau à domicile et à temps partiel.\n\n## Nous maintenons un environnement familial\nLes valeurs coopératives sont nos piliers fondamentaux: l'unité. Pour l'autre. Ils façonnent notre coopération et notre interaction. La culture Du crée une proximité personnelle et un niveau oculaire à tous les niveaux fonctionnels.\n\n## Nous vivons la diversité et l'égalité des chances\nNous promouvons les différentes perspectives, expériences et compétences de nos équipes. Parce que cette diversité nous rend spéciaux et contribue de façon décisive à notre succès.\n\n## Nous offrons une participation collective au succès au lieu de bonus individuels\nNous mettons en avant les performances collectives. C'est pourquoi nous avons une part collective de succès au lieu de paiements de bonus individuels. Cela favorise une culture d'entreprise saine dans laquelle les objectifs globaux sont poursuivis ensemble.\n\n## Nous favorisons le développement personnel et professionnel\nL'apprentissage tout au long de la vie fait partie de notre culture. Nous créons un espace pour le développement professionnel et personnel individuel et soutenons nos employés de manière ciblée – avec une large gamme de possibilités de formation interne et une part des coûts pour la formation externe.\n\n## Nous faisons de la santé et du travail un programme\nGrâce à notre offre holistique « de vie et de travail sains », nous soutenons nos employés dans la recherche d'un équilibre sain entre le travail et la vie privée et le maintien à long terme.\n\n## Vous voulez en savoir plus sur nous?\nTravailler chez Raiffeisen Suisse Processus de candidature\n• Raiffeisen Jobbörse"
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.raiffeisen.ch/offene-stellen/avaloq-applikationsentwickler-w-m-d/1938e48d-3249-4a57-a497-be718c497f6e",
-      "source": "Raiffeisen Dedicated Parser (Prospective medium 1950)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:40:33.570Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-08",
-      "postedDate": "2026-10-08",
-      "postingDateSource": "reported",
-      "applyUrl": "https://raiffeisen.wd3.myworkdayjobs.com/jobs-raiffeisen/job/RCH-Wassergasse-24/Avaloq-Applikationsentwickler--w-m-d---80-100-_R0010554/apply",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "avaloq-applikationsentwickler-w-m-d-raiffeisen-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-07-21T11:48:13.547Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:40:33.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12131,12 +12069,20 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos",
-        "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos"
+        "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos",
+        "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991"
       ],
       "previousSlugsByLocale": {
         "it": [
           "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos",
-          "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos"
+          "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos",
+          "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991"
+        ],
+        "en": [
+          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos"
+        ],
+        "fr": [
+          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos"
         ]
       },
       "firstSeenAt": "2026-10-30T21:23:32.600Z",
@@ -12155,7 +12101,20 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:40:32.508Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos": "AG",
+          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos": "AG",
+          "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991": "AG"
+        },
+        "en": {
+          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos": "AG"
+        },
+        "fr": {
+          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos": "AG"
+        }
+      }
     },
     {
       "id": "raiffeisen-dff522c60e3e",
@@ -12494,94 +12453,6 @@
       "validThrough": "2027-02-03T21:22:04.812Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T21:41:43.006Z"
-    },
-    {
-      "id": "raiffeisen-18a18e1795b3",
-      "slug": "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos",
-      "slugByLocale": {
-        "it": "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos",
-        "en": "junior-private-client-advisor-individual-m-f-d-raiffeisen-wurenlos",
-        "de": "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos",
-        "fr": "conseiller-client-prive-junior-individuel-h-f-d-raiffeisen-wurenlos"
-      },
-      "company": "Raiffeisen",
-      "companyKey": "raiffeisen",
-      "companyDomain": "raiffeisen.ch",
-      "title": "Junior Privatkundenberater Individual (w/m/d)",
-      "titleByLocale": {
-        "it": "Consulente clienti privato junior (m/f/d)",
-        "en": "Junior Private Client Advisor Individual (m/f/d)",
-        "de": "Junior Privatkundenberater Individual (w/m/d)",
-        "fr": "Conseiller client privé junior individuel (h/f/d)"
-      },
-      "description": "30.10.2026\nWürenlos Neuenhof Spreitenbach\n\n## Werde Teil unseres Teams!\nDie Raiffeisenbank Würenlos betreut Kundinnen und Kunden zwischen Baden und Zürich, im Limmattal und im Furttal. Täglich finden unsere Mitarbeitenden mit Empathie und Professionalität massgeschneiderte Lösungen für unterschiedliche finanzielle Fragestellungen.\n\n## Was erwartet dich?\n• Du begleitest unsere Kundinnen und Kunden bei ihren Finanzierungswünschen rund ums Wohnen und berätst sie ganzheitlich in den Bereichen Vermögen, Vorsorge und Absicherung\n• Du arbeitest eng mit erfahrenen Beraterinnen und Beratern zusammen und vertiefst dein Fachwissen kontinuierlich\n• Du entwickelst massgeschneiderte Lösungen, die auf die individuellen Bedürfnisse und Lebenssituationen unserer Kundinnen und Kunden abgestimmt sind\n• Du betreust deinen eigenen Kundenstamm aktiv und nachhaltig und erkennst dabei neue Potenziale\n• Du gewinnst neue Kundinnen und Kunden und baust bestehende Beziehungen gezielt weiter aus\n• Du unterstützt Vertriebs- und Marketingaktivitäten und trägst aktiv zu deren Erfolg bei\n• Du repräsentierst unsere Bank nach aussen und pflegst ein starkes lokales Netzwerk\n\n## Was bringst du mit?\n• Du verfügst über eine abgeschlossene Bankausbildung und konntest mindestens drei Jahre Bankerfahrung sammeln, davon idealerweise zwei Jahre in der Kundenberatung\n• Du hast dich im Bank- oder Finanzwesen weitergebildet oder möchtest dich in diesem Bereich gezielt weiterentwickeln\n• Du hast Freude an der Beratung, erkennst Kundenbedürfnisse und handelst vertriebsorientiert\n• Du arbeitest selbstständig, zuverlässig und exakt und schätzt die Zusammenarbeit im Team\n• Du zeichnest dich durch Engagement, Flexibilität und eine hohe Dienstleistungsorientierung aus\nUnsere Werte Nachhaltigkeit, Qualität, Leidenschaft, Vertrauen, Respekt, Wertschätzung und Klarheit bilden die Grundlage für unsere Zusammenarbeit – im Team wie auch mit unseren Kundinnen und Kunden.\n«Du hast deine Bankausbildung erfolgreich abgeschlossen, bereits erste Beratungserfahrung gesammelt und möchtest nun den nächsten Schritt in deiner Karriere gehen? Dann bietet dir diese Position die Möglichkeit, Verantwortung zu übernehmen, dein Fachwissen weiter auszubauen und gemeinsam mit uns die Zukunft unserer Kundinnen und Kunden aktiv mitzugestalten.»\nLjubica Dicic\nTeamleiterin Privat- und Firmenkundenberatung\nWarum Raiffeisen?\n\n## Wir pflegen ein familiäres Umfeld\nDie genossenschaftlichen Werte sind unsere Grundpfeiler: Miteinander. Füreinander. Sie prägen unsere Zusammenarbeit und unseren Umgang miteinander. Die Du-Kultur schafft persönliche Nähe und Augenhöhe über alle Funktionsstufen hinweg.\n\n## Wir leben Vielfalt und Chancengleichheit\nWir fördern die unterschiedlichen Perspektiven, Erfahrungen und Kompetenzen in unseren Teams. Denn diese Vielfalt macht uns besonders und trägt entscheidend zu unserem Erfolg bei.\n\n## Wir fördern persönliche und berufliche Entwicklung\nLebenslanges Lernen ist Teil unserer Kultur. Wir schaffen Raum für individuelle fachliche und persönliche Entwicklung und unterstützen unsere Mitarbeitenden gezielt – mit einem vielfältigen internen Bildungsangebot sowie einer Kostenbeteiligung für externe Weiterbildungen.\n\n## Wir bieten attraktive Konditionen und Sozialleistungen\nUnsere Mitarbeitenden profitieren von exklusiven Vorteilen bei Bankprodukten, diversen Einkaufsvergünstigungen bei Dritten sowie einer überdurchschnittlichen Altersvorsorge.\n\n## Wir bieten flexible Arbeitsmodelle\nDie Work-Life-Balance unserer Mitarbeitenden ist uns wichtig. Deshalb schaffen wir die Voraussetzungen dafür, dass die Arbeitszeit flexibel gestaltet werden kann – mit Angeboten für mobiles Arbeiten, Homeoffice und Teilzeit-Pensen.\n\n## Wir ermöglichen den Einkauf zusätzlicher Ferienwochen\nUnsere Mitarbeitenden können zusätzlich zu den regulären Ferientagen bis zu zwei weiteren Ferienwochen pro Jahr erwerben.\n\n## Möchtest du mehr über uns erfahren?\nRaiffeisenbank Würenlos Karriere\n• Raiffeisen Jobbörse",
-      "descriptionByLocale": {
-        "it": "30.10.2026\nWürenlos Neuenhof Spreitenbach\n\n## Diventa parte della nostra squadra!\nRaiffeisenbank Würenlos serve clienti tra Baden e Zurigo, nella valle del Limmat e nella valle del Furt. Ogni giorno, i nostri dipendenti con empatia e professionalità trovano soluzioni su misura per diverse questioni finanziarie.\n\n## Cosa ti aspetta?\n• Potrai accompagnare i nostri clienti con le loro richieste di finanziamento per quanto riguarda la vita e consigliarli in modo olistico nelle aree di attività, fornitura e sicurezza\n• Lavori a stretto contatto con consulenti esperti e approfondisci continuamente le tue competenze\n• Sviluppi soluzioni su misura per le esigenze individuali e le situazioni di vita dei nostri clienti\n• Gestisci attivamente e in modo sostenibile la tua base clienti e riconosci nuovi potenziali\n• Ottieni nuovi clienti e amplia ulteriormente le relazioni esistenti\n• Supporti le attività di vendita e marketing e contribuisci attivamente al loro successo\n• Tu rappresenti la nostra banca fuori e mantieni una forte rete locale\n\n## Cosa porti?\n• Hai completato la tua formazione bancaria e hai guadagnato almeno tre anni di esperienza bancaria, idealmente due anni nel servizio clienti.\n• Lei si è formato nel settore bancario o finanziario o desidera sviluppare ulteriormente in questo settore\n• Ti piace consultare, riconoscere le esigenze del cliente e agire orientato alle vendite\n• Lavori in modo indipendente, affidabile e preciso e apprezzi la collaborazione nel team\n• Sei caratterizzato da impegno, flessibilità e un elevato orientamento di servizio\nI nostri valori di sostenibilità, qualità, passione, fiducia, rispetto, apprezzamento e chiarezza costituiscono la base per la nostra collaborazione – sia nel team che nei nostri clienti.\n«Hai completato con successo la tua formazione bancaria, già acquisito esperienza di consulenza iniziale e ora vuoi fare il prossimo passo nella tua carriera? » Quindi questa posizione ti offre l'opportunità di assumerti la responsabilità, espandere ulteriormente la tua esperienza e plasmare attivamente il futuro dei nostri clienti insieme a noi.\nLjubica Dicic\nTeam Leader Consulenza clienti privata e aziendale\nPerché Raiffeisen?\n\n## Manteniamo un ambiente familiare\nI valori cooperativi sono i nostri pilastri fondamentali: insieme. Per l'un l'altro. Formano la nostra cooperazione e la nostra interazione tra di loro. La cultura Du crea la vicinanza personale e il livello degli occhi su tutti i livelli funzionali.\n\n## Viviamo diversità e pari opportunità\nPromuoviamo le diverse prospettive, esperienze e competenze nelle nostre squadre. Perché questa diversità ci rende speciali e contribuisce in modo decisivo al nostro successo.\n\n## Promuoviamo lo sviluppo personale e professionale\nL'apprendimento permanente fa parte della nostra cultura. Creiamo spazio per lo sviluppo personale e professionale individuale e sosteniamo i nostri dipendenti in modo mirato – con una vasta gamma di opportunità di formazione interna e una quota di costi per l'ulteriore formazione esterna.\n\n## Offriamo condizioni attraenti e benefici sociali\nI nostri dipendenti beneficiano di vantaggi esclusivi nei prodotti bancari, di vari sconti di acquisto a terzi e di una prestazione di pensionamento superiore alla media.\n\n## Offriamo modelli di lavoro flessibili\nIl bilancio della vita lavorativa dei nostri dipendenti è importante per noi. Ecco perché creiamo le condizioni per ore di lavoro flessibili – con offerte per il lavoro mobile, l'ufficio di casa e il lavoro part-time.\n\n## Permettiamo l'acquisto di ulteriori settimane di vacanza\nI nostri dipendenti possono acquistare fino a due settimane di vacanza all'anno in aggiunta ai giorni festivi regolari.\n\n## Vuoi saperne di più su di noi?\nRaiffeisenbank Würenlos carriera\n• Raiffeisen Lavoro",
-        "en": "30.10.2026\nWürenlos Neuenhof Spreitenbach\n\n## Become part of our team!\nRaiffeisenbank Würenlos serves customers between Baden and Zurich, in the Limmat Valley and the Furt Valley. Every day, our employees with empathy and professionalism find tailor-made solutions for different financial issues.\n\n## What awaits you?\n• You will accompany our customers with their financing requests regarding living and advise them holistically in the areas of assets, provision and security\n• You work closely with experienced consultants and continuously deepen your expertise\n• You develop tailor-made solutions that are tailored to the individual needs and life situations of our customers\n• You actively and sustainably manage your own customer base and recognize new potential\n• You gain new customers and further expand existing relationships\n• You support sales and marketing activities and actively contribute to their success\n• You represent our bank outside and maintain a strong local network\n\n## What do you bring?\n• You have completed your banking education and have gained at least three years of banking experience, ideally two years in customer service.\n• You have trained in banking or finance or would like to further develop in this area\n• You enjoy consulting, recognize customer needs and act sales-oriented\n• You work independently, reliably and accurately and appreciate cooperation in the team\n• You are characterized by commitment, flexibility and a high service orientation\nOur values of sustainability, quality, passion, trust, respect, appreciation and clarity form the basis for our cooperation – in the team as well as with our customers.\n«You have successfully completed your banking education, already gained initial consulting experience and now want to take the next step in your career? » Then this position offers you the opportunity to take on responsibility, further expand your expertise and actively shape the future of our customers together with us.\nLjubica Dicic\nTeam Leader Private and Corporate Client Consulting\nWhy Raiffeisen?\n\n## We maintain a family environment\nCooperative values are our fundamental pillars: togetherness. For each other. They shape our cooperation and our interaction with each other. The Du culture creates personal closeness and eye level across all functional levels.\n\n## We live diversity and equal opportunities\nWe promote the different perspectives, experiences and competencies in our teams. Because this diversity makes us special and contributes decisively to our success.\n\n## We promote personal and professional development\nLifelong learning is part of our culture. We create space for individual professional and personal development and support our employees in a targeted manner – with a wide range of internal training opportunities and a cost share for external further education.\n\n## We offer attractive conditions and social benefits\nOur employees benefit from exclusive advantages in banking products, various purchase discounts at third parties and an above-average retirement provision.\n\n## We offer flexible working models\nThe work-life balance of our employees is important to us. That’s why we create the conditions for flexible working hours – with offers for mobile work, home office and part-time work.\n\n## We enable the purchase of additional holiday weeks\nOur employees can purchase up to two additional holiday weeks per year in addition to the regular holiday days.\n\n## Would you like to know more about us?\nRaiffeisenbank Würenlos career\n• Raiffeisen Jobbörse",
-        "de": "30.10.2026\nWürenlos Neuenhof Spreitenbach\n\n## Werde Teil unseres Teams!\nDie Raiffeisenbank Würenlos betreut Kundinnen und Kunden zwischen Baden und Zürich, im Limmattal und im Furttal. Täglich finden unsere Mitarbeitenden mit Empathie und Professionalität massgeschneiderte Lösungen für unterschiedliche finanzielle Fragestellungen.\n\n## Was erwartet dich?\n• Du begleitest unsere Kundinnen und Kunden bei ihren Finanzierungswünschen rund ums Wohnen und berätst sie ganzheitlich in den Bereichen Vermögen, Vorsorge und Absicherung\n• Du arbeitest eng mit erfahrenen Beraterinnen und Beratern zusammen und vertiefst dein Fachwissen kontinuierlich\n• Du entwickelst massgeschneiderte Lösungen, die auf die individuellen Bedürfnisse und Lebenssituationen unserer Kundinnen und Kunden abgestimmt sind\n• Du betreust deinen eigenen Kundenstamm aktiv und nachhaltig und erkennst dabei neue Potenziale\n• Du gewinnst neue Kundinnen und Kunden und baust bestehende Beziehungen gezielt weiter aus\n• Du unterstützt Vertriebs- und Marketingaktivitäten und trägst aktiv zu deren Erfolg bei\n• Du repräsentierst unsere Bank nach aussen und pflegst ein starkes lokales Netzwerk\n\n## Was bringst du mit?\n• Du verfügst über eine abgeschlossene Bankausbildung und konntest mindestens drei Jahre Bankerfahrung sammeln, davon idealerweise zwei Jahre in der Kundenberatung\n• Du hast dich im Bank- oder Finanzwesen weitergebildet oder möchtest dich in diesem Bereich gezielt weiterentwickeln\n• Du hast Freude an der Beratung, erkennst Kundenbedürfnisse und handelst vertriebsorientiert\n• Du arbeitest selbstständig, zuverlässig und exakt und schätzt die Zusammenarbeit im Team\n• Du zeichnest dich durch Engagement, Flexibilität und eine hohe Dienstleistungsorientierung aus\nUnsere Werte Nachhaltigkeit, Qualität, Leidenschaft, Vertrauen, Respekt, Wertschätzung und Klarheit bilden die Grundlage für unsere Zusammenarbeit – im Team wie auch mit unseren Kundinnen und Kunden.\n«Du hast deine Bankausbildung erfolgreich abgeschlossen, bereits erste Beratungserfahrung gesammelt und möchtest nun den nächsten Schritt in deiner Karriere gehen? Dann bietet dir diese Position die Möglichkeit, Verantwortung zu übernehmen, dein Fachwissen weiter auszubauen und gemeinsam mit uns die Zukunft unserer Kundinnen und Kunden aktiv mitzugestalten.»\nLjubica Dicic\nTeamleiterin Privat- und Firmenkundenberatung\nWarum Raiffeisen?\n\n## Wir pflegen ein familiäres Umfeld\nDie genossenschaftlichen Werte sind unsere Grundpfeiler: Miteinander. Füreinander. Sie prägen unsere Zusammenarbeit und unseren Umgang miteinander. Die Du-Kultur schafft persönliche Nähe und Augenhöhe über alle Funktionsstufen hinweg.\n\n## Wir leben Vielfalt und Chancengleichheit\nWir fördern die unterschiedlichen Perspektiven, Erfahrungen und Kompetenzen in unseren Teams. Denn diese Vielfalt macht uns besonders und trägt entscheidend zu unserem Erfolg bei.\n\n## Wir fördern persönliche und berufliche Entwicklung\nLebenslanges Lernen ist Teil unserer Kultur. Wir schaffen Raum für individuelle fachliche und persönliche Entwicklung und unterstützen unsere Mitarbeitenden gezielt – mit einem vielfältigen internen Bildungsangebot sowie einer Kostenbeteiligung für externe Weiterbildungen.\n\n## Wir bieten attraktive Konditionen und Sozialleistungen\nUnsere Mitarbeitenden profitieren von exklusiven Vorteilen bei Bankprodukten, diversen Einkaufsvergünstigungen bei Dritten sowie einer überdurchschnittlichen Altersvorsorge.\n\n## Wir bieten flexible Arbeitsmodelle\nDie Work-Life-Balance unserer Mitarbeitenden ist uns wichtig. Deshalb schaffen wir die Voraussetzungen dafür, dass die Arbeitszeit flexibel gestaltet werden kann – mit Angeboten für mobiles Arbeiten, Homeoffice und Teilzeit-Pensen.\n\n## Wir ermöglichen den Einkauf zusätzlicher Ferienwochen\nUnsere Mitarbeitenden können zusätzlich zu den regulären Ferientagen bis zu zwei weiteren Ferienwochen pro Jahr erwerben.\n\n## Möchtest du mehr über uns erfahren?\nRaiffeisenbank Würenlos Karriere\n• Raiffeisen Jobbörse",
-        "fr": "30.10.2026\nWürenlos Neuenhof Spreitenbach\n\n## Faites partie de notre équipe !\nRaiffeisenbank Würenlos dessert des clients entre Baden et Zurich, dans la vallée de Limmat et la vallée de Furt. Chaque jour, nos employés avec empathie et professionnalisme trouvent des solutions sur mesure pour différentes questions financières.\n\n## Qu'est-ce qui vous attend ?\n• Vous accompagnerez nos clients avec leurs demandes de financement concernant la vie et les conseillerez globalement dans les domaines des actifs, de la fourniture et de la sécurité\n• Vous travaillez en étroite collaboration avec des consultants expérimentés et approfondissez continuellement votre expertise\n• Vous développez des solutions sur mesure adaptées aux besoins individuels et aux situations de vie de nos clients\n• Vous gérez activement et durablement votre propre clientèle et reconnaissez un nouveau potentiel\n• Vous gagnez de nouveaux clients et élargissez les relations existantes\n• Vous soutenez les activités de vente et de marketing et contribuez activement à leur succès\n• Vous représentez notre banque à l'extérieur et maintenez un réseau local fort\n\n## Qu'est-ce que tu apportes ?\n• Vous avez terminé vos études bancaires et avez acquis au moins trois ans d'expérience bancaire, idéalement deux ans de service à la clientèle.\n• Vous avez reçu une formation en banque ou en finance ou souhaitez poursuivre votre développement dans ce domaine\n• Vous aimez consulter, reconnaître les besoins des clients et agir axé sur les ventes\n• Vous travaillez de manière indépendante, fiable et précise et appréciez la coopération dans l'équipe\n• Vous êtes caractérisé par l'engagement, la flexibilité et une orientation de service élevée\nNos valeurs de durabilité, de qualité, de passion, de confiance, de respect, d'appréciation et de clarté constituent la base de notre coopération, tant au sein de l'équipe qu'avec nos clients.\n«Vous avez réussi votre formation bancaire, avez déjà acquis une expérience de conseil initiale et voulez maintenant passer à l'étape suivante de votre carrière? » Ensuite, cette position vous offre l'occasion de prendre des responsabilités, d'élargir votre expertise et de façonner activement l'avenir de nos clients avec nous.\nLjubica Dicic\nChef d'équipe Conseils aux clients privés et corporatifs\nPourquoi Raiffeisen ?\n\n## Nous maintenons un environnement familial\nLes valeurs coopératives sont nos piliers fondamentaux : l'unité. Pour l'autre. Ils façonnent notre coopération et notre interaction. La culture Du crée une proximité personnelle et un niveau oculaire à tous les niveaux fonctionnels.\n\n## Nous vivons la diversité et l'égalité des chances\nNous promouvons les différentes perspectives, expériences et compétences de nos équipes. Parce que cette diversité nous rend spéciaux et contribue de façon décisive à notre succès.\n\n## Nous favorisons le développement personnel et professionnel\nL'apprentissage tout au long de la vie fait partie de notre culture. Nous créons un espace pour le développement professionnel et personnel individuel et soutenons nos employés de manière ciblée – avec un large éventail de possibilités de formation interne et une part des coûts pour la formation externe.\n\n## Nous offrons des conditions attrayantes et des avantages sociaux\nNos employés bénéficient d'avantages exclusifs dans les produits bancaires, de divers rabais d'achat à des tiers et d'une disposition de retraite supérieure à la moyenne.\n\n## Nous offrons des modèles de travail flexibles\nL'équilibre entre le travail et la vie personnelle de nos employés est important pour nous. C'est pourquoi nous créons les conditions pour des horaires de travail flexibles – avec des offres pour le travail mobile, bureau à domicile et à temps partiel.\n\n## Nous permettons l'achat de semaines de vacances supplémentaires\nNos employés peuvent acheter jusqu'à deux semaines de congé supplémentaires par année en plus des jours de congé réguliers.\n\n## Vous voulez en savoir plus sur nous ?\nCarrière de Raiffeisenbank Würenlos\n• Raiffeisen Jobbörse"
-      },
-      "needsRetranslation": false,
-      "location": "Würenlos",
-      "canton": "AG",
-      "url": "https://jobs.raiffeisen.ch/offene-stellen/junior-privatkundenberater-individual-w-m-d/ef698355-621b-4633-89b2-3f66ae312b31",
-      "source": "Raiffeisen Dedicated Parser (Prospective medium 1950)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:22:05.523Z",
-      "addressLocality": "Würenlos",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "5436",
-      "streetAddress": "Schulstrasse 4",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-30",
-      "postedDate": "2026-10-30",
-      "postingDateSource": "reported",
-      "applyUrl": "https://raiffeisen.wd3.myworkdayjobs.com/jobs-raiffeisen/job/Wrenlos/Privatkundenberater-Individual--w-m-d-_R0010668/apply",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos",
-        "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos",
-          "consulente-clienti-privato-junior-m-f-d-raiffeisen-wurenlos-096127a991"
-        ],
-        "en": [
-          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos"
-        ],
-        "fr": [
-          "junior-privatkundenberater-individual-w-m-d-raiffeisen-wurenlos"
-        ]
-      },
-      "firstSeenAt": "2026-10-30T21:23:32.600Z",
-      "salaryMin": 79000,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:22:05.523Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
       "crawlerMissAt": "2026-12-05T21:41:43.006Z"
     },
     {

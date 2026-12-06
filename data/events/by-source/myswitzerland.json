@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-05T15:05:38.830Z",
+  "assembledAt": "2026-12-06T15:04:25.218Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -285450,6 +285450,241 @@
         }
       ],
       "sourceDescriptionHash": "a7487c706396fe50f19ccc5aa26e76ce9f7b07b953a6a44d084d7bcc0cf8e1f5"
+    },
+    {
+      "id": "myswitzerland:86582f29cd3745d59eb4f3c81ebc9b3b",
+      "title": "Wiehnachtsmärt Schloss Wildegg",
+      "titleByLocale": {
+        "it": "Wiehnachtsmärt Schloss Wildegg",
+        "en": "Wiehnachtsmärt Schloss Wildegg",
+        "de": "Wiehnachtsmärt Schloss Wildegg",
+        "fr": "Wiehnachtsmärt Schloss Wildegg"
+      },
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-06",
+      "category": "Event",
+      "venue": "Wildegg",
+      "comune": "Möriken-Wildegg",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/wiehnachtsmaert-schloss-wildegg/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4205711,
+        "lng": 8.1704096
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "07c128e807bf7206a5580e09bf5c17bf1aaa87d2257986ac76e25c7c88086546"
+    },
+    {
+      "id": "myswitzerland:8501e638f6ae404f8e43e9ec75f8ead5",
+      "title": "Konzert der Oboenklasse von Ingo Balzer",
+      "titleByLocale": {
+        "it": "Konzert der Oboenklasse von Ingo Balzer",
+        "en": "Konzert der Oboenklasse von Ingo Balzer",
+        "de": "Konzert der Oboenklasse von Ingo Balzer",
+        "fr": "Konzert der Oboenklasse von Ingo Balzer"
+      },
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-16",
+      "category": "Event",
+      "venue": "Allschwil",
+      "comune": "Allschwil",
+      "canton": "BL",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/konzert-der-oboenklasse-von-ingo-balzer/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5497518,
+        "lng": 7.5446058
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "da2e617243e8c0b8d5863fffe009155ed0a84288803fe9171af9858112862aa1"
+    },
+    {
+      "id": "myswitzerland:848fd0e51db44ba19940b680469b19f8",
+      "title": "Schaffhausen Film Festival",
+      "titleByLocale": {
+        "it": "Schaffhausen Film Festival",
+        "en": "Schaffhausen Film Festival",
+        "de": "Schaffhauser Filmfestival",
+        "fr": "Festival du film de Schaffhouse"
+      },
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-17",
+      "category": "Event",
+      "venue": "Schaffhausen",
+      "comune": "Schaffhausen",
+      "canton": "SH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/schaffhausen-film-festival/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.6945125,
+        "lng": 8.6356483
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "362fd02eb5ae8fb461a695d8dbf8a04fd550a98310ec5356f923fa6b82a98a5a"
+    },
+    {
+      "id": "myswitzerland:846404a2db764f428ad0544d6f3e0c4a",
+      "title": "Mercatino invernale di Winterthur",
+      "titleByLocale": {
+        "it": "Mercatino invernale di Winterthur",
+        "en": "Winterthur Winter Market",
+        "de": "Winterthurer Wintermarkt",
+        "fr": "Marché d'hiver de Winterthour"
+      },
+      "startDate": "2026-11-18",
+      "endDate": "2026-12-23",
+      "category": "Event",
+      "venue": "Winterthur",
+      "comune": "Winterthur",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/mercatino-invernale-di-winterthur/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4960687,
+        "lng": 8.7329973
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Freund:innen"
+        },
+        {
+          "name": "Familie"
+        }
+      ],
+      "sourceDescriptionHash": "077a3860a3f5b5dc2cb4cf5020c25cde5304390790193112c1efe62aee812c21"
+    },
+    {
+      "id": "myswitzerland:83513adde1bd42afaae8b542226b5d4f",
+      "title": "2 Öffentliche Führung Street Art Chur – Sprühdose trifft Stadtmauer",
+      "titleByLocale": {
+        "it": "2 Öffentliche Führung Street Art Chur – Sprühdose trifft Stadtmauer",
+        "en": "Discovering Street Art in Chur – the WALL Festival Tour",
+        "de": "Öffentliche Führung Street Art Chur begegnen – die WAND Festival Tour",
+        "fr": "2 Öffentliche Führung Street Art Chur – Sprühdose trifft Stadtmauer"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2027-03-27",
+      "category": "Event",
+      "venue": "Coira",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/2-oeffentliche-fuehrung-street-art-chur-spruehdose-trifft-stadtmauer/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8511855510639,
+        "lng": 9.53170936217956
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "de6da3a481ddf7f17c56036aa4e5744448245b1b971ca5bc1931fbade537782c"
+    },
+    {
+      "id": "myswitzerland:831d7bcdcd2a4dc59e52101b4285ec57",
+      "title": "Adventsmarkt Bad Ragaz",
+      "titleByLocale": {
+        "it": "Adventsmarkt Bad Ragaz",
+        "en": "Adventsmarkt Bad Ragaz",
+        "de": "Adventsmarkt Bad Ragaz",
+        "fr": "Adventsmarkt Bad Ragaz"
+      },
+      "startDate": "2026-11-27",
+      "endDate": "2026-12-13",
+      "category": "Event",
+      "venue": "Bad Ragaz",
+      "comune": "Bad Ragaz",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/adventsmarkt-bad-ragaz/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.993765,
+        "lng": 9.465516
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "ac072cd0e8dc5cbcaeff6868f954de743f2f11617212827d6fbb95bc7a50073f"
+    },
+    {
+      "id": "myswitzerland:83034fe29c784a58bc4be9f7e697ef8f",
+      "title": "slowUp Sciaffusa-Hegau",
+      "titleByLocale": {
+        "it": "slowUp Sciaffusa-Hegau",
+        "en": "slowUp Schaffhausen-Hegau",
+        "de": "slowUp Schaffhausen-Hegau",
+        "fr": "slowUp Schaffhouse-Hegau"
+      },
+      "startDate": "2027-05-09",
+      "endDate": "2027-05-09",
+      "category": "Event",
+      "comune": "Beringen",
+      "canton": "SH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/slowup-sciaffusa-hegau/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.7009364,
+        "lng": 8.568004
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cf5a92a799af13566cbfff7479d2a3fd193cb3ff25893359a2769135989f3c08"
+    },
+    {
+      "id": "myswitzerland:829c61b3b5a94f3a9a516a51d615121f",
+      "title": "Mercatino di Natale in Waisenhausplatz",
+      "titleByLocale": {
+        "it": "Mercatino di Natale in Waisenhausplatz",
+        "en": "Christmas Market at Waisenhausplatz",
+        "de": "Weihnachtsmarkt Waisenhausplatz",
+        "fr": "Marché de Noël de la place de l'orphelinat"
+      },
+      "startDate": "2026-11-27",
+      "endDate": "2027-01-09",
+      "category": "Event",
+      "venue": "Berna",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/mercatino-di-natale-in-waisenhausplatz/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9491682,
+        "lng": 7.4443111
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Wiehnachtsgüezi"
+      },
+      "sourceDescriptionHash": "6ad0f3446d2b6dc35c9c08b9951ab3061eaae37611e7eb7b319400b2d55c44d4"
+    },
+    {
+      "id": "myswitzerland:8270b9ce7dd34329b9d6ea8850fc7d76",
+      "title": "Schaffhausen Fall Fair",
+      "titleByLocale": {
+        "it": "Schaffhausen Fall Fair",
+        "en": "Schaffhausen Fall Fair",
+        "de": "Schaffhauser Herbstmesse",
+        "fr": "Foire d'automne de Schaffhouse"
+      },
+      "startDate": "2027-10-27",
+      "endDate": "2027-10-31",
+      "category": "Event",
+      "venue": "Schaffhausen",
+      "comune": "Schaffhausen",
+      "canton": "SH",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/schaffhausen-fall-fair/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.7012051049575,
+        "lng": 8.62590624340817
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "cdac001baca2220a8ad0b2150a476cbf7c3c721c074f31a29281f7fba9f4b9e9"
     }
   ]
 }

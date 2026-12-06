@@ -559,14 +559,29 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "juriste-etat-de-vaud-epalinges"
+        "juriste-etat-de-vaud-epalinges",
+        "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+        "juriste-etat-de-vaud-epalinges-2",
+        "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+        "juriste-etat-de-vaud-epalinges-j6wr9x"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "juriste-etat-de-vaud-epalinges"
+          "juriste-etat-de-vaud-epalinges",
+          "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
+          "juriste-etat-de-vaud-epalinges-2"
         ],
         "en": [
-          "juriste-etat-de-vaud-epalinges"
+          "juriste-etat-de-vaud-epalinges",
+          "juriste-etat-de-vaud-epalinges-2",
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
+        ],
+        "de": [
+          "juriste-etat-de-vaud-epalinges-2",
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
+        ],
+        "fr": [
+          "juriste-etat-de-vaud-epalinges-j6wr9x"
         ]
       },
       "firstSeenAt": "2026-07-05T11:22:25.780Z",
@@ -585,7 +600,25 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:07:26.463Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges": "VD",
+          "juriste-etat-de-vaud-epalinges-2": "VD",
+          "juriste-etat-de-vaud-epalinges": "VD"
+        },
+        "en": {
+          "juriste-etat-de-vaud-epalinges-2": "VD",
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges": "VD"
+        },
+        "de": {
+          "juriste-etat-de-vaud-epalinges-2": "VD",
+          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges": "VD"
+        },
+        "fr": {
+          "juriste-etat-de-vaud-epalinges-j6wr9x": "VD"
+        }
+      }
     },
     {
       "id": "etat-de-vaud-6239",
@@ -751,95 +784,6 @@
       "validThrough": "2027-02-21T22:07:25.594Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
-    },
-    {
-      "id": "etat-de-vaud-6204",
-      "slug": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
-      "slugByLocale": {
-        "it": "ufficiale-legale-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
-        "en": "juriste-etat-de-vaud-epalinges-2",
-        "de": "juriste-etat-de-vaud-epalinges-2",
-        "fr": "juriste-etat-de-vaud-epalinges-j6wr9x"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Juriste",
-      "titleByLocale": {
-        "it": "Ufficiale legale",
-        "en": "Legal Officer",
-        "de": "Legal Officer",
-        "fr": "Juriste"
-      },
-      "description": "En tant que juriste au sein de l’Office de la consommation (OFCO), à un taux d’activité de 80 à 100 % et dans le cadre d’un engagement de durée indéterminée, vous apportez une expertise juridique confirmée au soutien de la direction, des cadres et des équipes métiers. Vous assurez le traitement autonome de dossiers complexes, accompagnez les procédures administratives et contentieuses, participez à des projets stratégiques et contribuez à la sécurité juridique des activités de l’office. Cette fonction requiert une solide expérience, un excellent sens de l’organisation ainsi que la capacité à gérer simultanément plusieurs dossiers et priorités. Doté·e de très bonnes compétences relationnelles, vous collaborez étroitement avec les spécialistes de l’office et êtes en mesure d’acquérir rapidement une expertise dans les domaines spécifiques relevant de ses missions, notamment la distribution des eaux, les denrées alimentaires, les objets usuels et les produits chimiques. Vous contribuez ainsi au renforcement durable de la fonction juridique et à l’intégration des enjeux juridiques dans les activités et les processus décisionnels de l’OFCO\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "In qualità di avvocato presso l'Ufficio della Consommation (OFCO), ad un tasso di attività da 80 a 100% e nell'ambito di un appuntamento indeterminato, fornisci competenze legali per supportare la gestione, i manager e i team aziendali. Assicura il trattamento indipendente di casi complessi, accompagna le procedure amministrative e di contenzioso, partecipa a progetti strategici e contribuisce alla certezza giuridica delle attività dell'Ufficio. Ciò richiede una forte esperienza, un eccellente senso di organizzazione e la capacità di gestire più file e priorità contemporaneamente. Con ottime competenze relazionali, si lavora a stretto contatto con gli specialisti dell'Ufficio e si possono acquisire rapidamente competenze nelle aree specifiche coperte dai suoi compiti, tra cui distribuzione dell'acqua, prodotti alimentari, oggetti abituali e prodotti chimici. Contribuisci quindi al rafforzamento sostenibile della funzione giuridica e all'integrazione delle questioni legali nelle attività e nei processi decisionali di OFCO\n\n• Formare i file e preparare le decisioni amministrative e i documenti procedurali relativi a OFCO\n• Fornire supporto giuridico, politico e strategico alla gestione dell'Ufficio e dell'ente legale del Servizio nei rispettivi settori di attività\n• Partecipazione al processo di revisione legislativa e regolamentare\n• Assicurare tutti i compiti legali per conto dell'ente legale del servizio\n\n• Laurea magistrale in diritto o formazione equivalente\n• Esperienza professionale come avvocato, se possibile con elementi strategici, politici e di project management\n• Alto interesse per il cibo\n• Conoscenza giuridica e interesse per la realtà economica locale\n• Decisioni e determinazione\n• Auto-aiuto e collaborazione\n• Senso organizzativo e capacità di sintesi\n• Reattività e proattività Per ulteriori informazioni, consultare le Condizioni di Riferimento cliccando QUI o contattare la Sig.ra Fanny da Silva, HR Advisor al numero di telefono 021 338 47 86.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
-        "en": "As a lawyer at the Office de la consommation (OFCO), at an activity rate of 80 to 100% and as part of an indeterminate appointment, you provide legal expertise to support management, managers and business teams. You ensure the independent processing of complex cases, accompany administrative and litigation procedures, participate in strategic projects and contribute to the legal certainty of the Office's activities. This requires strong experience, an excellent sense of organization and the ability to manage multiple files and priorities simultaneously. With very good relational skills, you work closely with the Office's specialists and are able to quickly acquire expertise in the specific areas covered by its tasks, including water distribution, foodstuffs, usual objects and chemicals. You thus contribute to the sustainable strengthening of the legal function and the integration of legal issues into the activities and decision-making processes of OFCO\n\n• Train files and prepare administrative decisions and procedural documents related to OFCO\n• Provide legal, political and strategic support to the management of the Office and the legal entity of the Service in the respective areas of activity\n• Participate in the legislative and regulatory review process\n• Ensure all legal tasks on behalf of the legal entity of the service\n\n• Master's degree in law or equivalent training\n• Professional experience as a lawyer, if possible with strategic, policy and project management elements\n• High interest in food\n• Legal knowledge and interest in local economic reality\n• Decision-making and determination\n• Self-help and collaboration\n• Organizational sense and capacity for synthesis\n• Reactivity and proactivity For further information, please consult the Terms of Reference by clicking HERE or contact Ms. Fanny da Silva, HR Advisor at telephone number 021 338 47 86.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
-        "de": "Als Rechtsanwalt beim Office de la consommation (OFCO), mit einer Aktivitätsrate von 80 bis 100% und im Rahmen einer unbestimmten Ernennung, bieten Sie juristische Expertise zur Unterstützung von Management, Managern und Geschäftsteams. Sie stellen die unabhängige Bearbeitung komplexer Fälle sicher, begleiten Verwaltungs- und Prozessverfahren, nehmen an strategischen Projekten teil und tragen zur Rechtssicherheit der Tätigkeit des Amtes bei. Dies erfordert fundierte Erfahrung, ein ausgezeichnetes Organisationsgefühl und die Fähigkeit, mehrere Dateien und Prioritäten gleichzeitig zu verwalten. Mit sehr guten Beziehungskenntnissen arbeiten Sie eng mit den Spezialisten des Büros zusammen und können sich schnell Fachwissen in den spezifischen Aufgabenbereichen wie Wasserverteilung, Lebensmittel, übliche Gegenstände und Chemikalien aneignen. Sie tragen so zur nachhaltigen Stärkung der Rechtsfunktion und zur Integration von Rechtsfragen in die Aktivitäten und Entscheidungsprozesse von OFCO bei\n\n• Zugakten und Vorbereitung von Verwaltungsentscheidungen und Verfahrensunterlagen im Zusammenhang mit OFCO\n• rechtliche, politische und strategische Unterstützung der Verwaltung des Amtes und der juristischen Person des Dienstes in den jeweiligen Tätigkeitsbereichen\n• Teilnahme am legislativen und regulatorischen Überprüfungsprozess\n• Gewährleistung aller rechtlichen Aufgaben im Namen der juristischen Person des Dienstes\n\n• Master-Abschluss in Rechtswissenschaften oder gleichwertige Ausbildung\n• Berufserfahrung als Rechtsanwalt, wenn möglich mit strategischen, politischen und Projektmanagement-Elementen\n• Großes Interesse an Lebensmitteln\n• Rechtliche Kenntnisse und Interesse an der lokalen wirtschaftlichen Realität\n• Beschlussfassung und Beschlussfassung\n• Selbsthilfe und Zusammenarbeit\n• Organisatorischer Sinn und Fähigkeit zur Synthese\n• Reaktivität und Proaktivität Für weitere Informationen lesen Sie bitte die Nutzungsbedingungen, indem Sie HIER klicken oder kontaktieren Sie Frau Fanny da Silva, HR Advisor unter der Telefonnummer 021 338 47 86.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
-        "fr": "En tant que juriste au sein de l’Office de la consommation (OFCO), à un taux d’activité de 80 à 100 % et dans le cadre d’un engagement de durée indéterminée, vous apportez une expertise juridique confirmée au soutien de la direction, des cadres et des équipes métiers. Vous assurez le traitement autonome de dossiers complexes, accompagnez les procédures administratives et contentieuses, participez à des projets stratégiques et contribuez à la sécurité juridique des activités de l’office. Cette fonction requiert une solide expérience, un excellent sens de l’organisation ainsi que la capacité à gérer simultanément plusieurs dossiers et priorités. Doté·e de très bonnes compétences relationnelles, vous collaborez étroitement avec les spécialistes de l’office et êtes en mesure d’acquérir rapidement une expertise dans les domaines spécifiques relevant de ses missions, notamment la distribution des eaux, les denrées alimentaires, les objets usuels et les produits chimiques. Vous contribuez ainsi au renforcement durable de la fonction juridique et à l’intégration des enjeux juridiques dans les activités et les processus décisionnels de l’OFCO\n\n• Instruire des dossiers et assurer la rédaction des décisions administratives et des actes de procédures liées à l’OFCO\n• Fournir un appui juridique, politique et stratégique à la direction de l’office et de l’entité juridique du service dans les domaines d’activités respectifs\n• Participer au processus de révision législative et réglementaire\n• Assurer toutes tâches juridiques pour le compte de l’entité juridique du service\n\n• Master en droit ou formation jugée équivalente\n• Expérience professionnelle de juriste, si possible avec des éléments stratégiques, politiques et de gestion de projets\n• Fort intérêt pour le domaine des denrées alimentaires\n• Connaissances légistiques et intérêt pour la réalité économique locale\n• Esprit de décision et détermination\n• Esprit d’entraide et de collaboration\n• Sens de l’organisation et capacité de synthèse\n• Réactivité et proactivité Pour de plus amples informations, veuillez consulter le cahier des charges en cliquant ICI ou contacter Madame Fanny da Silva, conseillère RH au numéro de téléphone 021 338 47 86.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Epalinges",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6204",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:07:25.155Z",
-      "addressLocality": "Epalinges",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1066",
-      "streetAddress": "Place du Château 1",
-      "category": "Legale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24",
-      "postedDate": "2026-11-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6204",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges",
-        "juriste-etat-de-vaud-epalinges-2",
-        "juriste-etat-de-vaud-epalinges"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "juriste-etat-de-vaud-epalinges-2",
-          "juriste-etat-de-vaud-epalinges"
-        ],
-        "en": [
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
-        ],
-        "de": [
-          "legal-officer-etat-de-vaud-administration-cantonale-vaudoise-epalinges"
-        ],
-        "fr": [
-          "juriste-etat-de-vaud-epalinges"
-        ]
-      },
-      "firstSeenAt": "2026-07-05T11:22:25.780Z",
-      "salaryMin": 69000,
-      "salaryMax": 118000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 118000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:07:25.155Z",
-      "validThroughSource": "last-observed-window"
     },
     {
       "id": "etat-de-vaud-6200",

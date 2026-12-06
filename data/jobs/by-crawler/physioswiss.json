@@ -20747,7 +20747,26 @@
       "streetAddress": "Unterägeri",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:27:32.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "fisioterapista-diplomato-con-funzione-dirigenziale-specialistica-80-100-physio-swiss-6314-unterageri": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri": "ZG",
+          "dipl-physiotherapeut-in-60-100-6314-unterageri-physioswiss-ch": "ZG"
+        },
+        "en": {
+          "certified-physiotherapist-with-professional-leadership-80-100-physio-swiss-6314-unterageri": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri": "ZG"
+        },
+        "de": {
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss": "ZG"
+        },
+        "fr": {
+          "dipl-physiotherapeute-avec-fonction-de-gestion-professionnelle-80-100-physio-swiss-6314-unterageri": "ZG",
+          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri": "ZG"
+        }
+      }
     },
     {
       "id": "physioswiss-effdf8f55c35",
@@ -20838,95 +20857,6 @@
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-05T22:27:32.574Z",
       "needsRetranslation": true
-    },
-    {
-      "id": "physioswiss-803d49211565",
-      "slug": "fisioterapista-diplomato-con-funzione-dirigenziale-specialistica-80-100-physio-swiss-6314-unterageri",
-      "slugByLocale": {
-        "it": "fisioterapista-diplomato-con-funzione-dirigenziale-specialistica-80-100-physio-swiss-6314-unterageri",
-        "en": "certified-physiotherapist-with-professional-leadership-80-100-physio-swiss-6314-unterageri",
-        "de": "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss",
-        "fr": "dipl-physiotherapeute-avec-fonction-de-gestion-professionnelle-80-100-physio-swiss-6314-unterageri"
-      },
-      "company": "Physio swiss",
-      "companyKey": "physioswiss",
-      "companyDomain": "physioswiss.ch",
-      "title": "Dipl. Physiotherapeut:in 60-100%",
-      "titleByLocale": {
-        "it": "Fisioterapista diplomato: con funzione dirigenziale specialistica 80-100%",
-        "en": "Certified physiotherapist with professional leadership 80-100%",
-        "de": "Dipl. Physiotherapeut:in 60-100%",
-        "fr": "Dipl. Physiothérapeute: avec fonction de gestion professionnelle 80-100 %"
-      },
-      "description": "Home Stellenbörse Dipl. Physiotherapeut:in 60-100%\nZurück zur Übersicht\nNr. J-504973\n5. Oktober 2026\nDipl. Physiotherapeut:in 60-100%\nFachlich stark, menschlich top – und Lust auf mehr?\nUnterägeri, Zentralschweiz\nMitarbeit\nFestanstellung\n60–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nGeriatrie\nNeurologie\nSportmedizin\nOrthopädie / Traumatologie\nRheumatologie\nLymphologie\nElektrotherapie\nHerzkreislauftherapie\nAtemphysiotherapie\nChronische Schmerztherapie\nKiefertherapie (Craniomandibuläre Dysfunktionen)\nTriggerpunkttherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nManualtherapie\nDry Needling\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nLust auf ein cooles junges Team? Wir suchen ab Januar oder nach Absprache eine/n aufgestellte/n Physiotherapeut/in bei uns im schönen Ägerital zur Erweiterung unseres Teams, zentral im schönen Dorf Unterägeri. Ergänzend zur Physiotherapie bieten wir den Patienten einen Trainingsraum mit modernster Infrastruktur und dir einen grosszügigen Teamraum an.\nWas wir dir bieten:\n- Ein aufgestelltes junges und top ausgebildetes Therapeuten-Team\n- Grosszügige Salärbedingungen mit jährlicher Anpassung und Bonus\n- Moderne Infrastruktur mit EGYM, Sensopro und Hightech-Messgeräten\n- Exklusive Teamevents und regelmässige interne Austauschrunden\n- Fix eingeplante Adminzeiten und natürlich gemeinsame Znünipausen\n- Umfangreiche interne/externe Weiterbildungsangebote mit Zeit-/Kostenbeteiligung\n- Gratis Kaffee, Tee, Mate und gesunde Snacks - logisch!\nWas wir von dir erwarten:\n- Abgeschlossene Ausbildung als Physiotherapeut/in mit SRK-Anerkennung\n- Freude an der Zusammenarbeit im Team und mit Patienten\n- Begeisterung für aktive Therapie und Motivation, moderne, technologiegestützte Trainingsgeräte in die Behandlung zu integrieren\n- Fähigkeit, individuelle Behandlungspläne zu erstellen und evidenzbasiert umzusetzen\n- Deutsch mind. Level B2, Englisch von Vorteil\nPasst das zu dir? Dann melde dich ganz unkompliziert bei uns! Ein CV ist für den Anfang nicht nötig – schick uns einfach ein paar Zeilen per Mail an [email protected] , warum du Lust auf diese Stelle hast. Wir freuen uns auf dich!\nIhr Arbeitgeber\nPhysiotherapie Ägerital GmbH\nUnsere Physiotherapiepraxis liegt zentral im schönen Dorf Unterägeri. Wir sind ein aufgestelltes junges Physio-Team und setzen uns für die Gesundheit im Ägerital ein.\nAdresse\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite",
-      "descriptionByLocale": {
-        "it": "Home Borsa di lavoro Dipl. terapeuta fisica:in con funzione di gestione professionale 80-100 %\nTorna alla panoramica\nNo J-504973\n5. Ottobre 2026\nDipl. terapeuta fisica:in con funzione di gestione professionale 80-100 %\nProfessionalmente forte, umanamente superiore – e vuole di più?\nUnterägeri, Svizzera centrale\nCooperazione\nOccupazione permanente\n80–100%\nLavoro: Su appuntamento\nFisioterapia generale\nGeriatria\nNeurologia\nMedicina sportiva\nOrtopedia / Traumatologia\nReumatologia\nLimphologia\nElettroterapia\nTerapia cardiovascolare\nFisioterapia respiratoria\nTerapia del dolore cronica\nJaw terapia (disfunzioni granulari)\nTerapia a punto tritante\nTerapia di vertigini (disturbi di equilibrio)\nTerapia manuale\nAvvicinamento secco\nMusculoskeleton\nInformazioni di contatto\nDatori di lavoro\nFisioterapie Ägerital GmbH\nBönlistrasse\n6314 Unterägeri\nSito web\nper la descrizione del lavoro (PDF)\nTitolo del lavoro\nSei un fisio con passione, hai acquisito qualche anno di esperienza e vuoi assumerti più responsabilità? Allora sei un'ottima aggiunta alla nostra squadra! Dal gennaio 2027 o su appuntamento, stiamo cercando un Physio (m/f/d) con una funzione di gestione professionale, che non solo gode della professione, ma anche piace pensare e modellare - e può sostenere un team.\nCosa ti offriamo:\n- Una squadra giovane e altamente qualificata di terapisti\n- Condizioni salariali generose con regolazione annuale e bonus\n- Moderna infrastruttura con EGYM, Sensopro e dispositivi di misura ad alta tecnologia\n- Esclusivi eventi di squadra e regolari cambi interni\n- Orari di amministrazione fissi e naturalmente fluttuazioni comuni\n- Ampia offerta di formazione interna/esterno con condivisione di tempo/costo\n- Caffè gratuito, tè, mate e snack sani - logico!\nCosa ci aspettiamo da voi:\n- Formazione Master o CAS con riconoscimento SRC completato\n- Diversi anni di esperienza professionale e una buona sensazione per persone e team\n- Prima esperienza di leadership o la chiara motivazione per sviluppare in questo ruolo\n- Si prende su mentoring professionale, passare la vostra conoscenza e rimanere curiosi\n- Lo scambio ravvicinato con i medici: all'interno e altre aree specialistiche è una questione ovviamente per voi\nOltre al vostro lavoro terapeutico, assumete la responsabilità professionale: Siete la persona di contatto nel team, aiutate a sviluppare gli standard interni e contribuire al vostro know-how dove è necessario. Sempre con l'obiettivo che tutti – team, paziente, azienda – sviluppano ulteriormente.\nTi sta bene? Allora contattaci molto facilmente! Un CV non è necessario per l'inizio – basta inviarci alcune righe per posta a [email protected] perché si desidera questo lavoro. Non vediamo l'ora di vederti!\nIl tuo datore di lavoro\nFisioterapie Ägerital GmbH\nLa nostra pratica di fisioterapia si trova in posizione centrale nel bellissimo villaggio di Unterägeri. Siamo una squadra di fisioterapia giovane e siamo impegnati in salute in ospedale.\nIndirizzo\nFisioterapie Ägerital GmbH\nBönlistrasse\n6314 Unterägeri\nSito web",
-        "en": "Home Job Exchange Dipl. Physical therapist:in with professional management function 80-100 %\nBack to overview\nNo J-504973\n5. October 2026\nDipl. Physical therapist:in with professional management function 80-100 %\nProfessionally strong, humanly top – and want more?\nUnterägeri, Central Switzerland\nCooperation\nPermanent employment\n80–100%\nJob: By appointment\nGeneral physiotherapy\nGeriatrics\nNeurology\nSports medicine\nOrthopaedics / Traumatology\nRheumatology\nLymphology\nElectrotherapy\nCardiovascular therapy\nRespiratory physiotherapy\nChronic pain therapy\nJaw therapy (craniomandibular dysfunctions)\nTrigger point therapy\nDizziness therapy (balance disorders)\nManual therapy\nDry needling\nMusculoskeleton\nContact details\nEmployers\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nWebsite\nfor job description (PDF)\nJob title\nYou are a physio with passion, have gained a few years of experience and want to take on more responsibility? Then you are a top addition to our team! From January 2027 or by appointment, we are looking for a Physio (m/f/d) with a professional management function, who not only enjoys the profession, but also likes to think and shape - and can support a team.\nWhat we offer you:\n- A young and highly trained team of therapists\n- Generous salary conditions with annual adjustment and bonus\n- Modern infrastructure with EGYM, Sensopro and high-tech measuring devices\n- Exclusive team events and regular internal exchange rounds\n- Fixed scheduled admin times and of course common fluctuations\n- Extensive internal/external training offers with time/cost sharing\n- Free coffee, tea, mate and healthy snacks - logical!\nWhat we expect from you:\n- Master or CAS training with SRC recognition completed\n- Several years of professional experience and a good feeling for people and teams\n- First leadership experience or the clear motivation to develop into this role\n- You take on professional mentoring, pass on your knowledge and stay curious yourself\n- The close exchange with doctors: inside and other specialist areas is a matter of course for you\nIn addition to your therapeutic work, you take on professional responsibility: You are the contact person in the team, help to develop internal standards and contribute your know-how where it is needed. Always with the goal that everyone – team, patient, company – develop further.\nDoes that suit you? Then contact us very easily! A CV is not necessary for the beginning – just send us a few lines by mail to [email protected] why you want this job. We look forward to seeing you!\nYour employer\nPhysiotherapie Ägerital GmbH\nOur physiotherapy practice is centrally located in the beautiful village of Unterägeri. We are an established young physio team and are committed to health in the hospital.\nAddress\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nWebsite",
-        "de": "Home Stellenbörse Dipl. Physiotherapeut:in 60-100%\nZurück zur Übersicht\nNr. J-504973\n5. Oktober 2026\nDipl. Physiotherapeut:in 60-100%\nFachlich stark, menschlich top – und Lust auf mehr?\nUnterägeri, Zentralschweiz\nMitarbeit\nFestanstellung\n60–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nGeriatrie\nNeurologie\nSportmedizin\nOrthopädie / Traumatologie\nRheumatologie\nLymphologie\nElektrotherapie\nHerzkreislauftherapie\nAtemphysiotherapie\nChronische Schmerztherapie\nKiefertherapie (Craniomandibuläre Dysfunktionen)\nTriggerpunkttherapie\nSchwindeltherapie (Gleichgewichtsstörungen)\nManualtherapie\nDry Needling\nMuskuloskelettal\nKontaktangaben\nArbeitgeber\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nLust auf ein cooles junges Team? Wir suchen ab Januar oder nach Absprache eine/n aufgestellte/n Physiotherapeut/in bei uns im schönen Ägerital zur Erweiterung unseres Teams, zentral im schönen Dorf Unterägeri. Ergänzend zur Physiotherapie bieten wir den Patienten einen Trainingsraum mit modernster Infrastruktur und dir einen grosszügigen Teamraum an.\nWas wir dir bieten:\n- Ein aufgestelltes junges und top ausgebildetes Therapeuten-Team\n- Grosszügige Salärbedingungen mit jährlicher Anpassung und Bonus\n- Moderne Infrastruktur mit EGYM, Sensopro und Hightech-Messgeräten\n- Exklusive Teamevents und regelmässige interne Austauschrunden\n- Fix eingeplante Adminzeiten und natürlich gemeinsame Znünipausen\n- Umfangreiche interne/externe Weiterbildungsangebote mit Zeit-/Kostenbeteiligung\n- Gratis Kaffee, Tee, Mate und gesunde Snacks - logisch!\nWas wir von dir erwarten:\n- Abgeschlossene Ausbildung als Physiotherapeut/in mit SRK-Anerkennung\n- Freude an der Zusammenarbeit im Team und mit Patienten\n- Begeisterung für aktive Therapie und Motivation, moderne, technologiegestützte Trainingsgeräte in die Behandlung zu integrieren\n- Fähigkeit, individuelle Behandlungspläne zu erstellen und evidenzbasiert umzusetzen\n- Deutsch mind. Level B2, Englisch von Vorteil\nPasst das zu dir? Dann melde dich ganz unkompliziert bei uns! Ein CV ist für den Anfang nicht nötig – schick uns einfach ein paar Zeilen per Mail an [email protected] , warum du Lust auf diese Stelle hast. Wir freuen uns auf dich!\nIhr Arbeitgeber\nPhysiotherapie Ägerital GmbH\nUnsere Physiotherapiepraxis liegt zentral im schönen Dorf Unterägeri. Wir sind ein aufgestelltes junges Physio-Team und setzen uns für die Gesundheit im Ägerital ein.\nAdresse\nPhysiotherapie Ägerital GmbH\nBödlistrasse 6\n6314 Unterägeri\nWebsite",
-        "fr": "Accueil Échange d'emplois Dipl. Physiothérapeute: avec fonction de gestion professionnelle 80-100 %\nRetour à l'aperçu\nNuméro J-504973\n5. Octobre 2026\nDipl. Physiothérapeute: avec fonction de gestion professionnelle 80-100 %\nProfessionnellement fort, humainement haut – et en veulent plus?\nUnterägeri, Suisse centrale\nCoopération\nEmploi permanent\n80–100%\nEmploi: Sur rendez-vous\nPhysiothérapie générale\nGériatriques\nNeurologie\nMédecine sportive\nOrthopédie / Traumatologie\nRhumatologie\nLymphologie\nÉlectrothérapie\nTraitement cardiovasculaire\nPhysiothérapie respiratoire\nTraitement de la douleur chronique\nTraitement par la mâchoire (dysfonctionnements craniomandibulaires)\nTraitement de déclenchement\nTraitement des étourdissements (troubles de l'équilibre)\nTraitement manuel\nBesoins secs\nMusculosquelette\nCoordonnées\nEmployeur\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nSite Web\npour la description de travail (PDF)\nTitre du poste\nVous êtes une physio avec passion, avez acquis quelques années d'expérience et voulez prendre plus de responsabilités? Alors, vous êtes un ajout à notre équipe! A partir de janvier 2027 ou sur rendez-vous, nous recherchons un Physio (h/f/d) avec une fonction de gestion professionnelle, qui non seulement apprécie la profession, mais aime aussi penser et façonner - et peut soutenir une équipe.\nCe que nous vous offrons:\n- Une équipe de thérapeutes jeune et hautement formée\n- Conditions de salaire généreuses avec ajustement annuel et bonus\n- Infrastructure moderne avec appareils de mesure EGYM, Sensopro et high-tech\n- Manifestations en équipe exclusives et échanges internes réguliers\n- Temps d'administration programmés fixes et, bien sûr, fluctuations courantes\n- Larges offres de formation interne/externe avec partage de temps/coûts\n- Café gratuit, thé, mate et collations saines - logique!\nCe que nous attendons de vous:\n- Formation de capitaine ou de CAS avec reconnaissance SRC terminée\n- Plusieurs années d'expérience professionnelle et un bon sentiment pour les gens et les équipes\n- Première expérience de leadership ou motivation claire à devenir ce rôle\n- Vous prenez le mentorat professionnel, transmettez vos connaissances et restez curieux vous-même\n- L'échange étroit avec les médecins: à l'intérieur et dans d'autres domaines spécialisés est une question bien sûr pour vous\nEn plus de votre travail thérapeutique, vous assumez la responsabilité professionnelle: Vous êtes la personne de contact de l'équipe, aidez à développer des normes internes et contribuez à votre savoir-faire là où il est nécessaire. Toujours dans le but que tout le monde – équipe, patient, entreprise – développe davantage.\nÇa te va? Alors contactez-nous très facilement! Un CV n'est pas nécessaire pour le début – il suffit de nous envoyer quelques lignes par courrier à [email protected] pourquoi vous voulez ce travail. Nous avons hâte de vous voir!\nVotre employeur\nPhysiotherapie Ägerital GmbH\nNotre pratique de physiothérapie est située au centre du beau village d'Unterägeri. Nous sommes une jeune équipe de physiologie établie et nous sommes attachés à la santé à l'hôpital.\nAdresse\nPhysiotherapie Ägerital GmbH\nBönlistrasse 6\n6314 Unterägeri\nSite Web"
-      },
-      "location": "6314 Unterägeri",
-      "canton": "ZG",
-      "url": "https://physioswiss.ch/stelleninserate/157019/dipl-physiotherapeutin-60-100/",
-      "source": "Physio swiss Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:58:32.878Z",
-      "addressLocality": "Unterägeri",
-      "addressRegion": "ZG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6314",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://physioswiss.ch/stelleninserate/157019/dipl-physiotherapeutin-60-100/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss",
-        "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri",
-        "dipl-physiotherapeut-in-60-100-6314-unterageri-physioswiss-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-6314-unterageri-physioswiss",
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri",
-          "dipl-physiotherapeut-in-60-100-6314-unterageri-physioswiss-ch"
-        ],
-        "en": [
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri"
-        ],
-        "fr": [
-          "dipl-physiotherapeut-in-mit-fachlicher-leitungsfunktion-80-100-physio-swiss-unterageri"
-        ]
-      },
-      "firstSeenAt": "2026-10-29T14:41:46.625Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Unterägeri",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:58:32.878Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:27:32.574Z"
     },
     {
       "id": "physioswiss-e9d735404083",
