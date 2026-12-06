@@ -244,7 +244,9 @@ export interface CorpusModel {
  * order, same numbers out.
  */
 export function buildCorpusModel(articles: readonly RelatedArticleInput[]): CorpusModel {
-  const docs = [...articles].sort((a, b) => a.articleId.localeCompare(b.articleId));
+  // Keep the source texts that produced the vectors even if a caller edits
+  // its article objects before asking another consumer to reuse the model.
+  const docs = articles.map((article) => ({ ...article })).sort((a, b) => a.articleId.localeCompare(b.articleId));
 
   const tokensById = new Map<string, Map<string, number>>();
   const documentFrequency = new Map<string, number>();
