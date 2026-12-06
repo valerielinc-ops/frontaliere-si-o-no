@@ -49,10 +49,20 @@ describe('negated mentions do not become nav links', () => {
 
   it.each([
     'The report does not include rent, food, etc. The cost of living rose.',
+    'The report does not quantify e.g. The cost of living rose.',
+    'The report does not quantify e.g. “The cost of living rose.”',
     'The report does not use the abbreviation “e.g.” The cost of living rose.',
     'The report does not mention IETC. The cost of living rose.',
   ])('lets the next sentence link: %s', (text) => {
     expect(ids(link(text, 'en'))).toEqual(['cost-of-living']);
+  });
+
+  it.each([
+    ['it', 'Il rapporto non quantifica ad es. Il costo della vita aumenta.'],
+    ['de', 'Der Bericht nennt keine Werte z. B. Die Lebenshaltungskosten steigen.'],
+    ['fr', 'Le rapport ne chiffre pas p. ex. Le coût de la vie augmente.'],
+  ])('keeps a new sentence after an abbreviation [%s]', (locale, text) => {
+    expect(ids(link(text, locale))).toEqual(['cost-of-living']);
   });
 
   it('keeps the boundary at a newline after an abbreviation', () => {

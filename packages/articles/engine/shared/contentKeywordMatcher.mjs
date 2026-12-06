@@ -96,8 +96,7 @@ export function rankContentDestinations(match, { title = '', excerpt = '', body 
   return [...scores].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, score]) => ({ id, score }));
 }
 
-// These forms introduce an example or clarification, so a capitalized noun can
-// follow them in the same sentence (e.g. «z. B. Lebenshaltungskosten»).
+// German examples can begin with capitalized nouns (e.g. «z. B. Lebenshaltungskosten»).
 const INTRODUCING_ABBREVIATION = {
   it: /(?:^|[^\p{L}\p{M}\p{N}])(?:ad[^\S\r\n]+es|p\.[^\S\r\n]*es)\.$/iu,
   en: /(?:^|[^\p{L}\p{M}\p{N}])(?:e\.[^\S\r\n]*g|i\.[^\S\r\n]*e)\.$/iu,
@@ -124,9 +123,13 @@ function isAbbreviationPeriod(text, period, after, locale) {
   }
   if (introducing.test(before)) {
     // A closing quote/parenthesis followed by a capital can end the sentence.
-    return after === period + 1
-      ? /^[^\S\r\n]*[(«“‘"']*[\p{L}\p{N}]/u.test(tail)
-      : /^[^\S\r\n]*\p{Ll}/u.test(tail);
+    const continuation = tail.match(/^[^\S\r\n]*[(«“‘"']*([\p{L}\p{N}]+)/u)?.[1];
+    if (!continuation) return false;
+    if (/^\p{Ll}/u.test(continuation) || /^\p{N}/u.test(continuation)) return true;
+    // German nouns are capitalized within sentences; a leading article or
+    // pronoun instead signals the start of a new sentence.
+    return after === period + 1 && locale === 'de'
+      && !/^(?:Der|Die|Das|Ein|Eine|Es|Er|Sie|Wir|Ihr|Man)\b/u.test(continuation);
   }
   return LIST_ABBREVIATION[locale].test(before) && /^[^\S\r\n]*\p{Ll}/u.test(tail);
 }
