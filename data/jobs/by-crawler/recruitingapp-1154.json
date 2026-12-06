@@ -1,6 +1,6 @@
 {
   "crawlerKey": "recruitingapp-1154",
-  "assembledAt": "2026-11-09T21:33:58.640Z",
+  "assembledAt": "2026-12-06T14:47:25.681Z",
   "runId": "42701150543",
   "jobs": [
     {
@@ -270,7 +270,7 @@
       "slugByLocale": {
         "it": "pratica-in-servizio-legale-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "practice-in-legal-service-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "de": "praktikum-im-rechtdienst-100-recruitingapp-1154-ch",
+        "de": "praktikum-im-rechtdienst-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "pratique-dans-le-service-juridique-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -315,8 +315,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "praktikum-im-rechtdienst-100-recruitingapp-1154-ch",
-        "praktikum-im-rechtdienst-100-sgkb-bewerbermanagement-stellen-st-gallen"
+        "praktikum-im-rechtdienst-100-recruitingapp-1154-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -326,7 +325,7 @@
           "praktikum-im-rechtdienst-100-recruitingapp-1154-ch"
         ],
         "de": [
-          "praktikum-im-rechtdienst-100-sgkb-bewerbermanagement-stellen-st-gallen"
+          "praktikum-im-rechtdienst-100-recruitingapp-1154-ch"
         ],
         "fr": [
           "praktikum-im-rechtdienst-100-recruitingapp-1154-ch"
@@ -350,7 +349,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T21:33:50.628Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-1154.umantis.com/vacancies/3817/description/1"
+      "sourceIdentity": "url:https://recruitingapp-1154.umantis.com/vacancies/3817/description/1",
+      "needsRetranslation": true
     },
     {
       "id": "recruitingapp-1154-6486ed8038c6",
@@ -358,7 +358,7 @@
       "slugByLocale": {
         "it": "responsabile-di-gruppo-compliance-operations-np-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "gruppenleiter-in-compliance-operations-np-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "de": "gruppenleiter-in-compliance-operations-np-80-100-recruitingapp-1154-ch",
+        "de": "gruppenleiter-in-compliance-operations-np-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "responsable-de-groupe-compliance-operations-np-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -403,15 +403,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gruppenleiter-in-compliance-operations-np-80-100-recruitingapp-1154-ch",
-        "gruppenleiter-in-compliance-operations-np-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+        "gruppenleiter-in-compliance-operations-np-80-100-recruitingapp-1154-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gruppenleiter-in-compliance-operations-np-80-100-recruitingapp-1154-ch"
         ],
         "de": [
-          "gruppenleiter-in-compliance-operations-np-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+          "gruppenleiter-in-compliance-operations-np-80-100-recruitingapp-1154-ch"
         ],
         "fr": [
           "gruppenleiter-in-compliance-operations-np-80-100-recruitingapp-1154-ch"
@@ -530,7 +529,7 @@
       "slugByLocale": {
         "it": "valutatore-trice-immobiliare-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "real-estate-appraiser-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "de": "immobilienbewerter-in-80-100-recruitingapp-1154-ch",
+        "de": "immobilienbewerter-in-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "evaluateur-rice-immobilier-ere-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -587,7 +586,7 @@
           "immobilienbewerter-in-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "de": [
-          "immobilienbewerter-in-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+          "immobilienbewerter-in-80-100-recruitingapp-1154-ch"
         ],
         "fr": [
           "immobilienbewerter-in-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
@@ -619,7 +618,7 @@
       "slugByLocale": {
         "it": "consulente-alla-clientela-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "kundenberater-in-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "de": "kundenberater-in-private-banking-80-100-recruitingapp-1154-ch",
+        "de": "kundenberater-in-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "conseiller-ere-a-la-clientele-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -673,7 +672,7 @@
           "kundenberater-in-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
         ],
         "de": [
-          "kundenberater-in-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+          "kundenberater-in-private-banking-80-100-recruitingapp-1154-ch"
         ],
         "fr": [
           "kundenberater-in-private-banking-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
@@ -697,7 +696,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-09T21:33:49.420Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://recruitingapp-1154.umantis.com/vacancies/3825/description/1"
+      "sourceIdentity": "url:https://recruitingapp-1154.umantis.com/vacancies/3825/description/1",
+      "needsRetranslation": true
     },
     {
       "id": "recruitingapp-1154-40ac74f2c284",
@@ -970,7 +970,7 @@
       "slugByLocale": {
         "it": "ufficiale-di-conformita-gwg-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "en": "compliance-officer-aml-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
-        "de": "compliance-officer-gwg-80-100-recruitingapp-1154-ch",
+        "de": "compliance-officer-gwg-80-100-sgkb-bewerbermanagement-stellen-st-gallen",
         "fr": "agent-de-conformite-gwg-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -1026,7 +1026,7 @@
           "compliance-officer-gwg-80-100-recruitingapp-1154-ch"
         ],
         "de": [
-          "compliance-officer-gwg-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
+          "compliance-officer-gwg-80-100-recruitingapp-1154-ch"
         ],
         "fr": [
           "compliance-officer-gwg-80-100-sgkb-bewerbermanagement-stellen-st-gallen"
@@ -1232,7 +1232,7 @@
       "slugByLocale": {
         "it": "specialista-in-clienti-privati-80-100-sgkb-bewerbermanagement-stellen-gams",
         "en": "specialist-private-customers-80-100-sgkb-bewerbermanagement-stellen-gams",
-        "de": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
+        "de": "fachspezialist-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gams",
         "fr": "specialistedela-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-gams"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -1278,7 +1278,6 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
-        "fachspezialist-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gams",
         "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch-2"
       ],
       "previousSlugsByLocale": {
@@ -1290,7 +1289,7 @@
           "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
         ],
         "de": [
-          "fachspezialist-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-gams"
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
         ],
         "fr": [
           "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
@@ -1413,7 +1412,7 @@
       "slugByLocale": {
         "it": "specialista-per-la-clientela-privata-80-100-sgkb-bewerbermanagement-stellen-st-margrethen",
         "en": "private-client-specialist-80-100-sgkb-bewerbermanagement-stellen-st-margrethen",
-        "de": "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch",
+        "de": "fachspezialist-in-privatkunden-80-100-sgkb-bewerbermanagement-stellen-st-margrethen",
         "fr": "specialiste-clientele-privee-80-100-sgkb-bewerbermanagement-stellen-st-margrethen"
       },
       "company": "SGKB Bewerbermanagement Stellen",
@@ -1471,6 +1470,9 @@
         ],
         "fr": [
           "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch-3"
+        ],
+        "de": [
+          "fachspezialist-in-privatkunden-80-100-recruitingapp-1154-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T23:05:57.852Z",

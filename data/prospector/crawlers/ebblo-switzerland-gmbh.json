@@ -1,0 +1,23 @@
+{
+  "companyKey": "ebblo-switzerland-gmbh",
+  "companyName": "ebblo Switzerland GmbH",
+  "companyHost": "wd3.myworkdaysite.com",
+  "verifiedEmployerDomain": "ebblo.com",
+  "platform": "myworkdaysite.com",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://wd3.myworkdaysite.com/de-DE/recruiting/modaxo/ebbloWesternEurope/job/Accounting-Specialist--m-w-d-_R59896"
+  ],
+  "detailTemplate": "/de-DE/recruiting/modaxo/ebbloWesternEurope/job/Accounting-Specialist--m-w-d-_R59896",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Accounting Specialist (m/w/d)"
+  ],
+  "canton": "SH",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-06T14:56:23.257Z",
+  "candidateKey": "ebblo@neuhausen-am-rheinfall"
+}

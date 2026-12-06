@@ -1,6 +1,6 @@
 {
   "crawlerKey": "georg-fischer",
-  "assembledAt": "2026-11-20T22:23:22.923Z",
+  "assembledAt": "2026-12-06T14:30:30.514Z",
   "runId": "44819948721",
   "jobs": [
     {
@@ -187,7 +187,7 @@
       "slugByLocale": {
         "it": "automatico-m-f-d-georg-fischer-sissach",
         "en": "automatician-m-f-d-georg-fischer-sissach",
-        "de": "automatikerin-m-w-d-georg-fischer-ch",
+        "de": "automatikerin-m-w-d-georg-fischer-sissach",
         "fr": "automatique-h-f-d-georg-fischer-sissach"
       },
       "company": "Georg Fischer",
@@ -233,8 +233,7 @@
       "requirementsByLocale": {},
       "jobReqId": "JR11484",
       "previousSlugs": [
-        "automatikerin-m-w-d-georg-fischer-ch",
-        "automatikerin-m-w-d-georg-fischer-sissach"
+        "automatikerin-m-w-d-georg-fischer-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -244,7 +243,7 @@
           "automatikerin-m-w-d-georg-fischer-ch"
         ],
         "de": [
-          "automatikerin-m-w-d-georg-fischer-sissach"
+          "automatikerin-m-w-d-georg-fischer-ch"
         ],
         "fr": [
           "automatikerin-m-w-d-georg-fischer-ch"
@@ -719,7 +718,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:22:02.196Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/seewis-graubunden/logistik-mitarbeiter-efz-dauernachtschicht-100---m-w-d-_jr11782-1"
+      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/seewis-graubunden/logistik-mitarbeiter-efz-dauernachtschicht-100---m-w-d-_jr11782-1",
+      "needsRetranslation": true
     },
     {
       "id": "georg-fischer-bbfeb8024070",
@@ -1017,7 +1017,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T22:21:34.424Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/indirect-sales---advisory-manager-customer-experience-center--m-f-d-_jr11557"
+      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/indirect-sales---advisory-manager-customer-experience-center--m-f-d-_jr11557",
+      "needsRetranslation": true
     },
     {
       "id": "georg-fischer-85a7209f7b44",
@@ -1113,7 +1114,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T22:21:22.790Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/operational-support-specialist-customer-experience-center--m-f-d-_jr11553"
+      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/operational-support-specialist-customer-experience-center--m-f-d-_jr11553",
+      "needsRetranslation": true
     },
     {
       "id": "georg-fischer-a7c7420c64fc",
@@ -1209,7 +1211,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T22:21:11.513Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/internship-customer-experience-center--m-f-d----12-months_jr11558"
+      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/internship-customer-experience-center--m-f-d----12-months_jr11558",
+      "needsRetranslation": true
     },
     {
       "id": "georg-fischer-023d91cb79ed",
@@ -1305,7 +1308,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-15T22:21:00.691Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/global-product-manager---industrial-jointing-technologies--m-f-d-_jr11310"
+      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/schaffhausen-schaffhausen/global-product-manager---industrial-jointing-technologies--m-f-d-_jr11310",
+      "needsRetranslation": true
     },
     {
       "id": "georg-fischer-6282e3a16d4d",
@@ -1313,7 +1317,7 @@
       "slugByLocale": {
         "it": "affilatore-affilatrice-di-utensili-georg-fischer-sissach",
         "en": "tool-grinder-georg-fischer-sissach",
-        "de": "werkzeugschleifer-in-georg-fischer-ch",
+        "de": "werkzeugschleifer-m-w-d-georg-fischer-sissach",
         "fr": "affuteur-affuteuse-d-outils-georg-fischer-sissach"
       },
       "company": "Georg Fischer",
@@ -1373,6 +1377,9 @@
         ],
         "fr": [
           "werkzeugschleifer-in-georg-fischer-sissach"
+        ],
+        "de": [
+          "werkzeugschleifer-in-georg-fischer-ch"
         ]
       },
       "firstSeenAt": "2026-11-18T09:49:26.390Z",
@@ -1394,7 +1401,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:21:00.037Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/sissach-basel-country/werkzeugschleifer-in_jr11779"
+      "sourceIdentity": "url:https://georgfischer.wd103.myworkdayjobs.com/en-us/georgfischer_careers/job/sissach-basel-country/werkzeugschleifer-in_jr11779",
+      "needsRetranslation": true
     },
     {
       "id": "georg-fischer-e3f18043fae5",

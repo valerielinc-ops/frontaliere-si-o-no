@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sonova",
-  "assembledAt": "2026-12-05T21:34:06.295Z",
+  "assembledAt": "2026-12-06T14:51:06.497Z",
   "runId": "47570338685",
   "jobs": [
     {
@@ -90,7 +90,7 @@
       "slug": "automation-ingegnere-m-f-d-sonova-staefa-switzerland",
       "slugByLocale": {
         "it": "automation-ingegnere-m-f-d-sonova-staefa-switzerland",
-        "en": "automation-engineer-m-f-d-sonova-ch",
+        "en": "automation-engineer-m-f-d-sonova-staefa",
         "de": "automation-ingenieur-m-f-d-sonova-staefa-switzerland",
         "fr": "automation-ingenieur-m-f-d-sonova-staefa"
       },
@@ -134,15 +134,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "automation-engineer-m-f-d-sonova-ch",
-        "automation-engineer-m-f-d-sonova-staefa"
+        "automation-engineer-m-f-d-sonova-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "automation-engineer-m-f-d-sonova-ch"
         ],
         "en": [
-          "automation-engineer-m-f-d-sonova-staefa"
+          "automation-engineer-m-f-d-sonova-ch"
         ],
         "de": [
           "automation-engineer-m-f-d-sonova-ch"
@@ -579,7 +578,8 @@
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:58.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sonova-088c8bab41fe",
@@ -657,7 +657,8 @@
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:58.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sonova-9d12755d04a5",
@@ -821,7 +822,8 @@
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:33:58.079Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sonova-1a652c3368b9",

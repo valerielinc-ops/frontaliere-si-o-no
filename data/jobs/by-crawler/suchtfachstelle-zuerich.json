@@ -1,6 +1,6 @@
 {
   "crawlerKey": "suchtfachstelle-zuerich",
-  "assembledAt": "2026-12-05T22:09:14.390Z",
+  "assembledAt": "2026-12-06T14:55:16.287Z",
   "runId": "47572078650",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "stage-di-psicologia-60-suchtfachstelle-zurich-zurich",
         "en": "psychology-internship-60-suchtfachstelle-zurich-zurich",
-        "de": "psychologie-praktikum-60-suchtfachstelle-zuerich",
+        "de": "psychologie-praktikum-60-suchtfachstelle-zurich-zurich",
         "fr": "stage-en-psychologie-60-suchtfachstelle-zurich-zurich"
       },
       "company": "Suchtfachstelle Zürich",
@@ -68,6 +68,9 @@
         ],
         "fr": [
           "psychologie-praktikum-60-suchtfachstelle-zurich-zurich"
+        ],
+        "de": [
+          "psychologie-praktikum-60-suchtfachstelle-zuerich"
         ]
       },
       "firstSeenAt": "2026-11-27T21:37:25.782Z",

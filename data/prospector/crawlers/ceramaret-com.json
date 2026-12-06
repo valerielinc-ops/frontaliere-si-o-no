@@ -1,0 +1,24 @@
+{
+  "companyKey": "ceramaret-com",
+  "companyName": "Ceramaret SA",
+  "companyHost": "ceramaret.com",
+  "verifiedEmployerDomain": "ceramaret.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://ceramaret.com/de/karriere/arbeiten-in-bole/arbeiten-bei-ceramaret"
+  ],
+  "detailTemplate": "/de/karriere/arbeiten-in-meissen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Arbeiten bei Ceramaret Meissen GmbH",
+    "Stellenangebote (Meissen)"
+  ],
+  "canton": "NE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-06T14:51:08.086Z",
+  "candidateKey": "ceramaret@bole"
+}

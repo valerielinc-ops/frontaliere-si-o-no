@@ -8780,6 +8780,12 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.mps-notifiche-contratti-ticino.title': 'MPS schlägt Meldungen und Arbeitskontrollen im Tessin vor',
     'blog.article.mps-notifiche-contratti-ticino.excerpt': 'Die MPS-Initiative schlägt die obligatorische Meldung von Verträgen vor.',
     'blog.article.mps-notifiche-contratti-ticino.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.title': 'Aufenthaltsbewilligung B Nidwalden: nur verlängerbar',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.excerpt': 'Die Quelle bestätigt nur, dass die B-Bewilligung verlängerbar ist, ohne spezifische Anforderungen oder eine genaue Dauer für den Kanton Nidwalden.',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.nidvaldo-attivita-costi.title': 'Ein Unternehmen in Nidwalden eröffnen: Kosten des Handelsregisters',
+    'blog.article.nidvaldo-attivita-costi.excerpt': 'Das Schweizer Steuersystem hat drei Ebenen: die Bundes-, Kantons- und Gemeindeebene.',
+    'blog.article.nidvaldo-attivita-costi.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaChDe;

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "triaplus",
-  "assembledAt": "2026-12-05T22:15:46.376Z",
+  "assembledAt": "2026-12-06T14:57:15.920Z",
   "runId": "47571162231",
   "jobs": [
     {
@@ -82,7 +82,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:15:38.936Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-e5579e5d579c",
@@ -161,7 +162,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:15:38.154Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-c500bf0db7c0",
@@ -240,7 +242,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:15:37.365Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-f9e19eb93308",
@@ -422,7 +425,7 @@
       "slugByLocale": {
         "it": "pulizia-della-linea-m-f-d-triaplus-ag-oberwil",
         "en": "line-cleaning-m-f-d-triaplus-ag-oberwil",
-        "de": "leitung-reinigung-m-w-d-triaplus-leitung-reinigung-m-w-d",
+        "de": "leitung-reinigung-m-w-d-triaplus-ag-oberwil",
         "fr": "nettoyage-de-ligne-h-f-d-triaplus-ag-oberwil"
       },
       "company": "Triaplus AG",
@@ -480,6 +483,9 @@
         ],
         "fr": [
           "leitung-reinigung-m-w-d-triaplus-ag-oberwil"
+        ],
+        "de": [
+          "leitung-reinigung-m-w-d-triaplus-leitung-reinigung-m-w-d"
         ]
       },
       "firstSeenAt": "2026-11-05T21:23:15.196Z",
@@ -499,7 +505,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:15:35.002Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-c5df7b60e436",
@@ -1090,7 +1097,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:15:30.004Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-1a38c2c92214",
@@ -1643,7 +1651,8 @@
       "streetAddress": "Goldau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:15:24.961Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-150a73ebdc9e",
@@ -1895,7 +1904,8 @@
       "streetAddress": "Goldau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:15:22.400Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-d0d908f0c21a",
@@ -1989,7 +1999,7 @@
       "slugByLocale": {
         "it": "contabilita-finanziaria-m-f-d-triaplus-ag-oberwil",
         "en": "financial-accountants-m-f-d-triaplus-ag-oberwil",
-        "de": "finanzbuchhalter-m-w-d-triaplus-finanzbuchhalter-m-w-d",
+        "de": "finanzbuchhalter-m-w-d-triaplus-ag-oberwil",
         "fr": "comptables-financiers-h-f-d-triaplus-ag-oberwil"
       },
       "company": "Triaplus AG",
@@ -2047,6 +2057,9 @@
         ],
         "fr": [
           "finanzbuchhalter-m-w-d-triaplus-ag-oberwil"
+        ],
+        "de": [
+          "finanzbuchhalter-m-w-d-triaplus-finanzbuchhalter-m-w-d"
         ]
       },
       "firstSeenAt": "2026-11-17T09:26:48.418Z",
@@ -2066,7 +2079,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:15:20.684Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-c882cab1a1bd",
@@ -2248,7 +2262,7 @@
       "slugByLocale": {
         "it": "cappellano-m-f-d-triaplus-ag-oberwil",
         "en": "chaplain-m-f-d-triaplus-ag-oberwil",
-        "de": "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d",
+        "de": "seelsorgerin-w-m-d-triaplus-ag-oberwil",
         "fr": "aumonier-h-f-d-triaplus-ag-oberwil"
       },
       "company": "Triaplus AG",
@@ -2304,6 +2318,9 @@
         ],
         "fr": [
           "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
+        ],
+        "de": [
+          "seelsorgerin-w-m-d-triaplus-seelsorgerin-w-m-d"
         ]
       },
       "firstSeenAt": "2026-11-23T21:26:11.244Z",
@@ -2323,7 +2340,8 @@
       "streetAddress": "Oberwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:15:18.145Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "triaplus-c98a95ca64ea",

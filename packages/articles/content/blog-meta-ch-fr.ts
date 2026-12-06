@@ -8780,6 +8780,12 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.mps-notifiche-contratti-ticino.title': 'MPS propose des notifications et des contrôles du travail au Tessin',
     'blog.article.mps-notifiche-contratti-ticino.excerpt': 'L’initiative MPS propose la notification obligatoire des contrats.',
     'blog.article.mps-notifiche-contratti-ticino.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.title': 'Permis de séjour B de Nidwald : renouvelable uniquement',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.excerpt': 'La source confirme uniquement le caractère renouvelable du permis B, sans exigences spécifiques ni durée précise pour le canton de Nidwald.',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.nidvaldo-attivita-costi.title': 'Créer une entreprise à Nidwald : coûts du registre du commerce',
+    'blog.article.nidvaldo-attivita-costi.excerpt': 'La fiscalité suisse a trois niveaux : fédéral, cantonal et communal.',
+    'blog.article.nidvaldo-attivita-costi.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaChFr;

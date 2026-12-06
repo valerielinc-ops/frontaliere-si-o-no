@@ -59,12 +59,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "infirmier-ere-clinique-cic-clarens-2",
-        "infirmier-ere-clinique-cic-clarens"
+        "infirmier-ere-clinique-cic-clarens",
+        "infermiere-a-clinique-cic-saxon-clarens-clarens"
       ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-clinique-cic-clarens-2",
-          "infirmier-ere-clinique-cic-clarens"
+          "infirmier-ere-clinique-cic-clarens",
+          "infermiere-a-clinique-cic-saxon-clarens-clarens"
         ],
         "en": [
           "infirmier-ere-clinique-cic-clarens-2"
@@ -89,7 +91,19 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:32:12.649Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "infermiere-a-clinique-cic-saxon-clarens-clarens": "VD",
+          "infirmier-ere-clinique-cic-clarens-2": "VD"
+        },
+        "en": {
+          "infirmier-ere-clinique-cic-clarens-2": "VD"
+        },
+        "de": {
+          "infirmier-ere-clinique-cic-clarens-2": "VD"
+        }
+      }
     },
     {
       "id": "clinique-cic-8152519953b2",
@@ -176,87 +190,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:32:11.908Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "clinique-cic-23de19ff1c42",
-      "slug": "infermiere-a-clinique-cic-saxon-clarens-clarens",
-      "slugByLocale": {
-        "it": "infermiere-a-clinique-cic-saxon-clarens-clarens",
-        "en": "infirmier-ere-clinique-cic-clarens-2",
-        "de": "infirmier-ere-clinique-cic-clarens-2",
-        "fr": "infirmier-ere-clinique-cic-clarens"
-      },
-      "company": "Clinique CIC (Saxon & Clarens)",
-      "companyKey": "clinique-cic",
-      "companyDomain": "cliniquecic-saxon.ch",
-      "title": "Infirmier/ère",
-      "titleByLocale": {
-        "it": "Infermiere/a",
-        "en": "Nurse",
-        "de": "Pflegefachperson",
-        "fr": "Infirmier/ère"
-      },
-      "description": "Clinique CIC Suisse est un groupe de cliniques accessibles à tous, fondé sur deux principes forts :\n• Garantir des soins de qualité pour tous, quelle que soit la couverture assécurologique (division commune, semi-privée, privée).\n• Favoriser le contact avec nos patients en les accueillant dans des structures à visage humain. Clinique CIC Suisse offre à ses patients une prise en charge complète et personnalisée. Nos cliniques sont équipées avec des infrastructures chirurgicales de dernière génération permettant aux équipes médicales de pratiquer des techniques de pointe et de délivrer des soins et traitements de manière optimale. Clinique CIC Suisse déploie actuellement ses activités dans deux cliniques, situées à Clarens et à Saxon. Afin de renforcer son équipe, Clinique CIC Suisse recherche pour son Centre Médical de Clarens un·e : Infirmier·ère 80% à 100% VOS MISSIONS\n• Accueillir, informer et accompagner les patients tout au long de leur consultation\n• Assister les médecins des différentes spécialités lors des consultations, examens et gestes techniques\n• Réaliser les soins et actes infirmiers sur prescription (prélèvements, injections, pansements, ECG, etc.)\n• Préparer et entretenir les salles de consultation, le matériel et les stocks\n• Appliquer les règles d’hygiène, de prévention des infections et de sécurité des patients\n• Assurer la tenue du dossier patient et la transmission des informations\n• Effectuer, après formation interne, les analyses de laboratoire\n• Participer à l’organisation des consultations et au bon fonctionnement du centre, en lien avec l’équipe administrative\n• Participer activement au développement des projets du service VOTRE PROFIL\n• Diplôme d’infirmier/ère HES ou ES, ou titre étranger reconnu par la Croix-Rouge suisse (CRS)\n• Expérience en milieu ambulatoire, en cabinet ou en centre médical, un atout\n• Polyvalence, sens de l’organisation et autonomie\n• Qualités relationnelles et sens de l’accueil\n• Goût du travail en équipe pluridisciplinaire indispensable\n• Aisance à s’intégrer dans une équipe composée de secrétaires médicales et d’assistantes médicales\n• Aisance avec les outils informatiques NOUS VOUS OFFRONS\n• Une activité variée au contact de plusieurs spécialités médicales\n• Des horaires de jour, du lundi au vendredi, sans week-end\n• Un environnement à taille humaine et une équipe engagée\n• Des conditions de travail attractives et des possibilités de formation continue Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup.",
-      "descriptionByLocale": {
-        "it": "Clinique CIC La Svizzera è un gruppo di cliniche accessibili a tutti, basate su due principi forti:\n• Assicurare la cura della qualità per tutti, indipendentemente dalla copertura sécurologica (comune, semiprivate, divisione privata).\n• Promuovere il contatto con i nostri pazienti accogliendoli in strutture con un volto umano. Clinique CIC Svizzera offre ai suoi pazienti cure complete e personalizzate. Le nostre cliniche sono dotate di un'infrastruttura chirurgica all'avanguardia che consente ai team medici di praticare tecniche all'avanguardia e di fornire cure e trattamenti ottimali. CIC Svizzera Clinic è attualmente attiva in due cliniche a Clarens e Saxon. Al fine di rafforzare il suo team, Clinique CIC Svizzera sta cercando il suo Centre Médical de Clarens une: Infermiera 80 al 100%\n• Benvenuto, informare e accompagnare i pazienti durante la loro consultazione\n• Aiutare i medici di diverse specialità durante consultazioni, esami e gesti tecnici\n• Effettuare cure e procedure di cura su prescrizione (fornimenti, iniezioni, medicamenti, ECG, ecc.)\n• Preparare e mantenere sale di consultazione, attrezzature e inventario\n• Applicare le regole di igiene, prevenzione delle infezioni e sicurezza dei pazienti\n• Mantenere i record dei pazienti e trasmettere informazioni\n• Eseguire analisi di laboratorio dopo la formazione interna\n• Partecipazione all'organizzazione di consultazioni e al corretto funzionamento del centro, in collaborazione con il team amministrativo\n• Partecipa attivamente allo sviluppo dei tuoi progetti di servizio PROFIL\n• Diploma di infermiera HES o ES, o titolo straniero riconosciuto dalla Croce Rossa svizzera (SRC)\n• Esperienza in un ambiente ambulatorio, in pratica o in un centro medico, un bene\n• versatilità, senso organizzativo e autonomia\n• Qualità di relazione e senso di accoglienza\n• Gusto di lavoro in un team multidisciplinare essenziale\n• Capacità di unirsi a un team di segretari medici e assistenti medici\n• Aiuta con gli strumenti che ti escludiamo\n• Una variegata attività a contatto con diverse specialità mediche\n• Orari del giorno, dal lunedì al venerdì, senza fine settimana\n• Un ambiente umano e un team impegnato\n• Condizioni di lavoro interessanti e possibilità di formazione continua Data d'entrata: il prima possibile o concordato In caso di interesse, si prega di inviare il vostro file completo (CV, lettera di copertura, copia dei diplomi e certificati di lavoro) attraverso il sito di Jobup.",
-        "en": "Clinique CIC Switzerland is a group of clinics accessible to all, based on two strong principles:\n• Ensure quality care for all, regardless of sécurological coverage (common, semi-private, private division).\n• Promote contact with our patients by welcoming them in structures with a human face. Clinique CIC Switzerland offers its patients complete and personalized care. Our clinics are equipped with state-of-the-art surgical infrastructure allowing medical teams to practice state-of-the-art techniques and deliver optimal care and treatment. CIC Switzerland Clinic is currently operating in two clinics in Clarens and Saxon. In order to strengthen its team, Clinique CIC Switzerland is looking for its Centre Médical de Clarens une : Nurse 80 to 100% YOUR MISSIONS\n• Welcome, inform and accompany patients throughout their consultation\n• To assist doctors of different specialties during consultations, examinations and technical gestures\n• Carry out nursing care and procedures on prescription (supplies, injections, dressings, ECG, etc.)\n• Prepare and maintain consultation rooms, equipment and inventory\n• Apply hygiene, infection prevention and patient safety rules\n• Maintain patient records and transmit information\n• Perform laboratory analyses after in-house training\n• Participate in the organization of consultations and the proper functioning of the centre, in conjunction with the administrative team\n• Actively participate in the development of your PROFIL service projects\n• Diploma of nurse HES or ES, or foreign title recognized by the Swiss Red Cross (SRC)\n• Experience in an outpatient setting, in practice or in a medical centre, an asset\n• versatility, organizational sense and autonomy\n• Relationship qualities and sense of welcome\n• Taste of work in a multidisciplinary team essential\n• Ability to join a team of medical secretaries and medical assistants\n• Help with IT Tools WE OFFER YOU\n• A varied activity in contact with several medical specialties\n• Day schedules, Monday to Friday, without weekends\n• A human-sized environment and a committed team\n• Attractive working conditions and continuing training opportunities Date of entry: as soon as possible or to be agreed In case of interest, please send us your complete file (CV, cover letter, copy of diplomas and work certificates) through the Jobup website.",
-        "de": "Klinik CIC Die Schweiz ist eine Gruppe von Kliniken, die für alle zugänglich sind, basierend auf zwei starken Prinzipien:\n• Gewährleistung einer qualitativ hochwertigen Versorgung für alle, unabhängig von der securologischen Versorgung (gemeinsame, halbprivate, private Abteilung).\n• Fördern Sie den Kontakt mit unseren Patienten, indem Sie sie in Strukturen mit einem menschlichen Gesicht willkommen heißen. Die Clinique CIC Schweiz bietet ihren Patienten eine vollständige und personalisierte Betreuung. Unsere Kliniken sind mit einer hochmodernen chirurgischen Infrastruktur ausgestattet, die es medizinischen Teams ermöglicht, modernste Techniken zu praktizieren und eine optimale Versorgung und Behandlung zu gewährleisten. CIC Switzerland Clinic ist derzeit in zwei Kliniken in Clarens und Sachsen tätig. Um sein Team zu stärken, sucht Clinique CIC Schweiz sein Centre Médical de Clarens une: Nurse 80 to 100% YOUR MISSIONS\n• Begrüßung, Information und Begleitung der Patienten während der gesamten Beratung\n• Um Ärzte verschiedener Fachrichtungen bei Konsultationen, Untersuchungen und technischen Gesten zu unterstützen\n• Durchführung von Pflege und Verfahren auf Rezept (Lieferungen, Injektionen, Verbände, EKG, etc.)\n• Vorbereitung und Pflege von Beratungsräumen, Ausrüstung und Inventar\n• Anwendung von Hygiene-, Infektionspräventions- und Patientensicherheitsregeln\n• Pflegen Sie Patientenakten und übermitteln Sie Informationen\n• Durchführung von Laboranalysen nach interner Schulung\n• Teilnahme an der Organisation von Konsultationen und dem ordnungsgemäßen Funktionieren des Zentrums in Verbindung mit dem Verwaltungsteam\n• Beteiligen Sie sich aktiv an der Entwicklung Ihrer PROFIL Serviceprojekte\n• Diplom der Krankenschwester HES oder ES, oder ausländischer Titel vom Schweizerischen Roten Kreuz (SRC) anerkannt\n• Erfahrung in einer ambulanten Umgebung, in der Praxis oder in einem medizinischen Zentrum, ein Asset\n• Vielseitigkeit, Organisationssinn und Autonomie\n• Beziehungsqualitäten und Willkommensgefühl\n• Geschmack der Arbeit in einem multidisziplinären Team unerlässlich\n• Fähigkeit, einem Team von medizinischen Sekretärinnen und medizinischen Assistenten beizutreten\n• Hilfe mit IT Tools, die wir Ihnen anbieten\n• Eine abwechslungsreiche Aktivität in Kontakt mit mehreren medizinischen Fachgebieten\n• Tagespläne, Montag bis Freitag, ohne Wochenenden\n• Eine menschliche Umgebung und ein engagiertes Team\n• Attraktive Arbeitsbedingungen und Weiterbildungsmöglichkeiten Datum der Einreise: so bald wie möglich oder noch zu vereinbaren Bei Interesse senden Sie uns bitte Ihre vollständige Datei (Lebenslauf, Anschreiben, Kopie der Diplome und Arbeitszertifikate) über die Jobup-Website.",
-        "fr": "Clinique CIC Suisse est un groupe de cliniques accessibles à tous, fondé sur deux principes forts :\n• Garantir des soins de qualité pour tous, quelle que soit la couverture assécurologique (division commune, semi-privée, privée).\n• Favoriser le contact avec nos patients en les accueillant dans des structures à visage humain. Clinique CIC Suisse offre à ses patients une prise en charge complète et personnalisée. Nos cliniques sont équipées avec des infrastructures chirurgicales de dernière génération permettant aux équipes médicales de pratiquer des techniques de pointe et de délivrer des soins et traitements de manière optimale. Clinique CIC Suisse déploie actuellement ses activités dans deux cliniques, situées à Clarens et à Saxon. Afin de renforcer son équipe, Clinique CIC Suisse recherche pour son Centre Médical de Clarens un·e : Infirmier·ère 80% à 100% VOS MISSIONS\n• Accueillir, informer et accompagner les patients tout au long de leur consultation\n• Assister les médecins des différentes spécialités lors des consultations, examens et gestes techniques\n• Réaliser les soins et actes infirmiers sur prescription (prélèvements, injections, pansements, ECG, etc.)\n• Préparer et entretenir les salles de consultation, le matériel et les stocks\n• Appliquer les règles d’hygiène, de prévention des infections et de sécurité des patients\n• Assurer la tenue du dossier patient et la transmission des informations\n• Effectuer, après formation interne, les analyses de laboratoire\n• Participer à l’organisation des consultations et au bon fonctionnement du centre, en lien avec l’équipe administrative\n• Participer activement au développement des projets du service VOTRE PROFIL\n• Diplôme d’infirmier/ère HES ou ES, ou titre étranger reconnu par la Croix-Rouge suisse (CRS)\n• Expérience en milieu ambulatoire, en cabinet ou en centre médical, un atout\n• Polyvalence, sens de l’organisation et autonomie\n• Qualités relationnelles et sens de l’accueil\n• Goût du travail en équipe pluridisciplinaire indispensable\n• Aisance à s’intégrer dans une équipe composée de secrétaires médicales et d’assistantes médicales\n• Aisance avec les outils informatiques NOUS VOUS OFFRONS\n• Une activité variée au contact de plusieurs spécialités médicales\n• Des horaires de jour, du lundi au vendredi, sans week-end\n• Un environnement à taille humaine et une équipe engagée\n• Des conditions de travail attractives et des possibilités de formation continue Date d'entrée : dès que possible ou à convenir En cas d'intérêt, nous vous remercions de bien vouloir nous faire parvenir votre dossier complet (CV, lettre de motivation, copie de diplômes et des certificats de travail) par le biais du site Jobup."
-      },
-      "needsRetranslation": false,
-      "location": "Clarens",
-      "canton": "VD",
-      "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/1850b95b-869c-4232-a33f-3c5f798aeece/",
-      "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:32:10.998Z",
-      "addressLocality": "Clarens",
-      "addressRegion": "VD",
-      "streetAddress": "Clarens",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1815",
-      "hiringOrganization": {
-        "name": "Clinique CIC (Saxon & Clarens)"
-      },
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-25",
-      "postedDate": "2026-11-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.jobs.ch/de/application/create/1850b95b-869c-4232-a33f-3c5f798aeece?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobs%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "infirmier-ere-clinique-cic-clarens-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-clinique-cic-clarens-2"
-        ]
-      },
-      "firstSeenAt": "2026-07-10T10:50:11.262Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:32:10.998Z",
       "validThroughSource": "last-observed-window"
     },
     {

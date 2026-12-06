@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { clickPortalLink } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { isBlankPageUrl } from '../scripts/assisted-application/lib/portal/navigation-url.mjs';
 import { navigationInfrastructureFailure } from '../functions/src/assistedApplicationTransportRetryPolicy.js';
 
 const ORIGIN = 'https://careers.example-portal.test/jobs/42';
@@ -28,6 +29,14 @@ function setup(opened: any, { href = ENTRY } = {}) {
 }
 
 describe('a window the application entry opened that never navigated', () => {
+  it('ignores a query or fragment when identifying the initial blank document', () => {
+    expect(isBlankPageUrl('about:blank')).toBe(true);
+    expect(isBlankPageUrl('about:blank#resume')).toBe(true);
+    expect(isBlankPageUrl('about:blank?resume')).toBe(true);
+    expect(isBlankPageUrl('about:blank?resume#application')).toBe(true);
+    expect(isBlankPageUrl(ENTRY)).toBe(false);
+  });
+
   it('a blank popup after the full wait is closed and the link address opens once in the origin page', async () => {
     const opened = popup();
     const { page, link, context } = setup(opened);

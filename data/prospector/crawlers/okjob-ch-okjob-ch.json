@@ -1,0 +1,27 @@
+{
+  "companyKey": "okjob-ch-okjob-ch",
+  "companyName": "OK Job SA Lausanne",
+  "companyHost": "okjob.ch",
+  "verifiedEmployerDomain": "okjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.okjob.ch/offres-demplois/"
+  ],
+  "detailTemplate": "/offres-demplois/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 19,
+  "sampleTitles": [
+    "06.12.2026 / 43634 Bulle / Temporaire MENUISIER PVC ALU ATELIER - H/F Passionné par le travail du PVC - ALU et la précision en atelier ? Rejoignez une équipe où",
+    "06.12.2026 / 43635 Bulle / Temporaire MENUISIER BOIS POSEUR - H/F Vous aimez le travail sur chantier et les finitions de qualité ? Rejoignez notre équipe en tan",
+    "06.12.2026 / 43636 Bulle / Try and Hire COUVREUR - H/F Vous êtes couvreur et souhaitez intégrer une entreprise dynamique active sur des chantiers variés dans la",
+    "06.12.2026 / 43637 Bulle / Temporaire ETANCHEUR - H/F Un métier technique, des chantiers variés : nous recrutons un étancheur motivé !",
+    "06.12.2026 / 43638 Bulle / Try and Hire CHAUFFEUR PL - H/F Vous aimez la route et le travail bien fait ? Rejoignez une entreprise dynamique où votre professionn"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-06T14:51:12.962Z",
+  "candidateKey": "ok-job-lausanne@lausanne"
+}

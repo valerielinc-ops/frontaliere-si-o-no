@@ -1,0 +1,27 @@
+{
+  "companyKey": "augenzentrum-ono-ch",
+  "companyName": "Augenzentrum ONO AG",
+  "companyHost": "augenzentrum-ono.ch",
+  "verifiedEmployerDomain": "augenzentrum-ono.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.augenzentrum-ono.ch/offene-stellen/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Front Office Mitarbeiter/in",
+    "Facharzt/-ärztin für Ophthalmologie",
+    "Facharzt/-ärztin für Ophthalmologie",
+    "Orthoptist/in",
+    "Dipl. Augenoptikerin EFZ (Leitung Optiker)"
+  ],
+  "canton": "SH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-06T15:01:31.972Z",
+  "candidateKey": "augenzentrum-ono@schaffhausen"
+}
