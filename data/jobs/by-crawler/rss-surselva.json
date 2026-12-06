@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rss-surselva",
-  "assembledAt": "2026-12-06T14:49:00.422Z",
-  "runId": "47570439390",
+  "assembledAt": "2026-12-06T21:18:43.284Z",
+  "runId": "47701441389",
   "jobs": [
     {
       "id": "rss-surselva-4a75de9a7bb2",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "professionista-sanitario-a-fage-efz-50-80-assistenza-infermieristica-interdisciplinare-a-partire-da-agosto-2027",
         "en": "health-professional-fage-efz-50-80-interdisciplinary-care-as-of-august-2027-regionalspital-surselva-ilanz",
-        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz",
+        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
         "fr": "professionnels-de-la-sante-fage-efz-50-80-soins-interdisciplinaires-en-aout-2027-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/fachperson-gesundheit-fage-efz-intersdisziplinaere-pflege-per-august/lnly4vwrscu83z4jvdrsl5156d5hjjqgaz5mo3hvyjae9z3wu9r2smz2i770nnwe",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:43.649Z",
+      "crawledAt": "2026-12-06T21:18:34.220Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -57,11 +57,10 @@
       "pensum": "50 - 80%",
       "pensumMin": 50,
       "pensumMax": 80,
-      "previousSlugs": [
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
@@ -69,13 +68,14 @@
         "en": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss"
-        ],
         "fr": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-rss",
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-august-2027-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:21.735Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -92,7 +92,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:27:43.649Z",
+      "validThrough": "2027-02-11T21:18:34.220Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -101,7 +101,7 @@
       "slugByLocale": {
         "it": "professionista-sanitario-a-fage-efz-50-80-assistenza-infermieristica-interdisciplinare-a-partire-da-subito",
         "en": "professional-health-fage-efz-50-80-interdisciplinary-care-immediately-regionalspital-surselva-ilanz",
-        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz",
+        "de": "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
         "fr": "sante-professionnelle-fage-efz-50-80-soins-interdisciplinaires-immediatement-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -126,7 +126,7 @@
       "url": "https://link.ostendis.com/publication/fachperson-gesundheit-fage-efz-intersdisziplinaere-pflege-per-sofort/kaoogo2eshpuzdbww6zqqadixul4qzlldtey2hu3w2m8i5ty2sdra2cv7ycrjsdy",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:42.917Z",
+      "crawledAt": "2026-12-06T21:18:32.761Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -149,11 +149,10 @@
       "pensum": "50 - 80%",
       "pensumMin": 50,
       "pensumMax": 80,
-      "previousSlugs": [
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
-        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
@@ -161,13 +160,14 @@
         "en": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch"
-        ],
         "fr": [
           "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-rss-surselva-ch",
+        "fachperson-gesundheit-fage-efz-50-80-intersdisziplinare-pflege-per-sofort-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:21.014Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -184,7 +184,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:27:42.917Z",
+      "validThrough": "2027-02-11T21:18:32.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -193,7 +193,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-dipartimento-interdisciplinare-50-100-a-partire-da-aprile-2027-regionalspital-surselva-ilanz",
         "en": "dipl-nurse-hf-fh-interdisciplinary-department-50-100-as-of-april-2027-regionalspital-surselva-ilanz",
-        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz",
+        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
         "fr": "dipl-infirmiere-hf-fh-departement-interdisciplinaire-50-100-en-avril-2027-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -218,7 +218,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-fh-interdisziplinaere-abteilung-per-april/q1lrddnv4xt05sc2thybzx4ynba67m5dna8nnumiytlgzz76uxm57rttk2ei4ihk",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:42.194Z",
+      "crawledAt": "2026-12-06T21:18:31.449Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -241,11 +241,10 @@
       "pensum": "50 - 100%",
       "pensumMin": 50,
       "pensumMax": 100,
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
@@ -253,13 +252,14 @@
         "en": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva"
-        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-rss-surselva",
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-april-2027-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:20.290Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -276,7 +276,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:27:42.194Z",
+      "validThrough": "2027-02-11T21:18:31.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-hf-fh-dipartimento-interdisciplinare-50-100-immediatamente-regionalspital-surselva-ilanz",
         "en": "dipl-nurse-hf-fh-interdisciplinary-department-50-100-immediately-regionalspital-surselva-ilanz",
-        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz",
+        "de": "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
         "fr": "dipl-infirmiere-hf-fh-departement-interdisciplinaire-50-a-100-immediatement-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -310,7 +310,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-fh-interdisziplinaere-abteilung-per-sofort/3veqirfw9sklkey0m4dw1r8ldiwq6cmsvpjglzt4m8zpsttktqvhswj8zc7ewcyk",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:41.475Z",
+      "crawledAt": "2026-12-06T21:18:30.039Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -333,11 +333,10 @@
       "pensum": "50 - 100%",
       "pensumMin": 50,
       "pensumMax": 100,
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
-        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
@@ -345,13 +344,14 @@
         "en": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch"
-        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-rss-surselva-ch",
+        "dipl-pflegefachperson-hf-fh-interdisziplinare-abteilung-50-100-per-sofort-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-14T09:16:19.568Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -368,7 +368,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:27:41.475Z",
+      "validThrough": "2027-02-11T21:18:30.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -402,7 +402,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-fh-interdisziplinaere-abteilung-saisonstelle-winter/1pp4k3ioaji4qveyjqk0ivfrsi6q772snoexvauxgwom4txo8l6ay2o1w35kzfl8",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:40.753Z",
+      "crawledAt": "2026-12-06T21:18:28.577Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -471,7 +471,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:40.753Z",
+      "validThrough": "2027-01-05T21:18:28.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -505,7 +505,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-nds-anaesthesie/dpgym8b9bxlicfinjqbjygzd0usjk7dkxxy35ysh03bb7svl9k5crf7kca3mq25e",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:40.038Z",
+      "crawledAt": "2026-12-06T21:18:27.268Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -571,7 +571,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:40.038Z",
+      "validThrough": "2027-01-05T21:18:27.268Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -605,7 +605,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-imc-awr/s2k3jjw8ohwa0xannz483hm3ul5318ixidpvqze6z4c4q0fxpjlqmf2sdcx5tuu3",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:39.323Z",
+      "crawledAt": "2026-12-06T21:18:25.869Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -664,7 +664,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:39.323Z",
+      "validThrough": "2027-01-05T21:18:25.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://link.ostendis.com/publication/dipl-pflegefachperson-hf-nds-notfallpflege-oder-pflegefachperson-hf-mit-berufserfahrung/7z0s6e3l21p5x0vrbh5qa3260d8f11ki0ldx02uq0l3oka6pordnbsw0m34y2nai",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:38.607Z",
+      "crawledAt": "2026-12-06T21:18:24.535Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -749,7 +749,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:38.607Z",
+      "validThrough": "2027-01-05T21:18:24.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -758,7 +758,7 @@
       "slugByLocale": {
         "it": "dipl-midwife-hf-fh-80-regionalspital-surselva-ilanz",
         "en": "dipl-midwife-hf-fh-80-regionalspital-surselva-ilanz",
-        "de": "dipl-hebamme-hf-fh-50-80-regionalspital-surselva-ilanz",
+        "de": "dipl-hebamme-hf-fh-50-80-rss-surselva-ch",
         "fr": "dipl-sage-femme-hf-fh-80-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -783,7 +783,7 @@
       "url": "https://link.ostendis.com/publication/dipl-hebamme-hf-fh/34mzo2ks0bc4ev5idufw4r4wjs2cf5i33sdfbiwf38wr17jx4adedoq4j83n6f9u",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:37.864Z",
+      "crawledAt": "2026-12-06T21:18:23.245Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -806,17 +806,13 @@
       "pensum": "50 - 80%",
       "pensumMin": 50,
       "pensumMax": 80,
-      "previousSlugs": [
-        "dipl-hebamme-hf-fh-80-rss-surselva-ch",
-        "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
-        "dipl-sage-femme-hf-fh-60-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-60-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
-        "dipl-hebamme-hf-fh-50-70-rss-surselva-ch",
-        "dipl-hebamme-hf-fh-50-80-rss-surselva-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
+          "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
+          "dipl-hebamme-hf-fh-80-rss-surselva-ch",
+          "dipl-hebamme-hf-fh-50-80-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "dipl-hebamme-hf-fh-80-rss-surselva-ch",
           "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
@@ -830,17 +826,22 @@
           "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
           "dipl-hebamme-hf-fh-80-rss-surselva-ch"
         ],
-        "de": [
-          "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
-          "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
-          "dipl-hebamme-hf-fh-80-rss-surselva-ch",
-          "dipl-hebamme-hf-fh-50-80-rss-surselva-ch"
-        ],
         "fr": [
           "dipl-hebamme-hf-fh-80-rss-surselva-ch",
           "dipl-sage-femme-hf-fh-60-80-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "dipl-hebamme-hf-fh-80-rss-surselva-ch",
+        "dipl-midwife-hf-fh-60-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-60-80-rss-surselva-ch",
+        "dipl-sage-femme-hf-fh-60-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-60-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-80-regionalspital-surselva-ilanz",
+        "dipl-hebamme-hf-fh-50-70-rss-surselva-ch",
+        "dipl-hebamme-hf-fh-50-80-rss-surselva-ch",
+        "dipl-hebamme-hf-fh-50-80-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-08-24T09:57:48.296Z",
       "salaryMin": 65200,
       "salaryMax": 91200,
@@ -857,7 +858,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:37.864Z",
+      "validThrough": "2027-01-05T21:18:23.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +892,7 @@
       "url": "https://link.ostendis.com/publication/dipl-fachperson-operationstechnik-hf-oder-dipl-pflegefachperson-hf-im-op/xwf6ayr6toklo7tf3gpbb1sfm4wgzaoc52mx1s2wvtw3rtts2g4wa47ljc32zinc",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:37.159Z",
+      "crawledAt": "2026-12-06T21:18:21.987Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -942,7 +943,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:37.159Z",
+      "validThrough": "2027-01-05T21:18:21.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +977,7 @@
       "url": "https://link.ostendis.com/publication/dipl-experten-expertin-hf-notfallpflege/vfrppklwtsu2zvfvrwyyo4vr68txzlxik0hr17bvv7d0f0nlfaui3vjq7rx0ucfn",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:36.433Z",
+      "crawledAt": "2026-12-06T21:18:20.540Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1030,7 +1031,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:36.433Z",
+      "validThrough": "2027-01-05T21:18:20.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1064,7 +1065,7 @@
       "url": "https://link.ostendis.com/publication/radiologie-fachperson-mtr-hf/cqc4g5hihd3yo54po3ii8ehjvonrxgybwaivmkx4gr3nd7235opk8fp2uzqsp6rt",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:35.720Z",
+      "crawledAt": "2026-12-06T21:18:19.279Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1114,7 +1115,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:35.720Z",
+      "validThrough": "2027-01-05T21:18:19.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1123,7 +1124,7 @@
       "slugByLocale": {
         "it": "luogo-di-formazione-dipl-paramedici-di-salvataggio-hf-regionalspital-surselva-ilanz",
         "en": "training-location-dipl-rescue-paramedics-hf-regionalspital-surselva-ilanz",
-        "de": "ausbildungsplatz-dipl-rettungssanitater-in-hf-regionalspital-surselva-ilanz",
+        "de": "ausbildungsplatz-dipl-rettungssanitater-in-hf-rss-surselva-ch",
         "fr": "lieu-de-formation-paramedics-de-sauvetage-hf-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -1148,7 +1149,7 @@
       "url": "https://link.ostendis.com/publication/ausbildungsplatz-dipl-rettungssanitaeter-in-hf/tq20tbnyz5fgvvt1jzuccx8zizi16fz2hxjlgrp6duqladvm2wf5arhvwbkhqwd7",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:35.006Z",
+      "crawledAt": "2026-12-06T21:18:17.999Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1168,11 +1169,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "department": "Medizinisch technisches Personal",
-      "previousSlugs": [
-        "ausbildungsplatz-dipl-rettungssanitater-in-hf-regionalspital-surselva-ilanz",
-        "ausbildungsplatz-dipl-rettungssanitater-in-hf-rss-surselva-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "ausbildungsplatz-dipl-rettungssanitater-in-hf-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-regionalspital-surselva-ilanz",
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-rss-surselva-ch"
@@ -1180,13 +1180,14 @@
         "en": [
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "ausbildungsplatz-dipl-rettungssanitater-in-hf-rss-surselva-ch"
-        ],
         "fr": [
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "ausbildungsplatz-dipl-rettungssanitater-in-hf-regionalspital-surselva-ilanz",
+        "ausbildungsplatz-dipl-rettungssanitater-in-hf-rss-surselva-ch"
+      ],
       "firstSeenAt": "2026-09-16T23:42:54.638Z",
       "salaryMin": 48500,
       "salaryMax": 89500,
@@ -1203,7 +1204,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:35.006Z",
+      "validThrough": "2027-01-05T21:18:17.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1212,7 +1213,7 @@
       "slugByLocale": {
         "it": "gestione-delle-applicazioni-80-100-regionalspital-surselva-ilanz",
         "en": "application-managers-80-100-regionalspital-surselva-ilanz",
-        "de": "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz",
+        "de": "applikationsverantwortliche-n-80-100-rss-surselva-ch",
         "fr": "gestionnaires-de-demandes-80-100-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -1237,7 +1238,7 @@
       "url": "https://link.ostendis.com/publication/applikationsverantwortliche/k15d7gnq3xj0dv4mnvthcp3yqj253riqdafmy6dh2dl1aw75rcktj2wqr6wj37jb",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:34.296Z",
+      "crawledAt": "2026-12-06T21:18:16.727Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1260,11 +1261,10 @@
       "pensum": "80 - 100%",
       "pensumMin": 80,
       "pensumMax": 100,
-      "previousSlugs": [
-        "applikationsverantwortliche-n-80-100-rss-surselva-ch",
-        "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "applikationsverantwortliche-n-80-100-rss-surselva-ch",
           "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
@@ -1272,13 +1272,14 @@
         "en": [
           "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
         ],
-        "de": [
-          "applikationsverantwortliche-n-80-100-rss-surselva-ch"
-        ],
         "fr": [
           "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
         ]
       },
+      "previousSlugs": [
+        "applikationsverantwortliche-n-80-100-rss-surselva-ch",
+        "applikationsverantwortliche-n-80-100-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-26T21:18:02.458Z",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -1295,7 +1296,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:27:34.296Z",
+      "validThrough": "2027-02-24T21:18:16.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1304,7 +1305,7 @@
       "slugByLocale": {
         "it": "linea-di-travi-80-100-regionalspital-surselva-ilanz",
         "en": "midwives-line-80-100-regionalspital-surselva-ilanz",
-        "de": "leitung-hebammen-80-100-regionalspital-surselva-ilanz",
+        "de": "leitung-hebammen-80-100-rss-surselva-ch",
         "fr": "ligne-des-sages-femmes-80-100-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -1329,7 +1330,7 @@
       "url": "https://link.ostendis.com/publication/leitung-hebammen/f9tijwrh6sfczuot8lne5dmihg40z2xjb5eiq1kq3tiyczo145s1okmsgxoj1pwq",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:33.577Z",
+      "crawledAt": "2026-12-06T21:18:15.332Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1352,23 +1353,24 @@
       "pensum": "80 - 100%",
       "pensumMin": 80,
       "pensumMax": 100,
-      "previousSlugs": [
-        "leitung-hebammen-80-100-rss-surselva-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "leitung-hebammen-80-100-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "leitung-hebammen-80-100-rss-surselva-ch"
         ],
         "en": [
           "leitung-hebammen-80-100-rss-surselva-ch"
         ],
-        "de": [
-          "leitung-hebammen-80-100-rss-surselva-ch"
-        ],
         "fr": [
           "leitung-hebammen-80-100-rss-surselva-ch"
         ]
       },
+      "previousSlugs": [
+        "leitung-hebammen-80-100-rss-surselva-ch",
+        "leitung-hebammen-80-100-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-11-12T21:19:31.816Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -1385,7 +1387,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:27:33.577Z",
+      "validThrough": "2027-02-10T21:18:15.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1394,7 +1396,7 @@
       "slugByLocale": {
         "it": "addetta-o-alla-ristorazione-40-100-regionalspital-surselva-ilanz",
         "en": "employee-in-gastronomy-40-100-regionalspital-surselva-ilanz",
-        "de": "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
+        "de": "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
         "fr": "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
       },
       "company": "Regionalspital Surselva",
@@ -1419,7 +1421,7 @@
       "url": "https://link.ostendis.com/publication/mitarbeiterin-in-gastronomie/buw23zyjpze6nmfdn00gxbikwsiwsafjn6l6qocml2bga5je0phb4i22a40ml2vt",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:32.863Z",
+      "crawledAt": "2026-12-06T21:18:13.924Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1442,12 +1444,10 @@
       "pensum": "40 - 100%",
       "pensumMin": 40,
       "pensumMax": 100,
-      "previousSlugs": [
-        "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
-        "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
-        "dipendenti-in-gastronomia-40-100-regionalspital-surselva-ilanz"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
+        ],
         "it": [
           "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
           "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
@@ -1455,11 +1455,13 @@
         ],
         "en": [
           "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz"
-        ],
-        "de": [
-          "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch"
         ]
       },
+      "previousSlugs": [
+        "mitarbeiterin-in-gastronomie-40-100-regionalspital-surselva-ilanz",
+        "mitarbeiterin-in-gastronomie-40-100-rss-surselva-ch",
+        "dipendenti-in-gastronomia-40-100-regionalspital-surselva-ilanz"
+      ],
       "firstSeenAt": "2026-10-02T09:16:23.684Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -1476,7 +1478,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:32.863Z",
+      "validThrough": "2027-01-05T21:18:13.924Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1510,7 +1512,7 @@
       "url": "https://link.ostendis.com/publication/hausaerztin-hausarzt/0na83sidjo3kfcjdj75k3827g7efq03w8zpm0mwfg38n3a5rs2unhxe8eezypgum",
       "source": "Regionalspital Surselva Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:32.144Z",
+      "crawledAt": "2026-12-06T21:18:12.635Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "streetAddress": "Spitalstrasse 6",
@@ -1580,7 +1582,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:27:32.144Z",
+      "validThrough": "2027-01-05T21:18:12.635Z",
       "validThroughSource": "last-observed-window"
     }
   ]

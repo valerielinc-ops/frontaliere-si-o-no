@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kispi-zurich",
-  "assembledAt": "2026-12-06T14:36:28.781Z",
-  "runId": "47570439390",
+  "assembledAt": "2026-12-06T21:12:43.793Z",
+  "runId": "47701441389",
   "jobs": [
     {
       "id": "kispi-zurich-d6d4e0ac5eee",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2963/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:47.667Z",
+      "crawledAt": "2026-12-06T21:12:20.367Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:47.667Z",
+      "validThrough": "2027-01-05T21:12:20.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2476/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T21:28:45.666Z",
+      "crawledAt": "2026-12-06T21:12:18.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -147,7 +147,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:45.666Z",
+      "validThrough": "2027-01-05T21:12:18.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -182,7 +182,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3060/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:43.670Z",
+      "crawledAt": "2026-12-06T21:12:16.364Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -225,7 +225,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:43.670Z",
+      "validThrough": "2027-01-05T21:12:16.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -260,7 +260,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1231/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:41.664Z",
+      "crawledAt": "2026-12-06T21:12:14.343Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -311,7 +311,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:41.664Z",
+      "validThrough": "2027-01-05T21:12:14.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -345,7 +345,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3509/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:39.662Z",
+      "crawledAt": "2026-12-06T21:12:12.359Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -452,25 +452,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:39.662Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-2": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-3": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-4": "ZH"
-        },
-        "en": {
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-2": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-3": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-4": "ZH"
-        },
-        "fr": {
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-2": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-3": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich-4": "ZH"
-        }
-      }
+      "validThrough": "2027-01-05T21:12:12.359Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-b6c3c992a05c",
@@ -504,7 +487,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2348/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:36.542Z",
+      "crawledAt": "2026-12-06T21:12:09.296Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -547,7 +530,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:36.542Z",
+      "validThrough": "2027-01-05T21:12:09.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -582,7 +565,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1330/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:35.521Z",
+      "crawledAt": "2026-12-06T21:12:08.248Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -627,7 +610,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:35.521Z",
+      "validThrough": "2027-01-05T21:12:08.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -662,7 +645,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2929/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:34.650Z",
+      "crawledAt": "2026-12-06T21:12:07.359Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -711,7 +694,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:34.650Z",
+      "validThrough": "2027-01-05T21:12:07.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -745,7 +728,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/2448/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:32.656Z",
+      "crawledAt": "2026-12-06T21:12:05.358Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -796,7 +779,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-ttry6l",
           "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttry6l",
           "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-2",
           "infermiere-diplomato-infermiere-diplomato-60-100-universitats-kinderspital-zurich-kispi-zurich-8c5856",
@@ -813,6 +795,7 @@
           "dipl-infermieristica-professionale-dipl-cura-professionale-60-100-universitats-kinderspital-zurich-kispi-zurich-8c5856",
           "qualified-nurse-60-100-universitats-kinderspital-zurich-kispi-zurich-b290d1",
           "infirmiere-infirmier-diplome-60-100-universitats-kinderspital-zurich-kispi-zurich-b290d1",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-ttry6l",
           "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-ttslt7",
           "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttslt7",
           "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttsj2a"
@@ -851,28 +834,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:32.656Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-2": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-ttslt7": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttslt7": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-3": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttsj2a": "ZH"
-        },
-        "en": {
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-2": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-3": "ZH"
-        },
-        "fr": {
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-2": "ZH",
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-3": "ZH"
-        },
-        "de": {
-          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttsj2a": "ZH"
-        }
-      }
+      "validThrough": "2027-01-05T21:12:05.358Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-ede2a2aa7d15",
@@ -905,7 +868,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3429/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:30.682Z",
+      "crawledAt": "2026-12-06T21:12:03.360Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -948,8 +911,88 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:30.682Z",
+      "validThrough": "2027-01-05T21:12:03.360Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kispi-zurich-1a58604068df",
+      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-universitats-kinderspital-zurich-kispi-zurich-3a12e24a9f",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich",
+        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-universitats-kinderspital-zurich-kispi-zurich-3a12e24a9f",
+        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich",
+        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+        "it": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+        "en": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+        "fr": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 28.05.2026\n\nNeonatologie Die Kleinsten sind für dich die Grössten?\n\nDeine Aufgaben\n• Du betreust früh- und neugeborene Kinder mit angeborenen Fehlbildungen, schweren Herzfehlern, Stoffwechselkrankheiten, postpartalen Anpassungsstörungen und Infektionen.\n• Du wendest sowohl CPAP- als auch Highflow-Therapie an.\n• Die Pflege gestaltest du auf der Basis des Pflegeprozesses und mit Beteiligung an der Bezugspflege.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du betreust unsere Studierenden Pflege und Lernenden FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Mindestens ein Jahr Berufserfahrung als Dipl. Pflegefachfrau im pädiatrischen Akutbereich\n• Erfahrung im Umgang mit kranken Neugeborenen\n• Interesse, die NDK-Module Neonatologie an der Z-INA zu absolvieren\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 28.05.2026\n\nNeonatologie Die Kleinsten sind für dich die Grössten?\n\nDeine Aufgaben\n• Du betreust früh- und neugeborene Kinder mit angeborenen Fehlbildungen, schweren Herzfehlern, Stoffwechselkrankheiten, postpartalen Anpassungsstörungen und Infektionen.\n• Du wendest sowohl CPAP- als auch Highflow-Therapie an.\n• Die Pflege gestaltest du auf der Basis des Pflegeprozesses und mit Beteiligung an der Bezugspflege.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du betreust unsere Studierenden Pflege und Lernenden FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Mindestens ein Jahr Berufserfahrung als Dipl. Pflegefachfrau im pädiatrischen Akutbereich\n• Erfahrung im Umgang mit kranken Neugeborenen\n• Interesse, die NDK-Module Neonatologie an der Z-INA zu absolvieren\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 28.05.2026\n\nNeonatologie Die Kleinsten sind für dich die Grössten?\n\nDeine Aufgaben\n• Du betreust früh- und neugeborene Kinder mit angeborenen Fehlbildungen, schweren Herzfehlern, Stoffwechselkrankheiten, postpartalen Anpassungsstörungen und Infektionen.\n• Du wendest sowohl CPAP- als auch Highflow-Therapie an.\n• Die Pflege gestaltest du auf der Basis des Pflegeprozesses und mit Beteiligung an der Bezugspflege.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du betreust unsere Studierenden Pflege und Lernenden FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Mindestens ein Jahr Berufserfahrung als Dipl. Pflegefachfrau im pädiatrischen Akutbereich\n• Erfahrung im Umgang mit kranken Neugeborenen\n• Interesse, die NDK-Module Neonatologie an der Z-INA zu absolvieren\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 28.05.2026\n\nNeonatologie Die Kleinsten sind für dich die Grössten?\n\nDeine Aufgaben\n• Du betreust früh- und neugeborene Kinder mit angeborenen Fehlbildungen, schweren Herzfehlern, Stoffwechselkrankheiten, postpartalen Anpassungsstörungen und Infektionen.\n• Du wendest sowohl CPAP- als auch Highflow-Therapie an.\n• Die Pflege gestaltest du auf der Basis des Pflegeprozesses und mit Beteiligung an der Bezugspflege.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du betreust unsere Studierenden Pflege und Lernenden FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Mindestens ein Jahr Berufserfahrung als Dipl. Pflegefachfrau im pädiatrischen Akutbereich\n• Erfahrung im Umgang mit kranken Neugeborenen\n• Interesse, die NDK-Module Neonatologie an der Z-INA zu absolvieren\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 28.05.2026\n\nNeonatologie Die Kleinsten sind für dich die Grössten?\n\nDeine Aufgaben\n• Du betreust früh- und neugeborene Kinder mit angeborenen Fehlbildungen, schweren Herzfehlern, Stoffwechselkrankheiten, postpartalen Anpassungsstörungen und Infektionen.\n• Du wendest sowohl CPAP- als auch Highflow-Therapie an.\n• Die Pflege gestaltest du auf der Basis des Pflegeprozesses und mit Beteiligung an der Bezugspflege.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du betreust unsere Studierenden Pflege und Lernenden FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Mindestens ein Jahr Berufserfahrung als Dipl. Pflegefachfrau im pädiatrischen Akutbereich\n• Erfahrung im Umgang mit kranken Neugeborenen\n• Interesse, die NDK-Module Neonatologie an der Z-INA zu absolvieren\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/1915/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:12:01.368Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/1915/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:12:01.368Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:11:53.814Z",
+      "previousSlugs": [
+        "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+        ]
+      }
     },
     {
       "id": "kispi-zurich-10f82b565fd5",
@@ -983,7 +1026,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3684/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:26.654Z",
+      "crawledAt": "2026-12-06T21:11:59.343Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1028,7 +1071,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:26.654Z",
+      "validThrough": "2027-01-05T21:11:59.343Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1063,7 +1106,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3699/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:24.704Z",
+      "crawledAt": "2026-12-06T21:11:57.362Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1129,21 +1172,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:24.704Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich": "ZH",
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich": "ZH",
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-2": "ZH"
-        },
-        "en": {
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-2": "ZH"
-        },
-        "fr": {
-          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich-2": "ZH"
-        }
-      }
+      "validThrough": "2027-01-05T21:11:57.362Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kispi-zurich-431350205128",
@@ -1177,7 +1207,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3712/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:22.670Z",
+      "crawledAt": "2026-12-06T21:11:55.350Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1226,8 +1256,92 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:22.670Z",
+      "validThrough": "2027-01-05T21:11:55.350Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kispi-zurich-bfeea9f00238",
+      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-kispi-zurich-519dda9508",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich",
+        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-kispi-zurich-519dda9508",
+        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich",
+        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+        "it": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+        "en": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+        "fr": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.07.2026\n\nGrosse Wirkung für kleine Patienten: Dein Neustart in der Kinderchirurgie\n\nDeine Aufgaben\n• Du betreust mit viel Herz Säuglinge, Kinder und Jugendliche mit chirurgischen Schwerpunkt in der Viszeralchirurgie\n• In enger Zusammenarbeit mit dem intra- und interdisziplinären Team und den Familien gestaltest Du die Bezugspflege und legst dabei grossen Wert auf den Pflegeprozess und familienzentrierte Betreuung.\n• Das Kind und seine Familie steht bei uns an erster Stelle – hohe Qualität ist Dir wichtig und Du trägst dazu bei, diese zu sichern.\n• Als Pflegefachperson begleitest du Studierende Pflege HF/FH und Lernende FaGe, um ihnen wertvolles Wissen in der pädiatrischen Pflege zu vermitteln.\n• Du möchtest Dich weiterentwickeln, mitgestalten und Teil eines begeisterten Teams sein.\n\nDein Profil\n• Diplom Pflege HF/FH\n• Idealerweise hast Du Erfahrung in der Pädiatrie und der Akutpflege oder möchtest hier Kompetenzen aufbauen\n• Du bist eine Teamplayerin, flexibel und verantwortungsbewusst\n• Bereitschaft, Entscheidungen zu treffen und im Behandlungsteam mitzutragen, ist Dir wichtig\n• Du bist eine empathische, aufgestellte und lernbereite Persönlichkeit\n\nSonja Schoch HR Business Partner +41 44 249 23 53\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.07.2026\n\nGrosse Wirkung für kleine Patienten: Dein Neustart in der Kinderchirurgie\n\nDeine Aufgaben\n• Du betreust mit viel Herz Säuglinge, Kinder und Jugendliche mit chirurgischen Schwerpunkt in der Viszeralchirurgie\n• In enger Zusammenarbeit mit dem intra- und interdisziplinären Team und den Familien gestaltest Du die Bezugspflege und legst dabei grossen Wert auf den Pflegeprozess und familienzentrierte Betreuung.\n• Das Kind und seine Familie steht bei uns an erster Stelle – hohe Qualität ist Dir wichtig und Du trägst dazu bei, diese zu sichern.\n• Als Pflegefachperson begleitest du Studierende Pflege HF/FH und Lernende FaGe, um ihnen wertvolles Wissen in der pädiatrischen Pflege zu vermitteln.\n• Du möchtest Dich weiterentwickeln, mitgestalten und Teil eines begeisterten Teams sein.\n\nDein Profil\n• Diplom Pflege HF/FH\n• Idealerweise hast Du Erfahrung in der Pädiatrie und der Akutpflege oder möchtest hier Kompetenzen aufbauen\n• Du bist eine Teamplayerin, flexibel und verantwortungsbewusst\n• Bereitschaft, Entscheidungen zu treffen und im Behandlungsteam mitzutragen, ist Dir wichtig\n• Du bist eine empathische, aufgestellte und lernbereite Persönlichkeit\n\nSonja Schoch HR Business Partner +41 44 249 23 53\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.07.2026\n\nGrosse Wirkung für kleine Patienten: Dein Neustart in der Kinderchirurgie\n\nDeine Aufgaben\n• Du betreust mit viel Herz Säuglinge, Kinder und Jugendliche mit chirurgischen Schwerpunkt in der Viszeralchirurgie\n• In enger Zusammenarbeit mit dem intra- und interdisziplinären Team und den Familien gestaltest Du die Bezugspflege und legst dabei grossen Wert auf den Pflegeprozess und familienzentrierte Betreuung.\n• Das Kind und seine Familie steht bei uns an erster Stelle – hohe Qualität ist Dir wichtig und Du trägst dazu bei, diese zu sichern.\n• Als Pflegefachperson begleitest du Studierende Pflege HF/FH und Lernende FaGe, um ihnen wertvolles Wissen in der pädiatrischen Pflege zu vermitteln.\n• Du möchtest Dich weiterentwickeln, mitgestalten und Teil eines begeisterten Teams sein.\n\nDein Profil\n• Diplom Pflege HF/FH\n• Idealerweise hast Du Erfahrung in der Pädiatrie und der Akutpflege oder möchtest hier Kompetenzen aufbauen\n• Du bist eine Teamplayerin, flexibel und verantwortungsbewusst\n• Bereitschaft, Entscheidungen zu treffen und im Behandlungsteam mitzutragen, ist Dir wichtig\n• Du bist eine empathische, aufgestellte und lernbereite Persönlichkeit\n\nSonja Schoch HR Business Partner +41 44 249 23 53\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.07.2026\n\nGrosse Wirkung für kleine Patienten: Dein Neustart in der Kinderchirurgie\n\nDeine Aufgaben\n• Du betreust mit viel Herz Säuglinge, Kinder und Jugendliche mit chirurgischen Schwerpunkt in der Viszeralchirurgie\n• In enger Zusammenarbeit mit dem intra- und interdisziplinären Team und den Familien gestaltest Du die Bezugspflege und legst dabei grossen Wert auf den Pflegeprozess und familienzentrierte Betreuung.\n• Das Kind und seine Familie steht bei uns an erster Stelle – hohe Qualität ist Dir wichtig und Du trägst dazu bei, diese zu sichern.\n• Als Pflegefachperson begleitest du Studierende Pflege HF/FH und Lernende FaGe, um ihnen wertvolles Wissen in der pädiatrischen Pflege zu vermitteln.\n• Du möchtest Dich weiterentwickeln, mitgestalten und Teil eines begeisterten Teams sein.\n\nDein Profil\n• Diplom Pflege HF/FH\n• Idealerweise hast Du Erfahrung in der Pädiatrie und der Akutpflege oder möchtest hier Kompetenzen aufbauen\n• Du bist eine Teamplayerin, flexibel und verantwortungsbewusst\n• Bereitschaft, Entscheidungen zu treffen und im Behandlungsteam mitzutragen, ist Dir wichtig\n• Du bist eine empathische, aufgestellte und lernbereite Persönlichkeit\n\nSonja Schoch HR Business Partner +41 44 249 23 53\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 23.07.2026\n\nGrosse Wirkung für kleine Patienten: Dein Neustart in der Kinderchirurgie\n\nDeine Aufgaben\n• Du betreust mit viel Herz Säuglinge, Kinder und Jugendliche mit chirurgischen Schwerpunkt in der Viszeralchirurgie\n• In enger Zusammenarbeit mit dem intra- und interdisziplinären Team und den Familien gestaltest Du die Bezugspflege und legst dabei grossen Wert auf den Pflegeprozess und familienzentrierte Betreuung.\n• Das Kind und seine Familie steht bei uns an erster Stelle – hohe Qualität ist Dir wichtig und Du trägst dazu bei, diese zu sichern.\n• Als Pflegefachperson begleitest du Studierende Pflege HF/FH und Lernende FaGe, um ihnen wertvolles Wissen in der pädiatrischen Pflege zu vermitteln.\n• Du möchtest Dich weiterentwickeln, mitgestalten und Teil eines begeisterten Teams sein.\n\nDein Profil\n• Diplom Pflege HF/FH\n• Idealerweise hast Du Erfahrung in der Pädiatrie und der Akutpflege oder möchtest hier Kompetenzen aufbauen\n• Du bist eine Teamplayerin, flexibel und verantwortungsbewusst\n• Bereitschaft, Entscheidungen zu treffen und im Behandlungsteam mitzutragen, ist Dir wichtig\n• Du bist eine empathische, aufgestellte und lernbereite Persönlichkeit\n\nSonja Schoch HR Business Partner +41 44 249 23 53\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3502/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:11:53.363Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3502/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:11:53.363Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-29T21:17:09.354Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-ttslt7",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttslt7",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-ttslt7",
+        "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttslt7",
+        "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich"
+      ]
     },
     {
       "id": "kispi-zurich-6337814c5aec",
@@ -1261,7 +1375,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1566/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:16.638Z",
+      "crawledAt": "2026-12-06T21:11:49.370Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1310,7 +1424,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:16.638Z",
+      "validThrough": "2027-01-05T21:11:49.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1345,7 +1459,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3290/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:14.659Z",
+      "crawledAt": "2026-12-06T21:11:47.360Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1393,7 +1507,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:28:14.659Z",
+      "validThrough": "2027-02-20T21:11:47.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1428,7 +1542,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/393/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:12.532Z",
+      "crawledAt": "2026-12-06T21:11:45.293Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1481,8 +1595,88 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:12.532Z",
+      "validThrough": "2027-01-05T21:11:45.293Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kispi-zurich-cf43ac7e40c5",
+      "slug": "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich",
+      "slugByLocale": {
+        "de": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+        "it": "formazione-professionale-m-f-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "vocational-trainer-care-m-f-universitats-kinderspital-zurich-kispi-zurich",
+        "fr": "soins-aux-formateurs-professionnels-h-f-universitats-kinderspital-zurich-kispi-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Berufsbildnerin Pflege (m/w)",
+      "titleByLocale": {
+        "de": "Berufsbildnerin Pflege (m/w)",
+        "it": "Berufsbildnerin Pflege (m/w)",
+        "en": "Berufsbildnerin Pflege (m/w)",
+        "fr": "Berufsbildnerin Pflege (m/w)"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 18.09.2026\n\nIn Kombination mit einer Anstellung als dipl. Pflegefachperson auf der IPS\n\nDeine Aufgaben\n• Du übernimmst delegiert Verantwortung für die Ausbildung von Lernenden und Studierenden.\n• Du planst und gestaltest individuelle Lernangebote für Studierende Pflege HF und FH sowie Lernende FaGe.\n• Du führst Ausbildungsgespräche, unterstützt und dokumentierst den Lernprozess und erstellst die Qualifikation der Lernenden und Studierenden.\n• Diese Aufgabe beinhaltet Arbeit im Schichtdienst.\n\nDein Profil\n• Du verfügst über ein abgeschlossenes Diplom Pflege HF / FH\n• Du bringst Berufserfahrung in der pädiatrischen Pflege mit\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Du bist bereit, im Verlauf die SVEB 1-Ausbildung zu absolvieren\n• Ein vertieftes Wissen in evidenzbasierter Pflege rundet dein Profil ab\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 18.09.2026\n\nIn Kombination mit einer Anstellung als dipl. Pflegefachperson auf der IPS\n\nDeine Aufgaben\n• Du übernimmst delegiert Verantwortung für die Ausbildung von Lernenden und Studierenden.\n• Du planst und gestaltest individuelle Lernangebote für Studierende Pflege HF und FH sowie Lernende FaGe.\n• Du führst Ausbildungsgespräche, unterstützt und dokumentierst den Lernprozess und erstellst die Qualifikation der Lernenden und Studierenden.\n• Diese Aufgabe beinhaltet Arbeit im Schichtdienst.\n\nDein Profil\n• Du verfügst über ein abgeschlossenes Diplom Pflege HF / FH\n• Du bringst Berufserfahrung in der pädiatrischen Pflege mit\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Du bist bereit, im Verlauf die SVEB 1-Ausbildung zu absolvieren\n• Ein vertieftes Wissen in evidenzbasierter Pflege rundet dein Profil ab\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 18.09.2026\n\nIn Kombination mit einer Anstellung als dipl. Pflegefachperson auf der IPS\n\nDeine Aufgaben\n• Du übernimmst delegiert Verantwortung für die Ausbildung von Lernenden und Studierenden.\n• Du planst und gestaltest individuelle Lernangebote für Studierende Pflege HF und FH sowie Lernende FaGe.\n• Du führst Ausbildungsgespräche, unterstützt und dokumentierst den Lernprozess und erstellst die Qualifikation der Lernenden und Studierenden.\n• Diese Aufgabe beinhaltet Arbeit im Schichtdienst.\n\nDein Profil\n• Du verfügst über ein abgeschlossenes Diplom Pflege HF / FH\n• Du bringst Berufserfahrung in der pädiatrischen Pflege mit\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Du bist bereit, im Verlauf die SVEB 1-Ausbildung zu absolvieren\n• Ein vertieftes Wissen in evidenzbasierter Pflege rundet dein Profil ab\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 18.09.2026\n\nIn Kombination mit einer Anstellung als dipl. Pflegefachperson auf der IPS\n\nDeine Aufgaben\n• Du übernimmst delegiert Verantwortung für die Ausbildung von Lernenden und Studierenden.\n• Du planst und gestaltest individuelle Lernangebote für Studierende Pflege HF und FH sowie Lernende FaGe.\n• Du führst Ausbildungsgespräche, unterstützt und dokumentierst den Lernprozess und erstellst die Qualifikation der Lernenden und Studierenden.\n• Diese Aufgabe beinhaltet Arbeit im Schichtdienst.\n\nDein Profil\n• Du verfügst über ein abgeschlossenes Diplom Pflege HF / FH\n• Du bringst Berufserfahrung in der pädiatrischen Pflege mit\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Du bist bereit, im Verlauf die SVEB 1-Ausbildung zu absolvieren\n• Ein vertieftes Wissen in evidenzbasierter Pflege rundet dein Profil ab\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 18.09.2026\n\nIn Kombination mit einer Anstellung als dipl. Pflegefachperson auf der IPS\n\nDeine Aufgaben\n• Du übernimmst delegiert Verantwortung für die Ausbildung von Lernenden und Studierenden.\n• Du planst und gestaltest individuelle Lernangebote für Studierende Pflege HF und FH sowie Lernende FaGe.\n• Du führst Ausbildungsgespräche, unterstützt und dokumentierst den Lernprozess und erstellst die Qualifikation der Lernenden und Studierenden.\n• Diese Aufgabe beinhaltet Arbeit im Schichtdienst.\n\nDein Profil\n• Du verfügst über ein abgeschlossenes Diplom Pflege HF / FH\n• Du bringst Berufserfahrung in der pädiatrischen Pflege mit\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Du bist bereit, im Verlauf die SVEB 1-Ausbildung zu absolvieren\n• Ein vertieftes Wissen in evidenzbasierter Pflege rundet dein Profil ab\n\nMirjam Federli HR Business Partner +41 44 249 23 07\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3747/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:11:44.359Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3747/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
+      ],
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:11:44.359Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-18T23:11:57.218Z"
     },
     {
       "id": "kispi-zurich-82318d6e3455",
@@ -1516,7 +1710,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3576/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:09.636Z",
+      "crawledAt": "2026-12-06T21:11:42.363Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1559,7 +1753,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:09.636Z",
+      "validThrough": "2027-01-05T21:11:42.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1594,7 +1788,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3592/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:07.663Z",
+      "crawledAt": "2026-12-06T21:11:40.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1641,8 +1835,88 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:28:07.663Z",
+      "validThrough": "2027-01-05T21:11:40.352Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kispi-zurich-0c19b1269ab9",
+      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-universitats-kinderspital-zurich-kispi-zurich-029fc3e43f",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich",
+        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-universitats-kinderspital-zurich-kispi-zurich-029fc3e43f",
+        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich",
+        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+        "it": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+        "en": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%",
+        "fr": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 80-100%"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 01.10.2026\n\nKinder-Reha Schweiz, Affoltern am Albis, Station Jugendliche\n\nDeine Aufgaben\n• Du pflegst und betreust Kinder und Jugendliche sowie deren Familien, welche durch die Folgen einer angeborenen oder erworbenen Krankheit oder nach einem Unfall einer intensiven stationären Rehabilitation bedürfen.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Angehörigen auf Grundlage des Pflegeprozesses.\n• Die Einhaltung und Entwicklung der Qualitätsstandards begleiten dich auf Schritt und Tritt.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF/FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und deren Familien\n• Aufgestellte Persönlichkeit mit hoher Sozialkompetenz\n• Teamfähig und Hands-on-Mentalität\n• Flexibel, engagiert und entscheidungsfreudig\n\nMarco Fenner HR Business Partner +41 44 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 01.10.2026\n\nKinder-Reha Schweiz, Affoltern am Albis, Station Jugendliche\n\nDeine Aufgaben\n• Du pflegst und betreust Kinder und Jugendliche sowie deren Familien, welche durch die Folgen einer angeborenen oder erworbenen Krankheit oder nach einem Unfall einer intensiven stationären Rehabilitation bedürfen.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Angehörigen auf Grundlage des Pflegeprozesses.\n• Die Einhaltung und Entwicklung der Qualitätsstandards begleiten dich auf Schritt und Tritt.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF/FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und deren Familien\n• Aufgestellte Persönlichkeit mit hoher Sozialkompetenz\n• Teamfähig und Hands-on-Mentalität\n• Flexibel, engagiert und entscheidungsfreudig\n\nMarco Fenner HR Business Partner +41 44 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 01.10.2026\n\nKinder-Reha Schweiz, Affoltern am Albis, Station Jugendliche\n\nDeine Aufgaben\n• Du pflegst und betreust Kinder und Jugendliche sowie deren Familien, welche durch die Folgen einer angeborenen oder erworbenen Krankheit oder nach einem Unfall einer intensiven stationären Rehabilitation bedürfen.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Angehörigen auf Grundlage des Pflegeprozesses.\n• Die Einhaltung und Entwicklung der Qualitätsstandards begleiten dich auf Schritt und Tritt.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF/FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und deren Familien\n• Aufgestellte Persönlichkeit mit hoher Sozialkompetenz\n• Teamfähig und Hands-on-Mentalität\n• Flexibel, engagiert und entscheidungsfreudig\n\nMarco Fenner HR Business Partner +41 44 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 01.10.2026\n\nKinder-Reha Schweiz, Affoltern am Albis, Station Jugendliche\n\nDeine Aufgaben\n• Du pflegst und betreust Kinder und Jugendliche sowie deren Familien, welche durch die Folgen einer angeborenen oder erworbenen Krankheit oder nach einem Unfall einer intensiven stationären Rehabilitation bedürfen.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Angehörigen auf Grundlage des Pflegeprozesses.\n• Die Einhaltung und Entwicklung der Qualitätsstandards begleiten dich auf Schritt und Tritt.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF/FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und deren Familien\n• Aufgestellte Persönlichkeit mit hoher Sozialkompetenz\n• Teamfähig und Hands-on-Mentalität\n• Flexibel, engagiert und entscheidungsfreudig\n\nMarco Fenner HR Business Partner +41 44 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 01.10.2026\n\nKinder-Reha Schweiz, Affoltern am Albis, Station Jugendliche\n\nDeine Aufgaben\n• Du pflegst und betreust Kinder und Jugendliche sowie deren Familien, welche durch die Folgen einer angeborenen oder erworbenen Krankheit oder nach einem Unfall einer intensiven stationären Rehabilitation bedürfen.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Angehörigen auf Grundlage des Pflegeprozesses.\n• Die Einhaltung und Entwicklung der Qualitätsstandards begleiten dich auf Schritt und Tritt.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF/FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und deren Familien\n• Aufgestellte Persönlichkeit mit hoher Sozialkompetenz\n• Teamfähig und Hands-on-Mentalität\n• Flexibel, engagiert und entscheidungsfreudig\n\nMarco Fenner HR Business Partner +41 44 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3599/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:11:38.362Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3599/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:11:38.362Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:11:53.814Z",
+      "previousSlugs": [
+        "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+        ]
+      }
     },
     {
       "id": "kispi-zurich-ef03a3cec6d9",
@@ -1676,7 +1950,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3700/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:03.654Z",
+      "crawledAt": "2026-12-06T21:11:36.359Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1732,8 +2006,245 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:28:03.654Z",
+      "validThrough": "2027-02-20T21:11:36.359Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kispi-zurich-fb9e32d758b0",
+      "slug": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+      "slugByLocale": {
+        "de": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+        "it": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+        "en": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich",
+        "fr": "berufsbildnerin-pflege-m-w-kispi-zurich-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Berufsbildnerin Pflege (m/w)",
+      "titleByLocale": {
+        "de": "Berufsbildnerin Pflege (m/w)",
+        "it": "Berufsbildnerin Pflege (m/w)",
+        "en": "Berufsbildnerin Pflege (m/w)",
+        "fr": "Berufsbildnerin Pflege (m/w)"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 06.10.2026\n\nIn Kombination mit einer Anstellung mit Schwerpunkt Onkologie, Stammzelltransplantation und Hämatologie\n\nDeine Aufgaben\n• Du übernimmst die Verantwortung für die Ausbildung von Lernenden und Studierenden im ambulatorischen Zentrum für Onkologie, SZT und Hämatologie.\n• Du planst und gestaltest individuelle Lernangebote für die Studierenden Pflege HF und FH sowie Lernenden FAGE.\n• Du führst Ausbildungsgespräche, kontrollierst die Lernverlaufsdokumentation und erstellst die Qualifikation der Lernenden und Studierenden.\n\nDein Profil\n• abgeschlossenes Diplom Pflege HF / FH\n• Berufserfahrung in der pädiatrischen Onkologie\n• Weiterbildung SVEB 1 (oder Bereitschaft zur Absolvierung)\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Berufserfahrung bevorzugt in der Pädiatrie sowie der Onkologie- oder SZT-Pflege\n• vertieftes Wissen in evidenzbasierter Pflege\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 06.10.2026\n\nIn Kombination mit einer Anstellung mit Schwerpunkt Onkologie, Stammzelltransplantation und Hämatologie\n\nDeine Aufgaben\n• Du übernimmst die Verantwortung für die Ausbildung von Lernenden und Studierenden im ambulatorischen Zentrum für Onkologie, SZT und Hämatologie.\n• Du planst und gestaltest individuelle Lernangebote für die Studierenden Pflege HF und FH sowie Lernenden FAGE.\n• Du führst Ausbildungsgespräche, kontrollierst die Lernverlaufsdokumentation und erstellst die Qualifikation der Lernenden und Studierenden.\n\nDein Profil\n• abgeschlossenes Diplom Pflege HF / FH\n• Berufserfahrung in der pädiatrischen Onkologie\n• Weiterbildung SVEB 1 (oder Bereitschaft zur Absolvierung)\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Berufserfahrung bevorzugt in der Pädiatrie sowie der Onkologie- oder SZT-Pflege\n• vertieftes Wissen in evidenzbasierter Pflege\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 06.10.2026\n\nIn Kombination mit einer Anstellung mit Schwerpunkt Onkologie, Stammzelltransplantation und Hämatologie\n\nDeine Aufgaben\n• Du übernimmst die Verantwortung für die Ausbildung von Lernenden und Studierenden im ambulatorischen Zentrum für Onkologie, SZT und Hämatologie.\n• Du planst und gestaltest individuelle Lernangebote für die Studierenden Pflege HF und FH sowie Lernenden FAGE.\n• Du führst Ausbildungsgespräche, kontrollierst die Lernverlaufsdokumentation und erstellst die Qualifikation der Lernenden und Studierenden.\n\nDein Profil\n• abgeschlossenes Diplom Pflege HF / FH\n• Berufserfahrung in der pädiatrischen Onkologie\n• Weiterbildung SVEB 1 (oder Bereitschaft zur Absolvierung)\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Berufserfahrung bevorzugt in der Pädiatrie sowie der Onkologie- oder SZT-Pflege\n• vertieftes Wissen in evidenzbasierter Pflege\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 06.10.2026\n\nIn Kombination mit einer Anstellung mit Schwerpunkt Onkologie, Stammzelltransplantation und Hämatologie\n\nDeine Aufgaben\n• Du übernimmst die Verantwortung für die Ausbildung von Lernenden und Studierenden im ambulatorischen Zentrum für Onkologie, SZT und Hämatologie.\n• Du planst und gestaltest individuelle Lernangebote für die Studierenden Pflege HF und FH sowie Lernenden FAGE.\n• Du führst Ausbildungsgespräche, kontrollierst die Lernverlaufsdokumentation und erstellst die Qualifikation der Lernenden und Studierenden.\n\nDein Profil\n• abgeschlossenes Diplom Pflege HF / FH\n• Berufserfahrung in der pädiatrischen Onkologie\n• Weiterbildung SVEB 1 (oder Bereitschaft zur Absolvierung)\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Berufserfahrung bevorzugt in der Pädiatrie sowie der Onkologie- oder SZT-Pflege\n• vertieftes Wissen in evidenzbasierter Pflege\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 06.10.2026\n\nIn Kombination mit einer Anstellung mit Schwerpunkt Onkologie, Stammzelltransplantation und Hämatologie\n\nDeine Aufgaben\n• Du übernimmst die Verantwortung für die Ausbildung von Lernenden und Studierenden im ambulatorischen Zentrum für Onkologie, SZT und Hämatologie.\n• Du planst und gestaltest individuelle Lernangebote für die Studierenden Pflege HF und FH sowie Lernenden FAGE.\n• Du führst Ausbildungsgespräche, kontrollierst die Lernverlaufsdokumentation und erstellst die Qualifikation der Lernenden und Studierenden.\n\nDein Profil\n• abgeschlossenes Diplom Pflege HF / FH\n• Berufserfahrung in der pädiatrischen Onkologie\n• Weiterbildung SVEB 1 (oder Bereitschaft zur Absolvierung)\n• Erfahrung als Tagesbegleiter/in von Lernenden / Studierenden\n• Berufserfahrung bevorzugt in der Pädiatrie sowie der Onkologie- oder SZT-Pflege\n• vertieftes Wissen in evidenzbasierter Pflege\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3563/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:11:34.341Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3563/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:11:34.341Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-18T23:11:57.218Z"
+    },
+    {
+      "id": "kispi-zurich-b0ad3a2d569a",
+      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-universitats-kinderspital-zurich-kispi-zurich-ac6b193994",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich",
+        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-universitats-kinderspital-zurich-kispi-zurich-ac6b193994",
+        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich",
+        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Dipl. Pflegefachfrau / dipl. Pflegefachmann 80-100%",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau / dipl. Pflegefachmann 80-100%",
+        "it": "Dipl. Pflegefachfrau / dipl. Pflegefachmann 80-100%",
+        "en": "Dipl. Pflegefachfrau / dipl. Pflegefachmann 80-100%",
+        "fr": "Dipl. Pflegefachfrau / dipl. Pflegefachmann 80-100%"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nNeurologie, Neurochirurgie, Neuroonkologie und allgemeine Pädiatrie\n\nDeine Aufgaben\n• Du betreust Kinder und Jugendliche insbesondere mit neurologischen, neurochirurgischen, neuroonkologischen und allgemeinpädiatrischen Krankheitsbildern.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern auf der Grundlage des Pflegeprozesses und der familienzentrierten Pflege.\n• Du hältst unsere Qualitätsstandards ein und entwickelst diese weiter.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nNeurologie, Neurochirurgie, Neuroonkologie und allgemeine Pädiatrie\n\nDeine Aufgaben\n• Du betreust Kinder und Jugendliche insbesondere mit neurologischen, neurochirurgischen, neuroonkologischen und allgemeinpädiatrischen Krankheitsbildern.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern auf der Grundlage des Pflegeprozesses und der familienzentrierten Pflege.\n• Du hältst unsere Qualitätsstandards ein und entwickelst diese weiter.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nNeurologie, Neurochirurgie, Neuroonkologie und allgemeine Pädiatrie\n\nDeine Aufgaben\n• Du betreust Kinder und Jugendliche insbesondere mit neurologischen, neurochirurgischen, neuroonkologischen und allgemeinpädiatrischen Krankheitsbildern.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern auf der Grundlage des Pflegeprozesses und der familienzentrierten Pflege.\n• Du hältst unsere Qualitätsstandards ein und entwickelst diese weiter.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nNeurologie, Neurochirurgie, Neuroonkologie und allgemeine Pädiatrie\n\nDeine Aufgaben\n• Du betreust Kinder und Jugendliche insbesondere mit neurologischen, neurochirurgischen, neuroonkologischen und allgemeinpädiatrischen Krankheitsbildern.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern auf der Grundlage des Pflegeprozesses und der familienzentrierten Pflege.\n• Du hältst unsere Qualitätsstandards ein und entwickelst diese weiter.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nNeurologie, Neurochirurgie, Neuroonkologie und allgemeine Pädiatrie\n\nDeine Aufgaben\n• Du betreust Kinder und Jugendliche insbesondere mit neurologischen, neurochirurgischen, neuroonkologischen und allgemeinpädiatrischen Krankheitsbildern.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern auf der Grundlage des Pflegeprozesses und der familienzentrierten Pflege.\n• Du hältst unsere Qualitätsstandards ein und entwickelst diese weiter.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3540/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:11:32.372Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3540/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:11:32.372Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-28T21:11:53.814Z",
+      "previousSlugs": [
+        "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-80-100-kispi-zurich-zurich"
+        ]
+      }
+    },
+    {
+      "id": "kispi-zurich-49eac8548186",
+      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-kispi-zurich-1a70f3aaf9",
+      "slugByLocale": {
+        "de": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich",
+        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-universitats-kinderspital-zurich-kispi-zurich-1a70f3aaf9",
+        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich",
+        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich"
+      },
+      "company": "Universitäts-Kinderspital Zürich (Kispi)",
+      "companyKey": "kispi-zurich",
+      "companyDomain": "kispi.uzh.ch",
+      "title": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+        "it": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+        "en": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%",
+        "fr": "Dipl. Pflegefachfrau / Dipl. Pflegefachmann 60-100%"
+      },
+      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nFachliche Schwerpunkte: Adoleszentenmedizin & Psychosomatik, Endokrinologie (Diabetes), Ernährungs- und Regulationsstörungen, allgemeine Pädiatrie, EEG\n\nDeine Aufgaben\n• Als dipl. Pflegefachfrau / dipl. Pflegefachmann betreust du Kinder und Jugendliche mit pädiatrischen Krankheitsbildern sowie deren Familien.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern anhand der Grundlage des Pflegeprozesses.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nFachliche Schwerpunkte: Adoleszentenmedizin & Psychosomatik, Endokrinologie (Diabetes), Ernährungs- und Regulationsstörungen, allgemeine Pädiatrie, EEG\n\nDeine Aufgaben\n• Als dipl. Pflegefachfrau / dipl. Pflegefachmann betreust du Kinder und Jugendliche mit pädiatrischen Krankheitsbildern sowie deren Familien.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern anhand der Grundlage des Pflegeprozesses.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nFachliche Schwerpunkte: Adoleszentenmedizin & Psychosomatik, Endokrinologie (Diabetes), Ernährungs- und Regulationsstörungen, allgemeine Pädiatrie, EEG\n\nDeine Aufgaben\n• Als dipl. Pflegefachfrau / dipl. Pflegefachmann betreust du Kinder und Jugendliche mit pädiatrischen Krankheitsbildern sowie deren Familien.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern anhand der Grundlage des Pflegeprozesses.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nFachliche Schwerpunkte: Adoleszentenmedizin & Psychosomatik, Endokrinologie (Diabetes), Ernährungs- und Regulationsstörungen, allgemeine Pädiatrie, EEG\n\nDeine Aufgaben\n• Als dipl. Pflegefachfrau / dipl. Pflegefachmann betreust du Kinder und Jugendliche mit pädiatrischen Krankheitsbildern sowie deren Familien.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern anhand der Grundlage des Pflegeprozesses.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Kinderspital Zürich Eleonorenstiftung | online seit : 07.10.2026\n\nFachliche Schwerpunkte: Adoleszentenmedizin & Psychosomatik, Endokrinologie (Diabetes), Ernährungs- und Regulationsstörungen, allgemeine Pädiatrie, EEG\n\nDeine Aufgaben\n• Als dipl. Pflegefachfrau / dipl. Pflegefachmann betreust du Kinder und Jugendliche mit pädiatrischen Krankheitsbildern sowie deren Familien.\n• Du gestaltest die Bezugspflege in enger Zusammenarbeit mit den Eltern anhand der Grundlage des Pflegeprozesses.\n• Du hältst unsere Qualitätsstandards ein und trägst zu deren Weiterentwicklung bei.\n• Du begleitest Studierende Pflege HF/FH und Lernende FaGe.\n\nDein Profil\n• Diplom in Pflege HF oder FH\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien\n• Fähigkeit zu teamorientiertem Arbeiten\n• Flexibilität in der Arbeitsorganisation\n• Bereitschaft, Entscheidungen zu treffen und mitzutragen\n\nMatthias Giessler HR Business Partner +41 44 249 23 12\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3196/Description/1",
+      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:11:30.360Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3196/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:11:30.360Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-29T21:17:09.354Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttsj2a",
+          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttsj2a"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich-ttsj2a",
+        "dipl-pflegefachfrau-dipl-pflegefachmann-60-100-kispi-zurich-zurich"
+      ]
     },
     {
       "id": "kispi-zurich-8529b2a552df",
@@ -1767,7 +2278,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3769/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:55.645Z",
+      "crawledAt": "2026-12-06T21:11:28.354Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1820,7 +2331,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:27:55.645Z",
+      "validThrough": "2027-01-22T21:11:28.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1855,7 +2366,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3512/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:53.638Z",
+      "crawledAt": "2026-12-06T21:11:26.352Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1898,7 +2409,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:27:53.638Z",
+      "validThrough": "2027-01-05T21:11:26.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1932,7 +2443,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3574/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:51.639Z",
+      "crawledAt": "2026-12-06T21:11:24.360Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1981,7 +2492,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:27:51.639Z",
+      "validThrough": "2027-01-25T21:11:24.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2015,7 +2526,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3452/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:49.711Z",
+      "crawledAt": "2026-12-06T21:11:22.351Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2067,7 +2578,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:27:49.711Z",
+      "validThrough": "2027-02-20T21:11:22.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2102,7 +2613,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3134/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:47.668Z",
+      "crawledAt": "2026-12-06T21:11:20.359Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2169,7 +2680,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:27:47.668Z",
+      "validThrough": "2027-01-05T21:11:20.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2204,7 +2715,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3704/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:45.661Z",
+      "crawledAt": "2026-12-06T21:11:18.350Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2239,7 +2750,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:27:45.661Z",
+      "validThrough": "2027-01-05T21:11:18.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2274,7 +2785,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3773/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:43.666Z",
+      "crawledAt": "2026-12-06T21:11:16.359Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2323,7 +2834,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:27:43.666Z",
+      "validThrough": "2027-02-01T21:11:16.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2358,7 +2869,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3629/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:41.663Z",
+      "crawledAt": "2026-12-06T21:11:14.359Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2411,7 +2922,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:27:41.663Z",
+      "validThrough": "2027-01-26T21:11:14.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2446,7 +2957,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3778/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:39.653Z",
+      "crawledAt": "2026-12-06T21:11:12.368Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2495,7 +3006,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:27:39.653Z",
+      "validThrough": "2027-02-09T21:11:12.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2530,7 +3041,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3772/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:37.644Z",
+      "crawledAt": "2026-12-06T21:11:10.351Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2579,7 +3090,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T21:27:37.644Z",
+      "validThrough": "2027-02-12T21:11:10.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2614,7 +3125,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3782/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:35.695Z",
+      "crawledAt": "2026-12-06T21:11:08.360Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2665,7 +3176,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:27:35.695Z",
+      "validThrough": "2027-02-15T21:11:08.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2700,7 +3211,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3780/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:33.682Z",
+      "crawledAt": "2026-12-06T21:11:06.422Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2749,7 +3260,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:27:33.682Z",
+      "validThrough": "2027-02-16T21:11:06.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2784,7 +3295,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3784/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:32.705Z",
+      "crawledAt": "2026-12-06T21:11:04.714Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2833,7 +3344,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:27:32.705Z",
+      "validThrough": "2027-02-16T21:11:04.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2867,7 +3378,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3771/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:31.794Z",
+      "crawledAt": "2026-12-06T21:11:03.909Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2916,7 +3427,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:27:31.794Z",
+      "validThrough": "2027-01-27T21:11:03.909Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2951,7 +3462,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/1645/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:30.871Z",
+      "crawledAt": "2026-12-06T21:11:03.064Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2999,7 +3510,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:27:30.871Z",
+      "validThrough": "2027-01-05T21:11:03.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3034,7 +3545,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3779/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:30.284Z",
+      "crawledAt": "2026-12-06T21:11:02.489Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3085,7 +3596,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:27:30.284Z",
+      "validThrough": "2027-02-18T21:11:02.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3120,7 +3631,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3786/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:29.357Z",
+      "crawledAt": "2026-12-06T21:11:01.676Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3169,7 +3680,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-12T21:27:29.357Z",
+      "validThrough": "2027-01-12T21:11:01.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3204,7 +3715,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3748/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:28.555Z",
+      "crawledAt": "2026-12-06T21:11:00.824Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3250,7 +3761,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-16T21:27:28.555Z",
+      "validThrough": "2027-01-16T21:11:00.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3285,7 +3796,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3755/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:27.735Z",
+      "crawledAt": "2026-12-06T21:11:00.014Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3330,7 +3841,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:27:27.735Z",
+      "validThrough": "2027-01-05T21:11:00.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3365,7 +3876,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3718/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:26.948Z",
+      "crawledAt": "2026-12-06T21:10:59.196Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3410,7 +3921,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:27:26.948Z",
+      "validThrough": "2027-01-05T21:10:59.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3419,7 +3930,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
         "fr": "secretaire-medical-h-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -3444,7 +3955,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3789/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:26.015Z",
+      "crawledAt": "2026-12-06T21:10:58.374Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3463,10 +3974,10 @@
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3789/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+        ],
         "it": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ],
@@ -3475,11 +3986,12 @@
         ],
         "fr": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
-        ],
-        "de": [
-          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ]
       },
+      "previousSlugs": [
+        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
+        "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+      ],
       "firstSeenAt": "2026-12-03T09:19:23.890Z",
       "salaryMin": 86900,
       "salaryMax": 121600,
@@ -3496,7 +4008,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:27:26.015Z",
+      "validThrough": "2027-03-03T21:10:58.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3505,7 +4017,7 @@
       "slugByLocale": {
         "it": "segretario-medico-20-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-20-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-20-m-w-d-universitats-kinderspital-zurich-kispi-zurich",
+        "de": "arztsekretarin-20-m-w-d-kispi-zurich-zurich",
         "fr": "secretaire-medical-20-h-f-d-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -3530,7 +4042,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3791/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:25.056Z",
+      "crawledAt": "2026-12-06T21:10:57.584Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3549,10 +4061,10 @@
       "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3791/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "arztsekretarin-20-m-w-d-universitats-kinderspital-zurich-kispi-zurich"
+        ],
         "it": [
           "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
         ],
@@ -3561,11 +4073,12 @@
         ],
         "fr": [
           "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
-        ],
-        "de": [
-          "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
         ]
       },
+      "previousSlugs": [
+        "arztsekretarin-20-m-w-d-kispi-zurich-zurich",
+        "arztsekretarin-20-m-w-d-universitats-kinderspital-zurich-kispi-zurich"
+      ],
       "firstSeenAt": "2026-12-03T09:19:22.998Z",
       "salaryMin": 18300,
       "salaryMax": 25600,
@@ -3582,7 +4095,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:27:25.056Z",
+      "validThrough": "2027-03-03T21:10:57.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3616,7 +4129,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3788/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:24.198Z",
+      "crawledAt": "2026-12-06T21:10:56.882Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3665,7 +4178,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:27:24.198Z",
+      "validThrough": "2027-03-03T21:10:56.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3700,7 +4213,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3340/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:23.396Z",
+      "crawledAt": "2026-12-06T21:10:56.129Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3753,7 +4266,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:27:23.396Z",
+      "validThrough": "2027-01-05T21:10:56.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3788,7 +4301,7 @@
       "url": "https://recruitingapp-2316.umantis.com/Vacancies/3792/Description/1",
       "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:27:22.593Z",
+      "crawledAt": "2026-12-06T21:10:55.399Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3839,101 +4352,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:27:22.593Z",
+      "validThrough": "2027-03-04T21:10:55.399Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kispi-zurich-528ff3bdd900",
-      "slug": "apprentice-apprendista-manutenzione-di-lavoro-efz-universitats-kinderspital-zurich-kispi-zurich",
-      "slugByLocale": {
-        "it": "apprentice-apprendista-manutenzione-di-lavoro-efz-universitats-kinderspital-zurich-kispi-zurich",
-        "en": "apprentice-apprentice-working-maintenance-efz-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "lernender-fachmann-lernende-fachfrau-betriebsunterhalt-efz-kispi-zurich-zurich",
-        "fr": "apprentissage-apprentissage-entretien-efz-universitats-kinderspital-zurich-kispi-zurich"
-      },
-      "company": "Universitäts-Kinderspital Zürich (Kispi)",
-      "companyKey": "kispi-zurich",
-      "companyDomain": "kispi.uzh.ch",
-      "title": "Lernender Fachmann / Lernende Fachfrau Betriebsunterhalt EFZ",
-      "titleByLocale": {
-        "it": "Apprendista addetto / Apprendista addetta alla manutenzione degli edifici EFZ",
-        "en": "Apprentice/apprentice working maintenance EFZ",
-        "de": "Lernender Fachmann / Lernende Fachfrau Betriebsunterhalt EFZ",
-        "fr": "Apprenti agent d’exploitation / apprentie agente d’exploitation CFC"
-      },
-      "description": "Kinderspital Zürich Eleonorenstiftung | online seit : 28.08.2026\n\nKinder-Reha Schweiz, Affoltern am Albis\n\nDeine Aufgaben\n• Während der 3-jährigen Ausbildung bist du überall dort im Einsatz, wo es etwas zu reparieren, montieren, pflegen oder zu verbessern gibt.\n• Du erhältst Einblicke in alle Bereiche des Technischen Dienstes (Gebäudeunterhalt, Instandhaltung, Instandstellung etc.)\n• Die Mitarbeit im Bereich Unterhalts- und Grundreinigung gehört zu deinen täglichen Aufgaben.\n• Du lernst Reparaturen durchzuführen und Komponenten unserer Infrastruktur zu montieren.\n• Du unterstützt im Gartenbau sowie im Unterhalt der Umgebung der Kinder-Reha Schweiz.\n\nDein Profil\n• Abschluss Sekundarschule A (Sekundarschule B mit guten Noten) oder 10. Schuljahr\n• Wohnsitz im Kanton Zürich oder einer angrenzenden Gemeinde\n• Gute Erreichbarkeit des Betriebs sowie der Berufsschule (max. 45-60 Min. Fahrweg)\n• Begeisterung für Technik sowie handwerkliches Geschick\n• Teamfähig, flexibel und zuverlässig\n\nMarco Fenner HR Business Partner +41 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-      "descriptionByLocale": {
-        "it": "Ospedale per bambini Zurigo Eleonorenstiftung | online da: 28.08.2026\n\nriabilitazione per bambini Svizzera, Affoltern am Albis\n\nI tuoi compiti\n• Durante l'allenamento di 3 anni, sarete schierati ovunque ci sia qualcosa da riparare, assemblare, mantenere o migliorare.\n• Si otterrà informazioni in tutte le aree del servizio tecnico (manutenzione di costruzione, manutenzione, riparazione, ecc.)\n• Lavorare nella zona di manutenzione e pulizia di base è uno dei vostri compiti quotidiani.\n• Imparerai a effettuare riparazioni e assemblare componenti della nostra infrastruttura.\n• Sostenete l’orticoltura e la manutenzione dei dintorni della Rehab Svizzera per bambini.\n\nIl tuo profilo\n• Laurea della scuola secondaria A (scuola secondaria B con buoni voti) o 10. Anno scolastico\n• Residence nel Cantone di Zurigo o un comune adiacente\n• Buona accessibilità della società e della scuola professionale (percorso massimo 45-60 min)\n• Entusiasmo per la tecnologia e l'artigianato\n• Team pronto, flessibile e affidabile\n\nMarco Fenner HR Business Partner +41 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nSono interessato e vorrei candidarmi\n\nIndietro",
-        "en": "Children's Hospital Zurich Eleonorenstiftung | online since : 28.08.2026\n\nChildren's rehab Switzerland, Affoltern am Albis\n\nYour tasks\n• During the 3-year training, you will be deployed wherever there is something to repair, assemble, maintain or improve.\n• You will gain insights into all areas of the technical service (building maintenance, maintenance, repair, etc.)\n• Working in the area of maintenance and basic cleaning is one of your daily tasks.\n• You will learn to carry out repairs and assemble components of our infrastructure.\n• You support in horticulture as well as in the maintenance of the surroundings of the Children’s Rehab Switzerland.\n\nYour profile\n• Graduation of secondary school A (secondary school B with good grades) or 10. School year\n• Residence in the Canton of Zurich or an adjacent municipality\n• Good accessibility of the company and the vocational school (max. 45-60 min. route)\n• Enthusiasm for technology and craftsmanship\n• Team-ready, flexible and reliable\n\nMarco Fenner HR Business Partner +41 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nI am interested and would like to apply\n\nBack",
-        "de": "Kinderspital Zürich Eleonorenstiftung | online seit : 28.08.2026\n\nKinder-Reha Schweiz, Affoltern am Albis\n\nDeine Aufgaben\n• Während der 3-jährigen Ausbildung bist du überall dort im Einsatz, wo es etwas zu reparieren, montieren, pflegen oder zu verbessern gibt.\n• Du erhältst Einblicke in alle Bereiche des Technischen Dienstes (Gebäudeunterhalt, Instandhaltung, Instandstellung etc.)\n• Die Mitarbeit im Bereich Unterhalts- und Grundreinigung gehört zu deinen täglichen Aufgaben.\n• Du lernst Reparaturen durchzuführen und Komponenten unserer Infrastruktur zu montieren.\n• Du unterstützt im Gartenbau sowie im Unterhalt der Umgebung der Kinder-Reha Schweiz.\n\nDein Profil\n• Abschluss Sekundarschule A (Sekundarschule B mit guten Noten) oder 10. Schuljahr\n• Wohnsitz im Kanton Zürich oder einer angrenzenden Gemeinde\n• Gute Erreichbarkeit des Betriebs sowie der Berufsschule (max. 45-60 Min. Fahrweg)\n• Begeisterung für Technik sowie handwerkliches Geschick\n• Teamfähig, flexibel und zuverlässig\n\nMarco Fenner HR Business Partner +41 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
-        "fr": "L'hôpital pour enfants Zurich Eleonorenstiftung en ligne depuis : 28.08.2026\n\nRéadaptation des enfants Suisse, Affoltern am Albis\n\nVos tâches\n• Au cours de l'entraînement de 3 ans, vous serez déployé partout où il y a quelque chose à réparer, assembler, entretenir ou améliorer.\n• Vous apprendrez à connaître tous les aspects du service technique (entretien, entretien, réparation, etc.)\n• Travailler dans le domaine de l'entretien et le nettoyage de base est l'une de vos tâches quotidiennes.\n• Vous apprendrez à effectuer des réparations et à assembler les éléments de notre infrastructure.\n• Vous soutenez l'horticulture ainsi que l'entretien des environs de la Rehab Suisse.\n\nVotre profil\n• Diplôme d'études secondaires A (école secondaire B avec de bonnes notes) ou 10. Année scolaire\n• Résidence dans le canton de Zurich ou une municipalité adjacente\n• Bonne accessibilité de l'entreprise et de l'école professionnelle (axe max. 45-60 min.)\n• Enthousiasme pour la technologie et l'artisanat\n• Prêt pour l'équipe, flexible et fiable\n\nMarco Fenner HR Business Partner +41 249 23 08\n\nhttp://www.kispi.uzh.ch\n\nJe suis intéressé et je voudrais m'inscrire\n\nPrécédent"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://recruitingapp-2316.umantis.com/Vacancies/3735/Description/1",
-      "source": "Universitäts-Kinderspital Zürich (Kispi) Dedicated Parser (Umantis listing tenant 2316)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:19:48.288Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Formazione",
-      "contract": "temporary",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2316.umantis.com/Vacancies/3735/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "lernender-fachmann-lernende-fachfrau-betriebsunterhalt-efz-kispi-zurich-zurich",
-        "apprendista-apprendista-informatik-cfc-w-m-universitats-kinderspital-zurich-kispi-zurich",
-        "apprentice-apprentice-informatik-efz-w-m-universitats-kinderspital-zurich-kispi-zurich",
-        "lernende-lernender-informatik-efz-w-m-kispi-zurich-zurich",
-        "apprenti-e-apprenti-e-informatik-efz-w-m-universitats-kinderspital-zurich-kispi-zurich",
-        "apprendista-fachmann-apprendista-fachfrau-betriebsunterhalt-cfc-universitats-kinderspital-zurich-kispi-zurich",
-        "apprentice-fachmann-apprentice-fachfrau-betriebsunterhalt-efz-universitats-kinderspital-zurich-kispi-zurich",
-        "apprenti-e-fachmann-apprenti-e-fachfrau-betriebsunterhalt-efz-universitats-kinderspital-zurich-kispi-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lernender-fachmann-lernende-fachfrau-betriebsunterhalt-efz-kispi-zurich-zurich",
-          "apprendista-apprendista-informatik-cfc-w-m-universitats-kinderspital-zurich-kispi-zurich",
-          "apprentice-apprentice-informatik-efz-w-m-universitats-kinderspital-zurich-kispi-zurich",
-          "lernende-lernender-informatik-efz-w-m-kispi-zurich-zurich",
-          "apprenti-e-apprenti-e-informatik-efz-w-m-universitats-kinderspital-zurich-kispi-zurich",
-          "apprendista-fachmann-apprendista-fachfrau-betriebsunterhalt-cfc-universitats-kinderspital-zurich-kispi-zurich",
-          "apprentice-fachmann-apprentice-fachfrau-betriebsunterhalt-efz-universitats-kinderspital-zurich-kispi-zurich",
-          "apprenti-e-fachmann-apprenti-e-fachfrau-betriebsunterhalt-efz-universitats-kinderspital-zurich-kispi-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-21T21:18:05.385Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T09:19:48.288Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:28:51.669Z"
     }
   ]
 }

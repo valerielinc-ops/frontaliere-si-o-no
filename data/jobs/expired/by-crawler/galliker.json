@@ -702,7 +702,6 @@
       "business-electricians-a-galliker-transport-ag-altishofen",
       "betriebselektriker-a-galliker-transport-ag-altishofen-jzyamw",
       "felgenlackierer-a-galliker-transport-ag-altishofen-cad5ae",
-      "fahrzeugschlosser-a-galliker-transport-ag-altishofen",
       "felgenlackierer-a-galliker-transport-ag-altishofen",
       "installatore-di-veicoli-a-galliker-transport-ag-altishofen",
       "vehicle-closer-a-galliker-transport-ag-altishofen",
@@ -732,11 +731,13 @@
       "fahrzeugschlosser-a-galliker-altishofen-c1810934",
       "betriebselektriker-a-galliker-altishofen-efb3a6a9",
       "betriebselektriker-a-galliker-transport-ag-altishofen-ca43a856",
-      "betriebselektriker-a-galliker-transport-ag-altishofen",
       "elettricisti-commerciali-a-galliker-transport-ag-altishofen-f7d39385",
+      "fahrzeugschlosser-a-galliker-transport-ag-altishofen",
+      "betriebselektriker-a-galliker-transport-ag-altishofen",
       "elettricisti-commerciali-a-galliker-transport-ag-altishofen",
       "betriebselektriker-a-galliker-altishofen",
-      "fahrzeugschlosser-a-galliker-altishofen"
+      "fahrzeugschlosser-a-galliker-altishofen",
+      "fahrzeugschlosser-a-galliker-transport-ag-altishofen-8de6ba7a"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -790,9 +791,10 @@
       "de": [
         "fahrzeugschlosser-a-galliker-altishofen-c1810934",
         "betriebselektriker-a-galliker-altishofen-efb3a6a9",
+        "fahrzeugschlosser-a-galliker-transport-ag-altishofen-8de6ba7a",
+        "elettricisti-commerciali-a-galliker-transport-ag-altishofen",
         "betriebselektriker-a-galliker-transport-ag-altishofen",
-        "fahrzeugschlosser-a-galliker-transport-ag-altishofen",
-        "elettricisti-commerciali-a-galliker-transport-ag-altishofen"
+        "fahrzeugschlosser-a-galliker-transport-ag-altishofen"
       ]
     },
     "postalCode": "6246",
@@ -923,7 +925,6 @@
       "de": {
         "fahrzeugschlosser-a-galliker-altishofen-c1810934": "LU",
         "betriebselektriker-a-galliker-altishofen-efb3a6a9": "LU",
-        "betriebselektriker-a-galliker-transport-ag-altishofen": "LU",
         "valutatore-del-veicolo-a-galliker-transport-ag-altishofen": "LU",
         "vehicle-evaluator-a-galliker-transport-ag-altishofen": "LU",
         "fahrzeugbewerter-a-galliker-altishofen": "LU",
@@ -942,7 +943,8 @@
         "vehicle-closer-a-galliker-transport-ag-altishofen-7d32c506": "LU",
         "elettricisti-commerciali-a-galliker-transport-ag-altishofen-483722af": "LU",
         "betriebselektriker-a-galliker-transport-ag-altishofen-fa096c22": "LU",
-        "fahrzeugschlosser-a-galliker-transport-ag-altishofen": "LU"
+        "betriebselektriker-a-galliker-transport-ag-altishofen-ca43a856": "LU",
+        "fahrzeugschlosser-a-galliker-transport-ag-altishofen-8de6ba7a": "LU"
       }
     }
   },
@@ -1510,6 +1512,7 @@
         "automobilfachmann-mechatroniker-pw-a-galliker-altishofen",
         "automotive-specialist-mechatronics-engineer-nfz-late-service-a-galliker-transport-ag-altishofen-be3e7f0f",
         "specialiste-automobile-ingenieur-mechatronics-nfz-service-tardif-a-galliker-transport-ag-altishofen",
+        "automotive-specialist-mechatronics-engineer-nfz-late-service-a-galliker-transport-ag-altishofen-15b16e4a",
         "automotive-specialist-mechatronics-engineer-nfz-late-service-a-galliker-transport-ag-altishofen"
       ],
       "fr": [
@@ -1522,6 +1525,7 @@
         "automobilfachmann-mechatroniker-pw-a-galliker-altishofen",
         "specialiste-automobile-ingenieur-mechatronics-nfz-service-tardif-a-galliker-transport-ag-altishofen-2ac40410",
         "automotive-specialist-mechatronics-engineer-nfz-late-service-a-galliker-transport-ag-altishofen",
+        "specialiste-automobile-ingenieur-mechatronics-nfz-service-tardif-a-galliker-transport-ag-altishofen-ffd2464a",
         "specialiste-automobile-ingenieur-mechatronics-nfz-service-tardif-a-galliker-transport-ag-altishofen"
       ],
       "de": [
@@ -2689,6 +2693,7 @@
         "junior-project-manager-construction-and-maintenance-galliker-transport-ag-altishofen-08df2ca7",
         "junior-project-manager-edilizia-e-manutenzione-galliker-transport-ag-altishofen",
         "chef-de-projet-subalterne-construction-et-entretien-galliker-transport-ag-altishofen",
+        "junior-project-manager-construction-and-maintenance-galliker-transport-ag-altishofen-b4f2b805",
         "junior-project-manager-construction-and-maintenance-galliker-transport-ag-altishofen"
       ],
       "fr": [
@@ -2696,6 +2701,7 @@
         "chef-de-projet-junior-construction-et-entretien-galliker-transport-ag-altishofen",
         "junior-project-manager-edilizia-e-manutenzione-galliker-transport-ag-altishofen",
         "junior-project-manager-construction-and-maintenance-galliker-transport-ag-altishofen",
+        "chef-de-projet-subalterne-construction-et-entretien-galliker-transport-ag-altishofen-aed92918",
         "chef-de-projet-subalterne-construction-et-entretien-galliker-transport-ag-altishofen"
       ],
       "de": [
@@ -2703,6 +2709,7 @@
         "junior-project-manager-edilizia-e-manutenzione-galliker-transport-ag-altishofen",
         "junior-project-manager-construction-and-maintenance-galliker-transport-ag-altishofen",
         "chef-de-projet-subalterne-construction-et-entretien-galliker-transport-ag-altishofen",
+        "junior-projektleiter-bau-und-unterhalt-galliker-altishofen-560ad565",
         "junior-projektleiter-bau-und-unterhalt-galliker-altishofen"
       ]
     },
@@ -3043,9 +3050,9 @@
     "previousSlugs": [
       "fahrzeugschlosser-a-galliker-altishofen-17bd8623",
       "fahrzeugschlosser-a-galliker-transport-ag-altishofen-8ed3d430",
-      "fahrzeugschlosser-a-galliker-transport-ag-altishofen",
       "veicolo-piu-vicino-a-galliker-transport-ag-altishofen-3b24ddf8",
       "veicolo-piu-vicino-a-galliker-transport-ag-altishofen-5c2d4d5063",
+      "fahrzeugschlosser-a-galliker-transport-ag-altishofen",
       "veicolo-piu-vicino-a-galliker-transport-ag-altishofen",
       "vehicle-closer-a-galliker-transport-ag-altishofen",
       "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen",
@@ -3069,6 +3076,7 @@
         "veicolo-piu-vicino-a-galliker-transport-ag-altishofen",
         "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen",
         "fahrzeugschlosser-a-galliker-altishofen",
+        "vehicle-closer-a-galliker-transport-ag-altishofen-33fb4627",
         "vehicle-closer-a-galliker-transport-ag-altishofen"
       ],
       "fr": [
@@ -3076,13 +3084,14 @@
         "veicolo-piu-vicino-a-galliker-transport-ag-altishofen",
         "vehicle-closer-a-galliker-transport-ag-altishofen",
         "fahrzeugschlosser-a-galliker-altishofen",
+        "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen-a9ada46f",
         "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen"
       ],
       "de": [
-        "fahrzeugschlosser-a-galliker-transport-ag-altishofen",
         "veicolo-piu-vicino-a-galliker-transport-ag-altishofen",
         "vehicle-closer-a-galliker-transport-ag-altishofen",
         "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen",
+        "fahrzeugschlosser-a-galliker-transport-ag-altishofen",
         "fahrzeugschlosser-a-galliker-altishofen"
       ]
     },
@@ -3105,10 +3114,10 @@
       },
       "de": {
         "fahrzeugschlosser-a-galliker-altishofen-17bd8623": "LU",
-        "fahrzeugschlosser-a-galliker-transport-ag-altishofen": "LU",
         "veicolo-piu-vicino-a-galliker-transport-ag-altishofen": "LU",
         "vehicle-closer-a-galliker-transport-ag-altishofen": "LU",
-        "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen": "LU"
+        "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen": "LU",
+        "fahrzeugschlosser-a-galliker-transport-ag-altishofen-8ed3d430": "LU"
       },
       "fr": {
         "plus-pres-du-vehicule-a-galliker-transport-ag-altishofen-a9ada46f": "LU",
@@ -3337,7 +3346,6 @@
     "sector": "Logistica / Trasporti",
     "expiredAt": "2026-11-18T21:16:24.886Z",
     "previousSlugs": [
-      "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen",
       "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen-384633ea7b",
       "lastwagenreiniger-10-30-a-galliker-altishofen-3cf6c129",
       "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen-ee136e7a",
@@ -3346,10 +3354,12 @@
       "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen-d9de91da",
       "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen-20452e0f",
       "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen-5bba6d8b9f",
+      "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen",
       "lastwagenreiniger-10-30-a-galliker-altishofen",
       "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen",
       "truck-cleaner-10-30-a-galliker-transport-ag-altishofen",
-      "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen"
+      "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen",
+      "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen-45e0399d"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3367,11 +3377,13 @@
         "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen"
       ],
       "de": [
-        "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen",
+        "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen-45e0399d",
         "lastwagenreiniger-10-30-a-galliker-altishofen-3cf6c129",
         "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen",
         "truck-cleaner-10-30-a-galliker-transport-ag-altishofen",
         "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen",
+        "lastwagenreiniger-10-30-a-galliker-altishofen-c36cb6da",
+        "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen",
         "lastwagenreiniger-10-30-a-galliker-altishofen"
       ],
       "en": [
@@ -3381,6 +3393,7 @@
         "lastwagenreiniger-10-30-a-galliker-altishofen",
         "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen",
         "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen",
+        "truck-cleaner-10-30-a-galliker-transport-ag-altishofen-e61d321b",
         "truck-cleaner-10-30-a-galliker-transport-ag-altishofen"
       ],
       "fr": [
@@ -3390,6 +3403,7 @@
         "lastwagenreiniger-10-30-a-galliker-altishofen",
         "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen",
         "truck-cleaner-10-30-a-galliker-transport-ag-altishofen",
+        "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen-0602990f",
         "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen"
       ]
     },
@@ -3442,11 +3456,11 @@
       },
       "de": {
         "lastwagenreiniger-10-30-a-galliker-altishofen-c36cb6da": "LU",
-        "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen": "LU",
         "lastwagenreiniger-10-30-a-galliker-altishofen-3cf6c129": "LU",
         "pulitore-del-camion-10-30-a-galliker-transport-ag-altishofen": "LU",
         "truck-cleaner-10-30-a-galliker-transport-ag-altishofen": "LU",
-        "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen": "LU"
+        "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen": "LU",
+        "lastwagenreiniger-10-30-a-galliker-transport-ag-altishofen-45e0399d": "LU"
       },
       "fr": {
         "nettoyeur-de-camions-10-30-a-galliker-transport-ag-altishofen-0602990f": "LU",
@@ -12912,6 +12926,7 @@
       "en": [
         "betriebselektriker-a-galliker-transport-ag-altishofen-2aa4d79d",
         "electriciens-d-affaires-a-galliker-transport-ag-altishofen",
+        "business-electricians-a-galliker-transport-ag-altishofen-4726c155",
         "business-electricians-a-galliker-transport-ag-altishofen"
       ],
       "de": [
@@ -12921,6 +12936,7 @@
       ],
       "fr": [
         "business-electricians-a-galliker-transport-ag-altishofen",
+        "electriciens-d-affaires-a-galliker-transport-ag-altishofen-f2305d26",
         "electriciens-d-affaires-a-galliker-transport-ag-altishofen"
       ]
     },
@@ -13291,6 +13307,7 @@
       "en": [
         "mitarbeiter-ersatzteillager-lkw-a-galliker-altishofen",
         "camion-d-entrepot-de-pieces-de-rechange-pour-employes-a-galliker-transport-ag-altishofen-d4036780",
+        "employee-spare-parts-warehouse-truck-a-galliker-transport-ag-altishofen-f672e5d5",
         "employee-spare-parts-warehouse-truck-a-galliker-transport-ag-altishofen"
       ],
       "de": [
@@ -13301,6 +13318,7 @@
       "fr": [
         "mitarbeiter-ersatzteillager-lkw-a-galliker-altishofen",
         "employee-spare-parts-warehouse-truck-a-galliker-transport-ag-altishofen-f672e5d5",
+        "camion-d-entrepot-de-pieces-de-rechange-pour-employes-a-galliker-transport-ag-altishofen-d4036780",
         "camion-d-entrepot-de-pieces-de-rechange-pour-employes-a-galliker-transport-ag-altishofen"
       ]
     },
@@ -14141,7 +14159,9 @@
         "impiegato-di-impiantistica-per-edifici-galliker-transport-ag-altishofen-a3fb5c44",
         "building-technology-employees-galliker-transport-ag-altishofen-102eee",
         "mitarbeiter-gebaudetechnik-galliker-altishofen-3c75955e-1a3fcaa2",
-        "employes-de-la-technologie-du-batiment-galliker-transport-ag-altishofen-102eee"
+        "employes-de-la-technologie-du-batiment-galliker-transport-ag-altishofen-102eee",
+        "technical-maintenance-employees-logistics-facilities-a-galliker-transport-ag-altishofen",
+        "employes-de-maintenance-technique-installations-logistiques-a-galliker-transport-ag-altishofen"
       ],
       "en": [
         "mitarbeiter-technischer-unterhalt-logistikanlagen-a-galliker-altishofen-24211540",
@@ -14203,6 +14223,8 @@
         "building-technology-employees-galliker-transport-ag-altishofen-0fc6739d-1a618795",
         "building-technology-employees-galliker-transport-ag-altishofen-efb22e06-907f6d79",
         "building-technology-employees-galliker-transport-ag-altishofen-d06111b7-707d8bc7",
+        "technical-maintenance-employees-logistics-facilities-a-galliker-transport-ag-altishofen-9dfef758",
+        "employes-de-maintenance-technique-installations-logistiques-a-galliker-transport-ag-altishofen",
         "technical-maintenance-employees-logistics-facilities-a-galliker-transport-ag-altishofen"
       ],
       "de": [
@@ -14263,7 +14285,9 @@
         "employes-de-la-technologie-du-batiment-galliker-transport-ag-altishofen-a8aa5040",
         "building-technology-employees-galliker-transport-ag-altishofen-95d8e4da",
         "employes-de-la-technologie-du-batiment-galliker-transport-ag-altishofen-f71885b6",
-        "mitarbeiter-gebaudetechnik-galliker-altishofen-3c75955e-1a3fcaa2"
+        "mitarbeiter-gebaudetechnik-galliker-altishofen-3c75955e-1a3fcaa2",
+        "technical-maintenance-employees-logistics-facilities-a-galliker-transport-ag-altishofen",
+        "employes-de-maintenance-technique-installations-logistiques-a-galliker-transport-ag-altishofen"
       ],
       "fr": [
         "mitarbeiter-technischer-unterhalt-logistikanlagen-a-galliker-altishofen-24211540",
@@ -14325,6 +14349,8 @@
         "employes-de-la-technologie-du-batiment-galliker-transport-ag-altishofen-32b7ece8-7d82cdf9",
         "employes-de-la-technologie-du-batiment-galliker-transport-ag-altishofen-b8e93a20-0ddb3378",
         "employes-de-la-technologie-du-batiment-galliker-transport-ag-altishofen-aa2df92b-af82bb84",
+        "employes-de-maintenance-technique-installations-logistiques-a-galliker-transport-ag-altishofen-6e46bbd9",
+        "technical-maintenance-employees-logistics-facilities-a-galliker-transport-ag-altishofen",
         "employes-de-maintenance-technique-installations-logistiques-a-galliker-transport-ag-altishofen"
       ]
     },
