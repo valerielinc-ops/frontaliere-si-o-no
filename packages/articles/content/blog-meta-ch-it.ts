@@ -8783,6 +8783,9 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.title': 'Permesso dimora B Nidvaldo: solo rinnovabile',
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.excerpt': 'La fonte conferma solo la natura rinnovabile del permesso B, senza requisiti specifici o durata precisa per il canton di Nidwalden.',
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.nidvaldo-attivita-costi.title': 'Aprire attività a Nidvaldo: costi registro di commercio',
+    'blog.article.nidvaldo-attivita-costi.excerpt': 'Il fisco svizzero ha tre livelli: federale, cantonale e comunale.',
+    'blog.article.nidvaldo-attivita-costi.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaChIt;

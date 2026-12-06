@@ -8783,6 +8783,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.title': 'Nidwalden B residence permit: renewable only',
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.excerpt': 'The source confirms only that the B permit is renewable, without specific requirements or a precise duration for the canton of Nidwalden.',
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.nidvaldo-attivita-costi.title': 'Starting a business in Nidwalden: commercial register costs',
+    'blog.article.nidvaldo-attivita-costi.excerpt': 'The Swiss tax system has three levels: federal, cantonal and municipal.',
+    'blog.article.nidvaldo-attivita-costi.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;

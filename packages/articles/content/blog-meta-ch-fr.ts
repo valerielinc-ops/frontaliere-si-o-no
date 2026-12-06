@@ -8783,6 +8783,9 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.title': 'Permis de séjour B de Nidwald : renouvelable uniquement',
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.excerpt': 'La source confirme uniquement le caractère renouvelable du permis B, sans exigences spécifiques ni durée précise pour le canton de Nidwald.',
     'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.nidvaldo-attivita-costi.title': 'Créer une entreprise à Nidwald : coûts du registre du commerce',
+    'blog.article.nidvaldo-attivita-costi.excerpt': 'La fiscalité suisse a trois niveaux : fédéral, cantonal et communal.',
+    'blog.article.nidvaldo-attivita-costi.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaChFr;
