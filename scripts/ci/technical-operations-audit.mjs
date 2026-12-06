@@ -58,6 +58,8 @@ const WORKFLOW_RUN_TYPES = new Set(['completed', 'requested', 'in_progress']);
 const STEP_ID_RE = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 const PATH_RE = /\b((?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|ts|sh|yml|yaml))\b/g;
 const DATA_PATH_RE = /\b((?:data|public\/data)\/[A-Za-z0-9_./-]+\.(?:json|jsonl|csv|ts))\b/g;
+const SCRIPT_RUNNER_COMMANDS = new Set(['node', 'bash', 'sh', 'tsx', 'bun', 'deno']);
+const SCRIPT_ARGUMENT_RE = /^(?:\$GITHUB_WORKSPACE\/)?(?:\.\/)?((?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|ts|sh|yml|yaml))$/u;
 const OUTPUT_RE = /(?:echo|printf)\s+["']?([A-Za-z_][A-Za-z0-9_-]*)(?:=|<<)/g;
 const SHELL_ASSIGNMENT_RE = /(?:^|[;\n])\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=/gm;
 const SHELL_OUTPUT_ALIAS_RE = /(?:^|[;\n])\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=(?:"\$\{GITHUB_OUTPUT(?::-[^"$`(){};\s]+)?\}"|\$\{GITHUB_OUTPUT(?::-[^"$`(){};\s]+)?\}|\$GITHUB_OUTPUT)(?=\s*(?:#.*)?(?:;|\n|$))/gm;
@@ -349,6 +351,19 @@ function extractCommandPaths(run) {
     if (!candidate.includes('${{') && !isShellComment(source, offset)) paths.push(candidate);
   }
   return [...new Set(paths)];
+}
+
+function extractShellInvokedCommandPaths(source) {
+  const invoked = [];
+  for (const command of parseShellCommands(source).commands) {
+    if (!SCRIPT_RUNNER_COMMANDS.has(command.name)) continue;
+    const script = command.args
+      .map((token) => token.value.replace(/[),;:'"`]+$/gu, ''))
+      .map((value) => SCRIPT_ARGUMENT_RE.exec(value)?.[1] || null)
+      .find(Boolean);
+    if (script) invoked.push(script);
+  }
+  return [...new Set(invoked)];
 }
 
 function extractLocalModulePaths(source) {
@@ -1816,12 +1831,45 @@ function objectLiteralVariableKeys(source, expression, before) {
   return result;
 }
 
+function objectEntriesMapWritesOutput(source, parameter, sinkRanges) {
+  const raw = String(source || '');
+  const escapedParameter = parameter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const entriesRe = new RegExp(`\\bObject\\.entries\\(\\s*${escapedParameter}\\s*\\)\\s*\\.\\s*map\\s*\\(`, 'g');
+  for (const entries of raw.matchAll(entriesRe)) {
+    const entriesStart = entries.index ?? 0;
+    const mapOpen = entriesStart + entries[0].lastIndexOf('(');
+    const mapClose = matchingParen(raw, mapOpen);
+    if (mapClose < 0) continue;
+    const callback = raw.slice(mapOpen + 1, mapClose);
+    const mapped = /^\s*\(\s*\[\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*,\s*[A-Za-z_$][A-Za-z0-9_$]*\s*\]\s*\)\s*=>\s*`([^`]*)`\s*$/u.exec(callback);
+    if (!mapped) continue;
+    const escapedKey = mapped[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (!new RegExp(`^\\s*\\$\\{\\s*${escapedKey}\\s*\\}\\s*=`, 'u').test(mapped[2])) continue;
+
+    if (sinkRanges.some(({ start, end }) => entriesStart >= start && mapClose < end)) return true;
+
+    const assignment = /\b(?:const|let|var)\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*$/u.exec(raw.slice(0, entriesStart));
+    if (!assignment) continue;
+    const outputVariable = assignment[1];
+    const escapedOutputVariable = outputVariable.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const sink = sinkRanges.find(({ start, end }) => new RegExp(`\\b${escapedOutputVariable}\\b`, 'u').test(raw.slice(start, end)));
+    if (!sink) continue;
+    const between = raw.slice(mapClose + 1, sink.start);
+    const mutationRe = new RegExp(
+      `(?:\\b${escapedOutputVariable}\\b\\s*(?:\\+=|=(?!=)|\\[[^\\]]+\\]\\s*=)|\\b${escapedOutputVariable}\\.(?:push|pop|shift|unshift|splice|sort|reverse)\\s*\\()`,
+      'u',
+    );
+    if (!mutationRe.test(between)) return true;
+  }
+  return false;
+}
+
 /**
- * Follow an inline object map passed to a helper that writes `env.GITHUB_OUTPUT`.
- * The writer is intentionally proved through the function body, while the
- * output keys come from the call-site argument rather than a function name.
+ * Follow an inline object map passed to a helper that writes `GITHUB_OUTPUT`.
+ * The writer must prove that its map entries become output lines; keys then
+ * come from the call-site object rather than the helper's name.
  */
-function functionOutputObjectKeys(source) {
+function functionOutputObjectKeys(source, outputSinks = outputSinkRanges(source)) {
   const raw = String(source || '');
   const keys = new Set();
   for (const declaration of raw.matchAll(/\bfunction\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)) {
@@ -1839,7 +1887,16 @@ function functionOutputObjectKeys(source) {
     const outputParamIndex = params.findIndex((param) => param && writers.some(
       (writer) => writer.target === `${param}.GITHUB_OUTPUT`,
     ));
-    if (outputParamIndex < 0) continue;
+    const bodyOffset = bodyOpen + 1;
+    const bodySinks = outputSinks
+      .filter(({ start, end }) => start >= bodyOffset && end <= bodyClose)
+      .map(({ start, end }) => ({ start: start - bodyOffset, end: end - bodyOffset }));
+    const mappedOutputParams = new Set(params.flatMap((param, index) => (
+      param && objectEntriesMapWritesOutput(raw.slice(bodyOffset, bodyClose), param, bodySinks)
+        ? [index]
+        : []
+    )));
+    if (outputParamIndex < 0 && mappedOutputParams.size === 0) continue;
     const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const callRe = new RegExp(`(?<!\\bfunction\\s+)\\b${escapedName}\\s*\\(`, 'g');
     for (const call of raw.matchAll(callRe)) {
@@ -1850,7 +1907,7 @@ function functionOutputObjectKeys(source) {
       if (callClose < 0) continue;
       const argumentsList = splitTopLevelArguments(raw.slice(callOpen + 1, callClose));
       for (let position = 0; position < argumentsList.length; position += 1) {
-        if (position === outputParamIndex) continue;
+        if (outputParamIndex >= 0 ? position === outputParamIndex : !mappedOutputParams.has(position)) continue;
         const argument = argumentsList[position].text.trim();
         for (const key of objectLiteralEntryKeys(argument)) keys.add(key);
         if (!argument.startsWith('{')) {
@@ -2383,7 +2440,7 @@ function outputKeysFromSource(source, { outputFlags = null, stdoutToGithubOutput
   for (const key of objectEntryOutputKeys(raw, sinkRanges)) keys.add(key);
   for (const key of literalOutputKeys(raw, directOutputWriterRanges(raw))) keys.add(key);
   for (const key of returnedOutputArrayKeys(raw)) keys.add(key);
-  for (const key of functionOutputObjectKeys(raw)) keys.add(key);
+  for (const key of functionOutputObjectKeys(raw, sinkRanges)) keys.add(key);
   for (const key of defaultedOutputCallbackKeys(raw)) keys.add(key);
 
   // A workflow commonly delegates its output writer to a first-party script.
@@ -2444,7 +2501,12 @@ function stepOutputKeys(run, {
       if (exists(modulePath)) visit(modulePath, depth + 1);
     }
   };
-  for (const candidate of extractCommandPaths(source)) {
+  const referencedPaths = extractCommandPaths(source);
+  const referencedPathSet = new Set(referencedPaths);
+  const invokedPaths = extractShellInvokedCommandPaths(source)
+    .filter((candidate) => referencedPathSet.has(candidate));
+  const invokedPathSet = new Set(invokedPaths);
+  for (const candidate of [...invokedPaths, ...referencedPaths.filter((item) => !invokedPathSet.has(item))]) {
     visit(
       path.resolve(workingRoot, candidate),
       0,

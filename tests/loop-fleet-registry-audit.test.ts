@@ -68,6 +68,12 @@ describe('loop fleet registry binding audit', () => {
     expect(report.loopIds).toEqual(['L0', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11']);
     expect(report.bindings).toHaveLength(12);
     expect(report.bindings.every((binding: any) => binding.actionPolicyBinding.complete)).toBe(true);
+    expect(report.bindings.find((binding: any) => binding.loopId === 'L8')).toMatchObject({
+      executionMode: 'private-status-only',
+    });
+    expect(report.bindings.find((binding: any) => binding.loopId === 'L9')).toMatchObject({
+      executionMode: 'private-status-only',
+    });
     expect(report.bindings.find((binding: any) => binding.loopId === 'L7')).toMatchObject({
       actionPolicyBinding: {
         declaredKeys: ['candidate', 'guardrail', 'healthy', 'needsReview'],
@@ -91,6 +97,50 @@ describe('loop fleet registry binding audit', () => {
       },
     });
     expect(report.findings).toEqual([]);
+  });
+
+  it('verifica il contratto privato L8/L9 e segnala l’esecuzione pubblica del producer', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-fleet-private-workflow-'));
+    writeFixture(root);
+    fs.writeFileSync(path.join(root, '.github', 'workflows', 'loop-l8-fixture.yml'), [
+      '# loop-fleet-contract: private-status-only L8',
+      'name: private L8 status',
+      'uses: actions/upload-artifact@v7',
+      'path: ${{ runner.temp }}/l8-public/loop-fleet-evidence.json',
+      'privateEvidence: true',
+      'quality: "unmeasurable"',
+    ].join('\n'));
+    fs.writeFileSync(path.join(root, '.github', 'workflows', 'loop-l9-fixture.yml'), [
+      '# loop-fleet-contract: private-status-only L9',
+      'name: private L9 status',
+      'run: echo "L9 employer-activation measurement is withheld from this public run."',
+    ].join('\n'));
+
+    const privateReport = auditLoopFleetBindings({ root });
+    expect(privateReport.findings).toEqual([]);
+
+    const l9Workflow = path.join(root, '.github', 'workflows', 'loop-l9-fixture.yml');
+    const privateL9Source = fs.readFileSync(l9Workflow, 'utf8');
+    fs.writeFileSync(l9Workflow, privateL9Source.replace('# loop-fleet-contract: private-status-only L9\n', ''));
+    const undeclaredPrivateReport = auditLoopFleetBindings({ root });
+    expect(undeclaredPrivateReport.findings).toEqual(expect.arrayContaining([
+      expect.objectContaining({ rule: 'loop-registry.runner-binding', severity: 'error' }),
+      expect.objectContaining({ rule: 'loop-registry.evidence-binding', severity: 'error' }),
+    ]));
+    fs.writeFileSync(l9Workflow, privateL9Source);
+
+    fs.appendFileSync(
+      l9Workflow,
+      '\nrun: node scripts/ci/loop-l9-fixture.mjs\n',
+    );
+    const leakedReport = auditLoopFleetBindings({ root });
+    expect(leakedReport.findings).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        file: '.github/workflows/loop-l9-fixture.yml',
+        rule: 'loop-registry.private-workflow-contract',
+        severity: 'error',
+      }),
+    ]));
   });
 
   it('fallisce chiuso se il registry canonico non esiste', () => {

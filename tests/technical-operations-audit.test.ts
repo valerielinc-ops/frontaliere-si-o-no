@@ -935,6 +935,109 @@ describe('technical operations audit', () => {
       .toEqual(['steps.plan.outputs.allowed', 'steps.plan.outputs.tail_locales', 'steps.plan.outputs.reason']);
   });
 
+  it('segue le mappe di output serializzate da helper che ricevono Object.entries', () => {
+    const files = new Map([
+      ['/repo/scripts/ci/map-output-writer.mjs', [
+        "import fs from 'node:fs';",
+        "const OUTPUT_FILE = process.env.GITHUB_OUTPUT || '';",
+        'function writeOutputs(values) {',
+        "  const lines = Object.entries(values).map(([key, value]) => `${key}=${value ?? ''}`);",
+        "  if (OUTPUT_FILE) fs.appendFileSync(OUTPUT_FILE, `${lines.join('\\n')}\\n`);",
+        '}',
+        'function setOutputs(values) {',
+        "  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, Object.entries(values).map(([key, value]) => `${key}=${value}`).join('\\n') + '\\n');",
+        '}',
+        "writeOutputs({ scope_fingerprint: 'hash', daily_key: 'FU-2026-09-01-001' });",
+        'setOutputs({ repair_point_blocked: false });',
+      ].join('\n')],
+      ['/repo/scripts/ci/renamed-map-output-writer.mjs', [
+        "import fs from 'node:fs';",
+        'function writeOutputs(values) {',
+        "  const lines = Object.entries(values).map(([key, value]) => `fixed_${key}=${value}`);",
+        "  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${lines.join('\\n')}\\n`);",
+        '}',
+        "writeOutputs({ daily_key: 'FU-2026-09-01-001' });",
+      ].join('\n')],
+    ]);
+    const workflow = (script: string, keys: string[]) => [
+      'name: mapped-output',
+      'on: [push]',
+      'jobs:',
+      '  mapped:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - id: producer',
+      `        run: node scripts/ci/${script}`,
+      '      - name: consumer',
+      `        run: echo "${keys.map((key) => `\${{ steps.producer.outputs.${key} }}`).join(' ')}"`,
+    ].join('\n');
+    const audit = (source: string) => auditWorkflowText('.github/workflows/mapped-output.yml', source, {
+      root: '/repo',
+      exists: (candidate: string) => files.has(candidate),
+      readFile: (candidate: string) => files.get(candidate) || '',
+    }).filter((item: any) => item.rule === 'workflow.output-not-produced').map((item: any) => item.evidence);
+
+    expect(audit(workflow('map-output-writer.mjs', [
+      'scope_fingerprint', 'daily_key', 'repair_point_blocked', 'missing_output',
+    ]))).toEqual(['steps.producer.outputs.missing_output']);
+    expect(audit(workflow('renamed-map-output-writer.mjs', ['daily_key'])))
+      .toEqual(['steps.producer.outputs.daily_key']);
+  });
+
+  it('prioritizza i comandi eseguiti entro il limite dei riferimenti statici', () => {
+    const noiseFiles = Array.from({ length: 20 }, (_, index) => [
+      `/repo/scripts/lib/noise-${index}.mjs`,
+      'export const value = 1;',
+    ] as const);
+    const outputFile = ['/repo/scripts/ci/emit-output.mjs', [
+      "import fs from 'node:fs';",
+      "if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'ready=true\\n');",
+    ].join('\n')] as const;
+    const files = new Map<string, string>([
+      ...noiseFiles,
+      outputFile,
+    ]);
+    const noiseReferences = noiseFiles.map((_, index) => `          NOTE_${index}=scripts/lib/noise-${index}.mjs`);
+    const source = [
+      'name: bounded-output-scan',
+      'on: [push]',
+      'jobs:',
+      '  bounded:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - id: producer',
+      '        run: |',
+      ...noiseReferences,
+      '          node scripts/ci/emit-output.mjs',
+      '      - name: consumer',
+      '        run: echo "${{ steps.producer.outputs.ready }}"',
+    ].join('\n');
+    const findings = auditWorkflowText('.github/workflows/bounded-output-scan.yml', source, {
+      root: '/repo',
+      exists: (candidate: string) => files.has(candidate),
+      readFile: (candidate: string) => files.get(candidate) || '',
+    });
+
+    expect(findings.filter((item: any) => item.rule === 'workflow.output-not-produced')).toEqual([]);
+  });
+
+  it('riconosce gli output dei producer nel workflow issue-fix', () => {
+    const file = '.github/workflows/issue-fix.yml';
+    const source = fs.readFileSync(path.resolve(file), 'utf8');
+    const targetOutputs = new Set([
+      'steps.dispatch_scope.outputs.scope_fingerprint',
+      'steps.dispatch_scope.outputs.is_daily_bucket',
+      'steps.dispatch_scope.outputs.selected_item_id',
+      'steps.dispatch_scope.outputs.daily_key',
+      'steps.repair_lease.outputs.repair_point_blocked',
+      'steps.tier.outputs.is_aggregate',
+    ]);
+    const warnings = auditWorkflowText(file, source, { root: path.resolve('.') })
+      .filter((item: any) => item.rule === 'workflow.output-not-produced' && targetOutputs.has(item.evidence));
+
+    expect(warnings).toEqual([]);
+  });
+
   it('riconosce le chiavi di un helper che restituisce un template k=${...}', () => {
     const helperScript = (target: string) => [
       "import fs from 'node:fs';",
