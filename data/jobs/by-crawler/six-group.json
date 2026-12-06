@@ -1,7 +1,7 @@
 {
   "crawlerKey": "six-group",
-  "assembledAt": "2026-12-06T14:49:34.950Z",
-  "runId": "47572279311",
+  "assembledAt": "2026-12-06T21:34:56.675Z",
+  "runId": "47703493258",
   "jobs": [
     {
       "id": "six-group-3c53f2b232cf",
@@ -35,7 +35,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-%28Senior%29-IAM-Business-Analyst-%2880-100%29/1436066033/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:06:14.063Z",
+      "crawledAt": "2026-12-06T21:34:48.474Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:06:14.063Z",
+      "validThrough": "2027-01-05T21:34:48.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://jobs.six-group.com/job/Olten-Sachbearbeiterin-Registerschuldbriefe-%28100%29/1455594133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:06:13.434Z",
+      "crawledAt": "2026-12-06T21:34:47.804Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -172,169 +172,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:06:13.434Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-9d0d6d03be50",
-      "slug": "controlli-informatici-di-testa-six-group-zurich",
-      "slugByLocale": {
-        "it": "controlli-informatici-di-testa-six-group-zurich",
-        "en": "head-cyber-controls-six-group-zurich",
-        "de": "head-cyber-controls-six-group-zurich",
-        "fr": "cybercontroles-de-tete-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Head Cyber Controls",
-      "titleByLocale": {
-        "it": "Controlli informatici di testa",
-        "en": "Head Cyber Controls",
-        "de": "Leiter Cyber Controls",
-        "fr": "Cybercontrôles de tête"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nHead Cyber Controls\n\nZurich, Madrid |  Working from home up to 40% | Reference 8419\n\nDo you want to shape how SIX proactively identifies and addresses cyber risk across its critical financial market infrastructure? As Head Cyber Controls, you will lead an international team of offensive security and cyber assurance specialists, driving independent technical testing, adversary simulation and Second Line oversight. Combining deep cybersecurity expertise with strategic and people leadership, you will translate complex technical risks into clear business priorities and decisions. Working closely with technology, business and security teams, senior management and external specialists, you will continuously strengthen the security posture and cyber resilience of SIX.\n\nWhat you will do\n\n• Lead and develop the international Cyber Controls team, setting strategy, priorities and methodologies.\n\n• Own offensive security and technical assurance, including penetration testing, red/purple teaming, adversary simulation and vulnerability research.\n\n• Lead regulatory and specialist security testing, including the Bug Bounty Program, TIBER\\-EU and FINMA\\-driven exercises.\n\n• Provide independent Second Line challenge, translating technical findings into clear risks, remediation priorities and management decisions.\n\n• Strengthen SIX’s cyber resilience by identifying emerging threats and partnering with senior management, technology, security, auditors and regulators.\n\nWhat you will bring\n\n• Extensive cybersecurity experience, particularly in offensive security, penetration testing and technical security assurance, with proven leadership experience.\n\n• Strong technical expertise across applications, infrastructure, cloud, adversary techniques and vulnerability management.\n\n• Hands-on knowledge and strong interest in AI Security and its application within offensive security.\n\n• Strong leadership, judgement and communication skills, with the ability to translate complex technical issues into business risks and decisions.\n\n• Relevant degree or equivalent experience; certifications such as OSCP, OSEP or OSED are an advantage.\n\n• Fluent English is required; German or Spanish is a plus.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko  at +34 917095993 .\n\nFor this vacancy we only accept direct applications in English.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nControlli informatici di testa\n\nZurigo, Madrid | Lavorare da casa fino al 40% | Riferimento 8419\n\nVuoi modellare come SIX identifica in modo proattivo e affronta il rischio informatico attraverso la sua infrastruttura di mercato finanziario critico? Come Head Cyber Controls, guiderai un team internazionale di specialisti di sicurezza offensiva e di sicurezza informatica, guidando test tecnici indipendenti, simulazione avversaria e supervisione di Second Line. Combinando competenze di sicurezza informatica profonda con la leadership strategica e le persone, tradurre i rischi tecnici complessi in chiare priorità e decisioni aziendali. Lavorando a stretto contatto con team di tecnologia, business e sicurezza, senior management e specialisti esterni, rafforzerete continuamente la postura di sicurezza e la resilienza informatica di SIX.\n\nCosa farai\n\n• Guidare e sviluppare il team internazionale Cyber Controls, stabilire strategia, priorità e metodologie.\n\n• Possedere sicurezza offensiva e garanzia tecnica, tra cui test di penetrazione, teaming rosso / viola, simulazione avversaria e ricerca di vulnerabilità.\n\n• Guida test di sicurezza normativi e specialistici, tra cui il programma Bug Bounty, esercizi TIBER\\-EU e FINMA\\-driven.\n\n• Fornire una sfida indipendente di Second Line, traducendo i risultati tecnici in chiari rischi, priorità di bonifica e decisioni di gestione.\n\n• Rafforzare la resilienza informatica di SIX identificando le minacce emergenti e collaborando con la gestione senior, la tecnologia, la sicurezza, i revisori e i regolatori.\n\nChe cosa porterà\n\n• Ampia esperienza di sicurezza informatica, in particolare nella sicurezza offensiva, test di penetrazione e sicurezza tecnica, con comprovata esperienza di leadership.\n\n• Forte competenza tecnica in applicazioni, infrastrutture, cloud, tecniche avversarie e gestione delle vulnerabilità.\n\n• Conoscenza pratica e forte interesse per la sicurezza dell'AI e la sua applicazione nella sicurezza offensiva.\n\n• Forte capacità di leadership, giudizio e comunicazione, con la capacità di tradurre questioni tecniche complesse in rischi aziendali e decisioni.\n\n• Grado rilevante o esperienza equivalente; le certificazioni come OSCP, OSEP o OSED sono un vantaggio.\n\n• L'inglese fluente è richiesto; il tedesco o lo spagnolo è un plus.\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Tedesco Lopez Arranz al +34 91 709 5771 .\n\nPer questa vacanza accettiamo solo applicazioni dirette in inglese.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nHead Cyber Controls\n\nZurich, Madrid | Working from home up to 40% | Reference 8419\n\nDo you want to shape how SIX proactively identifies and addresses cyber risk across its critical financial market infrastructure? As Head Cyber Controls, you will lead an international team of offensive security and cyber assurance specialists, driving independent technical testing, adversary simulation and Second Line oversight. Combining deep cybersecurity expertise with strategic and people leadership, you will translate complex technical risks into clear business priorities and decisions. Working closely with technology, business and security teams, senior management and external specialists, you will continuously strengthen the security posture and cyber resilience of SIX.\n\nWhat you will do\n\n• Lead and develop the international Cyber Controls team, setting strategy, priorities and methodologies.\n\n• Own offensive security and technical assurance, including penetration testing, red/purple teaming, adversary simulation and vulnerability research.\n\n• Lead regulatory and specialist security testing, including the Bug Bounty Program, TIBER\\-EU and FINMA\\-driven exercises.\n\n• Provide independent Second Line challenge, translating technical findings into clear risks, remediation priorities and management decisions.\n\n• Strengthen SIX’s cyber resilience by identifying emerging threats and partnering with senior management, technology, security, auditors and regulators.\n\nWhat you will bring\n\n• Extensive cybersecurity experience, particularly in offensive security, penetration testing and technical security assurance, with proven leadership experience.\n\n• Strong technical expertise across applications, infrastructure, cloud, adversary techniques and vulnerability management.\n\n• Hands-on knowledge and strong interest in AI Security and its application within offensive security.\n\n• Strong leadership, judgement and communication skills, with the ability to translate complex technical issues into business risks and decisions.\n\n• Relevant degree or equivalent experience; certifications such as OSCP, OSEP or OSED are an advantage.\n\n• Fluent English is required; German or Spanish is a plus.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko at +34 917095993 .\n\nFor this vacancy we only accept direct applications in English.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nLeiter Cyber Controls\n\nZürich, Madrid | Arbeiten von zu Hause bis zu 40% | Referenz 8419\n\nMöchten Sie gestalten, wie SIX proaktiv Cyberrisiken in seiner kritischen Finanzmarktinfrastruktur identifiziert und adressiert? Als Head Cyber Controls leiten Sie ein internationales Team von Spezialisten für offensive Sicherheit und Cyber Assurance, das unabhängige technische Tests, die Simulation von Gegnern und die Aufsicht über Second Line leitet. Durch die Kombination von fundierter Cybersicherheitsexpertise mit strategischer und personeller Führung werden komplexe technische Risiken in klare Geschäftsprioritäten und Entscheidungen umgesetzt. In enger Zusammenarbeit mit Technologie-, Geschäfts- und Sicherheitsteams, der Geschäftsleitung und externen Spezialisten stärken Sie die Sicherheitslage und die Cyber-Resilienz von SIX kontinuierlich.\n\nWas du tun wirst\n\n• Führen und entwickeln Sie das internationale Cyber Controls-Team, indem Sie Strategie, Prioritäten und Methoden festlegen.\n\n• Eigene offensive Sicherheit und technische Sicherheit, einschließlich Penetrationstests, Rot-/Lila-Teaming, Gegnersimulation und Vulnerabilitätsforschung.\n\n• Führen Sie regulatorische und spezialisierte Sicherheitstests, einschließlich des Bug Bounty-Programms, TIBER\\-EU und FINMA\\-getriebene Übungen.\n\n• Bieten Sie eine unabhängige Second Line-Herausforderung und übersetzen Sie technische Erkenntnisse in klare Risiken, Sanierungsprioritäten und Managemententscheidungen.\n\n• Stärken Sie die Cyber-Resilienz von SIX, indem Sie neue Bedrohungen identifizieren und Partnerschaften mit Führungskräften, Technologie, Sicherheit, Auditoren und Aufsichtsbehörden eingehen.\n\nWas du mitbringen wirst\n\n• Umfangreiche Cybersicherheitserfahrung, insbesondere in den Bereichen offensive Sicherheit, Penetrationstests und technische Sicherheitsgarantie, mit nachgewiesener Führungserfahrung.\n\n• Starkes technisches Know-how für Anwendungen, Infrastruktur, Cloud, Gegnertechniken und Schwachstellenmanagement.\n\n• Hands-on-Wissen und starkes Interesse an AI Security und ihrer Anwendung in der offensiven Sicherheit.\n\n• Starke Führungs-, Urteils- und Kommunikationsfähigkeiten mit der Fähigkeit, komplexe technische Probleme in Geschäftsrisiken und Entscheidungen zu übersetzen.\n\n• Relevanter Abschluss oder gleichwertige Erfahrung; Zertifizierungen wie OSCP, OSEP oder OSED sind von Vorteil.\n\n• Fließendes Englisch ist erforderlich; Deutsch oder Spanisch ist ein Plus.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie German Lopez Arranz unter +34 91 709 5771 an.\n\nFür diese Stelle akzeptieren wir nur Direktbewerbungen in englischer Sprache.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre les racines locales et la pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nCybercontrôles de tête\n\nZurich, Madrid\n\nVoulez-vous façonner la façon dont SIX identifie et traite de façon proactive les risques cybernétiques dans son infrastructure critique des marchés financiers? En tant que responsable des cybercontrôles, vous dirigerez une équipe internationale de spécialistes de la sécurité et de la cyberassurance offensives, conduisant des tests techniques indépendants, des simulations adverses et la surveillance de la deuxième ligne. Combinant une grande expertise en cybersécurité et un leadership stratégique et humain, vous transformerez les risques techniques complexes en priorités et décisions opérationnelles claires. En travaillant en étroite collaboration avec les équipes de technologie, d'affaires et de sécurité, la haute direction et des spécialistes externes, vous renforcerez continuellement la posture de sécurité et la cyberrésilience de SIX.\n\nCe que vous ferez\n\n• Diriger et développer l'équipe internationale de cybercontrôles, établir une stratégie, des priorités et des méthodologies.\n\n• Sa propre sécurité offensive et assurance technique, y compris les tests de pénétration, l'équipe rouge/violet, la simulation adverse et la recherche sur la vulnérabilité.\n\n• Diriger les essais de sécurité réglementaires et spécialisés, y compris le programme Bug Bounty, les exercices TIBER\\-EU et FINMA\\-drivés.\n\n• Fournir un défi indépendant de la deuxième ligne, en traduisant les constatations techniques en risques clairs, en priorités d'assainissement et en décisions de gestion.\n\n• Renforcer la cyberrésilience en identifiant les menaces émergentes et en établissant des partenariats avec la haute direction, la technologie, la sécurité, les vérificateurs et les organismes de réglementation.\n\nCe que vous apporterez\n\n• Une vaste expérience de la cybersécurité, notamment en matière de sécurité offensive, de tests de pénétration et d'assurance de sécurité technique, avec une expérience de leadership avérée.\n\n• Forte expertise technique dans les applications, l'infrastructure, le cloud, les techniques adverses et la gestion de la vulnérabilité.\n\n• Connaissance pratique et fort intérêt pour la sécurité d'IA et son application dans le cadre de la sécurité offensive.\n\n• Forte capacité de leadership, de jugement et de communication, avec la capacité de traduire des questions techniques complexes en risques et décisions opérationnels.\n\n• Diplôme pertinent ou expérience équivalente; les certifications telles que OSCP, OSEP ou OSED sont un avantage.\n\n• L'anglais est requis; l'allemand ou l'espagnol est un plus.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez l'Allemand Lopez Arranz au +34 91 709 5771 .\n\nPour cette vacance, nous acceptons uniquement les candidatures directes en anglais.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-Head-Cyber-Controls/1456951433/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:06:10.492Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12T00:00:00Z",
-      "postedDate": "2026-11-12T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1456951433/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "head-cyber-controls-six-group-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "head-cyber-controls-six-group-zurich"
-        ],
-        "fr": [
-          "head-cyber-controls-six-group-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T09:52:52.753Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:06:10.492Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-bfd0e98b8d6d",
-      "slug": "gestione-delle-applicazioni-80-100-six-group-olten",
-      "slugByLocale": {
-        "it": "gestione-delle-applicazioni-80-100-six-group-olten",
-        "en": "application-manager-80-100-six-group-olten",
-        "de": "application-manager-80-100-six-group-olten",
-        "fr": "gestionnaire-des-demandes-80-100-six-group-olten"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Application Manager (80-100%)",
-      "titleByLocale": {
-        "it": "Gestione delle applicazioni (80-100%)",
-        "en": "Application Manager (80-100%)",
-        "de": "Manager für Anwendungen (80-100%)",
-        "fr": "Gestionnaire des demandes (80-100%)"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nApplication Manager (80-100%)\n\nOlten |  Working from home up to 40% | Reference 8292\n\nAre you passionate about application and service management in a business-critical environment? Do you enjoy working with diverse stakeholders, taking ownership, and driving continuous improvement? As part of our application services team located in Olten, you will manage and enhance applications and services that support SIX post-trading activities. Working closely with business stakeholders, IT teams, and external partners, you will help deliver reliable, secure, and scalable solutions, while ensuring stable operations, high service quality, and continuous improvement. This role requires you to work onsite three days per week in our Olten office, with the option of working one day in Zurich office.\n\nWhat You Will Do\n\n• Manage and evolve business-critical applications and services in the SIX post-trading area, primarily covering compliance applications (KYC, AML and sanctions screening), automation (RPA), and additional services, ensuring reliable and efficient IT operations.\n\n• Take ownership of the application and service lifecycle, including operations, maintenance, upgrades, incident resolution, and continuous service improvements to ensure stable and reliable services.\n\n• Ensure adherence to security, compliance, regulatory, and IT guidelines across the responsible applications and services.\n\n• Coordinate releases, technical changes, and cross-functional initiatives, while maintaining application documentation and fostering effective collaboration across business, IT, internal teams, and external partners.\n\nWhat You Bring\n\n• Strong experience in application and service management for business-critical applications, including the integration and management of third-party products.\n\n• Proven ability to manage the full application and service lifecycle, ensuring stable operations, technical roadmaps, maintenance, upgrades, and continuous service improvements in complex enterprise environments.\n\n• Solid operational experience in Java-based enterprise applications, Linux platforms, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka, and Tomcat including Log Analysis & Troubleshooting.\n\n• Strong understanding of security, compliance, vulnerability management, and secure system integration, with the ability to ensure services meet enterprise and regulatory requirements.\n\n• Excellent stakeholder management, ownership, and communication skills, with the ability to coordinate across business, IT teams, and external vendors to drive initiatives and operational excellence.\n\n• Strong proficiency in English; German is a plus.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska  at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nGestione delle applicazioni (80-100%)\n\nOlten | Lavorare da casa fino al 40% | Riferimento 8292\n\nSei appassionato di applicazione e gestione dei servizi in un ambiente business-critical? Ti piace lavorare con diversi stakeholder, prendere la proprietà e migliorare continuamente? Nell'ambito del nostro team di servizi applicativi situato a Olten, gestirete e migliorare applicazioni e servizi che supportano le attività post-trading SIX. Lavorando a stretto contatto con gli stakeholder aziendali, i team IT e i partner esterni, vi aiuterà a fornire soluzioni affidabili, sicure e scalabili, garantendo operazioni stabili, alta qualità dei servizi e miglioramento continuo. Questo ruolo richiede di lavorare in loco tre giorni alla settimana nel nostro ufficio Olten, con la possibilità di lavorare un giorno in ufficio di Zurigo.\n\nCosa farai\n\n• Gestire ed evolvere applicazioni e servizi business-critical nell'area post-trading SIX, principalmente coprendo applicazioni di conformità (KYC, AML e screening sanzioni), l'automazione (RPA), e servizi aggiuntivi, garantendo operazioni IT affidabili ed efficienti.\n\n• Assumere la proprietà del ciclo di vita dell'applicazione e del servizio, comprese operazioni, manutenzione, aggiornamenti, risoluzione degli incidenti e miglioramenti continui del servizio per garantire servizi stabili e affidabili.\n\n• Assicurare l'adesione alle linee guida di sicurezza, conformità, regolamentazione e IT nelle applicazioni e nei servizi responsabili.\n\n• Coordinate release, modifiche tecniche e iniziative interfunzionali, mantenendo la documentazione delle applicazioni e promuovendo una collaborazione efficace tra business, IT, team interni e partner esterni.\n\nChe cosa porta\n\n• Forte esperienza nella gestione delle applicazioni e dei servizi per applicazioni business-critical, tra cui l'integrazione e la gestione dei prodotti di terze parti.\n\n• Prova capacità di gestire il ciclo di vita completo dell'applicazione e del servizio, garantendo operazioni stabili, roadmap tecniche, manutenzione, aggiornamenti e miglioramenti continui del servizio in ambienti aziendali complessi.\n\n• Esperienza operativa solida nelle applicazioni aziendali basate su Java, piattaforme Linux, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka e Tomcat tra cui Log Analysis & Troubleshooting.\n\n• Forte comprensione della sicurezza, della conformità, della gestione delle vulnerabilità e dell'integrazione sicura del sistema, con la capacità di garantire i servizi soddisfano i requisiti aziendali e normativi.\n\n• Ottima gestione, proprietà e capacità di comunicazione degli stakeholder, con la capacità di coordinare le aziende, i team IT e i fornitori esterni per guidare iniziative ed eccellenza operativa.\n\n• Forte competenza in inglese; il tedesco è un plus.\n\nSe hai domande, controlla la nostra pagina FAQ o chiama Beata Czyzewska al numero +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nApplication Manager (80-100%)\n\nOlten | Working from home up to 40% | Reference 8292\n\nAre you passionate about application and service management in a business-critical environment? Do you enjoy working with diverse stakeholders, taking ownership, and driving continuous improvement? As part of our application services team located in Olten, you will manage and enhance applications and services that support SIX post-trading activities. Working closely with business stakeholders, IT teams, and external partners, you will help deliver reliable, secure, and scalable solutions, while ensuring stable operations, high service quality, and continuous improvement. This role requires you to work onsite three days per week in our Olten office, with the option of working one day in Zurich office.\n\nWhat You Will Do\n\n• Manage and evolve business-critical applications and services in the SIX post-trading area, primarily covering compliance applications (KYC, AML and sanctions screening), automation (RPA), and additional services, ensuring reliable and efficient IT operations.\n\n• Take ownership of the application and service lifecycle, including operations, maintenance, upgrades, incident resolution, and continuous service improvements to ensure stable and reliable services.\n\n• Ensure adherence to security, compliance, regulatory, and IT guidelines across the responsible applications and services.\n\n• Coordinate releases, technical changes, and cross-functional initiatives, while maintaining application documentation and fostering effective collaboration across business, IT, internal teams, and external partners.\n\nWhat You Bring\n\n• Strong experience in application and service management for business-critical applications, including the integration and management of third-party products.\n\n• Proven ability to manage the full application and service lifecycle, ensuring stable operations, technical roadmaps, maintenance, upgrades, and continuous service improvements in complex enterprise environments.\n\n• Solid operational experience in Java-based enterprise applications, Linux platforms, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka, and Tomcat including Log Analysis & Troubleshooting.\n\n• Strong understanding of security, compliance, vulnerability management, and secure system integration, with the ability to ensure services meet enterprise and regulatory requirements.\n\n• Excellent stakeholder management, ownership, and communication skills, with the ability to coordinate across business, IT teams, and external vendors to drive initiatives and operational excellence.\n\n• Strong proficiency in English; German is a plus.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nApplication Manager (80-100%)\n\nOlten | Arbeiten von zu Hause bis zu 40% | Referenz 8292\n\nSie interessieren sich für Anwendungs- und Servicemanagement in einem geschäftskritischen Umfeld? Arbeiten Sie gerne mit verschiedenen Stakeholdern zusammen, übernehmen Verantwortung und fördern kontinuierliche Verbesserungen? Als Teil unseres Application Services Teams mit Sitz in Olten verwalten und verbessern Sie Anwendungen und Services, die SIX Post-Trading-Aktivitäten unterstützen. In enger Zusammenarbeit mit Geschäftsinteressenten, IT-Teams und externen Partnern helfen Sie, zuverlässige, sichere und skalierbare Lösungen zu liefern und gleichzeitig einen stabilen Betrieb, eine hohe Servicequalität und kontinuierliche Verbesserung zu gewährleisten. Diese Rolle erfordert, dass Sie drei Tage pro Woche in unserem Büro in Olten arbeiten, mit der Option, einen Tag im Büro in Zürich zu arbeiten.\n\nWas Sie tun werden\n\n• Verwalten und entwickeln Sie geschäftskritische Anwendungen und Services im Post-Trading-Bereich von SIX, die hauptsächlich Compliance-Anwendungen (KYC, AML und Sanktions-Screening), Automatisierung (RPA) und zusätzliche Services abdecken, um einen zuverlässigen und effizienten IT-Betrieb zu gewährleisten.\n\n• Übernehmen Sie die Verantwortung für den Anwendungs- und Servicelebenszyklus, einschließlich Betrieb, Wartung, Upgrades, Incident Resolution und kontinuierlichen Serviceverbesserungen, um stabile und zuverlässige Dienste zu gewährleisten.\n\n• Gewährleistung der Einhaltung von Sicherheits-, Compliance-, Regulierungs- und IT-Richtlinien für die verantwortlichen Anwendungen und Dienste.\n\n• Koordinieren Sie Releases, technische Änderungen und funktionsübergreifende Initiativen, während Sie die Anwendungsdokumentation pflegen und eine effektive Zusammenarbeit zwischen Unternehmen, IT, internen Teams und externen Partnern fördern.\n\nWas du mitbringst\n\n• Starke Erfahrung im Anwendungs- und Servicemanagement für geschäftskritische Anwendungen, einschließlich der Integration und Verwaltung von Produkten von Drittanbietern.\n\n• Bewährte Fähigkeit, den gesamten Anwendungs- und Servicelebenszyklus zu verwalten und so stabile Abläufe, technische Roadmaps, Wartung, Upgrades und kontinuierliche Serviceverbesserungen in komplexen Unternehmensumgebungen zu gewährleisten.\n\n• Solide Betriebserfahrung in Java-basierten Unternehmensanwendungen, Linux-Plattformen, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka und Tomcat einschließlich Log Analysis & Troubleshooting.\n\n• Starkes Verständnis von Sicherheit, Compliance, Schwachstellenmanagement und sicherer Systemintegration mit der Fähigkeit, sicherzustellen, dass Services die unternehmensspezifischen und regulatorischen Anforderungen erfüllen.\n\n• Exzellentes Stakeholder-Management, Eigentümerschaft und Kommunikationsfähigkeiten mit der Fähigkeit, sich zwischen Unternehmen, IT-Teams und externen Anbietern zu koordinieren, um Initiativen und operative Exzellenz voranzutreiben.\n\n• Starke Englischkenntnisse; Deutsch ist ein Plus.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Beata Czyzewska unter +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nGestionnaire des demandes (80-100%)\n\nOlten.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\nÊtes-vous passionné par la gestion des applications et des services dans un environnement critique pour les entreprises? Aimez-vous travailler avec divers intervenants, prendre en main et stimuler l'amélioration continue? Dans le cadre de notre équipe de services d'applications située à Olten, vous gérerez et améliorerez les applications et les services qui soutiennent les activités de SIX post-trading. En étroite collaboration avec les parties prenantes, les équipes informatiques et les partenaires externes, vous aiderez à fournir des solutions fiables, sûres et évolutives, tout en assurant des opérations stables, une qualité de service élevée et une amélioration continue. Ce rôle exige que vous travailliez sur place trois jours par semaine dans notre bureau d'Olten, avec la possibilité de travailler une journée à Zurich.\n\nCe que vous ferez\n\n• Gérer et développer des applications et des services essentiels aux entreprises dans le domaine de la post-trading SIX, principalement en ce qui concerne les applications de conformité (KYC, AML et contrôle des sanctions), l'automatisation (RPA) et des services supplémentaires, en assurant des opérations informatiques fiables et efficaces.\n\n• Prendre en charge le cycle de vie de l'application et du service, y compris les opérations, l'entretien, les mises à niveau, la résolution des incidents et les améliorations continues du service pour assurer des services stables et fiables.\n\n• Assurer le respect des lignes directrices en matière de sécurité, de conformité, de réglementation et de TI dans l'ensemble des applications et services responsables.\n\n• Coordonner les rejets, les changements techniques et les initiatives interfonctionnelles, tout en maintenant la documentation sur les applications et en favorisant une collaboration efficace entre les entreprises, les TI, les équipes internes et les partenaires externes.\n\nCe que vous apportez\n\n• Forte expérience dans la gestion des applications et des services pour les applications critiques pour l'entreprise, y compris l'intégration et la gestion de produits tiers.\n\n• Capacité éprouvée de gérer le cycle de vie complet de l'application et du service, en assurant des opérations stables, des feuilles de route techniques, de la maintenance, des mises à niveau et des améliorations continues du service dans des environnements d'entreprise complexes.\n\n• Solide expérience opérationnelle dans les applications d'entreprise basées sur Java, les plateformes Linux, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka et Tomcat, y compris l'analyse et le dépannage des journaux.\n\n• Une bonne compréhension de la sécurité, de la conformité, de la gestion de la vulnérabilité et de l'intégration sécuritaire des systèmes, avec la capacité d'assurer que les services répondent aux exigences de l'entreprise et de la réglementation.\n\n• Excellente capacité de gestion, d'appropriation et de communication des intervenants, avec la capacité de coordonner les activités, les équipes de TI et les fournisseurs externes pour stimuler les initiatives et l'excellence opérationnelle.\n\n• Forte maîtrise de l'anglais; l'allemand est un plus.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Beata Czyzewska au +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "needsRetranslation": false,
-      "location": "Olten",
-      "canton": "SO",
-      "url": "https://jobs.six-group.com/job/Olten-Application-Manager-%2880-100%29/1456755333/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:06:09.866Z",
-      "addressLocality": "Olten",
-      "addressRegion": "SO",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4600",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12T00:00:00Z",
-      "postedDate": "2026-11-12T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1456755333/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "application-manager-80-100-six-group-olten"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "application-manager-80-100-six-group-olten"
-        ],
-        "fr": [
-          "application-manager-80-100-six-group-olten"
-        ]
-      },
-      "firstSeenAt": "2026-11-26T10:18:30.240Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Olten",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:06:09.866Z",
+      "validThrough": "2027-02-07T21:34:47.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +207,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Head-Cyber-Security-%2880-100%29/1456953033/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:06:09.220Z",
+      "crawledAt": "2026-12-06T21:34:45.047Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -417,7 +255,169 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:06:09.220Z",
+      "validThrough": "2027-02-10T21:34:45.047Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "six-group-bfd0e98b8d6d",
+      "slug": "gestione-delle-applicazioni-80-100-six-group-olten",
+      "slugByLocale": {
+        "it": "gestione-delle-applicazioni-80-100-six-group-olten",
+        "en": "application-manager-80-100-six-group-olten",
+        "de": "application-manager-80-100-six-group-olten",
+        "fr": "gestionnaire-des-demandes-80-100-six-group-olten"
+      },
+      "company": "SIX Group",
+      "companyKey": "six-group",
+      "companyDomain": "six-group.com",
+      "title": "Application Manager (80-100%)",
+      "titleByLocale": {
+        "it": "Gestione delle applicazioni (80-100%)",
+        "en": "Application Manager (80-100%)",
+        "de": "Manager für Anwendungen (80-100%)",
+        "fr": "Gestionnaire des demandes (80-100%)"
+      },
+      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nApplication Manager (80-100%)\n\nOlten |  Working from home up to 40% | Reference 8292\n\nAre you passionate about application and service management in a business-critical environment? Do you enjoy working with diverse stakeholders, taking ownership, and driving continuous improvement? As part of our application services team located in Olten, you will manage and enhance applications and services that support SIX post-trading activities. Working closely with business stakeholders, IT teams, and external partners, you will help deliver reliable, secure, and scalable solutions, while ensuring stable operations, high service quality, and continuous improvement. This role requires you to work onsite three days per week in our Olten office, with the option of working one day in Zurich office.\n\nWhat You Will Do\n\n• Manage and evolve business-critical applications and services in the SIX post-trading area, primarily covering compliance applications (KYC, AML and sanctions screening), automation (RPA), and additional services, ensuring reliable and efficient IT operations.\n\n• Take ownership of the application and service lifecycle, including operations, maintenance, upgrades, incident resolution, and continuous service improvements to ensure stable and reliable services.\n\n• Ensure adherence to security, compliance, regulatory, and IT guidelines across the responsible applications and services.\n\n• Coordinate releases, technical changes, and cross-functional initiatives, while maintaining application documentation and fostering effective collaboration across business, IT, internal teams, and external partners.\n\nWhat You Bring\n\n• Strong experience in application and service management for business-critical applications, including the integration and management of third-party products.\n\n• Proven ability to manage the full application and service lifecycle, ensuring stable operations, technical roadmaps, maintenance, upgrades, and continuous service improvements in complex enterprise environments.\n\n• Solid operational experience in Java-based enterprise applications, Linux platforms, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka, and Tomcat including Log Analysis & Troubleshooting.\n\n• Strong understanding of security, compliance, vulnerability management, and secure system integration, with the ability to ensure services meet enterprise and regulatory requirements.\n\n• Excellent stakeholder management, ownership, and communication skills, with the ability to coordinate across business, IT teams, and external vendors to drive initiatives and operational excellence.\n\n• Strong proficiency in English; German is a plus.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska  at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+      "descriptionByLocale": {
+        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nGestione delle applicazioni (80-100%)\n\nOlten | Lavorare da casa fino al 40% | Riferimento 8292\n\nSei appassionato di applicazione e gestione dei servizi in un ambiente business-critical? Ti piace lavorare con diversi stakeholder, prendere la proprietà e migliorare continuamente? Nell'ambito del nostro team di servizi applicativi situato a Olten, gestirete e migliorare applicazioni e servizi che supportano le attività post-trading SIX. Lavorando a stretto contatto con gli stakeholder aziendali, i team IT e i partner esterni, vi aiuterà a fornire soluzioni affidabili, sicure e scalabili, garantendo operazioni stabili, alta qualità dei servizi e miglioramento continuo. Questo ruolo richiede di lavorare in loco tre giorni alla settimana nel nostro ufficio Olten, con la possibilità di lavorare un giorno in ufficio di Zurigo.\n\nCosa farai\n\n• Gestire ed evolvere applicazioni e servizi business-critical nell'area post-trading SIX, principalmente coprendo applicazioni di conformità (KYC, AML e screening sanzioni), l'automazione (RPA), e servizi aggiuntivi, garantendo operazioni IT affidabili ed efficienti.\n\n• Assumere la proprietà del ciclo di vita dell'applicazione e del servizio, comprese operazioni, manutenzione, aggiornamenti, risoluzione degli incidenti e miglioramenti continui del servizio per garantire servizi stabili e affidabili.\n\n• Assicurare l'adesione alle linee guida di sicurezza, conformità, regolamentazione e IT nelle applicazioni e nei servizi responsabili.\n\n• Coordinate release, modifiche tecniche e iniziative interfunzionali, mantenendo la documentazione delle applicazioni e promuovendo una collaborazione efficace tra business, IT, team interni e partner esterni.\n\nChe cosa porta\n\n• Forte esperienza nella gestione delle applicazioni e dei servizi per applicazioni business-critical, tra cui l'integrazione e la gestione dei prodotti di terze parti.\n\n• Prova capacità di gestire il ciclo di vita completo dell'applicazione e del servizio, garantendo operazioni stabili, roadmap tecniche, manutenzione, aggiornamenti e miglioramenti continui del servizio in ambienti aziendali complessi.\n\n• Esperienza operativa solida nelle applicazioni aziendali basate su Java, piattaforme Linux, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka e Tomcat tra cui Log Analysis & Troubleshooting.\n\n• Forte comprensione della sicurezza, della conformità, della gestione delle vulnerabilità e dell'integrazione sicura del sistema, con la capacità di garantire i servizi soddisfano i requisiti aziendali e normativi.\n\n• Ottima gestione, proprietà e capacità di comunicazione degli stakeholder, con la capacità di coordinare le aziende, i team IT e i fornitori esterni per guidare iniziative ed eccellenza operativa.\n\n• Forte competenza in inglese; il tedesco è un plus.\n\nSe hai domande, controlla la nostra pagina FAQ o chiama Beata Czyzewska al numero +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
+        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nApplication Manager (80-100%)\n\nOlten | Working from home up to 40% | Reference 8292\n\nAre you passionate about application and service management in a business-critical environment? Do you enjoy working with diverse stakeholders, taking ownership, and driving continuous improvement? As part of our application services team located in Olten, you will manage and enhance applications and services that support SIX post-trading activities. Working closely with business stakeholders, IT teams, and external partners, you will help deliver reliable, secure, and scalable solutions, while ensuring stable operations, high service quality, and continuous improvement. This role requires you to work onsite three days per week in our Olten office, with the option of working one day in Zurich office.\n\nWhat You Will Do\n\n• Manage and evolve business-critical applications and services in the SIX post-trading area, primarily covering compliance applications (KYC, AML and sanctions screening), automation (RPA), and additional services, ensuring reliable and efficient IT operations.\n\n• Take ownership of the application and service lifecycle, including operations, maintenance, upgrades, incident resolution, and continuous service improvements to ensure stable and reliable services.\n\n• Ensure adherence to security, compliance, regulatory, and IT guidelines across the responsible applications and services.\n\n• Coordinate releases, technical changes, and cross-functional initiatives, while maintaining application documentation and fostering effective collaboration across business, IT, internal teams, and external partners.\n\nWhat You Bring\n\n• Strong experience in application and service management for business-critical applications, including the integration and management of third-party products.\n\n• Proven ability to manage the full application and service lifecycle, ensuring stable operations, technical roadmaps, maintenance, upgrades, and continuous service improvements in complex enterprise environments.\n\n• Solid operational experience in Java-based enterprise applications, Linux platforms, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka, and Tomcat including Log Analysis & Troubleshooting.\n\n• Strong understanding of security, compliance, vulnerability management, and secure system integration, with the ability to ensure services meet enterprise and regulatory requirements.\n\n• Excellent stakeholder management, ownership, and communication skills, with the ability to coordinate across business, IT teams, and external vendors to drive initiatives and operational excellence.\n\n• Strong proficiency in English; German is a plus.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nApplication Manager (80-100%)\n\nOlten | Arbeiten von zu Hause bis zu 40% | Referenz 8292\n\nSie interessieren sich für Anwendungs- und Servicemanagement in einem geschäftskritischen Umfeld? Arbeiten Sie gerne mit verschiedenen Stakeholdern zusammen, übernehmen Verantwortung und fördern kontinuierliche Verbesserungen? Als Teil unseres Application Services Teams mit Sitz in Olten verwalten und verbessern Sie Anwendungen und Services, die SIX Post-Trading-Aktivitäten unterstützen. In enger Zusammenarbeit mit Geschäftsinteressenten, IT-Teams und externen Partnern helfen Sie, zuverlässige, sichere und skalierbare Lösungen zu liefern und gleichzeitig einen stabilen Betrieb, eine hohe Servicequalität und kontinuierliche Verbesserung zu gewährleisten. Diese Rolle erfordert, dass Sie drei Tage pro Woche in unserem Büro in Olten arbeiten, mit der Option, einen Tag im Büro in Zürich zu arbeiten.\n\nWas Sie tun werden\n\n• Verwalten und entwickeln Sie geschäftskritische Anwendungen und Services im Post-Trading-Bereich von SIX, die hauptsächlich Compliance-Anwendungen (KYC, AML und Sanktions-Screening), Automatisierung (RPA) und zusätzliche Services abdecken, um einen zuverlässigen und effizienten IT-Betrieb zu gewährleisten.\n\n• Übernehmen Sie die Verantwortung für den Anwendungs- und Servicelebenszyklus, einschließlich Betrieb, Wartung, Upgrades, Incident Resolution und kontinuierlichen Serviceverbesserungen, um stabile und zuverlässige Dienste zu gewährleisten.\n\n• Gewährleistung der Einhaltung von Sicherheits-, Compliance-, Regulierungs- und IT-Richtlinien für die verantwortlichen Anwendungen und Dienste.\n\n• Koordinieren Sie Releases, technische Änderungen und funktionsübergreifende Initiativen, während Sie die Anwendungsdokumentation pflegen und eine effektive Zusammenarbeit zwischen Unternehmen, IT, internen Teams und externen Partnern fördern.\n\nWas du mitbringst\n\n• Starke Erfahrung im Anwendungs- und Servicemanagement für geschäftskritische Anwendungen, einschließlich der Integration und Verwaltung von Produkten von Drittanbietern.\n\n• Bewährte Fähigkeit, den gesamten Anwendungs- und Servicelebenszyklus zu verwalten und so stabile Abläufe, technische Roadmaps, Wartung, Upgrades und kontinuierliche Serviceverbesserungen in komplexen Unternehmensumgebungen zu gewährleisten.\n\n• Solide Betriebserfahrung in Java-basierten Unternehmensanwendungen, Linux-Plattformen, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka und Tomcat einschließlich Log Analysis & Troubleshooting.\n\n• Starkes Verständnis von Sicherheit, Compliance, Schwachstellenmanagement und sicherer Systemintegration mit der Fähigkeit, sicherzustellen, dass Services die unternehmensspezifischen und regulatorischen Anforderungen erfüllen.\n\n• Exzellentes Stakeholder-Management, Eigentümerschaft und Kommunikationsfähigkeiten mit der Fähigkeit, sich zwischen Unternehmen, IT-Teams und externen Anbietern zu koordinieren, um Initiativen und operative Exzellenz voranzutreiben.\n\n• Starke Englischkenntnisse; Deutsch ist ein Plus.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Beata Czyzewska unter +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
+        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nGestionnaire des demandes (80-100%)\n\nOlten.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\nÊtes-vous passionné par la gestion des applications et des services dans un environnement critique pour les entreprises? Aimez-vous travailler avec divers intervenants, prendre en main et stimuler l'amélioration continue? Dans le cadre de notre équipe de services d'applications située à Olten, vous gérerez et améliorerez les applications et les services qui soutiennent les activités de SIX post-trading. En étroite collaboration avec les parties prenantes, les équipes informatiques et les partenaires externes, vous aiderez à fournir des solutions fiables, sûres et évolutives, tout en assurant des opérations stables, une qualité de service élevée et une amélioration continue. Ce rôle exige que vous travailliez sur place trois jours par semaine dans notre bureau d'Olten, avec la possibilité de travailler une journée à Zurich.\n\nCe que vous ferez\n\n• Gérer et développer des applications et des services essentiels aux entreprises dans le domaine de la post-trading SIX, principalement en ce qui concerne les applications de conformité (KYC, AML et contrôle des sanctions), l'automatisation (RPA) et des services supplémentaires, en assurant des opérations informatiques fiables et efficaces.\n\n• Prendre en charge le cycle de vie de l'application et du service, y compris les opérations, l'entretien, les mises à niveau, la résolution des incidents et les améliorations continues du service pour assurer des services stables et fiables.\n\n• Assurer le respect des lignes directrices en matière de sécurité, de conformité, de réglementation et de TI dans l'ensemble des applications et services responsables.\n\n• Coordonner les rejets, les changements techniques et les initiatives interfonctionnelles, tout en maintenant la documentation sur les applications et en favorisant une collaboration efficace entre les entreprises, les TI, les équipes internes et les partenaires externes.\n\nCe que vous apportez\n\n• Forte expérience dans la gestion des applications et des services pour les applications critiques pour l'entreprise, y compris l'intégration et la gestion de produits tiers.\n\n• Capacité éprouvée de gérer le cycle de vie complet de l'application et du service, en assurant des opérations stables, des feuilles de route techniques, de la maintenance, des mises à niveau et des améliorations continues du service dans des environnements d'entreprise complexes.\n\n• Solide expérience opérationnelle dans les applications d'entreprise basées sur Java, les plateformes Linux, OpenShift, GitLab, Ansible, Oracle Database, MS SQL Server, IBM MQ, Kafka et Tomcat, y compris l'analyse et le dépannage des journaux.\n\n• Une bonne compréhension de la sécurité, de la conformité, de la gestion de la vulnérabilité et de l'intégration sécuritaire des systèmes, avec la capacité d'assurer que les services répondent aux exigences de l'entreprise et de la réglementation.\n\n• Excellente capacité de gestion, d'appropriation et de communication des intervenants, avec la capacité de coordonner les activités, les équipes de TI et les fournisseurs externes pour stimuler les initiatives et l'excellence opérationnelle.\n\n• Forte maîtrise de l'anglais; l'allemand est un plus.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Beata Czyzewska au +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
+      },
+      "needsRetranslation": false,
+      "location": "Olten",
+      "canton": "SO",
+      "url": "https://jobs.six-group.com/job/Olten-Application-Manager-%2880-100%29/1456755333/",
+      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-06T21:34:44.404Z",
+      "addressLocality": "Olten",
+      "addressRegion": "SO",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4600",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Finanza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-12T00:00:00Z",
+      "postedDate": "2026-11-12T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1456755333/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "application-manager-80-100-six-group-olten"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "application-manager-80-100-six-group-olten"
+        ],
+        "fr": [
+          "application-manager-80-100-six-group-olten"
+        ]
+      },
+      "firstSeenAt": "2026-11-26T10:18:30.240Z",
+      "salaryMin": 94500,
+      "salaryMax": 143000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 94500,
+          "maxValue": 143000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Olten",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-10T21:34:44.404Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "six-group-9d0d6d03be50",
+      "slug": "controlli-informatici-di-testa-six-group-zurich",
+      "slugByLocale": {
+        "it": "controlli-informatici-di-testa-six-group-zurich",
+        "en": "head-cyber-controls-six-group-zurich",
+        "de": "head-cyber-controls-six-group-zurich",
+        "fr": "cybercontroles-de-tete-six-group-zurich"
+      },
+      "company": "SIX Group",
+      "companyKey": "six-group",
+      "companyDomain": "six-group.com",
+      "title": "Head Cyber Controls",
+      "titleByLocale": {
+        "it": "Controlli informatici di testa",
+        "en": "Head Cyber Controls",
+        "de": "Leiter Cyber Controls",
+        "fr": "Cybercontrôles de tête"
+      },
+      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nHead Cyber Controls\n\nZurich, Madrid |  Working from home up to 40% | Reference 8419\n\nDo you want to shape how SIX proactively identifies and addresses cyber risk across its critical financial market infrastructure? As Head Cyber Controls, you will lead an international team of offensive security and cyber assurance specialists, driving independent technical testing, adversary simulation and Second Line oversight. Combining deep cybersecurity expertise with strategic and people leadership, you will translate complex technical risks into clear business priorities and decisions. Working closely with technology, business and security teams, senior management and external specialists, you will continuously strengthen the security posture and cyber resilience of SIX.\n\nWhat you will do\n\n• Lead and develop the international Cyber Controls team, setting strategy, priorities and methodologies.\n\n• Own offensive security and technical assurance, including penetration testing, red/purple teaming, adversary simulation and vulnerability research.\n\n• Lead regulatory and specialist security testing, including the Bug Bounty Program, TIBER\\-EU and FINMA\\-driven exercises.\n\n• Provide independent Second Line challenge, translating technical findings into clear risks, remediation priorities and management decisions.\n\n• Strengthen SIX’s cyber resilience by identifying emerging threats and partnering with senior management, technology, security, auditors and regulators.\n\nWhat you will bring\n\n• Extensive cybersecurity experience, particularly in offensive security, penetration testing and technical security assurance, with proven leadership experience.\n\n• Strong technical expertise across applications, infrastructure, cloud, adversary techniques and vulnerability management.\n\n• Hands-on knowledge and strong interest in AI Security and its application within offensive security.\n\n• Strong leadership, judgement and communication skills, with the ability to translate complex technical issues into business risks and decisions.\n\n• Relevant degree or equivalent experience; certifications such as OSCP, OSEP or OSED are an advantage.\n\n• Fluent English is required; German or Spanish is a plus.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko  at +34 917095993 .\n\nFor this vacancy we only accept direct applications in English.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+      "descriptionByLocale": {
+        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nControlli informatici di testa\n\nZurigo, Madrid | Lavorare da casa fino al 40% | Riferimento 8419\n\nVuoi modellare come SIX identifica in modo proattivo e affronta il rischio informatico attraverso la sua infrastruttura di mercato finanziario critico? Come Head Cyber Controls, guiderai un team internazionale di specialisti di sicurezza offensiva e di sicurezza informatica, guidando test tecnici indipendenti, simulazione avversaria e supervisione di Second Line. Combinando competenze di sicurezza informatica profonda con la leadership strategica e le persone, tradurre i rischi tecnici complessi in chiare priorità e decisioni aziendali. Lavorando a stretto contatto con team di tecnologia, business e sicurezza, senior management e specialisti esterni, rafforzerete continuamente la postura di sicurezza e la resilienza informatica di SIX.\n\nCosa farai\n\n• Guidare e sviluppare il team internazionale Cyber Controls, stabilire strategia, priorità e metodologie.\n\n• Possedere sicurezza offensiva e garanzia tecnica, tra cui test di penetrazione, teaming rosso / viola, simulazione avversaria e ricerca di vulnerabilità.\n\n• Guida test di sicurezza normativi e specialistici, tra cui il programma Bug Bounty, esercizi TIBER\\-EU e FINMA\\-driven.\n\n• Fornire una sfida indipendente di Second Line, traducendo i risultati tecnici in chiari rischi, priorità di bonifica e decisioni di gestione.\n\n• Rafforzare la resilienza informatica di SIX identificando le minacce emergenti e collaborando con la gestione senior, la tecnologia, la sicurezza, i revisori e i regolatori.\n\nChe cosa porterà\n\n• Ampia esperienza di sicurezza informatica, in particolare nella sicurezza offensiva, test di penetrazione e sicurezza tecnica, con comprovata esperienza di leadership.\n\n• Forte competenza tecnica in applicazioni, infrastrutture, cloud, tecniche avversarie e gestione delle vulnerabilità.\n\n• Conoscenza pratica e forte interesse per la sicurezza dell'AI e la sua applicazione nella sicurezza offensiva.\n\n• Forte capacità di leadership, giudizio e comunicazione, con la capacità di tradurre questioni tecniche complesse in rischi aziendali e decisioni.\n\n• Grado rilevante o esperienza equivalente; le certificazioni come OSCP, OSEP o OSED sono un vantaggio.\n\n• L'inglese fluente è richiesto; il tedesco o lo spagnolo è un plus.\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Tedesco Lopez Arranz al +34 91 709 5771 .\n\nPer questa vacanza accettiamo solo applicazioni dirette in inglese.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
+        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nHead Cyber Controls\n\nZurich, Madrid | Working from home up to 40% | Reference 8419\n\nDo you want to shape how SIX proactively identifies and addresses cyber risk across its critical financial market infrastructure? As Head Cyber Controls, you will lead an international team of offensive security and cyber assurance specialists, driving independent technical testing, adversary simulation and Second Line oversight. Combining deep cybersecurity expertise with strategic and people leadership, you will translate complex technical risks into clear business priorities and decisions. Working closely with technology, business and security teams, senior management and external specialists, you will continuously strengthen the security posture and cyber resilience of SIX.\n\nWhat you will do\n\n• Lead and develop the international Cyber Controls team, setting strategy, priorities and methodologies.\n\n• Own offensive security and technical assurance, including penetration testing, red/purple teaming, adversary simulation and vulnerability research.\n\n• Lead regulatory and specialist security testing, including the Bug Bounty Program, TIBER\\-EU and FINMA\\-driven exercises.\n\n• Provide independent Second Line challenge, translating technical findings into clear risks, remediation priorities and management decisions.\n\n• Strengthen SIX’s cyber resilience by identifying emerging threats and partnering with senior management, technology, security, auditors and regulators.\n\nWhat you will bring\n\n• Extensive cybersecurity experience, particularly in offensive security, penetration testing and technical security assurance, with proven leadership experience.\n\n• Strong technical expertise across applications, infrastructure, cloud, adversary techniques and vulnerability management.\n\n• Hands-on knowledge and strong interest in AI Security and its application within offensive security.\n\n• Strong leadership, judgement and communication skills, with the ability to translate complex technical issues into business risks and decisions.\n\n• Relevant degree or equivalent experience; certifications such as OSCP, OSEP or OSED are an advantage.\n\n• Fluent English is required; German or Spanish is a plus.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko at +34 917095993 .\n\nFor this vacancy we only accept direct applications in English.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nLeiter Cyber Controls\n\nZürich, Madrid | Arbeiten von zu Hause bis zu 40% | Referenz 8419\n\nMöchten Sie gestalten, wie SIX proaktiv Cyberrisiken in seiner kritischen Finanzmarktinfrastruktur identifiziert und adressiert? Als Head Cyber Controls leiten Sie ein internationales Team von Spezialisten für offensive Sicherheit und Cyber Assurance, das unabhängige technische Tests, die Simulation von Gegnern und die Aufsicht über Second Line leitet. Durch die Kombination von fundierter Cybersicherheitsexpertise mit strategischer und personeller Führung werden komplexe technische Risiken in klare Geschäftsprioritäten und Entscheidungen umgesetzt. In enger Zusammenarbeit mit Technologie-, Geschäfts- und Sicherheitsteams, der Geschäftsleitung und externen Spezialisten stärken Sie die Sicherheitslage und die Cyber-Resilienz von SIX kontinuierlich.\n\nWas du tun wirst\n\n• Führen und entwickeln Sie das internationale Cyber Controls-Team, indem Sie Strategie, Prioritäten und Methoden festlegen.\n\n• Eigene offensive Sicherheit und technische Sicherheit, einschließlich Penetrationstests, Rot-/Lila-Teaming, Gegnersimulation und Vulnerabilitätsforschung.\n\n• Führen Sie regulatorische und spezialisierte Sicherheitstests, einschließlich des Bug Bounty-Programms, TIBER\\-EU und FINMA\\-getriebene Übungen.\n\n• Bieten Sie eine unabhängige Second Line-Herausforderung und übersetzen Sie technische Erkenntnisse in klare Risiken, Sanierungsprioritäten und Managemententscheidungen.\n\n• Stärken Sie die Cyber-Resilienz von SIX, indem Sie neue Bedrohungen identifizieren und Partnerschaften mit Führungskräften, Technologie, Sicherheit, Auditoren und Aufsichtsbehörden eingehen.\n\nWas du mitbringen wirst\n\n• Umfangreiche Cybersicherheitserfahrung, insbesondere in den Bereichen offensive Sicherheit, Penetrationstests und technische Sicherheitsgarantie, mit nachgewiesener Führungserfahrung.\n\n• Starkes technisches Know-how für Anwendungen, Infrastruktur, Cloud, Gegnertechniken und Schwachstellenmanagement.\n\n• Hands-on-Wissen und starkes Interesse an AI Security und ihrer Anwendung in der offensiven Sicherheit.\n\n• Starke Führungs-, Urteils- und Kommunikationsfähigkeiten mit der Fähigkeit, komplexe technische Probleme in Geschäftsrisiken und Entscheidungen zu übersetzen.\n\n• Relevanter Abschluss oder gleichwertige Erfahrung; Zertifizierungen wie OSCP, OSEP oder OSED sind von Vorteil.\n\n• Fließendes Englisch ist erforderlich; Deutsch oder Spanisch ist ein Plus.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie German Lopez Arranz unter +34 91 709 5771 an.\n\nFür diese Stelle akzeptieren wir nur Direktbewerbungen in englischer Sprache.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
+        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre les racines locales et la pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nCybercontrôles de tête\n\nZurich, Madrid\n\nVoulez-vous façonner la façon dont SIX identifie et traite de façon proactive les risques cybernétiques dans son infrastructure critique des marchés financiers? En tant que responsable des cybercontrôles, vous dirigerez une équipe internationale de spécialistes de la sécurité et de la cyberassurance offensives, conduisant des tests techniques indépendants, des simulations adverses et la surveillance de la deuxième ligne. Combinant une grande expertise en cybersécurité et un leadership stratégique et humain, vous transformerez les risques techniques complexes en priorités et décisions opérationnelles claires. En travaillant en étroite collaboration avec les équipes de technologie, d'affaires et de sécurité, la haute direction et des spécialistes externes, vous renforcerez continuellement la posture de sécurité et la cyberrésilience de SIX.\n\nCe que vous ferez\n\n• Diriger et développer l'équipe internationale de cybercontrôles, établir une stratégie, des priorités et des méthodologies.\n\n• Sa propre sécurité offensive et assurance technique, y compris les tests de pénétration, l'équipe rouge/violet, la simulation adverse et la recherche sur la vulnérabilité.\n\n• Diriger les essais de sécurité réglementaires et spécialisés, y compris le programme Bug Bounty, les exercices TIBER\\-EU et FINMA\\-drivés.\n\n• Fournir un défi indépendant de la deuxième ligne, en traduisant les constatations techniques en risques clairs, en priorités d'assainissement et en décisions de gestion.\n\n• Renforcer la cyberrésilience en identifiant les menaces émergentes et en établissant des partenariats avec la haute direction, la technologie, la sécurité, les vérificateurs et les organismes de réglementation.\n\nCe que vous apporterez\n\n• Une vaste expérience de la cybersécurité, notamment en matière de sécurité offensive, de tests de pénétration et d'assurance de sécurité technique, avec une expérience de leadership avérée.\n\n• Forte expertise technique dans les applications, l'infrastructure, le cloud, les techniques adverses et la gestion de la vulnérabilité.\n\n• Connaissance pratique et fort intérêt pour la sécurité d'IA et son application dans le cadre de la sécurité offensive.\n\n• Forte capacité de leadership, de jugement et de communication, avec la capacité de traduire des questions techniques complexes en risques et décisions opérationnels.\n\n• Diplôme pertinent ou expérience équivalente; les certifications telles que OSCP, OSEP ou OSED sont un avantage.\n\n• L'anglais est requis; l'allemand ou l'espagnol est un plus.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez l'Allemand Lopez Arranz au +34 91 709 5771 .\n\nPour cette vacance, nous acceptons uniquement les candidatures directes en anglais.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
+      },
+      "needsRetranslation": false,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.six-group.com/job/Zurich-Head-Cyber-Controls/1456951433/",
+      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-06T21:34:43.294Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Finanza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-12T00:00:00Z",
+      "postedDate": "2026-11-12T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1456951433/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "head-cyber-controls-six-group-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "head-cyber-controls-six-group-zurich"
+        ],
+        "fr": [
+          "head-cyber-controls-six-group-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-11-13T09:52:52.753Z",
+      "salaryMin": 101500,
+      "salaryMax": 154000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 101500,
+          "maxValue": 154000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-10T21:34:43.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -452,7 +452,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-CMC-Measurement-&-Insights-Lead/1447481733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:06:07.832Z",
+      "crawledAt": "2026-12-06T21:34:42.654Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -501,7 +501,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-12T22:06:07.832Z",
+      "validThrough": "2027-01-12T21:34:42.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +536,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Software-Engineer-%2880-100%29/1437516233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:06:06.062Z",
+      "crawledAt": "2026-12-06T21:34:39.992Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -591,7 +591,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:06:06.062Z",
+      "validThrough": "2027-01-05T21:34:39.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -626,7 +626,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Market-Data-Sales-Manager-%2880-100%29/1458546933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:06:01.986Z",
+      "crawledAt": "2026-12-06T21:34:35.697Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -677,7 +677,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:06:01.986Z",
+      "validThrough": "2027-02-16T21:34:35.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -711,7 +711,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Young-Talents-Manager-KV-&-IT-%2860-80%29/1458309733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:06:01.342Z",
+      "crawledAt": "2026-12-06T21:34:35.034Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -754,7 +754,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:06:01.342Z",
+      "validThrough": "2027-02-16T21:34:35.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -788,7 +788,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Specialist-Operations-&-Projects-%2860%29/1458466333/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:06:00.719Z",
+      "crawledAt": "2026-12-06T21:34:34.400Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -831,7 +831,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:06:00.719Z",
+      "validThrough": "2027-02-16T21:34:34.400Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -866,7 +866,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Customer-Service-Agent-%2880-100%29/1458807633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:05:59.631Z",
+      "crawledAt": "2026-12-06T21:34:33.311Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -909,7 +909,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:05:59.631Z",
+      "validThrough": "2027-02-17T21:34:33.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -944,7 +944,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-DevOps-Software-Engineer-%28Gitlab%29/1411694233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:58.599Z",
+      "crawledAt": "2026-12-06T21:34:32.665Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -978,77 +978,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:05:58.599Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-5b3fec2bd9db",
-      "slug": "kubernetes-platform-engineer-80-100-six-group-zurich",
-      "slugByLocale": {
-        "it": "kubernetes-platform-engineer-80-100-six-group-zurich",
-        "en": "kubernetes-platform-engineer-80-100-six-group-zurich",
-        "de": "kubernetes-platform-engineer-80-100-six-group-zurich",
-        "fr": "kubernetes-platform-engineer-80-100-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Kubernetes Platform Engineer (80-100%)",
-      "titleByLocale": {
-        "it": "Kubernetes Platform Ingegnere (80-100%)",
-        "en": "Kubernetes Platform Engineer (80-100%)",
-        "de": "Kubernetes Platform Ingenieur (80-100%)",
-        "fr": "Kubernetes Platform Ingénieur (80-100%)"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nKubernetes Platform Engineer (80-100%)\n\nZurich |  Working from home up to 40% | Reference 8316\n\nAre you passionate about cloud-native technologies and eager to make an impact at scale? Join our Container Platforms team in Spain and Switzerland, where you'll help drive and innovate global Kubernetes platforms across on-premises and public cloud environments. Working in a collaborative and agile team, you will support critical financial infrastructure, including payment systems, interbank clearing and stock exchange services. Your work will directly contribute to systems relied upon by millions of people every day while leveraging the latest technologies.\n\nWhat You Will Do\n\n• Manage and enhance Kubernetes platforms (OpenShift & AKS), focusing on automation, security, connectivity, and observability.\n\n• Operate and support Kubernetes environments, including customer requests and on-call troubleshooting.\n\n• Contribute to company-wide projects as a Kubernetes and cloud-native technology expert.\n\n• Drive platform automation using Ansible Automation Platform (AAP) and Infrastructure as Code practices.\n\n• Share knowledge and promote best practices to continuously improve platform capabilities.\n\nWhat You Bring\n\n• Completed IT apprenticeship, vocational training, bachelor's degree, or equivalent qualification.\n\n• 3+ years of experience with Kubernetes and cloud-native technologies in public or private cloud environments.\n\n• Hands-on experience with AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus, and Elastic.\n\n• Experience in Kubernetes platform engineering, operations, or related infrastructure roles.\n\n• Strong communication and problem-solving skills, with fluent English; German or Spanish is an advantage.\n\nIf you have any questions, check out our FAQ page or call Julia Schmidt  at +41583998670 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nKubernetes Platform Engineer (80-100%)\n\nZurigo | Lavorare da casa fino al 40% | Riferimento 8316\n\nSei appassionato di tecnologie cloud-native e desideroso di fare un impatto su scala? Unisciti al nostro team di Container Platforms in Spagna e Svizzera, dove potrai guidare e innovare piattaforme Kubernetes globali in ambienti cloud on-premise e pubblici. Lavorando in un team collaborativo e agile, supporterete infrastrutture finanziarie critiche, compresi i sistemi di pagamento, la compensazione interbancaria e i servizi di borsa. Il vostro lavoro contribuirà direttamente a sistemi affidati a milioni di persone ogni giorno, sfruttando le ultime tecnologie.\n\nCosa farai\n\n• Gestire e migliorare le piattaforme Kubernetes (OpenShift & AKS), concentrandosi sull'automazione, la sicurezza, la connettività e l'osservabilità.\n\n• Funziona e supporta gli ambienti Kubernetes, comprese le richieste dei clienti e la risoluzione dei problemi di chiamata.\n\n• Contribuisci ai progetti aziendali come un esperto di tecnologia Kubernetes e cloud-native.\n\n• Automazione della piattaforma di trasmissione utilizzando Ansible Automation Platform (AAP) e Infrastructure come pratiche Code.\n\n• Condividere le conoscenze e promuovere le migliori pratiche per migliorare continuamente le capacità della piattaforma.\n\nChe cosa porta\n\n• Apprendistato IT completo, formazione professionale, diploma di laurea o qualifica equivalente.\n\n• 3+ anni di esperienza con Kubernetes e tecnologie cloud-native in ambienti cloud pubblici o privati.\n\n• Esperienza pratica con AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus e Elastico.\n\n• Esperienza in Kubernetes piattaforma ingegneria, operazioni o ruoli infrastrutturali correlati.\n\n• Forte comunicazione e capacità di problem solving, con fluente inglese; tedesco o spagnolo è un vantaggio.\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Julia Schmidt al numero +41583998670 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nKubernetes Platform Engineer (80-100%)\n\nZurich | Working from home up to 40% | Reference 8316\n\nAre you passionate about cloud-native technologies and eager to make an impact at scale? Join our Container Platforms team in Spain and Switzerland, where you'll help drive and innovate global Kubernetes platforms across on-premises and public cloud environments. Working in a collaborative and agile team, you will support critical financial infrastructure, including payment systems, interbank clearing and stock exchange services. Your work will directly contribute to systems relied upon by millions of people every day while leveraging the latest technologies.\n\nWhat You Will Do\n\n• Manage and enhance Kubernetes platforms (OpenShift & AKS), focusing on automation, security, connectivity, and observability.\n\n• Operate and support Kubernetes environments, including customer requests and on-call troubleshooting.\n\n• Contribute to company-wide projects as a Kubernetes and cloud-native technology expert.\n\n• Drive platform automation using Ansible Automation Platform (AAP) and Infrastructure as Code practices.\n\n• Share knowledge and promote best practices to continuously improve platform capabilities.\n\nWhat You Bring\n\n• Completed IT apprenticeship, vocational training, bachelor's degree, or equivalent qualification.\n\n• 3+ years of experience with Kubernetes and cloud-native technologies in public or private cloud environments.\n\n• Hands-on experience with AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus, and Elastic.\n\n• Experience in Kubernetes platform engineering, operations, or related infrastructure roles.\n\n• Strong communication and problem-solving skills, with fluent English; German or Spanish is an advantage.\n\nIf you have any questions, check out our FAQ page or call Julia Schmidt at +41583998670 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nKubernetes Platform Engineer (80-100%)\n\nZürich | Arbeiten von zu Hause bis zu 40% | Referenz 8316\n\nSie interessieren sich für Cloud-native Technologien und sind bestrebt, in großem Maßstab Einfluss zu nehmen? Treten Sie unserem Container Platforms-Team in Spanien und der Schweiz bei, wo Sie dazu beitragen, globale Kubernetes-Plattformen in lokalen und öffentlichen Cloud-Umgebungen voranzutreiben und zu innovieren. In einem kollaborativen und agilen Team unterstützen Sie wichtige Finanzinfrastrukturen, einschließlich Zahlungssysteme, Interbank-Clearing und Börsendienste. Ihre Arbeit wird direkt zu Systemen beitragen, auf die sich täglich Millionen von Menschen verlassen, während Sie die neuesten Technologien nutzen.\n\nWas Sie tun werden\n\n• Verwalten und verbessern Sie Kubernetes-Plattformen (OpenShift & AKS) mit Schwerpunkt auf Automatisierung, Sicherheit, Konnektivität und Beobachtbarkeit.\n\n• Bedienen und unterstützen Sie Kubernetes-Umgebungen, einschließlich Kundenanfragen und On-Call-Fehlerbehebung.\n\n• Tragen Sie zu unternehmensweiten Projekten als Kubernetes und Experte für Cloud-native Technologie bei.\n\n• Plattformautomatisierung mit Ansible Automation Platform (AAP) und Infrastructure as Code-Praktiken.\n\n• Wissen austauschen und Best Practices fördern, um die Plattformfähigkeiten kontinuierlich zu verbessern.\n\nWas du mitbringst\n\n• Abgeschlossene IT-Lehre, Berufsausbildung, Bachelor-Abschluss oder gleichwertige Qualifikation.\n\n• 3+ Jahre Erfahrung mit Kubernetes und Cloud-nativen Technologien in öffentlichen oder privaten Cloud-Umgebungen.\n\n• Praktische Erfahrung mit AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus und Elastic.\n\n• Erfahrung in Kubernetes Platform Engineering, Operations oder verwandten Infrastrukturrollen.\n\n• Starke Kommunikation und Problemlösungsfähigkeiten, mit fließendem Englisch; Deutsch oder Spanisch ist von Vorteil.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Julia Schmidt unter +41583998670 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre les racines locales et la pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nKubernetes Ingénieur plate-forme (80-100%)\n\nZurich: travail à domicile jusqu'à 40 % Référence 8316\n\nÊtes-vous passionné par les technologies cloud-natives et désireux de faire un impact à l'échelle? Rejoignez notre équipe Container Platforms en Espagne et en Suisse, où vous pourrez conduire et innover des plateformes mondiales Kubernetes à travers des environnements sur site et cloud public. En travaillant dans une équipe collaborative et agile, vous soutiendrez une infrastructure financière essentielle, y compris des systèmes de paiement, des services de compensation interbancaires et des services boursiers. Votre travail contribuera directement aux systèmes sur lesquels comptent des millions de personnes chaque jour tout en tirant parti des dernières technologies.\n\nCe que vous ferez\n\n• Gérer et améliorer les plateformes Kubernetes (OpenShift & AKS), en mettant l'accent sur l'automatisation, la sécurité, la connectivité et l'observabilité.\n\n• Fonctionnement et prise en charge des environnements Kubernetes, y compris les demandes des clients et le dépannage sur appel.\n\n• Contribuer à des projets à l'échelle de l'entreprise en tant qu'expert en technologie cloud-native Kubernetes.\n\n• Conduire l'automatisation de la plate-forme en utilisant Ansible Automation Platform (AAP) et Infrastructure comme pratiques de code.\n\n• Partager les connaissances et promouvoir les meilleures pratiques pour améliorer continuellement les capacités de la plateforme.\n\nCe que vous apportez\n\n• Apprentissage informatique, formation professionnelle, baccalauréat ou qualification équivalente.\n\n• 3+ ans d'expérience avec Kubernetes et technologies cloud-native dans des environnements cloud publics ou privés.\n\n• Expérience pratique avec AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prométhée et Elastic.\n\n• Expérience dans l'ingénierie de plateforme Kubernetes, les opérations ou les rôles d'infrastructure connexes.\n\n• Une communication forte et des compétences de résolution de problèmes, avec l'anglais couramment; l'allemand ou l'espagnol est un avantage.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Julia Schmidt au +41583998670 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-Kubernetes-Platform-Engineer-%2880-100%29/1450290133/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:55.656Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-22T00:00:00Z",
-      "postedDate": "2026-10-22T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1450290133/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-10-22T21:36:10.697Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:05:55.656Z",
+      "validThrough": "2027-01-05T21:34:32.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1082,7 +1012,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-System-Engineer/1429528333/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:55.038Z",
+      "crawledAt": "2026-12-06T21:34:28.977Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1136,7 +1066,77 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:05:55.038Z",
+      "validThrough": "2027-01-05T21:34:28.977Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "six-group-5b3fec2bd9db",
+      "slug": "kubernetes-platform-engineer-80-100-six-group-zurich",
+      "slugByLocale": {
+        "it": "kubernetes-platform-engineer-80-100-six-group-zurich",
+        "en": "kubernetes-platform-engineer-80-100-six-group-zurich",
+        "de": "kubernetes-platform-engineer-80-100-six-group-zurich",
+        "fr": "kubernetes-platform-engineer-80-100-six-group-zurich"
+      },
+      "company": "SIX Group",
+      "companyKey": "six-group",
+      "companyDomain": "six-group.com",
+      "title": "Kubernetes Platform Engineer (80-100%)",
+      "titleByLocale": {
+        "it": "Kubernetes Platform Ingegnere (80-100%)",
+        "en": "Kubernetes Platform Engineer (80-100%)",
+        "de": "Kubernetes Platform Ingenieur (80-100%)",
+        "fr": "Kubernetes Platform Ingénieur (80-100%)"
+      },
+      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nKubernetes Platform Engineer (80-100%)\n\nZurich |  Working from home up to 40% | Reference 8316\n\nAre you passionate about cloud-native technologies and eager to make an impact at scale? Join our Container Platforms team in Spain and Switzerland, where you'll help drive and innovate global Kubernetes platforms across on-premises and public cloud environments. Working in a collaborative and agile team, you will support critical financial infrastructure, including payment systems, interbank clearing and stock exchange services. Your work will directly contribute to systems relied upon by millions of people every day while leveraging the latest technologies.\n\nWhat You Will Do\n\n• Manage and enhance Kubernetes platforms (OpenShift & AKS), focusing on automation, security, connectivity, and observability.\n\n• Operate and support Kubernetes environments, including customer requests and on-call troubleshooting.\n\n• Contribute to company-wide projects as a Kubernetes and cloud-native technology expert.\n\n• Drive platform automation using Ansible Automation Platform (AAP) and Infrastructure as Code practices.\n\n• Share knowledge and promote best practices to continuously improve platform capabilities.\n\nWhat You Bring\n\n• Completed IT apprenticeship, vocational training, bachelor's degree, or equivalent qualification.\n\n• 3+ years of experience with Kubernetes and cloud-native technologies in public or private cloud environments.\n\n• Hands-on experience with AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus, and Elastic.\n\n• Experience in Kubernetes platform engineering, operations, or related infrastructure roles.\n\n• Strong communication and problem-solving skills, with fluent English; German or Spanish is an advantage.\n\nIf you have any questions, check out our FAQ page or call Julia Schmidt  at +41583998670 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+      "descriptionByLocale": {
+        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nKubernetes Platform Engineer (80-100%)\n\nZurigo | Lavorare da casa fino al 40% | Riferimento 8316\n\nSei appassionato di tecnologie cloud-native e desideroso di fare un impatto su scala? Unisciti al nostro team di Container Platforms in Spagna e Svizzera, dove potrai guidare e innovare piattaforme Kubernetes globali in ambienti cloud on-premise e pubblici. Lavorando in un team collaborativo e agile, supporterete infrastrutture finanziarie critiche, compresi i sistemi di pagamento, la compensazione interbancaria e i servizi di borsa. Il vostro lavoro contribuirà direttamente a sistemi affidati a milioni di persone ogni giorno, sfruttando le ultime tecnologie.\n\nCosa farai\n\n• Gestire e migliorare le piattaforme Kubernetes (OpenShift & AKS), concentrandosi sull'automazione, la sicurezza, la connettività e l'osservabilità.\n\n• Funziona e supporta gli ambienti Kubernetes, comprese le richieste dei clienti e la risoluzione dei problemi di chiamata.\n\n• Contribuisci ai progetti aziendali come un esperto di tecnologia Kubernetes e cloud-native.\n\n• Automazione della piattaforma di trasmissione utilizzando Ansible Automation Platform (AAP) e Infrastructure come pratiche Code.\n\n• Condividere le conoscenze e promuovere le migliori pratiche per migliorare continuamente le capacità della piattaforma.\n\nChe cosa porta\n\n• Apprendistato IT completo, formazione professionale, diploma di laurea o qualifica equivalente.\n\n• 3+ anni di esperienza con Kubernetes e tecnologie cloud-native in ambienti cloud pubblici o privati.\n\n• Esperienza pratica con AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus e Elastico.\n\n• Esperienza in Kubernetes piattaforma ingegneria, operazioni o ruoli infrastrutturali correlati.\n\n• Forte comunicazione e capacità di problem solving, con fluente inglese; tedesco o spagnolo è un vantaggio.\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Julia Schmidt al numero +41583998670 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
+        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nKubernetes Platform Engineer (80-100%)\n\nZurich | Working from home up to 40% | Reference 8316\n\nAre you passionate about cloud-native technologies and eager to make an impact at scale? Join our Container Platforms team in Spain and Switzerland, where you'll help drive and innovate global Kubernetes platforms across on-premises and public cloud environments. Working in a collaborative and agile team, you will support critical financial infrastructure, including payment systems, interbank clearing and stock exchange services. Your work will directly contribute to systems relied upon by millions of people every day while leveraging the latest technologies.\n\nWhat You Will Do\n\n• Manage and enhance Kubernetes platforms (OpenShift & AKS), focusing on automation, security, connectivity, and observability.\n\n• Operate and support Kubernetes environments, including customer requests and on-call troubleshooting.\n\n• Contribute to company-wide projects as a Kubernetes and cloud-native technology expert.\n\n• Drive platform automation using Ansible Automation Platform (AAP) and Infrastructure as Code practices.\n\n• Share knowledge and promote best practices to continuously improve platform capabilities.\n\nWhat You Bring\n\n• Completed IT apprenticeship, vocational training, bachelor's degree, or equivalent qualification.\n\n• 3+ years of experience with Kubernetes and cloud-native technologies in public or private cloud environments.\n\n• Hands-on experience with AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus, and Elastic.\n\n• Experience in Kubernetes platform engineering, operations, or related infrastructure roles.\n\n• Strong communication and problem-solving skills, with fluent English; German or Spanish is an advantage.\n\nIf you have any questions, check out our FAQ page or call Julia Schmidt at +41583998670 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nKubernetes Platform Engineer (80-100%)\n\nZürich | Arbeiten von zu Hause bis zu 40% | Referenz 8316\n\nSie interessieren sich für Cloud-native Technologien und sind bestrebt, in großem Maßstab Einfluss zu nehmen? Treten Sie unserem Container Platforms-Team in Spanien und der Schweiz bei, wo Sie dazu beitragen, globale Kubernetes-Plattformen in lokalen und öffentlichen Cloud-Umgebungen voranzutreiben und zu innovieren. In einem kollaborativen und agilen Team unterstützen Sie wichtige Finanzinfrastrukturen, einschließlich Zahlungssysteme, Interbank-Clearing und Börsendienste. Ihre Arbeit wird direkt zu Systemen beitragen, auf die sich täglich Millionen von Menschen verlassen, während Sie die neuesten Technologien nutzen.\n\nWas Sie tun werden\n\n• Verwalten und verbessern Sie Kubernetes-Plattformen (OpenShift & AKS) mit Schwerpunkt auf Automatisierung, Sicherheit, Konnektivität und Beobachtbarkeit.\n\n• Bedienen und unterstützen Sie Kubernetes-Umgebungen, einschließlich Kundenanfragen und On-Call-Fehlerbehebung.\n\n• Tragen Sie zu unternehmensweiten Projekten als Kubernetes und Experte für Cloud-native Technologie bei.\n\n• Plattformautomatisierung mit Ansible Automation Platform (AAP) und Infrastructure as Code-Praktiken.\n\n• Wissen austauschen und Best Practices fördern, um die Plattformfähigkeiten kontinuierlich zu verbessern.\n\nWas du mitbringst\n\n• Abgeschlossene IT-Lehre, Berufsausbildung, Bachelor-Abschluss oder gleichwertige Qualifikation.\n\n• 3+ Jahre Erfahrung mit Kubernetes und Cloud-nativen Technologien in öffentlichen oder privaten Cloud-Umgebungen.\n\n• Praktische Erfahrung mit AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prometheus und Elastic.\n\n• Erfahrung in Kubernetes Platform Engineering, Operations oder verwandten Infrastrukturrollen.\n\n• Starke Kommunikation und Problemlösungsfähigkeiten, mit fließendem Englisch; Deutsch oder Spanisch ist von Vorteil.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Julia Schmidt unter +41583998670 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
+        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre les racines locales et la pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nKubernetes Ingénieur plate-forme (80-100%)\n\nZurich: travail à domicile jusqu'à 40 % Référence 8316\n\nÊtes-vous passionné par les technologies cloud-natives et désireux de faire un impact à l'échelle? Rejoignez notre équipe Container Platforms en Espagne et en Suisse, où vous pourrez conduire et innover des plateformes mondiales Kubernetes à travers des environnements sur site et cloud public. En travaillant dans une équipe collaborative et agile, vous soutiendrez une infrastructure financière essentielle, y compris des systèmes de paiement, des services de compensation interbancaires et des services boursiers. Votre travail contribuera directement aux systèmes sur lesquels comptent des millions de personnes chaque jour tout en tirant parti des dernières technologies.\n\nCe que vous ferez\n\n• Gérer et améliorer les plateformes Kubernetes (OpenShift & AKS), en mettant l'accent sur l'automatisation, la sécurité, la connectivité et l'observabilité.\n\n• Fonctionnement et prise en charge des environnements Kubernetes, y compris les demandes des clients et le dépannage sur appel.\n\n• Contribuer à des projets à l'échelle de l'entreprise en tant qu'expert en technologie cloud-native Kubernetes.\n\n• Conduire l'automatisation de la plate-forme en utilisant Ansible Automation Platform (AAP) et Infrastructure comme pratiques de code.\n\n• Partager les connaissances et promouvoir les meilleures pratiques pour améliorer continuellement les capacités de la plateforme.\n\nCe que vous apportez\n\n• Apprentissage informatique, formation professionnelle, baccalauréat ou qualification équivalente.\n\n• 3+ ans d'expérience avec Kubernetes et technologies cloud-native dans des environnements cloud publics ou privés.\n\n• Expérience pratique avec AAP, ArgoCD, Helm, Terraform, GitLab CI/CD, Grafana, Prométhée et Elastic.\n\n• Expérience dans l'ingénierie de plateforme Kubernetes, les opérations ou les rôles d'infrastructure connexes.\n\n• Une communication forte et des compétences de résolution de problèmes, avec l'anglais couramment; l'allemand ou l'espagnol est un avantage.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Julia Schmidt au +41583998670 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
+      },
+      "needsRetranslation": false,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.six-group.com/job/Zurich-Kubernetes-Platform-Engineer-%2880-100%29/1450290133/",
+      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-06T21:34:28.344Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Finanza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-22T00:00:00Z",
+      "postedDate": "2026-10-22T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1450290133/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-10-22T21:36:10.697Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-20T21:34:28.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1171,7 +1171,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Application-Engineer/1440812533/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:05:53.293Z",
+      "crawledAt": "2026-12-06T21:34:26.410Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1217,7 +1217,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:05:53.293Z",
+      "validThrough": "2027-01-05T21:34:26.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1252,7 +1252,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Specialist-Security-&-Surveillance-%28100%29/1459763633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:05:51.880Z",
+      "crawledAt": "2026-12-06T21:34:24.953Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1287,7 +1287,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:05:51.880Z",
+      "validThrough": "2027-02-21T21:34:24.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1322,7 +1322,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Architect-%28100%29/1460165633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:50.846Z",
+      "crawledAt": "2026-12-06T21:34:23.511Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1375,7 +1375,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:05:50.846Z",
+      "validThrough": "2027-02-22T21:34:23.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1410,7 +1410,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-DevOps-Engineer/1451213733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:49.823Z",
+      "crawledAt": "2026-12-06T21:34:22.864Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1459,7 +1459,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:05:49.823Z",
+      "validThrough": "2027-01-24T21:34:22.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1493,7 +1493,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-AI-Operations-Specialist-%2880-100%29/1460756533/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:49.202Z",
+      "crawledAt": "2026-12-06T21:34:21.820Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1528,7 +1528,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:05:49.202Z",
+      "validThrough": "2027-02-23T21:34:21.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1563,7 +1563,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Teamleiterin-Software-Entwicklung-Cards%2C-ATM-und-TWINT-%2880-100%29/1452001233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:05:47.284Z",
+      "crawledAt": "2026-12-06T21:34:20.340Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1609,7 +1609,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:05:47.284Z",
+      "validThrough": "2027-01-26T21:34:20.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1643,7 +1643,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Test-Manager-Plattformmigrationen-%2880-100%29/1452093233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:05:46.660Z",
+      "crawledAt": "2026-12-06T21:34:19.721Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1689,7 +1689,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:05:46.660Z",
+      "validThrough": "2027-01-26T21:34:19.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1724,7 +1724,7 @@
       "url": "https://jobs.six-group.com/job/Olten-Specialist-Settlement-%2880%29/1391925233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:05:44.842Z",
+      "crawledAt": "2026-12-06T21:34:17.868Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1782,7 +1782,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:05:44.842Z",
+      "validThrough": "2027-01-05T21:34:17.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1816,7 +1816,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Observability-Engineer-%2880-100%29/1293318201/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:43.853Z",
+      "crawledAt": "2026-12-06T21:34:15.999Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1861,7 +1861,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:05:43.853Z",
+      "validThrough": "2027-01-05T21:34:15.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1895,7 +1895,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Index-Customer-Administration-Specialist/1432224333/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:42.427Z",
+      "crawledAt": "2026-12-06T21:34:14.952Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1930,7 +1930,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:05:42.427Z",
+      "validThrough": "2027-01-05T21:34:14.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1965,7 +1965,7 @@
       "url": "https://jobs.six-group.com/job/Geneva-Senior-Account-Manager/1433979833/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:05:40.982Z",
+      "crawledAt": "2026-12-06T21:34:13.850Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2019,7 +2019,7 @@
       },
       "streetAddress": "Genf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T22:05:40.982Z",
+      "validThrough": "2027-01-05T21:34:13.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2054,7 +2054,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Internship-M&A/1462230433/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:40.359Z",
+      "crawledAt": "2026-12-06T21:34:12.823Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2103,7 +2103,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T22:05:40.359Z",
+      "validThrough": "2027-03-01T21:34:12.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2138,7 +2138,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-PAM-&-Secrets-Management-Engineer-%2880-100%29/1445127533/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:36.263Z",
+      "crawledAt": "2026-12-06T21:34:09.183Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2173,7 +2173,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T22:05:36.263Z",
+      "validThrough": "2027-01-05T21:34:09.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2207,7 +2207,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Product-Manager-International-Custody-%2880-100%29/1455165933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T22:05:35.217Z",
+      "crawledAt": "2026-12-06T21:34:07.207Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2256,91 +2256,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T22:05:35.217Z",
+      "validThrough": "2027-02-04T21:34:07.207Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-2203cc791722",
-      "slug": "responsabile-di-incidenti-e-problemi-80-100-six-group-zurich",
-      "slugByLocale": {
-        "it": "responsabile-di-incidenti-e-problemi-80-100-six-group-zurich",
-        "en": "incident-problem-manager-80-100-six-group-zurich",
-        "de": "vorfall-und-problemmanager-80-100-six-group-zurich",
-        "fr": "gestionnaire-d-incidents-et-de-problemes-80-100-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Incident & Problem Manager (80 - 100%)",
-      "titleByLocale": {
-        "it": "Responsabile della gestione degli incidenti e dei problemi (80 - 100%)",
-        "en": "Incident & Problem Manager (80 - 100%)",
-        "de": "Manager für Störungs- und Problemmanagement (80 - 100 %)",
-        "fr": "Responsable de la gestion des incidents et des problèmes (80 - 100 %)"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nIncident & Problem Manager (80 - 100%)\n\nZurich |  up to 40% Home office possible | Reference 8293\n\nDo you want to work in a highly dynamic environment? Are you motivated to ensure reliable services and trusted communication for Swiss banks during critical situations? We are looking for a Business Incident Manager to join our BBS Operations team in Zurich, responsible for managing incidents from a business perspective, ensuring clear communication, and supporting continuous improvement. Be part of a team that values reliability, collaboration, and ownership in delivering stable and customer-oriented services.\n\nWhat You Will Do\n\n• assess incidents from a business and client impact view, complementing technical handling by control center teams\n\n• ensure clear and timely communication, preparing incident updates and reports for clients and internal stakeholders\n\n• coordinate follow-up actions and support transition to problem management, ensuring proper documentation and closure\n\n• act as interface between operations, IT teams and external providers during incidents to align priorities and actions\n\n• participate in 7×24 on-call duty, supporting business-critical incidents outside standard working hours\n\nWhat You Bring\n\n• experience with IT service management frameworks such as ITIL or similar structured incident processes\n\n• strong understanding of service operations and business processes; additional experience in payments or transaction processing environments is a plus\n\n• ability to structure complex information and communicate clearly to different stakeholder groups\n\n• high level of ownership and accountability when handling critical situations and time-sensitive incidents\n\n• needed Language Skills: English and German (spoken and written)\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska  at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo una combinazione unica di tradizione e futuro, di solide fondamenta e crescita. Valorizziamo le menti brillanti e le ispiriamo a crescere con le loro idee. Vieni a plasmare con noi il futuro della finanza.\n\nResponsabile della gestione degli incidenti e dei problemi (80 - 100%)\n\nZurigo | Possibilità di lavorare da casa fino al 40% | Riferimento 8293\n\nDesideri lavorare in un ambiente altamente dinamico? Ti motiva garantire servizi affidabili e una comunicazione di cui le banche svizzere possano fidarsi durante situazioni critiche? Cerchiamo un responsabile degli incidenti aziendali da inserire nel nostro team BBS Operations a Zurigo, responsabile della gestione degli incidenti dal punto di vista aziendale, garantendo una comunicazione chiara e supportando il miglioramento continuo. Entra a far parte di un team che valorizza l'affidabilità, la collaborazione e il senso di responsabilità nella fornitura di servizi stabili e orientati al cliente.\n\nCosa farai\n\n- valutare gli incidenti dal punto di vista dell'impatto sul business e sui clienti, integrando la gestione tecnica da parte dei team del centro di controllo\n- garantire una comunicazione chiara e tempestiva, preparando aggiornamenti sugli incidenti e report per i clienti e gli stakeholder interni\n- coordinare le azioni successive e supportare la transizione alla gestione dei problemi, garantendo un'adeguata documentazione e la chiusura\n- fungere da interfaccia tra le operations, i team IT e i fornitori esterni durante gli incidenti, per allineare priorità e azioni\n- partecipare al servizio di reperibilità 7×24, supportando gli incidenti critici per il business al di fuori del normale orario di lavoro\n\nCosa porti\n\n- esperienza con framework di gestione dei servizi IT come ITIL o processi strutturati di gestione degli incidenti analoghi\n- solida comprensione delle operazioni di servizio e dei processi aziendali; un'ulteriore esperienza in contesti di pagamenti o di elaborazione delle transazioni costituisce un vantaggio\n- capacità di strutturare informazioni complesse e comunicare chiaramente con diversi gruppi di stakeholder\n- elevato senso di responsabilità e affidabilità nella gestione di situazioni critiche e incidenti urgenti\n- Competenze linguistiche richieste: inglese e tedesco (parlati e scritti)\n\nSe hai domande, consulta la nostra pagina delle FAQ oppure chiama Beata Czyzewska al numero +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPer questa posizione accettiamo esclusivamente candidature dirette.\n\nLa diversità è importante per noi. Pertanto, desideriamo ricevere candidature indipendentemente dal background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nIncident & Problem Manager (80 - 100%)\n\nZurich | up to 40% Home office possible | Reference 8293\n\nDo you want to work in a highly dynamic environment? Are you motivated to ensure reliable services and trusted communication for Swiss banks during critical situations? We are looking for a Business Incident Manager to join our BBS Operations team in Zurich, responsible for managing incidents from a business perspective, ensuring clear communication, and supporting continuous improvement. Be part of a team that values reliability, collaboration, and ownership in delivering stable and customer-oriented services.\n\nWhat You Will Do\n\n• assess incidents from a business and client impact view, complementing technical handling by control center teams\n\n• ensure clear and timely communication, preparing incident updates and reports for clients and internal stakeholders\n\n• coordinate follow-up actions and support transition to problem management, ensuring proper documentation and closure\n\n• act as interface between operations, IT teams and external providers during incidents to align priorities and actions\n\n• participate in 7×24 on-call duty, supporting business-critical incidents outside standard working hours\n\nWhat You Bring\n\n• experience with IT service management frameworks such as ITIL or similar structured incident processes\n\n• strong understanding of service operations and business processes; additional experience in payments or transaction processing environments is a plus\n\n• ability to structure complex information and communicate clearly to different stakeholder groups\n\n• high level of ownership and accountability when handling critical situations and time-sensitive incidents\n\n• needed Language Skills: English and German (spoken and written)\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: Zwischen lokalen Wurzeln und globaler Bedeutung sind wir eine einzigartige Verbindung von Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie zu uns und gestalten Sie mit uns die Zukunft des Finanzwesens.\n\nIncident- und Problem Manager (80 - 100%)\n\nZürich | bis zu 40% Homeoffice möglich | Referenz 8293\n\nMöchten Sie in einem äußerst dynamischen Umfeld arbeiten? Sind Sie motiviert, in kritischen Situationen zuverlässige Services und vertrauenswürdige Kommunikation für Schweizer Banken sicherzustellen? Wir suchen eine Person als Business Incident Manager für unser BBS Operations Team in Zürich. Sie sind verantwortlich für das Management von Incidents aus Geschäftsperspektive, stellen eine klare Kommunikation sicher und unterstützen kontinuierliche Verbesserungen. Werden Sie Teil eines Teams, das bei der Bereitstellung stabiler und kundenorientierter Services Wert auf Zuverlässigkeit, Zusammenarbeit und Eigenverantwortung legt.\n\nIhre Aufgaben\n\n- Incidents aus geschäftlicher Sicht und im Hinblick auf ihre Auswirkungen auf Kunden beurteilen und damit die technische Bearbeitung durch die Control-Center-Teams ergänzen\n- für klare und zeitnahe Kommunikation sorgen, Incident-Updates und Berichte für Kunden und interne Stakeholder vorbereiten\n- Folgeaktionen koordinieren und den Übergang zum Problemmanagement unterstützen, wobei eine ordnungsgemäße Dokumentation und der Abschluss sichergestellt werden\n- während Incidents als Schnittstelle zwischen Operations, IT-Teams und externen Anbietern agieren, um Prioritäten und Maßnahmen abzustimmen\n- am 7×24-Bereitschaftsdienst teilnehmen und geschäftskritische Incidents außerhalb der üblichen Arbeitszeiten unterstützen\n\nWas Sie mitbringen\n\n- Erfahrung mit IT-Service-Management-Frameworks wie ITIL oder ähnlichen strukturierten Incident-Prozessen\n- ausgeprägtes Verständnis von Servicebetrieb und Geschäftsprozessen; zusätzliche Erfahrung in Zahlungsverkehrs- oder Transaktionsverarbeitungsumgebungen ist von Vorteil\n- Fähigkeit, komplexe Informationen zu strukturieren und klar an verschiedene Stakeholdergruppen zu kommunizieren\n- Hohes Maß an Eigenverantwortung und Verantwortungsbewusstsein beim Umgang mit kritischen Situationen und zeitkritischen Vorfällen\n- Benötigte Sprachkenntnisse: Englisch und Deutsch (in Wort und Schrift)\n\nWenn Sie Fragen haben, sehen Sie auf unserer FAQ-Seite nach oder rufen Sie Beata Czyzewska unter +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 an.\n\nFür diese Stellenausschreibung akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher möchten wir Bewerbungen unabhängig von jeglichem persönlichen Hintergrund erhalten.",
-        "fr": "SIX est le moteur de la transformation des marchés financiers.\n\nCe qui nous distingue nous fait avancer : entre ancrage local et portée mondiale, nous sommes un mélange unique de tradition et d’avenir, de fondations et de croissance. Nous valorisons les esprits brillants et les encourageons à grandir avec leurs idées. Venez façonner avec nous l’avenir de la finance.\n\nResponsable de la gestion des incidents et des problèmes (80 - 100%)\n\nZurich | télétravail possible jusqu’à 40% | Référence 8293\n\nSouhaitez-vous travailler dans un environnement très dynamique ? Êtes-vous motivé par l’idée de garantir des services fiables et une communication digne de confiance pour les banques suisses dans des situations critiques ? Nous recherchons un responsable des incidents métier pour rejoindre notre équipe BBS Operations à Zurich, chargé de gérer les incidents du point de vue métier, de garantir une communication claire et de soutenir l’amélioration continue. Rejoignez une équipe qui valorise la fiabilité, la collaboration et le sens des responsabilités dans la fourniture de services stables et axés sur le client.\n\nCe que vous ferez\n\n- évaluer les incidents du point de vue de leur impact sur l’activité et les clients, en complément de leur traitement technique par les équipes du centre de contrôle\n- garantir une communication claire et en temps utile, en préparant des mises à jour et des rapports sur les incidents pour les clients et les parties prenantes internes\n- coordonner les actions de suivi et soutenir la transition vers la gestion des problèmes, en veillant à une documentation et à une clôture appropriées\n- faire office d’interface entre les opérations, les équipes informatiques et les prestataires externes pendant les incidents afin d’aligner les priorités et les actions\n- participer à l’astreinte 7×24, en apportant un soutien lors d’incidents critiques pour l’activité en dehors des heures de travail habituelles\n\nCe que vous apportez\n\n- expérience des cadres de gestion des services informatiques tels qu’ITIL ou de processus structurés similaires de gestion des incidents\n- solide compréhension de l’exploitation des services et des processus métier ; une expérience supplémentaire dans des environnements de paiements ou de traitement des transactions constitue un atout\n- capacité à structurer des informations complexes et à communiquer clairement avec différents groupes de parties prenantes\n- fort sens des responsabilités et de l’engagement dans la gestion de situations critiques et d’incidents urgents\n- compétences linguistiques requises : anglais et allemand (à l’oral et à l’écrit)\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Beata Czyzewska au +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPour ce poste, nous n’acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. C’est pourquoi nous souhaitons recevoir des candidatures, quels que soient les parcours personnels."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-Incident-&-Problem-Manager-%2880-100%29/1441446133/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:49:39.336Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-25T00:00:00Z",
-      "postedDate": "2026-09-25T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1441446133/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "incident-problem-manager-80-100-six-group-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "incident-problem-manager-80-100-six-group-zurich"
-        ],
-        "de": [
-          "incident-problem-manager-80-100-six-group-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-10-02T09:38:35.377Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-03T09:49:39.336Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:06:15.082Z"
     }
   ]
 }
