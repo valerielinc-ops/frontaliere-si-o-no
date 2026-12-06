@@ -1,7 +1,7 @@
 {
   "key": "riveneuve",
   "label": "Fondation Rive-Neuve",
-  "generatedAt": "2026-12-05T21:59:31.867Z",
+  "generatedAt": "2026-12-06T21:15:13.806Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 4,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 6978,
-  "avgDurationMs": 6978,
+  "durationMs": 7606,
+  "avgDurationMs": 7606,
   "durationHistory": [
-    6978
+    7606
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,7 +37,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32273/fr/un-e-infirmier-ere-a-100-taux-negociable",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:59:20.802Z",
+      "crawledAt": "2026-12-06T21:14:55.096Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -74,7 +74,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:20.802Z",
+      "validThrough": "2027-01-05T21:14:55.096Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -96,7 +96,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32285/fr/un-e-assistant-e-en-soins-et-sante-communautaire-a-80",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:59:19.702Z",
+      "crawledAt": "2026-12-06T21:14:54.194Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -133,7 +133,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:19.702Z",
+      "validThrough": "2027-01-05T21:14:54.194Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -155,7 +155,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32286/fr/un-e-assistant-e-en-soins-et-sante-communautaire-journalier-ere",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:59:18.850Z",
+      "crawledAt": "2026-12-06T21:14:53.297Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -192,7 +192,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:18.850Z",
+      "validThrough": "2027-01-05T21:14:53.297Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -215,7 +215,7 @@
       "url": "https://www.riveneuve.ch/jcms/rivd_32287/fr/un-e-infirmier-ere-journalier-ere",
       "source": "Rive-Neuve Dedicated Parser (Jalios JCMS publication-body)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:59:17.812Z",
+      "crawledAt": "2026-12-06T21:14:52.175Z",
       "addressLocality": "Blonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -252,7 +252,7 @@
       },
       "streetAddress": "Chemin des Cuarroz 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:17.812Z",
+      "validThrough": "2027-01-05T21:14:52.175Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -265,5 +265,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }

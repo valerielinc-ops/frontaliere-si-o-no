@@ -1608,9 +1608,6 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-22T21:19:26.327Z",
     "previousSlugs": [
-      "infermiera-a-spital-emmental-langnau",
-      "dipl-pflegefachperson-a-spital-emmental-langnau-2",
-      "dipl-nurse-a-spital-emmental-langnau",
       "infirmiere-a-spital-emmental-langnau",
       "dipl-pflegefachperson-a-spital-emmental-langnau-bbf2d564",
       "infermiera-a-spital-emmental-langnau-1d4d1467",
@@ -1624,39 +1621,58 @@
       "infermiera-a-spital-emmental-langnau-6f82159a",
       "dipl-nurse-a-spital-emmental-langnau-544ddc9b",
       "dipl-pflegefachperson-a-spital-emmental-langnau-e3e4a632",
-      "infirmiere-a-spital-emmental-langnau-928f7d83"
+      "infirmiere-a-spital-emmental-langnau-928f7d83",
+      "infermiera-a-spital-emmental-langnau",
+      "dipl-pflegefachperson-a-spital-emmental-langnau-2",
+      "dipl-nurse-a-spital-emmental-langnau",
+      "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81",
+      "infermiera-a-spital-emmental-langnau-ed6b3f88",
+      "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c",
+      "dipl-nurse-a-spital-emmental-langnau-473632a2"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-pflegefachperson-a-spital-emmental-langnau",
-        "infermiera-a-spital-emmental-langnau",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-2",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81",
+        "infermiera-a-spital-emmental-langnau-ed6b3f88",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c",
         "dipl-pflegefachperson-a-spital-emmental-langnau-bbf2d564",
         "infermiera-a-spital-emmental-langnau-1d4d1467",
         "diplomata-infermiera-professionale-a-spital-emmental-langnau",
         "dipl-infermiere-a-a-spital-emmental-langnau",
         "infermiere-a-diplomato-a-a-spital-emmental-langnau",
-        "infermiera-a-spital-emmental-langnau-6f82159a"
+        "infermiera-a-spital-emmental-langnau-6f82159a",
+        "dipl-nurse-a-spital-emmental-langnau",
+        "infermiera-a-spital-emmental-langnau",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2"
       ],
       "en": [
         "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81",
-        "dipl-nurse-a-spital-emmental-langnau",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-2",
+        "dipl-nurse-a-spital-emmental-langnau-473632a2",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c",
         "dipl-nurse-a-spital-emmental-langnau-ac6cbd1d",
-        "dipl-nurse-a-spital-emmental-langnau-544ddc9b"
+        "dipl-nurse-a-spital-emmental-langnau-544ddc9b",
+        "infermiera-a-spital-emmental-langnau",
+        "dipl-nurse-a-spital-emmental-langnau",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2"
       ],
       "fr": [
         "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81",
         "infirmiere-a-spital-emmental-langnau",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-2",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c",
         "infirmiere-a-spital-emmental-langnau-aedf05c8",
         "infirmier-ere-diplome-e-a-spital-emmental-langnau",
-        "infirmiere-a-spital-emmental-langnau-928f7d83"
+        "infirmiere-a-spital-emmental-langnau-928f7d83",
+        "infermiera-a-spital-emmental-langnau",
+        "dipl-nurse-a-spital-emmental-langnau",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2"
       ],
       "de": [
         "dipl-pflegefachperson-a-spital-emmental-langnau-bbf2d564",
         "dipl-pflegefachperson-a-spital-emmental-langnau-b5yd6u",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-e3e4a632"
+        "dipl-pflegefachperson-a-spital-emmental-langnau-e3e4a632",
+        "infermiera-a-spital-emmental-langnau",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2",
+        "dipl-nurse-a-spital-emmental-langnau"
       ]
     },
     "postalCode": "3550",
@@ -1691,22 +1707,22 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-pflegefachperson-a-spital-emmental-langnau": "BE",
-        "infermiera-a-spital-emmental-langnau": "BE",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-2": "BE",
         "dipl-pflegefachperson-a-spital-emmental-langnau-bbf2d564": "BE",
         "infermiera-a-spital-emmental-langnau-1d4d1467": "BE",
         "diplomata-infermiera-professionale-a-spital-emmental-langnau": "BE",
         "dipl-infermiere-a-a-spital-emmental-langnau": "BE",
         "infermiere-a-diplomato-a-a-spital-emmental-langnau": "BE",
-        "infermiera-a-spital-emmental-langnau-6f82159a": "BE"
+        "infermiera-a-spital-emmental-langnau-6f82159a": "BE",
+        "infermiera-a-spital-emmental-langnau-ed6b3f88": "BE",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c": "BE",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81": "BE"
       },
       "en": {
-        "dipl-nurse-a-spital-emmental-langnau": "BE",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-2": "BE",
         "dipl-nurse-a-spital-emmental-langnau-ac6cbd1d": "BE",
         "dipl-nurse-a-spital-emmental-langnau-544ddc9b": "BE",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81": "BE"
+        "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81": "BE",
+        "dipl-nurse-a-spital-emmental-langnau-473632a2": "BE",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c": "BE"
       },
       "de": {
         "dipl-pflegefachperson-a-spital-emmental-langnau-bbf2d564": "BE",
@@ -1715,11 +1731,11 @@
       },
       "fr": {
         "infirmiere-a-spital-emmental-langnau": "BE",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-2": "BE",
         "infirmiere-a-spital-emmental-langnau-aedf05c8": "BE",
         "infirmier-ere-diplome-e-a-spital-emmental-langnau": "BE",
         "infirmiere-a-spital-emmental-langnau-928f7d83": "BE",
-        "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81": "BE"
+        "dipl-pflegefachperson-a-spital-emmental-langnau-c165ee81": "BE",
+        "dipl-pflegefachperson-a-spital-emmental-langnau-2-5d3d8a2c": "BE"
       }
     }
   },
@@ -2707,7 +2723,9 @@
       "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497",
       "health-professional-a-spital-emmental-burgdorf-bdd8ce",
       "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k",
-      "professionnels-de-la-sante-a-spital-emmental-burgdorf-bdd8ce"
+      "professionnels-de-la-sante-a-spital-emmental-burgdorf-bdd8ce",
+      "professionista-della-salute-a-spital-emmental-burgdorf-9ac05d284e",
+      "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2721,7 +2739,15 @@
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b6dng0",
         "fachperson-gesundheit-a-spital-emmental-burgdorf",
         "professionista-della-salute-a-spital-emmental-burgdorf-bdd8ce",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497",
+        "professionista-della-salute-a-spital-emmental-burgdorf-9ac05d284e",
+        "health-professional-a-spital-emmental-burgdorf-1fb737",
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-1fb737",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-a2c7f858",
+        "health-professional-a-spital-emmental-burgdorf-64b555a7",
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-ca24898f",
+        "health-professional-a-spital-emmental-burgdorf-3e64ed",
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed"
       ],
       "en": [
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2",
@@ -2746,7 +2772,8 @@
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b6dng0",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b5cp8p",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u"
       ]
     },
     "postalCode": "3400",
@@ -2795,7 +2822,15 @@
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2": "BE",
         "fachperson-gesundheit-a-spital-emmental-burgdorf": "BE",
         "professionista-della-salute-a-spital-emmental-burgdorf-bdd8ce": "BE",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497": "BE"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497": "BE",
+        "professionista-della-salute-a-spital-emmental-burgdorf-9ac05d284e": "BE",
+        "health-professional-a-spital-emmental-burgdorf-1fb737": "BE",
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-1fb737": "BE",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-a2c7f858": "BE",
+        "health-professional-a-spital-emmental-burgdorf-64b555a7": "BE",
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-ca24898f": "BE",
+        "health-professional-a-spital-emmental-burgdorf-3e64ed": "BE",
+        "professionnels-de-la-sante-a-spital-emmental-burgdorf-3e64ed": "BE"
       },
       "en": {
         "fachperson-gesundheit-a-spital-emmental-burgdorf-2": "BE",
@@ -2813,7 +2848,8 @@
         "fachperson-gesundheit-a-spital-emmental-burgdorf": "BE",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-b5cp8p": "BE",
         "fachperson-gesundheit-a-spital-emmental-burgdorf-8a8b9497": "BE",
-        "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k": "BE"
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-b5yy3k": "BE",
+        "fachperson-gesundheit-a-spital-emmental-burgdorf-b6wt1u": "BE"
       }
     }
   },
@@ -9348,7 +9384,9 @@
       "dipl-expertin-dipl-experte-notfallpflege-mit-zusatzfunktion-berufsbildung-a-spital-8eed2253",
       "c-est-quoi-expert-dipl-expert-soins-d-urgence-avec-fonction-supplementaire-formation-professionnelle-a-spital-9ec6bd81",
       "c-est-quoi-expert-dipl-expert-soins-d-urgence-avec-fonction-supplementaire-formation-professionnelle-a-spital-emmental",
-      "dipl-expertin-dipl-experte-notfallpflege-mit-zusatzfunktion-berufsbildung-a-spital"
+      "dipl-expertin-dipl-experte-notfallpflege-mit-zusatzfunktion-berufsbildung-a-spital",
+      "esperta-diplomata-esperto-diplomato-in-cure-infermieristiche-d-emergenza-con-funzione-aggiuntiva-di-formazione",
+      "dipl-expertin-experten-notfallpflege-mit-zusatzfunktion-berufsbildung-a-spital-emmental"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9961,7 +9999,8 @@
       "senior-r-medical-r-practice-assistant-in-a-spital-emmental-burgdorf",
       "senior-r-assistant-medical-r-cabinet-in-a-spital-emmental-burgdorf",
       "medizinische-n-praxisassistent-in-a-spital-emmental-burgdorf-d70a0069",
-      "medical-practice-assistant-a-spital-emmental-burgdorf-b43dd61c"
+      "medical-practice-assistant-a-spital-emmental-burgdorf-b43dd61c",
+      "medical-practice-assistant-a-spital-emmental-burgdorf"
     ],
     "previousSlugsByLocale": {
       "it": [

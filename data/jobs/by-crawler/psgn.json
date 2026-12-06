@@ -1,7 +1,7 @@
 {
   "crawlerKey": "psgn",
-  "assembledAt": "2026-12-06T14:47:09.178Z",
-  "runId": "47570858554",
+  "assembledAt": "2026-12-06T21:14:38.680Z",
+  "runId": "47701911126",
   "jobs": [
     {
       "id": "psgn-00d0839d94f8",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "servizio-notturno-fage-psychiatrie-st-gallen-pfafers",
         "en": "fage-night-service-psychiatrie-st-gallen-pfafers",
-        "de": "fage-nachtdienst-psychiatrie-st-gallen-pfafers",
+        "de": "fage-nachtdienst-psgn-pfafers",
         "fr": "fage-service-de-nuit-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -34,7 +34,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/fage-nachtdienst/dc82f27e-a010-495c-ad20-78293d94a6ce",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:39.844Z",
+      "crawledAt": "2026-12-06T21:14:31.907Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -53,23 +53,24 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/fage-nachtdienst/dc82f27e-a010-495c-ad20-78293d94a6ce",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "fage-nachtdienst-psgn-pfafers"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fage-nachtdienst-psychiatrie-st-gallen-pfafers"
+        ],
         "it": [
           "fage-nachtdienst-psgn-pfafers"
         ],
         "en": [
           "fage-nachtdienst-psgn-pfafers"
         ],
-        "de": [
-          "fage-nachtdienst-psgn-pfafers"
-        ],
         "fr": [
           "fage-nachtdienst-psgn-pfafers"
         ]
       },
+      "previousSlugs": [
+        "fage-nachtdienst-psgn-pfafers",
+        "fage-nachtdienst-psychiatrie-st-gallen-pfafers"
+      ],
       "firstSeenAt": "2026-11-24T21:18:49.355Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -86,7 +87,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:59:39.844Z",
+      "validThrough": "2027-02-23T21:14:31.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "assistente-psicologo-assistente-psicologo-psychiatrie-st-gallen-pfafers",
         "en": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
-        "de": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+        "de": "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
         "fr": "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -120,7 +121,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/assistenzpsychologin-assistenzpsychologe/f566afc3-75e5-4a60-890e-deb0211b9c47",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:39.377Z",
+      "crawledAt": "2026-12-06T21:14:31.409Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -139,13 +140,10 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/assistenzpsychologin-assistenzpsychologe/f566afc3-75e5-4a60-890e-deb0211b9c47",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
-        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
-        "assistant-psychologist-assistant-psychologist-psychiatrie-st-gallen-pfafers",
-        "assistant-psychologue-assistant-psychologue-psychiatrie-st-gallen-pfafers"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
+        ],
         "it": [
           "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
           "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers"
@@ -153,13 +151,16 @@
         "en": [
           "assistant-psychologist-assistant-psychologist-psychiatrie-st-gallen-pfafers"
         ],
-        "de": [
-          "assistenzpsychologin-assistenzpsychologe-psgn-pfafers"
-        ],
         "fr": [
           "assistant-psychologue-assistant-psychologue-psychiatrie-st-gallen-pfafers"
         ]
       },
+      "previousSlugs": [
+        "assistenzpsychologin-assistenzpsychologe-psgn-pfafers",
+        "assistenzpsychologin-assistenzpsychologe-psychiatrie-st-gallen-pfafers",
+        "assistant-psychologist-assistant-psychologist-psychiatrie-st-gallen-pfafers",
+        "assistant-psychologue-assistant-psychologue-psychiatrie-st-gallen-pfafers"
+      ],
       "firstSeenAt": "2026-10-13T09:19:20.253Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -176,7 +177,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-11T21:59:39.377Z",
+      "validThrough": "2027-01-11T21:14:31.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -185,7 +186,7 @@
       "slugByLocale": {
         "it": "addetta-addetto-alle-pulizie-psychiatrie-st-gallen-wil",
         "en": "employee-employee-cleaning-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil",
+        "de": "mitarbeiterin-mitarbeiter-reinigung-psgn-wil",
         "fr": "nettoyage-des-employes-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -211,7 +212,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiterin-mitarbeiter-reinigung/db56237f-da33-4c4f-963b-fac770b22c3d",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:38.787Z",
+      "crawledAt": "2026-12-06T21:14:30.814Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -230,12 +231,10 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiterin-mitarbeiter-reinigung/db56237f-da33-4c4f-963b-fac770b22c3d",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-reinigung-psgn-wil",
-        "mitarbeiterin-collaboratore-trice-reinigung-psychiatrie-st-gallen-wil",
-        "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
+        ],
         "it": [
           "mitarbeiterin-mitarbeiter-reinigung-psgn-wil",
           "mitarbeiterin-collaboratore-trice-reinigung-psychiatrie-st-gallen-wil"
@@ -243,13 +242,15 @@
         "en": [
           "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
         ],
-        "de": [
-          "mitarbeiterin-mitarbeiter-reinigung-psgn-wil"
-        ],
         "fr": [
           "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
         ]
       },
+      "previousSlugs": [
+        "mitarbeiterin-mitarbeiter-reinigung-psgn-wil",
+        "mitarbeiterin-collaboratore-trice-reinigung-psychiatrie-st-gallen-wil",
+        "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
+      ],
       "firstSeenAt": "2026-11-27T09:22:56.948Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -266,7 +267,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:59:38.787Z",
+      "validThrough": "2027-02-25T21:14:30.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +276,7 @@
       "slugByLocale": {
         "it": "project-manager-project-manager-building-technology-psychiatrie-st-gallen-pfafers",
         "en": "project-manager-project-manager-building-technology-psychiatrie-st-gallen-pfafers",
-        "de": "projektleiterin-projektleiter-gebaudetechnik-psychiatrie-st-gallen-pfafers",
+        "de": "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers",
         "fr": "gestionnaire-de-projet-gestionnaire-de-projet-technologie-de-construction-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -300,7 +301,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/projektleiterin-projektleiter-gebaeudetechnik/92af4852-c78c-4980-8844-6513c8cd4f10",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:38.315Z",
+      "crawledAt": "2026-12-06T21:14:30.315Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -319,17 +320,18 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/projektleiterin-projektleiter-gebaeudetechnik/92af4852-c78c-4980-8844-6513c8cd4f10",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers"
-        ],
         "de": [
+          "projektleiterin-projektleiter-gebaudetechnik-psychiatrie-st-gallen-pfafers"
+        ],
+        "it": [
           "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers"
         ]
       },
+      "previousSlugs": [
+        "projektleiterin-projektleiter-gebaudetechnik-psgn-pfafers",
+        "projektleiterin-projektleiter-gebaudetechnik-psychiatrie-st-gallen-pfafers"
+      ],
       "firstSeenAt": "2026-11-21T21:27:55.768Z",
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -346,7 +348,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:59:38.315Z",
+      "validThrough": "2027-02-20T21:14:30.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +357,7 @@
       "slugByLocale": {
         "it": "terapeuta-dello-sport-terapeuta-dello-sport-psychiatrie-st-gallen-wil",
         "en": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
-        "de": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
+        "de": "sporttherapeutin-sporttherapeut-psgn-wil",
         "fr": "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -380,7 +382,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/sporttherapeutin-sporttherapeut/6d369951-1709-4ebe-bbdc-c64dc092455c",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:37.727Z",
+      "crawledAt": "2026-12-06T21:14:29.685Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -399,13 +401,10 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/sporttherapeutin-sporttherapeut/6d369951-1709-4ebe-bbdc-c64dc092455c",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "sporttherapeutin-sporttherapeut-psgn-wil",
-        "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
-        "sports-therapist-sport-therapist-psychiatrie-st-gallen-wil",
-        "therapeute-sportotherapeute-psychiatrie-st-gallen-wil"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
+        ],
         "it": [
           "sporttherapeutin-sporttherapeut-psgn-wil",
           "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil"
@@ -415,11 +414,14 @@
         ],
         "fr": [
           "therapeute-sportotherapeute-psychiatrie-st-gallen-wil"
-        ],
-        "de": [
-          "sporttherapeutin-sporttherapeut-psgn-wil"
         ]
       },
+      "previousSlugs": [
+        "sporttherapeutin-sporttherapeut-psgn-wil",
+        "sporttherapeutin-sporttherapeut-psychiatrie-st-gallen-wil",
+        "sports-therapist-sport-therapist-psychiatrie-st-gallen-wil",
+        "therapeute-sportotherapeute-psychiatrie-st-gallen-wil"
+      ],
       "firstSeenAt": "2026-10-19T21:17:23.189Z",
       "salaryMin": 81500,
       "salaryMax": 114000,
@@ -436,7 +438,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T21:59:37.727Z",
+      "validThrough": "2027-01-18T21:14:29.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -445,7 +447,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers",
         "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers",
-        "de": "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers",
+        "de": "oberarztin-oberarzt-psgn-pfafers",
         "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -471,7 +473,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt/1c678333-4341-4a17-9859-6b8c536fcad1",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:37.149Z",
+      "crawledAt": "2026-12-06T21:14:29.062Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -490,17 +492,18 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt/1c678333-4341-4a17-9859-6b8c536fcad1",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "oberarztin-oberarzt-psgn-pfafers"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "oberarztin-oberarzt-psgn-pfafers"
-        ],
         "de": [
+          "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers"
+        ],
+        "it": [
           "oberarztin-oberarzt-psgn-pfafers"
         ]
       },
+      "previousSlugs": [
+        "oberarztin-oberarzt-psgn-pfafers",
+        "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers"
+      ],
       "firstSeenAt": "2026-10-29T09:23:02.355Z",
       "salaryMin": 110500,
       "salaryMax": 154000,
@@ -517,7 +520,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:59:37.149Z",
+      "validThrough": "2027-01-27T21:14:29.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -526,7 +529,7 @@
       "slugByLocale": {
         "it": "impiegata-o-di-segreteria-psychiatrie-st-gallen-wil",
         "en": "secretariat-employee-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil",
+        "de": "mitarbeiter-in-sekretariat-psgn-wil",
         "fr": "collaborateur-collaboratrice-au-secretariat-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -551,7 +554,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiter-in-sekretariat/8e8730f9-bafb-4bce-9f41-19428062360a",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:36.547Z",
+      "crawledAt": "2026-12-06T21:14:28.460Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -570,12 +573,10 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiter-in-sekretariat/8e8730f9-bafb-4bce-9f41-19428062360a",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiter-in-sekretariat-psgn-wil",
-        "collaboratore-trice-in-sekretariat-psychiatrie-st-gallen-wil",
-        "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
+        ],
         "it": [
           "mitarbeiter-in-sekretariat-psgn-wil",
           "collaboratore-trice-in-sekretariat-psychiatrie-st-gallen-wil"
@@ -585,11 +586,13 @@
         ],
         "fr": [
           "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
-        ],
-        "de": [
-          "mitarbeiter-in-sekretariat-psgn-wil"
         ]
       },
+      "previousSlugs": [
+        "mitarbeiter-in-sekretariat-psgn-wil",
+        "collaboratore-trice-in-sekretariat-psychiatrie-st-gallen-wil",
+        "mitarbeiter-in-sekretariat-psychiatrie-st-gallen-wil"
+      ],
       "firstSeenAt": "2026-12-03T09:16:39.392Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -606,7 +609,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:59:36.547Z",
+      "validThrough": "2027-03-03T21:14:28.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,7 +618,7 @@
       "slugByLocale": {
         "it": "salute-professionale-psychiatrie-st-gallen-wil",
         "en": "health-professional-psychiatrie-st-gallen-wil",
-        "de": "fachperson-gesundheit-psychiatrie-st-gallen-wil",
+        "de": "fachperson-gesundheit-psgn-wil",
         "fr": "professionnels-de-la-sante-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -641,7 +644,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/fachperson-gesundheit/123f0832-d2ea-43a4-8c5c-17158cdab65e",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:35.963Z",
+      "crawledAt": "2026-12-06T21:14:27.854Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -660,10 +663,10 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/fachperson-gesundheit/123f0832-d2ea-43a4-8c5c-17158cdab65e",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachperson-gesundheit-psgn-wil"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachperson-gesundheit-psychiatrie-st-gallen-wil"
+        ],
         "it": [
           "fachperson-gesundheit-psgn-wil"
         ],
@@ -672,11 +675,12 @@
         ],
         "fr": [
           "fachperson-gesundheit-psgn-wil"
-        ],
-        "de": [
-          "fachperson-gesundheit-psgn-wil"
         ]
       },
+      "previousSlugs": [
+        "fachperson-gesundheit-psgn-wil",
+        "fachperson-gesundheit-psychiatrie-st-gallen-wil"
+      ],
       "firstSeenAt": "2026-11-26T21:28:40.620Z",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -693,7 +697,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:59:35.963Z",
+      "validThrough": "2027-02-25T21:14:27.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -702,7 +706,7 @@
       "slugByLocale": {
         "it": "addetta-o-alla-logistica-psychiatrie-st-gallen-wil",
         "en": "employee-employee-logistics-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiterin-mitarbeiter-logistik-psychiatrie-st-gallen-wil",
+        "de": "mitarbeiterin-mitarbeiter-logistik-psgn-wil",
         "fr": "logistique-des-employes-employes-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -727,7 +731,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiterin-mitarbeiter-logistik/fba864cd-a23b-499d-8418-d3ba910bb22b",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:35.369Z",
+      "crawledAt": "2026-12-06T21:14:27.262Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -746,12 +750,10 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiterin-mitarbeiter-logistik/fba864cd-a23b-499d-8418-d3ba910bb22b",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-logistik-psgn-wil",
-        "mitarbeiterin-addetto-a-alla-logistica-psychiatrie-st-gallen-wil",
-        "mitarbeiterin-mitarbeiter-logistik-psychiatrie-st-gallen-wil"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiterin-mitarbeiter-logistik-psychiatrie-st-gallen-wil"
+        ],
         "it": [
           "mitarbeiterin-mitarbeiter-logistik-psgn-wil",
           "mitarbeiterin-addetto-a-alla-logistica-psychiatrie-st-gallen-wil"
@@ -761,11 +763,13 @@
         ],
         "fr": [
           "mitarbeiterin-mitarbeiter-logistik-psychiatrie-st-gallen-wil"
-        ],
-        "de": [
-          "mitarbeiterin-mitarbeiter-logistik-psgn-wil"
         ]
       },
+      "previousSlugs": [
+        "mitarbeiterin-mitarbeiter-logistik-psgn-wil",
+        "mitarbeiterin-addetto-a-alla-logistica-psychiatrie-st-gallen-wil",
+        "mitarbeiterin-mitarbeiter-logistik-psychiatrie-st-gallen-wil"
+      ],
       "firstSeenAt": "2026-12-03T09:16:38.174Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -782,7 +786,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:59:35.369Z",
+      "validThrough": "2027-03-03T21:14:27.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -791,7 +795,7 @@
       "slugByLocale": {
         "it": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
         "en": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
-        "de": "schreinerin-schreiner-psychiatrie-st-gallen-pfafers",
+        "de": "schreinerin-schreiner-psgn-pfafers",
         "fr": "charpentier-charpentier-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -817,7 +821,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/schreinerin-schreiner/e04d767a-fb02-42f9-b41e-41e6a6c798cf",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:34.782Z",
+      "crawledAt": "2026-12-06T21:14:26.664Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -836,23 +840,24 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/schreinerin-schreiner/e04d767a-fb02-42f9-b41e-41e6a6c798cf",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schreinerin-schreiner-psgn-pfafers"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "schreinerin-schreiner-psychiatrie-st-gallen-pfafers"
+        ],
         "it": [
           "schreinerin-schreiner-psgn-pfafers"
         ],
         "en": [
           "schreinerin-schreiner-psgn-pfafers"
         ],
-        "de": [
-          "schreinerin-schreiner-psgn-pfafers"
-        ],
         "fr": [
           "schreinerin-schreiner-psgn-pfafers"
         ]
       },
+      "previousSlugs": [
+        "schreinerin-schreiner-psgn-pfafers",
+        "schreinerin-schreiner-psychiatrie-st-gallen-pfafers"
+      ],
       "firstSeenAt": "2026-12-03T21:24:20.977Z",
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -869,7 +874,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:59:34.782Z",
+      "validThrough": "2027-03-04T21:14:26.664Z",
       "validThroughSource": "last-observed-window"
     }
   ]

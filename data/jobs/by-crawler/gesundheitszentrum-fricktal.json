@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gesundheitszentrum-fricktal",
-  "assembledAt": "2026-12-05T22:00:18.882Z",
-  "runId": "47570858554",
+  "assembledAt": "2026-12-06T21:17:02.919Z",
+  "runId": "47701911126",
   "jobs": [
     {
       "id": "gesundheitszentrum-fricktal-b5c0a92280ad",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/857/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:14.075Z",
+      "crawledAt": "2026-12-06T21:16:56.407Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T22:00:14.075Z",
+      "validThrough": "2027-01-05T21:16:56.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2222/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:12.096Z",
+      "crawledAt": "2026-12-06T21:16:54.437Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -180,7 +180,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T22:00:12.096Z",
+      "validThrough": "2027-01-05T21:16:54.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -215,7 +215,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/1790/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:10.100Z",
+      "crawledAt": "2026-12-06T21:16:52.408Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -282,7 +282,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:00:10.100Z",
+      "validThrough": "2027-02-20T21:16:52.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -317,7 +317,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2291/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:08.100Z",
+      "crawledAt": "2026-12-06T21:16:50.432Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -374,7 +374,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "diplomato-a-in-assistenza-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
           "diplomato-a-della-professione-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
           "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-2",
           "dipl-nurse-hf-m-f-gesundheitszentrum-fricktal-rheinfelden",
@@ -393,6 +392,7 @@
           "dipl-pflegefachperson-hf-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
           "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
           "dipl-nurse-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+          "diplomato-a-in-assistenza-infermieristica-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
           "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
         ],
         "en": [
@@ -439,30 +439,8 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T22:00:08.100Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q": "AG",
-          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG"
-        },
-        "en": {
-          "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
-          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
-          "dipl-care-professional-hf-40-100-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        },
-        "de": {
-          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q": "AG",
-          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
-          "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        },
-        "fr": {
-          "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0": "AG",
-          "dipl-soins-professionnels-hf-40-100-h-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        }
-      }
+      "validThrough": "2027-01-05T21:16:50.432Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "gesundheitszentrum-fricktal-82420f40f1b1",
@@ -496,7 +474,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2315/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:06.098Z",
+      "crawledAt": "2026-12-06T21:16:48.443Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -563,7 +541,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T22:00:06.098Z",
+      "validThrough": "2027-01-05T21:16:48.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -598,7 +576,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2073/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:04.101Z",
+      "crawledAt": "2026-12-06T21:16:46.403Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -665,20 +643,8 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T22:00:04.101Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "dipl-professionista-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3": "AG",
-          "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        },
-        "en": {
-          "dipl-care-professional-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3": "AG"
-        },
-        "fr": {
-          "dipl-professionnel-de-soins-h-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3": "AG"
-        }
-      }
+      "validThrough": "2027-01-05T21:16:46.403Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "gesundheitszentrum-fricktal-81b2678d02f3",
@@ -712,7 +678,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2341/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:02.089Z",
+      "crawledAt": "2026-12-06T21:16:44.427Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -779,7 +745,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:00:02.089Z",
+      "validThrough": "2027-02-20T21:16:44.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +780,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2134/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:00:00.110Z",
+      "crawledAt": "2026-12-06T21:16:42.438Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -880,7 +846,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:00:00.110Z",
+      "validThrough": "2027-02-20T21:16:42.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -914,7 +880,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2329/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:57.945Z",
+      "crawledAt": "2026-12-06T21:16:40.304Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -968,7 +934,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:57.945Z",
+      "validThrough": "2027-01-05T21:16:40.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1002,7 +968,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2369/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:57.083Z",
+      "crawledAt": "2026-12-06T21:16:39.411Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1087,7 +1053,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:57.083Z",
+      "validThrough": "2027-01-05T21:16:39.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1121,7 +1087,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2437/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:55.100Z",
+      "crawledAt": "2026-12-06T21:16:37.428Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1175,7 +1141,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:55.100Z",
+      "validThrough": "2027-01-05T21:16:37.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1210,7 +1176,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2247/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:53.103Z",
+      "crawledAt": "2026-12-06T21:16:35.427Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1277,7 +1243,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:53.103Z",
+      "validThrough": "2027-01-05T21:16:35.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1312,7 +1278,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2418/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:51.099Z",
+      "crawledAt": "2026-12-06T21:16:33.431Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1418,25 +1384,8 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:51.099Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
-          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
-          "assistente-di-studio-medico-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
-          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uami": "AG",
-          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-89uami": "AG"
-        },
-        "en": {
-          "medical-practice-assistant-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
-          "medical-practice-assistant-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden-1d156a": "AG"
-        },
-        "fr": {
-          "assistant-e-medical-e-au-cabinet-medical-mpa-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
-          "assistant-e-medical-e-am-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        }
-      }
+      "validThrough": "2027-01-05T21:16:33.431Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "gesundheitszentrum-fricktal-ab5b0957ab60",
@@ -1470,7 +1419,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2278/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:49.102Z",
+      "crawledAt": "2026-12-06T21:16:31.435Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1550,20 +1499,8 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:49.102Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG",
-          "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        },
-        "en": {
-          "certified-expert-in-anaesthesia-nursing-m-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        },
-        "fr": {
-          "expert-certifie-en-soins-infirmiers-en-anesthesie-h-f-d-gesundheitszentrum-fricktal-rheinfelden": "AG"
-        }
-      }
+      "validThrough": "2027-01-05T21:16:31.435Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "gesundheitszentrum-fricktal-366373203181",
@@ -1597,7 +1534,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2393/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:47.104Z",
+      "crawledAt": "2026-12-06T21:16:29.425Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1658,7 +1595,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:47.104Z",
+      "validThrough": "2027-01-05T21:16:29.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1693,7 +1630,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2442/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:45.104Z",
+      "crawledAt": "2026-12-06T21:16:27.428Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1756,7 +1693,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-07T21:59:45.104Z",
+      "validThrough": "2027-01-07T21:16:27.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1790,7 +1727,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2443/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:43.100Z",
+      "crawledAt": "2026-12-06T21:16:25.434Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1851,7 +1788,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-14T21:59:43.100Z",
+      "validThrough": "2027-01-15T21:16:25.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1886,7 +1823,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/1861/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:41.111Z",
+      "crawledAt": "2026-12-06T21:16:23.410Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1941,8 +1878,99 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:59:41.111Z",
+      "validThrough": "2027-01-05T21:16:23.410Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-f233a1a05822",
+      "slug": "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slugByLocale": {
+        "de": "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "assistente-ambulatoriale-medico-mpa-afc-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "medical-practice-assistant-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "assistant-e-medical-e-au-cabinet-medical-mpa-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
+      "titleByLocale": {
+        "de": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
+        "it": "Medizinische:r Praxisassistent:in (MPA) CFC (m/w/d)",
+        "en": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
+        "fr": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 23.10.2026\n\nArbeitsort : IAVO Frick\n\nDu schätzt den persönlichen Kontakt zu den Patient:innen und eine individuelle Betreuung ist dir wichtig? Labor, Triage, Sprechstundenassistenz, Infusionen - die Vielfältigkeit des Berufes einer MPA bereitet dir Freude? Du bleibst in hektischen Situationen ruhig? Möchtest du Teil eines wachsenden Verbunds aus modernen Praxen und Mitglied des gesamten GZF-Teams werden? Dann bist du bei uns genau richtig! Wir freuen uns auf deine Verstärkung.\n\n• Du betreust unsere Patientinnen und Patienten vor, während und nach der Untersuchung mit hoher Fachkompetenz und Einfühlungsvermögen\n• Du koordinierst, planst und assistierst die Sprechstunden und bringst dabei deine ausgeprägte organisatorische Stärke ein\n• Du führst eigenständig Blutentnahmen, Laboranalysen, Infusionstherapien sowie weitere Untersuchungen wie EKG, 24h-Blutdruckmessung und Lungenfunktionstests durch\n• Du führst Röntgenbilder durch und gewährleistest dabei eine sorgfältige, sichere und qualitativ hochwertige Bildgebung\n• Du übernimmst administrative Aufgaben, erstellst Abrechnungen nach TARDOC und arbeitest routiniert mit der Praxissoftware Axenita\n• Telefonische Anfragen beantwortest du kompetent und serviceorientiert – stets mit einem freundlichen Auftreten und einem hohen Mass an Kundenorientierung\n\n• Du verfügst über eine abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in EFZ oder eine gleichwertige Qualifikation\n• Du bringst mehrjährige Berufserfahrung im Praxisalltag mit und bleibst auch in unerwarteten Situationen ruhig und souverän\n• Du kommunizierst klar, empathisch und professionell dank deiner sehr guten Deutschkenntnisse in Wort und Schrift\n• Du wirst als offene, herzliche Persönlichkeit wahrgenommen, die gerne im Team arbeitet und ebenso Freude an selbstständigem Arbeit hat\n• Du fühlst dich in einem lebendigen Praxisumfeld wohl, reagierst flexibel auf wechselnde Anforderungen und trägst aktiv zu einem positiven, kollegialen Arbeitsklima bei\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 23.10.2026\n\nArbeitsort : IAVO Frick\n\nDu schätzt den persönlichen Kontakt zu den Patient:innen und eine individuelle Betreuung ist dir wichtig? Labor, Triage, Sprechstundenassistenz, Infusionen - die Vielfältigkeit des Berufes einer MPA bereitet dir Freude? Du bleibst in hektischen Situationen ruhig? Möchtest du Teil eines wachsenden Verbunds aus modernen Praxen und Mitglied des gesamten GZF-Teams werden? Dann bist du bei uns genau richtig! Wir freuen uns auf deine Verstärkung.\n\n• Du betreust unsere Patientinnen und Patienten vor, während und nach der Untersuchung mit hoher Fachkompetenz und Einfühlungsvermögen\n• Du koordinierst, planst und assistierst die Sprechstunden und bringst dabei deine ausgeprägte organisatorische Stärke ein\n• Du führst eigenständig Blutentnahmen, Laboranalysen, Infusionstherapien sowie weitere Untersuchungen wie EKG, 24h-Blutdruckmessung und Lungenfunktionstests durch\n• Du führst Röntgenbilder durch und gewährleistest dabei eine sorgfältige, sichere und qualitativ hochwertige Bildgebung\n• Du übernimmst administrative Aufgaben, erstellst Abrechnungen nach TARDOC und arbeitest routiniert mit der Praxissoftware Axenita\n• Telefonische Anfragen beantwortest du kompetent und serviceorientiert – stets mit einem freundlichen Auftreten und einem hohen Mass an Kundenorientierung\n\n• Du verfügst über eine abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in EFZ oder eine gleichwertige Qualifikation\n• Du bringst mehrjährige Berufserfahrung im Praxisalltag mit und bleibst auch in unerwarteten Situationen ruhig und souverän\n• Du kommunizierst klar, empathisch und professionell dank deiner sehr guten Deutschkenntnisse in Wort und Schrift\n• Du wirst als offene, herzliche Persönlichkeit wahrgenommen, die gerne im Team arbeitet und ebenso Freude an selbstständigem Arbeit hat\n• Du fühlst dich in einem lebendigen Praxisumfeld wohl, reagierst flexibel auf wechselnde Anforderungen und trägst aktiv zu einem positiven, kollegialen Arbeitsklima bei\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Gesundheitszentrum Fricktal AG | online seit : 23.10.2026\n\nArbeitsort : IAVO Frick\n\nDu schätzt den persönlichen Kontakt zu den Patient:innen und eine individuelle Betreuung ist dir wichtig? Labor, Triage, Sprechstundenassistenz, Infusionen - die Vielfältigkeit des Berufes einer MPA bereitet dir Freude? Du bleibst in hektischen Situationen ruhig? Möchtest du Teil eines wachsenden Verbunds aus modernen Praxen und Mitglied des gesamten GZF-Teams werden? Dann bist du bei uns genau richtig! Wir freuen uns auf deine Verstärkung.\n\n• Du betreust unsere Patientinnen und Patienten vor, während und nach der Untersuchung mit hoher Fachkompetenz und Einfühlungsvermögen\n• Du koordinierst, planst und assistierst die Sprechstunden und bringst dabei deine ausgeprägte organisatorische Stärke ein\n• Du führst eigenständig Blutentnahmen, Laboranalysen, Infusionstherapien sowie weitere Untersuchungen wie EKG, 24h-Blutdruckmessung und Lungenfunktionstests durch\n• Du führst Röntgenbilder durch und gewährleistest dabei eine sorgfältige, sichere und qualitativ hochwertige Bildgebung\n• Du übernimmst administrative Aufgaben, erstellst Abrechnungen nach TARDOC und arbeitest routiniert mit der Praxissoftware Axenita\n• Telefonische Anfragen beantwortest du kompetent und serviceorientiert – stets mit einem freundlichen Auftreten und einem hohen Mass an Kundenorientierung\n\n• Du verfügst über eine abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in EFZ oder eine gleichwertige Qualifikation\n• Du bringst mehrjährige Berufserfahrung im Praxisalltag mit und bleibst auch in unerwarteten Situationen ruhig und souverän\n• Du kommunizierst klar, empathisch und professionell dank deiner sehr guten Deutschkenntnisse in Wort und Schrift\n• Du wirst als offene, herzliche Persönlichkeit wahrgenommen, die gerne im Team arbeitet und ebenso Freude an selbstständigem Arbeit hat\n• Du fühlst dich in einem lebendigen Praxisumfeld wohl, reagierst flexibel auf wechselnde Anforderungen und trägst aktiv zu einem positiven, kollegialen Arbeitsklima bei\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Gesundheitszentrum Fricktal AG | online seit : 23.10.2026\n\nArbeitsort : IAVO Frick\n\nDu schätzt den persönlichen Kontakt zu den Patient:innen und eine individuelle Betreuung ist dir wichtig? Labor, Triage, Sprechstundenassistenz, Infusionen - die Vielfältigkeit des Berufes einer MPA bereitet dir Freude? Du bleibst in hektischen Situationen ruhig? Möchtest du Teil eines wachsenden Verbunds aus modernen Praxen und Mitglied des gesamten GZF-Teams werden? Dann bist du bei uns genau richtig! Wir freuen uns auf deine Verstärkung.\n\n• Du betreust unsere Patientinnen und Patienten vor, während und nach der Untersuchung mit hoher Fachkompetenz und Einfühlungsvermögen\n• Du koordinierst, planst und assistierst die Sprechstunden und bringst dabei deine ausgeprägte organisatorische Stärke ein\n• Du führst eigenständig Blutentnahmen, Laboranalysen, Infusionstherapien sowie weitere Untersuchungen wie EKG, 24h-Blutdruckmessung und Lungenfunktionstests durch\n• Du führst Röntgenbilder durch und gewährleistest dabei eine sorgfältige, sichere und qualitativ hochwertige Bildgebung\n• Du übernimmst administrative Aufgaben, erstellst Abrechnungen nach TARDOC und arbeitest routiniert mit der Praxissoftware Axenita\n• Telefonische Anfragen beantwortest du kompetent und serviceorientiert – stets mit einem freundlichen Auftreten und einem hohen Mass an Kundenorientierung\n\n• Du verfügst über eine abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in EFZ oder eine gleichwertige Qualifikation\n• Du bringst mehrjährige Berufserfahrung im Praxisalltag mit und bleibst auch in unerwarteten Situationen ruhig und souverän\n• Du kommunizierst klar, empathisch und professionell dank deiner sehr guten Deutschkenntnisse in Wort und Schrift\n• Du wirst als offene, herzliche Persönlichkeit wahrgenommen, die gerne im Team arbeitet und ebenso Freude an selbstständigem Arbeit hat\n• Du fühlst dich in einem lebendigen Praxisumfeld wohl, reagierst flexibel auf wechselnde Anforderungen und trägst aktiv zu einem positiven, kollegialen Arbeitsklima bei\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Gesundheitszentrum Fricktal AG | online seit : 23.10.2026\n\nArbeitsort : IAVO Frick\n\nDu schätzt den persönlichen Kontakt zu den Patient:innen und eine individuelle Betreuung ist dir wichtig? Labor, Triage, Sprechstundenassistenz, Infusionen - die Vielfältigkeit des Berufes einer MPA bereitet dir Freude? Du bleibst in hektischen Situationen ruhig? Möchtest du Teil eines wachsenden Verbunds aus modernen Praxen und Mitglied des gesamten GZF-Teams werden? Dann bist du bei uns genau richtig! Wir freuen uns auf deine Verstärkung.\n\n• Du betreust unsere Patientinnen und Patienten vor, während und nach der Untersuchung mit hoher Fachkompetenz und Einfühlungsvermögen\n• Du koordinierst, planst und assistierst die Sprechstunden und bringst dabei deine ausgeprägte organisatorische Stärke ein\n• Du führst eigenständig Blutentnahmen, Laboranalysen, Infusionstherapien sowie weitere Untersuchungen wie EKG, 24h-Blutdruckmessung und Lungenfunktionstests durch\n• Du führst Röntgenbilder durch und gewährleistest dabei eine sorgfältige, sichere und qualitativ hochwertige Bildgebung\n• Du übernimmst administrative Aufgaben, erstellst Abrechnungen nach TARDOC und arbeitest routiniert mit der Praxissoftware Axenita\n• Telefonische Anfragen beantwortest du kompetent und serviceorientiert – stets mit einem freundlichen Auftreten und einem hohen Mass an Kundenorientierung\n\n• Du verfügst über eine abgeschlossene Ausbildung als Medizinische:r Praxisassistent:in EFZ oder eine gleichwertige Qualifikation\n• Du bringst mehrjährige Berufserfahrung im Praxisalltag mit und bleibst auch in unerwarteten Situationen ruhig und souverän\n• Du kommunizierst klar, empathisch und professionell dank deiner sehr guten Deutschkenntnisse in Wort und Schrift\n• Du wirst als offene, herzliche Persönlichkeit wahrgenommen, die gerne im Team arbeitet und ebenso Freude an selbstständigem Arbeit hat\n• Du fühlst dich in einem lebendigen Praxisumfeld wohl, reagierst flexibel auf wechselnde Anforderungen und trägst aktiv zu einem positiven, kollegialen Arbeitsklima bei\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2148/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:16:21.435Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2148/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-05T21:16:21.435Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-23T23:40:56.813Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-b4a471395959",
@@ -1976,7 +2004,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2446/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:37.081Z",
+      "crawledAt": "2026-12-06T21:16:19.424Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2038,7 +2066,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T21:59:37.081Z",
+      "validThrough": "2027-01-26T21:16:19.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2073,7 +2101,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2451/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:35.109Z",
+      "crawledAt": "2026-12-06T21:16:17.414Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2133,8 +2161,99 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-24T21:59:35.109Z",
+      "validThrough": "2027-01-25T21:16:17.414Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-c250bb95783f",
+      "slug": "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slugByLocale": {
+        "de": "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "esperto-certificato-in-infermieristica-di-anestesia-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "certified-expert-in-anaesthesia-nursing-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "expert-certifie-en-soins-infirmiers-en-anesthesie-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
+      "titleByLocale": {
+        "de": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
+        "it": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
+        "en": "Dipl. Expert:in Anästhesiepflege (m/w/d)",
+        "fr": "Dipl. Expert:in Anästhesiepflege (m/w/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Gesundheitszentrum Fricktal AG | online seit : 03.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nUnser herzliches, rund 28‑köpfiges Pflegeteam gibt jeden Tag sein Bestes für eine optimale perioperative Versorgung – und vielleicht bald mit dir an unserer Seite. Du schätzt die Zusammenarbeit über Fachgrenzen hinweg, denkst gerne vernetzt und fühlst dich dort wohl, wo an zwei modernen Standorten mit topaktueller Infrastruktur echte Abwechslung entsteht? Dann könnten wir perfekt zueinander passen. Wir freuen uns sehr darauf, dich kennenzulernen und gemeinsam weiterzuwachsen.\n\n• Du führst Anästhesien (Regional- & Vollnarkosen) eigenständig durch bzw. überwachst diese\n• Du betreust Patientinnen und Patienten kompetent während des gesamten perioperativen Prozesses\n• Du assistierst bei ärztlich geleiteten Anästhesien und setzt medizinische Verordnungen sicher um\n• Du bereitest Materialien, Geräte und Medikamente fachgerecht vor und stellst deren Funktionsfähigkeit sicher\n• Du stellst einen reibungslosen Ablauf des OP-Programms sicher und hältst Qualitätsstandards ein\n\n• Du hast die Ausbildung zur Dipl. Expertin / zum Dipl. Experten Anästhesiepflege NDS HF (CH Anerkennung vorausgesetzt)\n• Du verfügst über aktuelles Fachwissen und idealerweise Erfahrung in verschiedenen anästhesiologischen Bereichen\n• Du arbeitest selbstständig, verantwortungsbewusst, exakt und behältst in anspruchsvollen Situationen die Ruhe\n• Du bist belastbar, flexibel und schätzt die interdisziplinäre Zusammenarbeit\n• Du gehst einfühlsam und professionell mit Patientinnen und Patienten um und kommunizierst klar im Team\n• Du bringst Engagement sowie eine strukturierte, vorausschauende Arbeitsweise mit\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2193/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:16:15.405Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2193/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-expert-in-anasthesiepflege-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-05T21:16:15.405Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-10T23:05:35.604Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-c17aca429664",
@@ -2167,7 +2286,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2457/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:31.101Z",
+      "crawledAt": "2026-12-06T21:16:13.411Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2227,7 +2346,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:59:31.101Z",
+      "validThrough": "2027-01-21T21:16:13.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2261,7 +2380,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2444/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:29.104Z",
+      "crawledAt": "2026-12-06T21:16:11.418Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2321,7 +2440,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-11T21:59:29.104Z",
+      "validThrough": "2027-01-12T21:16:11.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2356,7 +2475,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2394/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:27.084Z",
+      "crawledAt": "2026-12-06T21:16:09.428Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2419,8 +2538,100 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-12T21:59:27.084Z",
+      "validThrough": "2027-01-12T21:16:09.428Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-8cc6ec264747",
+      "slug": "dipl-professionista-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
+      "slugByLocale": {
+        "de": "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "dipl-professionista-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
+        "en": "dipl-care-professional-m-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3",
+        "fr": "dipl-professionnel-de-soins-h-f-d-gesundheitszentrum-fricktal-rheinfelden-c1a4d3"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Dipl. Pflegefachperson (w/m/d)",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachperson (w/m/d)",
+        "it": "Dipl. Pflegefachperson (w/m/d)",
+        "en": "Dipl. Pflegefachperson (w/m/d)",
+        "fr": "Dipl. Pflegefachperson (w/m/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 13.11.2026\n\nArbeitsort : GZF Laufenburg\n\nIn der Seora – Leben im Alter an den beiden Standorten in Laufenburg und Rheinfelden stehen die Bedürfnisse sowie die Selbst- und Mitbestimmung unserer Bewohner:innen im Zentrum. In deinem Seora Team arbeiten Kolleg:innen aus verschiedenen Berufsgruppen – Pflegende, Mitarbeitende der Aktivierung und des Bewohnerservices – respektvoll und auf Augenhöhe zusammen. Gemeinsam sorgt ihr dafür, dass unsere Bewohner:innen in einer familiären Atmosphäre persönlich und herzlich betreut werden – immer unter Berücksichtigung ihrer individuellen Bedürfnisse und Lebensgeschichte. Dank der unmittelbaren Nähe zum Akutspital ist an beiden Standorten rund um die Uhr für qualifizierte ärztliche Hilfe und medizinische Betreuung gesorgt und die interdisziplinäre Zusammenarbeit u.a. mit Case Management und Physiotherapie wird täglich gelebt. Seora ist ein Teil des GZF.\n\n• Du pflegst und betreust unsere Bewohner:innen individuell und gehst auf deren Bedürfnisse und Wünsche ein\n• Du übernimmst die Verantwortung für den dir zugeteilten Bereich\n• Du führst selbständig und verantwortungsbewusst die Pflegedokumentationen durch\n• Du hilfst und unterstützt unsere Lernenden bei deren Aufgaben\n\n• Du hast eine Ausbildung als Dipl. Pflegefachperson und bringst von Vorteil einige Jahre Berufserfahrung mit\n• Du hast Freude im Umgang mit älteren und dementen Menschen\n• Du arbeitest gerne selbständig und fühlst dich wohl im Team\n• Bereitschaft zur Schichtarbeit und Wochenenddienst, jedoch keine Nachtwache\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 13.11.2026\n\nArbeitsort : GZF Laufenburg\n\nIn der Seora – Leben im Alter an den beiden Standorten in Laufenburg und Rheinfelden stehen die Bedürfnisse sowie die Selbst- und Mitbestimmung unserer Bewohner:innen im Zentrum. In deinem Seora Team arbeiten Kolleg:innen aus verschiedenen Berufsgruppen – Pflegende, Mitarbeitende der Aktivierung und des Bewohnerservices – respektvoll und auf Augenhöhe zusammen. Gemeinsam sorgt ihr dafür, dass unsere Bewohner:innen in einer familiären Atmosphäre persönlich und herzlich betreut werden – immer unter Berücksichtigung ihrer individuellen Bedürfnisse und Lebensgeschichte. Dank der unmittelbaren Nähe zum Akutspital ist an beiden Standorten rund um die Uhr für qualifizierte ärztliche Hilfe und medizinische Betreuung gesorgt und die interdisziplinäre Zusammenarbeit u.a. mit Case Management und Physiotherapie wird täglich gelebt. Seora ist ein Teil des GZF.\n\n• Du pflegst und betreust unsere Bewohner:innen individuell und gehst auf deren Bedürfnisse und Wünsche ein\n• Du übernimmst die Verantwortung für den dir zugeteilten Bereich\n• Du führst selbständig und verantwortungsbewusst die Pflegedokumentationen durch\n• Du hilfst und unterstützt unsere Lernenden bei deren Aufgaben\n\n• Du hast eine Ausbildung als Dipl. Pflegefachperson und bringst von Vorteil einige Jahre Berufserfahrung mit\n• Du hast Freude im Umgang mit älteren und dementen Menschen\n• Du arbeitest gerne selbständig und fühlst dich wohl im Team\n• Bereitschaft zur Schichtarbeit und Wochenenddienst, jedoch keine Nachtwache\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Gesundheitszentrum Fricktal AG | online seit : 13.11.2026\n\nArbeitsort : GZF Laufenburg\n\nIn der Seora – Leben im Alter an den beiden Standorten in Laufenburg und Rheinfelden stehen die Bedürfnisse sowie die Selbst- und Mitbestimmung unserer Bewohner:innen im Zentrum. In deinem Seora Team arbeiten Kolleg:innen aus verschiedenen Berufsgruppen – Pflegende, Mitarbeitende der Aktivierung und des Bewohnerservices – respektvoll und auf Augenhöhe zusammen. Gemeinsam sorgt ihr dafür, dass unsere Bewohner:innen in einer familiären Atmosphäre persönlich und herzlich betreut werden – immer unter Berücksichtigung ihrer individuellen Bedürfnisse und Lebensgeschichte. Dank der unmittelbaren Nähe zum Akutspital ist an beiden Standorten rund um die Uhr für qualifizierte ärztliche Hilfe und medizinische Betreuung gesorgt und die interdisziplinäre Zusammenarbeit u.a. mit Case Management und Physiotherapie wird täglich gelebt. Seora ist ein Teil des GZF.\n\n• Du pflegst und betreust unsere Bewohner:innen individuell und gehst auf deren Bedürfnisse und Wünsche ein\n• Du übernimmst die Verantwortung für den dir zugeteilten Bereich\n• Du führst selbständig und verantwortungsbewusst die Pflegedokumentationen durch\n• Du hilfst und unterstützt unsere Lernenden bei deren Aufgaben\n\n• Du hast eine Ausbildung als Dipl. Pflegefachperson und bringst von Vorteil einige Jahre Berufserfahrung mit\n• Du hast Freude im Umgang mit älteren und dementen Menschen\n• Du arbeitest gerne selbständig und fühlst dich wohl im Team\n• Bereitschaft zur Schichtarbeit und Wochenenddienst, jedoch keine Nachtwache\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Gesundheitszentrum Fricktal AG | online seit : 13.11.2026\n\nArbeitsort : GZF Laufenburg\n\nIn der Seora – Leben im Alter an den beiden Standorten in Laufenburg und Rheinfelden stehen die Bedürfnisse sowie die Selbst- und Mitbestimmung unserer Bewohner:innen im Zentrum. In deinem Seora Team arbeiten Kolleg:innen aus verschiedenen Berufsgruppen – Pflegende, Mitarbeitende der Aktivierung und des Bewohnerservices – respektvoll und auf Augenhöhe zusammen. Gemeinsam sorgt ihr dafür, dass unsere Bewohner:innen in einer familiären Atmosphäre persönlich und herzlich betreut werden – immer unter Berücksichtigung ihrer individuellen Bedürfnisse und Lebensgeschichte. Dank der unmittelbaren Nähe zum Akutspital ist an beiden Standorten rund um die Uhr für qualifizierte ärztliche Hilfe und medizinische Betreuung gesorgt und die interdisziplinäre Zusammenarbeit u.a. mit Case Management und Physiotherapie wird täglich gelebt. Seora ist ein Teil des GZF.\n\n• Du pflegst und betreust unsere Bewohner:innen individuell und gehst auf deren Bedürfnisse und Wünsche ein\n• Du übernimmst die Verantwortung für den dir zugeteilten Bereich\n• Du führst selbständig und verantwortungsbewusst die Pflegedokumentationen durch\n• Du hilfst und unterstützt unsere Lernenden bei deren Aufgaben\n\n• Du hast eine Ausbildung als Dipl. Pflegefachperson und bringst von Vorteil einige Jahre Berufserfahrung mit\n• Du hast Freude im Umgang mit älteren und dementen Menschen\n• Du arbeitest gerne selbständig und fühlst dich wohl im Team\n• Bereitschaft zur Schichtarbeit und Wochenenddienst, jedoch keine Nachtwache\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Gesundheitszentrum Fricktal AG | online seit : 13.11.2026\n\nArbeitsort : GZF Laufenburg\n\nIn der Seora – Leben im Alter an den beiden Standorten in Laufenburg und Rheinfelden stehen die Bedürfnisse sowie die Selbst- und Mitbestimmung unserer Bewohner:innen im Zentrum. In deinem Seora Team arbeiten Kolleg:innen aus verschiedenen Berufsgruppen – Pflegende, Mitarbeitende der Aktivierung und des Bewohnerservices – respektvoll und auf Augenhöhe zusammen. Gemeinsam sorgt ihr dafür, dass unsere Bewohner:innen in einer familiären Atmosphäre persönlich und herzlich betreut werden – immer unter Berücksichtigung ihrer individuellen Bedürfnisse und Lebensgeschichte. Dank der unmittelbaren Nähe zum Akutspital ist an beiden Standorten rund um die Uhr für qualifizierte ärztliche Hilfe und medizinische Betreuung gesorgt und die interdisziplinäre Zusammenarbeit u.a. mit Case Management und Physiotherapie wird täglich gelebt. Seora ist ein Teil des GZF.\n\n• Du pflegst und betreust unsere Bewohner:innen individuell und gehst auf deren Bedürfnisse und Wünsche ein\n• Du übernimmst die Verantwortung für den dir zugeteilten Bereich\n• Du führst selbständig und verantwortungsbewusst die Pflegedokumentationen durch\n• Du hilfst und unterstützt unsere Lernenden bei deren Aufgaben\n\n• Du hast eine Ausbildung als Dipl. Pflegefachperson und bringst von Vorteil einige Jahre Berufserfahrung mit\n• Du hast Freude im Umgang mit älteren und dementen Menschen\n• Du arbeitest gerne selbständig und fühlst dich wohl im Team\n• Bereitschaft zur Schichtarbeit und Wochenenddienst, jedoch keine Nachtwache\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2478/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:16:07.432Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "department": "Pflegeheim 3. OG",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2478/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-w-m-d-gesundheitszentrum-fricktal-rheinfelden"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-05T21:16:07.432Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-29T21:18:21.536Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-9042ebbbfab4",
@@ -2454,7 +2665,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2447/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:23.118Z",
+      "crawledAt": "2026-12-06T21:16:05.428Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2514,7 +2725,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-12T21:59:23.118Z",
+      "validThrough": "2027-01-12T21:16:05.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2548,7 +2759,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2511/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:20.963Z",
+      "crawledAt": "2026-12-06T21:16:03.337Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2608,8 +2819,103 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T21:59:20.963Z",
+      "validThrough": "2027-02-20T21:16:03.337Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-faf89d617985",
+      "slug": "assistente-di-studio-medico-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slugByLocale": {
+        "de": "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "assistente-di-studio-medico-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "medical-practice-assistant-mpa-efz-m-f-d-gesundheitszentrum-fricktal-rheinfelden-1d156a",
+        "fr": "assistant-e-medical-e-am-cfc-h-f-d-gesundheitszentrum-fricktal-rheinfelden"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
+      "titleByLocale": {
+        "de": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
+        "it": "Medizinische:r Praxisassistent:in (MPA) CFC (m/w/d)",
+        "en": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)",
+        "fr": "Medizinische:r Praxisassistent:in (MPA) EFZ (m/w/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 23.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu möchtest eine wichtige Rolle als Bindeglied zwischen Patient:innen und den Ärzt:innen einnehmen, um eine optimale Betreuung und Unterstützung zu gewährleisten? Du hast Freude am Kontakt mit Patient:innen und du hast zudem ausgewiesene Stärken im organisatorischen und administrativen Bereich? Dir ist die Arbeit in einem familiären Umfeld wichtig und die spannende Tätigkeit in verschiedenen Fachgebieten empfindest du als willkommene Abwechslung? Dann bewirb dich jetzt und werde Teil unseres Teams. Wir freuen uns auf deine Verstärkung!\n\n• Du empfängst unsere Patient:innen freundlich und professionell, koordinierst die ambulante Sprechstunde und bereitest diese vor\n• Du berätst bei telefonischen Anfragen kompetent, empathisch und mit einer ausgeprägten Patientenorientierung\n• Du übernimmst patientenbezogene administrative Aufgaben mit Sorgfalt und Organisationstalent\n• Du unterstützt unsere Ärzt:innen bei administrativen Belangen in den Fachbereichen Nephrologie, Hämatologie und Akutgeriatrie\n• Du planst die Blutentnahmen und führst diese selbständig und routiniert durch\n\n• Du besitzt eine abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ und verfügst über mehrjährige Arbeitserfahrung im Gesundheitswesen\n• Du hast sehr gute Deutschkenntnisse und bist dir gewohnt, in Wort und Schrift adressatengerecht zu kommunizieren\n• Du hast Freude am Kontakt mit Patient:innen sowie an administrativen und organisatorischen Arbeiten\n• Du bist ein Organisationstalent mit einem hohen Qualitätsbewusstsein und Teamgeist\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 23.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu möchtest eine wichtige Rolle als Bindeglied zwischen Patient:innen und den Ärzt:innen einnehmen, um eine optimale Betreuung und Unterstützung zu gewährleisten? Du hast Freude am Kontakt mit Patient:innen und du hast zudem ausgewiesene Stärken im organisatorischen und administrativen Bereich? Dir ist die Arbeit in einem familiären Umfeld wichtig und die spannende Tätigkeit in verschiedenen Fachgebieten empfindest du als willkommene Abwechslung? Dann bewirb dich jetzt und werde Teil unseres Teams. Wir freuen uns auf deine Verstärkung!\n\n• Du empfängst unsere Patient:innen freundlich und professionell, koordinierst die ambulante Sprechstunde und bereitest diese vor\n• Du berätst bei telefonischen Anfragen kompetent, empathisch und mit einer ausgeprägten Patientenorientierung\n• Du übernimmst patientenbezogene administrative Aufgaben mit Sorgfalt und Organisationstalent\n• Du unterstützt unsere Ärzt:innen bei administrativen Belangen in den Fachbereichen Nephrologie, Hämatologie und Akutgeriatrie\n• Du planst die Blutentnahmen und führst diese selbständig und routiniert durch\n\n• Du besitzt eine abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ und verfügst über mehrjährige Arbeitserfahrung im Gesundheitswesen\n• Du hast sehr gute Deutschkenntnisse und bist dir gewohnt, in Wort und Schrift adressatengerecht zu kommunizieren\n• Du hast Freude am Kontakt mit Patient:innen sowie an administrativen und organisatorischen Arbeiten\n• Du bist ein Organisationstalent mit einem hohen Qualitätsbewusstsein und Teamgeist\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Gesundheitszentrum Fricktal AG | online seit : 23.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu möchtest eine wichtige Rolle als Bindeglied zwischen Patient:innen und den Ärzt:innen einnehmen, um eine optimale Betreuung und Unterstützung zu gewährleisten? Du hast Freude am Kontakt mit Patient:innen und du hast zudem ausgewiesene Stärken im organisatorischen und administrativen Bereich? Dir ist die Arbeit in einem familiären Umfeld wichtig und die spannende Tätigkeit in verschiedenen Fachgebieten empfindest du als willkommene Abwechslung? Dann bewirb dich jetzt und werde Teil unseres Teams. Wir freuen uns auf deine Verstärkung!\n\n• Du empfängst unsere Patient:innen freundlich und professionell, koordinierst die ambulante Sprechstunde und bereitest diese vor\n• Du berätst bei telefonischen Anfragen kompetent, empathisch und mit einer ausgeprägten Patientenorientierung\n• Du übernimmst patientenbezogene administrative Aufgaben mit Sorgfalt und Organisationstalent\n• Du unterstützt unsere Ärzt:innen bei administrativen Belangen in den Fachbereichen Nephrologie, Hämatologie und Akutgeriatrie\n• Du planst die Blutentnahmen und führst diese selbständig und routiniert durch\n\n• Du besitzt eine abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ und verfügst über mehrjährige Arbeitserfahrung im Gesundheitswesen\n• Du hast sehr gute Deutschkenntnisse und bist dir gewohnt, in Wort und Schrift adressatengerecht zu kommunizieren\n• Du hast Freude am Kontakt mit Patient:innen sowie an administrativen und organisatorischen Arbeiten\n• Du bist ein Organisationstalent mit einem hohen Qualitätsbewusstsein und Teamgeist\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Gesundheitszentrum Fricktal AG | online seit : 23.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu möchtest eine wichtige Rolle als Bindeglied zwischen Patient:innen und den Ärzt:innen einnehmen, um eine optimale Betreuung und Unterstützung zu gewährleisten? Du hast Freude am Kontakt mit Patient:innen und du hast zudem ausgewiesene Stärken im organisatorischen und administrativen Bereich? Dir ist die Arbeit in einem familiären Umfeld wichtig und die spannende Tätigkeit in verschiedenen Fachgebieten empfindest du als willkommene Abwechslung? Dann bewirb dich jetzt und werde Teil unseres Teams. Wir freuen uns auf deine Verstärkung!\n\n• Du empfängst unsere Patient:innen freundlich und professionell, koordinierst die ambulante Sprechstunde und bereitest diese vor\n• Du berätst bei telefonischen Anfragen kompetent, empathisch und mit einer ausgeprägten Patientenorientierung\n• Du übernimmst patientenbezogene administrative Aufgaben mit Sorgfalt und Organisationstalent\n• Du unterstützt unsere Ärzt:innen bei administrativen Belangen in den Fachbereichen Nephrologie, Hämatologie und Akutgeriatrie\n• Du planst die Blutentnahmen und führst diese selbständig und routiniert durch\n\n• Du besitzt eine abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ und verfügst über mehrjährige Arbeitserfahrung im Gesundheitswesen\n• Du hast sehr gute Deutschkenntnisse und bist dir gewohnt, in Wort und Schrift adressatengerecht zu kommunizieren\n• Du hast Freude am Kontakt mit Patient:innen sowie an administrativen und organisatorischen Arbeiten\n• Du bist ein Organisationstalent mit einem hohen Qualitätsbewusstsein und Teamgeist\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Gesundheitszentrum Fricktal AG | online seit : 23.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu möchtest eine wichtige Rolle als Bindeglied zwischen Patient:innen und den Ärzt:innen einnehmen, um eine optimale Betreuung und Unterstützung zu gewährleisten? Du hast Freude am Kontakt mit Patient:innen und du hast zudem ausgewiesene Stärken im organisatorischen und administrativen Bereich? Dir ist die Arbeit in einem familiären Umfeld wichtig und die spannende Tätigkeit in verschiedenen Fachgebieten empfindest du als willkommene Abwechslung? Dann bewirb dich jetzt und werde Teil unseres Teams. Wir freuen uns auf deine Verstärkung!\n\n• Du empfängst unsere Patient:innen freundlich und professionell, koordinierst die ambulante Sprechstunde und bereitest diese vor\n• Du berätst bei telefonischen Anfragen kompetent, empathisch und mit einer ausgeprägten Patientenorientierung\n• Du übernimmst patientenbezogene administrative Aufgaben mit Sorgfalt und Organisationstalent\n• Du unterstützt unsere Ärzt:innen bei administrativen Belangen in den Fachbereichen Nephrologie, Hämatologie und Akutgeriatrie\n• Du planst die Blutentnahmen und führst diese selbständig und routiniert durch\n\n• Du besitzt eine abgeschlossene Ausbildung als Medizinische Praxisassistentin EFZ und verfügst über mehrjährige Arbeitserfahrung im Gesundheitswesen\n• Du hast sehr gute Deutschkenntnisse und bist dir gewohnt, in Wort und Schrift adressatengerecht zu kommunizieren\n• Du hast Freude am Kontakt mit Patient:innen sowie an administrativen und organisatorischen Arbeiten\n• Du bist ein Organisationstalent mit einem hohen Qualitätsbewusstsein und Teamgeist\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2426/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:16:02.492Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2426/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uami",
+          "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-89uami"
+        ]
+      },
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89uami",
+        "medizinische-r-praxisassistent-in-mpa-efz-m-w-d-gesundheitszentrum-fricktal-89uami"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-05T21:16:02.492Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-23T23:40:56.813Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-fa8dfaf86a33",
@@ -2643,7 +2949,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2489/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:18.114Z",
+      "crawledAt": "2026-12-06T21:16:01.313Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2703,8 +3009,196 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T21:59:18.114Z",
+      "validThrough": "2027-02-24T21:16:01.313Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-3c84488378bc",
+      "slug": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+      "slugByLocale": {
+        "de": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "dipl-cura-professionale-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "en": "dipl-care-professional-hf-m-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0",
+        "fr": "dipl-soins-professionnels-hf-h-f-d-gesundheitszentrum-fricktal-rheinfelden-ed6af0"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Dipl. Pflegefachperson HF (m/w/d)",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachperson HF (m/w/d)",
+        "it": "Dipl. Pflegefachperson HF (m/w/d)",
+        "en": "Dipl. Pflegefachperson HF (m/w/d)",
+        "fr": "Dipl. Pflegefachperson HF (m/w/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nDu pflegst ältere Menschen mit viel Herzblut und arbeitest mit Freude in einem interdisziplinären Team? Dann bist du bei uns genau richtig – unser Pflegeteam freut sich auf deine Verstärkung!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt anhand vom Konzept der Akutgeriatrie\n• Du arbeitetest gerne auf Augenhöhe im intra- und interprofessionellem Team\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nDu pflegst ältere Menschen mit viel Herzblut und arbeitest mit Freude in einem interdisziplinären Team? Dann bist du bei uns genau richtig – unser Pflegeteam freut sich auf deine Verstärkung!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt anhand vom Konzept der Akutgeriatrie\n• Du arbeitetest gerne auf Augenhöhe im intra- und interprofessionellem Team\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nDu pflegst ältere Menschen mit viel Herzblut und arbeitest mit Freude in einem interdisziplinären Team? Dann bist du bei uns genau richtig – unser Pflegeteam freut sich auf deine Verstärkung!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt anhand vom Konzept der Akutgeriatrie\n• Du arbeitetest gerne auf Augenhöhe im intra- und interprofessionellem Team\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nDu pflegst ältere Menschen mit viel Herzblut und arbeitest mit Freude in einem interdisziplinären Team? Dann bist du bei uns genau richtig – unser Pflegeteam freut sich auf deine Verstärkung!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt anhand vom Konzept der Akutgeriatrie\n• Du arbeitetest gerne auf Augenhöhe im intra- und interprofessionellem Team\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nDu pflegst ältere Menschen mit viel Herzblut und arbeitest mit Freude in einem interdisziplinären Team? Dann bist du bei uns genau richtig – unser Pflegeteam freut sich auf deine Verstärkung!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt anhand vom Konzept der Akutgeriatrie\n• Du arbeitetest gerne auf Augenhöhe im intra- und interprofessionellem Team\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2392/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:16:00.286Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2392/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden-89ua1q"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-05T21:16:00.286Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-02T13:36:29.491Z"
+    },
+    {
+      "id": "gesundheitszentrum-fricktal-94e2c29f99f7",
+      "slug": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+      "slugByLocale": {
+        "de": "dipl-pflegefachperson-hf-40-100-m-w-d-gesundheitszentrum-fricktal-rheinfelden",
+        "en": "dipl-care-professional-hf-40-100-m-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "fr": "dipl-soins-professionnels-hf-40-100-h-f-d-gesundheitszentrum-fricktal-rheinfelden",
+        "it": "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      },
+      "company": "Gesundheitszentrum Fricktal",
+      "companyKey": "gesundheitszentrum-fricktal",
+      "companyDomain": "gzf.ch",
+      "title": "Dipl. Pflegefachperson HF (m/w/d)",
+      "titleByLocale": {
+        "de": "Dipl. Pflegefachperson HF (m/w/d)",
+        "it": "Dipl. Pflegefachperson HF (m/w/d)",
+        "en": "Dipl. Pflegefachperson HF (m/w/d)",
+        "fr": "Dipl. Pflegefachperson HF (m/w/d)"
+      },
+      "description": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu arbeitest mit Freude auf einer lebhaften, interdisziplinären Abteilung? Dann bist du bei uns genau richtig – wir betreuen vorwiegend Patient:innen aus den Disziplinen Medizin und Viszeralchirurgie. Auf deine Verstärkung freuen wir uns!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• Eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• Einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+      "descriptionByLocale": {
+        "de": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu arbeitest mit Freude auf einer lebhaften, interdisziplinären Abteilung? Dann bist du bei uns genau richtig – wir betreuen vorwiegend Patient:innen aus den Disziplinen Medizin und Viszeralchirurgie. Auf deine Verstärkung freuen wir uns!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• Eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• Einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "it": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu arbeitest mit Freude auf einer lebhaften, interdisziplinären Abteilung? Dann bist du bei uns genau richtig – wir betreuen vorwiegend Patient:innen aus den Disziplinen Medizin und Viszeralchirurgie. Auf deine Verstärkung freuen wir uns!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• Eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• Einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "en": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu arbeitest mit Freude auf einer lebhaften, interdisziplinären Abteilung? Dann bist du bei uns genau richtig – wir betreuen vorwiegend Patient:innen aus den Disziplinen Medizin und Viszeralchirurgie. Auf deine Verstärkung freuen wir uns!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• Eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• Einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück",
+        "fr": "Gesundheitszentrum Fricktal AG | online seit : 27.11.2026\n\nArbeitsort : GZF Rheinfelden\n\nDu arbeitest mit Freude auf einer lebhaften, interdisziplinären Abteilung? Dann bist du bei uns genau richtig – wir betreuen vorwiegend Patient:innen aus den Disziplinen Medizin und Viszeralchirurgie. Auf deine Verstärkung freuen wir uns!\n\n• Du übernimmst gerne die Verantwortung und Organisation einer Pflegegruppe\n• Du versorgst Patientinnen und Patienten täglich zu deren Bedürfnissen, welche für dich an erster Stelle stehen\n• Du gewährleistest einen vollständigen Pflegeprozess von Eintritt bis Austritt\n• Du bist mitverantwortlich für eine hochstehende Pflegequalität und die Erreichung der Abteilungsziele\n\n• Eine abgeschlossene Berufsausbildung als Dipl. Pflegefachperson HF oder äquivalent (DN II / Gesundheits- und Krankenpflege etc.)\n• Berufserfahrung im Akutbereich ist von Vorteil\n• Einen hohen Dienstleistungsgedanken, sowie eine zuverlässige, sorgfältige und selbstständige Arbeitsweise, verbunden mit Teamgeist und Organisationstalent\n\nhttp://www.gzf.ch\n\nIch bin interessiert und möchte mich bewerben\n\nZurück"
+      },
+      "needsRetranslation": true,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://recruitingapp-2924.umantis.com/Vacancies/2454/Description/1",
+      "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:15:59.256Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "department": "GZF Pflegedienst",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2924.umantis.com/Vacancies/2454/Application/CheckLogin/1",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-m-w-d-gesundheitszentrum-fricktal-rheinfelden"
+      ],
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Gesundheitszentrum Fricktal",
+        "streetAddress": "Riburgerstrasse 12",
+        "postalCode": "4310",
+        "addressLocality": "Rheinfelden",
+        "addressRegion": "AG",
+        "checkedAt": "2026-10-31T20:48:52.002Z",
+        "streetAddressSource": "zefix-registry"
+      },
+      "streetAddress": "Riburgerstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-01-05T21:15:59.256Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-02T13:36:29.491Z"
     },
     {
       "id": "gesundheitszentrum-fricktal-b860758604e3",
@@ -2738,7 +3232,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2219/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:15.221Z",
+      "crawledAt": "2026-12-06T21:15:58.233Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2792,7 +3286,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T21:59:15.221Z",
+      "validThrough": "2027-02-20T21:15:58.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2827,7 +3321,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2480/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:14.350Z",
+      "crawledAt": "2026-12-06T21:15:57.208Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2889,7 +3383,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T21:59:14.350Z",
+      "validThrough": "2027-02-08T21:15:57.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2923,7 +3417,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2483/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:13.519Z",
+      "crawledAt": "2026-12-06T21:15:56.187Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2983,7 +3477,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-27T21:59:13.519Z",
+      "validThrough": "2027-01-27T21:15:56.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3018,7 +3512,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2518/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:12.476Z",
+      "crawledAt": "2026-12-06T21:15:55.167Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3078,7 +3572,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:59:12.476Z",
+      "validThrough": "2027-03-03T21:15:55.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3112,7 +3606,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2535/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:11.477Z",
+      "crawledAt": "2026-12-06T21:15:54.056Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3172,7 +3666,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:59:11.477Z",
+      "validThrough": "2027-03-03T21:15:54.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3206,7 +3700,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2120/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:10.478Z",
+      "crawledAt": "2026-12-06T21:15:53.036Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3272,7 +3766,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T21:59:10.478Z",
+      "validThrough": "2027-02-20T21:15:53.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3306,7 +3800,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2529/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:09.464Z",
+      "crawledAt": "2026-12-06T21:15:52.032Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3367,7 +3861,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:59:09.464Z",
+      "validThrough": "2027-03-03T21:15:52.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3402,7 +3896,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2458/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:08.595Z",
+      "crawledAt": "2026-12-06T21:15:51.150Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3463,7 +3957,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:59:08.595Z",
+      "validThrough": "2027-03-03T21:15:51.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3498,7 +3992,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2513/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:07.753Z",
+      "crawledAt": "2026-12-06T21:15:50.266Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3558,7 +4052,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:59:07.753Z",
+      "validThrough": "2027-03-03T21:15:50.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3593,7 +4087,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2530/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:06.871Z",
+      "crawledAt": "2026-12-06T21:15:49.362Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3653,7 +4147,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-17T21:59:06.871Z",
+      "validThrough": "2027-01-18T21:15:49.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3687,7 +4181,7 @@
       "url": "https://recruitingapp-2924.umantis.com/Vacancies/2539/Description/1",
       "source": "Gesundheitszentrum Fricktal Dedicated Parser (Umantis listing tenant 2924)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:59:06.024Z",
+      "crawledAt": "2026-12-06T21:15:48.504Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3747,7 +4241,7 @@
       },
       "streetAddress": "Riburgerstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:59:06.024Z",
+      "validThrough": "2027-03-05T21:15:48.504Z",
       "validThroughSource": "last-observed-window"
     }
   ]
