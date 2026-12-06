@@ -1,0 +1,98 @@
+{
+  "key": "jensen-ag",
+  "label": "Jensen AG",
+  "generatedAt": "2026-12-06T21:16:18.693Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "jensen-ag",
+    "seedUrls": [
+      "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 3320,
+  "avgDurationMs": 3320,
+  "durationHistory": [
+    3320
+  ],
+  "newJobs": [
+    {
+      "id": "jensen-ag-53ceb2b99456",
+      "slug": "automobil-mechatroniker-in-o-automobil-fachmann-frau-jensen-ag-rumlang",
+      "company": "Jensen AG",
+      "companyKey": "jensen-ag",
+      "companyDomain": "link.ostendis.com",
+      "title": "Automobil-Mechatroniker/in oder Automobil-Fachmann/-frau",
+      "location": "Rümlang, ZH",
+      "canton": "ZH",
+      "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
+      "source": "Jensen AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:16:07.466Z",
+      "addressLocality": "Rümlang",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8153",
+      "streetAddress": "Ifangstrasse 11",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-07-01",
+      "postedDate": "2026-07-01",
+      "postingDateSource": "reported",
+      "applyUrl": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
+      "needsRetranslation": true,
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-05T21:16:07.466Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-06T21:16:07.466Z",
+      "_qualityScore": 87,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 19,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+}

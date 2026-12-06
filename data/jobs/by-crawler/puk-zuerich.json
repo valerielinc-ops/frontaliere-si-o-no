@@ -1,7 +1,7 @@
 {
   "crawlerKey": "puk-zuerich",
-  "assembledAt": "2026-12-06T14:47:11.286Z",
-  "runId": "47570539682",
+  "assembledAt": "2026-12-06T21:11:16.129Z",
+  "runId": "47701559288",
   "jobs": [
     {
       "id": "puk-zuerich-9946db8a3246",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/163206/1987/pub/10/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:33.886Z",
+      "crawledAt": "2026-12-06T21:10:39.700Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -139,7 +139,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "dipl-professionnels-des-soins-infirmiers-dipl-infirmiere-hf-fh-pour-la-station-e0-f0-psychiatrische-universitatsklinik",
           "dipl-pflegefachmann-dipl-pflegefachfrau-hf-fh-per-la-station-e0-f0-psychiatrische-universitatsklinik-zurich",
           "dipl-nursing-professional-dipl-nurse-hf-fh-for-station-e0-f0-psychiatrische-universitatsklinik-zurich-zurich",
           "dipl-pflegefachmann-dipl-pflegefachfrau-hf-fh-fur-die-station-e0-f0-puk-zuerich-zurich",
@@ -158,7 +157,8 @@
           "unterassistentinnen-unterassistenten-psychiatrische-universitatsklinik-zurich",
           "sous-assistants-psychiatrische-universitatsklinik-zurich",
           "sub-assistants-psychiatrische-universitatsklinik-zurich",
-          "infirmier-specialise-apn-en-psychiatrie-geriatrique-service-de-consultation-et-de-liaison-psychiatrische"
+          "infirmier-specialise-apn-en-psychiatrie-geriatrique-service-de-consultation-et-de-liaison-psychiatrische",
+          "dipl-professionnels-des-soins-infirmiers-dipl-infirmiere-hf-fh-pour-la-station-e0-f0-psychiatrische-universitatsklinik"
         ],
         "en": [
           "unterassistentinnen-unterassistenten-psychiatrische-universitatsklinik-zurich-zurich"
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:33.886Z",
+      "validThrough": "2027-01-05T21:10:39.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -195,7 +195,7 @@
       "slugByLocale": {
         "it": "studenti-studenti-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "student-interns-student-interns-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "studentischen-praktikanten-studentische-praktikantin-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich",
         "fr": "etudiants-stagiaires-etudiants-stagiaires-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -221,7 +221,7 @@
       "url": "https://apply.refline.ch/163206/2849/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:33.035Z",
+      "crawledAt": "2026-12-06T21:10:38.845Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -244,10 +244,10 @@
       "pensumMin": 50,
       "pensumMax": 50,
       "pensum": "50%",
-      "previousSlugs": [
-        "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "studentischen-praktikanten-studentische-praktikantin-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
         ],
@@ -256,11 +256,12 @@
         ],
         "fr": [
           "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
-        ],
-        "de": [
-          "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "studentischen-praktikanten-studentische-praktikantin-puk-zuerich-zurich",
+        "studentischen-praktikanten-studentische-praktikantin-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-12-02T14:50:21.235Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -277,7 +278,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:32:33.035Z",
+      "validThrough": "2027-02-28T21:10:38.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +313,7 @@
       "url": "https://apply.refline.ch/163206/2750/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:32.612Z",
+      "crawledAt": "2026-12-06T21:10:38.415Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -364,7 +365,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:32.612Z",
+      "validThrough": "2027-01-05T21:10:38.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -373,7 +374,7 @@
       "slugByLocale": {
         "it": "social-worker-in-education-maia-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "social-worker-in-education-maia-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau",
+        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau",
         "fr": "travailleur-social-dans-l-education-maia-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -399,7 +400,7 @@
       "url": "https://apply.refline.ch/163206/2805/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:32.188Z",
+      "crawledAt": "2026-12-06T21:10:37.974Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -422,11 +423,10 @@
       "pensumMin": 50,
       "pensumMax": 50,
       "pensum": "50%",
-      "previousSlugs": [
-        "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau",
-        "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau"
+        ],
         "it": [
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau",
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau"
@@ -434,13 +434,14 @@
         "en": [
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau"
         ],
-        "de": [
-          "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau"
-        ],
         "fr": [
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau"
         ]
       },
+      "previousSlugs": [
+        "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-puk-zuerich-rheinau",
+        "sozialarbeiterin-sozialarbeiter-in-ausbildung-maia-psychiatrische-universitatsklinik-zurich-rheinau"
+      ],
       "firstSeenAt": "2026-10-22T21:17:28.742Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -457,7 +458,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T21:32:32.188Z",
+      "validThrough": "2027-01-20T21:10:37.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -466,7 +467,7 @@
       "slugByLocale": {
         "it": "lavoratore-sociale-lavoratore-sociale-nella-formazione-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "social-worker-social-worker-in-training-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
         "fr": "travailleurs-sociaux-travailleurs-sociaux-en-formation-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -492,7 +493,7 @@
       "url": "https://apply.refline.ch/163206/2842/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:31.764Z",
+      "crawledAt": "2026-12-06T21:10:36.988Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -515,11 +516,10 @@
       "pensumMin": 70,
       "pensumMax": 70,
       "pensum": "70%",
-      "previousSlugs": [
-        "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
-        "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
@@ -529,11 +529,12 @@
         ],
         "fr": [
           "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
-        ],
-        "de": [
-          "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "sozialarbeiterin-sozialarbeiter-in-ausbildung-puk-zuerich-zurich",
+        "sozialarbeiterin-sozialarbeiter-in-ausbildung-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "salaryMin": 91500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -549,7 +550,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:32:31.764Z",
+      "validThrough": "2027-02-24T21:10:36.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -558,7 +559,7 @@
       "slugByLocale": {
         "it": "psicologo-psicologi-centro-per-i-disturbi-da-dipendenze-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "psychologist-center-for-dependency-diseases-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-puk-zuerich-zurich",
         "fr": "psychologue-centre-des-maladies-de-la-dependance-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -584,7 +585,7 @@
       "url": "https://apply.refline.ch/163206/2837/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:31.342Z",
+      "crawledAt": "2026-12-06T21:10:36.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -607,14 +608,10 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "previousSlugs": [
-        "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-puk-zuerich-zurich",
-        "psicologa-psicologo-centro-per-i-disturbi-da-dipendenza-psychiatrische-universitatsklinik-zurich-zurich",
-        "psicologa-psicologo-centro-per-le-dipendenze-psychiatrische-universitatsklinik-zurich-zurich",
-        "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich",
-        "psychologin-psychologen-zentrum-per-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-puk-zuerich-zurich",
           "psicologa-psicologo-centro-per-i-disturbi-da-dipendenza-psychiatrische-universitatsklinik-zurich-zurich",
@@ -626,11 +623,15 @@
         ],
         "fr": [
           "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich"
-        ],
-        "de": [
-          "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-puk-zuerich-zurich",
+        "psicologa-psicologo-centro-per-i-disturbi-da-dipendenza-psychiatrische-universitatsklinik-zurich-zurich",
+        "psicologa-psicologo-centro-per-le-dipendenze-psychiatrische-universitatsklinik-zurich-zurich",
+        "psychologin-psychologen-zentrum-fur-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich-zurich",
+        "psychologin-psychologen-zentrum-per-abhangigkeitserkrankungen-psychiatrische-universitatsklinik-zurich"
+      ],
       "firstSeenAt": "2026-11-19T21:23:56.366Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -647,7 +648,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:32:31.342Z",
+      "validThrough": "2027-02-17T21:10:36.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -656,7 +657,7 @@
       "slugByLocale": {
         "it": "psicologo-psicologo-psychiatrische-universitatsklinik-zurich-winterthur",
         "en": "psychologist-psychologist-psychiatrische-universitatsklinik-zurich-winterthur",
-        "de": "psychologin-psychologen-psychiatrische-universitatsklinik-zurich-winterthur",
+        "de": "psychologin-psychologen-puk-zuerich-winterthur",
         "fr": "psychologue-psychologue-psychiatrische-universitatsklinik-zurich-winterthur"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -681,7 +682,7 @@
       "url": "https://apply.refline.ch/163206/2839/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:30.915Z",
+      "crawledAt": "2026-12-06T21:10:36.134Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -704,10 +705,10 @@
       "pensumMin": 20,
       "pensumMax": 20,
       "pensum": "20%",
-      "previousSlugs": [
-        "psychologin-psychologen-puk-zuerich-winterthur"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "psychologin-psychologen-psychiatrische-universitatsklinik-zurich-winterthur"
+        ],
         "it": [
           "psychologin-psychologen-puk-zuerich-winterthur"
         ],
@@ -716,11 +717,12 @@
         ],
         "fr": [
           "psychologin-psychologen-puk-zuerich-winterthur"
-        ],
-        "de": [
-          "psychologin-psychologen-puk-zuerich-winterthur"
         ]
       },
+      "previousSlugs": [
+        "psychologin-psychologen-puk-zuerich-winterthur",
+        "psychologin-psychologen-psychiatrische-universitatsklinik-zurich-winterthur"
+      ],
       "firstSeenAt": "2026-11-24T21:23:43.951Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -737,7 +739,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:32:30.915Z",
+      "validThrough": "2027-02-22T21:10:36.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -746,7 +748,7 @@
       "slugByLocale": {
         "it": "psicologa-psicologo-oppure-medica-medico-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "psychologist-psychologist-or-doctor-doctor-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "psychologin-psychologe-oder-arztin-arzt-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
         "fr": "psychologue-psychologue-ou-medecin-medecin-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -771,7 +773,7 @@
       "url": "https://apply.refline.ch/163206/2834/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:30.493Z",
+      "crawledAt": "2026-12-06T21:10:35.701Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -794,11 +796,10 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "previousSlugs": [
-        "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
-        "psychologin-psychologe-o-arztin-arzt-psychiatrische-universitatsklinik-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "psychologin-psychologe-oder-arztin-arzt-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
           "psychologin-psychologe-o-arztin-arzt-psychiatrische-universitatsklinik-zurich"
@@ -808,11 +809,13 @@
         ],
         "fr": [
           "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
-        ],
-        "de": [
-          "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
+        "psychologin-psychologe-o-arztin-arzt-psychiatrische-universitatsklinik-zurich",
+        "psychologin-psychologe-oder-arztin-arzt-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-11-13T21:19:55.934Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -829,7 +832,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:32:30.493Z",
+      "validThrough": "2027-02-11T21:10:35.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -863,7 +866,7 @@
       "url": "https://apply.refline.ch/163206/2060/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:30.070Z",
+      "crawledAt": "2026-12-06T21:10:35.274Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -920,7 +923,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:30.070Z",
+      "validThrough": "2027-01-05T21:10:35.274Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -955,7 +958,7 @@
       "url": "https://apply.refline.ch/163206/2496/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:29.644Z",
+      "crawledAt": "2026-12-06T21:10:34.847Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1008,7 +1011,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:29.644Z",
+      "validThrough": "2027-01-05T21:10:34.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1017,7 +1020,7 @@
       "slugByLocale": {
         "it": "psicologa-psicologo-centro-di-psichiatria-forense-dell-infanzia-e-dell-adolescenza-psychiatrische-universitatsklinik",
         "en": "psychologist-center-for-children-and-youth-forensics-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "pg-psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "pg-psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
         "fr": "psychologue-centre-pour-les-enfants-et-les-jeunes-medecins-legistes-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1043,7 +1046,7 @@
       "url": "https://apply.refline.ch/163206/2852/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:29.222Z",
+      "crawledAt": "2026-12-06T21:10:34.411Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1066,12 +1069,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
-        "psychologin-psychologen-zentrum-per-kinder-e-jugendforensik-psychiatrische-universitatsklinik-zurich",
-        "pg-psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
+          "pg-psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
           "psychologin-psychologen-zentrum-per-kinder-e-jugendforensik-psychiatrische-universitatsklinik-zurich",
@@ -1082,11 +1084,14 @@
         ],
         "fr": [
           "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich"
-        ],
-        "de": [
-          "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
+        "psychologin-psychologen-zentrum-per-kinder-e-jugendforensik-psychiatrische-universitatsklinik-zurich",
+        "pg-psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-puk-zuerich-zurich",
+        "pg-psychologin-psychologen-zentrum-fur-kinder-und-jugendforensik-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-12-02T14:50:18.645Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -1103,7 +1108,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:32:29.222Z",
+      "validThrough": "2027-03-01T21:10:34.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1138,7 +1143,7 @@
       "url": "https://apply.refline.ch/163206/2560/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:28.799Z",
+      "crawledAt": "2026-12-06T21:10:33.984Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1218,7 +1223,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:28.799Z",
+      "validThrough": "2027-01-05T21:10:33.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1252,7 +1257,7 @@
       "url": "https://apply.refline.ch/163206/2769/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:28.376Z",
+      "crawledAt": "2026-12-06T21:10:33.553Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1307,7 +1312,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:28.376Z",
+      "validThrough": "2027-01-05T21:10:33.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1321,7 @@
       "slugByLocale": {
         "it": "medica-capoclinica-medico-capoclinico-psichiatria-geriatrica-e-psicoterapia-psychiatrische-universitatsklinik-zurich",
         "en": "senior-physician-elderly-psychiatry-and-psychotherapy-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
         "fr": "medecin-principal-psychiatrie-agee-et-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1341,7 +1346,7 @@
       "url": "https://apply.refline.ch/163206/2851/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:27.954Z",
+      "crawledAt": "2026-12-06T21:10:33.127Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1364,12 +1369,10 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
-        "oberarztin-oberarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
-        "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
           "oberarztin-oberarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich"
@@ -1379,11 +1382,13 @@
         ],
         "fr": [
           "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
-        ],
-        "de": [
-          "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
+        "oberarztin-oberarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
+        "oberarztin-oberarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-12-02T14:50:15.004Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -1400,7 +1405,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:32:27.954Z",
+      "validThrough": "2027-03-01T21:10:33.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1409,7 +1414,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-centro-di-psichiatria-sociale-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "senior-physician-center-for-social-psychiatry-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich",
         "fr": "medecin-principal-centre-de-psychiatrie-sociale-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1435,7 +1440,7 @@
       "url": "https://apply.refline.ch/163206/2804/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:27.532Z",
+      "crawledAt": "2026-12-06T21:10:32.701Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1458,11 +1463,10 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "previousSlugs": [
-        "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich",
-        "oberarztin-oberarzt-zentrum-per-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich",
           "oberarztin-oberarzt-zentrum-per-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich"
@@ -1470,13 +1474,15 @@
         "en": [
           "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich"
         ],
-        "de": [
-          "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich"
-        ],
         "fr": [
           "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-puk-zuerich-zurich",
+        "oberarztin-oberarzt-zentrum-per-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich",
+        "oberarztin-oberarzt-zentrum-fur-soziale-psychiatrie-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-10-20T09:15:42.984Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -1493,7 +1499,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:32:27.532Z",
+      "validThrough": "2027-01-18T21:10:32.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1528,7 +1534,7 @@
       "url": "https://apply.refline.ch/163206/2783/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:27.108Z",
+      "crawledAt": "2026-12-06T21:10:32.274Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1584,7 +1590,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:27.108Z",
+      "validThrough": "2027-01-05T21:10:32.274Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1593,7 +1599,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-reparto-c2-per-disturbi-affettivi-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "senior-physician-station-c2-for-affective-disorders-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "oberarztin-oberarzt-station-fur-affektive-storungen-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich",
         "fr": "medecin-principal-station-c2-pour-troubles-affectifs-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1619,7 +1625,7 @@
       "url": "https://apply.refline.ch/163206/2810/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:26.685Z",
+      "crawledAt": "2026-12-06T21:10:31.846Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1642,12 +1648,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich",
-        "oberarztin-oberarzt-station-c2-per-affektive-storungen-psychiatrische-universitatsklinik-zurich",
-        "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich",
+          "oberarztin-oberarzt-station-fur-affektive-storungen-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich",
           "oberarztin-oberarzt-station-c2-per-affektive-storungen-psychiatrische-universitatsklinik-zurich",
@@ -1656,14 +1661,16 @@
         "en": [
           "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich"
         ],
-        "de": [
-          "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich",
-          "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich"
-        ],
         "fr": [
           "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "oberarztin-oberarzt-station-c2-fur-affektive-storungen-puk-zuerich-zurich",
+        "oberarztin-oberarzt-station-c2-per-affektive-storungen-psychiatrische-universitatsklinik-zurich",
+        "oberarztin-oberarzt-station-fur-affektive-storungen-puk-zuerich-zurich",
+        "oberarztin-oberarzt-station-fur-affektive-storungen-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-10-28T20:05:48.336Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -1680,7 +1687,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:32:26.685Z",
+      "validThrough": "2027-01-26T21:10:31.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1715,7 +1722,7 @@
       "url": "https://apply.refline.ch/163206/2720/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:26.254Z",
+      "crawledAt": "2026-12-06T21:10:31.418Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1779,7 +1786,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:26.254Z",
+      "validThrough": "2027-01-05T21:10:31.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1788,7 +1795,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-reparto-di-psicoterapia-c0-per-donne-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "senior-physician-psychotherapy-station-c0-for-women-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "oberarztin-oberarzt-psychotherapie-station-fur-frauen-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich",
         "fr": "medecin-principal-station-de-psychotherapie-c0-pour-femmes-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -1814,7 +1821,7 @@
       "url": "https://apply.refline.ch/163206/2809/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:25.832Z",
+      "crawledAt": "2026-12-06T21:10:30.992Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1837,12 +1844,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich",
-        "oberarztin-oberarzt-psychotherapie-station-c0-per-frauen-psychiatrische-universitatsklinik-zurich",
-        "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich",
+          "oberarztin-oberarzt-psychotherapie-station-fur-frauen-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich",
           "oberarztin-oberarzt-psychotherapie-station-c0-per-frauen-psychiatrische-universitatsklinik-zurich",
@@ -1851,14 +1857,16 @@
         "en": [
           "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich"
         ],
-        "de": [
-          "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich",
-          "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich"
-        ],
         "fr": [
           "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "oberarztin-oberarzt-psychotherapie-station-c0-fur-frauen-puk-zuerich-zurich",
+        "oberarztin-oberarzt-psychotherapie-station-c0-per-frauen-psychiatrische-universitatsklinik-zurich",
+        "oberarztin-oberarzt-psychotherapie-station-fur-frauen-puk-zuerich-zurich",
+        "oberarztin-oberarzt-psychotherapie-station-fur-frauen-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-10-28T20:05:47.502Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -1875,7 +1883,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:32:25.832Z",
+      "validThrough": "2027-01-26T21:10:30.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1910,7 +1918,7 @@
       "url": "https://apply.refline.ch/163206/2658/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:25.408Z",
+      "crawledAt": "2026-12-06T21:10:30.558Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1963,7 +1971,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:25.408Z",
+      "validThrough": "2027-01-05T21:10:30.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1998,7 +2006,7 @@
       "url": "https://apply.refline.ch/163206/2741/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:24.982Z",
+      "crawledAt": "2026-12-06T21:10:30.131Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2045,7 +2053,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:24.982Z",
+      "validThrough": "2027-01-05T21:10:30.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2080,7 +2088,7 @@
       "url": "https://apply.refline.ch/163206/2692/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:23.892Z",
+      "crawledAt": "2026-12-06T21:10:29.704Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2133,7 +2141,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:23.892Z",
+      "validThrough": "2027-01-05T21:10:29.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2167,7 +2175,7 @@
       "url": "https://apply.refline.ch/163206/2712/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:22.621Z",
+      "crawledAt": "2026-12-06T21:10:28.412Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2222,7 +2230,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:22.621Z",
+      "validThrough": "2027-01-05T21:10:28.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2257,7 +2265,7 @@
       "url": "https://apply.refline.ch/163206/2516/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:22.196Z",
+      "crawledAt": "2026-12-06T21:10:27.968Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2307,7 +2315,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:22.196Z",
+      "validThrough": "2027-01-05T21:10:27.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2342,7 +2350,7 @@
       "url": "https://apply.refline.ch/163206/2788/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:21.774Z",
+      "crawledAt": "2026-12-06T21:10:27.018Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2398,7 +2406,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:21.774Z",
+      "validThrough": "2027-01-05T21:10:27.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2432,7 +2440,7 @@
       "url": "https://apply.refline.ch/163206/2664/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:21.339Z",
+      "crawledAt": "2026-12-06T21:10:26.590Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2494,7 +2502,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:21.339Z",
+      "validThrough": "2027-01-05T21:10:26.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2529,7 +2537,7 @@
       "url": "https://apply.refline.ch/163206/2681/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:20.915Z",
+      "crawledAt": "2026-12-06T21:10:26.162Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2579,7 +2587,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:20.915Z",
+      "validThrough": "2027-01-05T21:10:26.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2588,7 +2596,7 @@
       "slugByLocale": {
         "it": "addetta-addetto-alla-reception-e-al-centralino-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "employee-reception-and-telephone-exchange-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-puk-zuerich-zurich",
         "fr": "reception-des-employes-et-echange-telephonique-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -2614,7 +2622,7 @@
       "url": "https://apply.refline.ch/163206/2792/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:20.495Z",
+      "crawledAt": "2026-12-06T21:10:25.734Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2637,12 +2645,10 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "pensum": "60%",
-      "previousSlugs": [
-        "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-puk-zuerich-zurich",
-        "mitarbeiterin-collaboratore-trice-empfang-e-telefonzentrale-psychiatrische-universitatsklinik-zurich",
-        "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-puk-zuerich-zurich",
           "mitarbeiterin-collaboratore-trice-empfang-e-telefonzentrale-psychiatrische-universitatsklinik-zurich"
@@ -2650,13 +2656,15 @@
         "en": [
           "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
         ],
-        "de": [
-          "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-puk-zuerich-zurich"
-        ],
         "fr": [
           "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
         ]
       },
+      "previousSlugs": [
+        "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-puk-zuerich-zurich",
+        "mitarbeiterin-collaboratore-trice-empfang-e-telefonzentrale-psychiatrische-universitatsklinik-zurich",
+        "mitarbeiterin-mitarbeiter-empfang-und-telefonzentrale-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-10-20T09:15:37.197Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -2673,7 +2681,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-10T21:32:20.495Z",
+      "validThrough": "2027-01-10T21:10:25.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2708,7 +2716,7 @@
       "url": "https://apply.refline.ch/163206/2682/pub/7/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:20.073Z",
+      "crawledAt": "2026-12-06T21:10:25.307Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2763,7 +2771,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:20.073Z",
+      "validThrough": "2027-01-05T21:10:25.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2798,7 +2806,7 @@
       "url": "https://apply.refline.ch/163206/2828/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:19.650Z",
+      "crawledAt": "2026-12-06T21:10:24.880Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2853,7 +2861,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:32:19.650Z",
+      "validThrough": "2027-02-10T21:10:24.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2870,7 @@
       "slugByLocale": {
         "it": "pedagoga-del-discorso-peech-pedagogue-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "speech-pedagogue-speech-pedagogue-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "logopadin-logopaden-psychiatrische-universitatsklinik-zurich-mannedorf",
+        "de": "logopadin-logopaden-puk-zuerich-mannedorf",
         "fr": "pedagogue-pedagogue-du-discours-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -2888,7 +2896,7 @@
       "url": "https://apply.refline.ch/163206/2845/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:19.227Z",
+      "crawledAt": "2026-12-06T21:10:24.453Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2911,23 +2919,24 @@
       "pensumMin": 30,
       "pensumMax": 30,
       "pensum": "30%",
-      "previousSlugs": [
-        "logopadin-logopaden-puk-zuerich-mannedorf"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "logopadin-logopaden-psychiatrische-universitatsklinik-zurich-mannedorf"
+        ],
         "it": [
           "logopadin-logopaden-puk-zuerich-mannedorf"
         ],
         "en": [
           "logopadin-logopaden-puk-zuerich-mannedorf"
         ],
-        "de": [
-          "logopadin-logopaden-puk-zuerich-mannedorf"
-        ],
         "fr": [
           "logopadin-logopaden-puk-zuerich-mannedorf"
         ]
       },
+      "previousSlugs": [
+        "logopadin-logopaden-puk-zuerich-mannedorf",
+        "logopadin-logopaden-psychiatrische-universitatsklinik-zurich-mannedorf"
+      ],
       "firstSeenAt": "2026-11-27T21:22:44.964Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -2944,7 +2953,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:32:19.227Z",
+      "validThrough": "2027-02-25T21:10:24.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2979,7 +2988,7 @@
       "url": "https://apply.refline.ch/163206/2800/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:18.800Z",
+      "crawledAt": "2026-12-06T21:10:24.022Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3026,7 +3035,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-13T21:32:18.800Z",
+      "validThrough": "2027-01-13T21:10:24.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3061,7 +3070,7 @@
       "url": "https://apply.refline.ch/163206/2795/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:18.378Z",
+      "crawledAt": "2026-12-06T21:10:23.594Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3114,7 +3123,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-11T21:32:18.378Z",
+      "validThrough": "2027-01-11T21:10:23.594Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3123,7 +3132,7 @@
       "slugByLocale": {
         "it": "responsabile-tecnica-responsabile-tecnico-per-la-tecnica-e-la-manutenzione-zurigo-psychiatrische-universitatsklinik",
         "en": "head-of-technology-and-maintenance-zurich-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "leiterin-leiter-technik-und-instandhaltung-zurich-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "leiterin-leiter-technik-und-instandhaltung-zurich-puk-zuerich-zurich",
         "fr": "responsable-technologie-et-maintenance-zurich-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -3149,7 +3158,7 @@
       "url": "https://apply.refline.ch/163206/2817/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:17.955Z",
+      "crawledAt": "2026-12-06T21:10:23.169Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3172,11 +3181,10 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "leiterin-leiter-technik-und-instandhaltung-zurich-puk-zuerich-zurich",
-        "leiterin-leiter-technik-e-instandhaltung-zurich-psychiatrische-universitatsklinik-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "leiterin-leiter-technik-und-instandhaltung-zurich-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "leiterin-leiter-technik-und-instandhaltung-zurich-puk-zuerich-zurich",
           "leiterin-leiter-technik-e-instandhaltung-zurich-psychiatrische-universitatsklinik-zurich"
@@ -3184,13 +3192,15 @@
         "en": [
           "leiterin-leiter-technik-und-instandhaltung-zurich-puk-zuerich-zurich"
         ],
-        "de": [
-          "leiterin-leiter-technik-und-instandhaltung-zurich-puk-zuerich-zurich"
-        ],
         "fr": [
           "leiterin-leiter-technik-und-instandhaltung-zurich-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "leiterin-leiter-technik-und-instandhaltung-zurich-puk-zuerich-zurich",
+        "leiterin-leiter-technik-e-instandhaltung-zurich-psychiatrische-universitatsklinik-zurich",
+        "leiterin-leiter-technik-und-instandhaltung-zurich-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-11-03T21:27:49.601Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -3207,7 +3217,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:32:17.955Z",
+      "validThrough": "2027-02-01T21:10:23.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3216,7 +3226,7 @@
       "slugByLocale": {
         "it": "responsabile-gestione-oggetti-tecnologia-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "head-of-object-management-technology-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich",
         "fr": "responsable-de-la-gestion-des-objets-technologie-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -3242,7 +3252,7 @@
       "url": "https://apply.refline.ch/163206/2807/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:17.534Z",
+      "crawledAt": "2026-12-06T21:10:22.742Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3265,12 +3275,10 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich",
-        "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich",
-        "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich",
           "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich"
@@ -3278,13 +3286,15 @@
         "en": [
           "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich-zurich"
         ],
-        "de": [
-          "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich"
-        ],
         "fr": [
           "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich-zurich"
         ]
       },
+      "previousSlugs": [
+        "leiterin-leiter-objektmanagement-technik-puk-zuerich-zurich",
+        "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich",
+        "leiterin-leiter-objektmanagement-technik-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-10-26T21:31:13.914Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -3301,7 +3311,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:32:17.534Z",
+      "validThrough": "2027-01-24T21:10:22.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3336,7 +3346,7 @@
       "url": "https://apply.refline.ch/163206/2846/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:17.110Z",
+      "crawledAt": "2026-12-06T21:10:22.308Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3391,7 +3401,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:32:17.110Z",
+      "validThrough": "2027-02-28T21:10:22.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3426,7 +3436,7 @@
       "url": "https://apply.refline.ch/163206/2743/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:16.687Z",
+      "crawledAt": "2026-12-06T21:10:21.880Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3473,7 +3483,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:16.687Z",
+      "validThrough": "2027-01-05T21:10:21.880Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3507,7 +3517,7 @@
       "url": "https://apply.refline.ch/163206/2742/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:16.265Z",
+      "crawledAt": "2026-12-06T21:10:21.448Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3554,7 +3564,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:16.265Z",
+      "validThrough": "2027-01-05T21:10:21.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3589,7 +3599,7 @@
       "url": "https://apply.refline.ch/163206/2796/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:15.838Z",
+      "crawledAt": "2026-12-06T21:10:21.019Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3642,7 +3652,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-11T21:32:15.838Z",
+      "validThrough": "2027-01-11T21:10:21.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3677,7 +3687,7 @@
       "url": "https://apply.refline.ch/163206/2745/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:15.409Z",
+      "crawledAt": "2026-12-06T21:10:20.589Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3724,7 +3734,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:15.409Z",
+      "validThrough": "2027-01-05T21:10:20.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3759,7 +3769,7 @@
       "url": "https://apply.refline.ch/163206/2695/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:14.975Z",
+      "crawledAt": "2026-12-06T21:10:20.164Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3813,7 +3823,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:14.975Z",
+      "validThrough": "2027-01-05T21:10:20.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3847,7 +3857,7 @@
       "url": "https://apply.refline.ch/163206/2694/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:13.908Z",
+      "crawledAt": "2026-12-06T21:10:19.728Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3911,7 +3921,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:13.908Z",
+      "validThrough": "2027-01-05T21:10:19.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3945,7 +3955,7 @@
       "url": "https://apply.refline.ch/163206/2744/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:13.487Z",
+      "crawledAt": "2026-12-06T21:10:19.303Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3992,7 +4002,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:13.487Z",
+      "validThrough": "2027-01-05T21:10:19.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4026,7 +4036,7 @@
       "url": "https://apply.refline.ch/163206/2797/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:13.066Z",
+      "crawledAt": "2026-12-06T21:10:18.868Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4081,7 +4091,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-11T21:32:13.066Z",
+      "validThrough": "2027-01-11T21:10:18.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4090,7 +4100,7 @@
       "slugByLocale": {
         "it": "terapeuta-d-arte-terapeuta-d-arte-in-formazione-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "art-therapist-art-therapist-in-training-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau",
+        "de": "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
         "fr": "art-therapeute-art-therapeute-en-formation-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4116,7 +4126,7 @@
       "url": "https://apply.refline.ch/163206/2853/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:12.641Z",
+      "crawledAt": "2026-12-06T21:10:18.416Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4139,11 +4149,10 @@
       "pensumMin": 50,
       "pensumMax": 50,
       "pensum": "50%",
-      "previousSlugs": [
-        "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
-        "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
+        ],
         "it": [
           "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
           "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
@@ -4151,13 +4160,14 @@
         "en": [
           "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
         ],
-        "de": [
-          "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau"
-        ],
         "fr": [
           "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
         ]
       },
+      "previousSlugs": [
+        "kunsttherapeutin-kunsttherapeut-in-ausbildung-puk-zuerich-rheinau",
+        "kunsttherapeutin-kunsttherapeut-in-ausbildung-psychiatrische-universitatsklinik-zurich-rheinau"
+      ],
       "firstSeenAt": "2026-12-03T21:22:48.568Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4174,7 +4184,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:32:12.641Z",
+      "validThrough": "2027-03-03T21:10:18.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4209,7 +4219,7 @@
       "url": "https://apply.refline.ch/163206/2827/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:12.212Z",
+      "crawledAt": "2026-12-06T21:10:17.009Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4264,7 +4274,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:32:12.212Z",
+      "validThrough": "2027-02-08T21:10:17.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4273,7 +4283,7 @@
       "slugByLocale": {
         "it": "ict-system-ingegnere-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "system-engineer-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "ict-system-engineer-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "ict-system-engineer-puk-zuerich-zurich",
         "fr": "ict-system-ingenieur-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4299,7 +4309,7 @@
       "url": "https://apply.refline.ch/163206/2844/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:11.789Z",
+      "crawledAt": "2026-12-06T21:10:16.582Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4322,10 +4332,10 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "ict-system-engineer-puk-zuerich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "ict-system-engineer-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "ict-system-engineer-puk-zuerich-zurich"
         ],
@@ -4334,11 +4344,12 @@
         ],
         "fr": [
           "ict-system-engineer-puk-zuerich-zurich"
-        ],
-        "de": [
-          "ict-system-engineer-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "ict-system-engineer-puk-zuerich-zurich",
+        "ict-system-engineer-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-11-27T21:22:37.939Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4355,7 +4366,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:32:11.789Z",
+      "validThrough": "2027-02-25T21:10:16.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4364,7 +4375,7 @@
       "slugByLocale": {
         "it": "capogruppo-come-formatrice-formatore-professionale-asilo-nido-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "group-leader-group-leader-as-vocational-trainer-vocational-trainer-creche-psychiatrische-universitatsklinik-zurich",
-        "de": "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
+        "de": "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich",
         "fr": "chef-de-groupe-chef-de-groupe-formateur-professionnel-formateur-professionnel-creche-psychiatrische-universitatsklinik"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4390,7 +4401,7 @@
       "url": "https://apply.refline.ch/163206/2825/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:11.365Z",
+      "crawledAt": "2026-12-06T21:10:16.156Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4413,13 +4424,10 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "previousSlugs": [
-        "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich",
-        "gruppenleiterin-gruppenleiter-come-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
-        "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
-        "chef-de-groupe-chef-de-groupe-en-tant-que-formateur-professionnel-formateur-professionnel-creche-psychiatrische"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich"
+        ],
         "it": [
           "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich",
           "gruppenleiterin-gruppenleiter-come-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
@@ -4428,14 +4436,17 @@
         "en": [
           "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich"
         ],
-        "de": [
-          "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich"
-        ],
         "fr": [
           "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
           "chef-de-groupe-chef-de-groupe-en-tant-que-formateur-professionnel-formateur-professionnel-creche-psychiatrische"
         ]
       },
+      "previousSlugs": [
+        "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-puk-zuerich",
+        "gruppenleiterin-gruppenleiter-come-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
+        "gruppenleiterin-gruppenleiter-als-berufsbildnerin-berufsbildner-kinderkrippe-psychiatrische-universitatsklinik-zurich",
+        "chef-de-groupe-chef-de-groupe-en-tant-que-formateur-professionnel-formateur-professionnel-creche-psychiatrische"
+      ],
       "firstSeenAt": "2026-11-21T21:26:05.943Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4452,7 +4463,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:32:11.365Z",
+      "validThrough": "2027-02-08T21:10:16.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4487,7 +4498,7 @@
       "url": "https://apply.refline.ch/163206/2838/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:10.942Z",
+      "crawledAt": "2026-12-06T21:10:15.729Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4542,7 +4553,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:32:10.942Z",
+      "validThrough": "2027-02-21T21:10:15.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4551,7 +4562,7 @@
       "slugByLocale": {
         "it": "responsabile-di-settore-prevenzione-delle-infezioni-e-igiene-ospedaliera-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "head-of-infection-prevention-and-hospital-hygiene-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "fachverantwortung-infektionspravention-und-spitalhygiene-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich",
         "fr": "responsable-de-la-prevention-des-infections-et-de-l-hygiene-hospitaliere-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4577,7 +4588,7 @@
       "url": "https://apply.refline.ch/163206/2786/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:10.520Z",
+      "crawledAt": "2026-12-06T21:10:15.298Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4600,17 +4611,18 @@
       "pensumMin": 40,
       "pensumMax": 40,
       "pensum": "40%",
-      "previousSlugs": [
-        "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich"
-      ],
       "previousSlugsByLocale": {
-        "it": [
-          "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich"
-        ],
         "de": [
+          "fachverantwortung-infektionspravention-und-spitalhygiene-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
+        "it": [
           "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "fachverantwortung-infektionspravention-und-spitalhygiene-puk-zuerich-zurich",
+        "fachverantwortung-infektionspravention-und-spitalhygiene-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-09-25T14:42:53.943Z",
       "salaryMin": 124000,
       "salaryMax": 173000,
@@ -4627,7 +4639,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:10.520Z",
+      "validThrough": "2027-01-05T21:10:15.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4636,7 +4648,7 @@
       "slugByLocale": {
         "it": "assistenza-specialistica-educazione-sociale-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "specialist-care-social-education-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf",
+        "de": "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf",
         "fr": "soins-specialises-education-sociale-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4662,7 +4674,7 @@
       "url": "https://apply.refline.ch/163206/2820/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:10.098Z",
+      "crawledAt": "2026-12-06T21:10:14.871Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4685,11 +4697,10 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "pensum": "60%",
-      "previousSlugs": [
-        "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf",
-        "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf"
+        ],
         "it": [
           "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf",
           "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf"
@@ -4697,13 +4708,14 @@
         "en": [
           "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf"
         ],
-        "de": [
-          "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf"
-        ],
         "fr": [
           "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf"
         ]
       },
+      "previousSlugs": [
+        "fachperson-pflege-sozialpadagogik-puk-zuerich-mannedorf",
+        "fachperson-pflege-sozialpadagogik-psychiatrische-universitatsklinik-zurich-mannedorf"
+      ],
       "firstSeenAt": "2026-11-05T09:19:10.004Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4720,7 +4732,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:32:10.098Z",
+      "validThrough": "2027-02-03T21:10:14.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4729,7 +4741,7 @@
       "slugByLocale": {
         "it": "terapia-professionale-assistita-da-cavalli-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "professional-horse-assisted-therapy-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf",
+        "de": "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf",
         "fr": "therapie-professionnelle-assistee-par-cheval-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -4755,7 +4767,7 @@
       "url": "https://apply.refline.ch/163206/2819/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:09.671Z",
+      "crawledAt": "2026-12-06T21:10:14.419Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4778,11 +4790,10 @@
       "pensumMin": 40,
       "pensumMax": 40,
       "pensum": "40%",
-      "previousSlugs": [
-        "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf",
-        "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
+        ],
         "it": [
           "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf",
           "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
@@ -4790,13 +4801,14 @@
         "en": [
           "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
         ],
-        "de": [
-          "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf"
-        ],
         "fr": [
           "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
         ]
       },
+      "previousSlugs": [
+        "fachperson-pferdegestutzte-therapie-puk-zuerich-mannedorf",
+        "fachperson-pferdegestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
+      ],
       "firstSeenAt": "2026-11-05T09:19:09.587Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -4813,7 +4825,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:32:09.671Z",
+      "validThrough": "2027-02-03T21:10:14.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4848,7 +4860,7 @@
       "url": "https://apply.refline.ch/163206/2746/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:09.244Z",
+      "crawledAt": "2026-12-06T21:10:13.992Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4895,7 +4907,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:09.244Z",
+      "validThrough": "2027-01-05T21:10:13.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4930,7 +4942,7 @@
       "url": "https://apply.refline.ch/163206/2802/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:08.819Z",
+      "crawledAt": "2026-12-06T21:10:13.564Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5007,7 +5019,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T21:32:08.819Z",
+      "validThrough": "2027-01-17T21:10:13.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5042,7 +5054,7 @@
       "url": "https://apply.refline.ch/163206/2728/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:08.395Z",
+      "crawledAt": "2026-12-06T21:10:13.136Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5101,7 +5113,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:08.395Z",
+      "validThrough": "2027-01-05T21:10:13.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5110,7 +5122,7 @@
       "slugByLocale": {
         "it": "specialista-in-salute-centro-per-malattie-mentali-acute-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "professional-health-centre-for-acute-mental-illness-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-psychiatrische-universitatsklinik-zurich-rheinau",
+        "de": "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-puk-zuerich-rheinau",
         "fr": "sante-professionnelle-centre-des-maladies-mentales-aigues-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5136,7 +5148,7 @@
       "url": "https://apply.refline.ch/163206/2822/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:07.972Z",
+      "crawledAt": "2026-12-06T21:10:12.709Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5159,11 +5171,10 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "pensum": "60%",
-      "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-puk-zuerich-rheinau",
-        "fachfrau-fachmann-gesundheit-zentrum-per-akute-psychische-erkrankungen-psychiatrische-universitatsklinik-zurich-rheinau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-psychiatrische-universitatsklinik-zurich-rheinau"
+        ],
         "it": [
           "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-puk-zuerich-rheinau",
           "fachfrau-fachmann-gesundheit-zentrum-per-akute-psychische-erkrankungen-psychiatrische-universitatsklinik-zurich-rheinau"
@@ -5171,13 +5182,15 @@
         "en": [
           "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-puk-zuerich-rheinau"
         ],
-        "de": [
-          "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-puk-zuerich-rheinau"
-        ],
         "fr": [
           "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-puk-zuerich-rheinau"
         ]
       },
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-puk-zuerich-rheinau",
+        "fachfrau-fachmann-gesundheit-zentrum-per-akute-psychische-erkrankungen-psychiatrische-universitatsklinik-zurich-rheinau",
+        "fachfrau-fachmann-gesundheit-zentrum-fur-akute-psychische-erkrankungen-psychiatrische-universitatsklinik-zurich-rheinau"
+      ],
       "firstSeenAt": "2026-11-06T21:25:51.712Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -5194,7 +5207,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:32:07.972Z",
+      "validThrough": "2027-02-04T21:10:12.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5229,7 +5242,7 @@
       "url": "https://apply.refline.ch/163206/2581/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:07.547Z",
+      "crawledAt": "2026-12-06T21:10:12.281Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5287,7 +5300,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:07.547Z",
+      "validThrough": "2027-01-05T21:10:12.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5322,7 +5335,7 @@
       "url": "https://apply.refline.ch/163206/2715/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:07.121Z",
+      "crawledAt": "2026-12-06T21:10:11.852Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5375,7 +5388,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:07.121Z",
+      "validThrough": "2027-01-05T21:10:11.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5410,7 +5423,7 @@
       "url": "https://apply.refline.ch/163206/2829/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:06.693Z",
+      "crawledAt": "2026-12-06T21:10:11.423Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5465,7 +5478,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:32:06.693Z",
+      "validThrough": "2027-02-10T21:10:11.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5500,7 +5513,7 @@
       "url": "https://apply.refline.ch/163206/2710/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:06.268Z",
+      "crawledAt": "2026-12-06T21:10:10.999Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5553,7 +5566,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:06.268Z",
+      "validThrough": "2027-01-05T21:10:10.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5588,7 +5601,7 @@
       "url": "https://apply.refline.ch/163206/2790/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:05.838Z",
+      "crawledAt": "2026-12-06T21:10:10.571Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5646,7 +5659,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:32:05.838Z",
+      "validThrough": "2027-01-05T21:10:10.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5681,7 +5694,7 @@
       "url": "https://apply.refline.ch/163206/1832/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:05.414Z",
+      "crawledAt": "2026-12-06T21:10:10.145Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5739,7 +5752,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:05.414Z",
+      "validThrough": "2027-01-05T21:10:10.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5748,7 +5761,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-centro-di-psichiatria-sociale-kiz-psychiatrische-universitatsklinik-zurich",
         "en": "dipl-nursing-specialist-centre-for-social-psychiatry-kiz-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich",
         "fr": "dipl-specialiste-des-soins-infirmiers-centre-de-psychiatrie-sociale-kiz-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5774,7 +5787,7 @@
       "url": "https://apply.refline.ch/163206/2832/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:04.062Z",
+      "crawledAt": "2026-12-06T21:10:09.687Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5797,11 +5810,10 @@
       "pensumMin": 70,
       "pensumMax": 70,
       "pensum": "70%",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich",
-        "dipl-pflegefachfrau-pflegefachmann-zentrum-per-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich",
           "dipl-pflegefachfrau-pflegefachmann-zentrum-per-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich"
@@ -5811,11 +5823,13 @@
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-puk-zuerich-zurich",
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-per-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich",
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-soziale-psychiatrie-kiz-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-11-12T21:22:08.691Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -5832,7 +5846,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:32:04.062Z",
+      "validThrough": "2027-02-10T21:10:09.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5867,7 +5881,7 @@
       "url": "https://apply.refline.ch/163206/2823/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:03.631Z",
+      "crawledAt": "2026-12-06T21:10:09.263Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5916,7 +5930,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:32:03.631Z",
+      "validThrough": "2027-02-07T21:10:09.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5925,7 +5939,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-centro-per-la-depressione-e-i-disturbi-d-ansia-psychiatrische",
         "en": "dipl-nursing-specialist-center-for-depression-and-anxiety-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich",
+        "de": "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk",
         "fr": "dipl-specialiste-des-soins-infirmiers-centre-de-depression-et-d-anxiete-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -5951,7 +5965,7 @@
       "url": "https://apply.refline.ch/163206/2831/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:03.207Z",
+      "crawledAt": "2026-12-06T21:10:08.837Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5974,12 +5988,10 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk",
-        "dipl-pflegefachfrau-pflegefachmann-zentrum-per-depression-e-angsterkrankungen-psychiatrische-universitatsklinik-zurich",
-        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich"
+        ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk",
           "dipl-pflegefachfrau-pflegefachmann-zentrum-per-depression-e-angsterkrankungen-psychiatrische-universitatsklinik-zurich"
@@ -5987,13 +5999,15 @@
         "en": [
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk"
-        ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-puk",
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-per-depression-e-angsterkrankungen-psychiatrische-universitatsklinik-zurich",
+        "dipl-pflegefachfrau-pflegefachmann-zentrum-fur-depression-und-angsterkrankungen-psychiatrische-universitatsklinik-zurich"
+      ],
       "firstSeenAt": "2026-11-12T21:22:07.793Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -6010,7 +6024,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:32:03.207Z",
+      "validThrough": "2027-02-10T21:10:08.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6045,7 +6059,7 @@
       "url": "https://apply.refline.ch/163206/2279/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:02.784Z",
+      "crawledAt": "2026-12-06T21:10:08.410Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6106,7 +6120,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:02.784Z",
+      "validThrough": "2027-01-05T21:10:08.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6141,7 +6155,7 @@
       "url": "https://apply.refline.ch/163206/2763/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:02.355Z",
+      "crawledAt": "2026-12-06T21:10:07.969Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6200,7 +6214,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:02.355Z",
+      "validThrough": "2027-01-05T21:10:07.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6235,7 +6249,7 @@
       "url": "https://apply.refline.ch/163206/2626/pub/7/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:01.929Z",
+      "crawledAt": "2026-12-06T21:10:06.992Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6295,7 +6309,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:01.929Z",
+      "validThrough": "2027-01-05T21:10:06.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6304,7 +6318,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-specializzazione-demenza-delirium-e-psicosi-acute-psychiatrische",
         "en": "dipl-nursing-specialist-focus-dementia-delirium-and-acute-psychosis-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-psychiatrische-universitatsklinik-zurich",
+        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk",
         "fr": "dipl-specialiste-des-soins-infirmiers-demence-delire-et-psychose-aigue-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6330,7 +6344,7 @@
       "url": "https://apply.refline.ch/163206/2460/pub/5/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:01.505Z",
+      "crawledAt": "2026-12-06T21:10:06.561Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6353,11 +6367,10 @@
       "pensumMin": 50,
       "pensumMax": 50,
       "pensum": "50%",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk",
-        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-e-akute-psychosen-psychiatrische-universitatsklinik-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-psychiatrische-universitatsklinik-zurich"
+        ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk",
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-e-akute-psychosen-psychiatrische-universitatsklinik-zurich"
@@ -6365,13 +6378,15 @@
         "en": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk"
-        ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-puk",
+        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-e-akute-psychosen-psychiatrische-universitatsklinik-zurich",
+        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-demenz-delir-und-akute-psychosen-psychiatrische-universitatsklinik-zurich"
+      ],
       "firstSeenAt": "2026-10-29T21:24:59.417Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -6388,7 +6403,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:01.505Z",
+      "validThrough": "2027-01-05T21:10:06.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6397,7 +6412,7 @@
       "slugByLocale": {
         "it": "dipl-specialista-infermieristico-focus-malattie-di-dipendenza-nella-vecchiaia-psychiatrische-universitatsklinik-zurich",
         "en": "dipl-nursing-specialist-focus-dependency-diseases-in-old-age-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik",
+        "de": "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-puk",
         "fr": "dipl-specialiste-des-soins-infirmiers-centre-d-interet-maladies-liees-a-la-dependance-chez-les-personnes-agees"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6423,7 +6438,7 @@
       "url": "https://apply.refline.ch/163206/2738/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:01.081Z",
+      "crawledAt": "2026-12-06T21:10:06.134Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6446,11 +6461,10 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "pensum": "60%",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-puk",
-        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
+        ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-puk",
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
@@ -6458,13 +6472,14 @@
         "en": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-puk"
-        ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-puk",
+        "dipl-pflegefachfrau-pflegefachmann-schwerpunkt-abhangigkeitserkrankungen-im-alter-psychiatrische-universitatsklinik"
+      ],
       "firstSeenAt": "2026-11-09T09:42:03.201Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -6481,7 +6496,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:32:01.081Z",
+      "validThrough": "2027-01-05T21:10:06.134Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6490,7 +6505,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-infermiera-stazione-di-misura-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "dipl-nurse-nurse-specialist-station-of-measurement-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau",
+        "de": "dipl-pflegefachfrau-pflegefachmann-massnahmestation-puk-zuerich-rheinau",
         "fr": "dipl-infirmiere-infirmiere-specialiste-poste-de-mesure-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6516,7 +6531,7 @@
       "url": "https://apply.refline.ch/163206/2811/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:00.659Z",
+      "crawledAt": "2026-12-06T21:10:05.708Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6539,11 +6554,10 @@
       "pensumMin": 70,
       "pensumMax": 70,
       "pensum": "70%",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-massnahmestation-puk-zuerich-rheinau",
-        "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
+        ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-massnahmestation-puk-zuerich-rheinau",
           "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
@@ -6551,13 +6565,14 @@
         "en": [
           "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-massnahmestation-puk-zuerich-rheinau"
-        ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-massnahmestation-puk-zuerich-rheinau",
+        "dipl-pflegefachfrau-pflegefachmann-massnahmestation-psychiatrische-universitatsklinik-zurich-rheinau"
+      ],
       "firstSeenAt": "2026-10-28T20:05:29.226Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -6574,7 +6589,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:32:00.659Z",
+      "validThrough": "2027-01-26T21:10:05.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6609,7 +6624,7 @@
       "url": "https://apply.refline.ch/163206/2799/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:32:00.231Z",
+      "crawledAt": "2026-12-06T21:10:05.280Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6662,7 +6677,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-12T21:32:00.231Z",
+      "validThrough": "2027-01-12T21:10:05.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6671,7 +6686,7 @@
       "slugByLocale": {
         "it": "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich-d5b7076638",
         "en": "dipl-nursing-professional-home-treatment-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "dipl-pflegefachfrau-pflegefachmann-home-treatment-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich",
         "fr": "dipl-specialiste-des-soins-infirmiers-soins-a-domicile-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -6697,7 +6712,7 @@
       "url": "https://apply.refline.ch/163206/2824/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:59.804Z",
+      "crawledAt": "2026-12-06T21:10:04.853Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6720,19 +6735,20 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich",
-        "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-home-treatment-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich",
           "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-home-treatment-puk-zuerich-zurich",
+        "dipl-infermieristica-professionale-trattamento-casa-psychiatrische-universitatsklinik-zurich-zurich",
+        "dipl-pflegefachfrau-pflegefachmann-home-treatment-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-11-09T21:19:41.424Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -6749,7 +6765,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:31:59.804Z",
+      "validThrough": "2027-02-07T21:10:04.853Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6784,7 +6800,7 @@
       "url": "https://apply.refline.ch/163206/2139/pub/12/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:59.380Z",
+      "crawledAt": "2026-12-06T21:10:04.428Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6919,7 +6935,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:59.380Z",
+      "validThrough": "2027-01-05T21:10:04.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6954,7 +6970,7 @@
       "url": "https://apply.refline.ch/163206/2814/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:58.955Z",
+      "crawledAt": "2026-12-06T21:10:03.999Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7009,7 +7025,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:31:58.955Z",
+      "validThrough": "2027-01-27T21:10:03.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7044,7 +7060,7 @@
       "url": "https://apply.refline.ch/163206/2175/pub/13/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:58.532Z",
+      "crawledAt": "2026-12-06T21:10:03.574Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7108,7 +7124,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:58.532Z",
+      "validThrough": "2027-01-05T21:10:03.574Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7143,7 +7159,7 @@
       "url": "https://apply.refline.ch/163206/2766/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:58.104Z",
+      "crawledAt": "2026-12-06T21:10:03.145Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7192,7 +7208,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:58.104Z",
+      "validThrough": "2027-01-05T21:10:03.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7201,7 +7217,7 @@
       "slugByLocale": {
         "it": "dietetico-chef-nella-posizione-di-rheinau-senza-ora-di-camera-vicino-a-schaffhausen-psychiatrische-universitatsklinik",
         "en": "dietetic-chef-at-the-rheinau-location-without-room-hour-near-schaffhausen-psychiatrische-universitatsklinik-zurich",
-        "de": "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-psychiatrische-universitatsklinik-zurich",
+        "de": "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk",
         "fr": "chef-dietetique-a-l-emplacement-de-rheinau-sans-heure-de-chambre-pres-de-schaffhausen-psychiatrische-universitatsklinik"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -7227,7 +7243,7 @@
       "url": "https://apply.refline.ch/163206/2793/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:57.676Z",
+      "crawledAt": "2026-12-06T21:10:02.717Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7250,23 +7266,24 @@
       "pensumMin": 50,
       "pensumMax": 50,
       "pensum": "50%",
-      "previousSlugs": [
-        "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-psychiatrische-universitatsklinik-zurich"
+        ],
         "it": [
           "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
         ],
         "en": [
           "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
         ],
-        "de": [
-          "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
-        ],
         "fr": [
           "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk"
         ]
       },
+      "previousSlugs": [
+        "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-puk",
+        "diatkochin-diatkoch-am-standort-rheinau-ohne-zimmerstunde-nahe-von-schaffhausen-psychiatrische-universitatsklinik-zurich"
+      ],
       "firstSeenAt": "2026-10-20T09:15:18.559Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -7283,7 +7300,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-10T21:31:57.676Z",
+      "validThrough": "2027-01-10T21:10:02.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7292,7 +7309,7 @@
       "slugByLocale": {
         "it": "gestione-della-terapia-assistita-da-animali-psychiatrische-universitatsklinik-zurich-mannedorf",
         "en": "management-of-animal-assisted-therapy-psychiatrische-universitatsklinik-zurich-mannedorf",
-        "de": "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf",
+        "de": "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf",
         "fr": "prise-en-charge-des-therapies-assistees-par-des-animaux-psychiatrische-universitatsklinik-zurich-mannedorf"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -7318,7 +7335,7 @@
       "url": "https://apply.refline.ch/163206/2806/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:57.228Z",
+      "crawledAt": "2026-12-06T21:10:02.288Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7341,11 +7358,10 @@
       "pensumMin": 60,
       "pensumMax": 60,
       "pensum": "60%",
-      "previousSlugs": [
-        "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf",
-        "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
+        ],
         "it": [
           "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf",
           "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
@@ -7353,13 +7369,14 @@
         "en": [
           "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
         ],
-        "de": [
-          "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf"
-        ],
         "fr": [
           "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
         ]
       },
+      "previousSlugs": [
+        "betriebsleitung-tiergestutzte-therapie-puk-zuerich-mannedorf",
+        "betriebsleitung-tiergestutzte-therapie-psychiatrische-universitatsklinik-zurich-mannedorf"
+      ],
       "firstSeenAt": "2026-10-23T21:25:01.270Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -7376,7 +7393,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:31:57.228Z",
+      "validThrough": "2027-01-21T21:10:02.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7411,7 +7428,7 @@
       "url": "https://apply.refline.ch/163206/2815/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:56.774Z",
+      "crawledAt": "2026-12-06T21:10:01.859Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7464,7 +7481,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:31:56.774Z",
+      "validThrough": "2027-02-01T21:10:01.859Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7499,7 +7516,7 @@
       "url": "https://apply.refline.ch/163206/0081/pub/8/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:56.310Z",
+      "crawledAt": "2026-12-06T21:10:01.416Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7559,7 +7576,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:56.310Z",
+      "validThrough": "2027-01-05T21:10:01.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7568,7 +7585,7 @@
       "slugByLocale": {
         "it": "assistente-psicologo-assistente-psicologo-psychiatrische-universitatsklinik-zurich-rheinau",
         "en": "assistant-psychologist-assistant-psychologist-psychiatrische-universitatsklinik-zurich-rheinau",
-        "de": "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau",
+        "de": "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau",
         "fr": "assistant-psychologue-assistant-psychologue-psychiatrische-universitatsklinik-zurich-rheinau"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -7593,7 +7610,7 @@
       "url": "https://apply.refline.ch/163206/2816/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:55.880Z",
+      "crawledAt": "2026-12-06T21:10:00.990Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7616,20 +7633,11 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
-      "previousSlugs": [
-        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau",
-        "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau",
-        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-c24fab34",
-        "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau-36478e83",
-        "psicologo-psicologo-psychiatrische-universitatsklinik-zurich-rheinau",
-        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-3670d069",
-        "assistente-psicologo-assistente-psicologo-psychiatrische-universitatsklinik-zurich-rheinau-006b65e3",
-        "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau-62c8e378",
-        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-6dd4e2a0",
-        "assistant-psychologist-assistant-psychologist-psychiatrische-universitatsklinik-zurich-rheinau-8bbb6ccc",
-        "assistant-psychologue-assistant-psychologue-psychiatrische-universitatsklinik-zurich-rheinau-5cb103dd"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-c24fab34",
+          "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau"
+        ],
         "it": [
           "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau",
           "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau",
@@ -7646,14 +7654,23 @@
         "en": [
           "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau"
         ],
-        "de": [
-          "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-c24fab34",
-          "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau"
-        ],
         "fr": [
           "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau"
         ]
       },
+      "previousSlugs": [
+        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau",
+        "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau",
+        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-c24fab34",
+        "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau-36478e83",
+        "psicologo-psicologo-psychiatrische-universitatsklinik-zurich-rheinau",
+        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-3670d069",
+        "assistente-psicologo-assistente-psicologo-psychiatrische-universitatsklinik-zurich-rheinau-006b65e3",
+        "assistenzpsychologin-assistenzpsychologen-psychiatrische-universitatsklinik-zurich-rheinau-62c8e378",
+        "assistenzpsychologin-assistenzpsychologen-puk-zuerich-rheinau-6dd4e2a0",
+        "assistant-psychologist-assistant-psychologist-psychiatrische-universitatsklinik-zurich-rheinau-8bbb6ccc",
+        "assistant-psychologue-assistant-psychologue-psychiatrische-universitatsklinik-zurich-rheinau-5cb103dd"
+      ],
       "firstSeenAt": "2026-08-27T00:34:48.746Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -7670,7 +7687,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:31:55.880Z",
+      "validThrough": "2027-02-01T21:10:00.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7704,7 +7721,7 @@
       "url": "https://apply.refline.ch/163206/2784/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:55.409Z",
+      "crawledAt": "2026-12-06T21:10:00.548Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7767,7 +7784,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:55.409Z",
+      "validThrough": "2027-01-05T21:10:00.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7776,7 +7793,7 @@
       "slugByLocale": {
         "it": "medico-residente-psichiatria-geriatrica-e-psicoterapia-psychiatrische-universitatsklinik-zurich-zurich",
         "en": "assistant-doctor-old-age-psychiatry-and-psychotherapy-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich",
+        "de": "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
         "fr": "medecin-assistant-psychiatrie-de-vieillesse-et-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -7801,7 +7818,7 @@
       "url": "https://apply.refline.ch/163206/2840/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:54.968Z",
+      "crawledAt": "2026-12-06T21:10:00.120Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7824,12 +7841,10 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
-        "assistenzarztin-assistenzarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
-        "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+        ],
         "it": [
           "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
           "assistenzarztin-assistenzarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich"
@@ -7839,11 +7854,13 @@
         ],
         "fr": [
           "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
-        ],
-        "de": [
-          "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich"
         ]
       },
+      "previousSlugs": [
+        "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-puk-zuerich-zurich",
+        "assistenzarztin-assistenzarzt-alterspsychiatrie-e-psychotherapie-psychiatrische-universitatsklinik-zurich",
+        "assistenzarztin-assistenzarzt-alterspsychiatrie-und-psychotherapie-psychiatrische-universitatsklinik-zurich-zurich"
+      ],
       "firstSeenAt": "2026-11-24T21:23:03.117Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -7860,7 +7877,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:31:54.968Z",
+      "validThrough": "2027-02-22T21:10:00.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7894,7 +7911,7 @@
       "url": "https://apply.refline.ch/163206/2654/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:53.804Z",
+      "crawledAt": "2026-12-06T21:09:59.693Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7952,7 +7969,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:53.804Z",
+      "validThrough": "2027-01-05T21:09:59.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7986,7 +8003,7 @@
       "url": "https://apply.refline.ch/163206/2548/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:53.377Z",
+      "crawledAt": "2026-12-06T21:09:59.265Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8041,7 +8058,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:53.377Z",
+      "validThrough": "2027-01-05T21:09:59.265Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8075,7 +8092,7 @@
       "url": "https://apply.refline.ch/163206/2657/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:52.952Z",
+      "crawledAt": "2026-12-06T21:09:58.838Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8128,7 +8145,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:52.952Z",
+      "validThrough": "2027-01-05T21:09:58.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8162,7 +8179,7 @@
       "url": "https://apply.refline.ch/163206/2719/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:52.093Z",
+      "crawledAt": "2026-12-06T21:09:57.970Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8216,7 +8233,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:52.093Z",
+      "validThrough": "2027-01-05T21:09:57.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8250,7 +8267,7 @@
       "url": "https://apply.refline.ch/163206/1385/pub/14/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:51.662Z",
+      "crawledAt": "2026-12-06T21:09:56.675Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8305,7 +8322,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:51.662Z",
+      "validThrough": "2027-01-05T21:09:56.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8314,7 +8331,7 @@
       "slugByLocale": {
         "it": "terapista-di-attivazione-terapista-di-attivazione-in-formazione-solo-2-e-3-anno-di-formazione-psychiatrische",
         "en": "activation-therapist-in-training-only-2nd-and-3rd-year-of-training-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "aktivierungsfachfrau-aktivierungsfachmann-in-ausbildung-nur-2-und-3-ausbildungsjahr-psychiatrische-universitatsklinik",
+        "de": "aktivierungsfachfrau-aktivierungsfachmann-in-ausbildung-nur-2-und-3-ausbildungsjahr-puk",
         "fr": "activation-therapeute-en-formation-seulement-2eme-et-3eme-annee-de-formation-psychiatrische-universitatsklinik-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
@@ -8340,7 +8357,7 @@
       "url": "https://apply.refline.ch/163206/2808/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:49.958Z",
+      "crawledAt": "2026-12-06T21:09:54.962Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8363,12 +8380,11 @@
       "pensumMin": 100,
       "pensumMax": 100,
       "pensum": "100%",
-      "previousSlugs": [
-        "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-und-3-ausbildungsjahr",
-        "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-e-3-ausbildungsjahr-psychiatrische-universitatsklinik-zurich",
-        "aktivierungsfachfrau-aktivierungsfachmann-in-ausbildung-nur-2-und-3-ausbildungsjahr-puk"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-und-3-ausbildungsjahr",
+          "aktivierungsfachfrau-aktivierungsfachmann-in-ausbildung-nur-2-und-3-ausbildungsjahr-psychiatrische-universitatsklinik"
+        ],
         "it": [
           "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-und-3-ausbildungsjahr",
           "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-e-3-ausbildungsjahr-psychiatrische-universitatsklinik-zurich",
@@ -8377,14 +8393,16 @@
         "en": [
           "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-und-3-ausbildungsjahr"
         ],
-        "de": [
-          "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-und-3-ausbildungsjahr",
-          "aktivierungsfachfrau-aktivierungsfachmann-in-ausbildung-nur-2-und-3-ausbildungsjahr-puk"
-        ],
         "fr": [
           "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-und-3-ausbildungsjahr"
         ]
       },
+      "previousSlugs": [
+        "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-und-3-ausbildungsjahr",
+        "aktivierungstherapeutin-aktivierungstherapeut-in-ausbildung-nur-2-e-3-ausbildungsjahr-psychiatrische-universitatsklinik-zurich",
+        "aktivierungsfachfrau-aktivierungsfachmann-in-ausbildung-nur-2-und-3-ausbildungsjahr-puk",
+        "aktivierungsfachfrau-aktivierungsfachmann-in-ausbildung-nur-2-und-3-ausbildungsjahr-psychiatrische-universitatsklinik"
+      ],
       "firstSeenAt": "2026-10-28T20:05:17.974Z",
       "salaryMin": 91500,
       "salaryMax": 128000,
@@ -8401,7 +8419,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T21:31:49.958Z",
+      "validThrough": "2027-01-26T21:09:54.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8435,7 +8453,7 @@
       "url": "https://apply.refline.ch/163206/2794/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:49.533Z",
+      "crawledAt": "2026-12-06T21:09:54.531Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8487,7 +8505,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-11T21:31:49.533Z",
+      "validThrough": "2027-01-11T21:09:54.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8522,7 +8540,7 @@
       "url": "https://apply.refline.ch/163206/2644/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:49.101Z",
+      "crawledAt": "2026-12-06T21:09:54.099Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8670,198 +8688,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:49.101Z",
+      "validThrough": "2027-01-05T21:09:54.099Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "puk-zuerich-d6105bcb20ea",
-      "slug": "cuocere-cucinare-psychiatrische-universitatsklinik-zurich-zurich",
-      "slugByLocale": {
-        "it": "cuocere-cucinare-psychiatrische-universitatsklinik-zurich-zurich",
-        "en": "cook-cook-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "kochin-koch-psychiatrische-universitatsklinik-zurich-zurich",
-        "fr": "cuisiniere-psychiatrische-universitatsklinik-zurich-zurich"
-      },
-      "company": "Psychiatrische Universitätsklinik Zürich",
-      "companyKey": "puk-zuerich",
-      "companyDomain": "pukzh.ch",
-      "title": "Köchin / Koch",
-      "titleByLocale": {
-        "it": "Cuocere / cucinare",
-        "en": "Cook / Cook",
-        "de": "Köchin / Koch",
-        "fr": "Cuisinière"
-      },
-      "description": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n100%\nZur Gastronomie am Betriebsstandort Lenggstrasse gehören Küche, Verpflegung auf den Stationen sowie der Betrieb eines Selbstbedienungsrestaurants mit 190 Sitzplätzen und einer Sommerterrasse. In der Küche werden täglich rund 1000 Mahlzeiten für die Pflegestationen und das Restaurant produziert.\nFür unsere Küche an der Lenggstrasse in Zürich suchen wir per sofort oder nach Vereinbarung eine/-n:\nIhre Aufgaben\n• Vorproduktion und Fertigung der Lebensmittel in allen Bereichen der kalten Küche\n• Mitgestaltung eines zeitgemässen, vielfältigen und attraktiven Angebotes\n• Anleiten und Führen der auf dem Posten zugeteilten Küchenmitarbeitenden und Lernenden\n• Fachgerechter Umgang mit Lebensmitteln, Maschinen und Apparaten\n• Mitwirken bei Banketten und Anlässen\n• Zusammenarbeit im Team, mit der Leitung Küche sowie der Ernährungsberatung\nIhr Profil\n• Abgeschlossene Ausbildung als Köchin / Koch EFZ, Abschluss als Berufsbildner/-in von Vorteil\n• IT-Kenntnisse und gute Deutschkenntnisse\n• Berufserfahrung aus Gastronomie oder Hotellerie\n• Hohe Gäste- und Patientenorientierung\n• Teamfähig, konflikt- und kritikfähig und kooperativ\nUnser Angebot\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Mehr für Ihren Einsatz: Zulagen für Wochenenddienste, kein Abzug der Verpflegungspauschale\n• Gut ausgestattet: Kostenübernahme der Berufskleidung und der Arbeitsschuhe\n• Struktur im Alltag: Geregelte Arbeitszeiten für eine verlässliche Planung\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\nKontakt:\nRalf Hermann\nLeiter Küche Lenggstrasse\n+41 58 384 38 08\nsteht Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
-      "descriptionByLocale": {
-        "it": "Il Psychiatric University Hospital di Zurigo (PUK) è una delle principali cliniche psichiatriche in Svizzera. Con più di 2.500 dipendenti, ci impegniamo al trattamento olistico e alla cura delle persone con malattie mentali ogni giorno. Come clinica universitaria, combiniamo competenze cliniche con la ricerca e l'insegnamento – in un ambiente di lavoro caratterizzato da cooperazione interdisciplinare, fiducia e responsabilità personale.\n100%\nLa gastronomia del sito Lenggstrasse comprende cucina, cibo nelle stazioni e il funzionamento di un ristorante self-service con 190 posti a sedere e una terrazza estiva. In cucina, circa 1000 pasti vengono prodotti ogni giorno per le stazioni di cura e il ristorante.\nPer la nostra cucina sulla Lenggstrasse di Zurigo cerchiamo subito o su appuntamento:\nI loro compiti\n• Preproduzione e produzione di cibo in tutte le aree della cucina fredda\n• Co-creazione di un'offerta contemporanea, diversificata e attraente\n• Istruzione e orientamento del personale della cucina e degli apprendisti assegnati al posto\n• Gestione corretta di alimenti, macchinari e apparati\n• Partecipazione a banchetti ed eventi\n• Collaborazione nel team, con la gestione della cucina e consigli nutrizionali\nIl tuo profilo\n• Formazione completa come cuoco / chef EFZ, laurea in formazione professionale / in un vantaggio\n• Competenze informatiche e buone competenze tedesche\n• Esperienza professionale da gastronomia o ospitalità\n• Alto orientamento ospite e paziente\n• Squadra pronta, capace di conflitti e critiche e cooperative\nLa nostra offerta\n• Forte nel team: cooperazione apprezzativa e sostegno reciproco\n• Più per il vostro uso: Consentinze per i servizi del fine settimana, nessuna deduzione del pacchetto alimentare\n• Ben attrezzato: assunzione di costi di abbigliamento da lavoro e scarpe da lavoro\n• Struttura nella vita quotidiana: orari di lavoro regolati per una pianificazione affidabile\n• Viaggi sostenibili: partecipazione a ZVV-BonusPass o abbonamento generale\n• Ben curato nel lavoro quotidiano: offerte di cibo scontati o assegni pranzo\nContatto:\nRalf Hermann\nTesta di cucina Lenggstrasse\n+41 58 384 38 08\nsarà felice di rispondere alle domande.\nAttendiamo con ansia la vostra applicazione!\nOspedale Universitario Psichiatrico di Zurigo\nLenggstrasse 31, PO Box 363\n8032 Zurigo\nwww.pukzh.ch",
-        "en": "The Psychiatric University Hospital Zurich (PUK) is one of the leading psychiatric clinics in Switzerland. With more than 2,500 employees, we are committed to the holistic treatment and care of people with mental illnesses every day. As a university clinic, we combine clinical expertise with research and teaching – in a working environment characterized by interdisciplinary cooperation, trust and personal responsibility.\n100%\nGastronomy at the Lenggstrasse site includes cuisine, food on the stations and the operation of a self-service restaurant with 190 seats and a summer terrace. In the kitchen, around 1000 meals are produced daily for the care stations and the restaurant.\nFor our kitchen on the Lenggstrasse in Zurich we are looking for an immediately or by appointment:\nTheir tasks\n• Pre-production and production of food in all areas of cold kitchen\n• Co-creation of a contemporary, diverse and attractive offer\n• Instruction and guidance of kitchen staff and apprentices assigned to the post\n• Proper handling of food, machinery and apparatus\n• Participation in banquets and events\n• Collaboration in the team, with the management of the kitchen and nutritional advice\nYour profile\n• Completed training as a cook / chef EFZ, degree as a vocational trainer/in an advantage\n• IT skills and good German skills\n• Professional experience from gastronomy or hospitality\n• High guest and patient orientation\n• Team-ready, capable of conflict and criticism and cooperative\nOur offer\n• Strong in the team: appreciative cooperation and mutual support\n• More for your use: Allowances for weekend services, no deduction of the food package\n• Well-equipped: assumption of costs of workwear and work shoes\n• Structure in everyday life: regulated working hours for reliable planning\n• Sustainable travel: participation in the ZVV-BonusPass or general subscription\n• Well taken care of in everyday work: discounted food offers or lunch checks\nContact:\nRalf Hermann\nHead of Kitchen Lenggstrasse\n+41 58 384 38 08\nwill be happy to answer questions.\nWe look forward to your application!\nPsychiatric University Hospital Zurich\nLenggstrasse 31, PO Box 363\n8032 Zurich\nwww.pukzh.ch",
-        "de": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n100%\nZur Gastronomie am Betriebsstandort Lenggstrasse gehören Küche, Verpflegung auf den Stationen sowie der Betrieb eines Selbstbedienungsrestaurants mit 190 Sitzplätzen und einer Sommerterrasse. In der Küche werden täglich rund 1000 Mahlzeiten für die Pflegestationen und das Restaurant produziert.\nFür unsere Küche an der Lenggstrasse in Zürich suchen wir per sofort oder nach Vereinbarung eine/-n:\nIhre Aufgaben\n• Vorproduktion und Fertigung der Lebensmittel in allen Bereichen der kalten Küche\n• Mitgestaltung eines zeitgemässen, vielfältigen und attraktiven Angebotes\n• Anleiten und Führen der auf dem Posten zugeteilten Küchenmitarbeitenden und Lernenden\n• Fachgerechter Umgang mit Lebensmitteln, Maschinen und Apparaten\n• Mitwirken bei Banketten und Anlässen\n• Zusammenarbeit im Team, mit der Leitung Küche sowie der Ernährungsberatung\nIhr Profil\n• Abgeschlossene Ausbildung als Köchin / Koch EFZ, Abschluss als Berufsbildner/-in von Vorteil\n• IT-Kenntnisse und gute Deutschkenntnisse\n• Berufserfahrung aus Gastronomie oder Hotellerie\n• Hohe Gäste- und Patientenorientierung\n• Teamfähig, konflikt- und kritikfähig und kooperativ\nUnser Angebot\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Mehr für Ihren Einsatz: Zulagen für Wochenenddienste, kein Abzug der Verpflegungspauschale\n• Gut ausgestattet: Kostenübernahme der Berufskleidung und der Arbeitsschuhe\n• Struktur im Alltag: Geregelte Arbeitszeiten für eine verlässliche Planung\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\nKontakt:\nRalf Hermann\nLeiter Küche Lenggstrasse\n+41 58 384 38 08\nsteht Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
-        "fr": "L'hôpital universitaire psychiatrique de Zurich (PUK) est l'une des principales cliniques psychiatriques en Suisse. Avec plus de 2 500 employés, nous nous engageons à traiter et à soigner les personnes atteintes de maladies mentales chaque jour. En tant que clinique universitaire, nous combinons expertise clinique avec recherche et enseignement – dans un environnement de travail caractérisé par la coopération interdisciplinaire, la confiance et la responsabilité personnelle.\n100%\nLa gastronomie du site Lenggstrasse comprend une cuisine, de la nourriture sur les gares et l'exploitation d'un restaurant en libre-service avec 190 places assises et une terrasse d'été. Dans la cuisine, environ 1000 repas sont produits quotidiennement pour les stations de soins et le restaurant.\nPour notre cuisine sur la Lenggstrasse à Zurich, nous recherchons immédiatement ou sur rendez-vous:\nLeurs tâches\n• Préproduction et production d'aliments dans tous les secteurs de la cuisine froide\n• Co-création d'une offre contemporaine, diversifiée et attrayante\n• Enseignement et orientation du personnel de cuisine et des apprentis affectés au poste\n• Manipulation adéquate des aliments, des machines et des appareils\n• Participation aux banquets et événements\n• Collaboration au sein de l'équipe, avec la gestion de la cuisine et des conseils nutritionnels\nVotre profil\n• Achevé la formation comme cuisinier / chef EFZ, diplôme comme formateur professionnel / dans un avantage\n• Compétences informatiques et bonnes compétences allemandes\n• Expérience professionnelle de la gastronomie ou de l'hospitalité\n• Orientation des clients et des patients\n• Prêt pour l'équipe, capable de conflits, de critiques et de coopération\nNotre offre\n• Forte au sein de l'équipe : coopération et soutien mutuel\n• Plus pour votre usage : Indemnités pour services de fin de semaine, aucune déduction du forfait alimentaire\n• Bien équipé: prise en charge des coûts des vêtements de travail et des chaussures de travail\n• Structure de la vie quotidienne: horaires de travail réglementés pour une planification fiable\n• Voyage durable : participation au ZVV-BonusPass ou abonnement général\n• Bien pris en charge dans le travail quotidien: offres de nourriture à prix réduit ou lunch checks\nPersonne à contacter:\nRalf Hermann\nChef de cuisine Lenggstrasse\n+41 58 384 38 08\nsera heureux de répondre aux questions.\nNous nous réjouissons de votre candidature!\nHôpital universitaire psychiatrique de Zurich\nLenggstrasse 31, case postale 363\n8032 Zurich\nwww.pukzh.ch"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/163206/2801/pub/1/index.html",
-      "source": "PUK Zürich Dedicated Parser (Refline 163206)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:16:40.992Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-15T14:43:06.616503+00:00",
-      "postedDate": "2026-10-15T14:43:06.616503+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/163206/2801/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "2801",
-      "pensumMin": 100,
-      "pensumMax": 100,
-      "pensum": "100%",
-      "previousSlugs": [
-        "kochin-koch-puk-zuerich-zurich",
-        "kochin-koch-psychiatrische-universitatsklinik-zurich-zurich",
-        "kochin-koch-psychiatrische-universitatsklinik-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kochin-koch-puk-zuerich-zurich"
-        ],
-        "en": [
-          "kochin-koch-psychiatrische-universitatsklinik-zurich-zurich",
-          "kochin-koch-psychiatrische-universitatsklinik-zurich"
-        ],
-        "de": [
-          "kochin-koch-puk-zuerich-zurich"
-        ],
-        "fr": [
-          "kochin-koch-puk-zuerich-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-10-26T21:31:09.681Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T09:16:40.992Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:32:34.201Z"
-    },
-    {
-      "id": "puk-zuerich-a041ee9eefa0",
-      "slug": "addetta-addetto-al-supporto-ict-junior-o-professionista-psychiatrische-universitatsklinik-zurich-zurich",
-      "slugByLocale": {
-        "it": "addetta-addetto-al-supporto-ict-junior-o-professionista-psychiatrische-universitatsklinik-zurich-zurich",
-        "en": "ict-supporter-ict-supporter-junior-or-professional-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "ict-supporterin-ict-supporter-junior-oder-professional-psychiatrische-universitatsklinik-zurich-zurich",
-        "fr": "supporteur-tic-supporteur-tic-junior-ou-professionnel-psychiatrische-universitatsklinik-zurich-zurich"
-      },
-      "company": "Psychiatrische Universitätsklinik Zürich",
-      "companyKey": "puk-zuerich",
-      "companyDomain": "pukzh.ch",
-      "title": "ICT Supporterin / ICT Supporter (Junior oder Professional)",
-      "titleByLocale": {
-        "it": "Addetta / Addetto al supporto ICT (junior o professionista)",
-        "en": "ICT Supporter / ICT Supporter (Junior or Professional)",
-        "de": "ICT Supporterin / ICT Supporter (Junior oder Professional)",
-        "fr": "Supporteur TIC / Supporteur TIC (Junior ou Professionnel)"
-      },
-      "description": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n100%\nDer Bereich Information & Communication Technology stellt die tägliche Verfügbarkeit aller Systeme sowie sämtliche ICT Serviceleistungen inklusive Service Desk sicher. Er bietet Projektunterstützung oder Beratungen an und wirkt darüber hinaus vielfach interdisziplinär bei diversen Aufgaben mit.\nFür unser Team ICT Anwender-Service am Standort Zürich Lenggstrasse suchen wir per 1. Februar 2027 oder nach Vereinbarung eine/n\nIhre Aufgaben\n• Entgegennehmen, Erfassen, Klassifizieren und Bearbeiten von Störungsmeldungen, Serviceanfragen und Änderungswünschen\n• Analysieren und Beheben von Hardware-, Software-, Netzwerk- und Kommunikationsproblemen im First-Level-Support, vor Ort und mittels Fernunterstützung\n• Triage, Weiterleitung und Nachverfolgung komplexerer Anliegen in Zusammenarbeit mit internen ICT-Fachbereichen und externen Partnern\n• Installieren, Konfigurieren und Warten von Arbeitsplatzsystemen, Peripherie- und Mobilgeräten sowie Durchführen von Hardware-Rollouts\n• Mitarbeit in ICT-Projekten, je nach Erfahrung mit eigenständiger Verantwortung, sowie Pflege von Inventaren und Betriebsdokumentationen\n• Turnusmässige Mitarbeit im ICT Service Desk und Bereitschaftsdienst (Pikett) unter Einhaltung der Datenschutz- und Informationssicherheitsvorgaben\nIhr Profil\n• Abgeschlossene Ausbildung als Informatiker/in EFZ, ICT-Fachfrau/-mann EFZ oder eine vergleichbare Qualifikation\n• Erste praktische Erfahrung im ICT-Support (Junior) bzw. mehrjährige Berufserfahrung mit fundierten Kenntnissen im Client-, Peripherie- und Druckerumfeld (Professional)\n• Kenntnisse in ITSM-Prozessen und -Tools sowie idealerweise ITIL Foundation und Erfahrung in der Projektarbeit, insbesondere auf Professional-Stufe\n• Gute Deutsch- und Englischkenntnisse sowie analytisches, lösungsorientiertes und vernetztes Denkvermögen\n• Ausgeprägte Kunden- und Serviceorientierung, Kommunikationsstärke, Teamfähigkeit sowie eine selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Bereitschaft zum Pikettdienst und zu gelegentlichen Einsätzen ausserhalb der regulären Arbeitszeiten\nUnser Angebot\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\n• Familie und Beruf vereinen: Zugang zur betriebseigenen Kinderkrippe\nKontakt\nRafik Nazarian\nLeiter ICT Anwender-Service\n+41 58 384 36 03\nsteht Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
-      "descriptionByLocale": {
-        "it": "Il Psychiatric University Hospital di Zurigo (PUK) è una delle principali cliniche psichiatriche in Svizzera. Con più di 2.500 dipendenti, siamo impegnati nel trattamento olistico e nella cura di persone con malattie mentali ogni giorno. Come clinica universitaria, combiniamo competenze cliniche con la ricerca e l'insegnamento – in un ambiente di lavoro caratterizzato da cooperazione interdisciplinare, fiducia e responsabilità personale.\n100%\nLa divisione Information & Communication Technology garantisce la disponibilità quotidiana di tutti i sistemi e di tutti i servizi ICT tra cui il service desk. Offre supporto di progetto o consulenza e partecipa anche a vari compiti interdisciplinari.\nPer il nostro team ICT User Service presso la posizione Lenggstrasse di Zurigo, stiamo cercando un servizio utente ICT dal 1o febbraio 2027 o su appuntamento.\nI loro compiti\n• Ricevere, catturare, classificare e modificare messaggi di malfunzionamento, richieste di assistenza e richieste di cambiamento\n• Analizzare e risolvere i problemi di hardware, software, rete e comunicazione in supporto di primo livello, supporto in loco e remoto\n• Triage, forwarding e follow-up di questioni più complesse in collaborazione con specialisti ICT interni e partner esterni\n• Installare, configurare e mantenere i sistemi di lavoro, le periferiche e i dispositivi mobili e eseguire rollout hardware\n• Partecipazione a progetti ICT, a seconda dell'esperienza con responsabilità indipendente, nonché del mantenimento di inventari e documentazione operativa\n• Lavorare nella Service Desk ICT e nel servizio on-call (Pikett) nel rispetto dei requisiti di protezione dei dati e sicurezza delle informazioni\nIl tuo profilo\n• Formazione completa come informatico, specialista delle TIC EFZ o qualificazione comparabile\n• Prima esperienza pratica nel supporto ICT (giunior) o diversi anni di esperienza professionale con una conoscenza approfondita nell'ambiente client, periferica e stampante (professionale)\n• Conoscenza dei processi e degli strumenti ITSM, nonché la Fondazione ITIL ideale e l'esperienza nel lavoro di progetto, soprattutto a livello professionale\n• Buona conoscenza del tedesco e dell'inglese, nonché analitiche, orientate alla soluzione e competenze di pensiero in rete\n• Forte orientamento al cliente e al servizio, forza di comunicazione, lavoro di squadra e un metodo di lavoro indipendente, strutturato e affidabile\n• Prontezza per piketting e incarichi occasionali al di fuori delle ore di lavoro regolari\nLa nostra offerta\n• Forte nel team: cooperazione apprezzativa e sostegno reciproco\n• Conoscenza che avanza: Ampia offerta iniziale, ulteriore e ulteriore formazione\n• Viaggio sostenibile: partecipazione alla ZVV-BonusPass o abbonamento generale\n• Prestazioni future con valore aggiunto: 60% contributo del datore di lavoro al fondo pensione\n• Ben curato nel lavoro quotidiano: offerte di cibo scontati o assegni pranzo\n• Combinando famiglia e lavoro: accesso alla propria crèche\nInformazioni di contatto\nRafik Nazareno\nResponsabile del Servizio Utente ICT\n+41 58 384 36 03\nsarà felice di rispondere alle domande.\nAttendiamo con ansia la vostra applicazione!\nOspedale Universitario Psichiatrico di Zurigo\nLenggstrasse 31, PO Box 363\n8032 Zurigo\nwww.pukzh.ch",
-        "en": "The Psychiatric University Hospital Zurich (PUK) is one of the leading psychiatric clinics in Switzerland. With more than 2,500 employees, we are committed to the holistic treatment and care of people with mental illnesses every day. As a university clinic, we combine clinical expertise with research and teaching – in a working environment characterized by interdisciplinary cooperation, trust and personal responsibility.\n100%\nThe Information & Communication Technology division ensures the daily availability of all systems as well as all ICT services including service desk. He offers project support or consulting and also participates in various interdisciplinary tasks.\nFor our team ICT User Service at the Zurich Lenggstrasse location, we are looking for an ICT user service from 1 February 2027 or by appointment.\nTheir tasks\n• Receiving, capturing, classifying and editing malfunction messages, service requests and change requests\n• Analyze and resolve hardware, software, network and communication issues in first-level support, on-site and remote support\n• Triage, forwarding and follow-up of more complex issues in collaboration with internal ICT specialists and external partners\n• Install, configure and maintain workplace systems, peripherals and mobile devices, and perform hardware rollouts\n• Participation in ICT projects, depending on experience with independent responsibility, as well as maintenance of inventories and operational documentation\n• Working in the ICT Service Desk and on-call service (Pikett) in compliance with data protection and information security requirements\nYour profile\n• Completed training as computer scientist, ICT specialist EFZ or comparable qualification\n• First practical experience in ICT support (junior) or several years of professional experience with in-depth knowledge in the client, peripheral and printer environment (professional)\n• Knowledge of ITSM processes and tools as well as ideally ITIL Foundation and experience in project work, especially at the professional level\n• Good knowledge of German and English as well as analytical, solution-oriented and networked thinking skills\n• Strong customer and service orientation, communication strength, teamwork and an independent, structured and reliable working method\n• Readiness for piketting and occasional assignments outside regular working hours\nOur offer\n• Strong in the team: appreciative cooperation and mutual support\n• Knowledge that advances: Extensive initial, further and further training offers\n• Sustainable travel: Participation in the ZVV-BonusPass or general subscription\n• Future provision with added value: 60% employer contribution to the pension fund\n• Well taken care of in everyday work: discounted food offers or lunch checks\n• Combining family and work: access to the company’s own crèche\nContact details\nRafik Nazarian\nHead of ICT User Service\n+41 58 384 36 03\nwill be happy to answer questions.\nWe look forward to your application!\nPsychiatric University Hospital Zurich\nLenggstrasse 31, PO Box 363\n8032 Zurich\nwww.pukzh.ch",
-        "de": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n100%\nDer Bereich Information & Communication Technology stellt die tägliche Verfügbarkeit aller Systeme sowie sämtliche ICT Serviceleistungen inklusive Service Desk sicher. Er bietet Projektunterstützung oder Beratungen an und wirkt darüber hinaus vielfach interdisziplinär bei diversen Aufgaben mit.\nFür unser Team ICT Anwender-Service am Standort Zürich Lenggstrasse suchen wir per 1. Februar 2027 oder nach Vereinbarung eine/n\nIhre Aufgaben\n• Entgegennehmen, Erfassen, Klassifizieren und Bearbeiten von Störungsmeldungen, Serviceanfragen und Änderungswünschen\n• Analysieren und Beheben von Hardware-, Software-, Netzwerk- und Kommunikationsproblemen im First-Level-Support, vor Ort und mittels Fernunterstützung\n• Triage, Weiterleitung und Nachverfolgung komplexerer Anliegen in Zusammenarbeit mit internen ICT-Fachbereichen und externen Partnern\n• Installieren, Konfigurieren und Warten von Arbeitsplatzsystemen, Peripherie- und Mobilgeräten sowie Durchführen von Hardware-Rollouts\n• Mitarbeit in ICT-Projekten, je nach Erfahrung mit eigenständiger Verantwortung, sowie Pflege von Inventaren und Betriebsdokumentationen\n• Turnusmässige Mitarbeit im ICT Service Desk und Bereitschaftsdienst (Pikett) unter Einhaltung der Datenschutz- und Informationssicherheitsvorgaben\nIhr Profil\n• Abgeschlossene Ausbildung als Informatiker/in EFZ, ICT-Fachfrau/-mann EFZ oder eine vergleichbare Qualifikation\n• Erste praktische Erfahrung im ICT-Support (Junior) bzw. mehrjährige Berufserfahrung mit fundierten Kenntnissen im Client-, Peripherie- und Druckerumfeld (Professional)\n• Kenntnisse in ITSM-Prozessen und -Tools sowie idealerweise ITIL Foundation und Erfahrung in der Projektarbeit, insbesondere auf Professional-Stufe\n• Gute Deutsch- und Englischkenntnisse sowie analytisches, lösungsorientiertes und vernetztes Denkvermögen\n• Ausgeprägte Kunden- und Serviceorientierung, Kommunikationsstärke, Teamfähigkeit sowie eine selbstständige, strukturierte und zuverlässige Arbeitsweise\n• Bereitschaft zum Pikettdienst und zu gelegentlichen Einsätzen ausserhalb der regulären Arbeitszeiten\nUnser Angebot\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\n• Familie und Beruf vereinen: Zugang zur betriebseigenen Kinderkrippe\nKontakt\nRafik Nazarian\nLeiter ICT Anwender-Service\n+41 58 384 36 03\nsteht Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
-        "fr": "L'hôpital universitaire psychiatrique de Zurich (PUK) est l'une des principales cliniques psychiatriques en Suisse. Avec plus de 2 500 employés, nous nous engageons à traiter et à soigner de façon holistique les personnes atteintes de maladies mentales chaque jour. En tant que clinique universitaire, nous combinons expertise clinique avec recherche et enseignement – dans un environnement de travail caractérisé par la coopération interdisciplinaire, la confiance et la responsabilité personnelle.\n100%\nLa Division des technologies de l'information et de la communication assure la disponibilité quotidienne de tous les systèmes ainsi que de tous les services TIC, y compris le service. Il offre un soutien au projet ou des conseils et participe également à diverses tâches interdisciplinaires.\nPour notre équipe de services aux utilisateurs des TIC à Zurich Lenggstrasse, nous recherchons un service aux utilisateurs des TIC à partir du 1er février 2027 ou sur rendez-vous.\nLeurs tâches\n• Réception, saisie, classification et édition des messages de dysfonctionnement, des demandes de service et des demandes de changement\n• Analyser et résoudre les problèmes de matériel, de logiciels, de réseau et de communication dans le soutien de premier niveau, sur place et à distance\n• Triage, transmission et suivi de questions plus complexes en collaboration avec des spécialistes internes des TIC et des partenaires extérieurs\n• Installer, configurer et maintenir les systèmes de travail, les périphériques et les appareils mobiles, et effectuer des déploiements matériels\n• Participation aux projets relatifs aux TIC, selon l ' expérience acquise en matière de responsabilité indépendante, et tenue d ' inventaires et de documentation opérationnelle\n• Travailler au bureau de services TIC et au service d'appel (Pikett) conformément aux exigences de protection des données et de sécurité de l'information\nVotre profil\n• Formation complète en informatique, spécialiste des TIC ou qualification comparable\n• Première expérience pratique en support TIC (junior) ou plusieurs années d'expérience professionnelle avec des connaissances approfondies dans l'environnement client, périphérique et imprimante (professionnel)\n• Connaissance des processus et des outils de la STIM ainsi que, idéalement, de la Fondation ITIL et de l'expérience dans le travail de projet, en particulier au niveau professionnel\n• Bonne connaissance de l'allemand et de l'anglais ainsi que des compétences analytiques, orientées vers la solution et en réseau\n• Forte orientation client et service, force de communication, travail d'équipe et méthode de travail indépendante, structurée et fiable\n• Préparation aux activités de piquetage et aux affectations occasionnelles en dehors des heures normales de travail\nNotre offre\n• Forte au sein de l'équipe : coopération appréciée et soutien mutuel\n• Connaissances qui progressent: offres de formation initiale, continue et continue\n• Voyage durable : participation au ZVV-BonusPass ou abonnement général\n• Provision future avec valeur ajoutée: 60% de cotisation de l'employeur au fonds de pension\n• Bien pris en charge dans le travail quotidien: offres de nourriture à prix réduit ou chèques déjeuner\n• Combiner la famille et le travail : accès à la crèche de l'entreprise\nCoordonnées\nRafik Nazarian\nChef du Service aux utilisateurs des TIC\n+41 58 384 36 03\nsera heureux de répondre aux questions.\nNous attendons avec impatience votre candidature!\nHôpital universitaire psychiatrique de Zurich\nLenggstrasse 31, case postale 363\n8032 Zurich\nwww.pukzh.ch"
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/163206/2843/pub/1/index.html",
-      "source": "PUK Zürich Dedicated Parser (Refline 163206)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:16:39.456Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T12:57:16.490329+00:00",
-      "postedDate": "2026-11-27T12:57:16.490329+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/163206/2843/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "2843",
-      "pensumMin": 100,
-      "pensumMax": 100,
-      "pensum": "100%",
-      "previousSlugs": [
-        "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich",
-        "ict-supporterin-ict-supporter-junior-o-professional-psychiatrische-universitatsklinik-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich",
-          "ict-supporterin-ict-supporter-junior-o-professional-psychiatrische-universitatsklinik-zurich"
-        ],
-        "en": [
-          "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich"
-        ],
-        "fr": [
-          "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich"
-        ],
-        "de": [
-          "ict-supporterin-ict-supporter-junior-oder-professional-puk-zuerich-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-27T21:22:37.518Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:16:39.456Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:32:34.201Z"
     }
   ]
 }
