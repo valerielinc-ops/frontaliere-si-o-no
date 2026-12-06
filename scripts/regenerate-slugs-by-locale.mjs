@@ -95,10 +95,16 @@ function servedSlugOwnershipConflict(job, locale, slug, {
  */
 export function servedSlugCandidates(job, locale) {
   if (!job || typeof job !== 'object' || !LOCALES.includes(locale)) return [];
+  // Every slug keeps the SET of origins that claim it. A URL that is both in
+  // the locale history and what the deploy derives from the title is the
+  // title-derived URL the deploy serves on every build: the first writer used
+  // to win, so it was labelled `locale-history` and FU-007 never persisted it.
   const candidates = new Map();
   const add = (slug, origin) => {
     const clean = String(slug || '').trim();
-    if (clean && !candidates.has(clean)) candidates.set(clean, origin);
+    if (!clean) return;
+    if (!candidates.has(clean)) candidates.set(clean, new Set());
+    candidates.get(clean).add(origin);
   };
 
   // Ownership must mirror the renderer, including its master-slug fallback
@@ -120,7 +126,15 @@ export function servedSlugCandidates(job, locale) {
     add(slugifyLocalizedLabel([title, company, location].filter(Boolean).join(' ')), 'title-derived');
   }
 
-  return [...candidates].map(([slug, origin]) => ({ slug, origin }));
+  return [...candidates].map(([slug, originSet]) => {
+    const origins = [...originSet];
+    // `active` stays authoritative for the current slot; a history slug that
+    // is also derived from the title is title-derived.
+    const origin = originSet.has('active')
+      ? 'active'
+      : originSet.has('title-derived') ? 'title-derived' : origins[0];
+    return { slug, origin, origins };
+  });
 }
 
 /**
@@ -176,9 +190,11 @@ export function servedSlugSliceWriter(job, locale, {
     // FU-007 is specifically the title-derived URL that the deploy already
     // served while the slice retained a never-served value. Historical
     // candidates belong to the separately approved FU-005 restoration.
+    // A history URL that is also title-derived stays a FU-005 restoration
+    // candidate (it is still historical) and is also a FU-007 candidate.
     .filter((candidate) => (
       currentServedAt
-        ? candidate.origin !== 'title-derived'
+        ? candidate.origins.some((origin) => origin !== 'title-derived')
         : candidate.origin === 'title-derived'
     ))
     .map((candidate) => ({
