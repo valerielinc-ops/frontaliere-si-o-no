@@ -45,6 +45,7 @@ function fixture() {
   const { document } = dom.window;
   const events = new EventEmitter();
   const selection = new Map<string, () => void>();
+  const widgetReads = new Map<string, () => void>();
   const finishAfterWait = new Set<() => void>();
   let clock = Date.now();
   vi.spyOn(Date, 'now').mockImplementation(() => clock);
@@ -53,7 +54,10 @@ function fixture() {
     if (!element) return { count: async () => 0, allInnerTexts: async () => [] };
     const control = {
       first: () => control,
-      evaluate: async <T>(read: (el: HTMLInputElement) => T) => read(element),
+      evaluate: async <T>(read: (el: HTMLInputElement) => T) => {
+        if (String(read).includes('.lbwp-form .upload-field')) widgetReads.get(element.dataset.aaId || '')?.();
+        return read(element);
+      },
       setInputFiles: async () => { selection.get(element.dataset.aaId || '')?.(); },
     };
     return control;
@@ -89,7 +93,7 @@ function fixture() {
     events.emit('requestfinished', request);
   };
   return {
-    slot, page, selection, finishAfterWait, httpOk,
+    slot, page, selection, widgetReads, finishAfterWait, httpOk,
     apply: (chosen = actions) => applyActions(page as any, fields, chosen, files, { pause: async () => {} }),
     receipt: (id: string, acceptedResponse: boolean) => uploadReceipt(page as any, locator(`[data-aa-id="${id}"]`) as any,
       [files[actions.find(({ fieldId }) => fieldId === id)!.document as keyof typeof files]], { acceptedResponse, timeoutMs: 0 }),
@@ -121,7 +125,10 @@ describe('LBWP upload receipt', () => {
     expect(await f.receipt('cv', false)).toBe(false);
   });
 
-  it('hands off before the final-submit guard when the required CV receives only HTTP 200', async () => {
+  it.each([
+    { fault: 'HTTP 200 without widget success', redraw: false },
+    { fault: 'an unreadable widget after an HTTP 200 and a redraw', redraw: true },
+  ])('hands off before the final-submit guard on $fault', async ({ redraw }) => {
     const f = fixture();
     const title = 'Montage Techniker';
     const url = f.page.url();
@@ -130,8 +137,18 @@ describe('LBWP upload receipt', () => {
       url, title, heading: title, text, fields: [{ ...fields[0], inputType: 'file', formId: 'bewerbung', frame: 0 }],
       buttons: [{ id: 'submit', text: 'Absenden', formId: 'bewerbung', frame: 0 }], errors: [], captcha: false, passwordVisible: false,
     };
-    const selected = vi.fn(f.httpOk);
+    const cv = f.slot('cv');
+    const selected = vi.fn(() => {
+      f.httpOk();
+      if (redraw) cv.complete('receipt-cv', true);
+    });
     f.selection.set('cv', selected);
+    if (redraw) f.widgetReads.set('cv', () => {
+      if (new Error().stack?.includes('at uploadReceipt')) {
+        cv.complete('', false);
+        throw new Error('upload control redrawn');
+      }
+    });
     const click = vi.fn(async () => {});
     const onBeforeSubmit = vi.fn(async () => {});
     const locate = f.page.locator;
@@ -154,9 +171,22 @@ describe('LBWP upload receipt', () => {
     const result = await submitViaPortal({ applyUrl: url, postingUrl: url, channelType: 'employer_site', job: { title, company: 'Fachkraft' },
       language: 'de', candidate: { identity: {}, profile: {} }, files, codex: vi.fn(), launch: async () => browser, onBeforeSubmit });
     expect(selected).toHaveBeenCalledOnce();
+    expect(cv.input.closest('.file-uploaded')).toBeNull();
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'upload_failed' });
     expect(onBeforeSubmit).not.toHaveBeenCalled();
     expect(click).not.toHaveBeenCalled();
+  });
+
+  it('does not select a file when the initial widget read fails', async () => {
+    const f = fixture();
+    const select = vi.fn(f.httpOk);
+    f.selection.set('cv', select);
+    f.widgetReads.set('cv', () => { throw new Error('upload control unavailable'); });
+    expect(await f.apply(actions.slice(0, 1))).toEqual([
+      { fieldId: 'cv', ok: false, error: 'upload_widget_unreadable' },
+    ]);
+    expect(select).not.toHaveBeenCalled();
+    expect(await f.receipt('cv', true)).toBe(false);
   });
 
   it('distinguishes an application rejection after HTTP 200 from a file selection error', async () => {

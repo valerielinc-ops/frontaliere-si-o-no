@@ -972,6 +972,7 @@ async function observeFileUpload(page, setFiles, {
   const uploads = new Set();
   const failed = new Set();
   const accepted = new Set();
+  let widgetOutcome = 'pending';
   const workdayPage = (() => {
     try {
       const url = new URL(page.url());
@@ -1037,7 +1038,11 @@ async function observeFileUpload(page, setFiles, {
     while (now() < deadline) {
       await dismissOptionalAutofill(page);
       if (inFlight.size) quietSince = now();
-      else if (now() - quietSince >= quietMs && (failed.size || !checkWidgetReceipt || await checkWidgetReceipt() !== 'pending')) break;
+      else if (now() - quietSince >= quietMs) {
+        if (failed.size || !checkWidgetReceipt) break;
+        widgetOutcome = await checkWidgetReceipt();
+        if (widgetOutcome !== 'pending') break;
+      }
       await page.waitForTimeout(150);
     }
   } finally {
@@ -1048,25 +1053,27 @@ async function observeFileUpload(page, setFiles, {
   }
   if (failed.size) throw new Error('upload_http_failed');
   if (checkWidgetReceipt) {
-    const outcome = await checkWidgetReceipt();
+    const outcome = widgetOutcome === 'pending' ? await checkWidgetReceipt() : widgetOutcome;
     if (outcome === 'rejected') throw new Error('upload_widget_rejected');
+    if (outcome === 'unreadable') throw new Error('upload_widget_unreadable');
     if (outcome !== 'accepted') throw new Error('upload_not_confirmed');
     return { accepted: true };
   }
   return { accepted: accepted.size > 0 };
 }
 
+/** Only a completed DOM read can identify a control as non-LBWP. */
 async function readLbwpUpload(locator) {
-  if (typeof locator?.evaluate !== 'function') return null;
-  const state = await locator.evaluate((element) => {
-    const widget = element.closest?.('.lbwp-form .upload-field');
+  if (typeof locator?.evaluate !== 'function') return 'unreadable';
+  const state = await locator.evaluate(function readLbwpState(element) {
+    const widget = element.closest('.lbwp-form .upload-field');
     if (!widget || element.type !== 'file' || element.multiple) return null;
     const container = element.closest('.default-container');
     const fileInputs = widget.querySelectorAll('input[type="file"]');
     const references = container?.querySelectorAll('input[type="hidden"][data-cfg-key]');
     const states = container?.querySelectorAll('.upload-state-container');
     if (fileInputs.length !== 1 || references?.length !== 1 || states?.length !== 1) {
-      return { slot: '', reference: '', uploaded: false, rejected: false };
+      return 'unreadable';
     }
     const finished = !states[0].classList.contains('in-progress');
     const uploaded = finished && widget.classList.contains('file-uploaded');
@@ -1078,12 +1085,14 @@ async function readLbwpUpload(locator) {
       uploaded,
       rejected: finished && !uploaded && Boolean(states[0].querySelector('.resetUpload')),
     };
-  }, undefined, { timeout: ACTION_TIMEOUT_MS }).catch(() => null);
-  return typeof state?.slot === 'string' && typeof state.reference === 'string' && typeof state.uploaded === 'boolean' ? state : null;
+  }, undefined, { timeout: ACTION_TIMEOUT_MS }).catch(() => 'unreadable');
+  if (state === null) return null;
+  return state?.slot && typeof state.reference === 'string' && typeof state.uploaded === 'boolean' ? state : 'unreadable';
 }
 
 async function chooseUploadControl(page, locator, setFiles, paths, options) {
   const before = await readLbwpUpload(locator);
+  if (before === 'unreadable') throw new Error('upload_widget_unreadable');
   return observeFileUpload(page, async () => {
     try {
       await setFiles();
@@ -1096,7 +1105,7 @@ async function chooseUploadControl(page, locator, setFiles, paths, options) {
     expectedNames: (Array.isArray(paths) ? paths : [paths]).map((file) => path.basename(file)),
     ...(before ? { checkWidgetReceipt: async () => {
       const current = await readLbwpUpload(locator);
-      if (!current?.slot || current.slot !== before.slot) return 'pending';
+      if (!current || current === 'unreadable' || !current.slot || current.slot !== before.slot) return 'unreadable';
       if (current?.uploaded && current.reference && current.reference !== before.reference) return 'accepted';
       if (current?.rejected && (!before.rejected || current.reference !== before.reference)) return 'rejected';
       return 'pending';
@@ -1123,6 +1132,7 @@ export async function uploadReceipt(page, locator, paths, { acceptedResponse = f
   const names = paths.map((file) => path.basename(file));
   if (!names.length) return false;
   const widget = await readLbwpUpload(locator);
+  if (widget === 'unreadable') return false;
   // For LBWP, chooseUploadControl emits accepted only after the selected slot
   // receives a fresh application-level receipt. Recheck that slot before submit.
   if (widget) return acceptedResponse && names.length === 1 && widget.uploaded && Boolean(widget.slot && widget.reference);

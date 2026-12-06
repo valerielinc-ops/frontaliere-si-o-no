@@ -96,7 +96,7 @@ it('keeps observing the actual upload that starts only after declining the optio
   };
   page.frames = () => [frame];
   page.waitForTimeout = async (ms: number) => { now += ms; };
-  const input = { setInputFiles: vi.fn(async () => {}) };
+  const input = { evaluate: async (read: Function) => read({ type: 'file', closest: () => null }), setInputFiles: vi.fn(async () => {}) };
   const receipt = await chooseFiles(page, input, 'synthetic-cv.pdf', { now: () => now, settleMs: 1000, quietMs: 200 });
   expect(receipt.accepted).toBe(true);
   expect(click).toHaveBeenCalledTimes(1);
