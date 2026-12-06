@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T15:26:42.380Z",
+  "generatedAt": "2026-12-06T17:09:13.484Z",
   "totalEvents": 19816,
   "events": [
     {
@@ -437677,7 +437677,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Winterthur si svolge un mercatino stagionale dedicato all’inverno. Il mercato si tiene sotto una copertura luminosa.",
+      "descriptionByLocale": {
+        "it": "A Winterthur si svolge un mercatino stagionale dedicato all’inverno. Il mercato si tiene sotto una copertura luminosa.",
+        "en": "A winter market takes place in Winterthur. It is set beneath a canopy of lights.",
+        "de": "In Winterthur findet ein winterlicher Markt statt. Er liegt unter einer Decke aus Lichtinstallationen.",
+        "fr": "Un marché d’hiver se tient à Winterthour. Il se déroule sous un plafond d’illuminations."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AkvKXMS",
@@ -561976,7 +561984,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "AVVEC propone a Ginevra un’iniziativa dedicata al riconoscimento della violenza nelle relazioni di coppia. Online è disponibile un opuscolo informativo con un test di autovalutazione.",
+      "descriptionByLocale": {
+        "it": "AVVEC propone a Ginevra un’iniziativa dedicata al riconoscimento della violenza nelle relazioni di coppia. Online è disponibile un opuscolo informativo con un test di autovalutazione.",
+        "en": "AVVEC is running an initiative in Geneva focused on identifying violence within intimate relationships. An information leaflet with a self-assessment test is available online.",
+        "de": "AVVEC bietet in Genf eine Initiative zur Erkennung von Gewalt in Paarbeziehungen an. Online ist eine Informationsbroschüre mit einem Selbsttest verfügbar.",
+        "fr": "À Genève, AVVEC mène une initiative consacrée au repérage des violences au sein du couple. Une brochure d’information comprenant un test d’autoévaluation est accessible en ligne."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "ge-agenda:atelier-cocktails-creoles-francophonie-decouvre-travers-saveurs-traditions-cultures",
@@ -562473,11 +562489,6 @@
         {
           "canton": "TI",
           "comune": "Mendrisio",
-          "slug": "bertille-bak-voci-dalla-terra-2026-12-05"
-        },
-        {
-          "canton": "TI",
-          "comune": "Mendrisio",
           "slug": "bertille-bak-voci-dalla-terra-2026-07-07"
         },
         {
@@ -562494,6 +562505,11 @@
           "canton": "TI",
           "comune": "Mendrisio",
           "slug": "bertille-bak-voci-dalla-terra-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Mendrisio",
+          "slug": "bertille-bak-voci-dalla-terra-2026-12-05"
         },
         {
           "canton": "TI",
@@ -563032,11 +563048,6 @@
         {
           "canton": "TI",
           "comune": "Riva San Vitale",
-          "slug": "ceramiche-dellantico-peru-dal-pacifico-alle-ande-2026-12-05"
-        },
-        {
-          "canton": "TI",
-          "comune": "Riva San Vitale",
           "slug": "ceramiche-dellantico-peru-dal-pacifico-alle-ande-2026-09-26"
         },
         {
@@ -563048,6 +563059,11 @@
           "canton": "TI",
           "comune": "Riva San Vitale",
           "slug": "ceramiche-dellantico-peru-dal-pacifico-alle-ande-2026-09-25"
+        },
+        {
+          "canton": "TI",
+          "comune": "Riva San Vitale",
+          "slug": "ceramiche-dellantico-peru-dal-pacifico-alle-ande-2026-12-05"
         },
         {
           "canton": "TI",
@@ -567079,11 +567095,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "jannis-kounellis-io-sono-un-pittore-2026-12-05"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "jannis-kounellis-io-sono-un-pittore-2026-09-20"
         },
         {
@@ -567100,6 +567111,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "jannis-kounellis-io-sono-un-pittore-2026-09-25-2"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "jannis-kounellis-io-sono-un-pittore-2026-12-05"
         },
         {
           "canton": "TI",
@@ -570779,11 +570795,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "planetario-2026-12-05"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "planetario-2026-10-17"
         },
         {
@@ -570810,6 +570821,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "planetario-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "planetario-2026-12-05"
         },
         {
           "canton": "TI",
@@ -571410,12 +571426,12 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "robot-esposizione-interattiva-2026-12-05"
+          "slug": "robot-esposizione-interattiva-2026-09-19"
         },
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "robot-esposizione-interattiva-2026-09-19"
+          "slug": "robot-esposizione-interattiva-2026-12-05"
         },
         {
           "canton": "TI",
@@ -573306,11 +573322,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "sentimento-e-osservazione-2026-12-05"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "sentimento-e-osservazione-2026-09-16"
         },
         {
@@ -573337,6 +573348,11 @@
           "canton": "TI",
           "comune": "Lugano",
           "slug": "sentimento-e-osservazione-2026-09-26"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "sentimento-e-osservazione-2026-12-05"
         },
         {
           "canton": "TI",
@@ -574491,11 +574507,6 @@
         {
           "canton": "TI",
           "comune": "Lugano",
-          "slug": "umberto-boccioni-2026-12-05"
-        },
-        {
-          "canton": "TI",
-          "comune": "Lugano",
           "slug": "umberto-boccioni-2026-09-15"
         },
         {
@@ -574507,6 +574518,11 @@
           "canton": "TI",
           "comune": "lugano",
           "slug": "umberto-boccioni-2026-08-15"
+        },
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "umberto-boccioni-2026-12-05"
         },
         {
           "canton": "TI",
@@ -574808,11 +574824,6 @@
         {
           "canton": "TI",
           "comune": "Bellinzona",
-          "slug": "uomo-e-ambiente-il-distruttore-2026-12-05"
-        },
-        {
-          "canton": "TI",
-          "comune": "Bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-25"
         },
         {
@@ -574824,6 +574835,11 @@
           "canton": "TI",
           "comune": "bellinzona",
           "slug": "uomo-e-ambiente-il-distruttore-2026-09-16"
+        },
+        {
+          "canton": "TI",
+          "comune": "Bellinzona",
+          "slug": "uomo-e-ambiente-il-distruttore-2026-12-05"
         },
         {
           "canton": "TI",
@@ -575341,6 +575357,11 @@
       },
       "sourceDescriptionHash": "d0e454a46378454739f0f08f5ed2992fb3678ec611598c30d8116645b0937ebe",
       "previousRoutes": [
+        {
+          "canton": "GE",
+          "comune": "Genève",
+          "slug": "visites-commentees-de-lexposition-brave-la-nuit-2026-12-06-2"
+        },
         {
           "canton": "GE",
           "comune": "Genève",
@@ -602764,7 +602785,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Danse; data: 2026-12-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: comune: Genève; cantone: GE; categoria: Danse; data: 2026-12-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: municipality: Genève; canton: GE; category: Danse; date: 2026-12-12. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: gemeinde: Genève; kanton: GE; kategorie: Danse; datum: 2026-12-12. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : commune: Genève; canton: GE; catégorie: Danse; date: 2026-12-12. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:ccbef5e74b3446328123d806e4e730e8",
@@ -668949,7 +668978,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schaffhausen; cantone: SH; categoria: Event; data: 2027-01-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Schaffhausen; cantone: SH; categoria: Event; data: 2027-01-12. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Schaffhausen; canton: SH; category: Event; date: 2027-01-12. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Schaffhausen; kanton: SH; kategorie: Event; datum: 2027-01-12. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Schaffhausen; canton: SH; catégorie: Event; date: 2027-01-12. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AUHPD5n",
@@ -699712,7 +699749,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Musée Jenisch Vevey, l’appuntamento presenta nuove acquisizioni destinate ad ampliare le collezioni. Le opere mostrano la varietà dell’arte contemporanea e delle espressioni artistiche del patrimonio.",
+      "descriptionByLocale": {
+        "it": "Al Musée Jenisch Vevey, l’appuntamento presenta nuove acquisizioni destinate ad ampliare le collezioni. Le opere mostrano la varietà dell’arte contemporanea e delle espressioni artistiche del patrimonio.",
+        "en": "At the Musée Jenisch Vevey, the event presents recent acquisitions that expand the collections. The works reflect a range of contemporary art and artistic heritage.",
+        "de": "Im Musée Jenisch Vevey werden Neuerwerbungen vorgestellt, die die Sammlungen erweitern. Die Werke veranschaulichen die Vielfalt zeitgenössischer Kunst und des künstlerischen Erbes.",
+        "fr": "Au Musée Jenisch Vevey, le rendez-vous présente de nouvelles acquisitions qui enrichissent les collections. Les œuvres témoignent de la diversité de l’art contemporain et du patrimoine artistique."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:8f7ed513ed8a4fcd91d874181e1fb159",
@@ -703175,7 +703220,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento prende spunto da una crociera presentata come occasione di relax, con champagne e paesaggi marini. La situazione cambia presto, allontanandosi dall’atmosfera tranquilla iniziale.",
+      "descriptionByLocale": {
+        "it": "L’evento prende spunto da una crociera presentata come occasione di relax, con champagne e paesaggi marini. La situazione cambia presto, allontanandosi dall’atmosfera tranquilla iniziale.",
+        "en": "The event draws on the idea of a restful sea voyage, with champagne and open-water surroundings. Its course soon departs from that calm premise.",
+        "de": "Die Veranstaltung nimmt eine Seereise als Ausgangspunkt, die mit Erholung, Champagner und maritimer Atmosphäre verbunden ist. Der Verlauf entwickelt sich bald weniger unbeschwert.",
+        "fr": "L’événement s’articule autour d’une traversée en mer présentée sous le signe du repos, du champagne et du grand large. L’ambiance annoncée ne dure toutefois pas et le voyage prend vite une tournure moins sereine."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ABWmNgt",
@@ -703930,7 +703983,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il Centre Avigal Yoga di La Tour-de-Peilz celebra 25 anni di attività. La ricorrenza richiama un percorso di scambio, amicizia e crescita personale, con un insegnamento descritto come accogliente, luminoso e discreto.",
+      "descriptionByLocale": {
+        "it": "Il Centre Avigal Yoga di La Tour-de-Peilz celebra 25 anni di attività. La ricorrenza richiama un percorso di scambio, amicizia e crescita personale, con un insegnamento descritto come accogliente, luminoso e discreto.",
+        "en": "The Centre Avigal Yoga in La Tour-de-Peilz marks its 25th anniversary. Its history brings together exchange, friendship and personal growth, alongside instruction described as warm, bright and restrained.",
+        "de": "Das Centre Avigal Yoga in La Tour-de-Peilz begeht sein 25-jähriges Bestehen. Der Rückblick verbindet Austausch, Freundschaft und persönliche Entwicklung mit einem Unterricht, der als herzlich, hell und zurückhaltend beschrieben wird.",
+        "fr": "Le Centre Avigal Yoga de La Tour-de-Peilz célèbre son 25e anniversaire. Cette étape évoque des années d’échange, d’amitié et d’évolution personnelle, ainsi qu’un enseignement présenté comme chaleureux, lumineux et discret."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AQrYEpP",
@@ -704565,7 +704626,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Al Chat Noir è previsto un gioco musicale basato sul riconoscimento dei brani. Mr HOBBS è associato a questo appuntamento.",
+      "descriptionByLocale": {
+        "it": "Al Chat Noir è previsto un gioco musicale basato sul riconoscimento dei brani. Mr HOBBS è associato a questo appuntamento.",
+        "en": "Chat Noir hosts a music-recognition game. Mr HOBBS is associated with the event.",
+        "de": "Im Chat Noir findet ein Musikratespiel statt. Mr HOBBS ist mit dieser Veranstaltung verbunden.",
+        "fr": "Le Chat Noir accueille un jeu de reconnaissance musicale. Mr HOBBS est associé à ce rendez-vous."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AvQkbR7",
@@ -704694,7 +704763,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il programma comprende musiche tratte da colonne sonore cinematografiche, con Pavlina Piano. L’evento si svolge al Musik- und Kulturzentrum Don Bosco.",
+      "descriptionByLocale": {
+        "it": "Il programma comprende musiche tratte da colonne sonore cinematografiche, con Pavlina Piano. L’evento si svolge al Musik- und Kulturzentrum Don Bosco.",
+        "en": "The programme features music from film soundtracks, with Pavlina Piano listed as the performer. The event is held at Musik- und Kulturzentrum Don Bosco.",
+        "de": "Auf dem Programm stehen Melodien aus Filmmusiken; Pavlina Piano ist als Interpretin angegeben. Die Veranstaltung findet im Musik- und Kulturzentrum Don Bosco statt.",
+        "fr": "Le programme porte sur des musiques de films, avec Pavlina Piano comme interprète. Le rendez-vous a lieu au Musik- und Kulturzentrum Don Bosco."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:6378e7f037aa4c2881a61ccee917e734",
@@ -705625,7 +705702,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Sarah Salzmann guida un laboratorio di attività creative al Musée Jenisch Vevey. È un’arteterapeuta.",
+      "descriptionByLocale": {
+        "it": "Sarah Salzmann guida un laboratorio di attività creative al Musée Jenisch Vevey. È un’arteterapeuta.",
+        "en": "Sarah Salzmann leads a creative session at Musée Jenisch Vevey. She is an art therapist.",
+        "de": "Sarah Salzmann leitet eine kreative Werkstatt im Musée Jenisch Vevey. Sie ist Kunsttherapeutin.",
+        "fr": "Sarah Salzmann anime une activité de création au Musée Jenisch Vevey. Elle est art-thérapeute."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A1MJrYH",
@@ -705824,7 +705909,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La vicenda ruota attorno a una crociera che doveva offrire relax, champagne e aria di mare, ma che presto incontra difficoltà. L’appuntamento si svolge alla Salle Vallier.",
+      "descriptionByLocale": {
+        "it": "La vicenda ruota attorno a una crociera che doveva offrire relax, champagne e aria di mare, ma che presto incontra difficoltà. L’appuntamento si svolge alla Salle Vallier.",
+        "en": "The story centers on a cruise expected to provide relaxation, champagne and open-sea air, but it soon runs into trouble. The event takes place at Salle Vallier.",
+        "de": "Im Mittelpunkt steht eine Kreuzfahrt, die Erholung, Champagner und Seeluft verspricht, deren Verlauf jedoch bald aus dem Ruder gerät. Die Veranstaltung findet in der Salle Vallier statt.",
+        "fr": "L’événement évoque une croisière qui devait rimer avec détente, champagne et grand air, avant que la situation ne se complique rapidement. Il a lieu à la Salle Vallier."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:e529f2ebd5594e90b99defdaf00deccb",
@@ -706487,7 +706580,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La serata è dedicata alla musica elettronica e si svolge al Villars Palace. Zauber è indicato come interprete.",
+      "descriptionByLocale": {
+        "it": "La serata è dedicata alla musica elettronica e si svolge al Villars Palace. Zauber è indicato come interprete.",
+        "en": "The event focuses on electronic music and takes place at Villars Palace. Zauber is listed as a performer.",
+        "de": "Die Veranstaltung widmet sich elektronischer Musik und findet im Villars Palace statt. Zauber ist als auftretender Künstler aufgeführt.",
+        "fr": "La soirée est consacrée à la musique électronique et se tient au Villars Palace. Zauber est mentionné comme interprète."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AHaNqrK",
@@ -708422,7 +708523,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento propone racconti per un pubblico di tutte le età. Si svolge nella cantina a volta del Reberhaus, a Bolligen.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento propone racconti per un pubblico di tutte le età. Si svolge nella cantina a volta del Reberhaus, a Bolligen.",
+        "en": "The event features storytelling for audiences of all ages. It takes place in the vaulted cellar of Reberhaus in Bolligen.",
+        "de": "Die Veranstaltung umfasst Erzählungen für Menschen jeden Alters. Sie findet im Gewölbekeller des Reberhauses in Bolligen statt.",
+        "fr": "Le rendez-vous propose des récits destinés à un public de tous âges. Il se déroule dans la cave voûtée du Reberhaus, à Bolligen."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AYc5c4f",
@@ -709880,7 +709989,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento all’Alimentarium è dedicato al sedano rapa, dalla polpa consistente e dal delicato aroma di anice. L’ortaggio si presta a diverse preparazioni: può essere servito crudo, arrostito, in rémoulade oppure in purè.",
+      "descriptionByLocale": {
+        "it": "L’evento all’Alimentarium è dedicato al sedano rapa, dalla polpa consistente e dal delicato aroma di anice. L’ortaggio si presta a diverse preparazioni: può essere servito crudo, arrostito, in rémoulade oppure in purè.",
+        "en": "At Alimentarium, the subject is celeriac, known for its firm flesh and subtle anise character. It can be prepared in several ways, including raw, roasted, as remoulade or mashed.",
+        "de": "Im Alimentarium steht Knollensellerie im Mittelpunkt; sein Fruchtfleisch ist fest und weist eine feine Anisnote auf. Er lässt sich vielseitig zubereiten, etwa roh, gebraten, als Remoulade oder als Püree.",
+        "fr": "Le céleri-rave est au centre de ce rendez-vous à l’Alimentarium, avec sa chair ferme et sa discrète note anisée. On peut notamment le consommer cru, le faire rôtir, le préparer en rémoulade ou le servir en purée."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ARpkpRF",
@@ -710563,7 +710680,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita al Conservatoire et Jardin Botaniques di Genève è dedicata alla coltivazione biologica del caffè. Nel giardino d’inverno crescono piante di caffè arabica, robusta e del Bengala.",
+      "descriptionByLocale": {
+        "it": "La visita al Conservatoire et Jardin Botaniques di Genève è dedicata alla coltivazione biologica del caffè. Nel giardino d’inverno crescono piante di caffè arabica, robusta e del Bengala.",
+        "en": "The visit at the Conservatoire et Jardin Botaniques in Geneva focuses on organically grown coffee. Its winter garden contains Arabica, Robusta and Bengal coffee plants.",
+        "de": "Der Besuch im Conservatoire et Jardin Botaniques in Genf widmet sich dem biologischen Kaffeeanbau. Im Wintergarten wachsen Arabica-, Robusta- und Bengalen-Kaffeepflanzen.",
+        "fr": "La visite au Conservatoire et Jardin Botaniques de Genève porte sur la culture biologique du café. Le jardin d’hiver abrite des caféiers arabica, robusta et du Bengale."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:8b540232abc54b33b879fb7ab3a8fc4e",
@@ -712390,7 +712515,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A LAFABRIK Cucheturelle di Vevey, una performance in solitaria racconta una vicenda personale legata all’amore e alla libertà. La narrazione considera il tema della scelta riguardo alla fine della vita.",
+      "descriptionByLocale": {
+        "it": "A LAFABRIK Cucheturelle di Vevey, una performance in solitaria racconta una vicenda personale legata all’amore e alla libertà. La narrazione considera il tema della scelta riguardo alla fine della vita.",
+        "en": "At LAFABRIK Cucheturelle in Vevey, a solo performance presents a personal story connected with love and freedom. It explores the subject of choosing how life comes to an end.",
+        "de": "In der LAFABRIK Cucheturelle in Vevey entfaltet eine Soloaufführung eine persönliche Geschichte zu Liebe und Freiheit. Sie behandelt die Frage eines selbst gewählten Lebensendes.",
+        "fr": "À LAFABRIK Cucheturelle, à Vevey, un spectacle en solo présente une histoire personnelle autour de l’amour et de la liberté. Le récit traite du choix de la fin de vie."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:40a8cfaafb664fdf8e41cc1ebac3304c",
@@ -714421,7 +714554,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Winterthur, Gianna Rovere e Lea Luisa propongono una lettura sonora. Lila Lisi canta con l’accompagnamento della chitarra.",
+      "descriptionByLocale": {
+        "it": "A Winterthur, Gianna Rovere e Lea Luisa propongono una lettura sonora. Lila Lisi canta con l’accompagnamento della chitarra.",
+        "en": "In Winterthur, Gianna Rovere and Lea Luisa present a reading shaped by sound. Lila Lisi sings with guitar accompaniment.",
+        "de": "In Winterthur gestalten Gianna Rovere und Lea Luisa eine Klanglesung. Lila Lisi singt zur Begleitung einer Gitarre.",
+        "fr": "À Winterthur, Gianna Rovere et Lea Luisa proposent une lecture sonore. Lila Lisi chante avec un accompagnement à la guitare."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:f3a13dc5f8de415cbd340a55e2b2453f",
@@ -715272,7 +715413,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "All’Alimentarium di Vevey, questo appuntamento ricorrente è dedicato alla preparazione collettiva di crêpes per la Candelora. Le crêpes sono accompagnate da crema al limone e composte di frutta fatte in casa.",
+      "descriptionByLocale": {
+        "it": "All’Alimentarium di Vevey, questo appuntamento ricorrente è dedicato alla preparazione collettiva di crêpes per la Candelora. Le crêpes sono accompagnate da crema al limone e composte di frutta fatte in casa.",
+        "en": "At the Alimentarium in Vevey, this recurring gathering focuses on preparing crêpes together for Candlemas. They are served with lemon cream and homemade fruit compotes.",
+        "de": "Im Alimentarium in Vevey dreht sich diese wiederkehrende Veranstaltung um das gemeinsame Zubereiten von Crêpes zu Lichtmess. Dazu gibt es Zitronencreme und hausgemachte Fruchtkompotte.",
+        "fr": "À l’Alimentarium de Vevey, ce rendez-vous récurrent propose de préparer des crêpes ensemble pour la Chandeleur. Elles sont servies avec une crème au citron et des compotes de fruits maison."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AWsRaNP",
@@ -716999,7 +717148,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Winterthur, Martina Portmann modera un incontro FLINTA con ospiti invitate. L’incontro è dedicato alla discussione di strategie.",
+      "descriptionByLocale": {
+        "it": "A Winterthur, Martina Portmann modera un incontro FLINTA con ospiti invitate. L’incontro è dedicato alla discussione di strategie.",
+        "en": "Martina Portmann moderates a FLINTA consultation in Winterthur. Guests are invited to discuss strategies.",
+        "de": "In Winterthur moderiert Martina Portmann eine FLINTA-Sprechstunde mit eingeladenen Gästen. Dabei werden Strategien besprochen.",
+        "fr": "À Winterthur, Martina Portmann anime une permanence FLINTA. Des invitées sont conviées à échanger autour de stratégies."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:fcb4f595563b41249d1861e6d80bcb86",
@@ -717240,7 +717397,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Janiioff e Ruby02 sono protagonisti di questa serata al Theater am Gleis Winterthur, a Winterthur. La formazione comprende basso, chitarra, batteria e tastiere, con le voci di Kathrina Bardaje, Zofia Kisielow, Mia Müller e Luzia Spirig.",
+      "descriptionByLocale": {
+        "it": "Janiioff e Ruby02 sono protagonisti di questa serata al Theater am Gleis Winterthur, a Winterthur. La formazione comprende basso, chitarra, batteria e tastiere, con le voci di Kathrina Bardaje, Zofia Kisielow, Mia Müller e Luzia Spirig.",
+        "en": "Janiioff and Ruby02 feature in this event at Theater am Gleis Winterthur in Winterthur. The listed lineup includes bass, guitar, drums and keys, with vocals by Kathrina Bardaje, Zofia Kisielow, Mia Müller and Luzia Spirig.",
+        "de": "Bei diesem Abend im Theater am Gleis Winterthur in Winterthur stehen Janiioff und Ruby02 auf dem Programm. Zur Besetzung gehören Bass, Gitarre, Schlagzeug und Keyboard sowie die Stimmen von Kathrina Bardaje, Zofia Kisielow, Mia Müller und Luzia Spirig.",
+        "fr": "Cette soirée réunit Janiioff et Ruby02 au Theater am Gleis Winterthur, à Winterthur. La formation mentionnée comprend basse, guitare, batterie et claviers, avec les voix de Kathrina Bardaje, Zofia Kisielow, Mia Müller et Luzia Spirig."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A8Ye3rj",
@@ -718668,7 +718833,15 @@
         "cropped",
         "resized",
         "converted-to-webp"
-      ]
+      ],
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Centre Sportif de la Piscine; comune: Leysin; cantone: VD; categoria: Altri eventi; data: 2027-02-09; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Centre Sportif de la Piscine; comune: Leysin; cantone: VD; categoria: Altri eventi; data: 2027-02-09; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Centre Sportif de la Piscine; municipality: Leysin; canton: VD; category: Altri eventi; date: 2027-02-09; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Centre Sportif de la Piscine; gemeinde: Leysin; kanton: VD; kategorie: Altri eventi; datum: 2027-02-09; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Centre Sportif de la Piscine; commune: Leysin; canton: VD; catégorie: Altri eventi; date: 2027-02-09; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AHsikmL",
@@ -718779,7 +718952,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro esamina le questioni sociali ed etiche connesse all’iniziativa per la democrazia e alle modifiche. L’evento si svolge presso la Paulus Akademie.",
+      "descriptionByLocale": {
+        "it": "L’incontro esamina le questioni sociali ed etiche connesse all’iniziativa per la democrazia e alle modifiche. L’evento si svolge presso la Paulus Akademie.",
+        "en": "The event examines social and ethical questions connected with the democracy initiative and the amendments. It takes place at Paulus Akademie.",
+        "de": "Die Veranstaltung befasst sich mit sozialen und ethischen Fragen zur Demokratie-Initiative und den Änderungen. Sie findet in der Paulus Akademie statt.",
+        "fr": "La rencontre examine les questions sociales et éthiques liées à l’initiative pour la démocratie et aux modifications. Elle se déroule à la Paulus Akademie."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:ce5a0a7946a540f08534ce6a0990f8b1",
@@ -720581,7 +720762,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La visita ricostruisce il contributo delle donne alla storia del giardino botanico ginevrino e della botanica. È proposta al Conservatoire et Jardin Botaniques nell’ambito della giornata dedicata alle donne e alle ragazze nella scienza.",
+      "descriptionByLocale": {
+        "it": "La visita ricostruisce il contributo delle donne alla storia del giardino botanico ginevrino e della botanica. È proposta al Conservatoire et Jardin Botaniques nell’ambito della giornata dedicata alle donne e alle ragazze nella scienza.",
+        "en": "The visit focuses on women who have shaped the history of Geneva’s botanical garden and the study of botany. It takes place at the Conservatoire et Jardin Botaniques as part of an international day devoted to women and girls in science.",
+        "de": "Der Rundgang behandelt den Beitrag von Frauen zur Geschichte des Genfer botanischen Gartens und zur Botanik. Er findet im Conservatoire et Jardin Botaniques im Zusammenhang mit dem internationalen Tag der Frauen und Mädchen in der Wissenschaft statt.",
+        "fr": "La visite porte sur des femmes ayant contribué à l’histoire du jardin botanique genevois et à la botanique. Elle a lieu au Conservatoire et Jardin Botaniques dans le cadre d’une journée internationale consacrée aux femmes et aux filles dans les sciences."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:4522f1e56eca47cd9b34aa98f136510a",
@@ -721778,7 +721967,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Oberstufenschulhaus Kubus; cantone: LU; categoria: Lotto; data: 2027-02-12; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Oberstufenschulhaus Kubus; cantone: LU; categoria: Lotto; data: 2027-02-12; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Oberstufenschulhaus Kubus; canton: LU; category: Lotto; date: 2027-02-12; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Oberstufenschulhaus Kubus; kanton: LU; kategorie: Lotto; datum: 2027-02-12; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Oberstufenschulhaus Kubus; canton: LU; catégorie: Lotto; date: 2027-02-12; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AMcLXkK",
@@ -723503,7 +723700,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento si svolge nella Forêt du Suchet, a Leysin. Il percorso nel bosco è segnalato da fiaccole.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento si svolge nella Forêt du Suchet, a Leysin. Il percorso nel bosco è segnalato da fiaccole.",
+        "en": "The event takes place in the Forêt du Suchet in Leysin. Torches mark a route through the woods.",
+        "de": "Die Veranstaltung führt in den Wald bei Suchet in Leysin. Fackeln kennzeichnen den Weg durch das Waldgebiet.",
+        "fr": "L’événement se tient dans la Forêt du Suchet, à Leysin. Des flambeaux balisent le passage en milieu boisé."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AsGZ9Ce",
@@ -726819,7 +727024,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Alla Bibliothèque médiathèque municipale de Vevey, il gruppo si ritrova per conversazioni guidate da una facilitatrice. Tra i temi figurano il rapporto con la differenza, la coltivazione della gioia e l’amicizia nel corso della vita.",
+      "descriptionByLocale": {
+        "it": "Alla Bibliothèque médiathèque municipale de Vevey, il gruppo si ritrova per conversazioni guidate da una facilitatrice. Tra i temi figurano il rapporto con la differenza, la coltivazione della gioia e l’amicizia nel corso della vita.",
+        "en": "At Vevey’s municipal media library, participants meet for a group conversation shaped by a facilitator. Discussion themes include difference, cultivating joy and the place of friendship across a lifetime.",
+        "de": "In der Bibliothèque médiathèque municipale de Vevey kommen Menschen zu einem Gruppenaustausch zusammen. Fragen der Gesprächsleitung strukturieren Themen wie Anderssein, Freude und Freundschaft im Lebensverlauf.",
+        "fr": "À la bibliothèque-médiathèque municipale de Vevey, le groupe se réunit pour un échange animé. Les questions de l’animatrice orientent les discussions autour de la différence, de la joie à cultiver et de l’amitié au fil de la vie."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:27c9dedb5b1347a0bea20c573b6eddef",
@@ -732213,7 +732426,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La serie esplora civiltà antiche legate a Sumer, Babilonia, Cina e Roma. Ogni incontro abbina un racconto del passato a contenuti di storia e archeologia presso la Bibliothek Zug.",
+      "descriptionByLocale": {
+        "it": "La serie esplora civiltà antiche legate a Sumer, Babilonia, Cina e Roma. Ogni incontro abbina un racconto del passato a contenuti di storia e archeologia presso la Bibliothek Zug.",
+        "en": "The series explores ancient cultures associated with Sumer, Babylon, China and Rome. Each talk combines an old story with historical and archaeological material at Bibliothek Zug.",
+        "de": "Die Reihe behandelt frühe Kulturen von Sumer und Babylon bis China und Rom. Bei jedem Vortrag wird eine alte Erzählung mit Themen aus Geschichte und Archäologie verbunden; Veranstaltungsort ist die Bibliothek Zug.",
+        "fr": "Cette série aborde des civilisations anciennes, de Sumer et Babylone à la Chine et à Rome. Chaque conférence associe un récit ancien à des éléments historiques et archéologiques à la Bibliothek Zug."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:98b471cf6d9c4235baa13d9421301628",
@@ -733220,7 +733441,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La rappresentazione al Theater am Gleis Winterthur ritrae una donna davanti al mare. Il movimento dell’acqua e delle onde la colpisce profondamente.",
+      "descriptionByLocale": {
+        "it": "La rappresentazione al Theater am Gleis Winterthur ritrae una donna davanti al mare. Il movimento dell’acqua e delle onde la colpisce profondamente.",
+        "en": "At Theater am Gleis Winterthur, the work portrays a woman standing by the sea. Its shifting water and waves affect her strongly.",
+        "de": "Die Darstellung im Theater am Gleis Winterthur zeigt eine Frau am Meer. Die Bewegung des Wassers und die Wellen berühren sie tief.",
+        "fr": "Au Theater am Gleis Winterthur, l’œuvre dépeint une femme debout face à la mer. Les mouvements de l’eau et les vagues ont sur elle un effet profond."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AVj6N9q",
@@ -736619,7 +736848,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Alla ABCDé Bibliothèque-Ludothèque di La Tour-de-Peilz, lo scrittore svizzero Raphaël Guillet è ospite di un incontro letterario. L’appuntamento presenta il suo lavoro e i suoi romanzi.",
+      "descriptionByLocale": {
+        "it": "Alla ABCDé Bibliothèque-Ludothèque di La Tour-de-Peilz, lo scrittore svizzero Raphaël Guillet è ospite di un incontro letterario. L’appuntamento presenta il suo lavoro e i suoi romanzi.",
+        "en": "Swiss writer Raphaël Guillet appears at a literary event at ABCDé Bibliothèque-Ludothèque in La Tour-de-Peilz. The programme introduces his writing and his novels.",
+        "de": "Der Schweizer Schriftsteller Raphaël Guillet ist bei einer literarischen Veranstaltung in der ABCDé Bibliothèque-Ludothèque in La Tour-de-Peilz zu Gast. Dabei gibt er Einblick in sein literarisches Schaffen und stellt seine Romane vor.",
+        "fr": "L’écrivain suisse Raphaël Guillet est invité à une rencontre littéraire à l’ABCDé Bibliothèque-Ludothèque de La Tour-de-Peilz. Le rendez-vous fait découvrir son travail et ses romans."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:3b777b42479d4d028da4892c0662487e",
@@ -737323,7 +737560,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro approfondisce il significato di tessuti e abiti. Considera anche i ricordi e i racconti che possono essere legati ai materiali e a ciò che si indossa.",
+      "descriptionByLocale": {
+        "it": "L’incontro approfondisce il significato di tessuti e abiti. Considera anche i ricordi e i racconti che possono essere legati ai materiali e a ciò che si indossa.",
+        "en": "The event explores what textiles and clothing can signify. It also considers the memories and accounts associated with fabrics and garments.",
+        "de": "Im Mittelpunkt stehen die Bedeutungen von Textilien und Kleidung. Zudem geht es um Erinnerungen und Erzählungen, die mit Stoffen und Kleidungsstücken verbunden sein können.",
+        "fr": "La rencontre porte sur les significations des textiles et des vêtements. Elle aborde aussi les souvenirs et les récits que les étoffes et les habits peuvent évoquer."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Axgih3V",
@@ -737378,7 +737623,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fondation Beyeler; comune: Riehen; cantone: BS; categoria: Altri eventi; partecipante: Mittelpunkt; data: 2027-02-25; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Fondation Beyeler; comune: Riehen; cantone: BS; categoria: Altri eventi; partecipante: Mittelpunkt; data: 2027-02-25; ora: 18:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Fondation Beyeler; municipality: Riehen; canton: BS; category: Altri eventi; participant: Mittelpunkt; date: 2027-02-25; time: 18:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Fondation Beyeler; gemeinde: Riehen; kanton: BS; kategorie: Altri eventi; mitwirkender: Mittelpunkt; datum: 2027-02-25; uhrzeit: 18:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Fondation Beyeler; commune: Riehen; canton: BS; catégorie: Altri eventi; participant: Mittelpunkt; date: 2027-02-25; heure: 18:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:9cff3222910841828ba87630a3c01982",
@@ -743131,7 +743384,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Bsinti - Lesecafé & Kulturbar; cantone: GL; categoria: Altra offerta della politica; partecipante: Sandro Brotz; data: 2027-02-27; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Bsinti - Lesecafé & Kulturbar; cantone: GL; categoria: Altra offerta della politica; partecipante: Sandro Brotz; data: 2027-02-27; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Bsinti - Lesecafé & Kulturbar; canton: GL; category: Altra offerta della politica; participant: Sandro Brotz; date: 2027-02-27; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Bsinti - Lesecafé & Kulturbar; kanton: GL; kategorie: Altra offerta della politica; mitwirkender: Sandro Brotz; datum: 2027-02-27; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Bsinti - Lesecafé & Kulturbar; canton: GL; catégorie: Altra offerta della politica; participant: Sandro Brotz; date: 2027-02-27; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ALXsvcf",
@@ -745136,7 +745397,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Equilibre; cantone: FR; categoria: Altri eventi; data: 2027-03-01; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Equilibre; cantone: FR; categoria: Altri eventi; data: 2027-03-01; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Equilibre; canton: FR; category: Altri eventi; date: 2027-03-01; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Equilibre; kanton: FR; kategorie: Altri eventi; datum: 2027-03-01; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Equilibre; canton: FR; catégorie: Altri eventi; date: 2027-03-01; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:b6d39297eab1462997f5b75ede3ccb3f",
@@ -745554,7 +745823,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Equilibre; cantone: FR; categoria: Altri eventi; data: 2027-03-01; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Equilibre; cantone: FR; categoria: Altri eventi; data: 2027-03-01; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Equilibre; canton: FR; category: Altri eventi; date: 2027-03-01; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Equilibre; kanton: FR; kategorie: Altri eventi; datum: 2027-03-01; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Equilibre; canton: FR; catégorie: Altri eventi; date: 2027-03-01; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:3c6fde064b3b4fe7b83d5b126e4db454",
@@ -746034,7 +746311,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro a Urdorf propone attività artigianali e tessili, tra cui cucito, realizzazione di manufatti e riparazioni. Si possono preparare oggetti per un bazar destinato a sostenere una buona causa oppure portare avanti un progetto personale con assistenza; i materiali sono a carico dei partecipanti.",
+      "descriptionByLocale": {
+        "it": "L’incontro a Urdorf propone attività artigianali e tessili, tra cui cucito, realizzazione di manufatti e riparazioni. Si possono preparare oggetti per un bazar destinato a sostenere una buona causa oppure portare avanti un progetto personale con assistenza; i materiali sono a carico dei partecipanti.",
+        "en": "The Urdorf session is devoted to crafts and textile projects, including making, sewing and repairing items. Participants can prepare goods for a bazaar benefiting a good cause or get help with personal work; materials are paid for by each participant.",
+        "de": "Der Handarbeitstreff in Urdorf bietet Gelegenheit zu textilen und weiteren handwerklichen Projekten, darunter Näh- und Reparaturarbeiten. Dabei können Artikel für einen Basar zugunsten eines guten Zwecks entstehen oder persönliche Vorhaben mit Unterstützung weitergeführt werden; die Materialien bezahlen die Teilnehmenden selbst.",
+        "fr": "À Urdorf, la rencontre est consacrée aux travaux manuels et aux projets textiles, notamment la confection, la couture et la réparation. Les participants peuvent préparer des articles pour un bazar au profit d’une bonne cause ou avancer un projet personnel avec de l’aide; les fournitures sont à leur charge."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:783c91c30ead4117b6715244843b42d7",
@@ -751054,7 +751339,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Si tratta di una prova di certificazione ICDL sulle competenze digitali applicate. I moduli coprono temi come uso del computer, comunicazione in rete, testi, fogli di calcolo, presentazioni e abilità di digitazione.",
+      "descriptionByLocale": {
+        "it": "Si tratta di una prova di certificazione ICDL sulle competenze digitali applicate. I moduli coprono temi come uso del computer, comunicazione in rete, testi, fogli di calcolo, presentazioni e abilità di digitazione.",
+        "en": "This is an ICDL certification exam focused on practical digital skills. Module areas include computer use, online communication, text documents, spreadsheets, presentations and typing.",
+        "de": "Bei diesem Termin handelt es sich um eine ICDL-Zertifizierungsprüfung zu praktischen digitalen Fähigkeiten. Die wählbaren Themenbereiche umfassen Computerbedienung, Online-Kommunikation, Textdokumente, Tabellenkalkulation, Präsentationen und Tastaturschreiben.",
+        "fr": "Cette épreuve évalue des compétences numériques pratiques dans le cadre d’une certification ICDL. Les domaines proposés peuvent porter sur l’utilisation d’un ordinateur, la communication en ligne, les documents textuels, les tableurs, les présentations ou la saisie au clavier."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:1693527ea70b492eaaa00cf0217ea81d",
@@ -755940,7 +756233,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Museum Kleines Klingental; cantone: BS; categoria: Altri eventi; data: 2027-03-10; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Museum Kleines Klingental; cantone: BS; categoria: Altri eventi; data: 2027-03-10; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Museum Kleines Klingental; canton: BS; category: Altri eventi; date: 2027-03-10; time: 13:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Museum Kleines Klingental; kanton: BS; kategorie: Altri eventi; datum: 2027-03-10; uhrzeit: 13:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Museum Kleines Klingental; canton: BS; catégorie: Altri eventi; date: 2027-03-10; heure: 13:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:e31e1164e0994bb8afe41be28e0fb325",
@@ -756261,7 +756562,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Genitori, figli e amici sono al centro della commedia portata in scena da Tous Ensemble. L’appuntamento è al Temple du Bas, a Neuchâtel.",
+      "descriptionByLocale": {
+        "it": "Genitori, figli e amici sono al centro della commedia portata in scena da Tous Ensemble. L’appuntamento è al Temple du Bas, a Neuchâtel.",
+        "en": "The comedy by Tous Ensemble explores ties among parents, children, and friends. It is staged at Temple du Bas in Neuchâtel.",
+        "de": "Im Mittelpunkt der Komödie von Tous Ensemble stehen Eltern, Kinder und Freunde. Gespielt wird im Temple du Bas in Neuchâtel.",
+        "fr": "Parents, enfants et amis sont au cœur de la comédie présentée par Tous Ensemble. La représentation se tient au Temple du Bas, à Neuchâtel."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:376e18f2eb834c52a1d79f4a8fc195b6",
@@ -757208,7 +757517,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Gli appuntamenti ricorrenti offrono pratica di conversazione in tedesco e di comprensione della lingua, abbinata a una visita a Baden. La sede è la Stadtbibliothek Baden.",
+      "descriptionByLocale": {
+        "it": "Gli appuntamenti ricorrenti offrono pratica di conversazione in tedesco e di comprensione della lingua, abbinata a una visita a Baden. La sede è la Stadtbibliothek Baden.",
+        "en": "The recurring sessions combine German conversation and comprehension practice with a visit to Baden. They take place at Stadtbibliothek Baden.",
+        "de": "Bei den regelmäßig stattfindenden Treffen wird Deutsch gesprochen und das Sprachverständnis geübt; außerdem gehört ein Besuch in Baden dazu. Veranstaltungsort ist die Stadtbibliothek Baden.",
+        "fr": "Les rencontres récurrentes permettent de pratiquer l’expression et la compréhension en allemand, avec une visite à Baden. Elles ont lieu à la Stadtbibliothek Baden."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:50567a570af949da843fa0354537d40b",
@@ -757410,7 +757727,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro tratta il ruolo dell’umorismo e del riso nel contesto professionale. Li presenta come risorse che possono sostenere il benessere del personale e favorire un clima di lavoro costruttivo.",
+      "descriptionByLocale": {
+        "it": "L’incontro tratta il ruolo dell’umorismo e del riso nel contesto professionale. Li presenta come risorse che possono sostenere il benessere del personale e favorire un clima di lavoro costruttivo.",
+        "en": "The session addresses the role of humour and laughter in working life. It presents them as resources that can support staff wellbeing and foster a constructive workplace climate.",
+        "de": "Im Mittelpunkt steht der Einsatz von Humor und Lachen im Arbeitsalltag. Der Text beschreibt sie als mögliche Unterstützung für das Wohlbefinden der Mitarbeitenden und ein positives Arbeitsklima.",
+        "fr": "La rencontre aborde la place de l’humour et du rire dans le monde professionnel. Elle les présente comme des ressources susceptibles de contribuer au bien-être du personnel et à une ambiance de travail constructive."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AGACmcE",
@@ -757766,7 +758091,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La manifestazione riunisce professionisti e pubblico interessati al legno, all’edilizia e al settore dell’abitare. Si tiene presso Espace Gruyère, a Bulle.",
+      "descriptionByLocale": {
+        "it": "La manifestazione riunisce professionisti e pubblico interessati al legno, all’edilizia e al settore dell’abitare. Si tiene presso Espace Gruyère, a Bulle.",
+        "en": "The fair brings together professionals and members of the public interested in wood, construction and housing. It is held at Espace Gruyère in Bulle.",
+        "de": "Die Veranstaltung bietet Fachleuten und Interessierten aus der Öffentlichkeit einen Austausch über Holz, Bauen und Wohnen. Sie findet im Espace Gruyère in Bulle statt.",
+        "fr": "Le rendez-vous réunit des professionnels et des visiteurs intéressés par le bois, la construction et l’habitat. Il se tient à l’Espace Gruyère, à Bulle."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:3bcf9938272e4f4a9d0048bd143c0a50",
@@ -759153,7 +759486,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento prevede un aperitivo sulla torre del Berner Münster e una visita guidata. È classificato tra le visite guidate di museo.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento prevede un aperitivo sulla torre del Berner Münster e una visita guidata. È classificato tra le visite guidate di museo.",
+        "en": "The event includes an aperitif on the tower of Berner Münster and a guided visit. It is classified as a guided museum visit.",
+        "de": "Die Veranstaltung umfasst einen Apéro auf dem Turm des Berner Münsters und eine Führung. Sie ist als geführter Museumsbesuch eingeordnet.",
+        "fr": "Le rendez-vous comprend un apéritif sur la tour du Berner Münster et une visite guidée. Il est classé parmi les visites guidées de musée."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:b4fbb5f95a7847f2b12555a64726597d",
@@ -761362,7 +761703,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gemeindebibliothek Aesch; cantone: ZH; categoria: Favola / Storie; data: 2027-03-13; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Gemeindebibliothek Aesch; cantone: ZH; categoria: Favola / Storie; data: 2027-03-13; ora: 10:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Gemeindebibliothek Aesch; canton: ZH; category: Favola / Storie; date: 2027-03-13; time: 10:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Gemeindebibliothek Aesch; kanton: ZH; kategorie: Favola / Storie; datum: 2027-03-13; uhrzeit: 10:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Gemeindebibliothek Aesch; canton: ZH; catégorie: Favola / Storie; date: 2027-03-13; heure: 10:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AA8DUgx",
@@ -761519,7 +761868,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’incontro è un’assemblea dell’associazione Standschützen. La sede è l’Hotel Schützenhof.",
+      "descriptionByLocale": {
+        "it": "L’incontro è un’assemblea dell’associazione Standschützen. La sede è l’Hotel Schützenhof.",
+        "en": "This is a general meeting of the Standschützen association. The venue is Hotel Schützenhof.",
+        "de": "Die Veranstaltung ist eine Vereinsversammlung der Standschützen. Sie findet im Hotel Schützenhof statt.",
+        "fr": "Il s’agit d’une assemblée de l’association Standschützen. Le rendez-vous a lieu à l’Hotel Schützenhof."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:56174",
@@ -762421,7 +762778,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento con Paul de Saint Sernin si tiene al BFM Bâtiment des Forces Motrices, a Ginevra. La sede si trova nel cantone di Ginevra.",
+      "descriptionByLocale": {
+        "it": "L’evento con Paul de Saint Sernin si tiene al BFM Bâtiment des Forces Motrices, a Ginevra. La sede si trova nel cantone di Ginevra.",
+        "en": "An event with Paul de Saint Sernin is scheduled at BFM Bâtiment des Forces Motrices in Geneva. The venue is in the canton of Geneva.",
+        "de": "Eine Veranstaltung mit Paul de Saint Sernin ist im BFM Bâtiment des Forces Motrices in Genf angekündigt. Der Veranstaltungsort liegt im Kanton Genf.",
+        "fr": "Un rendez-vous avec Paul de Saint Sernin est prévu au BFM Bâtiment des Forces Motrices, à Genève. Le lieu se trouve dans le canton de Genève."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A7GFfH8",
@@ -762944,7 +763309,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Alla Mahogany Hall Bern, a Berna, l’evento propone ritmi legati ai Caraibi e a diverse parti del mondo. Dopo tre decenni di attività, il gruppo continua talvolta a esibirsi con componenti della formazione originaria.",
+      "descriptionByLocale": {
+        "it": "Alla Mahogany Hall Bern, a Berna, l’evento propone ritmi legati ai Caraibi e a diverse parti del mondo. Dopo tre decenni di attività, il gruppo continua talvolta a esibirsi con componenti della formazione originaria.",
+        "en": "At Mahogany Hall Bern in Bern, the event features rhythms linked to the Caribbean and musical influences from around the world. The group has been active for three decades, with members of its original lineup still performing on some occasions.",
+        "de": "In der Mahogany Hall Bern in Bern stehen Klänge mit karibischen Wurzeln und Einflüsse aus anderen Weltregionen im Mittelpunkt. Die Gruppe ist seit drei Jahrzehnten musikalisch aktiv; teilweise gehören weiterhin Personen zur Besetzung, die von Anfang an dabei waren.",
+        "fr": "À la Mahogany Hall Bern, à Berne, l’événement fait entendre des rythmes caribéens et des influences venues d’autres régions du monde. Le groupe cumule trois décennies d’activité, et certains membres de sa formation d’origine sont encore présents sur scène."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AH6hdE2",
@@ -764588,7 +764961,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ortsmuseum Urdorf; comune: Urdorf; cantone: ZH; categoria: Oltre museo / monumento; data: 2027-03-14; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ortsmuseum Urdorf; comune: Urdorf; cantone: ZH; categoria: Oltre museo / monumento; data: 2027-03-14; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ortsmuseum Urdorf; municipality: Urdorf; canton: ZH; category: Oltre museo / monumento; date: 2027-03-14; time: 13:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ortsmuseum Urdorf; gemeinde: Urdorf; kanton: ZH; kategorie: Oltre museo / monumento; datum: 2027-03-14; uhrzeit: 13:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ortsmuseum Urdorf; commune: Urdorf; canton: ZH; catégorie: Oltre museo / monumento; date: 2027-03-14; heure: 13:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Adn28hm",
@@ -764867,7 +765248,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Théâtre du Martolet; cantone: VS; categoria: Altri eventi; data: 2027-03-14; ora: 15:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Théâtre du Martolet; cantone: VS; categoria: Altri eventi; data: 2027-03-14; ora: 15:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Théâtre du Martolet; canton: VS; category: Altri eventi; date: 2027-03-14; time: 15:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Théâtre du Martolet; kanton: VS; kategorie: Altri eventi; datum: 2027-03-14; uhrzeit: 15:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Théâtre du Martolet; canton: VS; catégorie: Altri eventi; date: 2027-03-14; heure: 15:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:8483c4a287714e0b80505f61078deefb",
@@ -765483,7 +765872,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il corso presenta la neurografica come pratica creativa e visiva per esplorare temi scelti personalmente attraverso il disegno e algoritmi specifici. Il programma affronta il riconoscimento delle proprie risorse e dei limiti interiori, introduce un algoritmo di base con varianti e considera possibili applicazioni nell’auto-coaching e nella vita quotidiana.",
+      "descriptionByLocale": {
+        "it": "Il corso presenta la neurografica come pratica creativa e visiva per esplorare temi scelti personalmente attraverso il disegno e algoritmi specifici. Il programma affronta il riconoscimento delle proprie risorse e dei limiti interiori, introduce un algoritmo di base con varianti e considera possibili applicazioni nell’auto-coaching e nella vita quotidiana.",
+        "en": "This course introduces neurographica as a creative visual method for exploring personally selected topics through drawing and structured algorithms. Its content includes a foundational algorithm and variations, reflection on inner constraints and personal resources, and ways to apply the approach in self-coaching and everyday life.",
+        "de": "Der Kurs vermittelt Neurographik als kreative visuelle Methode, mit der selbst gewählte Themen zeichnerisch und mithilfe festgelegter Algorithmen bearbeitet werden. Behandelt werden ein Grundalgorithmus mit Varianten, die Reflexion persönlicher Einschränkungen und Ressourcen sowie Möglichkeiten zur Anwendung im Selbstcoaching und Alltag.",
+        "fr": "Le cours présente la neurographie comme une méthode créative et visuelle permettant d’explorer par le dessin des thèmes choisis individuellement à l’aide d’algorithmes spécifiques. Le contenu aborde un algorithme de base et ses variantes, la réflexion sur les limites intérieures et les ressources personnelles, ainsi que des pistes d’application au quotidien et en auto-coaching."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:93625",
@@ -767001,7 +767398,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il Parco delle Camelie di Locarno ospita una mostra dedicata alle camelie. L’esposizione si svolge nell’arco di più giornate a marzo.",
+      "descriptionByLocale": {
+        "it": "Il Parco delle Camelie di Locarno ospita una mostra dedicata alle camelie. L’esposizione si svolge nell’arco di più giornate a marzo.",
+        "en": "A camellia exhibition takes place at Parco delle Camelie in Locarno. The exhibition runs over several days in March.",
+        "de": "Im Parco delle Camelie in Locarno ist eine Ausstellung über Kamelien zu sehen. Sie findet an mehreren Tagen im März statt.",
+        "fr": "Le Parco delle Camelie à Locarno accueille une exposition consacrée aux camélias. Elle se déroule sur plusieurs jours en mars."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AJP3phh",
@@ -767895,7 +768300,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Klubschule Migros Winterthur; comune: Winterthur; cantone: ZH; categoria: Riunione d'informazione; data: 2027-03-17; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Klubschule Migros Winterthur; comune: Winterthur; cantone: ZH; categoria: Riunione d'informazione; data: 2027-03-17; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Klubschule Migros Winterthur; municipality: Winterthur; canton: ZH; category: Riunione d'informazione; date: 2027-03-17; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Klubschule Migros Winterthur; gemeinde: Winterthur; kanton: ZH; kategorie: Riunione d'informazione; datum: 2027-03-17; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Klubschule Migros Winterthur; commune: Winterthur; canton: ZH; catégorie: Riunione d'informazione; date: 2027-03-17; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:d22b83f442ed4cc8b9733e94f1e6ef2f",
@@ -769236,7 +769649,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kulturplatz Davos; comune: Davos; cantone: GR; categoria: Altri eventi; partecipante: Secondhand Orchestra; data: 2027-03-18; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Kulturplatz Davos; comune: Davos; cantone: GR; categoria: Altri eventi; partecipante: Secondhand Orchestra; data: 2027-03-18; ora: 20:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Kulturplatz Davos; municipality: Davos; canton: GR; category: Altri eventi; participant: Secondhand Orchestra; date: 2027-03-18; time: 20:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Kulturplatz Davos; gemeinde: Davos; kanton: GR; kategorie: Altri eventi; mitwirkender: Secondhand Orchestra; datum: 2027-03-18; uhrzeit: 20:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Kulturplatz Davos; commune: Davos; canton: GR; catégorie: Altri eventi; participant: Secondhand Orchestra; date: 2027-03-18; heure: 20:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:d73636bdb2b544ec8d2630b249d813d7",
@@ -771649,7 +772070,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La Société de Musique d’Alle si esibisce nella sala delle feste di Alle. L’appuntamento musicale annuale precede la ristrutturazione della sala.",
+      "descriptionByLocale": {
+        "it": "La Société de Musique d’Alle si esibisce nella sala delle feste di Alle. L’appuntamento musicale annuale precede la ristrutturazione della sala.",
+        "en": "The Société de Musique d’Alle performs at the Salle des fêtes in Alle. The annual musical event takes place before the hall is renovated.",
+        "de": "Die Société de Musique d’Alle tritt im Festsaal von Alle auf. Das jährliche Konzert findet vor der Renovierung des Saals statt.",
+        "fr": "La Société de Musique d’Alle se produit à la salle des fêtes d’Alle. Ce rendez-vous musical annuel précède la rénovation de la salle."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AxRFk4r",
@@ -772016,7 +772445,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento all’Hotel-Restaurant Kreuz di Herzogenbuchsee comprende uno spettacolo con Bänz Friedli. Prima della rappresentazione è previsto un aperitivo rinforzato con dessert nel sottotetto storico del Kreuz, con bevande incluse fino all’inizio dello spettacolo.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento all’Hotel-Restaurant Kreuz di Herzogenbuchsee comprende uno spettacolo con Bänz Friedli. Prima della rappresentazione è previsto un aperitivo rinforzato con dessert nel sottotetto storico del Kreuz, con bevande incluse fino all’inizio dello spettacolo.",
+        "en": "The event at Hotel-Restaurant Kreuz in Herzogenbuchsee includes a performance with Bänz Friedli. Before the show, an apéro riche with dessert is served in the Kreuz’s historic attic, with drinks included until the performance begins.",
+        "de": "Im Hotel-Restaurant Kreuz in Herzogenbuchsee steht ein Auftritt mit Bänz Friedli auf dem Programm. Vor der Vorstellung gibt es im historischen Dachstock des Kreuz ein Apéro riche mit Dessert; Getränke sind bis zum Beginn der Aufführung eingeschlossen.",
+        "fr": "À l’Hotel-Restaurant Kreuz, à Herzogenbuchsee, une représentation avec Bänz Friedli est prévue. Avant le spectacle, un apéritif dînatoire accompagné d’un dessert est servi dans les combles historiques du Kreuz, boissons comprises jusqu’au début de la représentation."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AavJRHy",
@@ -772713,7 +773150,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento ricorrente offre aiuto volontario per riparare oggetti e prolungarne l’utilizzo. Si tiene presso l’Evang.-ref. Gemeindezentrum Windegg.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento ricorrente offre aiuto volontario per riparare oggetti e prolungarne l’utilizzo. Si tiene presso l’Evang.-ref. Gemeindezentrum Windegg.",
+        "en": "This recurring event offers volunteer help repairing items so they can remain in use. It takes place at Evang.-ref. Gemeindezentrum Windegg.",
+        "de": "Die wiederkehrende Veranstaltung bietet freiwillige Hilfe bei der Reparatur von Gegenständen, damit diese weiterverwendet werden können. Sie findet im Evang.-ref. Gemeindezentrum Windegg statt.",
+        "fr": "Ce rendez-vous récurrent propose une aide bénévole pour réparer des objets et prolonger leur utilisation. Il se tient à l’Evang.-ref. Gemeindezentrum Windegg."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A32Ryen",
@@ -773191,7 +773636,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La Velobörse è un evento dedicato alla vendita e all’acquisto di biciclette di seconda mano. Si tiene al Klosterhof.",
+      "descriptionByLocale": {
+        "it": "La Velobörse è un evento dedicato alla vendita e all’acquisto di biciclette di seconda mano. Si tiene al Klosterhof.",
+        "en": "Velobörse is an event for selling bicycles that are no longer needed and buying second-hand bicycles. It takes place at Klosterhof.",
+        "de": "Bei der Velobörse können nicht mehr benötigte Fahrräder verkauft und gebrauchte Fahrräder erworben werden. Der Anlass findet im Klosterhof statt.",
+        "fr": "La Velobörse est consacrée à la vente de vélos qui ne sont plus nécessaires et à l’achat de vélos d’occasion. L’événement se déroule au Klosterhof."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A1QTx6F",
@@ -773597,7 +774050,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Museum Kleines Klingental; comune: Basel; cantone: BS; categoria: Visita guidata ulteriore museo; data: 2027-03-21; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Museum Kleines Klingental; comune: Basel; cantone: BS; categoria: Visita guidata ulteriore museo; data: 2027-03-21; ora: 14:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Museum Kleines Klingental; municipality: Basel; canton: BS; category: Visita guidata ulteriore museo; date: 2027-03-21; time: 14:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Museum Kleines Klingental; gemeinde: Basel; kanton: BS; kategorie: Visita guidata ulteriore museo; datum: 2027-03-21; uhrzeit: 14:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Museum Kleines Klingental; commune: Basel; canton: BS; catégorie: Visita guidata ulteriore museo; date: 2027-03-21; heure: 14:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ASHTBBV",
@@ -774846,7 +775307,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il summit internazionale affronta i temi della salute pubblica e della medicina preventiva. L’incontro si tiene allo Switzerland Innovation Park Zürich, a Dübendorf.",
+      "descriptionByLocale": {
+        "it": "Il summit internazionale affronta i temi della salute pubblica e della medicina preventiva. L’incontro si tiene allo Switzerland Innovation Park Zürich, a Dübendorf.",
+        "en": "This international summit addresses public health and preventive medicine. It takes place at Switzerland Innovation Park Zürich in Dübendorf.",
+        "de": "Der internationale Gipfel befasst sich mit öffentlicher Gesundheit und Präventivmedizin. Die Veranstaltung findet im Switzerland Innovation Park Zürich in Dübendorf statt.",
+        "fr": "Ce sommet international porte sur la santé publique et la médecine préventive. Il se tient au Switzerland Innovation Park Zürich, à Dübendorf."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:07d3220bf73948bdbb760863a5433a96",
@@ -775632,7 +776101,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "È un aperitivo di benvenuto per le persone che si sono trasferite da poco a Weinfelden. L’incontro informativo si svolge presso il Rathaus Weinfelden.",
+      "descriptionByLocale": {
+        "it": "È un aperitivo di benvenuto per le persone che si sono trasferite da poco a Weinfelden. L’incontro informativo si svolge presso il Rathaus Weinfelden.",
+        "en": "The event is a welcome reception for people who have recently moved to Weinfelden. It is an information and aperitif gathering at Rathaus Weinfelden.",
+        "de": "Die Veranstaltung ist ein Willkommensapéro für Personen, die neu in Weinfelden wohnen. Das Informations- und Apéroangebot findet im Rathaus Weinfelden statt.",
+        "fr": "Il s’agit d’un apéritif de bienvenue pour les personnes nouvellement installées à Weinfelden. Cette rencontre d’information se déroule au Rathaus Weinfelden."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:95455",
@@ -776323,7 +776800,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Il percorso di formazione avanzata si rivolge a professionisti che lavorano nell’ambito del sostegno a bambini, adolescenti e famiglie. Combina moduli CAS selezionati con un modulo di master, nel quale i partecipanti collegano quanto appreso alla propria tesi e sviluppano competenze per analizzare i contesti di vita, pianificare interventi e valutarne gli effetti.",
+      "descriptionByLocale": {
+        "it": "Il percorso di formazione avanzata si rivolge a professionisti che lavorano nell’ambito del sostegno a bambini, adolescenti e famiglie. Combina moduli CAS selezionati con un modulo di master, nel quale i partecipanti collegano quanto appreso alla propria tesi e sviluppano competenze per analizzare i contesti di vita, pianificare interventi e valutarne gli effetti.",
+        "en": "This postgraduate programme is intended for professionals in child and youth support services. Participants combine selected CAS modules with a master’s module that brings their learning into a thesis, while developing skills in assessing young people’s circumstances, designing interventions and evaluating their effects.",
+        "de": "Das Weiterbildungsprogramm richtet sich an Fachpersonen aus der Kinder- und Jugendhilfe. In ausgewählten CAS-Modulen und einem Mastermodul verbinden sie ihre Kenntnisse in einer Thesis und erweitern ihre Fähigkeiten, Lebenssituationen junger Menschen zu analysieren, Interventionen zu planen und deren Wirkung zu prüfen.",
+        "fr": "Cette formation postgrade s’adresse aux professionnels qui travaillent auprès des enfants, des jeunes et de leurs familles. Les CAS choisis et le module de master permettent d’articuler les acquis dans un mémoire et de renforcer des compétences pour analyser les situations, concevoir des interventions et en évaluer les effets."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AKa5VVG",
@@ -776461,7 +776946,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: KulturBistro Solothurn; comune: Solothurn; cantone: SO; categoria: Giochi d'abilità; data: 2027-03-25; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: KulturBistro Solothurn; comune: Solothurn; cantone: SO; categoria: Giochi d'abilità; data: 2027-03-25; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: KulturBistro Solothurn; municipality: Solothurn; canton: SO; category: Giochi d'abilità; date: 2027-03-25; time: 19:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: KulturBistro Solothurn; gemeinde: Solothurn; kanton: SO; kategorie: Giochi d'abilità; datum: 2027-03-25; uhrzeit: 19:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: KulturBistro Solothurn; commune: Solothurn; canton: SO; catégorie: Giochi d'abilità; date: 2027-03-25; heure: 19:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:c9f72a146f8649afb27aad8451e09c47",
@@ -779735,7 +780228,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Stadtcasino Basel; comune: Basel; cantone: BS; categoria: Altri eventi; partecipante: Dichte; data: 2027-04-02; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Stadtcasino Basel; comune: Basel; cantone: BS; categoria: Altri eventi; partecipante: Dichte; data: 2027-04-02; ora: 19:30. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Stadtcasino Basel; municipality: Basel; canton: BS; category: Altri eventi; participant: Dichte; date: 2027-04-02; time: 19:30. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Stadtcasino Basel; gemeinde: Basel; kanton: BS; kategorie: Altri eventi; mitwirkender: Dichte; datum: 2027-04-02; uhrzeit: 19:30. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Stadtcasino Basel; commune: Basel; canton: BS; catégorie: Altri eventi; participant: Dichte; date: 2027-04-02; heure: 19:30. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:c4e3fe57bd3e4052bc08afb949ec8f8c",
@@ -780245,7 +780746,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: SOSTA Kulturzentrum; cantone: VS; categoria: Altri eventi; partecipante: Bewegung; data: 2027-04-02; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: SOSTA Kulturzentrum; cantone: VS; categoria: Altri eventi; partecipante: Bewegung; data: 2027-04-02; ora: 19:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: SOSTA Kulturzentrum; canton: VS; category: Altri eventi; participant: Bewegung; date: 2027-04-02; time: 19:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: SOSTA Kulturzentrum; kanton: VS; kategorie: Altri eventi; mitwirkender: Bewegung; datum: 2027-04-02; uhrzeit: 19:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: SOSTA Kulturzentrum; canton: VS; catégorie: Altri eventi; participant: Bewegung; date: 2027-04-02; heure: 19:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:9cf4aabc3e4140768c47d0e5cc8259c3",
@@ -781421,7 +781930,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento con Claire Aleene è una pièce teatrale. Tra gli elementi del pezzo figurano un cimitero, il cielo e viti allentate.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento con Claire Aleene è una pièce teatrale. Tra gli elementi del pezzo figurano un cimitero, il cielo e viti allentate.",
+        "en": "The event with Claire Aleene is a theatrical piece. Its elements include a cemetery, the sky, and loose screws.",
+        "de": "Die Veranstaltung mit Claire Aleene ist ein Bühnenstück. Zu seinen Motiven zählen ein Friedhof, der Himmel und gelockerte Schrauben.",
+        "fr": "Le rendez-vous avec Claire Aleene prend la forme d’une pièce de théâtre. Parmi ses éléments figurent un cimetière, le ciel et des vis desserrées."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Aw8A1mf",
@@ -781585,7 +782102,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Restaurant Crêt du Midi; cantone: VS; categoria: Altri eventi; data: 2027-04-03; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Restaurant Crêt du Midi; cantone: VS; categoria: Altri eventi; data: 2027-04-03; ora: 11:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Restaurant Crêt du Midi; canton: VS; category: Altri eventi; date: 2027-04-03; time: 11:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Restaurant Crêt du Midi; kanton: VS; kategorie: Altri eventi; datum: 2027-04-03; uhrzeit: 11:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Restaurant Crêt du Midi; canton: VS; catégorie: Altri eventi; date: 2027-04-03; heure: 11:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:c0e1a2ca4de44f35bfae881d207281f1",
@@ -783207,7 +783732,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Chèvrexpo è un’esposizione dedicata alle capre. L’evento si svolge all’Espace Gruyère, a Bulle.",
+      "descriptionByLocale": {
+        "it": "Chèvrexpo è un’esposizione dedicata alle capre. L’evento si svolge all’Espace Gruyère, a Bulle.",
+        "en": "Chèvrexpo is an exhibition devoted to goats. It takes place at Espace Gruyère in Bulle.",
+        "de": "Chèvrexpo ist eine Ausstellung rund um Ziegen. Die Veranstaltung findet im Espace Gruyère in Bulle statt.",
+        "fr": "Chèvrexpo est une exposition consacrée aux chèvres. Elle se tient à Espace Gruyère, à Bulle."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AfuBrZQ",
@@ -783324,7 +783857,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento dedicato a Elvis si svolge al Theater Duo Fischbach, a Fischbach. Il contenuto abbina umorismo e richiami nostalgici.",
+      "descriptionByLocale": {
+        "it": "L’evento dedicato a Elvis si svolge al Theater Duo Fischbach, a Fischbach. Il contenuto abbina umorismo e richiami nostalgici.",
+        "en": "The event centred on Elvis takes place at Theater Duo Fischbach in Fischbach. Its content combines humour with nostalgic references.",
+        "de": "Die Veranstaltung rund um Elvis findet im Theater Duo Fischbach in Fischbach statt. Sie verbindet humoristische Elemente mit nostalgischen Bezügen.",
+        "fr": "L’événement autour d’Elvis a lieu au Theater Duo Fischbach, à Fischbach. Le contenu associe des éléments humoristiques à des références nostalgiques."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:d36d906ecce54a02b7bbc12f74487c2b",
@@ -785916,7 +786457,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’esposizione commerciale si svolge a Oron come appuntamento ricorrente. L’ufficio turistico di Anzère figura come ospite d’onore.",
+      "descriptionByLocale": {
+        "it": "L’esposizione commerciale si svolge a Oron come appuntamento ricorrente. L’ufficio turistico di Anzère figura come ospite d’onore.",
+        "en": "The commercial exhibition takes place in Oron as a recurring event. Anzère’s tourism office is listed as the guest of honour.",
+        "de": "Die Gewerbeausstellung findet als wiederkehrende Veranstaltung in Oron statt. Das Tourismusbüro von Anzère ist als Ehrengast aufgeführt.",
+        "fr": "Cette exposition commerciale se tient à Oron de manière récurrente. L’office du tourisme d’Anzère figure comme hôte d’honneur."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AePkaHY",
@@ -786211,7 +786760,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La manifestazione è una fiera incentrata sulla primavera e sul tempo libero. Si svolge al Messequartier Dornbirn.",
+      "descriptionByLocale": {
+        "it": "La manifestazione è una fiera incentrata sulla primavera e sul tempo libero. Si svolge al Messequartier Dornbirn.",
+        "en": "This is a fair with a focus on spring and leisure. It takes place at Messequartier Dornbirn.",
+        "de": "Die Veranstaltung ist eine Messe zu Frühling und Freizeit. Sie findet im Messequartier Dornbirn statt.",
+        "fr": "Cette foire porte sur les loisirs et la période printanière. Elle se déroule au Messequartier Dornbirn."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:0ea832f6b793488cbb7974b66da423f0",
@@ -786913,7 +787470,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’appuntamento dedicato al podcast si svolge al Volkshaus Zürich. Kack e Klugschiss figurano tra i partecipanti indicati.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento dedicato al podcast si svolge al Volkshaus Zürich. Kack e Klugschiss figurano tra i partecipanti indicati.",
+        "en": "This podcast event takes place at Volkshaus Zürich. Kack and Klugschiss are listed among the contributors.",
+        "de": "Der Podcast-Abend findet im Volkshaus Zürich statt. Kack und Klugschiss sind als Mitwirkende genannt.",
+        "fr": "Ce rendez-vous autour d’un podcast a lieu au Volkshaus Zürich. Kack et Klugschiss figurent parmi les intervenants."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:6b7f830b2a6a408faf668be39b6ff1fa",
@@ -788396,7 +788961,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Forum Fribourg; comune: Granges-Paccot; cantone: FR; categoria: Altre offerte di Giochi / sport; data: 2027-04-10; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Forum Fribourg; comune: Granges-Paccot; cantone: FR; categoria: Altre offerte di Giochi / sport; data: 2027-04-10; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Forum Fribourg; municipality: Granges-Paccot; canton: FR; category: Altre offerte di Giochi / sport; date: 2027-04-10; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Forum Fribourg; gemeinde: Granges-Paccot; kanton: FR; kategorie: Altre offerte di Giochi / sport; datum: 2027-04-10; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Forum Fribourg; commune: Granges-Paccot; canton: FR; catégorie: Altre offerte di Giochi / sport; date: 2027-04-10; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:d057941c74264faf982f5ea21a6ee9a7",
@@ -788669,7 +789242,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La manifestazione è una borsa di abiti per bambini al Gemeindesaal Rümlang, a Rümlang. Comprende anche un mercatino delle pulci per bambini e uno spazio caffè.",
+      "descriptionByLocale": {
+        "it": "La manifestazione è una borsa di abiti per bambini al Gemeindesaal Rümlang, a Rümlang. Comprende anche un mercatino delle pulci per bambini e uno spazio caffè.",
+        "en": "The event is a children’s clothing exchange at Gemeindesaal Rümlang in Rümlang. It also features a children’s flea market and a café area.",
+        "de": "Im Gemeindesaal Rümlang findet eine Börse für Kinderkleider statt. Ergänzt wird sie durch einen Flohmarkt für Kinder und eine Kaffeestube.",
+        "fr": "Une bourse de vêtements pour enfants se tient au Gemeindesaal Rümlang, à Rümlang. Elle comprend aussi un marché aux puces pour enfants et un espace café."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:Aqkb3cm",
@@ -790383,7 +790964,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ortsmuseum Urdorf; comune: Urdorf; cantone: ZH; categoria: Oltre museo / monumento; data: 2027-04-11; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Ortsmuseum Urdorf; comune: Urdorf; cantone: ZH; categoria: Oltre museo / monumento; data: 2027-04-11; ora: 13:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Ortsmuseum Urdorf; municipality: Urdorf; canton: ZH; category: Oltre museo / monumento; date: 2027-04-11; time: 13:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Ortsmuseum Urdorf; gemeinde: Urdorf; kanton: ZH; kategorie: Oltre museo / monumento; datum: 2027-04-11; uhrzeit: 13:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Ortsmuseum Urdorf; commune: Urdorf; canton: ZH; catégorie: Oltre museo / monumento; date: 2027-04-11; heure: 13:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ABtGtke",
@@ -791970,7 +792559,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Mathieu Madénian è annunciato al Temple du Bas, a Neuchâtel. Tous Ensemble figura come gruppo associato alla presentazione dell’evento.",
+      "descriptionByLocale": {
+        "it": "Mathieu Madénian è annunciato al Temple du Bas, a Neuchâtel. Tous Ensemble figura come gruppo associato alla presentazione dell’evento.",
+        "en": "Mathieu Madénian is featured at the Temple du Bas in Neuchâtel. Tous Ensemble is named as the group presenting the event.",
+        "de": "Mathieu Madénian ist am Temple du Bas in Neuchâtel angekündigt. Tous Ensemble wird als Gruppe genannt, die die Veranstaltung präsentiert.",
+        "fr": "Mathieu Madénian est annoncé au Temple du Bas, à Neuchâtel. Tous Ensemble est désigné comme le groupe qui présente l’événement."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:ALkubAk",
@@ -793580,7 +794177,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "A Neuchâtel, Kiosk Art propone un appuntamento culturale ricorrente. Le attività riuniscono musica, arte e occasioni di incontro.",
+      "descriptionByLocale": {
+        "it": "A Neuchâtel, Kiosk Art propone un appuntamento culturale ricorrente. Le attività riuniscono musica, arte e occasioni di incontro.",
+        "en": "Kiosk Art in Neuchâtel hosts a recurring cultural event. Its activities bring together music, art and opportunities to meet.",
+        "de": "Kiosk Art in Neuchâtel ist eine wiederkehrende Kulturveranstaltung. Das Angebot verbindet Musik, Kunst und Begegnungen.",
+        "fr": "À Neuchâtel, Kiosk Art propose un rendez-vous culturel récurrent. Ses activités réunissent musique, art et rencontres."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:12293011b987482a8ec898bf069a7f2e",
@@ -795764,7 +796369,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "L’evento abbina un mercatino di abiti primavera-estate per adulti e bambini a una piccola brocante per i più giovani. Tra gli articoli per bambini ci sono giochi, giocattoli, libri, puzzle e attrezzatura sportiva estiva.",
+      "descriptionByLocale": {
+        "it": "L’evento abbina un mercatino di abiti primavera-estate per adulti e bambini a una piccola brocante per i più giovani. Tra gli articoli per bambini ci sono giochi, giocattoli, libri, puzzle e attrezzatura sportiva estiva.",
+        "en": "The event combines a spring–summer clothing sale for adults and children with a small children’s flea market. Items for children include games, toys, books, puzzles and summer sports equipment.",
+        "de": "Das Angebot verbindet einen Frühjahrs- und Sommerkleidermarkt für Erwachsene und Kinder mit einem kleinen Kinderflohmarkt. Zum Sortiment für Kinder gehören Spiele, Spielzeug, Bücher, Puzzles und Sommer-Sportartikel.",
+        "fr": "Cette rencontre associe un vide-dressing de vêtements de printemps et d’été pour adultes et enfants à une petite brocante destinée aux enfants. On y propose notamment des jeux, des jouets, des livres, des puzzles et du matériel de sport estival."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "nw-agenda:96271",
@@ -812299,7 +812912,15 @@
       },
       "imageSourcePageUrl": "https://www.pexels.com/photo/beautiful-waterfront-view-of-lake-zurich-38039447/",
       "imageCopyrightNotice": "© Susanne Jutzeler, suju-foto",
-      "imageAcquireLicensePage": "https://www.pexels.com/photo/beautiful-waterfront-view-of-lake-zurich-38039447/"
+      "imageAcquireLicensePage": "https://www.pexels.com/photo/beautiful-waterfront-view-of-lake-zurich-38039447/",
+      "description": "A Beringen, la manifestazione è incentrata sulla bicicletta e le strade sono chiuse al traffico motorizzato. Il programma comprende anche diverse attività collaterali.",
+      "descriptionByLocale": {
+        "it": "A Beringen, la manifestazione è incentrata sulla bicicletta e le strade sono chiuse al traffico motorizzato. Il programma comprende anche diverse attività collaterali.",
+        "en": "The event in Beringen is centered on cycling, with roads closed to motor traffic. A range of accompanying activities is also part of the programme.",
+        "de": "In Beringen steht das Fahrradfahren im Mittelpunkt; während der Veranstaltung ist der motorisierte Verkehr auf den Strassen ausgeschlossen. Dazu kommen verschiedene Begleitangebote.",
+        "fr": "À Beringen, la manifestation est consacrée au vélo, avec des routes interdites aux véhicules motorisés. Plusieurs activités complémentaires font également partie du programme."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:57bce48a6c4c4eabb4d44268e6199af5",
@@ -854219,7 +854840,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La manifestazione autunnale si svolge a Schaffhausen. Il contesto regionale richiama sia la tradizione sia l’innovazione.",
+      "descriptionByLocale": {
+        "it": "La manifestazione autunnale si svolge a Schaffhausen. Il contesto regionale richiama sia la tradizione sia l’innovazione.",
+        "en": "The autumn event is held in Schaffhausen. The regional setting is linked to both tradition and innovation.",
+        "de": "Die Herbstveranstaltung findet in Schaffhausen statt. Der regionale Bezug umfasst sowohl Tradition als auch Innovation.",
+        "fr": "La manifestation automnale a lieu à Schaffhouse. Son contexte régional fait place à la tradition comme à l’innovation."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "myswitzerland:954d01efdcf0470eba8d0c472a4f9997",
