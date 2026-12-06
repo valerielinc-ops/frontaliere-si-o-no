@@ -62,6 +62,11 @@ describe('F11 C — pillar contextual rules: explicit intent only', () => {
     ['it', 'Per lavorare come frontaliere serve un contratto con un datore svizzero.', 'lavorare come frontaliere'],
     ['it', 'Molti chiedono come diventare frontaliere dopo il diploma.', 'diventare frontaliere'],
     ['it', 'Chi vuole diventare un frontaliere deve informarsi sui requisiti.', 'diventare un frontaliere'],
+    ['it', 'Per lavorare come frontaliera serve un contratto con un datore svizzero.', 'lavorare come frontaliera'],
+    ['it', 'Per lavorare come una frontaliera bisogna conoscere le regole fiscali.', 'lavorare come una frontaliera'],
+    ['it', 'Molte chiedono come diventare una frontaliera dopo il diploma.', 'diventare una frontaliera'],
+    ['it', 'Quanto guadagna chi decide di fare la frontaliera in Svizzera?', 'fare la frontaliera'],
+    ['it', 'Quanto guadagna chi decide di fare il frontaliere in Svizzera?', 'fare il frontaliere'],
     ['it', 'Il permesso G viene rilasciato dal cantone di lavoro.', 'permesso G'],
     ['en', 'Working as a cross-border worker means paying tax at source.', 'Working as a cross-border worker'],
     ['en', 'You can become a cross-border worker after signing a contract.', 'become a cross-border worker'],
@@ -71,6 +76,11 @@ describe('F11 C — pillar contextual rules: explicit intent only', () => {
     ['de', 'Die Grenzgängerbewilligung G gilt fünf Jahre.', 'Grenzgängerbewilligung G'],
     ['fr', 'Pour travailler comme frontalier il faut un contrat suisse.', 'travailler comme frontalier'],
     ['fr', 'Devenir frontalière demande quelques démarches.', 'Devenir frontalière'],
+    ['fr', 'Elle veut travailler comme une frontalière dès le mois prochain.', 'travailler comme une frontalière'],
+    ['fr', 'Devenir une frontalière demande quelques démarches.', 'Devenir une frontalière'],
+    // forma decomposta (e + U+0300): stessa parola, altra codifica
+    ['fr', 'Devenir frontali\u0065\u0300re demande quelques démarches.', 'Devenir frontali\u0065\u0300re'],
+    ['de', 'Wer als Grenzga\u0308nger arbeiten will, braucht einen Arbeitsvertrag.', 'als Grenzga\u0308nger arbeiten'],
     ['fr', 'Le permis G est délivré par le canton.', 'permis G'],
   ];
 
@@ -85,6 +95,8 @@ describe('F11 C — pillar contextual rules: explicit intent only', () => {
   const NEGATIVE: ReadonlyArray<[BlogLinkLocale, string]> = [
     ['it', 'Il frontaliere ha passato il valico alle otto, i frontalieri sono molti.'],
     ['it', 'Il lavoro del frontaliere cambia da settore a settore.'],
+    ['it', 'La frontaliera ha passato il valico alle otto, una frontaliera attendeva.'],
+    ['it', 'Per fare la spesa in Svizzera serve il franco, per diventare ricchi serve altro.'],
     ['it', 'Il permesso B non è il permesso di soggiorno temporaneo.'],
     ['en', 'The cross-border worker crossed the border while other workers waited.'],
     ['en', 'A new permit for gardeners was approved.'],

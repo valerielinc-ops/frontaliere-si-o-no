@@ -239,13 +239,13 @@ const RULES_IT: readonly BlogContextualLinkRule[] = [
   // LAMal / job / hub rules left free: they cannot push one of them out.
   {
     id: 'it.pillar.lavorare-come-frontaliere',
-    keywordPattern: /\b(?:lavorare|lavora|lavorano|lavoro)\s+(?:come|da)\s+frontalier[ei]\b/i,
+    keywordPattern: /\b(?:lavorare|lavora|lavorano|lavoro)\s+(?:come|da)\s+(?:(?:un|una|il|la)\s+)?frontalier[aei]\b/i,
     targetUrl: '/frontaliere/',
     priority: 6,
   },
   {
     id: 'it.pillar.diventare-frontaliere',
-    keywordPattern: /\b(?:diventare|diventa|diventi|diventato)\s+(?:un\s+)?frontalier[ei]\b|\bfare\s+il\s+frontaliere\b/i,
+    keywordPattern: /\b(?:diventare|diventa|diventi|diventato|diventata)\s+(?:(?:un|una|il|la)\s+)?frontalier[aei]\b|\bfare\s+(?:il\s+frontaliere|la\s+frontaliera)\b/i,
     targetUrl: '/frontaliere/',
     priority: 6,
   },
@@ -527,19 +527,19 @@ const RULES_DE: readonly BlogContextualLinkRule[] = [
   // look-arounds (flag `u`).
   {
     id: 'de.pillar.als-grenzgaenger-arbeiten',
-    keywordPattern: /(?<!\p{L})(?:als\s+Grenzgänger(?:in)?\s+arbeiten|arbeiten\s+als\s+Grenzgänger(?:in)?)(?!\p{L})/iu,
+    keywordPattern: /(?<!\p{L})(?:als\s+Grenzg(?:ä|a\u0308)nger(?:in)?\s+arbeiten|arbeiten\s+als\s+Grenzg(?:ä|a\u0308)nger(?:in)?)(?!\p{L})/iu,
     targetUrl: '/de/grenzgaenger/',
     priority: 6,
   },
   {
     id: 'de.pillar.grenzgaenger-werden',
-    keywordPattern: /(?<!\p{L})(?:(?:zum|zur)\s+)?Grenzgänger(?:in)?\s+werden(?!\p{L})/iu,
+    keywordPattern: /(?<!\p{L})(?:(?:zum|zur)\s+)?Grenzg(?:ä|a\u0308)nger(?:in)?\s+werden(?!\p{L})/iu,
     targetUrl: '/de/grenzgaenger/',
     priority: 6,
   },
   {
     id: 'de.pillar.grenzgaengerbewilligung-g',
-    keywordPattern: /(?<!\p{L})(?:Grenzgängerbewilligung(?:\s+G)?|Bewilligung\s+G|G[- ]Bewilligung|Ausweis\s+G)(?!\p{L})/iu,
+    keywordPattern: /(?<!\p{L})(?:Grenzg(?:ä|a\u0308)ngerbewilligung(?:\s+G)?|Bewilligung\s+G|G[- ]Bewilligung|Ausweis\s+G)(?!\p{L})/iu,
     targetUrl: '/de/grenzgaenger/',
     priority: 6,
   },
@@ -658,16 +658,17 @@ const RULES_FR: readonly BlogContextualLinkRule[] = [
   // Pillar `/fr/frontalier/` (F11 C): explicit-intent phrases only, never the
   // bare word «frontalier». Priority 6 < every other FR rule (lowest 7).
   // `\b` does not see accents («frontalière»), so every edge uses Unicode
-  // look-arounds (flag `u`).
+  // look-arounds (flag `u`). The accented letter is also accepted in its
+  // decomposed form (e + U+0300), which some editors and feeds produce.
   {
     id: 'fr.pillar.travailler-comme-frontalier',
-    keywordPattern: /(?<!\p{L})travailler\s+comme\s+frontali(?:er|ère|ere)s?(?!\p{L})/iu,
+    keywordPattern: /(?<!\p{L})travailler\s+comme\s+(?:(?:un|une)\s+)?frontali(?:er|ère|e\u0300re|ere)s?(?!\p{L})/iu,
     targetUrl: '/fr/frontalier/',
     priority: 6,
   },
   {
     id: 'fr.pillar.devenir-frontalier',
-    keywordPattern: /(?<!\p{L})devenir\s+(?:un\s+|une\s+)?frontali(?:er|ère|ere)s?(?!\p{L})/iu,
+    keywordPattern: /(?<!\p{L})devenir\s+(?:(?:un|une)\s+)?frontali(?:er|ère|e\u0300re|ere)s?(?!\p{L})/iu,
     targetUrl: '/fr/frontalier/',
     priority: 6,
   },
