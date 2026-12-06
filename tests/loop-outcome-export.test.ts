@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { runL4 } from '../scripts/ci/loop-l4-alert-return.mjs';
 import {
   GLOBAL_EMAIL_OPT_OUT_FIELDS,
   isCrossChannelStop,
@@ -967,6 +968,52 @@ describe('read-only loop outcome exporters', () => {
         noConsentedAlertCauses: { missingConsentEvidence: 1 },
       },
     });
+  });
+
+  it('reconciles missing consent proof reasons without attributing invalid deliveries', async () => {
+    const sentAt = '2026-09-12T09:00:00.000Z';
+    const proof = {
+      campaign_id: 'a1', ranking_delivery_id: `jer_job_alert_${'a'.repeat(24)}`,
+      sent_at: sentAt, consent_checked: true, consent_allowed: true,
+      outcome_contract_version: 1, consent_basis: 'subscription', consent_checked_at: sentAt,
+    };
+    const invalidProofs = [
+      { consent_checked: false },
+      { outcome_contract_version: 2 },
+      { consent_basis: '' },
+      { consent_checked_at: 'invalid' },
+      { consent_checked_at: new Date(Date.parse(sentAt) - L4_DELIVERY_CONSENT_WINDOW_MS - 1).toISOString() },
+    ];
+    const output = buildL4OutcomeLedger({
+      now: NOW,
+      alertRows: [row('job_alert_subscribers/fixture/alerts/a1', { active: true })],
+      jobAlertRoots: [row('job_alert_subscribers/fixture', {})],
+      newsletterRoots: [row('newsletter_subscribers/fixture', {})],
+      deliveryRows: invalidProofs.map((invalid, index) => row(
+        `job_alert_subscribers/fixture/campaign_deliveries/d${index}`, { ...proof, ...invalid },
+      )),
+      predicates: { evaluateJobAlertConsent: () => ({ allowed: true, reason: 'explicit-alert' }) },
+    });
+    const reasons = output.export.missingConsentEvidenceReasons;
+    expect(reasons).toEqual({
+      checkOrAllowNotTrue: 1, invalidVersion: 1, missingBasis: 1,
+      invalidCheckedAt: 1, invalidSentAt: 0, outsideWindow: 1, other: 0,
+    });
+    expect(Object.values(reasons).reduce((sum: number, count: any) => sum + count, 0))
+      .toBe(output.export.unattributedDeliveryReasons.missingConsentEvidence);
+    expect(output.export.consentChecked).toBe(false);
+    expect(output.deliveredAlerts).toBe(0);
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'l4-consent-reasons-'));
+    try {
+      const outcomePath = path.join(dir, 'outcomes.json');
+      fs.writeFileSync(outcomePath, JSON.stringify(output));
+      await runL4({ now: NOW, outcomePath, reportDir: dir, logger: { log() {} } });
+      const artifact = JSON.parse(fs.readFileSync(path.join(dir, 'l4-result.json'), 'utf8'));
+      expect(artifact.evidence.missingConsentEvidence).toBe(5);
+      expect(artifact.evidence.missingConsentEvidenceReasons).toEqual(reasons);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('keeps duplicate recipient-alert sends out of the deduplication check', () => {
