@@ -139,6 +139,23 @@ describe('relevance: specific subject, not the skeleton of a templated title', (
     expect(pickCrossSectionRelated(source('ottico'), templated)).toEqual([]);
   });
 
+  it('filters a title template repeated throughout a five-document locale pool', () => {
+    expect(pickCrossSectionRelated(source('ottico'), templated.slice(0, 5))).toEqual([]);
+  });
+
+  it('treats a shared subject in one document as evidence rather than a template', () => {
+    const topic = 'Cassa malati: fisioterapia riabilitativa';
+    const src = { ...cantonSource, title: topic, excerpt: undefined };
+    expect(pickCrossSectionRelated(src, [filler(0, topic)]).map((link) => link.articleId)).toEqual(['pool-0']);
+  });
+
+  it('retains a subject shared by only part of a five-document locale pool', () => {
+    const topic = 'Cassa malati: fisioterapia riabilitativa';
+    const src = { ...cantonSource, title: topic, excerpt: undefined };
+    const unrelated = templated.slice(0, 4);
+    expect(pickCrossSectionRelated(src, [...unrelated, filler(99, topic)]).map((link) => link.articleId)).toEqual(['pool-99']);
+  });
+
   it('retains the terms of a minority topic in the locale pool', () => {
     const topic = 'Cassa malati: fisioterapia riabilitativa';
     const cluster = Array.from({ length: 12 }, (_, i) => filler(i, topic));

@@ -555,6 +555,7 @@ function relativeTemplateDocumentFrequencyCeiling(documentCount: number, ratio: 
   const prevalenceLimit = 1 / (1 + (documentCount / TEMPLATE_PREVALENCE_SCALE) ** TEMPLATE_PREVALENCE_DECAY);
   return Math.max(Math.ceil(documentCount * ratio), Math.ceil(documentCount * prevalenceLimit) + 1);
 }
+
 /**
  * Tokens shared anywhere (title, tags, excerpt) that must corroborate a title
  * match: a single shared word in the titles, with nothing else in common, is
@@ -593,6 +594,17 @@ interface LocaleIndex {
   templateContext: Set<string>;
 }
 
+function boundedTemplateFrequencyCeiling(docs: readonly IndexedVersion[], ratio: number): number {
+  const ceiling = relativeTemplateDocumentFrequencyCeiling(docs.length, ratio);
+  if (docs.length < 2 || ceiling <= docs.length) return ceiling;
+  // In a small pool, a recurring frame is observable when all documents
+  // share a term across distinct headlines. Copies of one headline provide
+  // only one observation of its wording.
+  const headline = (doc: IndexedVersion) => tokenize(doc.version.title).join(' ');
+  const firstHeadline = headline(docs[0]);
+  return docs.some((doc) => headline(doc) !== firstHeadline) ? docs.length : ceiling;
+}
+
 const localeIndexes = new WeakMap<readonly CrossSectionCandidate[], Map<CrossSectionLocale, LocaleIndex>>();
 
 /**
@@ -626,12 +638,12 @@ function indexFor(candidates: readonly CrossSectionCandidate[], locale: CrossSec
     }
     for (const token of profile.contextTokens) contextDf.set(token, (contextDf.get(token) ?? 0) + 1);
   }
-  const ceiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_TEMPLATE_DF_RATIO);
+  const ceiling = boundedTemplateFrequencyCeiling(docs, CROSS_SECTION_TEMPLATE_DF_RATIO);
   const templateTokens = new Set<string>();
   for (const [token, df] of tokenDf) if (df >= ceiling) templateTokens.add(token);
   // Excerpts are long prose: their ordinary words are common, so the ceiling for the
   // corroborating context is wider than the one for title tokens.
-  const contextCeiling = relativeTemplateDocumentFrequencyCeiling(docs.length, CROSS_SECTION_CONTEXT_DF_RATIO);
+  const contextCeiling = boundedTemplateFrequencyCeiling(docs, CROSS_SECTION_CONTEXT_DF_RATIO);
   const templateContext = new Set<string>();
   for (const [token, df] of contextDf) if (df >= contextCeiling) templateContext.add(token);
   const index = { docs, postings, templateTokens, templateContext };
