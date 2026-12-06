@@ -139,6 +139,25 @@ describe('relevance: specific subject, not the skeleton of a templated title', (
     expect(pickCrossSectionRelated(source('ottico'), templated)).toEqual([]);
   });
 
+  it('retains the terms of a minority topic in the locale pool', () => {
+    const topic = 'Cassa malati: fisioterapia riabilitativa';
+    const cluster = Array.from({ length: 12 }, (_, i) => filler(i, topic));
+    const unrelated = Array.from({ length: 188 }, (_, i) => filler(i + 12, `Viabilita stradale itinerario${i}`));
+    const src = { ...cantonSource, title: topic, excerpt: undefined };
+    expect(pickCrossSectionRelated(src, [...cluster, ...unrelated]).map((link) => link.articleId)).toEqual(['pool-0']);
+  });
+
+  it('filters a recurring title template even in a mixed locale pool', () => {
+    const unrelated = Array.from({ length: 180 }, (_, i) => filler(i + 20, `Viabilita stradale itinerario${i}`));
+    expect(pickCrossSectionRelated(source('ottico'), [...templated, ...unrelated])).toEqual([]);
+  });
+
+  it('preserves the stricter template cutoff at the scale of a published locale pool', () => {
+    const model = templated.slice(0, 12);
+    const unrelated = Array.from({ length: 3430 }, (_, i) => filler(i + 20, `Viabilita stradale itinerario${i}`));
+    expect(pickCrossSectionRelated(source('ottico'), [...model, ...unrelated])).toEqual([]);
+  });
+
   it('still links on a subject shared beyond the model', () => {
     const real = filler(99, 'Permesso G per apprendisti: tirocinio e permesso di lavoro in Ticino');
     real.locales.it!.excerpt = 'Apprendisti, tirocinio e permesso G.';
