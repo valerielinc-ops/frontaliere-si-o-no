@@ -400,12 +400,12 @@ describe('technical operations output audit', () => {
     const imported = 'scripts/ci/imported-helper.mjs';
     const files = new Map([
       [path.resolve(script), 'appendFileSync(process.env.GITHUB_OUTPUT, "ready=true\\n");'],
-      [path.resolve(imported), Array.from({ length: 20 }, (_, i) => `import './extra-${i}.mjs';`).join('\n')],
+      [path.resolve(imported), Array.from({ length: 20 }, (_, i) => `import { helper${i} } from './extra-${i}.mjs';`).join('\n')],
       ...Array.from({ length: 20 }, (_, i): [string, string] => [path.resolve(`scripts/ci/extra-${i}.mjs`), 'export {};']),
     ]);
     const read: string[] = [];
     const findings = auditWorkflowText('.github/workflows/bounded-output.yml', outputWorkflow(
-      ["node --input-type=module <<'NODE'", `import './${imported}';`, 'NODE', `node ${script}`].join('\n'),
+      ["node --input-type=module <<'NODE'", `import { helper } from './${imported}';`, 'NODE', `node ${script}`].join('\n'),
       ['ready'],
     ), {
       root: process.cwd(),

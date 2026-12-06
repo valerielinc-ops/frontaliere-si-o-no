@@ -1818,12 +1818,12 @@ function objectLiteralVariableKeys(source, expression, before) {
 
 // A closed-over target may be the Actions output file itself or a const alias
 // with an empty fallback. A derived path or a shadowed parameter is unknown.
-function writesClosedOverGithubOutput(raw, writer, params) {
+function writesClosedOverGithubOutput(raw, searchable, writer, params) {
   if (writer.target === 'process.env.GITHUB_OUTPUT') return !params.includes('process');
   if (params.includes(writer.target)) return false;
-  const declaration = valueDeclarationRange(raw, writer.target, 0, writer.start, writer.start);
+  const declaration = valueDeclarationRange(searchable, writer.target, 0, writer.start, writer.start);
   if (!declaration || !raw.startsWith('const ', declaration.start)) return false;
-  const initializer = raw.slice(declaration.initializerStart, declaration.initializerEnd).trim();
+  const initializer = raw.slice(declaration.initializerStart, expressionEnd(raw, declaration.initializerStart)).trim();
   return /^process\.env\.GITHUB_OUTPUT(?:\s*(?:\|\||\?\?)\s*(?:''|""))?$/u.test(initializer);
 }
 
@@ -1854,7 +1854,7 @@ function functionOutputObjectKeys(source) {
     ));
     const entryParams = new Set();
     if (outputParamIndex < 0) {
-      for (const writer of writers.filter((item) => writesClosedOverGithubOutput(raw, item, params))) {
+      for (const writer of writers.filter((item) => writesClosedOverGithubOutput(raw, searchable, item, params))) {
         for (const range of writerValueRanges(raw, writer, bodyOpen + 1, bodyClose)) {
           const value = searchable.slice(range.start, range.end);
           for (const [, name] of value.matchAll(/\bObject\.entries\(\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*\)/gu)) {
