@@ -13,13 +13,14 @@ import {
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
+  SITEMAP_SITE_ORIGIN,
   loadSitemapLeftOutReceipts,
 } from '../lib/sitemap-family-coverage.mjs';
 import { ownsSitemapUrl, sectionForUrl } from '../validate-sitemap-links.mjs';
 import { SHARD_VALIDATOR_VERSION } from './shard-content-manifest.mjs';
 
-export const FAST_GATE_VALIDATOR_VERSION = 'publisher-fast-gate-v8';
-export const SITE_ORIGIN = 'https://frontaliereticino.ch';
+export const FAST_GATE_VALIDATOR_VERSION = 'publisher-fast-gate-v9';
+export const SITE_ORIGIN = SITEMAP_SITE_ORIGIN;
 const LOCALES = ['it', 'en', 'de', 'fr'];
 const SHA_RE = /^[0-9a-f]{64}$/u;
 const SOURCE_SHA_RE = /^[0-9a-f]{40}$/u;
@@ -124,6 +125,7 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
   const urlSet = new Map();
   const familyChurn = [];
   const familyRetained = [];
+  const familyEventArchiveTransitions = [];
   // Expired-archive sitemap URLs (url -> locale), kept ONLY to be counted and
   // tied to the archive canaries; they never enter the page-by-page comparison.
   const archiveUrls = new Map();
@@ -133,17 +135,17 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
     currentSnapshot = readSitemapSnapshot(snapshotPath);
   } catch (error) {
     errors.push(`current sitemap snapshot is missing or invalid (${error.message}); skipping the URL-by-URL comparison against page manifests`);
-    return { urlSet, archiveUrls, files: [], usable: false, familyChurn: [], familyRetained: [] };
+    return { urlSet, archiveUrls, files: [], usable: false, familyChurn: [], familyRetained: [], familyEventArchiveTransitions: [] };
   }
   if (!isSupportedSnapshot(currentSnapshot)) {
     errors.push('current sitemap snapshot must use schema version 3 or 4 with perSitemap URL sets; skipping the URL-by-URL comparison against page manifests');
-    return { urlSet, archiveUrls, files: [], usable: false, familyChurn: [] };
+    return { urlSet, archiveUrls, files: [], usable: false, familyChurn: [], familyRetained: [], familyEventArchiveTransitions: [] };
   }
 
   const files = Object.keys(currentSnapshot.perSitemap).sort();
   if (!files.length) {
     errors.push(`current sitemap snapshot has no URL sets under ${root}; skipping the URL-by-URL comparison against page manifests`);
-    return { urlSet, archiveUrls, files, usable: false, familyChurn: [] };
+    return { urlSet, archiveUrls, files, usable: false, familyChurn: [], familyRetained: [], familyEventArchiveTransitions: [] };
   }
   for (const [sitemap, urls] of Object.entries(currentSnapshot.perSitemap)) {
     if (!Array.isArray(urls)) {
@@ -197,6 +199,12 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
         ...diffSitemapFamilyUrls(filteredPreviousSnapshot, filteredCurrentSnapshot, entry.family),
       });
     }
+    for (const entry of coverage.eventArchiveTransitions) {
+      familyEventArchiveTransitions.push({
+        ...entry,
+        ...diffSitemapFamilyUrls(filteredPreviousSnapshot, filteredCurrentSnapshot, entry.family),
+      });
+    }
     for (const invalid of coverage.invalidDeclarations) {
       errors.push(`sitemap coverage declaration ${invalid.index} is invalid: ${invalid.family}`);
     }
@@ -211,7 +219,7 @@ function parseSitemapSnapshot(root, previousSnapshot, declarations, bridgeEviden
       );
     }
   }
-  return { urlSet, archiveUrls, files, usable: true, familyChurn, familyRetained };
+  return { urlSet, archiveUrls, files, usable: true, familyChurn, familyRetained, familyEventArchiveTransitions };
 }
 
 function assertManifestHeader(manifest, expected, errors, label) {
@@ -503,6 +511,7 @@ export function validatePublisherFastGate({
     usable: sitemapSnapshotUsable,
     familyChurn: sitemapFamilyChurn,
     familyRetained: sitemapFamilyRetained,
+    familyEventArchiveTransitions: sitemapFamilyEventArchiveTransitions,
   } = parseSitemapSnapshot(
     sitemapDir,
     previousSitemapSnapshot,
@@ -583,6 +592,7 @@ export function validatePublisherFastGate({
     expiredArchiveCanaryVerifiedByLocale: archive.canaryVerifiedByLocale,
     sitemapFamilyChurn,
     sitemapFamilyRetained,
+    sitemapFamilyEventArchiveTransitions,
     sitemapFamilyBridgeEvidenceFiles,
     sitemapFamilyRetentionEvidenceFiles,
     sampleRate: 1,
@@ -779,6 +789,14 @@ function main() {
       `[publisher-fast-gate] sitemap family retained (left out of the sitemap, page still served index, canonical self, no percentage cap): ${entry.family} `
       + `${entry.previousCount} -> ${entry.currentCount} (${entry.delta}, -${pct}%; `
       + `removed=${entry.removed} retained=${entry.retainedCount} bridged=${entry.bridgedCount} added=${entry.added})`,
+    );
+  }
+  for (const entry of result.sitemapFamilyEventArchiveTransitions) {
+    const pct = ((entry.previousCount - entry.currentCount) / entry.previousCount * 100).toFixed(1);
+    console.log(
+      `[publisher-fast-gate] sitemap family transitioned to declared noindex archives (exact marker, past lifecycle, self-canonical): ${entry.family} `
+      + `${entry.previousCount} -> ${entry.currentCount} (${entry.delta}, -${pct}%; `
+      + `removed=${entry.removed} archived=${entry.eventArchiveCount} added=${entry.added})`,
     );
   }
   for (const error of result.errors.slice(0, 100)) console.error(`  - ${error}`);

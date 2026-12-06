@@ -90,6 +90,7 @@ jobs:
             scripts/lib/job-posting-date.mjs
             scripts/lib/sitemap-limits.mjs
             build-plugins/shared/redirectStubMarker.mjs
+            build-plugins/shared/eventArchiveNoindexTargetMarker.mjs
             build-plugins/shared/fuelRouteSlugs.mjs
             build-plugins/shared/cdnAssetOffloadRx.mjs
             build-plugins/shared/cdnOffloadTargets.mjs

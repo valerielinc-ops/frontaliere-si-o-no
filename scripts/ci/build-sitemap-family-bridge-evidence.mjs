@@ -9,15 +9,21 @@ import { readSitemapSnapshot } from '../lib/sitemap-snapshot.mjs';
 import {
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
   SITEMAP_FAMILY_CHURN_TOLERANCE,
+  SITEMAP_FAMILY_EVENT_ARCHIVE_BRIDGE_REASON,
+  SITEMAP_FAMILY_EVENT_ARCHIVE_LIFECYCLE,
+  SITEMAP_FAMILY_EVENT_ARCHIVE_PAGE_TYPE,
+  SITEMAP_FAMILY_EVENT_ARCHIVE_TARGET_MARKER,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
   SITEMAP_FAMILY_RETENTION_FAMILIES,
   SITEMAP_FAMILY_RETENTION_REASON,
   loadSitemapLeftOutReceipts,
+  sitemapEventArchivePageCandidates,
   sitemapFamilyUrlDifferences,
+  sitemapUrlPageCandidates,
   sitemapUrlLocale,
 } from '../lib/sitemap-family-coverage.mjs';
-import { readAttr, scanMarkupStartTags } from '../lib/html-attr.mjs';
+import { readAllAttr, readAttr, scanMarkupStartTags } from '../lib/html-attr.mjs';
 
 export const BRIDGE_EVIDENCE_KIND = 'sitemap-family-bridge-evidence';
 const LOCALES = new Set(['it', 'en', 'de', 'fr']);
@@ -26,16 +32,7 @@ const LOCALES = new Set(['it', 'en', 'de', 'fr']);
 export const urlLocale = sitemapUrlLocale;
 
 function routeCandidates(url) {
-  let parsed;
-  try { parsed = new URL(url); } catch { return []; }
-  if (parsed.origin !== 'https://frontaliereticino.ch') return [];
-  let pathname;
-  try { pathname = decodeURIComponent(parsed.pathname); } catch { return []; }
-  if (pathname.includes('\0') || pathname.split('/').includes('..')) return [];
-  if (pathname === '/') return ['index.html'];
-  const relative = pathname.replace(/^\/+|\/+$/gu, '');
-  if (path.posix.extname(relative)) return [relative];
-  return [`${relative}/index.html`, `${relative}.html`];
+  return sitemapUrlPageCandidates(url);
 }
 
 function metaAttributes(tag) {
@@ -99,6 +96,30 @@ export function retentionVerdict(html, url) {
   if (hasNoindex(html)) return { ok: false, reason: 'page file is noindex' };
   if (!hasSelfCanonical(html, url)) return { ok: false, reason: 'page canonical is not the page itself' };
   return { ok: true };
+}
+
+/** The one intentional noindex event archive transition, bound to its source markup. */
+function isMunicipalEventArchiveNoindexPage(html, url) {
+  if (String(html).split(SITEMAP_FAMILY_EVENT_ARCHIVE_TARGET_MARKER).length - 1 !== 1) return false;
+  if (!hasNoindexFollow(html) || !hasSelfCanonical(html, url)) return false;
+  const robotsTags = scanMarkupStartTags(html, 'meta')
+    .filter(({ raw }) => readAttr(raw, 'name').toLowerCase() === 'robots');
+  if (robotsTags.length !== 1) return false;
+  if (readAllAttr(robotsTags[0].raw, 'name').length !== 1
+    || readAllAttr(robotsTags[0].raw, 'content').length !== 1) return false;
+  const canonicalTags = scanMarkupStartTags(html, 'link')
+    .filter(({ raw }) => readAttr(raw, 'rel').toLowerCase().split(/\s+/u).includes('canonical'));
+  if (canonicalTags.length !== 1
+    || readAllAttr(canonicalTags[0].raw, 'rel').length !== 1
+    || readAllAttr(canonicalTags[0].raw, 'href').length !== 1) return false;
+  const eventsPageTags = scanMarkupStartTags(html, 'div')
+    .filter(({ raw }) => readAttr(raw, 'data-events-page') || readAttr(raw, 'data-events-lifecycle'));
+  if (eventsPageTags.length !== 1) return false;
+  const [{ raw }] = eventsPageTags;
+  return readAllAttr(raw, 'data-events-page').length === 1
+    && readAllAttr(raw, 'data-events-lifecycle').length === 1
+    && readAttr(raw, 'data-events-page') === SITEMAP_FAMILY_EVENT_ARCHIVE_PAGE_TYPE
+    && readAttr(raw, 'data-events-lifecycle') === SITEMAP_FAMILY_EVENT_ARCHIVE_LIFECYCLE;
 }
 
 function familyRemovedUrls(previousSnapshot, currentSnapshot, family) {
@@ -389,6 +410,30 @@ export function buildSitemapFamilyBridgeEvidence({ previousSnapshot, currentSnap
         robots: 'noindex,follow',
       });
     }
+  }
+  // These old municipality URLs intentionally become marked, noindex
+  // historical archive pages. They are a distinct transition from the
+  // indexable low-yield retention rule: attest only the archive renderer's
+  // exact page type/lifecycle, self-canonical URL, and noindex,follow output.
+  for (const url of familyRemovedUrls(previousSnapshot, currentSnapshot, 'events')) {
+    if (locale && urlLocale(url) !== locale) continue;
+    if (isExternallyServedUrl(url)) continue;
+    const candidate = sitemapEventArchivePageCandidates(url).find((relative) => reader.exists(relative));
+    if (!candidate) continue;
+    const html = reader.read(candidate);
+    if (!isMunicipalEventArchiveNoindexPage(html, url)) continue;
+    entries.push({
+      family: 'events',
+      url,
+      path: candidate,
+      sha256: crypto.createHash('sha256').update(html).digest('hex'),
+      robots: 'noindex,follow',
+      canonicalSelf: true,
+      reason: SITEMAP_FAMILY_EVENT_ARCHIVE_BRIDGE_REASON,
+      targetMarker: SITEMAP_FAMILY_EVENT_ARCHIVE_TARGET_MARKER,
+      pageType: SITEMAP_FAMILY_EVENT_ARCHIVE_PAGE_TYPE,
+      lifecycle: SITEMAP_FAMILY_EVENT_ARCHIVE_LIFECYCLE,
+    });
   }
   entries.sort((a, b) => `${a.family}\0${a.url}`.localeCompare(`${b.family}\0${b.url}`));
   missing.sort((a, b) => `${a.family}\0${a.url}`.localeCompare(`${b.family}\0${b.url}`));

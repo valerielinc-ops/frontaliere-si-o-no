@@ -6,6 +6,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isExternallyServedUrl } from './externally-served-paths.mjs';
+import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
+
+export const SITEMAP_SITE_ORIGIN = 'https://frontaliereticino.ch';
 
 export const SITEMAP_FAMILY_COVERAGE_KEYS = Object.freeze([
   'events',
@@ -45,15 +48,15 @@ export const SITEMAP_FAMILY_COVERAGE_KEYS = Object.freeze([
  *   and :1120 -> renderBridgePage (:639, robots 'noindex,follow' at :667), same URL.
  * - job-market: weekly archives past WEEKLY_INDEXABLE_LIMIT; build-plugins/jobMarketSnapshotPlugin.ts:2276-2286
  *   keeps emitting the page with noindex (robots at :1766) and drops it from the sitemap (:2301).
- * NOT here by construction: events. Its sitemap URLs are content pages, ended events
+ * NOT here by construction: events. Event details are content pages; ended details
  * move to the indexable sitemap-eventi-storici.xml and the redirect bridge is
- * `noindex: false` (build-plugins/eventsSeoPagesPlugin.ts:5155-5160), so an
- * events decrease has no noindex,follow bridge and cannot use the tolerance above.
- * A decrease WITH retention evidence is a different case and is accepted (see
- * SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND): the page stays at the same URL,
- * `index`, canonical on itself, byte-identical to the build output, which is a
- * stronger proof than a noindex,follow bridge. An events decrease WITHOUT that
- * evidence stays a regression.
+ * `noindex: false`. A decrease can still be supported by low-yield retention
+ * evidence (the page stays `index`, canonical on itself), or by the one explicit
+ * noindex transition for municipal historical archives: the rendered page must
+ * carry EVENT_ARCHIVE_NOINDEX_TARGET, `data-events-page=historical_archive`,
+ * `data-events-lifecycle=past`, `noindex,follow`, and a self-canonical URL.
+ * Detail-page noindex, absent pages, and other unclassified event transitions
+ * remain regressions. None of these proofs uses the percentage cap above.
  */
 export const SITEMAP_FAMILY_CHURN_TOLERANCE = Object.freeze({
   'fuel-italian-stations': 0.1,
@@ -80,6 +83,10 @@ export const SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION = 1;
 export const SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION = 1;
 export const SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND = 'sitemap-family-retention-evidence';
 export const SITEMAP_FAMILY_RETENTION_REASON = 'low-yield-sitemap-left-out';
+export const SITEMAP_FAMILY_EVENT_ARCHIVE_BRIDGE_REASON = 'intentional-municipal-event-archive';
+export const SITEMAP_FAMILY_EVENT_ARCHIVE_PAGE_TYPE = 'historical_archive';
+export const SITEMAP_FAMILY_EVENT_ARCHIVE_LIFECYCLE = 'past';
+export const SITEMAP_FAMILY_EVENT_ARCHIVE_TARGET_MARKER = EVENT_ARCHIVE_NOINDEX_TARGET_MARKER;
 /**
  * Families whose build applies the low-yield sitemap rule
  * (build-plugins/shared/lowYieldSitemapPolicy.ts) and may therefore leave a
@@ -123,6 +130,29 @@ export function sitemapUrlLocale(url) {
     if (pathname.startsWith(`/${locale}/`)) return locale;
   }
   return 'it';
+}
+
+/** Exact dist file candidates for a page URL owned by this site. */
+export function sitemapUrlPageCandidates(url) {
+  let parsed;
+  try { parsed = new URL(url); } catch { return []; }
+  if (parsed.origin !== SITEMAP_SITE_ORIGIN) return [];
+  let pathname;
+  try { pathname = decodeURIComponent(parsed.pathname); } catch { return []; }
+  if (pathname.includes('\0') || pathname.split('/').includes('..')) return [];
+  if (pathname === '/') return ['index.html'];
+  const relative = pathname.replace(/^\/+|\/+$/gu, '');
+  if (path.posix.extname(relative)) return [relative];
+  return [`${relative}/index.html`, `${relative}.html`];
+}
+
+/** A sitemap event archive proof is for a canonical page URL, never an alias. */
+export function sitemapEventArchivePageCandidates(url) {
+  let parsed;
+  try { parsed = new URL(url); } catch { return []; }
+  if (parsed.origin !== SITEMAP_SITE_ORIGIN || parsed.search || parsed.hash
+    || (parsed.pathname !== '/' && !parsed.pathname.endsWith('/'))) return [];
+  return sitemapUrlPageCandidates(url);
 }
 
 /**
@@ -382,6 +412,7 @@ export function validateSitemapFamilyRetentionEvidence(
   const errors = [];
   const removedSet = new Set(removedUrls);
   const retainedByUrl = new Map();
+  const eventArchiveByUrl = new Map();
   for (const entry of entries) {
     const url = String(entry?.url ?? '');
     if (!url || retainedByUrl.has(url)) {
@@ -416,6 +447,60 @@ export function validateSitemapFamilyRetentionEvidence(
     }
   }
 
+  // Historical municipal event pages deliberately remain at their former
+  // URL as noindex,follow archives. They are outside the sitemap by design,
+  // but unlike an absent page they are not a lost route. Accept only the
+  // producer's explicit archive marker, page lifecycle, self-canonical, and
+  // a build path that maps back to this exact removed URL.
+  if (family === 'events' && bridgeEvidence) {
+    const archiveEvidence = bridgeEvidenceEntriesForFamily(bridgeEvidence, family);
+    if (archiveEvidence.validShape) {
+      for (const entry of archiveEvidence.entries) {
+        const url = String(entry?.url ?? '');
+        if (!url || eventArchiveByUrl.has(url)) {
+          errors.push(`events: municipal archive evidence has a missing or duplicate URL ${JSON.stringify(url)}`);
+          continue;
+        }
+        if (entry.reason !== SITEMAP_FAMILY_EVENT_ARCHIVE_BRIDGE_REASON) {
+          errors.push(`events: municipal archive evidence reason is unsupported for ${url}`);
+          continue;
+        }
+        if (!removedSet.has(url)) {
+          errors.push(`events: municipal archive evidence URL is not a removed sitemap URL: ${url}`);
+          continue;
+        }
+        let entryOk = true;
+        if (!entryPathIsSafe(entry.path) || !sitemapEventArchivePageCandidates(url).includes(entry.path)) {
+          errors.push(`events: municipal archive evidence path does not match its URL for ${url}`);
+          entryOk = false;
+        }
+        if (!/^[0-9a-f]{64}$/u.test(String(entry.sha256 ?? '').toLowerCase())) {
+          errors.push(`events: municipal archive evidence hash is invalid for ${url}`);
+          entryOk = false;
+        }
+        if (entry.robots !== 'noindex,follow') {
+          errors.push(`events: municipal archive evidence is not noindex,follow for ${url}`);
+          entryOk = false;
+        }
+        if (entry.canonicalSelf !== true) {
+          errors.push(`events: municipal archive evidence canonical is not the page itself for ${url}`);
+          entryOk = false;
+        }
+        if (entry.targetMarker !== SITEMAP_FAMILY_EVENT_ARCHIVE_TARGET_MARKER
+          || entry.pageType !== SITEMAP_FAMILY_EVENT_ARCHIVE_PAGE_TYPE
+          || entry.lifecycle !== SITEMAP_FAMILY_EVENT_ARCHIVE_LIFECYCLE) {
+          errors.push(`events: municipal archive evidence lacks the declared past-archive context for ${url}`);
+          entryOk = false;
+        }
+        if (retainedByUrl.has(url)) {
+          errors.push(`events: URL has both low-yield retention and municipal archive evidence: ${url}`);
+          entryOk = false;
+        }
+        if (entryOk) eventArchiveByUrl.set(url, entry);
+      }
+    }
+  }
+
   // Defense in depth: an entry only counts if the URL is ALSO in the left-out
   // receipt of its family and language, i.e. the rule decided `left-out`. An
   // entry from a different or faulty builder cannot cover a URL the rule kept.
@@ -440,6 +525,7 @@ export function validateSitemapFamilyRetentionEvidence(
   let bridgedCount = 0;
   for (const url of removedUrls) {
     if (retainedByUrl.has(url)) continue;
+    if (eventArchiveByUrl.has(url)) continue;
     if (bridgeUrls.has(url)) { bridgedCount += 1; continue; }
     uncovered.push(url);
   }
@@ -451,7 +537,13 @@ export function validateSitemapFamilyRetentionEvidence(
   if (tolerance !== undefined && bridgedCount > Math.floor(previousUrls.size * tolerance)) {
     errors.push(`${family}: ${bridgedCount} URL(s) are covered only by a noindex,follow bridge, above the ${tolerance * 100}% bound`);
   }
-  return { valid: errors.length === 0, errors, retainedCount: retainedByUrl.size, bridgedCount };
+  return {
+    valid: errors.length === 0,
+    errors,
+    retainedCount: retainedByUrl.size,
+    bridgedCount,
+    eventArchiveCount: eventArchiveByUrl.size,
+  };
 }
 
 function declarationsByFamily(declarations) {
@@ -495,6 +587,7 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
   const allowedDecreases = [];
   const churn = [];
   const retained = [];
+  const eventArchiveTransitions = [];
   const bridgeEvidenceErrors = [];
   const retentionEvidenceErrors = [];
 
@@ -519,7 +612,12 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
     if (entry.currentCount > 0 && retentionEvidence) {
       const retention = validateSitemapFamilyRetentionEvidence(previous, current, retentionEvidence, bridgeEvidence, entry.family, leftOutReceipts);
       if (retention.valid) {
-        retained.push({ ...entry, retainedCount: retention.retainedCount, bridgedCount: retention.bridgedCount });
+        if (retention.retainedCount > 0 || retention.bridgedCount > 0) {
+          retained.push({ ...entry, retainedCount: retention.retainedCount, bridgedCount: retention.bridgedCount });
+        }
+        if (retention.eventArchiveCount > 0) {
+          eventArchiveTransitions.push({ ...entry, eventArchiveCount: retention.eventArchiveCount });
+        }
         continue;
       }
       heldRetentionErrors = retention.errors;
@@ -562,6 +660,7 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
     allowedDecreases,
     churn,
     retained,
+    eventArchiveTransitions,
     bridgeEvidenceErrors,
     retentionEvidenceErrors,
     consumedDeclarations,

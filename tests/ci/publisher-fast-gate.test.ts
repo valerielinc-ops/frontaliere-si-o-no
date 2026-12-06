@@ -12,6 +12,7 @@ import {
 } from '../../scripts/ci/shard-content-manifest.mjs';
 import {
   readSitemapFamilyBridgeEvidence,
+  readSitemapFamilyRetentionEvidence,
   validatePublisherFastGate,
 } from '../../scripts/ci/publisher-fast-gate.mjs';
 import { writeSnapshotFile } from '../../scripts/lib/sitemap-snapshot.mjs';
@@ -849,7 +850,7 @@ describe('publisher fast provenance gate', () => {
     });
 
     expect(result.passed).toBe(true);
-    expect(result.validatorVersion).toBe('publisher-fast-gate-v8');
+    expect(result.validatorVersion).toBe('publisher-fast-gate-v9');
     expect(result.errors.join('\n')).not.toContain('sitemap family coverage decreased for orphan-landings');
     expect(result.sitemapFamilyChurn).toEqual([{
       family: 'orphan-landings',
@@ -878,6 +879,75 @@ describe('publisher fast provenance gate', () => {
     expect(result.passed).toBe(false);
     expect(result.errors.join('\n')).toContain('sitemap family coverage decreased for events: 100 -> 99');
     expect(result.sitemapFamilyChurn).toEqual([]);
+  });
+
+  it('reports a verified municipal archive transition separately from retained pages', () => {
+    const base = fixture();
+    const archiveUrl = 'https://frontaliereticino.ch/de/veranstaltungen/bern/lützelflüh/';
+    const stillListedUrl = 'https://frontaliereticino.ch/de/veranstaltungen/bern/biel/';
+    base.previousSitemapSnapshot.perSitemap['sitemap-eventi.xml'] = [archiveUrl, stillListedUrl];
+    base.currentSitemapSnapshot.perSitemap['sitemap-eventi.xml'] = [stillListedUrl];
+    fs.writeFileSync(path.join(base.sitemapDir, 'pre-deploy-sitemap-urls.json'), JSON.stringify(base.previousSitemapSnapshot));
+    fs.writeFileSync(path.join(base.sitemapDir, 'new-sitemap-urls.json'), JSON.stringify(base.currentSitemapSnapshot));
+
+    const deManifest = base.pageManifests.find((manifest) => manifest.locale === 'de')!;
+    deManifest.entries.push({
+      url: stillListedUrl,
+      path: 'de/veranstaltungen/bern/biel/index.html',
+      sha256: 'c'.repeat(64),
+      locale: 'de',
+      section: null,
+      artifactName: deManifest.artifactName,
+      artifactDigest: deManifest.artifactDigest,
+    });
+
+    fs.writeFileSync(path.join(base.sitemapDir, 'sitemap-family-bridge-evidence-de.json'), JSON.stringify({
+      schemaVersion: 1,
+      kind: 'sitemap-family-bridge-evidence',
+      complete: true,
+      locale: 'de',
+      entries: [{
+        family: 'events',
+        url: archiveUrl,
+        path: 'de/veranstaltungen/bern/lützelflüh/index.html',
+        sha256: 'a'.repeat(64),
+        robots: 'noindex,follow',
+        canonicalSelf: true,
+        reason: 'intentional-municipal-event-archive',
+        targetMarker: '<!--EVENT_ARCHIVE_NOINDEX_TARGET-->',
+        pageType: 'historical_archive',
+        lifecycle: 'past',
+      }],
+      missing: [],
+    }));
+    fs.writeFileSync(path.join(base.sitemapDir, 'sitemap-family-retention-evidence-de.json'), JSON.stringify({
+      schemaVersion: 1,
+      kind: 'sitemap-family-retention-evidence',
+      complete: true,
+      locale: 'de',
+      entries: [],
+      notRetained: [],
+    }));
+    const bridgeEvidence = readSitemapFamilyBridgeEvidence(base.sitemapDir);
+    const retentionEvidence = readSitemapFamilyRetentionEvidence(base.sitemapDir);
+    const result = base.validate({
+      sitemapFamilyBridgeEvidence: bridgeEvidence.evidence,
+      sitemapFamilyBridgeEvidenceFiles: bridgeEvidence.files,
+      sitemapFamilyRetentionEvidence: retentionEvidence.evidence,
+      sitemapFamilyRetentionEvidenceFiles: retentionEvidence.files,
+    });
+
+    expect(result.passed).toBe(true);
+    expect(result.sitemapFamilyEventArchiveTransitions).toMatchObject([{
+      family: 'events',
+      previousCount: 2,
+      currentCount: 1,
+      removed: 1,
+      eventArchiveCount: 1,
+    }]);
+    expect(result.sitemapFamilyRetained).toEqual([]);
+    expect(result.sitemapFamilyBridgeEvidenceFiles).toEqual(['sitemap-family-bridge-evidence-de.json']);
+    expect(result.sitemapFamilyRetentionEvidenceFiles).toEqual(['sitemap-family-retention-evidence-de.json']);
   });
 
   describe('sitemap family bridge evidence artifacts', () => {
