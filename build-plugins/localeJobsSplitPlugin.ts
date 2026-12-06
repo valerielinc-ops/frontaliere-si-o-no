@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
@@ -238,6 +239,12 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  const cantonShardDir = path.resolve(dataDir, 'jobs-by-canton');
  if (!fs.existsSync(cantonShardDir)) fs.mkdirSync(cantonShardDir, { recursive: true });
  let cantonShardManifest: CantonShardManifest | null = null;
+ // sha256 of the exact bytes written for every shard, keyed by the file name
+ // WITHOUT `.json` (`<cantonKey>-<locale>`, from `cantonShardFileName`) so the
+ // corpus consumer and this emitter cannot diverge on the key. The manifest
+ // is the only proof that a manifest and the shards a CDN serves with it
+ // come from the same build: a row count cannot tell two builds apart.
+ const shardSha256: Record<string, string> = {};
 
  for (const locale of LOCALES) {
  // Locale-flattened records (full *ByLocale → base fields). Kept in memory
@@ -282,11 +289,14 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  // the small cantons that benefit most.
  const cantonShards = buildCantonShards(slimJobs as Array<{ canton?: string | null }>);
  for (const cantonKey of CANTON_SHARD_KEYS) {
- fs.writeFileSync(
- path.resolve(cantonShardDir, cantonShardFileName(cantonKey, locale)),
- JSON.stringify(cantonShards[cantonKey] ?? []),
- 'utf-8',
- );
+ // Serialise ONCE: the string that is hashed is the string that is written.
+ const shardFileName = cantonShardFileName(cantonKey, locale);
+ const shardBody = JSON.stringify(cantonShards[cantonKey] ?? []);
+ fs.writeFileSync(path.resolve(cantonShardDir, shardFileName), shardBody, 'utf-8');
+ shardSha256[shardFileName.replace(/\.json$/, '')] = crypto
+ .createHash('sha256')
+ .update(shardBody, 'utf8')
+ .digest('hex');
  }
  if (locale === 'it') {
  // Shard manifest — emitted once (counts are locale-invariant: the same
@@ -308,6 +318,8 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  }
  }
  if (cantonShardManifest) {
+ // Additive field, filled after every locale loop so it covers all locales.
+ cantonShardManifest = { ...cantonShardManifest, sha256: shardSha256 };
  fs.writeFileSync(
  path.resolve(cantonShardDir, 'manifest.json'),
  JSON.stringify(cantonShardManifest),
