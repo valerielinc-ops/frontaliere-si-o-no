@@ -44,6 +44,9 @@ describe('negated mentions do not become nav links', () => {
     ['de', 'Der Bericht nennt keine Werte, z. B. Lebenshaltungskosten im Tessin.'],
     ['fr', 'Le rapport ne chiffre pas, p. ex. le coût de la vie à Lugano.'],
     ['it', 'Il rapporto non quantifica, ad es. Lugano e il costo della vita.'],
+    ['it', 'Il rapporto non quantifica “ad es.” Lugano e il costo della vita.'],
+    ['en', "The report does not quantify “e.g.” Lugano's cost of living."],
+    ['en', "The report does not quantify (e.g.) Lugano's cost of living."],
     ['en', "The report does not quantify, e.g. Lugano's cost of living."],
     ['de', 'Der Bericht nennt keine Werte, z. B. Lugano und die Lebenshaltungskosten.'],
     ['fr', 'Le rapport ne chiffre pas, p. ex. Lugano et le coût de la vie.'],
@@ -63,6 +66,7 @@ describe('negated mentions do not become nav links', () => {
 
   it.each([
     ['it', 'Il rapporto non quantifica ad es. Il costo della vita aumenta.'],
+    ['it', 'Il rapporto non quantifica “ad es.” Il costo della vita aumenta.'],
     ['de', 'Der Bericht nennt keine Werte z. B. Die Lebenshaltungskosten steigen.'],
     ['fr', 'Le rapport ne chiffre pas p. ex. Le coût de la vie augmente.'],
   ])('keeps a new sentence after an abbreviation [%s]', (locale, text) => {

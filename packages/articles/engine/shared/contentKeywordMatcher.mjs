@@ -131,11 +131,10 @@ function isAbbreviationPeriod(text, period, after, locale) {
     if (nextPart && introducing.test(before + nextPart)) return true;
   }
   if (introducing.test(before)) {
-    // A closing quote/parenthesis followed by a capital can end the sentence.
+    // The boundary scan has already advanced past closing quotes/parentheses.
     const continuation = tail.match(/^[^\S\r\n]*[(«“‘"']*([\p{L}\p{N}]+)/u)?.[1];
     if (!continuation) return false;
     if (/^\p{Ll}/u.test(continuation) || /^\p{N}/u.test(continuation)) return true;
-    if (after !== period + 1) return false;
     return !SENTENCE_STARTERS[locale].has(continuation);
   }
   return LIST_ABBREVIATION[locale].test(before) && /^[^\S\r\n]*\p{Ll}/u.test(tail);
