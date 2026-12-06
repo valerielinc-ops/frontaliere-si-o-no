@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spital-maennedorf",
-  "assembledAt": "2026-12-05T21:30:51.530Z",
+  "assembledAt": "2026-12-06T14:52:00.813Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -469,7 +469,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:42.669Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-434a00b45c92",
@@ -592,7 +593,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:41.848Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-6f1d79d680cc",
@@ -861,7 +863,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:40.174Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-e640ade86dc2",
@@ -1110,7 +1113,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:38.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-1e1a6a6a4096",
@@ -1241,7 +1245,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:37.634Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-4317e464a023",
@@ -1447,7 +1452,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:35.937Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-5d5cf192365b",
@@ -1545,7 +1551,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:35.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-c83a65a4013f",
@@ -1750,7 +1757,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:33.487Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-59e48b8e7e5f",
@@ -1855,7 +1863,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:32.682Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-a97468f455d6",
@@ -2169,7 +2178,7 @@
       "slugByLocale": {
         "it": "esperto-a-diplomato-a-in-medicina-intensiva-nds-80-90-m-f-d-spital-mannedorf-mannedorf",
         "en": "dipl-expert-in-intensive-care-nds-80-90-m-f-d-spital-mannedorf-mannedorf",
-        "de": "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-maennedorf-ch",
+        "de": "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf",
         "fr": "dipl-expert-en-soins-intensifs-nds-80-90-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -2231,7 +2240,7 @@
           "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf"
         ],
         "de": [
-          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf"
+          "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
           "dipl-fachexperte-fur-intensivmedizin-nds-80-90-m-w-d-spital-mannedorf-mannedorf"
@@ -2277,7 +2286,7 @@
       "slugByLocale": {
         "it": "farmacia-50-60-m-f-d-spital-mannedorf-mannedorf",
         "en": "pharmacist-50-60-m-f-d-spital-mannedorf-mannedorf",
-        "de": "apothekerin-50-60-m-w-d-spital-maennedorf-ch",
+        "de": "apothekerin-50-60-m-w-d-spital-mannedorf-mannedorf",
         "fr": "pharmacienne-50-60-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -2338,7 +2347,7 @@
           "apothekerin-50-60-m-w-d-spital-mannedorf"
         ],
         "de": [
-          "apothekerin-50-60-m-w-d-spital-mannedorf-mannedorf"
+          "apothekerin-50-60-m-w-d-spital-maennedorf-ch"
         ],
         "fr": [
           "apothekerin-50-60-m-w-d-spital-maennedorf-ch"
@@ -2376,7 +2385,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-17T21:30:28.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-721c8ddf90de",
@@ -2478,7 +2488,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:27.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-851d35b05cb7",
@@ -2486,7 +2497,7 @@
       "slugByLocale": {
         "it": "apprendistato-logistikerin-logistiker-afp-o-cfc-2027-spital-mannedorf",
         "en": "apprenticeship-logistics-manager-logistician-eba-or-efz-2027-spital-mannedorf-mannedorf",
-        "de": "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-maennedorf-ch",
+        "de": "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-mannedorf-mannedorf",
         "fr": "apprentissage-logistique-gestionnaire-logisticien-eba-ou-efz-2027-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -2543,6 +2554,9 @@
         ],
         "fr": [
           "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-mannedorf-mannedorf"
+        ],
+        "de": [
+          "lehrstelle-logistikerin-logistiker-eba-oder-efz-2027-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-11-03T21:26:29.215Z",
@@ -2577,7 +2591,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:30:26.853Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-eec4807b62e2",
@@ -2585,7 +2600,7 @@
       "slugByLocale": {
         "it": "assistente-di-pratica-medica-mpa-dipl-infermiera-hf-fh-60-80-m-f-d-spital-mannedorf-mannedorf",
         "en": "medical-practice-assistant-mpa-dipl-nurse-hf-fh-60-80-m-f-d-spital-mannedorf-mannedorf",
-        "de": "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-maennedorf",
+        "de": "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf",
         "fr": "assistante-au-cabinet-medical-mpa-infirmiere-diplomee-hf-fh-60-80-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -2646,6 +2661,9 @@
         ],
         "fr": [
           "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "de": [
+          "medizinische-praxisassistentin-mpa-dipl-pflegefachfrau-hf-fh-60-80-m-w-d-spital-maennedorf"
         ]
       },
       "firstSeenAt": "2026-11-05T21:16:49.689Z",
@@ -2680,7 +2698,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:30:26.031Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-45267ee10328",
@@ -2688,7 +2707,7 @@
       "slugByLocale": {
         "it": "medicina-clinica-del-segretario-medico-80-100-m-f-d-spital-mannedorf-mannedorf",
         "en": "medical-secretary-clinic-medicine-80-100-m-f-d-spital-mannedorf-mannedorf",
-        "de": "arztsekretarin-klinik-medizin-80-100-m-w-d-spital-maennedorf-ch",
+        "de": "arztsekretarin-klinik-medizin-80-100-m-w-d-spital-mannedorf-mannedorf",
         "fr": "secretaire-medical-medecine-clinique-80-100-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -2747,6 +2766,9 @@
         ],
         "fr": [
           "arztsekretarin-klinik-medizin-80-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "de": [
+          "arztsekretarin-klinik-medizin-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-11-05T21:16:47.680Z",
@@ -2781,7 +2803,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:30:25.205Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-82680b271140",
@@ -3022,7 +3045,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-19T21:30:23.588Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-839549d1c8f6",
@@ -3123,15 +3147,16 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-12T21:30:22.761Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-84cea8ca01db",
       "slug": "team-leader-op-bed-disposition-100-m-f-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "it": "team-leader-op-bed-disposition-100-m-f-d-spital-mannedorf-mannedorf",
-        "en": "teamleiter-op-bettendisposition-100-m-w-d-spital-mannedorf-mannedorf",
-        "de": "teamleiter-op-bettendisposition-100-m-w-d-spital-maennedorf-ch",
+        "en": "team-leader-op-bed-disposition-100-m-f-d-spital-mannedorf-mannedorf",
+        "de": "teamleiter-op-bettendisposition-100-m-w-d-spital-mannedorf-mannedorf",
         "fr": "chef-d-equipe-op-bed-disposition-100-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -3190,6 +3215,12 @@
         ],
         "fr": [
           "teamleiter-op-bettendisposition-100-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "en": [
+          "teamleiter-op-bettendisposition-100-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "de": [
+          "teamleiter-op-bettendisposition-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-11-16T09:18:36.266Z",
@@ -3232,7 +3263,7 @@
       "slugByLocale": {
         "it": "addetta-alla-gestione-delle-sale-operatorie-e-dei-posti-letto-100-m-f-d-spital-mannedorf-mannedorf",
         "en": "operating-and-bed-disposition-100-m-f-d-spital-mannedorf-mannedorf",
-        "de": "mitarbeiterin-op-und-bettendisposition-100-m-w-d-spital-maennedorf-ch",
+        "de": "mitarbeiterin-op-und-bettendisposition-100-m-w-d-spital-mannedorf-mannedorf",
         "fr": "fonctionnement-et-disposition-du-lit-100-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -3295,6 +3326,9 @@
         ],
         "fr": [
           "mitarbeiterin-op-und-bettendisposition-100-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "de": [
+          "mitarbeiterin-op-und-bettendisposition-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-11-18T21:20:30.418Z",
@@ -3337,7 +3371,7 @@
       "slugByLocale": {
         "it": "farmacia-assistente-farmaceutico-80-100-m-f-d-spital-mannedorf-mannedorf",
         "en": "pharmacy-pharmaceutical-assistant-80-100-m-f-d-spital-mannedorf-mannedorf",
-        "de": "fachfrau-apotheke-pharma-assistentin-80-100-m-w-d-spital-maennedorf-ch",
+        "de": "fachfrau-apotheke-pharma-assistentin-80-100-m-w-d-spital-mannedorf-mannedorf",
         "fr": "pharmacie-pharmacie-assistant-80-100-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -3400,6 +3434,9 @@
         ],
         "fr": [
           "fachfrau-apotheke-pharma-assistentin-80-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "de": [
+          "fachfrau-apotheke-pharma-assistentin-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-09-28T21:14:40.579Z",
@@ -3434,7 +3471,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:20.345Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-0ea1ab23795d",
@@ -3532,7 +3570,8 @@
       "streetAddress": "Asylstrasse 10",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:30:19.530Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-maennedorf-9270d7c52aaa",
@@ -3540,7 +3579,7 @@
       "slugByLocale": {
         "it": "dipl-fisioterapista-fh-80-m-f-d-temporaneo-spital-mannedorf-mannedorf",
         "en": "dipl-physiotherapist-fh-80-m-f-d-temporary-spital-mannedorf-mannedorf",
-        "de": "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-maennedorf-ch",
+        "de": "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-mannedorf-mannedorf",
         "fr": "dipl-physiotherapeute-fh-80-h-f-d-temporaire-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -3604,7 +3643,8 @@
           "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf-mannedorf"
         ],
         "de": [
-          "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-maennedorf-ch"
+          "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-maennedorf-ch",
+          "dipl-physiotherapeut-fh-80-m-w-d-01-01-bis-31-07-2027-spital-maennedorf-ch"
         ],
         "fr": [
           "dipl-physiotherapeut-fh-80-m-w-d-befristet-spital-mannedorf-mannedorf"
@@ -3650,7 +3690,7 @@
       "slugByLocale": {
         "it": "infermiera-hf-fh-formazione-professionale-80-100-m-f-d-spital-mannedorf-mannedorf",
         "en": "dipl-nurse-hf-fh-vocational-trainer-80-100-m-f-d-spital-mannedorf-mannedorf",
-        "de": "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-maennedorf-ch",
+        "de": "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf",
         "fr": "dipl-infirmiere-hf-fh-formateur-professionnel-80-100-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -3712,6 +3752,9 @@
         ],
         "fr": [
           "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-hf-fh-berufsbildnerin-80-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:11.931Z",
@@ -3754,7 +3797,7 @@
       "slugByLocale": {
         "it": "medico-quadro-di-medicina-interna-100-m-f-d-spital-mannedorf-mannedorf",
         "en": "senior-physician-of-internal-medicine-100-m-f-d-spital-mannedorf-mannedorf",
-        "de": "oberarzt-fur-innere-medizin-100-m-w-d-spital-maennedorf-ch",
+        "de": "oberarzt-fur-innere-medizin-100-m-w-d-spital-mannedorf-mannedorf",
         "fr": "medecin-principal-en-medecine-interne-100-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -3816,6 +3859,9 @@
         ],
         "fr": [
           "oberarzt-fur-innere-medizin-100-m-w-d-spital-maennedorf-ch"
+        ],
+        "de": [
+          "oberarzt-fur-innere-medizin-100-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:11.102Z",
@@ -3858,7 +3904,7 @@
       "slugByLocale": {
         "it": "agente-di-acquisto-60-80-m-f-d-spital-mannedorf-mannedorf",
         "en": "purchasing-agent-60-80-m-f-d-spital-mannedorf-mannedorf",
-        "de": "sachbearbeiter-einkauf-60-80-m-w-d-spital-maennedorf-ch",
+        "de": "sachbearbeiter-einkauf-60-80-m-w-d-spital-mannedorf-mannedorf",
         "fr": "agent-d-achat-60-80-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
@@ -3920,6 +3966,9 @@
         ],
         "fr": [
           "sachbearbeiter-einkauf-60-80-m-w-d-spital-mannedorf-mannedorf"
+        ],
+        "de": [
+          "sachbearbeiter-einkauf-60-80-m-w-d-spital-maennedorf-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:10.255Z",

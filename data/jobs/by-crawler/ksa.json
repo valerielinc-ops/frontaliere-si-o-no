@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksa",
-  "assembledAt": "2026-12-05T21:31:18.457Z",
+  "assembledAt": "2026-12-06T14:37:55.151Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -163,7 +163,7 @@
       "slugByLocale": {
         "it": "team-leader-team-leader-kantonsspital-aarau-ksa-aarau",
         "en": "team-leader-team-leader-kantonsspital-aarau-ksa-aarau",
-        "de": "teamleiterin-teamleiter-ksa-ch",
+        "de": "teamleiterin-teamleiter-kantonsspital-aarau-ksa-aarau",
         "fr": "chef-d-equipe-chef-d-equipe-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -209,8 +209,7 @@
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
-        "teamleiterin-teamleiter-ksa-ch",
-        "teamleiterin-teamleiter-kantonsspital-aarau-ksa-aarau"
+        "teamleiterin-teamleiter-ksa-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -220,7 +219,7 @@
           "teamleiterin-teamleiter-ksa-ch"
         ],
         "de": [
-          "teamleiterin-teamleiter-kantonsspital-aarau-ksa-aarau"
+          "teamleiterin-teamleiter-ksa-ch"
         ],
         "fr": [
           "teamleiterin-teamleiter-ksa-ch"
@@ -243,7 +242,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-0b8f56833bed",
@@ -359,7 +359,7 @@
       "slugByLocale": {
         "it": "ergoterapista-diplomato-a-riabilitazione-della-mano-kantonsspital-aarau-ksa-aarau",
         "en": "qualified-occupational-therapist-kantonsspital-aarau-ksa-aarau",
-        "de": "dipl-ergotherapeut-in-ksa-ch",
+        "de": "dipl-ergotherapeut-in-kantonsspital-aarau-ksa-aarau",
         "fr": "ergotherapeute-diplome-e-readaptation-de-la-main-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -426,7 +426,7 @@
         ],
         "de": [
           "dipl-ergotherapeut-in-handrehabilitation-ksa-ch",
-          "dipl-ergotherapeut-in-kantonsspital-aarau-ksa-aarau"
+          "dipl-ergotherapeut-in-ksa-ch"
         ],
         "fr": [
           "dipl-ergotherapeut-in-handrehabilitation-ksa-ch"
@@ -457,7 +457,7 @@
       "slugByLocale": {
         "it": "fisioterapista-diplomato-a-riabilitazione-della-mano-kantonsspital-aarau-ksa-aarau",
         "en": "qualified-physiotherapist-kantonsspital-aarau-ksa-aarau",
-        "de": "dipl-physiotherapeut-in-ksa-ch",
+        "de": "dipl-physiotherapeut-in-kantonsspital-aarau-ksa-aarau",
         "fr": "physiotherapeute-diplome-e-readaptation-de-la-main-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -534,7 +534,7 @@
         ],
         "de": [
           "dipl-physiotherapeut-in-handrehabilitation-ksa-ch",
-          "dipl-physiotherapeut-in-kantonsspital-aarau-ksa-aarau"
+          "dipl-physiotherapeut-in-ksa-ch"
         ],
         "fr": [
           "dipl-physiotherapeut-in-handrehabilitation-ksa-ch"
@@ -660,7 +660,7 @@
       "slugByLocale": {
         "it": "cura-della-leadership-del-team-kantonsspital-aarau-ksa-aarau-779ef7",
         "en": "team-leadership-care-kantonsspital-aarau-ksa-aarau-779ef7",
-        "de": "teamleitung-pflege-ksa-ch",
+        "de": "teamleitung-pflege-kantonsspital-aarau-ksa-aarau",
         "fr": "soins-de-direction-de-l-equipe-kantonsspital-aarau-ksa-aarau-779ef7"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -716,6 +716,9 @@
           "teamleitung-pflege-ksa-ch"
         ],
         "fr": [
+          "teamleitung-pflege-ksa-ch"
+        ],
+        "de": [
           "teamleitung-pflege-ksa-ch"
         ]
       },
@@ -911,7 +914,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-196da50b930d",
@@ -991,7 +995,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-a560b375ff80",
@@ -1815,7 +1820,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-aa29810575fc",
@@ -2145,7 +2151,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-b8ba872e59d8",
@@ -2223,7 +2230,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-c214320eacf6",
@@ -2301,7 +2309,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-2031d1fa41c6",
@@ -2379,7 +2388,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-194d8d1b11a3",
@@ -2457,7 +2467,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-e8e487f4b01a",
@@ -2535,7 +2546,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-80b8c722afbe",
@@ -2613,7 +2625,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-44888a620a6a",
@@ -2691,7 +2704,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-1c4076e392eb",
@@ -2769,7 +2783,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-e866d2c908f0",
@@ -2847,7 +2862,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:31:11.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-57a2762e5a94",
@@ -3168,7 +3184,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-f1c0fe98f454",
@@ -3176,7 +3193,7 @@
       "slugByLocale": {
         "it": "assistente-medico-assistente-medico-kantonsspital-aarau-ksa-aarau-43ee76",
         "en": "assistant-doctor-assistant-doctor-kantonsspital-aarau-ksa-aarau-43ee76",
-        "de": "assistenzarztin-assistenzarzt-ksa-ch",
+        "de": "assistenzarztin-assistenzarzt-kantonsspital-aarau-ksa-aarau",
         "fr": "assistant-medecin-assistant-medecin-kantonsspital-aarau-ksa-aarau-43ee76"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -3235,6 +3252,9 @@
         ],
         "fr": [
           "assistenzarztin-assistenzarzt-kantonsspital-aarau-ksa-aarau"
+        ],
+        "de": [
+          "assistenzarztin-assistenzarzt-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-26T09:53:28.951Z",
@@ -3254,7 +3274,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-efaa616bf2a8",
@@ -3339,7 +3360,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-f35cb0abe3c9",
@@ -3423,7 +3445,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-e545ce0b5241",
@@ -3431,7 +3454,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-servizio-di-sicurezza-kantonsspital-aarau-ksa-aarau",
         "en": "security-officer-kantonsspital-aarau-ksa-aarau",
-        "de": "mitarbeiter-in-sicherheitsdienst-ksa-ch",
+        "de": "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau",
         "fr": "agent-e-de-securite-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -3490,7 +3513,7 @@
           "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau"
         ],
         "de": [
-          "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau"
+          "mitarbeiter-in-sicherheitsdienst-ksa-ch"
         ],
         "fr": [
           "mitarbeiter-in-sicherheitsdienst-kantonsspital-aarau-ksa-aarau"
@@ -3521,7 +3544,7 @@
       "slugByLocale": {
         "it": "esperto-esperto-kantonsspital-aarau-ksa-aarau-a06146",
         "en": "expert-expert-kantonsspital-aarau-ksa-aarau-a06146",
-        "de": "fachexpertin-fachexperte-ksa-ch",
+        "de": "fachexpertin-fachexperte-kantonsspital-aarau-ksa-aarau",
         "fr": "expert-expert-kantonsspital-aarau-ksa-aarau-a06146"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -3571,7 +3594,6 @@
         "fachexpertin-fachexperte-ksa-ch",
         "esperto-esperto-kantonsspital-aarau-ksa-aarau",
         "expert-expert-kantonsspital-aarau-ksa-aarau",
-        "fachexpertin-fachexperte-kantonsspital-aarau-ksa-aarau",
         "fachexpertin-fachexperte-ksa-ch-9ztgt4"
       ],
       "previousSlugsByLocale": {
@@ -3586,8 +3608,8 @@
           "fachexpertin-fachexperte-ksa-ch"
         ],
         "de": [
-          "fachexpertin-fachexperte-kantonsspital-aarau-ksa-aarau",
-          "fachexpertin-fachexperte-ksa-ch-9ztgt4"
+          "fachexpertin-fachexperte-ksa-ch-9ztgt4",
+          "fachexpertin-fachexperte-ksa-ch"
         ],
         "fr": [
           "fachexpertin-fachexperte-ksa-ch-2",
@@ -3700,7 +3722,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-chirurgia-dell-infermiera-kantonsspital-aarau-ksa-aarau-55c6cd",
         "en": "dipl-nurse-nurse-specialist-surgery-kantonsspital-aarau-ksa-aarau",
-        "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau",
+        "de": "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u",
         "fr": "dipl-chirurgie-infirmiere-infirmiere-kantonsspital-aarau-ksa-aarau-55c6cd"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -3747,7 +3769,8 @@
       "department": "Pilot ohne Motivationsbrief",
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u"
+        "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u",
+        "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3756,7 +3779,7 @@
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch",
-          "dipl-pflegefachfrau-pflegefachmann-chirurgie-ksa-ch-9zu87u"
+          "dipl-pflegefachfrau-pflegefachmann-chirurgie-kantonsspital-aarau-ksa-aarau"
         ]
       },
       "firstSeenAt": "2026-08-11T22:32:44.726Z",
@@ -3776,7 +3799,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-ca1b2cd14571",
@@ -3870,7 +3894,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-45485fa256ef",
@@ -4113,7 +4138,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-543b30ee0258",
@@ -4276,7 +4302,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-d4cac2401a08",
@@ -4366,7 +4393,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-c78174",
         "en": "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-c78174",
-        "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn",
+        "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
         "fr": "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-c78174"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -4414,7 +4441,8 @@
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4426,7 +4454,8 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthjn"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2"
@@ -4449,7 +4478,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-2edaf3a20cf4",
@@ -4457,7 +4487,7 @@
       "slugByLocale": {
         "it": "esperta-esperto-del-settore-kantonsspital-aarau-ksa-aarau",
         "en": "subject-matter-expert-subject-matter-expert-kantonsspital-aarau-ksa-aarau",
-        "de": "fachexpertin-fachexperte-ksa-ch",
+        "de": "fachexpertin-fachexperte-kantonsspital-aarau-ksa-aarau",
         "fr": "experte-metier-expert-metier-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -4515,6 +4545,9 @@
           "fachexpertin-fachexperte-ksa-ch"
         ],
         "fr": [
+          "fachexpertin-fachexperte-ksa-ch"
+        ],
+        "de": [
           "fachexpertin-fachexperte-ksa-ch"
         ]
       },
@@ -4621,7 +4654,7 @@
       "slugByLocale": {
         "it": "assistente-di-farmacia-kantonsspital-aarau-ksa-aarau",
         "en": "pharmacy-assistant-kantonsspital-aarau-ksa-aarau",
-        "de": "pharmaassistent-in-ksa-ch",
+        "de": "pharmaassistent-in-kantonsspital-aarau-ksa-aarau",
         "fr": "assistant-e-en-pharmacie-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -4679,7 +4712,7 @@
           "pharmaassistent-in-kantonsspital-aarau-ksa-aarau"
         ],
         "de": [
-          "pharmaassistent-in-kantonsspital-aarau-ksa-aarau"
+          "pharmaassistent-in-ksa-ch"
         ],
         "fr": [
           "pharmaassistent-in-kantonsspital-aarau-ksa-aarau"
@@ -4702,7 +4735,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-c30982ea22ad",
@@ -4786,7 +4820,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-61d690690298",
@@ -5297,7 +5332,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-68738d53c2dc",
@@ -5381,7 +5417,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-c67a41cb1e28",
@@ -5465,7 +5502,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T21:31:11.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-2333037810c8",
@@ -6473,7 +6511,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-27efb3fff7aa",
@@ -6481,7 +6520,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-59883d",
         "en": "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-59883d",
-        "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep",
+        "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
         "fr": "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-59883d"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -6530,7 +6569,8 @@
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6542,7 +6582,8 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
@@ -6565,7 +6606,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-91d6257c78c8",
@@ -6733,7 +6775,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-6b6960a4b173",
@@ -6997,7 +7040,7 @@
       "slugByLocale": {
         "it": "gestione-del-flusso-kantonsspital-aarau-ksa-aarau",
         "en": "flow-manager-ksa-ch",
-        "de": "flow-manager-ksa-ch",
+        "de": "flow-manager-kantonsspital-aarau-ksa-aarau",
         "fr": "gestionnaire-de-flux-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7050,6 +7093,9 @@
           "flow-manager-ksa-ch"
         ],
         "fr": [
+          "flow-manager-ksa-ch"
+        ],
+        "de": [
           "flow-manager-ksa-ch"
         ]
       },
@@ -7159,7 +7205,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-2f0c54478152",
@@ -7245,7 +7292,7 @@
       "slugByLocale": {
         "it": "assistente-alla-consulenza-nutrizionale-kantonsspital-aarau-ksa-aarau",
         "en": "nutrition-counselling-assistant-kantonsspital-aarau-ksa-aarau",
-        "de": "assistent-in-ernahrungsberatung-ksa-ch",
+        "de": "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau",
         "fr": "assistant-e-en-conseil-nutritionnel-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7304,6 +7351,9 @@
         ],
         "fr": [
           "assistent-in-ernahrungsberatung-kantonsspital-aarau-ksa-aarau"
+        ],
+        "de": [
+          "assistent-in-ernahrungsberatung-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-25T21:18:42.075Z",
@@ -7323,7 +7373,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-25ba3ccb215c",
@@ -7331,7 +7382,7 @@
       "slugByLocale": {
         "it": "segretario-medico-segretario-medico-kantonsspital-aarau-ksa-aarau",
         "en": "medical-secretary-medical-secretary-kantonsspital-aarau-ksa-aarau",
-        "de": "arztsekretarin-arztsekretar-ksa-ch",
+        "de": "arztsekretarin-arztsekretar-kantonsspital-aarau-ksa-aarau",
         "fr": "secretaire-medical-secretaire-medical-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7388,6 +7439,9 @@
         ],
         "fr": [
           "arztsekretarin-arztsekretar-ksa-ch"
+        ],
+        "de": [
+          "arztsekretarin-arztsekretar-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-25T21:18:42.076Z",
@@ -7407,7 +7461,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-211e4d57dc7c",
@@ -7502,7 +7557,7 @@
       "slugByLocale": {
         "it": "segretario-a-medico-a-kantonsspital-aarau-ksa-aarau",
         "en": "medical-secretary-kantonsspital-aarau-ksa-aarau",
-        "de": "arztsekretar-in-ksa-ch",
+        "de": "arztsekretar-in-kantonsspital-aarau-ksa-aarau",
         "fr": "secretaire-medical-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7559,6 +7614,9 @@
         ],
         "fr": [
           "arztsekretar-in-ksa-ch"
+        ],
+        "de": [
+          "arztsekretar-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-08-14T22:02:55.986Z",
@@ -7578,7 +7636,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-e6222077d5a9",
@@ -7656,7 +7715,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-dfbd173f1e3d",
@@ -7924,7 +7984,7 @@
       "slugByLocale": {
         "it": "segretario-a-medico-a-della-clinica-oculistica-kantonsspital-aarau-ksa-aarau",
         "en": "medical-secretary-ophthalmology-clinic-kantonsspital-aarau-ksa-aarau",
-        "de": "arztsekretar-in-augenklinik-ksa-ch",
+        "de": "arztsekretar-in-augenklinik-kantonsspital-aarau-ksa-aarau",
         "fr": "secretaire-medical-e-en-clinique-ophtalmologique-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -7981,6 +8041,9 @@
         ],
         "fr": [
           "arztsekretar-in-augenklinik-ksa-ch"
+        ],
+        "de": [
+          "arztsekretar-in-augenklinik-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-11-17T09:16:13.535Z",
@@ -8000,7 +8063,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-8a8355baf614",
@@ -8270,7 +8334,7 @@
       "slugByLocale": {
         "it": "infermiera-diplomata-infermiere-diplomato-kantonsspital-aarau-ksa-aarau-086bd1",
         "en": "diploma-qualified-nurse-registered-nurse-kantonsspital-aarau-ksa-aarau-086bd1",
-        "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zu7dv",
+        "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
         "fr": "infirmiere-diplomee-infirmier-diplome-kantonsspital-aarau-ksa-aarau-086bd1"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -8319,7 +8383,8 @@
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3",
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch-2",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-4",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zu7dv"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8332,7 +8397,8 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zu7dv"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-3"
@@ -8355,7 +8421,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:31:11.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-ea937b681293",
@@ -8363,7 +8430,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-kantonsspital-aarau-ksa-aarau",
         "en": "social-worker-kantonsspital-aarau-ksa-aarau",
-        "de": "sozialarbeiter-in-ksa-ch",
+        "de": "sozialarbeiter-in-kantonsspital-aarau-ksa-aarau",
         "fr": "travailleur-social-travailleuse-sociale-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -8419,6 +8486,9 @@
           "sozialarbeiter-in-ksa-ch"
         ],
         "fr": [
+          "sozialarbeiter-in-ksa-ch"
+        ],
+        "de": [
           "sozialarbeiter-in-ksa-ch"
         ]
       },
@@ -8851,7 +8921,7 @@
       "slugByLocale": {
         "it": "assistente-di-cura-kantonsspital-aarau-ksa-aarau",
         "en": "nursing-assistant-kantonsspital-aarau-ksa-aarau",
-        "de": "pflegehelfer-in-ksa-ch",
+        "de": "pflegehelfer-in-kantonsspital-aarau-ksa-aarau",
         "fr": "auxiliaire-de-soins-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -8908,6 +8978,9 @@
         ],
         "fr": [
           "pflegehelfer-in-ksa-ch"
+        ],
+        "de": [
+          "pflegehelfer-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T21:13:25.031Z",
@@ -8927,7 +9000,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:31:11.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-449904ee2560",
@@ -9107,7 +9181,7 @@
       "slugByLocale": {
         "it": "case-manager-kantonsspital-aarau-ksa-aarau",
         "en": "case-manager-kantonsspital-aarau-ksa-aarau",
-        "de": "case-manager-in-ksa-ch",
+        "de": "case-manager-in-kantonsspital-aarau-ksa-aarau",
         "fr": "gestionnaire-de-cas-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -9164,6 +9238,9 @@
         ],
         "fr": [
           "case-manager-in-ksa-ch"
+        ],
+        "de": [
+          "case-manager-in-ksa-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:53:56.428Z",
@@ -9183,7 +9260,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:31:11.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-a12ffcf3c070",
@@ -9261,7 +9339,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:31:11.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-968b793c93c3",
@@ -9344,7 +9423,8 @@
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:31:11.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-6bed510181d9",
@@ -9353,7 +9433,7 @@
         "it": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
         "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9",
         "de": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9399,7 +9479,7 @@
       "department": "Pilot ohne Motivationsbrief",
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9409,7 +9489,7 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
         ]
       },
       "firstSeenAt": "2026-09-01T10:13:55.101Z",
@@ -9509,7 +9589,8 @@
       "validThrough": "2027-01-03T09:18:07.043Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:31:11.411Z"
+      "crawlerMissAt": "2026-12-05T21:31:11.411Z",
+      "needsRetranslation": true
     },
     {
       "id": "ksa-69d636525428",
@@ -9589,7 +9670,8 @@
       "validThrough": "2027-01-03T09:18:07.043Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:31:11.411Z"
+      "crawlerMissAt": "2026-12-05T21:31:11.411Z",
+      "needsRetranslation": true
     }
   ]
 }

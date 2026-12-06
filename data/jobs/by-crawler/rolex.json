@@ -1,6 +1,6 @@
 {
   "crawlerKey": "rolex",
-  "assembledAt": "2026-12-05T21:43:12.743Z",
+  "assembledAt": "2026-12-06T14:48:59.314Z",
   "runId": "47570755471",
   "jobs": [
     {
@@ -339,7 +339,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:43:01.656Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-4292a3346bf0",
@@ -421,7 +422,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:43:01.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-dd3aa2608d25",
@@ -697,7 +699,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:59.053Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-fb1042001734",
@@ -780,7 +783,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:58.411Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-5d3425af3e87",
@@ -865,7 +869,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:57.766Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-bf3876bb125d",
@@ -972,7 +977,7 @@
         "it": "regolatore-m-f-rolex-bienne",
         "en": "m-f-adjuster-rolex-bienne",
         "de": "m-w-einsteller-rolex-bienne",
-        "fr": "regleur-h-f-rolex-ch"
+        "fr": "regleur-h-f-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -1016,8 +1021,7 @@
       "previousSlugs": [
         "regleur-h-f-rolex-ch",
         "adjuster-m-f-rolex-bienne",
-        "regler-m-w-rolex-bienne",
-        "regleur-h-f-rolex-bienne"
+        "regler-m-w-rolex-bienne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1034,7 +1038,7 @@
           "regler-m-w-rolex-bienne"
         ],
         "fr": [
-          "regleur-h-f-rolex-bienne"
+          "regleur-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-11-21T21:23:14.053Z",
@@ -1055,7 +1059,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:42:56.472Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-e91d4ad6d5e3",
@@ -1140,7 +1145,7 @@
         "it": "manager-di-gruppo-m-f-rolex-bienne",
         "en": "group-manager-m-f-rolex-bienne",
         "de": "gruppenmanager-m-w-rolex-bienne",
-        "fr": "responsable-de-groupe-h-f-rolex-ch"
+        "fr": "responsable-de-groupe-h-f-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -1215,8 +1220,7 @@
         "group-manager-m-f-rolex-bienne-37b451",
         "gruppenleiter-m-w-rolex-bienne-37b451",
         "gestione-gruppo-m-f-rolex-bienne-a026534b73",
-        "responsable-de-groupe-h-f-rolex-ch-4",
-        "responsable-de-groupe-h-f-rolex-bienne"
+        "responsable-de-groupe-h-f-rolex-ch-4"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1259,7 +1263,7 @@
         ],
         "fr": [
           "responsable-de-groupe-h-f-rolex-ch-7c28a8f5",
-          "responsable-de-groupe-h-f-rolex-bienne"
+          "responsable-de-groupe-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-09-26T13:57:59.272Z",
@@ -1280,7 +1284,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:42:55.183Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-cf5c215ebe85",
@@ -1356,7 +1361,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:54.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-6ba52daa72ea",
@@ -1451,7 +1457,7 @@
         "it": "quadrante-tampografo-m-f-rolex-geneve",
         "en": "dial-tampograph-m-f-rolex-geneve",
         "de": "zifferblatt-tampograph-m-w-rolex-geneve",
-        "fr": "cadranographe-tampographe-h-f-rolex-ch"
+        "fr": "cadranographe-tampographe-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -1494,8 +1500,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "cadranographe-tampographe-h-f-rolex-ch",
-        "cadranographe-tampographe-h-f-rolex-geneve"
+        "cadranographe-tampographe-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1508,7 +1513,7 @@
           "cadranographe-tampographe-h-f-rolex-ch"
         ],
         "fr": [
-          "cadranographe-tampographe-h-f-rolex-geneve"
+          "cadranographe-tampographe-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-10-24T09:14:05.602Z",
@@ -1528,7 +1533,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:42:53.236Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-d337836c9ab7",
@@ -1610,7 +1616,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:42:52.581Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-04c68cc905fa",
@@ -1771,7 +1778,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:51.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-8489cc56c080",
@@ -2066,7 +2074,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:49.330Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-08517b69255f",
@@ -2232,7 +2241,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:48.027Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-5044224031f8",
@@ -2396,7 +2406,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:42:46.741Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-2093a35450a1",
@@ -2582,7 +2593,7 @@
         "it": "gestione-logistica-m-f-rolex-geneve",
         "en": "logistics-manager-m-f-rolex-geneve",
         "de": "logistikmanager-m-w-rolex-geneve",
-        "fr": "gestionnaire-logistique-h-f-rolex-ch"
+        "fr": "gestionnaire-logistique-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -2626,8 +2637,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "gestionnaire-logistique-h-f-rolex-ch",
-        "gestionnaire-logistique-m-w-d-rolex-geneve",
-        "gestionnaire-logistique-h-f-rolex-geneve"
+        "gestionnaire-logistique-m-w-d-rolex-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2641,7 +2651,7 @@
           "gestionnaire-logistique-h-f-rolex-ch"
         ],
         "fr": [
-          "gestionnaire-logistique-h-f-rolex-geneve"
+          "gestionnaire-logistique-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-11-17T21:24:18.786Z",
@@ -2661,7 +2671,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:42:45.452Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-e6a17e096651",
@@ -2737,7 +2748,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:44.802Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-781583df431b",
@@ -3234,7 +3246,7 @@
         "it": "responsabile-di-gruppo-m-f-rolex-bienne",
         "en": "group-manager-m-f-rolex-bienne-768749",
         "de": "gruppenleiter-in-m-w-rolex-bienne",
-        "fr": "responsable-de-groupe-h-f-rolex-ch"
+        "fr": "responsable-de-groupe-h-f-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -3276,7 +3288,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "responsable-de-groupe-h-f-rolex-ch-2"
+        "responsable-de-groupe-h-f-rolex-ch-2",
+        "responsable-de-groupe-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3287,6 +3300,9 @@
         ],
         "de": [
           "responsable-de-groupe-h-f-rolex-ch-2"
+        ],
+        "fr": [
+          "responsable-de-groupe-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-09-26T13:57:59.272Z",
@@ -4329,7 +4345,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:32.500Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-a34e01ad7891",
@@ -4506,7 +4523,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:31.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-a6aead5fb363",
@@ -5361,7 +5379,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:24.740Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-9181b77c2930",
@@ -5723,7 +5742,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:22.150Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-7221d7dfcafc",
@@ -5814,7 +5834,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-20T21:42:21.508Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-9bc22b48744c",
@@ -5906,7 +5927,7 @@
         "it": "meccanico-m-f-rolex-bienne",
         "en": "mechanic-m-f-rolex-bienne",
         "de": "mechanisches-m-w-rolex-bienne",
-        "fr": "mecanicien-h-f-rolex-ch"
+        "fr": "mecanicien-h-f-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -5948,8 +5969,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mecanicien-h-f-rolex-ch",
-        "mecanicien-h-f-rolex-bienne"
+        "mecanicien-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5962,7 +5982,7 @@
           "mecanicien-h-f-rolex-ch"
         ],
         "fr": [
-          "mecanicien-h-f-rolex-bienne"
+          "mecanicien-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-11-23T21:20:48.784Z",
@@ -5983,7 +6003,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:42:20.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-c0f93c46a0f8",
@@ -5992,7 +6013,7 @@
         "it": "responsabile-di-gruppo-m-f-rolex-bienne-37b451",
         "en": "group-manager-m-f-rolex-bienne-37b451",
         "de": "gruppenleiter-in-m-w-rolex-bienne-37b451",
-        "fr": "responsable-de-groupe-h-f-rolex-ch"
+        "fr": "responsable-de-groupe-h-f-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -6034,7 +6055,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "responsable-de-groupe-h-f-rolex-ch-3"
+        "responsable-de-groupe-h-f-rolex-ch-3",
+        "responsable-de-groupe-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6045,6 +6067,9 @@
         ],
         "de": [
           "responsable-de-groupe-h-f-rolex-ch-3"
+        ],
+        "fr": [
+          "responsable-de-groupe-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-09-26T13:57:59.272Z",
@@ -6238,7 +6263,7 @@
         "it": "master-di-terminazione-di-apprendimento-m-f-rolex-geneve",
         "en": "master-of-learning-termination-m-f-rolex-geneve",
         "de": "master-of-learning-termination-m-w-rolex-geneve",
-        "fr": "formateur-terminaison-h-f-rolex-ch"
+        "fr": "formateur-terminaison-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -6283,8 +6308,7 @@
       "previousSlugs": [
         "maitre-d-apprentissage-terminaison-h-f-rolex-ch",
         "maitre-d-apprentissage-terminaison-m-w-d-rolex-geneve",
-        "formateur-terminaison-h-f-rolex-ch",
-        "formateur-terminaison-h-f-rolex-geneve"
+        "formateur-terminaison-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6300,7 +6324,7 @@
         ],
         "fr": [
           "maitre-d-apprentissage-terminaison-h-f-rolex-ch",
-          "formateur-terminaison-h-f-rolex-geneve"
+          "formateur-terminaison-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-11-23T21:20:50.065Z",
@@ -6988,7 +7012,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:42:12.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-fd539c00ec01",
@@ -6997,7 +7022,7 @@
         "it": "data-analista-h-f-rolex-geneve",
         "en": "data-analyst-m-f-rolex-geneve",
         "de": "datenanalyst-zqx0xq-m-w-rolex-geneve",
-        "fr": "data-analyst-h-f-rolex-ch"
+        "fr": "data-analyst-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -7040,8 +7065,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "data-analyst-h-f-rolex-ch",
-        "data-analyst-h-f-rolex-geneve"
+        "data-analyst-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7054,7 +7078,7 @@
           "data-analyst-h-f-rolex-ch"
         ],
         "fr": [
-          "data-analyst-h-f-rolex-geneve"
+          "data-analyst-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-11-03T21:26:37.098Z",
@@ -7156,7 +7180,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:42:11.151Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-032f1785eb1c",
@@ -7232,7 +7257,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:42:10.513Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-28ffded1f964",
@@ -7308,7 +7334,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-08T21:42:09.865Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-7e2d0864a403",
@@ -7388,7 +7415,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:09.213Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-530dc2fffac3",
@@ -7562,7 +7590,7 @@
         "it": "hr-project-manager-m-f-rolex-geneve",
         "en": "hr-project-manager-m-f-rolex-geneve",
         "de": "hr-projektmanager-m-w-rolex-geneve",
-        "fr": "charge-de-projets-rh-h-f-rolex-ch"
+        "fr": "charge-de-projets-rh-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -7605,8 +7633,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "charge-de-projets-rh-h-f-rolex-ch",
-        "charge-de-projets-rh-h-f-rolex-geneve"
+        "charge-de-projets-rh-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7619,7 +7646,7 @@
           "charge-de-projets-rh-h-f-rolex-ch"
         ],
         "fr": [
-          "charge-de-projets-rh-h-f-rolex-geneve"
+          "charge-de-projets-rh-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:23.618Z",
@@ -7639,7 +7666,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:42:07.255Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-86afc805b2a6",
@@ -7648,7 +7676,7 @@
         "it": "responsabile-di-gruppo-m-f-rolex-bienne-39bb90",
         "en": "group-manager-m-f-rolex-bienne-39bb90",
         "de": "gruppenleiter-in-m-w-rolex-bienne-39bb90",
-        "fr": "responsable-de-groupe-h-f-rolex-ch"
+        "fr": "responsable-de-groupe-h-f-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -7690,7 +7718,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "responsable-de-groupe-h-f-rolex-ch-4"
+        "responsable-de-groupe-h-f-rolex-ch-4",
+        "responsable-de-groupe-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7701,6 +7730,9 @@
         ],
         "de": [
           "responsable-de-groupe-h-f-rolex-ch-4"
+        ],
+        "fr": [
+          "responsable-de-groupe-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-09-26T13:57:59.272Z",
@@ -7812,7 +7844,7 @@
         "it": "salario-manager-m-f-rolex-geneve",
         "en": "salary-manager-m-f-rolex-geneve",
         "de": "gehaltsmanager-m-w-rolex-geneve",
-        "fr": "gestionnaire-salaires-h-f-rolex-ch"
+        "fr": "gestionnaire-salaires-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -7856,8 +7888,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "gestionnaire-salaires-h-f-rolex-ch",
-        "gestionnaire-salaires-m-w-d-rolex-geneve",
-        "gestionnaire-salaires-h-f-rolex-geneve"
+        "gestionnaire-salaires-m-w-d-rolex-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7871,7 +7902,7 @@
           "gestionnaire-salaires-h-f-rolex-ch"
         ],
         "fr": [
-          "gestionnaire-salaires-h-f-rolex-geneve"
+          "gestionnaire-salaires-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-11-26T21:20:20.493Z",
@@ -7891,7 +7922,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:42:05.306Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-4f9edb0ffd17",
@@ -7973,7 +8005,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:42:04.661Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-f4f9711d0fa4",
@@ -8052,7 +8085,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:04.018Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-0d4db6e7470f",
@@ -8139,7 +8173,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:42:03.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-ab69e06ab8a5",
@@ -8698,7 +8733,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:41:58.831Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-06d860ffc2a4",
@@ -8780,7 +8816,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:58.176Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-050a2209ea1e",
@@ -8948,7 +8985,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:41:56.862Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-f50450f4e641",
@@ -9200,7 +9238,7 @@
         "it": "compratore-r-d-m-f-rolex-geneve",
         "en": "buyer-r-d-m-f-rolex-geneve",
         "de": "kaufer-r-d-m-w-rolex-geneve",
-        "fr": "acheteur-r-d-h-f-rolex-ch"
+        "fr": "acheteur-r-d-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -9243,8 +9281,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "acheteur-r-d-h-f-rolex-ch",
-        "acheteur-r-d-h-f-rolex-geneve"
+        "acheteur-r-d-h-f-rolex-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9257,7 +9294,7 @@
           "acheteur-r-d-h-f-rolex-ch"
         ],
         "fr": [
-          "acheteur-r-d-h-f-rolex-geneve"
+          "acheteur-r-d-h-f-rolex-ch"
         ]
       },
       "firstSeenAt": "2026-10-30T21:21:08.532Z",
@@ -9523,7 +9560,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:52.275Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-f4d11366490e",
@@ -10315,7 +10353,7 @@
         "it": "tornitore-m-f-rolex-bienne",
         "en": "screw-machining-operator-m-f-rolex-bienne",
         "de": "langdreher-m-w-rolex-bienne",
-        "fr": "decolleteur-h-f-rolex-ch"
+        "fr": "decolleteur-h-f-rolex-bienne"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -10367,6 +10405,9 @@
           "decolleteur-h-f-rolex-ch"
         ],
         "de": [
+          "decolleteur-h-f-rolex-ch"
+        ],
+        "fr": [
           "decolleteur-h-f-rolex-ch"
         ]
       },
@@ -10711,7 +10752,8 @@
       "streetAddress": "Bienne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:43.179Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-243c3598aebd",
@@ -10888,7 +10930,7 @@
         "it": "metodo-tecnico-m-f-rolex-geneve",
         "en": "method-technician-m-f-rolex-geneve",
         "de": "methodentechniker-m-w-rolex-geneve",
-        "fr": "technicien-methodes-h-f-rolex-ch"
+        "fr": "technicien-methodes-h-f-rolex-geneve"
       },
       "company": "Rolex",
       "companyKey": "rolex",
@@ -10941,6 +10983,9 @@
           "technicien-methodes-h-f-rolex-ch"
         ],
         "de": [
+          "technicien-methodes-h-f-rolex-ch"
+        ],
+        "fr": [
           "technicien-methodes-h-f-rolex-ch"
         ]
       },
@@ -11125,7 +11170,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:41:39.944Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-6a7c258f8753",
@@ -11283,7 +11329,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:38.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-140f8ba556e1",
@@ -11365,7 +11412,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:41:38.007Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rolex-6792a739f43d",

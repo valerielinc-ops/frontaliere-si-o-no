@@ -1,6 +1,6 @@
 {
   "crawlerKey": "epfl",
-  "assembledAt": "2026-12-05T21:42:08.699Z",
+  "assembledAt": "2026-12-06T14:27:15.270Z",
   "runId": "47571358068",
   "jobs": [
     {
@@ -304,7 +304,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:20.958Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-876209c7b897",
@@ -714,7 +715,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:41:17.993Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-749b21653b42",
@@ -786,7 +788,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T21:41:17.377Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-551ffd53e0cf",
@@ -1044,7 +1047,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:41:15.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-c164bfadf4eb",
@@ -1130,7 +1134,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-11T21:41:15.006Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-3e76086c07e7",
@@ -1648,7 +1653,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:11.471Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-51a09e21257e",
@@ -1750,7 +1756,8 @@
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:10.906Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-0b9d23822402",
@@ -1836,7 +1843,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:41:10.304Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-b2313f0866e4",
@@ -2282,7 +2290,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:07.394Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-bfc18cc468d5",
@@ -2383,7 +2392,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:06.788Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-1ff3328b7740",
@@ -2721,7 +2731,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:04.441Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-84910af98cd0",
@@ -2807,16 +2818,17 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:03.833Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-1ab4a1bafd73",
-      "slug": "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab",
+      "slug": "ricercatore-post-dottorato-in-rf-mm-wave-ic-design-per-un-wafer-scale-ion-accelerator-nanolab-epfl-epfl-lausanne",
       "slugByLocale": {
         "en": "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab",
-        "it": "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab",
+        "it": "ricercatore-post-dottorato-in-rf-mm-wave-ic-design-per-un-wafer-scale-ion-accelerator-nanolab-epfl-epfl-lausanne",
         "de": "postdoktorand-im-hf-mm-wave-ic-design-fur-einen-wafer-scale-ionenbeschleuniger-nanolab-epfl-epfl-lausanne",
-        "fr": "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab"
+        "fr": "chercheur-postdoctoral-en-rf-mm-wave-ic-design-pour-un-accelerateur-d-ions-wafer-scale-nanolab-epfl-epfl-lausanne"
       },
       "company": "EPFL",
       "companyKey": "epfl",
@@ -2865,6 +2877,12 @@
       ],
       "previousSlugsByLocale": {
         "de": [
+          "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab"
+        ],
+        "it": [
+          "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab"
+        ],
+        "fr": [
           "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab"
         ]
       },
@@ -3125,7 +3143,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:41:01.447Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-ca522d15d673",
@@ -3452,7 +3471,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:59.056Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-7fb7c1137924",
@@ -3524,7 +3544,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:58.456Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-2a331e262736",
@@ -3736,7 +3757,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:57.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-cf50be397f99",
@@ -3908,7 +3930,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:40:56.155Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-332184ff6a32",
@@ -4260,7 +4283,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:40:53.831Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-a334ba776df1",
@@ -4340,7 +4364,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:53.251Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-25d14b737daf",
@@ -4435,7 +4460,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:52.660Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-5cde70b1fc61",
@@ -4610,7 +4636,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:40:51.496Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-7c6ebf74201c",
@@ -4696,7 +4723,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:40:50.907Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-47c606b94a23",
@@ -4954,7 +4982,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:49.075Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-ebafbe6bf404",
@@ -5040,7 +5069,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:40:48.478Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-8e5da431892f",
@@ -5541,7 +5571,8 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:44.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-609fc624da57",
@@ -5624,7 +5655,8 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:44.321Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-ff8e0e9ee737",
@@ -5796,7 +5828,8 @@
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:43.158Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-de1f3e13eac3",
@@ -5884,7 +5917,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:40:42.577Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-c9e9d3bd366e",
@@ -6240,7 +6274,8 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:40:40.216Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-b3b2cef439ba",
@@ -6584,7 +6619,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:40:37.808Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-722976eb1d65",
@@ -7002,7 +7038,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:40:34.778Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-ff1f7f20a093",
@@ -7257,7 +7294,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:40:32.881Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "epfl-7a2635896b84",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "interdiscount",
-  "assembledAt": "2026-12-05T21:35:29.994Z",
+  "assembledAt": "2026-12-06T14:34:52.222Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -547,7 +547,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.764Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-26fd4aba-407",
@@ -657,7 +658,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.763Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-cfdac7d9-1b3",
@@ -861,7 +863,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.759Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-7b6920bd-855",
@@ -957,7 +960,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-79693a0f-0cd",
@@ -1053,7 +1057,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.758Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-cbdce03e-c24",
@@ -1149,7 +1154,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.757Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-1da0f3bf-312",
@@ -1335,7 +1341,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.755Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-950b420f-1dc",
@@ -1431,7 +1438,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.753Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-1d7d8e4c-b1d",
@@ -1527,7 +1535,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.752Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-8974d1a3-b8b",
@@ -3466,7 +3475,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.738Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-1e84fc9a-2c9",
@@ -3593,7 +3603,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.737Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-a4935243-f45",
@@ -3979,7 +3990,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.733Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-8c27bee9-141",
@@ -4089,7 +4101,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.731Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-ce5259e2-1ae",
@@ -4819,7 +4832,7 @@
     },
     {
       "id": "interdiscount-cdfde9a5-265",
-      "slug": "impiegato-a-interdiscount-locarno-muralto",
+      "slug": "impiegato-a-interdiscount-jegensdorf-xncyyh",
       "slugByLocale": {
         "it": "impiegato-a-interdiscount-jegensdorf-xncyyh",
         "en": "employee-a-interdiscount-jegensdorf-xncyyh",
@@ -4897,7 +4910,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.723Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegato-a-interdiscount-locarno-muralto"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-a-interdiscount-locarno-muralto"
+      ]
     },
     {
       "id": "interdiscount-b77f3401-608",
@@ -5612,7 +5633,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.717Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-29faabb9-cd3",
@@ -5898,7 +5920,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.714Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-8124dda9-cb2",
@@ -6001,7 +6024,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.714Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-feb9eb43-7d0",
@@ -6114,7 +6138,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.713Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-6681fc31-f8a",
@@ -6217,7 +6242,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.712Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-45661fc4-073",
@@ -6332,7 +6358,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-455b8875-1a4",
@@ -6833,7 +6860,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.707Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-bba97637-4e4",
@@ -7146,7 +7174,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.705Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-51027f96-4c5",
@@ -7242,7 +7271,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.703Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-805b4958-3bd",
@@ -7338,7 +7368,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.702Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-56ecbd57-075",
@@ -7448,7 +7479,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.701Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-47b5f87f-dbf",
@@ -7546,7 +7578,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.700Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-54a8cc56-e29",
@@ -7656,7 +7689,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.699Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-3d596ec5-a18",
@@ -7771,7 +7805,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:01.698Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-7d944e68-267",
@@ -7879,7 +7914,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:01.698Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-b7569550-b9b",
@@ -8083,7 +8119,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:33:01.697Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-cc362622-925",
@@ -12731,7 +12768,7 @@
     },
     {
       "id": "interdiscount-2678c951-ec4",
-      "slug": "impiegato-a-interdiscount-serfontana",
+      "slug": "impiegato-a-interdiscount-jegensdorf-lcf1xq",
       "slugByLocale": {
         "it": "impiegato-a-interdiscount-jegensdorf-lcf1xq",
         "en": "employee-a-interdiscount-jegensdorf-lcf1xq",
@@ -12809,7 +12846,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.631Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegato-a-interdiscount-serfontana"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-a-interdiscount-serfontana"
+      ]
     },
     {
       "id": "interdiscount-fc3731e2-405",
@@ -13017,7 +13062,7 @@
     },
     {
       "id": "interdiscount-3a7435bb-c1f",
-      "slug": "impiegato-a-interdiscount-canobbio-lugano",
+      "slug": "impiegato-a-interdiscount-jegensdorf-xyi10c",
       "slugByLocale": {
         "it": "impiegato-a-interdiscount-jegensdorf-xyi10c",
         "en": "employee-a-interdiscount-jegensdorf-xyi10c",
@@ -13095,7 +13140,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.627Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegato-a-interdiscount-canobbio-lugano"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-a-interdiscount-canobbio-lugano"
+      ]
     },
     {
       "id": "interdiscount-a7541e75-f55",
@@ -18485,7 +18538,7 @@
     },
     {
       "id": "interdiscount-6a948e2f-375",
-      "slug": "impiegato-a-interdiscount-lugano-ginevra",
+      "slug": "impiegato-a-interdiscount-jegensdorf-e0lgei",
       "slugByLocale": {
         "it": "impiegato-a-interdiscount-jegensdorf-e0lgei",
         "en": "employee-a-interdiscount-jegensdorf-e0lgei",
@@ -18563,7 +18616,15 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegato-a-interdiscount-lugano-ginevra"
+        ]
+      },
+      "previousSlugs": [
+        "impiegato-a-interdiscount-lugano-ginevra"
+      ]
     },
     {
       "id": "interdiscount-02d6e132-9aa",
@@ -21299,7 +21360,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.523Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-b40f00e4-0b5",
@@ -22992,7 +23054,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:33:01.507Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-e0f83535-941",
@@ -23092,12 +23155,12 @@
     },
     {
       "id": "interdiscount-ca02b5a7-0bc",
-      "slug": "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich",
+      "slug": "senior-platform-ingegnere-gcp-ai-80-100-interdiscount-zurich",
       "slugByLocale": {
         "de": "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich",
-        "it": "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich",
+        "it": "senior-platform-ingegnere-gcp-ai-80-100-interdiscount-zurich",
         "en": "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich",
-        "fr": "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich"
+        "fr": "senior-platform-ingenieur-gcp-ai-80-100-interdiscount-zurich"
       },
       "company": "Interdiscount",
       "companyKey": "interdiscount",
@@ -23165,7 +23228,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T21:33:01.505Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich"
+        ],
+        "fr": [
+          "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "senior-platform-engineer-gcp-amp-ai-80-100-interdiscount-zurich"
+      ]
     },
     {
       "id": "interdiscount-acd8bcd9-4d4",
@@ -23369,7 +23443,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-c3d7dfa4-42d",
@@ -24745,7 +24820,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:33:01.481Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-cd8f91a5-e24",
@@ -24846,7 +24922,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:01.480Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "interdiscount-04cb8e40-5a7",
@@ -24944,7 +25021,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T21:33:01.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

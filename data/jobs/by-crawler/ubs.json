@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ubs",
-  "assembledAt": "2026-12-05T21:29:24.425Z",
+  "assembledAt": "2026-12-06T14:57:49.283Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -199,7 +199,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:55.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-0e38120b369e",
@@ -669,7 +670,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-28T21:28:53.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-146646ce3fea",
@@ -864,7 +866,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:51.929Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-bdf5d837982e",
@@ -1062,7 +1065,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:28:50.788Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-cc12714e46b5",
@@ -1268,7 +1272,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:28:49.641Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-404986746c03",
@@ -1371,7 +1376,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:28:49.025Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-27532b50fb0e",
@@ -1571,7 +1577,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-14T21:28:47.865Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-26a6406710d3",
@@ -1777,7 +1784,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-17T21:28:46.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-c60a20df2864",
@@ -1880,7 +1888,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-19T21:28:45.850Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7c7e7b8ad698",
@@ -1980,7 +1989,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:28:45.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-28c7015cb0cd",
@@ -2172,7 +2182,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:44.150Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-e214c7573cca",
@@ -2464,7 +2475,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:42.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7a92a8a4e5b6",
@@ -2636,7 +2648,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:41.272Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-765279d890b4",
@@ -2722,7 +2735,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:40.703Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-5b83eb7b7d32",
@@ -2808,7 +2822,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:40.086Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-a0e45cbd3d53",
@@ -2900,7 +2915,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:39.488Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-1c76ac72df05",
@@ -3098,7 +3114,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:38.357Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7915b630ef09",
@@ -3176,7 +3193,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:37.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-0248c9fe1939",
@@ -3262,7 +3280,8 @@
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:37.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-efca9faecf62",
@@ -3354,7 +3373,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:36.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-daf8e0dd67bd",
@@ -3440,7 +3460,8 @@
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:36.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-9e5ee8add4b1",
@@ -3634,7 +3655,8 @@
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:34.972Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-27b0855c47ba",
@@ -3712,7 +3734,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:34.294Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-28959776b135",
@@ -3798,7 +3821,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:33.740Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-44c5e6970bc2",
@@ -3970,7 +3994,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:32.582Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-df4de6e34052",
@@ -4056,7 +4081,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:31.976Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-d71f276b5789",
@@ -4142,7 +4168,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:31.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-b58f060bb79a",
@@ -4228,7 +4255,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:30.570Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-f843d2afdb17",
@@ -4480,7 +4508,8 @@
       "streetAddress": "Aargau / Solothurn, Switzerland - Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:28.584Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-55a5ac1ce745",
@@ -4787,7 +4816,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:26.738Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-fe3309b53f02",
@@ -4980,7 +5010,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:25.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-bbbd240e9a67",
@@ -5080,7 +5111,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:24.942Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-c583acc69531",
@@ -6052,7 +6084,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-21T21:28:18.657Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-883895d4e598",
@@ -6972,7 +7005,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:28:12.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-511b13d5bb35",
@@ -7141,7 +7175,8 @@
       "streetAddress": "Ostschweiz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:28:11.137Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-be8b63baeed2",
@@ -7414,7 +7449,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-14T21:28:09.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-155051abb855",
@@ -8604,7 +8640,8 @@
       "streetAddress": "Western Switzerland, Switzerland - Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:28:01.153Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-2c7a7db5903a",
@@ -8907,7 +8944,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:27:59.262Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-c6a05d71f724",
@@ -9337,7 +9375,8 @@
       "streetAddress": "Western Switzerland, Switzerland - Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:27:56.174Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-fbe92312c3e9",
@@ -9914,7 +9953,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:27:52.472Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-179461871986",
@@ -10565,7 +10605,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:27:47.990Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-ceae9bcf81d6",
@@ -10671,7 +10712,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:27:47.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7bd3f3aa7b57",
@@ -10763,13 +10805,14 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:27:46.722Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-ecae4fbe6456",
-      "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+      "slug": "proxy-voting-securities-specialista-temporary-ubs-zurich-92c5a533ed",
       "slugByLocale": {
-        "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+        "it": "proxy-voting-securities-specialista-temporary-ubs-zurich-92c5a533ed",
         "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw",
         "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
         "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
@@ -10824,11 +10867,17 @@
         "jobType": ""
       },
       "previousSlugs": [
-        "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        "proxy-voting-securities-specialist-temporary-ubs-zurich",
+        "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+        "proxy-voting-securities-specialista-temporary-ubs-zurich"
       ],
       "previousSlugsByLocale": {
         "en": [
           "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        ],
+        "it": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+          "proxy-voting-securities-specialista-temporary-ubs-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:03.301Z",
@@ -10863,7 +10912,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:27:46.111Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-4c22b7066c98",
@@ -10871,7 +10921,7 @@
       "slugByLocale": {
         "it": "customer-service-manager-portafoglio-clienti-aziendale-temporaneo-ubs-soletta",
         "en": "client-service-manager-business-customer-portfolio-temporary-ubs-soletta",
-        "de": "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland",
+        "de": "client-service-manager-geschaftskundenportfolio-befristet-ubs-soletta",
         "fr": "gestionnaire-de-services-clients-portefeuille-client-d-affaires-temporaire-ubs-soletta"
       },
       "company": "UBS",
@@ -10937,6 +10987,9 @@
         ],
         "fr": [
           "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
+        ],
+        "de": [
+          "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:02.099Z",
@@ -10957,7 +11010,8 @@
       "streetAddress": "Soletta",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:27:45.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-9f7393850d23",
@@ -11332,9 +11386,9 @@
     },
     {
       "id": "ubs-7f9d6969ca5f",
-      "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+      "slug": "proxy-voting-securities-specialista-temporary-ubs-zurich-5945392197",
       "slugByLocale": {
-        "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+        "it": "proxy-voting-securities-specialista-temporary-ubs-zurich-5945392197",
         "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav",
         "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
         "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
@@ -11389,11 +11443,17 @@
         "jobType": ""
       },
       "previousSlugs": [
-        "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        "proxy-voting-securities-specialist-temporary-ubs-zurich",
+        "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+        "proxy-voting-securities-specialista-temporary-ubs-zurich"
       ],
       "previousSlugsByLocale": {
         "en": [
           "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        ],
+        "it": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+          "proxy-voting-securities-specialista-temporary-ubs-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:03.882Z",
@@ -11428,7 +11488,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:27:42.469Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-b10ec935d699",
@@ -11520,7 +11581,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:27:41.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-701442546e18",
@@ -11989,7 +12051,8 @@
       "streetAddress": "Zürich, United Kingdom",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:27:38.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-e368ad421556",
@@ -12374,7 +12437,8 @@
       "validThrough": "2027-01-26T09:22:13.297Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:28:57.128Z"
+      "crawlerMissAt": "2026-12-05T21:28:57.128Z",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-e2880e858b86",

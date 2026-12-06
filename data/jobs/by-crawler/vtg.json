@@ -1,6 +1,6 @@
 {
   "crawlerKey": "vtg",
-  "assembledAt": "2026-12-06T06:25:20.491Z",
+  "assembledAt": "2026-12-06T14:59:50.673Z",
   "runId": "47572279311",
   "jobs": [
     {
@@ -873,7 +873,8 @@
       "validThrough": "2027-03-03T22:08:46.996Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-7rfjq2",
@@ -1088,7 +1089,7 @@
       "slugByLocale": {
         "it": "elettricista-per-veicoli-blindati-swiss-armed-forces-vtg-hinwil",
         "en": "armored-vehicle-electrician-swiss-armed-forces-vtg-hinwil",
-        "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil",
+        "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
         "fr": "electricien-ne-pour-vehicules-blindes-swiss-armed-forces-vtg-hinwil"
       },
       "sourceLang": "de",
@@ -1105,7 +1106,7 @@
           "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
         ],
         "de": [
-          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil"
         ],
         "fr": [
           "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
@@ -1131,7 +1132,8 @@
       "validThrough": "2027-03-02T22:08:46.996Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 73500,
-      "salaryMax": 111500
+      "salaryMax": 111500,
+      "needsRetranslation": true
     },
     {
       "id": "company-q29hs0",
@@ -2923,7 +2925,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/ict-change-und-release-manager-in-senior/eb043ee3-b94d-4c1e-a32f-066e118dc180",
       "salaryMin": 175000,
-      "salaryMax": 307500
+      "salaryMax": 307500,
+      "needsRetranslation": true
     },
     {
       "id": "company-19ax8d",
@@ -5502,7 +5505,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/data-scientist-analyst-in-professional/24e81afd-f90b-4dd9-b96f-4cd1451f7a0a",
       "salaryMin": 73000,
-      "salaryMax": 124500
+      "salaryMax": 124500,
+      "needsRetranslation": true
     },
     {
       "id": "company-4m1gfq",
@@ -5676,7 +5680,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/luftfahrzeugmechaniker-in-easa-luftwaffe/cc2e755b-438f-44aa-9fab-a4c203c96d13",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-j1k1ww",
@@ -7422,7 +7427,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-kaufmann-frau-efz-sportlehre-musiklehre/52550469-140f-419c-8a69-8a8c217d9cfc",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mdmvrn",
@@ -7696,7 +7702,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-automobil-mechatroniker-innen-efz-fachrichtung-personenwagen/4f6503df-b600-4b58-a2d0-c85c09d55fef",
       "salaryMin": 51100,
-      "salaryMax": 77500
+      "salaryMax": 77500,
+      "needsRetranslation": true
     },
     {
       "id": "company-8c6eax",
@@ -7854,7 +7861,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-koch-koechin-efz/1a227faf-4e87-43d5-be12-2f71d29a3634",
       "salaryMin": 51000,
-      "salaryMax": 77500
+      "salaryMax": 77500,
+      "needsRetranslation": true
     },
     {
       "id": "company-80n2e",
@@ -7937,7 +7945,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-logistiker-innen-efz-fachrichtung-lager/c985f605-3a5e-481d-ad94-5e496af21298",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-714i40",
@@ -8026,7 +8035,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/9637dfac-52ff-418d-84f9-925f5112f710",
       "salaryMin": 57000,
-      "salaryMax": 97000
+      "salaryMax": 97000,
+      "needsRetranslation": true
     },
     {
       "id": "company-e1gggi",
@@ -8178,7 +8188,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-koch-koechin-efz/f056b627-58c6-4f7d-a99f-4bc1f16af78f",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-950shs",
@@ -8249,7 +8260,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-automobil-mechatroniker-innen-efz-fachrichtung-nutzfahrzeuge/d180e5a6-c674-4d6b-8418-a5a2b98f117c",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-jo0e5a",
@@ -8431,7 +8443,7 @@
       "slugByLocale": {
         "it": "apparecchio-merchant-efz-swiss-armed-forces-vtg-bern",
         "en": "apprentice-merchant-efz-swiss-armed-forces-vtg-bern-44680f",
-        "de": "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern",
+        "de": "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern-bdeofn",
         "fr": "apprentissage-merchant-efz-swiss-armed-forces-vtg-bern-44680f"
       },
       "titleByLocale": {
@@ -8473,14 +8485,15 @@
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-kaufmann-frau-efz/d6965a83-a611-452f-9068-37f9753ddd70",
       "previousSlugsByLocale": {
         "de": [
-          "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern-bdeofn"
+          "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern"
         ]
       },
       "salaryMin": 57500,
       "salaryMax": 87000,
       "previousSlugs": [
-        "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern-bdeofn"
-      ]
+        "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern"
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "company-b1yojb",
@@ -8703,7 +8716,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/d2f295cf-9b21-40b6-b741-87dcfa3ce15a",
       "salaryMin": 51000,
-      "salaryMax": 77500
+      "salaryMax": 77500,
+      "needsRetranslation": true
     },
     {
       "id": "company-amcdbu",
@@ -8924,7 +8938,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/3-lernende-automobil-mechatroniker-innen-efz-fachrichtung-nutzfahrzeuge/1d309861-35c6-475d-a810-87b830c31883",
       "salaryMin": 52000,
-      "salaryMax": 78500
+      "salaryMax": 78500,
+      "needsRetranslation": true
     },
     {
       "id": "company-pi3gq2",
@@ -8995,7 +9010,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-koch-koechin-efz/d08d7e74-2830-4e0d-bddc-c99c4e048bea",
       "salaryMin": 58500,
-      "salaryMax": 89000
+      "salaryMax": 89000,
+      "needsRetranslation": true
     },
     {
       "id": "company-tofvru",
@@ -9904,7 +9920,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/isr-bataillon-staff-officers/512f9322-d516-4a1f-aef4-7fe0d7449558",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-k7or6f",
@@ -11623,7 +11640,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/observer-lmt-lot-m-w/057ac591-65fa-4a62-b0d8-099cc6d69783",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-kpj1p1",
@@ -12943,7 +12961,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/datenmanager-in-materialstamm/93f7208c-7206-4b5c-bfa2-d5875f6ff741",
       "salaryMin": 68500,
-      "salaryMax": 104000
+      "salaryMax": 104000,
+      "needsRetranslation": true
     },
     {
       "id": "company-c2o9nv",
@@ -13536,7 +13555,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-personenwagen/7e573a5e-b63b-4523-91bf-caf5fdde9d3b",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-ez8ksa",
@@ -13959,7 +13979,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/ict-architekt-in-iii-senior-ict-systems-architect/b6cbbb0d-3972-41fb-ae98-d00e27bdabeb",
       "salaryMin": 113000,
-      "salaryMax": 192000
+      "salaryMax": 192000,
+      "needsRetranslation": true
     },
     {
       "id": "company-9yfl64",
@@ -14030,7 +14051,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-personenwagen/c7fa954c-29e6-4318-9d6e-9fcfbbb1d4cc",
       "salaryMin": 58500,
-      "salaryMax": 89000
+      "salaryMax": 89000,
+      "needsRetranslation": true
     },
     {
       "id": "company-7ux3ll",
@@ -14202,7 +14224,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-kauffrau-mann-efz/fa5ba55d-911c-49af-aa63-8929c285ebc6",
       "salaryMin": 41600,
-      "salaryMax": 63000
+      "salaryMax": 63000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hllpav",
@@ -14544,7 +14567,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-fachmann-frau-efz-fachrichtung-personenwagen/e6942463-e363-4e1e-bcf6-4c9eb0cd20e4",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-mtg9df",
@@ -14774,7 +14798,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-logistiker-in-efz-berufsfeld-lager/16e5cbdb-a1e3-4b0e-9d61-49bfe7f16aa9",
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "needsRetranslation": true
     },
     {
       "id": "company-hurdri",
@@ -15376,7 +15401,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/2-lernende-logistiker-innen-efz-fachrichtung-lager/4c24ff1a-43e9-40d4-ab34-eee893556e33"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/2-lernende-logistiker-innen-efz-fachrichtung-lager/4c24ff1a-43e9-40d4-ab34-eee893556e33",
+      "needsRetranslation": true
     },
     {
       "id": "company-l9zrbv",
@@ -15765,7 +15791,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
       "salaryMax": 104000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/7e6b326b-1800-4c09-b80c-41cd685cfee2"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/7e6b326b-1800-4c09-b80c-41cd685cfee2",
+      "needsRetranslation": true
     },
     {
       "id": "company-m1be64",
@@ -16043,7 +16070,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 68500,
       "salaryMax": 104000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/3d45d475-852c-4da3-bbe5-020a2c96e897"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/mitarbeiter-in-logistik/3d45d475-852c-4da3-bbe5-020a2c96e897",
+      "needsRetranslation": true
     },
     {
       "id": "company-xjg8t9",
@@ -16213,7 +16241,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 85000,
       "salaryMax": 119000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/fahrer-in-transporthelfer-in/0ea29eec-472f-4f91-a867-40b6a7ba79fd"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/fahrer-in-transporthelfer-in/0ea29eec-472f-4f91-a867-40b6a7ba79fd",
+      "needsRetranslation": true
     },
     {
       "id": "company-uqt5wh",
@@ -16651,7 +16680,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-logistiker-in-efz-fachrichtung-lager/5392b2dd-8e97-45ba-ae39-5d52ce5375bd"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-logistiker-in-efz-fachrichtung-lager/5392b2dd-8e97-45ba-ae39-5d52ce5375bd",
+      "needsRetranslation": true
     },
     {
       "id": "company-44uwly",
@@ -17019,7 +17049,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-nutzfahrzeuge/5cf5f6eb-fab7-4943-8c94-d3dc87034131"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-nutzfahrzeuge/5cf5f6eb-fab7-4943-8c94-d3dc87034131",
+      "needsRetranslation": true
     },
     {
       "id": "company-8op31x",
@@ -17090,7 +17121,8 @@
       "validThroughSource": "last-observed-window",
       "salaryMin": 57500,
       "salaryMax": 87000,
-      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/b2a30774-fe61-4720-ac6d-2220174ffe5a"
+      "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-polymechaniker-in-efz/b2a30774-fe61-4720-ac6d-2220174ffe5a",
+      "needsRetranslation": true
     },
     {
       "id": "company-vm71so",

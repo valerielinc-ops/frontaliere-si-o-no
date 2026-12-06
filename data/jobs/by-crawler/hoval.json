@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hoval",
-  "assembledAt": "2026-12-05T21:39:04.002Z",
+  "assembledAt": "2026-12-06T14:33:02.150Z",
   "runId": "47570755471",
   "jobs": [
     {
@@ -165,7 +165,8 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-16T21:17:06.569Z",
-      "sourceIdentity": "url:https://www.hoval.it/it_it/job/4092"
+      "sourceIdentity": "url:https://www.hoval.it/it_it/job/4092",
+      "needsRetranslation": true
     },
     {
       "title": "Impiegata/o del Front/Back Office (m/f/d)",
@@ -817,7 +818,7 @@
     },
     {
       "title": "Servicetechniker/in Öl - Region Zug und Luzern (m/w/d) | Auch Quereinsteiger willkommen",
-      "slug": "tecnico-di-assistenza-olio-svizzera-centrale-m-f-d-hoval-zentralschweiz",
+      "slug": "tecnico-di-assistenza-olio-svizzera-centrale-m-f-d-hoval-feldmeilen",
       "url": "https://www.hoval.it/it_IT/job/4004",
       "applyUrl": "https://recruitingapp-2710.umantis.com/Vacancies/4004/Application/New/1?DesignID=00&lang=ita",
       "company": "Hoval",
@@ -851,7 +852,7 @@
         "fr": "Pour renforcer notre équipe de service en Suisse centrale, nous vous recherchons !\n\nEn tant que leader technologique, Hoval inspire depuis des décennies des solutions de systèmes révolutionnaires pour le chauffage et la climatisation. Afin d'offrir nos nombreux services à nos clients, nous avons besoin de personnalités motivées qui utilisent leurs connaissances de manière ciblée.\nVous aimez travailler de manière indépendante, relever activement les défis et vouloir se développer professionnellement ? Alors nous avons hâte de vous rencontrer.\nVos activités:\n\n• Remise en état des chauffe-huiles Hoval\n\n• Services d ' entretien\n\n• Conseils clients sur la vente de contrats de service et de pièces détachées\n\n• Pikettdienst, classification en consultation avec l'équipe\n\n• Les missions sont principalement en Suisse centrale depuis le lieu de résidence\nVotre profil:\n\n• Formation technique terminée, par exemple en tant qu'installateur de chauffage, balayeur de cheminée, ingénieur mécatronique automobile ou mécanicien de machines agricoles ou similaire\n\n• Un degré élevé d'indépendance dans l'exécution des travaux\n\n• Profitez d'un contact client actif\n\n• Résilience et manières agréables\n\n• Profitez d'une activité de voyage élevée\nNous vous offrons:\n\n• Activité responsable et variée\n\n• Une équipe collégiale et ouverte d'esprit\n\n• Prestations sociales attractives et système à prestations définies\n\n• Formation fondée sur les besoins et formation continue\n\n• Des outils modernes comme les véhicules d'affaires, les ordinateurs portables, les smartphones, etc.\n\nQue vous ayez déjà de l'expérience dans l'environnement de service ou que vous soyez issu d'un domaine technique professionnel : Chez Hoval, des défis passionnants, une équipe forte et des possibilités de développement attrayantes vous attendent. Nous sommes impatients de vous connaître et de recevoir votre demande en ligne complète.\n\nHoval AG\nRecrutement, Natascia Esposito (assistante RH)\nGénéral Wille-Str. 201, 8706 Kilométrage\nTéléphone +41 (44) 925 62 19"
       },
       "slugByLocale": {
-        "it": "tecnico-di-assistenza-olio-svizzera-centrale-m-f-d-hoval-zentralschweiz",
+        "it": "tecnico-di-assistenza-olio-svizzera-centrale-m-f-d-hoval-feldmeilen",
         "en": "service-technician-oil-central-switzerland-m-f-d-hoval-zentralschweiz",
         "de": "servicetechniker-in-ol-luzern-und-umgebung-m-w-d-auch-quereinsteiger-willkommen-hoval-feldmeilen",
         "fr": "technicien-ne-sav-petrole-suisse-centrale-h-f-d-hoval-zentralschweiz"
@@ -881,7 +882,8 @@
           "servicetechniker-in-ol-zentralschweiz-m-w-d-auch-quereinsteiger-willkommen-hoval-zentralschweiz",
           "servicetechniker-in-ol-luzern-und-umgebung-m-w-d-auch-quereinsteiger-willkommen-hoval-zentralschweiz",
           "servicetechniker-in-ol-luzern-und-umgebung-m-w-d-auch-quereinsteiger-willkommen-hoval-feldmeilen",
-          "servicetechniker-in-ol-region-zug-und-luzern-m-w-d-auch-quereinsteiger-willkommen-hoval-feldmeilen"
+          "servicetechniker-in-ol-region-zug-und-luzern-m-w-d-auch-quereinsteiger-willkommen-hoval-feldmeilen",
+          "tecnico-di-assistenza-olio-svizzera-centrale-m-f-d-hoval-zentralschweiz"
         ],
         "en": [
           "service-technician-ol-zentralschweiz-m-w-d-hoval-zentralschweiz",
@@ -904,7 +906,8 @@
         "servicetechniker-in-ol-zentralschweiz-m-w-d-auch-quereinsteiger-willkommen-hoval-zentralschweiz",
         "servicetechniker-in-ol-luzern-und-umgebung-m-w-d-auch-quereinsteiger-willkommen-hoval-zentralschweiz",
         "servicetechniker-in-ol-luzern-und-umgebung-m-w-d-auch-quereinsteiger-willkommen-hoval-feldmeilen",
-        "servicetechniker-in-ol-region-zug-und-luzern-m-w-d-auch-quereinsteiger-willkommen-hoval-feldmeilen"
+        "servicetechniker-in-ol-region-zug-und-luzern-m-w-d-auch-quereinsteiger-willkommen-hoval-feldmeilen",
+        "tecnico-di-assistenza-olio-svizzera-centrale-m-f-d-hoval-zentralschweiz"
       ],
       "postalCode": "8001",
       "streetAddress": "Feldmeilen",
@@ -916,7 +919,7 @@
     },
     {
       "title": "Servicetechniker/in Öl / Biomasse - Rapperswil / Sargans (m/w/d)",
-      "slug": "tecnico-a-di-servizio-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil",
+      "slug": "tecnico-a-di-servizio-olio-biomassa-rapperswil-sargans-m-f-d-hoval-wil",
       "url": "https://www.hoval.it/it_IT/job/4074",
       "applyUrl": "https://recruitingapp-2710.umantis.com/Vacancies/4074/Application/New/1?DesignID=00&lang=ita",
       "company": "Hoval",
@@ -952,7 +955,7 @@
         "fr": "Pour renforcer notre équipe de service à Rapperswil / Sargans nous sommes à votre recherche!\n\nEn tant que leader technologique, Hoval inspire depuis des décennies des solutions de systèmes révolutionnaires pour le chauffage et la climatisation. Pour pouvoir offrir nos nombreux services à nos clients, nous avons besoin de personnalités motivées qui utilisent leurs connaissances de manière ciblée.\nVous apportez la compréhension technique, comme travailler de manière indépendante et voulez développer professionnellement? Alors tu as raison avec nous.\n\nVos activités:\n• Remise en état des chauffe-huile Hoval\n\n• Services d ' entretien\n\n• Conseils clients sur la vente de contrats de service et de pièces détachées\n\n• Pikettdienst, classement en consultation avec l'équipe\n\n• Les missions sont du lieu de résidence principalement à Rapperswil / Sargans\nVotre profil:\n• Formation technique terminée, par exemple en tant qu'installateur de chauffage, balayeur de cheminée, ingénieur mécatronique automobile ou mécanicien de machines agricoles ou similaire\n\n• Un degré élevé d'indépendance dans l'exécution des travaux\n\n• Profitez d'un contact client actif\n\n• Résilience et manières agréables\n\n• Profitez d'une activité de voyage élevée\nNous vous offrons:\n• Activité responsable et variée\n\n• Une équipe collaborative et ouverte d'esprit\n\n• Prestations sociales attractives et système à prestations définies\n\n• Formation fondée sur les besoins et formation continue\n\n• Équipement de travail moderne tel que véhicule d'affaires, ordinateur portable, smartphone, etc.\nChez Hoval, des défis passionnants, une équipe forte et des possibilités de développement attrayantes vous attendent.\nNous sommes impatients de vous connaître et de recevoir votre demande en ligne complète.\n\nHoval AG\nRecrutement, Natascia Esposito (assistante RH)\nGénéral Wille-Str. 201, 8706 Kilométrage\nTéléphone +41 (44) 925 62 19"
       },
       "slugByLocale": {
-        "it": "tecnico-a-di-servizio-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil",
+        "it": "tecnico-a-di-servizio-olio-biomassa-rapperswil-sargans-m-f-d-hoval-wil",
         "en": "service-technician-oil-biomass-rapperswil-sargans-m-f-d-hoval-wil",
         "de": "servicetechniker-in-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil",
         "fr": "technicien-ne-de-service-mazout-biomasse-rapperswil-sargans-h-f-d-hoval-wil"
@@ -987,11 +990,13 @@
           "servicetechniker-in-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil"
         ],
         "it": [
-          "servicetechniker-in-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil"
+          "servicetechniker-in-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil",
+          "tecnico-a-di-servizio-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil"
         ]
       },
       "previousSlugs": [
-        "servicetechniker-in-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil"
+        "servicetechniker-in-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil",
+        "tecnico-a-di-servizio-ol-biomasse-rapperswil-sargans-m-w-d-hoval-wil"
       ],
       "sourceIdentity": "url:https://www.hoval.it/it_it/job/4074"
     },
@@ -1157,7 +1162,8 @@
       "previousSlugs": [
         "technicien-ne-de-service-gaz-mazout-region-vaud-m-f-d-hoval-crissier"
       ],
-      "sourceIdentity": "url:https://www.hoval.it/it_it/job/4031"
+      "sourceIdentity": "url:https://www.hoval.it/it_it/job/4031",
+      "needsRetranslation": true
     },
     {
       "title": "Technicien/ne de service PAC - Valais/Riviera vaudoise (m/f/d)",
@@ -1323,7 +1329,8 @@
       "previousSlugs": [
         "technicien-ne-de-vente-interne-m-f-d-hoval-crissier"
       ],
-      "sourceIdentity": "url:https://www.hoval.it/it_it/job/4087"
+      "sourceIdentity": "url:https://www.hoval.it/it_it/job/4087",
+      "needsRetranslation": true
     },
     {
       "title": "Tecnico di servizio per impianti di riscaldamento energie rinnovabili (m/f/d)",

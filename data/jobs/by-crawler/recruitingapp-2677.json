@@ -1,13 +1,13 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-05T21:41:39.842Z",
+  "assembledAt": "2026-12-06T14:47:29.369Z",
   "runId": "47571453064",
   "jobs": [
     {
       "id": "recruitingapp-2677-6c562fdc855c",
       "slug": "specialista-corporate-actions-e-recruiting-llb-gruppe-stellen-vaduz-uznach",
       "slugByLocale": {
-        "de": "fachspezialist-in-corporate-actions-recruitingapp-2677-ch",
+        "de": "fachspezialist-in-corporate-actions-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
         "it": "specialista-corporate-actions-e-recruiting-llb-gruppe-stellen-vaduz-uznach",
         "en": "corporate-actions-specialist-e-recruiting-llb-gruppe-stellen-vaduz-uznach",
         "fr": "specialiste-des-operations-sur-titres-e-recruiting-llb-gruppe-stellen-vaduz-uznach"
@@ -63,6 +63,9 @@
           "fachspezialist-in-corporate-actions-recruitingapp-2677-ch"
         ],
         "fr": [
+          "fachspezialist-in-corporate-actions-recruitingapp-2677-ch"
+        ],
+        "de": [
           "fachspezialist-in-corporate-actions-recruitingapp-2677-ch"
         ]
       },
@@ -176,7 +179,7 @@
       "id": "recruitingapp-2677-b1e84cb2af91",
       "slug": "valutatore-trice-immobiliare-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
       "slugByLocale": {
-        "de": "immobilienbewerter-in-recruitingapp-2677-ch",
+        "de": "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
         "it": "valutatore-trice-immobiliare-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
         "en": "real-estate-valuer-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach",
         "fr": "evaluateur-trice-immobilier-ere-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
@@ -235,6 +238,9 @@
         ],
         "fr": [
           "immobilienbewerter-in-e-recruiting-llb-gruppe-stellen-vaduz-oder-uznach"
+        ],
+        "de": [
+          "immobilienbewerter-in-recruitingapp-2677-ch"
         ]
       },
       "firstSeenAt": "2026-11-25T21:21:34.826Z",
@@ -259,12 +265,12 @@
     },
     {
       "id": "recruitingapp-2677-964bf0b0da88",
-      "slug": "plattform-engineer-banking-operations-recruitingapp-2677-ch",
+      "slug": "plattform-ingegnere-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich",
       "slugByLocale": {
-        "de": "plattform-engineer-banking-operations-recruitingapp-2677-ch",
-        "it": "plattform-engineer-banking-operations-recruitingapp-2677-ch",
-        "en": "plattform-engineer-banking-operations-recruitingapp-2677-ch",
-        "fr": "plattform-engineer-banking-operations-recruitingapp-2677-ch"
+        "de": "plattform-engineer-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich",
+        "it": "plattform-ingegnere-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich",
+        "en": "platform-engineer-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich",
+        "fr": "plattform-ingenieur-banking-operations-e-recruiting-llb-gruppe-stellen-eschen-oder-zurich"
       },
       "company": "E-Recruiting LLB-Gruppe Stellen",
       "companyKey": "recruitingapp-2677",
@@ -324,7 +330,25 @@
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:41:00.204Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "plattform-engineer-banking-operations-recruitingapp-2677-ch"
+        ],
+        "en": [
+          "plattform-engineer-banking-operations-recruitingapp-2677-ch"
+        ],
+        "de": [
+          "plattform-engineer-banking-operations-recruitingapp-2677-ch"
+        ],
+        "fr": [
+          "plattform-engineer-banking-operations-recruitingapp-2677-ch"
+        ]
+      },
+      "previousSlugs": [
+        "plattform-engineer-banking-operations-recruitingapp-2677-ch"
+      ]
     },
     {
       "id": "recruitingapp-2677-53ea76f7de87",

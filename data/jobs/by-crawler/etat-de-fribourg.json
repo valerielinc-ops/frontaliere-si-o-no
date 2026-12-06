@@ -1,6 +1,6 @@
 {
   "crawlerKey": "etat-de-fribourg",
-  "assembledAt": "2026-12-05T22:12:27.081Z",
+  "assembledAt": "2026-12-06T14:26:14.917Z",
   "runId": "47571973469",
   "jobs": [
     {
@@ -353,7 +353,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:12:15.487Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-45332515c92c",
@@ -570,7 +571,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:12:14.151Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-b89e1231afb4",
@@ -823,7 +825,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:12:12.148Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-336f7c47a9eb",
@@ -1081,7 +1084,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T22:12:10.134Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-8456766a4201",
@@ -1259,7 +1263,8 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:12:08.759Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-86ca161a73b2",
@@ -1350,7 +1355,8 @@
       "streetAddress": "Mont-Vully",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:12:08.088Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-a3207f948b87",
@@ -1437,7 +1443,8 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:12:07.413Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-f60a381f1030",
@@ -1524,7 +1531,8 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:12:06.742Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-b07112712cc9",
@@ -2335,7 +2343,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T22:12:00.566Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-c61bdbbd7b82",
@@ -2607,7 +2616,8 @@
       "streetAddress": "Morat",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:11:58.538Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-bfaff1a47132",
@@ -2694,7 +2704,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T22:11:57.856Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-fc5a8c4c06fb",
@@ -3805,7 +3816,8 @@
       "streetAddress": "Granges-Paccot",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:11:49.685Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-86a352c729e1",
@@ -4072,7 +4084,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:11:47.659Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-98be487deb07",
@@ -5248,7 +5261,8 @@
       "streetAddress": "Hauterive (FR)",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:11:38.884Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-60195d09e00b",
@@ -5429,7 +5443,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:11:37.526Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-b8a12f8f0ce1",
@@ -6312,7 +6327,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:11:30.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-49f07b191144",
@@ -7020,7 +7036,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T22:11:25.182Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-5558033d0be6",
@@ -7824,7 +7841,8 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:11:19.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-273990c0e691",
@@ -8380,7 +8398,8 @@
       "streetAddress": "Romont",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:11:14.987Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-d456fa64b752",
@@ -8473,7 +8492,8 @@
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:11:14.283Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-83ca643fb83d",
@@ -8651,7 +8671,8 @@
       "streetAddress": "Romont",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:11:12.937Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-c7c67acb5dcb",
@@ -8833,7 +8854,7 @@
       "slugByLocale": {
         "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-7319b7",
         "en": "administrative-staff-etat-de-fribourg-granges-paccot",
-        "de": "verwaltungsangestellte-r-etat-de-fribourg-ch",
+        "de": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
         "fr": "personnel-administratif-etat-de-fribourg-granges-paccot"
       },
       "company": "Etat de Fribourg",
@@ -8882,7 +8903,7 @@
       "pensum": "95-100%",
       "previousSlugsByLocale": {
         "de": [
-          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
+          "verwaltungsangestellte-r-etat-de-fribourg-ch"
         ],
         "it": [
           "verwaltungsangestellte-r-etat-de-fribourg-ch",
@@ -9112,7 +9133,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:11:09.388Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-7e8035a33e0d",
@@ -9558,7 +9580,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:11:05.929Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-52000e039936",
@@ -9736,7 +9759,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:11:04.588Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-bdd4be376c18",
@@ -10269,7 +10293,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T22:11:00.579Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-702e1ebb9dd4",
@@ -10358,7 +10383,8 @@
       "addressRegion": "FR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T22:10:59.899Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-87c16c714987",
@@ -10900,7 +10926,7 @@
       "slugByLocale": {
         "it": "personale-amministrativo-etat-de-fribourg-granges-paccot-751cec",
         "en": "administrative-staff-etat-de-fribourg-granges-paccot",
-        "de": "verwaltungsangestellte-r-etat-de-fribourg-ch",
+        "de": "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
         "fr": "personnel-administratif-etat-de-fribourg-granges-paccot"
       },
       "company": "Etat de Fribourg",
@@ -10949,7 +10975,7 @@
       "pensum": "95-100%",
       "previousSlugsByLocale": {
         "de": [
-          "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot"
+          "verwaltungsangestellte-r-etat-de-fribourg-ch"
         ],
         "it": [
           "verwaltungsangestellte-r-etat-de-fribourg-ch-2",
@@ -10966,7 +10992,8 @@
       "previousSlugs": [
         "verwaltungsangestellte-r-etat-de-fribourg-ch-2",
         "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot",
-        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-0bc267d5f8"
+        "verwaltungsangestellte-r-etat-de-fribourg-granges-paccot-0bc267d5f8",
+        "verwaltungsangestellte-r-etat-de-fribourg-ch"
       ],
       "firstSeenAt": "2026-07-23T22:26:45.948Z",
       "salaryMin": 68500,

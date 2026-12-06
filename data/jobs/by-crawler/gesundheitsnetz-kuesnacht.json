@@ -1,6 +1,6 @@
 {
   "crawlerKey": "gesundheitsnetz-kuesnacht",
-  "assembledAt": "2026-12-05T21:57:49.083Z",
+  "assembledAt": "2026-12-06T14:29:09.049Z",
   "runId": "47571665559",
   "jobs": [
     {
@@ -194,7 +194,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:57:42.144Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitsnetz-kuesnacht-2198cc503551",
@@ -765,7 +766,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:57:39.437Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitsnetz-kuesnacht-6960f0406320",
@@ -851,7 +853,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:57:38.984Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitsnetz-kuesnacht-6b72e33594c3",
@@ -1344,7 +1347,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:57:35.907Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitsnetz-kuesnacht-8ca654b7f08c",
@@ -1706,7 +1710,7 @@
       "slugByLocale": {
         "it": "apprendistato-come-assistent-in-gesundheit-e-soziales-afp-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
         "en": "apprenticeship-as-health-and-social-assistant-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
-        "de": "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
+        "de": "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht",
         "fr": "apprentissage-comme-assistante-sociale-et-de-sante-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht"
       },
       "company": "Gesundheitsnetz Küsnacht AG",
@@ -1780,7 +1784,7 @@
         ],
         "de": [
           "motivierte-r-assistent-in-gesundheit-und-soziales-gesundheitsnetz-kuesnacht-kusnacht",
-          "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kuesnacht"
+          "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht"
         ],
         "fr": [
           "lehrstelle-als-assistent-in-gesundheit-und-soziales-eba-2027-gesundheitsnetz-kusnacht-ag-kusnacht",
@@ -1804,7 +1808,8 @@
       "streetAddress": "Küsnacht",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:57:33.641Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "gesundheitsnetz-kuesnacht-475b4b57c6de",

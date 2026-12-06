@@ -1,6 +1,6 @@
 {
   "crawlerKey": "citta-di-mendrisio",
-  "assembledAt": "2026-12-05T21:28:49.543Z",
+  "assembledAt": "2026-12-06T14:21:56.117Z",
   "runId": "47570651277",
   "jobs": [
     {
@@ -107,9 +107,9 @@
       "slug": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
       "slugByLocale": {
         "it": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
-        "en": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
-        "de": "apprendista-afc-operatore-trice-informatico-a-mendrisio",
-        "fr": "apprendista-afc-operatore-trice-informatico-a-mendrisio"
+        "en": "apprentice-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-afc-operatore-trice-informatico-a-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
@@ -153,19 +153,24 @@
           "apprendista-afc-operatore-informatico-mendrisio"
         ],
         "en": [
-          "apprendista-afc-operatore-informatico-mendrisio"
+          "apprendista-afc-operatore-informatico-mendrisio",
+          "apprendista-afc-operatore-trice-informatico-a-mendrisio"
         ],
         "de": [
-          "apprendista-afc-operatore-informatico-mendrisio"
+          "apprendista-afc-operatore-informatico-mendrisio",
+          "apprendista-afc-operatore-trice-informatico-a-mendrisio"
         ],
         "fr": [
-          "apprendista-afc-operatore-informatico-mendrisio"
+          "apprendista-afc-operatore-informatico-mendrisio",
+          "apprendista-afc-operatore-trice-informatico-a-mendrisio"
         ]
       },
       "previousSlugs": [
-        "apprendista-afc-operatore-informatico-mendrisio"
+        "apprendista-afc-operatore-informatico-mendrisio",
+        "apprendista-afc-operatore-trice-informatico-a-mendrisio"
       ],
-      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=c0f7e46e-5597-4f4e-98fb-813ff4249354"
+      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=c0f7e46e-5597-4f4e-98fb-813ff4249354",
+      "needsRetranslation": true
     },
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=e1621104-771a-475a-be31-d834c7ff772b",
@@ -268,9 +273,9 @@
         "de": "Stagist 52 Wochen",
         "fr": "Stagiaire 52 semaines"
       },
-      "slug": "stagista-52-settimane-mendrisio",
+      "slug": "stagista-52-settimane-citta-di-mendrisio-mendrisio",
       "slugByLocale": {
-        "it": "stagista-52-settimane-mendrisio",
+        "it": "stagista-52-settimane-citta-di-mendrisio-mendrisio",
         "en": "stagist-52-weeks-citta-di-mendrisio-mendrisio",
         "de": "stagist-52-wochen-citta-di-mendrisio-mendrisio",
         "fr": "stagiaire-52-semaines-citta-di-mendrisio-mendrisio"
@@ -314,10 +319,10 @@
       "firstSeenAt": "2026-10-30T09:49:09.896Z",
       "previousSlugsByLocale": {
         "it": [
-          "stagista-52-settimane-citta-di-mendrisio-mendrisio",
           "stagist-52-weeks-citta-di-mendrisio-mendrisio",
           "stagist-52-wochen-citta-di-mendrisio-mendrisio",
-          "stagiaire-52-semaines-citta-di-mendrisio-mendrisio"
+          "stagiaire-52-semaines-citta-di-mendrisio-mendrisio",
+          "stagista-52-settimane-mendrisio"
         ],
         "en": [
           "stagista-52-settimane-mendrisio"
@@ -330,11 +335,12 @@
         ]
       },
       "previousSlugs": [
-        "stagista-52-settimane-citta-di-mendrisio-mendrisio",
         "stagist-52-weeks-citta-di-mendrisio-mendrisio",
         "stagist-52-wochen-citta-di-mendrisio-mendrisio",
-        "stagiaire-52-semaines-citta-di-mendrisio-mendrisio"
-      ]
+        "stagiaire-52-semaines-citta-di-mendrisio-mendrisio",
+        "stagista-52-settimane-mendrisio"
+      ],
+      "needsRetranslation": true
     },
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=95457070-9745-4dcf-9ebc-01be0cdc7d60",
@@ -361,9 +367,9 @@
       "slug": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
       "slugByLocale": {
         "it": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
-        "en": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
-        "de": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio",
-        "fr": "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
+        "en": "apprentice-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-cfp-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
@@ -402,7 +408,22 @@
       "firstSeenAt": "2026-10-30T09:49:09.918Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=95457070-9745-4dcf-9ebc-01be0cdc7d60"
+      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=95457070-9745-4dcf-9ebc-01be0cdc7d60",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
+        ],
+        "de": [
+          "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
+        ],
+        "fr": [
+          "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
+        ]
+      },
+      "previousSlugs": [
+        "apprendista-cfp-giardiniere-a-paesaggista-mendrisio"
+      ]
     },
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=627aaded-aa6b-412f-b0f0-623465895e51",
@@ -429,9 +450,9 @@
       "slug": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
       "slugByLocale": {
         "it": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
-        "en": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
-        "de": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio",
-        "fr": "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
+        "en": "apprentice-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-afc-elettricista-per-reti-di-distribuzione-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
@@ -470,7 +491,22 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-27T09:18:16.416Z",
-      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=627aaded-aa6b-412f-b0f0-623465895e51"
+      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=627aaded-aa6b-412f-b0f0-623465895e51",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "en": [
+          "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
+        ],
+        "de": [
+          "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
+        ],
+        "fr": [
+          "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
+        ]
+      },
+      "previousSlugs": [
+        "apprendista-afc-elettricista-per-reti-di-distribuzione-mendrisio"
+      ]
     },
     {
       "url": "https://mendrisio.ch/downloadConcorsiPdf?uuid=f7b9cd9f-87fa-4a61-a44f-0c25b276ff25",
@@ -497,9 +533,9 @@
       "slug": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
       "slugByLocale": {
         "it": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
-        "en": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
-        "de": "apprendista-afc-giardiniere-a-paesaggista-mendrisio",
-        "fr": "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
+        "en": "apprentice-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "de": "lernende-r-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio",
+        "fr": "apprenti-e-afc-giardiniere-a-paesaggista-citta-di-mendrisio-mendrisio"
       },
       "sourceLang": "it",
       "category": "apprenticeship",
@@ -543,19 +579,24 @@
           "apprendista-afc-giardiniere-paesaggista-mendrisio"
         ],
         "en": [
-          "apprendista-afc-giardiniere-paesaggista-mendrisio"
+          "apprendista-afc-giardiniere-paesaggista-mendrisio",
+          "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
         ],
         "de": [
-          "apprendista-afc-giardiniere-paesaggista-mendrisio"
+          "apprendista-afc-giardiniere-paesaggista-mendrisio",
+          "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
         ],
         "fr": [
-          "apprendista-afc-giardiniere-paesaggista-mendrisio"
+          "apprendista-afc-giardiniere-paesaggista-mendrisio",
+          "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
         ]
       },
       "previousSlugs": [
-        "apprendista-afc-giardiniere-paesaggista-mendrisio"
+        "apprendista-afc-giardiniere-paesaggista-mendrisio",
+        "apprendista-afc-giardiniere-a-paesaggista-mendrisio"
       ],
-      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=f7b9cd9f-87fa-4a61-a44f-0c25b276ff25"
+      "sourceIdentity": "url:https://mendrisio.ch/downloadconcorsipdf?uuid=f7b9cd9f-87fa-4a61-a44f-0c25b276ff25",
+      "needsRetranslation": true
     }
   ]
 }

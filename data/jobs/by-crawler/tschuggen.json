@@ -1,6 +1,6 @@
 {
   "crawlerKey": "tschuggen",
-  "assembledAt": "2026-12-05T21:48:27.125Z",
+  "assembledAt": "2026-12-06T14:57:31.479Z",
   "runId": "47571554004",
   "jobs": [
     {
@@ -457,7 +457,7 @@
       "slugByLocale": {
         "it": "dipendente-dell-ufficio-in-occupazione-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "office-employee-in-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "employe-de-bureau-in-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -516,6 +516,9 @@
         ],
         "fr": [
           "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+        ],
+        "de": [
+          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch"
         ]
       },
       "firstSeenAt": "2026-11-23T21:22:33.775Z",
@@ -621,7 +624,8 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:48:11.326Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tschuggen-1f63b6f48e4a",
@@ -1339,7 +1343,8 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:48:04.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "tschuggen-2c0bb92cff6a",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "etat-de-vaud",
-  "assembledAt": "2026-12-05T22:08:09.856Z",
+  "assembledAt": "2026-12-06T14:27:36.610Z",
   "runId": "47571973469",
   "jobs": [
     {
@@ -84,7 +84,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T22:07:29.113Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6164",
@@ -503,7 +504,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:07:26.899Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6196",
@@ -587,9 +589,9 @@
     },
     {
       "id": "etat-de-vaud-6239",
-      "slug": "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+      "slug": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
-        "it": "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
+        "it": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
         "de": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
         "fr": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
@@ -638,12 +640,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
-        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2",
+        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2"
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne-2",
+          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-07-05T11:43:20.041Z",
@@ -745,7 +749,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:07:25.594Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6204",
@@ -1000,7 +1005,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T22:07:24.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6214",
@@ -1166,7 +1172,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T22:07:23.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6184",
@@ -1332,87 +1339,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "etat-de-vaud-6223",
-      "slug": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-      "slugByLocale": {
-        "it": "gestore-di-file-specializzato-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "en": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
-        "de": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
-        "fr": "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
-      },
-      "company": "État de Vaud (Administration cantonale vaudoise)",
-      "companyKey": "etat-de-vaud",
-      "companyDomain": "vd.ch",
-      "title": "Gestionnaire de dossiers spécialisés",
-      "titleByLocale": {
-        "it": "Gestore di file specializzato",
-        "en": "Specialist File Manager",
-        "de": "Spezialisierter Dateimanager",
-        "fr": "Gestionnaire de dossiers spécialisés"
-      },
-      "description": "Rejoignez une petite équipe dynamique au cœur de l’évaluation du système scolaire vaudois. Au sein de l’unité « Évaluation élèves et système scolaire » de la Direction pédagogique, vous contribuez à l’organisation de dispositifs cantonaux emblématiques tels que les épreuves cantonales de référence (ECR), l’examen de certificat ou encore les procédures d’admission dans la scolarité obligatoire. Véritable pivot administratif et organisationnel de l’unité, vous coordonnez de multiples activités, assurez le suivi de dossiers variés et soutenez l’équipe dans la conduite de ses projets. Vous bénéficiez d’un environnement de travail collaboratif, de responsabilités diversifiées et d’une large place laissée à l’initiative et au sens de l’organisation.\n\n• Organiser, coordonner et assurer de manière autonome la gestion et le suivi des dossiers confiés en lien avec les domaines d’activités de l’unité Évaluation élèves et système scolaire (EVAL) et veiller à leur bonne exécution.\n• Assister le responsable d’unité dans l’organisation et la réalisation de ses activités, ainsi que les collaboratrices et collaborateurs pédagogiques de l’unité dans l’accomplissement de leurs tâches du domaine administratif.\n• Prendre en charge de manière autonome la gestion et le suivi de dossiers spécifiques.\n• Collaborer et contribuer à la gestion RH du personnel de l’unité EVAL et des membres du corps enseignant mandatés par la Direction pédagogique.\n• Contribuer au développement de l’unité EVAL sur le plan administratif, notamment à l’amélioration des méthodes et des procédures mises en œuvre dans son domaine d’activité. Pour de plus amples renseignements, veuillez consulter le cahier des charges en cliquant ICI . Vous avez des questions, Monsieur Philippe Linder, Responsable d’unité, Unité évaluation élèves et système scolaire (EVAL), se tient volontiers à votre disposition au 021 316 32 69.\n\n• CFC d’employée ou employé de commerce ou titre jugé équivalent exigé ;\n• Brevet d’assistante ou assistant de direction souhaité ;\n• 10 ans de pratique professionnelle dans le domaine du secrétariat de gestion ;\n• Autonomie, compréhension du cadre dans lequel évoluer, rapidité, rigueur, adaptabilité aux situations, souplesse dans l’organisation de son temps de travail, précision et discrétion;\n• Prise d’initiative, proactivité, force de proposition ;\n• Sens du contact et du service aux usagers ;\n• Sens des responsabilités et éthique du service public, capacité d’adaptation et flexibilité, écoute et communication.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch.",
-      "descriptionByLocale": {
-        "it": "Unisciti a una piccola squadra dinamica nel cuore della valutazione del sistema scolastico Vaud. Nell'ambito dell'unità di valutazione e di sistema scolastico della direzione pedagogica, contribuisce all'organizzazione di arrangiamenti cantonali emblematici come i test cantonali di riferimento (ECR), l'esame dei certificati o le procedure di ammissione all'istruzione obbligatoria. Un vero hub amministrativo e organizzativo dell'unità, coordina molteplici attività, monitora vari file e supporta il team nella conduzione dei suoi progetti. Si beneficia di un ambiente di lavoro collaborativo, di diverse responsabilità e di un ampio spazio per iniziativa e organizzazione.\n\n• Organizzare, coordinare e monitorare in modo indipendente i file affidati in relazione alle aree di attività dell'Unità di Valutazione e Sistema scolastico degli studenti (EVAL) e garantire la loro corretta attuazione.\n• Assistere il responsabile dell'unità nell'organizzazione e nell'attuazione delle sue attività, nonché il personale docente dell'unità nello svolgimento dei loro compiti amministrativi.\n• Gestire e monitorare i file specifici in modo indipendente.\n• Collaborare e contribuire alla gestione delle risorse umane del personale dell'Unità EVAL e dei docenti incaricati dalla Direzione Pedagogica.\n• contribuire allo sviluppo dell'unità EVAL a livello amministrativo, in particolare al miglioramento dei metodi e delle procedure attuate nel suo campo di attività. Per ulteriori informazioni, consultare le specifiche cliccando QUI . Ha domande, il signor Philippe Linder, capo unità, unità di valutazione degli studenti e sistema scolastico (EVAL), è felice di essere a vostra disposizione al 021 316 32 69.\n\n• dipendente SWC o dipendente commerciale o titolo equivalente richiesto;\n• Brevetto di assistente o assistente di gestione desiderato;\n• 10 anni di pratica professionale nel segretariato di gestione;\n• Autonomia, comprensione del quadro in cui evolversi, velocità, rigore, adattabilità alle situazioni, flessibilità nell'organizzazione del tempo di lavoro, precisione e discrezione;\n• Iniziativa, proattività, forza della proposta;\n• Un senso di contatto e di servizio agli utenti;\n• Responsabilità etica del servizio pubblico, adattabilità e flessibilità, ascolto e comunicazione.\n\nPosizione nell'Amministrazione cantonale di Vaud (Stato di Vaud), Svizzera. Applicazione online sul portale di carriera ufficiale offre-emploi.vd.ch.",
-        "en": "Join a small dynamic team at the heart of the evaluation of the Vaud school system. Within the Student Assessment and School System Unit of the Pedagogical Directorate, you contribute to the organisation of emblematic cantonal arrangements such as the cantonal reference tests (ECR), the examination of certificates or the procedures for admission to compulsory education. A true administrative and organizational hub of the unit, you coordinate multiple activities, monitor various files and support the team in the conduct of its projects. You benefit from a collaborative working environment, diverse responsibilities and a wide space for initiative and organisation.\n\n• Organize, coordinate and independently manage and monitor the files entrusted in relation to the areas of activity of the Student Assessment and School System (EVAL) Unit and ensure their proper implementation.\n• Assist the unit manager in the organisation and implementation of his activities, as well as the unit's teaching staff in carrying out their administrative tasks.\n• Manage and track specific files independently.\n• Collaborate and contribute to the HR management of EVAL Unit staff and faculty members mandated by the Pedagogical Directorate.\n• To contribute to the development of the EVAL Unit at the administrative level, in particular to the improvement of the methods and procedures implemented in its field of activity. For more information, please consult the specifications by clicking HERE . You have questions, Mr Philippe Linder, Head of Unit, Student Assessment Unit and School System (EVAL), is happy to be at your disposal at 021 316 32 69.\n\n• SWC employee or trade employee or equivalent title required;\n• Patent of assistant or assistant of management desired;\n• 10 years of professional practice in the management secretariat;\n• Autonomy, understanding the framework within which to evolve, speed, rigour, adaptability to situations, flexibility in the organization of working time, precision and discretion;\n• Initiative, proactivity, proposal strength;\n• A sense of contact and service to users;\n• Public service responsibilities and ethics, adaptability and flexibility, listening and communication.\n\nPosition in the Cantonal Administration of Vaud (State of Vaud), Switzerland. Online application on the official career portal offers-emploi.vd.ch.",
-        "de": "Schließen Sie sich einem kleinen dynamischen Team an, das im Mittelpunkt der Bewertung des Waadt-Schulsystems steht. Innerhalb der Student Assessment and School System Unit der Pädagogischen Direktion tragen Sie zur Organisation emblematischer kantonaler Arrangements wie den kantonalen Referenzprüfungen (EKR), der Prüfung von Zertifikaten oder den Verfahren zur Zulassung zur Schulpflicht bei. Als echter administrativer und organisatorischer Knotenpunkt der Einheit koordinieren Sie mehrere Aktivitäten, überwachen verschiedene Dateien und unterstützen das Team bei der Durchführung seiner Projekte. Sie profitieren von einem kollaborativen Arbeitsumfeld, vielfältigen Verantwortlichkeiten und einem breiten Raum für Initiative und Organisation.\n\n• Organisation, Koordinierung und unabhängige Verwaltung und Überwachung der anvertrauten Dateien in Bezug auf die Tätigkeitsbereiche der Einheit Student Assessment and School System (EVAL) und Gewährleistung ihrer ordnungsgemäßen Umsetzung.\n• Unterstützung des Referatsleiters bei der Organisation und Durchführung seiner Tätigkeiten sowie des Lehrpersonals des Referats bei der Wahrnehmung ihrer Verwaltungsaufgaben.\n• Verwalten und verfolgen Sie bestimmte Dateien unabhängig.\n• Arbeiten Sie zusammen und tragen Sie zum HR-Management der Mitarbeiter der EVAL-Einheit und der von der Pädagogischen Direktion beauftragten Fakultätsmitglieder bei.\n• Beitrag zur Entwicklung der EVAL-Stelle auf Verwaltungsebene, insbesondere zur Verbesserung der in ihrem Tätigkeitsbereich angewandten Methoden und Verfahren. Für weitere Informationen konsultieren Sie bitte die Spezifikationen, indem Sie HIER klicken. Sie haben Fragen, Herr Philippe Linder, Referatsleiter, Student Assessment Unit and School System (EVAL), steht Ihnen gerne unter 021 316 32 69 zur Verfügung.\n\n• SWC-Mitarbeiter oder Handelsangestellter oder gleichwertige Titel erforderlich;\n• Patent des Assistenten oder Assistenten des Managements gewünscht;\n• 10 Jahre Berufspraxis im Managementsekretariat;\n• Autonomie, Verständnis des Rahmens, in dem sich entwickeln, Geschwindigkeit, Strenge, Anpassungsfähigkeit an Situationen, Flexibilität bei der Organisation der Arbeitszeit, Präzision und Diskretion;\n• Initiative, Proaktivität, Vorschlagsstärke;\n• Ein Gefühl von Kontakt und Service für die Benutzer;\n• Verantwortlichkeiten und Ethik des öffentlichen Dienstes, Anpassungsfähigkeit und Flexibilität, Zuhören und Kommunikation.\n\nFunktion in der kantonalen Verwaltung Waadt (Staat Waadt), Schweiz. Online-Bewerbung auf dem offiziellen Karriereportal offers-emploi.vd.ch.",
-        "fr": "Rejoignez une petite équipe dynamique au cœur de l’évaluation du système scolaire vaudois. Au sein de l’unité « Évaluation élèves et système scolaire » de la Direction pédagogique, vous contribuez à l’organisation de dispositifs cantonaux emblématiques tels que les épreuves cantonales de référence (ECR), l’examen de certificat ou encore les procédures d’admission dans la scolarité obligatoire. Véritable pivot administratif et organisationnel de l’unité, vous coordonnez de multiples activités, assurez le suivi de dossiers variés et soutenez l’équipe dans la conduite de ses projets. Vous bénéficiez d’un environnement de travail collaboratif, de responsabilités diversifiées et d’une large place laissée à l’initiative et au sens de l’organisation.\n\n• Organiser, coordonner et assurer de manière autonome la gestion et le suivi des dossiers confiés en lien avec les domaines d’activités de l’unité Évaluation élèves et système scolaire (EVAL) et veiller à leur bonne exécution.\n• Assister le responsable d’unité dans l’organisation et la réalisation de ses activités, ainsi que les collaboratrices et collaborateurs pédagogiques de l’unité dans l’accomplissement de leurs tâches du domaine administratif.\n• Prendre en charge de manière autonome la gestion et le suivi de dossiers spécifiques.\n• Collaborer et contribuer à la gestion RH du personnel de l’unité EVAL et des membres du corps enseignant mandatés par la Direction pédagogique.\n• Contribuer au développement de l’unité EVAL sur le plan administratif, notamment à l’amélioration des méthodes et des procédures mises en œuvre dans son domaine d’activité. Pour de plus amples renseignements, veuillez consulter le cahier des charges en cliquant ICI . Vous avez des questions, Monsieur Philippe Linder, Responsable d’unité, Unité évaluation élèves et système scolaire (EVAL), se tient volontiers à votre disposition au 021 316 32 69.\n\n• CFC d’employée ou employé de commerce ou titre jugé équivalent exigé ;\n• Brevet d’assistante ou assistant de direction souhaité ;\n• 10 ans de pratique professionnelle dans le domaine du secrétariat de gestion ;\n• Autonomie, compréhension du cadre dans lequel évoluer, rapidité, rigueur, adaptabilité aux situations, souplesse dans l’organisation de son temps de travail, précision et discrétion;\n• Prise d’initiative, proactivité, force de proposition ;\n• Sens du contact et du service aux usagers ;\n• Sens des responsabilités et éthique du service public, capacité d’adaptation et flexibilité, écoute et communication.\n\nPoste au sein de l'Administration cantonale vaudoise (État de Vaud), Suisse. Candidature en ligne sur le portail carrière officiel offres-emploi.vd.ch."
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6223",
-      "source": "État de Vaud Dedicated Parser (Oracle Recruiting Cloud)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:07:22.033Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Place du Château 1",
-      "category": "Amministrazione",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Administration publique / Service public",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://offres-emploi.vd.ch/#fr/sites/CX_1/job/6223",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
-        "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne-2",
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-          "gestionnaire-de-dossiers-specialises-etat-de-vaud-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-07-05T11:43:20.041Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T22:07:22.033Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "etat-de-vaud-6222",
       "slug": "manager-risorse-umane-supporto-amministrativo-e-salari-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
       "slugByLocale": {
@@ -1495,7 +1421,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:07:21.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6211",
@@ -1665,7 +1592,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:07:20.703Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6221",
@@ -1748,7 +1676,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T22:07:20.263Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6224",
@@ -1838,7 +1767,7 @@
         "it": "assistente-contabile-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "accounting-assistant-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "de": "assistent-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "fr": "assistant-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        "fr": "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -1883,14 +1812,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
+        "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne",
+        "assistant-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
         ],
         "fr": [
-          "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
+          "assistant-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-07-05T11:43:20.041Z",
@@ -1909,7 +1839,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T22:07:19.394Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6185",
@@ -2075,7 +2006,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T22:07:18.085Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6230",
@@ -2158,7 +2090,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T22:07:17.655Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6231",
@@ -2241,7 +2174,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T22:07:17.213Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6236",
@@ -2407,7 +2341,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:07:16.349Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6232",
@@ -2656,7 +2591,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T22:07:14.542Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-6254",
@@ -2824,7 +2760,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:07:13.651Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-vaud-5864",

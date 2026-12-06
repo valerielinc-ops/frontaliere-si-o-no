@@ -1,6 +1,6 @@
 {
   "crawlerKey": "weisse-arena",
-  "assembledAt": "2026-12-05T21:42:37.671Z",
+  "assembledAt": "2026-12-06T15:00:00.586Z",
   "runId": "47571063164",
   "jobs": [
     {
@@ -265,7 +265,7 @@
       "slugByLocale": {
         "it": "portiere-notturno-weisse-arena-gruppe-laax",
         "en": "night-porter-weisse-arena-gruppe-laax",
-        "de": "nachtportier-weisse-arena-ch",
+        "de": "nachtportier-weisse-arena-gruppe-laax",
         "fr": "porteur-de-nuit-weisse-arena-gruppe-laax"
       },
       "company": "Weisse Arena Gruppe",
@@ -324,6 +324,9 @@
         ],
         "fr": [
           "nachtportier-weisse-arena-ch"
+        ],
+        "de": [
+          "nachtportier-weisse-arena-ch"
         ]
       },
       "firstSeenAt": "2026-12-03T21:18:55.279Z",
@@ -344,7 +347,8 @@
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:42:30.517Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

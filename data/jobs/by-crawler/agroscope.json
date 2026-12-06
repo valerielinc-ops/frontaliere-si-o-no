@@ -1,6 +1,6 @@
 {
   "crawlerKey": "agroscope",
-  "assembledAt": "2026-12-05T21:30:58.672Z",
+  "assembledAt": "2026-12-06T14:16:58.537Z",
   "runId": "47570651277",
   "jobs": [
     {
@@ -174,7 +174,7 @@
     },
     {
       "title": "Mitarbeiter/-in Pferde",
-      "slug": "addetto-a-ai-cavalli-agroscope-wadenswil",
+      "slug": "addetto-a-ai-cavalli-agroscope-avenches",
       "url": "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-pferde/c0425478-8251-4872-8302-3ce518675a83",
       "applyUrl": "https://career74.sapsf.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=21214",
       "company": "Agroscope",
@@ -211,7 +211,7 @@
         "fr": "façonner la Suisse\n\n## Agroscope\nAvenches, Suisse\n01.03.2027\nPerpétuelle\nJRQ$540-21214\nLes Longs-Prés, 1580 Avenches\n\n## Vous pouvez faire cette contribution\n• Attitude, soins, entraînement, entraînement et présentation des chevaux\n• Formation des apprenants\n• Participation à des projets de recherche\n• Services du soir et du week-end\n\n## Cela les rend uniques.\n• Certificat de compétence (EFZ) en tant que professionnel des équidés; ou Spécialiste des chevaux pour la conduite combinée ou expérience / formation équivalente\n• Intérêt pour la conduite\n• Intérêt pour des solutions innovantes dans l'industrie hippique\n• Permis de conduire de camion - un avantage\n• Connaissance des deux langues officielles\n\n## Mettre au point\nLe groupe Conservation Freiberger et Opération Avenches a un troupeau d'équidés et des infrastructures pour diverses tâches, telles que la conservation des étalons de Freiberger, la réalisation de projets de recherche, le soutien des éleveurs d'équidés dans les travaux d'élevage, ainsi que l'échange de connaissances. Il est responsable des mesures visant à préserver la diversité génétique de la Freibergerrasse.\n\n## Bonne alimentation, environnement sain\nAgroscope est le centre fédéral de compétence pour la recherche dans l'industrie agricole et alimentaire. Les chercheurs effectuent leurs activités dans différents endroits en Suisse. Le siège est Bern-Liebefeld (à partir de 2026 : Posieux FR). Agroscope est situé à l'Eidg. Ministère de l'économie, de l'éducation et de la recherche WBF.\n\n## Nous offrons ceci\nNous sommes attachés au modèle de réussite Suisse et travaillons au profit de la population.\nGrâce à l'égalité des chances, nous développons nos compétences et apportons des perspectives différentes.\nNous soutenons et conseillons nos employés dans le domaine de la santé physique et mentale."
       },
       "slugByLocale": {
-        "it": "addetto-a-ai-cavalli-agroscope-wadenswil",
+        "it": "addetto-a-ai-cavalli-agroscope-avenches",
         "en": "horse-care-staff-agroscope-wadenswil",
         "de": "mitarbeiter-in-pferde-agroscope-avenches",
         "fr": "employe-e-dans-le-domaine-equin-agroscope-wadenswil"
@@ -221,7 +221,8 @@
       "previousSlugsByLocale": {
         "it": [
           "collaboratore-trice-in-pferde-agroscope-avenches",
-          "mitarbeiter-in-pferde-agroscope-wadenswil"
+          "mitarbeiter-in-pferde-agroscope-wadenswil",
+          "addetto-a-ai-cavalli-agroscope-wadenswil"
         ],
         "en": [
           "mitarbeiter-in-pferde-agroscope-wadenswil",
@@ -238,7 +239,8 @@
       "previousSlugs": [
         "mitarbeiter-in-pferde-agroscope-wadenswil",
         "collaboratore-trice-in-pferde-agroscope-avenches",
-        "mitarbeiter-in-pferde-agroscope-avenches"
+        "mitarbeiter-in-pferde-agroscope-avenches",
+        "addetto-a-ai-cavalli-agroscope-wadenswil"
       ],
       "salaryMin": 95500,
       "salaryMax": 159000,
@@ -259,7 +261,8 @@
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-02T14:54:57.041Z"
+      "firstSeenAt": "2026-12-02T14:54:57.041Z",
+      "needsRetranslation": true
     },
     {
       "title": "Hochschulpraktikant/-in Projekt Japankäfer",
@@ -774,7 +777,8 @@
         "hr-business-partner-in-agroscope-posieux",
         "hr-business-partner-in-agroscope-wadenswil"
       ],
-      "city": "Wädenswil"
+      "city": "Wädenswil",
+      "needsRetranslation": true
     },
     {
       "title": "IT-Systemingenieur/-in",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kispi-zurich",
-  "assembledAt": "2026-12-05T21:28:56.327Z",
+  "assembledAt": "2026-12-06T14:36:28.781Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -148,7 +148,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:45.666Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-f2070ffbd437",
@@ -453,7 +454,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:39.662Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-b6c3c992a05c",
@@ -826,7 +828,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:32.656Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-ede2a2aa7d15",
@@ -903,7 +906,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:30.682Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-1a58604068df",
@@ -2192,7 +2196,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:27:57.634Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-8529b2a552df",
@@ -2441,7 +2446,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-24T21:27:51.639Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-a7c8d95e2e4d",
@@ -2527,7 +2533,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:27:49.711Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-8ee5f49744bc",
@@ -3376,7 +3383,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:27:31.794Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-9a4dece2b049",
@@ -3878,7 +3886,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
+        "de": "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "fr": "secretaire-medical-h-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -3934,6 +3942,9 @@
         ],
         "fr": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
+        ],
+        "de": [
+          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T09:19:23.890Z",
@@ -3953,7 +3964,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:26.015Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-979167d64818",
@@ -3961,7 +3973,7 @@
       "slugByLocale": {
         "it": "segretario-medico-20-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-20-m-f-d-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-20-m-w-d-kispi-zurich-zurich",
+        "de": "arztsekretarin-20-m-w-d-universitats-kinderspital-zurich-kispi-zurich",
         "fr": "secretaire-medical-20-h-f-d-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -4017,6 +4029,9 @@
         ],
         "fr": [
           "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
+        ],
+        "de": [
+          "arztsekretarin-20-m-w-d-kispi-zurich-zurich"
         ]
       },
       "firstSeenAt": "2026-12-03T09:19:22.998Z",
@@ -4036,7 +4051,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:25.056Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-f1656769d872",
@@ -4119,7 +4135,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:27:24.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kispi-zurich-198fdf83b104",
@@ -4386,7 +4403,8 @@
       "validThrough": "2027-01-06T09:19:48.288Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:28:51.669Z"
+      "crawlerMissAt": "2026-12-05T21:28:51.669Z",
+      "needsRetranslation": true
     }
   ]
 }

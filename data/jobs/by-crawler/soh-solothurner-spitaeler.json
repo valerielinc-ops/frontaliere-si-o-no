@@ -1,6 +1,6 @@
 {
   "crawlerKey": "soh-solothurner-spitaeler",
-  "assembledAt": "2026-12-05T21:41:54.341Z",
+  "assembledAt": "2026-12-06T14:51:02.551Z",
   "runId": "47570962363",
   "jobs": [
     {
@@ -306,7 +306,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:44.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-9fe31f74b090",
@@ -1049,7 +1050,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:41.380Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-eeddb8ecf71d",
@@ -1181,7 +1183,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:40.867Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-5a958329572b",
@@ -1545,7 +1548,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:39.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-169f78967809",
@@ -2176,7 +2180,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:36.985Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-be32772eb97f",
@@ -3171,7 +3176,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:32.907Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-b9c0662678cf",
@@ -3331,7 +3337,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:32.489Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-7a9fdd2810ed",
@@ -4159,7 +4166,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:29.060Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-95e0e52438ec",
@@ -4693,7 +4701,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:26.886Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-71a999de6ff5",
@@ -5389,7 +5398,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:23.983Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-bd982405a926",
@@ -5729,7 +5739,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:22.394Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-da6f085fee3b",
@@ -5853,7 +5864,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:21.889Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-6a860b131323",
@@ -6061,7 +6073,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:20.884Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-884a0c06bc54",
@@ -6487,7 +6500,8 @@
       "streetAddress": "Dornach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:18.869Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-8213208a9682",
@@ -6596,7 +6610,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:18.440Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-8bdf7178a4dc",
@@ -6690,7 +6705,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:18.017Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-fbf4f94c85b8",
@@ -7105,7 +7121,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:15.887Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-c27b6bf5bd8a",
@@ -7255,7 +7272,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:15.456Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-4b4d3d7005df",
@@ -7353,7 +7371,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:15.048Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-517fc2192152",
@@ -8057,7 +8076,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:11.389Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-3332e34f90b1",
@@ -8554,7 +8574,8 @@
       "streetAddress": "Dornach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:08.715Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-3c25297922ce",
@@ -8723,7 +8744,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:07.616Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-e77759ce3f4c",
@@ -9485,7 +9507,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:41:03.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-080665766517",
@@ -9844,7 +9867,8 @@
       "streetAddress": "Dornach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-05T21:41:01.126Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-d10c84ff8aa0",
@@ -10442,7 +10466,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:40:57.613Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-f32087ed409c",
@@ -10690,7 +10715,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:40:56.131Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-dc88b919cd2d",
@@ -11879,7 +11905,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:40:49.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-e1c7963c015b",
@@ -12048,7 +12075,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:40:48.248Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-e913efdb3f31",
@@ -12219,7 +12247,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:40:47.182Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-62cc75527fa4",
@@ -12808,7 +12837,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:40:42.487Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-a7b30f1fe860",
@@ -13145,7 +13175,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:40:32.493Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-cc62f230bcf0",
@@ -14003,7 +14034,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:40:07.507Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-a5fe6befa584",
@@ -14086,7 +14118,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T21:40:04.989Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-2355ae0b1061",
@@ -14169,7 +14202,8 @@
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T21:40:02.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-ba91f10c2fce",
@@ -14336,7 +14370,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:39:57.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-2779d004aeac",
@@ -14344,7 +14379,7 @@
       "slugByLocale": {
         "it": "personale-personale-paziente-ammissione-emergenza-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "personnel-personnel-patient-admission-emergency-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-soh-solothurner-spitaeler",
+        "de": "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "personnel-personnel-patient-admission-urgence-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -14403,6 +14438,9 @@
         ],
         "fr": [
           "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "de": [
+          "sachbearbeiterin-sachbearbeiter-patientenaufnahme-notfall-w-m-d-soh-solothurner-spitaeler"
         ]
       },
       "firstSeenAt": "2026-09-04T13:27:22.566Z",
@@ -14591,7 +14629,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:39:50.011Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-5420036253fd",
@@ -14683,7 +14722,7 @@
       "slugByLocale": {
         "it": "dipl-infermieristica-professional-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
         "en": "dipl-nursing-professional-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
-        "de": "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler",
+        "de": "dipl-pflegefachfrau-pflegefachmann-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach",
         "fr": "dipl-poste-professionnel-de-soins-infirmiers-d-imc-h-f-d-solothurner-spitaler-ag-soh-dornach"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -14738,6 +14777,9 @@
           "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
+          "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler"
+        ],
+        "de": [
           "dipl-pflegefachfrau-pflegefachmann-station-d-amp-imc-w-m-d-soh-solothurner-spitaeler"
         ]
       },
@@ -14841,7 +14883,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T21:39:42.497Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "soh-solothurner-spitaeler-15f766ecc6d0",
@@ -14935,7 +14978,7 @@
       "slugByLocale": {
         "it": "psicologa-psicologo-di-psichiatria-infantile-e-adolescenziale-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "psychologist-child-and-adolescent-psychiatry-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-soh-solothurner-spitaeler",
+        "de": "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "psychologue-psychiatrie-des-enfants-et-des-adolescents-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -14995,6 +15038,9 @@
         ],
         "fr": [
           "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-solothurner-spitaler-ag-soh-solothurn"
+        ],
+        "de": [
+          "psychologin-psychologe-kinder-und-jugendpsychiatrie-w-m-d-soh-solothurner-spitaeler"
         ]
       },
       "firstSeenAt": "2026-12-02T14:56:05.163Z",
@@ -15022,7 +15068,7 @@
       "slugByLocale": {
         "it": "formazione-professionale-formazione-professionale-mpa-centro-metabolico-m-f-d-solothurner-spitaler-ag-soh-olten",
         "en": "vocational-trainer-vocational-trainer-mpa-metabolic-center-m-f-d-solothurner-spitaler-ag-soh-olten",
-        "de": "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-soh-solothurner-spitaeler",
+        "de": "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-solothurner-spitaler-ag-soh-olten",
         "fr": "entraineur-professionnel-formateur-professionnel-mpa-centre-metabolique-h-f-d-solothurner-spitaler-ag-soh-olten"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -15081,6 +15127,9 @@
         ],
         "fr": [
           "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-solothurner-spitaler-ag-soh-olten"
+        ],
+        "de": [
+          "berufsbildnerin-berufsbildner-mpa-stoffwechselzentrum-w-m-d-soh-solothurner-spitaeler"
         ]
       },
       "firstSeenAt": "2026-07-24T11:09:56.891Z",
@@ -15192,7 +15241,7 @@
       "slugByLocale": {
         "it": "dipl-specialista-esperto-di-infermieristica-esperto-tecnico-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
         "en": "dipl-nursing-specialist-nursing-expert-technical-expert-station-d-imc-m-f-d-solothurner-spitaler-ag-soh-dornach",
-        "de": "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh",
+        "de": "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-imc-w-m-d-solothurner-spitaler-ag-soh-dornach",
         "fr": "dipl-specialiste-des-soins-infirmiers-expert-en-soins-infirmiers-expert-technique-station-d-imc-h-f-d-solothurner"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -15248,6 +15297,9 @@
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh"
+        ],
+        "de": [
+          "dipl-pflegefachfrau-pflegefachman-fachexpertin-fachexperte-station-d-amp-imc-w-m-d-soh"
         ]
       },
       "firstSeenAt": "2026-12-03T21:27:56.523Z",
@@ -15275,7 +15327,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psichiatria-ambulatorium-olten-m-f-d-solothurner-spitaler-ag-soh-solothurn",
         "en": "senior-physician-senior-physician-psychiatry-ambulatorium-olten-m-f-d-solothurner-spitaler-ag-soh-solothurn",
-        "de": "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler",
+        "de": "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-solothurner-spitaler-ag-soh-solothurn",
         "fr": "medecin-principal-medecin-principal-psychiatrie-ambulatoire-olten-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
@@ -15331,6 +15383,9 @@
           "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler"
         ],
         "fr": [
+          "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler"
+        ],
+        "de": [
           "oberarztin-oberarzt-psychiatrie-ambulatorium-olten-w-m-d-soh-solothurner-spitaeler"
         ]
       },

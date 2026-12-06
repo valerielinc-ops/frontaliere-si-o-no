@@ -1,6 +1,6 @@
 {
   "crawlerKey": "pbl",
-  "assembledAt": "2026-12-05T21:40:21.481Z",
+  "assembledAt": "2026-12-06T14:45:09.285Z",
   "runId": "47571453064",
   "jobs": [
     {
@@ -123,7 +123,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:11.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-653a556b6bc6",
@@ -245,7 +246,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:10.585Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-77591eee297b",
@@ -600,7 +602,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:09.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-dbe0418d2936",
@@ -705,7 +708,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:08.672Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-aaf75dee4996",
@@ -812,7 +816,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:08.226Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-b28b5cf2c649",
@@ -1218,7 +1223,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:06.082Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-5e537297bbc7",
@@ -1315,7 +1321,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:05.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-749c3a860c9f",
@@ -2262,7 +2269,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:40:00.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-954f399a3a9a",
@@ -2453,7 +2461,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:39:59.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-99948824d4ae",
@@ -2934,7 +2943,7 @@
       "slugByLocale": {
         "it": "segreteria-clinica-60-m-f-d-psychiatrie-baselland-liestal",
         "en": "clinical-secretary-60-m-f-d-psychiatrie-baselland-liestal",
-        "de": "kliniksekretarin-kliniksekretar-60-m-w-d-pbl-liestal",
+        "de": "kliniksekretarin-kliniksekretar-60-m-w-d-psychiatrie-baselland-liestal",
         "fr": "secretaire-clinique-60-h-f-d-psychiatrie-baselland-liestal"
       },
       "company": "Psychiatrie Baselland",
@@ -2991,7 +3000,7 @@
           "kliniksekretarin-kliniksekretar-60-m-w-d-psychiatrie-baselland-liestal"
         ],
         "de": [
-          "kliniksekretarin-kliniksekretar-60-m-w-d-psychiatrie-baselland-liestal"
+          "kliniksekretarin-kliniksekretar-60-m-w-d-pbl-liestal"
         ],
         "fr": [
           "kliniksekretarin-kliniksekretar-60-m-w-d-psychiatrie-baselland-liestal"
@@ -3025,7 +3034,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-27T21:39:56.621Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-9a22bd683d16",
@@ -3130,7 +3140,7 @@
       "slugByLocale": {
         "it": "paesaggista-paesaggista-m-f-d-100-psychiatrie-baselland-liestal-a7e791a9fe",
         "en": "landscaper-landscaper-m-f-d-100-psychiatrie-baselland-liestal",
-        "de": "landschaftsgartnerin-landschaftsgartner-m-w-d-100-pbl-liestal",
+        "de": "landschaftsgartnerin-landschaftsgartner-m-w-d-100-psychiatrie-baselland-liestal",
         "fr": "paysagiste-paysagiste-h-f-d-100-psychiatrie-baselland-liestal"
       },
       "company": "Psychiatrie Baselland",
@@ -3177,8 +3187,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "landschaftsgartnerin-landschaftsgartner-m-w-d-100-pbl-liestal",
-        "paesaggista-paesaggista-m-f-d-100-psychiatrie-baselland-liestal",
-        "landschaftsgartnerin-landschaftsgartner-m-w-d-100-psychiatrie-baselland-liestal"
+        "paesaggista-paesaggista-m-f-d-100-psychiatrie-baselland-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3186,7 +3195,7 @@
           "paesaggista-paesaggista-m-f-d-100-psychiatrie-baselland-liestal"
         ],
         "de": [
-          "landschaftsgartnerin-landschaftsgartner-m-w-d-100-psychiatrie-baselland-liestal"
+          "landschaftsgartnerin-landschaftsgartner-m-w-d-100-pbl-liestal"
         ]
       },
       "firstSeenAt": "2026-09-01T14:18:55.052Z",
@@ -3516,7 +3525,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T21:39:54.147Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-36cc82408c8e",
@@ -3823,7 +3833,7 @@
       "slugByLocale": {
         "it": "terapia-d-arte-di-stage-30-m-f-d-psychiatrie-baselland-liestal",
         "en": "internship-art-therapy-30-m-f-d-psychiatrie-baselland-liestal",
-        "de": "praktikum-kunsttherapie-30-m-w-d-pbl-liestal",
+        "de": "praktikum-kunsttherapie-30-m-w-d-psychiatrie-baselland-liestal",
         "fr": "stage-art-therapy-30-h-f-d-psychiatrie-baselland-liestal"
       },
       "company": "Psychiatrie Baselland",
@@ -3868,8 +3878,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "praktikum-kunsttherapie-30-m-w-d-pbl-liestal",
-        "praktikum-kunsttherapie-30-m-w-d-psychiatrie-baselland-liestal"
+        "praktikum-kunsttherapie-30-m-w-d-pbl-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3879,7 +3888,7 @@
           "praktikum-kunsttherapie-30-m-w-d-pbl-liestal"
         ],
         "de": [
-          "praktikum-kunsttherapie-30-m-w-d-psychiatrie-baselland-liestal"
+          "praktikum-kunsttherapie-30-m-w-d-pbl-liestal"
         ],
         "fr": [
           "praktikum-kunsttherapie-30-m-w-d-pbl-liestal"
@@ -3913,7 +3922,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T21:39:51.969Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-cc1ee95576bb",
@@ -3921,7 +3931,7 @@
       "slugByLocale": {
         "it": "assistente-medico-m-f-d-60-100-psychiatrie-baselland-liestal",
         "en": "assistenzarzt-assistenzarztin-m-w-d-60-100-psychiatrie-baselland-liestal",
-        "de": "assistenzarzt-assistenzarztin-m-w-d-60-100-pbl-liestal",
+        "de": "assistenzarzt-assistenzarztin-m-w-d-60-100-psychiatrie-baselland-liestal",
         "fr": "assistenzarzt-assistenzarztin-m-w-d-60-100-psychiatrie-baselland-liestal"
       },
       "company": "Psychiatrie Baselland",
@@ -3973,6 +3983,9 @@
         "it": [
           "assistenzarzt-assistenzarztin-m-w-d-60-100-pbl-liestal",
           "assistenzarzt-assistenzarztin-m-w-d-60-100-psychiatrie-baselland-liestal"
+        ],
+        "de": [
+          "assistenzarzt-assistenzarztin-m-w-d-60-100-pbl-liestal"
         ]
       },
       "firstSeenAt": "2026-05-19T20:46:21.715Z",
@@ -4003,7 +4016,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:39:51.447Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-f7b9481c85bd",
@@ -4196,7 +4210,7 @@
       "slugByLocale": {
         "it": "practitioner-di-lavoro-intern-sociale-60-80-m-f-d-psychiatrie-baselland-binningen",
         "en": "intern-social-work-practitioner-60-80-m-f-d-psychiatrie-baselland-binningen",
-        "de": "praktikantin-praktikant-soziale-arbeit-60-80-m-w-d-pbl-binningen",
+        "de": "praktikantin-praktikant-soziale-arbeit-60-80-m-w-d-psychiatrie-baselland-binningen",
         "fr": "travailleur-stagiaire-travailleur-social-60-80-h-f-d-psychiatrie-baselland-binningen"
       },
       "company": "Psychiatrie Baselland",
@@ -4252,6 +4266,9 @@
         ],
         "fr": [
           "praktikantin-praktikant-soziale-arbeit-60-80-m-w-d-pbl-binningen"
+        ],
+        "de": [
+          "praktikantin-praktikant-soziale-arbeit-60-80-m-w-d-pbl-binningen"
         ]
       },
       "firstSeenAt": "2026-12-02T14:59:44.035Z",
@@ -4271,7 +4288,8 @@
       "streetAddress": "Binningen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:39:49.959Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-6136a5c2b420",
@@ -4377,7 +4395,7 @@
       "slugByLocale": {
         "it": "cura-del-manager-della-stazione-m-f-d-80-100-psychiatrie-baselland-liestal",
         "en": "station-manager-care-station-manager-care-m-f-d-80-100-psychiatrie-baselland-liestal",
-        "de": "stationsleiter-pflege-stationsleiterin-pflege-m-w-d-80-100-pbl-liestal",
+        "de": "stationsleiter-pflege-stationsleiterin-pflege-m-w-d-80-100-psychiatrie-baselland-liestal",
         "fr": "gestionnaire-de-station-soins-gestionnaire-de-station-soins-h-f-d-80-100-psychiatrie-baselland-liestal"
       },
       "company": "Psychiatrie Baselland",
@@ -4435,6 +4453,9 @@
         ],
         "fr": [
           "stationsleiter-pflege-stationsleiterin-pflege-m-w-d-80-100-psychiatrie-baselland-liestal"
+        ],
+        "de": [
+          "stationsleiter-pflege-stationsleiterin-pflege-m-w-d-80-100-pbl-liestal"
         ]
       },
       "firstSeenAt": "2026-12-02T14:59:43.175Z",
@@ -4465,7 +4486,8 @@
       "streetAddress": "Bienentalstrasse 7",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-28T21:39:48.969Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "pbl-d97bf6d9b057",

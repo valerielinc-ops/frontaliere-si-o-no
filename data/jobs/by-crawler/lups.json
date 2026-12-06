@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lups",
-  "assembledAt": "2026-12-05T21:35:00.293Z",
+  "assembledAt": "2026-12-06T14:40:33.306Z",
   "runId": "47570338685",
   "jobs": [
     {
@@ -98,7 +98,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:17.043Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f4afd9601355",
@@ -197,7 +198,8 @@
       "streetAddress": "Luzern 16",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:16.841Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-04f1d8b2ec45",
@@ -287,7 +289,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:16.385Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d39f593fe2b4",
@@ -376,7 +379,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:15.926Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-875d3f7069d5",
@@ -659,7 +663,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:14.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-c0a6c42baa0f",
@@ -814,7 +819,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:13.662Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-62cf9835a12a",
@@ -1155,7 +1161,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:12.310Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-1f275abe441b",
@@ -1245,7 +1252,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:11.857Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-9c2dba1717d1",
@@ -1417,7 +1425,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:10.881Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-c2f541da527e",
@@ -1639,7 +1648,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:09.946Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-76a9f28b8e63",
@@ -1908,7 +1918,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:08.477Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-0deb2baf70bf",
@@ -2013,7 +2024,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:08.047Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-91fe31593a81",
@@ -2271,7 +2283,8 @@
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:06.601Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f2bc06743e8c",
@@ -2555,7 +2568,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:05.141Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-274e87082957",
@@ -2712,7 +2726,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:04.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-2b7976f21bf1",
@@ -2929,7 +2944,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:03.292Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-35dbf98f38fb",
@@ -3006,7 +3022,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:02.809Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-b114b157bd48",
@@ -3163,7 +3180,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:01.808Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-33655047a82f",
@@ -3240,7 +3258,8 @@
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:34:01.308Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-4ac9a7082b04",
@@ -3591,7 +3610,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:59.469Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-ebca559e142e",
@@ -3668,7 +3688,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:59.012Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-9863b8cb155c",
@@ -3747,7 +3768,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:58.570Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-43b3a6ccb2ae",
@@ -3824,7 +3846,8 @@
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:33:58.039Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-7e248bc417a9",
@@ -4161,7 +4184,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T21:33:56.116Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-33150f984294",
@@ -4244,7 +4268,8 @@
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T21:33:55.655Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-e41df639369c",
@@ -4594,7 +4619,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T21:33:53.852Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-f5849fdc0d92",
@@ -5101,7 +5127,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:33:51.015Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d88bc9162094",
@@ -5184,7 +5211,8 @@
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:33:50.564Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-d66aacc25934",
@@ -5607,7 +5635,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:33:48.210Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-165f8799d5e5",
@@ -5942,7 +5971,8 @@
       "streetAddress": "St. Urban",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:33:46.420Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-c570701f6f44",
@@ -6111,7 +6141,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:33:45.484Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-debc1015260c",
@@ -6119,7 +6150,7 @@
       "slugByLocale": {
         "it": "psicologo-80-m-f-d-luzerner-psychiatrie-lups-luzern",
         "en": "psychologist-80-m-f-d-luzerner-psychiatrie-lups-luzern",
-        "de": "psychologin-80-m-w-d-lups-luzern",
+        "de": "psychologin-80-m-w-d-luzerner-psychiatrie-lups-luzern",
         "fr": "psychologue-80-h-f-d-luzerner-psychiatrie-lups-luzern"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
@@ -6175,6 +6206,9 @@
         ],
         "fr": [
           "psychologin-80-m-w-d-lups-luzern"
+        ],
+        "de": [
+          "psychologin-80-m-w-d-lups-luzern"
         ]
       },
       "salaryMin": 69200,
@@ -6193,7 +6227,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:33:44.981Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lups-1b0dbffcb3e9",
@@ -6356,7 +6391,8 @@
       "validThrough": "2027-01-03T09:20:03.385Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:34:17.062Z"
+      "crawlerMissAt": "2026-12-05T21:34:17.062Z",
+      "needsRetranslation": true
     }
   ]
 }

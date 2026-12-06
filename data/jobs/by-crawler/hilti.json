@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hilti",
-  "assembledAt": "2026-12-05T22:14:33.613Z",
+  "assembledAt": "2026-12-06T14:32:08.817Z",
   "runId": "47571162231",
   "jobs": [
     {
@@ -8,7 +8,7 @@
       "slug": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
         "it": "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen",
-        "en": "intern-cybersecurity-m-f-x-hilti-ch",
+        "en": "intern-cybersecurity-m-f-x-hilti-buchs",
         "de": "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen",
         "fr": "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen"
       },
@@ -61,6 +61,9 @@
           "intern-cybersecurity-m-f-x-hilti-ch"
         ],
         "fr": [
+          "intern-cybersecurity-m-f-x-hilti-ch"
+        ],
+        "en": [
           "intern-cybersecurity-m-f-x-hilti-ch"
         ]
       },
@@ -161,7 +164,8 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:13:43.416Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-21354-de",
@@ -430,7 +434,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T22:13:43.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-21397-de",
@@ -615,7 +620,8 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:13:43.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-21637-en",
@@ -781,7 +787,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T22:13:43.400Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-22392-de",
@@ -864,7 +871,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:13:43.399Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-22371-fr",
@@ -1038,7 +1046,7 @@
       "slugByLocale": {
         "it": "reparaturexperte-per-elektrowerkzeuge-m-w-d-hilti-zurich-adliswil",
         "en": "repair-experts-for-power-tools-m-f-d-hilti-zurich-adliswil-zurich",
-        "de": "reparaturexperte-fur-elektrowerkzeuge-m-w-d-hilti-ch",
+        "de": "reparaturexperte-fur-elektrowerkzeuge-m-w-d-hilti-zurich-adliswil",
         "fr": "experts-en-reparation-des-outils-electriques-h-f-d-hilti-zurich-adliswil-zurich"
       },
       "company": "Hilti",
@@ -1095,6 +1103,9 @@
         ],
         "fr": [
           "reparaturexperte-fur-elektrowerkzeuge-m-w-d-hilti-zurich-adliswil"
+        ],
+        "de": [
+          "reparaturexperte-fur-elektrowerkzeuge-m-w-d-hilti-ch"
         ]
       },
       "firstSeenAt": "2026-11-20T21:28:36.673Z",
@@ -1197,7 +1208,8 @@
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:13:43.380Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hilti-22747-de",
@@ -1450,13 +1462,14 @@
       },
       "previousSlugs": [
         "intern-quality-management-technical-analysis-data-scientist-m-f-x-hilti-ch"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "id": "hilti-19175-en",
       "slug": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
       "slugByLocale": {
-        "en": "intern-it-controlling-m-f-x-hilti-ch",
+        "en": "intern-it-controlling-m-f-x-hilti-buchs",
         "it": "tirocinante-it-controlling-m-f-x-hilti-buchs-st-gallen",
         "de": "praktikant-it-controlling-m-f-x-hilti-buchs-st-gallen",
         "fr": "stagiaire-it-controlling-m-f-x-hilti-buchs-st-gallen"
@@ -1531,10 +1544,16 @@
         ],
         "fr": [
           "intern-it-controlling-m-f-x-hilti-ch"
+        ],
+        "en": [
+          "intern-it-controlling-m-f-x-hilti-ch"
         ]
       },
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:13:43.424Z"
+      "crawlerMissAt": "2026-12-05T22:13:43.424Z",
+      "previousSlugs": [
+        "intern-it-controlling-m-f-x-hilti-ch"
+      ]
     },
     {
       "id": "hilti-19497-de",
@@ -1605,7 +1624,8 @@
       "validThrough": "2027-03-04T09:20:54.764Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:13:43.424Z"
+      "crawlerMissAt": "2026-12-05T22:13:43.424Z",
+      "needsRetranslation": true
     }
   ]
 }

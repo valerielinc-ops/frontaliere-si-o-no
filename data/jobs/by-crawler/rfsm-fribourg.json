@@ -1,6 +1,6 @@
 {
   "crawlerKey": "rfsm-fribourg",
-  "assembledAt": "2026-12-05T22:32:45.682Z",
+  "assembledAt": "2026-12-06T14:48:05.526Z",
   "runId": "47572181935",
   "jobs": [
     {
@@ -366,7 +366,8 @@
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:32:07.475Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rfsm-fribourg-3cc28f73de1b",
@@ -374,7 +375,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-fnpg-villars-sur-glane-reparto-saturno-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "en": "ward-manager-fnpg-villars-sur-glane-ward-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
-        "de": "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane",
+        "de": "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "fr": "responsable-de-station-fnpg-villars-sur-glane-station-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
@@ -430,6 +431,9 @@
         ],
         "fr": [
           "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
+        ],
+        "de": [
+          "stationsleiter-in-fnpg-villars-sur-glane-station-saturn-rfsm-fribourg-villars-sur-glane"
         ]
       },
       "firstSeenAt": "2026-11-13T09:36:55.365Z",
@@ -449,7 +453,8 @@
       "streetAddress": "Villars-sur-Glâne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:32:06.709Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "etat-de-fribourg-a34b5ee0d4b1",
@@ -610,6 +615,9 @@
         ],
         "de": [
           "psychotherapeut-rfsm-givisiez-cpc-tagesklinik-rfsm-reseau-fribourgeois-sante-mentale-givisiez"
+        ],
+        "fr": [
+          "psychologue-psychotherapeute-rfsm-givisiez-cpp-clinique-de-jour-rfsm-reseau-fribourgeois-sante-mentale-givisiez"
         ]
       },
       "firstSeenAt": "2026-10-16T09:30:00.999Z",
@@ -638,7 +646,7 @@
         "it": "infermiera-rfsm-marsens-hermes-unit-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "en": "nurse-rfsm-marsens-hermes-unit-rfsm-reseau-fribourgeois-sante-mentale-marsens",
         "de": "krankenschwester-rfsm-marsens-einheit-hermes-rfsm-reseau-fribourgeois-sante-mentale-marsens",
-        "fr": "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
+        "fr": "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-reseau-fribourgeois-sante-mentale-marsens"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
       "companyKey": "rfsm-fribourg",
@@ -693,6 +701,9 @@
         ],
         "de": [
           "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
+        ],
+        "fr": [
+          "infirmier-ere-rfsm-marsens-unite-hermes-rfsm-fribourg-marsens"
         ]
       },
       "firstSeenAt": "2026-11-13T09:36:50.646Z",
@@ -712,7 +723,8 @@
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:32:04.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rfsm-fribourg-6b52fabc4e84",
@@ -721,7 +733,7 @@
         "it": "icus-rfsm-villars-sur-glane-unita-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "en": "icus-rfsm-villars-sur-glane-saturn-unit-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
         "de": "icus-rfsm-villars-sur-glane-saturn-unit-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane",
-        "fr": "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
+        "fr": "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-reseau-fribourgeois-sante-mentale-villars-sur-glane"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
       "companyKey": "rfsm-fribourg",
@@ -776,6 +788,9 @@
         ],
         "de": [
           "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
+        ],
+        "fr": [
+          "icus-rfsm-villars-sur-glane-unite-saturn-rfsm-fribourg-villars-sur-glane"
         ]
       },
       "firstSeenAt": "2026-11-13T09:36:49.884Z",
@@ -795,7 +810,8 @@
       "streetAddress": "Villars-sur-Glâne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T22:32:03.620Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rfsm-fribourg-c067bd5f3bb3",
@@ -1004,7 +1020,8 @@
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:32:02.043Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rfsm-fribourg-61c9cbe9a577",
@@ -1089,7 +1106,8 @@
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:32:01.267Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "rfsm-fribourg-854df25c0247",

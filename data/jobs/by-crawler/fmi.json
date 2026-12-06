@@ -1,6 +1,6 @@
 {
   "crawlerKey": "fmi",
-  "assembledAt": "2026-12-05T21:28:30.108Z",
+  "assembledAt": "2026-12-06T14:29:06.752Z",
   "runId": "47570651277",
   "jobs": [
     {
@@ -513,7 +513,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:17.287Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-4a892c807c3d",
@@ -985,7 +986,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:14.899Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-084f2cedcd42",
@@ -1306,7 +1308,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:13.357Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-7228d9f5ba47",
@@ -1402,7 +1405,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:12.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-10b255511801",
@@ -1479,7 +1483,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:12.347Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-541f6ca4054b",
@@ -1575,7 +1580,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:11.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-245c75923c9c",
@@ -1671,7 +1677,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:11.351Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-be32f19c14dc",
@@ -1765,7 +1772,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:10.821Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-593edc64ece6",
@@ -1864,7 +1872,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:10.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-5b33656218a9",
@@ -2083,7 +2092,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:09.206Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-d2c3915bcbf3",
@@ -2263,7 +2273,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:08.111Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-d0b677b34def",
@@ -2340,7 +2351,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:07.585Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-15512036df79",
@@ -2587,7 +2599,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:06.168Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-70144ea9bd0d",
@@ -2763,7 +2776,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:05.104Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-dd778f06ac79",
@@ -3031,7 +3045,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:03.514Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-fb4571f2eb06",
@@ -3282,7 +3297,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:01.979Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-f469c27ff4fd",
@@ -3467,7 +3483,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:01.083Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-6af831aa43d1",
@@ -4070,7 +4087,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T21:27:57.598Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-4006ef508f3b",
@@ -4078,7 +4096,7 @@
       "slugByLocale": {
         "it": "farmacista-80-spitaler-fmi-ag-unterseen",
         "en": "pharmacist-80-spitaler-fmi-ag-unterseen",
-        "de": "apotheker-in-80-fmi-unterseen",
+        "de": "apotheker-in-80-spitaler-fmi-ag-unterseen",
         "fr": "pharmacien-ne-80-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -4123,8 +4141,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "apotheker-in-80-fmi-unterseen",
-        "apotheker-in-80-spitaler-fmi-ag-unterseen"
+        "apotheker-in-80-fmi-unterseen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4134,7 +4151,7 @@
           "apotheker-in-80-fmi-unterseen"
         ],
         "de": [
-          "apotheker-in-80-spitaler-fmi-ag-unterseen"
+          "apotheker-in-80-fmi-unterseen"
         ],
         "fr": [
           "apotheker-in-80-fmi-unterseen"
@@ -4157,7 +4174,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T21:27:57.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-604ed2eeeebf",
@@ -4323,7 +4341,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T21:27:56.289Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-c6c9214bfdb9",
@@ -4578,7 +4597,8 @@
       "streetAddress": "Frutigen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:27:54.654Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-d7eb11a74d1d",
@@ -4661,7 +4681,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:27:54.117Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-7e387eabdd1f",
@@ -4744,7 +4765,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:27:53.502Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-9d6d0f79c707",
@@ -4838,7 +4860,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:27:52.948Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-1fa6ad56b6ef",
@@ -4923,7 +4946,8 @@
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:27:52.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "fmi-2daf97459680",

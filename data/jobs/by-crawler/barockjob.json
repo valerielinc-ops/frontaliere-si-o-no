@@ -1,6 +1,6 @@
 {
   "crawlerKey": "barockjob",
-  "assembledAt": "2026-12-05T21:59:28.536Z",
+  "assembledAt": "2026-12-06T14:19:55.627Z",
   "runId": "47572573661",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "carrosserie-pittore-painter-in-barock-job-ag-solothurn-ch-so",
         "en": "carrosserie-painter-painter-in-barock-job-ag-solothurn-ch-so",
-        "de": "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch",
+        "de": "carrosserie-maler-lackierer-in-barock-job-ag-solothurn",
         "fr": "carrosserie-peintre-peintre-en-barock-job-ag-solothurn-ch-so"
       },
       "company": "Barock Job AG",
@@ -131,7 +131,8 @@
           "betriebselektriker-im-schichtbetrieb-100-solothurn-ch-so-barockjob-ch",
           "aussendienstmitarbeiter-in-bern-ch-be-barockjob-ch",
           "betriebsmechaniker-unterhaltsmechaniker-barock-job-ag-olten",
-          "betriebsmechaniker-unterhaltsmechaniker-olten-ch-so-barockjob-ch"
+          "betriebsmechaniker-unterhaltsmechaniker-olten-ch-so-barockjob-ch",
+          "carrosserie-maler-lackierer-in-solothurn-ch-so-barockjob-ch"
         ],
         "fr": [
           "carrosserie-peintre-peintre-en-barock-job-ag-solothurn",
@@ -156,7 +157,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:59:17.835Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

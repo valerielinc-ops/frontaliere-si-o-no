@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mobiliar",
-  "assembledAt": "2026-12-05T21:30:12.483Z",
+  "assembledAt": "2026-12-06T14:42:21.902Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -288,7 +288,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T21:30:00.898Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-dcdeda882a8d",
@@ -408,7 +409,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:30:00.041Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-85649f85efa1",
@@ -416,7 +418,7 @@
       "slugByLocale": {
         "it": "specialista-di-danni-m-f-die-mobiliar-glattpark",
         "en": "schadenspezialist-w-m-die-mobiliar-glattpark",
-        "de": "schadenspezialist-w-m-mobiliar-ch",
+        "de": "schadenspezialist-w-m-die-mobiliar-glattpark",
         "fr": "schadenspezialist-w-m-die-mobiliar-glattpark"
       },
       "company": "die Mobiliar",
@@ -482,6 +484,9 @@
         "it": [
           "schadenspezialist-w-m-mobiliar-ch",
           "schadenspezialist-w-m-die-mobiliar-glattpark"
+        ],
+        "de": [
+          "schadenspezialist-w-m-mobiliar-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T09:16:41.869Z",
@@ -877,7 +882,7 @@
       "slugByLocale": {
         "it": "collaboratore-del-supporto-alle-vendite-con-cuore-m-f-die-mobiliar-weinfelden",
         "en": "sales-support-staff-with-heart-m-f-die-mobiliar-weinfelden",
-        "de": "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch",
+        "de": "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden",
         "fr": "support-commercial-avec-coeur-h-f-die-mobiliar-weinfelden"
       },
       "company": "die Mobiliar",
@@ -952,6 +957,9 @@
         ],
         "fr": [
           "verkaufssupportmitarbeiter-mit-herz-w-m-die-mobiliar-weinfelden"
+        ],
+        "de": [
+          "verkaufssupportmitarbeiter-mit-herz-w-m-mobiliar-ch"
         ]
       },
       "firstSeenAt": "2026-12-04T09:16:41.080Z",
@@ -972,7 +980,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:29:54.594Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-f20912c48d44",
@@ -1164,7 +1173,8 @@
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T21:29:52.982Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-70a63c42712b",
@@ -1453,7 +1463,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:29:49.646Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-757903201209",
@@ -1666,7 +1677,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:29:47.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-0a3faf5643ed",
@@ -2305,7 +2317,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:29:42.103Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-c4207c6c3a15",
@@ -2647,7 +2660,8 @@
       "streetAddress": "Rorschach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:29:38.810Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-d8b9e0071da6",
@@ -2755,7 +2769,7 @@
       "slugByLocale": {
         "it": "it-security-architetto-w-m-d-die-mobiliar-bern",
         "en": "it-security-architect-w-m-d-mobiliar-ch",
-        "de": "it-security-architect-w-m-d-mobiliar-ch",
+        "de": "it-security-architect-w-m-d-die-mobiliar-bern",
         "fr": "it-security-architecte-w-m-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
@@ -2821,6 +2835,9 @@
           "it-security-architect-w-m-d-mobiliar-ch"
         ],
         "fr": [
+          "it-security-architect-w-m-d-mobiliar-ch"
+        ],
+        "de": [
           "it-security-architect-w-m-d-mobiliar-ch"
         ]
       },
@@ -3113,7 +3130,7 @@
       "slugByLocale": {
         "it": "addetto-a-al-servizio-clienti-m-f-d-die-mobiliar-basel",
         "en": "customer-service-m-f-d-die-mobiliar-basel",
-        "de": "mitarbeiter-kundendienst-w-m-d-mobiliar-ch",
+        "de": "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel",
         "fr": "service-client-h-f-d-die-mobiliar-basel"
       },
       "company": "die Mobiliar",
@@ -3171,7 +3188,7 @@
           "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel"
         ],
         "de": [
-          "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel"
+          "mitarbeiter-kundendienst-w-m-d-mobiliar-ch"
         ],
         "fr": [
           "mitarbeiter-kundendienst-w-m-d-die-mobiliar-basel"
@@ -3672,7 +3689,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:29:29.291Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-7990919cab22",
@@ -4179,7 +4197,7 @@
       "slugByLocale": {
         "it": "danni-stranieri-del-personale-m-f-d-die-mobiliar-xpertcenter-ag",
         "en": "personnel-foreign-damage-m-f-d-die-mobiliar-xpertcenter-ag",
-        "de": "sachbearbeiter-auslandschaden-w-m-d-mobiliar-ch",
+        "de": "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag",
         "fr": "personnel-endommage-a-l-etranger-h-f-d-die-mobiliar-xpertcenter-ag"
       },
       "company": "die Mobiliar",
@@ -4237,7 +4255,7 @@
           "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag"
         ],
         "de": [
-          "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag"
+          "sachbearbeiter-auslandschaden-w-m-d-mobiliar-ch"
         ],
         "fr": [
           "sachbearbeiter-auslandschaden-w-m-d-die-mobiliar-xpertcenter-ag"
@@ -4758,7 +4776,8 @@
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:29:18.762Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-c851c27f18f5",
@@ -6559,7 +6578,8 @@
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:29:03.085Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-5b2e0d0beb6f",
@@ -6839,7 +6859,8 @@
       "streetAddress": "Generalagentur Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:29:00.652Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-52e20ab9544d",
@@ -7025,7 +7046,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:58.994Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mobiliar-8db4cb1d55b3",

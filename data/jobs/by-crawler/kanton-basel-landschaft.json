@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-basel-landschaft",
-  "assembledAt": "2026-12-05T21:38:30.974Z",
+  "assembledAt": "2026-12-06T14:35:16.067Z",
   "runId": "47570539682",
   "jobs": [
     {
@@ -234,7 +234,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:12.955Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-71e688711362",
@@ -311,7 +312,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:12.954Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-cc402c98367b",
@@ -482,14 +484,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T21:37:12.951Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-29fcf9f1c664",
       "slug": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-niederdorf",
       "slugByLocale": {
         "it": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-niederdorf",
-        "en": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-niederdorf",
+        "en": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-niederdorf",
         "de": "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-niederdorf",
         "fr": "pedagogue-sociale-pedagogue-sociale-kantonale-verwaltung-basel-landschaft-niederdorf"
       },
@@ -546,6 +549,9 @@
         ],
         "fr": [
           "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-niederdorf"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-niederdorf"
         ]
       },
       "firstSeenAt": "2026-10-29T09:16:05.957Z",
@@ -564,7 +570,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T21:37:12.950Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-a4e26786ef33",
@@ -619,11 +626,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "logopade-logopadin-kanton-basel-landschaft-reinach"
+        "logopade-logopadin-kanton-basel-landschaft-reinach",
+        "logopade-logopadin-kantonale-verwaltung-basel-landschaft-reinach"
       ],
       "previousSlugsByLocale": {
         "it": [
           "logopade-logopadin-kanton-basel-landschaft-reinach"
+        ],
+        "de": [
+          "logopade-logopadin-kantonale-verwaltung-basel-landschaft-reinach"
         ]
       },
       "firstSeenAt": "2026-11-05T09:17:24.956Z",
@@ -1239,7 +1250,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T21:37:12.942Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-59145d71cc21",
@@ -1733,7 +1745,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T21:37:12.931Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-f4dafa114e2e",
@@ -2169,7 +2182,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:12.926Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-1c8e74477ad6",
@@ -2839,7 +2853,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:37:12.916Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-f1b31b13ddc4",
@@ -2924,7 +2939,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T21:37:12.915Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-99d8699279bd",
@@ -3057,11 +3073,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "klassenlehrperson-6-klasse-kanton-basel-landschaft-diepflingen"
+        "klassenlehrperson-6-klasse-kanton-basel-landschaft-diepflingen",
+        "insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "class-teacher-6-class-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "professeur-de-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "klassenlehrperson-6-klasse-kanton-basel-landschaft-diepflingen"
+          "klassenlehrperson-6-klasse-kanton-basel-landschaft-diepflingen",
+          "insegnante-di-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen"
+        ],
+        "en": [
+          "class-teacher-6-class-kantonale-verwaltung-basel-landschaft-diepflingen"
+        ],
+        "fr": [
+          "professeur-de-classe-6-classe-kantonale-verwaltung-basel-landschaft-diepflingen"
         ]
       },
       "firstSeenAt": "2026-11-23T21:18:14.385Z",
@@ -3165,7 +3191,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:12.912Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-610c58d323cb",
@@ -3250,7 +3277,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:37:12.911Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-f4f4959b090c",
@@ -3657,7 +3685,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:37:12.905Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-4e53eae8a04d",
@@ -3746,7 +3775,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:37:12.904Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-a747f07188ac",
@@ -3918,14 +3948,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:12.902Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-e853cb5d6bf0",
       "slug": "project-manager-project-manager-ict-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
         "it": "project-manager-project-manager-ict-kantonale-verwaltung-basel-landschaft-liestal",
-        "en": "projektleiterin-projektleiter-ict-kantonale-verwaltung-basel-landschaft-liestal",
+        "en": "project-manager-project-manager-ict-kantonale-verwaltung-basel-landschaft-liestal",
         "de": "projektleiterin-projektleiter-ict-kanton-basel-landschaft-liestal",
         "fr": "gestionnaire-de-projet-gestionnaire-de-projet-kantonale-verwaltung-basel-landschaft-liestal"
       },
@@ -3982,6 +4013,9 @@
         ],
         "fr": [
           "projektleiterin-projektleiter-ict-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "en": [
+          "projektleiterin-projektleiter-ict-kantonale-verwaltung-basel-landschaft-liestal"
         ]
       },
       "firstSeenAt": "2026-11-25T21:22:58.454Z",
@@ -4000,7 +4034,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:37:12.901Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-87a14d6c6711",
@@ -4172,8 +4207,8 @@
       "slug": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-diepflingen",
       "slugByLocale": {
         "it": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-diepflingen",
-        "en": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen",
-        "de": "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-diepflingen",
+        "en": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-diepflingen",
+        "de": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen",
         "fr": "pedagogue-sociale-pedagogue-sociale-kantonale-verwaltung-basel-landschaft-diepflingen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4229,6 +4264,12 @@
         ],
         "fr": [
           "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-diepflingen"
+        ],
+        "de": [
+          "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-diepflingen"
         ]
       },
       "firstSeenAt": "2026-11-26T21:16:09.880Z",
@@ -4247,7 +4288,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T21:37:12.897Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-f3d472ca6061",
@@ -4255,7 +4297,7 @@
       "slugByLocale": {
         "it": "esperto-a-edile-in-manutenzione-e-ripristino-con-responsabilita-di-direzione-kantonale-verwaltung-basel-landschaft",
         "en": "construction-expert-maintenance-and-repair-with-management-responsibility-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kanton",
+        "de": "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kantonale-verwaltung-basel-landschaft",
         "fr": "expert-en-construction-entretien-et-reparation-avec-responsabilite-de-gestion-kantonale-verwaltung-basel-landschaft"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4316,6 +4358,9 @@
         ],
         "fr": [
           "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kantonale-verwaltung-basel-landschaft"
+        ],
+        "de": [
+          "bauexpertin-bauexperte-instandhaltung-und-instandsetzung-mit-fuhrungsverantwortung-kanton"
         ]
       },
       "firstSeenAt": "2026-11-26T21:16:09.872Z",
@@ -4595,15 +4640,16 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:37:12.892Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-2e7eeba304f5",
       "slug": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-birsfelden",
       "slugByLocale": {
         "it": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-birsfelden",
-        "en": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden",
-        "de": "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-birsfelden",
+        "en": "social-pedagogue-social-pedagogue-kantonale-verwaltung-basel-landschaft-birsfelden",
+        "de": "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden",
         "fr": "pedagogue-sociale-pedagogue-sociale-kantonale-verwaltung-basel-landschaft-birsfelden"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4659,6 +4705,12 @@
         ],
         "fr": [
           "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagoge-kantonale-verwaltung-basel-landschaft-birsfelden"
+        ],
+        "de": [
+          "sozialpadagogin-sozialpadagoge-kanton-basel-landschaft-birsfelden"
         ]
       },
       "firstSeenAt": "2026-11-27T09:23:12.312Z",
@@ -4677,7 +4729,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:37:12.890Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-accef1894991",
@@ -4855,7 +4908,7 @@
       "slugByLocale": {
         "it": "istruttore-di-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
         "en": "class-instructor-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea",
-        "de": "klassenlehrperson-kanton-basel-landschaft-arlesheim",
+        "de": "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
         "fr": "instructeur-de-classe-kantonale-verwaltung-basel-landschaft-arlesheim-2dc1ea"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -4903,7 +4956,8 @@
       "previousSlugs": [
         "klassenlehrperson-kanton-basel-landschaft-arlesheim-2",
         "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx",
-        "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
+        "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim",
+        "klassenlehrperson-kanton-basel-landschaft-arlesheim"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4917,6 +4971,9 @@
         "fr": [
           "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim-9dzabx",
           "klassenlehrperson-kantonale-verwaltung-basel-landschaft-arlesheim"
+        ],
+        "de": [
+          "klassenlehrperson-kanton-basel-landschaft-arlesheim"
         ]
       },
       "firstSeenAt": "2026-11-24T21:20:16.529Z",
@@ -4935,7 +4992,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:37:12.887Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-262fbba7a8d7",
@@ -4943,7 +5001,7 @@
       "slugByLocale": {
         "it": "investigatore-investigatore-general-criminal-orders-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "investigator-investigator-general-criminal-orders-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kanton",
+        "de": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kantonale-verwaltung-basel-landschaft",
         "fr": "enqueteur-enqueteur-ordonnances-penales-generales-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5003,6 +5061,9 @@
         ],
         "fr": [
           "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kantonale-verwaltung-basel-landschaft"
+        ],
+        "de": [
+          "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-strafbefehle-kanton"
         ]
       },
       "firstSeenAt": "2026-11-09T21:15:05.538Z",
@@ -5029,7 +5090,7 @@
       "slugByLocale": {
         "it": "lehrperson-per-physik-kantonale-verwaltung-basel-landschaft-laufen",
         "en": "physics-teacher-kantonale-verwaltung-basel-landschaft-laufen",
-        "de": "lehrperson-fur-physik-kanton-basel-landschaft-laufen",
+        "de": "lehrperson-fur-physik-kantonale-verwaltung-basel-landschaft-laufen",
         "fr": "professeur-de-physique-kantonale-verwaltung-basel-landschaft-laufen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5086,6 +5147,9 @@
           "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
         ],
         "fr": [
+          "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
+        ],
+        "de": [
           "lehrperson-fur-physik-kanton-basel-landschaft-laufen"
         ]
       },
@@ -5373,7 +5437,7 @@
       "slugByLocale": {
         "it": "insegnante-3a-e-4a-classe-kantonale-verwaltung-basel-landschaft-runenberg",
         "en": "teacher-3rd-4th-class-kantonale-verwaltung-basel-landschaft-runenberg",
-        "de": "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg",
+        "de": "lehrperson-3-4-klasse-kantonale-verwaltung-basel-landschaft-runenberg",
         "fr": "enseignant-3e-et-4e-classes-kantonale-verwaltung-basel-landschaft-runenberg"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5430,6 +5494,9 @@
           "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
         ],
         "fr": [
+          "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
+        ],
+        "de": [
           "lehrperson-3-amp-4-klasse-kanton-basel-landschaft-runenberg"
         ]
       },
@@ -5541,7 +5608,7 @@
       "slugByLocale": {
         "it": "addetta-alle-pulizie-addetto-alle-pulizie-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
         "en": "cleaner-at-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
-        "de": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein",
+        "de": "raumpflegerin-raumpfleger-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein",
         "fr": "agent-e-d-entretien-du-gymnasium-munchenstein-kantonale-verwaltung-basel-landschaft-munchenstein"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5598,6 +5665,9 @@
         ],
         "fr": [
           "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
+        ],
+        "de": [
+          "raumpflegerin-raumpfleger-gymnasium-munchenstein-kanton-basel-landschaft-munchenstein"
         ]
       },
       "firstSeenAt": "2026-09-01T00:32:18.903Z",
@@ -5616,7 +5686,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:12.876Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-2259ba3e1e6e",
@@ -5797,7 +5868,7 @@
       "slugByLocale": {
         "it": "educatore-sociale-educatore-sociale-kantonale-verwaltung-basel-landschaft-binningen",
         "en": "social-educator-social-educator-kantonale-verwaltung-basel-landschaft-binningen",
-        "de": "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen",
+        "de": "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen",
         "fr": "educateur-social-educateur-social-kantonale-verwaltung-basel-landschaft-binningen"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -5856,6 +5927,9 @@
         ],
         "fr": [
           "sozialpadagogin-sozialpadagogen-kantonale-verwaltung-basel-landschaft-binningen"
+        ],
+        "de": [
+          "sozialpadagogin-sozialpadagogen-kanton-basel-landschaft-binningen"
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:23.049Z",
@@ -5874,7 +5948,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:37:12.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-73817b4aa731",
@@ -5972,7 +6047,7 @@
       "slugByLocale": {
         "it": "assistente-chimico-presso-la-high-school-liestal-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "chemical-assistant-at-the-high-school-liestal-kantonale-verwaltung-basel-landschaft-liestal",
-        "de": "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal",
+        "de": "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal",
         "fr": "assistant-en-chimie-au-lycee-liestal-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6031,6 +6106,9 @@
         ],
         "fr": [
           "chemieassistenz-am-gymnasium-liestal-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "de": [
+          "chemieassistenz-am-gymnasium-liestal-kanton-basel-landschaft-liestal"
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:23.045Z",
@@ -6049,7 +6127,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:37:12.867Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-bf30c680fa51",
@@ -6057,7 +6136,7 @@
       "slugByLocale": {
         "it": "maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil",
         "en": "teacher-2nd-class-kantonale-verwaltung-basel-landschaft-therwil",
-        "de": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
+        "de": "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil",
         "fr": "enseignant-2e-classe-kantonale-verwaltung-basel-landschaft-therwil"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6104,8 +6183,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
-        "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil"
+        "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6115,7 +6193,7 @@
           "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
         ],
         "de": [
-          "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil"
+          "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
         ],
         "fr": [
           "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
@@ -6370,7 +6448,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "praktikantin-praktikant-kanton-basel-landschaft-munchenstein"
+        "praktikantin-praktikant-kanton-basel-landschaft-munchenstein",
+        "praktikantin-praktikant-kantonale-verwaltung-basel-landschaft-munchenstein"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6381,6 +6460,9 @@
         ],
         "fr": [
           "praktikantin-praktikant-kanton-basel-landschaft-munchenstein"
+        ],
+        "de": [
+          "praktikantin-praktikant-kantonale-verwaltung-basel-landschaft-munchenstein"
         ]
       },
       "firstSeenAt": "2026-09-25T14:40:46.376Z",
@@ -6494,7 +6576,7 @@
       "slugByLocale": {
         "it": "maestro-2a-classe-kantonale-verwaltung-basel-landschaft-therwil-9f4446",
         "en": "teacher-2nd-class-kantonale-verwaltung-basel-landschaft-therwil-9f4446",
-        "de": "lehrperson-2-klasse-kanton-basel-landschaft-therwil",
+        "de": "lehrperson-2-klasse-kantonale-verwaltung-basel-landschaft-therwil",
         "fr": "enseignant-2e-classe-kantonale-verwaltung-basel-landschaft-therwil-9f4446"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6541,7 +6623,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "lehrperson-2-klasse-kanton-basel-landschaft-therwil-2"
+        "lehrperson-2-klasse-kanton-basel-landschaft-therwil-2",
+        "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6552,6 +6635,9 @@
         ],
         "fr": [
           "lehrperson-2-klasse-kanton-basel-landschaft-therwil-2"
+        ],
+        "de": [
+          "lehrperson-2-klasse-kanton-basel-landschaft-therwil"
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:23.040Z",
@@ -6711,11 +6797,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "immobilienbewirtschafterin-immobilienbewirtschafter-kanton-basel-landschaft-liestal"
+        "immobilienbewirtschafterin-immobilienbewirtschafter-kanton-basel-landschaft-liestal",
+        "real-estate-manager-kantonale-verwaltung-basel-landschaft-liestal",
+        "directeur-immobilier-kantonale-verwaltung-basel-landschaft-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
           "immobilienbewirtschafterin-immobilienbewirtschafter-kanton-basel-landschaft-liestal"
+        ],
+        "en": [
+          "real-estate-manager-kantonale-verwaltung-basel-landschaft-liestal"
+        ],
+        "fr": [
+          "directeur-immobilier-kantonale-verwaltung-basel-landschaft-liestal"
         ]
       },
       "firstSeenAt": "2026-12-04T09:19:37.292Z",
@@ -6742,7 +6836,7 @@
       "slugByLocale": {
         "it": "maestro-asilo-nido-kantonale-verwaltung-basel-landschaft-reinach",
         "en": "teacher-kindergarten-kantonale-verwaltung-basel-landschaft-reinach",
-        "de": "lehrperson-kindergarten-kanton-basel-landschaft-reinach",
+        "de": "lehrperson-kindergarten-kantonale-verwaltung-basel-landschaft-reinach",
         "fr": "maternelle-kantonale-verwaltung-basel-landschaft-reinach"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
@@ -6799,6 +6893,9 @@
         ],
         "fr": [
           "lehrperson-kindergarten-kanton-basel-landschaft-reinach"
+        ],
+        "de": [
+          "lehrperson-kindergarten-kanton-basel-landschaft-reinach"
         ]
       },
       "firstSeenAt": "2026-12-04T09:19:37.291Z",
@@ -6817,7 +6914,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:37:12.854Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-4a936aa885c5",
@@ -7079,7 +7177,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:37:12.798Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-basel-landschaft-8833a9b428d3",
@@ -7254,7 +7353,8 @@
       "validThrough": "2027-02-10T09:19:37.365Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:37:50.642Z"
+      "crawlerMissAt": "2026-12-05T21:37:50.642Z",
+      "needsRetranslation": true
     }
   ]
 }

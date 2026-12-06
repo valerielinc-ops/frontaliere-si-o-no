@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stellentreff",
-  "assembledAt": "2026-12-06T06:24:53.266Z",
+  "assembledAt": "2026-12-06T14:54:57.916Z",
   "runId": "47571162231",
   "jobs": [
     {
@@ -2334,7 +2334,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:49.210Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7a60a00dbd30",
@@ -3034,7 +3035,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T22:33:49.208Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-0c773b3a5261",
@@ -3134,7 +3136,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T22:33:49.208Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-932234af65a5",
@@ -3142,7 +3145,7 @@
       "slugByLocale": {
         "it": "assistente-falegname-montaggio-e-allestimento-di-interni-stellentreff-ag-herisau",
         "en": "cabinetmaking-assistant-for-installation-and-interior-fit-out-stellentreff-ag-herisau",
-        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden",
+        "de": "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau",
         "fr": "praticien-ne-en-menuiserie-pour-le-montage-et-l-amenagement-interieur-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -3199,7 +3202,7 @@
           "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
         ],
         "de": [
-          "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
+          "schreinerpraktiker-in-fur-montage-und-innenausbau-herisau-appenzell-ausserrhoden"
         ],
         "fr": [
           "schreinerpraktiker-in-fur-montage-und-innenausbau-stellentreff-ag-herisau"
@@ -3224,7 +3227,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:33:49.208Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z"
+      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-1cb27f6de997",
@@ -3324,7 +3328,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-18T22:33:49.208Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z"
+      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7ddb664dd8ac",
@@ -3494,7 +3499,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:33:49.207Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-28a79196935f",
@@ -7833,7 +7839,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:33:49.187Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-10T01:25:43.679Z"
+      "translationHoldReleasedAt": "2026-10-10T01:25:43.679Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-99c757a43c62",
@@ -9604,7 +9611,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:33:49.181Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4d0b1ab6a2a1",
@@ -9690,7 +9698,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:33:49.179Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4805d2a06b5a",
@@ -9870,7 +9879,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-16T22:33:49.179Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-56ee8c0d84fa",
@@ -9950,7 +9960,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:33:49.178Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-2b49873a596a",
@@ -10132,7 +10143,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:33:49.178Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-17T16:16:24.499Z"
+      "translationHoldReleasedAt": "2026-11-17T16:16:24.499Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c13ceec50ac6",
@@ -10576,7 +10588,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:33:49.177Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-63248af900e4",
@@ -10752,7 +10765,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:49.176Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-2b61f3c65052",
@@ -10852,7 +10866,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-16T22:33:49.176Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-95f48c1e4f79",
@@ -11038,7 +11053,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:33:49.176Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f057bf8163c0",
@@ -11124,7 +11140,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:33:49.175Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-bc3a56d03941",
@@ -11224,7 +11241,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-23T22:33:49.175Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-72405b6fdbca",
@@ -11494,7 +11512,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:33:49.173Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z"
+      "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-606d26364ffe",
@@ -11580,7 +11599,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:33:49.172Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4de6bb3e78d6",
@@ -12607,7 +12627,7 @@
       "slugByLocale": {
         "it": "meccanico-di-produzione-assemblaggio-per-assemblaggio-di-macchine-internazionale-stellentreff-ag-weinfelden",
         "en": "production-mechanic-assembly-for-machine-assembly-international-stellentreff-ag-weinfelden",
-        "de": "produktionsmechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau",
+        "de": "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden",
         "fr": "mecanicien-de-production-assemblage-pour-assemblage-de-machines-international-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -12664,7 +12684,7 @@
           "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
+          "produktionsmechaniker-in-montage-fur-maschinenmontage-international-weinfelden-thurgau"
         ],
         "fr": [
           "produktionsmechaniker-in-montage-fur-maschinenmontage-international-stellentreff-ag-weinfelden"
@@ -13070,7 +13090,7 @@
       "slugByLocale": {
         "it": "meccanico-di-produzione-manutenzione-con-responsabilita-personale-stellentreff-ag-weinfelden",
         "en": "production-mechanic-maintenance-with-personal-responsibility-stellentreff-ag-weinfelden",
-        "de": "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-weinfelden-thurgau",
+        "de": "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden",
         "fr": "mecanicien-de-production-maintenance-avec-responsabilite-personnelle-stellentreff-ag-weinfelden"
       },
       "company": "Stellentreff AG",
@@ -13126,7 +13146,7 @@
           "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
         ],
         "de": [
-          "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
+          "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-weinfelden-thurgau"
         ],
         "fr": [
           "produktionsmechaniker-in-instandhaltung-mit-eigenverantwortung-stellentreff-ag-weinfelden"
@@ -15329,7 +15349,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:33:49.150Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9e89e69a1f95",
@@ -15603,7 +15624,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:33:49.149Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-07T11:20:09.217Z"
+      "translationHoldReleasedAt": "2026-11-07T11:20:09.217Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3ebcdc787c18",
@@ -18695,7 +18717,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:33:49.139Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z"
+      "translationHoldReleasedAt": "2026-11-24T01:20:27.887Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-362f17e81594",
@@ -20429,7 +20452,7 @@
       "slugByLocale": {
         "it": "polimeccanico-a-produzione-cnc-a-3-turni-stellentreff-ag-herisau",
         "en": "polymechanic-cnc-production-with-3-shift-readiness-stellentreff-ag-herisau",
-        "de": "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden",
+        "de": "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-stellentreff-ag-herisau",
         "fr": "polymecanicien-ne-fabrication-cnc-avec-3-equipes-pretes-stellentreff-ag-herisau"
       },
       "company": "Stellentreff AG",
@@ -20477,6 +20500,9 @@
       ],
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
+        ],
+        "de": [
           "polymechaniker-in-cnc-fertigung-mit-3-schichtbereitschaft-herisau-appenzell-ausserrhoden"
         ]
       },
@@ -22579,7 +22605,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:33:49.119Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-36da188a4079",
@@ -22943,7 +22970,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T22:33:49.118Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-67d3c50ca35e",
@@ -27700,7 +27728,8 @@
       "streetAddress": "Willisau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:33:49.103Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9d56a1f4142e",
@@ -28814,7 +28843,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:33:49.100Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z"
+      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-24d3a1a7db2e",
@@ -28900,7 +28930,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:33:49.100Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z"
+      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7b8e7954bbc7",
@@ -29100,7 +29131,8 @@
       "validThrough": "2027-02-16T22:33:49.099Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-18T21:35:56.332Z",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-71d7e39d3e49",
@@ -29272,7 +29304,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:33:49.099Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-30T14:16:08.202Z"
+      "translationHoldReleasedAt": "2026-10-30T14:16:08.202Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3e7ab7879321",
@@ -29616,7 +29649,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:33:49.098Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-8bd748e8fef5",
@@ -30424,7 +30458,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:33:49.095Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z"
+      "translationHoldReleasedAt": "2026-10-09T04:11:06.940Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-35e31928e22b",
@@ -30432,7 +30467,7 @@
       "slugByLocale": {
         "it": "meccanico-delle-macchine-agricole-assemblaggio-di-porte-antincendio-e-industriali-stellentreff-ag-winterthur-zurich",
         "en": "agricultural-machinery-mechanic-assembly-of-fire-protection-and-industrial-doors-stellentreff-ag-winterthur-zurich",
-        "de": "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-winterthur-zurich",
+        "de": "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur",
         "fr": "mecanique-de-machines-agricoles-assemblage-de-portes-de-protection-incendie-et-industrielles-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -30489,7 +30524,7 @@
           "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
         ],
         "de": [
-          "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
+          "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-winterthur-zurich"
         ],
         "fr": [
           "landmaschinenmechaniker-in-montage-brandschutz-und-industrietore-stellentreff-ag-winterthur"
@@ -32368,7 +32403,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-24T22:33:49.087Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ce5e0cf8890e",
@@ -32540,11 +32576,11 @@
     },
     {
       "id": "stellentreff-6221b7aa9954",
-      "slug": "progettista-60-80-stellentreff-ag-meilen-zurich",
+      "slug": "progettista-60-80-stellentreff-ag-meilen",
       "slugByLocale": {
-        "it": "progettista-60-80-stellentreff-ag-meilen-zurich",
+        "it": "progettista-60-80-stellentreff-ag-meilen",
         "en": "design-engineer-60-80-stellentreff-ag-meilen-zurich",
-        "de": "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
+        "de": "konstrukteur-in-60-80-stellentreff-ag-meilen",
         "fr": "constructeur-trice-60-80-stellentreff-ag-meilen-zurich"
       },
       "company": "Stellentreff AG",
@@ -32589,17 +32625,18 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
-        "konstrukteur-in-60-80-stellentreff-ag-meilen"
+        "progettista-60-80-stellentreff-ag-meilen-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
+          "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch",
+          "progettista-60-80-stellentreff-ag-meilen-zurich"
         ],
         "en": [
           "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
         ],
         "de": [
-          "konstrukteur-in-60-80-stellentreff-ag-meilen"
+          "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
         ],
         "fr": [
           "konstrukteur-in-60-80-meilen-zurich-stellentreff-ch"
@@ -32624,7 +32661,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:33:49.086Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9dbfcb65c77d",
@@ -33100,7 +33138,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:33:49.085Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-9f130c0ee741",
@@ -33708,7 +33747,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:33:49.083Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-dea57bc1fe1e",
@@ -34076,7 +34116,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T22:33:49.082Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-fd9d64e1ae03",
@@ -34162,7 +34203,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:33:49.082Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4978e7825773",
@@ -34248,7 +34290,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:49.080Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d30252aa05cc",
@@ -34420,7 +34463,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:33:49.080Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ce788c43d35d",
@@ -34520,7 +34564,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T22:33:49.079Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5bf7b88922c3",
@@ -34606,7 +34651,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:49.079Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3874acaf31f7",
@@ -34692,7 +34738,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:33:49.079Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z"
+      "translationHoldReleasedAt": "2026-11-27T21:42:59.780Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b30b074d8c78",
@@ -35044,7 +35091,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:33:49.078Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z"
+      "translationHoldReleasedAt": "2026-11-15T01:04:10.341Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c5a94a281770",
@@ -35136,7 +35184,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:33:49.078Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z"
+      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-7573c3080642",
@@ -35598,7 +35647,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:33:49.071Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-601dda7fa552",
@@ -41299,7 +41349,7 @@
       "slugByLocale": {
         "it": "elettroinstallatore-trice-per-installazioni-ad-alta-e-bassa-tensione-stellentreff-ag-winterthur",
         "en": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
-        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
+        "de": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
         "fr": "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -41344,7 +41394,6 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
-        "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
         "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur"
       ],
       "previousSlugsByLocale": {
@@ -41353,7 +41402,7 @@
           "installatore-trice-elettrico-a-in-per-stark-e-schwachstrominstallationen-stellentreff-ag-winterthur"
         ],
         "de": [
-          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+          "elektroinstallateur-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich"
         ]
       },
       "firstSeenAt": "2026-10-23T09:47:13.527Z",
@@ -43652,7 +43701,8 @@
       "streetAddress": "Herisau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:33:49.033Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d513d3b328cf",
@@ -43743,9 +43793,9 @@
     },
     {
       "id": "stellentreff-67e64f08f9ba",
-      "slug": "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-hinwil",
+      "slug": "installatore-trice-elettrico-a-elettricista-aziendale-stellentreff-ag-hinwil",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-hinwil",
+        "it": "installatore-trice-elettrico-a-elettricista-aziendale-stellentreff-ag-hinwil",
         "en": "electrical-installer-industrial-electrician-stellentreff-ag-hinwil-zurich",
         "de": "elektroinstallateur-in-betriebselektriker-in-hinwil-zurich-stellentreff-ch",
         "fr": "installateur-rice-electricien-ne-electricien-ne-d-exploitation-stellentreff-ag-hinwil-zurich"
@@ -43791,11 +43841,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "elektroinstallateur-in-betriebselektriker-in-hinwil-zurich-stellentreff-ch"
+        "elektroinstallateur-in-betriebselektriker-in-hinwil-zurich-stellentreff-ch",
+        "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-hinwil"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-betriebselektriker-in-hinwil-zurich-stellentreff-ch"
+          "elektroinstallateur-in-betriebselektriker-in-hinwil-zurich-stellentreff-ch",
+          "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-hinwil"
         ],
         "en": [
           "elektroinstallateur-in-betriebselektriker-in-hinwil-zurich-stellentreff-ch"
@@ -43822,7 +43874,8 @@
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:33:49.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-a032810a5be9",
@@ -43830,7 +43883,7 @@
       "slugByLocale": {
         "it": "elettricista-installazioni-di-porte-industriali-e-antincendio-stellentreff-ag-winterthur",
         "en": "electrician-industrial-and-fire-protection-door-installations-stellentreff-ag-winterthur",
-        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich",
+        "de": "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur",
         "fr": "electricien-installations-de-portes-industrielles-et-de-protection-incendie-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -43887,7 +43940,7 @@
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
         ],
         "de": [
-          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
+          "elektroinstallateur-in-installationen-industrie-und-brandschutztore-winterthur-zurich"
         ],
         "fr": [
           "elektroinstallateur-in-installationen-industrie-und-brandschutztore-stellentreff-ag-winterthur"
@@ -44089,9 +44142,9 @@
     },
     {
       "id": "stellentreff-9bbb2daa5862",
-      "slug": "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-weinfelden",
+      "slug": "installatore-trice-elettrico-a-elettricista-aziendale-stellentreff-ag-weinfelden",
       "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-weinfelden",
+        "it": "installatore-trice-elettrico-a-elettricista-aziendale-stellentreff-ag-weinfelden",
         "en": "electrical-installer-industrial-electrician-stellentreff-ag-weinfelden-thurgau",
         "de": "elektroinstallateur-in-betriebselektriker-in-weinfelden-thurgau-stellentreff-ch",
         "fr": "installateur-rice-electricien-ne-electricien-ne-d-exploitation-stellentreff-ag-weinfelden-thurgau"
@@ -44137,11 +44190,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "elektroinstallateur-in-betriebselektriker-in-weinfelden-thurgau-stellentreff-ch"
+        "elektroinstallateur-in-betriebselektriker-in-weinfelden-thurgau-stellentreff-ch",
+        "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-weinfelden"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-betriebselektriker-in-weinfelden-thurgau-stellentreff-ch"
+          "elektroinstallateur-in-betriebselektriker-in-weinfelden-thurgau-stellentreff-ch",
+          "installatore-trice-elettrico-a-in-betriebselektriker-in-stellentreff-ag-weinfelden"
         ],
         "en": [
           "elektroinstallateur-in-betriebselektriker-in-weinfelden-thurgau-stellentreff-ch"
@@ -44168,7 +44223,8 @@
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:33:49.031Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ebe509b2dde3",
@@ -44760,7 +44816,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:33:49.030Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z"
+      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-fe1a272f2e27",
@@ -45108,7 +45165,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:33:49.026Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z"
+      "translationHoldReleasedAt": "2026-11-21T02:21:01.127Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-82e4e3c023f0",
@@ -49441,7 +49499,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-09T22:33:49.011Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-13T03:39:53.797Z"
+      "translationHoldReleasedAt": "2026-10-13T03:39:53.797Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d324cc5234ad",
@@ -49703,7 +49762,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-16T22:33:49.010Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z"
+      "translationHoldReleasedAt": "2026-10-21T09:42:53.540Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cfc56cdb3381",
@@ -49789,7 +49849,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:33:49.010Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z"
+      "translationHoldReleasedAt": "2026-10-14T02:24:22.172Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4fd86c7fb194",
@@ -50221,7 +50282,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:49.008Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-24ac2924d37a",
@@ -50307,7 +50369,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:33:49.008Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z"
+      "translationHoldReleasedAt": "2026-11-26T21:37:32.359Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f6bd3cefe379",
@@ -50479,7 +50542,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:33:49.008Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z"
+      "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-86f6ef46c438",
@@ -50569,7 +50633,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-19T22:33:49.008Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-24T11:46:34.204Z"
+      "translationHoldReleasedAt": "2026-10-24T11:46:34.204Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-99acd756a402",
@@ -50911,7 +50976,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:33:49.007Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z"
+      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-bd9dbfbb0ff2",
@@ -51253,7 +51319,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:33:49.005Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z"
+      "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-6f7b8c5bf24a",
@@ -51611,7 +51678,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:33:49.003Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-8e9306ac6a39",
@@ -51801,7 +51869,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T22:33:49.002Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f953e1bef4ba",
@@ -52601,7 +52670,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:33:49.000Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z"
+      "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-16d19ebd34c7",
@@ -52773,7 +52843,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:33:49.000Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-975c4cd91eb0",
@@ -52945,7 +53016,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-26T22:33:49.000Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4951a17e1720",
@@ -53201,7 +53273,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:48.999Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c969032886cc",
@@ -54170,7 +54243,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:33:48.991Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-25T21:46:35.583Z"
+      "translationHoldReleasedAt": "2026-11-25T21:46:35.583Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-78f9dc960919",
@@ -54703,7 +54777,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T22:33:48.986Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z"
+      "translationHoldReleasedAt": "2026-12-02T21:03:48.886Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d32ff2d15d9e",
@@ -57228,7 +57303,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:48.975Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-43cd0bebc64c",
@@ -58950,7 +59026,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:33:48.965Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-10-31T09:53:44.219Z"
+      "translationHoldReleasedAt": "2026-10-31T09:53:44.219Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ffdc7d3fa06c",
@@ -60769,7 +60846,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T22:33:48.956Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z"
+      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cc3730d9fc42",
@@ -60867,7 +60945,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-03T22:33:48.956Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z"
+      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-376744dac075",
@@ -61399,7 +61478,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T22:33:48.952Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-22T02:28:22.660Z"
+      "translationHoldReleasedAt": "2026-11-22T02:28:22.660Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3e314c59a63f",
@@ -61757,7 +61837,7 @@
       "slugByLocale": {
         "it": "elettricista-installatore-per-installazioni-ad-alta-e-bassa-tensione-stellentreff-ag-winterthur",
         "en": "installation-electrician-for-high-and-low-voltage-installations-stellentreff-ag-winterthur",
-        "de": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich",
+        "de": "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur",
         "fr": "electricien-d-installation-pour-installations-haute-et-basse-tension-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -61814,7 +61894,7 @@
           "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
         ],
         "de": [
-          "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
+          "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-winterthur-zurich"
         ],
         "fr": [
           "montage-elektriker-in-fur-stark-und-schwachstrominstallationen-stellentreff-ag-winterthur"
@@ -62905,7 +62985,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:33:48.949Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5bf18a5b8f63",
@@ -64662,7 +64743,7 @@
       "slugByLocale": {
         "it": "carpentiere-carpentiera-operaio-a-ausiliario-a-per-il-montaggio-di-facciate-in-legno-stellentreff-ag-winterthur-zurich",
         "en": "carpenter-assistant-for-installation-of-wooden-facades-stellentreff-ag-winterthur-zurich",
-        "de": "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich",
+        "de": "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur",
         "fr": "charpentier-charpentiere-ouvrier-ouvriere-auxiliaire-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur"
       },
       "company": "Stellentreff AG",
@@ -64710,8 +64791,7 @@
         "carpentiere-a-operaio-a-ausiliario-a-per-il-montaggio-di-facciate-in-legno-stellentreff-ag-winterthur-zurich",
         "carpenter-laborer-for-installing-wooden-facades-stellentreff-ag-winterthur-zurich",
         "charpentier-charpentiere-aide-ouvrier-ere-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur-zurich",
-        "zimmermann-zimmerin-hilfsarbeiter-in-per-montage-von-holzfassaden-stellentreff-ag-winterthur",
-        "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur"
+        "zimmermann-zimmerin-hilfsarbeiter-in-per-montage-von-holzfassaden-stellentreff-ag-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -64724,7 +64804,7 @@
           "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich"
         ],
         "de": [
-          "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-stellentreff-ag-winterthur"
+          "zimmermann-zimmerin-hilfsarbeiter-in-fur-montage-von-holzfassaden-winterthur-zurich"
         ],
         "fr": [
           "charpentier-charpentiere-aide-ouvrier-ere-pour-le-montage-de-facades-en-bois-stellentreff-ag-winterthur-zurich",
@@ -64750,7 +64830,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:33:48.943Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-1b1ddbacf376",
@@ -65360,7 +65441,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-26T22:33:48.941Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z"
+      "translationHoldReleasedAt": "2026-12-01T06:14:23.046Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ec8311c5bd06",
@@ -65958,7 +66040,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:33:48.937Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z"
+      "translationHoldReleasedAt": "2026-11-28T21:57:06.572Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-91a192690bc7",
@@ -66732,7 +66815,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:33:48.935Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ece47ef8fc5e",
@@ -66918,7 +67002,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:48.934Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-4eaef740c458",
@@ -67004,7 +67089,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:33:48.934Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ac98d7d64359",
@@ -67724,7 +67810,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:33:48.931Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z"
+      "translationHoldReleasedAt": "2026-11-20T17:27:07.921Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-03135f1cab34",
@@ -67896,7 +67983,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:48.930Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-cb7eb3bb3351",
@@ -68709,7 +68797,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T22:33:48.928Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z"
+      "translationHoldReleasedAt": "2026-11-06T01:18:25.514Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-41ef7f135ba8",
@@ -69225,7 +69314,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:33:48.924Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-f01078bd2970",
@@ -69837,7 +69927,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:33:48.922Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z"
+      "translationHoldReleasedAt": "2026-12-05T00:13:40.324Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-e250a214caaa",
@@ -69923,7 +70014,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:48.922Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-ed4fa938c4d6",
@@ -70175,7 +70267,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:33:48.922Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z"
+      "translationHoldReleasedAt": "2026-11-19T04:07:34.495Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-5e8b75a8e96f",
@@ -70796,7 +70889,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:33:48.918Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z"
+      "translationHoldReleasedAt": "2026-12-03T01:15:42.156Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-55e475d2848e",
@@ -71434,7 +71528,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T22:33:48.915Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z"
+      "translationHoldReleasedAt": "2026-11-13T03:47:43.619Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-511e09966427",
@@ -72263,7 +72358,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-05T01:06:12.497Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:33:49.248Z"
+      "crawlerMissAt": "2026-12-05T22:33:49.248Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-d3615a47484e",
@@ -72881,7 +72977,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:33:49.248Z"
+      "crawlerMissAt": "2026-12-05T22:33:49.248Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-c5f5de0640dc",
@@ -73057,7 +73154,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-10-30T01:17:30.879Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:33:49.248Z"
+      "crawlerMissAt": "2026-12-05T22:33:49.248Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-b5c49ccd7a5a",
@@ -74514,7 +74612,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-11T03:58:46.211Z",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:33:49.248Z"
+      "crawlerMissAt": "2026-12-05T22:33:49.248Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-3ec59fd146f5",
@@ -75206,7 +75305,8 @@
       "validThroughSource": "last-observed-window",
       "translationHoldReleasedAt": "2026-11-03T11:19:53.093Z",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:33:49.248Z"
+      "crawlerMissAt": "2026-12-05T22:33:49.248Z",
+      "needsRetranslation": true
     },
     {
       "id": "stellentreff-864abecbe451",
