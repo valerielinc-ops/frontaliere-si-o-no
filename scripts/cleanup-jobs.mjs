@@ -25,6 +25,7 @@ import {
 import { hardenJobLocaleFields, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
+import { sliceSlugFieldsChanged } from './lib/slice-slug-fields-changed.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
 import { decontaminateJobs } from './decontaminate-prev-slugs.mjs';
@@ -626,6 +627,12 @@ async function main() {
         if (lh.changed) console.log(`🛡️ Locale hardening: repaired ${lh.repaired}/${lh.total} jobs in slice.`);
       }
       const hardenedJobs = readJson(tempPath);
+      // A repaired slug is a write too: hardening is the only place the
+      // stale/italian_repair/registry_pin slugs get derived (behind the same
+      // published-slug guard), and the deploy re-derives every one of them on
+      // each run until the slice carries the result.
+      const slugsChanged = sliceSlugFieldsChanged(sliceJobs, hardenedJobs);
+      if (slugsChanged) console.log('🔗 Locale hardening changed slug fields — slice will be written back.');
       const decontamination = decontaminateJobs(hardenedJobs);
       const decontaminationChanged = decontamination.moved > 0
         || decontamination.emptyLocaleBucketsPruned > 0;
@@ -756,7 +763,7 @@ async function main() {
 
       // Write back to slice file (preserve envelope)
       const totalRemoved = hardenedJobs.length - kept.length;
-      if (totalRemoved > 0 || decontaminationChanged || slugDedup.distinctCollisions.length > 0) {
+      if (totalRemoved > 0 || decontaminationChanged || slugsChanged || slugDedup.distinctCollisions.length > 0) {
         const envelope = (sliceData && typeof sliceData === 'object' && !Array.isArray(sliceData))
           ? { ...sliceData, jobs: kept, assembledAt: new Date().toISOString() }
           : kept;
