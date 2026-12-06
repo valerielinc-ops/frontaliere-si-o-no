@@ -37,6 +37,48 @@ describe('negated mentions do not become nav links', () => {
   });
 
   it.each([
+    ['it', 'Il rapporto non quantifica, ad es. il costo della vita a Lugano.'],
+    ['it', 'Il costo della vita, ad es. non viene quantificato.'],
+    ['en', 'The report does not quantify, e.g. the cost of living in Lugano.'],
+    ['en', 'The cost of living includes food, transport, etc. but does not include rent in this report.'],
+    ['de', 'Der Bericht nennt keine Werte, z. B. Lebenshaltungskosten im Tessin.'],
+    ['fr', 'Le rapport ne chiffre pas, p. ex. le coût de la vie à Lugano.'],
+    ['it', 'Il rapporto non quantifica, ad es. Lugano e il costo della vita.'],
+    ['it', 'Il rapporto non quantifica “ad es.” Lugano e il costo della vita.'],
+    ['en', "The report does not quantify “e.g.” Lugano's cost of living."],
+    ['en', "The report does not quantify (e.g.) Lugano's cost of living."],
+    ['en', "The report does not quantify, e.g. Lugano's cost of living."],
+    ['de', 'Der Bericht nennt keine Werte, z. B. Lugano und die Lebenshaltungskosten.'],
+    ['fr', 'Le rapport ne chiffre pas, p. ex. Lugano et le coût de la vie.'],
+  ])('keeps the negation across an abbreviation [%s]', (locale, sentence) => {
+    expect(link(sentence, locale)).toBe(sentence);
+  });
+
+  it.each([
+    'The report does not include rent, food, etc. The cost of living rose.',
+    'The report does not quantify e.g. The cost of living rose.',
+    'The report does not quantify e.g. “The cost of living rose.”',
+    'The report does not use the abbreviation “e.g.” The cost of living rose.',
+    'The report does not mention IETC. The cost of living rose.',
+  ])('lets the next sentence link: %s', (text) => {
+    expect(ids(link(text, 'en'))).toEqual(['cost-of-living']);
+  });
+
+  it.each([
+    ['it', 'Il rapporto non quantifica ad es. Il costo della vita aumenta.'],
+    ['it', 'Il rapporto non quantifica “ad es.” Il costo della vita aumenta.'],
+    ['de', 'Der Bericht nennt keine Werte z. B. Die Lebenshaltungskosten steigen.'],
+    ['fr', 'Le rapport ne chiffre pas p. ex. Le coût de la vie augmente.'],
+  ])('keeps a new sentence after an abbreviation [%s]', (locale, text) => {
+    expect(ids(link(text, locale))).toEqual(['cost-of-living']);
+  });
+
+  it('keeps the boundary at a newline after an abbreviation', () => {
+    const text = 'The report does not include all prices, e.g.\nThe cost of living rose.';
+    expect(ids(link(text, 'en'))).toEqual(['cost-of-living']);
+  });
+
+  it.each([
     ['it', 'Non solo il costo della vita, anche la pensione preoccupa.', 'cost-of-living'],
     ['en', 'Not only the cost of living but also the pension matters.', 'cost-of-living'],
     ['de', 'Nicht nur die Lebenshaltungskosten steigen.', 'cost-of-living'],
