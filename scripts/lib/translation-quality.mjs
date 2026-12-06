@@ -73,6 +73,7 @@ function stripHtmlForStructure(value = '') {
 const LIST_ITEM_LINE_RE = /^\s*(?:[-•*][ \t]+|\d+[.)][ \t]+)/u;
 const INLINE_LIST_ITEM_RE = /\s+([-•*]|\d+[.)])[ \t]+/gu;
 const INLINE_LIST_ITEM_START_RE = /^(?:[\p{Lu}\dÀ-ÖØ-Þ]|[•*])/u;
+const HAS_MARKUP_RE = /<[a-z][^>]*>/i;
 
 function isNumberedHeading(line, marker) {
   return /^\s*\d+[.)][ \t]+/.test(marker) && /:\s*$/u.test(line.slice(marker.length));
@@ -158,6 +159,49 @@ function scanListLines(lines) {
 }
 
 /**
+ * Put confirmed inline list markers at the start of a line so a line-based
+ * translator can keep them outside the text sent to its model.
+ */
+export function expandInlineListEntries(source) {
+  const lines = source.split(/\r\n?|\n/u);
+  const scanned = scanListLines(lines);
+  let edited = false;
+  const expanded = lines.map((line, index) => {
+    const { inlineMarkers, allInlineMarkers } = scanned[index];
+    if (!inlineMarkers.length || HAS_MARKUP_RE.test(line)) return line;
+
+    // The scanner also counts some prose ordinals in list context, e.g.
+    // "am 24. & 31. Dezember". Only reflow a numbered run with consecutive
+    // ordinals and a common delimiter, starting at 1 or a numbered prefix.
+    const isNumbered = (marker) => /^\d+[.)]$/u.test(marker);
+    const markerText = ({ index, length }) => line.slice(index, index + length);
+    const leading = LIST_ITEM_LINE_RE.exec(line)?.[0].trim();
+    const numbered = allInlineMarkers.map(markerText).map((text) => text.trim()).filter(isNumbered);
+    const startsNumbered = leading && isNumbered(leading);
+    if (startsNumbered) numbered.unshift(leading);
+    const first = startsNumbered ? Number.parseInt(leading, 10) : 1;
+    const isNumberedRun = numbered.length >= 2 && numbered.every((marker, i) =>
+      Number.parseInt(marker, 10) === first + i && marker.at(-1) === numbered[0].at(-1));
+
+    let output = '';
+    let cursor = 0;
+    for (const marker of inlineMarkers) {
+      const literal = markerText(marker);
+      if (isNumbered(literal.trim()) && !isNumberedRun) continue;
+      output += line.slice(cursor, marker.index) + '\n' + literal.trimStart();
+      cursor = marker.index + marker.length;
+    }
+    if (cursor === 0) return line;
+    edited = true;
+    return output + line.slice(cursor);
+  }).join('\n');
+
+  // Line breaks can change how following lines are classified. Use the
+  // rewrite only when the original and expanded descriptions count equally.
+  return edited && countListItems(expanded) === countListItems(source) ? expanded : source;
+}
+
+/**
  * Same structure predicate used by the parser-quality audit. Keep this as the
  * shared source of truth for translation writers and repair selectors: the
  * audit must measure the same list markers that the pipeline protects.
@@ -220,7 +264,6 @@ export async function preserveStructuredTranslation(text, translateLine, { concu
   // counts `<li>` on tag-stripped text, whose lines do not map onto these —
   // only those lines: the other lines of the same text are still split.
   const scanned = scanListLines(lines);
-  const hasMarkup = (line) => /<[a-z][^>]*>/i.test(line);
   const translateSegment = async (segment, { keepEntryShape = false } = {}) => {
     const content = segment.trim();
     if (!content || !HAS_LETTERS_RE.test(content)) return segment;
@@ -240,7 +283,7 @@ export async function preserveStructuredTranslation(text, translateLine, { concu
     if (!content.trim() || !HAS_LETTERS_RE.test(content)) {
       return line;
     }
-    const markers = hasMarkup(line)
+    const markers = HAS_MARKUP_RE.test(line)
       ? []
       // A line with counted entries is split at ALL its inline markers, kept
       // verbatim: a counted entry can depend on an uncounted marker beside it
