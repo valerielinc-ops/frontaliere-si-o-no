@@ -1,8 +1,9 @@
+import { compactExpiredArchiveRowForCrossLocale } from '../build-plugins/shared/expiredArchiveRetention';
 import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { augmentExpiredSliceIndex, ExpiredSliceOverflow } from '../build-plugins/shared/expiredSliceOverflow';
+import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from '../build-plugins/shared/expiredSliceOverflow';
 
 describe('expired slice overflow', () => {
   it('streams each crawler slice instead of materializing its JSON array', () => {
@@ -13,15 +14,15 @@ describe('expired slice overflow', () => {
   });
   it('wires overflow into both native consumers and closes it on build failure', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
-    expect(source).toContain('augmentExpiredSliceIndex(');
+    expect(source).toContain('expiredArchiveOwners.add(expiredSliceJobs(), SLICE_AUGMENT_CAP, _jobRecency)');
     expect(source).toContain('const isTrackedSlug = (slug: string): boolean => Object.prototype.hasOwnProperty.call(tracking, slug)');
     expect(source).not.toContain('new Set(Object.keys(tracking))');
-    expect(source).toContain('expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug)');
-    expect(source).toContain('expiredSliceOverflow.keys()');
+    expect(source).toContain('expiredBySlug.get(slug) ?? archiveOverflow.get(slug)');
+    expect(source).toContain('new Set(expiredArchiveOwners.keys())');
     const recency = source.slice(source.indexOf('const _expiredSlugRecency ='), source.indexOf('expiredSlugs.sort('));
     expect(recency).toContain('expiredSliceOverflow?.recency(s)');
     expect(recency).not.toContain('expiredSliceOverflow.get(');
-    expect(source).toMatch(/finally\s*\{\s*\/\/[^\n]*\n\s*expiredSliceOverflow\?\.close\(\);/);
+    expect(source).toMatch(/finally\s*\{\s*try\s*\{\s*\/\/[^\n]*\n\s*expiredSliceOverflow\?\.close\(\);/);
     expect(source).not.toContain('sliceAugmentCapped');
   });
   it('releases in-memory and slice-backed aliases after their last tracked reader', () => {
@@ -33,11 +34,11 @@ describe('expired slice overflow', () => {
       readersByRow,
     );
     const edgeSkipRelease = source.indexOf(
-      'releaseExpiredSweepSlug(slug, expiredSlugIndex);',
+      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);',
       lastReaderRelease,
     );
     const normalRelease = source.indexOf(
-      'releaseExpiredSweepSlug(slug, expiredSlugIndex);',
+      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);',
       edgeSkipRelease + 1,
     );
     const crossLocalePass = source.indexOf('/* ── Cross-locale reconciliation for expired jobs');
@@ -50,40 +51,116 @@ describe('expired slice overflow', () => {
     expect(normalRelease).toBeGreaterThan(edgeSkipRelease);
     expect(normalRelease).toBeLessThan(crossLocalePass);
   });
-  it('accepts a lazy emitted-slug membership lookup with the same result as a Set', () => {
-    const jobs = [{ slug: 'master', previousSlugs: ['wanted', 'not-emitted'] }];
-    const emitted = new Set(['master', 'wanted']);
-    const build = (membership: ReadonlySet<string> | ((slug: string) => boolean)) => {
-      const primary = new Map<string, typeof jobs[number]>();
-      const overflow = new ExpiredSliceOverflow<typeof jobs[number]>();
-      try {
-        const retained = augmentExpiredSliceIndex(jobs, membership, primary, overflow, 10, () => 0);
-        return { retained, aliases: [...primary.keys(), ...overflow.keys()].sort() };
-      } finally { overflow.close(); }
-    };
-
-    expect(build((slug) => emitted.has(slug))).toEqual(build(emitted));
-    expect(build((slug) => emitted.has(slug))).toEqual({ retained: 2, aliases: ['master', 'wanted'] });
-  });
-  it.each([0, 1, 2])('retains late crawler content and primary winners with a RAM cap of %s', (cap) => {
-    const primaryJob = { slug: 'shared', title: 'Recent primary', previousSlugs: [] as string[] };
-    const first = { slug: 'early', title: 'Early crawler', previousSlugs: ['shared', 'collision', 'unrequested'] };
-    const late = { slug: 'late', title: 'Original late content', previousSlugs: ['collision', 'late-en'] };
-    const primary = new Map([['shared', primaryJob]]);
-    const overflow = new ExpiredSliceOverflow<typeof first>();
-    const emitted = new Set(['shared', 'early', 'collision', 'late', 'late-en']);
+  it.each([0, 1])('lets a late exact route replace a newer alias across tiers (RAM cap %s)', (cap) => {
+    const slug = 'original-zurich';
+    const alias = { slug: 'replacement-zurich', title: 'Recent unrelated posting', location: 'Zürich', canton: 'ZH', previousSlugs: [slug] };
+    const exact = { slug, title: 'Original posting', location: 'Zürich', canton: 'ZH' };
+    const primary = new Map<string, typeof exact>();
+    const overflow = new ExpiredSliceOverflow<typeof exact>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
     try {
-      expect(augmentExpiredSliceIndex([first, late], emitted, primary, overflow, cap, () => 0)).toBe(cap);
-      expect(primary.size).toBe(1 + cap);
-      const get = (slug: string) => primary.get(slug) ?? overflow.get(slug);
-      expect(get('shared')).toBe(primaryJob);
-      expect(get('collision')?.title).toBe(first.title);
-      expect(get('late')).toEqual(late);
-      expect(get('late-en')).toEqual(late);
-      expect(get('unrequested')).toBeUndefined();
-      expect(primary.size + overflow.size).toBe(emitted.size);
+      expect(owners.add([alias], cap, () => 99)).toBe(cap);
+      expect((primary.get(slug) ?? overflow.get(slug))?.title).toBe(alias.title);
+      owners.add([exact], cap, () => 1);
+      expect(primary.get(slug) ?? overflow.get(slug)).toEqual(exact);
+      expect(owners.matches(alias, slug)).toBe(false);
+      expect(owners.exactClaimStats()).toEqual({ claims: 1, resolved: 1, payloadMissing: 0, ambiguous: 0, unverified: 0 });
     } finally { overflow.close(); }
   });
+
+  it('does not disclose a historical payload when aliases collide or the exact city conflicts', () => {
+    const slug = 'care-lugano';
+    const alias = { slug: 'other-care-lugano', title: 'First posting', location: 'Lugano', canton: 'TI', previousSlugs: [slug] };
+    const primary = new Map<string, typeof alias>();
+    const overflow = new ExpiredSliceOverflow<typeof alias>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+    try {
+      owners.add([alias], Infinity, () => 1);
+      owners.add([{ ...alias, title: 'Second posting' }], 0, () => 2);
+      expect(owners.hasClaim(slug)).toBe(true);
+      expect(primary.get(slug) ?? overflow.get(slug)).toBeUndefined();
+      owners.add([{ ...alias, slug, location: 'Bellinzona', title: 'Discordant exact posting' }], 0, () => 3);
+      expect(primary.get(slug) ?? overflow.get(slug)).toBeUndefined();
+    } finally { overflow.close(); }
+  });
+
+  it('accounts for resolved, ambiguous, unverifiable and missing exact claims without reading the spill', () => {
+    const record = (slug: string, title = 'Archived role', location = 'Lugano') => ({ slug, title, location, canton: 'TI' });
+    const primary = new Map<string, ReturnType<typeof record> & { previousSlugs?: string[] }>();
+    const overflow = new ExpiredSliceOverflow<ReturnType<typeof record> & { previousSlugs?: string[] }>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (slug) => slug !== 'unrequested-lugano');
+    try {
+      owners.add([
+        record('resolved-lugano'),
+        record('spilled-lugano'),
+        record('missing-lugano'),
+        record('shared-lugano', 'First posting'),
+        record('shared-lugano', 'Different posting'),
+        record('invalid-lugano', 'Discordant posting', 'Bellinzona'),
+        { ...record('alias-source-lugano'), previousSlugs: ['historical-only-lugano'] },
+        record('unrequested-lugano'),
+      ], 1, () => 1, () => true);
+      overflow.delete('missing-lugano');
+      const read = vi.spyOn(fs, 'readSync');
+      expect(owners.exactClaimStats()).toEqual({ claims: 6, resolved: 3, payloadMissing: 1, ambiguous: 1, unverified: 1 });
+      expect(read).not.toHaveBeenCalled();
+    } finally { vi.restoreAllMocks(); overflow.close(); }
+  });
+
+  it('lets a coherent exact owner disambiguate a same-slug record in another city', () => {
+    const slug = 'care-lugano';
+    const valid = { slug, title: 'Archived Lugano listing', location: 'Lugano', canton: 'TI' };
+    const conflict = { ...valid, title: 'Other posting', location: 'Bellinzona' };
+    for (const jobs of [[valid, conflict], [conflict, valid]]) {
+      const primary = new Map<string, typeof valid>();
+      const overflow = new ExpiredSliceOverflow<typeof valid>();
+      try {
+        const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (candidate) => candidate === slug);
+        owners.add(jobs, 0, () => 1);
+        expect(overflow.get(slug)).toEqual(valid);
+      } finally { overflow.close(); }
+    }
+  });
+
+  it('keeps the selected identity available after releasing fields used only by the expired renderer', () => {
+    const job = { slug: 'care-lugano', title: 'Archived role', company: 'Original practice', location: 'Lugano', canton: 'TI' };
+    const primary = new Map<string, typeof job>();
+    const overflow = new ExpiredSliceOverflow<typeof job>();
+    try {
+      const owners = new ExpiredArchiveOwnerIndex(primary, overflow, () => true);
+      owners.add([job], 1, () => 1);
+      compactExpiredArchiveRowForCrossLocale(job);
+      expect(job).not.toHaveProperty('title');
+      expect(owners.matches(job, job.slug)).toBe(true);
+    } finally { overflow.close(); }
+  });
+
+  it.each([false, true])('hands a verified payload to a later path reader without retaining a RAM row (already spilled: %s)', (spilled) => {
+    const sourceSlug = 'original-zurich';
+    const archive = { slug: sourceSlug, title: 'Verified original', location: 'Zürich', canton: 'ZH', description: 'Original archived vacancy.' };
+    const fallbackPath = 'de/jobs-im-zurich/original-zurich';
+    const primary = new Map<string, typeof archive>();
+    const overflow = new ExpiredSliceOverflow<typeof archive>();
+    const owners = new ExpiredArchiveOwnerIndex(primary, overflow, (slug) => slug === sourceSlug);
+    const fallback = new HistoricalArchivePayloads(overflow);
+    try {
+      owners.add([archive], spilled ? 0 : 1, () => 42);
+      const verified = primary.get(sourceSlug) ?? overflow.get(sourceSlug);
+      expect(verified).toEqual(archive);
+      const read = vi.spyOn(fs, 'readSync');
+      fallback.retain(sourceSlug, [fallbackPath], verified!, 42);
+      expect(read).not.toHaveBeenCalled();
+      fallback.finishRetention();
+      primary.clear();
+      overflow.delete(sourceSlug);
+      expect(overflow.get(sourceSlug)).toBeUndefined();
+      expect(fallback.take(fallbackPath)).toEqual(archive);
+      expect(read).toHaveBeenCalledTimes(1);
+      expect(fallback.take(fallbackPath)).toBeUndefined();
+      expect(overflow.size).toBe(0);
+    } finally { vi.restoreAllMocks(); overflow.close(); }
+  });
+
   it('recovers every late alias with original Unicode content and first-owner identity', () => {
     const index = new ExpiredSliceOverflow<{ title: string; descriptionByLocale: { en: string } }>();
     const job = { title: 'Leitende Ärztin — Onkologie', descriptionByLocale: { en: 'Original archived vacancy' } };

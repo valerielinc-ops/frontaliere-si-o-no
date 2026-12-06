@@ -52,7 +52,8 @@ const description = 'La posizione prevede la collaborazione con il gruppo di lav
 
 function fixtureJobs() {
   const base = (i: number, canton: string, location: string) => ({
-    id: `clock-position-${canton.toLowerCase()}-${i}`, slug: `clock-position-${canton.toLowerCase()}-${i}`,
+    id: `clock-position-${canton.toLowerCase()}-${i}`,
+    slug: `clock-position-${canton.toLowerCase()}-${location === 'Zürich' ? 'zurich' : 'lugano'}-${i}`,
     title: `Specialista amministrativo ${i}`,
     titleByLocale: { it: `Specialista amministrativo ${i}`, en: `Administrative specialist ${i}`, de: `Verwaltungsspezialist ${i}`, fr: `Spécialiste administratif ${i}` },
     company: i % 2 ? 'Clock Example SA' : 'Orologio Esempio AG', companyKey: i % 2 ? 'clock-example' : 'orologio-esempio',

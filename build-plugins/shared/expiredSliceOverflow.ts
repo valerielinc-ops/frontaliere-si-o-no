@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { expiredJobSlugVariants } from './expiredSlugVariants';
+import { archiveLocationMatchesSlug, expiredSlugRank, type ExpiredArchiveRecord } from './expiredArchiveOwner';
+import { hasRecordedJobIdentity } from './jobArchiveEvidence';
+import { identityUrlKey } from '../../scripts/lib/job-url-key.mjs';
 
 type Entry = { offset: number; length: number; recency: number };
 
@@ -21,6 +24,19 @@ export class ExpiredSliceOverflow<T> {
   keys(): IterableIterator<string> { return this.entries.keys(); }
   has(slug: string): boolean { return this.entries.has(slug); }
   recency(slug: string): number | undefined { return this.entries.get(slug)?.recency; }
+  delete(slug: string): void {
+    const entry = this.entries.get(slug);
+    if (entry && this.cached?.entry === entry) this.cached = undefined;
+    this.entries.delete(slug);
+  }
+
+  /** A second consumer can refer to an existing disk record without loading it. */
+  retain(slug: string, key: string): boolean {
+    const entry = this.entries.get(slug);
+    if (!entry) return false;
+    if (!this.entries.has(key)) this.entries.set(key, entry);
+    return true;
+  }
 
   add(slugs: string[], job: T, recency: number): void {
     if (this.closed) throw new Error('Expired slice overflow is closed');
@@ -77,27 +93,131 @@ export class ExpiredSliceOverflow<T> {
   }
 }
 
-/** First-owner indexing across both tiers; reaching the RAM cap never ends input. */
-export function augmentExpiredSliceIndex<T extends Parameters<typeof expiredJobSlugVariants>[0]>(
-  jobs: Iterable<T>, emittedSlugs: ReadonlySet<string> | ((slug: string) => boolean), primary: Map<string, T>,
-  overflow: ExpiredSliceOverflow<T>, memoryLimit: number, recency: (job: T) => number,
-): number {
-  const isEmittedSlug = typeof emittedSlugs === 'function'
-    ? emittedSlugs
-    : (slug: string) => emittedSlugs.has(slug);
-  let retained = 0;
-  for (const job of jobs) {
-    const overflowVariants: string[] = [];
-    for (const slug of expiredJobSlugVariants(job)) {
-      if (!isEmittedSlug(slug) || primary.has(slug) || overflow.has(slug)) continue;
-      if (retained < memoryLimit) {
-        primary.set(slug, job);
-        retained++;
-      } else {
-        overflowVariants.push(slug);
+type ArchiveRecord = ExpiredArchiveRecord & { id?: string; url?: string };
+type ArchiveClaim = { rank: number; identity: string; ambiguous: boolean; verified: boolean };
+
+function archiveIdentity(job: ArchiveRecord): string {
+  // A reused board URL or slug alone is not a stable posting identity.
+  const url = identityUrlKey(job.url);
+  const company = job.companyKey || job.company || '';
+  const location = job.location || job.addressLocality || '';
+  return job.id && company
+    ? JSON.stringify([job.id, url, company, location])
+    : JSON.stringify([url, company, location, job.title || job.titleByLocale || '']);
+}
+
+/** The current and historical spellings compete under one policy across RAM and disk. */
+export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
+  private claims = new Map<string, ArchiveClaim>();
+  private identities = new WeakMap<T, string>();
+
+  constructor(
+    private primary: Map<string, T>, private overflow: ExpiredSliceOverflow<T>,
+    private readonly includes: (slug: string) => boolean,
+  ) {}
+
+  add(jobs: Iterable<T>, memoryLimit: number, recency: (job: T) => number, include = this.includes): number {
+    let retained = 0;
+    for (const job of jobs) {
+      let identity: string | undefined;
+      const spill: string[] = [];
+      for (const slug of expiredJobSlugVariants(job)) {
+        if (!include(slug)) continue;
+        const rank = expiredSlugRank(job, slug);
+        const prior = this.claims.get(slug);
+        if (prior && prior.rank > rank) continue;
+        identity ??= this.identityOf(job);
+        const verified = hasRecordedJobIdentity(job) && archiveLocationMatchesSlug(job, slug);
+        let ambiguous = false;
+        if (prior?.rank === rank) {
+          if (prior.ambiguous || !verified) continue;
+          if (prior.verified && prior.identity === identity) continue;
+          ambiguous = prior.verified;
+        }
+        this.claims.set(slug, { rank, identity, ambiguous, verified: verified && !ambiguous });
+        const inMemory = this.primary.delete(slug);
+        const onDisk = this.overflow.has(slug);
+        this.overflow.delete(slug);
+        if (!verified || ambiguous) continue;
+        if (inMemory || (!onDisk && retained < memoryLimit)) {
+          this.primary.set(slug, job);
+          if (!inMemory) retained++;
+        } else {
+          spill.push(slug);
+        }
+      }
+      this.overflow.add(spill, job, recency(job));
+    }
+    return retained;
+  }
+
+  private identityOf(job: T): string {
+    // The cross-locale pass runs after compaction removes title and employer
+    // fields. Keep its ownership proof without keeping the row alive.
+    let identity = this.identities.get(job);
+    if (identity === undefined) {
+      identity = archiveIdentity(job);
+      this.identities.set(job, identity);
+    }
+    return identity;
+  }
+
+  matches(job: T, slug: string): boolean {
+    const claim = this.claims.get(slug);
+    return Boolean(claim?.verified && claim.identity === this.identityOf(job));
+  }
+
+  keys(): IterableIterator<string> { return this.claims.keys(); }
+  hasClaim(slug: string): boolean { return this.claims.has(slug); }
+  /** Count every requested exact key, including those with no selected owner. */
+  exactClaimStats() {
+    const stats = { claims: 0, resolved: 0, payloadMissing: 0, ambiguous: 0, unverified: 0 };
+    for (const [slug, claim] of this.claims) {
+      if (claim.rank !== 2 || !this.includes(slug)) continue;
+      stats.claims++;
+      if (claim.ambiguous) stats.ambiguous++;
+      else if (!claim.verified) stats.unverified++;
+      else if (this.primary.has(slug) || this.overflow.has(slug)) stats.resolved++;
+      else stats.payloadMissing++;
+    }
+    return stats;
+  }
+  clear(): void {
+    this.claims.clear();
+    this.identities = new WeakMap();
+  }
+}
+
+/** References to verified paths still pending after the main expired sweep. */
+export class HistoricalArchivePayloads<T extends ArchiveRecord> {
+  private owners = new Map<string, string>();
+
+  constructor(private readonly overflow: ExpiredSliceOverflow<T>) {}
+
+  retain(slug: string, paths: string[], job: T, recency: number): void {
+    if (paths.length === 0) return;
+    const identity = archiveIdentity(job);
+    const pending: string[] = [];
+    for (const path of paths) {
+      const key = `\0${path}`;
+      const prior = this.owners.get(key);
+      if (prior !== undefined && prior !== identity) {
+        this.owners.set(key, '');
+        this.overflow.delete(key);
+      } else if (prior === undefined) {
+        this.owners.set(key, identity);
+        if (!this.overflow.retain(slug, key)) pending.push(key);
       }
     }
-    overflow.add(overflowVariants, job, recency(job));
+    this.overflow.add(pending, job, recency);
   }
-  return retained;
+
+  finishRetention(): void { this.owners.clear(); }
+
+  take(path: string): T | undefined {
+    const key = `\0${path}`;
+    const job = this.overflow.get(key);
+    this.overflow.delete(key);
+    return job;
+  }
 }

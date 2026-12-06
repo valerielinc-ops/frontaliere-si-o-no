@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { expiredSlugRank, verifiedExpiredArchiveRoute } from '../build-plugins/shared/expiredArchiveOwner';
 import { expiredJobSlugVariants } from '../build-plugins/shared/expiredSlugVariants';
 
 /**
@@ -77,5 +78,33 @@ describe('expiredJobSlugVariants', () => {
     const orphanEnSlug = 'phd-position-as-part-of-snsf-project-andre-corboz-s-hermeneutics-of-urban-and-territorial-';
     expect(expiredBySlug.get(orphanEnSlug)).toBe(recovered);
     expect(expiredBySlug.get(orphanEnSlug)?.descriptionByLocale.en).toContain('PhD position');
+  });
+});
+
+
+describe('recorded expired route ownership', () => {
+  const job = {
+    slug: 'nurse-neuchatel', title: 'Infirmier', location: '2000 Neuchâtel (NE)', canton: 'NE',
+    slugByLocale: { de: 'pflege-neuchatel' }, previousSlugsByLocale: { de: ['old-pflege-neuchatel'] },
+    previousSlugs: ['old-nurse-yverdon', 'old-nurse-neuchatel', 'old-neuchatel-care-in-bern'],
+  };
+
+  it('distinguishes current, locale-scoped and historical variants', () => {
+    expect(expiredSlugRank(job, job.slug, 'it')).toBe(2);
+    expect(expiredSlugRank(job, 'pflege-neuchatel', 'de')).toBe(2);
+    expect(expiredSlugRank(job, 'pflege-neuchatel', 'fr')).toBe(0);
+    expect(expiredSlugRank(job, 'old-pflege-neuchatel', 'de')).toBe(1);
+    expect(expiredSlugRank(job, 'old-pflege-neuchatel', 'fr')).toBe(0);
+  });
+
+  it('requires a city agreeing with the actual route even for an exact or historical variant', () => {
+    expect(verifiedExpiredArchiveRoute(job, 'pflege-neuchatel', 'de', true)).toBe(true);
+    expect(verifiedExpiredArchiveRoute(job, 'old-nurse-neuchatel', 'en')).toBe(true);
+    expect(verifiedExpiredArchiveRoute(job, 'old-nurse-neuchatel', 'en', true)).toBe(false);
+    expect(verifiedExpiredArchiveRoute(job, 'old-nurse-yverdon', 'en')).toBe(false);
+    expect(verifiedExpiredArchiveRoute(job, 'old-neuchatel-care-in-bern', 'en')).toBe(false);
+    expect(verifiedExpiredArchiveRoute({ ...job, location: '' }, job.slug, 'it')).toBe(false);
+    expect(verifiedExpiredArchiveRoute({ ...job, location: 'Neuchâtel / Bern' }, job.slug, 'it')).toBe(false);
+    expect(verifiedExpiredArchiveRoute({ ...job, addressLocality: 'Bern' }, job.slug, 'it')).toBe(false);
   });
 });
