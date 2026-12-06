@@ -33,6 +33,7 @@ import '../../extension/apply-control.js';
 
 import path from 'node:path';
 import { browserEngine, isStealthBrowser, launchStealthOrChromium } from '../../../lib/stealth-browser.mjs';
+import { fachkraftApplicationFromPosting, fachkraftApplicationUrl, fachkraftPostingUrl, sameFachkraftApplicationRoute } from '../../../lib/fachkraft-application-route.mjs';
 import { challengeState, passChallenge } from '../../../lib/challenge-pass.mjs';
 import { inPageConfirmation, inPageConfirmationText } from './in-page-confirmation.mjs';
 import { EXPAND_ALL_RE, applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, gravityFormsSubmissionOutcome, inPageApplicationOpeners, isApplicationRegionUnsupported, isApplicationRouteBound, isDesignatedGenericApplicationForm, portalJobKey } from './stages.mjs';
@@ -1563,6 +1564,10 @@ export function successFactorsRedirectedPostingTarget({ entryUrl, landedUrl, app
 
 export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
   const directUrl = String(applyUrl || '');
+  const fachkraftPosting = fachkraftPostingUrl(postingUrl);
+  if (fachkraftPosting && fachkraftApplicationUrl(directUrl)?.origin === fachkraftPosting.origin) {
+    return fachkraftPosting.href;
+  }
   try {
     const apply = new URL(directUrl);
     const posting = new URL(String(postingUrl || ''));
@@ -4786,6 +4791,28 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
       }
     }
     if (!await ensurePortalChallenge()) return result({ handoff: 'captcha' });
+    const fachkraftPosting = fachkraftPostingUrl(stageContext?.selectedEntryUrl);
+    const fachkraftApply = fachkraftApplicationUrl(stageContext?.applyUrl);
+    if (fachkraftPosting || fachkraftApply) {
+      const stop = (handoff, extra = {}) => result({ handoff, fachkraftRoute: true, ...extra });
+      if (!fachkraftPosting || !samePostingAddress(page.url(), fachkraftPosting.href)) return stop('posting_mismatch');
+      const html = typeof page.content === 'function' ? await page.content() : '';
+      const target = fachkraftApplicationFromPosting(html, page.url());
+      if (!target) return stop('application_stage_unknown');
+      if (fachkraftApply && !sameFachkraftApplicationRoute(target, fachkraftApply.href)) return stop('posting_mismatch');
+      const response = await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+      const rateLimit = portalRateLimitOf(response);
+      if (rateLimit) return stop('portal_rate_limited', { rateLimit });
+      await settle(page);
+      if (!sameFachkraftApplicationRoute(page.url(), target)) return stop('posting_mismatch');
+      if (!await ensurePortalChallenge()) return stop('captcha');
+      if (!sameFachkraftApplicationRoute(page.url(), target)) return stop('posting_mismatch');
+      snapshot = await extractFields(page, NAVIGATION);
+      enteredThroughApplicationEntry = true;
+      applicationEntryUrl = page.url();
+      resolvedApplicationUrl = page.url();
+      return result();
+    }
     const initialWorkdayMount = await waitForWorkdayApplicationSurface();
     if (initialWorkdayMount.status !== 'ready') {
       return result({ handoff: initialWorkdayMount.status === 'route_unbound' ? 'posting_mismatch' : 'application_stage_unknown' });
@@ -13038,7 +13065,8 @@ export async function readPortalRequirements(ctx) {
   // SuccessFactors hostname. Only pre-read those when the validated same-ID
   // posting route above proves that this is the matching application flow.
   const verifiedJobs2WebEntry = ctx.channelType === 'employer_site'
-    && entryUrl !== String(ctx.applyUrl || '');
+    && entryUrl !== String(ctx.applyUrl || '')
+    && !fachkraftApplicationUrl(ctx.applyUrl);
   const jobRoomSourceProven = jobRoomApiEntryProven(ctx);
   const verifiedPostingEntry = verifiedJobs2WebEntry || verifiedPostingEntryFor(ctx) || jobRoomSourceProven;
   // A legacy Umantis Application/New URL can be the only durable vacancy
@@ -13218,6 +13246,7 @@ export async function readPortalRequirements(ctx) {
     const opened = await openApplicationForm(context, page, snapshot, {
       applyUrl: stageApplyUrl,
       postingUrl: formPostingUrl || page.url(),
+      selectedEntryUrl: entryUrl,
       pageTitle: sourceTitle,
       sourceProtocol: snapshot.protocol || ctx.sourceProtocol || null,
       job: portalJob,
@@ -14086,6 +14115,7 @@ export async function submitViaPortal(ctx) {
     }
     const opened = await openApplicationForm(context, page, snapshot, {
       applyUrl: ctx.applyUrl, postingUrl, sourceProtocol,
+      selectedEntryUrl: entryUrl,
       pageTitle: postingTitle,
       postingEntry: enteredFromMatchingPosting, postingRouteProof: ctx.postingRouteProof, job: portalJob,
       workdayApplicationEntryProven,
@@ -14110,6 +14140,7 @@ export async function submitViaPortal(ctx) {
     }
     enteredThroughApplicationEntry = opened.enteredThroughApplicationEntry === true;
     applicationEntryUrl = opened.applicationEntryUrl || '';
+    if (opened.fachkraftRoute && opened.handoff) return await handoff(opened.handoff, opened.rateLimit);
     if (opened.handoff === 'captcha') return await handoff('captcha');
     if (opened.handoff) startupNavigationHint = opened.handoff;
     const initialReceipt = await confirmedReceipt(snapshot);

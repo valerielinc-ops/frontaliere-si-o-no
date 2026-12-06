@@ -37,6 +37,7 @@ import {
   fetchHtmlViaJinaWithRetry,
   looksLikeAntiBotChallenge,
 } from './jina-proxy.mjs';
+import { fachkraftApplicationFromPosting, sameFachkraftPostingRoute, verifiedFachkraftApplicationUrl } from './fachkraft-application-route.mjs';
 import { WAF_IP_BLOCK_STATUS } from './transient-fetch.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -356,6 +357,7 @@ function reusableExistingListing(row, existing) {
     ...preGeography,
     ...geography,
     description,
+    applyUrl: verifiedFachkraftApplicationUrl(existing.applyUrl, row.url),
     // Cached legacy/crawl dates are not evidence of employer publication.
     postedDate: resolveReportedPostingDate(existing),
     employmentType: existing.employmentType || existing.contract || '',
@@ -376,6 +378,8 @@ function freshDetailListing(row, page) {
     title: normalizeSpace(detail.title || row.title),
     description,
     postedDate: detail.postedDate || null,
+    applyUrl: sameFachkraftPostingRoute(page.url || row.url, row.url)
+      ? fachkraftApplicationFromPosting(page.body, row.url) : '',
     employmentType: detail.employmentType || '',
   };
 }
@@ -1080,7 +1084,7 @@ export async function fetchAllFachkraftJobs(options = {}) {
       // Source JSON-LD can advertise a future date. Keep publication unknown
       // until valid; crawledAt remains the independent collection timestamp.
       ...sourcePostingDateFields(listing.postedDate),
-      applyUrl: publicUrl,
+      applyUrl: listing.applyUrl || publicUrl,
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
     };

@@ -38,12 +38,13 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
   const page: any = {
     url: () => options.pageUrl?.() || state.snapshot.url, title: async () => state.snapshot.title || title, frames: () => [page], mainFrame: () => page,
     goto: vi.fn(async (url: string) => {
-      if (url === options.applyUrl && options.applySnapshot) state.snapshot = options.applySnapshot;
+      if (url === (options.applyTarget || options.applyUrl) && options.applySnapshot) state.snapshot = options.applySnapshot;
       if (url === options.embeddedApplyUrl && options.applySnapshot) state.snapshot = options.applySnapshot;
       if (url === options.manualUrl && options.manualSnapshot) state.snapshot = options.manualSnapshot;
       if (url === reviewUrl) { expect(guard).not.toHaveBeenCalled(); state.snapshot = finalReview; }
       return { status: () => 200 };
     }),
+    content: async () => options.postingHtml || '',
     evaluate: async (fn: Function) => {
       const source = String(fn);
       if (source.includes('navigator.userAgent')) return 'Chrome';
@@ -1917,5 +1918,73 @@ describe('runner final guard across three application stages', () => {
     expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
     expect(advance).toHaveBeenCalledOnce();
     expect(codex).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Fachkraft posting application transition', () => {
+  const postingUrl = 'https://www.fachkraft.ch/stellen/holzbau-planer-319228/';
+  const formUrl = 'https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21673-DEMO';
+  const genericUrl = 'https://www.fachkraft.ch/bewerbung-handwerker/';
+  const otherUrl = 'https://www.fachkraft.ch/bewerbung-handwerker/?job-id=21673-OTHER';
+  const job = { title: 'Holzbau Planer Spezialprojekte', company: 'fachkraft.ch GmbH' };
+  const form = { ...snapshot(formUrl, 'Jetzt bewerben', []), title: 'Jetzt bewerben', heading: 'Jetzt bewerben' };
+  const vacancy = {
+    ...snapshot(postingUrl, 'fachkraft.ch GmbH sucht für diese offene Stelle.', [
+      { id: 'apply', text: 'Jetzt bewerben!', href: formUrl },
+      { id: 'generic', text: 'Jetzt bewerben', href: genericUrl },
+    ]),
+    title: job.title,
+    heading: job.title,
+  };
+  const postingHtml = (href: string, competingHref = '') => `
+    <section class="ff-detail-page">
+      <div class="ff-detail__job-internal-job-id"><strong>Referenz</strong><p>21673</p></div>
+      <ul class="ff-sidebar__actions">
+        <li><a href="${href}"><span>Jetzt bewerben!</span></a></li>
+        ${competingHref ? `<li><a href="${competingHref}">Jetzt bewerben</a></li>` : ''}
+      </ul>
+    </section>
+    <footer><a href="${genericUrl}">Jetzt bewerben</a></footer>`;
+
+  it.each([postingUrl, formUrl])('opens the bound form via the selected posting for applyUrl %s', async (applyUrl) => {
+    const f = fixture(vacancy, null, review, null, {
+      applyUrl, postingUrl, postingHtml: postingHtml(formUrl, genericUrl), job, channelType: 'employer_site',
+      applyTarget: formUrl, applySnapshot: form,
+    });
+    const result = await f.run();
+    expect(result.evidence.entryClicked).toBe(true);
+    expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl, formUrl]);
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { target: formUrl.replace('21673', '21674'), selected: postingUrl, competing: '', reason: 'application_stage_unknown' },
+    { target: genericUrl, selected: postingUrl, competing: '', reason: 'application_stage_unknown' },
+    { target: formUrl, selected: postingUrl, competing: otherUrl, reason: 'application_stage_unknown' },
+    { target: otherUrl, selected: formUrl, competing: '', reason: 'posting_mismatch' },
+  ])('stops before opening an unproven form ($reason)', async ({ target, selected, competing, reason }) => {
+    const f = fixture(vacancy, null, review, null, {
+      applyUrl: selected, postingUrl, postingHtml: postingHtml(target, competing), job, channelType: 'employer_site',
+    });
+    const result = await f.run();
+    expect(result.event).toMatchObject({ type: 'submit_handoff', reason });
+    expect(new Set(f.page.goto.mock.calls.map(([url]: [string]) => url))).toEqual(new Set([postingUrl]));
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
+    expect(f.openClick).not.toHaveBeenCalled();
+  });
+
+  it('rejects a redirect to a different full key before form planning', async () => {
+    const f = fixture(vacancy, null, review, null, {
+      applyUrl: postingUrl, postingUrl, postingHtml: postingHtml(formUrl), job, channelType: 'employer_site',
+      applyTarget: formUrl, applySnapshot: { ...form, url: otherUrl },
+    });
+    const result = await f.run();
+    expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_mismatch' });
+    expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl, formUrl, postingUrl]);
+    expect(f.guard).not.toHaveBeenCalled();
+    expect(f.click).not.toHaveBeenCalled();
   });
 });
