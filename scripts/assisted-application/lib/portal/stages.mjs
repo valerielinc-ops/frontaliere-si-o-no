@@ -1,4 +1,5 @@
 /** Application stages are proved by the page's controls and instructions, never its URL alone. */
+import { fachkraftApplicationUrl, sameFachkraftApplicationRoute } from '../../../lib/fachkraft-application-route.mjs';
 import { avaturePortalDirectory, avaturePostingJobKey, sameAvaturePortal } from './protocol.mjs';
 import { isCvDocumentLabel } from './document-labels.mjs';
 import { brassRingActiveFields, brassRingPrivacyGateControl, sameBrassRingPostingAddress } from './brass-ring-route.mjs';
@@ -456,6 +457,7 @@ function invalidPostingKey(value, protocol = null) {
 /** Shared route evidence for bounded SPA mount waits and stage classification. */
 export function isApplicationRouteBound(url, applyUrl, sourceProtocol = null, workdayApplicationEntryProven = false) {
   if (invalidPostingKey(url) || invalidPostingKey(applyUrl, sourceProtocol)) return false;
+  if (fachkraftApplicationUrl(applyUrl)) return sameFachkraftApplicationRoute(url, applyUrl);
   if (!isWorkdayTenantUrl(applyUrl)) return true;
   if (isWorkdayTenantAccountRoute(url, applyUrl)) return workdayApplicationEntryProven === true;
   return isWorkdayJobRouteBound(url, applyUrl);
