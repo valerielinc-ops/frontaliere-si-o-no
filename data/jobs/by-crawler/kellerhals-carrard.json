@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kellerhals-carrard",
-  "assembledAt": "2026-12-05T22:02:28.166Z",
+  "assembledAt": "2026-12-06T14:36:30.094Z",
   "runId": "47572279311",
   "jobs": [
     {
@@ -81,7 +81,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:02:19.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kellerhals-carrard-e824b41bf862",
@@ -161,7 +162,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:02:19.096Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kellerhals-carrard-888f2661dce3",
@@ -244,7 +246,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-28T22:02:18.686Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kellerhals-carrard-75df663941cf",
@@ -400,10 +403,10 @@
     },
     {
       "id": "kellerhals-carrard-c0bc9481c33b",
-      "slug": "avocat-e-a-100-ou-80-kellerhals-carrard-bern",
+      "slug": "avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne",
       "slugByLocale": {
-        "it": "avocat-e-a-100-ou-80-kellerhals-carrard-bern",
-        "en": "avocat-e-a-100-ou-80-kellerhals-carrard-bern",
+        "it": "avocat-i-al-100-o-all-80-kellerhals-carrard-lausanne",
+        "en": "avocat-s-at-100-or-80-kellerhals-carrard-lausanne",
         "de": "100-oder-80-anwalt-kellerhals-carrard-lausanne",
         "fr": "avocat-e-a-100-ou-80-kellerhals-carrard-lausanne"
       },
@@ -463,10 +466,12 @@
           "lawyer-labour-lawyer-80-100-kellerhals-carrard-bern",
           "rechtsanwaltin-rechtsanwalt-arbeitsrecht-80-100-kellerhals-carrard-bern",
           "avocat-avocat-du-travail-80-100-kellerhals-carrard-bern",
-          "avocat-e-a-100-ou-80-kellerhals-carrard-lausanne"
+          "avocat-e-a-100-ou-80-kellerhals-carrard-lausanne",
+          "avocat-e-a-100-ou-80-kellerhals-carrard-bern"
         ],
         "en": [
-          "lawyer-labour-lawyer-80-100-kellerhals-carrard-bern"
+          "lawyer-labour-lawyer-80-100-kellerhals-carrard-bern",
+          "avocat-e-a-100-ou-80-kellerhals-carrard-bern"
         ],
         "de": [
           "rechtsanwaltin-rechtsanwalt-arbeitsrecht-80-100-kellerhals-carrard-bern",
@@ -647,7 +652,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:02:15.814Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kellerhals-carrard-d1e88c85f866",
@@ -724,7 +730,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:02:15.530Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kellerhals-carrard-2d723c52dfc3",
@@ -973,7 +980,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:02:13.773Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "trafigura",
-  "assembledAt": "2026-11-15T21:42:15.707Z",
+  "assembledAt": "2026-12-06T14:56:58.978Z",
   "runId": "43762110565",
   "jobs": [
     {
@@ -80,7 +80,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-15T21:42:09.090Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/market-risk-manager---oil-products_r-017868"
+      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/market-risk-manager---oil-products_r-017868",
+      "needsRetranslation": true
     },
     {
       "id": "trafigura-fec554f5b2cc",
@@ -328,14 +329,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-05T21:42:06.762Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/trade-finance--automation-lead_r-018841"
+      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/trade-finance--automation-lead_r-018841",
+      "needsRetranslation": true
     },
     {
       "id": "trafigura-d0463e7e9737",
       "slug": "crocifisso-trader-trafigura-geneva",
       "slugByLocale": {
         "it": "crocifisso-trader-trafigura-geneva",
-        "en": "crude-trader-trafigura-ch",
+        "en": "crude-trader-trafigura-geneva",
         "de": "rohhandler-trafigura-geneva",
         "fr": "commerce-brut-trafigura-geneva"
       },
@@ -382,7 +384,7 @@
       "jobReqId": "R-018866",
       "previousSlugsByLocale": {
         "en": [
-          "crude-trader-trafigura-geneva"
+          "crude-trader-trafigura-ch"
         ],
         "it": [
           "crude-trader-trafigura-ch"
@@ -417,7 +419,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:42:05.976Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/crude-trader_r-018866"
+      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/crude-trader_r-018866",
+      "needsRetranslation": true
     },
     {
       "id": "trafigura-e3f9a6c7fc0d",
@@ -585,7 +588,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:42:04.405Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/onboarding-global-manager_r-019001"
+      "sourceIdentity": "url:https://trafigura.wd3.myworkdayjobs.com/en-us/trafiguracareersite/job/geneva-switzerland/onboarding-global-manager_r-019001",
+      "needsRetranslation": true
     },
     {
       "id": "trafigura-da440ccc13a3",

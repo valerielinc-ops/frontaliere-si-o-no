@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksgl",
-  "assembledAt": "2026-12-05T22:11:25.004Z",
+  "assembledAt": "2026-12-06T14:36:35.692Z",
   "runId": "47571162231",
   "jobs": [
     {
@@ -902,7 +902,7 @@
       "slugByLocale": {
         "it": "sub-assistante-kantonsspital-glarus-ksgl-glarus",
         "en": "sub-assistant-kantonsspital-glarus-ksgl-glarus",
-        "de": "unterassistent-in-kantonsspital-glarus-ksgl-glarus",
+        "de": "unterassistent-in-ksgl-glarus",
         "fr": "sous-assistant-kantonsspital-glarus-ksgl-glarus"
       },
       "company": "Kantonsspital Glarus (KSGL)",
@@ -971,7 +971,7 @@
         ],
         "de": [
           "unterassistent-in-ksgl-glarus-451427d1",
-          "unterassistent-in-ksgl-glarus"
+          "unterassistent-in-kantonsspital-glarus-ksgl-glarus"
         ]
       },
       "firstSeenAt": "2026-08-11T10:23:25.252Z",
@@ -991,7 +991,8 @@
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:11:11.995Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksgl-9376afdfaace",
@@ -1070,7 +1071,8 @@
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-08T22:11:11.536Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksgl-36c6c321cdd1",
@@ -1164,7 +1166,7 @@
       "slugByLocale": {
         "it": "infermiera-man-hf-medicina-kantonsspital-glarus-ksgl-glarus-fa275a8887",
         "en": "dipl-nurse-man-hf-medicine-kantonsspital-glarus-ksgl-glarus",
-        "de": "dipl-pflegefachfrau-mann-hf-medizin-kantonsspital-glarus-ksgl-glarus",
+        "de": "dipl-pflegefachfrau-mann-hf-medizin-ksgl-glarus",
         "fr": "infirmiere-diplomee-en-medecine-hf-kantonsspital-glarus-ksgl-glarus"
       },
       "company": "Kantonsspital Glarus (KSGL)",
@@ -1210,7 +1212,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-mann-hf-medizin-ksgl-glarus",
-        "infermiera-man-hf-medicina-kantonsspital-glarus-ksgl-glarus"
+        "infermiera-man-hf-medicina-kantonsspital-glarus-ksgl-glarus",
+        "dipl-pflegefachfrau-mann-hf-medizin-kantonsspital-glarus-ksgl-glarus"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1218,7 +1221,7 @@
           "infermiera-man-hf-medicina-kantonsspital-glarus-ksgl-glarus"
         ],
         "de": [
-          "dipl-pflegefachfrau-mann-hf-medizin-ksgl-glarus"
+          "dipl-pflegefachfrau-mann-hf-medizin-kantonsspital-glarus-ksgl-glarus"
         ]
       },
       "firstSeenAt": "2026-08-14T10:20:56.004Z",
@@ -1238,7 +1241,8 @@
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:11:10.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksgl-10f6919f4546",

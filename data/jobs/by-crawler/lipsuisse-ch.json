@@ -1,6 +1,6 @@
 {
   "crawlerKey": "lipsuisse-ch",
-  "assembledAt": "2026-12-05T21:59:30.320Z",
+  "assembledAt": "2026-12-06T14:39:25.501Z",
   "runId": "47572573661",
   "jobs": [
     {
@@ -252,7 +252,7 @@
         "it": "carpenter-del-laboratorio-lip-suisse-geneve-1f18fcdeb2",
         "en": "workshop-carpenter-lip-suisse-geneve",
         "de": "werkstattzimmermann-lip-suisse-geneve",
-        "fr": "menuisier-atelier-geneve-lipsuisse-ch-ch"
+        "fr": "menuisier-atelier-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -304,6 +304,9 @@
         "it": [
           "menuisier-atelier-geneve-lipsuisse-ch-ch",
           "carpenter-del-laboratorio-lip-suisse-geneve"
+        ],
+        "fr": [
+          "menuisier-atelier-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.924Z",
@@ -322,7 +325,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.466Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-b809d033ef76",
@@ -331,7 +335,7 @@
         "it": "installatore-sanitario-m-f-lip-suisse-geneve-aba1bded04",
         "en": "m-f-sanitary-installer-lip-suisse-geneve",
         "de": "sanitarinstallateur-m-w-lip-suisse-geneve",
-        "fr": "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+        "fr": "installateur-sanitaire-h-f-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -383,6 +387,9 @@
         "it": [
           "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch",
           "installatore-sanitario-m-f-lip-suisse-geneve"
+        ],
+        "fr": [
+          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.927Z",
@@ -401,7 +408,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.465Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-e9ed6235b572",
@@ -492,7 +500,7 @@
         "it": "produttore-di-alluminio-esperto-m-f-lip-suisse-fribourg-4040f144c4",
         "en": "experienced-aluminum-constructor-m-f-lip-suisse-fribourg",
         "de": "erfahrener-aluminiumkonstruktor-m-w-lip-suisse-fribourg",
-        "fr": "constructeur-aluminium-experimente-h-f-fribourg-lipsuisse-ch-ch"
+        "fr": "constructeur-aluminium-experimente-h-f-lip-suisse-fribourg"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -544,6 +552,9 @@
         "it": [
           "constructeur-aluminium-experimente-h-f-fribourg-lipsuisse-ch-ch",
           "produttore-di-alluminio-esperto-m-f-lip-suisse-fribourg"
+        ],
+        "fr": [
+          "constructeur-aluminium-experimente-h-f-fribourg-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.929Z",
@@ -571,7 +582,7 @@
         "it": "workshop-e-installazione-del-costruttore-di-metallo-m-f-lip-suisse-geneve-457176d803",
         "en": "metal-builder-workshop-and-installation-m-f-lip-suisse-geneve",
         "de": "metallbauwerkstatt-und-installation-m-w-lip-suisse-geneve",
-        "fr": "constructeur-metallique-atelier-et-pose-h-f-geneve-lipsuisse-ch-ch"
+        "fr": "constructeur-metallique-atelier-et-pose-h-f-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -623,6 +634,9 @@
         "it": [
           "constructeur-metallique-atelier-et-pose-h-f-geneve-lipsuisse-ch-ch",
           "workshop-e-installazione-del-costruttore-di-metallo-m-f-lip-suisse-geneve"
+        ],
+        "fr": [
+          "constructeur-metallique-atelier-et-pose-h-f-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.928Z",
@@ -650,7 +664,7 @@
         "it": "m-f-assemblatore-elettrico-negozio-di-convenienza-lip-suisse-geneve",
         "en": "m-f-electric-assembler-convenience-store-lip-suisse-geneve",
         "de": "m-w-elektromontage-convenience-store-lip-suisse-geneve",
-        "fr": "monteur-depanneur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        "fr": "monteur-depanneur-electricien-h-f-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -700,6 +714,9 @@
       "previousSlugsByLocale": {
         "it": [
           "monteur-depanneur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "monteur-depanneur-electricien-h-f-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.926Z",
@@ -727,7 +744,7 @@
         "it": "armadio-polivalente-m-f-lip-suisse-geneve-cfae7ae619",
         "en": "polyvalent-m-f-locker-lip-suisse-geneve",
         "de": "polyvalentes-m-w-schlie-fach-lip-suisse-geneve",
-        "fr": "depanneur-serrurier-polyvalent-h-f-geneve-lipsuisse-ch-ch"
+        "fr": "depanneur-serrurier-polyvalent-h-f-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -779,6 +796,9 @@
         "it": [
           "depanneur-serrurier-polyvalent-h-f-geneve-lipsuisse-ch-ch",
           "armadio-polivalente-m-f-lip-suisse-geneve"
+        ],
+        "fr": [
+          "depanneur-serrurier-polyvalent-h-f-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.930Z",
@@ -806,7 +826,7 @@
         "it": "planner-elettrico-m-f-lip-suisse-geneve-9947bb2862",
         "en": "electric-planner-m-f-lip-suisse-geneve",
         "de": "elektrischer-planer-m-w-lip-suisse-geneve",
-        "fr": "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
+        "fr": "planificateur-electricien-h-f-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -858,6 +878,9 @@
         "it": [
           "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch",
           "planner-elettrico-m-f-lip-suisse-geneve"
+        ],
+        "fr": [
+          "planificateur-electricien-h-f-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.931Z",
@@ -876,7 +899,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.454Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-e6147bcd280d",
@@ -967,7 +991,7 @@
         "it": "electricity-project-manager-m-f-lip-suisse-nyon-8df7699c5f",
         "en": "electricity-project-manager-m-f-lip-suisse-nyon",
         "de": "stromprojektmanager-m-w-lip-suisse-nyon",
-        "fr": "chef-de-projet-electricite-h-f-nyon-lipsuisse-ch-ch"
+        "fr": "chef-de-projet-electricite-h-f-lip-suisse-nyon"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1019,6 +1043,9 @@
         "it": [
           "chef-de-projet-electricite-h-f-nyon-lipsuisse-ch-ch",
           "electricity-project-manager-m-f-lip-suisse-nyon"
+        ],
+        "fr": [
+          "chef-de-projet-electricite-h-f-nyon-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.932Z",
@@ -1037,7 +1064,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.453Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-c068c366c60e",
@@ -1046,7 +1074,7 @@
         "it": "macchinista-m2-lip-suisse-geneve-6cb4ae27a2",
         "en": "machinist-m2-lip-suisse-geneve",
         "de": "maschinist-m2-lip-suisse-geneve",
-        "fr": "machiniste-m2-geneve-lipsuisse-ch-ch"
+        "fr": "machiniste-m2-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1098,6 +1126,9 @@
         "it": [
           "machiniste-m2-geneve-lipsuisse-ch-ch",
           "macchinista-m2-lip-suisse-geneve"
+        ],
+        "fr": [
+          "machiniste-m2-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.934Z",
@@ -1116,7 +1147,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.452Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-637d486ce66b",
@@ -1207,7 +1239,7 @@
         "it": "parker-m-f-lausanne-lip-suisse-lausanne-a44ee95e26",
         "en": "parker-m-f-lausanne-lip-suisse-lausanne",
         "de": "parker-m-w-lausanne-lip-suisse-lausanne",
-        "fr": "parqueteur-h-f-lausanne-lausanne-lipsuisse-ch-ch"
+        "fr": "parqueteur-h-f-lausanne-lip-suisse-lausanne"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1259,6 +1291,9 @@
         "it": [
           "parqueteur-h-f-lausanne-lausanne-lipsuisse-ch-ch",
           "parker-m-f-lausanne-lip-suisse-lausanne"
+        ],
+        "fr": [
+          "parqueteur-h-f-lausanne-lausanne-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.934Z",
@@ -1277,7 +1312,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.451Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-15d58340f84d",
@@ -1286,7 +1322,7 @@
         "it": "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve",
         "en": "drafter-project-manager-in-metal-construction-lip-suisse-geneve",
         "de": "zeichner-projektleiter-im-metallbau-lip-suisse-geneve",
-        "fr": "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
+        "fr": "dessinateur-chef-de-projet-en-construction-metallique-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1336,6 +1372,9 @@
       "previousSlugsByLocale": {
         "it": [
           "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.936Z",
@@ -1354,7 +1393,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.450Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-6be6fcc7272d",
@@ -1363,7 +1403,7 @@
         "it": "direttore-del-progetto-hvac-m-f-lip-suisse-geneve-1b2104e7f4",
         "en": "project-manager-hvac-m-f-lip-suisse-geneve",
         "de": "projektleiter-hvac-m-w-lip-suisse-geneve",
-        "fr": "chef-de-projet-cvc-h-f-geneve-lipsuisse-ch-ch"
+        "fr": "chef-de-projet-cvc-h-f-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1415,6 +1455,9 @@
         "it": [
           "chef-de-projet-cvc-h-f-geneve-lipsuisse-ch-ch",
           "direttore-del-progetto-hvac-m-f-lip-suisse-geneve"
+        ],
+        "fr": [
+          "chef-de-projet-cvc-h-f-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.936Z",
@@ -1442,7 +1485,7 @@
         "it": "chiusura-saldante-lip-suisse-geneve",
         "en": "welder-lock-lip-suisse-geneve",
         "de": "schwei-schloss-lip-suisse-geneve",
-        "fr": "serrurier-soudeur-geneve-lipsuisse-ch-ch"
+        "fr": "serrurier-soudeur-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1492,6 +1535,9 @@
       "previousSlugsByLocale": {
         "it": [
           "serrurier-soudeur-geneve-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "serrurier-soudeur-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-24T09:45:17.671Z",
@@ -1510,7 +1556,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.449Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-9c044c95a59a",
@@ -1519,7 +1566,7 @@
         "it": "fibra-ottica-supporto-lip-suisse-geneve",
         "en": "fiber-optic-mount-aid-lip-suisse-geneve",
         "de": "faseroptische-montagehilfe-lip-suisse-geneve",
-        "fr": "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
+        "fr": "aide-monteur-fibre-optique-lip-suisse-geneve"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1569,6 +1616,9 @@
       "previousSlugsByLocale": {
         "it": [
           "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-24T21:47:46.572Z",
@@ -1587,7 +1637,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.449Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "lipsuisse-ch-ac5b8e4e0aaf",
@@ -1676,7 +1727,7 @@
         "it": "senior-assistant-building-m-f-lip-suisse-lausanne",
         "en": "senior-assistant-building-m-f-lip-suisse-lausanne",
         "de": "assistent-de-direction-batiment-h-f-lip-suisse-lausanne",
-        "fr": "assistant-de-direction-batiment-h-f-lausanne-lipsuisse-ch-ch"
+        "fr": "assistant-de-direction-batiment-h-f-lip-suisse-lausanne"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1726,6 +1777,9 @@
       "previousSlugsByLocale": {
         "it": [
           "assistant-de-direction-batiment-h-f-lausanne-lipsuisse-ch-ch"
+        ],
+        "fr": [
+          "assistant-de-direction-batiment-h-f-lausanne-lipsuisse-ch-ch"
         ]
       },
       "firstSeenAt": "2026-11-14T16:44:54.939Z",
@@ -1744,7 +1798,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T21:59:16.446Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

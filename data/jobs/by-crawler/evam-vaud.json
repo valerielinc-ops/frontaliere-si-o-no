@@ -1,13 +1,13 @@
 {
   "crawlerKey": "evam-vaud",
-  "assembledAt": "2026-12-05T22:24:18.309Z",
+  "assembledAt": "2026-12-06T14:28:39.271Z",
   "runId": "47571871035",
   "jobs": [
     {
       "id": "evam-vaud-6931372",
-      "slug": "lavoratori-sociali-80-csd-evam-yverdon-les-bains",
+      "slug": "lavoratori-sociali-80-csd-evam-lausanne",
       "slugByLocale": {
-        "it": "lavoratori-sociali-80-csd-evam-yverdon-les-bains",
+        "it": "lavoratori-sociali-80-csd-evam-lausanne",
         "en": "social-workers-80-csd-evam-lausanne",
         "de": "sozialarbeiter-80-csd-evam-lausanne",
         "fr": "educateurs-trices-sociaux-ales-80-cdd-evam-vaud-ch"
@@ -65,8 +65,8 @@
         "3-commis-e-de-cuisine-de-40-a-85-cdd-evam-vaud-ch",
         "3-commis-e-de-cuisine-de-40-a-85-cdd-evam-lausanne",
         "educateurs-trices-sociaux-ales-80-domaine-mna-cdd-evam-vaud-ch",
-        "lavoratori-sociali-80-csd-evam-lausanne",
-        "educateurs-trices-sociaux-ales-mna-80-cdd-evam-vaud-ch"
+        "educateurs-trices-sociaux-ales-mna-80-cdd-evam-vaud-ch",
+        "lavoratori-sociali-80-csd-evam-yverdon-les-bains"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -82,8 +82,8 @@
           "3-commis-e-de-cuisine-de-40-a-85-cdd-evam-vaud-ch",
           "3-commis-e-de-cuisine-de-40-a-85-cdd-evam-lausanne",
           "educateurs-trices-sociaux-ales-80-domaine-mna-cdd-evam-vaud-ch",
-          "lavoratori-sociali-80-csd-evam-lausanne",
-          "educateurs-trices-sociaux-ales-mna-80-cdd-evam-vaud-ch"
+          "educateurs-trices-sociaux-ales-mna-80-cdd-evam-vaud-ch",
+          "lavoratori-sociali-80-csd-evam-yverdon-les-bains"
         ],
         "en": [
           "educateurs-trices-sociaux-ales-80-cdd-evam-vaud-ch",
@@ -299,7 +299,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/7926440-assistant-e-social-e-100-cdd",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:24:10.318Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8284913",
@@ -308,7 +309,7 @@
         "it": "hr-manager-100-csd-evam-lausanne",
         "en": "hr-manager-100-csd-evam-lausanne",
         "de": "hr-manager-100-csd-evam-lausanne",
-        "fr": "gestionnaire-rh-100-cdd-evam-vaud-ch"
+        "fr": "gestionnaire-rh-100-cdd-evam-lausanne"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -360,7 +361,7 @@
           "gestionnaire-rh-100-cdd-evam-vaud-ch"
         ],
         "fr": [
-          "gestionnaire-rh-100-cdd-evam-lausanne"
+          "gestionnaire-rh-100-cdd-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-09-01T00:46:22.380Z",
@@ -380,7 +381,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8284913-gestionnaire-rh-100-cdd",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:24:10.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8318130",
@@ -389,7 +391,7 @@
         "it": "gestione-amministrativa-ve-trasporto-80-100-cdi-evam-lausanne",
         "en": "administrative-manager-ve-transport-80-100-cdi-evam-lausanne",
         "de": "administrative-manager-ve-transport-80-100-cdi-evam-lausanne",
-        "fr": "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch"
+        "fr": "gestionnaire-administratif-ve-transports-80-100-cdi-evam-lausanne"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -445,6 +447,9 @@
         ],
         "de": [
           "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch"
+        ],
+        "fr": [
+          "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-07-04T10:58:13.291Z",
@@ -464,7 +469,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8318130-gestionnaire-administratif-ve-transports-80-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:24:10.279Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8394148",
@@ -473,7 +479,7 @@
         "it": "un-assistente-sociale-al-100-cdd-evam-lausanne",
         "en": "a-social-assistant-in-100-cdd-evam-lausanne",
         "de": "un-assistent-e-social-e-en-cdd-a-100-evam-lausanne",
-        "fr": "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch"
+        "fr": "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -521,8 +527,7 @@
         "assistant-e-social-e-90-cdd-evam-vaud-ch",
         "assistant-e-social-e-90-cdd-evam-gland",
         "un-assistant-e-social-e-en-cdd-a-100-evam-vaud-ch",
-        "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch",
-        "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne"
+        "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -544,7 +549,7 @@
         "fr": [
           "assistant-e-social-e-90-cdd-evam-vaud-ch",
           "un-assistant-e-social-e-en-cdd-a-100-evam-vaud-ch",
-          "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne"
+          "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-09-18T23:21:28.356Z",
@@ -564,7 +569,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8394148-un-e-assistant-e-social-e-en-100-cdd",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:24:10.253Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8497739",
@@ -573,7 +579,7 @@
         "it": "hosting-100-cdi-evam-gland",
         "en": "hosting-100-cdi-evam-gland",
         "de": "hosting-100-cdi-evam-gland",
-        "fr": "intendant-e-100-cdi-evam-vaud-ch"
+        "fr": "intendant-e-100-cdi-evam-gland"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -633,7 +639,8 @@
           "intendant-e-100-cdi-evam-vaud-ch"
         ],
         "fr": [
-          "intendant-e-100-cdi-evam-vaud-ch-1f91bcd5"
+          "intendant-e-100-cdi-evam-vaud-ch-1f91bcd5",
+          "intendant-e-100-cdi-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-10-05T21:39:55.400Z",
@@ -653,7 +660,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8497739-intendant-e-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:24:10.240Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8498507",
@@ -662,7 +670,7 @@
         "it": "assistente-sociale-100-csd-1-anno-evam-montreux",
         "en": "social-assistant-100-csd-1-year-evam-montreux",
         "de": "assistent-e-social-e-100-cdd-1-an-evam-montreux",
-        "fr": "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch"
+        "fr": "assistant-e-social-e-100-cdd-1-an-evam-montreux"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -718,6 +726,9 @@
         ],
         "de": [
           "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch"
+        ],
+        "fr": [
+          "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-10-05T21:39:55.376Z",
@@ -737,7 +748,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8498507-assistant-e-social-e-100-cdd-1-an",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:24:10.222Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8529729",
@@ -831,7 +843,7 @@
         "it": "host-manager-50-cdi-evam-yverdon-les-bains",
         "en": "host-manager-50-cdi-evam-yverdon-les-bains",
         "de": "host-manager-50-cdi-evam-yverdon-les-bains",
-        "fr": "gestionnaire-d-accueil-50-cdi-evam-vaud-ch"
+        "fr": "gestionnaire-d-accueil-50-cdi-evam-yverdon-les-bains"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -887,6 +899,9 @@
         ],
         "de": [
           "gestionnaire-d-accueil-50-cdi-evam-vaud-ch"
+        ],
+        "fr": [
+          "gestionnaire-d-accueil-50-cdi-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-10-12T21:40:57.992Z",
@@ -906,7 +921,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8530918-gestionnaire-d-accueil-50-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T22:24:10.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8532556",
@@ -915,7 +931,7 @@
         "it": "assistente-sociale-100-cdi-evam-vevey",
         "en": "social-assistant-100-cdi-evam-vevey",
         "de": "assistent-e-social-e-100-cdi-evam-vevey",
-        "fr": "assistant-e-social-e-100-cdi-evam-vaud-ch"
+        "fr": "assistant-e-social-e-100-cdi-evam-vevey"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -958,8 +974,7 @@
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
       "previousSlugs": [
-        "assistant-e-social-e-100-cdi-evam-vaud-ch",
-        "assistant-e-social-e-100-cdi-evam-vevey"
+        "assistant-e-social-e-100-cdi-evam-vaud-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -972,7 +987,7 @@
           "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ],
         "fr": [
-          "assistant-e-social-e-100-cdi-evam-vevey"
+          "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-10-12T21:40:57.961Z",
@@ -992,7 +1007,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8532556-assistant-e-social-e-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T22:24:10.139Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8634438",
@@ -1001,7 +1017,7 @@
         "it": "assistente-sociale-100-csd-evam-crissier",
         "en": "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
         "de": "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
-        "fr": "assistant-e-social-e-100-cdd-evam-vaud-ch"
+        "fr": "assistant-e-social-e-60-cdd-evam-crissier"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1053,6 +1069,9 @@
           "assistant-e-social-e-100-cdd-evam-vaud-ch",
           "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
           "assistant-e-social-e-60-cdd-evam-vaud-ch"
+        ],
+        "fr": [
+          "assistant-e-social-e-100-cdd-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-07-04T10:58:13.137Z",
@@ -1072,7 +1091,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8634438-assistant-e-social-e-60-cdd",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:24:10.109Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8675994",
@@ -1081,7 +1101,7 @@
         "it": "assistente-sociale-80-cdi-evam-lausanne",
         "en": "assistant-e-social-e-80-cdi-evam-vaud-ch-2",
         "de": "assistent-e-social-e-80-cdi-evam-lausanne",
-        "fr": "assistant-e-social-e-80-cdi-evam-vaud-ch"
+        "fr": "assistant-e-social-e-80-cdi-evam-lausanne"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1134,6 +1154,9 @@
         ],
         "de": [
           "assistant-e-social-e-80-cdi-evam-vaud-ch-2"
+        ],
+        "fr": [
+          "assistant-e-social-e-80-cdi-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-09-09T13:57:01.183Z",
@@ -1153,7 +1176,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8675994-assistant-e-social-e-80-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T22:24:10.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8746892",
@@ -1162,7 +1186,7 @@
         "it": "assistente-sociale-100-csd-1-anno-evam-yverdon-les-bains",
         "en": "social-assistant-100-csd-1-year-evam-yverdon-les-bains",
         "de": "assistent-e-social-e-100-cdd-1an-evam-yverdon-les-bains",
-        "fr": "assistant-e-social-e-100-cdi-evam-vaud-ch"
+        "fr": "assistant-e-social-e-100-cdi-evam-yverdon-les-bains"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1206,7 +1230,8 @@
       "hiringOrganizationName": "EVAM",
       "previousSlugs": [
         "assistant-e-social-e-100-cdd-1an-evam-vaud-ch",
-        "assistant-e-social-e-100-cdi-evam-vaud-ch-2"
+        "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
+        "assistant-e-social-e-100-cdi-evam-vaud-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1220,7 +1245,8 @@
           "assistant-e-social-e-100-cdd-1an-evam-vaud-ch"
         ],
         "fr": [
-          "assistant-e-social-e-100-cdd-1an-evam-vaud-ch"
+          "assistant-e-social-e-100-cdd-1an-evam-vaud-ch",
+          "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-10-12T21:40:57.961Z",
@@ -1240,7 +1266,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8746892-assistant-e-social-e-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T22:24:10.042Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8756289",
@@ -1249,7 +1276,7 @@
         "it": "specialista-di-formazione-100-cdi-evam-lausanne",
         "en": "training-specialist-100-cdi-evam-lausanne",
         "de": "schulungsspezialist-100-cdi-evam-lausanne",
-        "fr": "specialiste-formation-100-cdi-evam-vaud-ch"
+        "fr": "specialiste-formation-100-cdi-evam-lausanne"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1302,6 +1329,9 @@
           "specialiste-formation-100-cdi-evam-vaud-ch"
         ],
         "de": [
+          "specialiste-formation-100-cdi-evam-vaud-ch"
+        ],
+        "fr": [
           "specialiste-formation-100-cdi-evam-vaud-ch"
         ]
       },
@@ -1416,7 +1446,7 @@
         "it": "assistente-sociale-100-cdi-evam-lausanne",
         "en": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
         "de": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
-        "fr": "assistant-e-social-e-100-cdi-evam-vaud-ch"
+        "fr": "assistant-e-social-e-100-cdi-evam-lausanne"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1460,12 +1490,16 @@
       "hiringOrganizationName": "EVAM",
       "previousSlugs": [
         "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
-        "assistant-e-social-e-100-cdi-evam-vaud-ch-3"
+        "assistant-e-social-e-100-cdi-evam-vaud-ch-3",
+        "assistant-e-social-e-100-cdi-evam-vaud-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
           "assistant-e-social-e-100-cdi-evam-vaud-ch-3"
+        ],
+        "fr": [
+          "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ]
       },
       "firstSeenAt": "2026-10-12T21:40:57.961Z",
@@ -1485,7 +1519,8 @@
       "applyUrl": "https://emploi.evam.ch/jobs/8779902-assistant-e-social-e-100-cdi",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:24:09.935Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "evam-vaud-8695343",

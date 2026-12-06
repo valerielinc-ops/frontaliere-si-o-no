@@ -1,6 +1,6 @@
 {
   "crawlerKey": "michaelpage",
-  "assembledAt": "2026-12-05T22:11:32.130Z",
+  "assembledAt": "2026-12-06T14:41:26.997Z",
   "runId": "47572279311",
   "jobs": [
     {
@@ -487,9 +487,9 @@
     },
     {
       "id": "michaelpage-21e4c1ad1aee",
-      "slug": "vp-avvisi-strategici-ai-michael-page-lucerne-switzerland-21e4c1ad",
+      "slug": "vp-avvisi-strategici-ai-michael-page-zurich-21e4c1ad",
       "slugByLocale": {
-        "it": "vp-avvisi-strategici-ai-michael-page-lucerne-switzerland-21e4c1ad",
+        "it": "vp-avvisi-strategici-ai-michael-page-zurich-21e4c1ad",
         "en": "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad",
         "de": "vp-strategisches-unternehmen-ki-michael-page-lucerne-switzerland-21e4c1ad",
         "fr": "vp-strategies-et-ai-michael-page-lucerne-switzerland-21e4c1ad"
@@ -537,12 +537,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad",
-        "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad"
+        "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad",
+        "vp-avvisi-strategici-ai-michael-page-lucerne-switzerland-21e4c1ad"
       ],
       "previousSlugsByLocale": {
         "it": [
           "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad",
-          "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad"
+          "vp-strategic-ventures-ai-michael-page-zurich-switzerland-21e4c1ad",
+          "vp-avvisi-strategici-ai-michael-page-lucerne-switzerland-21e4c1ad"
         ],
         "en": [
           "vp-strategic-ventures-ai-michael-page-lucerne-switzerland-21e4c1ad"
@@ -627,13 +629,15 @@
       "previousSlugs": [
         "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch",
         "directeur-ice-comptabilite-reporting-amp-consolidation-michael-page-geneve-geneva-2bd3f6d8",
-        "directeur-ice-comptabilite-reporting-consolidation-michael-page-geneve-geneva-2bd3f6d8"
+        "directeur-ice-comptabilite-reporting-consolidation-michael-page-geneve-geneva-2bd3f6d8",
+        "direttore-ice-contabilita-reporting-consolidamento-michael-page-geneve-2bd3f6d8"
       ],
       "previousSlugsByLocale": {
         "it": [
           "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch",
           "directeur-ice-comptabilite-reporting-amp-consolidation-michael-page-geneve-geneva-2bd3f6d8",
-          "directeur-ice-comptabilite-reporting-consolidation-michael-page-geneve-geneva-2bd3f6d8"
+          "directeur-ice-comptabilite-reporting-consolidation-michael-page-geneve-geneva-2bd3f6d8",
+          "direttore-ice-contabilita-reporting-consolidamento-michael-page-geneve-2bd3f6d8"
         ],
         "en": [
           "directeur-ice-comptabilite-reporting-amp-consolidation-michaelpage-ch"
@@ -822,7 +826,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:10:52.310Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "michaelpage-7bdf12fbb945",
@@ -1087,9 +1092,9 @@
     },
     {
       "id": "michaelpage-727de1ff38ab",
-      "slug": "managing-direttore-michael-page-zurich-switzerland-727de1ff",
+      "slug": "managing-direttore-michael-page-pfaffikon-727de1ff",
       "slugByLocale": {
-        "it": "managing-direttore-michael-page-zurich-switzerland-727de1ff",
+        "it": "managing-direttore-michael-page-pfaffikon-727de1ff",
         "en": "managing-director-michael-page-pfaffikon-zurich-727de1ff",
         "de": "managing-direktor-michael-page-zurich-switzerland-727de1ff",
         "fr": "managing-directeur-michael-page-zurich-switzerland-727de1ff"
@@ -1137,12 +1142,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "managing-director-michael-page-zurich-switzerland-727de1ff",
-        "managing-director-michael-page-pfaffikon-zurich-727de1ff"
+        "managing-director-michael-page-pfaffikon-zurich-727de1ff",
+        "managing-direttore-michael-page-zurich-switzerland-727de1ff"
       ],
       "previousSlugsByLocale": {
         "it": [
           "managing-director-michael-page-zurich-switzerland-727de1ff",
-          "managing-director-michael-page-pfaffikon-zurich-727de1ff"
+          "managing-director-michael-page-pfaffikon-zurich-727de1ff",
+          "managing-direttore-michael-page-zurich-switzerland-727de1ff"
         ],
         "en": [
           "managing-director-michael-page-zurich-switzerland-727de1ff"
@@ -1253,7 +1260,8 @@
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:10:52.305Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "michaelpage-a4c0a57b483f",
@@ -1645,7 +1653,8 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:10:52.301Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "michaelpage-2ebb975c7744",
@@ -1715,7 +1724,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T22:10:52.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

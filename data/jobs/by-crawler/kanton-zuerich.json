@@ -1,6 +1,6 @@
 {
   "crawlerKey": "kanton-zuerich",
-  "assembledAt": "2026-12-05T22:13:17.416Z",
+  "assembledAt": "2026-12-06T14:36:17.177Z",
   "runId": "47571973469",
   "jobs": [
     {
@@ -82,7 +82,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:12:48.986Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-ab2d97b8d1d9",
@@ -172,7 +173,7 @@
       "slugByLocale": {
         "it": "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf-63c75e4324",
         "en": "automotive-assistant-kantonale-verwaltung-zurich-urdorf",
-        "de": "automobil-assistent-in-kantonale-verwaltung-zurich-urdorf",
+        "de": "automobil-assistent-in-kanton-zuerich-urdorf",
         "fr": "assistant-e-automobile-kantonale-verwaltung-zurich-urdorf"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -222,7 +223,8 @@
       "pensum": "100%",
       "previousSlugs": [
         "automobil-assistent-in-kanton-zuerich-urdorf",
-        "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf"
+        "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf",
+        "automobil-assistent-in-kantonale-verwaltung-zurich-urdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -230,7 +232,7 @@
           "assistente-d-automobile-kantonale-verwaltung-zurich-urdorf"
         ],
         "de": [
-          "automobil-assistent-in-kanton-zuerich-urdorf"
+          "automobil-assistent-in-kantonale-verwaltung-zurich-urdorf"
         ]
       },
       "firstSeenAt": "2026-10-12T21:30:12.975Z",
@@ -250,7 +252,8 @@
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:12:48.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e97757083ec9",
@@ -1256,11 +1259,32 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "aufseher-in-betreuer-in-kanton-zuerich-zurich"
+        "aufseher-in-betreuer-in-kanton-zuerich-zurich",
+        "sorvegliante-e-tutore-kantonale-verwaltung-zurich-zurich",
+        "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
+        "aufseher-in-betreuer-in-kanton-zuerich-zurich-2",
+        "supervisor-caregiver-kantonale-verwaltung-zurich-zurich",
+        "aufseher-in-betreuer-in-kantonale-verwaltung-zurich",
+        "superviseur-e-et-superviseur-e-kantonale-verwaltung-zurich-zurich",
+        "surveillant-e-encadrant-e-kantonale-verwaltung-zurich-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "aufseher-in-betreuer-in-kanton-zuerich-zurich"
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich",
+          "sorvegliante-e-tutore-kantonale-verwaltung-zurich-zurich",
+          "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich-2"
+        ],
+        "en": [
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich",
+          "supervisor-caregiver-kantonale-verwaltung-zurich-zurich",
+          "aufseher-in-betreuer-in-kantonale-verwaltung-zurich"
+        ],
+        "fr": [
+          "superviseur-e-et-superviseur-e-kantonale-verwaltung-zurich-zurich",
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich",
+          "surveillant-e-encadrant-e-kantonale-verwaltung-zurich-zurich",
+          "aufseher-in-betreuer-in-kantonale-verwaltung-zurich"
         ]
       },
       "firstSeenAt": "2026-11-03T22:07:22.621Z",
@@ -1280,7 +1304,26 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:12:42.334Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "sorvegliante-e-tutore-kantonale-verwaltung-zurich-zurich": "ZH",
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich": "ZH",
+          "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich": "ZH",
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich-2": "ZH"
+        },
+        "en": {
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich": "ZH",
+          "supervisor-caregiver-kantonale-verwaltung-zurich-zurich": "ZH",
+          "aufseher-in-betreuer-in-kantonale-verwaltung-zurich": "ZH"
+        },
+        "fr": {
+          "superviseur-e-et-superviseur-e-kantonale-verwaltung-zurich-zurich": "ZH",
+          "aufseher-in-betreuer-in-kanton-zuerich-zurich": "ZH",
+          "surveillant-e-encadrant-e-kantonale-verwaltung-zurich-zurich": "ZH",
+          "aufseher-in-betreuer-in-kantonale-verwaltung-zurich": "ZH"
+        }
+      }
     },
     {
       "id": "kanton-zuerich-414cbcf39f45",
@@ -1469,7 +1512,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-scolastico-a-presso-la-scuola-fallanden-a-tempo-determinato-kantonale-verwaltung-zurich-fallanden",
         "en": "school-social-worker-at-fallanden-school-fixed-term-kantonale-verwaltung-zurich-fallanden",
-        "de": "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden",
+        "de": "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden",
         "fr": "travailleur-euse-social-e-scolaire-ecole-de-fallanden-poste-a-duree-determinee-kantonale-verwaltung-zurich-fallanden"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -1518,14 +1561,15 @@
       "pensumMax": 70,
       "pensum": "70%",
       "previousSlugs": [
-        "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
+        "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden",
+        "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
         ],
         "de": [
-          "schulsozialarbeiter-in-schule-fallanden-befristet-kanton-zuerich-fallanden"
+          "schulsozialarbeiter-in-schule-fallanden-befristet-kantonale-verwaltung-zurich-fallanden"
         ]
       },
       "firstSeenAt": "2026-10-29T21:37:01.421Z",
@@ -1545,7 +1589,8 @@
       "streetAddress": "Fällanden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:12:40.941Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-3cf2ee7d38cc",
@@ -1649,7 +1694,8 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:40.458Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-59c2daa37b1c",
@@ -2382,7 +2428,8 @@
       "streetAddress": "Glattbrugg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:37.215Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-9e05efe387c5",
@@ -2853,105 +2900,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "kanton-zuerich-35bf7aafffe2",
-      "slug": "sorvegliante-e-tutore-kantonale-verwaltung-zurich-zurich",
-      "slugByLocale": {
-        "it": "sorvegliante-e-tutore-kantonale-verwaltung-zurich-zurich",
-        "en": "supervisor-supervisor-kantonale-verwaltung-zurich-zurich",
-        "de": "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-        "fr": "superviseur-e-et-superviseur-e-kantonale-verwaltung-zurich-zurich"
-      },
-      "company": "Kantonale Verwaltung Zürich",
-      "companyKey": "kanton-zuerich",
-      "companyDomain": "zh.ch",
-      "title": "Aufseher:in & Betreuer:in",
-      "titleByLocale": {
-        "it": "Sorvegliante e tutore",
-        "en": "Supervisor & Supervisor",
-        "de": "Aufseher:in & Betreuer:in",
-        "fr": "Superviseur (e) et superviseur (e)"
-      },
-      "description": "Als Teil der UGZ ist das Gefängnis Zürich spezialisiert auf Untersuchungshaft für erwachsene Männer und verfügt über 110 Haftplätze. Wir suchen engagierte, motivierte und teamfähige Persönlichkeiten mit einem hohen Verantwortungsbewusstsein, die mit ihrer Fachkompetenz und positiven Grundhaltung aktiv am Gefängnis Zürich mitwirken möchten. Das bewirkst du bei uns\n• Betreuung und Begleitung der eingewiesenen Personen: Du sorgst für einen geordneten und sicheren Alltag und stehst den eingewiesenen Personen beratend und führend zur Seite\n• Sicherheit gewährleisten: Du behältst die Sicherheitseinrichtungen und Kameras im Blick und handelst in besonderen Situationen ruhig, gezielt und besonnen\n• Koordination von Abläufen: Du organisierst Bewegungen von eingewiesenen Personen und stellst sicher, dass der Betrieb reibungslos läuft\n• Administrative Aufgaben: Du dokumentierst Ereignisse, erstellst Berichte und hältst so alle Abläufe transparent und nachvollziehbar\n• Gestaltung und Weiterentwicklung: Du bringst Ideen ein, zeigst Engagement und unterstützt die kontinuierliche Verbesserung unseres Betriebs Das bringst du mit\n• Mindestalter 25 Jahre und ein einwandfreier Leumund (keine Einträge im Straf- und Betreibungsregister)\n• Abgeschlossene Ausbildung: ein eidgenössisches Fähigkeitszeugnis, eine (Fach-) Maturität oder ein vergleichbarer Abschluss\n• Gute Deutschkenntnisse in Wort und Schrift, weitere Sprachkenntnisse von Vorteil\n• Sicherer Umgang mit MS Office\n• Flexibilität für Schicht-, Wochenend-, Nacht- und Sonderdienste\n• Hohe Belastbarkeit und Resilienz, auch in stressigen Situationen einen kühlen Kopf bewahren Deine Kontakte Perparim Jerliu Leiter Vollzug +41 43 258 32 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Liebe Personaldienstleister! Leider können wir keine Dossiers berücksichtigen, die mit Honorarforderungen verbunden sind. Es werden ausschliesslich Direktbewerbungen beantwortet und im Auswahlverfahren berücksichtigt. Über uns Die Untersuchungsgefängnisse Zürich (UGZ) sind eine von acht Hauptabteilungen von JuWe. Sie umfassen sieben Betriebe mit rund 735 Gefängnisplätzen und etwa 500 Mitarbeitenden. Sie sind zuständig für die vorläufige Festnahme, die Untersuchungs- und Sicherheitshaft sowie den vorzeitigen Straf- und Massnahmenvollzug bis zur Überführung in eine Vollzugseinrichtung. Damit erfüllen sie von Anfang an eine zentrale Funktion innerhalb des Zürcher Justizsystems. Als Mitarbeitende der Untersuchungsgefängnisse Zürich sorgen wir mit Fachkompetenz und Engagement für eine strukturierte und menschliche Betreuung eingewiesener Personen und tragen dazu bei, dass Strafverfahren geordnet durchgeführt werden, bevor über Schuld oder Unschuld entschieden ist. Mit rund 1400 Mitarbeitenden ist Justizvollzug und Wiedereingliederung (JuWe) das grösste Amt innerhalb der Direktion der Justiz und des Innern und für den Straf- und Massnahmenvollzug sowie für die Durchführung verschiedener Haftarten verantwortlich. Unsere Mitarbeitenden aus rund 40 Berufen unterstützen und fördern die Wiedereingliederung straffällig gewordener Menschen und setzen sich wirksam und fortschrittlich für eine sichere und gerechte Gesellschaft ein. Wir bieten… Lunch-Check ein vielfältiges Verpflegungsangebot dank Lunch-Check Einarbeitung eine strukturierte und persönliche Einarbeitung für einen gelungenen Start Faire Gehälter einen fairen Lohn mit transparentem Lohnsystem und Zulagen nach Funktion Sinnstiftende Arbeit sinnstiftende Arbeit mit echtem Mehrwert für die Gesellschaft Gutes und breites Aus- und Weiterbildungsangebot vielfältige Aus- und Weiterbildungsmöglichkeiten Arbeitsort Nähe Bahnhof eine zentrale Lage mit guter ÖV-Anbindung Dein Bewerbungsprozess Vorauswahl Online-Assessment Erstgespräch Zweitgespräch Finaler Entscheid Weitere interessante Stellen beim Kanton Zürich Alle offenen Stellen\n\nPensum: 80-100%",
-      "descriptionByLocale": {
-        "it": "Come parte della UGZ, la prigione di Zurigo è specializzata nella detenzione pre-triale per gli uomini adulti e ha 110 posti di detenzione. Siamo alla ricerca di personalità impegnate, motivate e capaci con un alto senso di responsabilità che vogliono partecipare attivamente alla prigione di Zurigo con la loro competenza e atteggiamento positivo. Fallo con noi.\n• Cura e sostegno delle persone istruite: garantisci una vita quotidiana ordinata e sicura e si levi alle persone istruite in modo consultivo e guida\n• Assicurare la sicurezza: Tenere d'occhio i dispositivi di sicurezza e le telecamere e agire con calma, con finalità e calma in situazioni speciali\n• Coordinamento dei processi: Lei organizza movimenti di persone istruite e assicura che l'operazione funzioni senza intoppi\n• Attività amministrative: Documenti eventi, crei report e mantieni tutti i processi trasparenti e tracciabili\n• Progettazione e ulteriore sviluppo: Lei porta idee, mostra impegno e sostiene il continuo miglioramento delle nostre operazioni Lo porti con te.\n• Età minima 25 anni e una reputazione impeccabile (nessuna voce nel registro penale e di applicazione)\n• Formazione completa: un certificato federale di abilità, un grado (specializzato) o equivalente\n• Buona conoscenza del tedesco nelle parole e nella scrittura, ulteriori competenze linguistiche benefiche\n• Gestione sicura di MS Office\n• Flessibilità dei servizi turni, week-end, notte e speciali\n• Alta resilienza e resilienza, tenere una testa fresca anche in situazioni stressanti I vostri contatti Perparim Jerliu Capo della Complezione +41 43 258 32 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Cari fornitori di servizi di reclutamento! Purtroppo non possiamo tener conto dei dossier relativi alle tasse. Solo le applicazioni dirette saranno risolte e considerate nel processo di selezione. I centri di detenzione di Zurigo (UGZ) sono uno degli otto reparti principali di JuWe. Comprendono sette aziende con circa 735 posti in carcere e circa 500 dipendenti. Essi sono responsabili per l'arresto provvisorio, la detenzione pre-triale e la detenzione di sicurezza, nonché l'esecuzione anticipata di sanzioni e misure fino al trasferimento in una struttura carceraria. In questo modo essi svolgono una funzione centrale nel sistema giudiziario di Zurigo fin dall'inizio. Come dipendenti dei Centri di detenzione di Zurigo, forniamo esperienza e impegno per la cura strutturata e umana delle persone ricoverate e aiutiamo a garantire che i procedimenti penali siano effettuati in modo ordinato prima che una decisione venga presa in senso di colpa o innocenza. Con circa 1400 dipendenti, JuWe è il più grande ufficio all'interno della Direzione Giustizia e Affari Interni ed è responsabile per l'esecuzione di sanzioni e misure, nonché per l'esecuzione di vari tipi di detenzione. I nostri dipendenti di circa 40 professioni sostengono e promuovono il reinserimento dei delinquenti e lavorano efficacemente e progressivamente per una società sicura e giusta. Offriamo... Pranzo-Controlla un'offerta di catering diversificata grazie alla familiarizzazione di Lunch-Check una familiarizzazione strutturata e personale per un buon inizio Gli stipendi giusti un salario equo con sistema salariale trasparente e le indennità secondo funzione Lavoro significativo con valore aggiunto reale per la società La buona e ampia formazione e l'ulteriore formazione offrono diverse opportunità di formazione e di formazione Lavoro Vicino stazione ferroviaria una posizione centrale con una buona connessione di trasporto pubblico Il vostro processo di applicazione Valutazione online Secondo colloquio\n\nPenso: 80-100 %",
-        "en": "As part of the UGZ, Zurich Prison specializes in pre-trial detention for adult men and has 110 detention places. We are looking for committed, motivated and capable personalities with a high sense of responsibility who want to actively participate in the prison in Zurich with their expertise and positive attitude. You do that with us.\n• Care and support of the instructed persons: You ensure an orderly and safe everyday life and stand by the instructed persons in an advisory and leading way\n• Ensure security: You keep an eye on the security devices and cameras and act calmly, purposefully and calmly in special situations\n• Coordination of processes: You organize movements of instructed persons and ensure that the operation runs smoothly\n• Administrative tasks: You document events, create reports and keep all processes transparent and traceable\n• Design and further development: You bring in ideas, show commitment and support the continuous improvement of our operations You bring that with you\n• Minimum age 25 years and an impeccable reputation (no entries in the penal and enforcement register)\n• Completed training: a federal certificate of ability, a (specialised) degree or equivalent\n• Good knowledge of German in words and writing, further language skills beneficial\n• Safe handling of MS Office\n• Flexibility for shift, weekend, night and special services\n• High resilience and resilience, keep a cool head even in stressful situations Your contacts Perparim Jerliu Head of Completion +41 43 258 32 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Dear recruitment service providers! Unfortunately, we cannot take account of dossiers relating to fees. Only direct applications will be answered and considered in the selection process. Zurich Detention Centers (UGZ) are one of eight main departments of JuWe. They comprise seven companies with about 735 prison places and about 500 employees. They are responsible for provisional arrest, pre-trial detention and security detention, as well as the early execution of penalties and measures until transfer to a prison facility. In this way, they fulfil a central function within the Zurich justice system right from the start. As employees of the Zurich Detention Centers, we provide with expertise and commitment for structured and humane care of admitted persons and help ensure that criminal proceedings are carried out in an orderly manner before a decision is made on guilt or innocence. With around 1400 employees, JuWe is the largest office within the Directorate of Justice and Home Affairs and is responsible for the execution of penalties and measures as well as for the execution of various types of detention. Our employees from around 40 professions support and promote the reintegration of delinquents and work effectively and progressively for a safe and just society. We offer... Lunch-Check a diverse catering offer thanks to Lunch-Check familiarisation a structured and personal familiarisation for a successful start Fair salaries a fair wage with transparent wage system and allowances according to function Meaningful work meaningful work with real added value for society Good and broad training and further education offer diverse training and further education opportunities Workplace Near train station a central location with good public transport connection Your application process Online assessment Second interview Final decision More interesting positions at the Canton of Zurich All vacancies\n\nPensum: 80-100 %",
-        "de": "Als Teil der UGZ ist das Gefängnis Zürich spezialisiert auf Untersuchungshaft für erwachsene Männer und verfügt über 110 Haftplätze. Wir suchen engagierte, motivierte und teamfähige Persönlichkeiten mit einem hohen Verantwortungsbewusstsein, die mit ihrer Fachkompetenz und positiven Grundhaltung aktiv am Gefängnis Zürich mitwirken möchten. Das bewirkst du bei uns\n• Betreuung und Begleitung der eingewiesenen Personen: Du sorgst für einen geordneten und sicheren Alltag und stehst den eingewiesenen Personen beratend und führend zur Seite\n• Sicherheit gewährleisten: Du behältst die Sicherheitseinrichtungen und Kameras im Blick und handelst in besonderen Situationen ruhig, gezielt und besonnen\n• Koordination von Abläufen: Du organisierst Bewegungen von eingewiesenen Personen und stellst sicher, dass der Betrieb reibungslos läuft\n• Administrative Aufgaben: Du dokumentierst Ereignisse, erstellst Berichte und hältst so alle Abläufe transparent und nachvollziehbar\n• Gestaltung und Weiterentwicklung: Du bringst Ideen ein, zeigst Engagement und unterstützt die kontinuierliche Verbesserung unseres Betriebs Das bringst du mit\n• Mindestalter 25 Jahre und ein einwandfreier Leumund (keine Einträge im Straf- und Betreibungsregister)\n• Abgeschlossene Ausbildung: ein eidgenössisches Fähigkeitszeugnis, eine (Fach-) Maturität oder ein vergleichbarer Abschluss\n• Gute Deutschkenntnisse in Wort und Schrift, weitere Sprachkenntnisse von Vorteil\n• Sicherer Umgang mit MS Office\n• Flexibilität für Schicht-, Wochenend-, Nacht- und Sonderdienste\n• Hohe Belastbarkeit und Resilienz, auch in stressigen Situationen einen kühlen Kopf bewahren Deine Kontakte Perparim Jerliu Leiter Vollzug +41 43 258 32 05 Livia Stutz Recruitment Coordinator +41 43 259 47 86 Liebe Personaldienstleister! Leider können wir keine Dossiers berücksichtigen, die mit Honorarforderungen verbunden sind. Es werden ausschliesslich Direktbewerbungen beantwortet und im Auswahlverfahren berücksichtigt. Über uns Die Untersuchungsgefängnisse Zürich (UGZ) sind eine von acht Hauptabteilungen von JuWe. Sie umfassen sieben Betriebe mit rund 735 Gefängnisplätzen und etwa 500 Mitarbeitenden. Sie sind zuständig für die vorläufige Festnahme, die Untersuchungs- und Sicherheitshaft sowie den vorzeitigen Straf- und Massnahmenvollzug bis zur Überführung in eine Vollzugseinrichtung. Damit erfüllen sie von Anfang an eine zentrale Funktion innerhalb des Zürcher Justizsystems. Als Mitarbeitende der Untersuchungsgefängnisse Zürich sorgen wir mit Fachkompetenz und Engagement für eine strukturierte und menschliche Betreuung eingewiesener Personen und tragen dazu bei, dass Strafverfahren geordnet durchgeführt werden, bevor über Schuld oder Unschuld entschieden ist. Mit rund 1400 Mitarbeitenden ist Justizvollzug und Wiedereingliederung (JuWe) das grösste Amt innerhalb der Direktion der Justiz und des Innern und für den Straf- und Massnahmenvollzug sowie für die Durchführung verschiedener Haftarten verantwortlich. Unsere Mitarbeitenden aus rund 40 Berufen unterstützen und fördern die Wiedereingliederung straffällig gewordener Menschen und setzen sich wirksam und fortschrittlich für eine sichere und gerechte Gesellschaft ein. Wir bieten… Lunch-Check ein vielfältiges Verpflegungsangebot dank Lunch-Check Einarbeitung eine strukturierte und persönliche Einarbeitung für einen gelungenen Start Faire Gehälter einen fairen Lohn mit transparentem Lohnsystem und Zulagen nach Funktion Sinnstiftende Arbeit sinnstiftende Arbeit mit echtem Mehrwert für die Gesellschaft Gutes und breites Aus- und Weiterbildungsangebot vielfältige Aus- und Weiterbildungsmöglichkeiten Arbeitsort Nähe Bahnhof eine zentrale Lage mit guter ÖV-Anbindung Dein Bewerbungsprozess Vorauswahl Online-Assessment Erstgespräch Zweitgespräch Finaler Entscheid Weitere interessante Stellen beim Kanton Zürich Alle offenen Stellen\n\nPensum: 80-100%",
-        "fr": "Dans le cadre de l'UGZ, la prison de Zurich se spécialise dans la détention provisoire des hommes adultes et compte 110 lieux de détention. Nous recherchons des personnalités engagées, motivées et compétentes avec un haut sens des responsabilités qui veulent participer activement à la prison de Zurich avec leur expertise et leur attitude positive. Fais ça avec nous.\n• Soins et soutien des personnes instruites: Vous assurez une vie quotidienne ordonnée et sûre et vous tenez à l'écoute des personnes instruites d'une manière consultative et dirigeante\n• Assurer la sécurité: Vous gardez un œil sur les dispositifs de sécurité et les caméras et agissez calmement, délibérément et calmement dans des situations particulières\n• Coordination des processus: Vous organisez des mouvements de personnes instruites et assurez-vous que l'opération fonctionne bien\n• Tâches administratives: Vous documentez les événements, créez des rapports et gardez tous les processus transparents et traçables\n• Conception et développement: Vous apportez des idées, montrez votre engagement et soutenez l'amélioration continue de nos opérations Apporte ça avec toi.\n• Âge minimum de 25 ans et réputation irréprochable (aucune inscription au registre pénal et d ' exécution)\n• Formation terminée : certificat fédéral de compétence, diplôme (spécialisé) ou équivalent\n• Bonne connaissance de l'allemand en mots et en écriture, nouvelles compétences linguistiques bénéfiques\n• Gestion sûre de l'Office des États membres\n• Flexibilité pour les services de poste, week-end, nuit et spéciaux\n• Haute résilience et résilience, gardez la tête froide même dans des situations stressantes Vos contacts Perparim Jerliu Chef d'équipe +41 43 258 32 05 Livia Stutz Coordonnateur de recrutement +41 43 259 47 86 Chers fournisseurs de services de recrutement! Malheureusement, nous ne pouvons pas tenir compte des dossiers relatifs aux redevances. Seules les demandes directes seront répondues et prises en considération dans le processus de sélection. Les centres de détention de Zurich (UGZ) sont l'un des huit principaux départements de JuWe. Ils comprennent sept entreprises comptant environ 735 prisons et environ 500 employés. Ils sont responsables de l ' arrestation provisoire, de la détention provisoire et de la détention provisoire, ainsi que de l ' exécution rapide des peines et des mesures jusqu ' à leur transfert dans un établissement pénitentiaire. Ainsi, ils remplissent dès le départ une fonction centrale au sein du système judiciaire de Zurich. En tant qu'employés des centres de détention de Zurich, nous fournissons une expertise et un engagement pour la prise en charge structurée et humaine des personnes admises et nous aidons à ce que les procédures pénales soient menées de manière ordonnée avant qu'une décision ne soit prise sur la culpabilité ou l'innocence. Avec environ 1400 employés, JuWe est le plus grand bureau de la Direction de la justice et des affaires intérieures et est responsable de l'exécution des peines et des mesures ainsi que de l'exécution de divers types de détention. Nos employés d'environ 40 professions soutiennent et favorisent la réinsertion des délinquants et travaillent efficacement et progressivement pour une société sûre et juste. Nous offrons... Lunch-Check une offre de restauration diversifiée grâce à la familiarisation Lunch-Check une familiarisation structurée et personnelle pour un démarrage réussi Salaire équitable un salaire équitable avec un système de salaire transparent et des indemnités selon la fonction Travail significatif un travail significatif avec une réelle valeur ajoutée pour la société Une formation bonne et large et une formation continue offrent diverses possibilités de formation et de formation continue Travail Près de la gare un emplacement central avec une bonne connexion de transport public Votre processus de candidature Évaluation en ligne Deuxième interview Décision finale Plus de postes intéressants au Canton de Zurich Toutes les offres d'emploi\n\nPensum: 80-100 %"
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ktzh/job/details/4098994/",
-      "source": "Kantonale Verwaltung Zürich Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:12:34.280Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-09T08:31:42+01:00",
-      "postedDate": "2026-11-09T08:31:42+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://live.solique.ch/ktzh/job/details/4098994/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4098994",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "previousSlugs": [
-        "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-        "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
-        "aufseher-in-betreuer-in-kanton-zuerich-zurich-2",
-        "supervisor-caregiver-kantonale-verwaltung-zurich-zurich",
-        "surveillant-e-encadrant-e-kantonale-verwaltung-zurich-zurich",
-        "aufseher-in-betreuer-in-kantonale-verwaltung-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-          "sorvegliante-e-assistente-kantonale-verwaltung-zurich-zurich",
-          "aufseher-in-betreuer-in-kanton-zuerich-zurich-2"
-        ],
-        "en": [
-          "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-          "supervisor-caregiver-kantonale-verwaltung-zurich-zurich",
-          "aufseher-in-betreuer-in-kantonale-verwaltung-zurich"
-        ],
-        "fr": [
-          "aufseher-in-betreuer-in-kanton-zuerich-zurich",
-          "surveillant-e-encadrant-e-kantonale-verwaltung-zurich-zurich",
-          "aufseher-in-betreuer-in-kantonale-verwaltung-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-03T22:07:22.621Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:12:34.280Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "kanton-zuerich-8d4e038788f8",
       "slug": "tirocinante-legale-kantonale-verwaltung-zurich-zurich",
       "slugByLocale": {
@@ -3215,7 +3163,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:32.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e7ce64d19ba8",
@@ -3388,7 +3337,8 @@
       "streetAddress": "8706 Meilen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:31.839Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-60fa480dc224",
@@ -3477,7 +3427,8 @@
       "streetAddress": "8400 Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T22:12:31.373Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-25f85de838d8",
@@ -3671,7 +3622,8 @@
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T22:12:30.396Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e4cf4ee84d8c",
@@ -3679,7 +3631,7 @@
       "slugByLocale": {
         "it": "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal-0c448588c6",
         "en": "forest-worker-efz-machine-operator-kantonale-verwaltung-zurich-turbenthal",
-        "de": "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal",
+        "de": "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal",
         "fr": "forestier-bucheron-forestiere-bucheronne-cfc-machiniste-kantonale-verwaltung-zurich-turbenthal"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -3729,7 +3681,8 @@
       "pensum": "100%",
       "previousSlugs": [
         "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal",
-        "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal"
+        "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal",
+        "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3737,7 +3690,7 @@
           "operaio-a-forestale-efz-macchinista-kantonale-verwaltung-zurich-turbenthal"
         ],
         "de": [
-          "forstwart-in-efz-maschinist-in-kanton-zuerich-turbenthal"
+          "forstwart-in-efz-maschinist-in-kantonale-verwaltung-zurich-turbenthal"
         ]
       },
       "firstSeenAt": "2026-09-08T23:33:33.383Z",
@@ -3757,7 +3710,8 @@
       "streetAddress": "Turbenthal",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:29.924Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-4f172e85c4f9",
@@ -4008,7 +3962,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:12:28.527Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e312dbdd7f74",
@@ -4263,7 +4218,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T22:12:27.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-a9b066cdbe68",
@@ -4343,7 +4299,8 @@
       "streetAddress": "Uitikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T22:12:26.667Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-42cf2a8a067f",
@@ -4432,7 +4389,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:26.201Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-81e832b3a80f",
@@ -5233,7 +5191,7 @@
       "slugByLocale": {
         "it": "project-manager-riparazione-stradale-kantonale-verwaltung-zurich-kleinandelfingen",
         "en": "project-manager-road-repair-kantonale-verwaltung-zurich-kleinandelfingen",
-        "de": "projektleiter-in-strasseninstandsetzung-kantonale-verwaltung-zurich-kleinandelfingen",
+        "de": "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen",
         "fr": "directeur-de-projet-kantonale-verwaltung-zurich-kleinandelfingen"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -5282,14 +5240,15 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen"
+        "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen",
+        "projektleiter-in-strasseninstandsetzung-kantonale-verwaltung-zurich-kleinandelfingen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen"
         ],
         "de": [
-          "projektleiter-in-strasseninstandsetzung-kanton-zuerich-kleinandelfingen"
+          "projektleiter-in-strasseninstandsetzung-kantonale-verwaltung-zurich-kleinandelfingen"
         ]
       },
       "firstSeenAt": "2026-09-19T23:05:32.298Z",
@@ -5309,7 +5268,8 @@
       "streetAddress": "Kleinandelfingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:21.297Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-74ebb3e48285",
@@ -6104,7 +6064,8 @@
       "streetAddress": "Bezirk Bülach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T22:12:17.109Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-215cbe02d8bb",
@@ -6185,7 +6146,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:12:16.647Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-0bc6d82cd805",
@@ -7309,7 +7271,7 @@
       "slugByLocale": {
         "it": "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil-19be150337",
         "en": "property-assistant-caretaker-kantonale-verwaltung-zurich-wadenswil",
-        "de": "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil",
+        "de": "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
         "fr": "assistant-e-d-objet-concierge-kantonale-verwaltung-zurich-wadenswil"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -7359,7 +7321,8 @@
       "pensum": "80 - 100%",
       "previousSlugs": [
         "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil",
-        "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil"
+        "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil",
+        "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -7367,7 +7330,7 @@
           "assistente-d-immobile-custode-kantonale-verwaltung-zurich-wadenswil"
         ],
         "de": [
-          "objektassistent-in-hauswart-in-kanton-zuerich-wadenswil"
+          "objektassistent-in-hauswart-in-kantonale-verwaltung-zurich-wadenswil"
         ]
       },
       "firstSeenAt": "2026-11-02T22:01:47.545Z",
@@ -7387,7 +7350,8 @@
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:12:09.928Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-fafa9f11a48a",
@@ -9103,7 +9067,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-17T22:12:00.524Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-698abfc5e7cd",
@@ -9378,7 +9343,19 @@
       "streetAddress": "8330 Pfäffikon ZH",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T22:11:59.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "segretario-amministrativo-tuttofare-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d": "ZH",
+          "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh": "ZH"
+        },
+        "en": {
+          "administrative-secretary-all-rounder-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d": "ZH"
+        },
+        "fr": {
+          "secretaire-administratif-polyvalent-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d": "ZH"
+        }
+      }
     },
     {
       "id": "kanton-zuerich-cb5a73b05637",
@@ -9465,7 +9442,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T22:11:58.632Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-9299ae5dc2ba",
@@ -9804,7 +9782,8 @@
       "streetAddress": "Zürich Oerlikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:11:56.701Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-892c0e834a8b",
@@ -10064,88 +10043,6 @@
       "streetAddress": "8600",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:11:55.313Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-zuerich-5f4c0cd666ed",
-      "slug": "segretario-amministrativo-tuttofare-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d",
-      "slugByLocale": {
-        "it": "segretario-amministrativo-tuttofare-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d",
-        "en": "administrative-secretary-all-rounder-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d",
-        "de": "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh",
-        "fr": "secretaire-administratif-polyvalent-kantonale-verwaltung-zurich-8330-pfaffikon-zh-1a4b9d"
-      },
-      "company": "Kantonale Verwaltung Zürich",
-      "companyKey": "kanton-zuerich",
-      "companyDomain": "zh.ch",
-      "title": "Verwaltungssekretär/in (Allrounder/in)",
-      "titleByLocale": {
-        "it": "Segretario Amministrativo (Tutto-campo)",
-        "en": "Administrative Secretary (All-rounder)",
-        "de": "Verwaltungssekretär/in (Allrounder/in)",
-        "fr": "Secrétaire administratif (polyvalent)"
-      },
-      "description": "Für unsere kaufmännische Kanzlei suchen wir per 1. Januar 2027 oder nach Vereinbarung und befristet bis 31. Dezember 2027 eine/n Verwaltungssekretär/in (Allrounder/in) (50-90%) Ihr Aufgabenbereich\n• digitale und physische Postverarbeitung\n• Erfassen neuer Geschäfte\n• digitale und physische Aktenpflege und Aktenführung\n• Betreuung des Empfangsschalters und der Telefonzentrale\n• Terminmanagement (Festlegen von Verhandlungsterminen, teils nach Absprache)\n• Vorladungswesen\n• Ausfertigung und Versand von Entscheiden inkl. Rechtskraftkontrolle\n• Archivierungsarbeiten\n• Mithilfe in der Erbschaftskanzlei (Erbenermittlung, Vorbereitung von Entscheiden)\n• allgemeine Sekretariatsarbeiten Ihr Profil\n• kaufmännische Grundausbildung, Gerichtserfahrung und/oder Erfahrung in einer Erbschaftskanzlei von Vorteil\n• digitale Gewandtheit\n• selbständige, sehr exakte, sorgfältige und zuverlässige Arbeitsweise\n• Ordnungssinn und ein hohes Mass an Dienstleistungs- und Verantwortungsbewusstsein\n• verschwiegen, diskret, flexibel, kollegial und loyal\n• Interesse an juristischen Fragestellungen und an der Rechtspflege Unser Angebot\n• abwechslungsreiche und sinnstiftende Tätigkeit in einem kleinen Team\n• Anstellungsbedingungen gemäss Personalgesetz des Kantons Zürich\n• attraktiver Arbeitsplatz in Gehdistanz zum Bahnhof\n• breites Aus- und Weiterbildungsangebot Für weitere Auskünfte steht Ihnen der Leitende Gerichtsschreiber Michael Schulze (Tel. 044 952 46 46) gerne zur Verfügung. Ihre Bewerbung reichen Sie bitte mit den üblichen Unterlagen und unter Angabe Ihrer Lohnvorstellung sowie Ihres Wunschpensums ein (bei Bewerbungen per E-Mail in einem einzigen PDF-Dokument an bewerbung.pfaeffikon@gerichte-zh.ch).\n\nBezirksgericht Pfäffikon Gerichtsleitung Das Bezirksgericht Pfäffikon beschäftigt im schönen Bezirkshauptort Pfäffikon ZH 30 Mitarbeitende und ist in erster Instanz zuständig für die Beurteilung sämtlicher Zivil- und Straffälle im Bezirk.\n\nPensum: 50-90%",
-      "descriptionByLocale": {
-        "it": "Per il nostro studio legale commerciale stiamo cercando 1. Gennaio 2027 o per accordo e limitato a 31. Dicembre 2027 un segretario amministrativo (tutti i brani) (50-90%) Le tue responsabilità\n• Elaborazione digitale e fisica della posta\n• Registrazione di nuove transazioni\n• Manutenzione di file digitali e fisici e servizi di conservazione record\n• Supporto dell'interruttore di ricezione e dello scambio telefonico\n• Gestione delle nomine (determinazione delle date di negoziazione, in parte per accordo)\n• Operazioni di subpoena\n• Preparazione e spedizione delle decisioni incl. Controllo della forza giuridica\n• Archiviazione del lavoro\n• Assistenza nello studio legale ereditario (determinazione dell'eredità, preparazione delle decisioni)\n• Il tuo profilo\n• istruzione commerciale di base, esperienza di corte e/o esperienza in una società di diritto ereditario\n• Agilità digitale\n• metodo di lavoro indipendente, molto preciso, attento e affidabile\n• Un senso di ordine e un alto grado di servizio e responsabilità\n• nascosto, discreto, flessibile, collegiale e leale\n• Interessi in questioni legali e l'amministrazione della giustizia La nostra offerta\n• attività varia e significativa in un piccolo team\n• Condizioni di lavoro secondo la legge sullo statuto del Cantone di Zurigo\n• Posto di lavoro attraente a pochi passi dalla stazione\n• Per ulteriori informazioni, il Chief Court Clerk Michael Schulze (tel. 044 952 46 46) è a vostra disposizione. Si prega di presentare la domanda con i soliti documenti e di indicare le vostre aspettative salariali e il vostro importo desiderato (per le domande via e-mail in un unico documento PDF a bewerbung.pfaeffikon@gerichte-zh.ch).\n\nIl Tribunale distrettuale di Pfäffikon impiega 30 dipendenti nella bella capitale di Pfäffikon ZH ed è responsabile in prima istanza per la valutazione di tutti i casi civili e criminali nel distretto.\n\nPenso: 50-90 %",
-        "en": "For our commercial law firm we are looking for 1. January 2027 or by arrangement and limited to 31. December 2027 an administrative secretary (all-rounder) (50-90%) Your responsibilities\n• Digital and physical mail processing\n• Recording of new transactions\n• Digital and physical file maintenance and record keeping services\n• Support of the receiving switch and the telephone exchange\n• Appointment management (determination of negotiation dates, partly by agreement)\n• Subpoena operations\n• Preparation and dispatch of decisions incl. Legal force control\n• Archiving work\n• Assistance in the inheritance law firm (determination of inheritance, preparation of decisions)\n• General secretarial work Your profile\n• basic commercial education, court experience and/or experience in an inheritance law firm\n• Digital agility\n• independent, very exact, careful and reliable working method\n• A sense of order and a high degree of service and responsibility\n• concealed, discreet, flexible, collegial and loyal\n• Interest in legal issues and the administration of justice Our offer\n• varied and meaningful activity in a small team\n• Conditions of employment in accordance with the Staff Act of the Canton of Zurich\n• Attractive workplace in walking distance to the station\n• For further information, the Chief Court Clerk Michael Schulze (tel. 044 952 46 46) is at your disposal. Please submit your application with the usual documents and stating your salary expectations and your desired amount (for applications by e-mail in a single PDF document to bewerbung.pfaeffikon@gerichte-zh.ch).\n\nThe District Court of Pfäffikon employs 30 employees in the beautiful district capital of Pfäffikon ZH and is responsible at first instance for the assessment of all civil and criminal cases in the district.\n\nPensum: 50-90 %",
-        "de": "Für unsere kaufmännische Kanzlei suchen wir per 1. Januar 2027 oder nach Vereinbarung und befristet bis 31. Dezember 2027 eine/n Verwaltungssekretär/in (Allrounder/in) (50-90%) Ihr Aufgabenbereich\n• digitale und physische Postverarbeitung\n• Erfassen neuer Geschäfte\n• digitale und physische Aktenpflege und Aktenführung\n• Betreuung des Empfangsschalters und der Telefonzentrale\n• Terminmanagement (Festlegen von Verhandlungsterminen, teils nach Absprache)\n• Vorladungswesen\n• Ausfertigung und Versand von Entscheiden inkl. Rechtskraftkontrolle\n• Archivierungsarbeiten\n• Mithilfe in der Erbschaftskanzlei (Erbenermittlung, Vorbereitung von Entscheiden)\n• allgemeine Sekretariatsarbeiten Ihr Profil\n• kaufmännische Grundausbildung, Gerichtserfahrung und/oder Erfahrung in einer Erbschaftskanzlei von Vorteil\n• digitale Gewandtheit\n• selbständige, sehr exakte, sorgfältige und zuverlässige Arbeitsweise\n• Ordnungssinn und ein hohes Mass an Dienstleistungs- und Verantwortungsbewusstsein\n• verschwiegen, diskret, flexibel, kollegial und loyal\n• Interesse an juristischen Fragestellungen und an der Rechtspflege Unser Angebot\n• abwechslungsreiche und sinnstiftende Tätigkeit in einem kleinen Team\n• Anstellungsbedingungen gemäss Personalgesetz des Kantons Zürich\n• attraktiver Arbeitsplatz in Gehdistanz zum Bahnhof\n• breites Aus- und Weiterbildungsangebot Für weitere Auskünfte steht Ihnen der Leitende Gerichtsschreiber Michael Schulze (Tel. 044 952 46 46) gerne zur Verfügung. Ihre Bewerbung reichen Sie bitte mit den üblichen Unterlagen und unter Angabe Ihrer Lohnvorstellung sowie Ihres Wunschpensums ein (bei Bewerbungen per E-Mail in einem einzigen PDF-Dokument an bewerbung.pfaeffikon@gerichte-zh.ch).\n\nBezirksgericht Pfäffikon Gerichtsleitung Das Bezirksgericht Pfäffikon beschäftigt im schönen Bezirkshauptort Pfäffikon ZH 30 Mitarbeitende und ist in erster Instanz zuständig für die Beurteilung sämtlicher Zivil- und Straffälle im Bezirk.\n\nPensum: 50-90%",
-        "fr": "Pour notre cabinet d'avocats commerciaux que nous recherchons 1. Janvier 2027 ou par arrangement et limité à 31. Décembre 2027 un secrétaire administratif (ensemble) (50-19%) Vos responsabilités\n• Traitement du courrier numérique et physique\n• Enregistrement des nouvelles transactions\n• Services de maintenance et de tenue de dossiers numériques et physiques\n• Soutien de l'interrupteur récepteur et du central téléphonique\n• Gestion des nominations (détermination des dates de négociation, en partie par entente)\n• Opérations d'assignation\n• Préparation et expédition des décisions Contrôle des forces juridiques\n• Archivage\n• Assistance dans le cabinet de droit successoral (détermination de l'héritage, préparation des décisions)\n• Travaux généraux de secrétariat Votre profil\n• enseignement commercial de base, expérience judiciaire et/ou expérience dans un cabinet d'avocats en succession\n• Agilité numérique\n• méthode de travail indépendante, très précise, prudente et fiable\n• Un sens de l'ordre et un haut degré de service et de responsabilité\n• dissimulé, discret, flexible, collégial et loyal\n• Intérêt pour les questions juridiques et l'administration de la justice Notre offre\n• activité variée et significative dans une petite équipe\n• Conditions d'emploi conformément à la loi sur le personnel du canton de Zurich\n• Un lieu de travail attrayant à distance de marche de la station\n• Pour de plus amples informations, le greffier en chef Michael Schulze (tél. 044 952 46 46) est à votre disposition. Veuillez soumettre votre demande avec les documents habituels et indiquer vos attentes salariales et le montant souhaité (pour les demandes par e-mail dans un document PDF unique à bewerbung.pfaeffikon@gerichte-zh.ch).\n\nLe tribunal de district de Pfäffikon emploie 30 employés dans la belle capitale de district de Pfäffikon ZH et est responsable en première instance de l'évaluation de toutes les affaires civiles et pénales dans le district.\n\nPensum: 50-90 %"
-      },
-      "needsRetranslation": false,
-      "location": "8330 Pfäffikon ZH",
-      "canton": "ZH",
-      "url": "https://live.solique.ch/ktzh/job/details/4098987/",
-      "source": "Kantonale Verwaltung Zürich Dedicated Parser (Solique careers portal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:11:54.820Z",
-      "addressLocality": "8330 Pfäffikon ZH",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8330",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://live.solique.ch/ktzh/job/details/4098987/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "4098987",
-      "pensumMin": 50,
-      "pensumMax": 90,
-      "pensum": "50 - 90%",
-      "previousSlugs": [
-        "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verwaltungssekretar-in-allrounder-in-kanton-zuerich-8330-pfaffikon-zh"
-        ]
-      },
-      "firstSeenAt": "2026-11-07T21:34:34.317Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "8330 Pfäffikon ZH",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T22:11:54.820Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11318,7 +11215,8 @@
       "streetAddress": "Lindau",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:11:48.698Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-434d9b3bc99b",
@@ -11744,7 +11642,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:11:46.367Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-e55c1b7287c4",
@@ -12266,7 +12165,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T22:11:43.586Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-6ecd14eabe3e",
@@ -12552,7 +12452,7 @@
       "slugByLocale": {
         "it": "terapista-ambientale-a-tempo-determinato-kantonale-verwaltung-zurich-regensdorf",
         "en": "milieu-therapist-fixed-term-kantonale-verwaltung-zurich-regensdorf",
-        "de": "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf",
+        "de": "milieutherapeut-in-befristet-kanton-zuerich-regensdorf",
         "fr": "therapeute-en-milieu-de-vie-duree-limitee-kantonale-verwaltung-zurich-regensdorf"
       },
       "company": "Kantonale Verwaltung Zürich",
@@ -12601,14 +12501,15 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "previousSlugs": [
-        "milieutherapeut-in-befristet-kanton-zuerich-regensdorf"
+        "milieutherapeut-in-befristet-kanton-zuerich-regensdorf",
+        "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf"
       ],
       "previousSlugsByLocale": {
         "it": [
           "milieutherapeut-in-befristet-kanton-zuerich-regensdorf"
         ],
         "de": [
-          "milieutherapeut-in-befristet-kanton-zuerich-regensdorf"
+          "milieutherapeut-in-befristet-kantonale-verwaltung-zurich-regensdorf"
         ]
       },
       "firstSeenAt": "2026-09-28T21:26:56.238Z",
@@ -12630,7 +12531,8 @@
       "validThrough": "2027-02-17T09:46:06.483Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:12:49.006Z"
+      "crawlerMissAt": "2026-12-05T22:12:49.006Z",
+      "needsRetranslation": true
     },
     {
       "id": "kanton-zuerich-9008a8633843",

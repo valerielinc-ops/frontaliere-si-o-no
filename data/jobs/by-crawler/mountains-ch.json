@@ -1,6 +1,6 @@
 {
   "crawlerKey": "mountains-ch",
-  "assembledAt": "2026-12-05T21:59:31.374Z",
+  "assembledAt": "2026-12-06T14:42:32.339Z",
   "runId": "47572573661",
   "jobs": [
     {
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-risorse-umane-engadin-st-moritz-mountains-ag-st-moritz",
         "en": "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz",
-        "de": "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch",
+        "de": "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz",
         "fr": "collaborateur-trice-en-ressources-humaines-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -63,7 +63,7 @@
           "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
         ],
         "de": [
-          "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz"
+          "mitarbeiter-in-human-resources-7500-st-moritz-mountains-ch-ch"
         ],
         "fr": [
           "mitarbeiter-in-human-resources-engadin-st-moritz-mountains-ag-st-moritz"
@@ -99,7 +99,8 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-02T21:59:18.885Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "mountains-ch-84dab299dc9e",

@@ -1,0 +1,26 @@
+{
+  "companyKey": "ne-ch",
+  "companyName": "Caisse cantonale neuchâteloise de compensation",
+  "companyHost": "ne.ch",
+  "verifiedEmployerDomain": "ne.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.ne.ch/themes/scolarite-et-formation/orientation-et-carriere"
+  ],
+  "detailTemplate": "/themes/economie-et-emploi/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Santé et sécurité au travail",
+    "Employeurs et employeuses",
+    "Travailler pour le canton",
+    "Tout voir"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-06T14:52:17.332Z",
+  "candidateKey": "caisse-cantonale-neuchateloise-de-compensation@neuchatel"
+}

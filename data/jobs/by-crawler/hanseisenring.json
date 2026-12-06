@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hanseisenring",
-  "assembledAt": "2026-12-05T22:10:06.762Z",
+  "assembledAt": "2026-12-06T14:31:50.656Z",
   "runId": "47572078650",
   "jobs": [
     {
@@ -183,7 +183,7 @@
       "slugByLocale": {
         "it": "montaggio-della-cucina-hans-eisenring-ag-munchwilen",
         "en": "kitchen-assembly-hans-eisenring-ag-munchwilen",
-        "de": "kuchenmontage-munchwilen-hanseisenring-ch",
+        "de": "kuchenmontage-hans-eisenring-ag-munchwilen",
         "fr": "assemblage-de-cuisine-hans-eisenring-ag-munchwilen"
       },
       "company": "Hans Eisenring AG",
@@ -238,6 +238,9 @@
         ],
         "fr": [
           "kuchenmontage-munchwilen-hanseisenring-ch"
+        ],
+        "de": [
+          "kuchenmontage-munchwilen-hanseisenring-ch"
         ]
       },
       "firstSeenAt": "2026-10-20T09:33:41.138Z",
@@ -258,7 +261,8 @@
       "streetAddress": "Münchwilen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T22:09:58.020Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hanseisenring-a16caf6d8f6b",
@@ -1070,7 +1074,7 @@
       "slugByLocale": {
         "it": "project-manager-cucina-costruzione-hans-eisenring-ag-regionen-aargau-zurich-basel-solothurn",
         "en": "project-manager-kitchen-construction-hans-eisenring-ag-regionen-aargau-zurich-basel-solothurn",
-        "de": "projektleitung-kuchenbau-regionen-aargau-zurich-basel-solothurn-hanseisenring-ch",
+        "de": "projektleitung-kuchenbau-hans-eisenring-ag-solothurn",
         "fr": "chef-de-projet-hans-eisenring-ag-regionen-aargau-zurich-basel-solothurn"
       },
       "company": "Hans Eisenring AG",
@@ -1125,6 +1129,9 @@
         ],
         "fr": [
           "projektleitung-kuchenbau-regionen-aargau-zurich-basel-solothurn-hanseisenring-ch"
+        ],
+        "de": [
+          "projektleitung-kuchenbau-regionen-aargau-zurich-basel-solothurn-hanseisenring-ch"
         ]
       },
       "firstSeenAt": "2026-10-24T09:46:57.471Z",
@@ -1145,7 +1152,8 @@
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:09:58.010Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hanseisenring-02da8b64d50e",
