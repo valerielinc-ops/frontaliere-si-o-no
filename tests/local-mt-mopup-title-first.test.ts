@@ -209,6 +209,16 @@ describe('Argos description structure', () => {
     expect(countListItems(runArgosWorker([request]).responses[0].text)).toBe(2);
   });
 
+  it('passes a numbered list with a month-based compound to Argos as separate entries', () => {
+    const source = 'Plan: 1. Vorbereitung 2. März-Launch 3. Abschluss';
+    const { request } = buildMopupRequest({ id: 'list', text: source, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe('Plan:\n1. Vorbereitung\n2. März-Launch\n3. Abschluss');
+    expect(countListItems(source)).toBe(3);
+    const { calls, responses } = runArgosWorker([request]);
+    expect(calls).toEqual(['Plan:', 'Vorbereitung', 'März-Launch', 'Abschluss']);
+    expect(countListItems(responses[0].text)).toBe(3);
+  });
+
   it.each([
     'Termine: 1. bis einschließlich 2. Dezember',
     '1. Dezember bis 2. Januar',
@@ -221,10 +231,13 @@ describe('Argos description structure', () => {
   it.each([
     'Termine: 1. Januar (Frist Ende) und 2. Februar (Beginn)',
     'Termine: 3. Dezember im Betrieb und 4. Januar im Büro',
+    'Termine: 1. Januar, Frist Ende, und 2. Februar, Beginn',
   ])('passes annotated dates to Argos as one translation unit: %s', (source) => {
     const { request } = buildMopupRequest({ id: 'dates', text: source, from: 'de', to: 'it', field: 'description' });
     expect(request.text).toBe(source);
-    expect(runArgosWorker([request]).calls).toEqual([source]);
+    const { calls, responses } = runArgosWorker([request]);
+    expect(calls).toEqual([source]);
+    expect(countListItems(responses[0].text)).toBe(countListItems(source));
   });
 
   it.each(['24. & 31.', '1. & 2.', '1. und 2.'])('keeps the dates %s in the same prose line', (dates) => {

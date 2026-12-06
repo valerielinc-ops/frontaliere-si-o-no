@@ -103,9 +103,10 @@ function isNumberedListRun(line, leading, inlineMarkers) {
     if (delimiter !== '.') return true;
     const entry = line.slice(marker.index + marker.length, markers[index + 1]?.index);
     const words = entry.match(/\p{L}+/gu) || [];
-    // An ordinal followed by a month is a date even if it carries a note.
+    // Date punctuation ends the month token; a compound such as «März-Launch» does not.
+    const [firstToken] = entry.split(/[\s.,;:!?()[\]]/u, 1);
     // A span with a shared month can also start with just a range separator.
-    return !MONTH_WORD_RE.test(words[0] || '')
+    return !MONTH_WORD_RE.test(firstToken)
       && words.some((word) => !DATE_RANGE_WORD_RE.test(word) && !MONTH_WORD_RE.test(word));
   });
 }
