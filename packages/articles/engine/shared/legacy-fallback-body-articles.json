@@ -1,0 +1,17 @@
+{
+  "_doc": "Elenco CHIUSO degli articoli legacy: slug in 4 lingue e meta nel registro, ma nessun body in nessuna lingua, serviti dal renderer di ripiego (sezioni generiche «Cosa devi sapere», «Perche questa pagina conta», «Cosa controllare subito»). La regola «pagina emessa» (isArticleLocalePageEmitted, engine/shared/articleReaderSource.mjs) li lascia sullo slug in tutte le lingue, quindi le loro pagine restano com'e' oggi; QUALUNQUE altro articolo senza il body della lingua, in un albero che ha i body, non ha la pagina. Vive in engine/shared/ perche' mirror-articles-engine.yml sostituisce engine/ nel corpus, che la legge (scripts/lib/corpus-sections.mjs). Togliere pagine vive e indicizzate e' una decisione editoriale del proprietario: o si rigenerano i body, o si ritirano gli articoli (retired-articles.json e redirect); poi la riga esce da qui e l'elenco si svuota. Non aggiungere righe senza una decisione esplicita. Il test tests/article-locale-page-emission.test.ts verifica che ogni id esista nel registro e non abbia body.",
+  "articles": [
+    {
+      "id": "permesso-g-pro-contro-2026",
+      "reason": "Pagine vive in IT/EN/DE/FR con il testo di ripiego del renderer; nessun body mai scritto. Decisione sul destino: proprietario."
+    },
+    {
+      "id": "iniziativa-salari-ticino",
+      "reason": "Pagine vive in IT/EN/DE/FR con il testo di ripiego del renderer; nessun body mai scritto. Decisione sul destino: proprietario."
+    },
+    {
+      "id": "cantieri-traffico-a9-ticino",
+      "reason": "Pagine vive in IT/EN/DE/FR con il testo di ripiego del renderer; nessun body mai scritto. Decisione sul destino: proprietario."
+    }
+  ]
+}

@@ -28,7 +28,10 @@ import {
 import { readBlogUrlSlugs } from '../packages/articles/engine/shared/articleReaders';
 import {
   isArticleLocaleEmitted,
+  isArticleLocalePageEmitted,
+  parseLegacyFallbackBodyArticles,
   readArticleBodyIds,
+  readLegacyFallbackBodyArticleIds,
 } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import {
   ARTICLE_SECTION_CORE_ALL,
@@ -68,6 +71,13 @@ const DELTA: FixtureArticle = {
   bodies: ['it', 'en', 'fr'],
 };
 const DELTA_COMPLETE: FixtureArticle = { ...DELTA, bodies: LOCALES };
+/** Slugs and meta rows, no body in any language. */
+const ORPHAN: FixtureArticle = {
+  id: 'orphan-no-body',
+  date: '2026-11-05',
+  slugs: { it: 'orphan-it', en: 'orphan-en', de: 'orphan-de', fr: 'orphan-fr' },
+  bodies: [],
+};
 
 const roots: string[] = [];
 afterEach(() => roots.splice(0).forEach((root) => fs.rmSync(root, { recursive: true, force: true })));
@@ -126,7 +136,8 @@ describe('isArticleLocaleEmitted · the one rule', () => {
   });
 
   it('needs the slug and, outside Italian, the body', () => {
-    const bodies = ids(['a'], ['a'], [], ['a']);
+    // German owns bodies in the tree (another article's), but not this article's.
+    const bodies = ids(['a'], ['a'], ['b'], ['a']);
     expect(isArticleLocaleEmitted(row, 'it', 'a', bodies)).toBe(true);
     expect(isArticleLocaleEmitted(row, 'en', 'a', bodies)).toBe(true);
     expect(isArticleLocaleEmitted(row, 'de', 'a', bodies)).toBe(false);
@@ -136,19 +147,29 @@ describe('isArticleLocaleEmitted · the one rule', () => {
     expect(isArticleLocaleEmitted({ it: 'a-it', de: '  ' }, 'de', 'a', ids(['a'], [], ['a'], []))).toBe(false);
   });
 
-  it('a body in any locale proves the bodies are present: the slug-only fallback does not apply', () => {
+  it('a complete tree: an article without its own body in a locale has no page there, even with no body at all', () => {
     // EN body, no IT and no FR body: the FR slug has no page behind it.
     const bodies = ids([], ['a'], [], []);
-    expect(isArticleLocaleEmitted({ en: 'a-en', fr: 'a-fr' }, 'fr', 'a', bodies)).toBe(false);
+    expect(isArticleLocaleEmitted({ en: 'a-en', fr: 'a-fr' }, 'fr', 'a', ids(['b'], ['a'], ['b'], ['b']))).toBe(false);
     expect(isArticleLocaleEmitted({ en: 'a-en', fr: 'a-fr' }, 'en', 'a', bodies)).toBe(true);
-    // No body of this article anywhere (sparse tree, other articles present): slug-only.
-    expect(isArticleLocaleEmitted({ it: 'a-it', fr: 'a-fr' }, 'fr', 'a', ids(['b'], ['b'], ['b'], ['b']))).toBe(true);
+    // No body of this article in ANY locale while the others are present: nothing
+    // is emitted outside Italian (the slug-only fallback is not per article).
+    const others = ids(['b'], ['b'], ['b'], ['b']);
+    for (const locale of ['en', 'de', 'fr'] as const) {
+      expect(isArticleLocaleEmitted({ it: 'a-it', en: 'a-en', de: 'a-de', fr: 'a-fr' }, locale, 'a', others), locale).toBe(false);
+    }
+    // Italian: og-pages writes the page from the SEO entry with or without an
+    // Italian body, so the slug is enough.
+    expect(isArticleLocaleEmitted({ it: 'a-it', en: 'a-en' }, 'it', 'a', others)).toBe(true);
   });
 
-  it('keeps the historical answers: no row lists, Italian needs no body, an empty tree judges by the slug', () => {
-    expect(isArticleLocaleEmitted(undefined, 'de', 'a', ids([], [], [], []))).toBe(true);
-    expect(isArticleLocaleEmitted(row, 'it', 'a', ids([], [], [], []))).toBe(true);
-    // No Italian body in the tree (partial checkout): cannot be judged, slug-only.
+  it('the slug alone answers only for a tree with no body at all, not for one missing locale', () => {
+    // IT/EN/FR bodies of other articles, no German directory: still a tree with
+    // bodies, so a German slug without its body is not a page.
+    const noGerman = ids(['a', 'b'], ['a', 'b'], [], ['a', 'b']);
+    expect(isArticleLocaleEmitted(row, 'de', 'a', noGerman)).toBe(false);
+    expect(isArticleLocaleEmitted(row, 'en', 'z', noGerman)).toBe(false);
+    expect(isArticleLocaleEmitted(row, 'en', 'a', noGerman)).toBe(true);
     expect(isArticleLocaleEmitted(row, 'de', 'a', ids([], [], [], []))).toBe(true);
   });
 
@@ -160,6 +181,138 @@ describe('isArticleLocaleEmitted · the one rule', () => {
     const none = readArticleBodyIds(fs, path, path.join(rootDir, 'nowhere'));
     expect(LOCALES.map((l) => none[l].size)).toEqual([0, 0, 0, 0]);
     expect([...readArticleSectionBodyIds(fs, path, rootDir, 'frontaliere').de]).toEqual([ALPHA.id]);
+  });
+});
+
+describe('an article with no body in any language', () => {
+  const tickerOf = (rootDir: string) => computeTickerArticles(fs, path, rootDir, [
+    { id: ORPHAN.id, date: ORPHAN.date }, { id: ALPHA.id, date: ALPHA.date },
+  ] as never, { hubLocales: LOCALES }).map((item) => item.id);
+
+  it('complete tree: the ticker leaves it out and og-pages writes only the Italian page', async () => {
+    const rootDir = makeRoot([ALPHA, ORPHAN]);
+    expect(tickerOf(rootDir)).toEqual([ALPHA.id]);
+    const result = await renderArticlePages({ rootDir, distDir: path.join(rootDir, 'dist'), section: 'frontaliere' });
+    const orphan = result.entries.find((entry) => entry.articleId === ORPHAN.id)!;
+    expect(Object.keys(orphan.paths)).toEqual(['it']);
+  }, 120_000);
+
+  it('empty tree (no body of any article): cannot be judged, the slugs decide as before', () => {
+    const rootDir = makeRoot([ALPHA, ORPHAN]);
+    fs.rmSync(path.join(rootDir, 'services/locales/blog-body'), { recursive: true });
+    expect(tickerOf(rootDir)).toEqual([ORPHAN.id, ALPHA.id]);
+  });
+
+  it('a tree holding the bodies of one article only judges every other article without a body', () => {
+    // The contract of the rule: a tree with bodies is judged complete. No build
+    // runs on a partial tree (see DIAGNOSI in the PR body).
+    const rootDir = makeRoot([ALPHA, ORPHAN]);
+    const bodyIds = readArticleBodyIds(fs, path, path.join(rootDir, 'services/locales/blog-body'));
+    const row = ORPHAN.slugs;
+    expect(LOCALES.map((l) => isArticleLocaleEmitted(row, l, ORPHAN.id, bodyIds))).toEqual([true, false, false, false]);
+  });
+});
+
+const LEGACY_IDS = ['permesso-g-pro-contro-2026', 'iniziativa-salari-ticino', 'cantieri-traffico-a9-ticino'];
+
+describe('the closed legacy list: no body in any language, served by the fallback renderer', () => {
+  const ids = (it: string[], en: string[], de: string[], fr: string[]) => ({
+    it: new Set(it), en: new Set(en), de: new Set(de), fr: new Set(fr),
+  });
+  const LEGACY: FixtureArticle = {
+    id: LEGACY_IDS[2],
+    date: '2026-11-06',
+    slugs: { it: 'a9-it', en: 'a9-en', de: 'a9-de', fr: 'a9-fr' },
+    bodies: [],
+  };
+
+  it('the file holds the three articles, each with a reason', () => {
+    expect([...readLegacyFallbackBodyArticleIds()].sort()).toEqual([...LEGACY_IDS].sort());
+    const raw = fs.readFileSync(
+      path.resolve(__dirname, '../packages/articles/engine/shared/legacy-fallback-body-articles.json'), 'utf8',
+    );
+    for (const row of JSON.parse(raw).articles) expect(row.reason.length, row.id).toBeGreaterThan(20);
+  });
+
+  it('validates the file: array, id and reason on every row, no duplicates', () => {
+    expect(() => parseLegacyFallbackBodyArticles('{}')).toThrow(/articles/);
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"a"}]}')).toThrow(/id\/reason/);
+    expect(() => parseLegacyFallbackBodyArticles('{"articles":[{"id":"a","reason":"x"},{"id":"a","reason":"y"}]}')).toThrow(/duplicate/);
+    expect([...parseLegacyFallbackBodyArticles('{"articles":[{"id":"a","reason":"x"}]}')]).toEqual(['a']);
+  });
+
+  it('a legacy article with no body follows the slug in every language; another one does not', () => {
+    const row = { it: 'a-it', en: 'a-en', de: 'a-de', fr: 'a-fr' };
+    const full = ids(['b'], ['b'], ['b'], ['b']);
+    const legacy = new Set(['a']);
+    for (const locale of LOCALES) {
+      expect(isArticleLocaleEmitted(row, locale, 'a', full, legacy), `legacy ${locale}`).toBe(true);
+    }
+    expect(LOCALES.map((l) => isArticleLocaleEmitted(row, l, 'a', full, new Set()))).toEqual([true, false, false, false]);
+    // The list never lends a slug that is not there.
+    expect(isArticleLocaleEmitted({ it: 'a-it' }, 'de', 'a', full, legacy)).toBe(false);
+    expect(isArticleLocalePageEmitted('a-de', false, true, true)).toBe(true);
+    expect(isArticleLocalePageEmitted(undefined, false, true, true)).toBe(false);
+    expect(isArticleLocalePageEmitted('a-de', false, true)).toBe(false);
+  });
+
+  it('through the real list: pages in four languages for the legacy article, only Italian for the others', async () => {
+    const rootDir = makeRoot([ALPHA, LEGACY, ORPHAN]);
+    const result = await renderArticlePages({ rootDir, distDir: path.join(rootDir, 'dist'), section: 'frontaliere' });
+    const pathsOf = (id: string) => Object.keys(result.entries.find((entry) => entry.articleId === id)!.paths).sort();
+    expect(pathsOf(LEGACY.id)).toEqual(['de', 'en', 'fr', 'it']);
+    expect(pathsOf(ORPHAN.id)).toEqual(['it']);
+    expect(pathsOf(ALPHA.id)).toEqual(['de', 'en', 'fr', 'it']);
+    const ticker = computeTickerArticles(fs, path, rootDir, [
+      { id: ORPHAN.id, date: ORPHAN.date }, { id: LEGACY.id, date: LEGACY.date }, { id: ALPHA.id, date: ALPHA.date },
+    ] as never, { hubLocales: LOCALES });
+    expect(ticker.map((item) => item.id)).toEqual([LEGACY.id, ALPHA.id]);
+  }, 120_000);
+
+  const root = path.resolve(__dirname, '..');
+  const registry = path.join(root, 'packages/articles/content/blog-articles-data.ts');
+  const bodyRoot = path.join(root, 'packages/articles/content/blog-body');
+  const hasRealData = fs.existsSync(registry) && fs.existsSync(path.join(bodyRoot, 'it'))
+    && fs.readdirSync(path.join(bodyRoot, 'it')).length > 1000;
+
+  it.skipIf(!hasRealData)('real data: every listed id is in the registry and has no body in any language', () => {
+    const source = fs.readFileSync(registry, 'utf8');
+    const bodies = readArticleBodyIds(fs, path, bodyRoot);
+    for (const id of readLegacyFallbackBodyArticleIds()) {
+      expect(source, `${id} in blog-articles-data`).toContain(`'${id}'`);
+      for (const locale of LOCALES) expect(bodies[locale].has(id), `${id} has a ${locale} body: take it off the list`).toBe(false);
+    }
+  });
+});
+
+describe('readArticleBodyIds · memoized per body root', () => {
+  it('returns the same listing while the directories are unchanged and re-reads when one changes', () => {
+    const rootDir = makeRoot([ALPHA]);
+    const bodyRoot = path.join(rootDir, 'services/locales/blog-body');
+    const first = readArticleBodyIds(fs, path, bodyRoot);
+    expect(readArticleBodyIds(fs, path, bodyRoot)).toBe(first);
+
+    // A body that appears (dev server, new article): the directory mtime moves.
+    fs.writeFileSync(path.join(bodyRoot, 'de', 'late.ts'), record({ 'blog.article.late.body1': 'x'.repeat(40) }));
+    const later = new Date(Date.now() + 5_000);
+    fs.utimesSync(path.join(bodyRoot, 'de'), later, later);
+    const second = readArticleBodyIds(fs, path, bodyRoot);
+    expect(second).not.toBe(first);
+    expect([...second.de].sort()).toEqual([ALPHA.id, 'late']);
+    expect([...second.en]).toEqual([ALPHA.id]);
+
+    // A locale directory that disappears is noticed too.
+    fs.rmSync(path.join(bodyRoot, 'fr'), { recursive: true });
+    expect(readArticleBodyIds(fs, path, bodyRoot).fr.size).toBe(0);
+  });
+
+  it('keeps separate listings for separate roots', () => {
+    const a = makeRoot([ALPHA]);
+    const b = makeRoot([ALPHA, DELTA]);
+    const read = (root: string) => readArticleBodyIds(fs, path, path.join(root, 'services/locales/blog-body'));
+    expect(read(a).it.size).toBe(1);
+    expect(read(b).it.size).toBe(2);
+    expect(read(a).it.size).toBe(1);
   });
 });
 

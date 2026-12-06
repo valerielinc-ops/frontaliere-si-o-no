@@ -69,7 +69,7 @@ import {
   articleRegistryObjectFields,
 } from '../packages/articles/engine/shared/articleRegistryObjectBodies.mjs';
 import { ARTICLE_SECTION_CORE } from '../build-plugins/shared/articleSectionCore.mjs';
-import { isArticleLocalePageEmitted } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, readArticleBodyIds } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import { isReservedPublishedSlug } from './lib/published-slug-guard.mjs';
 import { validatePublishedBlogImageEvidence } from './lib/published-blog-image-evidence.mjs';
 import { validateGeneratedImageRegistry } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
@@ -803,18 +803,15 @@ function readOverrideKeys(file) {
 
 /**
  * The locales of an article whose page is emitted: the very rule og-pages uses
- * (`isArticleLocalePageEmitted`: the locale's slug AND its body). A slug without
- * a body is not a page, so it must not be advertised as an hreflang alternate.
- * Italian is the canonical URL of the entry and is always listed.
+ * (`isArticleLocaleEmitted`: the locale's slug AND its body, judged against the
+ * body listing of the section, read once per section; a tree that carries no
+ * body at all judges by the slug). A slug without a body is not a page, so it must not be advertised
+ * as an hreflang alternate. Italian is the canonical URL of the entry and is
+ * always listed.
  */
-function emittedAlternateLocales(sectionName, id, slugs) {
-  const bodyDir = ARTICLE_SECTION_CORE[ARTICLE_INDEX_SECTIONS_BY_SLUG_SECTION[sectionName]].bodyDir;
-  const hasBody = (locale) => fs.existsSync(
-    path.join(ROOT, 'services', 'locales', bodyDir, locale, `${id}.ts`),
-  );
-  const hasItalianBody = hasBody('it');
+function emittedAlternateLocales(id, slugs, bodyIds) {
   return ['it', 'en', 'de', 'fr'].filter(
-    (locale) => locale === 'it' || isArticleLocalePageEmitted(slugs[locale], hasItalianBody, hasBody(locale)),
+    (locale) => locale === 'it' || isArticleLocaleEmitted(slugs, locale, id, bodyIds),
   );
 }
 
@@ -836,6 +833,11 @@ function reinstateLocalArticles(name, xml) {
     [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()),
   );
 
+  // The body listing of the section, read once for the whole loop (four
+  // directory listings) instead of four existsSync per article.
+  const bodyDir = ARTICLE_SECTION_CORE[ARTICLE_INDEX_SECTIONS_BY_SLUG_SECTION[sectionName]].bodyDir;
+  const bodyIds = readArticleBodyIds(fs, path, path.join(ROOT, 'services', 'locales', bodyDir));
+
   const blocks = [];
   const added = [];
   for (const [id, slugs] of registry) {
@@ -845,7 +847,7 @@ function reinstateLocalArticles(name, xml) {
     if (present.has(canonical)) continue;
     // Only the locales that have a page: a translation not published yet, or
     // with a slug but no body, gets no alternate.
-    const alts = emittedAlternateLocales(sectionName, id, slugs)
+    const alts = emittedAlternateLocales(id, slugs, bodyIds)
       .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${cfg.bases[l]}${slugs[l]}/" />`)
       .join('\n');
     blocks.push(
