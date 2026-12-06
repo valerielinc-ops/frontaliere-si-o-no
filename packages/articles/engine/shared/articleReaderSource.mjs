@@ -9,6 +9,7 @@
  * keys, calls, spreads and partial dynamic values fail closed.
  */
 
+import nodeFs from 'node:fs';
 import {
   findTopLevelVariable,
   isObjectLiteral,
@@ -158,10 +159,19 @@ export function isArticleLocalePublished(row, locale) {
 /**
  * Whether the page of an article in a non-Italian locale is emitted, so it may
  * be advertised (hreflang) and linked: the locale needs its slug AND its body.
- * A locale whose body is missing while the Italian one exists is not published:
- * the page would carry the Italian text under another language's URL, so it is
- * not emitted at all. An article without any body in the tree (a partial
- * checkout) cannot be judged and keeps the slug-only answer.
+ * A slug whose body is missing is not published: the page would carry the
+ * Italian text under another language's URL, so it is not emitted at all.
+ *
+ * The slug alone answers only for (a) a tree that carries no body at all
+ * (`treeHasBodies` false: a checkout without the corpus bodies, which cannot
+ * judge) and (b) an article of the closed legacy list
+ * ({@link readLegacyFallbackBodyArticleIds}): no body in any language, served
+ * by the fallback renderer, whose live pages are not removed by this rule.
+ * Once the tree holds bodies it is judged complete, and any other article
+ * without its own body in the locale has no page, whatever the other locales
+ * hold, even when it has no body in ANY locale. A locale directory that is
+ * missing while the others are present is a defect to see, not a reason to
+ * advertise pages that do not exist.
  *
  * This is the one rule behind the og-pages emission, the sitemap alternates and
  * every surface that links an article page (RSS, ticker, archives, canton
@@ -169,31 +179,105 @@ export function isArticleLocalePublished(row, locale) {
  * {@link isArticleLocaleEmitted}, which feeds it from the body files.
  *
  * @param {string | undefined} slug the locale's slug from the article's row
- * @param {boolean} hasItalianBody
- * @param {boolean} hasLocaleBody
+ * @param {boolean} hasLocaleBody the article owns a body in this locale
+ * @param {boolean} treeHasBodies the tree owns at least one body, in any locale
+ * @param {boolean} [isLegacyFallback] the article is in the closed legacy list
  * @returns {boolean}
  */
-export function isArticleLocalePageEmitted(slug, hasItalianBody, hasLocaleBody) {
+export function isArticleLocalePageEmitted(slug, hasLocaleBody, treeHasBodies, isLegacyFallback = false) {
   if (typeof slug !== 'string' || slug.trim().length === 0) return false;
-  return !(hasItalianBody && !hasLocaleBody);
+  return hasLocaleBody || !treeHasBodies || isLegacyFallback;
+}
+
+export const LEGACY_FALLBACK_BODY_ARTICLES_FILENAME = 'legacy-fallback-body-articles.json';
+
+/**
+ * @param {string} raw content of `legacy-fallback-body-articles.json`
+ * @returns {ReadonlySet<string>} the article ids
+ */
+export function parseLegacyFallbackBodyArticles(raw) {
+  const parsed = JSON.parse(raw);
+  if (!parsed || !Array.isArray(parsed.articles)) {
+    throw new Error('legacy-fallback-body-articles: missing the `articles` array');
+  }
+  const ids = new Set();
+  for (const row of parsed.articles) {
+    if (typeof row?.id !== 'string' || !row.id.trim() || typeof row?.reason !== 'string' || !row.reason.trim()) {
+      throw new Error(`legacy-fallback-body-articles: row without id/reason: ${JSON.stringify(row)}`);
+    }
+    if (ids.has(row.id)) throw new Error(`legacy-fallback-body-articles: duplicate id ${row.id}`);
+    ids.add(row.id);
+  }
+  return ids;
+}
+
+/** @type {ReadonlySet<string> | undefined} */
+let legacyFallbackIds;
+
+/**
+ * The closed list of legacy articles (no body in any language, served by the
+ * fallback renderer), read once per process from the file next to this module
+ * (`engine/shared/` in the corpus, `packages/articles/engine/shared/` in the
+ * site). An absent file is an empty list; a present but malformed one throws,
+ * because an empty list would silently take live pages away.
+ *
+ * @returns {ReadonlySet<string>}
+ */
+export function readLegacyFallbackBodyArticleIds() {
+  if (legacyFallbackIds) return legacyFallbackIds;
+  const file = new URL(LEGACY_FALLBACK_BODY_ARTICLES_FILENAME, import.meta.url);
+  legacyFallbackIds = nodeFs.existsSync(file)
+    ? parseLegacyFallbackBodyArticles(nodeFs.readFileSync(file, 'utf-8'))
+    : new Set();
+  return legacyFallbackIds;
+}
+
+/** `<root>/<locale>` listings already read, keyed by body root. */
+const bodyIdsCache = new Map();
+
+/** mtime/ctime of the four locale directories: any added or removed body moves it. */
+function bodyRootSignature(fs, path, bodyRoot) {
+  if (typeof fs.statSync !== 'function') return null;
+  const parts = [];
+  for (const locale of LOCALES) {
+    const dir = path.join(bodyRoot, locale);
+    if (!fs.existsSync(dir)) {
+      parts.push('-');
+      continue;
+    }
+    const stat = fs.statSync(dir);
+    parts.push(`${stat.mtimeMs}/${stat.ctimeMs}`);
+  }
+  return parts.join('|');
 }
 
 /**
  * The ids that own a body file, per locale: `<bodyRoot>/<locale>/<id>.ts`
  * (`services/locales/<bodyDir>` in the site, `content/<bodyDir>` in the
  * corpus). Only the directory listing is read, never the files, so it stays
- * cheap on a 3k-article section and works from a sparse checkout that does not
- * carry the bodies (the sets are then empty and the rule keeps the slug-only
- * answer, see {@link isArticleLocalePageEmitted}).
+ * cheap on a 4.5k-article section and works from a sparse checkout that does
+ * not carry the bodies (the sets are then all empty and the rule keeps the
+ * slug-only answer, see {@link isArticleLocalePageEmitted}).
+ *
+ * The listing is remembered per `bodyRoot` for the life of the process and
+ * re-read as soon as the mtime/ctime of one of the four locale directories
+ * moves, so a dev server that gains a body does not keep serving the old set.
+ * The sets are shared: callers must not mutate them.
  *
  * @typedef {Record<'it' | 'en' | 'de' | 'fr', ReadonlySet<string>>} ArticleBodyIds
  *
- * @param {{ existsSync: (p: string) => boolean, readdirSync: (p: string) => string[] }} fs
+ * @param {{ existsSync: (p: string) => boolean, readdirSync: (p: string) => string[], statSync?: (p: string) => { mtimeMs: number, ctimeMs: number } }} fs
  * @param {{ join: (...parts: string[]) => string }} path
  * @param {string} bodyRoot directory that holds one sub-directory per locale
  * @returns {ArticleBodyIds}
  */
 export function readArticleBodyIds(fs, path, bodyRoot) {
+  const signature = bodyRootSignature(fs, path, bodyRoot);
+  const cacheKey = bodyRoot;
+  if (signature !== null) {
+    const hit = bodyIdsCache.get(cacheKey);
+    if (hit && hit.fs === fs && hit.signature === signature) return hit.ids;
+  }
   /** @type {Record<string, Set<string>>} */
   const out = {};
   for (const locale of LOCALES) {
@@ -206,7 +290,9 @@ export function readArticleBodyIds(fs, path, bodyRoot) {
     }
     out[locale] = ids;
   }
-  return /** @type {ArticleBodyIds} */ (out);
+  const result = /** @type {ArticleBodyIds} */ (out);
+  if (signature !== null) bodyIdsCache.set(cacheKey, { fs, signature, ids: result });
+  return result;
 }
 
 /**
@@ -215,33 +301,39 @@ export function readArticleBodyIds(fs, path, bodyRoot) {
  *
  * - no slug row at all: the registry does not describe the article, historical
  *   behaviour (listed), as in {@link isArticleLocalePublished};
- * - `it`: the slug is enough, Italian is the source language;
+ * - `it`: the slug is enough, Italian is the source language and og-pages
+ *   writes the Italian page from the SEO entry whether or not a body exists;
  * - `en`/`de`/`fr`: the slug AND the body ({@link isArticleLocalePageEmitted}),
- *   judged against `bodyIds`.
+ *   judged against `bodyIds`. A tree without any body (sparse checkout) cannot
+ *   be judged and keeps the slug-only answer; a tree with bodies is complete,
+ *   so an article missing from the locale's set has no page, including an
+ *   article with no body in any locale. The one exception is the closed
+ *   legacy list ({@link readLegacyFallbackBodyArticleIds}): those articles
+ *   follow the slug in every language, as they do today.
+ *
+ * Every build of the site and of the corpus runs on a body tree that is either
+ * complete or absent (full checkout, corpus overlay, sparse checkout without
+ * `content/`): no path carries a part of the bodies. A path that ever does
+ * must not call this rule with that tree.
  *
  * `bodyIds` is required: a caller that has no body availability must read it
- * ({@link readArticleBodyIds}) instead of falling back to the slug alone. Only
- * an availability without any body of this article (no locale at all)
- * degrades to slug-only.
+ * ({@link readArticleBodyIds}) instead of falling back to the slug alone.
  *
  * @param {Partial<Record<string, string>> | undefined} row
  * @param {string} locale
  * @param {string} articleId
  * @param {ArticleBodyIds} bodyIds
+ * @param {ReadonlySet<string>} [legacyIds] the closed legacy list (default: the file)
  * @returns {boolean}
  */
-export function isArticleLocaleEmitted(row, locale, articleId, bodyIds) {
+export function isArticleLocaleEmitted(row, locale, articleId, bodyIds, legacyIds = readLegacyFallbackBodyArticleIds()) {
   if (!row) return true;
   if (!isArticleLocalePublished(row, locale)) return false;
   if (locale === 'it') return true;
-  // The slug-only fallback is for a tree that carries none of this article's
-  // bodies (sparse or partial checkout). A body in ANY locale proves the
-  // article's bodies are present here, so the locale's own body is then
-  // required: an EN body without the IT one must not let an FR slug through.
-  const bodyPresent = LOCALES.some((l) => Boolean(bodyIds[l]?.has(articleId)));
   return isArticleLocalePageEmitted(
     row[locale],
-    bodyPresent,
     Boolean(bodyIds[/** @type {'en' | 'de' | 'fr'} */ (locale)]?.has(articleId)),
+    LOCALES.some((l) => (bodyIds[l]?.size ?? 0) > 0),
+    legacyIds.has(articleId),
   );
 }
