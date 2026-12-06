@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-06T15:24:57.986Z",
+  "updatedAt": "2026-12-06T15:26:37.261Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -456987,12 +456987,12 @@
     },
     "ducksch-anliker@zurich": {
       "key": "ducksch-anliker@zurich",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-15T05:23:35.064Z",
-      "updatedAt": "2026-11-28T14:50:26.504Z",
+      "updatedAt": "2026-12-06T15:26:37.182Z",
       "name": "Ducksch Anliker AG",
       "city": "Zürich",
       "zip": "8048",
@@ -457290,7 +457290,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "20571",
-      "promotionBranch": "prospector/promote-2026-11-28"
+      "promotionBranch": "prospector/promote-2026-11-28",
+      "promotedAt": "2026-12-06T14:18:46Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "ducommerce.ch": {
       "key": "ducommerce.ch",
@@ -833373,12 +833379,12 @@
     },
     "jensen@rumlang": {
       "key": "jensen@rumlang",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-07T08:32:27.081Z",
-      "updatedAt": "2026-11-28T14:50:26.504Z",
+      "updatedAt": "2026-12-06T15:26:37.183Z",
       "name": "Jensen AG",
       "city": "Rümlang",
       "zip": "8153",
@@ -833674,7 +833680,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "20571",
-      "promotionBranch": "prospector/promote-2026-11-28"
+      "promotionBranch": "prospector/promote-2026-11-28",
+      "promotedAt": "2026-12-06T14:18:46Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "jenzer-partner.ch": {
       "key": "jenzer-partner.ch",
