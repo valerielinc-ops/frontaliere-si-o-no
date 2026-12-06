@@ -12,6 +12,7 @@
 import type { SimulationResult } from '../types';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
+import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
 import { buildFullPath, LOCALE_CALC_PREFIX, type SalaryHubScenario } from './salaryHubScenarios';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
@@ -30,6 +31,9 @@ import {
 type Locale = 'it' | 'en' | 'de' | 'fr';
 
 const fmtCHF = (n: number): string => Math.round(n).toLocaleString('de-CH');
+
+/** Assegno mensile per figlio: derivato dalla costante annua usata dal motore. */
+const CHILD_ALLOWANCE_MONTHLY = SWISS_CHILD_ALLOWANCE_ANNUAL / 12;
 
 // ── Article definition ──────────────────────────────────────────
 
@@ -478,9 +482,9 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       const net2 = getNetForScenario(data, 80_000, 'NEW', 'MARRIED', 2);
       const net3 = getNetForScenario(data, 80_000, 'NEW', 'MARRIED', 3);
       if (locale === 'it') return `
-        <p>Per un frontaliere sposato, il numero di figli a carico influisce sullo stipendio netto in tre modi: modifica l'aliquota dell'imposta alla fonte (deduzioni per figli nella tabella B/C), determina il diritto agli assegni familiari svizzeri (CHF 250/mese per figlio), e in Italia consente ulteriori detrazioni IRPEF per carichi familiari.</p>
+        <p>Per un frontaliere sposato, il numero di figli a carico influisce sullo stipendio netto in tre modi: cambia la tariffa dell'imposta alla fonte (il numero di figli è già nel codice della tariffa ufficiale, per esempio S2 o T2 per i nuovi frontalieri), determina il diritto agli assegni familiari svizzeri (CHF ${CHILD_ALLOWANCE_MONTHLY}/mese per figlio) e in Italia dà la detrazione per figli solo da 21 a 29 anni.</p>
         <h2>Assegni familiari in Ticino</h2>
-        <p>In Canton Ticino, ogni figlio a carico dà diritto a un assegno familiare di CHF 250 al mese (CHF 3'000 all'anno). Questo assegno è esente da imposta alla fonte e si aggiunge direttamente allo stipendio netto. Per 2 figli l'assegno annuo è di CHF 6'000, per 3 figli CHF 9'000.</p>
+        <p>In Canton Ticino, ogni figlio a carico dà diritto a un assegno familiare di CHF ${CHILD_ALLOWANCE_MONTHLY} al mese (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} all'anno; 268 al mese in formazione). L'assegno è soggetto all'imposta alla fonte svizzera ed entra nella base della tariffa, ma non è reddito IRPEF in Italia. Per 2 figli l'assegno annuo è di CHF ${fmtCHF(2 * SWISS_CHILD_ALLOWANCE_ANNUAL)}, per 3 figli CHF ${fmtCHF(3 * SWISS_CHILD_ALLOWANCE_ANNUAL)}.</p>
         <h2>Confronto netto con CHF 80'000 lordi (sposato)</h2>
         <p>Ecco come cambia il netto annuo per un frontaliere sposato con CHF 80'000 lordi in base al numero di figli:</p>
         <ul>
@@ -492,9 +496,9 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>L'effetto combinato su tutti i redditi</h2>
         <p>L'impatto dei figli è relativamente costante in valore assoluto (gli assegni sono fissi), ma diventa percentualmente più significativo per redditi bassi. Per un frontaliere con CHF 40'000 lordi, 2 figli rappresentano un incremento netto molto più rilevante in percentuale rispetto a chi guadagna CHF 150'000.</p>`;
       return `
-        <p>For a married cross-border worker, the number of dependent children affects net salary in three ways: it modifies the withholding tax rate (child deductions in table B/C), determines eligibility for Swiss family allowances (CHF 250/month per child), and in Italy allows additional IRPEF deductions for dependents.</p>
+        <p>For a married cross-border worker, the number of dependent children affects net salary in three ways: it changes the withholding tariff (the number of children is already part of the official tariff code, for example S2 or T2 for new cross-border workers), determines eligibility for Swiss family allowances (CHF ${CHILD_ALLOWANCE_MONTHLY}/month per child), and in Italy the child deduction applies only from age 21 to 29.</p>
         <h2>Family allowances in Ticino</h2>
-        <p>In Canton Ticino, each dependent child entitles the worker to a family allowance of CHF 250 per month (CHF 3,000 per year). This allowance is exempt from withholding tax and adds directly to net salary.</p>
+        <p>In Canton Ticino, each dependent child entitles the worker to a family allowance of CHF ${CHILD_ALLOWANCE_MONTHLY} per month (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} per year; CHF 268 per month in training). The allowance is subject to Swiss withholding tax and enters the tariff base, but it is not Italian IRPEF income.</p>
         <h2>Net comparison with CHF 80,000 gross (married)</h2>
         <ul>
           <li><strong>0 children:</strong> CHF ${net0} net/year</li>
@@ -505,12 +509,12 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
     },
     faqItems: (locale, _data) => {
       if (locale === 'it') return [
-        { q: 'Quanto valgono gli assegni familiari in Ticino?', a: 'In Canton Ticino gli assegni familiari sono di CHF 250 al mese per figlio (CHF 3\'000 all\'anno). Sono esenti dall\'imposta alla fonte.' },
-        { q: 'I figli influiscono sulla tabella fiscale?', a: 'Sì, il numero di figli modifica le deduzioni all\'interno della tabella B o C, riducendo l\'aliquota effettiva dell\'imposta alla fonte.' },
+        { q: 'Quanto valgono gli assegni familiari in Ticino?', a: `In Canton Ticino gli assegni familiari sono di CHF ${CHILD_ALLOWANCE_MONTHLY} al mese per figlio (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} all'anno). Sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF.` },
+        { q: 'I figli influiscono sulla tabella fiscale?', a: 'Sì, ma attraverso la tariffa: il numero di figli è già nel codice della tariffa ufficiale (per esempio S2 o T2 per i nuovi frontalieri, B2 o C2 per gli altri), non c\'è una riduzione fissa per figlio da sottrarre.' },
       ];
       return [
-        { q: 'How much are family allowances in Ticino?', a: 'In Canton Ticino, family allowances are CHF 250 per month per child (CHF 3,000 per year). They are exempt from withholding tax.' },
-        { q: 'Do children affect the tax table?', a: 'Yes, the number of children modifies the deductions within table B or C, reducing the effective withholding tax rate.' },
+        { q: 'How much are family allowances in Ticino?', a: `In Canton Ticino, family allowances are CHF ${CHILD_ALLOWANCE_MONTHLY} per month per child (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} per year). They are subject to Swiss withholding tax and are not Italian IRPEF income.` },
+        { q: 'Do children affect the tax table?', a: 'Yes, but through the tariff: the number of children is already part of the official tariff code (for example S2 or T2 for new cross-border workers, B2 or C2 for the others); there is no fixed reduction per child to subtract.' },
       ];
     },
     relatedScenarioFilter: (s) => s.salary === 80_000 && s.maritalStatus === 'MARRIED' && s.frontierType === 'NEW',

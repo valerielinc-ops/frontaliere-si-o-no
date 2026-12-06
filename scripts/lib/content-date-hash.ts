@@ -24,6 +24,8 @@ const FISCAL_SOURCE_FILES = [
   'services/calculationService.ts',
   'services/irpefAddizionaleRegime.ts',
   'services/pensionParameters.ts',
+  'services/withholdingTariffTi.ts',
+  'data/withholding-tax/ti-2026.json',
 ];
 
 const sha = (value: string): string => createHash('sha256').update(value).digest('hex').slice(0, 16);

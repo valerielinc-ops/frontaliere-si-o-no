@@ -67,6 +67,7 @@ import { inlineScriptJson } from './shared/inlineJsonScript';
 import { dedupeUrlsetXmlByLoc } from './shared/sitemapUrlsetDedupe';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
+import { SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES } from '../scripts/lib/sitemap-family-coverage.mjs';
 import {
   LOW_YIELD_SITEMAP_EVENT_ENDED_DAYS,
   createLowYieldSitemapRule,
@@ -5476,6 +5477,11 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const emittedSlugRedirects = new Set<string>();
       const expectedSlugRedirectPaths = new Set<string>();
       const municipalArchivePaths = new Set<string>();
+      // Municipal hubs (`/<section>/<canton>/<comune>/`) whose comune has no live
+      // event left: rendered as noindex,follow archive pages (municipalHub) and
+      // absent from sitemap-eventi.xml. Recorded for EVERY language, ahead of the
+      // locale shard gate, like the sitemap, so each leg's receipt is complete.
+      const noindexHubPaths = new Set<string>();
       // A detail's robots directive and the sitemap must share the same
       // content-floor verdict. Track the minimum rendered word count across
       // owned locales: a thin alternate must not make the hreflang group look
@@ -5765,6 +5771,9 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
               else if (!known.includes(fromPath)) known.push(fromPath);
             }
           }
+          if (comune !== OTHER_EVENTS_COMUNE_KEY && liveSameComune.length === 0) {
+            for (const hubLocale of LOCALES) noindexHubPaths.add(pathFor(hubLocale, canton, comune));
+          }
           for (const locale of LOCALES) {
             // Same shard gate as the main render loop above.
             if (!shouldEmitLocale(locale)) { skippedLocaleRenders += 1; continue; }
@@ -5859,6 +5868,8 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       fs.mkdirSync(distDir, { recursive: true });
       // Receipt of the rule's `left-out` decisions for the coverage ratchet.
       writeLowYieldLeftOutReceipts({ distDir, family: 'events', leftOutPaths: lowYieldRule.leftOutPaths });
+      // Same schema and folder, own family key: only hub URLs, never event details.
+      writeLowYieldLeftOutReceipts({ distDir, family: SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES.events, leftOutPaths: [...noindexHubPaths] });
       fs.writeFileSync(path.join(distDir, SITEMAP_NAME), sitemapXml, 'utf-8');
       if (historicalArchivePageCount > 0) {
         fs.writeFileSync(path.join(distDir, HISTORICAL_SITEMAP_NAME), historicalSitemapXml, 'utf-8');

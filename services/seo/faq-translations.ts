@@ -2,6 +2,9 @@
 // Maps Italian question text → { en, de, fr } translations of question + answer
 // Used by seoService.ts and staticPagesPlugin.ts to serve locale-appropriate FAQ structured data
 
+import { buildSimulationFaq } from './simulationFaq';
+import { OVER20_FAQ } from './over20Faq';
+
 export interface FaqTranslation {
  q: string;
  a: string;
@@ -1952,34 +1955,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Landing page FAQ: nuovi frontalieri oltre 20 km (seo-landing.ts) ──
- "Chi rientra tra i nuovi frontalieri oltre 20 km?": {
- en: {
- q: "Who qualifies as a new cross-border worker beyond 20 km?",
- a: "This applies to anyone who started a cross-border employment relationship from 17 July 2023 onwards and resides in an Italian municipality more than 20 km from the Swiss border."
- },
- de: {
- q: "Wer zählt zu den neuen Grenzgängern über 20 km?",
- a: "Dies betrifft alle, die ab dem 17. Juli 2023 ein Grenzgänger-Arbeitsverhältnis begonnen haben und in einer italienischen Gemeinde wohnen, die mehr als 20 km von der Schweizer Grenze entfernt ist."
- },
- fr: {
- q: "Qui fait partie des nouveaux frontaliers au-delà de 20 km ?",
- a: "Cela concerne toute personne ayant commencé une relation de travail transfrontalière à partir du 17 juillet 2023 et résidant dans une commune italienne à plus de 20 km de la frontière suisse."
- }
- },
- "Cosa cambia rispetto a chi vive entro 20 km?": {
- en: {
- q: "What changes compared to those living within 20 km?",
- a: "Beyond 20 km ordinary Swiss withholding applies, while within 20 km Switzerland withholds 80% of the ordinary tax. In both cases Italy taxes the income with a credit for Swiss tax."
- },
- de: {
- q: "Was ändert sich im Vergleich zu denjenigen, die innerhalb von 20 km wohnen?",
- a: "Über 20 km gilt die ordentliche Schweizer Quellensteuer, innerhalb von 20 km behält die Schweiz 80 % der ordentlichen Steuer ein. In beiden Fällen besteuert Italien das Einkommen mit Anrechnung der Schweizer Steuer."
- },
- fr: {
- q: "Qu'est-ce qui change par rapport à ceux qui habitent dans les 20 km ?",
- a: "Au-delà de 20 km la retenue suisse ordinaire s'applique, tandis qu'en deçà de 20 km la Suisse retient 80 % de l'impôt ordinaire. Dans les deux cas l'Italie impose le revenu avec un crédit pour l'impôt suisse."
- }
- },
  "Questa pagina sostituisce la consulenza fiscale?": {
  en: {
  q: "Does this page replace professional tax advice?",
@@ -2847,15 +2822,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come calcolo lo stipendio netto come nuovo frontaliere?": {
  en: {
  q: "How do I calculate my net salary as a new cross-border worker?",
- a: "Use the free simulator on frontaliereticino.ch: enter gross salary, marital status, children, and municipality of residence. The tool calculates Swiss withholding tax, social contributions (AVS, AC, LPP), Italian IRPEF with EUR 10,000 exemption, and tax credit to show your exact net salary."
+ a: "Use the free simulator on frontaliereticino.ch: enter gross salary, marital status, children, type of cross-border worker and residence zone. The tool applies the official Ticino 2026 withholding tariff (R, S, T, U for new cross-border workers), social contributions (AVS, AC, LPP), Italian IRPEF with EUR 10,000 exemption, and tax credit to estimate your net salary."
  },
  de: {
  q: "Wie berechne ich mein Nettogehalt als neuer Grenzgänger?",
- a: "Nutzen Sie den kostenlosen Simulator auf frontaliereticino.ch: Geben Sie Bruttogehalt, Familienstand, Kinder und Wohngemeinde ein. Das Tool berechnet Schweizer Quellensteuer, Sozialabgaben (AHV, ALV, BVG), italienische IRPEF mit Freibetrag 10.000 EUR und Steuergutschrift, um Ihr genaues Nettogehalt zu zeigen."
+ a: "Nutzen Sie den kostenlosen Simulator auf frontaliereticino.ch: Geben Sie Bruttogehalt, Familienstand, Kinder, Grenzgängertyp und Wohnzone ein. Das Tool wendet den offiziellen Tessiner Quellensteuertarif 2026 (R, S, T, U für neue Grenzgänger), Sozialabgaben (AHV, ALV, BVG), italienische IRPEF mit Freibetrag 10.000 EUR und Steuergutschrift an und schätzt Ihr Nettogehalt."
  },
  fr: {
  q: "Comment calculer mon salaire net en tant que nouveau frontalier ?",
- a: "Utilisez le simulateur gratuit sur frontaliereticino.ch : entrez le salaire brut, la situation familiale, les enfants et la commune de résidence. L'outil calcule l'impôt à la source suisse, les cotisations sociales (AVS, AC, LPP), l'IRPEF italienne avec franchise de 10 000 EUR et le crédit d'impôt pour afficher votre salaire net exact."
+ a: "Utilisez le simulateur gratuit sur frontaliereticino.ch : entrez le salaire brut, la situation familiale, les enfants, le type de frontalier et la zone de résidence. L'outil applique le barème officiel du Tessin 2026 (R, S, T, U pour les nouveaux frontaliers), les cotisations sociales (AVS, AC, LPP), l'IRPEF italienne avec franchise de 10 000 EUR et le crédit d'impôt pour estimer votre salaire net."
  }
  },
 
@@ -3105,30 +3080,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcolano le tasse per i nuovi frontalieri 2026?": {
  en: {
  q: "How are taxes calculated for new cross-border workers in 2026?",
- a: "The calculation follows three steps: first, Swiss social contributions are deducted (AVS 5.3%, unemployment insurance 1.1%, BVG based on age), then the cantonal withholding tax is applied at 80% of the ordinary rate under table A/B/C/H, finally Italian IRPEF is calculated on the EUR-converted income minus the €10,000 exemption, with a tax credit for taxes already paid in Switzerland."
+ a: "The calculation follows three steps: first, Swiss social contributions are deducted (AVS 5.3%, unemployment insurance 1.1%, BVG based on age), then the withholding tax is read in the official Ticino 2026 tariff (R, S, T or U for new cross-border workers, which already includes the 80% cap of the ordinary rate), finally Italian IRPEF is calculated on the EUR-converted income minus the €10,000 exemption, with a tax credit for taxes already paid in Switzerland."
  },
  de: {
  q: "Wie werden die Steuern fuer neue Grenzgaenger 2026 berechnet?",
- a: "Die Berechnung erfolgt in drei Schritten: zuerst werden die Schweizer Sozialabgaben abgezogen (AHV 5,3 %, ALV 1,1 %, BVG je nach Alter), dann wird die kantonale Quellensteuer zu 80 % des ordentlichen Tarifs nach Tabelle A/B/C/H angewandt, zum Schluss wird die italienische IRPEF auf das in EUR umgerechnete Einkommen abzueglich des Freibetrags von 10.000 EUR berechnet, unter Anrechnung der in der Schweiz bereits gezahlten Steuern."
+ a: "Die Berechnung erfolgt in drei Schritten: zuerst werden die Schweizer Sozialabgaben abgezogen (AHV 5,3 %, ALV 1,1 %, BVG je nach Alter), dann wird die Quellensteuer im offiziellen Tessiner Tarif 2026 abgelesen (R, S, T oder U für neue Grenzgänger, der die 80-%-Grenze des ordentlichen Satzes bereits enthält), zum Schluss wird die italienische IRPEF auf das in EUR umgerechnete Einkommen abzueglich des Freibetrags von 10.000 EUR berechnet, unter Anrechnung der in der Schweiz bereits gezahlten Steuern."
  },
  fr: {
  q: "Comment sont calculees les impots pour les nouveaux frontaliers en 2026 ?",
- a: "Le calcul suit trois etapes : d'abord les cotisations sociales suisses sont deduites (AVS 5,3 %, AC 1,1 %, LPP selon l'age), puis l'impot a la source cantonal est applique a 80 % du taux ordinaire selon le bareme A/B/C/H, enfin l'IRPEF italien est calcule sur le revenu converti en EUR diminue de la franchise de 10 000 EUR, avec un credit d'impot pour les impots deja payes en Suisse."
- }
- },
-
- "Qual è la franchigia per nuovi frontalieri?": {
- en: {
- q: "What is the exemption amount for new cross-border workers?",
- a: "Italian law excludes the first €10,000 a year of qualifying employment income earned abroad in border areas or neighbouring countries, continuously and as the exclusive object of the employment relationship, by Italian residents. Eligibility does not depend solely on hire date or the 20 km municipality zone. Salary covered by Article 9 for old workers instead benefits from the regime’s Italian exemption. https://documenti.camera.it/leg19/dossier/testi/FI0093.htm"
- },
- de: {
- q: "Wie hoch ist der Freibetrag fuer neue Grenzgaenger?",
- a: "Das italienische Recht nimmt jährlich die ersten 10.000 € qualifizierender Einkünfte italienischer Einwohner aus kontinuierlicher unselbständiger Arbeit im Ausland in Grenzgebieten oder Nachbarstaaten aus der Bemessungsgrundlage aus, sofern diese ausschliesslicher Gegenstand des Arbeitsverhältnisses ist. Nicht allein Einstellungsdatum oder 20-km-Gemeindezone entscheiden. Für den Lohn alter Grenzgänger nach Artikel 9 gilt dagegen die italienische Befreiung dieses Regimes. https://documenti.camera.it/leg19/dossier/testi/FI0093.htm"
- },
- fr: {
- q: "Quelle est la franchise pour les nouveaux frontaliers ?",
- a: "La loi italienne exclut de l’assiette les premiers 10.000 € annuels des revenus admissibles de travail salarié exercé à l’étranger, dans les zones frontalières ou les pays limitrophes, de façon continue et comme objet exclusif du rapport de travail, par des résidents italiens. Ni la seule date d’embauche ni la zone des communes à 20 km ne déterminent ce droit. Le salaire des anciens couvert par l’article 9 bénéficie plutôt de l’exonération italienne de ce régime. https://documenti.camera.it/leg19/dossier/testi/FI0093.htm"
+ a: "Le calcul suit trois etapes : d'abord les cotisations sociales suisses sont deduites (AVS 5,3 %, AC 1,1 %, LPP selon l'age), puis l'impot a la source est lu dans le bareme officiel du Tessin 2026 (R, S, T ou U pour les nouveaux frontaliers, qui inclut deja le plafond de 80 % du taux ordinaire), enfin l'IRPEF italien est calcule sur le revenu converti en EUR diminue de la franchise de 10 000 EUR, avec un credit d'impot pour les impots deja payes en Suisse."
  }
  },
 
@@ -4928,9 +4888,31 @@ const HOMEPAGE_FAQ_TRANSLATIONS: FaqLocaleMap = {
  * copy remains easy to review, while exposing every question to coverage
  * checks and consumers of FAQ_TRANSLATIONS.
  */
+/**
+ * FAQ della simulazione nuovi frontalieri generate da `simulationFaq.ts`: la
+ * chiave e' la domanda italiana usata da seo-pages.ts, quindi le due lingue non
+ * possono divergere ne' nel testo ne' nelle cifre.
+ */
+const SIMULATION_FAQ_TRANSLATIONS: FaqLocaleMap = Object.fromEntries(
+ buildSimulationFaq('it').map((italian, index) => [
+ italian.q,
+ { en: buildSimulationFaq('en')[index], de: buildSimulationFaq('de')[index], fr: buildSimulationFaq('fr')[index] },
+ ]),
+);
+
+/** Prime due FAQ dell'hub oltre 20 km (stessa fonte del testo visibile e di seo-landing.ts). */
+const OVER20_FAQ_TRANSLATIONS: FaqLocaleMap = Object.fromEntries(
+ OVER20_FAQ.it.map((italian, index) => [
+ italian.q,
+ { en: OVER20_FAQ.en[index], de: OVER20_FAQ.de[index], fr: OVER20_FAQ.fr[index] },
+ ]),
+);
+
 export const FAQ_TRANSLATIONS: FaqLocaleMap = {
  ...FAQ_TRANSLATION_BASE,
  ...HOMEPAGE_FAQ_TRANSLATIONS,
+ ...SIMULATION_FAQ_TRANSLATIONS,
+ ...OVER20_FAQ_TRANSLATIONS,
 };
 
 /**

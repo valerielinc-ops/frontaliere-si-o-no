@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "indicatori-di-prova-richnerstutz-ag-villmergen",
         "en": "test-gauges-richnerstutz-ag-villmergen",
-        "de": "schnupperlehren-5612-villmergen-richnerstutz-ch-ch",
+        "de": "schnupperlehren-richnerstutz-ag-villmergen",
         "fr": "manometres-richnerstutz-ag-villmergen"
       },
       "company": "Richnerstutz AG",
@@ -55,7 +55,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schnupperlehren-richnerstutz-ag-villmergen"
+          "schnupperlehren-5612-villmergen-richnerstutz-ch-ch"
         ],
         "it": [
           "schnupperlehren-5612-villmergen-richnerstutz-ch-ch",
@@ -111,7 +111,7 @@
       "slugByLocale": {
         "it": "montatore-trice-richnerstutz-ag-5612-villmergen",
         "en": "fitter-richnerstutz-ag-5612-villmergen",
-        "de": "monteur-in-5612-villmergen-richnerstutz-ch-ch",
+        "de": "monteur-in-richnerstutz-ag-villmergen",
         "fr": "monteur-trice-richnerstutz-ag-villmergen"
       },
       "company": "Richnerstutz AG",
@@ -157,7 +157,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "monteur-in-richnerstutz-ag-villmergen"
+          "monteur-in-5612-villmergen-richnerstutz-ch-ch"
         ],
         "it": [
           "monteur-in-5612-villmergen-richnerstutz-ch-ch"
@@ -170,8 +170,7 @@
         ]
       },
       "previousSlugs": [
-        "monteur-in-5612-villmergen-richnerstutz-ch-ch",
-        "monteur-in-richnerstutz-ag-villmergen"
+        "monteur-in-5612-villmergen-richnerstutz-ch-ch"
       ],
       "firstSeenAt": "2026-11-08T09:38:33.684Z",
       "salaryMin": 62000,

@@ -258,7 +258,7 @@ const enCalculator: Record<string, string> = {
  'calc.socialContributions': 'Social (AVS/AC/LAA/IJM)',
  'calc.socialContributionsDesc': 'Social insurance (AVS, unemployment, accidents)',
  'calc.pension': 'Pension (LPP)',
- 'calc.pensionDesc': 'Second pillar (Occupational pension)',
+ 'calc.pensionDesc': 'Second pillar (Occupational pension). LPP calculated on the legal minimum (coordinated salary); many pension funds insure more',
  'calc.totalTaxes': 'Total Taxes',
  'calc.totalTaxesDesc': 'Estimated cantonal and federal tax',
  'calc.healthInsurance': 'Health Insurance',

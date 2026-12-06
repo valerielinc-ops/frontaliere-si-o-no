@@ -258,7 +258,7 @@ const frCalculator: Record<string, string> = {
  'calc.socialContributions': 'Cotisations sociales (AVS/AC/LAA/IJM)',
  'calc.socialContributionsDesc': 'Assurances sociales (AVS, chômage, accidents)',
  'calc.pension': 'Pension (LPP)',
- 'calc.pensionDesc': 'Deuxième pilier (Prévoyance professionnelle)',
+ 'calc.pensionDesc': 'Deuxième pilier (Prévoyance professionnelle). LPP calculée sur le minimum légal (salaire coordonné) ; beaucoup de caisses assurent davantage',
  'calc.totalTaxes': 'Impôts totaux',
  'calc.totalTaxesDesc': 'Impôt cantonal et fédéral estimé',
  'calc.healthInsurance': 'Assurance maladie',

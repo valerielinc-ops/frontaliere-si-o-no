@@ -49,6 +49,12 @@ export const SITEMAP_FAMILY_COVERAGE_KEYS = Object.freeze([
  * move to the indexable sitemap-eventi-storici.xml and the redirect bridge is
  * `noindex: false` (build-plugins/eventsSeoPagesPlugin.ts:5155-5160), so an
  * events decrease has no noindex,follow bridge and cannot use the tolerance above.
+ * The one exception is the municipal event hub: a comune whose last event ended
+ * keeps its hub URL as a `noindex,follow` page (renderHistoricalEventsArchivePage,
+ * `municipalHub`) and leaves sitemap-eventi.xml. That is not churn the gate
+ * tolerates, it is a retention case with its own receipt
+ * (SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES, SITEMAP_FAMILY_NOINDEX_HUB_REASON below):
+ * every such URL needs a hub receipt entry, event DETAIL URLs do not qualify.
  * A decrease WITH retention evidence is a different case and is accepted (see
  * SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND): the page stays at the same URL,
  * `index`, canonical on itself, byte-identical to the build output, which is a
@@ -80,6 +86,22 @@ export const SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION = 1;
 export const SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION = 1;
 export const SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND = 'sitemap-family-retention-evidence';
 export const SITEMAP_FAMILY_RETENTION_REASON = 'low-yield-sitemap-left-out';
+/**
+ * Second retention reason: a municipal event hub that lost its last event. The
+ * page stays at the same URL, `noindex,follow`, canonical on itself, and leaves
+ * the sitemap by construction. The entry says so with `robots: 'noindex,follow'`
+ * and this reason; the standard reason still demands `index`.
+ */
+export const SITEMAP_FAMILY_NOINDEX_HUB_REASON = 'event-hub-noindex-follow';
+/**
+ * Retention family -> family key of the hub receipt, written by the plugin with
+ * the same left-out receipt schema and folder as the low-yield one
+ * (`sitemap-left-out-events-noindex-hubs-<locale>.json`). It lists only hub URLs,
+ * so a detail URL can never be covered through it.
+ */
+export const SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES = Object.freeze({
+  events: 'events-noindex-hubs',
+});
 /**
  * Families whose build applies the low-yield sitemap rule
  * (build-plugins/shared/lowYieldSitemapPolicy.ts) and may therefore leave a
@@ -133,7 +155,10 @@ export function sitemapUrlLocale(url) {
  * and locale of the file name they were read from. An absent, unreadable or
  * mismatched file leaves its slot out, and a slot that is out covers nothing.
  */
-export function loadSitemapLeftOutReceipts(dir, families = SITEMAP_FAMILY_RETENTION_FAMILIES) {
+export function loadSitemapLeftOutReceipts(dir, families = [
+  ...SITEMAP_FAMILY_RETENTION_FAMILIES,
+  ...Object.values(SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES),
+]) {
   const receipts = new Map();
   if (!dir) return receipts;
   for (const family of families) {
@@ -382,6 +407,7 @@ export function validateSitemapFamilyRetentionEvidence(
   const errors = [];
   const removedSet = new Set(removedUrls);
   const retainedByUrl = new Map();
+  const hubUrls = new Set();
   for (const entry of entries) {
     const url = String(entry?.url ?? '');
     if (!url || retainedByUrl.has(url)) {
@@ -393,12 +419,22 @@ export function validateSitemapFamilyRetentionEvidence(
       continue;
     }
     let entryOk = true;
+    const isHub = entry.reason === SITEMAP_FAMILY_NOINDEX_HUB_REASON;
+    if (isHub && SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES[family] === undefined) {
+      errors.push(`${family}: retention evidence reason is unsupported for ${url}`);
+      entryOk = false;
+    }
     if (!entryPathIsSafe(entry.path)) { errors.push(`${family}: retention evidence path is invalid for ${url}`); entryOk = false; }
     if (!/^[0-9a-f]{64}$/u.test(String(entry.hash ?? '').toLowerCase())) { errors.push(`${family}: retention evidence hash is invalid for ${url}`); entryOk = false; }
-    if (entry.robots !== 'index') { errors.push(`${family}: retention evidence is not index for ${url}`); entryOk = false; }
+    if (isHub) {
+      if (entry.robots !== 'noindex,follow') { errors.push(`${family}: retention evidence of a hub is not noindex,follow for ${url}`); entryOk = false; }
+    } else if (entry.robots !== 'index') { errors.push(`${family}: retention evidence is not index for ${url}`); entryOk = false; }
     if (entry.canonicalSelf !== true) { errors.push(`${family}: retention evidence canonical is not the page itself for ${url}`); entryOk = false; }
-    if (entry.reason !== SITEMAP_FAMILY_RETENTION_REASON) { errors.push(`${family}: retention evidence reason is unsupported for ${url}`); entryOk = false; }
-    if (entryOk) retainedByUrl.set(url, entry);
+    if (!isHub && entry.reason !== SITEMAP_FAMILY_RETENTION_REASON) { errors.push(`${family}: retention evidence reason is unsupported for ${url}`); entryOk = false; }
+    if (entryOk) {
+      retainedByUrl.set(url, entry);
+      if (isHub) hubUrls.add(url);
+    }
   }
 
   // Tolerant families may cover part of the removal with noindex,follow bridges.
@@ -421,7 +457,9 @@ export function validateSitemapFamilyRetentionEvidence(
   // entry from a different or faulty builder cannot cover a URL the rule kept.
   const unreceipted = [];
   for (const url of [...retainedByUrl.keys()]) {
-    const leftOut = leftOutSetFor(leftOutReceipts, family, url);
+    // A hub entry is backed by the hub receipt, never by the low-yield one.
+    const receiptFamily = hubUrls.has(url) ? SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES[family] : family;
+    const leftOut = leftOutSetFor(leftOutReceipts, receiptFamily, url);
     if (!leftOut || !leftOut.has(url)) {
       retainedByUrl.delete(url);
       unreceipted.push({ url, missing: !leftOut });

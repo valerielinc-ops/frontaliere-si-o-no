@@ -9,7 +9,13 @@ export const DEFAULT_EXCHANGE_RATE: number = currentRate;
 /** Giorno di rilevazione di DEFAULT_EXCHANGE_RATE (AAAA-MM-GG). */
 export const DEFAULT_EXCHANGE_RATE_DATE: string = rateDate;
 export const FRANCHIGIA_NUOVI_FRONTALIERI = 10000;
-export const SWISS_CHILD_ALLOWANCE_ANNUAL = 3000;
+/**
+ * Assegno familiare del Canton Ticino: 215 CHF/mese per figlio (assegno per figli
+ * di base; 268 in formazione), cioe' 2.580 CHF/anno. Fonte: IAS Ticino, scheda
+ * «Assegni per figli e di formazione». E' soggetto all'imposta alla fonte svizzera
+ * (circolare UFAS n. 1033-1034) ed e' escluso dall'IRPEF (L. 83/2023 art. 6).
+ */
+export const SWISS_CHILD_ALLOWANCE_ANNUAL = 215 * 12;
 export const ITALY_CHILD_ALLOWANCE_ANNUAL_MIN = 684;
 
 export const LINKS = {

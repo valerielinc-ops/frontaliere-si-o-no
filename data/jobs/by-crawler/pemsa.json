@@ -7597,9 +7597,9 @@
       },
       "slugByLocale": {
         "it": "aiuto-muratore-pemsa-bellinzona",
-        "en": "murder-aid-pemsa-bellinzona",
-        "de": "mordbeihilfe-pemsa-bellinzona",
-        "fr": "aide-au-meurtre-pemsa-bellinzona"
+        "en": "aiuto-muratore-pemsa-bellinzona",
+        "de": "aiuto-muratore-pemsa-bellinzona",
+        "fr": "aiuto-muratore-pemsa-bellinzona"
       },
       "id": "pemsa-9542e019817d",
       "salaryMin": 61000,
@@ -7625,17 +7625,19 @@
       "firstSeenAt": "2026-12-02T15:02:32.924Z",
       "previousSlugsByLocale": {
         "en": [
-          "aiuto-muratore-pemsa-bellinzona"
+          "murder-aid-pemsa-bellinzona"
         ],
         "de": [
-          "aiuto-muratore-pemsa-bellinzona"
+          "mordbeihilfe-pemsa-bellinzona"
         ],
         "fr": [
-          "aiuto-muratore-pemsa-bellinzona"
+          "aide-au-meurtre-pemsa-bellinzona"
         ]
       },
       "previousSlugs": [
-        "aiuto-muratore-pemsa-bellinzona"
+        "murder-aid-pemsa-bellinzona",
+        "mordbeihilfe-pemsa-bellinzona",
+        "aide-au-meurtre-pemsa-bellinzona"
       ]
     },
     {

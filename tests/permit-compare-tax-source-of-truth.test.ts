@@ -16,19 +16,17 @@ const PERMIT_COMPARE = resolve(HERE, '../components/guide/PermitCompare.tsx');
  * one withholding rate in `TaxCreditCalculator`/`WithholdingRatesHub` and another
  * in `PermitCompare` — in production, on the same site, for the same G/B comparison.
  *
- * The golden master below is built from the CHOSEN SOURCE OF TRUTH
- * (`calculationService`, 20 points), NOT from `PermitCompare`. Deriving it from the
- * code under change would have frozen the 7-point table, i.e. the wrong number.
- *
- * Scope note, stated honestly: NEITHER table cites an official source — the comment
- * at `calculationService.ts:9` says only "Approximation via Interpolation Points 2026".
- * These tests assert that the two copies AGREE, not that they are CORRECT. Whether
- * the points match the real Ticino barème is an open question for the owner.
+ * The golden master below is read from the OFFICIAL AFC tariff for Ticino 2026
+ * (tar26ti, tariffs A0N and B0N: row containing income / 12), extracted by an
+ * independent script from the raw AFC file, NOT from `PermitCompare` nor from the
+ * repo JSON. Since F12 the engine no longer interpolates: `getTicinoTaxRate` reads
+ * `data/withholding-tax/ti-2026.json`, so these tests now assert both that the two
+ * callers AGREE and that the value is the OFFICIAL one.
  */
 
-// Golden master: rate in PERCENT, from the 20-point tables of calculationService.
-// Hardcoded on purpose — computing them from the tables at test time would make the
-// test agree with any future edit to those tables instead of pinning today's output.
+// Golden master: rate in PERCENT, from the official AFC TI 2026 tariff (A0N / B0N).
+// Hardcoded on purpose — computing them from the repo data at test time would make the
+// test agree with any future edit to it instead of pinning the official output.
 //
 // Coverage rule: every segment of both tables gets BOTH knots and one interior
 // (midpoint) sample, plus the two clamps. That density is not cosmetic. The
@@ -41,79 +39,79 @@ const PERMIT_COMPARE = resolve(HERE, '../components/guide/PermitCompare.tsx');
 // because it sampled no income in those bands.
 const GOLDEN_A: Array<[number, string]> = [
  [0, '0.000'],
- [8500, '0.100'],
+ [8500, '0.500'],
  [17000, '0.200'],
- [21000, '1.100'],
+ [21000, '0.700'],
  [25000, '2.000'],
  [27500, '2.600'],
  [30000, '3.200'],
- [35000, '4.200'],
- [40000, '5.200'],
- [45000, '5.600'],
- [50000, '6.000'],
- [55000, '7.250'],
- [60000, '8.500'],
+ [35000, '3.700'],
+ [40000, '4.700'],
+ [45000, '5.800'],
+ [50000, '6.800'],
+ [55000, '7.700'],
+ [60000, '8.400'],
  [70000, '9.900'],
- [80000, '11.300'],
- [90000, '12.250'],
- [100000, '13.200'],
- [110000, '14.050'],
+ [80000, '11.200'],
+ [90000, '12.300'],
+ [100000, '13.100'],
+ [110000, '14.000'],
  [120000, '14.900'],
  [125000, '15.300'],
  [130000, '15.700'],
- [132500, '15.850'],
+ [132500, '15.800'],
  [135000, '16.000'],
- [137500, '16.250'],
- [140000, '16.500'],
- [145000, '16.850'],
- [150000, '17.200'],
- [165000, '18.050'],
- [180000, '18.900'],
- [190000, '19.150'],
- [200000, '19.400'],
- [225000, '21.100'],
- [250000, '22.800'],
- [275000, '23.650'],
- [300000, '24.500'],
- [400000, '26.400'],
+ [137500, '16.200'],
+ [140000, '16.400'],
+ [145000, '16.800'],
+ [150000, '17.100'],
+ [165000, '18.200'],
+ [180000, '19.100'],
+ [190000, '19.700'],
+ [200000, '20.300'],
+ [225000, '21.400'],
+ [250000, '22.500'],
+ [275000, '23.500'],
+ [300000, '24.300'],
+ [400000, '26.700'],
  [500000, '28.300'],
- [750000, '29.900'],
- [1000000, '31.500'],
- [1050000, '31.500'],
+ [750000, '30.300'],
+ [1000000, '31.200'],
+ [1050000, '31.400'],
 ];
 const GOLDEN_B: Array<[number, string]> = [
  [0, '0.000'],
- [12500, '0.150'],
+ [12500, '0.700'],
  [25000, '0.300'],
- [27500, '0.500'],
- [30000, '0.700'],
- [35000, '0.900'],
- [40000, '1.100'],
- [45000, '1.300'],
- [50000, '1.500'],
- [55000, '2.000'],
- [60000, '2.500'],
- [70000, '3.800'],
- [80000, '5.100'],
- [90000, '6.900'],
- [100000, '8.700'],
- [110000, '9.700'],
- [120000, '10.700'],
- [130000, '11.750'],
- [140000, '12.800'],
- [150000, '13.600'],
- [160000, '14.400'],
- [170000, '15.000'],
- [180000, '15.600'],
- [190000, '16.050'],
- [200000, '16.500'],
- [225000, '18.350'],
- [250000, '20.200'],
- [275000, '21.500'],
- [300000, '22.800'],
- [400000, '24.650'],
- [500000, '26.500'],
- [550000, '26.500'],
+ [27500, '0.300'],
+ [30000, '0.600'],
+ [35000, '1.400'],
+ [40000, '1.900'],
+ [45000, '2.200'],
+ [50000, '2.600'],
+ [55000, '3.100'],
+ [60000, '3.700'],
+ [70000, '5.000'],
+ [80000, '6.200'],
+ [90000, '7.400'],
+ [100000, '8.600'],
+ [110000, '9.600'],
+ [120000, '10.600'],
+ [130000, '11.600'],
+ [140000, '12.500'],
+ [150000, '13.300'],
+ [160000, '14.000'],
+ [170000, '14.700'],
+ [180000, '15.400'],
+ [190000, '16.100'],
+ [200000, '16.900'],
+ [225000, '18.600'],
+ [250000, '20.000'],
+ [275000, '21.300'],
+ [300000, '22.300'],
+ [400000, '25.300'],
+ [500000, '27.200'],
+ [550000, '27.900'],
 ];
 
 const pct = (fraction: number) => (fraction * 100).toFixed(3);

@@ -9,10 +9,12 @@ import { readSitemapSnapshot } from '../lib/sitemap-snapshot.mjs';
 import {
   SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION,
   SITEMAP_FAMILY_CHURN_TOLERANCE,
+  SITEMAP_FAMILY_NOINDEX_HUB_REASON,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND,
   SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION,
   SITEMAP_FAMILY_RETENTION_FAMILIES,
   SITEMAP_FAMILY_RETENTION_REASON,
+  SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES,
   loadSitemapLeftOutReceipts,
   sitemapFamilyUrlDifferences,
   sitemapUrlLocale,
@@ -431,6 +433,31 @@ export function buildSitemapFamilyRetentionEvidence({ previousSnapshot, currentS
     for (const url of familyRemovedUrls(previousSnapshot, currentSnapshot, family)) {
       if (locale && urlLocale(url) !== locale) continue;
       if (isExternallyServedUrl(url)) continue;
+      // Municipal event hub that lost its last event: still served, noindex,follow,
+      // canonical on itself. Only a URL the hub receipt lists (never a detail URL)
+      // and whose page really is noindex,follow gets this entry; anything else
+      // continues into the low-yield checks below.
+      const hubReceiptFamily = SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES[family];
+      if (hubReceiptFamily && receipts.get(hubReceiptFamily)?.get(urlLocale(url))?.has(url)) {
+        const hubCandidate = routeCandidates(url).find((relative) => reader.exists(relative));
+        const hubHtml = hubCandidate === undefined ? null : reader.read(hubCandidate);
+        if (hubHtml !== null && hasNoindexFollow(hubHtml)) {
+          if (!hasSelfCanonical(hubHtml, url)) {
+            notRetained.push({ family, url, reason: 'page canonical is not the page itself' });
+            continue;
+          }
+          entries.push({
+            family,
+            url,
+            path: hubCandidate,
+            hash: crypto.createHash('sha256').update(hubHtml).digest('hex'),
+            robots: 'noindex,follow',
+            canonicalSelf: true,
+            reason: SITEMAP_FAMILY_NOINDEX_HUB_REASON,
+          });
+          continue;
+        }
+      }
       const leftOut = leftOutFor(family, urlLocale(url));
       if (!leftOut) {
         notRetained.push({ family, url, reason: 'no left-out receipt for this family and language' });
