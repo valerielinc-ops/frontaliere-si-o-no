@@ -88,7 +88,7 @@ import { hardenJobsWithStructuredSalary } from './lib/structured-salary.mjs';
 import { normalizeDescriptionBullets, cleanCrawlerArtifacts, restoreExistingSlugIdentity } from './lib/crawler-template.mjs';
 import { reconcileDuplicateIdJobs } from './reconcile-duplicate-stable-id-jobs.mjs';
 import { repairJobMojibakeInPlace } from './lib/repair-mojibake.mjs';
-import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, restoreFlatOnlyRoute, LOCALES } from './lib/dedicated-crawler-common.mjs';
+import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog } from './lib/dedicated-crawler-common.mjs';
 import { inferAnyCanton, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, swissCityFromLocationField, rescueSwissCityFromText, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
 import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
@@ -3291,6 +3291,14 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     console.log(`  🔤 Encoding normalize: repaired ${writeTimeMojibakeRepairs} malformed job text field(s)`);
   }
 
+  // offensive_repair (K7): a translated title/slug that introduces an offensive
+  // term the employer's title lacks goes back to the source language before the
+  // slice is persisted; the old slug stays as a 301.
+  const sliceOffensive = repairOffensiveJobsInPlace(hardened.jobs);
+  if (sliceOffensive.records > 0) {
+    console.log(`  🛡️  offensive_repair: ${sliceOffensive.records} records, ${sliceOffensive.slugs} slugs (${crawlerKey})`);
+  }
+
   // ── Truncated "St" locality heal (issue #1158) ────────────────────────
   // A bare "St"/"St." addressLocality is a textContent artifact (e.g.
   // "St. Moritz" split on the period). It must never reach the committed
@@ -3948,6 +3956,16 @@ async function assembleJobs({ projectionOnly = false } = {}) {
     console.log(`  🔗 Assembly handoff normalize: applyUrl backfilled ${assembledApplyUrlBackfilled}`);
   }
 
+  // offensive_repair (K7): repair the assembled copy as well, so a deploy fixes
+  // already-published records before the next crawl of their slice. Claims span
+  // every slice so a repaired slug never takes another posting's route.
+  {
+    const offensiveClaims = buildLocaleSlugClaims(slices.flatMap((slice) => slice.jobs));
+    for (const slice of slices) {
+      for (const job of slice.jobs) repairOffensiveJobLocales(job, { claims: offensiveClaims });
+    }
+  }
+
   // Collect the set of crawlerKeys that have been migrated
   const migratedKeys = new Set(slices.map((s) => s.crawlerKey).filter(Boolean));
 
@@ -4504,8 +4522,12 @@ function assembleSummaries() {
  * for an already-clean slice so callers can keep their existing flow unchanged.
  */
 export function normalizeAndPersistExpiredSlice(slicePath, entries, options = {}) {
+  // offensive_repair (K7) applies to archived records too: their soft-landing
+  // pages and `sitemap-jobs-expired-*` URLs come from these slugs.
+  const offensive = repairOffensiveJobsInPlace(entries);
   const normalized = normalizeExpiredAtEntries(entries, options)
-    + entries.reduce((count, job) => count + repairJobTranslationSemanticsInPlace(job), 0);
+    + entries.reduce((count, job) => count + repairJobTranslationSemanticsInPlace(job), 0)
+    + offensive.records;
   const routeResult = collapseDuplicateRouteEntries(entries, {
     source: `${options.source || 'assemble-expired-slice'}/route-repair`,
     // This is the publication boundary: keep an ambiguous record separate,
@@ -5326,6 +5348,7 @@ async function persistQualityScoresToFirestore(summaries) {
 
 export async function assembleJobsDataset({ withStats = false, withSummaries = true, withExpired = true, projectionOnly = false } = {}) {
   const finishDatasetTiming = startPipelinePhase('jobs-dataset', 'dataset orchestration');
+  resetOffensiveRepairStats();
   // A projection is read-only with respect to both active and expired source
   // slices. Keep the API safe even when a programmatic caller omits the CLI's
   // implicit `withExpired: false` normalization.
@@ -5847,6 +5870,9 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
     finishSnapshotTiming('failure');
   }
 
+  // K7: one line with the totals of every offensive_repair pass of this run
+  // (slice writes, aggregate, expired slices). 0 is the healthy value.
+  console.log(`  🛡️  ${formatOffensiveRepairLog(getOffensiveRepairStats())}`);
   console.log('✅ Assembly complete.');
   finishSnapshotTiming();
   finishDatasetTiming();

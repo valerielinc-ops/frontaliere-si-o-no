@@ -93,6 +93,10 @@ scripts/lib/translation-quality.mjs
 # helper so transported generators resolve the top-level import.
 scripts/lib/repair-mojibake.mjs
 scripts/lib/ai-output-fidelity.mjs
+# Added 2026-12-05: translation-quality.mjs refuses title translations that
+# introduce an offensive term through this pure helper (no imports of its own);
+# carry it so transported generators resolve the top-level import.
+scripts/lib/offensive-term-guard.mjs
 # Added 2026-10-05: free-translate.mjs and translation-quality.mjs import the
 # model meta-response detector (refusals, requests for the input); it has no
 # imports of its own and is `identical` in nanako's loop-sync manifest.
