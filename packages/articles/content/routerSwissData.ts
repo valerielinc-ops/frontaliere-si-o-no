@@ -2952,6 +2952,7 @@ export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
  'ritiro-previdenza-casa-italia': { it: 'ritiro-previdenza-casa-italia', en: 'second-pillar-home-italy', de: 'zweite-saeule-haus-italien', fr: 'deuxieme-pilier-maison-italie' },
  'mps-notifiche-contratti-ticino': { it: 'mps-notifiche-contratti-ticino', en: 'mps-contract-notifications-ticino', de: 'mps-meldung-arbeitsvertraege-tessin', fr: 'mps-notification-contrats-travail-tessin' },
  'permesso-dimora-b-nidvaldo-informazioni-base': { it: 'permesso-dimora-b-nidvaldo-informazioni-base', en: 'residence-permit-b-nidwalden-basic-info', de: 'wohnsitz-permit-b-nidwalden-basis-info', fr: 'permis-sejour-b-nidwald-info-de-base' },
+ 'nidvaldo-attivita-costi': { it: 'nidvaldo-attivita-costi', en: 'nidwalden-business-costs', de: 'nidwalden-unternehmen-kosten', fr: 'nidwald-entreprise-couts' },
 };
 
 /** See BLOG_SLUG_FALLBACK_REASONS in routerBlogData.ts. */

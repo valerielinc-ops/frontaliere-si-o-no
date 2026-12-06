@@ -30900,6 +30900,17 @@ const RAW_SWISS_ARTICLES_CHUNK_12: Article[] = [
     authorSlug: 'redazione',
     authorName: 'Redazione Frontaliere Ticino',
    },
+   {
+    id: 'nidvaldo-attivita-costi',
+    category: 'pratico',
+    date: '2026-12-06T16:05:10.302Z',
+    image: '/images/blog/article-accordo-commercio-elettronico-omc.webp',
+    hasCalculator: true,
+    articleType: 'evergreen',
+    canton: ['NW'],
+    authorSlug: 'redazione',
+    authorName: 'Redazione Frontaliere Ticino',
+   },
 ];
 
 const RAW_SWISS_ARTICLES: Article[] = [
