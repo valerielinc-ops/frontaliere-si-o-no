@@ -422,6 +422,14 @@ function writeActions(reportDir, verdict, now, candidatePolicy) {
   return file;
 }
 
+function aggregateConsentReasons(value) {
+  const keys = ['checkOrAllowNotTrue', 'invalidVersion', 'missingBasis',
+    'invalidCheckedAt', 'invalidSentAt', 'outsideWindow', 'other'];
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || !keys.every((key) => integer(value[key]))) return null;
+  return Object.fromEntries(keys.map((key) => [key, value[key]]));
+}
+
 function writeResult(reportDir, { verdict, issued, actionsWritten }) {
   if (!reportDir) return null;
   const file = path.join(path.resolve(reportDir), 'l4-result.json');
@@ -441,6 +449,8 @@ function writeResult(reportDir, { verdict, issued, actionsWritten }) {
       consentChecked: exportEvidence.consentChecked === true,
       deduplicationChecked: exportEvidence.deduplicationChecked === true,
       unattributedDeliveries: exportEvidence.unattributedDeliveries ?? null,
+      missingConsentEvidence: exportEvidence.unattributedDeliveryReasons?.missingConsentEvidence ?? null,
+      missingConsentEvidenceReasons: aggregateConsentReasons(exportEvidence.missingConsentEvidenceReasons),
       consentViolations: outcomes.consentViolations ?? null,
       duplicateSends: outcomes.duplicateSends ?? null,
       returnMeasurementStatus: exportEvidence.returnMeasurement?.status ?? null,
