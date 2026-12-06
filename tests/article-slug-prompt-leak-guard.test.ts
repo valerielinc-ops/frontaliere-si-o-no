@@ -29,7 +29,7 @@ import {
   AUDIT_SOURCES,
   KNOWN_LEGACY_LEAKS,
   extractRegistrySlugs,
-  extractSitemapSlugs,
+  extractAuditSourceSlugs,
 } from '../scripts/audit-slug-prompt-leaks.mjs';
 import { SKIP_LIVE_DATA } from './helpers/live-data';
 
@@ -354,6 +354,35 @@ describe('forma nuda numero+unita (la sola differenza misurata col gemello del c
   });
 });
 
+describe('article slug registry extraction', () => {
+  const registry = (id: string, it: string) => `
+    export const BLOG_SLUGS = { '${id}': { it: "${it}", en: 'published-en' } };
+    export const SWISS_SLUGS = { 'other-section': { it: 'other-slug' } };
+    const isSlug = (slug: unknown) => typeof slug === 'string';
+  `;
+
+  it('audits only ids and locale values from the selected slug map', () => {
+    const slugs = extractRegistrySlugs(registry('article-id', 'published-it'), 'BLOG_SLUGS');
+    expect(slugs).toEqual(['article-id', 'published-it', 'published-en']);
+  });
+
+  it.each([
+    ['string', 'published-it'],
+    ['article-id', 'string'],
+  ])('still detects a placeholder used as an actual id or locale value (%s, %s)', (id, itSlug) => {
+    const slugs = extractRegistrySlugs(registry(id, itSlug), 'BLOG_SLUGS');
+    expect(slugs.filter((slug) => findSlugPromptLeak(slug))).toEqual(['string']);
+  });
+
+  it.each([
+    ['missing declaration', 'const OTHER = {};'],
+    ['invalid row', "const BLOG_SLUGS = { 'valid-id': { it: 'valid-slug' }, 'invalid-id': {} };"],
+    ['incomplete row count', "const BLOG_SLUGS = { 'valid-id': { it: 'valid-slug' }, unquotedId: { it: 'other-slug' } };"],
+  ])('refuses to audit a registry with %s', (_reason, src) => {
+    expect(() => extractRegistrySlugs(src, 'BLOG_SLUGS')).toThrow();
+  });
+});
+
 // Dato vivo: gli slug pubblicati in packages/articles/content/router*Data.ts e nelle sitemap, riscritti dalla pipeline articoli.
 describe.skipIf(SKIP_LIVE_DATA)('published-corpus sweep (the check that actually runs in CI)', () => {
   // `npm run audit:slug-prompt-leaks` is the operator-facing form of this, but
@@ -380,7 +409,7 @@ describe.skipIf(SKIP_LIVE_DATA)('published-corpus sweep (the check that actually
     const tokens = new Set<string>();
     for (const source of present) {
       const src = readFileSync(resolve(ROOT, source.path), 'utf8');
-      const slugs = source.kind === 'registry' ? extractRegistrySlugs(src) : extractSitemapSlugs(src);
+      const slugs = extractAuditSourceSlugs(src, source);
       for (const slug of slugs) tokens.add(slug);
     }
     expect(tokens.size).toBeGreaterThan(5000);
@@ -400,7 +429,7 @@ describe.skipIf(SKIP_LIVE_DATA)('published-corpus sweep (the check that actually
     // Guards the inverse failure: a pattern edit that quietly stops matching
     // would make the sweep above pass for the wrong reason.
     const src = readFileSync(resolve(ROOT, 'packages/articles/content/routerBlogData.ts'), 'utf8');
-    const registered = new Set(extractRegistrySlugs(src));
+    const registered = new Set(extractRegistrySlugs(src, 'BLOG_SLUGS'));
     for (const slug of LEAKED_SLUGS) {
       expect(registered.has(slug), `${slug} is no longer in routerBlogData.ts — was it renamed? ` +
         'If so, drop it from KNOWN_LEGACY_LEAKS too.').toBe(true);
