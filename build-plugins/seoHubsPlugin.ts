@@ -64,7 +64,8 @@ import {
   buildArchiveTopicsNavHtml,
   computeEligibleTopicKeys,
 } from '../packages/articles/engine/articleHubPagesPlugin';
-import { readArticleArchiveUnionSlugs } from './shared/articleArchiveUnion';
+import { articleArchiveSlugsForLocale, readArticleArchiveUnionSlugs } from './shared/articleArchiveUnion';
+import { isArticleLocalePublished } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import { readArticleExcerpts, readArticleSlugs, readBlogUrlSlugs } from './shared/articleReaders';
 import { parseArticleRegistryEntries } from './shared/articleRegistryEntries';
 import { WriteCollector } from './batchWrite';
@@ -2853,6 +2854,9 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
 
     const items: Array<{ href: string; label: string; excerpt?: string; id: string }> = [];
     for (const slug of masterSlugs) {
+      // A translation that is not published yet has no page here: leave it out
+      // of this locale's archive instead of linking the article id.
+      if (!isArticleLocalePublished(blogUrlSlugs[slug], locale)) continue;
       const label = localeBySlug.get(slug) ?? itBySlug.get(slug) ?? humanizeSlug(slug);
       const urlSlug = blogUrlSlugs[slug]?.[locale] ?? slug;
       const rawExcerpt = localeExcerpts.get(slug) ?? itExcerpts.get(slug);
@@ -2892,7 +2896,10 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
     // Page count from the shared union size — identical to `total` while the
     // two reads agree, but routing through one source of truth means the
     // navigator (staticPagesPlugin.ts) and this emitter cannot disagree on N.
-    const totalPages = Math.max(1, Math.ceil(unionSlugs.size / pageSize));
+    const totalPages = Math.max(
+      1,
+      Math.ceil(articleArchiveSlugsForLocale(unionSlugs, blogUrlSlugs, locale).size / pageSize),
+    );
     const sectionOverride: ArticleSectionOverride | undefined = isSvizzera
       ? (() => {
           const copy = SVIZZERA_ARTICLES_COPY[locale];

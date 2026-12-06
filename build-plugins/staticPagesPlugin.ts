@@ -123,7 +123,7 @@ const GLOSSARY_HERO_EYEBROW: Record<'it' | 'en' | 'de' | 'fr', string> = {
  de: 'Grenzgänger-Glossar',
  fr: 'Glossaire frontaliers',
 };
-import { parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocalePublished, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 
 function isMissingPathError(error: unknown): boolean {
  return (error as NodeJS.ErrnoException)?.code === 'ENOENT';
@@ -2237,7 +2237,18 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   * trailing `/articoli-frontaliere/tutti/page-N/` pages once the excess
   * crosses a 100-article boundary (same bug class as #1486/#1497). Single
   * source of truth makes the drift impossible by construction (AGENTS.md #6). */
- const articlesTotalPages = countFrontaliereArticleArchivePages(fs, np, rootDir);
+ // Per locale: an article without a page in a language is not in that
+ // language's archive, so its page count (and this navigator) follows the
+ // emitter, which paginates the same per-locale set.
+ const articlesTotalPagesByLocale = new Map<string, number>();
+ const articlesTotalPagesFor = (loc: string): number => {
+ let total = articlesTotalPagesByLocale.get(loc);
+ if (total === undefined) {
+ total = countFrontaliereArticleArchivePages(fs, np, rootDir, loc as ArchiveHubLocale);
+ articlesTotalPagesByLocale.set(loc, total);
+ }
+ return total;
+ };
 
  /* ── 0ter. Same for the svizzera (Switzerland-wide) article section ──
   * The svizzera bare index (`/articoli-svizzera/` + locale variants) needs
@@ -2258,7 +2269,15 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   * (the regression PR #1486 closed; see issue #1497). Single source of truth
   * makes the drift impossible by construction (AGENTS.md #6). */
  const svizzeraArchiveBases = svizzeraArticlesArchiveBasePaths();
- const svizzeraArticlesTotalPages = countSvizzeraArticleArchivePages(fs, np, rootDir);
+ const svizzeraArticlesTotalPagesByLocale = new Map<string, number>();
+ const svizzeraArticlesTotalPagesFor = (loc: string): number => {
+ let total = svizzeraArticlesTotalPagesByLocale.get(loc);
+ if (total === undefined) {
+ total = countSvizzeraArticleArchivePages(fs, np, rootDir, loc as ArchiveHubLocale);
+ svizzeraArticlesTotalPagesByLocale.set(loc, total);
+ }
+ return total;
+ };
 
  // Same for the jobs hub: derive each root navigator from the emitted-detail
  // inventory for that locale. The historical slug registry is monotonic and
@@ -2708,14 +2727,18 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  fr: {},
  };
 
+ // Slug rows may lack a translation that is not published yet; those locales
+ // get no reverse entry (never an `undefined` URL) and no hub card.
+ let blogSlugRows: Record<string, Partial<Record<'it' | 'en' | 'de' | 'fr', string>>> = {};
  try {
  const routerBlogDataSrc = fs.readFileSync(np.resolve(rootDir, 'services/routerBlogData.ts'), 'utf-8');
- const registry = parseArticleUrlSlugs(routerBlogDataSrc, 'BLOG_SLUGS') as Record<string, Record<'it' | 'en' | 'de' | 'fr', string>>;
+ const registry = parseArticleUrlSlugs(routerBlogDataSrc, 'BLOG_SLUGS') as Record<string, Partial<Record<'it' | 'en' | 'de' | 'fr', string>>>;
+ blogSlugRows = registry;
  for (const [id, slugs] of Object.entries(registry)) {
- blogArticleIdByLocale.it[slugs.it] = id;
- blogArticleIdByLocale.en[slugs.en] = id;
- blogArticleIdByLocale.de[slugs.de] = id;
- blogArticleIdByLocale.fr[slugs.fr] = id;
+ for (const loc of ['it', 'en', 'de', 'fr'] as const) {
+ const localeSlug = slugs[loc];
+ if (localeSlug) blogArticleIdByLocale[loc][localeSlug] = id;
+ }
  }
  } catch (err) {
  if (!isMissingPathError(err)) throw err;
@@ -2805,14 +2828,16 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const swissArticleIdByLocale: Record<'it' | 'en' | 'de' | 'fr', Record<string, string>> = {
  it: {}, en: {}, de: {}, fr: {},
  };
+ let swissSlugRows: Record<string, Partial<Record<'it' | 'en' | 'de' | 'fr', string>>> = {};
  try {
  const routerSwissDataSrc = fs.readFileSync(np.resolve(rootDir, 'services/routerSwissData.ts'), 'utf-8');
- const registry = parseArticleUrlSlugs(routerSwissDataSrc, 'SWISS_SLUGS') as Record<string, Record<'it' | 'en' | 'de' | 'fr', string>>;
+ const registry = parseArticleUrlSlugs(routerSwissDataSrc, 'SWISS_SLUGS') as Record<string, Partial<Record<'it' | 'en' | 'de' | 'fr', string>>>;
+ swissSlugRows = registry;
  for (const [id, slugs] of Object.entries(registry)) {
- swissArticleIdByLocale.it[slugs.it] = id;
- swissArticleIdByLocale.en[slugs.en] = id;
- swissArticleIdByLocale.de[slugs.de] = id;
- swissArticleIdByLocale.fr[slugs.fr] = id;
+ for (const loc of ['it', 'en', 'de', 'fr'] as const) {
+ const localeSlug = slugs[loc];
+ if (localeSlug) swissArticleIdByLocale[loc][localeSlug] = id;
+ }
  }
  } catch (err) {
  if (!isMissingPathError(err)) throw err;
@@ -5392,6 +5417,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    : locale === 'en' ? 'Browse the full article archive by page'
    : locale === 'de' ? 'Vollständiges Artikelarchiv nach Seite durchsuchen'
    : 'Parcourir toutes les archives par page';
+ const articlesTotalPages = articlesTotalPagesFor(locale);
  if (articlesTotalPages > 1) {
  // Bare page number (was a `<word>&nbsp;<n>` label); every page-N anchor is
  // preserved, with the repeated context supplied by `<nav aria-label>`.
@@ -5463,6 +5489,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
    : loc === 'fr' ? 'Parcourir toutes les archives Suisse par page'
    : 'Sfoglia tutto l\'archivio articoli Svizzera per pagina';
  const svPageWord = loc === 'en' ? 'Page' : loc === 'de' ? 'Seite' : loc === 'fr' ? 'Page' : 'Pagina';
+ const svizzeraArticlesTotalPages = svizzeraArticlesTotalPagesFor(loc);
  if (svizzeraArticlesTotalPages > 1) {
  const svPageAnchors: string[] = [];
  for (let p = 1; p <= svizzeraArticlesTotalPages; p++) {
@@ -6083,12 +6110,13 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const swissLocalePrefix = localePrefixes.includes(urlSegs[0] ?? '') ? urlSegs[0] : '';
  const swissCardLocale = (swissLocalePrefix || 'it') as 'it' | 'en' | 'de' | 'fr';
  const swissCardsHtml = renderArticleHubCards({
- articles: swissArticlesStatic.slice(0, ARTICLE_HUB_CARD_LIMIT),
+ articles: swissArticlesStatic,
  limit: ARTICLE_HUB_CARD_LIMIT,
  locale: swissCardLocale,
  sectionSlug: swissListSlug,
  localePrefix: swissLocalePrefix,
  resolveSlug: (id) => swissIdToSlug[swissCardLocale]?.[id],
+ hasLocalePage: (id) => isArticleLocalePublished(swissSlugRows[id], swissCardLocale),
  resolveHref: resolveArticleHref,
  resolveMeta: (_id, artPath) => {
  const artSeo = seoMap.get(seoKey(artPath));
@@ -6138,17 +6166,17 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const blogListSlug = firstSeg;
  const localePrefix = localePrefixes.includes(urlSegs[0] ?? '') ? urlSegs[0] : '';
  const cardLocale = (localePrefix || 'it') as 'it' | 'en' | 'de' | 'fr';
- const topArticles = blogArticlesStatic.slice(0, ARTICLE_HUB_CARD_LIMIT);
  // Card markup lives in packages/articles/engine/articlesHubCards.ts — see the
  // import at the top for why. Both the caller and renderer share the same cap
  // so the site and corpus cannot drift back to the 100-card payload.
  const articleCardsHtml = renderArticleHubCards({
- articles: topArticles,
+ articles: blogArticlesStatic,
  limit: ARTICLE_HUB_CARD_LIMIT,
  locale: cardLocale,
  sectionSlug: blogListSlug,
  localePrefix,
  resolveSlug: (id) => articleIdToSlug[cardLocale]?.[id],
+ hasLocalePage: (id) => isArticleLocalePublished(blogSlugRows[id], cardLocale),
  resolveHref: resolveArticleHref,
  resolveMeta: (_id, artPath) => {
  const artSeo = seoMap.get(seoKey(artPath));

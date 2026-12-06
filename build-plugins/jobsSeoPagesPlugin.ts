@@ -57,7 +57,7 @@ import {
 import { jobSitemapLastmodDay, renderJobSitemapLastmod } from './shared/jobSitemapLastmod';
 import { decodeHtmlText } from '../packages/articles/engine/shared/htmlEntities';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries';
-import { parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocalePublished, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 
 function isMissingPathError(error: unknown): boolean {
  return (error as NodeJS.ErrnoException)?.code === 'ENOENT';
@@ -2837,6 +2837,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  interface RecentArticle { id: string; category: string; date: string; image: string }
  let recentArticles: RecentArticle[] = [];
  const articleSlugByLocale: Record<'it' | 'en' | 'de' | 'fr', Record<string, string>> = { it: {}, en: {}, de: {}, fr: {} };
+ let articleSlugRows: Record<string, Partial<Record<'it' | 'en' | 'de' | 'fr', string>>> = {};
  const articleTitleByLocale: Record<'it' | 'en' | 'de' | 'fr', Record<string, string>> = { it: {}, en: {}, de: {}, fr: {} };
  const blogSectionByLocale: Record<'it' | 'en' | 'de' | 'fr', string> = {
  it: 'articoli-frontaliere', en: 'cross-border-articles', de: 'grenzgaenger-artikel', fr: 'articles-frontalier',
@@ -2853,19 +2854,21 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  recentArticles = parseArticleRegistryEntries(blogDataSrc)
  .filter(a => a.date !== '')
  .map(({ id, category, date, image }) => ({ id, category, date, image }))
- .sort((a, b) => b.date.localeCompare(a.date))
- .slice(0, 5);
+ .sort((a, b) => b.date.localeCompare(a.date));
+ // The five shown per locale are picked from this list below, after the
+ // articles without a page in that locale have been skipped.
  } catch (err) {
  if (!isMissingPathError(err)) throw err;
  }
  try {
  const routerBlogSrc = fs.readFileSync(np.resolve(rootDir, 'services/routerBlogData.ts'), 'utf-8');
  const registry = parseArticleUrlSlugs(routerBlogSrc, 'BLOG_SLUGS');
+ articleSlugRows = registry;
  for (const [articleId, slugs] of Object.entries(registry)) {
- articleSlugByLocale.it[articleId] = slugs.it;
- articleSlugByLocale.en[articleId] = slugs.en;
- articleSlugByLocale.de[articleId] = slugs.de;
- articleSlugByLocale.fr[articleId] = slugs.fr;
+ for (const loc of ['it', 'en', 'de', 'fr'] as const) {
+ const localeSlug = slugs[loc];
+ if (localeSlug) articleSlugByLocale[loc][articleId] = localeSlug;
+ }
  }
  } catch (err) {
  if (!isMissingPathError(err)) throw err;
@@ -2890,7 +2893,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
 
  const buildRecentArticlesHtml = (locale: 'it' | 'en' | 'de' | 'fr'): string => {
  if (recentArticles.length === 0) return '';
- const items = recentArticles.map(art => {
+ // Five newest articles that have a page in this locale (a translation not
+ // published yet is skipped, never linked through its id).
+ const items = recentArticles
+ .filter(art => isArticleLocalePublished(articleSlugRows[art.id], locale))
+ .slice(0, 5)
+ .map(art => {
  const slug = articleSlugByLocale[locale]?.[art.id] ?? art.id;
  const prefix = locale === 'it' ? '' : `/${locale}`;
  // Relative href: browsers and Google resolve against the page's <link rel="canonical">
@@ -2899,6 +2907,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const title = articleTitleByLocale.it[art.id] || art.id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
  return `<li class="s-86Qi7h"><a class="s-KkZ9xy" href="${href}">${esc(title)}</a></li>`;
  }).join('');
+ if (!items) return '';
  return `<section class="related s-Duf2at"><h2 class="s-F8Mkz3">${esc(recentArticlesLabel[locale])}</h2><ul class="s-QkRjp8">${items}</ul></section>`;
  };
  // Compute once per locale — this block is identical across all job pages

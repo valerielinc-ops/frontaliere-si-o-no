@@ -28,6 +28,7 @@ import {
 import { CANONICAL_OVERRIDE_FILES } from '../../packages/articles/engine/shared/canonicalOverrideFiles.mjs';
 import { loadArticleRouteRedirects, resolveArticleRoutePath } from '../../packages/articles/engine/shared/articleRouteOwnership.mjs';
 import { loadSwissArticleCanonicalOverrides } from '../../packages/articles/engine/shared/swissArticleCanonicalOverrides.ts';
+import { isArticleLocalePublished } from '../../packages/articles/engine/shared/articleReaderSource.mjs';
 import {
   hasBlogImageLeak,
   rewriteBlogImageRefs,
@@ -205,7 +206,6 @@ export async function refreshArticleHubLandings(opts) {
     }
   }
 
-  const cards = articles.slice(0, ARTICLE_HUB_CARD_LIMIT);
   const urlSlugs = readBlogUrlSlugs(
     fs,
     path,
@@ -234,6 +234,13 @@ export async function refreshArticleHubLandings(opts) {
 
   for (const locale of locales) {
     const localeLanding = `${section}/${locale}`;
+    // An article whose translation is not published yet has no page in this
+    // locale: it gets no card and the next one takes its place. An article
+    // with no slug row at all is NOT skipped; it still fails the slug check
+    // below, as before.
+    const cards = articles
+      .filter((article) => !urlSlugs[article.id] || isArticleLocalePublished(urlSlugs[article.id], locale))
+      .slice(0, ARTICLE_HUB_CARD_LIMIT);
     const titleById = new Map(
       readArticleSlugs(fs, path, rootDir, locale, cfg.metaPrefix).map(({ slug, title }) => [slug, title]),
     );

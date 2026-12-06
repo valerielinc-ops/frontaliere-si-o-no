@@ -33,6 +33,7 @@ import type { Plugin } from 'vite';
 import { articleSourceDate } from './shared/sourceDates';
 import { ARTICLES, type Article } from '../content/blog-articles-data';
 import { readArticleSlugs, readBlogUrlSlugs } from './shared/articleReaders';
+import { isArticleLocalePublished } from './shared/articleReaderSource.mjs';
 import { getSiteShell, type ArticleLocale as HubLocale } from './siteShell';
 
 const TICKER_MODULE_REL = 'data/news-ticker-data.ts';
@@ -97,8 +98,13 @@ export function computeTickerArticles(
   // The shell is only consulted when the caller did not supply the locales —
   // reading it unconditionally is what made this unusable outside the site.
   const HUB_LOCALES = layout?.hubLocales ?? getSiteShell().hubLocales;
+  const urlSlugs = readBlogUrlSlugs(fs, np, rootDir, layout?.slugDataFile);
   const latest = [...(articlesOverride ?? ARTICLES)]
     .filter((article) => articleSourceDate(article.date) !== undefined)
+    // The payload carries one slug per locale, so an article whose translation
+    // is not published yet stays out of the ticker until it is complete; the
+    // next article takes its place.
+    .filter((article) => HUB_LOCALES.every((locale) => isArticleLocalePublished(urlSlugs[article.id], locale)))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, TICKER_COUNT);
 
@@ -117,7 +123,6 @@ export function computeTickerArticles(
     }
     titlesByLocale.set(locale, map);
   }
-  const urlSlugs = readBlogUrlSlugs(fs, np, rootDir, layout?.slugDataFile);
 
   return latest.map((a) => {
     const title = {} as Record<HubLocale, string>;

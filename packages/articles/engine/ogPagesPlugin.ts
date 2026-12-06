@@ -45,7 +45,7 @@ import {
   staticPropertyState,
 } from './shared/seo-entry.mjs';
 export { parseStaticBlogBodySource };
-import { parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
+import { isArticleLocalePageEmitted, isArticleLocalePublished, parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
 import {
  ARTICLE_DETAIL_ATF_AD_TEST_VARIANT_RC_KEY,
  ARTICLE_DETAIL_ATF_EXPERIMENT_ID,
@@ -1020,8 +1020,10 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // at the emission point below without mutating their schema headline.
 
  /* ── 2. Parse blog slug map from slug-data ── */
- // {slugConst}: Record<ArticleId, { it, en, de, fr }> — flat lookup
- const blogSlugs: Record<string, Record<string, string>> = {};
+ // {slugConst}: Record<ArticleId, { it, en?, de?, fr? }> — flat lookup. A row
+ // may lack a translation that is not published yet: that locale then has no
+ // page, no hreflang, no locale-nav entry and no inbound link.
+ const blogSlugs: Record<string, Partial<Record<string, string>>> = {};
  try {
  const rSrc = fs.readFileSync(np.resolve(rootDir, SECTION.slugData), 'utf-8');
  // Parse the section's slug-const map ({slugConst})
@@ -1368,7 +1370,10 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  ): string => {
  const picks = (relatedArticlesMap.get(currentId) ?? [])
  .map(id => entryById.get(id))
- .filter((e): e is typeof entries[number] => Boolean(e));
+ .filter((e): e is typeof entries[number] => Boolean(e))
+ // Never link an article that has no page in this locale (translation not
+ // published yet): the link would 404 and the id is not a URL.
+ .filter(e => isArticleLocalePublished(blogSlugs[e.articleId], locale));
  const hubItem = buildTopicHubLinkHtml(currentId, locale);
  const crossLinks = source && crossSectionCandidates.length > 0 && ['it', 'en', 'de', 'fr'].includes(locale)
  ? pickCrossSectionRelated(
@@ -1413,9 +1418,17 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
 
  const lp: Record<string, string | null> = { it: en.path, en: null, de: null, fr: null };
  if (locSlugs) {
- for (const l of ['en', 'de', 'fr']) {
+ for (const l of ['en', 'de', 'fr'] as const) {
  const as = locSlugs[l], bs = blogIndexSlug[l];
- if (as && bs) lp[l] = `${localizedArticleSectionPath(bs, l)}/${as}`;
+ // A locale whose body is missing while the Italian one exists is not
+ // published: the page would carry the Italian text under another language's
+ // URL (and an hreflang that claims otherwise), so it is not emitted at all.
+ const pageEmitted = isArticleLocalePageEmitted(
+  as,
+  Boolean(blogBodyByLocale.it[en.articleId]),
+  Boolean(blogBodyByLocale[l][en.articleId]),
+ );
+ if (bs && pageEmitted) lp[l] = `${localizedArticleSectionPath(bs, l)}/${as}`;
  }
  }
 
@@ -1580,7 +1593,10 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
   ? differentiateH1FromTitle(localizedTitle, htmlPageTitle, articleLocale)
   : localizedTitle;
  const articleBodyLocale = (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr') ? locale : 'it';
- const localizedBody = blogBodyByLocale[articleBodyLocale][en.articleId] ?? blogBodyByLocale.it[en.articleId];
+ // No Italian fallback: a non-Italian page is only emitted when its own body
+ // exists (see the `lp` construction), so Italian text never ships under
+ // another language's URL.
+ const localizedBody = blogBodyByLocale[articleBodyLocale][en.articleId];
  const articleBodyHasPromptPlaceholder = hasArticleBodyPromptPlaceholder(localizedBody);
  const articleWithheldFromIndex = SECTION.kind !== 'canton' && (
   articleBodyHasPromptPlaceholder
@@ -1943,7 +1959,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
 
  // Try structured FAQ from body data first (new articles with AI-generated FAQ)
  let faqPairsFromData: Array<{ question: string; answer: string }> | null = null;
- const articleBodyData = blogBodyByLocale[articleBodyLocale]?.[en.articleId] ?? blogBodyByLocale.it?.[en.articleId];
+ const articleBodyData = blogBodyByLocale[articleBodyLocale]?.[en.articleId];
  if (articleBodyData) {
  const faqRaw = articleBodyData['faq'];
  if (faqRaw) {
@@ -1973,7 +1989,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // Use structured FAQ if available, otherwise fall back to heuristic for evergreen articles
  const useFaqPairs = faqPairsFromData ?? (() => {
  if (!EVERGREEN_CATEGORIES.has(articleCategory)) return null;
- const rawBody = blogBodyByLocale[articleBodyLocale]?.[en.articleId] ?? blogBodyByLocale.it?.[en.articleId];
+ const rawBody = blogBodyByLocale[articleBodyLocale]?.[en.articleId];
  if (!rawBody) return null;
  const rawBodyKeys = Object.keys(rawBody).sort((a, b) => {
  const na = parseInt(a.replace(/\D/g, ''), 10);

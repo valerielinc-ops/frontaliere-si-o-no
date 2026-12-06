@@ -67,6 +67,7 @@ import {
   readBlogUrlSlugs,
 } from './shared/articleReaders';
 import { SITE_RENDERED_ARTICLE_SECTIONS } from '../packages/articles/engine/shared/articleSectionCore.mjs';
+import { isArticleLocalePublished } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import { assignArticlesToTopics } from '../packages/articles/engine/topicClusters';
 import {
   TOPIC_CLUSTERS,
@@ -297,13 +298,17 @@ export function buildLocaleRows(args: {
   itExcerpts: ReadonlyMap<string, string>;
   localeTitles: ReadonlyMap<string, string>;
   localeExcerpts: ReadonlyMap<string, string>;
-  urlSlugs: Record<string, Record<string, string>>;
+  urlSlugs: Record<string, Partial<Record<string, string>>>;
   dates: ReadonlyMap<string, string>;
 }): Map<string, ArticleRow> {
   const { locale, itTitles, itExcerpts, localeTitles, localeExcerpts, urlSlugs, dates } = args;
   const rows = new Map<string, ArticleRow>();
   // Iterate the ITALIAN ids, never the locale's own: that is the invariant.
   for (const [id, itTitle] of itTitles) {
+    // The one exception to the Italian master set: a translation that is not
+    // published yet has no page, so the locale's hub does not list it. The
+    // membership and eligibility decisions stay on the Italian corpus.
+    if (!isArticleLocalePublished(urlSlugs[id], locale)) continue;
     rows.set(id, {
       id,
       title: localeTitles.get(id) ?? itTitle,
@@ -319,7 +324,7 @@ function readSectionRows(
   rootDir: string,
   section: TopicHubSection,
   locale: TopicHubLocale,
-  urlSlugs: Record<string, Record<string, string>>,
+  urlSlugs: Record<string, Partial<Record<string, string>>>,
   dates: Map<string, string>,
   itTitles: ReadonlyMap<string, string>,
   itExcerpts: ReadonlyMap<string, string>,
@@ -1056,7 +1061,7 @@ function renderTopicHubSectionCore(args: TopicHubSectionCoreArgs): TopicHubSecti
       section,
       eligible,
       countByTopic,
-      totalArticles: total,
+      totalArticles: rowsByLocale.get(locale)!.size,
       newest: newestInSection,
       dateStamp,
       distDir,

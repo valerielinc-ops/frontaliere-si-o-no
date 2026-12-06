@@ -1581,7 +1581,9 @@ if (typeof window !== 'undefined') {
 }
 
 // ── Lazy-loaded blog data (code-split into routerBlogData.ts) ──
-let _blogSlugs: Record<BlogArticleId, Record<Locale, string>> | null = null;
+// A row may lack a translation that is not published yet (`Partial`): that
+// locale has no page, so it has no slug here and nothing links to it.
+let _blogSlugs: Record<BlogArticleId, Partial<Record<Locale, string>>> | null = null;
 let _reverseBlog: Record<Locale, Record<string, BlogArticleId>> | null = null;
 let _blogDataPromise: Promise<void> | null = null;
 
@@ -1591,11 +1593,68 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  return !!value && typeof value === 'object' && !Array.isArray(value);
 }
 
+// Italian is the source language of every article and is always present; the
+// other locales are either a string or absent (translation not published yet).
 function isForwardSlugMap(value: unknown): boolean {
  if (!isRecord(value)) return false;
  return Object.values(value).every((entry) => (
-  isRecord(entry) && ROUTER_LOCALES.every((locale) => typeof entry[locale] === 'string')
+  isRecord(entry)
+  && typeof entry.it === 'string'
+  && ROUTER_LOCALES.every((locale) => entry[locale] === undefined || typeof entry[locale] === 'string')
  ));
+}
+
+/**
+ * Keep only the reverse entries that agree with the forward map. A generated
+ * reverse map built from a row without a translation can carry the key
+ * `undefined` (the string) pointing at the article; that URL must not resolve.
+ * For a complete map every entry already agrees, so this is the identity.
+ */
+function pruneReverseSlugMap<T extends string>(
+ reverse: Record<Locale, Record<string, T>>,
+ forward: Record<string, Partial<Record<Locale, string>>>,
+): Record<Locale, Record<string, T>> {
+ const out = {} as Record<Locale, Record<string, T>>;
+ for (const locale of ROUTER_LOCALES) {
+  const kept: Record<string, T> = {};
+  for (const [slug, id] of Object.entries(reverse[locale] ?? {})) {
+   if (forward[id]?.[locale] === slug) kept[slug] = id;
+  }
+  out[locale] = kept;
+ }
+ return out;
+}
+
+/**
+ * The URL slug of an article in `lang`.
+ *
+ * - a slug (bundled, else learned at runtime) when the locale is published;
+ * - `null` when the article has a slug row but not for this locale: its
+ *   translation is not published yet, so there is no page to point at (the
+ *   caller falls back to the section hub, never to the id or the Italian slug);
+ * - the id when no row exists at all (an article newer than this bundle whose
+ *   pair was not learned yet), exactly as before.
+ */
+function articleSlugInLocale(
+ bundled: Record<string, Partial<Record<Locale, string>>> | null,
+ runtime: Record<string, Partial<Record<Locale, string>>>,
+ id: string,
+ lang: Locale,
+): string | null {
+ const slug = bundled?.[id]?.[lang] ?? runtime[id]?.[lang];
+ if (slug) return slug;
+ const hasRow = Boolean(bundled?.[id]) || (runtime[id] !== undefined && Object.keys(runtime[id]).length > 0);
+ return hasRow ? null : id;
+}
+
+/** Positive evidence that the article has a page in `lang` (Italian always has one). */
+function articleHasSlugInLocale(
+ bundled: Record<string, Partial<Record<Locale, string>>> | null,
+ runtime: Record<string, Partial<Record<Locale, string>>>,
+ id: string,
+ lang: Locale,
+): boolean {
+ return lang === 'it' || Boolean(bundled?.[id]?.[lang] ?? runtime[id]?.[lang]);
 }
 
 function isReverseSlugMap(value: unknown): boolean {
@@ -1607,7 +1666,7 @@ function isReverseSlugMap(value: unknown): boolean {
 }
 
 function isBlogDataModule(value: unknown): value is {
- BLOG_SLUGS: Record<BlogArticleId, Record<Locale, string>>;
+ BLOG_SLUGS: Record<BlogArticleId, Partial<Record<Locale, string>>>;
  REVERSE_BLOG: Record<Locale, Record<string, BlogArticleId>>;
 } {
  if (!isRecord(value)) return false;
@@ -1627,7 +1686,7 @@ export function preloadBlogData(): Promise<void> {
  // import the real BlogArticleId literal union (confinement) — it exports
  // REVERSE_BLOG as Record<ArticleLocale, Record<string, string>>. Only this
   // module (the site) knows which ids are valid, so narrow here.
-  _reverseBlog = m.REVERSE_BLOG as Record<Locale, Record<string, BlogArticleId>>;
+  _reverseBlog = pruneReverseSlugMap(m.REVERSE_BLOG as Record<Locale, Record<string, BlogArticleId>>, m.BLOG_SLUGS);
  });
   _blogDataPromise = promise;
   promise.catch(() => {
@@ -1702,6 +1761,48 @@ export function learnRuntimeCantonSlugs(
  learnSlugs(reverse, forward, id, slugs);
 }
 
+/**
+ * Whether the article of `route` has a page in `lang`, so a language option, an
+ * article card or an hreflang alternate may point at it.
+ *
+ * Positive evidence only: Italian (the source language, always published), or a
+ * slug for `lang` in the slug map that owns the route (bundled map, else the
+ * runtime pairs learned from the corpus; for a canton section, that section's
+ * runtime map). A translation that is not published yet has no slug; and while
+ * the map is not loaded, or does not know the article yet, nothing proves the
+ * article is complete, so the other languages are NOT declared available.
+ * Callers that know the language of the page on screen keep it themselves.
+ * Every route that is not an article is available in every language.
+ */
+export function isArticleRouteAvailableInLocale(route: AppRoute, lang: Locale): boolean {
+ if (route.blogSection === 'svizzera') {
+  return !route.swissArticle
+   || articleHasSlugInLocale(_swissSlugs, _runtimeSwissSlugs, route.swissArticle, lang);
+ }
+ if (route.blogSection && isCantonArticleSection(route.blogSection)) {
+  return !route.cantonArticle
+   || articleHasSlugInLocale(null, _runtimeCantonSlugs[route.blogSection] ?? {}, route.cantonArticle, lang);
+ }
+ if (route.blogArticle) {
+  return articleHasSlugInLocale(_blogSlugs, _runtimeBlogSlugs, route.blogArticle, lang);
+ }
+ return true;
+}
+
+/**
+ * Load the bundled slug map that answers {@link isArticleRouteAvailableInLocale}
+ * for `route`, so a caller can wait for it instead of reading an unloaded map.
+ * Never rejects: a map that fails to load leaves the other languages undeclared.
+ */
+export function ensureArticleSlugData(route: AppRoute): Promise<void> {
+ const load = route.blogSection === 'svizzera' && route.swissArticle
+  ? preloadSwissData()
+  : (!route.blogSection || route.blogSection === 'frontaliere') && route.blogArticle
+   ? preloadBlogData()
+   : Promise.resolve();
+ return load.catch(() => undefined);
+}
+
 /** Resolve a blog slug to an article ID (returns undefined if data not loaded or slug unknown). */
 export function resolveBlogSlug(slug: string, locale: Locale): BlogArticleId | undefined {
  return (_reverseBlog?.[locale]?.[slug]
@@ -1709,12 +1810,12 @@ export function resolveBlogSlug(slug: string, locale: Locale): BlogArticleId | u
 }
 
 // ── Lazy-loaded svizzera (Switzerland-wide) article data (routerSwissData.ts) ──
-let _swissSlugs: Record<string, Record<Locale, string>> | null = null;
+let _swissSlugs: Record<string, Partial<Record<Locale, string>>> | null = null;
 let _reverseSwiss: Record<Locale, Record<string, string>> | null = null;
 let _swissDataPromise: Promise<void> | null = null;
 
 function isSwissDataModule(value: unknown): value is {
- SWISS_SLUGS: Record<string, Record<Locale, string>>;
+ SWISS_SLUGS: Record<string, Partial<Record<Locale, string>>>;
  REVERSE_SWISS: Record<Locale, Record<string, string>>;
 } {
  if (!isRecord(value)) return false;
@@ -1730,7 +1831,7 @@ export function preloadSwissData(): Promise<void> {
    isSwissDataModule,
   ).then(m => {
   _swissSlugs = m.SWISS_SLUGS;
-  _reverseSwiss = m.REVERSE_SWISS;
+  _reverseSwiss = pruneReverseSlugMap(m.REVERSE_SWISS, m.SWISS_SLUGS);
  });
   _swissDataPromise = promise;
   promise.catch(() => {
@@ -4107,7 +4208,9 @@ export function buildPath(route: AppRoute, locale?: Locale): string {
     if (topicSlug) return finish(`${cantonBase}/${topicSlug}${hashSuffix}`);
    }
    if (route.cantonArticle) {
-    const slug = _runtimeCantonSlugs[route.blogSection]?.[route.cantonArticle]?.[lang] ?? route.cantonArticle;
+    const slug = articleSlugInLocale(null, _runtimeCantonSlugs[route.blogSection] ?? {}, route.cantonArticle, lang);
+    // No page in this locale yet: the section hub, not the id or another language.
+    if (slug === null) return finish(`${cantonBase}${hashSuffix}`);
     return finish(`${cantonBase}/${slug}${hashSuffix}`);
    }
    if (route.cantonSlug) return finish(`${cantonBase}/${route.cantonSlug}${hashSuffix}`);
@@ -4126,7 +4229,9 @@ export function buildPath(route: AppRoute, locale?: Locale): string {
  if (route.blogSection === 'svizzera') {
  const swissId = route.swissArticle;
  if (swissId) {
- const slug = _swissSlugs?.[swissId]?.[lang] ?? _runtimeSwissSlugs[swissId]?.[lang] ?? swissId;
+ const slug = articleSlugInLocale(_swissSlugs, _runtimeSwissSlugs, swissId, lang);
+ // No page in this locale yet: the section hub, not the id or another language.
+ if (slug === null) return finish(`${prefix}/${table.blogCh}${hashSuffix}`);
  return finish(`${prefix}/${table.blogCh}/${slug}${hashSuffix}`);
  }
  if (route.swissSlug) {
@@ -4136,7 +4241,9 @@ export function buildPath(route: AppRoute, locale?: Locale): string {
  }
  const article = route.blogArticle;
  if (article) {
- const slug = _blogSlugs?.[article]?.[lang] ?? _runtimeBlogSlugs[article]?.[lang] ?? article;
+ const slug = articleSlugInLocale(_blogSlugs, _runtimeBlogSlugs, article, lang);
+ // No page in this locale yet: the section hub, not the id or another language.
+ if (slug === null) return finish(`${prefix}/${table.blog}${hashSuffix}`);
  return finish(`${prefix}/${table.blog}/${slug}${hashSuffix}`);
  }
  // Defense-in-depth: when the lazy-loaded blog data hasn't resolved the

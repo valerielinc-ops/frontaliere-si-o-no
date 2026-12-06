@@ -171,6 +171,11 @@ export function readArticleExcerpts(
  * This map is the source of truth for `BlogArticleId → URL slug`. Returns
  * `{}` if the file is missing or unparseable (callers fall back to the
  * `BlogArticleId` as URL slug, preserving prior behaviour for tests).
+ *
+ * A row may omit a non-Italian locale while that translation is not published
+ * yet (`Partial`): callers must treat the missing locale as "no page" and never
+ * substitute the article id or the Italian slug (see
+ * `isArticleLocalePublished` in `./articleReaderSource.mjs`).
  */
 export function readBlogUrlSlugs(
   fs: typeof fsT,
@@ -178,9 +183,9 @@ export function readBlogUrlSlugs(
   rootDir: string,
   slugDataFile = 'services/routerBlogData.ts',
   slugConst = 'BLOG_SLUGS',
-): Record<string, Record<HubLocale, string>> {
+): Record<string, Partial<Record<HubLocale, string>>> {
   const file = np.resolve(rootDir, slugDataFile);
-  const out: Record<string, Record<HubLocale, string>> = {};
+  const out: Record<string, Partial<Record<HubLocale, string>>> = {};
   let src: string;
   try {
     if (!fs.existsSync(file)) return out;
