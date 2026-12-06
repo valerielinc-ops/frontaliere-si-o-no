@@ -74,6 +74,7 @@ const LIST_ITEM_LINE_RE = /^\s*(?:[-•*][ \t]+|\d+[.)][ \t]+)/u;
 const INLINE_LIST_ITEM_RE = /\s+([-•*]|\d+[.)])[ \t]+/gu;
 const INLINE_LIST_ITEM_START_RE = /^(?:[\p{Lu}\dÀ-ÖØ-Þ]|[•*])/u;
 const HAS_MARKUP_RE = /<[a-z][^>]*>/i;
+const ORDINAL_JOINER_RE = /^(?:und|oder|bis|zum|and|or|to|through|et|ou|au|e|o|a|al)$/iu;
 
 function isNumberedHeading(line, marker) {
   return /^\s*\d+[.)][ \t]+/.test(marker) && /:\s*$/u.test(line.slice(marker.length));
@@ -175,17 +176,25 @@ export function expandInlineListEntries(source) {
     // the first ordinal, in addition to the sequence and the common delimiter.
     const isNumbered = (marker) => /^\d+[.)]$/u.test(marker);
     const markerText = ({ index, length }) => line.slice(index, index + length);
-    const leading = LIST_ITEM_LINE_RE.exec(line)?.[0].trim();
+    const leading = LIST_ITEM_LINE_RE.exec(line)?.[0];
     const inlineNumbers = allInlineMarkers.filter((marker) => isNumbered(markerText(marker).trim()));
-    const numbered = inlineNumbers.map((marker) => markerText(marker).trim());
-    const startsNumbered = leading && isNumbered(leading);
+    const startsNumbered = leading && isNumbered(leading.trim()) && !isNumberedHeading(line, leading);
     const firstInlineNumber = inlineNumbers[0];
     const hasNumberedIntro = startsNumbered
       || (firstInlineNumber && /:\s*$/u.test(line.slice(0, firstInlineNumber.index)));
-    if (startsNumbered) numbered.unshift(leading);
-    const first = startsNumbered ? Number.parseInt(leading, 10) : 1;
-    const isNumberedRun = hasNumberedIntro && numbered.length >= 2 && numbered.every((marker, i) =>
-      Number.parseInt(marker, 10) === first + i && marker.at(-1) === numbered[0].at(-1));
+    const numberMarkers = startsNumbered ? [{ index: 0, length: leading.length }, ...inlineNumbers] : inlineNumbers;
+    const numbered = numberMarkers.map((marker) => markerText(marker).trim());
+    const first = startsNumbered ? Number.parseInt(numbered[0], 10) : 1;
+    const delimiter = numbered[0]?.at(-1);
+    const isNumberedRun = hasNumberedIntro && numbered.length >= 2 && numbered.every((marker, i) => {
+      if (Number.parseInt(marker, 10) !== first + i || marker.at(-1) !== delimiter) return false;
+      if (delimiter !== '.') return true;
+      // Dotted ordinals also occur in dates. In "Termine: 1. und 2.
+      // Dezember" or "1. & 2.", the first ordinal has no own entry text.
+      const { index, length } = numberMarkers[i];
+      const entry = line.slice(index + length, numberMarkers[i + 1]?.index);
+      return (entry.match(/\p{L}+/gu) || []).some((word) => !ORDINAL_JOINER_RE.test(word));
+    });
 
     let output = '';
     let cursor = 0;

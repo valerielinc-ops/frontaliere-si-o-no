@@ -187,18 +187,25 @@ describe('Argos description structure', () => {
   it('retains numbered entries and leaves HTML and ordinary hyphens intact', () => {
     const prose = 'Bouchère - Boucher / Charcutière - Charcutier avec expérience en magasin.';
     const html = '<p>Programme : 1) Analyser 2) Réparer</p><ul><li>Contrôler</li></ul>';
-    const numbered = 'Ablauf: 1) Anlagen testen 2) Berichte schreiben';
     const prepare = (text: string) => buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' }).request;
     expect(prepare(prose).text).toBe(prose);
     expect(prepare(html).text).toBe(html);
-    const prepared = prepare(numbered);
-    expect(prepared.text).toBe('Ablauf:\n1) Anlagen testen\n2) Berichte schreiben');
-    const { responses } = runArgosWorker([prepared]);
-    expect(countListItems(responses[0].text)).toBe(2);
+    for (const delimiter of [')', '.']) {
+      const prepared = prepare('Ablauf: 1' + delimiter + ' Anlagen testen 2' + delimiter + ' Berichte schreiben');
+      expect(prepared.text).toBe('Ablauf:\n1' + delimiter + ' Anlagen testen\n2' + delimiter + ' Berichte schreiben');
+      const { responses } = runArgosWorker([prepared]);
+      expect(countListItems(responses[0].text)).toBe(2);
+    }
   });
 
   it.each(['24. & 31.', '1. & 2.', '1. und 2.'])('keeps the dates %s in the same prose line', (dates) => {
     const text = '• Einsatz am ' + dates + ' Dezember im Betrieb';
+    const { request } = buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(text);
+  });
+
+  it.each(['und', '&'])('keeps a date introduced by a colon and joined by %s on one line', (joiner) => {
+    const text = '• Termine: 1. ' + joiner + ' 2. Dezember';
     const { request } = buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' });
     expect(request.text).toBe(text);
   });
