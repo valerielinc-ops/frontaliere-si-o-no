@@ -86,6 +86,88 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Prepare dry-run crawler workset
+        id: dry_run_workset
+        if: inputs.dry_run == true || inputs.dry_run == 'true'
+        env:
+          CRAWLER_KEYS: ${{ inputs.crawler_keys || '' }}
+        run: |
+          set -euo pipefail
+          report_root="$RUNNER_TEMP/backfill-expired-dry-run"
+          mkdir -p "$report_root/reports"
+          if [ -n "$CRAWLER_KEYS" ]; then
+            keys="$(printf '%s\n' "$CRAWLER_KEYS" | sed 's/[[:space:],][[:space:],]*/\n/g' | sed '/^$/d' | sort -u)"
+          else
+            keys="$(find data/jobs/by-crawler -maxdepth 1 -type f -name '*.json' -print | sed 's#^.*/##; s#\.json$##' | sort -u)"
+          fi
+          printf '%s\n' "$keys" > "$report_root/expected-keys.txt"
+          key_count="$(printf '%s\n' "$keys" | sed '/^$/d' | wc -l | tr -d ' ')"
+          echo "expected_count=$key_count" >> "$GITHUB_OUTPUT"
+          echo "Dry-run workset: $key_count crawler key(s)"
+
+      - name: Run dry-run route-equivalence backfill
+        id: backfill_dry_run
+        if: inputs.dry_run == true || inputs.dry_run == 'true'
+        timeout-minutes: 100
+        env:
+          CRAWLER_KEYS: ${{ inputs.crawler_keys || '' }}
+          MAX_COMMITS: ${{ inputs.max_commits || '0' }}
+          HISTORY_SINCE: ${{ inputs.history_since || '45 days ago' }}
+          BACKFILL_DRY_RUN_REPORT_DIR: ${{ runner.temp }}/backfill-expired-dry-run/reports
+        run: |
+          set -euo pipefail
+          report_root="$RUNNER_TEMP/backfill-expired-dry-run"
+          mapfile -t key_list < <(sed '/^$/d' "$report_root/expected-keys.txt")
+
+          case "$MAX_COMMITS" in
+            ''|*[!0-9]*) echo "::error::MAX_COMMITS must be a non-negative integer"; exit 2 ;;
+          esac
+          case "$HISTORY_SINCE" in
+            ''|all) history_since='all' ;;
+            *)
+              if ! history_since="$(date -u -d "$HISTORY_SINCE" '+%Y-%m-%dT%H:%M:%SZ')"; then
+                echo "::error::Unable to resolve HISTORY_SINCE='$HISTORY_SINCE' to an immutable UTC cutoff"
+                exit 2
+              fi
+              ;;
+          esac
+
+          batch_size=8
+          for ((batch_start=0; batch_start<${#key_list[@]}; batch_start+=batch_size)); do
+            batch_keys=("${key_list[@]:batch_start:batch_size}")
+            batch_crawler_keys=''
+            printf -v batch_crawler_keys '%s,' "${batch_keys[@]}"
+            batch_crawler_keys="${batch_crawler_keys%,}"
+            echo "📦 Prefetching dry-run history for crawler batch $((batch_start + 1))-$((batch_start + ${#batch_keys[@]}))/${#key_list[@]}"
+            CRAWLER_KEYS="$batch_crawler_keys" HISTORY_SINCE="$history_since" node scripts/ci/prefetch-history-blobs.mjs
+
+            for key in "${batch_keys[@]}"; do
+              echo "──── Dry-run route evidence: $key ────"
+              CRAWLER_KEYS="$key" HISTORY_SINCE="$history_since" MAX_COMMITS="$MAX_COMMITS" \
+                DRY_RUN=1 BACKFILL_DRY_RUN_REPORT_DIR="$BACKFILL_DRY_RUN_REPORT_DIR" \
+                node scripts/backfill-expired-from-history.mjs
+            done
+          done
+
+      - name: Summarize and gate dry-run route evidence
+        if: always() && (inputs.dry_run == true || inputs.dry_run == 'true')
+        env:
+          RUN_COMPLETE: ${{ steps.backfill_dry_run.outcome == 'success' && 'true' || 'false' }}
+        run: |
+          node scripts/ci/summarize-backfill-dry-run.mjs \
+            --expected-file "$RUNNER_TEMP/backfill-expired-dry-run/expected-keys.txt" \
+            --reports-dir "$RUNNER_TEMP/backfill-expired-dry-run/reports" \
+            --output "$RUNNER_TEMP/backfill-expired-dry-run/summary.json" \
+            --run-complete "$RUN_COMPLETE"
+
+      - name: Upload dry-run route-equivalence report
+        if: always() && (inputs.dry_run == true || inputs.dry_run == 'true')
+        uses: actions/upload-artifact@v7
+        with:
+          name: expired-backfill-dry-run-${{ github.run_id }}
+          path: ${{ runner.temp }}/backfill-expired-dry-run
+          if-no-files-found: error
+
       - name: Prepare Firebase credentials for push auth
         if: inputs.dry_run != true && inputs.dry_run != 'true'
         env:

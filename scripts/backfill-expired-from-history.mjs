@@ -97,6 +97,78 @@ function readJobsFromSlice(blob) {
   return [];
 }
 
+function routeOwnerIdentity(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)) return null;
+  const companyKey = typeof record.companyKey === 'string' ? record.companyKey.trim() : '';
+  const sourceIdentity = typeof record.sourceIdentity === 'string' ? record.sourceIdentity.trim() : '';
+  const url = typeof record.url === 'string' ? record.url.trim() : '';
+  const rawId = record.id || record.externalId || record.jobId;
+  const postingIdentity = sourceIdentity
+    || (url ? buildStableJobIdentity({ url }) : '')
+    || (typeof rawId === 'string' && rawId.trim() ? `id:${rawId.trim().toLowerCase()}` : '');
+  if (!postingIdentity) return null;
+  return `${companyKey || 'company:unknown'}\u001f${postingIdentity}`;
+}
+
+function routeOwnersByKey(records) {
+  const ownersByRoute = new Map();
+  const unknownOwnerRoutes = new Set();
+  for (const record of records) {
+    const owner = routeOwnerIdentity(record);
+    for (const route of localeRouteKeys(record || {})) {
+      if (!owner) {
+        unknownOwnerRoutes.add(route);
+        continue;
+      }
+      const owners = ownersByRoute.get(route) || new Set();
+      owners.add(owner);
+      ownersByRoute.set(route, owners);
+    }
+  }
+  return {
+    routes: [...ownersByRoute.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([route, owners]) => ({ route, owners: [...owners].sort() })),
+    unknownOwnerRoutes: [...unknownOwnerRoutes].sort(),
+  };
+}
+
+function routeEquivalenceEvidence(beforeRecords, afterRecords) {
+  const before = routeOwnersByKey(beforeRecords);
+  const after = routeOwnersByKey(afterRecords);
+  const beforeByRoute = new Map(before.routes.map(({ route, owners }) => [route, new Set(owners)]));
+  const afterByRoute = new Map(after.routes.map(({ route, owners }) => [route, new Set(owners)]));
+  const beforeRoutes = new Set([...beforeByRoute.keys(), ...before.unknownOwnerRoutes]);
+  const afterRoutes = new Set([...afterByRoute.keys(), ...after.unknownOwnerRoutes]);
+  const unknownBefore = new Set(before.unknownOwnerRoutes);
+  const unknownAfter = new Set(after.unknownOwnerRoutes);
+  const equals = (left, right) => left.size === right.size && [...left].every((owner) => right.has(owner));
+  const collisionsBefore = [...beforeByRoute.entries()]
+    .filter(([, owners]) => owners.size > 1).map(([route]) => route).sort();
+  const collisionsAfter = [...afterByRoute.entries()]
+    .filter(([, owners]) => owners.size > 1).map(([route]) => route).sort();
+  const collisionSetBefore = new Set(collisionsBefore);
+
+  const ownerChanged = [...beforeRoutes].filter((route) => {
+    if (!afterRoutes.has(route) || unknownBefore.has(route) || unknownAfter.has(route)) return false;
+    return !equals(beforeByRoute.get(route) || new Set(), afterByRoute.get(route) || new Set());
+  }).sort();
+
+  return {
+    complete: before.unknownOwnerRoutes.length === 0 && after.unknownOwnerRoutes.length === 0,
+    routesBefore: before.routes,
+    routesAfter: after.routes,
+    restoredRoutes: [...afterRoutes].filter((route) => !beforeRoutes.has(route)).sort(),
+    lost: [...beforeRoutes].filter((route) => !afterRoutes.has(route)).sort(),
+    ownerChanged,
+    collisionsBefore,
+    collisionsAfter,
+    introducedCollisions: collisionsAfter.filter((route) => !collisionSetBefore.has(route)),
+    unknownOwnerRoutesBefore: before.unknownOwnerRoutes,
+    unknownOwnerRoutesAfter: after.unknownOwnerRoutes,
+  };
+}
+
 function parseSlice(blob) {
   try {
     return JSON.parse(blob);
@@ -408,6 +480,7 @@ export function processSlice(sliceFile, {
   // starting fresh would rewrite it with only the recovered rows.
   const existingShards = readExpiredSliceShards(crawlerKey, { dir: expiredDir });
   const existing = existingShards.flatMap((shard) => shard.rows);
+  const routesBeforeRecords = [...existing, ...currentJobs];
 
   const bySlug = new Map();
   for (const ej of existing) {
@@ -551,6 +624,10 @@ export function processSlice(sliceFile, {
       recovered: 0,
       enriched: 0,
       activeEnriched: 0,
+      routeEvidence: routeEquivalenceEvidence(
+        routesBeforeRecords,
+        [...bySlug.values(), ...currentJobs],
+      ),
     };
   }
 
@@ -580,6 +657,10 @@ export function processSlice(sliceFile, {
       enriched: 0,
       activeEnriched: activeMetadata.enrichedEntries,
       refusedRoutes: droppedRoutes.length,
+      routeEvidence: routeEquivalenceEvidence(
+        routesBeforeRecords,
+        [...archived, ...currentJobs],
+      ),
     };
   }
   if (!DRY_RUN) {
@@ -594,7 +675,29 @@ export function processSlice(sliceFile, {
     recovered: recoveredFromHistory,
     enriched: metadata.enrichedEntries,
     activeEnriched: activeMetadata.enrichedEntries,
+    routeEvidence: routeEquivalenceEvidence(
+      routesBeforeRecords,
+      [...archived, ...currentJobs],
+    ),
   };
+}
+
+function writeDryRunReport(result, elapsedMs) {
+  const reportDir = process.env.BACKFILL_DRY_RUN_REPORT_DIR;
+  if (!DRY_RUN || !reportDir || !result?.crawlerKey) return;
+  const resourceUsage = process.resourceUsage();
+  const peakRssBytes = Math.max(
+    process.memoryUsage().rss,
+    resourceUsage.maxRSS * (process.platform === 'darwin' || process.platform === 'win32' ? 1 : 1024),
+  );
+  writeJsonAtomic(path.join(reportDir, `${encodeURIComponent(result.crawlerKey)}.json`), {
+    schemaVersion: 1,
+    crawlerKey: result.crawlerKey,
+    complete: result.routeEvidence?.complete === true,
+    elapsedMs,
+    peakRssBytes,
+    result,
+  });
 }
 
 function main() {
@@ -623,8 +726,10 @@ function main() {
     refusedArchives: 0,
   };
   for (const file of files) {
+    const startedAt = Date.now();
     const result = processSlice(file);
     if (!result) continue;
+    writeDryRunReport(result, Date.now() - startedAt);
     summary.crawlers++;
     summary.scannedTotal += result.scannedCommits;
     if (result.lost > 0) summary.withDrops++;
