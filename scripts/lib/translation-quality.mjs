@@ -165,6 +165,10 @@ function scanListLines(lines) {
     const counted = [];
 
     for (const marker of inlineMarkers) {
+      // A colon alone is not evidence that dotted dates are list entries.
+      // Numbered standalone runs must pass the same date-aware validation used
+      // by the expander; glyph lists keep their existing recognition rules.
+      if (NUMBERED_MARKER_RE.test(marker[1]) && standaloneInlineRun && !listContext && !numberedRun) continue;
       const before = content.slice(0, marker.index).trimEnd();
       const after = content.slice(marker.index + marker[0].length).trimStart();
       const strongBoundary = /[.!?:;]/u.test(before.at(-1) || '');

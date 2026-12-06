@@ -237,7 +237,8 @@ describe('Argos description structure', () => {
     expect(request.text).toBe(source);
     const { calls, responses } = runArgosWorker([request]);
     expect(calls).toEqual([source]);
-    expect(countListItems(responses[0].text)).toBe(countListItems(source));
+    expect(countListItems(source)).toBe(0);
+    expect(countListItems(responses[0].text)).toBe(0);
   });
 
   it.each(['24. & 31.', '1. & 2.', '1. und 2.'])('keeps the dates %s in the same prose line', (dates) => {
