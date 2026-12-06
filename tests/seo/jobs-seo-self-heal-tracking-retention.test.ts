@@ -125,12 +125,12 @@ describe('self-heal tracking retention', () => {
   });
 
   it('releases expired-sweep rows on every sweep exit and preserves cross-locale rows', () => {
-    const release = pluginSource.indexOf('const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number)');
-    const releaseCalls = [...pluginSource.matchAll(/releaseExpiredSweepSlug\(slug, expiredSlugIndex\);/gu)]
+    const release = pluginSource.indexOf('const releaseExpiredSweepSlug = (slug: string, expiredSlugIndex: number, owner: any)');
+    const releaseCalls = [...pluginSource.matchAll(/releaseExpiredSweepSlug\(slug, expiredSlugIndex, expiredRouteOwner\);/gu)]
       .map((match) => match.index ?? -1);
     const noResolvedLocalePaths = pluginSource.indexOf('if (!localeList.some((locale) => paths[locale])) {');
     const noResolvedLocaleRelease = pluginSource.indexOf(
-      'releaseExpiredSweepSlug(slug, expiredSlugIndex);',
+      'releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner);',
       noResolvedLocalePaths,
     );
     const noResolvedLocaleDrain = pluginSource.indexOf(
@@ -143,15 +143,18 @@ describe('self-heal tracking retention', () => {
     );
 
     expect(release).toBeGreaterThan(-1);
-    // The third release handles rows whose every locale path was filtered by
-    // the expired-emission policy before rendering. It runs before the shared
-    // cross-locale pass, while the release helper still retains cross-locale rows.
-    expect(releaseCalls).toHaveLength(3);
+    // Both exits run after the slug's final locale consumer and before the
+    // cross-locale pass. An edge-backed locale cannot release other locales' data.
+    expect(releaseCalls).toHaveLength(2);
     expect(noResolvedLocaleRelease).toBeGreaterThan(noResolvedLocalePaths);
     expect(noResolvedLocaleDrain).toBeGreaterThan(noResolvedLocaleRelease);
     expect(releaseCalls.every((index) => index > release && index < crossLocalePass)).toBe(true);
     expect(retainedCrossLocaleSlugs).toBeGreaterThan(release);
     expect(retainedCrossLocaleSlugs).toBeLessThan(crossLocalePass);
+    const payloadRetained = pluginSource.indexOf('retainUnclaimedArchiveRoutes(slug, owner);', release);
+    const originalAliasReleased = pluginSource.indexOf('archiveOverflow.delete(slug);', payloadRetained);
+    expect(payloadRetained).toBeGreaterThan(release);
+    expect(originalAliasReleased).toBeGreaterThan(payloadRetained);
   });
 
   it('releases native route and tracking indexes after the final self-heal readers', () => {
