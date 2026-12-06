@@ -63,7 +63,7 @@ import { LOCALE_OG, cantonMethodologyAccordionHtml, cantonTopicHubLinks } from '
 import { rewriteBlogImageRefs } from './blogImageCdnFinalize';
 import { readArticleRegistryMetadata } from './shared/articleRegistryMetadata';
 import { readArticleDates, readArticleMetadata, readBlogUrlSlugs } from './shared/articleReaders';
-import { isArticleLocalePublished } from './shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, readArticleBodyIds } from './shared/articleReaderSource.mjs';
 import { httpsUrlOrNull } from './shared/httpsUrl.mjs';
 import type { ArticleSection } from '../articleSections';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
@@ -527,16 +527,21 @@ export function readCantonSectionLandingArticles(
   const itExcerpts = itMetadata.excerpts;
   const excerpts = localeMetadata.excerpts;
   const urlSlugs = readBlogUrlSlugs(fs, np, rootDir, cfg.slugDataFile, cfg.slugConst);
+  // A page exists only with its slug AND its body (`isArticleLocaleEmitted`).
+  const bodyIds = readArticleBodyIds(fs, np, np.resolve(rootDir, 'services', 'locales', cfg.bodyDir));
 
   const out: CantonLandingArticle[] = [];
   for (const r of registry) {
     const itTitle = itTitles.get(r.id);
     if (!itTitle) continue;
-    // Translation not published yet: no page in this locale, so no listing.
-    if (!isArticleLocalePublished(urlSlugs[r.id], locale)) continue;
+    // Translation not published yet (no slug, or a slug without its body): no
+    // page in this locale, so no listing.
+    if (!isArticleLocaleEmitted(urlSlugs[r.id], locale, r.id, bodyIds)) continue;
     out.push({
       id: r.id,
-      slug: urlSlugs[r.id]?.[locale],
+      // An article the slug map does not describe at all keeps its historical
+      // id path; an unpublished locale never gets here (skipped above).
+      slug: urlSlugs[r.id] ? urlSlugs[r.id][locale] : r.id,
       title: titles.get(r.id) ?? itTitle,
       description: excerpts.get(r.id) ?? itExcerpts.get(r.id) ?? '',
       date: dates.get(r.id) ?? '',

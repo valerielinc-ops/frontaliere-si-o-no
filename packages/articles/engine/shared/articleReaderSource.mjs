@@ -163,7 +163,10 @@ export function isArticleLocalePublished(row, locale) {
  * not emitted at all. An article without any body in the tree (a partial
  * checkout) cannot be judged and keeps the slug-only answer.
  *
- * This is the one rule behind the og-pages emission and the sitemap alternates.
+ * This is the one rule behind the og-pages emission, the sitemap alternates and
+ * every surface that links an article page (RSS, ticker, archives, canton
+ * lists, related links, hub cards): they reach it through
+ * {@link isArticleLocaleEmitted}, which feeds it from the body files.
  *
  * @param {string | undefined} slug the locale's slug from the article's row
  * @param {boolean} hasItalianBody
@@ -173,4 +176,66 @@ export function isArticleLocalePublished(row, locale) {
 export function isArticleLocalePageEmitted(slug, hasItalianBody, hasLocaleBody) {
   if (typeof slug !== 'string' || slug.trim().length === 0) return false;
   return !(hasItalianBody && !hasLocaleBody);
+}
+
+/**
+ * The ids that own a body file, per locale: `<bodyRoot>/<locale>/<id>.ts`
+ * (`services/locales/<bodyDir>` in the site, `content/<bodyDir>` in the
+ * corpus). Only the directory listing is read, never the files, so it stays
+ * cheap on a 3k-article section and works from a sparse checkout that does not
+ * carry the bodies (the sets are then empty and the rule keeps the slug-only
+ * answer, see {@link isArticleLocalePageEmitted}).
+ *
+ * @typedef {Record<'it' | 'en' | 'de' | 'fr', ReadonlySet<string>>} ArticleBodyIds
+ *
+ * @param {{ existsSync: (p: string) => boolean, readdirSync: (p: string) => string[] }} fs
+ * @param {{ join: (...parts: string[]) => string }} path
+ * @param {string} bodyRoot directory that holds one sub-directory per locale
+ * @returns {ArticleBodyIds}
+ */
+export function readArticleBodyIds(fs, path, bodyRoot) {
+  /** @type {Record<string, Set<string>>} */
+  const out = {};
+  for (const locale of LOCALES) {
+    const ids = new Set();
+    const dir = path.join(bodyRoot, locale);
+    if (fs.existsSync(dir)) {
+      for (const file of fs.readdirSync(dir)) {
+        if (file.endsWith('.ts')) ids.add(file.slice(0, -'.ts'.length));
+      }
+    }
+    out[locale] = ids;
+  }
+  return /** @type {ArticleBodyIds} */ (out);
+}
+
+/**
+ * The single decision on whether article `articleId` has a page in `locale`,
+ * for every consumer that links or lists an article page.
+ *
+ * - no slug row at all: the registry does not describe the article, historical
+ *   behaviour (listed), as in {@link isArticleLocalePublished};
+ * - `it`: the slug is enough, Italian is the source language;
+ * - `en`/`de`/`fr`: the slug AND the body ({@link isArticleLocalePageEmitted}),
+ *   judged against `bodyIds`.
+ *
+ * `bodyIds` is required: a caller that has no body availability must read it
+ * ({@link readArticleBodyIds}) instead of falling back to the slug alone. Only
+ * an empty availability (no body in the tree at all) degrades to slug-only.
+ *
+ * @param {Partial<Record<string, string>> | undefined} row
+ * @param {string} locale
+ * @param {string} articleId
+ * @param {ArticleBodyIds} bodyIds
+ * @returns {boolean}
+ */
+export function isArticleLocaleEmitted(row, locale, articleId, bodyIds) {
+  if (!row) return true;
+  if (!isArticleLocalePublished(row, locale)) return false;
+  if (locale === 'it') return true;
+  return isArticleLocalePageEmitted(
+    row[locale],
+    Boolean(bodyIds.it?.has(articleId)),
+    Boolean(bodyIds[/** @type {'en' | 'de' | 'fr'} */ (locale)]?.has(articleId)),
+  );
 }

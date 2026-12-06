@@ -53,7 +53,7 @@ import { readArticleSlugs, readBlogUrlSlugs } from './articleReaders';
 // @ts-ignore The site symlink can make tsc resolve this shared source from
 // build-plugins/shared, where this engine-local sibling is not visible at the
 // link path; Node/Vite resolve the realpath correctly at runtime.
-import { isArticleLocalePublished } from './articleReaderSource.mjs';
+import { isArticleLocaleEmitted, readArticleBodyIds, type ArticleBodyIds } from './articleReaderSource.mjs';
 import {
   activeArticleSection,
   type ArticleSection,
@@ -98,25 +98,66 @@ export function readArticleArchiveUnionSlugs(
     slugs.add(slug);
   }
 
-  return locale ? articleArchiveSlugsForLocale(slugs, urlSlugs, locale) : slugs;
+  return locale
+    ? articleArchiveSlugsForLocale(slugs, urlSlugs, locale, readArticleSectionBodyIds(fs, np, rootDir, section))
+    : slugs;
 }
 
 /**
- * The part of an archive union that has a page in `locale`: the ids whose slug
- * row carries that locale, plus the ids with no row at all (unchanged
- * behaviour). Pure, so an emitter that already holds the slug map can derive
- * the same per-locale set the navigator counts.
+ * Which locales own a body file, for the article ids of `section`
+ * (`services/locales/<bodyDir>/<locale>/<id>.ts`, directory listing only).
+ * Read it once per section render and hand it to
+ * {@link articleArchiveSlugsForLocale} / {@link articleArchivePageCount}.
+ */
+export function readArticleSectionBodyIds(
+  fs: typeof fsT,
+  np: typeof npT,
+  rootDir: string,
+  section: ArticleSection,
+): ArticleBodyIds {
+  const cfg = activeArticleSection(section);
+  return readArticleBodyIds(fs, np, np.resolve(rootDir, 'services', 'locales', cfg.bodyDir));
+}
+
+/**
+ * The part of an archive union that has a page in `locale`: the ids whose page
+ * is emitted there (slug AND, outside Italian, body: `isArticleLocaleEmitted`),
+ * plus the ids with no row at all (unchanged behaviour). Pure, so an emitter
+ * that already holds the slug map and the body availability can derive the same
+ * per-locale set the navigator counts.
  */
 export function articleArchiveSlugsForLocale(
   union: ReadonlySet<string>,
   urlSlugs: Readonly<Record<string, Partial<Record<ArticleLocale, string>>>>,
   locale: ArticleLocale,
+  bodyIds: ArticleBodyIds,
 ): Set<string> {
   const out = new Set<string>();
   for (const slug of union) {
-    if (isArticleLocalePublished(urlSlugs[slug], locale)) out.add(slug);
+    if (isArticleLocaleEmitted(urlSlugs[slug], locale, slug, bodyIds)) out.add(slug);
   }
   return out;
+}
+
+/**
+ * Number of archive pages (`/<section>/tutti/page-N/`) of one locale: the size
+ * of that locale's archive ({@link articleArchiveSlugsForLocale}) over the page
+ * size, never below 1 (an empty archive still emits page 1). This is THE count
+ * the archive emitter uses for `totalPages`, exported pure so any producer that
+ * counts those pages (the corpus sitemap, the navigator) derives the number
+ * from the same rule instead of counting the unfiltered union.
+ */
+export function articleArchivePageCount(
+  union: ReadonlySet<string>,
+  urlSlugs: Readonly<Record<string, Partial<Record<ArticleLocale, string>>>>,
+  locale: ArticleLocale,
+  bodyIds: ArticleBodyIds,
+  pageSize: number,
+): number {
+  return Math.max(
+    1,
+    Math.ceil(articleArchiveSlugsForLocale(union, urlSlugs, locale, bodyIds).size / pageSize),
+  );
 }
 
 /**
