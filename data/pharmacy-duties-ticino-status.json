@@ -7,29 +7,26 @@
     "https://www.ofct.ch/biasca-e-valli/",
     "https://www.farmacielocarnese.ch/"
   ],
-  "_fetchedAt": "2026-12-06T12:29:22.534Z",
-  "_attemptedAt": "2026-12-06T12:29:22.534Z",
-  "_lastSuccessfulFetchAt": "2026-12-06T12:29:22.534Z",
-  "_lastStaticRefreshAt": "2026-12-06T12:29:22.534Z",
+  "_fetchedAt": "2026-12-06T13:42:43.901Z",
+  "_attemptedAt": "2026-12-06T13:42:43.901Z",
+  "_lastSuccessfulFetchAt": "2026-12-06T13:42:43.901Z",
+  "_lastStaticRefreshAt": "2026-12-06T13:42:43.901Z",
   "_successfulRegions": [
     "mendrisiotto",
     "luganese",
     "bellinzonese",
-    "biasca-e-valli"
-  ],
-  "_preservedRegions": [
+    "biasca-e-valli",
     "locarnese"
   ],
+  "_preservedRegions": [],
   "_allRegionsFailed": false,
-  "_errors": [
-    "locarnese: This operation was aborted"
-  ],
+  "_errors": [],
   "_warnings": [
     "mendrisiotto: last source row retained as boundary-only and not published",
     "luganese: last source row retained as boundary-only and not published",
     "bellinzonese: last source row retained as boundary-only and not published",
     "biasca-e-valli: last source row retained as boundary-only and not published",
-    "locarnese: preserved 9 previous interval(s); fetchedAt not renewed"
+    "locarnese: last source row retained as boundary-only and not published"
   ],
   "_release": {
     "version": 1,
@@ -45,17 +42,17 @@
       ]
     },
     "timezone": "Europe/Zurich",
-    "state": "partial",
+    "state": "fresh",
     "snapshots": {
       "catalogue": {
         "path": "data/pharmacies-ticino-complete.json",
-        "sha256": "cd2593333ef71ef3b5ca4185f7a0665b2a1ada83042186a1beee3109b6d73b82",
-        "fetchedAt": "2026-12-06T12:30:33.344Z"
+        "sha256": "edffc062fdb1c82a69c4ffc7beb1dbad153c71189abf9db3dddc0503e0aa933b",
+        "fetchedAt": "2026-12-06T13:43:39.148Z"
       },
       "duties": {
         "path": "data/pharmacy-duties-ticino.json",
-        "sha256": "2789b6ff342f9d6754ca944636294cca8a935a7e8075abcb30650788d0a758d1",
-        "fetchedAt": "2026-12-06T12:29:22.534Z"
+        "sha256": "84821ed1e64ca2c4aa7c13f10e41d252af21834322877457dd6dff137adb8632",
+        "fetchedAt": "2026-12-06T13:42:43.901Z"
       }
     },
     "regions": {
@@ -63,7 +60,7 @@
         "name": "Mendrisiotto",
         "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-06T12:29:22.534Z",
+        "fetchedAt": "2026-12-06T13:42:43.901Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -73,7 +70,7 @@
         "name": "Luganese",
         "sourceUrl": "https://www.ofct.ch/luganese/",
         "dutyCount": 6,
-        "fetchedAt": "2026-12-06T12:29:22.534Z",
+        "fetchedAt": "2026-12-06T13:42:43.901Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -83,7 +80,7 @@
         "name": "Bellinzonese",
         "sourceUrl": "https://www.ofct.ch/bellinzonese/",
         "dutyCount": 6,
-        "fetchedAt": "2026-12-06T12:29:22.534Z",
+        "fetchedAt": "2026-12-06T13:42:43.901Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -93,7 +90,7 @@
         "name": "Biasca e Valli",
         "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
         "dutyCount": 6,
-        "fetchedAt": "2026-12-06T12:29:22.534Z",
+        "fetchedAt": "2026-12-06T13:42:43.901Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -103,13 +100,13 @@
         "name": "Locarnese",
         "sourceUrl": "https://www.farmacielocarnese.ch/",
         "dutyCount": 9,
-        "fetchedAt": "2026-12-06T03:31:16.378Z",
+        "fetchedAt": "2026-12-06T13:42:43.901Z",
         "freshness": "fresh",
-        "coverage": "partial",
-        "state": "partial",
-        "preserved": true
+        "coverage": "covered",
+        "state": "fresh",
+        "preserved": false
       }
     },
-    "releaseId": "pharmacy-v1-6f2a0214dcd087eb7e682379d5a7119af8d06a721dd0e9a69999980a90344f34"
+    "releaseId": "pharmacy-v1-d83121a32559a77e8e6f7899b0c4997dc0fb74f9aaf3275a9e0d675dcbb76e6d"
   }
 }
