@@ -111104,6 +111104,45 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-voto-glarona-democrazia-diretta': {
+    title: 'Democrazia diretta federale: regole e limiti | Frontaliere Ticino',
+    description: 'Le votazioni federali hanno quattro date all’anno. L’iniziativa popolare richiede 100’000 firme in 18 mesi.',
+    keywords: 'frontalieri, ticino, svizzera, italia, democrazia, diretta, federale, regole',
+    ogTitle: 'Democrazia diretta svizzera: regole federali per il voto',
+    ogDescription: 'Le votazioni federali hanno quattro date all’anno. L’iniziativa popolare richiede 100’000 firme in 18 mesi.',
+    canonicalPath: '/articoli-svizzera/voto-glarona-democrazia-diretta/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Democrazia diretta federale: regole e limiti",
+      "description": "Le votazioni federali hanno quattro date all’anno. L’iniziativa popolare richiede 100’000 firme in 18 mesi.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-voto-glarona-democrazia-diretta.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-06T18:01:29+00:00",
+      "dateModified": "2026-12-06T18:01:29+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/voto-glarona-democrazia-diretta/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_CH_SEO_METADATA;

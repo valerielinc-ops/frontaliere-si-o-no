@@ -8786,6 +8786,9 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.nidvaldo-attivita-costi.title': 'Ein Unternehmen in Nidwalden eröffnen: Kosten des Handelsregisters',
     'blog.article.nidvaldo-attivita-costi.excerpt': 'Das Schweizer Steuersystem hat drei Ebenen: die Bundes-, Kantons- und Gemeindeebene.',
     'blog.article.nidvaldo-attivita-costi.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.voto-glarona-democrazia-diretta.title': 'Direkte Demokratie auf Bundesebene: Regeln und Grenzen',
+    'blog.article.voto-glarona-democrazia-diretta.excerpt': 'Die eidgenössischen Abstimmungen finden an vier Terminen pro Jahr statt.',
+    'blog.article.voto-glarona-democrazia-diretta.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaChDe;

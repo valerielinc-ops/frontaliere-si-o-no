@@ -8786,6 +8786,9 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.nidvaldo-attivita-costi.title': 'Aprire attività a Nidvaldo: costi registro di commercio',
     'blog.article.nidvaldo-attivita-costi.excerpt': 'Il fisco svizzero ha tre livelli: federale, cantonale e comunale.',
     'blog.article.nidvaldo-attivita-costi.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.voto-glarona-democrazia-diretta.title': 'Democrazia diretta federale: regole e limiti',
+    'blog.article.voto-glarona-democrazia-diretta.excerpt': 'Le votazioni federali hanno quattro date all’anno. L’iniziativa popolare richiede 100’000 firme in 18 mesi.',
+    'blog.article.voto-glarona-democrazia-diretta.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaChIt;
