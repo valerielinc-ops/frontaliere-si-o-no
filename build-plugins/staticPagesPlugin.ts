@@ -123,7 +123,7 @@ const GLOSSARY_HERO_EYEBROW: Record<'it' | 'en' | 'de' | 'fr', string> = {
  de: 'Grenzgänger-Glossar',
  fr: 'Glossaire frontaliers',
 };
-import { isArticleLocalePublished, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 
 function isMissingPathError(error: unknown): boolean {
  return (error as NodeJS.ErrnoException)?.code === 'ENOENT';
@@ -174,6 +174,7 @@ import { JOBS_PAGE_SIZE, HUB_SLUGS, paginatedPath, svizzeraArticlesArchiveBasePa
 import {
   countSvizzeraArticleArchivePages,
   countFrontaliereArticleArchivePages,
+  readArticleSectionBodyIds,
 } from './shared/articleArchiveUnion';
 import { buildCantonHubEditorial } from './shared/cantonHubEditorial';
 import { TI_HUB_LATEST_JOBS_SLOT } from './shared/tiHubLatestJobs';
@@ -6120,6 +6121,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const swissListSlug = firstSeg;
  const swissLocalePrefix = localePrefixes.includes(urlSegs[0] ?? '') ? urlSegs[0] : '';
  const swissCardLocale = (swissLocalePrefix || 'it') as 'it' | 'en' | 'de' | 'fr';
+ // A card needs a page: the locale's slug AND its body (`isArticleLocaleEmitted`).
+ const swissBodyIds = readArticleSectionBodyIds(fs, np, rootDir, 'svizzera');
  const swissCardsHtml = renderArticleHubCards({
  articles: swissArticlesStatic,
  limit: ARTICLE_HUB_CARD_LIMIT,
@@ -6127,7 +6130,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  sectionSlug: swissListSlug,
  localePrefix: swissLocalePrefix,
  resolveSlug: (id) => swissIdToSlug[swissCardLocale]?.[id],
- hasLocalePage: (id) => isArticleLocalePublished(swissSlugRows[id], swissCardLocale),
+ hasLocalePage: (id) => isArticleLocaleEmitted(swissSlugRows[id], swissCardLocale, id, swissBodyIds),
  resolveHref: resolveArticleHref,
  resolveMeta: (_id, artPath) => {
  const artSeo = seoMap.get(seoKey(artPath));
@@ -6180,6 +6183,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // Card markup lives in packages/articles/engine/articlesHubCards.ts — see the
  // import at the top for why. Both the caller and renderer share the same cap
  // so the site and corpus cannot drift back to the 100-card payload.
+ // A card needs a page: the locale's slug AND its body (`isArticleLocaleEmitted`).
+ const blogBodyIds = readArticleSectionBodyIds(fs, np, rootDir, 'frontaliere');
  const articleCardsHtml = renderArticleHubCards({
  articles: blogArticlesStatic,
  limit: ARTICLE_HUB_CARD_LIMIT,
@@ -6187,7 +6192,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  sectionSlug: blogListSlug,
  localePrefix,
  resolveSlug: (id) => articleIdToSlug[cardLocale]?.[id],
- hasLocalePage: (id) => isArticleLocalePublished(blogSlugRows[id], cardLocale),
+ hasLocalePage: (id) => isArticleLocaleEmitted(blogSlugRows[id], cardLocale, id, blogBodyIds),
  resolveHref: resolveArticleHref,
  resolveMeta: (_id, artPath) => {
  const artSeo = seoMap.get(seoKey(artPath));

@@ -338,6 +338,8 @@ describe('hreflang invariant: every locale renders the same article set', () => 
     ['c', 'premi'],
   ]);
   const dates = new Map([['a', '2026-01-01']]);
+  // A tree without any body file cannot judge a body: the slugs alone decide.
+  const NO_BODIES = { it: new Set<string>(), en: new Set<string>(), de: new Set<string>(), fr: new Set<string>() };
 
   it('keeps an article whose locale meta chunk has no entry for it', async () => {
     const { buildLocaleRows } = await import('../build-plugins/topicClusterHubsPlugin');
@@ -350,6 +352,7 @@ describe('hreflang invariant: every locale renders the same article set', () => 
       localeTitles: new Map([['a', 'Quellensteuer'], ['b', 'TILO-Züge']]),
       localeExcerpts: new Map([['a', 'Sätze']]),
       urlSlugs: {},
+      bodyIds: NO_BODIES,
       dates,
     });
 
@@ -373,6 +376,7 @@ describe('hreflang invariant: every locale renders the same article set', () => 
           localeTitles: new Map([[locale === 'it' ? 'a' : locale === 'en' ? 'b' : 'c', 'x']]),
           localeExcerpts: new Map(),
           urlSlugs: {},
+          bodyIds: NO_BODIES,
           dates,
         }).keys(),
       ].sort(),

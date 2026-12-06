@@ -57,7 +57,8 @@ import {
 import { jobSitemapLastmodDay, renderJobSitemapLastmod } from './shared/jobSitemapLastmod';
 import { decodeHtmlText } from '../packages/articles/engine/shared/htmlEntities';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries';
-import { isArticleLocalePublished, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { readArticleSectionBodyIds } from '../packages/articles/engine/shared/articleArchiveUnion';
 
 function isMissingPathError(error: unknown): boolean {
  return (error as NodeJS.ErrnoException)?.code === 'ENOENT';
@@ -2903,10 +2904,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
 
  const buildRecentArticlesHtml = (locale: 'it' | 'en' | 'de' | 'fr'): string => {
  if (recentArticles.length === 0) return '';
- // Five newest articles that have a page in this locale (a translation not
- // published yet is skipped, never linked through its id).
+ // Five newest articles that have a page in this locale (the locale's slug
+ // AND its body, `isArticleLocaleEmitted`): a translation not published yet is
+ // skipped, never linked through its id.
+ const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, 'frontaliere');
  const items = recentArticles
- .filter(art => isArticleLocalePublished(articleSlugRows[art.id], locale))
+ .filter(art => isArticleLocaleEmitted(articleSlugRows[art.id], locale, art.id, bodyIds))
  .slice(0, 5)
  .map(art => {
  const slug = articleSlugByLocale[locale]?.[art.id] ?? art.id;
