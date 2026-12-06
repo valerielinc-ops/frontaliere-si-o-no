@@ -1068,6 +1068,9 @@ describe('portal runner hardening (career-ops apply.md)', () => {
 
     const sameIdentity = `${portalCareerUrl}?company=examplefed&career_ns=job_application&career_job_req_id=34525&login_ns=login`;
     expect(isVerifiedPostingEntry({ applyUrl: sameIdentity, postingUrl, postingRouteProof: proof })).toBe(true);
+    for (const selector of ['jobid=34526', 'JoB=34526', 'jobId=34525&JOBID=34526', 'JOB=34525']) {
+      expect(isPostingRouteBound({ pageUrl: `${sameIdentity}&${selector}`, postingUrl, postingRouteProof: proof })).toBe(false);
+    }
     expect(isVerifiedPostingEntry({
       applyUrl: `${portalCareerUrl}?company=examplefed&career_ns=job_application&career_job_req_id=34526`,
       postingUrl,

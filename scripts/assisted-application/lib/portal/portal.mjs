@@ -911,8 +911,15 @@ function hasResendVerificationControl(snapshot = {}) {
       .some((value) => RESEND_VERIFICATION_RE.test(String(value || '')))));
 }
 
+// The resolver proves career_job_req_id. No native evidence equates job or
+// jobid to that requisition, even when the values look numerically identical.
+function successFactorsHasUnprovenVacancySelector(url) {
+  return [...url.searchParams.keys()].some((key) => /^(?:job|jobid)$/i.test(key));
+}
+
 function successFactorsModuleIdentity(url) {
   if (!url || !isSuccessFactorsPortalUrl(url) || url.username || url.password || url.hash
+    || successFactorsHasUnprovenVacancySelector(url)
     // `/careers` is the module path some tenants publish in their own «Apply» links
 
     || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return null;
@@ -988,7 +995,8 @@ function sameSuccessFactorsTenantContinuation(sourceUrl, targetUrl) {
   try {
     const source = successFactorsModuleIdentity(new URL(String(sourceUrl || '')));
     const target = new URL(String(targetUrl || ''));
-    if (!source || !isSuccessFactorsCareerPath(target.href) || target.origin !== source.origin) return false;
+    if (!source || !isSuccessFactorsCareerPath(target.href) || target.origin !== source.origin
+      || successFactorsHasUnprovenVacancySelector(target)) return false;
     const valuesFor = (key) => [...target.searchParams.entries()]
       .filter(([name]) => name.toLowerCase() === key)
       .map(([, value]) => value);
@@ -1015,6 +1023,7 @@ function isSuccessFactorsPortalCareerContinuation({ applyUrl, postingUrl, postin
       || !isSuccessFactorsCareerPath(current.href)
       || !SUCCESS_FACTORS_CONTINUATION_PATHS.has(current.pathname.replace(/\/+$/, ''))
       || current.origin !== source.origin
+      || successFactorsHasUnprovenVacancySelector(current)
       || !samePostingAddress(postingRouteProof.postingUrl, posting.href)) return false;
 
     const valuesFor = (key) => [...current.searchParams.entries()]
@@ -1132,7 +1141,7 @@ export function keepsProvenSuccessFactorsModule(previousApplyUrl, resolvedApplyU
     const values = (key) => [...resolved.searchParams.entries()].filter(([name]) => name.toLowerCase() === key).map(([, value]) => value);
     const company = values('company');
     return company.length === 1 && company[0].toLowerCase() === previous.company
-      && values('career_job_req_id').length === 0 && values('jobid').length === 0 && values('job').length === 0;
+      && values('career_job_req_id').length === 0 && !successFactorsHasUnprovenVacancySelector(resolved);
   } catch {
     return false;
   }
@@ -6732,7 +6741,7 @@ function successFactorsAddressKeepsRequisition(pageUrl, applyUrl) {
   try {
     const module = successFactorsModuleIdentity(new URL(String(applyUrl || '')));
     const page = new URL(String(pageUrl || ''));
-    if (!module || page.origin !== module.origin) return false;
+    if (!module || page.origin !== module.origin || successFactorsHasUnprovenVacancySelector(page)) return false;
     const requisitions = [...page.searchParams.entries()].filter(([name]) => name.toLowerCase() === 'career_job_req_id').map(([, value]) => value);
     return requisitions.length <= 1 && requisitions.every((value) => value === module.requisition);
   } catch {

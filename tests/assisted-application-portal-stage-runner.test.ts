@@ -914,6 +914,7 @@ describe('runner final guard across three application stages', () => {
       { kind: 'portalcareer requisition', applyUrl: 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4723' },
       { kind: 'careers without requisition', applyUrl: 'https://career5.successfactors.eu/careers?company=OERLIKON' },
       { kind: 'duplicate requisition', applyUrl: `${moduleUrl}&CAREER_JOB_REQ_ID=4724` },
+      { kind: 'module with alternate vacancy', applyUrl: `${moduleUrl}&jobid=4724` },
     ])('treats a supplied $kind URL as an unproven entry', async ({ applyUrl }) => {
       for (const [source, proof] of [[postingUrl, undefined], [postingUrl, postingRouteProof], ['', undefined]] as const) {
         const f = fixture(posting, null, review, null, {
@@ -1013,9 +1014,15 @@ describe('runner final guard across three application stages', () => {
       expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
     });
 
-    it('does not follow a continuation naming another requisition even when the selected posting has proof', async () => {
-      const wrongRequisition = 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4724';
-      const f = continuationReplay(wrongRequisition, postingRouteProof);
+    it.each([
+      'portalcareer?career_job_req_id=4724',
+      'careers?company=OERLIKON&jobid=4724',
+      'careers?company=OERLIKON&JoB=4724',
+      'careers?company=OERLIKON&career_job_req_id=4723&jobId=4723&JOBID=4724',
+      'careers?company=OERLIKON&career_job_req_id=4723&job=4723',
+    ])('does not follow the continuation %s with an unproven vacancy selector', async (route) => {
+      const continuation = `https://career5.successfactors.eu/${route}`;
+      const f = continuationReplay(continuation, postingRouteProof);
 
       const result = await f.run();
 
