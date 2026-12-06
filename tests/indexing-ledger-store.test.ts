@@ -128,8 +128,8 @@ function fakeGoogle() {
         const name = (w.update?.name || w.delete).split('/documents/')[1];
         const cur = docs.get(name);
         const pre = w.currentDocument;
-        if (pre?.exists === false && cur) return json(400, { error: { message: 'FAILED_PRECONDITION: exists' } });
-        if (pre?.updateTime && cur?.updateTime !== pre.updateTime) return json(400, { error: { message: 'FAILED_PRECONDITION: stale' } });
+        if (pre?.exists === false && cur) return json(400, { error: { status: 'FAILED_PRECONDITION', message: 'exists' } });
+        if (pre?.updateTime && cur?.updateTime !== pre.updateTime) return json(400, { error: { status: 'FAILED_PRECONDITION', message: 'stale' } });
       }
       clock += 1;
       for (const w of writes) {
@@ -207,6 +207,87 @@ describe('pull / push CLI against Firestore', () => {
 
     await runCli(['pull', '--ledger', other], env);
     expect(readFileSync(other, 'utf8')).toBe(bigLedger(6));
+  });
+
+  it.each([
+    { when: 'before', pushes: 2 },
+    { when: 'after', pushes: 1 },
+  ])('recovers when the response times out $when the atomic commit', async ({ when, pushes }) => {
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+    writeFileSync(ledgerPath(), bigLedger(5));
+    expect(await runCli(['push', '--ledger', ledgerPath()], env)).toBe(0);
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+
+    const fetchImpl = google.fetchImpl.getMockImplementation()!;
+    let timedOut = false;
+    google.fetchImpl.mockClear().mockImplementation(async (url, init) => {
+      if (url !== `${DOCS}:commit` || timedOut) return fetchImpl(url, init);
+      timedOut = true;
+      if (when === 'after') await fetchImpl(url, init);
+      throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+    });
+
+    const ledger = bigLedger(6);
+    writeFileSync(ledgerPath(), ledger);
+    expect(await runCli(['push', '--ledger', ledgerPath()], env)).toBe(0);
+    const attempts = google.fetchImpl.mock.calls.filter(([url]) => url === `${DOCS}:commit`);
+    expect(attempts).toHaveLength(pushes);
+    expect(attempts.map(([, init]) => init?.body)).toEqual(Array(pushes).fill(attempts[0][1]?.body));
+    expect(google.commits).toHaveLength(2);
+
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+    expect(readFileSync(ledgerPath(), 'utf8')).toBe(ledger);
+  });
+
+  it.each([
+    { winner: 'competing commit', arrives: 'before readback', localAttempts: 1, exitCode: 1 },
+    { winner: 'competing commit', arrives: 'before retry', localAttempts: 2, exitCode: 1 },
+    { winner: 'first commit', arrives: 'before retry', localAttempts: 2, exitCode: 0 },
+  ])('handles $winner arriving $arrives after an ambiguous timeout', async ({
+    winner, arrives, localAttempts, exitCode,
+  }) => {
+    // Bootstrap from a missing ledger to exercise the `exists: false` precondition.
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+    const ledger = bigLedger(6);
+    const winningLedger = winner === 'first commit' ? ledger : bigLedger(7);
+    const encoded = encodeLedger(winningLedger);
+    const writes = buildCommitWrites({
+      projectId: PROJECT, encoded, previousChunks: 0, precondition: { exists: false }, writer: 'winner', urlCount: 0,
+    });
+    const fetchImpl = google.fetchImpl.getMockImplementation()!;
+    let attempts = 0;
+    let firstRequest: RequestInit | undefined;
+    google.fetchImpl.mockImplementation(async (url, init) => {
+      if (url !== `${DOCS}:commit`) return fetchImpl(url, init);
+      attempts++;
+      if (attempts === 1) firstRequest = init;
+      if ((arrives === 'before readback' && attempts === 1) || (arrives === 'before retry' && attempts === 2)) {
+        await fetchImpl(url, winner === 'first commit' ? firstRequest : { ...init, body: JSON.stringify({ writes }) });
+      }
+      if (attempts === 1) throw new DOMException('The operation was aborted due to timeout', 'TimeoutError');
+      return fetchImpl(url, init);
+    });
+
+    writeFileSync(ledgerPath(), ledger);
+    expect(await runCli(['push', '--ledger', ledgerPath()], env)).toBe(exitCode);
+    expect(attempts).toBe(localAttempts);
+    if (exitCode) expect(console.log).toHaveBeenCalledWith(expect.stringContaining('stored ledger changed'));
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+    expect(readFileSync(ledgerPath(), 'utf8')).toBe(winningLedger);
+  });
+
+  it('stops after three ambiguous HTTP commit attempts when the original version is still present', async () => {
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+    const fetchImpl = google.fetchImpl.getMockImplementation()!;
+    google.fetchImpl.mockClear().mockImplementation(async (url, init) => url === `${DOCS}:commit`
+      ? Response.json({ error: { status: 'DEADLINE_EXCEEDED', message: 'deadline exceeded' } }, { status: 504 })
+      : fetchImpl(url, init));
+
+    writeFileSync(ledgerPath(), bigLedger(6));
+    expect(await runCli(['push', '--ledger', ledgerPath()], env)).toBe(1);
+    expect(google.fetchImpl.mock.calls.filter(([url]) => url === `${DOCS}:commit`)).toHaveLength(3);
+    expect(google.fetchImpl.mock.calls.filter(([url]) => url === `${DOCS}/${LEDGER_DOC}`)).toHaveLength(3);
+    expect(google.docs.has(LEDGER_DOC)).toBe(false);
   });
 
   it('an unchanged ledger is not rewritten', async () => {

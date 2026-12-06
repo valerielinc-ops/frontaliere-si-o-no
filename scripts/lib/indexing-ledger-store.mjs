@@ -41,8 +41,9 @@
  * A push is ONE Firestore commit (all chunks + meta, atomic) with a
  * precondition on the meta document's `updateTime` seen by the pull: a writer
  * that did not pull, or pulled a version someone else has since replaced,
- * fails instead of overwriting the newer spend. A pull verifies the sha256 of
- * the reassembled bytes, so a torn read is detected and retried.
+ * fails instead of overwriting the newer spend. After an ambiguous response,
+ * a push verifies the remote ledger before retrying with the same precondition.
+ * A pull verifies the sha256 of the reassembled bytes and retries torn reads.
  *
  * CLI (exit codes: 0 ok, 1 store/integrity error, 2 configuration error):
  *   node scripts/lib/indexing-ledger-store.mjs pull --ledger /tmp/indexing-api-jobs-ledger.json
@@ -54,6 +55,7 @@
  */
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { setTimeout as delay } from 'node:timers/promises';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { createJwtAssertion, exchangeAssertionForToken } from './google-service-account-token.mjs';
 import { isInvokedDirectly } from './is-invoked-directly.mjs';
@@ -77,6 +79,8 @@ export const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore';
 const FIRESTORE_API = 'https://firestore.googleapis.com/v1';
 const REQUEST_TIMEOUT_MS = 30_000;
 const PULL_ATTEMPTS = 3;
+const PUSH_ATTEMPTS = 3;
+const PUSH_RETRY_BASE_MS = 250;
 
 export class StoreConfigError extends Error {}
 export class LedgerTooLargeError extends Error {}
@@ -224,6 +228,7 @@ async function connect(env = process.env) {
     if (!res.ok) {
       const err = new Error(`Firestore ${options.method || 'GET'} ${res.status}: ${body?.error?.message || text.slice(0, 200)}`);
       err.status = res.status;
+      err.firestoreStatus = body?.error?.status;
       if (res.status === 401 || res.status === 403) Object.setPrototypeOf(err, StoreConfigError.prototype);
       throw err;
     }
@@ -280,7 +285,30 @@ export async function pushLedger(conn, encoded, receipt, { writer, urlCount }) {
     urlCount,
   });
   assertCommitFits(writes);
-  await conn.request(`${conn.base}:commit`, { method: 'POST', body: JSON.stringify({ writes }) });
+  const request = { method: 'POST', body: JSON.stringify({ writes }) };
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await conn.request(`${conn.base}:commit`, request);
+      break;
+    } catch (err) {
+      const ambiguous = err.name === 'TimeoutError' || err.name === 'AbortError' || err instanceof TypeError
+        || [408, 500, 502, 503, 504].includes(err.status);
+      // A timed-out request can still land after the read and before a retry.
+      const rejectedRetry = attempt > 1 && (err.status === 409 || err.firestoreStatus === 'FAILED_PRECONDITION');
+      if (!ambiguous && !rejectedRetry) throw err;
+
+      const stored = await pullLedger(conn);
+      if (stored.exists && stored.sha256 === encoded.sha256) break;
+      const originalVersion = stored.exists === receipt.exists
+        && (!stored.exists || (Boolean(receipt.updateTime) && stored.updateTime === receipt.updateTime
+          && stored.sha256 === receipt.sha256));
+      if (!originalVersion) {
+        throw Object.assign(new Error('Stored ledger changed after pull during commit recovery', { cause: err }), { status: 409 });
+      }
+      if (!ambiguous || attempt === PUSH_ATTEMPTS) throw err;
+      await delay(PUSH_RETRY_BASE_MS * 2 ** (attempt - 1));
+    }
+  }
   return { written: true, encoded };
 }
 
