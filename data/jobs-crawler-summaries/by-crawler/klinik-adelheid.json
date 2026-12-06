@@ -1,7 +1,7 @@
 {
   "key": "klinik-adelheid",
   "label": "Klinik Adelheid",
-  "generatedAt": "2026-12-05T21:54:58.675Z",
+  "generatedAt": "2026-12-06T21:32:44.338Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 6,
   "removedCount": 0,
-  "unchangedCount": 6,
-  "durationMs": 7712,
-  "avgDurationMs": 7712,
+  "unchangedCount": 0,
+  "durationMs": 11586,
+  "avgDurationMs": 11586,
   "durationHistory": [
-    7712
+    11586
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "klinik-adelheid-0a2f0e21b5e4",
       "slug": "psicologo-60-80-klinik-adelheid-unterageri",
@@ -38,7 +36,7 @@
       "url": "https://link.ostendis.com/publication/psychologin-psychologe/3qeph7itpvzn4tvfnjtppqymb4hx2tegof7nnf2nbrssrzh3gwr6etxt6p1yt8pc",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:39.420Z",
+      "crawledAt": "2026-12-06T21:32:27.717Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -61,7 +59,7 @@
       "salaryMax": 96400,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T21:54:39.420Z",
+      "validThrough": "2027-02-04T21:32:27.717Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,7 +82,7 @@
       "url": "https://link.ostendis.com/publication/zivildienstleistende-im-pflege-und-therapiebereich/jm63m0vcmwbitrcjb33ytlskdqycc5ufynqoslx4ap63xdecec4yllgjosqbpcg4",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:39.004Z",
+      "crawledAt": "2026-12-06T21:32:26.684Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -107,7 +105,7 @@
       "salaryMax": 120500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:54:39.004Z",
+      "validThrough": "2027-01-05T21:32:26.684Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -130,7 +128,7 @@
       "url": "https://link.ostendis.com/publication/studium-zur-dipl-pflegefachperson-hf/poughkmwxvwzwqyhtvp22jfs7llu3emjn9qmdiw2ybz78ydv667fohq4jmmfzchh",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:38.599Z",
+      "crawledAt": "2026-12-06T21:32:25.746Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -153,7 +151,7 @@
       "salaryMax": 120500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:54:38.599Z",
+      "validThrough": "2027-01-05T21:32:25.746Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -175,7 +173,7 @@
       "url": "https://link.ostendis.com/publication/chefarztsekretaerin-chefarztsekretaer/r3dfzwc08fityixtj0prdyzkqusll64qx12zlp7sr0lvdqqo3bdqeddr6psx2672",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:38.183Z",
+      "crawledAt": "2026-12-06T21:32:24.622Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -198,7 +196,7 @@
       "salaryMax": 163000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:54:38.183Z",
+      "validThrough": "2027-01-05T21:32:24.622Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -221,7 +219,7 @@
       "url": "https://link.ostendis.com/publication/leitende-aerztin-leitender-arzt-mit-facharzt-pmr/yw4oorzoto351bbx3ik0tjo643cp3bv620nw5bdeny5asre2y7skprxbybue8kld",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:37.780Z",
+      "crawledAt": "2026-12-06T21:32:23.635Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -244,7 +242,7 @@
       "salaryMax": 163000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:54:37.780Z",
+      "validThrough": "2027-01-26T21:32:23.635Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -267,7 +265,7 @@
       "url": "https://link.ostendis.com/publication/sous-chef-in/vsy1chyvd2lm0iwm35y4zisux53spisc40g3x2v0dwz7dqw0toz4mwofcvzt0jb3",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:37.366Z",
+      "crawledAt": "2026-12-06T21:32:22.591Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -290,7 +288,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:54:37.366Z",
+      "validThrough": "2027-01-25T21:32:22.591Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -301,5 +299,7 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
