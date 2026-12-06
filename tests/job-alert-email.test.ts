@@ -952,7 +952,7 @@ describe('job alert maileroo meta — open/click attribution writer (#1140, sing
     const fnMatch = src.match(/async function onSentComposed\(item, sendResult\) \{([\s\S]*?)\n\}/);
     expect(fnMatch).not.toBeNull();
     expect(fnMatch[1]).not.toMatch(/mailerooMetaOnSent/);
-    expect(fnMatch[1]).toMatch(/persistJobAlertDelivery\(item, sendResult\)/);
+    expect(fnMatch[1]).toMatch(/persistJobAlertDelivery\(item, sendResult, acceptedAt\)/);
   });
 });
 
