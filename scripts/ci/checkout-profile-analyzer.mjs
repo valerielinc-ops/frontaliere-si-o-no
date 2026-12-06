@@ -375,10 +375,12 @@ export function transitiveClosure(entries, { staticOnly = false } = {}) {
     const specRes = staticOnly
       ? [/\bfrom\s*['"](\.[^'"]+)['"]/g, /\bimport\s*['"](\.[^'"]+)['"]/g]
       : [/\bfrom\s+['"](\.[^'"]+)['"]/g, /\bimport\s*\(\s*['"](\.[^'"]+)['"]/g, /\brequire\s*\(\s*['"](\.[^'"]+)['"]/g];
+    // Examples in JavaScript/TypeScript comments do not load modules.
+    const importSource = staticOnly && CODE_SOURCE.test(rel) ? stripSourceComments(src) : src;
     for (const re of specRes) {
-      for (const m of src.matchAll(re)) specs.add(m[1]);
+      for (const m of importSource.matchAll(re)) specs.add(m[1]);
     }
-    for (const child of checkoutChildEntryPoints(src)) queue.push(child);
+    for (const child of checkoutChildEntryPoints(importSource)) queue.push(child);
     for (const s of specs) {
       const base = path.normalize(path.join(dir, s));
       for (const t of cands(base)) {
