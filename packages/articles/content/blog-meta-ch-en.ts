@@ -8786,6 +8786,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.nidvaldo-attivita-costi.title': 'Starting a business in Nidwalden: commercial register costs',
     'blog.article.nidvaldo-attivita-costi.excerpt': 'The Swiss tax system has three levels: federal, cantonal and municipal.',
     'blog.article.nidvaldo-attivita-costi.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.voto-glarona-democrazia-diretta.title': 'Federal direct democracy: rules and limits',
+    'blog.article.voto-glarona-democrazia-diretta.excerpt': 'Federal votes have four dates per year. A popular initiative requires 100’000 signatures in 18 months.',
+    'blog.article.voto-glarona-democrazia-diretta.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;
