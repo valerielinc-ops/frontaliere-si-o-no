@@ -6,8 +6,11 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runStandardCrawlerPipeline } from './lib/crawler-template.mjs';
+import { readExpiredSlice } from './lib/expired-jobs-archive.mjs';
+import recovery from '../data/seco-jobroom-recovery-2026-12-04.json' with { type: 'json' };
 import {
   fetchAllSecoJobroomJobs,
+  validateReconciledSecoSnapshot,
   isSecoJobroomJob,
   isTrustedDomain,
   SECO_JOBROOM_KEY,
@@ -21,7 +24,13 @@ runStandardCrawlerPipeline({
   companyKey: SECO_JOBROOM_KEY,
   companyLabel: SECO_JOBROOM_COMPANY_NAME,
   root: ROOT,
-  fetchJobs: () => fetchAllSecoJobroomJobs({ root: ROOT }),
+  fetchJobs: ({ existingJobs }) => {
+    const now = new Date();
+    const recoveryRows = now.getTime() < Date.parse(recovery.retryUntil) ? recovery.rows : [];
+    const archiveRows = recoveryRows.length ? readExpiredSlice(SECO_JOBROOM_KEY) : [];
+    return fetchAllSecoJobroomJobs({ root: ROOT, now, existingJobs, recoveryRows, archiveRows });
+  },
+  validateAuthoritativeSnapshot: validateReconciledSecoSnapshot,
   isCompanyJob: isSecoJobroomJob,
   isTrustedDomain,
   defaultSourceLang: 'de',
