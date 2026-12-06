@@ -3632,7 +3632,7 @@
         {
           "query": "altenpfleger jobs lugano",
           "clicks": 0,
-          "impressions": 61
+          "impressions": 64
         },
         {
           "query": "altenpfleger bern",
@@ -3662,17 +3662,17 @@
         {
           "query": "altenpfleger jobs genf",
           "clicks": 0,
+          "impressions": 9
+        },
+        {
+          "query": "alltagsbegleiter jobs lugano",
+          "clicks": 0,
           "impressions": 7
         },
         {
           "query": "alternative altenpflege",
           "clicks": 0,
           "impressions": 7
-        },
-        {
-          "query": "alltagsbegleiter jobs lugano",
-          "clicks": 0,
-          "impressions": 6
         },
         {
           "query": "altenpfleger jobs",
@@ -3730,7 +3730,7 @@
           "impressions": 2
         }
       ],
-      "totalImpressions": 276,
+      "totalImpressions": 282,
       "totalClicks": 1,
       "topQuery": "altenpfleger jobs lugano",
       "title": "Altenpflege",
@@ -33176,10 +33176,10 @@
         "fr": "food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-san-gallo/food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop",
-        "en": "/en/find-jobs-st-gallen/food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop",
+        "it": "/cerca-lavoro-zurigo/food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop",
+        "en": "/en/find-jobs-zurich/food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop",
         "de": "/de/jobs-im-st-gallen/food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop",
-        "fr": "/fr/trouver-emploi-saint-gall/food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop"
+        "fr": "/fr/trouver-emploi-zurich/food-sales-assistant-coop-genossenschaft-gossau-zh-6g8dop"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -41761,6 +41761,84 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "it-systemingenieur-in-agroscope-bern",
+      "locale": "de",
+      "path": "/de/jobs-in-bern/it-systemingenieur-in-agroscope-bern/",
+      "observedPaths": {
+        "de": "/de/jobs-in-bern/it-systemingenieur-in-agroscope-bern/"
+      },
+      "queries": [
+        {
+          "query": "agroscope emploi",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "stellen agroscope",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "agroscope job",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "agroscope jobs",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "emploi agroscope",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 7,
+      "totalClicks": 0,
+      "topQuery": "agroscope emploi",
+      "title": "It systemingenieur in",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Agroscope",
+      "companyKey": "agroscope",
+      "location": "Bern",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "it-systemingenieur-in-agroscope-bern",
+        "en": "it-systemingenieur-in-agroscope-bern",
+        "de": "it-systemingenieur-in-agroscope-bern",
+        "fr": "it-systemingenieur-in-agroscope-bern"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/it-systemingenieur-in-agroscope-bern",
+        "en": "/en/find-jobs-bern/it-systemingenieur-in-agroscope-bern",
+        "de": "/de/jobs-im-bern/it-systemingenieur-in-agroscope-bern",
+        "fr": "/fr/trouver-emploi-berne/it-systemingenieur-in-agroscope-bern"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -78803,10 +78881,10 @@
         "fr": "technicien-ne-de-service-en-technique-du-batiment-die-schweizerische-post-rothenburg"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-soletta/servicetechniker-in-gebaudetechnik-post",
-        "en": "/en/find-jobs-solothurn/servicetechniker-in-gebaudetechnik-post",
+        "it": "/cerca-lavoro-lucerna/servicetechniker-in-gebaudetechnik-post",
+        "en": "/en/find-jobs-lucerne/servicetechniker-in-gebaudetechnik-post",
         "de": "/de/jobs-im-graubunden/servicetechniker-in-gebaudetechnik-post",
-        "fr": "/fr/trouver-emploi-soleure/servicetechniker-in-gebaudetechnik-post"
+        "fr": "/fr/trouver-emploi-lucerne/servicetechniker-in-gebaudetechnik-post"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

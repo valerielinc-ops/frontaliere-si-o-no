@@ -71009,10 +71009,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
+        "en": "postdoctoral-researcher-in-rf-mm-wave-ic-design-for-a-wafer-scale-ion-accelerator-nanolab",
+        "de": "postdoktorand-im-hf-mm-wave-ic-design-fur-einen-wafer-scale-ionenbeschleuniger-nanolab-epfl-epfl-lausanne",
         "it": "ricercatore-post-dottorato-in-rf-mm-wave-ic-design-per-un-wafer-scale-ion-accelerator-nanolab-epfl-epfl-lausanne",
-        "en": "ricercatore-post-dottorato-in-rf-mm-wave-ic-design-per-un-wafer-scale-ion-accelerator-nanolab-epfl-epfl-lausanne",
-        "de": "ricercatore-post-dottorato-in-rf-mm-wave-ic-design-per-un-wafer-scale-ion-accelerator-nanolab-epfl-epfl-lausanne",
-        "fr": "ricercatore-post-dottorato-in-rf-mm-wave-ic-design-per-un-wafer-scale-ion-accelerator-nanolab-epfl-epfl-lausanne"
+        "fr": "chercheur-postdoctoral-en-rf-mm-wave-ic-design-pour-un-accelerateur-d-ions-wafer-scale-nanolab-epfl-epfl-lausanne"
       },
       "localePaths": {
         "it": "/cerca-lavoro-vaud/ricercatore-post-dottorato-in-rf-mm-wave-ic-design-per-un-wafer-scale-ion-accelerator-nanolab-epfl-epfl-lausanne",
@@ -71026,6 +71026,7 @@
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -75450,6 +75451,64 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld",
+      "locale": "it",
+      "path": "/cerca-lavoro-turgovia/segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-turgovia/segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld/"
+      },
+      "queries": [
+        {
+          "query": "offerte di lavoro come segretaria",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offerte di lavoro come segretaria",
+      "title": "Segretario medico med assistente ambulatoriale oncologico spital thurgau stgag",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Frauenfeld",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld",
+        "en": "segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld",
+        "de": "segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld",
+        "fr": "segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-turgovia/segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld",
+        "en": "/en/find-jobs-thurgau/segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld",
+        "de": "/de/jobs-im-thurgau/segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld",
+        "fr": "/fr/trouver-emploi-thurgovie/segretario-a-medico-a-o-med-assistente-ambulatoriale-oncologico-spital-thurgau-stgag-frauenfeld"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {
@@ -86347,10 +86406,10 @@
         "fr": "stv-filialleiter-in-denner-schaffhausen"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zurigo/stv-filialleiter-in-denner-schaffhausen",
-        "en": "/en/find-jobs-zurich/stv-filialleiter-in-denner-schaffhausen",
+        "it": "/cerca-lavoro-sciaffusa/stv-filialleiter-in-denner-schaffhausen",
+        "en": "/en/find-jobs-schaffhausen/stv-filialleiter-in-denner-schaffhausen",
         "de": "/de/jobs-im-schaffhausen/stv-filialleiter-in-denner-schaffhausen",
-        "fr": "/fr/trouver-emploi-zurich/stv-filialleiter-in-denner-schaffhausen"
+        "fr": "/fr/trouver-emploi-schaffhouse/stv-filialleiter-in-denner-schaffhausen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

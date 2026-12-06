@@ -53928,9 +53928,9 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg",
-        "en": "meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg",
-        "de": "meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg",
-        "fr": "meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg"
+        "en": "agricultural-machinery-mechanic-for-assembly-and-service-sta-personal-ag-wil-sg",
+        "de": "landmaschinenmechaniker-in-fur-montage-und-service-wil-sg-st-gallen-sta-ch",
+        "fr": "mecanicien-ne-en-machines-agricoles-pour-montage-et-service-sta-personal-ag-wil-sg"
       },
       "localePaths": {
         "it": "/cerca-lavoro-san-gallo/meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg",
@@ -53938,12 +53938,13 @@
         "de": "/de/jobs-im-st-gallen/meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg",
         "fr": "/fr/trouver-emploi-saint-gall/meccanico-a-di-macchine-agricole-per-montaggio-e-servizio-sta-personal-ag-wil-sg"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.sta.jobs/stellen/landmaschinenmechaniker-in-wil-sg-dauerstelle-119017",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]

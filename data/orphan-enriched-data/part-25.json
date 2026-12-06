@@ -17368,6 +17368,16 @@
           "impressions": 1
         },
         {
+          "query": "fahrer jobs lugano",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "je cherche un poste de cariste au tessin",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "je veux au tessin un job de chauffeur poids lourd avec permis valide et tournées régionales du lundi au vendredi",
           "clicks": 0,
           "impressions": 1
@@ -17378,7 +17388,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 19,
+      "totalImpressions": 21,
       "totalClicks": 0,
       "topQuery": "transport routier suisse italie",
       "title": "Chauffeurs",
@@ -18918,6 +18928,64 @@
         "en": "/en/find-jobs-ticino/cnc-plc-software-developer-agie-charmilles-losone",
         "de": "/de/jobs-im-tessin/cnc-plc-software-developer-agie-charmilles-losone",
         "fr": "/fr/trouver-emploi-tessin/cnc-plc-software-developer-agie-charmilles-losone"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
+      "slug": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen",
+      "locale": "it",
+      "path": "/cerca-lavoro-soletta/coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-soletta/coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen/"
+      },
+      "queries": [
+        {
+          "query": "offerte lavoro trasporti",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "offerte lavoro trasporti",
+      "title": "Coeducatore trice responsabile del trasporto scolastico 40 stiftung bachtelen",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Grenchen",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen",
+        "en": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen",
+        "de": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen",
+        "fr": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-soletta/coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen",
+        "en": "/en/find-jobs-solothurn/coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen",
+        "de": "/de/jobs-im-solothurn/coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen",
+        "fr": "/fr/trouver-emploi-soleure/coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-grenchen"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -42213,10 +42281,10 @@
         "de": "instrumentale-krankenschwester-swiss-medical-network-saint-imier"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-vallese/infirmier-ere-instrumentiste-swiss-medical-network",
-        "en": "/en/find-jobs-valais/infirmier-ere-instrumentiste-swiss-medical-network",
-        "de": "/de/jobs-im-wallis/infirmier-ere-instrumentiste-swiss-medical-network",
-        "fr": "/fr/trouver-emploi-valais/infirmier-ere-instrumentiste-swiss-medical-network"
+        "it": "/cerca-lavoro-berna/infirmier-ere-instrumentiste-swiss-medical-network",
+        "en": "/en/find-jobs-bern/infirmier-ere-instrumentiste-swiss-medical-network",
+        "de": "/de/jobs-in-bern/infirmier-ere-instrumentiste-swiss-medical-network",
+        "fr": "/fr/trouver-emploi-berne/infirmier-ere-instrumentiste-swiss-medical-network"
       },
       "sourceUrl": "https://jobs.smartrecruiters.com/swissmedicalnetwork1/744000164498040-infirmier-ere-instrumentiste",
       "googleStatus": "unknown",
@@ -57775,10 +57843,10 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "metallkonstruktion-pemsa-bellinzona",
-        "en": "metallkonstruktion-pemsa-bellinzona",
+        "it": "metalcostruttore-pemsa-bellinzona",
+        "en": "metal-constructor-pemsa-bellinzona",
         "de": "metallkonstruktion-pemsa-bellinzona",
-        "fr": "metallkonstruktion-pemsa-bellinzona"
+        "fr": "constructeur-de-metaux-pemsa-bellinzona"
       },
       "localePaths": {
         "it": "/cerca-lavoro-ticino/metallkonstruktion-pemsa-bellinzona",
@@ -57786,12 +57854,13 @@
         "de": "/de/jobs-im-tessin/metallkonstruktion-pemsa-bellinzona",
         "fr": "/fr/trouver-emploi-tessin/metallkonstruktion-pemsa-bellinzona"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://www.pemsa.ch/it/job/metalcostruttore-2708029",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -58616,10 +58685,10 @@
         "fr": "mitarbeiter-in-logistik-post"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-ticino/mitarbeiter-in-logistik-post",
-        "en": "/en/find-jobs-ticino/mitarbeiter-in-logistik-post",
-        "de": "/de/jobs-im-tessin/mitarbeiter-in-logistik-post",
-        "fr": "/fr/trouver-emploi-tessin/mitarbeiter-in-logistik-post"
+        "it": "/cerca-lavoro-grigioni/mitarbeiter-in-logistik-post",
+        "en": "/en/find-jobs-graubunden/mitarbeiter-in-logistik-post",
+        "de": "/de/jobs-in-graubunden/mitarbeiter-in-logistik-post",
+        "fr": "/fr/trouver-emploi-grisons/mitarbeiter-in-logistik-post"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

@@ -19207,6 +19207,79 @@
       ]
     },
     {
+      "slug": "client-consulente-affluent-montreux-ubs-zurich",
+      "locale": "it",
+      "path": "/cerca-lavoro-zurigo/client-consulente-affluent-montreux-ubs-zurich/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-zurigo/client-consulente-affluent-montreux-ubs-zurich/"
+      },
+      "queries": [
+        {
+          "query": "jobs ubs",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "ubs careers zurich",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "ubs jobs",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "ubs lavora con noi",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 4,
+      "totalClicks": 0,
+      "topQuery": "jobs ubs",
+      "title": "Client consulente affluent zurich",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "UBS",
+      "companyKey": "ubs",
+      "location": "Montreux",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "client-consulente-affluent-montreux-ubs-zurich",
+        "en": "client-consulente-affluent-montreux-ubs-zurich",
+        "de": "client-consulente-affluent-montreux-ubs-zurich",
+        "fr": "client-consulente-affluent-montreux-ubs-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/client-consulente-affluent-montreux-ubs-zurich",
+        "en": "/en/find-jobs-zurich/client-consulente-affluent-montreux-ubs-zurich",
+        "de": "/de/jobs-im-zurich/client-consulente-affluent-montreux-ubs-zurich",
+        "fr": "/fr/trouver-emploi-zurich/client-consulente-affluent-montreux-ubs-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "cliente-associato-registrato-ubs-ticino-633ac5",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/cliente-associato-registrato-ubs-ticino-633ac5",
@@ -32927,7 +33000,7 @@
         {
           "query": "erzieher jobs lugano",
           "clicks": 0,
-          "impressions": 38
+          "impressions": 40
         },
         {
           "query": "pädagoge jobs lugano",
@@ -33025,7 +33098,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 94,
+      "totalImpressions": 96,
       "totalClicks": 0,
       "topQuery": "erzieher jobs lugano",
       "title": "Erzieher",
@@ -101223,10 +101296,10 @@
         "fr": "zusteller-in-pakete-post-kbvrmm"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-zugo/zusteller-in-pakete-post-kbvrmm",
-        "en": "/en/find-jobs-zug/zusteller-in-pakete-post-kbvrmm",
-        "de": "/de/jobs-in-zug/zusteller-in-pakete-post-kbvrmm",
-        "fr": "/fr/trouver-emploi-zoug/zusteller-in-pakete-post-kbvrmm"
+        "it": "/cerca-lavoro-lucerna/zusteller-in-pakete-post-kbvrmm",
+        "en": "/en/find-jobs-lucerne/zusteller-in-pakete-post-kbvrmm",
+        "de": "/de/jobs-in-luzern/zusteller-in-pakete-post-kbvrmm",
+        "fr": "/fr/trouver-emploi-lucerne/zusteller-in-pakete-post-kbvrmm"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",

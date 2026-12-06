@@ -18002,9 +18002,8 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "cheffe-de-rang-marriott-international-geneva",
-        "en": "cheffe-de-rang-marriott-international-geneva",
-        "de": "cheffe-de-rang-marriott-international-geneva",
+        "en": "chef-de-rang-marriott-geneva",
+        "it": "capo-cameriere-marriott-international-geneva",
         "fr": "cheffe-de-rang-marriott-international-geneva"
       },
       "localePaths": {
@@ -18013,12 +18012,13 @@
         "de": "/de/jobs-im-genf/cheffe-de-rang-marriott-international-geneva",
         "fr": "/fr/trouver-emploi-geneve/cheffe-de-rang-marriott-international-geneva"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://careers.marriott.com/chef-de-rang/job/p1-7798363-0",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },

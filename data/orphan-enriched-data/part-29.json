@@ -3271,12 +3271,12 @@
       },
       "queries": [
         {
-          "query": "apprendistato ticino 2026",
+          "query": "apprendistato ticino posti liberi",
           "clicks": 0,
-          "impressions": 13
+          "impressions": 14
         },
         {
-          "query": "apprendistato ticino posti liberi",
+          "query": "apprendistato ticino 2026",
           "clicks": 0,
           "impressions": 13
         },
@@ -3306,6 +3306,11 @@
           "impressions": 3
         },
         {
+          "query": "apprendistato svizzera per italiani",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
           "query": "posti apprendistato ticino",
           "clicks": 0,
           "impressions": 3
@@ -3316,7 +3321,7 @@
           "impressions": 2
         },
         {
-          "query": "apprendistato svizzera per italiani",
+          "query": "posti apprendistato ticino",
           "clicks": 0,
           "impressions": 2
         },
@@ -3364,16 +3369,11 @@
           "query": "in luzern",
           "clicks": 0,
           "impressions": 1
-        },
-        {
-          "query": "apprendista cameriere",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 92,
+      "totalImpressions": 95,
       "totalClicks": 2,
-      "topQuery": "apprendistato ticino 2026",
+      "topQuery": "apprendistato ticino posti liberi",
       "title": "Apprendistato",
       "titleByLocale": {
         "it": "",

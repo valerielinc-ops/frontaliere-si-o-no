@@ -4544,6 +4544,11 @@
       },
       "queries": [
         {
+          "query": "posti apprendistato ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
           "query": "tirocinio ticino",
           "clicks": 0,
           "impressions": 2
@@ -4584,11 +4589,6 @@
           "impressions": 1
         },
         {
-          "query": "posti apprendistato ticino",
-          "clicks": 0,
-          "impressions": 1
-        },
-        {
           "query": "praktikum bellinzona",
           "clicks": 0,
           "impressions": 1
@@ -4617,11 +4617,16 @@
           "query": "بلی",
           "clicks": 0,
           "impressions": 1
+        },
+        {
+          "query": "apprentices",
+          "clicks": 0,
+          "impressions": 1
         }
       ],
-      "totalImpressions": 16,
+      "totalImpressions": 18,
       "totalClicks": 1,
-      "topQuery": "tirocinio ticino",
+      "topQuery": "posti apprendistato ticino",
       "title": "Apprenticeships",
       "titleByLocale": {
         "it": "",
@@ -11339,15 +11344,15 @@
         {
           "query": "jobs bellinzona",
           "clicks": 0,
-          "impressions": 51
-        },
-        {
-          "query": "bestbezahlte jobs bellinzona",
-          "clicks": 0,
-          "impressions": 27
+          "impressions": 53
         },
         {
           "query": "nebenjobs bellinzona",
+          "clicks": 0,
+          "impressions": 29
+        },
+        {
+          "query": "bestbezahlte jobs bellinzona",
           "clicks": 0,
           "impressions": 27
         },
@@ -11397,7 +11402,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 135,
+      "totalImpressions": 139,
       "totalClicks": 0,
       "topQuery": "jobs bellinzona",
       "title": "bellinzona",
@@ -11663,12 +11668,12 @@
         {
           "query": "lavoro bellinzona",
           "clicks": 0,
-          "impressions": 29
+          "impressions": 30
         },
         {
           "query": "bellinzona lavoro",
           "clicks": 0,
-          "impressions": 19
+          "impressions": 20
         },
         {
           "query": "bellinzona offerte di lavoro",
@@ -11678,17 +11683,17 @@
         {
           "query": "agenzie lavoro bellinzona",
           "clicks": 0,
-          "impressions": 11
-        },
-        {
-          "query": "cerco lavoro a bellinzona",
-          "clicks": 0,
-          "impressions": 10
+          "impressions": 12
         },
         {
           "query": "offerte di lavoro a bellinzona",
           "clicks": 0,
-          "impressions": 10
+          "impressions": 12
+        },
+        {
+          "query": "cerco lavoro a bellinzona",
+          "clicks": 0,
+          "impressions": 11
         },
         {
           "query": "cerco lavoro bellinzona",
@@ -11701,14 +11706,14 @@
           "impressions": 7
         },
         {
-          "query": "posti vacanti bellinzona",
+          "query": "lavori bellinzona",
           "clicks": 0,
           "impressions": 7
         },
         {
-          "query": "lavori bellinzona",
+          "query": "posti vacanti bellinzona",
           "clicks": 0,
-          "impressions": 6
+          "impressions": 7
         },
         {
           "query": "lavorare a bellinzona",
@@ -11721,12 +11726,17 @@
           "impressions": 5
         },
         {
+          "query": "offerte di lavoro: bellinzona",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
           "query": "bellinzona svizzera lavoro",
           "clicks": 0,
           "impressions": 4
         },
         {
-          "query": "offerte di lavoro: bellinzona",
+          "query": "posti di lavoro bellinzona",
           "clicks": 0,
           "impressions": 4
         },
@@ -11741,17 +11751,12 @@
           "impressions": 3
         },
         {
-          "query": "posti di lavoro bellinzona",
-          "clicks": 0,
-          "impressions": 3
-        },
-        {
           "query": "agenzie di lavoro bellinzona",
           "clicks": 0,
           "impressions": 2
         }
       ],
-      "totalImpressions": 242,
+      "totalImpressions": 251,
       "totalClicks": 3,
       "topQuery": "offerte di lavoro bellinzona",
       "title": "bellinzona",
@@ -17375,6 +17380,68 @@
         "en": "/en/find-jobs-aargau/cibo-fornitore-patria-coop-genossenschaft-engelberg",
         "de": "/de/jobs-im-aargau/cibo-fornitore-patria-coop-genossenschaft-engelberg",
         "fr": "/fr/trouver-emploi-argovie/cibo-fornitore-patria-coop-genossenschaft-engelberg"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne",
+      "locale": "it",
+      "path": "/cerca-lavoro-berna/ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-berna/ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne/"
+      },
+      "queries": [
+        {
+          "query": "decathlon lavora con noi",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "decathlon svizzera lavora con noi",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 2,
+      "totalClicks": 0,
+      "topQuery": "decathlon lavora con noi",
+      "title": "Ciclo meccanico tecnico sportivo cdi welcome decathlon bienne",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne",
+        "en": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne",
+        "de": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne",
+        "fr": "ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-berna/ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne",
+        "en": "/en/find-jobs-bern/ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne",
+        "de": "/de/jobs-im-bern/ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne",
+        "fr": "/fr/trouver-emploi-berne/ciclo-meccanico-tecnico-e-sportivo-m-f-cdi-100-welcome-decathlon-bienne"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -53027,12 +53094,12 @@
         {
           "query": "aziende mendrisio che assumono",
           "clicks": 1,
-          "impressions": 18
+          "impressions": 20
         },
         {
           "query": "offerte lavoro mendrisio",
           "clicks": 1,
-          "impressions": 18
+          "impressions": 19
         },
         {
           "query": "\"das\" \"assicurazioni\" -\"5g\" -\"d.a.s.p.o.\" -\"f1\" -\"accise\" -\"casinò\" -\"e-das\" -\"fibra ottica\" -\"für\" -\"idrotecnica\" -\"monitoraggio sismico\" -\"nas\"",
@@ -53057,7 +53124,7 @@
         {
           "query": "offerte di lavoro mendrisio svizzera",
           "clicks": 0,
-          "impressions": 10
+          "impressions": 11
         },
         {
           "query": "lavoro in svizzera mendrisio",
@@ -53110,7 +53177,7 @@
           "impressions": 5
         }
       ],
-      "totalImpressions": 459,
+      "totalImpressions": 466,
       "totalClicks": 7,
       "topQuery": "offerte di lavoro mendrisio negli ultimi 3 giorni",
       "title": "mendrisio",
@@ -95330,10 +95397,10 @@
         "fr": "zusteller-in-briefe-und-pakete-post-10"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-soletta/zusteller-in-briefe-und-pakete-post-10",
-        "en": "/en/find-jobs-solothurn/zusteller-in-briefe-und-pakete-post-10",
-        "de": "/de/jobs-in-solothurn/zusteller-in-briefe-und-pakete-post-10",
-        "fr": "/fr/trouver-emploi-soleure/zusteller-in-briefe-und-pakete-post-10"
+        "it": "/cerca-lavoro-lucerna/zusteller-in-briefe-und-pakete-post-10",
+        "en": "/en/find-jobs-lucerne/zusteller-in-briefe-und-pakete-post-10",
+        "de": "/de/jobs-in-luzern/zusteller-in-briefe-und-pakete-post-10",
+        "fr": "/fr/trouver-emploi-lucerne/zusteller-in-briefe-und-pakete-post-10"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
