@@ -2058,12 +2058,12 @@
     },
     {
       "id": "hfr-hopital-fribourgeois-887023040382",
-      "slug": "medecin-adjoint-e-hopital-fribourgeois-hfr-fribourg",
+      "slug": "assistente-medico-hopital-fribourgeois-hfr-fribourg-switzerland",
       "slugByLocale": {
         "fr": "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg",
-        "it": "medecin-adjoint-e-hopital-fribourgeois-hfr-fribourg",
-        "en": "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg",
-        "de": "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+        "it": "assistente-medico-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "en": "assistant-physician-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "de": "assistenzarzt-hopital-fribourgeois-hfr-fribourg-switzerland"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
@@ -2113,11 +2113,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg",
+          "medecin-adjoint-e-hopital-fribourgeois-hfr-fribourg"
+        ],
+        "en": [
+          "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
           "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg"
         ]
       },
       "previousSlugs": [
-        "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg"
+        "medecin-adjoint-e-hfr-hopital-fribourgeois-fribourg",
+        "medecin-adjoint-e-hopital-fribourgeois-hfr-fribourg"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,

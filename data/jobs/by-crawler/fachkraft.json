@@ -310902,8 +310902,8 @@
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-und-werkstatt-willisau-luzern-fachkraft-ch",
         "it": "metallbauer-in-per-montage-e-werkstatt-fachkraft-ch-gmbh-willisau",
-        "en": "metallbauer-in-per-montage-e-werkstatt-fachkraft-ch-gmbh-willisau",
-        "fr": "metallbauer-in-per-montage-e-werkstatt-fachkraft-ch-gmbh-willisau"
+        "en": "metalworker-for-assembly-and-workshop-fachkraft-ch-gmbh-willisau-luzern",
+        "fr": "constructeur-trice-metallique-pour-le-montage-et-l-atelier-fachkraft-ch-gmbh-willisau"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -310961,14 +310961,16 @@
         ],
         "en": [
           "metalworker-for-assembly-and-workshop-fachkraft-ch-gmbh-willisau",
-          "metallbauer-in-fur-montage-und-werkstatt-willisau-luzern-fachkraft-ch"
+          "metallbauer-in-fur-montage-und-werkstatt-willisau-luzern-fachkraft-ch",
+          "metallbauer-in-per-montage-e-werkstatt-fachkraft-ch-gmbh-willisau"
         ],
         "de": [
           "metallbauer-in-fur-montage-und-werkstatt-fachkraft-ch-gmbh-willisau"
         ],
         "fr": [
           "constructeur-constructrice-de-metaux-pour-le-montage-et-l-atelier-fachkraft-ch-gmbh-willisau",
-          "metallbauer-in-fur-montage-und-werkstatt-willisau-luzern-fachkraft-ch"
+          "metallbauer-in-fur-montage-und-werkstatt-willisau-luzern-fachkraft-ch",
+          "metallbauer-in-per-montage-e-werkstatt-fachkraft-ch-gmbh-willisau"
         ]
       },
       "salaryMin": 69500,
@@ -310993,10 +310995,10 @@
     },
     {
       "id": "fachkraft-c73a252f1e71",
-      "slug": "metallbauer-in-per-montage-e-service-fachkraft-ch-gmbh-luzern",
+      "slug": "carpentiere-a-metallico-a-per-montaggio-e-assistenza-fachkraft-ch-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "metallbauer-in-fur-montage-und-service-luzern-luzern-fachkraft-ch",
-        "it": "metallbauer-in-per-montage-e-service-fachkraft-ch-gmbh-luzern",
+        "it": "carpentiere-a-metallico-a-per-montaggio-e-assistenza-fachkraft-ch-gmbh-luzern-luzern",
         "en": "metallbauer-in-fur-montage-und-service-luzern-luzern-fachkraft-ch",
         "fr": "metallbauer-in-fur-montage-und-service-luzern-luzern-fachkraft-ch"
       },
@@ -311047,13 +311049,13 @@
         "metalworker-for-installation-and-service-fachkraft-ch-gmbh-luzern-luzern",
         "metallier-metalliere-en-montage-et-service-fachkraft-ch-gmbh-luzern-luzern",
         "metallista-per-montaggio-e-assistenza-fachkraft-ch-gmbh-luzern",
-        "carpentiere-a-metallico-a-per-montaggio-e-assistenza-fachkraft-ch-gmbh-luzern-luzern"
+        "metallbauer-in-per-montage-e-service-fachkraft-ch-gmbh-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "metallista-per-montaggio-e-assistenza-fachkraft-ch-gmbh-luzern",
-          "carpentiere-a-metallico-a-per-montaggio-e-assistenza-fachkraft-ch-gmbh-luzern-luzern",
-          "metallbauer-in-fur-montage-und-service-luzern-luzern-fachkraft-ch"
+          "metallbauer-in-fur-montage-und-service-luzern-luzern-fachkraft-ch",
+          "metallbauer-in-per-montage-e-service-fachkraft-ch-gmbh-luzern"
         ],
         "en": [
           "metalworker-for-installation-and-service-fachkraft-ch-gmbh-luzern-luzern"
@@ -311342,12 +311344,12 @@
     },
     {
       "id": "fachkraft-03bda0d392a3",
-      "slug": "gartner-in-afp-per-vielseitige-gartenarbeiten-fachkraft-ch-gmbh-luzern",
+      "slug": "giardiniere-a-eba-per-lavori-di-giardinaggio-versatili-fachkraft-ch-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch",
-        "it": "gartner-in-afp-per-vielseitige-gartenarbeiten-fachkraft-ch-gmbh-luzern",
-        "en": "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch",
-        "fr": "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch"
+        "it": "giardiniere-a-eba-per-lavori-di-giardinaggio-versatili-fachkraft-ch-gmbh-luzern-luzern",
+        "en": "gardener-eba-for-a-variety-of-gardening-work-fachkraft-ch-gmbh-luzern-luzern",
+        "fr": "jardinier-iere-afp-pour-des-travaux-varies-de-jardinage-fachkraft-ch-gmbh-luzern-luzern"
       },
       "company": "fachkraft.ch GmbH",
       "companyKey": "fachkraft",
@@ -311396,18 +311398,22 @@
         "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch",
         "giardiniere-a-cfp-per-lavori-di-giardinaggio-diversificati-fachkraft-ch-gmbh-luzern-luzern",
         "gardener-with-an-eba-federal-certificate-of-proficiency-for-a-wide-range-of-gardening-work-fachkraft-ch-gmbh-luzern",
-        "jardinier-jardiniere-afp-pour-des-travaux-de-jardinage-varies-fachkraft-ch-gmbh-luzern-luzern"
+        "jardinier-jardiniere-afp-pour-des-travaux-de-jardinage-varies-fachkraft-ch-gmbh-luzern-luzern",
+        "gartner-in-afp-per-vielseitige-gartenarbeiten-fachkraft-ch-gmbh-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "giardiniere-a-cfp-per-lavori-di-giardinaggio-diversificati-fachkraft-ch-gmbh-luzern-luzern",
-          "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch"
+          "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch",
+          "gartner-in-afp-per-vielseitige-gartenarbeiten-fachkraft-ch-gmbh-luzern"
         ],
         "en": [
-          "gardener-with-an-eba-federal-certificate-of-proficiency-for-a-wide-range-of-gardening-work-fachkraft-ch-gmbh-luzern"
+          "gardener-with-an-eba-federal-certificate-of-proficiency-for-a-wide-range-of-gardening-work-fachkraft-ch-gmbh-luzern",
+          "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch"
         ],
         "fr": [
-          "jardinier-jardiniere-afp-pour-des-travaux-de-jardinage-varies-fachkraft-ch-gmbh-luzern-luzern"
+          "jardinier-jardiniere-afp-pour-des-travaux-de-jardinage-varies-fachkraft-ch-gmbh-luzern-luzern",
+          "gartner-in-eba-fur-vielseitige-gartenarbeiten-luzern-luzern-fachkraft-ch"
         ]
       },
       "salaryMin": 69500,
@@ -311660,10 +311666,10 @@
     },
     {
       "id": "fachkraft-986fc0ad5bda",
-      "slug": "automatiker-in-per-montage-e-inbetriebnahme-fachkraft-ch-gmbh-luzern",
+      "slug": "tecnico-a-in-automazione-per-montaggio-e-messa-in-servizio-fachkraft-ch-gmbh-luzern-luzern",
       "slugByLocale": {
         "de": "automatiker-in-fur-montage-und-inbetriebnahme-luzern-luzern-fachkraft-ch",
-        "it": "automatiker-in-per-montage-e-inbetriebnahme-fachkraft-ch-gmbh-luzern",
+        "it": "tecnico-a-in-automazione-per-montaggio-e-messa-in-servizio-fachkraft-ch-gmbh-luzern-luzern",
         "en": "automatiker-in-fur-montage-und-inbetriebnahme-luzern-luzern-fachkraft-ch",
         "fr": "automatiker-in-fur-montage-und-inbetriebnahme-luzern-luzern-fachkraft-ch"
       },
@@ -311715,13 +311721,15 @@
         "tecnico-a-dell-automazione-per-il-montaggio-e-la-messa-in-servizio-fachkraft-ch-gmbh-luzern-luzern",
         "automation-technician-for-assembly-and-commissioning-fachkraft-ch-gmbh-luzern-luzern",
         "automaticien-ne-pour-le-montage-et-la-mise-en-service-fachkraft-ch-gmbh-luzern-luzern",
-        "tecnico-a-automatista-per-montaggio-e-messa-in-servizio-fachkraft-ch-gmbh-luzern-luzern"
+        "tecnico-a-automatista-per-montaggio-e-messa-in-servizio-fachkraft-ch-gmbh-luzern-luzern",
+        "automatiker-in-per-montage-e-inbetriebnahme-fachkraft-ch-gmbh-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "tecnico-a-dell-automazione-per-il-montaggio-e-la-messa-in-servizio-fachkraft-ch-gmbh-luzern-luzern",
           "tecnico-a-automatista-per-montaggio-e-messa-in-servizio-fachkraft-ch-gmbh-luzern-luzern",
-          "automatiker-in-fur-montage-und-inbetriebnahme-luzern-luzern-fachkraft-ch"
+          "automatiker-in-fur-montage-und-inbetriebnahme-luzern-luzern-fachkraft-ch",
+          "automatiker-in-per-montage-e-inbetriebnahme-fachkraft-ch-gmbh-luzern"
         ],
         "en": [
           "automation-technician-for-assembly-and-commissioning-fachkraft-ch-gmbh-luzern-luzern"

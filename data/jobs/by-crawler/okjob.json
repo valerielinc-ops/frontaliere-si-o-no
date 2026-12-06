@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-1c8c086c3721",
-      "slug": "project-manager-in-technical-sales-support-3d-mid-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c",
+      "slug": "project-manager-e-supporto-alle-vendite-tecniche-3d-mid-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c",
       "slugByLocale": {
         "de": "project-manager-in-technical-sales-support-3d-mid-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c",
-        "it": "project-manager-in-technical-sales-support-3d-mid-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c",
+        "it": "project-manager-e-supporto-alle-vendite-tecniche-3d-mid-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c",
         "en": "project-manager-in-technical-sales-support-3d-mid-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c",
-        "fr": "project-manager-in-technical-sales-support-3d-mid-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c"
+        "fr": "chef-fe-de-projet-et-soutien-technique-aux-ventes-3d-mid-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-1c8c086c"
       },
       "slugDisambiguator": "1c8c086c",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -74,7 +74,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T22:15:39.502Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T22:15:39.502Z"
+      "firstSeenAt": "2026-12-05T22:15:39.502Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "project-manager-in-technical-sales-support-3d-mid-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c"
+        ],
+        "fr": [
+          "project-manager-in-technical-sales-support-3d-mid-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-1c8c086c"
+        ]
+      }
     },
     {
       "id": "okjob-e3b4315846c3",
@@ -83,7 +91,7 @@
         "de": "kundenberater-in-contact-service-center-inbound-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-e3b43158",
         "it": "kundenberater-in-contact-service-center-inbound-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-e3b43158",
         "en": "kundenberater-in-contact-service-center-inbound-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-e3b43158",
-        "fr": "kundenberater-in-contact-service-center-inbound-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-e3b43158"
+        "fr": "conseiller-ere-clientele-au-centre-de-service-telephonique-appels-entrants-100-h-f-d-ok-job-sa-succursale-di-e3b43158"
       },
       "slugDisambiguator": "e3b43158",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -146,16 +154,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T22:15:39.501Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T22:15:39.501Z"
+      "firstSeenAt": "2026-12-05T22:15:39.501Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "kundenberater-in-contact-service-center-inbound-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-e3b43158"
+        ]
+      }
     },
     {
       "id": "okjob-3ed3a612ed1e",
-      "slug": "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612",
+      "slug": "tecnico-a-galvanico-a-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612",
       "slugByLocale": {
         "de": "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612",
-        "it": "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612",
-        "en": "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612",
-        "fr": "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612"
+        "it": "tecnico-a-galvanico-a-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612",
+        "en": "electroplating-technician-100-m-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612",
+        "fr": "technicien-ne-en-galvanoplastie-100-h-f-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612"
       },
       "slugDisambiguator": "3ed3a612",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -218,7 +231,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T22:15:39.500Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T22:15:39.500Z"
+      "firstSeenAt": "2026-12-05T22:15:39.500Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612"
+        ],
+        "en": [
+          "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612"
+        ],
+        "fr": [
+          "galvanotechniker-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-2501-bienne-3ed3a612"
+        ]
+      }
     },
     {
       "id": "okjob-56ff36466dbd",

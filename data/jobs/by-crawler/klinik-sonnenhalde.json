@@ -1451,12 +1451,12 @@
     },
     {
       "id": "klinik-sonnenhalde-8bc4f13fc79d",
-      "slug": "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen",
+      "slug": "formatore-trice-professionale-infermiere-a-diplomato-a-hf-fh-tk-angst-klinik-sonnenhalde-riehen",
       "slugByLocale": {
         "de": "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen",
-        "it": "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen",
-        "en": "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen",
-        "fr": "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen"
+        "it": "formatore-trice-professionale-infermiere-a-diplomato-a-hf-fh-tk-angst-klinik-sonnenhalde-riehen",
+        "en": "vocational-trainer-qualified-nursing-professional-hf-fh-tk-angst-klinik-sonnenhalde-riehen",
+        "fr": "formateur-trice-professionnel-le-personnel-infirmier-diplome-es-hes-tk-angst-klinik-sonnenhalde-riehen"
       },
       "company": "Klinik Sonnenhalde",
       "companyKey": "klinik-sonnenhalde",
@@ -1519,7 +1519,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:59:39.528Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-05T21:59:39.528Z"
+      "firstSeenAt": "2026-12-05T21:59:39.528Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen"
+        ],
+        "en": [
+          "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen"
+        ],
+        "fr": [
+          "berufsbildner-in-dipl-pflegefachperson-hf-fh-tk-angst-klinik-sonnenhalde-riehen"
+        ]
+      }
     },
     {
       "id": "klinik-sonnenhalde-b3fe494a5c4f",

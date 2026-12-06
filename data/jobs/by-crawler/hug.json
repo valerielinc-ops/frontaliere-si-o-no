@@ -2188,7 +2188,7 @@
       "slugByLocale": {
         "it": "laborant-ou-laborantine-100-hug-geneve",
         "en": "laborant-ou-laborantine-100-hug-geneve",
-        "de": "laborant-ou-laborantine-100-hug-geneve",
+        "de": "laborant-oder-ernwaca-100-hug-geneve",
         "fr": "laborant-ou-laborantine-100-hug-geneve"
       },
       "company": "HUG",
@@ -2250,7 +2250,12 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:15:14.924Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "de": [
+          "laborant-ou-laborantine-100-hug-geneve"
+        ]
+      }
     },
     {
       "id": "hug-1a5548656fd1",

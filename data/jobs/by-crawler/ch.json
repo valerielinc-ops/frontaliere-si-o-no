@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "ch-e734ee1b6178",
-      "slug": "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt",
+      "slug": "consulente-pensionistico-vbv-certified-sviluppo-degli-asset-global-sana-convit-central-gmbh-niederglatt-switzerland",
       "slugByLocale": {
         "de": "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-convit-central-gmbh-niederglatt",
-        "it": "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt",
-        "en": "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt",
-        "fr": "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt"
+        "it": "consulente-pensionistico-vbv-certified-sviluppo-degli-asset-global-sana-convit-central-gmbh-niederglatt-switzerland",
+        "en": "pension-advisor-vbv-certified-asset-development-global-sana-convit-central-gmbh-niederglatt-switzerland",
+        "fr": "conseiller-en-pensions-certifie-vbv-developpement-d-actifs-global-sana-convit-central-gmbh-niederglatt-switzerland"
       },
       "company": "Global Sana",
       "companyKey": "ch",
@@ -56,11 +56,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-convit-central-gmbh-niederglatt"
+          "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-convit-central-gmbh-niederglatt",
+          "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt"
+        ],
+        "en": [
+          "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt"
+        ],
+        "fr": [
+          "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt"
         ]
       },
       "previousSlugs": [
-        "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-convit-central-gmbh-niederglatt"
+        "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-convit-central-gmbh-niederglatt",
+        "vorsorgeberater-vbv-zertifiziert-vermogensaufbau-global-sana-niederglatt"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,

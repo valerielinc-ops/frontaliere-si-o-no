@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "seco-jobroom-035630ad-12db-49f3-94ee-8894d70542c4",
-      "slug": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-035630ad",
+      "slug": "elettricista-elettricista-per-il-canton-vallese-moreno-placements-monthey-035630ad",
       "slugByLocale": {
         "fr": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-035630ad",
-        "it": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-035630ad",
+        "it": "elettricista-elettricista-per-il-canton-vallese-moreno-placements-monthey-035630ad",
         "en": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-035630ad",
-        "de": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-035630ad"
+        "de": "elektriker-elektriker-fur-den-kanton-wallis-moreno-placements-monthey-035630ad"
       },
       "slugDisambiguator": "035630ad",
       "company": "Moreno Placements",
@@ -75,16 +75,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-035630ad"
+        ],
+        "de": [
+          "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-035630ad"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0d2064ca-eb4f-4a71-a888-068dfbb2b8c2",
-      "slug": "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-leteam-0d2064ca",
+      "slug": "saldatore-saldatrice-di-alluminio-certificato-a-iso-9606-2-m-f-d-100-2027-leteam-ressources-humaines-martigny-0d2064ca",
       "slugByLocale": {
         "fr": "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-leteam-0d2064ca",
-        "it": "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-leteam-0d2064ca",
+        "it": "saldatore-saldatrice-di-alluminio-certificato-a-iso-9606-2-m-f-d-100-2027-leteam-ressources-humaines-martigny-0d2064ca",
         "en": "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-leteam-0d2064ca",
-        "de": "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-leteam-0d2064ca"
+        "de": "schwei-er-zertifizierter-aluminiumschwei-er-iso-9606-2-m-w-d-100-2027-leteam-ressources-humaines-martigny-0d2064ca"
       },
       "slugDisambiguator": "0d2064ca",
       "company": "leteam ressources humaines",
@@ -149,16 +157,24 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-leteam-0d2064ca"
+        ],
+        "de": [
+          "soudeur-soudeuse-aluminium-certifie-e-iso-9606-2-h-f-d-100-2027-leteam-0d2064ca"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-2157531e-5e5c-4fac-a79c-0d5dba49418c",
-      "slug": "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e",
+      "slug": "meccanico-meccanica-di-mezzi-pesanti-m-f-d-100-leteam-ressources-humaines-martigny-2157531e",
       "slugByLocale": {
         "fr": "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e",
-        "it": "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e",
-        "en": "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e",
-        "de": "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e"
+        "it": "meccanico-meccanica-di-mezzi-pesanti-m-f-d-100-leteam-ressources-humaines-martigny-2157531e",
+        "en": "mechanic-heavy-duty-mechanic-m-f-d-100-leteam-ressources-humaines-martigny-2157531e",
+        "de": "mechaniker-schwerlastmechaniker-m-w-d-100-leteam-ressources-humaines-martigny-2157531e"
       },
       "slugDisambiguator": "2157531e",
       "company": "leteam ressources humaines",
@@ -223,7 +239,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e"
+        ],
+        "en": [
+          "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e"
+        ],
+        "de": [
+          "mecanicien-mecanicienne-poids-lourds-h-f-d-100-leteam-ressources-humaines-2157531e"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-2baed8f6-aef1-4cac-bdce-d0f35f96c5ee",
@@ -401,12 +428,12 @@
     },
     {
       "id": "seco-jobroom-37359e03-1bdf-4ca7-a1d7-9bbb128d6edb",
-      "slug": "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "construction-manager-edilizia-costruzione-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-37359e03",
       "slugByLocale": {
         "de": "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03",
-        "it": "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03",
-        "fr": "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03"
+        "it": "construction-manager-edilizia-costruzione-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-37359e03",
+        "en": "construction-manager-building-construction-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-37359e03",
+        "fr": "gestionnaire-de-construction-construction-de-batiments-h-f-d-100-muntener-thomas-personal-und-37359e03"
       },
       "slugDisambiguator": "37359e03",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -456,11 +483,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03",
+          "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03"
+        ],
+        "fr": [
           "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03"
         ]
       },
       "previousSlugs": [
-        "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03"
+        "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-37359e03",
+        "bauleiter-hochbau-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
       ],
       "salaryMin": 70000,
       "salaryMax": 89000,
@@ -479,16 +514,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-4028d211-3fcb-4b3c-a287-3681a01219e4",
-      "slug": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-4028d211",
+      "slug": "elettricista-elettricista-per-il-canton-vallese-moreno-placements-sierre-4028d211",
       "slugByLocale": {
         "fr": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-4028d211",
-        "it": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-4028d211",
+        "it": "elettricista-elettricista-per-il-canton-vallese-moreno-placements-sierre-4028d211",
         "en": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-4028d211",
-        "de": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-4028d211"
+        "de": "elektriker-elektriker-fur-den-kanton-wallis-moreno-placements-sierre-4028d211"
       },
       "slugDisambiguator": "4028d211",
       "company": "Moreno Placements",
@@ -553,7 +588,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-4028d211"
+        ],
+        "de": [
+          "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-4028d211"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-5617df60-8a9d-4921-aba9-d599f13c67ce",
@@ -647,8 +690,8 @@
       "slugByLocale": {
         "de": "elektroinstallateur-als-bauleiter-m-w-d-muntener-thomaspersonal-und-57ce7a3f",
         "it": "installatore-trice-elettrico-a-come-bauleiter-m-w-d-muntener-thomaspersonal-und-unternehmensberatung-ag-chur",
-        "en": "elektroinstallateur-als-bauleiter-m-w-d-muntener-thomaspersonal-und-57ce7a3f",
-        "fr": "elektroinstallateur-als-bauleiter-m-w-d-muntener-thomaspersonal-und-57ce7a3f"
+        "en": "electrical-installer-as-construction-manager-m-f-d-muntener-thomaspersonal-und-unternehmensberatung-ag-chur-57ce7a3f",
+        "fr": "installation-electrique-comme-gestionnaire-de-construction-h-f-d-muntener-thomaspersonal-und-57ce7a3f"
       },
       "slugDisambiguator": "57ce7a3f",
       "company": "Müntener & ThomasPersonal- und Unternehmensberatung AG",
@@ -699,6 +742,12 @@
       "previousSlugsByLocale": {
         "it": [
           "elektroinstallateur-als-bauleiter-m-w-d-muntener-thomaspersonal-und-57ce7a3f"
+        ],
+        "en": [
+          "elektroinstallateur-als-bauleiter-m-w-d-muntener-thomaspersonal-und-57ce7a3f"
+        ],
+        "fr": [
+          "elektroinstallateur-als-bauleiter-m-w-d-muntener-thomaspersonal-und-57ce7a3f"
         ]
       },
       "previousSlugs": [
@@ -721,16 +770,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-6d3ea14d-5c21-42ea-9619-fdcf82f869aa",
-      "slug": "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz",
+      "slug": "automazione-tecnica-m-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-6d3ea14d",
       "slugByLocale": {
         "de": "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d",
-        "it": "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz",
-        "en": "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d",
-        "fr": "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d"
+        "it": "automazione-tecnica-m-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-6d3ea14d",
+        "en": "technician-automation-m-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-6d3ea14d",
+        "fr": "technicien-automatisation-h-f-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz-6d3ea14d"
       },
       "slugDisambiguator": "6d3ea14d",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -780,11 +829,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d",
+          "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz"
+        ],
+        "en": [
+          "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d"
+        ],
+        "fr": [
           "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d"
         ]
       },
       "previousSlugs": [
-        "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d"
+        "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-6d3ea14d",
+        "techniker-automation-m-w-d-muntener-thomas-personal-und-unternehmensberatung-ag-untervaz"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -803,7 +860,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-75cb9d9d-7112-4ff7-adfa-1c8c1fc0c0a6",
@@ -895,12 +952,12 @@
     },
     {
       "id": "seco-jobroom-8a9f8beb-ba43-4012-86d6-55d2fcbafb49",
-      "slug": "schreiner-o-monteur-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix",
+      "slug": "falegname-o-montatore-m-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix-8a9f8beb",
       "slugByLocale": {
         "de": "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb",
-        "it": "schreiner-o-monteur-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix",
-        "en": "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb",
-        "fr": "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb"
+        "it": "falegname-o-montatore-m-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix-8a9f8beb",
+        "en": "carpenter-or-installer-m-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix-8a9f8beb",
+        "fr": "charpentier-ou-installateur-h-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix-8a9f8beb"
       },
       "slugDisambiguator": "8a9f8beb",
       "company": "Müntener & ThomasPersonal- und Unternehmensberatung AG",
@@ -950,11 +1007,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb",
+          "schreiner-o-monteur-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix"
+        ],
+        "en": [
+          "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb"
+        ],
+        "fr": [
           "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb"
         ]
       },
       "previousSlugs": [
-        "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb"
+        "schreiner-oder-monteur-m-w-d-100-muntener-thomaspersonal-und-8a9f8beb",
+        "schreiner-o-monteur-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-malix"
       ],
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -973,16 +1038,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-906ad8ae-05bd-4021-8fe4-6d993cd43cbd",
-      "slug": "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-landquart",
+      "slug": "project-manager-nella-costruzione-di-legno-m-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-906ad8ae",
       "slugByLocale": {
         "de": "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae",
-        "it": "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-landquart",
-        "en": "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae",
-        "fr": "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae"
+        "it": "project-manager-nella-costruzione-di-legno-m-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-906ad8ae",
+        "en": "project-manager-in-timber-construction-m-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-landquart-906ad8ae",
+        "fr": "chef-de-projet-dans-la-construction-de-bois-h-f-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-906ad8ae"
       },
       "slugDisambiguator": "906ad8ae",
       "company": "Müntener & ThomasPersonal- und Unternehmensberatung AG",
@@ -1032,11 +1097,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae",
+          "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-landquart"
+        ],
+        "en": [
+          "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae"
+        ],
+        "fr": [
           "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae"
         ]
       },
       "previousSlugs": [
-        "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae"
+        "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-906ad8ae",
+        "projektleiter-im-holzbau-m-w-d-100-muntener-thomaspersonal-und-unternehmensberatung-ag-landquart"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -1055,16 +1128,16 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-906ea48f-2d09-4b2b-a56f-7058ecbcc99f",
-      "slug": "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
+      "slug": "architetto-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f",
       "slugByLocale": {
         "de": "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f",
-        "it": "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur",
-        "en": "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f",
-        "fr": "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f"
+        "it": "architetto-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f",
+        "en": "architect-m-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f",
+        "fr": "architecte-h-f-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f"
       },
       "slugDisambiguator": "906ea48f",
       "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
@@ -1114,11 +1187,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f",
+          "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
+        ],
+        "en": [
+          "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f"
+        ],
+        "fr": [
           "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f"
         ]
       },
       "previousSlugs": [
-        "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f"
+        "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur-906ea48f",
+        "architekt-m-w-d-100-muntener-thomas-personal-und-unternehmensberatung-ag-chur"
       ],
       "salaryMin": 57500,
       "salaryMax": 87000,
@@ -1137,13 +1218,13 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-986f928e-df8c-4ca9-aa15-a9014363ef51",
-      "slug": "bar-supervisor-m-w-d-tschuggen-collection-ag-ascona-986f928e",
+      "slug": "bar-supervisore-m-w-d-tschuggen-collection-ag-ascona-986f928e",
       "slugByLocale": {
-        "it": "bar-supervisor-m-w-d-tschuggen-collection-ag-ascona-986f928e",
+        "it": "bar-supervisore-m-w-d-tschuggen-collection-ag-ascona-986f928e",
         "en": "bar-supervisor-m-w-d-tschuggen-collection-ag-ascona-986f928e",
         "de": "bar-supervisor-m-w-d-tschuggen-collection-ag-ascona-986f928e",
         "fr": "bar-superviseur-m-w-d-tschuggen-collection-ag-ascona-986f928e"
@@ -1197,6 +1278,9 @@
       "previousSlugsByLocale": {
         "fr": [
           "bar-supervisor-m-w-d-tschuggen-collection-ag-ascona-986f928e"
+        ],
+        "it": [
+          "bar-supervisor-m-w-d-tschuggen-collection-ag-ascona-986f928e"
         ]
       },
       "previousSlugs": [
@@ -1219,16 +1303,16 @@
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-05T10:11:23.135Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-9ecc7101-5716-4c5c-a01e-3372a0ea2576",
-      "slug": "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101",
+      "slug": "paesaggista-realizzazione-polivalente-m-f-d-100-2027-leteam-ressources-humaines-martigny-9ecc7101",
       "slugByLocale": {
         "fr": "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101",
-        "it": "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101",
-        "en": "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101",
-        "de": "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101"
+        "it": "paesaggista-realizzazione-polivalente-m-f-d-100-2027-leteam-ressources-humaines-martigny-9ecc7101",
+        "en": "landscape-designer-creation-versatile-versatile-m-f-d-100-2027-leteam-ressources-humaines-martigny-9ecc7101",
+        "de": "landschaft-designer-kreation-vielseitig-vielseitig-m-w-d-100-2027-leteam-ressources-humaines-martigny-9ecc7101"
       },
       "slugDisambiguator": "9ecc7101",
       "company": "leteam ressources humaines",
@@ -1293,7 +1377,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101"
+        ],
+        "en": [
+          "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101"
+        ],
+        "de": [
+          "paysagiste-creation-polyvalent-polyvalente-h-f-d-100-2027-leteam-ressources-9ecc7101"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-b007a5c1-f0c3-4615-b58d-963d85ffa6b1",
@@ -1385,12 +1480,12 @@
     },
     {
       "id": "seco-jobroom-c42139f5-611c-4db7-a77b-a58675d0b208",
-      "slug": "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5",
+      "slug": "industrializzazione-e-processi-produttivi-tecnici-m-f-d-muntener-thomaspersonal-und-unternehmensberatung-ag-c42139f5",
       "slugByLocale": {
         "de": "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5",
-        "it": "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5",
-        "en": "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5",
-        "fr": "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5"
+        "it": "industrializzazione-e-processi-produttivi-tecnici-m-f-d-muntener-thomaspersonal-und-unternehmensberatung-ag-c42139f5",
+        "en": "technician-industrialization-production-processes-m-f-d-muntener-thomaspersonal-und-unternehmensberatung-ag-c42139f5",
+        "fr": "technicien-industrialisation-et-procedes-de-production-h-f-d-muntener-thomaspersonal-und-unternehmensberatung-c42139f5"
       },
       "slugDisambiguator": "c42139f5",
       "company": "Müntener & ThomasPersonal- und Unternehmensberatung AG",
@@ -1455,16 +1550,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5"
+        ],
+        "en": [
+          "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5"
+        ],
+        "fr": [
+          "techniker-industrialisierung-produktionsprozesse-m-w-d-muntener-thomaspersonal-c42139f5"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-d959c127-a0cb-4f1f-8db4-85d1a8648074",
-      "slug": "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127",
+      "slug": "caposquadra-ponteggi-m-f-d-100-2027-leteam-ressources-humaines-martigny-d959c127",
       "slugByLocale": {
         "fr": "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127",
-        "it": "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127",
-        "en": "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127",
-        "de": "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127"
+        "it": "caposquadra-ponteggi-m-f-d-100-2027-leteam-ressources-humaines-martigny-d959c127",
+        "en": "chief-team-leader-scaffolding-m-f-d-100-2027-leteam-ressources-humaines-martigny-d959c127",
+        "de": "chef-teamleiter-gerust-m-w-d-100-2027-leteam-ressources-humaines-martigny-d959c127"
       },
       "slugDisambiguator": "d959c127",
       "company": "leteam ressources humaines",
@@ -1529,16 +1635,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127"
+        ],
+        "en": [
+          "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127"
+        ],
+        "de": [
+          "chef-cheffe-d-equipe-echafaudage-h-f-d-100-2027-leteam-ressources-humaines-d959c127"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-e8a4f4dc-4352-4f22-b610-0d119cd4ff3d",
-      "slug": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-e8a4f4dc",
+      "slug": "elettricista-elettricista-per-il-canton-vallese-moreno-placements-martigny-e8a4f4dc",
       "slugByLocale": {
         "fr": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-e8a4f4dc",
-        "it": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-e8a4f4dc",
+        "it": "elettricista-elettricista-per-il-canton-vallese-moreno-placements-martigny-e8a4f4dc",
         "en": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-e8a4f4dc",
-        "de": "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-e8a4f4dc"
+        "de": "elektriker-elektriker-fur-den-kanton-wallis-moreno-placements-martigny-e8a4f4dc"
       },
       "slugDisambiguator": "e8a4f4dc",
       "company": "Moreno Placements",
@@ -1603,7 +1720,15 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-e8a4f4dc"
+        ],
+        "de": [
+          "electricien-electricienne-pour-la-region-du-canton-du-valais-moreno-placements-e8a4f4dc"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-eb078d6a-5a03-4d1d-af2e-fb1c18c128fa",
@@ -3232,7 +3357,7 @@
         "de": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd",
         "it": "appena-possibile-reporting-finanziario-senior-accountant-m-f-d-michael-page-chur-728b27fd",
         "en": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd",
-        "fr": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd"
+        "fr": "des-que-possible-comptable-senior-en-reporting-financier-h-f-d-michael-page-chur-728b27fd"
       },
       "slugDisambiguator": "728b27fd",
       "company": "Michael Page",
@@ -3300,6 +3425,9 @@
       "retranslationAttempts": 1,
       "previousSlugsByLocale": {
         "it": [
+          "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd"
+        ],
+        "fr": [
           "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd"
         ]
       }
@@ -60918,12 +61046,12 @@
     },
     {
       "id": "seco-jobroom-c79011c0-3c71-482a-9a8b-dc470d3170b8",
-      "slug": "vendeur-caissier-societe-cooperative-migros-valais-crans-montana",
+      "slug": "venditore-di-cassa-societe-cooperative-migros-valais-crans-montana-c79011c0",
       "slugByLocale": {
         "fr": "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0",
-        "it": "vendeur-caissier-societe-cooperative-migros-valais-crans-montana",
-        "en": "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0",
-        "de": "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0"
+        "it": "venditore-di-cassa-societe-cooperative-migros-valais-crans-montana-c79011c0",
+        "en": "cashier-seller-societe-cooperative-migros-valais-crans-montana-c79011c0",
+        "de": "kassenverkaufer-societe-cooperative-migros-valais-crans-montana-c79011c0"
       },
       "slugDisambiguator": "c79011c0",
       "company": "Société coopérative Migros Valais",
@@ -60975,11 +61103,19 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0",
+          "vendeur-caissier-societe-cooperative-migros-valais-crans-montana"
+        ],
+        "en": [
+          "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0"
+        ],
+        "de": [
           "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0"
         ]
       },
       "previousSlugs": [
-        "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0"
+        "vendeur-caissier-societe-cooperative-migros-valais-crans-montana-c79011c0",
+        "vendeur-caissier-societe-cooperative-migros-valais-crans-montana"
       ],
       "salaryMin": 72000,
       "salaryMax": 111000,
@@ -60997,7 +61133,7 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T21:57:08.168Z",
-      "translationHoldSince": "2026-12-05T22:00:35.452Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-c79a53f9-2470-4460-8a08-51f7e3f028f2",
@@ -81461,7 +81597,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-11-20T21:56:47.023Z"
+      "translationHoldReleasedAt": "2026-12-06T02:55:11.677Z"
     },
     {
       "id": "seco-jobroom-da8fbaa8-bafb-4e36-b5c5-52b377ef137e",
@@ -82431,10 +82567,10 @@
       "id": "seco-jobroom-fa06e751-188d-46b6-871c-55c98c4728dc",
       "slug": "addetto-a-alle-vendite-100-coop-genossenschaft-maienfeld",
       "slugByLocale": {
-        "de": "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld-fa06e751",
+        "de": "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld",
         "it": "addetto-a-alle-vendite-100-coop-genossenschaft-maienfeld",
-        "en": "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld-fa06e751",
-        "fr": "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld-fa06e751"
+        "en": "associate-sales-100-coop-genossenschaft-maienfeld-fa06e751",
+        "fr": "collaborateur-trice-vente-100-coop-genossenschaft-maienfeld-fa06e751"
       },
       "slugDisambiguator": "fa06e751",
       "company": "Coop Genossenschaft",
@@ -82484,6 +82620,15 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld-fa06e751"
+        ],
+        "en": [
+          "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld-fa06e751"
+        ],
+        "de": [
+          "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld-fa06e751"
+        ],
+        "fr": [
           "mitarbeiter-in-verkauf-100-coop-genossenschaft-maienfeld-fa06e751"
         ]
       },

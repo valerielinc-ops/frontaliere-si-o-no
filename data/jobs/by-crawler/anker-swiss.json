@@ -14948,12 +14948,12 @@
     },
     {
       "id": "anker-swiss-90da279a2ecd",
-      "slug": "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a",
+      "slug": "carpentiere-100-anker-swiss-ticino-ag-gumligen-90da279a",
       "slugByLocale": {
         "de": "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a",
-        "it": "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a",
-        "en": "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a",
-        "fr": "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a"
+        "it": "carpentiere-100-anker-swiss-ticino-ag-gumligen-90da279a",
+        "en": "carpenters-100-anker-swiss-ticino-ag-gumligen-90da279a",
+        "fr": "charpentiers-100-anker-swiss-ticino-ag-gumligen-90da279a"
       },
       "slugDisambiguator": "90da279a",
       "company": "Anker Swiss Ticino AG",
@@ -15014,7 +15014,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T22:12:12.528Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:52:19.772Z"
+      "firstSeenAt": "2026-11-06T21:52:19.772Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a"
+        ],
+        "en": [
+          "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a"
+        ],
+        "fr": [
+          "schreiner-100-anker-swiss-ticino-ag-gumligen-90da279a"
+        ]
+      }
     },
     {
       "id": "anker-swiss-dfec8dbf0b4a",
@@ -18135,12 +18146,12 @@
     },
     {
       "id": "anker-swiss-0711f1f42dcd",
-      "slug": "schaler-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
+      "slug": "sheller-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
       "slugByLocale": {
         "de": "schaler-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
-        "it": "schaler-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
+        "it": "sheller-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
         "en": "schaler-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
-        "fr": "schaler-100-anker-swiss-ticino-ag-geuensee-0711f1f4"
+        "fr": "coqueur-100-anker-swiss-ticino-ag-geuensee-0711f1f4"
       },
       "slugDisambiguator": "0711f1f4",
       "company": "Anker Swiss Ticino AG",
@@ -18188,14 +18199,12 @@
         "de": []
       },
       "previousSlugs": [
-        "sheller-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
-        "coqueur-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
         "schaler-100-anker-swiss-ticino-ag-geuensee-b234ab0c"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sheller-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
-          "schaler-100-anker-swiss-ticino-ag-geuensee-b234ab0c"
+          "schaler-100-anker-swiss-ticino-ag-geuensee-b234ab0c",
+          "schaler-100-anker-swiss-ticino-ag-geuensee-0711f1f4"
         ],
         "en": [
           "schaler-100-anker-swiss-ticino-ag-geuensee-b234ab0c"
@@ -18204,8 +18213,8 @@
           "schaler-100-anker-swiss-ticino-ag-geuensee-b234ab0c"
         ],
         "fr": [
-          "coqueur-100-anker-swiss-ticino-ag-geuensee-0711f1f4",
-          "schaler-100-anker-swiss-ticino-ag-geuensee-b234ab0c"
+          "schaler-100-anker-swiss-ticino-ag-geuensee-b234ab0c",
+          "schaler-100-anker-swiss-ticino-ag-geuensee-0711f1f4"
         ]
       },
       "salaryMin": 69500,
@@ -19494,12 +19503,12 @@
     },
     {
       "id": "anker-swiss-db6f558e7175",
-      "slug": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
+      "slug": "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
       "slugByLocale": {
         "de": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
-        "it": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
-        "en": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
-        "fr": "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
+        "it": "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
+        "en": "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
+        "fr": "sechoirs-a-plat-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
       },
       "slugDisambiguator": "db6f558e",
       "company": "Anker Swiss Ticino AG",
@@ -19547,8 +19556,6 @@
         "de": []
       },
       "previousSlugs": [
-        "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
-        "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
         "sechoirs-a-plaques-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
         "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
         "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
@@ -19557,14 +19564,14 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "asciugamani-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
           "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-          "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
+          "asciugamani-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
         ],
         "en": [
-          "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
           "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-          "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
+          "plaster-dryers-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
         ],
         "de": [
           "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
@@ -19572,7 +19579,8 @@
         "fr": [
           "sechoirs-a-plaques-100-anker-swiss-ticino-ag-burgdorf-db6f558e",
           "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
-          "sechoirs-a-plat-100-anker-swiss-ticino-ag-burgdorf-e66ebebb"
+          "sechoirs-a-plat-100-anker-swiss-ticino-ag-burgdorf-e66ebebb",
+          "gipser-trockenbauer-100-anker-swiss-ticino-ag-burgdorf-db6f558e"
         ]
       },
       "salaryMin": 68500,
