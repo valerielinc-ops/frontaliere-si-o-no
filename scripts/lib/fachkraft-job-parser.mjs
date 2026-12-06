@@ -357,7 +357,9 @@ function reusableExistingListing(row, existing) {
     ...preGeography,
     ...geography,
     description,
-    applyUrl: verifiedFachkraftApplicationUrl(existing.applyUrl, row.url),
+    // A cached application URL is only a candidate: its key must be checked
+    // against the reference on the current detail page before it is emitted.
+    applyUrl: '',
     // Cached legacy/crawl dates are not evidence of employer publication.
     postedDate: resolveReportedPostingDate(existing),
     employmentType: existing.employmentType || existing.contract || '',
@@ -720,9 +722,15 @@ export async function fetchFachkraftSnapshot(options = {}) {
     const pending = [];
     let reused = 0;
     for (const [index, row] of rows.entries()) {
-      const cached = reusableExistingListing(row, existingByUrl.get(row.url));
+      const existing = existingByUrl.get(row.url);
+      const cached = reusableExistingListing(row, existing);
       if (cached) {
-        cacheCandidates.push({ index, row, cached });
+        cacheCandidates.push({
+          index,
+          row,
+          cached,
+          revalidateApplicationUrl: Boolean(verifiedFachkraftApplicationUrl(existing?.applyUrl, row.url)),
+        });
       } else {
         pending.push({ index, row });
       }
@@ -745,14 +753,32 @@ export async function fetchFachkraftSnapshot(options = {}) {
         throwIfAborted(runController.signal, 'fachkraft cached detail probe aborted');
         const item = cacheCandidates[cacheProbeNext++];
         try {
-          await probeFachkraftDetail(
-            item.row.url,
-            transport,
-            urlPolicy,
-            runController.signal,
-            `cached detail ${item.index + 1}/${rows.length}`,
-          );
-          enriched[item.index] = item.cached;
+          const label = `cached detail ${item.index + 1}/${rows.length}`;
+          if (item.revalidateApplicationUrl) {
+            const page = await fetchFachkraftPage(
+              item.row.url,
+              transport,
+              urlPolicy,
+              runController.signal,
+              label,
+              fetchJinaImpl,
+              fetchBrowserImpl,
+            );
+            enriched[item.index] = {
+              ...item.cached,
+              applyUrl: sameFachkraftPostingRoute(page.url || item.row.url, item.row.url)
+                ? fachkraftApplicationFromPosting(page.body, item.row.url) : '',
+            };
+          } else {
+            await probeFachkraftDetail(
+              item.row.url,
+              transport,
+              urlPolicy,
+              runController.signal,
+              label,
+            );
+            enriched[item.index] = item.cached;
+          }
           reused++;
         } catch (error) {
           if (runController.signal.aborted) throw runController.signal.reason || error;
