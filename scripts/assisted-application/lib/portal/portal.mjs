@@ -1060,6 +1060,14 @@ function isSuccessFactorsPostingEntry({ applyUrl, postingUrl, postingRouteProof 
   }
 }
 
+/** Bind a SuccessFactors module or continuation to both its resolver source and selected posting. */
+function successFactorsPostingRouteBound({ targetUrl, applyUrl, postingUrl, postingRouteProof } = {}) {
+  return postingRouteProof?.via === 'successfactors'
+    && sameSuccessFactorsModuleAddress(applyUrl, postingRouteProof.applyUrl)
+    && samePostingAddress(postingUrl, postingRouteProof.postingUrl)
+    && isSuccessFactorsPostingEntry({ applyUrl: targetUrl, postingUrl, postingRouteProof });
+}
+
 /** Reopening the proven module route is bounded: a portal that keeps landing elsewhere is a stop, not a loop. */
 export const SUCCESS_FACTORS_ENTRY_REOPEN_LIMIT = 2;
 
@@ -2764,19 +2772,15 @@ function successFactorsCustomPostingControlBelongs(control, snapshot, context = 
   }
   if (samePortalRoute(href, snapshot.url, snapshot.url)
     || samePortalRoute(href, context.postingUrl, context.postingUrl)) return true;
-  if (isVerifiedPostingEntry({
-    applyUrl: href,
+  const moduleTarget = sameSuccessFactorsModuleAddress(context.applyUrl, href);
+  const tenantContinuation = sameSuccessFactorsTenantContinuation(context.applyUrl, href);
+  if (!moduleTarget && !tenantContinuation) return false;
+  return successFactorsPostingRouteBound({
+    targetUrl: href,
+    applyUrl: context.applyUrl,
     postingUrl: context.postingUrl,
     postingRouteProof: context.postingRouteProof,
-  })) return true;
-  if (sameSuccessFactorsModuleAddress(context.applyUrl, href)) {
-    return isSuccessFactorsPostingEntry({
-      applyUrl: href,
-      postingUrl: context.postingUrl,
-      postingRouteProof: context.postingRouteProof,
-    });
-  }
-  return sameSuccessFactorsTenantContinuation(context.applyUrl, href);
+  });
 }
 
 function successFactorsCustomPostingEntries(snapshot, context) {
@@ -2803,11 +2807,15 @@ function successFactorsCustomPostingEntries(snapshot, context) {
 
 function successFactorsCustomPostingDestinationMatches(destinationUrl, sourceUrl, context = {}) {
   if (samePortalRoute(destinationUrl, sourceUrl, sourceUrl)) return true;
-  return isVerifiedPostingEntry({
-    applyUrl: destinationUrl,
+  const moduleTarget = sameSuccessFactorsModuleAddress(context.applyUrl, destinationUrl);
+  const tenantContinuation = sameSuccessFactorsTenantContinuation(context.applyUrl, destinationUrl);
+  if (!moduleTarget && !tenantContinuation) return false;
+  return successFactorsPostingRouteBound({
+    targetUrl: destinationUrl,
+    applyUrl: context.applyUrl,
     postingUrl: context.postingUrl,
     postingRouteProof: context.postingRouteProof,
-  }) || sameSuccessFactorsTenantContinuation(context.applyUrl, destinationUrl);
+  });
 }
 
 function brassRingControlMatchesSelectedVacancy(control, context = {}) {

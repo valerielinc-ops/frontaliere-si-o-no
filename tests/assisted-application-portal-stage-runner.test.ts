@@ -828,6 +828,29 @@ describe('runner final guard across three application stages', () => {
       return { ...f, applyNowClick };
     }
 
+    function continuationReplay(continuationUrl: string, proof?: any) {
+      const continuationButtons = buttons.map(button => button.id === 'apply-now'
+        ? { ...button, href: continuationUrl }
+        : button);
+      const customPosting = {
+        ...snapshot(postingUrl, `${job.company} · ${job.title}`, continuationButtons),
+        title: job.title,
+        heading: job.title,
+      };
+      const continuation = { ...registration, url: continuationUrl };
+      const applyNowClick = vi.fn(async () => { state.snapshot = continuation; });
+      const f = fixture(customPosting, null, review, null, {
+        applyUrl: moduleUrl,
+        postingUrl,
+        postingRouteProof: proof,
+        channelType: 'successfactors',
+        job,
+        applySnapshot: registration,
+        buttonTransitions: { '[data-aa-id="apply-now"]': applyNowClick },
+      });
+      return { ...f, applyNowClick };
+    }
+
     it('opens the module only after the posting redirects to the proven requisition', async () => {
       const f = replay(postingRouteProof);
 
@@ -876,6 +899,57 @@ describe('runner final guard across three application stages', () => {
       expect(result.event).toMatchObject({ type: 'submit_handoff' });
       expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl]);
       expect(state.snapshot.url).toBe(moduleUrl);
+      expect(f.applyNowClick).toHaveBeenCalledOnce();
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+
+    it.each([
+      { kind: 'portalcareer requisition', url: 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4723' },
+      { kind: 'careers tenant', url: 'https://career5.successfactors.eu/careers?company=OERLIKON' },
+    ])('does not follow the $kind continuation without route proof', async ({ url }) => {
+      const f = continuationReplay(url);
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      expect(f.page.goto.mock.calls.map(([target]: [string]) => target)).toEqual([postingUrl]);
+      expect(state.snapshot.url).toBe(postingUrl);
+      expect(f.applyNowClick).not.toHaveBeenCalled();
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+
+    it('does not follow a continuation naming another requisition even when the selected posting has proof', async () => {
+      const wrongRequisition = 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4724';
+      const f = continuationReplay(wrongRequisition, postingRouteProof);
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      expect(f.applyNowClick).not.toHaveBeenCalled();
+      expect(f.page.goto.mock.calls.map(([target]: [string]) => target)).toEqual([postingUrl, moduleUrl]);
+      expect(state.snapshot.url).toBe(moduleUrl);
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+
+    it.each([
+      { kind: 'portalcareer requisition', url: 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4723' },
+      { kind: 'careers tenant', url: 'https://career5.successfactors.eu/careers?company=OERLIKON' },
+    ])('follows the $kind continuation only with matching route proof', async ({ url }) => {
+      const f = continuationReplay(url, postingRouteProof);
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      const opensModuleAfterContinuation = url.includes('/careers?');
+      expect(f.page.goto.mock.calls.map(([target]: [string]) => target))
+        .toEqual(opensModuleAfterContinuation ? [postingUrl, moduleUrl] : [postingUrl]);
+      expect(state.snapshot.url).toBe(opensModuleAfterContinuation ? moduleUrl : url);
       expect(f.applyNowClick).toHaveBeenCalledOnce();
       expect(f.guard).not.toHaveBeenCalled();
       expect(f.click).not.toHaveBeenCalled();
