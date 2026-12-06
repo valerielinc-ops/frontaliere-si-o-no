@@ -111026,6 +111026,45 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-permesso-dimora-b-nidvaldo-informazioni-base': {
+    title: 'Permesso dimora B Nidvaldo: solo rinnovabile | Frontaliere Ticino',
+    description: 'Confermata solo la natura rinnovabile del permesso B a Nidwalden, senza requisiti specifici o durata precisa.',
+    keywords: 'frontalieri, ticino, svizzera, italia, permesso, dimora, nidvaldo, solo',
+    ogTitle: 'Permesso dimora B Nidwalden: solo rinnovabile',
+    ogDescription: 'Confermata solo la natura rinnovabile del permesso B a Nidwalden, senza requisiti specifici o durata precisa. Scopri cosa dice la fonte ufficiale.',
+    canonicalPath: '/articoli-svizzera/permesso-dimora-b-nidvaldo-informazioni-base/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Permesso dimora B Nidvaldo: solo rinnovabile",
+      "description": "Confermata solo la natura rinnovabile del permesso B a Nidwalden, senza requisiti specifici o durata precisa.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-assistenza-sociale-lucerna-requisiti.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-06T14:53:45+00:00",
+      "dateModified": "2026-12-06T14:53:45+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-svizzera/permesso-dimora-b-nidvaldo-informazioni-base/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_CH_SEO_METADATA;

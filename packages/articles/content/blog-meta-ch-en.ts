@@ -8780,6 +8780,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.mps-notifiche-contratti-ticino.title': 'MPS proposes notifications and workplace inspections in Ticino',
     'blog.article.mps-notifiche-contratti-ticino.excerpt': 'The MPS initiative proposes mandatory notification of contracts.',
     'blog.article.mps-notifiche-contratti-ticino.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.title': 'Nidwalden B residence permit: renewable only',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.excerpt': 'The source confirms only that the B permit is renewable, without specific requirements or a precise duration for the canton of Nidwalden.',
+    'blog.article.permesso-dimora-b-nidvaldo-informazioni-base.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;
