@@ -1044,6 +1044,16 @@ function noindexJobAliasHtml(html: string): string {
 const ACTIVE_BRIDGE_TARGET_SCRIPT_RE = /<script\b[^>]*>\s*window\.__BRIDGE_TARGET_SLUG__\s*=\s*[\s\S]*?;\s*<\/script\s*>/gi;
 const ACTIVE_BRIDGE_CANONICAL_LINK_RE = /<link\b(?=[^>]*\srel\s*=\s*(?:"canonical"|'canonical'|canonical)(?=[\s>]))[^>]*>/gi;
 
+/**
+ * Widen a head-element pattern so its removal also consumes the indentation and
+ * the line break around it. Removing only the tag leaves a whitespace-only line
+ * behind (next to JOB_BOARD_NOINDEX_TARGET), which makes a retained bridge differ
+ * from a fresh one by blank lines and invalidates previous-slug-legacy reuse.
+ */
+function withWholeLine(re: RegExp): RegExp {
+ return new RegExp(`[ \\t]*(?:${re.source})[ \\t]*(?:\\r?\\n)?`, re.flags);
+}
+
 /** Reapply the planned target metadata after cached active-bridge HTML reuse. */
 export function ensureRetainedActiveBridgeMetadata(
  html: string,
@@ -1051,8 +1061,8 @@ export function ensureRetainedActiveBridgeMetadata(
  targetCanonicalHref: string,
 ): string {
  const withoutOldMetadata = String(html)
-  .replace(ACTIVE_BRIDGE_CANONICAL_LINK_RE, '')
-  .replace(ACTIVE_BRIDGE_TARGET_SCRIPT_RE, '');
+  .replace(withWholeLine(ACTIVE_BRIDGE_CANONICAL_LINK_RE), '')
+  .replace(withWholeLine(ACTIVE_BRIDGE_TARGET_SCRIPT_RE), '');
  const headClose = /<\/head\s*>/i;
  if (!headClose.test(withoutOldMetadata)) {
   throw new Error('retained active bridge HTML is missing </head>');
