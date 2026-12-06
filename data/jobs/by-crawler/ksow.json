@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ksow",
-  "assembledAt": "2026-12-05T21:51:54.356Z",
+  "assembledAt": "2026-12-06T14:38:02.941Z",
   "runId": "47571554004",
   "jobs": [
     {
@@ -523,7 +523,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:51:40.590Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksow-4e682c6f7d2e",
@@ -600,7 +601,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:51:38.931Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksow-f833632b0ee5",
@@ -689,7 +691,7 @@
       "slugByLocale": {
         "it": "cuoco-a-dietetico-a-cuoco-a-afc-a-80-100-kantonsspital-obwalden-sarnen",
         "en": "diet-cook-cook-cook-efz-a-80-100-kantonsspital-obwalden-sarnen",
-        "de": "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen",
+        "de": "diatkoch-kochin-koch-kochin-efz-a-80-100-kantonsspital-obwalden-sarnen",
         "fr": "diete-cuire-cuisiner-cuisiner-efz-a-80-100-kantonsspital-obwalden-sarnen"
       },
       "company": "Kantonsspital Obwalden",
@@ -737,8 +739,7 @@
         "dietetic-cook-cook-cook-efz-a-80-100-kantonsspital-obwalden-sarnen",
         "cuisiniere-dietetique-cuisiniere-cuisiniere-efz-a-80-100-kantonsspital-obwalden-sarnen",
         "diatkoch-kochin-koch-kochin-cfc-a-80-100-kantonsspital-obwalden-sarnen",
-        "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen",
-        "diatkoch-kochin-koch-kochin-efz-a-80-100-kantonsspital-obwalden-sarnen"
+        "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -749,7 +750,7 @@
           "dietetic-cook-cook-cook-efz-a-80-100-kantonsspital-obwalden-sarnen"
         ],
         "de": [
-          "diatkoch-kochin-koch-kochin-efz-a-80-100-kantonsspital-obwalden-sarnen"
+          "diatkoch-kochin-koch-kochin-efz-a-80-100-ksow-sarnen"
         ],
         "fr": [
           "cuisiniere-dietetique-cuisiniere-cuisiniere-efz-a-80-100-kantonsspital-obwalden-sarnen"
@@ -772,7 +773,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:51:35.436Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksow-fae562bf03b0",
@@ -869,7 +871,7 @@
       "slugByLocale": {
         "it": "infermiera-hf-a-40-100-kantonsspital-obwalden-sarnen",
         "en": "dipl-pflegefachperson-hf-a-40-100-kantonsspital-obwalden-sarnen",
-        "de": "dipl-pflegefachperson-hf-a-40-100-ksow-sarnen",
+        "de": "dipl-pflegefachperson-hf-a-40-100-kantonsspital-obwalden-sarnen",
         "fr": "infirmiere-diplomee-hf-a-40-100-kantonsspital-obwalden-sarnen"
       },
       "company": "Kantonsspital Obwalden",
@@ -923,7 +925,7 @@
           "dipl-pflegefachperson-hf-a-40-100-kantonsspital-obwalden-sarnen"
         ],
         "de": [
-          "dipl-pflegefachperson-hf-a-40-100-kantonsspital-obwalden-sarnen"
+          "dipl-pflegefachperson-hf-a-40-100-ksow-sarnen"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-a-40-100-kantonsspital-obwalden-sarnen"
@@ -946,7 +948,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-03T21:51:32.061Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksow-b08599a52768",
@@ -1131,7 +1134,7 @@
       "slugByLocale": {
         "it": "fisioterapista-sup-a-80-100-kantonsspital-obwalden-sarnen",
         "en": "physiotherapist-fh-a-80-100-kantonsspital-obwalden-sarnen",
-        "de": "physiotherapeut-in-fh-a-80-100-ksow-sarnen",
+        "de": "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen",
         "fr": "physiotherapeute-hes-a-80-100-kantonsspital-obwalden-sarnen"
       },
       "company": "Kantonsspital Obwalden",
@@ -1189,6 +1192,9 @@
         ],
         "fr": [
           "physiotherapeut-in-fh-a-80-100-kantonsspital-obwalden-sarnen"
+        ],
+        "de": [
+          "physiotherapeut-in-fh-a-80-100-ksow-sarnen"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:50.387Z",
@@ -1208,7 +1214,8 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T21:51:26.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

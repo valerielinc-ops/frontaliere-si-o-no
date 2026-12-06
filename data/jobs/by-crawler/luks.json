@@ -1,6 +1,6 @@
 {
   "crawlerKey": "luks",
-  "assembledAt": "2026-12-05T22:05:14.267Z",
+  "assembledAt": "2026-12-06T14:40:04.966Z",
   "runId": "47571261237",
   "jobs": [
     {
@@ -200,7 +200,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:04:22.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-573c96de6810",
@@ -927,7 +928,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-74d209473c59",
@@ -1708,7 +1710,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.183Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-50f1bf78f68a",
@@ -2529,7 +2532,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-ce123ffb9819",
@@ -2836,7 +2840,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-9ff6ba256c11",
@@ -3456,7 +3461,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.152Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-914112f14a01",
@@ -3539,7 +3545,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.150Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-8e844cbe9846",
@@ -3631,7 +3638,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:04:22.149Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-9f68e9799af6",
@@ -5214,7 +5222,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T22:04:22.125Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-c8b8f26dfcae",
@@ -5470,7 +5479,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.121Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-f4d9b1fe90ba",
@@ -5553,7 +5563,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T22:04:22.120Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-631312593858",
@@ -5997,7 +6008,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T22:04:22.112Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-7c74e982a0f2",
@@ -6551,7 +6563,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T22:04:22.103Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-40830d8a74fd",
@@ -6888,7 +6901,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T22:04:22.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-0d09d53aae54",
@@ -7253,7 +7267,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T22:04:22.093Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-54233d666a08",
@@ -7358,7 +7373,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-c2a8b73a4bd9",
@@ -7536,7 +7552,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T22:04:22.090Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-5ce54cd44b69",
@@ -7619,7 +7636,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-28T22:04:22.089Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-a2dd8fc6a148",
@@ -7702,7 +7720,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-31T22:04:22.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-25d130c1ca51",
@@ -7891,7 +7910,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.085Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-7ebc5dbb79d6",
@@ -7974,7 +7994,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T22:04:22.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-7d5abf4004f0",
@@ -8230,7 +8251,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-3887bfc8090f",
@@ -8482,7 +8504,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.069Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-c0d45556014e",
@@ -8749,7 +8772,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T22:04:22.064Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-57e7301f5c1a",
@@ -8832,7 +8856,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T22:04:22.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-5cdb69ea9d7d",
@@ -9213,7 +9238,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T22:04:22.057Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-76fa2f4e6b89",
@@ -9322,7 +9348,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.056Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-29ea59d6768a",
@@ -9405,7 +9432,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T22:04:22.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-0d8dcbec1b07",
@@ -9572,7 +9600,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:04:22.050Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-0aa2d7c9083f",
@@ -9741,7 +9770,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:04:22.046Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-3a4a0ca6f0f0",
@@ -10362,7 +10392,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.035Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-211bef0ebc26",
@@ -10439,7 +10470,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:04:22.034Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-194ddf06c35d",
@@ -11096,7 +11128,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.024Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-1a19e2fd1928",
@@ -11925,7 +11958,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:22.013Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-37376a8ea21f",
@@ -12302,7 +12336,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-14T22:04:22.008Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-e79a242f4968",
@@ -12737,7 +12772,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T22:04:22.001Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-37ef6d8f3748",
@@ -12900,7 +12936,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-09T22:04:21.998Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-e00a28546a4b",
@@ -12983,7 +13020,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T22:04:21.996Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-cd29ce05983f",
@@ -13167,7 +13205,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T22:04:21.994Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-605ec31530a6",
@@ -13815,7 +13854,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:21.985Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-e3c768d41d76",
@@ -14500,7 +14540,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:21.974Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-9140ef17b982",
@@ -14926,7 +14967,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:21.967Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-c408b22aeb42",
@@ -15349,7 +15391,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-24T22:04:21.954Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-55817fbf6947",
@@ -15811,7 +15854,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T22:04:21.947Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-b338f70e90be",
@@ -15819,7 +15863,7 @@
       "slugByLocale": {
         "it": "segreteria-mpa-neonatologia-40-50-luzerner-kantonsspital-luks-luzern",
         "en": "mpa-secretariat-neonatology-40-50-luzerner-kantonsspital-luks-luzern",
-        "de": "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern",
+        "de": "mpa-sekretariat-neonatologie-40-50-luks-luzern",
         "fr": "secretariat-de-l-amp-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
@@ -15865,14 +15909,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mpa-sekretariat-neonatologie-40-50-luks-luzern"
+        "mpa-sekretariat-neonatologie-40-50-luks-luzern",
+        "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mpa-sekretariat-neonatologie-40-50-luks-luzern"
         ],
         "de": [
-          "mpa-sekretariat-neonatologie-40-50-luks-luzern"
+          "mpa-sekretariat-neonatologie-40-50-luzerner-kantonsspital-luks-luzern"
         ]
       },
       "firstSeenAt": "2026-07-13T12:38:51.532Z",
@@ -15891,7 +15936,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:04:21.946Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-02f9154e35d2",
@@ -16138,7 +16184,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T22:04:21.942Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-73d5923d2989",
@@ -16854,7 +16901,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:04:21.901Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-16b4188e4822",
@@ -17023,7 +17071,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T22:04:21.897Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-54a1e4119897",
@@ -17110,7 +17159,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-21T22:04:21.895Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-61011adb4c6f",
@@ -18210,7 +18260,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:04:21.871Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "luks-fbd8d2bfab34",
@@ -18636,7 +18687,8 @@
       "validThrough": "2027-02-12T09:23:19.246Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:04:22.231Z"
+      "crawlerMissAt": "2026-12-05T22:04:22.231Z",
+      "needsRetranslation": true
     }
   ]
 }

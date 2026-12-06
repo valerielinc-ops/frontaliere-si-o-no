@@ -49,4 +49,15 @@ export * from './content/blog-articles-data';
 export { SWISS_ARTICLES } from './content/swiss-articles-data';
 export * from './articleSections';
 export * from './content/routerBlogData';
-export * from './content/routerSwissData';
+// The two locale registries declare the same structural type name. Keep the
+// blog registry's existing public name and expose the Swiss type explicitly.
+export {
+  ALL_SWISS_ARTICLE_IDS,
+  REVERSE_SWISS,
+  SWISS_SLUGS,
+  SWISS_SLUG_FALLBACK_REASONS,
+} from './content/routerSwissData';
+export type {
+  PartialArticleSlugs as PartialSwissArticleSlugs,
+  SwissSlugFallbackReason,
+} from './content/routerSwissData';

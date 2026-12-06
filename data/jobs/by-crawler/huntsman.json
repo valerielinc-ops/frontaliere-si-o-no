@@ -1,6 +1,6 @@
 {
   "crawlerKey": "huntsman",
-  "assembledAt": "2026-11-18T09:52:01.218Z",
+  "assembledAt": "2026-12-06T14:33:41.938Z",
   "runId": "44275660644",
   "jobs": [
     {
@@ -270,7 +270,7 @@
         "it": "responsabile-tecnico-huntsman-corporation-monthey",
         "en": "technical-officer-huntsman-corporation-monthey",
         "de": "technischer-offizier-huntsman-corporation-monthey",
-        "fr": "agent-technique-huntsman-ch"
+        "fr": "agent-technique-huntsman-corporation-monthey"
       },
       "company": "Huntsman Corporation",
       "companyKey": "huntsman",
@@ -313,8 +313,7 @@
       "crawledAt": "2026-11-18T09:51:21.955Z",
       "jobReqId": "J-020477",
       "previousSlugs": [
-        "agent-technique-huntsman-ch",
-        "agent-technique-huntsman-corporation-monthey"
+        "agent-technique-huntsman-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -327,7 +326,7 @@
           "agent-technique-huntsman-ch"
         ],
         "fr": [
-          "agent-technique-huntsman-corporation-monthey"
+          "agent-technique-huntsman-ch"
         ]
       },
       "firstSeenAt": "2026-11-13T21:51:10.600Z",
@@ -350,7 +349,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T09:51:21.955Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://huntsman.wd1.myworkdayjobs.com/en/huntsman/job/switzerland---monthey/agent-technique_j-020477-1"
+      "sourceIdentity": "url:https://huntsman.wd1.myworkdayjobs.com/en/huntsman/job/switzerland---monthey/agent-technique_j-020477-1",
+      "needsRetranslation": true
     },
     {
       "id": "huntsman-48b3c1f86a17",

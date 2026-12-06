@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bachem",
-  "assembledAt": "2026-12-05T21:55:17.191Z",
+  "assembledAt": "2026-12-06T14:18:42.077Z",
   "runId": "47571665559",
   "jobs": [
     {
@@ -985,7 +985,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-19T21:54:31.203Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-578c51939d98",
@@ -1350,7 +1351,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:54:29.109Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-fabfa6432365",
@@ -1571,7 +1573,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:54:28.053Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-0b2f355f527f",
@@ -2010,7 +2013,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T21:54:25.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-5992f4522712",
@@ -2091,96 +2095,71 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:54:24.839Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bachem-c03291bc9432",
-      "slug": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
-      "slugByLocale": {
-        "it": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
-        "en": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
-        "de": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bh7dko",
-        "fr": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2"
-      },
-      "company": "Bachem AG",
-      "companyKey": "bachem",
-      "companyDomain": "bachem.com",
-      "title": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-      "titleByLocale": {
-        "it": "Plant Engineering Specialista Infrastructure (a) (80 - 100%)",
-        "en": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-        "de": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-        "fr": "Plant Engineering Spécialiste Infrastructure (a) (80 - 100%)"
-      },
-      "description": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering suchen wir eine/n engagierte/n Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nIhre Aufgaben:\n\n• Übernehmen der Systemowner- und Betreiberverantwortung für Lüftungs-, Klima- und Entfeuchtungssysteme über den gesamten Anlagenlebenszyklus\n\n• Sicherstellen eines sicheren, zuverlässigen, wirtschaftlichen und GMP-konformen Betriebs der zugeordneten technischen Anlagen\n\n• Planen, steuern und dokumentieren des Lifecycle-Managements einschliesslich Investitions-, Erneuerungs- und Instandhaltungsplanung\n\n• Definieren und überwachen von Wartungs-, Inspektions- und Instandhaltungsstrategien zur Sicherstellung einer hohen Anlagenverfügbarkeit\n\n• Analysieren und Beheben von Störungen sowie Koordinieren von Ursachenanalysen, Reparaturen und Wiederinbetriebnahmen\n\n• Leiten von kleineren bis mittleren CAPEX- und OPEX-Projekten sowie Umsetzen von Umbau-, Ersatz- und Erweiterungsmassnahmen\n\n• Vertreten der Betreiberanforderungen in Projekten und Mitwirken bei Spezifikationen, Risikoanalysen, Qualifizierungen, Inbetriebnahmen und Anlagenübergaben\n\n• Betreuen von Zu- und Abluft-, Klima-, Umluft- und Entfeuchtungssystemen inklusive der zugehörigen Mess-, Steuer-, Regel- und Überwachungstechnik\n\n• Überwachen relevanter Klima-, Druck-, Temperatur-, Feuchte-, Luftmengen- und Energieparameter sowie Initiieren von Verbesserungen hinsichtlich Sicherheit, Qualität und Energieeffizienz\n\n• Fachliches Koordinieren von internen und externen Stakeholdern sowie laterales Führen von Mitarbeitenden im Rahmen von Betrieb, Instandhaltung und Projekten\n\n• Bereitschaft zum Pikettdienst\n\nIhr Profil:\n\n• Bachelor-/Masterstudium (FH/TH/ETH) in Gebäude-, Energie-, Versorgungs-, Maschinenbau- oder Verfahrenstechnik beziehungsweise einer vergleichbaren Fachrichtung\n\n• Alternativ höhere technische Ausbildung mit nachgewiesener gleichwertiger Berufserfahrung\n\n• 5–7 Jahre Berufserfahrung, vorzugsweise im Bereich HLKK, technischer Infrastruktur oder in einem regulierten Industrieumfeld\n\n• Fundierte technische Kenntnisse sowie Erfahrung in Störungsanalyse, Instandhaltung, Lifecycle-Management und technischer Projektarbeit\n\n• Gute Kenntnisse der GMP-Anforderungen sowie relevanter technischer und regulatorischer Vorgaben\n\n• Gute Deutsch- und Englischkenntnisse in Wort und Schrift sowie ausgeprägte Kommunikations- und Koordinationsfähigkeiten\n\n• Erfahrung in der interdisziplinären Zusammenarbeit und Koordination unterschiedlicher Fachbereiche\n\n• Sicherer Umgang mit Microsoft Office (Word, Excel, PowerPoint), MS Project sowie idealerweise Datenbanken und technischen Dokumentationssystemen\n\n• Erfahrung mit GMP-konformer technischer Dokumentation sowie entsprechenden Dokumentations- und Ablagesystemen\n\n• Selbstständige, durchsetzungsstarke und verantwortungsbewusste Persönlichkeit mit sicherem Auftreten, hoher Teamorientierung und ausgeprägtem Dienstleistungsverständnis\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-      "descriptionByLocale": {
-        "it": "Al fine di guidare la nostra continua crescita organica, siamo costantemente alla ricerca di professionisti altamente qualificati. Per rafforzare il nostro team nel reparto Ingegneria, stiamo cercando un'infrastruttura specializzata in ingegneria vegetale (a) (80 – 100%)\n\nI loro compiti:\n\n• Assumendo il proprietario del sistema e la responsabilità dell'operatore per sistemi di ventilazione, condizionamento e deumidificazione su tutto il ciclo di vita dell'impianto\n\n• Assicurare un funzionamento sicuro, affidabile, economico e conforme a GMP degli impianti tecnici assegnati\n\n• Pianificazione, controllo e documentazione della gestione del ciclo di vita, compresi gli investimenti, il rinnovamento e la pianificazione della manutenzione\n\n• Definire e monitorare le strategie di manutenzione, ispezione e manutenzione per garantire un'elevata disponibilità degli impianti\n\n• Analizzare e correggere i guasti e coordinare l'analisi delle cause root, riparazioni e riavvi\n\n• Gestione dei progetti CAPEX e OPEX di piccole e medie dimensioni nonché attuazione delle misure di conversione, sostituzione e di espansione\n\n• Rappresentare i requisiti dell'operatore nei progetti e partecipare a specifiche, analisi dei rischi, qualifiche, commissioning e trasferimenti di impianti\n\n• Supervisione dell'aria di approvvigionamento e di scarico, dell'aria condizionata, dei sistemi di circolazione dell'aria e deumidificazione, compresi i sistemi di misura, controllo, regolazione e monitoraggio associati\n\n• Monitoraggio del clima, della pressione, della temperatura, dell'umidità, del volume dell'aria e dei parametri energetici e miglioramento della sicurezza, della qualità e dell'efficienza energetica\n\n• Coordinamento professionale delle parti interessate interne ed esterne nonché gestione laterale dei dipendenti nell'ambito del funzionamento, della manutenzione e dei progetti\n\n• Prontezza per Picetting\n\nIl tuo profilo:\n\n• Laurea / Master's degree (FH/TH/ETH) in costruzione, energia, alimentazione, ingegneria meccanica o di processo o un campo di studio comparabile\n\n• In alternativa, una formazione tecnica superiore con comprovata esperienza professionale equivalente\n\n• 5-7 anni di esperienza professionale, preferibilmente in HVAC, infrastruttura tecnica o ambiente industriale regolamentato\n\n• Conoscenza tecnica approfondita e l'esperienza nell'analisi dei guasti, manutenzione, gestione del ciclo di vita e lavoro di progetto tecnico\n\n• Buona conoscenza dei requisiti GMP e dei relativi requisiti tecnici e normativi\n\n• Buona conoscenza del tedesco e dell'inglese nelle parole e nella scrittura, nonché forti capacità di comunicazione e coordinamento\n\n• Esperienza nella cooperazione interdisciplinare e coordinamento di diverse discipline\n\n• Gestione sicura di Microsoft Office (Word, Excel, PowerPoint), MS Project e database ideali e sistemi di documentazione tecnica\n\n• Esperienza con documentazione tecnica conforme a GMP e relativa documentazione e sistemi di archiviazione\n\n• Personalità indipendente, assertiva e responsabile con un aspetto sicuro, alto orientamento del team e una forte comprensione del servizio\n\nLa nostra offerta:\n\n• Un ambiente di lavoro dinamico e in rapida crescita con lo sviluppo interno e ulteriori opportunità di istruzione\n\n• Giorni liberi aggiuntivi (giorni di ponte), che sono fissati in autunno dal Bachem\n\n• Azienda-internal KITA e ristorante personale sul Bachem Campus Bubendorf\n\n• Il 60% dei contributi dei fondi pensione da parte di Bachem e la possibilità di un'offerta sovraobbligatoria con il nostro piano di risparmio elettorale\n\n• Accesso a piattaforme vantaggiose con sconti da partner esterni\n\n• Varie attività sportive gratuite sul Campus Bachem\n\nVuoi guidare l'innovazione insieme a noi?\n\nAbbiamo suscitato il vostro interesse? Quindi non vediamo l'ora che i vostri documenti applicativi completi tramite il nostro portale di applicazione.\n\nScopri di più sul Gruppo Bachem e ispirati al nostro ambiente di lavoro stimolante nella nostra posizione a Bubendorf!",
-        "en": "In order to drive our continuous organic growth, we are constantly looking for highly qualified professionals. To strengthen our team in the Engineering department, we are looking for a dedicated Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nTheir tasks:\n\n• Assuming system owner and operator responsibility for ventilation, air conditioning and dehumidification systems over the entire plant life cycle\n\n• Ensure safe, reliable, economical and GMP-compliant operation of the assigned technical installations\n\n• Planning, controlling and documenting lifecycle management including investment, renewal and maintenance planning\n\n• Define and monitor maintenance, inspection and maintenance strategies to ensure high plant availability\n\n• Analyze and correct faults and coordinate root cause analysis, repairs and restarts\n\n• Management of smaller to medium-sized CAPEX and OPEX projects as well as implementation of conversion, replacement and expansion measures\n\n• Representing operator requirements in projects and participating in specifications, risk analyses, qualifications, commissionings and plant transfers\n\n• Supervision of supply and exhaust air, air conditioning, circulating air and dehumidification systems including the associated measurement, control, regulation and monitoring technology\n\n• Monitoring relevant climate, pressure, temperature, humidity, air volume and energy parameters and initiating improvements in safety, quality and energy efficiency\n\n• Professional coordination of internal and external stakeholders as well as lateral management of employees in the context of operation, maintenance and projects\n\n• Readiness for Picetting\n\nYour profile:\n\n• Bachelor's / Master's degree (FH/TH/ETH) in Building, Energy, Supply, Mechanical or Process Engineering or a comparable field of study\n\n• Alternatively, higher technical training with proven equivalent professional experience\n\n• 5–7 years of professional experience, preferably in HVAC, technical infrastructure or a regulated industrial environment\n\n• In-depth technical knowledge as well as experience in fault analysis, maintenance, lifecycle management and technical project work\n\n• Good knowledge of GMP requirements and relevant technical and regulatory requirements\n\n• Good knowledge of German and English in words and writing as well as strong communication and coordination skills\n\n• Experience in interdisciplinary cooperation and coordination of different disciplines\n\n• Secure handling of Microsoft Office (Word, Excel, PowerPoint), MS Project and ideally databases and technical documentation systems\n\n• Experience with GMP-compliant technical documentation and corresponding documentation and filing systems\n\n• Independent, assertive and responsible personality with a secure appearance, high team orientation and a strong understanding of service\n\nOur offer:\n\n• A dynamic and rapidly growing working environment with internal development and further education opportunities\n\n• Additional free days (bridge days), which are fixed in autumn by the Bachem\n\n• Company-internal KITA and staff restaurant on the Bachem Campus Bubendorf\n\n• 60% takeover of pension fund contributions by Bachem as well as possibility for over-compulsory provision with our election savings plan\n\n• Access to advantage platforms with discounts from external partners\n\n• Various free sports activities on the Bachem Campus\n\nDo you want to drive innovation together with us?\n\nHave we aroused your interest? Then we look forward to your complete application documents via our application portal.\n\nLearn more about the Bachem Group and be inspired by our inspiring working environment at our location in Bubendorf!",
-        "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering suchen wir eine/n engagierte/n Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nIhre Aufgaben:\n\n• Übernehmen der Systemowner- und Betreiberverantwortung für Lüftungs-, Klima- und Entfeuchtungssysteme über den gesamten Anlagenlebenszyklus\n\n• Sicherstellen eines sicheren, zuverlässigen, wirtschaftlichen und GMP-konformen Betriebs der zugeordneten technischen Anlagen\n\n• Planen, steuern und dokumentieren des Lifecycle-Managements einschliesslich Investitions-, Erneuerungs- und Instandhaltungsplanung\n\n• Definieren und überwachen von Wartungs-, Inspektions- und Instandhaltungsstrategien zur Sicherstellung einer hohen Anlagenverfügbarkeit\n\n• Analysieren und Beheben von Störungen sowie Koordinieren von Ursachenanalysen, Reparaturen und Wiederinbetriebnahmen\n\n• Leiten von kleineren bis mittleren CAPEX- und OPEX-Projekten sowie Umsetzen von Umbau-, Ersatz- und Erweiterungsmassnahmen\n\n• Vertreten der Betreiberanforderungen in Projekten und Mitwirken bei Spezifikationen, Risikoanalysen, Qualifizierungen, Inbetriebnahmen und Anlagenübergaben\n\n• Betreuen von Zu- und Abluft-, Klima-, Umluft- und Entfeuchtungssystemen inklusive der zugehörigen Mess-, Steuer-, Regel- und Überwachungstechnik\n\n• Überwachen relevanter Klima-, Druck-, Temperatur-, Feuchte-, Luftmengen- und Energieparameter sowie Initiieren von Verbesserungen hinsichtlich Sicherheit, Qualität und Energieeffizienz\n\n• Fachliches Koordinieren von internen und externen Stakeholdern sowie laterales Führen von Mitarbeitenden im Rahmen von Betrieb, Instandhaltung und Projekten\n\n• Bereitschaft zum Pikettdienst\n\nIhr Profil:\n\n• Bachelor-/Masterstudium (FH/TH/ETH) in Gebäude-, Energie-, Versorgungs-, Maschinenbau- oder Verfahrenstechnik beziehungsweise einer vergleichbaren Fachrichtung\n\n• Alternativ höhere technische Ausbildung mit nachgewiesener gleichwertiger Berufserfahrung\n\n• 5–7 Jahre Berufserfahrung, vorzugsweise im Bereich HLKK, technischer Infrastruktur oder in einem regulierten Industrieumfeld\n\n• Fundierte technische Kenntnisse sowie Erfahrung in Störungsanalyse, Instandhaltung, Lifecycle-Management und technischer Projektarbeit\n\n• Gute Kenntnisse der GMP-Anforderungen sowie relevanter technischer und regulatorischer Vorgaben\n\n• Gute Deutsch- und Englischkenntnisse in Wort und Schrift sowie ausgeprägte Kommunikations- und Koordinationsfähigkeiten\n\n• Erfahrung in der interdisziplinären Zusammenarbeit und Koordination unterschiedlicher Fachbereiche\n\n• Sicherer Umgang mit Microsoft Office (Word, Excel, PowerPoint), MS Project sowie idealerweise Datenbanken und technischen Dokumentationssystemen\n\n• Erfahrung mit GMP-konformer technischer Dokumentation sowie entsprechenden Dokumentations- und Ablagesystemen\n\n• Selbstständige, durchsetzungsstarke und verantwortungsbewusste Persönlichkeit mit sicherem Auftreten, hoher Teamorientierung und ausgeprägtem Dienstleistungsverständnis\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-        "fr": "Afin de stimuler notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe dans le département de l'ingénierie, nous recherchons une infrastructure spécialisée dédiée en génie végétal (a) (80 – 100%)\n\nLeurs tâches :\n\n• Responsable des systèmes de ventilation, de climatisation et de déshumidification pendant tout le cycle de vie de l'usine\n\n• Assurer un fonctionnement sûr, fiable, économique et conforme aux BPF des installations techniques assignées\n\n• Planification, contrôle et documentation de la gestion du cycle de vie, y compris la planification des investissements, du renouvellement et de l'entretien\n\n• Définir et surveiller des stratégies d'entretien, d'inspection et d'entretien pour assurer une grande disponibilité des installations\n\n• Analyser et corriger les défauts et coordonner l'analyse des causes profondes, les réparations et les redémarrages\n\n• Gestion des projets CAPEX et OPEX de petite à moyenne dimension ainsi que mise en œuvre de mesures de reconversion, de remplacement et d'expansion\n\n• Représentation des exigences de l'opérateur dans les projets et participation aux spécifications, analyses des risques, qualifications, mises en service et transferts d'usines\n\n• Supervision de l'air d'alimentation et d'échappement, de la climatisation, de l'air circulant et des systèmes de déshumidification, y compris les techniques de mesure, de contrôle, de régulation et de surveillance connexes\n\n• Surveillance des paramètres climatiques, de la pression, de la température, de l'humidité, du volume d'air et de l'énergie et amélioration de la sécurité, de la qualité et de l'efficacité énergétique\n\n• Coordination professionnelle des parties prenantes internes et externes ainsi que gestion latérale des employés dans le cadre de l'exploitation, de l'entretien et des projets\n\n• Préparation au picetting\n\nVotre profil:\n\n• Baccalauréat/maîtrise (FH/TH/ETH) en génie du bâtiment, de l'énergie, de l'approvisionnement, de la mécanique ou des procédés ou dans un domaine d'études comparable\n\n• Par ailleurs, une formation technique supérieure avec une expérience professionnelle équivalente prouvée\n\n• 5-7 ans d'expérience professionnelle, de préférence en CVC, infrastructure technique ou environnement industriel réglementé\n\n• Connaissances techniques approfondies ainsi que expérience en analyse des défauts, entretien, gestion du cycle de vie et travail de projet technique\n\n• Bonne connaissance des exigences des BPF et des exigences techniques et réglementaires pertinentes\n\n• Bonne connaissance de l'allemand et de l'anglais en mots et en écriture ainsi qu'une solide capacité de communication et de coordination\n\n• Expérience dans la coopération interdisciplinaire et la coordination des différentes disciplines\n\n• Gestion sécurisée de Microsoft Office (Word, Excel, PowerPoint), MS Project et idéalement bases de données et systèmes de documentation technique\n\n• Expérience de la documentation technique conforme aux BPF et des systèmes de documentation et de classement correspondants\n\n• Personnalité indépendante, affirmée et responsable avec une apparence sûre, une grande orientation de l'équipe et une bonne compréhension du service\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec développement interne et possibilités de formation continue\n\n• Jours gratuits supplémentaires (jours de pont), qui sont fixés en automne par le Bachem\n\n• KITA interne et restaurant du personnel sur le campus Bachem Bubendorf\n\n• Prise en charge de 60% des cotisations des caisses de retraite par Bachem ainsi que possibilité de provision sur-obligatoire avec notre plan d'épargne électorale\n\n• Accès à des plates-formes avantageuses avec des réductions de partenaires externes\n\n• Diverses activités sportives gratuites sur le campus de Bachem\n\nVoulez-vous stimuler l'innovation avec nous ?\n\nAvons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et être inspiré par notre environnement de travail inspirant à notre emplacement à Bubendorf!"
-      },
-      "needsRetranslation": true,
-      "location": "Bubendorf",
-      "canton": "BL",
-      "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-%28a%29-%2880-100%29-BL-4416/1462857733/",
-      "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:24.306Z",
-      "addressLocality": "Bubendorf",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4416",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Biotecnologia / Farmaceutica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03T00:00:00Z",
-      "postedDate": "2026-12-03T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.bachem.com/talentcommunity/apply/1462857733/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf"
-      ],
+      "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
+        "it": [
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-7d02894e92",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-83ee04495e",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-725099fbb8",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3"
+        ],
+        "en": [
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3"
+        ],
         "de": [
-          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf"
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bh7dko",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bz9yze",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bzcmmz"
+        ],
+        "fr": [
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3"
         ]
       },
-      "firstSeenAt": "2026-12-03T09:24:35.552Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
+      "previousSlugs": [
+        "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-7d02894e92",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2",
+        "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bh7dko",
+        "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-83ee04495e",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bz9yze",
+        "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-725099fbb8",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3",
+        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bzcmmz"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-7d02894e92": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2": "BL",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf": "BL",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-83ee04495e": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4": "BL",
+          "plant-engineering-specialista-infrastructure-a-80-100-bachem-ag-bubendorf-725099fbb8": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3": "BL"
+        },
+        "en": {
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3": "BL"
+        },
+        "de": {
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bh7dko": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bz9yze": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bzcmmz": "BL"
+        },
+        "fr": {
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-2": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4": "BL",
+          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3": "BL"
         }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Bachem AG",
-        "streetAddress": "Hauptstrasse 144",
-        "postalCode": "4416",
-        "addressLocality": "Bubendorf",
-        "addressRegion": "BL",
-        "checkedAt": "2026-10-31T20:48:00.381Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Hauptstrasse 144",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:54:24.306Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "bachem-0014622a6b09",
@@ -2268,7 +2247,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-01T21:54:23.767Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-d557e3154b30",
@@ -2720,185 +2700,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:54:21.088Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bachem-4edddf8d3326",
-      "slug": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
-      "slugByLocale": {
-        "it": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
-        "en": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4",
-        "de": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bz9yze",
-        "fr": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-4"
-      },
-      "company": "Bachem AG",
-      "companyKey": "bachem",
-      "companyDomain": "bachem.com",
-      "title": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-      "titleByLocale": {
-        "it": "Plant Engineering Specialista Infrastructure (a) (80 - 100%)",
-        "en": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-        "de": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-        "fr": "Plant Engineering Spécialiste Infrastructure (a) (80 - 100%)"
-      },
-      "description": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering suchen wir eine/n engagierte/n Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nIhre Aufgaben:\n\n• Übernehmen der Systemowner- und Betreiberverantwortung für Reinwassersysteme über den gesamten Anlagenlebenszyklus\n\n• Sicherstellen eines sicheren, zuverlässigen, wirtschaftlichen und GMP-konformen Betriebs der zugeordneten Anlagen und Systeme\n\n• Planen, steuern und dokumentieren des Lifecycle-Managements inklusive Erneuerungs-, Investitions- und Massnahmenplanung\n\n• Definieren und überwachen von Wartungs-, Inspektions- und Kalibrierstrategien zur Sicherstellung einer hohen Anlagenverfügbarkeit\n\n• Analysieren, priorisieren und koordinieren von Störungen sowie Einleiten nachhaltiger Lösungs- und Verbesserungsmassnahmen\n\n• Leiten von kleineren bis mittleren CAPEX- und OPEX-Projekten sowie Umsetzen von Umbau-, Ersatz- und Erweiterungsprojekten\n\n• Vertreten der Betreiberanforderungen in Projekten und Mitwirken bei Risikoanalysen, Design Reviews, Qualifizierungen, Inbetriebnahmen und Anlagenübergaben\n\n• Betreuen der Anlagen zur Erzeugung, Lagerung und Verteilung von Reinwasser einschliesslich aller relevanten Aufbereitungs-, Speicher-, Verteil- und Überwachungssysteme\n\n• Überwachen von Betriebs- und Qualitätsparametern sowie Sicherstellen geeigneter Sanitations-, Probenahme-, Alarmierungs- und Redundanzkonzepte\n\n• Fachliches Koordinieren von Technicians, Lieferanten und externen Servicepartnern sowie Vorantreiben von Verbesserungen in den Bereichen Qualität, Sicherheit, Verfügbarkeit und Energieeffizienz\n\n• Bereitschaft zum Pikettdienst\n\nIhr Profil:\n\n• Bachelor-/Masterstudium (FH/TH/ETH) in Verfahrenstechnik, Umwelttechnik, Maschinenbau, Versorgungstechnik oder einer vergleichbaren Fachrichtung\n\n• Alternativ höhere technische Ausbildung mit nachgewiesener gleichwertiger Berufserfahrung\n\n• 5–7 Jahre Berufserfahrung, vorzugsweise in der technischen Infrastruktur, Prozessinfrastruktur oder in einem regulierten Industrieumfeld\n\n• Fundierte technische Kenntnisse sowie Erfahrung in Störungsanalyse, Instandhaltung, Lifecycle-Management und technischer Projektarbeit\n\n• Gute Kenntnisse der GMP-Anforderungen sowie relevanter technischer und regulatorischer Vorgaben\n\n• Deutsch: fliessend, Englisch: fliessend\n\n• Erfahrung in der bereichsübergreifenden Zusammenarbeit und Koordination interdisziplinärer Teams\n\n• Sicherer Umgang mit Microsoft Office (Word, Excel, PowerPoint), MS Project sowie idealerweise Datenbanken und technischen Dokumentationssystemen\n\n• Erfahrung in GMP-konformer technischer Dokumentation sowie im Umgang mit Dokumentations- und Ablagesystemen\n\n• Selbstständige, durchsetzungsstarke und verantwortungsbewusste Persönlichkeit mit sicherem Auftreten und hoher Teamorientierung\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-      "descriptionByLocale": {
-        "it": "Al fine di guidare la nostra continua crescita organica, siamo costantemente alla ricerca di professionisti altamente qualificati. Per rafforzare il nostro team nel reparto Ingegneria, stiamo cercando un'infrastruttura specializzata in ingegneria vegetale (a) (80 – 100%)\n\nI loro compiti:\n\n• Assumendo il proprietario del sistema e la responsabilità dell'operatore per i sistemi di acqua pulita su tutto il ciclo di vita dell'impianto\n\n• Assicurare un funzionamento sicuro, affidabile, economico e conforme a GMP delle strutture e sistemi associati\n\n• Pianificazione, controllo e documentazione della gestione del ciclo di vita compreso il rinnovo, l'investimento e la pianificazione dell'azione\n\n• Definire e monitorare le strategie di manutenzione, ispezione e taratura per garantire un'elevata disponibilità degli impianti\n\n• Analizzare, priorità e coordinare le interruzioni e avviare soluzioni sostenibili e misure di miglioramento\n\n• Gestione dei progetti CAPEX e OPEX di piccole e medie dimensioni nonché realizzazione di progetti di conversione, sostituzione e estensione\n\n• Rappresentare i requisiti dell'operatore nei progetti e partecipare a analisi di rischio, recensioni di progettazione, qualifiche, messa in servizio e trasferimenti di impianti\n\n• Mantenere impianti di produzione, stoccaggio e distribuzione di acqua pulita, compresi tutti i sistemi di trattamento, stoccaggio, distribuzione e monitoraggio pertinenti\n\n• Monitoraggio dei parametri operativi e di qualità e garanzia di adeguati concetti di sanificazione, campionamento, allerta e ridondanza\n\n• Coordinamento professionale dei tecnici, dei fornitori e dei partner di servizio esterni e miglioramento della qualità, della sicurezza, della disponibilità e dell'efficienza energetica\n\n• Prontezza per Picetting\n\nIl tuo profilo:\n\n• Corso di laurea/Master di laurea (FH/TH/ETH) in ingegneria dei processi, ingegneria ambientale, ingegneria meccanica, ingegneria dell'offerta o una specializzazione comparabile\n\n• In alternativa, una formazione tecnica superiore con comprovata esperienza professionale equivalente\n\n• 5-7 anni di esperienza professionale, preferibilmente in infrastrutture tecniche, infrastrutture di processo o in un ambiente industriale regolamentato\n\n• Conoscenza tecnica approfondita e l'esperienza nell'analisi dei guasti, manutenzione, gestione del ciclo di vita e lavoro di progetto tecnico\n\n• Buona conoscenza dei requisiti GMP e dei relativi requisiti tecnici e normativi\n\n• Tedesco: fluente, Inglese: fluente\n\n• Esperienza nella cooperazione interdivisionale e coordinamento dei team interdisciplinari\n\n• Gestione sicura di Microsoft Office (Word, Excel, PowerPoint), MS Project e database ideali e sistemi di documentazione tecnica\n\n• Esperienza nella documentazione tecnica conforme a GMP e nel trattare i sistemi di documentazione e archiviazione\n\n• Personalità indipendente, assertiva e responsabile con un aspetto sicuro e un alto orientamento del team\n\nLa nostra offerta:\n\n• Un ambiente di lavoro dinamico e in rapida crescita con lo sviluppo interno e ulteriori opportunità di istruzione\n\n• Giorni liberi aggiuntivi (giorni di ponte), che sono fissati in autunno dal Bachem\n\n• Azienda-internal KITA e ristorante personale sul Bachem Campus Bubendorf\n\n• Il 60% dei contributi del fondo pensionistico di Bachem e la possibilità di un'offerta sovraobbligatoria con il nostro piano di risparmio elettorale\n\n• Accesso a piattaforme vantaggiose con sconti da partner esterni\n\n• Varie attività sportive gratuite sul Campus Bachem\n\nVuoi guidare l'innovazione insieme a noi?\n\nAbbiamo suscitato il vostro interesse? Quindi non vediamo l'ora che i tuoi documenti applicativi siano completi tramite il nostro portale.\n\nScopri di più sul Gruppo Bachem e ispirati al nostro ambiente di lavoro stimolante nella nostra posizione a Bubendorf!",
-        "en": "In order to drive our continuous organic growth, we are constantly looking for highly qualified professionals. To strengthen our team in the Engineering department, we are looking for a dedicated Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nTheir tasks:\n\n• Assuming system owner and operator responsibility for clean water systems over the entire plant life cycle\n\n• Ensure safe, reliable, economical and GMP-compliant operation of the associated facilities and systems\n\n• Planning, controlling and documenting lifecycle management including renewal, investment and action planning\n\n• Define and monitor maintenance, inspection and calibration strategies to ensure high plant availability\n\n• Analyze, prioritize and coordinate disruptions and initiate sustainable solutions and improvement measures\n\n• Management of smaller to medium-sized CAPEX and OPEX projects as well as implementation of conversion, replacement and extension projects\n\n• Representing operator requirements in projects and participating in risk analyses, design reviews, qualifications, commissioning and plant transfers\n\n• Maintaining clean water production, storage and distribution facilities including all relevant treatment, storage, distribution and monitoring systems\n\n• Monitoring operational and quality parameters and ensuring appropriate sanitation, sampling, alerting and redundancy concepts\n\n• Professional coordination of technicians, suppliers and external service partners as well as advancing improvements in quality, safety, availability and energy efficiency\n\n• Readiness for Picetting\n\nYour profile:\n\n• Bachelor's/Master's degree programme (FH/TH/ETH) in process engineering, environmental engineering, mechanical engineering, supply engineering or a comparable specialisation\n\n• Alternatively, higher technical training with proven equivalent professional experience\n\n• 5–7 years of professional experience, preferably in technical infrastructure, process infrastructure or in a regulated industrial environment\n\n• In-depth technical knowledge as well as experience in fault analysis, maintenance, lifecycle management and technical project work\n\n• Good knowledge of GMP requirements and relevant technical and regulatory requirements\n\n• German: fluent, English: fluent\n\n• Experience in cross-divisional cooperation and coordination of interdisciplinary teams\n\n• Secure handling of Microsoft Office (Word, Excel, PowerPoint), MS Project and ideally databases and technical documentation systems\n\n• Experience in GMP-compliant technical documentation and in dealing with documentation and filing systems\n\n• Independent, assertive and responsible personality with a safe appearance and high team orientation\n\nOur offer:\n\n• A dynamic and rapidly growing working environment with internal development and further education opportunities\n\n• Additional free days (bridge days), which are fixed in autumn by the Bachem\n\n• Company-internal KITA and staff restaurant on the Bachem Campus Bubendorf\n\n• 60% takeover of the pension fund contributions by Bachem as well as possibility for over-compulsory provision with our election savings plan\n\n• Access to advantage platforms with discounts from external partners\n\n• Various free sports activities on the Bachem Campus\n\nDo you want to drive innovation together with us?\n\nHave we aroused your interest? Then we look forward to your complete application documents via our application portal.\n\nLearn more about the Bachem Group and be inspired by our inspiring working environment at our location in Bubendorf!",
-        "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering suchen wir eine/n engagierte/n Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nIhre Aufgaben:\n\n• Übernehmen der Systemowner- und Betreiberverantwortung für Reinwassersysteme über den gesamten Anlagenlebenszyklus\n\n• Sicherstellen eines sicheren, zuverlässigen, wirtschaftlichen und GMP-konformen Betriebs der zugeordneten Anlagen und Systeme\n\n• Planen, steuern und dokumentieren des Lifecycle-Managements inklusive Erneuerungs-, Investitions- und Massnahmenplanung\n\n• Definieren und überwachen von Wartungs-, Inspektions- und Kalibrierstrategien zur Sicherstellung einer hohen Anlagenverfügbarkeit\n\n• Analysieren, priorisieren und koordinieren von Störungen sowie Einleiten nachhaltiger Lösungs- und Verbesserungsmassnahmen\n\n• Leiten von kleineren bis mittleren CAPEX- und OPEX-Projekten sowie Umsetzen von Umbau-, Ersatz- und Erweiterungsprojekten\n\n• Vertreten der Betreiberanforderungen in Projekten und Mitwirken bei Risikoanalysen, Design Reviews, Qualifizierungen, Inbetriebnahmen und Anlagenübergaben\n\n• Betreuen der Anlagen zur Erzeugung, Lagerung und Verteilung von Reinwasser einschliesslich aller relevanten Aufbereitungs-, Speicher-, Verteil- und Überwachungssysteme\n\n• Überwachen von Betriebs- und Qualitätsparametern sowie Sicherstellen geeigneter Sanitations-, Probenahme-, Alarmierungs- und Redundanzkonzepte\n\n• Fachliches Koordinieren von Technicians, Lieferanten und externen Servicepartnern sowie Vorantreiben von Verbesserungen in den Bereichen Qualität, Sicherheit, Verfügbarkeit und Energieeffizienz\n\n• Bereitschaft zum Pikettdienst\n\nIhr Profil:\n\n• Bachelor-/Masterstudium (FH/TH/ETH) in Verfahrenstechnik, Umwelttechnik, Maschinenbau, Versorgungstechnik oder einer vergleichbaren Fachrichtung\n\n• Alternativ höhere technische Ausbildung mit nachgewiesener gleichwertiger Berufserfahrung\n\n• 5–7 Jahre Berufserfahrung, vorzugsweise in der technischen Infrastruktur, Prozessinfrastruktur oder in einem regulierten Industrieumfeld\n\n• Fundierte technische Kenntnisse sowie Erfahrung in Störungsanalyse, Instandhaltung, Lifecycle-Management und technischer Projektarbeit\n\n• Gute Kenntnisse der GMP-Anforderungen sowie relevanter technischer und regulatorischer Vorgaben\n\n• Deutsch: fliessend, Englisch: fliessend\n\n• Erfahrung in der bereichsübergreifenden Zusammenarbeit und Koordination interdisziplinärer Teams\n\n• Sicherer Umgang mit Microsoft Office (Word, Excel, PowerPoint), MS Project sowie idealerweise Datenbanken und technischen Dokumentationssystemen\n\n• Erfahrung in GMP-konformer technischer Dokumentation sowie im Umgang mit Dokumentations- und Ablagesystemen\n\n• Selbstständige, durchsetzungsstarke und verantwortungsbewusste Persönlichkeit mit sicherem Auftreten und hoher Teamorientierung\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-        "fr": "Afin de stimuler notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe au sein du département d'ingénierie, nous recherchons une infrastructure spécialisée dédiée en génie végétal (a) (80 – 100%)\n\nLeurs tâches :\n\n• Assumer la responsabilité du propriétaire et de l'exploitant des systèmes d'eau propre tout au long du cycle de vie de la plante\n\n• Assurer un fonctionnement sécuritaire, fiable, économique et conforme aux BPF des installations et systèmes connexes\n\n• Planification, contrôle et documentation de la gestion du cycle de vie, y compris le renouvellement, l'investissement et la planification d'action\n\n• Définir et surveiller des stratégies d'entretien, d'inspection et d'étalonnage pour assurer une grande disponibilité des installations\n\n• Analyser, hiérarchiser et coordonner les perturbations et lancer des solutions durables et des mesures d'amélioration\n\n• Gestion des projets CAPEX et OPEX de petite à moyenne taille ainsi que mise en œuvre de projets de reconversion, de remplacement et d'extension\n\n• Représentation des exigences des opérateurs dans les projets et participation à des analyses de risques, des examens de conception, des qualifications, des mises en service et des transferts d'usines\n\n• Maintenir des installations de production, de stockage et de distribution d'eau propre, y compris tous les systèmes de traitement, de stockage, de distribution et de surveillance pertinents\n\n• Surveiller les paramètres opérationnels et qualitatifs et veiller à ce que les concepts d'assainissement, d'échantillonnage, d'alerte et de redondance soient appropriés\n\n• Coordination professionnelle des techniciens, des fournisseurs et des partenaires de services externes et amélioration de la qualité, de la sécurité, de la disponibilité et de l'efficacité énergétique\n\n• Préparation pour Picetting\n\nVotre profil:\n\n• Baccalauréat/maîtrise (FH/TH/ETH) en génie des procédés, génie de l'environnement, génie mécanique, génie de l'approvisionnement ou spécialisation comparable\n\n• Par ailleurs, une formation technique supérieure avec une expérience professionnelle équivalente prouvée\n\n• 5-7 ans d'expérience professionnelle, de préférence dans les infrastructures techniques, les infrastructures de procédés ou dans un environnement industriel réglementé\n\n• Connaissances techniques approfondies et expérience en analyse des défauts, maintenance, gestion du cycle de vie et travaux de projet technique\n\n• Bonne connaissance des exigences des BPF et des exigences techniques et réglementaires pertinentes\n\n• Allemand: couramment, Anglais: couramment\n\n• Expérience de la coopération interdivisions et de la coordination des équipes interdisciplinaires\n\n• Gestion sécurisée de Microsoft Office (Word, Excel, PowerPoint), MS Project et idéalement bases de données et systèmes de documentation technique\n\n• Expérience de la documentation technique conforme aux BPF et des systèmes de documentation et de classement\n\n• Personnalité indépendante, affirmée et responsable avec une apparence sûre et une grande orientation de l'équipe\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec développement interne et possibilités de formation continue\n\n• Jours gratuits supplémentaires (jours de pont), qui sont fixés en automne par le Bachem\n\n• KITA interne et restaurant du personnel sur le campus Bachem Bubendorf\n\n• Prise en charge de 60% des cotisations des caisses de retraite par Bachem ainsi que possibilité d'une provision trop obligatoire avec notre plan d'épargne électorale\n\n• Accès à des plateformes avantageuses avec des réductions de partenaires externes\n\n• Diverses activités sportives gratuites sur le campus de Bachem\n\nVoulez-vous stimuler l'innovation avec nous ?\n\nAvons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et être inspiré par notre environnement de travail inspirant à notre emplacement à Bubendorf!"
-      },
-      "needsRetranslation": true,
-      "location": "Bubendorf",
-      "canton": "BL",
-      "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-%28a%29-%2880-100%29-BL-4416/1462973433/",
-      "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:20.538Z",
-      "addressLocality": "Bubendorf",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4416",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Biotecnologia / Farmaceutica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03T00:00:00Z",
-      "postedDate": "2026-12-03T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.bachem.com/talentcommunity/apply/1462973433/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf"
-        ]
-      },
-      "firstSeenAt": "2026-12-03T09:24:36.168Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Bachem AG",
-        "streetAddress": "Hauptstrasse 144",
-        "postalCode": "4416",
-        "addressLocality": "Bubendorf",
-        "addressRegion": "BL",
-        "checkedAt": "2026-10-31T20:48:00.381Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Hauptstrasse 144",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:54:20.538Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bachem-7c826902a5c4",
-      "slug": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3",
-      "slugByLocale": {
-        "it": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3",
-        "en": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3",
-        "de": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-bzcmmz",
-        "fr": "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf-3"
-      },
-      "company": "Bachem AG",
-      "companyKey": "bachem",
-      "companyDomain": "bachem.com",
-      "title": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-      "titleByLocale": {
-        "it": "Plant Engineering Specialista Infrastructure (a) (80 - 100%)",
-        "en": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-        "de": "Plant Engineering Specialist Infrastructure (a) (80 - 100%)",
-        "fr": "Plant Engineering Spécialiste Infrastructure (a) (80 - 100%)"
-      },
-      "description": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering suchen wir eine/n engagierte/n Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nIhre Aufgaben:\n\n• Übernahme der Systemowner- und Betreiberverantwortung für Prozessgas- und Druckluftsysteme über den gesamten Lebenszyklus\n\n• Sicherstellung eines sicheren, zuverlässigen, wirtschaftlichen und GMP-konformen Anlagenbetriebs\n\n• Planung und Steuerung des Lifecycle-Managements inklusive Erneuerungs-, Investitions- und Massnahmenplanung\n\n• Definition und Überwachung von Wartungs-, Inspektions- und Instandhaltungsstrategien zur Sicherstellung der Anlagenverfügbarkeit\n\n• Analyse, Priorisierung und Behebung von Störungen sowie Koordination von Ursachenanalysen und Wiederinbetriebnahmen\n\n• Planung, Engineering und Umsetzung von CAPEX- und OPEX-Projekten sowie technische Vertretung der Betreiberanforderungen\n\n• Mitarbeit bei Spezifikationen, Risikoanalysen, Design Reviews, Inbetriebnahmen, Qualifizierungen und Anlagenübergaben\n\n• Technische Betreuung und Optimierung von Stickstoff-, Wasserstoff-, Helium-, Druckluft- und Atemluftsystemen\n\n• Überwachung relevanter Betriebs- und Qualitätsparameter sowie Einleitung von Verbesserungsmassnahmen hinsichtlich Sicherheit, Qualität, Effizienz und Verfügbarkeit\n\n• Fachliche Koordination von internen Mitarbeitenden, externen Servicepartnern und Lieferanten sowie Sicherstellung einer vollständigen technischen Dokumentation und regulatorischen Compliance\n\n• Bereitschaft zum Pikettdienst\n\nIhr Profil:\n\n• Bachelor- oder Masterabschluss in Verfahrenstechnik, Maschinenbau, Energie-, Versorgungs- oder Pharmatechnik; alternativ höhere technische Ausbildung mit entsprechender Praxiserfahrung\n\n• 5 bis 7 Jahre Berufserfahrung in der technischen Infrastruktur, Prozessversorgung oder in einem regulierten Industrieumfeld (z. B. Pharma, Chemie oder Biotechnologie)\n\n• Fundierte Kenntnisse im Betrieb, in der Instandhaltung und im Lifecycle-Management technischer Anlagen und Systeme\n\n• Erfahrung in der Planung und Umsetzung technischer Projekte sowie in der Analyse und Behebung von Betriebsstörungen\n\n• Gute Kenntnisse der GMP-Anforderungen sowie relevanter technischer und regulatorischer Standards\n\n• Erfahrung in der Erstellung und Pflege technischer sowie GMP-konformer Dokumentationen\n\n• Sicherer Umgang mit MS Office (Word, Excel, PowerPoint) sowie idealerweise MS Project und technischen Datenbanksystemen\n\n• Deutsch: fliessend; Englisch: fliessend\n\n• Ausgeprägte Kommunikations- und Koordinationsfähigkeiten sowie Erfahrung in der interdisziplinären Zusammenarbeit\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise mit einem souveränen Auftreten und Durchsetzungsvermögen\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Eine ausgewogene Work-Life-Balance. Daher bieten wir eine flexible Arbeitszeitgestaltung mit Möglichkeit für Home-Office und Option zum Bezug zusätzlicher Ferientage mit reduziertem Arbeitspensum\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-      "descriptionByLocale": {
-        "it": "Al fine di guidare la nostra continua crescita organica, siamo costantemente alla ricerca di professionisti altamente qualificati. Per rafforzare il nostro team nel reparto Ingegneria, stiamo cercando un'infrastruttura specializzata in ingegneria vegetale (a) (80 – 100%)\n\nI loro compiti:\n\n• Assumendo il proprietario del sistema e la responsabilità dell'operatore per il gas di processo e sistemi d'aria compressa su tutto il ciclo di vita\n\n• Garantire operazioni di impianti sicure, affidabili, economiche e conformi a GMP\n\n• Pianificazione e gestione della gestione del ciclo di vita, inclusi il rinnovo, l'investimento e la pianificazione dell'azione\n\n• Definizione e monitoraggio delle strategie di manutenzione, ispezione e manutenzione per garantire la disponibilità degli impianti\n\n• Analisi, priorità e risoluzione di disordini e coordinamento di analisi e ricommissione delle cause radice\n\n• Pianificazione, ingegneria e realizzazione di progetti CAPEX e OPEX nonché rappresentazione tecnica dei requisiti dell'operatore\n\n• Cooperazione nelle specifiche, analisi dei rischi, recensioni di progettazione, messa in servizio, qualifiche e trasferimenti di impianti\n\n• Supporto tecnico e ottimizzazione di azoto, idrogeno, elio, aria compressa e sistemi respiratori\n\n• Monitoraggio dei parametri operativi e di qualità rilevanti e avvio dei miglioramenti in termini di sicurezza, qualità, efficienza e disponibilità\n\n• Coordinamento professionale dei dipendenti interni, dei partner di servizi esterni e dei fornitori, nonché garanzia di completa documentazione tecnica e conformità normativa\n\n• Prontezza per Picetting\n\nIl tuo profilo:\n\n• Corso di laurea o Master in ingegneria dei processi, ingegneria meccanica, energia, fornitura o ingegneria farmaceutica; formazione tecnica alternativamente superiore con esperienza pratica appropriata\n\n• da 5 a 7 anni di esperienza professionale in infrastrutture tecniche, approvvigionamento di processo o in un ambiente industriale regolamentato (ad esempio farmaceutico, chimico o biotecnologia)\n\n• Conoscenza approfondita del funzionamento, manutenzione e gestione del ciclo di vita di impianti e sistemi tecnici\n\n• Esperienza nella pianificazione e nell'attuazione dei progetti tecnici, nonché nell'analisi e nella correzione delle interruzioni operative\n\n• Buona conoscenza dei requisiti GMP e dei relativi standard tecnici e normativi\n\n• Esperienza nella preparazione e manutenzione della documentazione tecnica e conforme a GMP\n\n• Gestione sicura di MS Office (Word, Excel, PowerPoint) e idealmente MS Project e sistemi di database tecnici\n\n• in tedesco: volasend; inglese: fluent\n\n• Forte capacità di comunicazione e coordinamento nonché esperienza nella cooperazione interdisciplinare\n\n• Metodo di lavoro indipendente, strutturato e responsabile con apparenza e assertività sovrana\n\nLa nostra offerta:\n\n• Un ambiente di lavoro dinamico e in rapida crescita con lo sviluppo interno e ulteriori opportunità di istruzione\n\n• Un bilanciamento della vita lavorativa. Pertanto, offriamo un orario di lavoro flessibile con la possibilità di ufficio domestico e la possibilità di acquistare vacanze aggiuntive con carico di lavoro ridotto\n\n• Giorni liberi aggiuntivi (giorni di ponte), che sono fissati in autunno dal Bachem\n\n• Azienda-internal KITA e ristorante personale sul Bachem Campus Bubendorf\n\n• Il 60% dei contributi del fondo pensionistico di Bachem e la possibilità di un'offerta sovraobbligatoria con il nostro piano di risparmio elettorale\n\n• Accesso a piattaforme vantaggiose con sconti da partner esterni\n\n• Varie attività sportive gratuite sul Campus Bachem\n\nVuoi guidare l'innovazione insieme a noi?\n\nAbbiamo suscitato il vostro interesse? Quindi non vediamo l'ora che i tuoi documenti applicativi siano completi tramite il nostro portale.\n\nScopri di più sul Gruppo Bachem e ispirati al nostro ambiente di lavoro stimolante nella nostra posizione a Bubendorf!",
-        "en": "In order to drive our continuous organic growth, we are constantly looking for highly qualified professionals. To strengthen our team in the Engineering department, we are looking for a dedicated Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nTheir tasks:\n\n• Assuming system owner and operator responsibility for process gas and compressed air systems over the entire life cycle\n\n• Ensuring safe, reliable, economical and GMP compliant plant operations\n\n• Planning and management of lifecycle management including renewal, investment and action planning\n\n• Definition and monitoring of maintenance, inspection and maintenance strategies to ensure plant availability\n\n• Analysis, prioritisation and resolution of disruptions and coordination of root cause analysis and recommissioning\n\n• Planning, engineering and implementation of CAPEX and OPEX projects as well as technical representation of operator requirements\n\n• Cooperation in specifications, risk analyses, design reviews, commissioning, qualifications and plant transfers\n\n• Technical support and optimisation of nitrogen, hydrogen, helium, compressed air and breathing air systems\n\n• Monitoring relevant operational and quality parameters and initiating improvements in terms of safety, quality, efficiency and availability\n\n• Professional coordination of internal employees, external service partners and suppliers as well as ensuring complete technical documentation and regulatory compliance\n\n• Readiness for Picetting\n\nYour profile:\n\n• Bachelor's or Master's degree in process engineering, mechanical engineering, energy, supply or pharmaceutical engineering; alternatively higher technical training with appropriate practical experience\n\n• 5 to 7 years of professional experience in technical infrastructure, process supply or in a regulated industrial environment (e.g. pharmaceutical, chemical or biotechnology)\n\n• In-depth knowledge in the operation, maintenance and lifecycle management of technical plants and systems\n\n• Experience in the planning and implementation of technical projects as well as in the analysis and correction of operational disruptions\n\n• Good knowledge of GMP requirements and relevant technical and regulatory standards\n\n• Experience in the preparation and maintenance of technical and GMP-compliant documentation\n\n• Secure handling of MS Office (Word, Excel, PowerPoint) and ideally MS Project and technical database systems\n\n• in German: fliessend; English: fluent\n\n• Strong communication and coordination skills as well as experience in interdisciplinary cooperation\n\n• Independent, structured and responsible working method with a sovereign appearance and assertiveness\n\nOur offer:\n\n• A dynamic and rapidly growing working environment with internal development and further education opportunities\n\n• A balanced work-life balance. Therefore, we offer a flexible working time arrangement with the possibility of home office and the option to purchase additional holidays with reduced workload\n\n• Additional free days (bridge days), which are fixed in autumn by the Bachem\n\n• Company-internal KITA and staff restaurant on the Bachem Campus Bubendorf\n\n• 60% takeover of the pension fund contributions by Bachem as well as possibility for over-compulsory provision with our election savings plan\n\n• Access to advantage platforms with discounts from external partners\n\n• Various free sports activities on the Bachem Campus\n\nDo you want to drive innovation together with us?\n\nHave we aroused your interest? Then we look forward to your complete application documents via our application portal.\n\nLearn more about the Bachem Group and be inspired by our inspiring working environment at our location in Bubendorf!",
-        "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering suchen wir eine/n engagierte/n Plant Engineering Specialist Infrastructure (a) (80 – 100%)\n\nIhre Aufgaben:\n\n• Übernahme der Systemowner- und Betreiberverantwortung für Prozessgas- und Druckluftsysteme über den gesamten Lebenszyklus\n\n• Sicherstellung eines sicheren, zuverlässigen, wirtschaftlichen und GMP-konformen Anlagenbetriebs\n\n• Planung und Steuerung des Lifecycle-Managements inklusive Erneuerungs-, Investitions- und Massnahmenplanung\n\n• Definition und Überwachung von Wartungs-, Inspektions- und Instandhaltungsstrategien zur Sicherstellung der Anlagenverfügbarkeit\n\n• Analyse, Priorisierung und Behebung von Störungen sowie Koordination von Ursachenanalysen und Wiederinbetriebnahmen\n\n• Planung, Engineering und Umsetzung von CAPEX- und OPEX-Projekten sowie technische Vertretung der Betreiberanforderungen\n\n• Mitarbeit bei Spezifikationen, Risikoanalysen, Design Reviews, Inbetriebnahmen, Qualifizierungen und Anlagenübergaben\n\n• Technische Betreuung und Optimierung von Stickstoff-, Wasserstoff-, Helium-, Druckluft- und Atemluftsystemen\n\n• Überwachung relevanter Betriebs- und Qualitätsparameter sowie Einleitung von Verbesserungsmassnahmen hinsichtlich Sicherheit, Qualität, Effizienz und Verfügbarkeit\n\n• Fachliche Koordination von internen Mitarbeitenden, externen Servicepartnern und Lieferanten sowie Sicherstellung einer vollständigen technischen Dokumentation und regulatorischen Compliance\n\n• Bereitschaft zum Pikettdienst\n\nIhr Profil:\n\n• Bachelor- oder Masterabschluss in Verfahrenstechnik, Maschinenbau, Energie-, Versorgungs- oder Pharmatechnik; alternativ höhere technische Ausbildung mit entsprechender Praxiserfahrung\n\n• 5 bis 7 Jahre Berufserfahrung in der technischen Infrastruktur, Prozessversorgung oder in einem regulierten Industrieumfeld (z. B. Pharma, Chemie oder Biotechnologie)\n\n• Fundierte Kenntnisse im Betrieb, in der Instandhaltung und im Lifecycle-Management technischer Anlagen und Systeme\n\n• Erfahrung in der Planung und Umsetzung technischer Projekte sowie in der Analyse und Behebung von Betriebsstörungen\n\n• Gute Kenntnisse der GMP-Anforderungen sowie relevanter technischer und regulatorischer Standards\n\n• Erfahrung in der Erstellung und Pflege technischer sowie GMP-konformer Dokumentationen\n\n• Sicherer Umgang mit MS Office (Word, Excel, PowerPoint) sowie idealerweise MS Project und technischen Datenbanksystemen\n\n• Deutsch: fliessend; Englisch: fliessend\n\n• Ausgeprägte Kommunikations- und Koordinationsfähigkeiten sowie Erfahrung in der interdisziplinären Zusammenarbeit\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise mit einem souveränen Auftreten und Durchsetzungsvermögen\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Eine ausgewogene Work-Life-Balance. Daher bieten wir eine flexible Arbeitszeitgestaltung mit Möglichkeit für Home-Office und Option zum Bezug zusätzlicher Ferientage mit reduziertem Arbeitspensum\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-        "fr": "Afin de stimuler notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe au sein du département d'ingénierie, nous recherchons une infrastructure spécialisée dédiée en génie végétal (a) (80 – 100%)\n\nLeurs tâches :\n\n• Prise en charge du propriétaire et de l'exploitant du système de traitement du gaz et de l'air comprimé pendant tout le cycle de vie\n\n• Assurer des installations sûres, fiables, économiques et conformes aux BPF\n\n• Planification et gestion de la gestion du cycle de vie, y compris le renouvellement, l'investissement et la planification d'action\n\n• Définition et surveillance des stratégies d'entretien, d'inspection et d'entretien pour assurer la disponibilité des installations\n\n• Analyse, hiérarchisation et résolution des perturbations et coordination de l'analyse des causes profondes et du redécoupage\n\n• Planification, ingénierie et mise en œuvre des projets CAPEX et OPEX ainsi que représentation technique des exigences des opérateurs\n\n• Coopération dans les spécifications, les analyses de risques, les examens de conception, la mise en service, les qualifications et les transferts d'usines\n\n• Support technique et optimisation des systèmes d'azote, d'hydrogène, d'hélium, d'air comprimé et d'air respirable\n\n• Suivi des paramètres opérationnels et qualitatifs pertinents et amélioration de la sécurité, de la qualité, de l'efficacité et de la disponibilité\n\n• Coordination professionnelle des employés internes, des partenaires de services externes et des fournisseurs ainsi que de la documentation technique complète et de la conformité réglementaire\n\n• Préparation pour Picetting\n\nVotre profil:\n\n• Baccalauréat ou maîtrise en génie des procédés, en génie mécanique, en énergie, en approvisionnement ou en génie pharmaceutique; alternativement une formation technique supérieure avec une expérience pratique appropriée\n\n• 5 à 7 ans d'expérience professionnelle dans l'infrastructure technique, l'approvisionnement en procédés ou dans un environnement industriel réglementé (p. ex. produits pharmaceutiques, chimiques ou biotechnologies)\n\n• Connaissance approfondie de l'exploitation, de l'entretien et de la gestion du cycle de vie des installations et systèmes techniques\n\n• Expérience dans la planification et la mise en œuvre de projets techniques ainsi que dans l'analyse et la correction des perturbations opérationnelles\n\n• Bonne connaissance des exigences des BPF et des normes techniques et réglementaires pertinentes\n\n• Expérience dans la préparation et la maintenance de documents techniques et conformes aux BPF\n\n• Gestion sécurisée des systèmes MS Office (Word, Excel, PowerPoint) et idéalement MS Project et des bases de données techniques\n\n• en allemand: enfoiré; anglais: couramment\n\n• Compétences solides en matière de communication et de coordination et expérience en matière de coopération interdisciplinaire\n\n• Méthode de travail indépendante, structurée et responsable avec une apparence souveraine et une assurance\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec développement interne et possibilités de formation continue\n\n• Un équilibre entre le travail et la vie personnelle. Par conséquent, nous offrons un arrangement de temps de travail flexible avec la possibilité de bureau à domicile et la possibilité d'acheter des vacances supplémentaires avec une charge de travail réduite\n\n• Jours gratuits supplémentaires (jours de pont), qui sont fixés en automne par le Bachem\n\n• KITA interne et restaurant du personnel sur le campus Bachem Bubendorf\n\n• Prise en charge de 60% des cotisations des caisses de retraite par Bachem ainsi que possibilité d'une provision trop obligatoire avec notre plan d'épargne électorale\n\n• Accès à des plateformes avantageuses avec des réductions de partenaires externes\n\n• Diverses activités sportives gratuites sur le campus de Bachem\n\nVoulez-vous stimuler l'innovation avec nous ?\n\nAvons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et être inspiré par notre environnement de travail inspirant à notre emplacement à Bubendorf!"
-      },
-      "needsRetranslation": true,
-      "location": "Bubendorf",
-      "canton": "BL",
-      "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-%28a%29-%2880-100%29-BL-4416/1462977933/",
-      "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:20.005Z",
-      "addressLocality": "Bubendorf",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4416",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Biotecnologia / Farmaceutica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03T00:00:00Z",
-      "postedDate": "2026-12-03T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.bachem.com/talentcommunity/apply/1462977933/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "plant-engineering-specialist-infrastructure-a-80-100-bachem-bubendorf"
-        ]
-      },
-      "firstSeenAt": "2026-12-03T09:24:36.168Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Bachem AG",
-        "streetAddress": "Hauptstrasse 144",
-        "postalCode": "4416",
-        "addressLocality": "Bubendorf",
-        "addressRegion": "BL",
-        "checkedAt": "2026-10-31T20:48:00.381Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Hauptstrasse 144",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:54:20.005Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-feca17d182f5",
@@ -2952,11 +2755,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "plant-engineering-specialist-a-100-bachem-bubendorf"
+        "plant-engineering-specialist-a-100-bachem-bubendorf",
+        "plant-engineering-specialista-a-100-bachem-ag-bubendorf-c761eaed35"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "plant-engineering-specialist-a-100-bachem-bubendorf"
+          "plant-engineering-specialist-a-100-bachem-bubendorf",
+          "plant-engineering-specialista-a-100-bachem-ag-bubendorf-c761eaed35"
         ]
       },
       "firstSeenAt": "2026-11-27T21:50:41.965Z",
@@ -2987,96 +2792,13 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T21:54:19.455Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bachem-c6a6bac25bc4",
-      "slug": "plant-engineering-specialista-a-100-bachem-ag-bubendorf-c761eaed35",
-      "slugByLocale": {
-        "it": "plant-engineering-specialista-a-100-bachem-ag-bubendorf-c761eaed35",
-        "en": "plant-engineering-specialist-a-100-bachem-bubendorf",
-        "de": "plant-engineering-specialist-a-100-bachem-bubendorf",
-        "fr": "plant-engineering-specialist-a-100-bachem-bubendorf"
-      },
-      "company": "Bachem AG",
-      "companyKey": "bachem",
-      "companyDomain": "bachem.com",
-      "title": "Plant Engineering Specialist (a), (100%)",
-      "titleByLocale": {
-        "it": "Plant Engineering Specialista (a), (100%)",
-        "en": "Plant Engineering Specialist (m/f), (100%)",
-        "de": "Plant Engineering Specialist (a), (100%)",
-        "fr": "Plant Engineering Spécialiste (a), (100%)"
-      },
-      "description": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering im Gebäude K suchen wir eine/n engagierte/n  Plant Engineering Specialist (a), (100%)\n\nIhre Aufgaben:\n\n• Sicherstellung einer wirtschaftlichen, effizienten und sicheren Betriebsbereitschaft von Lyophilisatoren, Reinrauminfrastruktur, Isolatoren und pharmazeutische Waschanlagen unter Einhaltung aller HSE- und GMP-Anforderungen.\n\n• Sie entwickeln Instandhaltungsstrategien und -pläne und stimmen Wartungen, Reparaturen, Kalibrierungen und Requalifizierungen mit Produktion und Fachstellen ab.\n\n• Organisation, Durchführung und Überwachung der ordentlichen und außerordentlichen Instandhaltungsmassnahmen.\n\n• Sie grenzen die Ursache vor Ort ein und beheben Fehler mit Instandhaltung, Elektrotechnik und OT/Automation.\n\n• Identifikation technischer Schwachstellen sowie Umsetzung von Verbesserungen, Standardisierungen und Innovationen zur Steigerung der Anlagenverfügbarkeit.\n\n• Sie bearbeiten Meldungen und Aufträge im CMMS, pflegen die relevanten Stammdaten und Stellen die Ersatzteilverfügbarkeit sicher.\n\n• Erstellung, Pflege und Bearbeitung von MOC-Dokumenten.\n\n• Budgetkontrolle und Sicherstellung der Einhaltung relevanter Kostenrahmen.\n\n• Gewährleistung einer vollständigen und regelkonformen GMP-Dokumentation sowie eines gepflegten Anlagenumfelds (Good Housekeeping).\n\n• Leitung kleiner und mittlerer Engineering-Projekte von der Konzeptphase bis zur Qualifizierung (URS, IQ, OQ).\n\n• Führung und Koordination externer Dienstleister sowie enge Zusammenarbeit mit Produktion, Produktionsplanung, QA, HSE und weiteren Schnittstellen.\n\n• In Investitionsprojekten (CAPEX) bringen Sie die betrieblichen Anforderungen an Wartbarkeit, technische Dokumentation und Bachem-Standards ein und begleiten die Anlagenübergabe.\n\n• Sie leisten technischen Pikettdienst und unterstützen die Produktion bei dringenden technischen Anliegen.\n\nIhr Profil:\n\n• Bachelor- oder Masterabschluss im Bereich Maschinenbau, Verfahrenstechnik, Pharmatechnik, Chemieingenieurwesen oder vergleichbar\n\n• Mehrjährige Berufserfahrung in Instandhaltung oder Engineering innerhalb eines GMP-regulierten Produktionsumfelds\n\n• Erfahrung in der Planung, Organisation und Überwachung von präventiven und korrektiven Instandhaltungsmassnahmen\n\n• Erfahrung im Projektmanagement sowie in der Leitung kleiner bis mittlerer Engineering-Projekte von der Konzeptphase bis zur Qualifizierung (URS, IQ, OQ)\n\n• Sicherer Umgang mit SAP PM (CMMS)\n\n• Kenntnisse im Änderungsmanagement (MOC) und Deviation Management\n\n• Fundierte Kenntnisse der GMP-Anforderungen sowie der geltenden HSE-Richtlinien in der pharmazeutischen oder chemischen Industrie\n\n• Deutsch: fliessend; Englisch: fliessend\n\n• Ausgeprägte analytische Fähigkeiten sowie eine strukturierte und lösungsorientierte Arbeitsweise\n\n• Hohes Verantwortungsbewusstsein, Kostenbewusstsein und Qualitätsverständnis\n\n• Kommunikationsstarke Persönlichkeit mit der Fähigkeit, externe Dienstleister sowie verschiedene interne Stakeholder effektiv zu koordinieren und zu steuern\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-      "descriptionByLocale": {
-        "it": "Al fine di guidare la nostra continua crescita organica, siamo costantemente alla ricerca di professionisti altamente qualificati. Per rafforzare il nostro team nel reparto Engineering di Building K, stiamo cercando un dedicato Plant Engineering Specialist (a), (100%)\n\nI loro compiti:\n\n• Assicurare la disponibilità operativa economica, efficiente e sicura di lyophilisers, infrastrutture cleanroom, isolatori e sistemi di lavaggio farmaceutico in conformità a tutti i requisiti HSE e GMP.\n\n• Sviluppano strategie di manutenzione e piani e coordinano la manutenzione, le riparazioni, le tarature e le riqualificazione con gli organismi produttivi e specializzati.\n\n• organizzazione, implementazione e supervisione di misure di manutenzione ordinarie e straordinarie.\n\n• Limitano la causa sul sito e correggere gli errori con manutenzione, ingegneria elettrica e OT/automazione.\n\n• Identificazione delle vulnerabilità tecniche e implementazione di miglioramenti, standardizzazioni e innovazioni per aumentare la disponibilità degli impianti.\n\n• Elaborano messaggi e ordini nel CMMS, mantengono i dati master pertinenti e garantiscono la disponibilità dei pezzi di ricambio.\n\n• Creazione, manutenzione e lavorazione di documenti MOC.\n\n• Controllo del bilancio e garanzia del rispetto dei bilanci pertinenti.\n\n• Garantire una documentazione GMP completa e conforme e un ambiente vegetale ben mantenuto (Good Housekeeping).\n\n• Gestione di progetti di ingegneria di piccole e medie dimensioni dalla fase concettuale alla qualificazione (URS, IQ, OQ).\n\n• Gestione e coordinamento dei fornitori di servizi esterni e stretta collaborazione con la produzione, la pianificazione della produzione, QA, HSE e altre interfacce.\n\n• Nei progetti di investimento (CAPEX), si introducono i requisiti operativi per la manutenzione, la documentazione tecnica e gli standard di Bachem e accompagnano il trasferimento dell'impianto.\n\n• Essi forniscono servizi tecnici di piketting e sostengono la produzione per urgenti problemi tecnici.\n\nIl tuo profilo:\n\n• Laurea o Master in ingegneria meccanica, ingegneria dei processi, ingegneria farmaceutica, ingegneria chimica o paragonabile\n\n• Diversi anni di esperienza professionale nella manutenzione o nell'ingegneria all'interno di un ambiente di produzione regolato da GMP\n\n• Esperienza nella pianificazione, nell'organizzazione e nel monitoraggio delle misure preventive e correttive di manutenzione\n\n• Esperienza nella gestione dei progetti e nella gestione di progetti di ingegneria di piccole e medie dimensioni, dalla fase concettuale alla qualificazione (URS, IQ, OQ)\n\n• Gestione sicura di SAP PM (CMMS)\n\n• Conoscenza della Gestione dei Cambiamenti (MOC) e Gestione della Deviazione\n\n• Conoscenza approfondita dei requisiti GMP e delle linee guida HSE applicabili nell'industria farmaceutica o chimica\n\n• in tedesco: volasend; inglese: fluent\n\n• Forte capacità analitiche e un modo di lavoro strutturato e orientato alla soluzione\n\n• Alto senso di responsabilità, consapevolezza dei costi e comprensione della qualità\n\n• Comunicazione forte personalità con la capacità di coordinare e controllare efficacemente i fornitori di servizi esterni e vari stakeholder interni\n\nLa nostra offerta:\n\n• Un ambiente di lavoro dinamico e in rapida crescita con lo sviluppo interno e ulteriori opportunità di istruzione\n\n• Giorni liberi aggiuntivi (giorni di ponte), che sono fissati in autunno dal Bachem\n\n• Azienda-internal KITA e ristorante personale sul Bachem Campus Bubendorf\n\n• Il 60% dei contributi dei fondi pensione da parte di Bachem e la possibilità di un'offerta sovraobbligatoria con il nostro piano di risparmio elettorale\n\n• Accesso a piattaforme vantaggiose con sconti da partner esterni\n\n• Varie attività sportive gratuite sul Campus Bachem\n\nVuoi guidare l'innovazione insieme a noi?\n\nAbbiamo suscitato il vostro interesse? Quindi non vediamo l'ora che i vostri documenti applicativi completi tramite il nostro portale di applicazione.\n\nScopri di più sul Gruppo Bachem e ispirati al nostro ambiente di lavoro stimolante nella nostra posizione a Bubendorf!",
-        "en": "In order to drive our continuous organic growth, we are constantly looking for highly qualified professionals. To strengthen our team in the Engineering department in Building K, we are looking for a dedicated Plant Engineering Specialist (a), (100%)\n\nTheir tasks:\n\n• Ensure economical, efficient and safe operational readiness of lyophilisers, cleanroom infrastructure, insulators and pharmaceutical washing systems in compliance with all HSE and GMP requirements.\n\n• They develop maintenance strategies and plans and coordinate maintenance, repairs, calibrations and requalifications with production and specialist bodies.\n\n• organisation, implementation and supervision of ordinary and extraordinary maintenance measures.\n\n• They limit the cause on site and correct errors with maintenance, electrical engineering and OT/automation.\n\n• Identification of technical vulnerabilities and implementation of improvements, standardizations and innovations to increase plant availability.\n\n• They process messages and orders in the CMMS, maintain the relevant master data and ensure spare parts availability.\n\n• Creation, maintenance and processing of MOC documents.\n\n• Budget control and ensuring compliance with relevant budgets.\n\n• Ensuring a complete and compliant GMP documentation and a well-maintained plant environment (Good Housekeeping).\n\n• Management of small and medium-sized engineering projects from the concept phase to qualification (URS, IQ, OQ).\n\n• Management and coordination of external service providers as well as close cooperation with production, production planning, QA, HSE and other interfaces.\n\n• In investment projects (CAPEX), you introduce the operational requirements for maintainability, technical documentation and Bachem standards and accompany the plant transfer.\n\n• They provide technical piketting services and support production for urgent technical concerns.\n\nYour profile:\n\n• Bachelor's or Master's degree in mechanical engineering, process engineering, pharmaceutical engineering, chemical engineering or comparable\n\n• Several years of professional experience in maintenance or engineering within a GMP-regulated production environment\n\n• Experience in planning, organizing and monitoring preventive and corrective maintenance measures\n\n• Experience in project management and management of small to medium-sized engineering projects from concept phase to qualification (URS, IQ, OQ)\n\n• Secure handling of SAP PM (CMMS)\n\n• Knowledge of Change Management (MOC) and Deviation Management\n\n• In-depth knowledge of GMP requirements and the applicable HSE guidelines in the pharmaceutical or chemical industry\n\n• in German: fliessend; English: fluent\n\n• Strong analytical skills and a structured and solution-oriented way of working\n\n• High sense of responsibility, cost awareness and understanding of quality\n\n• Communication strong personality with the ability to effectively coordinate and control external service providers and various internal stakeholders\n\nOur offer:\n\n• A dynamic and rapidly growing working environment with internal development and further education opportunities\n\n• Additional free days (bridge days), which are fixed in autumn by the Bachem\n\n• Company-internal KITA and staff restaurant on the Bachem Campus Bubendorf\n\n• 60% takeover of pension fund contributions by Bachem as well as possibility for over-compulsory provision with our election savings plan\n\n• Access to advantage platforms with discounts from external partners\n\n• Various free sports activities on the Bachem Campus\n\nDo you want to drive innovation together with us?\n\nHave we aroused your interest? Then we look forward to your complete application documents via our application portal.\n\nLearn more about the Bachem Group and be inspired by our inspiring working environment at our location in Bubendorf!",
-        "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering im Gebäude K suchen wir eine/n engagierte/n Plant Engineering Specialist (a), (100%)\n\nIhre Aufgaben:\n\n• Sicherstellung einer wirtschaftlichen, effizienten und sicheren Betriebsbereitschaft von Lyophilisatoren, Reinrauminfrastruktur, Isolatoren und pharmazeutische Waschanlagen unter Einhaltung aller HSE- und GMP-Anforderungen.\n\n• Sie entwickeln Instandhaltungsstrategien und -pläne und stimmen Wartungen, Reparaturen, Kalibrierungen und Requalifizierungen mit Produktion und Fachstellen ab.\n\n• Organisation, Durchführung und Überwachung der ordentlichen und außerordentlichen Instandhaltungsmassnahmen.\n\n• Sie grenzen die Ursache vor Ort ein und beheben Fehler mit Instandhaltung, Elektrotechnik und OT/Automation.\n\n• Identifikation technischer Schwachstellen sowie Umsetzung von Verbesserungen, Standardisierungen und Innovationen zur Steigerung der Anlagenverfügbarkeit.\n\n• Sie bearbeiten Meldungen und Aufträge im CMMS, pflegen die relevanten Stammdaten und Stellen die Ersatzteilverfügbarkeit sicher.\n\n• Erstellung, Pflege und Bearbeitung von MOC-Dokumenten.\n\n• Budgetkontrolle und Sicherstellung der Einhaltung relevanter Kostenrahmen.\n\n• Gewährleistung einer vollständigen und regelkonformen GMP-Dokumentation sowie eines gepflegten Anlagenumfelds (Good Housekeeping).\n\n• Leitung kleiner und mittlerer Engineering-Projekte von der Konzeptphase bis zur Qualifizierung (URS, IQ, OQ).\n\n• Führung und Koordination externer Dienstleister sowie enge Zusammenarbeit mit Produktion, Produktionsplanung, QA, HSE und weiteren Schnittstellen.\n\n• In Investitionsprojekten (CAPEX) bringen Sie die betrieblichen Anforderungen an Wartbarkeit, technische Dokumentation und Bachem-Standards ein und begleiten die Anlagenübergabe.\n\n• Sie leisten technischen Pikettdienst und unterstützen die Produktion bei dringenden technischen Anliegen.\n\nIhr Profil:\n\n• Bachelor- oder Masterabschluss im Bereich Maschinenbau, Verfahrenstechnik, Pharmatechnik, Chemieingenieurwesen oder vergleichbar\n\n• Mehrjährige Berufserfahrung in Instandhaltung oder Engineering innerhalb eines GMP-regulierten Produktionsumfelds\n\n• Erfahrung in der Planung, Organisation und Überwachung von präventiven und korrektiven Instandhaltungsmassnahmen\n\n• Erfahrung im Projektmanagement sowie in der Leitung kleiner bis mittlerer Engineering-Projekte von der Konzeptphase bis zur Qualifizierung (URS, IQ, OQ)\n\n• Sicherer Umgang mit SAP PM (CMMS)\n\n• Kenntnisse im Änderungsmanagement (MOC) und Deviation Management\n\n• Fundierte Kenntnisse der GMP-Anforderungen sowie der geltenden HSE-Richtlinien in der pharmazeutischen oder chemischen Industrie\n\n• Deutsch: fliessend; Englisch: fliessend\n\n• Ausgeprägte analytische Fähigkeiten sowie eine strukturierte und lösungsorientierte Arbeitsweise\n\n• Hohes Verantwortungsbewusstsein, Kostenbewusstsein und Qualitätsverständnis\n\n• Kommunikationsstarke Persönlichkeit mit der Fähigkeit, externe Dienstleister sowie verschiedene interne Stakeholder effektiv zu koordinieren und zu steuern\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-        "fr": "Afin de stimuler notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe dans le département d'ingénierie du bâtiment K, nous recherchons un spécialiste spécialisé en génie végétal (a), (100%)\n\nLeurs tâches:\n\n• Assurer une préparation opérationnelle économique, efficace et sécuritaire des lyophiliseurs, de l'infrastructure des salles propres, des isolateurs et des systèmes de lavage pharmaceutique, conformément à toutes les exigences en matière de SSE et de BPF.\n\n• Ils élaborent des stratégies et des plans d'entretien et coordonnent l'entretien, les réparations, les calibrages et les requalifications avec les organismes de production et les organismes spécialisés.\n\n• l'organisation, la mise en œuvre et la surveillance des mesures d'entretien ordinaires et extraordinaires.\n\n• Ils limitent la cause sur place et corrigent les erreurs avec la maintenance, le génie électrique et l'OT/automation.\n\n• Identification des vulnérabilités techniques et mise en œuvre d'améliorations, de normalisations et d'innovations pour accroître la disponibilité des installations.\n\n• Ils traitent les messages et les commandes dans le SGCM, tiennent à jour les données principales pertinentes et assurent la disponibilité des pièces de rechange.\n\n• Création, maintenance et traitement des documents du MOC.\n\n• Contrôle budgétaire et respect des budgets pertinents.\n\n• Assurer une documentation complète et conforme sur les BPF et un environnement végétal bien entretenu (Good Housekeeping).\n\n• Gestion de petits et moyens projets d'ingénierie de la phase de concept à la qualification (URS, IQ, OQ).\n\n• Gestion et coordination des prestataires de services externes ainsi qu'une coopération étroite avec la production, la planification de la production, l'AQ, le HSE et d'autres interfaces.\n\n• Dans les projets d'investissement (CAPEX), vous introduisez les exigences opérationnelles pour la maintenance, la documentation technique et les normes Bachem et accompagnez le transfert d'usine.\n\n• Ils fournissent des services techniques de piquetage et de soutien à la production pour répondre à des préoccupations techniques urgentes.\n\nVotre profil:\n\n• Baccalauréat ou maîtrise en génie mécanique, génie des procédés, génie pharmaceutique, génie chimique ou comparable\n\n• Plusieurs années d'expérience professionnelle en maintenance ou en ingénierie dans un environnement de production réglementé par les BPF\n\n• Expérience en matière de planification, d'organisation et de surveillance des mesures d'entretien préventif et correctif\n\n• Expérience en gestion de projet et en gestion de projets d'ingénierie de petite ou moyenne taille, de la phase de concept à la qualification (URS, IQ, OQ)\n\n• Gestion sécurisée des systèmes SAP PM (CMMS)\n\n• Connaissance de la gestion du changement et de la gestion des écarts\n\n• Connaissance approfondie des exigences en matière de BPF et des lignes directrices applicables en matière d'EST dans l'industrie pharmaceutique ou chimique\n\n• en allemand: enfoiré; anglais: couramment\n\n• Des compétences analytiques solides et un mode de travail structuré et axé sur les solutions\n\n• Sens des responsabilités, sensibilisation aux coûts et compréhension de la qualité\n\n• Communication forte personnalité avec la capacité de coordonner et de contrôler efficacement les prestataires de services externes et les différentes parties prenantes internes\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec développement interne et possibilités de formation continue\n\n• Jours gratuits supplémentaires (jours de pont), qui sont fixés en automne par le Bachem\n\n• KITA interne et restaurant du personnel sur le campus Bachem Bubendorf\n\n• Prise en charge de 60% des cotisations des caisses de retraite par Bachem ainsi que possibilité de provision sur-obligatoire avec notre plan d'épargne électorale\n\n• Accès à des plates-formes avantageuses avec des réductions de partenaires externes\n\n• Diverses activités sportives gratuites sur le campus de Bachem\n\nVoulez-vous stimuler l'innovation avec nous ?\n\nAvons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et être inspiré par notre environnement de travail inspirant à notre emplacement à Bubendorf!"
-      },
-      "needsRetranslation": false,
-      "location": "Bubendorf",
-      "canton": "BL",
-      "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-%28a%29%2C-%28100%29-BL-4416/1461683833/",
-      "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:18.901Z",
-      "addressLocality": "Bubendorf",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4416",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Biotecnologia / Farmaceutica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-30T00:00:00Z",
-      "postedDate": "2026-11-30T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.bachem.com/talentcommunity/apply/1461683833/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "plant-engineering-specialist-a-100-bachem-bubendorf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "plant-engineering-specialist-a-100-bachem-bubendorf"
-        ]
-      },
-      "firstSeenAt": "2026-11-27T21:50:41.965Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "plant-engineering-specialista-a-100-bachem-ag-bubendorf-c761eaed35": "BL",
+          "plant-engineering-specialist-a-100-bachem-bubendorf": "BL"
         }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Bachem AG",
-        "streetAddress": "Hauptstrasse 144",
-        "postalCode": "4416",
-        "addressLocality": "Bubendorf",
-        "addressRegion": "BL",
-        "checkedAt": "2026-10-31T20:48:00.381Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Hauptstrasse 144",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T21:54:18.901Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "bachem-2d3ac9c69003",
@@ -4083,13 +3805,17 @@
       "previousSlugs": [
         "lab-technician-r-d-a-100-bachem-bubendorf-2",
         "lab-technician-r-d-a-100-bachem-bubendorf",
-        "lab-technician-r-d-a-100-bachem-ag-bubendorf-23e19fac58"
+        "lab-technician-r-d-a-100-bachem-ag-bubendorf-23e19fac58",
+        "lab-technician-r-d-a-100-bachem-ag-bubendorf",
+        "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lab-technician-r-d-a-100-bachem-bubendorf-2",
           "lab-technician-r-d-a-100-bachem-bubendorf",
-          "lab-technician-r-d-a-100-bachem-ag-bubendorf-23e19fac58"
+          "lab-technician-r-d-a-100-bachem-ag-bubendorf-23e19fac58",
+          "lab-technician-r-d-a-100-bachem-ag-bubendorf",
+          "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b"
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:20.771Z",
@@ -4120,7 +3846,14 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:54:11.927Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "lab-technician-r-d-a-100-bachem-ag-bubendorf": "BL",
+          "lab-technician-r-d-a-100-bachem-bubendorf": "BL",
+          "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b": "BL"
+        }
+      }
     },
     {
       "id": "bachem-74aca1f1c5a8",
@@ -4209,96 +3942,6 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:54:11.397Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bachem-e0767d77c67e",
-      "slug": "lab-technician-r-d-a-100-bachem-ag-bubendorf",
-      "slugByLocale": {
-        "it": "lab-technician-r-d-a-100-bachem-ag-bubendorf",
-        "en": "lab-technician-r-d-a-100-bachem-bubendorf",
-        "de": "lab-technician-r-d-a-100-bachem-bubendorf",
-        "fr": "lab-technician-r-d-a-100-bachem-bubendorf"
-      },
-      "company": "Bachem AG",
-      "companyKey": "bachem",
-      "companyDomain": "bachem.com",
-      "title": "Lab Technician R&D (a), 100%",
-      "titleByLocale": {
-        "it": "Tecnico di laboratorio R&S (a), 100%",
-        "en": "R&D Lab Technician (a), 100%",
-        "de": "Lab Technician R&D (a), 100%",
-        "fr": "Lab Technicien R&D (a), 100%"
-      },
-      "description": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Wirkstoffproduktion suchen wir eine/n engagierte/n Lab Technician R&D (a) 100%.\n\nIn unserem Produktionsbetrieb stellen Sie pharmazeutische Peptide unter GMP-Bedingungen her. Über die praxisorientierte Einarbeitung werden Sie die notwendige Sicherheit gewinnen, um selbstständig und eigenverantwortlich an unseren Produktionsanlagen zu arbeiten. Dabei packen Sie gerne tatkräftig mit an und haben Freude an abwechslungsreichen Aufgaben.\n\nIhre Aufgaben:\n\n• Vorbereitung, Durchführung und Auswertung von Laborversuchen\n\n• Entwickeln und optimieren des Herstellprozesses von der Synthese über die Aufreinigung bis zum finalen Wirkstoff sowie die Herstellung von Peptiden\n\n• Verantwortung für die Analyse der Experimente und Interpretation von Ergebnissen\n\n• Aktive Mitarbeit an der Verbesserung unseres Equipments und der Arbeitsabläufe sowie Unterhalt der Laborinfrastruktur\n\n• Involvierung in Scale-up Projekte und Optimierung des Herstellungsverfahrens sowie Bewerbung neuer Technologien und Reagenzien\n\n• Sicherstellung einer sauberen Dokumentation\n\nIhr Profil:\n\n• Abgeschlossene Berufsausbildung als Chemielaborant (EFZ) oder vergleichbare Ausbildung oder Berufserfahrung\n\n• Sprache: Deutsch verhandlungssicher; Englisch Grundkenntnisse\n\n• Freude an der präparativen organischen Chemie in einem innovativen Umfeld\n\n• Flair für den Umgang mit technischen Anlagen und Software\n\n• Eine strukturierte, saubere und selbstständige Arbeitsweise\n\n• Flexibilität, Kommunikation und Lernbereitschaft\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-      "descriptionByLocale": {
-        "en": "To drive our continued organic growth, we are constantly looking for highly qualified professionals. To strengthen our team in active ingredient production, we are looking for a dedicated Lab Technician R&D (a) 100%.\n\nAt our production facility, you will manufacture pharmaceutical peptides under GMP conditions. Through hands-on training, you will gain the confidence needed to work independently and take personal responsibility at our production equipment. You enjoy getting hands-on and thrive on varied tasks.\n\nYour responsibilities:\n\n• Preparation, execution and evaluation of laboratory experiments\n\n• Developing and optimizing the manufacturing process from synthesis through purification to the final active ingredient, as well as manufacturing peptides\n\n• Responsibility for analyzing experiments and interpreting results\n\n• Active involvement in improving our equipment and workflows, as well as maintaining the laboratory infrastructure\n\n• Involvement in scale-up projects and optimization of the manufacturing process, as well as the application of new technologies and reagents\n\n• Ensuring thorough documentation\n\nYour profile:\n\n• Completed vocational training as a chemical laboratory technician (EFZ), or equivalent training or professional experience\n\n• Language: Business-fluent German; basic English\n\n• Enjoyment of preparative organic chemistry in an innovative environment\n\n• Aptitude for working with technical equipment and software\n\n• A structured, clean, and independent approach to work\n\n• Flexibility, communication, and willingness to learn\n\nOur offer:\n\n• A dynamic and rapidly growing work environment with internal opportunities for professional development and further training\n\n• Additional days off (bridge days), which are determined by Bachem each fall\n\n• In-house daycare and staff restaurant at the Bachem Campus Bubendorf\n\n• 60% of pension fund contributions paid by Bachem, as well as the option of supplementary pension provision with our savings plan of choice\n\n• Access to benefits platforms with discounts from external partners\n\n• A variety of free sports activities at the Bachem Campus\n\nWould you like to drive innovation forward together with us?\n\nHave we sparked your interest? Then we look forward to receiving your complete application documents via our application portal.\n\nLearn more about the Bachem Group and be inspired by our stimulating work environment at our location in Bubendorf!",
-        "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Wirkstoffproduktion suchen wir eine/n engagierte/n Lab Technician R&D (a) 100%.\n\nIn unserem Produktionsbetrieb stellen Sie pharmazeutische Peptide unter GMP-Bedingungen her. Über die praxisorientierte Einarbeitung werden Sie die notwendige Sicherheit gewinnen, um selbstständig und eigenverantwortlich an unseren Produktionsanlagen zu arbeiten. Dabei packen Sie gerne tatkräftig mit an und haben Freude an abwechslungsreichen Aufgaben.\n\nIhre Aufgaben:\n\n• Vorbereitung, Durchführung und Auswertung von Laborversuchen\n\n• Entwickeln und optimieren des Herstellprozesses von der Synthese über die Aufreinigung bis zum finalen Wirkstoff sowie die Herstellung von Peptiden\n\n• Verantwortung für die Analyse der Experimente und Interpretation von Ergebnissen\n\n• Aktive Mitarbeit an der Verbesserung unseres Equipments und der Arbeitsabläufe sowie Unterhalt der Laborinfrastruktur\n\n• Involvierung in Scale-up Projekte und Optimierung des Herstellungsverfahrens sowie Bewerbung neuer Technologien und Reagenzien\n\n• Sicherstellung einer sauberen Dokumentation\n\nIhr Profil:\n\n• Abgeschlossene Berufsausbildung als Chemielaborant (EFZ) oder vergleichbare Ausbildung oder Berufserfahrung\n\n• Sprache: Deutsch verhandlungssicher; Englisch Grundkenntnisse\n\n• Freude an der präparativen organischen Chemie in einem innovativen Umfeld\n\n• Flair für den Umgang mit technischen Anlagen und Software\n\n• Eine strukturierte, saubere und selbstständige Arbeitsweise\n\n• Flexibilität, Kommunikation und Lernbereitschaft\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
-        "it": "Per promuovere la nostra crescita organica costante, siamo sempre alla ricerca di professionisti altamente qualificati. Per rafforzare il nostro team nella produzione di principi attivi, cerchiamo una persona motivata per il ruolo di Lab Technician R&D (a) 100%.\n\nNel nostro stabilimento produttivo realizzerà peptidi farmaceutici in condizioni GMP. Grazie a un affiancamento pratico, acquisirà la sicurezza necessaria per lavorare in autonomia e con senso di responsabilità sui nostri impianti di produzione. Le piace rimboccarsi le maniche e apprezza la varietà delle mansioni.\n\nLe sue mansioni:\n\n• Preparare, eseguire e valutare esperimenti di laboratorio\n\n• Sviluppare e ottimizzare il processo produttivo, dalla sintesi alla purificazione fino al principio attivo finale, nonché produrre peptidi\n\n• Essere responsabile dell’analisi degli esperimenti e dell’interpretazione dei risultati\n\n• Contribuire attivamente al miglioramento delle nostre attrezzature e dei processi di lavoro, nonché alla manutenzione dell’infrastruttura di laboratorio\n\n• Partecipare a progetti di scale-up e all’ottimizzazione del processo produttivo, nonché applicare nuove tecnologie e nuovi reagenti\n\n• Garantire una documentazione accurata\n\nIl suo profilo:\n\n• Formazione professionale conclusa come tecnico/a di laboratorio chimico (EFZ), formazione equivalente o esperienza professionale\n\n• Lingue: ottima padronanza del tedesco; conoscenze di base dell’inglese\n\n• Passione per la chimica organica preparativa in un ambiente innovativo\n\n• Attitudine all’uso di impianti tecnici e software\n\n• Metodo di lavoro strutturato, accurato e autonomo\n\n• Flessibilità, comunicazione e disponibilità ad apprendere\n\nLa nostra offerta:\n\n• Un ambiente di lavoro dinamico e in forte crescita, con opportunità interne di sviluppo e formazione\n\n• Giorni di ferie aggiuntivi (ponti), stabiliti ogni autunno da Bachem\n\n• Asilo nido aziendale e mensa del personale presso il Bachem Campus Bubendorf\n\n• Assunzione del 60% dei contributi della cassa pensioni da parte di Bachem e possibilità di previdenza sovraobbligatoria con il nostro piano di risparmio a scelta\n\n• Accesso a piattaforme di vantaggi con sconti presso partner esterni\n\n• Varie attività sportive gratuite presso il Bachem Campus\n\nDesidera promuovere l’innovazione insieme a noi?\n\nAbbiamo suscitato il suo interesse? Allora saremo lieti di ricevere la sua candidatura completa tramite il nostro portale di candidatura.\n\nScopra di più sul gruppo Bachem e si lasci entusiasmare dal nostro stimolante ambiente di lavoro presso la nostra sede di Bubendorf!",
-        "fr": "Afin de soutenir notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe de production de substances actives, nous recherchons un(e) Lab Technician R&D (a) engagé(e) à 100%.\n\nDans notre site de production, vous fabriquez des peptides pharmaceutiques dans des conditions GMP. Grâce à une formation pratique, vous acquerrez l’assurance nécessaire pour travailler de manière autonome et sous votre propre responsabilité sur nos installations de production. Vous aimez mettre la main à la pâte et appréciez la diversité des tâches.\n\nVos tâches :\n\n• Préparation, réalisation et évaluation d’essais de laboratoire\n\n• Développer et optimiser le procédé de fabrication, de la synthèse à la purification jusqu’au principe actif final, ainsi que fabriquer des peptides\n\n• Responsabilité de l’analyse des expériences et de l’interprétation des résultats\n\n• Participation active à l’amélioration de nos équipements et processus de travail ainsi qu’à la maintenance de l’infrastructure du laboratoire\n\n• Implication dans des projets de montée en échelle et optimisation du procédé de fabrication ainsi que mise en œuvre de nouvelles technologies et de nouveaux réactifs\n\n• Garantie d’une documentation rigoureuse\n\nVotre profil :\n\n• Formation professionnelle achevée de laborantin en chimie (CFC) ou formation comparable ou expérience professionnelle\n\n• Langues : allemand courant ; anglais, connaissances de base\n\n• Intérêt pour la chimie organique préparative dans un environnement innovant\n\n• Aisance dans l’utilisation d’installations techniques et de logiciels\n\n• Méthode de travail structurée, soignée et autonome\n\n• Flexibilité, sens de la communication et volonté d’apprendre\n\nNotre offre :\n\n• Un environnement de travail dynamique et en forte croissance, offrant des possibilités d’évolution et de formation continue en interne\n\n• Des jours de congé supplémentaires (ponts), fixés chaque automne par Bachem\n\n• Une crèche d’entreprise et un restaurant du personnel sur le campus Bachem de Bubendorf\n\n• Prise en charge de 60 % des cotisations à la caisse de pension par Bachem, ainsi que la possibilité de bénéficier d’une prévoyance surobligatoire avec notre plan d’épargne au choix\n\n• Accès à des plateformes d’avantages proposant des réductions chez des partenaires externes\n\n• De nombreuses activités sportives gratuites sur le campus Bachem\n\nSouhaitez-vous faire avancer l’innovation avec nous ?\n\nAvons-nous éveillé votre intérêt ? Nous nous réjouissons de recevoir votre dossier de candidature complet via notre portail de candidature.\n\nDécouvrez-en plus sur le groupe Bachem et laissez-vous enthousiasmer par notre environnement de travail inspirant sur notre site de Bubendorf !"
-      },
-      "location": "Bubendorf",
-      "canton": "BL",
-      "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-R&D-%28a%29%2C-100-BL-4416/1463273933/",
-      "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:54:10.873Z",
-      "addressLocality": "Bubendorf",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4416",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Biotecnologia / Farmaceutica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04T00:00:00Z",
-      "postedDate": "2026-12-04T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://careers.bachem.com/talentcommunity/apply/1463273933/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "lab-technician-r-d-a-100-bachem-bubendorf",
-        "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lab-technician-r-d-a-100-bachem-bubendorf",
-          "lab-technician-r-d-a-100-bachem-ag-bubendorf-0d9236985b"
-        ]
-      },
-      "firstSeenAt": "2026-05-19T19:53:20.771Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
-          "unitText": "YEAR"
-        }
-      },
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Bachem AG",
-        "streetAddress": "Hauptstrasse 144",
-        "postalCode": "4416",
-        "addressLocality": "Bubendorf",
-        "addressRegion": "BL",
-        "checkedAt": "2026-10-31T20:48:00.381Z",
-        "streetAddressSource": "zefix-registry"
-      },
-      "streetAddress": "Hauptstrasse 144",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:54:10.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4480,7 +4123,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-12T21:54:09.811Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-75c4e1c9ce66",
@@ -4853,7 +4497,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:54:07.679Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-dcde6cb5863f",
@@ -4941,7 +4586,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:54:07.152Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-5702cf0f22ad",
@@ -5040,7 +4686,7 @@
       "slug": "senior-capex-controller-a-100-bachem-bubendorf",
       "slugByLocale": {
         "it": "senior-capex-controller-a-100-bachem-bubendorf",
-        "en": "senior-capex-controller-a-100-bachem-bubendorf",
+        "en": "senior-capex-controller-m-f-full-time-bachem-ag-bubendorf",
         "de": "senior-capex-controller-a-100-bachem-bubendorf",
         "fr": "controleur-principal-du-capex-a-100-bachem-ag-bubendorf"
       },
@@ -5087,12 +4733,16 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "controleur-principal-capex-a-100-bachem-ag-bubendorf",
-        "senior-capex-controller-a-100-bachem-ag-bubendorf"
+        "senior-capex-controller-a-100-bachem-ag-bubendorf",
+        "senior-capex-controller-a-100-bachem-bubendorf"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "controleur-principal-capex-a-100-bachem-ag-bubendorf",
           "senior-capex-controller-a-100-bachem-ag-bubendorf"
+        ],
+        "en": [
+          "senior-capex-controller-a-100-bachem-bubendorf"
         ]
       },
       "firstSeenAt": "2026-09-26T14:05:42.429Z",
@@ -5203,7 +4853,8 @@
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-14T21:54:05.595Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bachem-e21c7801d623",

@@ -11,11 +11,13 @@
  * section sidesteps it entirely by validating ids at runtime via REVERSE_SWISS.
  */
 import type { ArticleLocale } from '../engine/siteShell';
+/** See PartialArticleSlugs in routerBlogData.ts: `it` required, the other locales optional. */
+export type PartialArticleSlugs = { it: string } & Partial<Record<Exclude<ArticleLocale, 'it'>, string>>;
 // Colocated under packages/articles/content (issue #4881 Fase 6):
 // `ArticleLocale` (siteShell.ts) is identical to the site's `Locale`
 // union ('it'|'en'|'de'|'fr') — package-local alias, confinement.
 
-export const SWISS_SLUGS: Record<string, Record<ArticleLocale, string>> = {
+export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
   'costo-vita-svizzera-2026': {
     it: 'costo-vita-svizzera-2026',
     en: 'cost-of-living-switzerland-2026',
@@ -2949,6 +2951,8 @@ export const SWISS_SLUGS: Record<string, Record<ArticleLocale, string>> = {
  'sondaggio-preoccupazioni-impiego': { it: 'sondaggio-preoccupazioni-impiego', en: 'swiss-work-concerns-survey', de: 'sorgen-am-schweizer-arbeitsplatz', fr: 'inquietudes-emploi-suisse' },
  'ritiro-previdenza-casa-italia': { it: 'ritiro-previdenza-casa-italia', en: 'second-pillar-home-italy', de: 'zweite-saeule-haus-italien', fr: 'deuxieme-pilier-maison-italie' },
  'mps-notifiche-contratti-ticino': { it: 'mps-notifiche-contratti-ticino', en: 'mps-contract-notifications-ticino', de: 'mps-meldung-arbeitsvertraege-tessin', fr: 'mps-notification-contrats-travail-tessin' },
+ 'permesso-dimora-b-nidvaldo-informazioni-base': { it: 'permesso-dimora-b-nidvaldo-informazioni-base', en: 'residence-permit-b-nidwalden-basic-info', de: 'wohnsitz-permit-b-nidwalden-basis-info', fr: 'permis-sejour-b-nidwald-info-de-base' },
+ 'nidvaldo-attivita-costi': { it: 'nidvaldo-attivita-costi', en: 'nidwalden-business-costs', de: 'nidwalden-unternehmen-kosten', fr: 'nidwald-entreprise-couts' },
 };
 
 /** See BLOG_SLUG_FALLBACK_REASONS in routerBlogData.ts. */
@@ -2963,7 +2967,10 @@ export const REVERSE_SWISS: Record<ArticleLocale, Record<string, string>> = (() 
   const result = { it: {}, en: {}, de: {}, fr: {} } as Record<ArticleLocale, Record<string, string>>;
   for (const [articleId, locSlugs] of Object.entries(SWISS_SLUGS)) {
     for (const locale of ['it', 'en', 'de', 'fr'] as ArticleLocale[]) {
-      result[locale][locSlugs[locale]] = articleId;
+      const slug = locSlugs[locale];
+      // Lingua non pubblicata: nessuna rotta inversa (mai la chiave «undefined»).
+      if (typeof slug !== 'string' || slug === '') continue;
+      result[locale][slug] = articleId;
     }
   }
   return result;

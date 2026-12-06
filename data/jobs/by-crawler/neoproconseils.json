@@ -1,6 +1,6 @@
 {
   "crawlerKey": "neoproconseils",
-  "assembledAt": "2026-12-05T21:32:09.839Z",
+  "assembledAt": "2026-12-06T14:42:54.116Z",
   "runId": "47570651277",
   "jobs": [
     {
@@ -10,7 +10,7 @@
         "it": "mason-di-ingegneria-civile-m-f-neo-pro-conseils-sa-geneve",
         "en": "civil-engineering-mason-m-f-neo-pro-conseils-sa-geneve",
         "de": "tiefbau-maurer-m-w-neo-pro-conseils-sa-geneve",
-        "fr": "macon-genie-civil-h-f-geneve-ge-neoproconseils-ch"
+        "fr": "macon-genie-civil-h-f-neo-pro-conseils-sa-geneve"
       },
       "company": "NEO Pro conseils SA",
       "companyKey": "neoproconseils",
@@ -59,6 +59,9 @@
       "previousSlugsByLocale": {
         "it": [
           "macon-genie-civil-h-f-geneve-ge-neoproconseils-ch"
+        ],
+        "fr": [
+          "macon-genie-civil-h-f-geneve-ge-neoproconseils-ch"
         ]
       },
       "firstSeenAt": "2026-09-23T23:35:57.253Z",
@@ -87,7 +90,7 @@
         "it": "bore-mason-m-f-neo-pro-conseils-sa-geneve-ge",
         "en": "bore-mason-m-f-neo-pro-conseils-sa-geneve",
         "de": "bohrmaurer-m-w-neo-pro-conseils-sa-geneve-ge",
-        "fr": "macon-coffreur-h-f-geneve-ge-neoproconseils-ch"
+        "fr": "macon-coffreur-h-f-neo-pro-conseils-sa-geneve"
       },
       "company": "NEO Pro conseils SA",
       "companyKey": "neoproconseils",
@@ -142,6 +145,9 @@
         ],
         "de": [
           "macon-coffreur-h-f-geneve-ge-neoproconseils-ch"
+        ],
+        "fr": [
+          "macon-coffreur-h-f-geneve-ge-neoproconseils-ch"
         ]
       },
       "firstSeenAt": "2026-10-12T21:12:59.220Z",
@@ -161,7 +167,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T21:32:04.479Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "neoproconseils-35b796fb3625",
@@ -170,7 +177,7 @@
         "it": "edificio-elettrico-m-f-neo-pro-conseils-sa-geneve-ge",
         "en": "electrician-building-m-f-neo-pro-conseils-sa-geneve-ge",
         "de": "elektrisches-gebaude-m-w-neo-pro-conseils-sa-geneve-ge",
-        "fr": "electricien-du-batiment-h-f-geneve-ge-neoproconseils-ch"
+        "fr": "electricien-du-batiment-h-f-neo-pro-conseils-sa-geneve"
       },
       "company": "NEO Pro conseils SA",
       "companyKey": "neoproconseils",
@@ -224,6 +231,9 @@
           "electricien-du-batiment-h-f-geneve-ge-neoproconseils-ch"
         ],
         "de": [
+          "electricien-du-batiment-h-f-geneve-ge-neoproconseils-ch"
+        ],
+        "fr": [
           "electricien-du-batiment-h-f-geneve-ge-neoproconseils-ch"
         ]
       },

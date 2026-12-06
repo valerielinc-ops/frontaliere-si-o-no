@@ -1,6 +1,6 @@
 {
   "crawlerKey": "nestle",
-  "assembledAt": "2026-12-05T22:22:49.083Z",
+  "assembledAt": "2026-12-06T14:43:15.332Z",
   "runId": "47572469125",
   "jobs": [
     {
@@ -161,7 +161,8 @@
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:22:42.112Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1269774501",
@@ -408,7 +409,8 @@
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T22:22:39.870Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1453841233",
@@ -734,7 +736,8 @@
       "streetAddress": "Konolfingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:22:37.063Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1443671233",
@@ -977,7 +980,8 @@
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:22:35.025Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1378330133",
@@ -1552,7 +1556,8 @@
       "streetAddress": "La Tour-de-Peilz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:22:29.646Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1160674301",
@@ -1712,7 +1717,8 @@
       "streetAddress": "La Tour-de-Peilz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-21T22:22:28.145Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1459795733",
@@ -1795,7 +1801,8 @@
       "streetAddress": "La Tour-de-Peilz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:22:27.464Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1440128933",
@@ -2141,7 +2148,8 @@
       "streetAddress": "La Tour-de-Peilz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:22:24.639Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1429961333",
@@ -3123,7 +3131,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T22:22:16.041Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1452429633",
@@ -3362,7 +3371,8 @@
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-10T22:22:13.889Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1429740633",
@@ -4254,7 +4264,8 @@
       "streetAddress": "Vevey",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:22:06.246Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1451672233",
@@ -4823,7 +4834,8 @@
       "streetAddress": "Orbe",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-13T22:22:01.242Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1463409533",
@@ -5066,7 +5078,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-12T22:21:59.244Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1447534933",
@@ -5984,7 +5997,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:21:51.862Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1271549401",
@@ -6477,7 +6491,8 @@
       "streetAddress": "Henniez",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:21:47.908Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1442287033",
@@ -6554,7 +6569,8 @@
       "streetAddress": "Konolfingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:21:47.251Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1437922033",
@@ -6631,7 +6647,8 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-14T22:21:46.598Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1460236333",
@@ -6722,7 +6739,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-logistica-nestle-konolfingen",
         "en": "associate-logistik-nestle-konolfingen",
-        "de": "mitarbeiter-in-logistik-nestle-ch",
+        "de": "mitarbeiter-in-logistik-nestle-konolfingen",
         "fr": "collaborateur-trice-logistik-nestle-konolfingen"
       },
       "company": "Nestlé",
@@ -6777,6 +6794,9 @@
         ],
         "fr": [
           "mitarbeiter-in-logistik-nestle-konolfingen"
+        ],
+        "de": [
+          "mitarbeiter-in-logistik-nestle-ch"
         ]
       },
       "salaryMin": 68500,
@@ -6797,7 +6817,8 @@
       "streetAddress": "Konolfingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:21:45.244Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "nestle-1453429733",

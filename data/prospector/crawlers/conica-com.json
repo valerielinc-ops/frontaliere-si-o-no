@@ -1,0 +1,24 @@
+{
+  "companyKey": "conica-com",
+  "companyName": "CONICA AG",
+  "companyHost": "conica.com",
+  "verifiedEmployerDomain": "conica.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.conica.com/jobs-careers/"
+  ],
+  "detailTemplate": "/en/jobs-careers/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Continue reading",
+    "Continue reading"
+  ],
+  "canton": "SH",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-06T15:00:34.371Z",
+  "candidateKey": "conica@schaffhausen"
+}

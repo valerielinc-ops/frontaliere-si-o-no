@@ -1,6 +1,6 @@
 {
   "crawlerKey": "capri-holdings",
-  "assembledAt": "2026-11-20T22:05:19.868Z",
+  "assembledAt": "2026-12-06T14:21:14.864Z",
   "runId": "44820421088",
   "jobs": [
     {
@@ -32,7 +32,7 @@
       },
       "slugByLocale": {
         "it": "vendite-associate-pt-16h-temp-michael-kors-landquart",
-        "en": "sales-associate-pt-16h-temp-capri-holdings",
+        "en": "sales-associate-pt-16h-temp-michael-kors-landquart",
         "de": "vertriebsmitarbeiter-pt-16h-temp-michael-kors-landquart",
         "fr": "ventes-associe-pt-16h-temp-michael-kors-landquart"
       },
@@ -59,6 +59,9 @@
       "previousSlugsByLocale": {
         "it": [
           "sales-associate-pt-16h-temp-capri-holdings"
+        ],
+        "en": [
+          "sales-associate-pt-16h-temp-capri-holdings"
         ]
       },
       "firstSeenAt": "2026-10-31T09:49:27.041Z",
@@ -79,7 +82,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-29T22:05:16.809Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://capri.wd1.myworkdayjobs.com/en-us/michael_kors/job/graubnden/sales-associate-pt-16h-temp_r_787525"
+      "sourceIdentity": "url:https://capri.wd1.myworkdayjobs.com/en-us/michael_kors/job/graubnden/sales-associate-pt-16h-temp_r_787525",
+      "needsRetranslation": true
     },
     {
       "url": "https://capri.wd1.myworkdayjobs.com/en-US/Michael_Kors/job/Graubnden/Sales-Associate_R_787522-1",

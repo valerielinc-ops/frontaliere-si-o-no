@@ -1,6 +1,6 @@
 {
   "crawlerKey": "reha-bellikon",
-  "assembledAt": "2026-12-05T22:11:51.054Z",
+  "assembledAt": "2026-12-06T14:47:58.958Z",
   "runId": "47572375700",
   "jobs": [
     {
@@ -299,7 +299,8 @@
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:11:41.917Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "reha-bellikon-6916876e9784",
@@ -398,7 +399,8 @@
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:11:41.455Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "reha-bellikon-57ff40de5d6f",
@@ -482,7 +484,8 @@
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:11:40.991Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "reha-bellikon-80aa218d13e2",
@@ -663,7 +666,7 @@
       "slugByLocale": {
         "it": "tecnico-ortopedico-rehaklinik-bellikon-bellikon",
         "en": "orthopaedic-technician-technician-rehaklinik-bellikon-bellikon",
-        "de": "orthopadie-technikerin-techniker-reha-bellikon-bellikon",
+        "de": "orthopadie-technikerin-techniker-rehaklinik-bellikon-bellikon",
         "fr": "technicien-orthopediste-technicien-rehaklinik-bellikon-bellikon"
       },
       "company": "Rehaklinik Bellikon",
@@ -724,6 +727,9 @@
           "orthopadie-technikerin-techniker-reha-bellikon-bellikon"
         ],
         "fr": [
+          "orthopadie-technikerin-techniker-reha-bellikon-bellikon"
+        ],
+        "de": [
           "orthopadie-technikerin-techniker-reha-bellikon-bellikon"
         ]
       },
@@ -841,7 +847,7 @@
       "slugByLocale": {
         "it": "diagnostica-intern-internship-rehaklinik-bellikon-bellikon",
         "en": "intern-internship-diagnostics-rehaklinik-bellikon-bellikon",
-        "de": "praktikantin-praktikant-leistungsdiagnostik-reha-bellikon-bellikon",
+        "de": "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon",
         "fr": "diagnostic-interne-interne-rehaklinik-bellikon-bellikon"
       },
       "company": "Rehaklinik Bellikon",
@@ -904,6 +910,9 @@
         ],
         "fr": [
           "praktikantin-praktikant-leistungsdiagnostik-rehaklinik-bellikon-bellikon"
+        ],
+        "de": [
+          "praktikantin-praktikant-leistungsdiagnostik-reha-bellikon-bellikon"
         ]
       },
       "firstSeenAt": "2026-11-27T00:03:27.574Z",
@@ -923,7 +932,8 @@
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:11:38.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "reha-bellikon-ea3547b94e7f",
@@ -1020,7 +1030,7 @@
       "slugByLocale": {
         "it": "pulizia-dei-dipendenti-rehaklinik-bellikon-bellikon",
         "en": "employee-employee-cleaning-rehaklinik-bellikon-bellikon",
-        "de": "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon",
+        "de": "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon",
         "fr": "nettoyage-des-employes-rehaklinik-bellikon-bellikon"
       },
       "company": "Rehaklinik Bellikon",
@@ -1085,6 +1095,9 @@
         ],
         "fr": [
           "mitarbeiterin-mitarbeiter-reinigung-rehaklinik-bellikon-bellikon"
+        ],
+        "de": [
+          "mitarbeiterin-mitarbeiter-reinigung-reha-bellikon-bellikon"
         ]
       },
       "firstSeenAt": "2026-12-02T15:30:36.016Z",

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "hug",
-  "assembledAt": "2026-12-05T22:15:56.616Z",
+  "assembledAt": "2026-12-06T14:33:37.611Z",
   "runId": "47571162231",
   "jobs": [
     {
@@ -1147,7 +1147,8 @@
       "streetAddress": "Chêne-Bourg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:15:14.937Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-d43187499a0e",
@@ -1258,7 +1259,8 @@
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T22:15:14.935Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-d80a67c03804",
@@ -1936,7 +1938,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T22:15:14.928Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-d04d8f9bd819",
@@ -2017,7 +2020,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:15:14.927Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-c81e65597b5a",
@@ -2183,10 +2187,10 @@
     },
     {
       "id": "hug-e5a8cf83425a",
-      "slug": "laborant-ou-laborantine-100-hug-geneve",
+      "slug": "laborant-o-ernwaca-100-hug-geneve",
       "slugByLocale": {
-        "it": "laborant-ou-laborantine-100-hug-geneve",
-        "en": "laborant-ou-laborantine-100-hug-geneve",
+        "it": "laborant-o-ernwaca-100-hug-geneve",
+        "en": "laborant-or-ernwaca-100-hug-geneve",
         "de": "laborant-oder-ernwaca-100-hug-geneve",
         "fr": "laborant-ou-laborantine-100-hug-geneve"
       },
@@ -2253,8 +2257,18 @@
       "previousSlugsByLocale": {
         "de": [
           "laborant-ou-laborantine-100-hug-geneve"
+        ],
+        "it": [
+          "laborant-ou-laborantine-100-hug-geneve"
+        ],
+        "en": [
+          "laborant-ou-laborantine-100-hug-geneve"
         ]
-      }
+      },
+      "needsRetranslation": true,
+      "previousSlugs": [
+        "laborant-ou-laborantine-100-hug-geneve"
+      ]
     },
     {
       "id": "hug-1a5548656fd1",
@@ -3338,7 +3352,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:15:14.907Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-f1df743703c3",
@@ -3506,7 +3521,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:15:14.904Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-6c3e8bba77e5",
@@ -3677,7 +3693,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T22:15:14.900Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-cdbcc00b7563",
@@ -4023,7 +4040,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:15:14.895Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-4ab5d026c3bb",
@@ -4436,7 +4454,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-28T22:15:14.890Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-a98e96a206d4",
@@ -5027,7 +5046,8 @@
       "streetAddress": "Vernier",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:15:14.882Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-fa3d399eb9eb",
@@ -6123,7 +6143,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:15:14.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-231128f80055",
@@ -6200,7 +6221,8 @@
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T22:15:14.838Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "hug-e1a222ad7654",
@@ -6462,7 +6484,8 @@
       "validThrough": "2027-02-17T21:24:15.920Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:15:14.967Z"
+      "crawlerMissAt": "2026-12-05T22:15:14.967Z",
+      "needsRetranslation": true
     },
     {
       "id": "hug-75abc24780c2",

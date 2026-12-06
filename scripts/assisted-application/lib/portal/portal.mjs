@@ -72,6 +72,7 @@ import { armFinalFormClickGuardInPage, clearFinalFormGuardInPage, installFinalFo
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, workdayBareLocaleFallbackUrl, workdayJobRoute, workdayManualApplicationUrl } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
+import { isBlankPageUrl } from './navigation-url.mjs';
 import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
 
 function workdayPostingRouteMismatch(pageUrl, applyUrl, workdayApplicationEntryProven = false) {
@@ -3433,20 +3434,20 @@ export async function waitForNonBlankPage(page) {
   } catch {
     return false;
   }
-  if (current !== 'about:blank') return true;
+  if (!isBlankPageUrl(current)) return true;
   if (typeof page?.waitForURL !== 'function') return false;
-  await page.waitForURL(url => url.href !== 'about:blank', {
+  await page.waitForURL(url => !isBlankPageUrl(url.href), {
     waitUntil: 'domcontentloaded', timeout: POPUP_WAIT_TIMEOUT_MS,
   }).catch(() => {});
   try {
-    return page.url() !== 'about:blank';
+    return !isBlankPageUrl(page.url());
   } catch {
     return false;
   }
 }
 
 async function settle(page) {
-  await waitForNonBlankPage(page);
+  if (!await waitForNonBlankPage(page)) throw blankPageNeverNavigated();
   await page.waitForLoadState('domcontentloaded').catch(() => {});
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
 }
@@ -3641,7 +3642,7 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
 
 /**
  * A window the click opened is adopted only once it has left about:blank: Chromium announces it before its first
- * navigation, and settle() waits the full POPUP_WAIT_TIMEOUT_MS for that. One that is still blank after that wait
+ * navigation, and waitForNonBlankPage() waits the full POPUP_WAIT_TIMEOUT_MS for that. One that is still blank after that wait
  * never answered (the portal_needs_candidate on an empty /blank page): it is closed and the link's own http(s)
  * address (a relative href resolved against the origin URL captured before the click, since the click may move the
  * origin) is opened once in the page the click came from, where it loads or fails as a navigation
@@ -3653,14 +3654,14 @@ async function adoptOpenedPage(origin, opened, { href = '', baseUrl = '' } = {})
   if (await waitForNonBlankPage(opened)) return opened;
   await opened.close?.().catch?.(() => {});
   const target = linkNavigationTarget(href, baseUrl || origin.url());
-  if (!target) throw blankPopupNeverNavigated();
+  if (!target) throw blankPageNeverNavigated();
   await origin.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-  if (origin.url() === 'about:blank') throw blankPopupNeverNavigated();
+  if (isBlankPageUrl(origin.url())) throw blankPageNeverNavigated();
   return origin;
 }
 
-function blankPopupNeverNavigated() {
-  const error = new Error('popup_never_navigated: the window the application entry opened stayed about:blank');
+function blankPageNeverNavigated() {
+  const error = new Error('popup_never_navigated: the application page stayed about:blank');
   error.code = 'popup_never_navigated';
   return error;
 }
@@ -6753,7 +6754,7 @@ const FORM_HEADING_VOCABULARY = new Set([
   ...FORM_VOCABULARY,
   ...FILLER_WORDS,
   ...JOINING_WORDS,
-  'account', 'create', 'profile', 'careers',
+  'account', 'create', 'profile', 'careers', 'my',
   'personal', 'personale', 'personali', 'information', 'informationen', 'informazioni', 'first', 'name', 'last', 'email', 'mail', 'adresse', 'address', 'phone', 'cell', 'mobile',
   'data', 'dati', 'compilazione', 'campi', 'contrassegnati', 'obbligatori', 'tipo', 'di', 'i', 'sulla', 'sul', 'sui', 'sono', 'rapporto', 'lavoro', 'con',
   'birth', 'date', 'upload', 'your', 'cv', 'resume', 'motivation', 'letter', 'degree', 'comment', 'send', 'submit',
@@ -9925,7 +9926,7 @@ async function uploadThroughDialog(page, trigger, file, triggerFrame = 0, trace 
       if (trace) trace.chooserElement = inputs.length > 0;
       let received = false;
       for (const input of inputs) {
-        if (await uploadReceipt(page, input, [file], { acceptedResponse: receipt.accepted })) {
+        if (await uploadReceipt(page, input, [file], { selection: receipt })) {
           received = true;
           break;
         }
@@ -10000,7 +10001,7 @@ async function uploadThroughExistingFileField(page, field, file, trace = null, c
       return 'unavailable';
     }
     const confirmed = await uploadReceipt(page, locator, [file], {
-      acceptedResponse: result.uploadAccepted === true,
+      selection: result,
     });
     if (trace) trace.portalReceipt = confirmed;
     return confirmed ? 'uploaded' : 'uploaded_unconfirmed';
@@ -11798,7 +11799,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     const selectedPaths = documentPaths(ctx.files, action.document).slice(0, Number(result.files) || 1);
     if (!selectedPaths.length) return false;
     const confirmed = await uploadReceipt(page, locatorFor(page, field), selectedPaths, {
-      acceptedResponse: result.uploadAccepted === true,
+      selection: result,
     }).catch(() => false);
     if (!confirmed) return false;
     appliedRegistrationUploads.set(action.fieldId, uploadControlKey(field));
@@ -14333,7 +14334,7 @@ export async function submitViaPortal(ctx) {
         if (target) {
           workdayDeterministicRestoreAttempted = true;
           await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 }).catch(() => {});
-          await settle(page).catch(() => {});
+          await settle(page);
           // The pre-navigation shell marker is not evidence for the restored route. Clear it
           // before extraction so a failed read cannot make the old snapshot satisfy the wait.
           snapshot = { ...snapshot, workdayApplicationSurface: false };
@@ -14353,7 +14354,7 @@ export async function submitViaPortal(ctx) {
       }
       if (workdayJobRoute(page.url())?.suffix !== 'manual') {
         if (workdayJobRoute(page.url())?.suffix === 'apply' && !snapshot?.fields?.length && !snapshot?.buttons?.length) {
-          await settle(page).catch(() => {});
+          await settle(page);
           snapshot = await awaitFields(page, snapshot);
         }
         const reopened = await openApplicationForm(context, page, snapshot, {
@@ -15647,7 +15648,7 @@ export async function submitViaPortal(ctx) {
             const field = snapshot.fields.find((item) => item.id === action.fieldId);
             const files = selectedUploads.get(action.fieldId) || [];
             const confirmed = result?.ok && field
-              && await uploadReceipt(page, locatorFor(page, field), files, { acceptedResponse: result.uploadAccepted === true });
+              && await uploadReceipt(page, locatorFor(page, field), files, { selection: result });
             if (!confirmed) {
               // A generated cover letter is optional. If its upload is not
               // confirmed, omit it and continue; a missing required file still

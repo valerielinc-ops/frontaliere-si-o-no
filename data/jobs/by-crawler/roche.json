@@ -1,6 +1,6 @@
 {
   "crawlerKey": "roche",
-  "assembledAt": "2026-11-20T22:25:20.293Z",
+  "assembledAt": "2026-12-06T14:49:09.261Z",
   "runId": "44817037361",
   "jobs": [
     {
@@ -245,7 +245,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:22:43.206Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/lab-technician--contract-_202109-125765-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/lab-technician--contract-_202109-125765-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-f705c22eacb1",
@@ -329,7 +330,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:22:30.384Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/software-tester-within-rmd-system-development--contract-_202109-125486-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/software-tester-within-rmd-system-development--contract-_202109-125486-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-f766991da10c",
@@ -501,7 +503,8 @@
       "validThrough": "2026-12-20T22:20:12.558Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/software-senior-technical-lead-rust--80-100--_202605-113537",
-      "firstSeenAt": "2026-07-16T22:07:23.420Z"
+      "firstSeenAt": "2026-07-16T22:07:23.420Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-775bd6ff68bd",
@@ -754,7 +757,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:19:15.767Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-anlage--und-apparatebauer-in-efz--ab-august-2027-_202607-117614"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-anlage--und-apparatebauer-in-efz--ab-august-2027-_202607-117614",
+      "needsRetranslation": true
     },
     {
       "id": "roche-02562cbc8d74",
@@ -838,7 +842,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:19:03.636Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-chemie--und-pharmatechnolog-in-efz--ab-august-2027-_202607-117593"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-chemie--und-pharmatechnolog-in-efz--ab-august-2027-_202607-117593",
+      "needsRetranslation": true
     },
     {
       "id": "roche-732870d5a23b",
@@ -922,7 +927,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:18:50.690Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-ict-fachmann-frau-efz--ab-august-2027-_202607-117615"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-ict-fachmann-frau-efz--ab-august-2027-_202607-117615",
+      "needsRetranslation": true
     },
     {
       "id": "roche-1856f67f7613",
@@ -1006,7 +1012,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:18:38.167Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-kaufmann-frau-efz--ab-august-2027-_202607-117595"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-kaufmann-frau-efz--ab-august-2027-_202607-117595",
+      "needsRetranslation": true
     },
     {
       "id": "roche-372a247e0905",
@@ -1174,7 +1181,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:18:24.548Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-logistiker-in-efz--ab-august-2027-_202607-117605"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-logistiker-in-efz--ab-august-2027-_202607-117605",
+      "needsRetranslation": true
     },
     {
       "id": "roche-8ca3bc8456bb",
@@ -1258,7 +1266,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:18:21.217Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-fachmann-frau-information-und-dokumentation-efz--ab-august-2027-_202607-117630"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-fachmann-frau-information-und-dokumentation-efz--ab-august-2027-_202607-117630",
+      "needsRetranslation": true
     },
     {
       "id": "roche-a031b0ed49a9",
@@ -1342,7 +1351,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:17:55.336Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/research-associate-in-vivo-pharmacology-in-cardiovascular-and-metabolic-diseases---temporary-position-for-2-years_202606-116281-2"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/research-associate-in-vivo-pharmacology-in-cardiovascular-and-metabolic-diseases---temporary-position-for-2-years_202606-116281-2",
+      "needsRetranslation": true
     },
     {
       "id": "roche-47f58620f134",
@@ -1597,7 +1607,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:15:15.097Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-tierpfleger-efz--ab-august-2027-_202607-117627"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-tierpfleger-efz--ab-august-2027-_202607-117627",
+      "needsRetranslation": true
     },
     {
       "id": "roche-3f36ad43cddb",
@@ -1766,7 +1777,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:13:37.130Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-koch---kchin--m-w-d--efz---ab-august-2027-_202609-123888"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-koch---kchin--m-w-d--efz---ab-august-2027-_202609-123888",
+      "needsRetranslation": true
     },
     {
       "id": "roche-37094f560e09",
@@ -1852,7 +1864,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-20T22:13:12.107Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-restaurantfachfrau-----mann-efz--ab-august-2027-_202609-123285"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lehrstelle-als-restaurantfachfrau-----mann-efz--ab-august-2027-_202609-123285",
+      "needsRetranslation": true
     },
     {
       "id": "roche-32e36cfc9dde",
@@ -2186,7 +2199,8 @@
       "validThrough": "2027-01-04T22:09:06.399Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/global-supply-chain-process-architect---planning---regulatory-compliance_202606-115874-1",
-      "firstSeenAt": "2026-09-09T13:44:36.402Z"
+      "firstSeenAt": "2026-09-09T13:44:36.402Z",
+      "needsRetranslation": true
     },
     {
       "id": "roche-c69cfa4d1d5e",
@@ -2270,7 +2284,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:08:42.416Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/postdoctoral-researcher---machine-learning-for-biosystems-engineering--basel--earliest-starting-date--january-2027-_202609-124801"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/postdoctoral-researcher---machine-learning-for-biosystems-engineering--basel--earliest-starting-date--january-2027-_202609-124801",
+      "needsRetranslation": true
     },
     {
       "id": "roche-2a76826b57d7",
@@ -2440,7 +2455,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-07T22:08:05.483Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/rna-biology-associate-in-oligonucleotide-screening_202609-124305-2"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/rna-biology-associate-in-oligonucleotide-screening_202609-124305-2",
+      "needsRetranslation": true
     },
     {
       "id": "roche-765a2ad5adde",
@@ -3362,7 +3378,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-20T22:01:27.014Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/head-of-supply-chain-operations---logistics_202610-127255"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/head-of-supply-chain-operations---logistics_202610-127255",
+      "needsRetranslation": true
     },
     {
       "id": "roche-200083c47c6d",
@@ -3609,7 +3626,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T22:00:03.772Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/p-og-consulting-lead---diagnostics_202607-117851"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/p-og-consulting-lead---diagnostics_202607-117851",
+      "needsRetranslation": true
     },
     {
       "id": "roche-d5c0a54763fd",
@@ -3778,7 +3796,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:58:36.298Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/global-head-of-clinical-supply-chain-strategy-and-business-operations-support_202610-125808"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/global-head-of-clinical-supply-chain-strategy-and-business-operations-support_202610-125808",
+      "needsRetranslation": true
     },
     {
       "id": "roche-66f8cd013efb",
@@ -3862,7 +3881,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:58:23.818Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/process-modelling---simulation-lead---synthetic-molecules-technical-development_202610-127828"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/process-modelling---simulation-lead---synthetic-molecules-technical-development_202610-127828",
+      "needsRetranslation": true
     },
     {
       "id": "roche-b56680782664",
@@ -4132,7 +4152,8 @@
       "validThrough": "2027-01-27T10:35:40.371Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/section-lead-drug-product-process-engineering_202610-127366"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/section-lead-drug-product-process-engineering_202610-127366",
+      "needsRetranslation": true
     },
     {
       "id": "roche-feb16d08b6e3",
@@ -4478,7 +4499,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:54:47.722Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/platform-technical-operations-lead_202610-127881-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/platform-technical-operations-lead_202610-127881-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-5a1f82ccffe5",
@@ -4817,7 +4839,8 @@
       "validThrough": "2027-02-04T21:41:05.873Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/associate-business-product-owner_202611-128370-1",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "needsRetranslation": true
     },
     {
       "id": "roche-fbd159586474",
@@ -4903,7 +4926,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T21:50:12.825Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/hilfskoch-kchin--w-m-d---80----befristet-fr-1-jahr_202611-128079"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/hilfskoch-kchin--w-m-d---80----befristet-fr-1-jahr_202611-128079",
+      "needsRetranslation": true
     },
     {
       "id": "roche-2988310690c9",
@@ -5905,7 +5929,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:44:04.197Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/aspire-cpmo-senior-project-enablement-manager_202610-127973-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/aspire-cpmo-senior-project-enablement-manager_202610-127973-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-63695d64295e",
@@ -6083,7 +6108,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:42:50.884Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/intern_202609-122757"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/intern_202609-122757",
+      "needsRetranslation": true
     },
     {
       "id": "roche-58009abb6cac",
@@ -6333,7 +6359,8 @@
       "validThrough": "2027-02-11T09:46:43.736Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/subchapter-lead-b2c-solutions-marketing_202610-126333-1",
-      "crawlerMissStreak": 1
+      "crawlerMissStreak": 1,
+      "needsRetranslation": true
     },
     {
       "id": "roche-b3a94e45d69a",
@@ -6414,7 +6441,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:40:24.722Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/lead-ai-technology-consultant_202611-128779-2"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/kaiseraugst/lead-ai-technology-consultant_202611-128779-2",
+      "needsRetranslation": true
     },
     {
       "id": "roche-c37533b7f1db",
@@ -6498,7 +6526,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:40:00.806Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/procurement-partnering-lead-it_202611-128254-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/procurement-partnering-lead-it_202611-128254-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-e86b4ce594b0",
@@ -6751,7 +6780,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:39:35.909Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/compound-logistics-workflow-and-integration-scientist_202611-128615"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/compound-logistics-workflow-and-integration-scientist_202611-128615",
+      "needsRetranslation": true
     },
     {
       "id": "roche-0d9d8449cd9f",
@@ -7007,7 +7037,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:38:57.020Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/team-leader--analytical-process-development-drug-substance_202611-128755-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/team-leader--analytical-process-development-drug-substance_202611-128755-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-d8d2860f4830",
@@ -7171,7 +7202,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:37:59.429Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/global-expert-estimating---benchmarking--80-100--_202609-124666-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/global-expert-estimating---benchmarking--80-100--_202609-124666-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-0ab7011f74e4",
@@ -7255,7 +7287,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:37:21.962Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/delivery-manager--diagnostics-direct-procurement_202610-127140-2"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/delivery-manager--diagnostics-direct-procurement_202610-127140-2",
+      "needsRetranslation": true
     },
     {
       "id": "roche-21c9c846fef5",
@@ -7506,7 +7539,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:35:42.527Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/projektmanager-prozess---prozessplanung--m-w-d-_202611-129337-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/projektmanager-prozess---prozessplanung--m-w-d-_202611-129337-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-85742ba24ee1",
@@ -7931,7 +7965,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:33:37.675Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/section-head-molecular-discovery-technologies_202611-129079-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/section-head-molecular-discovery-technologies_202611-129079-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-8dcd8b2d4e10",
@@ -8015,7 +8050,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:33:24.753Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/global-commercial-marketing-lead--cvrm--obesity-_202611-129249-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/global-commercial-marketing-lead--cvrm--obesity-_202611-129249-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-0f5b9817e800",
@@ -8099,7 +8135,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T21:33:11.290Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/global-marketing-leader_202611-129266-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/global-marketing-leader_202611-129266-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-c506a753a9ea",
@@ -8185,7 +8222,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:32:59.764Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/praktikum-fr-hochschulstudenten--innen-bei-quality-basel-drug-substance-manufacturing--fr-12-monate-in-basel-_202611-129515"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/praktikum-fr-hochschulstudenten--innen-bei-quality-basel-drug-substance-manufacturing--fr-12-monate-in-basel-_202611-129515",
+      "needsRetranslation": true
     },
     {
       "id": "roche-05bbecc466d3",
@@ -8850,7 +8888,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:56:31.100Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/global-supply-chain-process-architect---warehousing---regulatory-compliance_202606-115875-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/global-supply-chain-process-architect---warehousing---regulatory-compliance_202606-115875-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-65cddd3453e2",
@@ -9018,7 +9057,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-02T21:52:53.763Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/senior-manager--global-media-relations_202611-128371-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/senior-manager--global-media-relations_202611-128371-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-65ead38861c9",
@@ -9098,7 +9138,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T21:52:41.130Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/clinical-pharmacology-lead---principal-scientist_202606-116891-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/clinical-pharmacology-lead---principal-scientist_202606-116891-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-d365985def12",
@@ -9182,7 +9223,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:50:50.895Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/internship-in-manufacturing-science-and-technology--12-months-_202611-128573"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/internship-in-manufacturing-science-and-technology--12-months-_202611-128573",
+      "needsRetranslation": true
     },
     {
       "id": "roche-520a6416d683",
@@ -9424,7 +9466,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:42:01.560Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/project-leader---urinalysis---cobas-ultra-integrated-solutions--software--cybersecurity-_202610-126942-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/project-leader---urinalysis---cobas-ultra-integrated-solutions--software--cybersecurity-_202610-126942-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-acdf3654fe47",
@@ -9509,7 +9552,8 @@
       "validThrough": "2027-02-11T09:47:08.242Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/subchapter-lead-brand-and-creative-management_202610-126334-1"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/subchapter-lead-brand-and-creative-management_202610-126334-1",
+      "needsRetranslation": true
     },
     {
       "id": "roche-7eb7e69cacbe",
@@ -10016,16 +10060,17 @@
       "validThrough": "2027-02-17T21:28:00.013Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-19T21:19:14.099Z",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/fodm-business-support-manager-digital-sales-enablement_202610-126355-2"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/fodm-business-support-manager-digital-sales-enablement_202610-126355-2",
+      "needsRetranslation": true
     },
     {
       "id": "roche-3016d82129a6",
-      "slug": "sales-office-coordinator-w-m-d-50-60-roche-ch",
+      "slug": "sales-office-coordinatore-w-m-d-50-60-roche-basel",
       "slugByLocale": {
         "de": "sales-office-coordinator-w-m-d-50-60-roche-ch",
-        "it": "sales-office-coordinator-w-m-d-50-60-roche-ch",
+        "it": "sales-office-coordinatore-w-m-d-50-60-roche-basel",
         "en": "sales-office-coordinator-w-m-d-50-60-roche-ch",
-        "fr": "sales-office-coordinator-w-m-d-50-60-roche-ch"
+        "fr": "sales-office-coordinateur-w-m-d-50-60-roche-basel"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -10088,7 +10133,19 @@
       "validThrough": "2027-02-18T21:27:22.061Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-20T09:32:30.064Z",
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/sales-office-coordinator--w-m-d---50-60--_202611-129109"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/sales-office-coordinator--w-m-d---50-60--_202611-129109",
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-office-coordinator-w-m-d-50-60-roche-ch"
+        ],
+        "fr": [
+          "sales-office-coordinator-w-m-d-50-60-roche-ch"
+        ]
+      },
+      "previousSlugs": [
+        "sales-office-coordinator-w-m-d-50-60-roche-ch"
+      ]
     },
     {
       "id": "roche-93e5f355ab80",
@@ -10421,12 +10478,12 @@
     },
     {
       "id": "roche-26750b1a7429",
-      "slug": "software-solution-architect-100-roche-ch",
+      "slug": "software-solution-architetto-100-roche-rotkreuz",
       "slugByLocale": {
         "en": "software-solution-architect-100-roche-ch",
-        "it": "software-solution-architect-100-roche-ch",
+        "it": "software-solution-architetto-100-roche-rotkreuz",
         "de": "software-losungsarchitekt-100-roche-rotkreuz",
-        "fr": "software-solution-architect-100-roche-ch"
+        "fr": "software-solution-architecte-100-roche-rotkreuz"
       },
       "company": "Roche",
       "companyKey": "roche",
@@ -10492,12 +10549,19 @@
       "previousSlugsByLocale": {
         "de": [
           "software-solution-architect-100-roche-ch"
+        ],
+        "it": [
+          "software-solution-architect-100-roche-ch"
+        ],
+        "fr": [
+          "software-solution-architect-100-roche-ch"
         ]
       },
       "previousSlugs": [
         "software-solution-architect-100-roche-ch"
       ],
-      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/software-solution-architect--100--_202608-122321-2"
+      "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/rotkreuz/software-solution-architect--100--_202608-122321-2",
+      "needsRetranslation": true
     },
     {
       "id": "roche-55dcc3d8e202",

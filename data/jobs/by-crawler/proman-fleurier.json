@@ -596,17 +596,30 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+        "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
+        "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
+        "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90",
+        "quality-controller-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
+        "qualitatskontroller-m-w-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
+          "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
         ],
         "en": [
-          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
+          "quality-controller-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
         ],
         "de": [
-          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc"
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-750113cc",
+          "qualitatskontroller-m-w-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
+        ],
+        "fr": [
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
         ]
       },
       "firstSeenAt": "2026-12-02T15:10:29.464Z",
@@ -627,7 +640,24 @@
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:31:22.712Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90": "NE",
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90": "NE"
+        },
+        "en": {
+          "quality-controller-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90": "NE",
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90": "NE"
+        },
+        "de": {
+          "qualitatskontroller-m-w-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90": "NE",
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90": "NE"
+        },
+        "fr": {
+          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90": "NE"
+        }
+      }
     },
     {
       "id": "proman-fleurier-9210281b87dc",
@@ -709,88 +739,6 @@
       "streetAddress": "La Chaux-de-Fonds",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:31:22.712Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "proman-fleurier-f7da2a902679",
-      "slug": "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
-      "slugByLocale": {
-        "it": "controllo-qualita-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
-        "en": "quality-controller-m-f-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
-        "de": "qualitatskontroller-m-w-x-proman-bm-emploi-sa-fleurier-la-chaux-de-fonds-f7da2a90",
-        "fr": "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
-      },
-      "slugDisambiguator": "f7da2a90",
-      "company": "PROMAN BM-EMPLOI SA — Fleurier",
-      "companyKey": "proman-fleurier",
-      "companyDomain": "proman.ch",
-      "title": "Contrôleur qualité (H/F/X)",
-      "titleByLocale": {
-        "it": "Controllo qualità (M/F/X)",
-        "en": "Quality controller (M/F/X)",
-        "de": "Qualitätskontroller (M/W/X)",
-        "fr": "Contrôleur qualité (H/F/X)"
-      },
-      "description": "Contrôleur qualité (H/F/X)\nContrôleur qualité (H/F/X)\nPublié le 30.11.2026\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nPoste fixe\n- Taux d'activité\n100 %\nVotre profil\n- Expérience dans le contrôle d'au minimum 3 ans dans le domaine de l'horlogerie\n- Lecture de plan, connaissances techniques et maîtrise des outils de mesure\n- Connaissances des outils informatiques usuels MS-Office\n- Apte à travailler de manière autonome\n- Esprit d'équipe et sens de la communication\n- Personnalité consciencieuse sachant faire preuve de rigueur, de rapidité et de précision\nVos tâches\n- Assurer l'ensemble des contrôles après le décolletage\n- Assurer l'application des normes de contrôles\n- Garantir la conformité des composants\n- Mise à l'écart des non conformités\nDate de début\nDe suite\nRéférence\n5120-102477-13-1\nPersonne de contact\nLaetitia Dengler\nPartager sur",
-      "descriptionByLocale": {
-        "it": "Controllo qualità (M/F/X)\nControllo qualità (M/F/X)\nPubblicato il 30.11.2026\n- posizione\nLa Chaux-de-Fonds\n- Tipo di post\nFisso\n- Tasso di partecipazione\n100 %\nIl tuo profilo\n- Esperienza nel controllo di almeno 3 anni nel campo dell'orologeria\n- Lettura del piano, conoscenza tecnica e padronanza degli strumenti di misura\n- Conoscenza degli strumenti IT comuni MS-Office\n- Capacità di lavorare in modo indipendente\n- Spirito di squadra e senso della comunicazione\n- Una persona coscienziosa in grado di esercitare rigore, velocità e precisione\nI tuoi compiti\n- Assicurare tutti i controlli dopo il rilascio\n- Garantire la conformità agli standard di controllo\n- Garantire la conformità dei componenti\n- Mancanza di conformità\nData di inizio\nImmediatamente\nRiferimento\n5120-102477-13-1\nPersona di contatto\nLaetitia Dengler\nCondividi su",
-        "en": "Quality controller (M/F/X)\nQuality controller (M/F/X)\nPublished on 30.11.2026\n- location\nLa Chaux-de-Fonds\n- Type of post\nFixed\n- Participation rate\n100 %\nYour profile\n- Experience in checking at least 3 years in the field of watchmaking\n- Plan reading, technical knowledge and mastery of measurement tools\n- Knowledge of common IT tools MS-Office\n- Ability to work independently\n- Team spirit and sense of communication\n- A conscientious person able to exercise rigour, speed and precision\nYour tasks\n- Ensure all controls after release\n- Ensure compliance with control standards\n- Ensuring conformity of components\n- Dismissing non-conformities\nStart date\nImmediately\nReference\n5120-102477-13-1\nContact person\nLaetitia Dengler\nShare on",
-        "de": "Qualitätskontroller (M/W/X)\nQualitätskontroller (M/W/X)\nVeröffentlicht am 30.11.2026\n- Standort\nLa Chaux-de-Fonds\n- Art der Post\nFestnetz\n- Beteiligungssatz\n100 %\nDein Profil\n- Erfahrung in der Überprüfung von mindestens 3 Jahren im Bereich der Uhrmacherei\n- Planlesen, technische Kenntnisse und Beherrschung von Messinstrumenten\n- Kenntnisse der gängigen IT-Tools MS-Office\n- Fähigkeit, selbstständig zu arbeiten\n- Teamgeist und Kommunikationssinn\n- Eine gewissenhafte Person, die Strenge, Geschwindigkeit und Präzision ausüben kann\nIhre Aufgaben\n- Alle Kontrollen nach der Freigabe sicherstellen\n- Einhaltung der Kontrollnormen\n- Gewährleistung der Konformität von Bauteilen\n- Ablehnung von Nichtkonformitäten\nStartdatum\nSofort\nReferenznummer\n5120-102477-13-1\nKontaktperson\nLaetitia Dengler\nAnteil am",
-        "fr": "Contrôleur qualité (H/F/X)\nContrôleur qualité (H/F/X)\nPublié le 30.11.2026\n- lieu\nLa Chaux-de-Fonds\n- Type de poste\nPoste fixe\n- Taux d'activité\n100 %\nVotre profil\n- Expérience dans le contrôle d'au minimum 3 ans dans le domaine de l'horlogerie\n- Lecture de plan, connaissances techniques et maîtrise des outils de mesure\n- Connaissances des outils informatiques usuels MS-Office\n- Apte à travailler de manière autonome\n- Esprit d'équipe et sens de la communication\n- Personnalité consciencieuse sachant faire preuve de rigueur, de rapidité et de précision\nVos tâches\n- Assurer l'ensemble des contrôles après le décolletage\n- Assurer l'application des normes de contrôles\n- Garantir la conformité des composants\n- Mise à l'écart des non conformités\nDate de début\nDe suite\nRéférence\n5120-102477-13-1\nPersonne de contact\nLaetitia Dengler\nPartager sur"
-      },
-      "location": "La Chaux-de-Fonds",
-      "canton": "NE",
-      "url": "https://www.proman-group.ch/job/26231/Controleur-qualite-HFX",
-      "source": "PROMAN Official Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:31:22.712Z",
-      "addressLocality": "La Chaux-de-Fonds",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "employmentType": "Poste fixe",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-30",
-      "postedDate": "2026-11-30",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.proman-group.ch/job/26231/Controleur-qualite-HFX",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
-        ],
-        "en": [
-          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
-        ],
-        "de": [
-          "controleur-qualite-h-f-x-la-chaux-de-fonds-proman-f7da2a90"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:10:29.466Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2300",
-      "streetAddress": "La Chaux-de-Fonds",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:31:22.712Z",
       "validThroughSource": "last-observed-window"
     },
     {

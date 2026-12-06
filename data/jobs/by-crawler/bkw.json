@@ -1,6 +1,6 @@
 {
   "crawlerKey": "bkw",
-  "assembledAt": "2026-12-05T21:37:41.439Z",
+  "assembledAt": "2026-12-06T14:18:51.761Z",
   "runId": "47570338685",
   "jobs": [
     {
@@ -186,7 +186,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.324Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-5696dca94e9b",
@@ -1080,7 +1081,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.316Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-750f0f05e8b0",
@@ -1848,7 +1850,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.308Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-5330c973180d",
@@ -1935,7 +1938,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.308Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-000db362003b",
@@ -2275,7 +2279,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.305Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-683f75a3271f",
@@ -2444,7 +2449,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.303Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f21c9d0da558",
@@ -2536,7 +2542,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.302Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-62586aa8df97",
@@ -2699,7 +2706,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.301Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-9a304e4e503d",
@@ -2786,7 +2794,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-341d94f9e97d",
@@ -2865,7 +2874,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-58091f71ae44",
@@ -2959,7 +2969,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.298Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-a9e0e733224c",
@@ -3115,7 +3126,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-be32a5733db3",
@@ -3194,7 +3206,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.295Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-7c597fda9943",
@@ -3285,7 +3298,20 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.294Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363": "ZH",
+          "elektroinstallateur-in-efz-alle-bkw-ch": "ZH"
+        },
+        "en": {
+          "electrical-installer-efz-all-genders-bkw-urdorf": "ZH"
+        },
+        "fr": {
+          "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf": "ZH"
+        }
+      }
     },
     {
       "id": "bkw-77bed73c0711",
@@ -3549,7 +3575,8 @@
         "specialiste-en-genie-tous-bkw-oberkirch",
         "specialista-in-ingegneria-tutti-bkw-oberkirch",
         "specialist-engineering-all-bkw-oberkirch",
-        "specialiste-en-ingenierie-tous-bkw-oberkirch"
+        "specialiste-en-ingenierie-tous-bkw-oberkirch",
+        "spezialist-in-engineering-alle-bkw-ch-06j0xi"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3570,7 +3597,8 @@
           "specialist-engineering-all-bkw-oberkirch"
         ],
         "de": [
-          "spezialist-in-engineering-alle-bkw-ch-wzuyga"
+          "spezialist-in-engineering-alle-bkw-ch-wzuyga",
+          "spezialist-in-engineering-alle-bkw-ch-06j0xi"
         ],
         "fr": [
           "specialiste-en-ingenierie-tous-bkw-oberkirch",
@@ -3593,7 +3621,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "ingegneria-specialistica-tutti-bkw-oberkirch": "LU",
+          "spezialist-in-engineering-alle-bkw-ch": "LU"
+        },
+        "en": {
+          "specialist-engineering-all-bkw-oberkirch": "LU"
+        },
+        "de": {
+          "spezialist-in-engineering-alle-bkw-ch-06j0xi": "LU"
+        },
+        "fr": {
+          "specialiste-en-ingenierie-tous-bkw-oberkirch": "LU"
+        }
+      }
     },
     {
       "id": "bkw-4a41ce437a2e",
@@ -3691,87 +3734,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.290Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bkw-acc27b6b93f1",
-      "slug": "ingegneria-specialistica-tutti-bkw-oberkirch",
-      "slugByLocale": {
-        "it": "ingegneria-specialistica-tutti-bkw-oberkirch",
-        "en": "specialist-engineering-all-bkw-oberkirch",
-        "de": "spezialist-in-engineering-alle-bkw-ch-06j0xi",
-        "fr": "specialiste-en-ingenierie-tous-bkw-oberkirch"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "Spezialist:in Engineering (alle)",
-      "titleByLocale": {
-        "it": "Spezialist:in Engineering (alle)",
-        "en": "Engineering Specialist (all)",
-        "de": "Spezialist:in Engineering (alle)",
-        "fr": "Spécialiste en ingénierie (tous)"
-      },
-      "description": "Wir machen Lebensräume lebenswert.\n\n## für SCADA-Leitsysteme\nDie pi-System GmbH ist eine erfolgreiche Partnerin auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\n\n## Deine Aufgaben\n• Du entwickelst und optimierst SCADA-Leitsysteme auf Basis des Tridium-Niagara-Frameworks.\n• Du installierst und konfigurierst SCADA-Leitsystem und nimmst diese in Betrieb.\n• Des Weiteren implementierst du dynamische Prinzipschemen und Anlagegrafiken und setzt Bedien-, Alarm- und Navigationskonzepte um.\n• Du arbeitest aktiv mit bei der Integration von ZEV- und E-Mobility-Lösungen auf unseren Cloud-Plattformen.\n• Du unterstützt die Projektleitung bei technischen Abklärungen mit internen und externen Partnern und bist für die Projektaufnahme, Inbetriebnahme sowie das Testen bei Kunden verantwortlich.\n• Du wirkst bei der Erstellung technischer Dokumentationen mit und stellst sicher, dass die festgelegten Qualitätskriterien eingehalten werden.\n• Nach deiner Einarbeitung übernimmst du gelegentlich Pikettdienste (ca. 3 Wochen/Jahr)\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung im Bereich Automation, Elektroinstallation oder Elektrotechnik/Elektronik sowie eine Weiterbildung auf Stufe FH/HF.\n• Vorzugsweise hast du bereits Erfahrung mit SCADA-Leitsystemen und/oder Tridium Niagara gesammelt und/oder bringst Erfahrungen im HLKS-/MSRL-Umfeld mit.\n• Zu deinen Stärken gehören eine strukturierte sowie selbstständige Arbeitsweise, und du bist anpassungsfähig sowie flexibel.\n• Analytisches Denkvermögen sowie proaktives Denken und Handeln zeichnen dich aus.\n• Gute Deutschkenntnisse sowie sicheres technisches Englisch runden dein Profil ab.\n• Führerausweis Kategorie B bringst du mit.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma pi-System GmbH\n• Arbeitsort Länggasse 3, 6208 Oberkirch\n• Pensum 80-100%\n• Berufsfeld Gebäudeautomation\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27389\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nArbeitszeit & Urlaub Mit unseren flexiblen Arbeitsmodellen können unsere Mitarbeitenden Beruf und Freizeit gut verbinden. Zum Beispiel mit Jahresarbeitszeit oder Remote Working.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie pi-System GmbH ist ein erfolgreicher Partner auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "it": "Facciamo habitat che vale la pena vivere.\n\n## Per sistemi di guida SCADA\npi-System GmbH è un partner di successo nel campo dell'automazione costruttiva integrale con sede a Oberkirch. Il nostro principio guida è l'efficienza energetica: l'uso economico dell'energia e delle soluzioni sostenibili.\n\n## I tuoi compiti\n• Sviluppi e ottimizza i sistemi di controllo SCADA basati sul framework Tridium Niagara.\n• È possibile installare e configurare il sistema di controllo SCADA e metterlo in funzione.\n• Inoltre, si implementano schemi di principio dinamico e grafica di investimento e implementare concetti operativi, di allarme e di navigazione.\n• Sei attivamente coinvolto nell'integrazione di ZEV e soluzioni di e-mobility sulle nostre piattaforme cloud.\n• L'utente supporta la gestione del progetto in chiarimenti tecnici con partner interni ed esterni e si assume la responsabilità di avviare, commissionare e testare i progetti con i clienti.\n• Contribuisci alla creazione di documentazione tecnica e assicurati che vengano rispettati i criteri di qualità specificati.\n• Dopo l'allenamento, occasionalmente si assume servizi di piketting (circa 3 settimane / anno)\n\n## Lo porti con te.\n• Hai completato la formazione professionale nel campo dell'automazione, dell'installazione elettrica o dell'ingegneria elettrica/elettronica e dell'ulteriore formazione a livello FH/HF.\n• Preferibilmente, avete già acquisito esperienza con i sistemi di controllo SCADA e/o Tridium Niagara e/o portare esperienza nell'ambiente HVAC/MSRL.\n• I tuoi punti di forza includono un modo di lavoro strutturato e indipendente, e sei adattabile e flessibile.\n• Le capacità di pensiero analitico, così come il pensiero proattivo e l'azione ti distinguono.\n• Buona conoscenza dell'inglese tecnico tedesco e sicuro completa il tuo profilo.\n• La patente di categoria B che porti.\nNon vogliamo richieste da fornitori di servizi di personale.\n• Azienda pi-System GmbH\n• Ubicazione Länggasse 3, 6208 Oberkirch\n• Ammenda 80-100 %\n• Settore professionale automazione dell'edilizia\n• Tipo di lavoro Contratto di durata illimitata\n• Riferimento A-27389\n\n## Non vedo l'ora.\nattività significativa Facciamo un prezioso contributo alla società e all'ambiente. Valoriamo la diversità e ci aspettiamo per un ambiente di lavoro di collegamento e di apprezzamento.\nComplimentiamo sul mercato e offriamo benefici sociali e salariali attraenti. La remunerazione si basa sulla funzione e sull'esperienza.\nOre lavorative e vacanze Con i nostri modelli di lavoro flessibili, i nostri dipendenti possono combinare il lavoro e il tempo libero bene. Ad esempio, con orari di lavoro annuali o lavoro remoto.\nCarriera & ulteriore formazione Con noi molte porte sono aperte. Promuoviamo ugualmente carriere specialistiche e gestionali e ci concentriamo sulla formazione su misura e ulteriori opportunità di istruzione.\nOffriamo ai nostri dipendenti una serie di altri vantaggi sotto forma di vantaggi a società terze.\nPer le posizioni individuali (ad esempio l'occupazione temporanea), possono essere applicate diverse condizioni di lavoro.\nLuogo di lavoro\n\n## Informazioni su di noi\npi-System GmbH è un partner di successo nel campo dell'automazione costruttiva integrale con sede a Oberkirch. Il nostro principio guida è l'efficienza energetica: l'uso economico dell'energia e delle soluzioni sostenibili.\nScopri di più\nViviamo nel Gruppo BKW una cultura di benvenuto che comprende tutte le persone. Accogliamo tutti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore della pelle, nazionalità, lingua, orientamento sessuale e identità o religione.",
-        "en": "We make habitats worth living.\n\n## For SCADA guidance systems\npi-System GmbH is a successful partner in the field of integral building automation based in Oberkirch. Our guiding principle is energy efficiency: economical use of energy and sustainable solutions.\n\n## Your tasks\n• You develop and optimize SCADA control systems based on the Tridium Niagara framework.\n• You install and configure SCADA control system and put it into operation.\n• Furthermore, you implement dynamic principle schemes and investment graphics and implement operating, alarm and navigation concepts.\n• You are actively involved in the integration of ZEV and e-mobility solutions on our cloud platforms.\n• You support project management in technical clarifications with internal and external partners and are responsible for project initiation, commissioning and testing with customers.\n• You contribute to the creation of technical documentation and ensure that the specified quality criteria are adhered to.\n• After your training, you occasionally take on piketting services (about 3 weeks / year)\n\n## You bring that with you\n• You have completed vocational training in the field of automation, electrical installation or electrical engineering/electronics as well as further education at FH/HF level.\n• Preferably, you have already gained experience with SCADA control systems and/or Tridium Niagara and/or bring experience in the HVAC/MSRL environment.\n• Your strengths include a structured and independent way of working, and you are adaptable and flexible.\n• Analytical thinking skills as well as proactive thinking and acting distinguish you.\n• Good knowledge of German and secure technical English round off your profile.\n• Category B driver's license you bring.\nWe do not want requests from personnel service providers.\n• Company pi-System GmbH\n• Location Länggasse 3, 6208 Oberkirch\n• Pensum 80-100 %\n• Professional field Building automation\n• Type of employment Contract of unlimited duration\n• Reference A-27389\n\n## You can look forward to that.\nmeaningful activity We make a valuable contribution to society and the environment. We value diversity and stand for a connecting and appreciative working environment.\nWe compensate on the market and offer attractive social and salary benefits. The remuneration is based on the function and relevant experience.\nWorking hours & holidays With our flexible working models, our employees can combine work and leisure well. For example, with annual working hours or remote working.\nCareer & further education With us many doors are open. We promote specialist and management careers equally and focus on tailor-made training and further education opportunities.\nWe offer our employees a number of other advantages in the form of benefits at third-party companies.\nFor individual positions (e.g. temporary employment), different employment conditions may apply.\nPlace of work\n\n## About us\npi-System GmbH is a successful partner in the field of integral building automation based in Oberkirch. Our guiding principle is energy efficiency: economical use of energy and sustainable solutions.\nDiscover more\nWe live in the BKW Group a welcome culture that includes all people. We welcome everyone, regardless of factors such as age, gender, social or ethnic origin, skin colour, nationality, language, sexual orientation and identity or religion.",
-        "de": "Wir machen Lebensräume lebenswert.\n\n## für SCADA-Leitsysteme\nDie pi-System GmbH ist eine erfolgreiche Partnerin auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\n\n## Deine Aufgaben\n• Du entwickelst und optimierst SCADA-Leitsysteme auf Basis des Tridium-Niagara-Frameworks.\n• Du installierst und konfigurierst SCADA-Leitsystem und nimmst diese in Betrieb.\n• Des Weiteren implementierst du dynamische Prinzipschemen und Anlagegrafiken und setzt Bedien-, Alarm- und Navigationskonzepte um.\n• Du arbeitest aktiv mit bei der Integration von ZEV- und E-Mobility-Lösungen auf unseren Cloud-Plattformen.\n• Du unterstützt die Projektleitung bei technischen Abklärungen mit internen und externen Partnern und bist für die Projektaufnahme, Inbetriebnahme sowie das Testen bei Kunden verantwortlich.\n• Du wirkst bei der Erstellung technischer Dokumentationen mit und stellst sicher, dass die festgelegten Qualitätskriterien eingehalten werden.\n• Nach deiner Einarbeitung übernimmst du gelegentlich Pikettdienste (ca. 3 Wochen/Jahr)\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung im Bereich Automation, Elektroinstallation oder Elektrotechnik/Elektronik sowie eine Weiterbildung auf Stufe FH/HF.\n• Vorzugsweise hast du bereits Erfahrung mit SCADA-Leitsystemen und/oder Tridium Niagara gesammelt und/oder bringst Erfahrungen im HLKS-/MSRL-Umfeld mit.\n• Zu deinen Stärken gehören eine strukturierte sowie selbstständige Arbeitsweise, und du bist anpassungsfähig sowie flexibel.\n• Analytisches Denkvermögen sowie proaktives Denken und Handeln zeichnen dich aus.\n• Gute Deutschkenntnisse sowie sicheres technisches Englisch runden dein Profil ab.\n• Führerausweis Kategorie B bringst du mit.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma pi-System GmbH\n• Arbeitsort Länggasse 3, 6208 Oberkirch\n• Pensum 80-100%\n• Berufsfeld Gebäudeautomation\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27389\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nArbeitszeit & Urlaub Mit unseren flexiblen Arbeitsmodellen können unsere Mitarbeitenden Beruf und Freizeit gut verbinden. Zum Beispiel mit Jahresarbeitszeit oder Remote Working.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie pi-System GmbH ist ein erfolgreicher Partner auf dem Gebiet der integralen Gebäudeautomation mit Sitz in Oberkirch. Unser Leitgedanke ist dabei die Energieeffizienz: sparsamer Umgang mit Energien und nachhaltige Lösungen.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "fr": "Nous faisons des habitats qui valent la peine de vivre.\n\n## Pour les systèmes de guidage SCADA\nPi-System GmbH est un partenaire de succès dans le domaine de l'automatisation intégrale des bâtiments basée à Oberkirch. Notre principe directeur est l'efficacité énergétique : utilisation économique de l'énergie et solutions durables.\n\n## Vos tâches\n• Vous développez et optimisez les systèmes de contrôle SCADA basés sur le cadre Tridium Niagara.\n• Vous installez et configurez le système de contrôle SCADA et le mettez en service.\n• De plus, vous appliquez des schémas de principes dynamiques et des graphiques d'investissement et appliquez des concepts d'exploitation, d'alarme et de navigation.\n• Vous participez activement à l'intégration des solutions ZEV et e-mobility sur nos plateformes cloud.\n• Vous soutenez la gestion de projet dans des clarifications techniques avec des partenaires internes et externes et êtes responsable de l'initiation du projet, de la mise en service et des essais avec les clients.\n• Vous contribuez à la création de la documentation technique et vous assurez que les critères de qualité spécifiés sont respectés.\n• Après votre formation, vous prenez occasionnellement des services de piquetage (environ 3 semaines / année)\n\n## Apporte ça avec toi.\n• Vous avez suivi une formation professionnelle dans le domaine de l'automatisation, de l'installation électrique ou du génie électrique/électronique, ainsi qu'une formation complémentaire au niveau FH/HF.\n• De préférence, vous avez déjà acquis de l'expérience avec les systèmes de commande SCADA et/ou Tridium Niagara et/ou apportez de l'expérience dans l'environnement CVC/MSRL.\n• Vos forces comprennent une façon de travailler structurée et indépendante, et vous êtes adaptable et flexible.\n• Les compétences de pensée analytique ainsi que la pensée proactive et l'action vous distinguent.\n• Une bonne connaissance de l'allemand et de l'anglais technique sécurisé complètent votre profil.\n• Permis de conduire de catégorie B que vous apportez.\nNous ne voulons pas de demandes de fournisseurs de services au personnel.\n• Société pi-System GmbH\n• Emplacement Länggasse 3, 6208 Oberkirch\n• Pensum 80-100 %\n• Automatisation des bâtiments\n• Type d'emploi Contrat de durée illimitée\n• Référence A-27389\n\n## Vous pouvez attendre avec impatience.\nune activité significative Nous apportons une contribution précieuse à la société et à l'environnement. Nous valorisons la diversité et défendons un environnement de travail connectif et valorisant.\nNous compensons sur le marché et offrons des avantages sociaux et salariaux attrayants. La rémunération est basée sur la fonction et l'expérience pertinente.\nHeures de travail et jours fériés Avec nos modèles de travail flexibles, nos employés peuvent bien combiner le travail et les loisirs. Par exemple, avec des heures de travail annuelles ou à distance.\nCarrière & formation continue Avec nous, de nombreuses portes sont ouvertes. Nous promouvons les carrières de spécialiste et de gestionnaire sur un pied d'égalité et nous nous concentrons sur la formation sur mesure et les possibilités de formation continue.\nNous offrons à nos employés un certain nombre d'autres avantages sous forme d'avantages dans des entreprises tierces.\nPour les postes individuels (p. ex. emploi temporaire), des conditions d'emploi différentes peuvent s'appliquer.\nLieu de travail\n\n## Sur nous\nPi-System GmbH est un partenaire de succès dans le domaine de l'automatisation intégrale des bâtiments basée à Oberkirch. Notre principe directeur est l'efficacité énergétique : utilisation économique de l'énergie et solutions durables.\nEn savoir plus\nNous vivons dans le groupe BKW une culture d'accueil qui inclut toutes les personnes. Nous accueillons tous, quels que soient les facteurs tels que l'âge, le sexe, l'origine sociale ou ethnique, la couleur de la peau, la nationalité, la langue, l'orientation sexuelle et l'identité ou la religion."
-      },
-      "location": "Oberkirch",
-      "canton": "LU",
-      "url": "https://job.bkw.com/offene-stellen/spezialist-in-engineering-alle/c249e145-25e0-46ff-8a32-7e8e21f2e0c3",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:37:29.288Z",
-      "addressLocality": "Oberkirch",
-      "postalCode": "6208",
-      "addressRegion": "Luzern",
-      "streetAddress": "Länggasse 3",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-27",
-      "postedDate": "2026-08-27",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/spezialist-in-engineering-alle/c249e145-25e0-46ff-8a32-7e8e21f2e0c3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "spezialist-in-engineering-alle-bkw-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spezialist-in-engineering-alle-bkw-ch"
-        ],
-        "de": [
-          "spezialist-in-engineering-alle-bkw-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-08-28T05:20:33.571Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:37:29.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4049,7 +4011,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.284Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-c627a680d587",
@@ -4126,7 +4089,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.283Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-a13e22e52a19",
@@ -4226,7 +4190,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.281Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-23776e87240b",
@@ -4322,7 +4287,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.280Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-b944841fb96a",
@@ -4432,7 +4398,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.279Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-c9a9fa37d3cc",
@@ -4534,7 +4501,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.278Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-0ed286dab26f",
@@ -4632,7 +4600,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.277Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-61292cf989da",
@@ -4734,7 +4703,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.276Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1659398349ff",
@@ -4834,7 +4804,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.275Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1d72a27ccd07",
@@ -4934,7 +4905,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.273Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-3b9e0eca3554",
@@ -5034,7 +5006,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.272Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f79deacb3e5d",
@@ -5111,7 +5084,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.271Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-cffc4ceba447",
@@ -5213,7 +5187,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.269Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-36be2e3f4531",
@@ -5290,7 +5265,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.269Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-3f53bae3f9fe",
@@ -5392,7 +5368,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.268Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f542dca5c723",
@@ -5494,7 +5471,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.267Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1b7c17b24d8c",
@@ -5608,7 +5586,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.266Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1a9afcfcd772",
@@ -5804,7 +5783,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.265Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1c31451280f6",
@@ -6073,84 +6053,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.262Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bkw-00bc049564e0",
-      "slug": "hr-business-partner-alle-bkw-ch",
-      "slugByLocale": {
-        "it": "hr-business-partner-alle-bkw-ch",
-        "en": "hr-business-partner-alle-bkw-ch",
-        "de": "senior-hr-business-partner-alle-bkw-ch",
-        "fr": "partenaire-principal-des-rh-tous-bkw-bulle"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "HR Business Partner (alle)",
-      "titleByLocale": {
-        "it": "Risorse Umane Business Partner (alle)",
-        "en": "HR Business Partner (all genders)",
-        "de": "HR Business Partner (alle)",
-        "fr": "Ressources Humaines Business Partner (alle)"
-      },
-      "description": "Du möchtest strategische HR-Themen mitgestalten und gleichzeitig nahe am Business sein? In dieser Rolle übernimmst du die Betreuung unserer Gesellschaften in der Romandie und unterstützt Geschäftsleitungen und Führungskräfte als Sparringspartner in strategischen wie auch operativen Fragestellungen.\n\n## Deine Aufgaben\n• Umfassende Betreuung und Beratung der Geschäftsleitungen und Führungskräfte unserer Gesellschaften in der Westschweiz während des gesamten HR-Lebenszyklus.\n• Verantwortung für strategische und operative HR-Themen, von der Rekrutierung über das Talent- und Nachfolgemanagement bis hin zu komplexen Personal- und Führungsfragen.\n• Begleitung und Umsetzung von Transformationen, Organisationsentwicklungen sowie Integrationen und Akquisitionen.\n• Unterstützung und Coaching von Führungskräften in arbeitsrechtlichen Fragestellungen, bei Konfliktsituationen sowie Trennungen.\n• Rekrutierung von Fach- und Führungskräften sowie Mitwirkung bei der Besetzung von Schlüsselpositionen.\n• Erarbeitung von HR-Aktionsplänen für die Gesellschaften, für die Sie verantwortlich sind.\n• Leitung von bereichs- und standortübergreifenden HR-Projekten\n• Entwickeln von HR-Aktionsplänen für die betreuten Gesellschaften\n\n## Das bringst du mit\n• Höhere Ausbildung mit Spezialisierung im Bereich Human Resources.\n• Mehrjährige Erfahrung als HR Business Partner in einem anspruchsvollen und dynamischen Unternehmensumfeld.\n• Nachgewiesene Erfahrung in der Beratung von Geschäftsleitungen und Führungskräften zu strategischen und operativen HR-Themen.\n• Praxiserfahrung im Change Management, in der Organisationsentwicklung sowie im Talent- und Performance-Management.\n• Fundierte Kenntnisse des schweizerischen Arbeitsrechts sowie hohe Kompetenz im Umgang mit komplexen HR-Situationen.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Arbeitsort Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100%\n• Berufsfeld HR / Personalwesen\n• Position Fachverantwortung\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27470\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nGebäudetechnik aus einem Guss – dafür steht die BKW Building Solutions. Unsere Unternehmen planen, realisieren und warten umfassende Lösungen rund um Gebäudetechnik, Informations- und Kommunikationstechnologien. In den Bereichen Elektro, Solar, Heizung, Lüftung, Klima, Kälte, Sanitär, Gebäudeautomation sowie IT. Die Vielseitigkeit ist das, was uns einzigartig macht. Vereint in der führenden Gebäudetechnikgruppe der Schweiz.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "it": "Vuoi contribuire a modellare gli argomenti strategici delle risorse umane e allo stesso tempo essere vicino al business? In questo ruolo, si prende il controllo del supporto delle nostre aziende in Romandie e la gestione del supporto e dirigenti come partner risparmiatore in questioni strategiche e operative.\n\n## I tuoi compiti\n• Supporto completo e consulenza alla gestione e ai dirigenti delle nostre aziende nella parte francese della Svizzera durante tutto il ciclo di vita delle risorse umane.\n• Responsabilità per temi strategici e operativi delle risorse umane, dal reclutamento alla gestione di talenti e successioni a complessi problemi di HR e leadership.\n• Supporto e implementazione di trasformazioni, sviluppi organizzativi, integrazioni e acquisizioni.\n• Sostegno e formazione dei dirigenti in materia di diritto del lavoro, situazioni di conflitto e separazioni.\n• Assunzione di specialisti e manager, nonché la partecipazione a posizioni chiave di riempimento.\n• Sviluppa piani di azione HR per le aziende per le quali sei responsabile.\n• Gestione dei progetti HR cross-departmental e cross-location\n• Sviluppo dei piani d'azione HR per le aziende in gestione\n\n## Lo porti con te.\n• Istruzione superiore con specializzazione in Risorse Umane.\n• Diversi anni di esperienza come HR Business Partner in un ambiente aziendale esigente e dinamico.\n• Esperienza dimostrata nella consulenza di management e dirigenti su temi strategici e operativi delle risorse umane.\n• Esperienza pratica nella gestione del cambiamento, nello sviluppo organizzativo e nella gestione del talento e delle prestazioni.\n• Conoscenza approfondita del diritto del lavoro svizzero e alta competenza nell'affrontare situazioni HR complesse.\nNon vogliamo richieste da fornitori di servizi di personale.\n• Luogo di lavoro Rue de l'Etang 8, 1630 Bulle\n• Ammenda 80-100 %\n• Campo professionale HR / Risorse umane\n• Posizione della responsabilità professionale\n• Tipo di lavoro Contratto di durata illimitata\n• Riferimento A-27470\n\n## Non vedo l'ora.\nattività significativa Facciamo un prezioso contributo alla società e all'ambiente. Valoriamo la diversità e ci aspettiamo per un ambiente di lavoro di collegamento e di apprezzamento.\nComplimentiamo sul mercato e offriamo benefici sociali e salariali attraenti. La remunerazione si basa sulla funzione e sull'esperienza.\nCarriera & ulteriore formazione Con noi molte porte sono aperte. Promuoviamo ugualmente carriere specialistiche e gestionali e ci concentriamo sulla formazione su misura e ulteriori opportunità di istruzione.\nOffriamo ai nostri dipendenti una serie di altri vantaggi sotto forma di vantaggi a società terze.\nPer le posizioni individuali (ad esempio l'occupazione temporanea), possono essere applicate diverse condizioni di lavoro.\nLuogo di lavoro\n\n## Informazioni su di noi\nTecnologia di costruzione da un'unica fonte: ecco cosa rappresenta BKW Building Solutions. Le nostre aziende progettano, implementano e mantengono soluzioni complete per la costruzione di tecnologie, informazioni e tecnologie di comunicazione. Nelle aree di elettrico, solare, riscaldamento, ventilazione, aria condizionata, raffreddamento, sanificazione, automazione edile e IT. La diversità è ciò che ci rende unici. Unito nel principale gruppo di tecnologie per l'edilizia in Svizzera.\nScopri di più\nViviamo nel Gruppo BKW una cultura di benvenuto che comprende tutte le persone. Accogliamo tutti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore della pelle, nazionalità, lingua, orientamento sessuale e identità o religione.",
-        "en": "Do you want to help shape strategic HR topics and at the same time be close to business? In this role, you take over the support of our companies in Romandie and support management and executives as a sparring partner in strategic as well as operational issues.\n\n## Your tasks\n• Comprehensive support and advice to the management and executives of our companies in the French part of Switzerland throughout the entire HR life cycle.\n• Responsibility for strategic and operational HR topics, from recruitment to talent and succession management to complex HR and leadership issues.\n• Support and implementation of transformations, organizational developments as well as integrations and acquisitions.\n• Support and coaching of executives in labour law issues, conflict situations and separations.\n• Recruitment of specialists and managers as well as participation in filling key positions.\n• Develop HR action plans for the companies for which you are responsible.\n• Management of cross-departmental and cross-location HR projects\n• Development of HR action plans for the companies under management\n\n## You bring that with you\n• Higher education with specialization in Human Resources.\n• Several years of experience as an HR Business Partner in a demanding and dynamic corporate environment.\n• Proven experience in advising management and executives on strategic and operational HR topics.\n• Practical experience in change management, organizational development and talent and performance management.\n• In-depth knowledge of Swiss labour law as well as high competence in dealing with complex HR situations.\nWe do not want requests from personnel service providers.\n• Place of work Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100 %\n• Professional field HR / Human Resources\n• Position of professional responsibility\n• Type of employment Contract of unlimited duration\n• Reference A-27470\n\n## You can look forward to that.\nmeaningful activity We make a valuable contribution to society and the environment. We value diversity and stand for a connecting and appreciative working environment.\nWe compensate on the market and offer attractive social and salary benefits. The remuneration is based on the function and relevant experience.\nCareer & further education With us many doors are open. We promote specialist and management careers equally and focus on tailor-made training and further education opportunities.\nWe offer our employees a number of other advantages in the form of benefits at third-party companies.\nFor individual positions (e.g. temporary employment), different employment conditions may apply.\nPlace of work\n\n## About us\nBuilding technology from a single source – this is what BKW Building Solutions stands for. Our companies plan, implement and maintain comprehensive solutions for building technology, information and communication technologies. In the areas of electrical, solar, heating, ventilation, air conditioning, cooling, sanitation, building automation and IT. Diversity is what makes us unique. United in the leading building technology group in Switzerland.\nDiscover more\nWe live in the BKW Group a welcome culture that includes all people. We welcome everyone, regardless of factors such as age, gender, social or ethnic origin, skin colour, nationality, language, sexual orientation and identity or religion.",
-        "de": "Du möchtest strategische HR-Themen mitgestalten und gleichzeitig nahe am Business sein? In dieser Rolle übernimmst du die Betreuung unserer Gesellschaften in der Romandie und unterstützt Geschäftsleitungen und Führungskräfte als Sparringspartner in strategischen wie auch operativen Fragestellungen.\n\n## Deine Aufgaben\n• Umfassende Betreuung und Beratung der Geschäftsleitungen und Führungskräfte unserer Gesellschaften in der Westschweiz während des gesamten HR-Lebenszyklus.\n• Verantwortung für strategische und operative HR-Themen, von der Rekrutierung über das Talent- und Nachfolgemanagement bis hin zu komplexen Personal- und Führungsfragen.\n• Begleitung und Umsetzung von Transformationen, Organisationsentwicklungen sowie Integrationen und Akquisitionen.\n• Unterstützung und Coaching von Führungskräften in arbeitsrechtlichen Fragestellungen, bei Konfliktsituationen sowie Trennungen.\n• Rekrutierung von Fach- und Führungskräften sowie Mitwirkung bei der Besetzung von Schlüsselpositionen.\n• Erarbeitung von HR-Aktionsplänen für die Gesellschaften, für die Sie verantwortlich sind.\n• Leitung von bereichs- und standortübergreifenden HR-Projekten\n• Entwickeln von HR-Aktionsplänen für die betreuten Gesellschaften\n\n## Das bringst du mit\n• Höhere Ausbildung mit Spezialisierung im Bereich Human Resources.\n• Mehrjährige Erfahrung als HR Business Partner in einem anspruchsvollen und dynamischen Unternehmensumfeld.\n• Nachgewiesene Erfahrung in der Beratung von Geschäftsleitungen und Führungskräften zu strategischen und operativen HR-Themen.\n• Praxiserfahrung im Change Management, in der Organisationsentwicklung sowie im Talent- und Performance-Management.\n• Fundierte Kenntnisse des schweizerischen Arbeitsrechts sowie hohe Kompetenz im Umgang mit komplexen HR-Situationen.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Arbeitsort Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100%\n• Berufsfeld HR / Personalwesen\n• Position Fachverantwortung\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27470\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nGebäudetechnik aus einem Guss – dafür steht die BKW Building Solutions. Unsere Unternehmen planen, realisieren und warten umfassende Lösungen rund um Gebäudetechnik, Informations- und Kommunikationstechnologien. In den Bereichen Elektro, Solar, Heizung, Lüftung, Klima, Kälte, Sanitär, Gebäudeautomation sowie IT. Die Vielseitigkeit ist das, was uns einzigartig macht. Vereint in der führenden Gebäudetechnikgruppe der Schweiz.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "fr": "Voulez-vous aider à façonner les sujets stratégiques des RH et en même temps être proche des affaires? Dans ce rôle, vous prenez en charge le soutien de nos entreprises en Romandie et soutenir la direction et les cadres en tant que partenaire de partage dans les questions stratégiques et opérationnelles.\n\n## Vos tâches\n• Soutien et conseils complets aux dirigeants et dirigeants de nos entreprises dans la partie française de la Suisse tout au long du cycle de vie des RH.\n• Responsabilité en matière de RH stratégiques et opérationnelles, du recrutement à la gestion des talents et de la relève à des questions complexes de RH et de leadership.\n• Appui et mise en oeuvre des transformations, développements organisationnels, intégrations et acquisitions.\n• Soutien et encadrement des cadres dans les questions de droit du travail, les situations de conflit et les séparations.\n• Recrutement de spécialistes et de gestionnaires ainsi que participation à des postes clés.\n• Élaborer des plans d'action RH pour les entreprises dont vous êtes responsable.\n• Gestion des projets interministériels et interlocaux de RH\n• Élaboration de plans d'action RH pour les entreprises sous gestion\n\n## Apporte ça avec toi.\n• Enseignement supérieur avec spécialisation en ressources humaines.\n• Plusieurs années d'expérience en tant que partenaire d'affaires RH dans un environnement organisationnel exigeant et dynamique.\n• Expérience éprouvée en conseillant la direction et les cadres supérieurs sur des sujets stratégiques et opérationnels liés aux RH.\n• Expérience pratique en gestion du changement, développement organisationnel et gestion des talents et du rendement.\n• Connaissance approfondie du droit du travail suisse et compétence élevée dans le traitement de situations complexes en matière de ressources humaines.\nNous ne voulons pas de demandes de fournisseurs de services au personnel.\n• Lieu de travail Rue de l'Etang 8, 1630 Bulle\n• Pensum 80-100 %\n• Secteur professionnel RH / Ressources humaines\n• Position de responsabilité professionnelle\n• Type d'emploi Contrat de durée illimitée\n• Référence A-27470\n\n## Vous pouvez attendre avec impatience.\nune activité significative Nous apportons une contribution précieuse à la société et à l'environnement. Nous valorisons la diversité et défendons un environnement de travail connectif et valorisant.\nNous compensons sur le marché et offrons des avantages sociaux et salariaux attrayants. La rémunération est basée sur la fonction et l'expérience pertinente.\nCarrière & formation continue Avec nous, de nombreuses portes sont ouvertes. Nous promouvons les carrières de spécialiste et de gestionnaire sur un pied d'égalité et nous nous concentrons sur la formation sur mesure et les possibilités de formation continue.\nNous offrons à nos employés un certain nombre d'autres avantages sous forme d'avantages dans des entreprises tierces.\nPour les postes individuels (p. ex. emploi temporaire), des conditions d'emploi différentes peuvent s'appliquer.\nLieu de travail\n\n## Sur nous\nConstruire la technologie à partir d'une seule source – voilà ce que BKW Building Solutions représente. Nos entreprises planifient, mettent en œuvre et maintiennent des solutions globales pour la construction de technologies, d'information et de communication. Dans les domaines de l'électricité, du solaire, du chauffage, de la ventilation, de la climatisation, du refroidissement, de l'assainissement, de l'automatisation des bâtiments et de l'informatique. La diversité est ce qui nous rend uniques. Unis dans le premier groupe technologique du bâtiment en Suisse.\nEn savoir plus\nNous vivons dans le groupe BKW une culture d'accueil qui inclut toutes les personnes. Nous accueillons tous, quels que soient les facteurs tels que l'âge, le sexe, l'origine sociale ou ethnique, la couleur de la peau, la nationalité, la langue, l'orientation sexuelle et l'identité ou la religion."
-      },
-      "location": "Bulle",
-      "canton": "FR",
-      "url": "https://job.bkw.com/offene-stellen/hr-business-partner-alle/cf11af01-40ec-4fec-a1bf-3f819520c2c6",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:37:29.260Z",
-      "addressLocality": "Bulle",
-      "postalCode": "1630",
-      "addressRegion": "Fribourg",
-      "streetAddress": "Rue de l'Etang 8",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-09",
-      "postedDate": "2026-09-09",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/hr-business-partner-alle/cf11af01-40ec-4fec-a1bf-3f819520c2c6",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "hr-business-partner-alle-bkw-ch"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "hr-business-partner-alle-bkw-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-09T13:46:08.094Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:37:29.260Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-cc01afa16279",
@@ -6337,7 +6241,23 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.260Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "hr-business-partner-alle-bkw-ch": "FR"
+        },
+        "en": {
+          "hr-business-partner-alle-bkw-ch": "FR"
+        },
+        "de": {
+          "senior-hr-business-partner-alle-bkw-ch": "FR",
+          "hr-business-partner-alle-bkw-ch": "FR"
+        },
+        "fr": {
+          "partenaire-principal-des-rh-tous-bkw-bulle": "FR"
+        }
+      }
     },
     {
       "id": "bkw-5d8394f229b4",
@@ -6416,7 +6336,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.259Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-91e479db2705",
@@ -6580,7 +6501,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.258Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-ab53ccce64fb",
@@ -6750,7 +6672,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-2a0327eb81da",
@@ -6835,7 +6758,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.256Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-76b1c70e00bd",
@@ -6922,7 +6846,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.255Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-b5282084efca",
@@ -7394,7 +7319,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.250Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-874de6871dc9",
@@ -7471,7 +7397,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.249Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-b1ee1543f135",
@@ -7809,7 +7736,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T21:37:29.244Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-c714ccd14fb2",
@@ -8644,7 +8572,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-05T21:37:29.237Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-d15588d38eea",
@@ -9010,7 +8939,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-06T21:37:29.234Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-711395de2756",
@@ -9332,7 +9262,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-06T21:37:29.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-53861af5a22c",
@@ -9946,7 +9877,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-06T21:37:29.227Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-6c79f97ffa03",
@@ -10223,7 +10155,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.225Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-25332200ce4a",
@@ -10381,7 +10314,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.223Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-14bd58fbe153",
@@ -10458,7 +10392,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.222Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-416db80b5cc5",
@@ -10539,7 +10474,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-4d7909babf21",
@@ -10618,7 +10554,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.221Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-9d88d3a5015d",
@@ -10697,7 +10634,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.220Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-453cd880ef35",
@@ -10778,7 +10716,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.219Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-ebd06445ca24",
@@ -10859,7 +10798,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.218Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-576bb6d48f3c",
@@ -10969,7 +10909,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.218Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-c8830cd3432f",
@@ -11141,7 +11082,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.216Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-d41dbb522321",
@@ -11222,7 +11164,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.216Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-4cac1eb4b42f",
@@ -11303,7 +11246,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.215Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-88dbab16e76c",
@@ -11406,7 +11350,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.215Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-9d1de934705e",
@@ -11485,7 +11430,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.214Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-509430f2e19c",
@@ -11665,7 +11611,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.213Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-10f8796785a1",
@@ -11742,7 +11689,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.212Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-0166a2111ede",
@@ -11823,7 +11771,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-267d7e8c264e",
@@ -11912,7 +11861,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.211Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-47e55f214641",
@@ -11991,7 +11941,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.210Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-ecc0771e52c0",
@@ -12074,7 +12025,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.209Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-4774ece677c7",
@@ -12323,7 +12275,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.206Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f17bd55a17ed",
@@ -12512,7 +12465,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.205Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-d53266ae5d6b",
@@ -12616,7 +12570,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.204Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-74ee19e12b47",
@@ -12726,7 +12681,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.203Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f2f35e0224fa",
@@ -12807,7 +12763,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.202Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-7755a38efc3e",
@@ -12888,7 +12845,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.201Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-d47c146bac9f",
@@ -12967,7 +12925,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.200Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-ade2b3575a83",
@@ -13152,7 +13111,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.199Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-0505180cbb21",
@@ -13243,7 +13203,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-474dd8005af9",
@@ -13322,7 +13283,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.198Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1147ef9e0bd5",
@@ -13405,7 +13367,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.197Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-9c9ecd746a6f",
@@ -13580,7 +13543,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.196Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-789a734fa7a2",
@@ -13694,7 +13658,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.195Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-786f27c89f8b",
@@ -13827,7 +13792,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.194Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-969002e0ea38",
@@ -13916,7 +13882,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.194Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1996d06b3469",
@@ -14074,7 +14041,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.192Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-49c412edbf87",
@@ -14238,7 +14206,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.188Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-bd9fcb956f7f",
@@ -14317,7 +14286,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.186Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-b260f5b1c217",
@@ -14400,7 +14370,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.185Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-84e3bfbf57c9",
@@ -14483,7 +14454,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.183Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-ffdc86ff315d",
@@ -14643,7 +14615,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.182Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-df12cb505aa2",
@@ -14822,7 +14795,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-10T21:37:29.181Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-301329d77bff",
@@ -14999,7 +14973,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:37:29.179Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-c074ede945f2",
@@ -15084,7 +15059,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:37:29.178Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-52e172eddb44",
@@ -15184,7 +15160,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:37:29.178Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-3bb0a91dd0c0",
@@ -15263,7 +15240,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:37:29.177Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-7a0dff916502",
@@ -15514,7 +15492,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:37:29.174Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f6dedf895468",
@@ -15799,7 +15778,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:37:29.172Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-1a69568722bc",
@@ -15882,7 +15862,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-12T21:37:29.171Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-058efb68962c",
@@ -15997,7 +15978,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.170Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-b381c1d5afec",
@@ -16091,7 +16073,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.169Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-c86c9d1cdfe1",
@@ -16186,7 +16169,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.167Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-4d1c26e16308",
@@ -16344,7 +16328,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-66f07b448524",
@@ -16427,7 +16412,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-249e23c2c617",
@@ -16510,7 +16496,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.165Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-b37fa64123b0",
@@ -16589,7 +16576,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.164Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f56a9aa2d981",
@@ -16688,7 +16676,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.163Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-0ade82f30ab0",
@@ -16767,7 +16756,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-2b945e18a0b8",
@@ -16882,7 +16872,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.162Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-a997240c5282",
@@ -17026,7 +17017,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.161Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-abb5a30ae143",
@@ -17116,7 +17108,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.160Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-ae8ff8b43a2b",
@@ -17213,7 +17206,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.160Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-d373c639b817",
@@ -17303,7 +17297,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.159Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f6210433eeb9",
@@ -17394,7 +17389,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.159Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-8a27556c924e",
@@ -17490,7 +17486,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.158Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-5147ca8d441e",
@@ -17571,7 +17568,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.157Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-90430e14b7e5",
@@ -17737,7 +17735,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-17T21:37:29.156Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-61bf91f6eab1",
@@ -17828,84 +17827,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "bkw-94e0d15f1c97",
-      "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
-      "slugByLocale": {
-        "it": "installatore-trice-elettrico-a-in-cfc-alle-bkw-urdorf-d3a7557363",
-        "en": "electrical-installer-efz-all-genders-bkw-urdorf",
-        "de": "elektroinstallateur-in-efz-alle-bkw-ch",
-        "fr": "installateur-rice-electricien-ne-cfc-tous-bkw-urdorf"
-      },
-      "company": "BKW",
-      "companyKey": "bkw",
-      "companyDomain": "bkw.ch",
-      "title": "Elektroinstallateur:in EFZ (alle)",
-      "titleByLocale": {
-        "it": "Installatore/trice elettrico/a:in CFC (alle)",
-        "en": "Elektroinstallateur:in EFZ (alle)",
-        "de": "Elektroinstallateur:in EFZ (alle)",
-        "fr": "Elektroinstallateur:in EFZ (alle)"
-      },
-      "description": "## Wir machen Lebensräume lebenswert.\nInstallationen jeder Grösse sind unser Spezialgebiet. Mit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit uns zusammen bewährte Qualitätsarbeit zu leisten und für sichere und stabile Verbindungen zu sorgen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für das fach- und termingerechte Ausführen von Kundenaufträgen.\n• Die Installation von Stark- und Schwachstromanlagen an Neubauten und Umbauprojekten gehört ebenfalls zu deinen Hauptaufgaben.\n• Unterhaltsarbeiten an Telefon-, EDV- und Starkstrom-Anlagen runden dein Zuständigkeitsgebiet ab.\n\n## Das bringst du mit\n• Du hast eine abgeschlossene Grundausbildung als Elektroinstallateur:in.\n• Idealerweise verfügst du über einige Jahre Berufserfahrung.\n• Hohes Qualitätsbewusstsein und Kundenorientierung sowie Flexibilität und Belastbarkeit zeichnen dein Wesen aus.\n• Du hast eine zuverlässige, selbstständige und zielorientierte Arbeitsweise, wie auch sicheres Auftreten und gute Umgangsformen.\n• Deine Bereitschaft zur Weiterbildung und Weiterentwicklung, der Führerschein Kat. B und gute PC- Kenntnisse runden dein Profil ab.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort In der Luberzen 1, 8902 Urdorf\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27762\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-      "descriptionByLocale": {
-        "it": "## Facciamo habitat che vale la pena vivere.\nLe installazioni di qualsiasi dimensione sono la nostra specialità. Con circa 440 dipendenti in 10 sedi, lavoriamo con il più alto livello di impegno e innovazione costante. Siete pronti a fare un lavoro di qualità collaudato insieme a noi e garantire connessioni sicure e stabili?\n\n## I tuoi compiti\n• Sei responsabile dell'esecuzione professionale e tempestiva degli ordini del cliente.\n• L'installazione di sistemi ad alta e bassa potenza su nuovi edifici e progetti di conversione è anche uno dei vostri compiti principali.\n• I lavori di manutenzione su impianti telefonici, informatici e di energia completano la vostra area di responsabilità.\n\n## Lo porti con te.\n• Hai completato la formazione di base come installatore elettrico:in.\n• Idealmente, avrete diversi anni di esperienza professionale.\n• La consapevolezza di alta qualità e l'orientamento del cliente, nonché la flessibilità e la resilienza caratterizzano la vostra natura.\n• Hai un modo di lavorare affidabile, indipendente e mirato, oltre ad un aspetto sicuro e buone maniere.\n• La vostra disponibilità per l'ulteriore formazione e lo sviluppo, la patente di guida Cat. B e buona conoscenza del PC completano il vostro profilo.\nNon vogliamo richieste da fornitori di servizi di personale.\n• Società swisspro AG\n• Luogo di lavoro Nel Luberzen 1, 8902 Urdorf\n• Ammenda 80-100 %\n• Campo professionale elettrico\n• Tipo di lavoro Contratto di durata illimitata\n• Riferimento A-27762\n\n## Non vedo l'ora.\nattività significativa Facciamo un prezioso contributo alla società e all'ambiente. Valoriamo la diversità e ci aspettiamo per un ambiente di lavoro di collegamento e di apprezzamento.\nComplimentiamo sul mercato e offriamo benefici sociali e salariali attraenti. La remunerazione si basa sulla funzione e sull'esperienza.\nCarriera & ulteriore formazione Con noi molte porte sono aperte. Promuoviamo ugualmente carriere specialistiche e gestionali e ci concentriamo sulla formazione su misura e ulteriori opportunità di istruzione.\nOffriamo ai nostri dipendenti una serie di altri vantaggi sotto forma di vantaggi a società terze.\nPer le posizioni individuali (ad esempio l'occupazione temporanea), possono essere applicate diverse condizioni di lavoro.\nLuogo di lavoro\n\n## Informazioni su di noi\nswisspro è il partner ideale per soluzioni su misura per la consulenza, l'implementazione, la manutenzione e il funzionamento dell'ingegneria elettrica, della comunicazione, dell'ICT e dell'automazione, sia PMI che grandi aziende. Con i nostri molti anni di esperienza, il nostro vasto know-how e le ultime tecnologie, supportiamo i nostri clienti in modo olistico, competente e affidabile in modo che possano prendersi cura del loro core business.\nScopri di più\nViviamo nel Gruppo BKW una cultura di benvenuto che comprende tutte le persone. Accogliamo tutti, indipendentemente da fattori quali età, genere, origine sociale o etnica, colore della pelle, nazionalità, lingua, orientamento sessuale e identità o religione.",
-        "en": "## We make habitats worth living.\nInstallations of any size are our specialty. With around 440 employees at 10 locations, we work with the highest level of commitment and constant innovation. Are you ready to do proven quality work together with us and ensure secure and stable connections?\n\n## Your tasks\n• You are responsible for the professional and timely execution of customer orders.\n• The installation of high and low power systems on new buildings and conversion projects is also one of your main tasks.\n• Maintenance work on telephone, computer and power plants round off your area of responsibility.\n\n## You bring that with you\n• You have completed basic training as an electrical installer:in.\n• Ideally, you will have several years of professional experience.\n• High quality awareness and customer orientation as well as flexibility and resilience characterize your nature.\n• You have a reliable, independent and goal-oriented way of working, as well as a safe appearance and good manners.\n• Your readiness for further education and development, the driving license Cat. B and good PC knowledge round off your profile.\nWe do not want requests from personnel service providers.\n• Company swisspro AG\n• Place of work In the Luberzen 1, 8902 Urdorf\n• Pensum 80-100 %\n• Professional field Electrical\n• Type of employment Contract of unlimited duration\n• Reference A-27762\n\n## You can look forward to that.\nmeaningful activity We make a valuable contribution to society and the environment. We value diversity and stand for a connecting and appreciative working environment.\nWe compensate on the market and offer attractive social and salary benefits. The remuneration is based on the function and relevant experience.\nCareer & further education With us many doors are open. We promote specialist and management careers equally and focus on tailor-made training and further education opportunities.\nWe offer our employees a number of other advantages in the form of benefits at third-party companies.\nFor individual positions (e.g. temporary employment), different employment conditions may apply.\nPlace of work\n\n## About us\nswisspro is the perfect partner for tailor-made solutions for consulting, implementation, maintenance and operation of electrical engineering, communication, ICT and automation – whether SMEs or large companies. With our many years of experience, our extensive know-how and the latest technologies, we support our customers holistically, competently and reliably so that they can take care of their core business.\nDiscover more\nWe live in the BKW Group a welcome culture that includes all people. We welcome everyone, regardless of factors such as age, gender, social or ethnic origin, skin colour, nationality, language, sexual orientation and identity or religion.",
-        "de": "## Wir machen Lebensräume lebenswert.\nInstallationen jeder Grösse sind unser Spezialgebiet. Mit rund 440 Mitarbeitenden an 10 Standorten verteilt arbeiten wir mit höchster Leistungsbereitschaft und stetiger Innovation. Bist du bereit mit uns zusammen bewährte Qualitätsarbeit zu leisten und für sichere und stabile Verbindungen zu sorgen?\n\n## Deine Aufgaben\n• Du bist verantwortlich für das fach- und termingerechte Ausführen von Kundenaufträgen.\n• Die Installation von Stark- und Schwachstromanlagen an Neubauten und Umbauprojekten gehört ebenfalls zu deinen Hauptaufgaben.\n• Unterhaltsarbeiten an Telefon-, EDV- und Starkstrom-Anlagen runden dein Zuständigkeitsgebiet ab.\n\n## Das bringst du mit\n• Du hast eine abgeschlossene Grundausbildung als Elektroinstallateur:in.\n• Idealerweise verfügst du über einige Jahre Berufserfahrung.\n• Hohes Qualitätsbewusstsein und Kundenorientierung sowie Flexibilität und Belastbarkeit zeichnen dein Wesen aus.\n• Du hast eine zuverlässige, selbstständige und zielorientierte Arbeitsweise, wie auch sicheres Auftreten und gute Umgangsformen.\n• Deine Bereitschaft zur Weiterbildung und Weiterentwicklung, der Führerschein Kat. B und gute PC- Kenntnisse runden dein Profil ab.\nWir wünschen keine Anfragen von Personaldienstleistern.\n• Firma swisspro AG\n• Arbeitsort In der Luberzen 1, 8902 Urdorf\n• Pensum 80-100%\n• Berufsfeld Elektro\n• Anstellungsart Unbefristeter Vertrag\n• Referenznummer A-27762\n\n## Darauf kannst du dich freuen\nSinnvolle Tätigkeit Wir leisten einen wertvollen Beitrag für Gesellschaft und Umwelt. Wir schätzen Vielfalt und stehen für ein verbindendes und wertschätzendes Arbeitsumfeld ein.\nVergütung & Sozialleistungen Wir vergüten am Markt und bieten attraktive Sozial- sowie Salärnebenleistungen. Die Vergütung orientiert sich an der Funktion und der relevanten Erfahrung.\nKarriere & Weiterbildung Bei uns stehen viele Türen offen. Wir fördern Fach- und Führungslaufbahnen gleichermassen und setzen auf massgeschneiderte Aus- und Weiterbildungsmöglichkeiten.\nWeitere Vorteile Wir bieten unseren Mitarbeitenden eine Reihe weiteren Vorteilen in Form von Vergünstigungen bei Drittfirmen.\nFür einzelne Stellen (z.B. befristete Anstellungen) können abweichende Anstellungsbedingungen gelten.\nArbeitsort\n\n## Über uns\nDie swisspro ist der perfekte Partner für massgeschneiderte Lösungen rund um Beratung, Realisierung, Wartung und Betrieb von Elektrotechnik, Kommunikation, ICT und Automation – ob KMU oder Grossunternehmen. Mit unserer langjährigen Erfahrung, unserem grossen Know-how und den modernsten Technologien unterstützen wir unsere Kunden ganzheitlich, kompetent und zuverlässig, damit sie sich um ihr Kerngeschäft kümmern können.\nMehr entdecken\nWir leben in der BKW Gruppe eine Willkommenskultur, die alle Menschen einschliesst. Bei uns sind alle willkommen, unabhängig von Faktoren wie Alter, Geschlecht, sozialer oder ethnischer Herkunft, Hautfarbe, Nationalität, Sprache, sexueller Orientierung und Identität oder Religion.",
-        "fr": "## Nous faisons des habitats qui valent la peine de vivre.\nLes installations de toute taille sont notre spécialité. Avec environ 440 employés sur 10 sites, nous travaillons avec le plus haut niveau d'engagement et d'innovation constante. Êtes-vous prêt à faire un travail de qualité éprouvé avec nous et assurer des connexions sûres et stables?\n\n## Vos tâches\n• Vous êtes responsable de l'exécution professionnelle et opportune des commandes des clients.\n• L'installation de systèmes haute et basse puissance sur de nouveaux bâtiments et projets de conversion est également l'une de vos tâches principales.\n• Les travaux d'entretien du téléphone, de l'ordinateur et des centrales électriques complètent votre zone de responsabilité.\n\n## Apporte ça avec toi.\n• Vous avez terminé la formation de base en tant qu'installateur électrique:in.\n• Idéalement, vous aurez plusieurs années d'expérience professionnelle.\n• Une sensibilisation de haute qualité et une orientation client ainsi que la flexibilité et la résilience caractérisent votre nature.\n• Vous avez une façon de travailler fiable, indépendante et orientée vers l'objectif, ainsi qu'une apparence sûre et de bonnes manières.\n• Votre préparation pour l'éducation et le développement, le permis de conduire Cat. B et de bonnes connaissances PC complètent votre profil.\nNous ne voulons pas de demandes de fournisseurs de services au personnel.\n• Société suisse AG\n• Lieu de travail Dans le Luberzen 1, 8902 Urdorf\n• Pensum 80-100 %\n• Secteur professionnel\n• Type d'emploi Contrat de durée illimitée\n• Référence A-27762\n\n## Vous pouvez attendre avec impatience.\nune activité significative Nous apportons une contribution précieuse à la société et à l'environnement. Nous valorisons la diversité et défendons un environnement de travail connectif et valorisant.\nNous compensons sur le marché et offrons des avantages sociaux et salariaux attrayants. La rémunération est basée sur la fonction et l'expérience pertinente.\nCarrière & formation continue Avec nous, de nombreuses portes sont ouvertes. Nous promouvons les carrières de spécialiste et de gestionnaire sur un pied d'égalité et nous nous concentrons sur la formation sur mesure et les possibilités de formation continue.\nNous offrons à nos employés un certain nombre d'autres avantages sous forme d'avantages dans des entreprises tierces.\nPour les postes individuels (p. ex. emploi temporaire), des conditions d'emploi différentes peuvent s'appliquer.\nLieu de travail\n\n## Sur nous\nswisspro est le partenaire idéal pour des solutions sur mesure pour le conseil, la mise en œuvre, la maintenance et le fonctionnement de l'ingénierie électrique, de la communication, des TIC et de l'automatisation – PME ou grandes entreprises. Avec nos nombreuses années d'expérience, notre vaste savoir-faire et les dernières technologies, nous soutenons nos clients de manière holistique, compétente et fiable afin qu'ils puissent s'occuper de leur activité principale.\nEn savoir plus\nNous vivons dans le groupe BKW une culture d'accueil qui inclut toutes les personnes. Nous accueillons tous, quels que soient les facteurs tels que l'âge, le sexe, l'origine sociale ou ethnique, la couleur de la peau, la nationalité, la langue, l'orientation sexuelle et l'identité ou la religion."
-      },
-      "location": "Urdorf",
-      "canton": "ZH",
-      "url": "https://job.bkw.com/offene-stellen/elektroinstallateur-in-efz-alle/cc5edba7-70ee-4a22-9574-6a41304f459d",
-      "source": "BKW Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:37:29.154Z",
-      "addressLocality": "Urdorf",
-      "postalCode": "8902",
-      "addressRegion": "Zürich",
-      "streetAddress": "In der Luberzen 1",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Energy / Buildings / Infrastructure (utilities & engineering services)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-20",
-      "postedDate": "2026-10-20",
-      "postingDateSource": "reported",
-      "applyUrl": "https://job.bkw.com/offene-stellen/elektroinstallateur-in-efz-alle/cc5edba7-70ee-4a22-9574-6a41304f459d",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "elektroinstallateur-in-efz-alle-bkw-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "elektroinstallateur-in-efz-alle-bkw-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-08-28T05:20:33.614Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-18T21:37:29.154Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "bkw-cae46057878b",
       "slug": "installatore-trice-elettrico-a-in-cfc-alle-bkw-baar",
       "slugByLocale": {
@@ -17982,7 +17903,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:37:29.153Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f387c061f394",
@@ -18393,7 +18315,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-18T21:37:29.147Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-854e6b884224",
@@ -19123,7 +19046,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-19T21:37:29.136Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-badb6d69c9bd",
@@ -19978,7 +19902,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-21T21:37:29.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-5a422fb8ce02",
@@ -20104,7 +20029,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-21T21:37:29.127Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f2d4f303f53d",
@@ -20521,7 +20447,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T21:37:29.120Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f05e824543c9",
@@ -20946,7 +20873,8 @@
       "streetAddress": "Bulle",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-25T21:37:29.114Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-526598c367ff",
@@ -21612,7 +21540,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-26T21:37:29.105Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-854084cacd7c",
@@ -21941,7 +21870,7 @@
         "it": "imparare-l-installatore-sanitario-cfc-tutti-bkw-bulle",
         "en": "learning-installer-sanitary-cfc-all-bkw-bulle",
         "de": "lernen-installateur-sanitar-cfc-alle-bkw-bulle",
-        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
+        "fr": "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -22071,7 +22000,7 @@
           "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
         ],
         "fr": [
-          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-ch"
+          "apprentissage-installateur-trice-sanitaire-cfc-tous-bkw-bulle"
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:27.729Z",
@@ -22090,7 +22019,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T21:37:29.098Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-51d2468d6486",
@@ -23120,7 +23050,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T21:37:29.088Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-124b5a7a739f",
@@ -23205,7 +23136,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T21:37:29.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-c0345fa2ef0f",
@@ -23448,7 +23380,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-03T21:37:29.084Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-f7fd1b86d631",
@@ -23531,7 +23464,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-04T21:37:29.077Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-3e7b46e2ba66",
@@ -23616,7 +23550,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:37:29.076Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-cf93440fd598",
@@ -23859,7 +23794,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:37:29.073Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-e953f1c49ef7",
@@ -24341,7 +24277,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T21:37:29.066Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-99c60c41fbe3",
@@ -24845,7 +24782,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T21:37:29.054Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-298a4019c1da",
@@ -25750,7 +25688,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T21:37:29.039Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-11e8a9e885b3",
@@ -26754,7 +26693,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-03T21:37:29.005Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-572c79607d7b",
@@ -27003,7 +26943,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T21:37:29.002Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "bkw-a415973ae860",

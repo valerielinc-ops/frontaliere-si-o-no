@@ -59,18 +59,29 @@
       "pensum": "100%",
       "previousSlugs": [
         "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz",
-        "team-assistant-concierge-and-guest-services-stagione-invernale-m-f-d-kulm-hotel-st-moritz-st-moritz"
+        "team-assistant-concierge-and-guest-services-stagione-invernale-m-f-d-kulm-hotel-st-moritz-st-moritz",
+        "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758",
+        "teamassistenz-concierge-und-gasteservice-wintersaison-m-w-d-kulm-hotel-st-moritz-st-moritz",
+        "assistant-d-equipe-services-de-concierge-et-d-invites-saison-hivernale-h-f-d-kulm-hotel-st-moritz-st-moritz"
       ],
       "previousSlugsByLocale": {
         "it": [
           "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz",
-          "team-assistant-concierge-and-guest-services-stagione-invernale-m-f-d-kulm-hotel-st-moritz-st-moritz"
+          "team-assistant-concierge-and-guest-services-stagione-invernale-m-f-d-kulm-hotel-st-moritz-st-moritz",
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758"
         ],
         "de": [
-          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz"
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz",
+          "teamassistenz-concierge-und-gasteservice-wintersaison-m-w-d-kulm-hotel-st-moritz-st-moritz",
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758"
         ],
         "fr": [
-          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz"
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz",
+          "assistant-d-equipe-services-de-concierge-et-d-invites-saison-hivernale-h-f-d-kulm-hotel-st-moritz-st-moritz",
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758"
+        ],
+        "en": [
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758"
         ]
       },
       "firstSeenAt": "2026-12-02T15:05:37.338Z",
@@ -90,7 +101,24 @@
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:10:36.679Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "team-assistant-concierge-and-guest-services-stagione-invernale-m-f-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758": "GR"
+        },
+        "en": {
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758": "GR"
+        },
+        "de": {
+          "teamassistenz-concierge-und-gasteservice-wintersaison-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758": "GR"
+        },
+        "fr": {
+          "assistant-d-equipe-services-de-concierge-et-d-invites-saison-hivernale-h-f-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "team-assistant-concierge-and-guest-services-winter-season-m-w-d-kulm-hotel-st-moritz-st-moritz-758": "GR"
+        }
+      }
     },
     {
       "id": "kulm-hotel-875c16e64568",
@@ -360,14 +388,27 @@
       "department": "Kulm Hotel",
       "pensum": "100%",
       "previousSlugs": [
-        "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz"
+        "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz",
+        "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz",
+        "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757",
+        "club-des-enfants-des-employes-janvier-a-avril-h-f-d-kulm-hotel-st-moritz-st-moritz"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz"
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz",
+          "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz",
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757"
         ],
         "fr": [
-          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz"
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz",
+          "club-des-enfants-des-employes-janvier-a-avril-h-f-d-kulm-hotel-st-moritz-st-moritz",
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757"
+        ],
+        "en": [
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757"
+        ],
+        "de": [
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757"
         ]
       },
       "firstSeenAt": "2026-12-02T15:05:35.234Z",
@@ -387,7 +428,23 @@
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:10:34.615Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "employee-kids-club-gennaio-aprile-m-f-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757": "GR"
+        },
+        "en": {
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757": "GR"
+        },
+        "de": {
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757": "GR"
+        },
+        "fr": {
+          "club-des-enfants-des-employes-janvier-a-avril-h-f-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "employee-kids-club-january-april-m-w-d-kulm-hotel-st-moritz-st-moritz-757": "GR"
+        }
+      }
     },
     {
       "id": "kulm-hotel-61c6dd8b3352",
@@ -444,14 +501,29 @@
       "department": "Kulm Hotel",
       "pensum": "100%",
       "previousSlugs": [
-        "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz"
+        "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz",
+        "commissione-di-rang-per-immediata-m-f-d-kulm-hotel-st-moritz-st-moritz",
+        "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759",
+        "commis-de-rang-per-sofort-m-w-d-kulm-hotel-st-moritz-st-moritz",
+        "commission-de-rang-par-h-f-d-immediat-kulm-hotel-st-moritz-st-moritz"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz"
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz",
+          "commissione-di-rang-per-immediata-m-f-d-kulm-hotel-st-moritz-st-moritz",
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759"
         ],
         "fr": [
-          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz"
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz",
+          "commission-de-rang-par-h-f-d-immediat-kulm-hotel-st-moritz-st-moritz",
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759"
+        ],
+        "en": [
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759"
+        ],
+        "de": [
+          "commis-de-rang-per-sofort-m-w-d-kulm-hotel-st-moritz-st-moritz",
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759"
         ]
       },
       "firstSeenAt": "2026-12-02T15:05:34.281Z",
@@ -471,7 +543,24 @@
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:10:33.656Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "commissione-di-rang-per-immediata-m-f-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759": "GR"
+        },
+        "en": {
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759": "GR"
+        },
+        "de": {
+          "commis-de-rang-per-sofort-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759": "GR"
+        },
+        "fr": {
+          "commission-de-rang-par-h-f-d-immediat-kulm-hotel-st-moritz-st-moritz": "GR",
+          "commis-de-rang-per-immediate-m-w-d-kulm-hotel-st-moritz-st-moritz-759": "GR"
+        }
+      }
     },
     {
       "id": "kulm-hotel-849d4022cc45",
@@ -696,10 +785,29 @@
       "department": "Kulm Hotel",
       "pensum": "100%",
       "previousSlugs": [
-        "accountant-m-w-d-kulm-hotel-st-moritz"
+        "accountant-m-w-d-kulm-hotel-st-moritz",
+        "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz",
+        "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742",
+        "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz",
+        "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz"
       ],
       "previousSlugsByLocale": {
         "it": [
+          "accountant-m-w-d-kulm-hotel-st-moritz",
+          "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742"
+        ],
+        "en": [
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742"
+        ],
+        "de": [
+          "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742",
+          "accountant-m-w-d-kulm-hotel-st-moritz"
+        ],
+        "fr": [
+          "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742",
           "accountant-m-w-d-kulm-hotel-st-moritz"
         ]
       },
@@ -720,7 +828,27 @@
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-02T22:10:30.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "contabile-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR"
+        },
+        "en": {
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR"
+        },
+        "de": {
+          "buchhalter-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
+        },
+        "fr": {
+          "comptable-m-w-d-kulm-hotel-st-moritz-st-moritz": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz-st-moritz-742": "GR",
+          "accountant-m-w-d-kulm-hotel-st-moritz": "GR"
+        }
+      }
     },
     {
       "id": "kulm-hotel-aa5db20879d6",

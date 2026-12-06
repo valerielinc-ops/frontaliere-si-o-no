@@ -13790,6 +13790,9 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.ticino-deduzioni-figli-gennaio.title': 'Le Tessin supprime les déductions pour enfants à partir de janvier',
     'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno rapporte que le canton du Tessin supprime à partir de janvier les déductions pour enfants ; le titre n’indique ni année, ni montants, ni public concerné.',
     'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.visibilita-stipendi-fisco-2027.title': 'Salaires des frontaliers visibles au fisc dès 2027',
+    'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno titre sur la visibilité pour le fisc des salaires des travailleurs frontaliers à partir de 2027, mais le titre ne précise ni l’autorité, ni les modalités, ni le public concerné.',
+    'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaFr;

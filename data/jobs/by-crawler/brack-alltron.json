@@ -1,6 +1,6 @@
 {
   "crawlerKey": "brack-alltron",
-  "assembledAt": "2026-11-28T21:43:44.997Z",
+  "assembledAt": "2026-12-06T14:20:13.261Z",
   "runId": "46190423447",
   "jobs": [
     {
@@ -89,7 +89,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:43:38.906Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/lehrstelle-als-ict-fachmann-frau-efz/b7c7b927-603f-4b0e-b3ec-4ca5737e54c4"
+      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/lehrstelle-als-ict-fachmann-frau-efz/b7c7b927-603f-4b0e-b3ec-4ca5737e54c4",
+      "needsRetranslation": true
     },
     {
       "id": "brack-alltron-b4b696e51562",
@@ -186,7 +187,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:43:38.905Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/lehrstelle-als-logistiker-in-efz-lager/841de3c4-d4ba-493c-8a7d-29eed54db63f"
+      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/lehrstelle-als-logistiker-in-efz-lager/841de3c4-d4ba-493c-8a7d-29eed54db63f",
+      "needsRetranslation": true
     },
     {
       "id": "brack-alltron-a6b052e680eb",
@@ -276,7 +278,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2026-12-28T21:43:38.904Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/lehrstelle-als-polymechaniker-in-efz/3b1d9218-3e90-4362-8504-ddf111184265"
+      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/lehrstelle-als-polymechaniker-in-efz/3b1d9218-3e90-4362-8504-ddf111184265",
+      "needsRetranslation": true
     },
     {
       "id": "brack-alltron-a29bf827d39d",
@@ -671,7 +674,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T21:43:38.896Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/product-manager-in-beauty/c4f6d1a4-575c-48e2-bab7-7e58869ba56a"
+      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/product-manager-in-beauty/c4f6d1a4-575c-48e2-bab7-7e58869ba56a",
+      "needsRetranslation": true
     },
     {
       "id": "brack-alltron-ada7444bb4ba",
@@ -849,9 +853,9 @@
     },
     {
       "id": "brack-alltron-8f64d0926bd1",
-      "slug": "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-magenwil",
+      "slug": "capo-team-software-engineering-sourcing-purchasing-brack-alltron-ag-zurich-und-oder-magenwil",
       "slugByLocale": {
-        "it": "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-magenwil",
+        "it": "capo-team-software-engineering-sourcing-purchasing-brack-alltron-ag-zurich-und-oder-magenwil",
         "en": "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-magenwil",
         "de": "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-magenwil",
         "fr": "chef-d-equipe-software-engineering-sourcing-purchasing-brack-alltron-ag-magenwil"
@@ -904,11 +908,13 @@
           "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-zurich-und-oder"
         ],
         "it": [
-          "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-zurich-und-oder"
+          "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-zurich-und-oder",
+          "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-magenwil"
         ]
       },
       "previousSlugs": [
-        "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-zurich-und-oder"
+        "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-zurich-und-oder",
+        "team-lead-software-engineering-sourcing-amp-purchasing-brack-alltron-magenwil"
       ],
       "firstSeenAt": "2026-11-04T09:27:37.173Z",
       "salaryMin": 121500,
@@ -1351,12 +1357,12 @@
     },
     {
       "id": "brack-alltron-fce5b3cedae6",
-      "slug": "head-of-engineering-market-insights-brack-alltron-magenwil",
+      "slug": "responsabile-engineering-market-insights-brack-alltron-ag-zurich-und-oder-magenwil",
       "slugByLocale": {
-        "it": "head-of-engineering-market-insights-brack-alltron-magenwil",
-        "en": "head-of-engineering-market-insights-brack-alltron-magenwil",
+        "it": "responsabile-engineering-market-insights-brack-alltron-ag-zurich-und-oder-magenwil",
+        "en": "head-of-engineering-market-065s-brack-alltron-ag-zurich-und-oder-magenwil",
         "de": "head-of-engineering-market-insights-brack-alltron-magenwil",
-        "fr": "head-of-engineering-market-insights-brack-alltron-magenwil"
+        "fr": "responsable-engineering-market-insights-brack-alltron-ag-zurich-und-oder-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -1407,12 +1413,20 @@
         ],
         "it": [
           "head-of-engineering-market-insights-brack-alltron-zurich-und-oder-magenwil",
-          "head-of-engineering-market-intelligence-brack-alltron-zurich-und-oder-magenwil"
+          "head-of-engineering-market-intelligence-brack-alltron-zurich-und-oder-magenwil",
+          "head-of-engineering-market-insights-brack-alltron-magenwil"
+        ],
+        "en": [
+          "head-of-engineering-market-insights-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "head-of-engineering-market-insights-brack-alltron-magenwil"
         ]
       },
       "previousSlugs": [
         "head-of-engineering-market-insights-brack-alltron-zurich-und-oder-magenwil",
-        "head-of-engineering-market-intelligence-brack-alltron-zurich-und-oder-magenwil"
+        "head-of-engineering-market-intelligence-brack-alltron-zurich-und-oder-magenwil",
+        "head-of-engineering-market-insights-brack-alltron-magenwil"
       ],
       "firstSeenAt": "2026-11-06T21:57:19.754Z",
       "salaryMin": 121500,
@@ -1699,7 +1713,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2026-12-28T21:43:38.881Z",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/product-manager-in-ict-accessories/a6f3598b-0a69-4d3a-866d-a5bc1b25c6e1"
+      "sourceIdentity": "url:https://jobs.brackalltron.ch/offene-stellen/product-manager-in-ict-accessories/a6f3598b-0a69-4d3a-866d-a5bc1b25c6e1",
+      "needsRetranslation": true
     },
     {
       "id": "brack-alltron-7715a0f4404d",
