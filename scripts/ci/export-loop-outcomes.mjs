@@ -1266,6 +1266,24 @@ export function readDeliveryConsentEvidence(data, sentAt) {
   return { status: 'missing' };
 }
 
+// One aggregate reason per missing proof, in validation order. No field value
+// or recipient identifier is exported with these diagnostics.
+function missingDeliveryConsentReason(data, sentAt) {
+  const checked = first(data, ['consent_checked', 'consentChecked']);
+  const allowed = first(data, ['consent_allowed', 'consentAllowed']);
+  if (checked !== true || allowed !== true) return 'checkOrAllowNotTrue';
+  const version = Number(first(data, ['outcome_contract_version', 'outcomeContractVersion']));
+  if (version !== L4_DELIVERY_CONTRACT_VERSION) return 'invalidVersion';
+  if (!text(first(data, ['consent_basis', 'consentBasis']))) return 'missingBasis';
+  const checkedAt = toMillis(first(data, ['consent_checked_at', 'consentCheckedAt']));
+  if (checkedAt == null) return 'invalidCheckedAt';
+  const sentAtMs = toMillis(sentAt);
+  if (sentAtMs == null) return 'invalidSentAt';
+  if (checkedAt < sentAtMs - L4_DELIVERY_CONSENT_WINDOW_MS
+    || checkedAt > sentAtMs + L4_DELIVERY_CONSENT_WINDOW_MS) return 'outsideWindow';
+  return 'other';
+}
+
 /**
  * Prove that a delivery row came from the job-alert sender rather than from a
  * provider webhook or another campaign sharing the collection group. The
@@ -1397,6 +1415,10 @@ export function buildL4OutcomeLedger({
     consentNotAllowed: 0,
     missingConsentEvidence: 0,
     noConsentedAlert: 0,
+  };
+  const missingConsentEvidenceReasons = {
+    checkOrAllowNotTrue: 0, invalidVersion: 0, missingBasis: 0,
+    invalidCheckedAt: 0, invalidSentAt: 0, outsideWindow: 0, other: 0,
   };
   // Diagnostic split for rows whose alert id cannot be proven against the
   // consent/delivery ledger. It never attributes a row.
@@ -1602,6 +1624,7 @@ export function buildL4OutcomeLedger({
         noConsentedAlertCauses.consentNotAllowed += 1;
       } else {
         unattributedDeliveryReasons.missingConsentEvidence += 1;
+        missingConsentEvidenceReasons[missingDeliveryConsentReason(data, sentAt)] += 1;
         noConsentedAlertCauses.missingConsentEvidence += 1;
       }
       continue;
@@ -1720,6 +1743,7 @@ export function buildL4OutcomeLedger({
       externalDeliveryUntouched: true,
       unattributedDeliveries,
       unattributedDeliveryReasons,
+      missingConsentEvidenceReasons,
       noConsentedAlertCauses,
       unattributedDeliveryShapes,
       deliveryRows: deliveryRowCount,
