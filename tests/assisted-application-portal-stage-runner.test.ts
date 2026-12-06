@@ -11,7 +11,8 @@ vi.mock('../scripts/assisted-application/lib/portal/plan.mjs', async importOrigi
 }));
 vi.mock('../scripts/assisted-application/lib/portal/diagnostics.mjs', async importOriginal => ({
   ...await importOriginal<any>(), startPortalDiagnostics: () => ({ data: {}, currentAttempt: () => 1, installFetchObserver: async () => {},
-    beginAttempt: async () => {}, beforeSubmit: async () => {}, finalClick: () => {}, challengeAfterClick: () => false, afterSubmit: async () => {}, finish: async () => {} }),
+    beginAttempt: async () => {}, beforeClick: () => {}, afterClick: () => {}, beforeSubmit: async () => {},
+    finalClick: () => {}, challengeAfterClick: () => false, afterSubmit: async () => {}, finish: async () => {} }),
 }));
 import { advancedToFinalReview, embeddedEngelvoelkersApplyUrlFromHtml, submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { portalProtocolFromHtml } from '../scripts/assisted-application/lib/portal/protocol.mjs';
@@ -42,6 +43,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
       if (url === options.embeddedApplyUrl && options.applySnapshot) state.snapshot = options.applySnapshot;
       if (url === options.manualUrl && options.manualSnapshot) state.snapshot = options.manualSnapshot;
       if (url === reviewUrl) { expect(guard).not.toHaveBeenCalled(); state.snapshot = finalReview; }
+      options.onGoto?.(url);
       return { status: () => 200 };
     }),
     evaluate: async (fn: Function) => {
@@ -76,9 +78,14 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
         };
       }
       const controlId = /^\[data-aa-id="([^"]+)"\]$/.exec(selector)?.[1] || '';
+      const field = options.accounts && state.snapshot.fields.find((item: any) => item.id === controlId);
       return {
         count: async () => 0,
         first: () => ({
+          ...(field ? {
+            fill: async (value: string) => { field.value = value; },
+            inputValue: async () => field.value || '',
+          } : {}),
           // Playwright's Locator.getAttribute is async and resolves null for an absent attribute; the
           // runner reads a link's href and target through it before and after the click.
           getAttribute: async (name: string, _options?: unknown) => {
@@ -94,7 +101,9 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
               ? Promise.reject(finalClickError)
               : state.snapshot === source ? openClick() : click();
           },
-          evaluate: async (_fn: Function, argument: any) => ({ ok: true, contractJson: JSON.stringify(argument) }),
+          evaluate: async (fn: Function, argument: any) => field
+            ? fn({ value: field.value || '' }, argument)
+            : { ok: true, contractJson: JSON.stringify(argument) },
         }),
       };
     },
@@ -105,6 +114,7 @@ function fixture(initial = profile, source: any = null, finalReview = review, fi
     postingRouteProof: options.postingRouteProof,
     job: options.job || { title }, language: 'en', candidate: { identity: {}, profile: {} }, files: {},
     codex, launch: async () => browser, onBeforeSubmit: guard,
+    ...(options.accounts ? { accounts: options.accounts } : {}),
     onPortalNavigationDiagnostic: options.onPortalNavigationDiagnostic,
     ...(Object.prototype.hasOwnProperty.call(options, 'maxRuntimeMs') ? { maxRuntimeMs: options.maxRuntimeMs } : {}),
     ...(options.portalReplay === true ? {
@@ -318,6 +328,58 @@ describe('runner final guard across three application stages', () => {
     expect(provenanceConflictResult.event).toMatchObject({ type: 'submit_handoff', reason: 'application_stage_unknown' });
     expect(provenanceConflict.guard).not.toHaveBeenCalled();
     expect(provenanceConflict.click).not.toHaveBeenCalled();
+  });
+
+  it.each(['manual navigation', 'fieldless apply route'])('stops Workday %s recovery before reading a blank document', async (path) => {
+    const posting = 'https://acme.wd3.myworkdayjobs.com/en-US/External/job/Zurich/Infrastructure-Strategy-Manager_R-42';
+    const target = posting + '/apply';
+    const manual = target + '/applyManually';
+    const signIn = {
+      ...snapshot(target, 'Sign In', [{ id: 'login', text: 'Sign In', formId: 'login', frame: 0 }]),
+      passwordVisible: true,
+      fields: [
+        { id: 'email', kind: 'text', inputType: 'email', label: 'Email', formId: 'login', frame: 0, value: '' },
+        { id: 'password', kind: 'text', inputType: 'password', label: 'Password', formId: 'login', frame: 0, value: '' },
+      ],
+    };
+    const afterSignIn = path === 'manual navigation'
+      ? snapshot('https://acme.wd3.myworkdayjobs.com/en-US/External', 'Candidate Home', [])
+      : snapshot(target, '', []);
+    let blank = false;
+    const login = vi.fn(async () => { state.snapshot = afterSignIn; });
+    const blankReads: string[] = [];
+    let clock = Date.now();
+    const now = vi.spyOn(Date, 'now').mockImplementation(() => clock);
+    state.onExtract = (_, stack) => { if (blank) blankReads.push(stack); };
+    const f = fixture(signIn, null, review, null, {
+      applyUrl: target,
+      channelType: 'workday',
+      job: { company: 'Acme', title },
+      accounts: {
+        load: async () => ({ email: 'account@example.test', password: 'fixture-password', verifiedAt: 1 }),
+        mark: async () => {},
+      },
+      buttonTransitions: { '[data-aa-id="login"]': login },
+      onWait: (ms: number) => { clock += ms; },
+      onGoto: (url: string) => { if (url === manual) blank = true; },
+      pageUrl: () => {
+        // The URL still identifies /apply during the routing decision. The
+        // browser resets the document when the recovery starts waiting.
+        if (path === 'fieldless apply route' && state.snapshot === afterSignIn
+          && /waitForNonBlankPage[\s\S]*restoreWorkdayApplication/.test(new Error().stack || '')) blank = true;
+        return blank ? 'about:blank#resume' : state.snapshot.url;
+      },
+    });
+    try {
+      await expect(f.run()).rejects.toMatchObject({ code: 'popup_never_navigated' });
+      expect(login).toHaveBeenCalledOnce();
+      expect(f.page.goto.mock.calls.some(([url]: [string]) => url === manual)).toBe(path === 'manual navigation');
+      expect(blankReads).toEqual([]);
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+    } finally {
+      now.mockRestore();
+    }
   });
 
   it('waits for a blank Rituals Workday apply route to mount before handing it to the agent', async () => {

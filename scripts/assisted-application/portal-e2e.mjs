@@ -3229,7 +3229,8 @@ async function main() {
     // Review of #11015: a lost first click gets its own 8 s retry window.
     const slowBrowser = await launchChromium({ headless: true, executablePath });
     const slowPage = await slowBrowser.newPage();
-    await slowPage.setContent(`<form><a role="button" tabindex="0" id="t">Datenschutzerklärung lesen und akzeptieren.</a>
+    const slowUrl = `${base}/privacy-lost-first-click`;
+    await slowPage.route(slowUrl, route => route.fulfill({ contentType: 'text/html; charset=utf-8', body: `<form><a role="button" tabindex="0" id="t">Datenschutzerklärung lesen und akzeptieren.</a>
       <input type="hidden" id="v" value=""><button type="button">Konto anlegen</button></form>
       <div role="dialog" id="d" hidden><h2>Datenschutzerklärung</h2><button type="button" id="ok">Akzeptieren</button></div>
       <script>
@@ -3237,7 +3238,8 @@ async function main() {
         let clicks = 0;
         document.getElementById('t').addEventListener('click', () => { clicks += 1; if (clicks === 2) setTimeout(() => { document.getElementById('d').hidden = false; }, 6000); });
         document.getElementById('ok').addEventListener('click', () => { document.getElementById('v').value = '1'; document.getElementById('d').hidden = true; });
-      </script>`);
+      </script>` }));
+    await slowPage.goto(slowUrl);
     const slow = await acceptPrivacyStatement(slowPage, await extractFields(slowPage, { listboxOptions: false }));
     check('a lost first privacy click is retried with a fresh 8 s window', slow === 'accepted' && await slowPage.locator('#v').inputValue() === '1');
     await slowBrowser.close();

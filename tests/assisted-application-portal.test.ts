@@ -823,6 +823,7 @@ describe('portal popup navigation', () => {
       url: () => current,
       waitForURL: vi.fn(async (predicate: (url: URL) => boolean, options: any) => {
         expect(options).toEqual({ waitUntil: 'domcontentloaded', timeout: 60_000 });
+        expect(predicate(new URL('about:blank#resume'))).toBe(false);
         const destination = new URL('https://ats.example/apply/');
         expect(predicate(destination)).toBe(true);
         current = destination.href;
@@ -845,8 +846,8 @@ describe('portal popup navigation', () => {
 describe('portal entry navigation', () => {
   const applyUrl = 'https://careers.example.test/apply/42';
 
-  function runEntry({ navigateOnWait = false } = {}) {
-    let currentUrl = 'about:blank';
+  function runEntry({ navigateOnWait = false, initialUrl = 'about:blank' } = {}) {
+    let currentUrl = initialUrl;
     const onBeforeSubmit = vi.fn();
     const inspectedUrls: string[] = [];
     const goto = vi.fn(async () => ({ status: () => 410 }));
@@ -889,8 +890,8 @@ describe('portal entry navigation', () => {
     return { run, goto, waitForURL, inspectedUrls, onBeforeSubmit, closeContext };
   }
 
-  it('routes a main page stuck on about:blank to the pre-submit navigation retry', async () => {
-    const { run, goto, waitForURL, inspectedUrls, onBeforeSubmit, closeContext } = runEntry();
+  it.each(['about:blank', 'about:blank#resume'])('routes a main page stuck on %s to the pre-submit navigation retry', async (initialUrl) => {
+    const { run, goto, waitForURL, inspectedUrls, onBeforeSubmit, closeContext } = runEntry({ initialUrl });
     const error = await run().catch(caught => caught);
 
     expect(error).toMatchObject({ code: 'popup_never_navigated' });

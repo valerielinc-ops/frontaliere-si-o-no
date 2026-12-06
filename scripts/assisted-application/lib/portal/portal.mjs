@@ -71,6 +71,7 @@ import { armFinalFormClickGuardInPage, clearFinalFormGuardInPage, installFinalFo
 import { isWorkdayApplicationRouteBound, isWorkdayJobRouteBound, isWorkdayTenantAccountRoute, isWorkdayTenantUrl, sameWorkdayJobRoute, workdayBareLocaleFallbackUrl, workdayJobRoute, workdayManualApplicationUrl } from './workday-route.mjs';
 import { POSTING_BINDING_STATUS, resolvePostingBinding } from './posting-binding.mjs';
 import { installPortalReplayFence } from './replay-fence.mjs';
+import { isBlankPageUrl } from './navigation-url.mjs';
 import { SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
 
 function workdayPostingRouteMismatch(pageUrl, applyUrl, workdayApplicationEntryProven = false) {
@@ -3428,13 +3429,13 @@ export async function waitForNonBlankPage(page) {
   } catch {
     return false;
   }
-  if (current !== 'about:blank') return true;
+  if (!isBlankPageUrl(current)) return true;
   if (typeof page?.waitForURL !== 'function') return false;
-  await page.waitForURL(url => url.href !== 'about:blank', {
+  await page.waitForURL(url => !isBlankPageUrl(url.href), {
     waitUntil: 'domcontentloaded', timeout: POPUP_WAIT_TIMEOUT_MS,
   }).catch(() => {});
   try {
-    return page.url() !== 'about:blank';
+    return !isBlankPageUrl(page.url());
   } catch {
     return false;
   }
@@ -3650,7 +3651,7 @@ async function adoptOpenedPage(origin, opened, { href = '', baseUrl = '' } = {})
   const target = linkNavigationTarget(href, baseUrl || origin.url());
   if (!target) throw blankPageNeverNavigated();
   await origin.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
-  if (origin.url() === 'about:blank') throw blankPageNeverNavigated();
+  if (isBlankPageUrl(origin.url())) throw blankPageNeverNavigated();
   return origin;
 }
 
@@ -14302,7 +14303,7 @@ export async function submitViaPortal(ctx) {
         if (target) {
           workdayDeterministicRestoreAttempted = true;
           await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 }).catch(() => {});
-          await settle(page).catch(() => {});
+          await settle(page);
           // The pre-navigation shell marker is not evidence for the restored route. Clear it
           // before extraction so a failed read cannot make the old snapshot satisfy the wait.
           snapshot = { ...snapshot, workdayApplicationSurface: false };
@@ -14322,7 +14323,7 @@ export async function submitViaPortal(ctx) {
       }
       if (workdayJobRoute(page.url())?.suffix !== 'manual') {
         if (workdayJobRoute(page.url())?.suffix === 'apply' && !snapshot?.fields?.length && !snapshot?.buttons?.length) {
-          await settle(page).catch(() => {});
+          await settle(page);
           snapshot = await awaitFields(page, snapshot);
         }
         const reopened = await openApplicationForm(context, page, snapshot, {

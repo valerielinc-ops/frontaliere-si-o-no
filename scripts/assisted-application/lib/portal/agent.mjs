@@ -29,6 +29,7 @@ import { boundedPortalContext, normalizedPortalContext, portalQuestionKey } from
 import { allowAgentApplicationEntryClickInPage, installAgentFinalClickLockInPage, installFinalFormGuardCaptureInPage, releaseAgentFinalClickLockInPage } from './form-contract.mjs';
 import { recognizeAts, SUCCESS_FACTORS_HOST_RE } from './ats-recognize.mjs';
 import { applicationDestinationDiversionHint } from './stages.mjs';
+import { isBlankPageUrl } from './navigation-url.mjs';
 import { PORTAL_STOP_HINTS } from '../../../../functions/src/lib/portalStopCodes.js';
 
 const LIST = (items) => ({ type: 'array', items });
@@ -233,6 +234,7 @@ ${candidateRules(candidateLocale)}
  * `_snapshotForAI` (dry run 36822777464 found that one gone).
  */
 export async function aiSnapshot(page) {
+  if (isBlankPageUrl(page.url?.())) return null;
   let text = await page.ariaSnapshot?.({ mode: 'ai', timeout: 15_000 }).catch(() => null);
   // A build that ignores the mode returns no refs: nothing to act on.
   if (!/\[ref=/.test(text || '') && typeof page._snapshotForAI === 'function') {
@@ -244,15 +246,15 @@ export async function aiSnapshot(page) {
 
 async function settledApplicationEntryUrl(page) {
   if (!page || page.isClosed?.()) return '';
-  if (page.url() === 'about:blank' && typeof page.waitForURL === 'function') {
-    await page.waitForURL(url => url.href !== 'about:blank', {
+  if (isBlankPageUrl(page.url()) && typeof page.waitForURL === 'function') {
+    await page.waitForURL(url => !isBlankPageUrl(url.href), {
       waitUntil: 'domcontentloaded', timeout: ACTION_TIMEOUT_MS * 3,
     }).catch(() => {});
   } else if (typeof page.waitForLoadState === 'function') {
     await page.waitForLoadState('domcontentloaded', { timeout: ACTION_TIMEOUT_MS * 3 }).catch(() => {});
   }
   const current = page.url();
-  if (!current || current === 'about:blank') return '';
+  if (!current || isBlankPageUrl(current)) return '';
   const [title, snapshot] = await Promise.all([
     page.title?.().catch(() => '') || '',
     aiSnapshot(page).catch(() => ''),
