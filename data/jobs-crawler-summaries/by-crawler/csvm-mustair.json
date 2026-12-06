@@ -1,7 +1,7 @@
 {
   "key": "csvm-mustair",
   "label": "Center da Sanda Val Müstair (CSVM)",
-  "generatedAt": "2026-12-05T21:52:26.117Z",
+  "generatedAt": "2026-12-06T21:36:18.302Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 3591,
-  "avgDurationMs": 3591,
+  "durationMs": 4970,
+  "avgDurationMs": 4970,
   "durationHistory": [
-    3591
+    4970
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/rettungssanitaeter-in-auf-teilzeitbasis.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:52:14.583Z",
+      "crawledAt": "2026-12-06T21:36:03.525Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:52:14.583Z",
+      "validThrough": "2027-01-05T21:36:03.525Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://www.csvm.ch/de/aktuelles/lehrstellen-2027.html",
       "source": "CSVM Dedicated Parser (Joomla HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:52:14.310Z",
+      "crawledAt": "2026-12-06T21:36:03.272Z",
       "addressLocality": "Sta",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Sta",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:52:14.310Z",
+      "validThrough": "2027-01-05T21:36:03.272Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -119,5 +119,5 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
