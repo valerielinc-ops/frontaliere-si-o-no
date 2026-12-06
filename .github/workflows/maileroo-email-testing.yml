@@ -35,6 +35,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Keep npm workspace manifests and the email fixtures' dependencies.
+          # The live check does not need the jobs dataset or article corpus.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.npmrc
+            /package.json
+            /package-lock.json
+            /packages/*/package.json
+            /functions/package.json
+            /functions/src/
+            /scripts/load-rc-env.mjs
+            /scripts/ci/
+            /scripts/lib/
+            /services/
+            /build-plugins/shared/
+            /data/company-logos-manifest.json
+            /data/profession-landing-routes.json
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
