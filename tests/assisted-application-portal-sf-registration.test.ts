@@ -269,6 +269,7 @@ const plannerLocalizing = async ({ prompt }: any) => {
 async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTRATION, url = 'https://career55.sapsf.eu/career', candidate = sfCandidate(), { wireNotice = true, candidateLocale = 'en' } = {}) {
   const fixture = fakePage([markup], { url });
   const seen = wireSuccessFactors(fixture);
+  const onBeforeSubmitCalls: unknown[] = [];
   if (!wireNotice) {
     fixture.element('notice').addEventListener('click', (event: any) => {
       event.stopImmediatePropagation?.();
@@ -282,6 +283,11 @@ async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTR
   const result = await submitViaPortal({
     applyUrl: page.url(), job: { title: 'Synthetic role', company: 'Example SpA' }, language: 'en', candidateLocale,
     candidate, files: {}, skipPostingCheck: true, maxSteps: 1, codex, launch: async () => browser,
+    // Fail closed if this account-page replay ever reaches the final application submit.
+    onBeforeSubmit: async (input: unknown) => {
+      onBeforeSubmitCalls.push(input);
+      throw new Error('synthetic final-submit guard');
+    },
     accounts: {
       load: async () => null,
       save: async () => { accounts.push('save'); },
@@ -289,13 +295,13 @@ async function register(codex: (input: any) => Promise<any>, markup = SF_REGISTR
       discard: async (_host: string, reason: string) => { accounts.push(`discard:${reason}`); },
     },
   });
-  return { auth: result.evidence.steps[0]?.auth, eventType: result.event.type, reason: result.event.reason, questions: result.event.questions, seen, accounts };
+  return { auth: result.evidence.steps[0]?.auth, eventType: result.event.type, reason: result.event.reason, questions: result.event.questions, seen, accounts, onBeforeSubmitCalls };
 }
 
 describe('SuccessFactors registration: country, retyped e-mail, then the privacy statement', () => {
   it.each([['the planner proposes the values', plannerProposing], ['the planner proposes nothing', plannerSilent]])(
     'chooses the country before the notice, accepts it and retypes the e-mail when %s', async (_name, codex) => {
-      const { auth, reason, seen, accounts } = await register(codex as (input: any) => Promise<any>);
+      const { auth, reason, seen, accounts, onBeforeSubmitCalls } = await register(codex as (input: any) => Promise<any>);
       expect(reason).not.toBe('privacy_not_accepted');
       expect(auth).toMatchObject({ kind: 'create', outcome: 'ok', privacy: 'accepted' });
       // The statement opened at the first click: the country was already chosen.
@@ -303,6 +309,7 @@ describe('SuccessFactors registration: country, retyped e-mail, then the privacy
       expect(seen.sent).toEqual({ email: EMAIL, email2: EMAIL, password: expect.any(String), passwordRepeat: expect.any(String), country: 'IT', notify: false, consent: '1' });
       expect(seen.sent.password).toBe(seen.sent.passwordRepeat);
       expect(accounts).toEqual(['save', 'mark:created']);
+      expect(onBeforeSubmitCalls).toEqual([]);
     });
 
   it('asks for the residence country instead of failing with privacy_not_accepted when an unplaced town leaves country empty', async () => {
@@ -321,7 +328,7 @@ describe('SuccessFactors registration: country, retyped e-mail, then the privacy
       platformFacts: facts,
       language: 'en',
     });
-    const { auth, eventType, reason, questions, seen, accounts } = await register(
+    const { auth, eventType, reason, questions, seen, accounts, onBeforeSubmitCalls } = await register(
       plannerLocalizing,
       SF_REGISTRATION,
       'https://career2.successfactors.eu/career',
@@ -336,6 +343,7 @@ describe('SuccessFactors registration: country, retyped e-mail, then the privacy
     ]));
     expect(seen).toMatchObject({ opened: 0, ctaClicks: 0, created: 0 });
     expect(accounts).toEqual([]);
+    expect(onBeforeSubmitCalls).toEqual([]);
   });
 
   it('keeps returning privacy_not_accepted when the country is known and the privacy modal still does not open', async () => {
@@ -480,6 +488,23 @@ describe('SuccessFactors registration: country, retyped e-mail, then the privacy
     expect(seen.sent).toEqual({ email: EMAIL, email2: EMAIL, password: expect.any(String), passwordRepeat: expect.any(String), country: 'IT', notify: false, consent: '1' });
     expect(seen.sent.password).toBe(seen.sent.passwordRepeat);
     expect(accounts).toEqual(['save', 'mark:created']);
+  });
+
+  it('keeps an account handoff subcause candidate-free when building its stop report', () => {
+    const report = portal.stopReportFrom({
+      url: 'https://career2.successfactors.eu/career?token=synthetic-secret',
+      reason: 'account',
+      step: 2,
+      seen: { buttons: [{ text: 'Konto anlegen' }], fields: [], errors: [] },
+      accountFailure: { code: 'no_create_button', stage: 'registration' },
+    });
+    expect(report).toMatchObject({
+      host: 'career2.successfactors.eu',
+      path: '/career',
+      accountFailure: { code: 'no_create_button', stage: 'registration' },
+    });
+    expect(JSON.stringify(report)).not.toContain('synthetic-secret');
+    expect(report).not.toHaveProperty('stage');
   });
 });
 
