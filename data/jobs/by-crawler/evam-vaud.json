@@ -1,7 +1,7 @@
 {
   "crawlerKey": "evam-vaud",
-  "assembledAt": "2026-12-06T14:28:39.271Z",
-  "runId": "47571871035",
+  "assembledAt": "2026-12-06T21:32:28.883Z",
+  "runId": "47703029625",
   "jobs": [
     {
       "id": "evam-vaud-6931372",
@@ -43,7 +43,7 @@
       "datePosted": "2025-12-15T15:30:37+01:00",
       "postedDate": "2025-12-15T15:30:37+01:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.369Z",
+      "crawledAt": "2026-12-06T21:32:19.522Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -118,7 +118,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/6931372-educateurs-trices-sociaux-ales-mna-80-cdd",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.369Z",
+      "validThrough": "2027-01-05T21:32:19.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -161,7 +161,7 @@
       "datePosted": "2026-04-01T10:53:06+02:00",
       "postedDate": "2026-04-01T10:53:06+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.352Z",
+      "crawledAt": "2026-12-06T21:32:19.498Z",
       "category": "Amministrazione",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -214,7 +214,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/7500265-un-e-gerant-e-administratif-ve-100-cdd",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.352Z",
+      "validThrough": "2027-01-05T21:32:19.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -257,7 +257,7 @@
       "datePosted": "2026-06-17T09:30:04+02:00",
       "postedDate": "2026-06-17T09:30:04+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.318Z",
+      "crawledAt": "2026-12-06T21:32:19.460Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -298,7 +298,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/7926440-assistant-e-social-e-100-cdd",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.318Z",
+      "validThrough": "2027-01-05T21:32:19.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -308,7 +308,7 @@
         "it": "hr-manager-100-csd-evam-lausanne",
         "en": "hr-manager-100-csd-evam-lausanne",
         "de": "hr-manager-100-csd-evam-lausanne",
-        "fr": "gestionnaire-rh-100-cdd-evam-lausanne"
+        "fr": "gestionnaire-rh-100-cdd-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -341,7 +341,7 @@
       "datePosted": "2026-08-28T11:22:42+02:00",
       "postedDate": "2026-08-28T11:22:42+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.300Z",
+      "crawledAt": "2026-12-06T21:32:19.438Z",
       "category": "Risorse Umane",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -350,19 +350,19 @@
       "contractType": "temporary",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
+      "previousSlugsByLocale": {
+        "fr": [
+          "gestionnaire-rh-100-cdd-evam-lausanne"
+        ],
+        "it": [
+          "gestionnaire-rh-100-cdd-evam-lausanne",
+          "gestionnaire-rh-100-cdd-evam-vaud-ch"
+        ]
+      },
       "previousSlugs": [
         "gestionnaire-rh-100-cdd-evam-lausanne",
         "gestionnaire-rh-100-cdd-evam-vaud-ch"
       ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gestionnaire-rh-100-cdd-evam-lausanne",
-          "gestionnaire-rh-100-cdd-evam-vaud-ch"
-        ],
-        "fr": [
-          "gestionnaire-rh-100-cdd-evam-vaud-ch"
-        ]
-      },
       "firstSeenAt": "2026-09-01T00:46:22.380Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
@@ -379,7 +379,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8284913-gestionnaire-rh-100-cdd",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.300Z",
+      "validThrough": "2027-01-05T21:32:19.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
         "it": "gestione-amministrativa-ve-trasporto-80-100-cdi-evam-lausanne",
         "en": "administrative-manager-ve-transport-80-100-cdi-evam-lausanne",
         "de": "administrative-manager-ve-transport-80-100-cdi-evam-lausanne",
-        "fr": "gestionnaire-administratif-ve-transports-80-100-cdi-evam-lausanne"
+        "fr": "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -422,7 +422,7 @@
       "datePosted": "2026-09-03T16:40:38+02:00",
       "postedDate": "2026-09-03T16:40:38+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.279Z",
+      "crawledAt": "2026-12-06T21:32:19.413Z",
       "category": "Amministrazione",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -431,11 +431,10 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch",
-        "gestionnaire-administratif-ve-transports-80-100-cdi-evam-lausanne"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "gestionnaire-administratif-ve-transports-80-100-cdi-evam-lausanne"
+        ],
         "it": [
           "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch",
           "gestionnaire-administratif-ve-transports-80-100-cdi-evam-lausanne"
@@ -445,11 +444,12 @@
         ],
         "de": [
           "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch"
-        ],
-        "fr": [
-          "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "gestionnaire-administratif-ve-transports-80-100-cdi-evam-vaud-ch",
+        "gestionnaire-administratif-ve-transports-80-100-cdi-evam-lausanne"
+      ],
       "firstSeenAt": "2026-07-04T10:58:13.291Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
@@ -466,7 +466,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8318130-gestionnaire-administratif-ve-transports-80-100-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.279Z",
+      "validThrough": "2027-01-05T21:32:19.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -476,7 +476,7 @@
         "it": "un-assistente-sociale-al-100-cdd-evam-lausanne",
         "en": "a-social-assistant-in-100-cdd-evam-lausanne",
         "de": "un-assistent-e-social-e-en-cdd-a-100-evam-lausanne",
-        "fr": "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne"
+        "fr": "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -509,7 +509,7 @@
       "datePosted": "2026-09-17T11:28:20+02:00",
       "postedDate": "2026-09-17T11:28:20+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.253Z",
+      "crawledAt": "2026-12-06T21:32:19.385Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -518,15 +518,12 @@
       "contractType": "temporary",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "social-assistant-90-csd-evam-gland",
-        "assistent-e-social-e-90-cdd-evam-gland",
-        "assistant-e-social-e-90-cdd-evam-vaud-ch",
-        "assistant-e-social-e-90-cdd-evam-gland",
-        "un-assistant-e-social-e-en-cdd-a-100-evam-vaud-ch",
-        "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "assistant-e-social-e-90-cdd-evam-vaud-ch",
+          "un-assistant-e-social-e-en-cdd-a-100-evam-vaud-ch",
+          "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne"
+        ],
         "it": [
           "social-assistant-90-csd-evam-gland",
           "assistent-e-social-e-90-cdd-evam-gland",
@@ -542,13 +539,17 @@
         "de": [
           "assistent-e-social-e-90-cdd-evam-gland",
           "un-assistant-e-social-e-en-cdd-a-100-evam-vaud-ch"
-        ],
-        "fr": [
-          "assistant-e-social-e-90-cdd-evam-vaud-ch",
-          "un-assistant-e-social-e-en-cdd-a-100-evam-vaud-ch",
-          "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "social-assistant-90-csd-evam-gland",
+        "assistent-e-social-e-90-cdd-evam-gland",
+        "assistant-e-social-e-90-cdd-evam-vaud-ch",
+        "assistant-e-social-e-90-cdd-evam-gland",
+        "un-assistant-e-social-e-en-cdd-a-100-evam-vaud-ch",
+        "un-e-assistant-e-social-e-en-100-cdd-evam-vaud-ch",
+        "un-e-assistant-e-social-e-en-100-cdd-evam-lausanne"
+      ],
       "firstSeenAt": "2026-09-18T23:21:28.356Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -565,7 +566,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8394148-un-e-assistant-e-social-e-en-100-cdd",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.253Z",
+      "validThrough": "2027-01-05T21:32:19.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -575,7 +576,7 @@
         "it": "hosting-100-cdi-evam-gland",
         "en": "hosting-100-cdi-evam-gland",
         "de": "hosting-100-cdi-evam-gland",
-        "fr": "intendant-e-100-cdi-evam-gland"
+        "fr": "intendant-e-100-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -608,7 +609,7 @@
       "datePosted": "2026-10-05T11:23:29+02:00",
       "postedDate": "2026-10-05T11:23:29+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.240Z",
+      "crawledAt": "2026-12-06T21:32:19.370Z",
       "category": "Amministrazione",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -617,12 +618,11 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "intendant-e-100-cdi-evam-vaud-ch",
-        "intendant-e-100-cdi-evam-vaud-ch-1f91bcd5",
-        "intendant-e-100-cdi-evam-gland"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "intendant-e-100-cdi-evam-vaud-ch-1f91bcd5",
+          "intendant-e-100-cdi-evam-gland"
+        ],
         "it": [
           "intendant-e-100-cdi-evam-vaud-ch",
           "intendant-e-100-cdi-evam-vaud-ch-1f91bcd5",
@@ -633,12 +633,13 @@
         ],
         "de": [
           "intendant-e-100-cdi-evam-vaud-ch"
-        ],
-        "fr": [
-          "intendant-e-100-cdi-evam-vaud-ch-1f91bcd5",
-          "intendant-e-100-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "intendant-e-100-cdi-evam-vaud-ch",
+        "intendant-e-100-cdi-evam-vaud-ch-1f91bcd5",
+        "intendant-e-100-cdi-evam-gland"
+      ],
       "firstSeenAt": "2026-10-05T21:39:55.400Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -655,7 +656,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8497739-intendant-e-100-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.240Z",
+      "validThrough": "2027-01-05T21:32:19.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -665,7 +666,7 @@
         "it": "assistente-sociale-100-csd-1-anno-evam-montreux",
         "en": "social-assistant-100-csd-1-year-evam-montreux",
         "de": "assistent-e-social-e-100-cdd-1-an-evam-montreux",
-        "fr": "assistant-e-social-e-100-cdd-1-an-evam-montreux"
+        "fr": "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -698,7 +699,7 @@
       "datePosted": "2026-10-05T12:57:00+02:00",
       "postedDate": "2026-10-05T12:57:00+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.222Z",
+      "crawledAt": "2026-12-06T21:32:19.352Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -707,11 +708,10 @@
       "contractType": "temporary",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch",
-        "assistant-e-social-e-100-cdd-1-an-evam-montreux"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "assistant-e-social-e-100-cdd-1-an-evam-montreux"
+        ],
         "it": [
           "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch",
           "assistant-e-social-e-100-cdd-1-an-evam-montreux"
@@ -721,11 +721,12 @@
         ],
         "de": [
           "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch"
-        ],
-        "fr": [
-          "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "assistant-e-social-e-100-cdd-1-an-evam-vaud-ch",
+        "assistant-e-social-e-100-cdd-1-an-evam-montreux"
+      ],
       "firstSeenAt": "2026-10-05T21:39:55.376Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -742,7 +743,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8498507-assistant-e-social-e-100-cdd-1-an",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.222Z",
+      "validThrough": "2027-01-05T21:32:19.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +753,7 @@
         "it": "educatore-sociale-per-la-casa-delle-donne-80-cdi-evam-lausanne",
         "en": "social-educator-for-women-s-home-80-cdi-evam-lausanne",
         "de": "sozialpadagoge-fur-frauenheim-80-cdi-evam-lausanne",
-        "fr": "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-lausanne"
+        "fr": "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -785,7 +786,7 @@
       "datePosted": "2026-10-12T10:03:03+02:00",
       "postedDate": "2026-10-12T10:03:03+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.196Z",
+      "crawledAt": "2026-12-06T21:32:19.327Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -794,10 +795,10 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-lausanne"
+        ],
         "it": [
           "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-vaud-ch"
         ],
@@ -806,11 +807,12 @@
         ],
         "de": [
           "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-vaud-ch"
-        ],
-        "fr": [
-          "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-vaud-ch",
+        "educateur-trice-social-e-pour-le-foyer-femmes-80-cdi-evam-lausanne"
+      ],
       "firstSeenAt": "2026-10-12T21:40:58.046Z",
       "salaryMin": 48400,
       "salaryMax": 73200,
@@ -827,7 +829,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8529729-educateur-trice-social-e-pour-le-foyer-femmes-80-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-10T22:24:10.196Z",
+      "validThrough": "2027-01-10T21:32:19.327Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -837,7 +839,7 @@
         "it": "host-manager-50-cdi-evam-yverdon-les-bains",
         "en": "host-manager-50-cdi-evam-yverdon-les-bains",
         "de": "host-manager-50-cdi-evam-yverdon-les-bains",
-        "fr": "gestionnaire-d-accueil-50-cdi-evam-yverdon-les-bains"
+        "fr": "gestionnaire-d-accueil-50-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -870,7 +872,7 @@
       "datePosted": "2026-10-12T11:48:02+02:00",
       "postedDate": "2026-10-12T11:48:02+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.166Z",
+      "crawledAt": "2026-12-06T21:32:19.297Z",
       "category": "Amministrazione Pubblica",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -879,11 +881,10 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "gestionnaire-d-accueil-50-cdi-evam-vaud-ch",
-        "gestionnaire-d-accueil-50-cdi-evam-yverdon-les-bains"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "gestionnaire-d-accueil-50-cdi-evam-yverdon-les-bains"
+        ],
         "it": [
           "gestionnaire-d-accueil-50-cdi-evam-vaud-ch",
           "gestionnaire-d-accueil-50-cdi-evam-yverdon-les-bains"
@@ -893,11 +894,12 @@
         ],
         "de": [
           "gestionnaire-d-accueil-50-cdi-evam-vaud-ch"
-        ],
-        "fr": [
-          "gestionnaire-d-accueil-50-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "gestionnaire-d-accueil-50-cdi-evam-vaud-ch",
+        "gestionnaire-d-accueil-50-cdi-evam-yverdon-les-bains"
+      ],
       "firstSeenAt": "2026-10-12T21:40:57.992Z",
       "salaryMin": 41800,
       "salaryMax": 63300,
@@ -914,7 +916,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8530918-gestionnaire-d-accueil-50-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-10T22:24:10.166Z",
+      "validThrough": "2027-01-10T21:32:19.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -924,7 +926,7 @@
         "it": "assistente-sociale-100-cdi-evam-vevey",
         "en": "social-assistant-100-cdi-evam-vevey",
         "de": "assistent-e-social-e-100-cdi-evam-vevey",
-        "fr": "assistant-e-social-e-100-cdi-evam-vevey"
+        "fr": "assistant-e-social-e-100-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -957,7 +959,7 @@
       "datePosted": "2026-10-12T15:00:01+02:00",
       "postedDate": "2026-10-12T15:00:01+02:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.139Z",
+      "crawledAt": "2026-12-06T21:32:19.267Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -966,10 +968,10 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "assistant-e-social-e-100-cdi-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "assistant-e-social-e-100-cdi-evam-vevey"
+        ],
         "it": [
           "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ],
@@ -978,11 +980,12 @@
         ],
         "de": [
           "assistant-e-social-e-100-cdi-evam-vaud-ch"
-        ],
-        "fr": [
-          "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "assistant-e-social-e-100-cdi-evam-vaud-ch",
+        "assistant-e-social-e-100-cdi-evam-vevey"
+      ],
       "firstSeenAt": "2026-10-12T21:40:57.961Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -999,7 +1002,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8532556-assistant-e-social-e-100-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-10T22:24:10.139Z",
+      "validThrough": "2027-01-10T21:32:19.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1009,7 +1012,7 @@
         "it": "assistente-sociale-100-csd-evam-crissier",
         "en": "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
         "de": "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
-        "fr": "assistant-e-social-e-60-cdd-evam-crissier"
+        "fr": "assistant-e-social-e-60-cdd-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1042,7 +1045,7 @@
       "datePosted": "2026-10-29T09:47:29+01:00",
       "postedDate": "2026-10-29T09:47:29+01:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.109Z",
+      "crawledAt": "2026-12-06T21:32:19.240Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -1051,21 +1054,23 @@
       "contractType": "temporary",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "assistant-e-social-e-100-cdd-evam-vaud-ch",
-        "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
-        "assistant-e-social-e-60-cdd-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "assistant-e-social-e-100-cdd-evam-vaud-ch",
+          "assistant-e-social-e-60-cdd-evam-crissier"
+        ],
         "it": [
           "assistant-e-social-e-100-cdd-evam-vaud-ch",
           "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
           "assistant-e-social-e-60-cdd-evam-vaud-ch"
-        ],
-        "fr": [
-          "assistant-e-social-e-100-cdd-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "assistant-e-social-e-100-cdd-evam-vaud-ch",
+        "assistant-e-social-e-100-cdd-evam-vaud-ch-2",
+        "assistant-e-social-e-60-cdd-evam-vaud-ch",
+        "assistant-e-social-e-60-cdd-evam-crissier"
+      ],
       "firstSeenAt": "2026-07-04T10:58:13.137Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -1082,7 +1087,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8634438-assistant-e-social-e-60-cdd",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:24:10.109Z",
+      "validThrough": "2027-01-05T21:32:19.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1092,7 +1097,7 @@
         "it": "assistente-sociale-80-cdi-evam-lausanne",
         "en": "assistant-e-social-e-80-cdi-evam-vaud-ch-2",
         "de": "assistent-e-social-e-80-cdi-evam-lausanne",
-        "fr": "assistant-e-social-e-80-cdi-evam-lausanne"
+        "fr": "assistant-e-social-e-80-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1125,7 +1130,7 @@
       "datePosted": "2026-11-05T17:45:46+01:00",
       "postedDate": "2026-11-05T17:45:46+01:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.073Z",
+      "crawledAt": "2026-12-06T21:32:19.213Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -1134,22 +1139,23 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "assistant-e-social-e-80-cdi-evam-vaud-ch",
-        "assistant-e-social-e-80-cdi-evam-vaud-ch-2"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "assistant-e-social-e-80-cdi-evam-lausanne"
+        ],
         "it": [
           "assistant-e-social-e-80-cdi-evam-vaud-ch",
           "assistant-e-social-e-80-cdi-evam-vaud-ch-2"
         ],
         "de": [
           "assistant-e-social-e-80-cdi-evam-vaud-ch-2"
-        ],
-        "fr": [
-          "assistant-e-social-e-80-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "assistant-e-social-e-80-cdi-evam-vaud-ch",
+        "assistant-e-social-e-80-cdi-evam-vaud-ch-2",
+        "assistant-e-social-e-80-cdi-evam-lausanne"
+      ],
       "firstSeenAt": "2026-09-09T13:57:01.183Z",
       "salaryMin": 48400,
       "salaryMax": 73200,
@@ -1166,7 +1172,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8675994-assistant-e-social-e-80-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:24:10.073Z",
+      "validThrough": "2027-02-03T21:32:19.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1176,7 +1182,7 @@
         "it": "assistente-sociale-100-csd-1-anno-evam-yverdon-les-bains",
         "en": "social-assistant-100-csd-1-year-evam-yverdon-les-bains",
         "de": "assistent-e-social-e-100-cdd-1an-evam-yverdon-les-bains",
-        "fr": "assistant-e-social-e-100-cdi-evam-yverdon-les-bains"
+        "fr": "assistant-e-social-e-100-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1209,7 +1215,7 @@
       "datePosted": "2026-11-16T11:44:25+01:00",
       "postedDate": "2026-11-16T11:44:25+01:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.042Z",
+      "crawledAt": "2026-12-06T21:32:19.193Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -1218,12 +1224,11 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "assistant-e-social-e-100-cdd-1an-evam-vaud-ch",
-        "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
-        "assistant-e-social-e-100-cdi-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "assistant-e-social-e-100-cdd-1an-evam-vaud-ch",
+          "assistant-e-social-e-100-cdi-evam-yverdon-les-bains"
+        ],
         "it": [
           "assistant-e-social-e-100-cdd-1an-evam-vaud-ch",
           "assistant-e-social-e-100-cdi-evam-vaud-ch-2"
@@ -1233,12 +1238,13 @@
         ],
         "de": [
           "assistant-e-social-e-100-cdd-1an-evam-vaud-ch"
-        ],
-        "fr": [
-          "assistant-e-social-e-100-cdd-1an-evam-vaud-ch",
-          "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "assistant-e-social-e-100-cdd-1an-evam-vaud-ch",
+        "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
+        "assistant-e-social-e-100-cdi-evam-yverdon-les-bains"
+      ],
       "firstSeenAt": "2026-10-12T21:40:57.961Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -1255,7 +1261,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8746892-assistant-e-social-e-100-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T22:24:10.042Z",
+      "validThrough": "2027-02-14T21:32:19.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1265,7 +1271,7 @@
         "it": "specialista-di-formazione-100-cdi-evam-lausanne",
         "en": "training-specialist-100-cdi-evam-lausanne",
         "de": "schulungsspezialist-100-cdi-evam-lausanne",
-        "fr": "specialiste-formation-100-cdi-evam-lausanne"
+        "fr": "specialiste-formation-100-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1298,7 +1304,7 @@
       "datePosted": "2026-11-17T15:29:37+01:00",
       "postedDate": "2026-11-17T15:29:37+01:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:10.005Z",
+      "crawledAt": "2026-12-06T21:32:19.163Z",
       "category": "Formazione",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -1307,10 +1313,10 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "specialiste-formation-100-cdi-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "specialiste-formation-100-cdi-evam-lausanne"
+        ],
         "it": [
           "specialiste-formation-100-cdi-evam-vaud-ch"
         ],
@@ -1319,11 +1325,12 @@
         ],
         "de": [
           "specialiste-formation-100-cdi-evam-vaud-ch"
-        ],
-        "fr": [
-          "specialiste-formation-100-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "specialiste-formation-100-cdi-evam-vaud-ch",
+        "specialiste-formation-100-cdi-evam-lausanne"
+      ],
       "firstSeenAt": "2026-11-18T09:27:15.039Z",
       "salaryMin": 51000,
       "salaryMax": 94500,
@@ -1340,7 +1347,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8756289-specialiste-formation-100-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T22:24:10.005Z",
+      "validThrough": "2027-02-15T21:32:19.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1350,7 +1357,7 @@
         "it": "allenatore-da-cucina-80-csd-evam-savigny",
         "en": "kitchen-trainer-80-csd-evam-savigny",
         "de": "kuchentrainer-80-csd-evam-savigny",
-        "fr": "formateur-trice-cuisine-80-cdd-evam-savigny"
+        "fr": "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1383,7 +1390,7 @@
       "datePosted": "2026-11-23T09:08:16+01:00",
       "postedDate": "2026-11-23T09:08:16+01:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:09.965Z",
+      "crawledAt": "2026-12-06T21:32:19.132Z",
       "category": "Formazione",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -1392,10 +1399,10 @@
       "contractType": "temporary",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "formateur-trice-cuisine-80-cdd-evam-savigny"
+        ],
         "it": [
           "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
         ],
@@ -1404,11 +1411,12 @@
         ],
         "de": [
           "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
-        ],
-        "fr": [
-          "formateur-trice-cuisine-80-cdd-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "formateur-trice-cuisine-80-cdd-evam-vaud-ch",
+        "formateur-trice-cuisine-80-cdd-evam-savigny"
+      ],
       "firstSeenAt": "2026-12-03T09:24:33.797Z",
       "salaryMin": 40800,
       "salaryMax": 75600,
@@ -1425,7 +1433,7 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8779068-formateur-trice-cuisine-80-cdd",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-07T22:24:09.965Z",
+      "validThrough": "2027-01-07T21:32:19.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1435,7 +1443,7 @@
         "it": "assistente-sociale-100-cdi-evam-lausanne",
         "en": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
         "de": "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
-        "fr": "assistant-e-social-e-100-cdi-evam-lausanne"
+        "fr": "assistant-e-social-e-100-cdi-evam-vaud-ch"
       },
       "company": "EVAM",
       "companyKey": "evam-vaud",
@@ -1468,7 +1476,7 @@
       "datePosted": "2026-11-23T10:32:42+01:00",
       "postedDate": "2026-11-23T10:32:42+01:00",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-05T22:24:09.935Z",
+      "crawledAt": "2026-12-06T21:32:19.102Z",
       "category": "Sociale",
       "experienceLevel": "mid",
       "sector": "Amministrazione Pubblica",
@@ -1477,20 +1485,20 @@
       "contractType": "permanent",
       "currency": "CHF",
       "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
-        "assistant-e-social-e-100-cdi-evam-vaud-ch-3",
-        "assistant-e-social-e-100-cdi-evam-vaud-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "assistant-e-social-e-100-cdi-evam-lausanne"
+        ],
         "it": [
           "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
           "assistant-e-social-e-100-cdi-evam-vaud-ch-3"
-        ],
-        "fr": [
-          "assistant-e-social-e-100-cdi-evam-vaud-ch"
         ]
       },
+      "previousSlugs": [
+        "assistant-e-social-e-100-cdi-evam-vaud-ch-2",
+        "assistant-e-social-e-100-cdi-evam-vaud-ch-3",
+        "assistant-e-social-e-100-cdi-evam-lausanne"
+      ],
       "firstSeenAt": "2026-10-12T21:40:57.961Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -1507,182 +1515,8 @@
       },
       "applyUrl": "https://emploi.evam.ch/jobs/8779902-assistant-e-social-e-100-cdi",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:24:09.935Z",
+      "validThrough": "2027-02-21T21:32:19.102Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "evam-vaud-8695343",
-      "slug": "consulente-di-orientamento-100-csd-evam-lausanne",
-      "slugByLocale": {
-        "it": "consulente-di-orientamento-100-csd-evam-lausanne",
-        "en": "guidance-counsellor-100-csd-evam-lausanne",
-        "de": "beratung-100-csd-evam-lausanne",
-        "fr": "conseiller-ere-en-orientation-100-cdd-evam-lausanne"
-      },
-      "company": "EVAM",
-      "companyKey": "evam-vaud",
-      "companyDomain": "evam.ch",
-      "title": "Conseiller-ère en orientation (100%) - CDD",
-      "titleByLocale": {
-        "it": "Consulente di orientamento (100%) - CSD",
-        "en": "Guidance counsellor (100%) - CSD",
-        "de": "Beratung (100%) - CSD",
-        "fr": "Conseiller-ère en orientation (100%) - CDD"
-      },
-      "description": "## Rejoignez l’EVAM et donnez du sens à votre expertise !\n\nEt si votre prochain défi professionnel avait un réel impact social ? À l’EVAM, chaque collaborateur·trice contribue à une mission essentielle : accompagner des personnes en situation de migration avec ouverture et responsabilité.\n\nDans le cadre d'un rempacement, nous recrutons:\n\nUn·e Conseiller-ère en orientation (100%) – CDD de 7 mois\n\nEntrée en fonction : 1er janvier 2027 idéalement Lieu : Lausanne\n\n[Classe salariale : 8](https://www.evam.ch/app/uploads/2026/06/Bareme-salarial_2026.pdf)*(ce barème s’entend à prérequis validés, à défaut desquels l’enclassement se fait à hauteur de classe -1)*\n\n## Ce que vous apportez à notre mission\n\nAu sein du domaine Accompagnement des migrants en Appartement (AMA) Pôle Orientation et Emploi, vous favorisez l’intégration et l’autonomisation socio-professionnelle des bénéficiaires en leur fournissant conseil et orientation au travers d’un accompagnement individualisé. Vous contribuez à la coordination des prestations d’intégration et au développement des collaborations avec le réseau interne et externe.\n\n## Vos missions clés\n\n## Accompagnement socio-professionnel des bénéficiaires\n\n- Effectuer des entretiens de bilan et de suivi afin d’évaluer leurs ressources et leurs compétences\n- Construire avec le bénéficiaire un projet d’insertion socio-professionnelle\n- Animer des séances d’information collectives\n- Orienter et accompagner les bénéficiaires dans des mesures actives, internes et externes, en fonction de leurs besoins, ressources et compétences\n- Collaborer avec le réseau de soutien du bénéficiaire\n- Effectuer des demandes de financement nécessaires et assurer le suivi administratif des démarches\n\n## Coordination et développement des prestations\n\n- Coordonner la participation des bénéficiaires aux mesures d’intégration internes et externes.\n- Participer au développement des partenariats avec le réseau associatif, privé et bénévole\n- Contribuer au développement des partenariats et des prestations du Pôle, ainsi qu’à des projets i· au besoin, du Pôle ou de l’Institution.\n\n## Votre profil\n\n- Master en Sciences sociales ou autre formation supérieure en relation avec la fonction\n- Expérience de 3 ans minimum dans le domaine de l’intégration socio-professionnelle, notamment auprès d’un public en situation de vulnérabilité\n- Connaissance du réseau cantonal actif dans le domaine de l’intégration un atout\n- Intérêt pour le domaine de la migration\n- Compétences en techniques d’entretien et de fortes compétences relationnelles\n- Capacité à gérer des situations complexes et à collaborer avec des acteurs multiples\n- Sens de la planification et l'analyse\n- Connaissances en anglais un atout\n\n## Le processus de recrutement en 3 étapes :\n\n1. Entretien avec notre chargée de recrutement et la cheffe d'équipe Orientation\n\n2. Une mise en situation\n\n3. Une demi-journée d’immersion pour découvrir concrètement votre futur environnement de travail\n\n*. À l’issue du processus : demande d’un extrait du casier judiciaire (documents vierges requis)*\n\n## Ce que l’EVAM vous propose\n\n- Un environnement de travail engagé\n- Une politique de télétravail\n- 5 semaines de vacances (6 dès 50 ans)\n- De très bonnes prestations sociales\n- Des projets porteurs de sens dans un contexte interculturel stimulant\n\n*Vous vous reconnaissez dans cette mission ? Nous avons hâte de découvrir votre candidature et de construire ensemble un avenir solidaire.*\n\nToutes les candidatures sont traitées directement par notre équipe Recrutement. Nous ne collaborons pas avec des cabinets ou agences de recrutement pour ce poste.",
-      "descriptionByLocale": {
-        "it": "## Unisciti a EVAM e senti la tua esperienza!\n\nE se la tua prossima sfida professionale abbia un impatto sociale reale? A EVAM, ogni dipendente contribuisce ad una missione essenziale: accompagnare le persone in situazioni di migrazione con apertura e responsabilità.\n\nCome parte di un sostituto, reclutiamo:\n\nConsigliere di orientamento senior (100%) – 7 mesi CSD\n\nEntrata in ufficio: 1 gennaio 2027 idealmente Luogo: Losanna\n\n[classe di consegna: 8](https://www.evam.ch/app/uploads/2026/06/Bareme-salarial 2026.pdf)*(Questa scala si riferisce ai prerequisiti convalidati, in mancanza di cui la classificazione è a livello di grado -1) *\n\n## Cosa porti alla nostra missione\n\nAll'interno dell'area di Supporto per i migranti in Appartamento (AMA) Pôle Orientation et Emploi, si promuove l'integrazione socio-professionale e l'empowerment dei beneficiari fornendo consulenza e guida attraverso il supporto individualizzato. Aiuta a coordinare i servizi di integrazione e a sviluppare collaborazioni con la rete interna ed esterna.\n\n## Le vostre missioni chiave\n\n## Socioprofessionale per i beneficiari\n\n- Condurre l'assunzione e il monitoraggio di interviste per valutare le loro risorse e competenze\n- Costruire un progetto di integrazione sociale e professionale con il beneficiario\n- Condurre sessioni di informazione collettive\n- Orientamento e sostegno dei beneficiari nelle misure attive, interne ed esterne, secondo le loro esigenze, risorse e competenze\n- Collabora con la rete di supporto del destinatario\n- Fare richieste di finanziamento necessarie e garantire il follow-up amministrativo\n\n## Coordinamento e sviluppo delle prestazioni\n\n- Coordinare la partecipazione dei beneficiari alle misure di integrazione interna ed esterna.\n- Partecipare allo sviluppo di partnership con la rete volontaria, privata e volontaria\n- contribuire allo sviluppo dei partenariati e dei servizi del Pôle, nonché a progetti ove necessario, del Pôle o dell'istituzione.\n\n## Il tuo profilo\n\n- Master in Scienze Sociali o altro insegnamento superiore relativo alla funzione\n- Esperienza minima di 3 anni nel campo dell'integrazione socio-professionale, in particolare con un pubblico vulnerabile\n- Conoscenza della rete cantonale attiva nel campo dell'integrazione\n- Interessi nella migrazione\n- Capacità di manutenzione e forti capacità relazionali\n- Capacità di gestire situazioni complesse e collaborare con più attori\n- Senso di pianificazione e analisi\n- Conoscenza dell'inglese come risorsa\n\n## Il processo di reclutamento a tre fasi:\n\n1. Intervista con il nostro Recruitment Officer e il Team Leader Orientamento\n\n2. Situazione\n\n3. Mezza giornata di immersione per scoprire il tuo futuro ambiente di lavoro\n\n*. Alla fine del processo: richiesta di un estratto dal verbale penale (documenti vergini richiesti) *\n\n## Cosa propone EVAM\n\n- Un ambiente di lavoro impegnato\n- Una politica di telelavoro\n- 5 settimane di vacanza (6 da 50 anni)\n- Benefici sociali\n- Progetti significativi in un contesto interculturale stimolante\n\nTi riconosci in questa missione? Non vediamo l'ora di scoprire la vostra candidatura e costruire insieme un futuro solidale. *\n\nTutte le applicazioni vengono elaborate direttamente dal nostro team di reclutamento. Non collaboriamo con imprese di reclutamento o agenzie per questa posizione.",
-        "en": "## Join EVAM and make sense of your expertise!\n\nWhat if your next professional challenge has a real social impact? At EVAM, each employee contributes to an essential mission: to accompany people in situations of migration with openness and responsibility.\n\nAs part of a replacement, we recruit:\n\nA Senior Guidance Counsellor (100%) – 7-month CSD\n\nEntry into office : 1 January 2027 ideally Place : Lausanne\n\n[Salary class: 8](https://www.evam.ch/app/uploads/2026/06/Bareme-salarial 2026.pdf)*(This scale refers to validated prerequisites, failing which the classification is at grade level -1) *\n\n## What you bring to our mission\n\nWithin the area of Support for Migrants in Apartment (AMA) Pôle Orientation et Emploi, you promote the socio-professional integration and empowerment of the beneficiaries by providing advice and guidance through individualised support. You help coordinate integration services and develop collaborations with the internal and external network.\n\n## Your key missions\n\n## Socio-professional support for beneficiaries\n\n- Conduct stocktaking and monitoring interviews to assess their resources and skills\n- Build a social and professional integration project with the beneficiary\n- Conduct collective information sessions\n- Orient and support beneficiaries in active, internal and external measures, according to their needs, resources and skills\n- Collaborate with the recipient support network\n- Make necessary funding requests and ensure administrative follow-up\n\n## Coordination and development of benefits\n\n- Coordinate the participation of beneficiaries in internal and external integration measures.\n- Participate in developing partnerships with the voluntary, private and voluntary network\n- To contribute to the development of the Pôle's partnerships and services, as well as to projects where necessary, the Pôle or the Institution.\n\n## Your profile\n\n- Master in Social Sciences or other higher education related to the function\n- Minimum 3 years experience in the field of socio-occupational integration, particularly with a vulnerable audience\n- Knowledge of the cantonal network active in the field of integration an asset\n- Interest in migration\n- Maintenance skills and strong relational skills\n- Ability to manage complex situations and collaborate with multiple actors\n- Sense of planning and analysis\n- Knowledge of English as an asset\n\n## The three-step recruitment process:\n\n1. Interview with our Recruitment Officer and Team Leader Orientation\n\n2. Situation\n\n3. Half a day of immersion to discover your future working environment\n\n*. At the end of the process: request for an extract from the criminal record (virgin documents required) *\n\n## What EVAM proposes\n\n- A committed working environment\n- A teleworking policy\n- 5 weeks of holiday (6 from 50 years)\n- Very good social benefits\n- Meaningful projects in a stimulating intercultural context\n\nDo you recognize yourself in this mission? We look forward to discovering your candidacy and building together a solidarity future. *\n\nAll applications are processed directly by our Recruitment team. We do not collaborate with recruitment firms or agencies for this position.",
-        "de": "## Treten Sie EVAM bei und machen Sie Sinn für Ihre Expertise!\n\nWas ist, wenn Ihre nächste berufliche Herausforderung echte soziale Auswirkungen hat? Bei EVAM trägt jeder Mitarbeiter zu einer wesentlichen Mission bei: Menschen in Migrationssituationen mit Offenheit und Verantwortung zu begleiten.\n\nAls Teil eines Ersatzes rekrutieren wir:\n\nEin Senior Guidance Counsellor (100%) - 7-Monats-CSD\n\nAmtsantritt: 1. Januar 2027 ideal Ort: Lausanne\n\n[Gehaltsklasse: 8](https://www.evam.ch/app/uploads/2026/06/Bareme-salarial 2026.pdf)*(Diese Skala bezieht sich auf validierte Voraussetzungen, andernfalls ist die Einstufung auf Besoldungsgruppe -1) *\n\n## Was Sie zu unserer Mission bringen\n\nIm Bereich Support for Migrants in Apartment (AMA) Pôle Orientation et Emploi fördern Sie die sozial-professionelle Integration und Stärkung der Begünstigten durch Beratung und Anleitung durch individuelle Unterstützung. Sie unterstützen die Koordination von Integrationsdiensten und entwickeln Kooperationen mit dem internen und externen Netzwerk.\n\n## Ihre wichtigsten Missionen\n\n## Sozioprofessionelle Unterstützung der Begünstigten\n\n- Durchführung von Bestandsaufnahmen und Monitoring-Interviews zur Bewertung ihrer Ressourcen und Fähigkeiten\n- Aufbau eines sozialen und beruflichen Integrationsprojekts mit dem Begünstigten\n- Durchführung kollektiver Informationssitzungen\n- Orientierung und Unterstützung der Begünstigten bei aktiven, internen und externen Maßnahmen entsprechend ihren Bedürfnissen, Ressourcen und Fähigkeiten\n- Zusammenarbeit mit dem Empfänger-Support-Netzwerk\n- Notwendige Finanzierungsanträge stellen und administrative Folgemaßnahmen sicherstellen\n\n## Koordinierung und Entwicklung der Leistungen\n\n- Koordinierung der Beteiligung der Begünstigten an internen und externen Integrationsmaßnahmen.\n- Beteiligen Sie sich an der Entwicklung von Partnerschaften mit dem freiwilligen, privaten und freiwilligen Netzwerk\n- Beitrag zur Entwicklung der Partnerschaften und Dienstleistungen der Pôle sowie gegebenenfalls zu Projekten der Pôle oder der Institution.\n\n## Dein Profil\n\n- Master in Sozialwissenschaften oder andere Hochschulbildung im Zusammenhang mit der Funktion\n- Mindestens 3 Jahre Erfahrung im Bereich der sozial-beruflichen Integration, insbesondere bei einem gefährdeten Publikum\n- Kenntnis des kantonalen Netzwerks, das im Bereich der Integration aktiv ist\n- Interesse an Migration\n- Pflegefähigkeiten und starke relationale Fähigkeiten\n- Fähigkeit, komplexe Situationen zu bewältigen und mit mehreren Akteuren zusammenzuarbeiten\n- Sinn für Planung und Analyse\n- Englischkenntnisse als Asset\n\n## Der dreistufige Rekrutierungsprozess:\n\n1. Interview mit unserem Recruitment Officer und Team Leader Orientation\n\n2. Lage\n\n3. Ein halber Tag des Eintauchens, um Ihre zukünftige Arbeitsumgebung zu entdecken\n\n*. Am Ende des Prozesses: Antrag auf einen Auszug aus dem Strafregister (jungfräuliche Dokumente erforderlich) *\n\n## Was EVAM vorschlägt\n\n- Ein engagiertes Arbeitsumfeld\n- Eine Telearbeitspolitik\n- 5 Wochen Urlaub (6 von 50 Jahren)\n- Sehr gute Sozialleistungen\n- Sinnvolle Projekte in einem stimulierenden interkulturellen Kontext\n\nErkennst du dich selbst in dieser Mission? Wir freuen uns darauf, Ihre Kandidatur zu entdecken und gemeinsam eine solidarische Zukunft aufzubauen. *\n\nAlle Bewerbungen werden direkt von unserem Recruitment-Team bearbeitet. Wir arbeiten nicht mit Rekrutierungsfirmen oder Agenturen für diese Position zusammen.",
-        "fr": "## Rejoignez l’EVAM et donnez du sens à votre expertise !\n\nEt si votre prochain défi professionnel avait un réel impact social ? À l’EVAM, chaque collaborateur·trice contribue à une mission essentielle : accompagner des personnes en situation de migration avec ouverture et responsabilité.\n\nDans le cadre d'un rempacement, nous recrutons:\n\nUn·e Conseiller-ère en orientation (100%) – CDD de 7 mois\n\nEntrée en fonction : 1er janvier 2027 idéalement Lieu : Lausanne\n\n[Classe salariale : 8](https://www.evam.ch/app/uploads/2026/06/Bareme-salarial_2026.pdf)*(ce barème s’entend à prérequis validés, à défaut desquels l’enclassement se fait à hauteur de classe -1)*\n\n## Ce que vous apportez à notre mission\n\nAu sein du domaine Accompagnement des migrants en Appartement (AMA) Pôle Orientation et Emploi, vous favorisez l’intégration et l’autonomisation socio-professionnelle des bénéficiaires en leur fournissant conseil et orientation au travers d’un accompagnement individualisé. Vous contribuez à la coordination des prestations d’intégration et au développement des collaborations avec le réseau interne et externe.\n\n## Vos missions clés\n\n## Accompagnement socio-professionnel des bénéficiaires\n\n- Effectuer des entretiens de bilan et de suivi afin d’évaluer leurs ressources et leurs compétences\n- Construire avec le bénéficiaire un projet d’insertion socio-professionnelle\n- Animer des séances d’information collectives\n- Orienter et accompagner les bénéficiaires dans des mesures actives, internes et externes, en fonction de leurs besoins, ressources et compétences\n- Collaborer avec le réseau de soutien du bénéficiaire\n- Effectuer des demandes de financement nécessaires et assurer le suivi administratif des démarches\n\n## Coordination et développement des prestations\n\n- Coordonner la participation des bénéficiaires aux mesures d’intégration internes et externes.\n- Participer au développement des partenariats avec le réseau associatif, privé et bénévole\n- Contribuer au développement des partenariats et des prestations du Pôle, ainsi qu’à des projets i· au besoin, du Pôle ou de l’Institution.\n\n## Votre profil\n\n- Master en Sciences sociales ou autre formation supérieure en relation avec la fonction\n- Expérience de 3 ans minimum dans le domaine de l’intégration socio-professionnelle, notamment auprès d’un public en situation de vulnérabilité\n- Connaissance du réseau cantonal actif dans le domaine de l’intégration un atout\n- Intérêt pour le domaine de la migration\n- Compétences en techniques d’entretien et de fortes compétences relationnelles\n- Capacité à gérer des situations complexes et à collaborer avec des acteurs multiples\n- Sens de la planification et l'analyse\n- Connaissances en anglais un atout\n\n## Le processus de recrutement en 3 étapes :\n\n1. Entretien avec notre chargée de recrutement et la cheffe d'équipe Orientation\n\n2. Une mise en situation\n\n3. Une demi-journée d’immersion pour découvrir concrètement votre futur environnement de travail\n\n*. À l’issue du processus : demande d’un extrait du casier judiciaire (documents vierges requis)*\n\n## Ce que l’EVAM vous propose\n\n- Un environnement de travail engagé\n- Une politique de télétravail\n- 5 semaines de vacances (6 dès 50 ans)\n- De très bonnes prestations sociales\n- Des projets porteurs de sens dans un contexte interculturel stimulant\n\n*Vous vous reconnaissez dans cette mission ? Nous avons hâte de découvrir votre candidature et de construire ensemble un avenir solidaire.*\n\nToutes les candidatures sont traitées directement par notre équipe Recrutement. Nous ne collaborons pas avec des cabinets ou agences de recrutement pour ce poste."
-      },
-      "location": "Lausanne",
-      "streetAddress": "Rte de Chavannes 37",
-      "postalCode": "1003",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "canton": "VD",
-      "country": "CH",
-      "url": "https://emploi.evam.ch/jobs/8695343-conseiller-ere-en-orientation-100-cdd",
-      "source": "EVAM Dedicated Parser",
-      "sourceLang": "fr",
-      "datePosted": "2026-11-10T10:16:16+01:00",
-      "postedDate": "2026-11-10T10:16:16+01:00",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-04T09:40:48.371Z",
-      "category": "Amministrazione Pubblica",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "employmentType": "FULL_TIME",
-      "contract": "temporary",
-      "contractType": "temporary",
-      "currency": "CHF",
-      "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "conseiller-ere-en-orientation-100-cdd-evam-vaud-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "conseiller-ere-en-orientation-100-cdd-evam-vaud-ch"
-        ],
-        "en": [
-          "conseiller-ere-en-orientation-100-cdd-evam-vaud-ch"
-        ],
-        "de": [
-          "conseiller-ere-en-orientation-100-cdd-evam-vaud-ch"
-        ],
-        "fr": [
-          "conseiller-ere-en-orientation-100-cdd-evam-vaud-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T09:30:18.493Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "applyUrl": "https://emploi.evam.ch/jobs/8695343-conseiller-ere-en-orientation-100-cdd",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T09:40:48.371Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:24:10.376Z"
-    },
-    {
-      "id": "evam-vaud-8706615",
-      "slug": "capo-dell-ente-finanziario-100-cdi-evam-lausanne",
-      "slugByLocale": {
-        "it": "capo-dell-ente-finanziario-100-cdi-evam-lausanne",
-        "en": "head-of-the-financial-entity-100-cdi-evam-lausanne",
-        "de": "leiter-des-finanzinstituts-100-cdi-evam-lausanne",
-        "fr": "responsable-de-l-entite-finances-100-cdi-evam-lausanne"
-      },
-      "company": "EVAM",
-      "companyKey": "evam-vaud",
-      "companyDomain": "evam.ch",
-      "title": "Responsable de l'entité finances (100%) - CDI",
-      "titleByLocale": {
-        "it": "Capo dell'ente finanziario (100%) - CDI",
-        "en": "Head of the financial entity (100%) - CDI",
-        "de": "Leiter des Finanzinstituts (100%) - CDI",
-        "fr": "Responsable de l'entité finances (100%) - CDI"
-      },
-      "description": "L'EVAM (Établissement vaudois de l'accueil des migrants) est un acteur majeur du service public vaudois. Avec plus de 1'000 collaboratrices et collaborateurs engagés et un budget annuel de 360 millions de francs, nous assurons l'accueil, l'accompagnement et l'intégration des personnes migrantes dans le canton de Vaud.\n\nChaque jour, nos équipes œuvrent avec ouverture et responsabilité pour répondre à des enjeux sociaux essentiels. Rejoindre l'EVAM, c'est mettre ses compétences au service d'une mission humaine et d'utilité publique, dans un environnement professionnel stimulant, diversifié et en constante évolution.\n\nDans le cadre d'une restructuration, nous recrutons un·e : Responsable de l'entité Finances (100%) - CDI\n\nClasse salariale : 12 *(ce barème s’entend à prérequis validés, à défaut desquels l’enclassement se fait à hauteur de classe -1)*\n\nLieu : Lausanne Entrée en fonction : Dès que possible\n\n## Ce que vous apportez à notre mission\n\nVous alliez vision stratégique, rigueur financière et leadership fédérateur. Doté·e d’un excellent esprit d’analyse et d’une grande aisance relationnelle, vous savez évoluer dans un environnement institutionnel complexe et accompagner le changement. Votre sens des responsabilités et votre engagement pour le service public vous permettent de mettre votre expertise au service d’une mission porteuse de sens.\n\n## Vos missions clés\n\n- Vous organisez et gérez l'entité Finances et ses 16 collaborateurs.trices\n- Vous participez et/ou pilotez les les projets liés à l'entité\n- Vous assurez la tenue de la comptabilité (comptes d’exploitation, comptes d’investissement)\n- Vous assurez l’élaboration des budgets, assurer un suivi budgétaire avec un volet prospectif annuel et mettez en place une planification financière pluriannuelle\n- Vous assurez la facturation et le reporting à l’Etat\n- Vous assurez la gestion des liquidités (avances de l’Etat, emprunts bancaires)\n- Vous assurez les liens avec les instances de contrôle\n- Vous assurez la mise en place et l’actualisation du système de contrôle interne (matrices des risques liées à l’activité de l’entité, fiches de risques, contrôles, documentation)\n- Vous contribuez à la prise de décisions stratégiques de l'établissement\n- Vous assurez la coordination des activités avec les autres entités et les domaines\n- Vous entretenez et développez de bons rapports avec les partenaires internes et externes\n\n## Votre profil\n\n- Master universitaire en économie d’entreprise option finance ou titre jugé équivalent\n- Formation en management\n- Expérience de 10 ans dans une fonction similaire ou jugée utile au poste dont une partie dans la conduite d’équipe\n- Excellentes connaissances dans la gestion budgétaire et comptable\n- Connaissances du tissu économique et politique local, un atout\n- Intérêt pour le domaine de la migration\n\n## Ce que l’EVAM vous propose\n\n- Un environnement de travail engagé\n- Une politique de télétravail\n- 6 semaines de vacances (7 dès 50 ans)\n- De très bonnes prestations sociales\n- Des projets porteurs de sens dans un contexte interculturel stimulant\n\n## Le processus de recrutement en 3 étapes :\n\n1. Entretien avec le comité de sélection composé de 4 personnes courant Janvier 2027.\n2. Une demi-journée d'assessment\n3. Entretien de retour d'assessment\n\n*À l’issue du processus : demande d’un extrait du casier judiciaire, extrait spécial et attestation de l’office des poursuites (documents vierges requis).*\n\n*Vous vous reconnaissez dans cette mission ? Nous avons hâte de découvrir votre candidature et de construire ensemble un avenir solidaire.*\n\nToutes les candidatures sont traitées directement par notre équipe Recrutement. Nous ne collaborons pas avec des cabinets ou agences de recrutement pour ce poste.",
-      "descriptionByLocale": {
-        "it": "EVAM (Etablissement vaudois de l'accueil des migrants) è un giocatore importante nel servizio pubblico voodoo. Con oltre 1.000 dipendenti e un bilancio annuale di 360 milioni di franchi, accogliamo, sosteniamo e integramo i migranti nel cantone di Vaud.\n\nOgni giorno, i nostri team lavorano con apertura e responsabilità per affrontare questioni sociali chiave. Unire EVAM significa mettere le proprie competenze al servizio di una missione umana e di pubblica utilità, in un ambiente professionale stimolante, diversificato e in continua evoluzione.\n\nNell'ambito di una ristrutturazione, ne reclutiamo uno: Capo dell'ente finanziario (100%) - CDI\n\nClasse di insalata: 12 *(Questa scala si riferisce a prerequisiti convalidati, in mancanza di quale la classificazione è a livello di grado -1) *\n\nLuogo: Losanna Entrata in ufficio: appena possibile\n\n## Cosa porti alla nostra missione\n\nSi tratta di visione strategica, rigore finanziario e leadership unificante. Con un eccellente spirito di analisi e una grande facilità relazionale, si può evolvere in un ambiente istituzionale complesso e accompagnare il cambiamento. Il tuo senso di responsabilità e impegno per il servizio pubblico ti permettono di mettere le tue competenze al servizio di una missione significativa.\n\n## Le vostre missioni chiave\n\n- Si organizza e gestisce l'ente Finance e i suoi 16 dipendenti.\n- Partecipate a e/o progetti di riferimento relativi all'ente\n- Garantisci la conservazione dei conti (conti operativi, conti di investimento)\n- Lei è responsabile per lo sviluppo del bilancio, il monitoraggio del bilancio con una componente annua previsionale e la pianificazione finanziaria pluriennale\n- Garantisci la fatturazione e la segnalazione allo stato\n- Sei responsabile della gestione dei contanti (avanti statali, prestiti bancari)\n- Garantisci collegamenti con i corpi di controllo\n- Assicura l'implementazione e l'aggiornamento del sistema di controllo interno (matrici a rischio relative all'attività dell'entità, fogli di rischio, controlli, documentazione)\n- Contribuisci alle decisioni strategiche dell'istituzione\n- Assicurate il coordinamento delle attività con altre entità e aree\n- Mantenere e sviluppare buone relazioni con partner interni ed esterni\n\n## Il tuo profilo\n\n- Master universitario in Economia aziendale opzione finanza o titolo ritenuto equivalente\n- Formazione manageriale\n- Esperienza di 10 anni in una posizione utile simile o considerata, inclusa la parte nella condotta di squadra\n- Conoscenza eccellente nella gestione del bilancio e della contabilità\n- Conoscenza del tessuto economico e politico locale, un asset\n- Interessi nella migrazione\n\n## Cosa propone EVAM\n\n- Un ambiente di lavoro impegnato\n- Politica dei trasporti\n- 6 settimane di vacanza (7 da 50 anni)\n- Benefici sociali\n- Progetti significativi in un contesto interculturale stimolante\n\n## Il processo di reclutamento a tre fasi:\n\n1. Intervista al comitato di selezione composto da 4 persone durante il gennaio 2027.\n2. Mezza giornata di valutazione\n3. Intervista al ritorno di valutazione\n\n*Alla fine del processo: richiedere un estratto dal registro penale, estratto speciale e certificato dall'ufficio per l'accusa (documenti non documentati richiesti). *\n\nTi riconosci in questa missione? Non vediamo l'ora di scoprire la vostra candidatura e costruire insieme un futuro solidale. *\n\nTutte le applicazioni vengono elaborate direttamente dal nostro team di reclutamento. Non collaboriamo con aziende di reclutamento o agenzie per questa posizione.",
-        "en": "EVAM (Etablissement vaudois de l'accueil des migrants) is a major player in the voodoo public service. With more than 1,000 employees and an annual budget of 360 million francs, we welcome, support and integrate migrants in the canton of Vaud.\n\nEvery day, our teams work with openness and responsibility to address key social issues. Joining EVAM means putting its skills at the service of a human mission and of public utility, in a stimulating, diversified and constantly evolving professional environment.\n\nAs part of a restructuring, we recruit one: Head of the Finance entity (100%) - CDI\n\nSalary class: 12 *(This scale refers to validated prerequisites, failing which the classification is at grade level -1) *\n\nPlace : Lausanne Entry into office : As soon as possible\n\n## What you bring to our mission\n\nYou're all about strategic vision, financial rigour and unifying leadership. With an excellent spirit of analysis and great relational ease, you can evolve in a complex institutional environment and accompany change. Your sense of responsibility and commitment to public service allow you to put your expertise at the service of a meaningful mission.\n\n## Your key missions\n\n- You organize and manage the Finance entity and its 16 employees.\n- You participate in and/or lead projects related to the entity\n- You ensure the keeping of accounts (operating accounts, investment accounts)\n- You are responsible for budget development, budget monitoring with an annual forward-looking component, and multi-year financial planning\n- You ensure invoicing and reporting to the state\n- You are responsible for cash management (state advances, bank loans)\n- You ensure links with control bodies\n- You ensure the implementation and updating of the internal control system (risk matrixes related to entity activity, risk sheets, controls, documentation)\n- You contribute to the institution's strategic decisions\n- You ensure coordination of activities with other entities and areas\n- You maintain and develop good relationships with internal and external partners\n\n## Your profile\n\n- University Master in Business Economics option finance or title deemed equivalent\n- Management training\n- 10-year experience in a similar or deemed useful position, including part in team conduct\n- Excellent knowledge in budgetary and accounting management\n- Knowledge of the local economic and political fabric, an asset\n- Interest in migration\n\n## What EVAM proposes\n\n- A committed working environment\n- Telework policy\n- 6 weeks of holiday (7 from 50 years)\n- Very good social benefits\n- Meaningful projects in a stimulating intercultural context\n\n## The three-step recruitment process:\n\n1. Interview with the selection committee composed of 4 people during January 2027.\n2. Half a day of assessment\n3. Assessment return interview\n\n*At the end of the process: request for an extract from the criminal record, special extract and certificate from the prosecution office (undocumented documents required). *\n\nDo you recognize yourself in this mission? We look forward to discovering your candidacy and building together a solidarity future. *\n\nAll applications are processed directly by our Recruitment team. We do not collaborate with recruitment firms or agencies for this position.",
-        "de": "EVAM (Etablissement vaudois de l'accueil des migrants) ist ein wichtiger Akteur im öffentlichen Voodoo-Dienst. Mit mehr als 1.000 Mitarbeitern und einem Jahresbudget von 360 Millionen Franken begrüßen, unterstützen und integrieren wir Migranten im Kanton Waadt.\n\nJeden Tag arbeiten unsere Teams mit Offenheit und Verantwortung, um wichtige soziale Probleme anzugehen. Der Beitritt zu EVAM bedeutet, seine Fähigkeiten in den Dienst einer menschlichen Mission und des öffentlichen Nutzens in einem anregenden, diversifizierten und sich ständig weiterentwickelnden beruflichen Umfeld zu stellen.\n\nIm Rahmen einer Restrukturierung rekrutieren wir einen: Head of the Finance Entity (100%) - CDI\n\nGehaltsklasse: 12 *(Diese Skala bezieht sich auf validierte Voraussetzungen, andernfalls ist die Einstufung in die Besoldungsgruppe -1) *\n\nOrt : Lausanne Amtsantritt : So schnell wie möglich\n\n## Was Sie zu unserer Mission bringen\n\nSie sind alles über strategische Vision, finanzielle Strenge und vereinen Führung. Mit einem exzellenten Analysegeist und großer Beziehungsfreiheit können Sie sich in einem komplexen institutionellen Umfeld entwickeln und Veränderungen begleiten. Ihr Verantwortungsbewusstsein und Ihr Engagement für den öffentlichen Dienst ermöglichen es Ihnen, Ihr Fachwissen in den Dienst einer sinnvollen Mission zu stellen.\n\n## Ihre wichtigsten Missionen\n\n- Sie organisieren und verwalten das Finanzunternehmen und seine 16 Mitarbeiter.\n- Sie beteiligen sich an und / oder führen Projekte im Zusammenhang mit dem Unternehmen\n- Sie gewährleisten die Führung von Konten (Betriebskonten, Anlagekonten)\n- Sie sind verantwortlich für die Budgetentwicklung, die Budgetüberwachung mit einer jährlichen zukunftsweisenden Komponente und die mehrjährige Finanzplanung\n- Sie gewährleisten die Rechnungsstellung und die Berichterstattung an den Staat\n- Sie sind verantwortlich für das Cash Management (Staatsvorschüsse, Bankkredite)\n- Sie stellen Verbindungen zu Kontrollstellen sicher\n- Sie sorgen für die Implementierung und Aktualisierung des internen Kontrollsystems (Risikomatrizen im Zusammenhang mit der Unternehmenstätigkeit, Risikoblätter, Kontrollen, Dokumentation)\n- Sie tragen zu den strategischen Entscheidungen der Institution bei\n- Sie gewährleisten die Koordination der Aktivitäten mit anderen Entitäten und Bereichen\n- Sie pflegen und entwickeln gute Beziehungen zu internen und externen Partnern\n\n## Dein Profil\n\n- University Master in Business Economics Option Finanzierung oder Titel als gleichwertig angesehen\n- Managementschulung\n- 10-jährige Erfahrung in einer ähnlichen oder als nützlich erachteten Position, einschließlich eines Teils des Teamverhaltens\n- Ausgezeichnete Kenntnisse im Haushalts- und Rechnungswesen\n- Kenntnisse des lokalen wirtschaftlichen und politischen Gefüges, ein Asset\n- Interesse an Migration\n\n## Was EVAM vorschlägt\n\n- Ein engagiertes Arbeitsumfeld\n- Telearbeitspolitik\n- 6 Wochen Urlaub (7 von 50 Jahren)\n- Sehr gute Sozialleistungen\n- Sinnvolle Projekte in einem stimulierenden interkulturellen Kontext\n\n## Der dreistufige Rekrutierungsprozess:\n\n1. Interview mit dem Auswahlkomitee, das im Januar 2027 aus 4 Personen besteht.\n2. Ein halber Tag Bewertung\n3. Bewertungsrückkehrinterview\n\n*Am Ende des Prozesses: Antrag auf Auszug aus dem Strafregister, Sonderauszug und Bescheinigung der Staatsanwaltschaft (undokumentierte Dokumente erforderlich). *\n\nErkennst du dich selbst in dieser Mission? Wir freuen uns darauf, Ihre Kandidatur zu entdecken und gemeinsam eine solidarische Zukunft aufzubauen. *\n\nAlle Bewerbungen werden direkt von unserem Recruitment-Team bearbeitet. Wir arbeiten nicht mit Rekrutierungsfirmen oder Agenturen für diese Position zusammen.",
-        "fr": "L'EVAM (Établissement vaudois de l'accueil des migrants) est un acteur majeur du service public vaudois. Avec plus de 1'000 collaboratrices et collaborateurs engagés et un budget annuel de 360 millions de francs, nous assurons l'accueil, l'accompagnement et l'intégration des personnes migrantes dans le canton de Vaud.\n\nChaque jour, nos équipes œuvrent avec ouverture et responsabilité pour répondre à des enjeux sociaux essentiels. Rejoindre l'EVAM, c'est mettre ses compétences au service d'une mission humaine et d'utilité publique, dans un environnement professionnel stimulant, diversifié et en constante évolution.\n\nDans le cadre d'une restructuration, nous recrutons un·e : Responsable de l'entité Finances (100%) - CDI\n\nClasse salariale : 12 *(ce barème s’entend à prérequis validés, à défaut desquels l’enclassement se fait à hauteur de classe -1)*\n\nLieu : Lausanne Entrée en fonction : Dès que possible\n\n## Ce que vous apportez à notre mission\n\nVous alliez vision stratégique, rigueur financière et leadership fédérateur. Doté·e d’un excellent esprit d’analyse et d’une grande aisance relationnelle, vous savez évoluer dans un environnement institutionnel complexe et accompagner le changement. Votre sens des responsabilités et votre engagement pour le service public vous permettent de mettre votre expertise au service d’une mission porteuse de sens.\n\n## Vos missions clés\n\n- Vous organisez et gérez l'entité Finances et ses 16 collaborateurs.trices\n- Vous participez et/ou pilotez les les projets liés à l'entité\n- Vous assurez la tenue de la comptabilité (comptes d’exploitation, comptes d’investissement)\n- Vous assurez l’élaboration des budgets, assurer un suivi budgétaire avec un volet prospectif annuel et mettez en place une planification financière pluriannuelle\n- Vous assurez la facturation et le reporting à l’Etat\n- Vous assurez la gestion des liquidités (avances de l’Etat, emprunts bancaires)\n- Vous assurez les liens avec les instances de contrôle\n- Vous assurez la mise en place et l’actualisation du système de contrôle interne (matrices des risques liées à l’activité de l’entité, fiches de risques, contrôles, documentation)\n- Vous contribuez à la prise de décisions stratégiques de l'établissement\n- Vous assurez la coordination des activités avec les autres entités et les domaines\n- Vous entretenez et développez de bons rapports avec les partenaires internes et externes\n\n## Votre profil\n\n- Master universitaire en économie d’entreprise option finance ou titre jugé équivalent\n- Formation en management\n- Expérience de 10 ans dans une fonction similaire ou jugée utile au poste dont une partie dans la conduite d’équipe\n- Excellentes connaissances dans la gestion budgétaire et comptable\n- Connaissances du tissu économique et politique local, un atout\n- Intérêt pour le domaine de la migration\n\n## Ce que l’EVAM vous propose\n\n- Un environnement de travail engagé\n- Une politique de télétravail\n- 6 semaines de vacances (7 dès 50 ans)\n- De très bonnes prestations sociales\n- Des projets porteurs de sens dans un contexte interculturel stimulant\n\n## Le processus de recrutement en 3 étapes :\n\n1. Entretien avec le comité de sélection composé de 4 personnes courant Janvier 2027.\n2. Une demi-journée d'assessment\n3. Entretien de retour d'assessment\n\n*À l’issue du processus : demande d’un extrait du casier judiciaire, extrait spécial et attestation de l’office des poursuites (documents vierges requis).*\n\n*Vous vous reconnaissez dans cette mission ? Nous avons hâte de découvrir votre candidature et de construire ensemble un avenir solidaire.*\n\nToutes les candidatures sont traitées directement par notre équipe Recrutement. Nous ne collaborons pas avec des cabinets ou agences de recrutement pour ce poste."
-      },
-      "location": "Lausanne",
-      "streetAddress": "Rte de Chavannes 31",
-      "postalCode": "1003",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "canton": "VD",
-      "country": "CH",
-      "url": "https://emploi.evam.ch/jobs/8706615-responsable-de-l-entite-finances-100-cdi",
-      "source": "EVAM Dedicated Parser",
-      "sourceLang": "fr",
-      "datePosted": "2026-11-11T18:46:00+01:00",
-      "postedDate": "2026-11-11T18:46:00+01:00",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-04T09:40:48.347Z",
-      "category": "Finanza",
-      "experienceLevel": "senior",
-      "sector": "Amministrazione Pubblica",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "contractType": "permanent",
-      "currency": "CHF",
-      "hiringOrganizationName": "EVAM",
-      "previousSlugs": [
-        "responsable-de-l-entite-finances-100-cdi-evam-vaud-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-de-l-entite-finances-100-cdi-evam-vaud-ch"
-        ],
-        "en": [
-          "responsable-de-l-entite-finances-100-cdi-evam-vaud-ch"
-        ],
-        "de": [
-          "responsable-de-l-entite-finances-100-cdi-evam-vaud-ch"
-        ],
-        "fr": [
-          "responsable-de-l-entite-finances-100-cdi-evam-vaud-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T09:28:14.833Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
-          "unitText": "YEAR"
-        }
-      },
-      "applyUrl": "https://emploi.evam.ch/jobs/8706615-responsable-de-l-entite-finances-100-cdi",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T09:40:48.347Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:24:10.376Z"
     }
   ]
 }

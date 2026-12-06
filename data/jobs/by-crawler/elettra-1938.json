@@ -1,13 +1,13 @@
 {
   "crawlerKey": "elettra-1938",
-  "assembledAt": "2026-12-06T14:25:47.350Z",
-  "runId": "47571871035",
+  "assembledAt": "2026-12-06T21:32:28.748Z",
+  "runId": "47703029625",
   "jobs": [
     {
       "id": "elettra-1938-b734b498aa38",
-      "slug": "hw-engineer-elettra-1938-sede-stabio-svizzera",
+      "slug": "hw-engineer-elettra-1938-ch",
       "slugByLocale": {
-        "it": "hw-engineer-elettra-1938-sede-stabio-svizzera",
+        "it": "hw-engineer-elettra-1938-ch",
         "en": "h-engine-elettra-1938-sede-stabio-svizzera",
         "de": "hw-ingenieur-elettra-1938-sede-stabio-svizzera",
         "fr": "hw-ingenieur-elettra-1938-sede-stabio-svizzera"
@@ -34,7 +34,7 @@
       "url": "https://inrecruiting.intervieweb.it/fiammcomponents/jobs/hw-engineer-740162/it/",
       "source": "Elettra 1938 Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T22:24:42.269Z",
+      "crawledAt": "2026-12-06T21:32:21.110Z",
       "addressLocality": "Sede Stabio Svizzera",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -53,10 +53,10 @@
       "applyUrl": "https://inrecruiting.intervieweb.it/fiammcomponents/jobs/hw-engineer-740162/it/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "hw-engineer-elettra-1938-ch"
-      ],
       "previousSlugsByLocale": {
+        "it": [
+          "hw-engineer-elettra-1938-sede-stabio-svizzera"
+        ],
         "en": [
           "hw-engineer-elettra-1938-ch"
         ],
@@ -65,11 +65,12 @@
         ],
         "fr": [
           "hw-engineer-elettra-1938-ch"
-        ],
-        "it": [
-          "hw-engineer-elettra-1938-ch"
         ]
       },
+      "previousSlugs": [
+        "hw-engineer-elettra-1938-ch",
+        "hw-engineer-elettra-1938-sede-stabio-svizzera"
+      ],
       "firstSeenAt": "2026-11-17T09:19:51.821Z",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -86,7 +87,7 @@
       },
       "streetAddress": "Sede Stabio Svizzera",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:24:42.269Z",
+      "validThrough": "2027-02-15T21:32:21.110Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "imerys",
   "label": "Imerys",
-  "generatedAt": "2026-12-05T22:24:07.904Z",
+  "generatedAt": "2026-12-06T21:30:45.863Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0",
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110",
   "workdayRateLimit": {
     "tenant": "https://imerys.wd3.myworkdayjobs.com/wday/cxs/imerys/IMERYS-Careers",
     "firstRateLimitedAt": "2026-11-27T21:34:23.212Z",
     "lastRateLimitedAt": "2026-12-05T22:24:07.915Z",
     "consecutiveRuns": 6,
     "nextAttemptAfter": "2026-12-06T22:24:07.915Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
