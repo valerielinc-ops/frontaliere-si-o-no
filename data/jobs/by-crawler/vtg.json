@@ -1088,7 +1088,7 @@
       "slugByLocale": {
         "it": "elettricista-per-veicoli-blindati-swiss-armed-forces-vtg-hinwil",
         "en": "armored-vehicle-electrician-swiss-armed-forces-vtg-hinwil",
-        "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a",
+        "de": "panzerelektriker-in-swiss-armed-forces-vtg-hinwil",
         "fr": "electricien-ne-pour-vehicules-blindes-swiss-armed-forces-vtg-hinwil"
       },
       "sourceLang": "de",
@@ -1105,7 +1105,7 @@
           "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
         ],
         "de": [
-          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil"
+          "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
         ],
         "fr": [
           "panzerelektriker-in-swiss-armed-forces-vtg-hinwil-j47x9a"
@@ -8431,7 +8431,7 @@
       "slugByLocale": {
         "it": "apparecchio-merchant-efz-swiss-armed-forces-vtg-bern",
         "en": "apprentice-merchant-efz-swiss-armed-forces-vtg-bern-44680f",
-        "de": "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern-bdeofn",
+        "de": "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern",
         "fr": "apprentissage-merchant-efz-swiss-armed-forces-vtg-bern-44680f"
       },
       "titleByLocale": {
@@ -8473,14 +8473,14 @@
       "sourceIdentity": "url:https://jobs.admin.ch/offene-stellen/lernende-r-kaufmann-frau-efz/d6965a83-a611-452f-9068-37f9753ddd70",
       "previousSlugsByLocale": {
         "de": [
-          "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern"
+          "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern-bdeofn"
         ]
       },
-      "previousSlugs": [
-        "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern"
-      ],
       "salaryMin": 57500,
-      "salaryMax": 87000
+      "salaryMax": 87000,
+      "previousSlugs": [
+        "lernende-r-kaufmann-frau-efz-swiss-armed-forces-vtg-bern-bdeofn"
+      ]
     },
     {
       "id": "company-b1yojb",

@@ -1838,7 +1838,7 @@
         "it": "assistente-contabile-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "en": "accounting-assistant-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
         "de": "assistent-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne",
-        "fr": "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
+        "fr": "assistant-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
       },
       "company": "État de Vaud (Administration cantonale vaudoise)",
       "companyKey": "etat-de-vaud",
@@ -1883,15 +1883,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne",
-        "assistant-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+        "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
         ],
         "fr": [
-          "assistant-e-en-gestion-comptable-etat-de-vaud-administration-cantonale-vaudoise-lausanne"
+          "assistant-e-en-gestion-comptable-etat-de-vaud-lausanne"
         ]
       },
       "firstSeenAt": "2026-07-05T11:43:20.041Z",

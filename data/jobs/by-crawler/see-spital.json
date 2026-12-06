@@ -3418,7 +3418,7 @@
       "slugByLocale": {
         "it": "specialista-del-reclutamento-hr-see-spital-horgen",
         "en": "hr-recruitment-specialist-see-spital-horgen",
-        "de": "hr-rekrutierungsspezialist-in-see-spital-ch",
+        "de": "hr-rekrutierungsspezialist-in-see-spital-horgen",
         "fr": "specialiste-du-recrutement-rh-see-spital-horgen"
       },
       "company": "See-Spital",
@@ -3477,7 +3477,7 @@
           "hr-rekrutierungsspezialist-in-see-spital-horgen"
         ],
         "de": [
-          "hr-rekrutierungsspezialist-in-see-spital-horgen"
+          "hr-rekrutierungsspezialist-in-see-spital-ch"
         ],
         "fr": [
           "hr-rekrutierungsspezialist-in-see-spital-horgen"
@@ -4124,7 +4124,7 @@
       "slugByLocale": {
         "it": "consulente-hr-see-spital-horgen",
         "en": "hr-consultant-see-spital-horgen",
-        "de": "hr-berater-in-see-spital-ch",
+        "de": "hr-berater-in-see-spital-horgen",
         "fr": "conseiller-conseillere-rh-see-spital-horgen"
       },
       "company": "See-Spital",
@@ -4171,8 +4171,7 @@
       "department": "See-Spital",
       "contractDuration": "permanent",
       "previousSlugs": [
-        "hr-berater-in-see-spital-ch",
-        "hr-berater-in-see-spital-horgen"
+        "hr-berater-in-see-spital-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4182,7 +4181,7 @@
           "hr-berater-in-see-spital-ch"
         ],
         "de": [
-          "hr-berater-in-see-spital-horgen"
+          "hr-berater-in-see-spital-ch"
         ],
         "fr": [
           "hr-berater-in-see-spital-ch"

@@ -893,9 +893,9 @@
     },
     {
       "id": "equans-cf9508245ca2",
-      "slug": "responsabile-servizio-idraulica-equans-switzerland-luzern-990a38e4e3",
+      "slug": "responsabile-servizio-idraulica-equans-switzerland-luzern",
       "slugByLocale": {
-        "it": "responsabile-servizio-idraulica-equans-switzerland-luzern-990a38e4e3",
+        "it": "responsabile-servizio-idraulica-equans-switzerland-luzern",
         "en": "service-manager-plumbing-equans-switzerland-luzern",
         "de": "serviceleiter-in-sanitar-equans-luzern",
         "fr": "responsable-de-service-sanitaire-equans-switzerland-luzern"
@@ -945,12 +945,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "serviceleiter-in-sanitar-equans-luzern",
-        "responsabile-servizio-idraulica-equans-switzerland-luzern"
+        "responsabile-servizio-idraulica-equans-switzerland-luzern-990a38e4e3"
       ],
       "previousSlugsByLocale": {
         "it": [
           "serviceleiter-in-sanitar-equans-luzern",
-          "responsabile-servizio-idraulica-equans-switzerland-luzern"
+          "responsabile-servizio-idraulica-equans-switzerland-luzern-990a38e4e3"
         ]
       },
       "firstSeenAt": "2026-08-27T19:57:22.316Z",
@@ -1524,9 +1524,9 @@
     },
     {
       "id": "equans-44edef5d2df3",
-      "slug": "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau-d3d2762874",
+      "slug": "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau",
       "slugByLocale": {
-        "it": "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau-d3d2762874",
+        "it": "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau",
         "en": "service-technician-climate-cold-equans-switzerland-aarau",
         "de": "servicetechniker-in-klima-kalte-equans-aarau",
         "fr": "technicien-des-services-climat-cold-equans-switzerland-aarau"
@@ -1576,12 +1576,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "servicetechniker-in-klima-kalte-equans-aarau",
-        "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau"
+        "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau-d3d2762874"
       ],
       "previousSlugsByLocale": {
         "it": [
           "servicetechniker-in-klima-kalte-equans-aarau",
-          "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau"
+          "tecnico-di-servizio-clima-freddo-equans-switzerland-aarau-d3d2762874"
         ]
       },
       "firstSeenAt": "2026-09-09T23:03:40.014Z",
@@ -1961,7 +1961,7 @@
       "slugByLocale": {
         "it": "persona-tuttofare-equans-switzerland-zug",
         "en": "all-rounder-equans-switzerland-zug",
-        "de": "allrounder-in-equans-zug",
+        "de": "allrounder-in-equans-switzerland-zug",
         "fr": "polyvalent-e-equans-switzerland-zug"
       },
       "company": "Equans Switzerland",
@@ -2008,7 +2008,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "allrounder-in-equans-switzerland-zug",
         "allrounder-in-equans-zug"
       ],
       "previousSlugsByLocale": {
@@ -2016,7 +2015,7 @@
           "allrounder-in-equans-zug"
         ],
         "de": [
-          "allrounder-in-equans-switzerland-zug"
+          "allrounder-in-equans-zug"
         ]
       },
       "firstSeenAt": "2026-10-01T09:13:44.427Z",
@@ -4186,9 +4185,9 @@
     },
     {
       "id": "equans-f4e2e444f156",
-      "slug": "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur-4748af85ff",
+      "slug": "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur",
       "slugByLocale": {
-        "it": "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur-4748af85ff",
+        "it": "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur",
         "en": "refrigeration-system-installer-equans-switzerland-chur",
         "de": "kaltesystemmonteur-in-equans-chur",
         "fr": "installation-du-systeme-de-refrigeration-equans-switzerland-chur"
@@ -4238,7 +4237,6 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "kaltesystemmonteur-in-equans-chur",
-        "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur",
         "kaltesystemmonteur-in-equans-switzerland-chur",
         "allrounder-equans-switzerland-chur",
         "tout-autour-dans-equans-switzerland-chur",
@@ -4259,11 +4257,11 @@
         "allrounder-in-equans-chur",
         "technische-r-hauswart-in-equans-chur",
         "tecnica-r-housekeeper-in-equans-switzerland-chur",
-        "technique-equans-switzerland-chur-7af59e26"
+        "technique-equans-switzerland-chur-7af59e26",
+        "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur-4748af85ff"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "tout-autour-dans-equans-switzerland-chur",
           "allrounder-in-equans-switzerland-chur",
           "allrounder-in-equans-chur-landquart-sargans",
           "all-rounder-equans-switzerland-chur-landquart-sargans",
@@ -4280,9 +4278,9 @@
           "technical-r-housekeeper-in-equans-switzerland-chur-2682a8f2",
           "allrounder-in-equans-chur",
           "kaltesystemmonteur-in-equans-chur",
-          "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur",
           "kaltesystemmonteur-in-equans-switzerland-chur",
-          "allrounder-equans-switzerland-chur"
+          "allrounder-equans-switzerland-chur",
+          "installatore-di-sistema-di-refrigerazione-equans-switzerland-chur-4748af85ff"
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:14.864Z",
@@ -6368,9 +6366,9 @@
     },
     {
       "id": "equans-ae748291cf41",
-      "slug": "responsabile-di-progetto-elektro-equans-switzerland-zurich-e7e7c8c7df",
+      "slug": "responsabile-di-progetto-elektro-equans-switzerland-zurich",
       "slugByLocale": {
-        "it": "responsabile-di-progetto-elektro-equans-switzerland-zurich-e7e7c8c7df",
+        "it": "responsabile-di-progetto-elektro-equans-switzerland-zurich",
         "en": "projektleiter-in-elektro-equans-zurich",
         "de": "projektleiter-in-elektro-equans-zurich",
         "fr": "projektleiter-in-elektro-equans-zurich"
@@ -6422,12 +6420,12 @@
         "project-manager-elektro-equans-switzerland-zurich",
         "chef-de-projet-elektro-equans-switzerland-zurich",
         "projektleiter-in-elektro-equans-zurich",
-        "responsabile-di-progetto-elektro-equans-switzerland-zurich"
+        "responsabile-di-progetto-elektro-equans-switzerland-zurich-e7e7c8c7df"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-in-elektro-equans-zurich",
-          "responsabile-di-progetto-elektro-equans-switzerland-zurich"
+          "responsabile-di-progetto-elektro-equans-switzerland-zurich-e7e7c8c7df"
         ],
         "en": [
           "project-manager-elektro-equans-switzerland-zurich"
@@ -7186,9 +7184,9 @@
     },
     {
       "id": "equans-4e79177920b3",
-      "slug": "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern-ac8c6fd98e",
+      "slug": "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern",
       "slugByLocale": {
-        "it": "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern-ac8c6fd98e",
+        "it": "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern",
         "en": "project-manager-heating-equans-switzerland-bern",
         "de": "projektleiter-heizung-equans-bern",
         "fr": "chef-de-projet-chauffage-equans-switzerland-bern"
@@ -7238,12 +7236,12 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "projektleiter-heizung-equans-bern",
-        "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern"
+        "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern-ac8c6fd98e"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-heizung-equans-bern",
-          "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern"
+          "riscaldamento-del-direttore-del-progetto-equans-switzerland-bern-ac8c6fd98e"
         ]
       },
       "firstSeenAt": "2026-08-27T19:57:22.153Z",
@@ -7590,7 +7588,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-olten",
         "en": "electrician-equans-switzerland-olten",
-        "de": "elektroinstallateur-in-equans-olten",
+        "de": "elektroinstallateur-in-equans-switzerland-olten",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-olten"
       },
       "company": "Equans Switzerland",
@@ -7648,7 +7646,7 @@
           "elektroinstallateur-in-equans-switzerland-olten"
         ],
         "de": [
-          "elektroinstallateur-in-equans-switzerland-olten"
+          "elektroinstallateur-in-equans-olten"
         ],
         "fr": [
           "elektroinstallateur-in-equans-switzerland-olten"
@@ -7689,7 +7687,7 @@
       "slugByLocale": {
         "it": "installatore-trice-elettrico-a-in-equans-switzerland-aarau",
         "en": "electrician-equans-switzerland-aarau",
-        "de": "elektroinstallateur-in-equans-aarau",
+        "de": "elektroinstallateur-in-equans-switzerland-aarau",
         "fr": "installateur-trice-electricien-ne-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -7747,7 +7745,7 @@
           "elektroinstallateur-in-equans-switzerland-aarau"
         ],
         "de": [
-          "elektroinstallateur-in-equans-switzerland-aarau"
+          "elektroinstallateur-in-equans-aarau"
         ],
         "fr": [
           "elektroinstallateur-in-equans-switzerland-aarau"
@@ -8593,11 +8591,11 @@
     },
     {
       "id": "equans-d321670bcf06",
-      "slug": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-d954245421",
+      "slug": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau",
       "slugByLocale": {
-        "it": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-d954245421",
+        "it": "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau",
         "en": "service-assembler-elektro-industrie-mittelland-equans-switzerland-aarau",
-        "de": "servicemonteur-in-elektro-industrie-mittelland-equans-aarau",
+        "de": "servicemonteur-in-elektro-industrie-mittelland-equans-switzerland-aarau",
         "fr": "installateur-de-service-en-elektro-industrie-mittelland-equans-switzerland-aarau"
       },
       "company": "Equans Switzerland",
@@ -8645,7 +8643,6 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "servicemonteur-in-elektro-industrie-mittelland-equans-aarau",
-        "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau",
         "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-e3432c814b",
         "servicemonteur-in-elektro-industrie-mittelland-equans-aarau-94647a96",
         "servicemonteur-in-elektro-industrie-mittelland-equans-aarau-region-mittelland",
@@ -8656,12 +8653,11 @@
         "servicemonteur-in-elektro-industrie-mittelland-equans-aarau-region-mittelland-ae0tsu",
         "installateur-de-service-en-elektro-industrie-mittelland-equans-switzerland-aarau-region-mittelland",
         "installation-de-service-en-elektro-industrie-mittelland-equans-switzerland-aarau-region-mittelland",
-        "servicemonteur-in-elektro-industrie-mittelland-equans-switzerland-aarau"
+        "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-d954245421"
       ],
       "previousSlugsByLocale": {
         "it": [
           "servicemonteur-in-elektro-industrie-mittelland-equans-aarau",
-          "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau",
           "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-e3432c814b",
           "servicemonteur-in-elektro-industrie-mittelland-equans-aarau-94647a96",
           "servicemonteur-in-elektro-industrie-mittelland-equans-aarau-region-mittelland",
@@ -8671,10 +8667,11 @@
           "service-installer-in-elektro-industrie-mittelland-equans-switzerland-aarau-region-mittelland",
           "servicemonteur-in-elektro-industrie-mittelland-equans-aarau-region-mittelland-ae0tsu",
           "installateur-de-service-en-elektro-industrie-mittelland-equans-switzerland-aarau-region-mittelland",
-          "installation-de-service-en-elektro-industrie-mittelland-equans-switzerland-aarau-region-mittelland"
+          "installation-de-service-en-elektro-industrie-mittelland-equans-switzerland-aarau-region-mittelland",
+          "servizio-assemblatore-elektro-industrie-mittelland-equans-switzerland-aarau-d954245421"
         ],
         "de": [
-          "servicemonteur-in-elektro-industrie-mittelland-equans-switzerland-aarau"
+          "servicemonteur-in-elektro-industrie-mittelland-equans-aarau"
         ]
       },
       "firstSeenAt": "2026-09-01T07:41:52.565Z",

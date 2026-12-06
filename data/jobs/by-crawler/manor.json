@@ -7548,9 +7548,9 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "source": "company-website",
-      "slug": "manor-macellaio-a-70-vezia",
+      "slug": "macellaio-a-70-manor-ag-vezia",
       "slugByLocale": {
-        "it": "manor-macellaio-a-70-vezia",
+        "it": "macellaio-a-70-manor-ag-vezia",
         "en": "butcher-70-manor-ag-vezia",
         "de": "metzger-70-manor-ag-vezia",
         "fr": "boucher-70-manor-ag-vezia"
@@ -7563,12 +7563,9 @@
       },
       "sourceLang": "it",
       "id": "manor-9255302320d5",
-      "previousSlugs": [
-        "macellaio-a-70-manor-ag-vezia"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "macellaio-a-70-manor-ag-vezia"
+          "manor-macellaio-a-70-vezia"
         ]
       },
       "firstSeenAt": "2026-10-20T21:28:47.132Z",
@@ -7589,7 +7586,10 @@
       "applyUrl": "https://positions.manor.ch/job/Vezia-Macellaioa-70/1373454755/",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:48:26.257Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "manor-macellaio-a-70-vezia"
+      ]
     },
     {
       "title": "Mitarbeiter*in Verkauf 20-60%",

@@ -186,7 +186,7 @@
       "slugByLocale": {
         "it": "addetta-addetto-alle-pulizie-psychiatrie-st-gallen-wil",
         "en": "employee-employee-cleaning-psychiatrie-st-gallen-wil",
-        "de": "mitarbeiterin-mitarbeiter-reinigung-psgn-wil",
+        "de": "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil",
         "fr": "nettoyage-des-employes-psychiatrie-st-gallen-wil"
       },
       "company": "Psychiatrie St.Gallen",
@@ -245,7 +245,7 @@
           "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
         ],
         "de": [
-          "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
+          "mitarbeiterin-mitarbeiter-reinigung-psgn-wil"
         ],
         "fr": [
           "mitarbeiterin-mitarbeiter-reinigung-psychiatrie-st-gallen-wil"
@@ -436,7 +436,7 @@
       "slugByLocale": {
         "it": "medico-senior-medico-senior-psychiatrie-st-gallen-pfafers",
         "en": "senior-physician-senior-physician-psychiatrie-st-gallen-pfafers",
-        "de": "oberarztin-oberarzt-psgn-pfafers",
+        "de": "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers",
         "fr": "medecin-superieur-medecin-superieur-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -482,15 +482,14 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarztin-oberarzt-psgn-pfafers",
-        "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers"
+        "oberarztin-oberarzt-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psgn-pfafers"
         ],
         "de": [
-          "oberarztin-oberarzt-psychiatrie-st-gallen-pfafers"
+          "oberarztin-oberarzt-psgn-pfafers"
         ]
       },
       "firstSeenAt": "2026-10-29T09:23:02.355Z",
@@ -774,7 +773,7 @@
       "slugByLocale": {
         "it": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
         "en": "carpenter-carpenter-psychiatrie-st-gallen-pfafers",
-        "de": "schreinerin-schreiner-psgn-pfafers",
+        "de": "schreinerin-schreiner-psychiatrie-st-gallen-pfafers",
         "fr": "charpentier-charpentier-psychiatrie-st-gallen-pfafers"
       },
       "company": "Psychiatrie St.Gallen",
@@ -820,8 +819,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "schreinerin-schreiner-psgn-pfafers",
-        "schreinerin-schreiner-psychiatrie-st-gallen-pfafers"
+        "schreinerin-schreiner-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -831,7 +829,7 @@
           "schreinerin-schreiner-psgn-pfafers"
         ],
         "de": [
-          "schreinerin-schreiner-psychiatrie-st-gallen-pfafers"
+          "schreinerin-schreiner-psgn-pfafers"
         ],
         "fr": [
           "schreinerin-schreiner-psgn-pfafers"
