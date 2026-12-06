@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ti-1548",
+      "sourceKey": "TI",
+      "sourceRecordId": "1548",
+      "canton": "Ticino",
+      "platePrefix": "TI",
+      "plateNumber": "976",
+      "normalizedPlate": "TI976",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 13600,
+      "startingPriceChf": 3000,
+      "bidCount": 11,
+      "minimumIncrementChf": 100,
+      "endsAt": "2026-12-06T19:00:00.000Z",
+      "closedAt": "2026-12-06T19:00:00.000Z",
+      "officialAuctionUrl": "https://www.carieauktion.ti.ch/ecari-auktion/",
+      "officialDetailUrl": "https://www.carieauktion.ti.ch/ecari-auktion/ui/app/details/app?id=1548",
+      "sourceFetchedAt": "2026-12-06T17:47:06.475Z",
+      "lastVerifiedAt": "2026-12-06T17:47:06.475Z",
+      "firstSeenAt": "2026-11-25T23:47:05.590Z",
+      "lastSeenAt": "2026-12-06T17:47:06.475Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "ee8a8790a91c"
+    }
+  ]
+}
