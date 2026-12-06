@@ -96,21 +96,65 @@ export function rankContentDestinations(match, { title = '', excerpt = '', body 
   return [...scores].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id, score]) => ({ id, score }));
 }
 
-/** Sentence (stripped text) that contains [start, end): boundaries are `.!?` before a space/end, `;` and newlines. */
-export function sentenceAt(text, start, end) {
-  let a = start;
-  while (a > 0 && !(/[;\n]/u.test(text[a - 1]) || endsSentenceBefore(text, a))) a -= 1;
-  const rel = text.slice(end).search(/[.!?][)"»”’']*(?=\s|$)|[;\n]/u);
-  return text.slice(a, rel < 0 ? text.length : end + rel);
+// These forms introduce an example or clarification, so a capitalized noun can
+// follow them in the same sentence (e.g. «z. B. Lebenshaltungskosten»).
+const INTRODUCING_ABBREVIATION = {
+  it: /(?:^|[^\p{L}\p{M}\p{N}])(?:ad[^\S\r\n]+es|p\.[^\S\r\n]*es)\.$/iu,
+  en: /(?:^|[^\p{L}\p{M}\p{N}])(?:e\.[^\S\r\n]*g|i\.[^\S\r\n]*e)\.$/iu,
+  de: /(?:^|[^\p{L}\p{M}\p{N}])(?:z\.[^\S\r\n]*b|d\.[^\S\r\n]*h)\.$/iu,
+  fr: /(?:^|[^\p{L}\p{M}\p{N}])p\.[^\S\r\n]*ex\.$/iu,
+};
+// A list ending can also close the sentence. Require a lowercase continuation.
+const LIST_ABBREVIATION = {
+  it: /(?:^|[^\p{L}\p{M}\p{N}])(?:ecc|etc)\.$/iu,
+  en: /(?:^|[^\p{L}\p{M}\p{N}])etc\.$/iu,
+  de: /(?:^|[^\p{L}\p{M}\p{N}])usw\.$/iu,
+  fr: /(?:^|[^\p{L}\p{M}\p{N}])etc\.$/iu,
+};
+
+function isAbbreviationPeriod(text, period, after, locale) {
+  const introducing = INTRODUCING_ABBREVIATION[locale];
+  if (!introducing) return false;
+  const before = text.slice(0, period + 1);
+  const tail = text.slice(after);
+  if (after === period + 1) {
+    // A space inside the abbreviation can make its first dot look like an end.
+    const nextPart = tail.match(/^[^\S\r\n]+\p{L}{1,2}\./u)?.[0];
+    if (nextPart && introducing.test(before + nextPart)) return true;
+  }
+  if (introducing.test(before)) {
+    // A closing quote/parenthesis followed by a capital can end the sentence.
+    return after === period + 1
+      ? /^[^\S\r\n]*[(«“‘"']*[\p{L}\p{N}]/u.test(tail)
+      : /^[^\S\r\n]*\p{Ll}/u.test(tail);
+  }
+  return LIST_ABBREVIATION[locale].test(before) && /^[^\S\r\n]*\p{Ll}/u.test(tail);
 }
 
-// `.!?` closes a sentence also when followed by closing quotes/parentheses (`costo." Il`): walk back
-// over those closers to the punctuation, then require whitespace/end at `a`. No lookbehind (client bundle).
-function endsSentenceBefore(text, a) {
-  if (!/\s/u.test(text[a] || ' ')) return false;
-  let k = a - 1;
-  while (k >= 0 && /[)"»”’']/u.test(text[k])) k -= 1;
-  return k >= 0 && /[.!?]/u.test(text[k]);
+function isSentenceBoundary(text, punctuation, after, locale) {
+  const mark = text[punctuation];
+  if (mark === ';' || mark === '\n') return after === punctuation + 1;
+  return /[.!?]/u.test(mark || '') && /\s/u.test(text[after] || ' ')
+    && (mark !== '.' || !isAbbreviationPeriod(text, punctuation, after, locale));
+}
+
+/** Sentence (stripped text) containing [start, end), with locale-aware abbreviation handling. */
+export function sentenceAt(text, start, end, locale = 'it') {
+  let a = start;
+  for (; a > 0; a -= 1) {
+    // Closing quotes or parentheses may sit between punctuation and whitespace.
+    let punctuation = a - 1;
+    while (punctuation >= 0 && /[)"»”’']/u.test(text[punctuation])) punctuation -= 1;
+    if (isSentenceBoundary(text, punctuation, a, locale)) break;
+  }
+  const boundaries = /[.!?][)"»”’']*|[;\n]/gu;
+  boundaries.lastIndex = end;
+  for (const match of text.matchAll(boundaries)) {
+    if (isSentenceBoundary(text, match.index, match.index + match[0].length, locale)) {
+      return text.slice(a, match.index);
+    }
+  }
+  return text.slice(a);
 }
 
 // Safari/WebKit older than 16.4 throws at parse time on regex lookbehind, and this module ships in
