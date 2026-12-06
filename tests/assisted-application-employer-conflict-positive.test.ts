@@ -68,12 +68,13 @@ describe('a line the vocabulary does not know is not another employer', () => {
       postingUrl: url,
       postingMatched: true,
       pageHeading: 'Engineer',
-      pageHeadings: ['Engineer'],
+      pageHeadings: ['Engineer', 'Employer ACME', 'employer Acme', 'ACME Navigation', 'aCme navigation'],
       diagnostics,
     })).toBe('mismatch');
     expect(diagnostics.inputs.conflictLines).toEqual([
       'placement_preposition: «Siemens AG» in «Bewerbung bei Siemens AG»',
     ]);
+    expect(diagnostics.inputs.conflictHeadings).toEqual([]);
     expect(namesAnotherEmployer('Other Employer', job)).toBe(true);
     expect(namesAnotherEmployer('Acme Partners', job)).toBe(true);
   });
