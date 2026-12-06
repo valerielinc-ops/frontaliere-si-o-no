@@ -15,6 +15,7 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseDocument } from 'yaml';
 import {
   validateLoopRegistry,
 } from '../lib/loop-fleet-contract.mjs';
@@ -28,6 +29,10 @@ export const L11_PRODUCER = 'scripts/ci/record-loop-fleet-evidence.mjs';
 const LOOP_ID_RE = /^L\d+$/u;
 const LOOP_WORKFLOW_RE = /^loop-(l\d+)-.+\.ya?ml$/iu;
 const LOOP_PRODUCER_RE = /^loop-(l\d+)-.+\.mjs$/iu;
+const PRIVATE_LOOP_PUBLIC_MODES = new Map([
+  ['L8', 'status-artifact'],
+  ['L9', 'status-summary'],
+]);
 
 function finding(file, rule, message, line = 1, evidence = null) {
   return {
@@ -153,6 +158,39 @@ function requireToken(findings, file, source, token, rule, message) {
   if (index < 0) findings.push(finding(file, rule, message));
 }
 
+function auditPublicStatusWorkflow(findings, file, source, loopId, mode) {
+  const document = parseDocument(source);
+  const workflow = document.errors.length === 0 ? document.toJS() : null;
+  const job = workflow?.jobs?.status;
+  const [status, upload] = Array.isArray(job?.steps) ? job.steps : [];
+  const artifactMode = mode === 'status-artifact';
+  const onlyReadPermission = workflow?.permissions?.contents === 'read'
+    && Object.keys(workflow.permissions).length === 1;
+  const onlyStatusJob = Object.keys(workflow?.jobs ?? {}).length === 1
+    && job?.['runs-on'] === 'ubuntu-latest'
+    && !job.permissions
+    && job.steps?.length === (artifactMode ? 2 : 1);
+  const writesSummary = typeof status?.run === 'string'
+    && status.run.includes('GITHUB_STEP_SUMMARY')
+    && !status.uses;
+  const artifact = upload?.with;
+  const publishesStatusArtifact = typeof upload?.uses === 'string'
+    && /^actions\/upload-artifact@[^\s]+$/u.test(upload.uses)
+    && !upload.run
+    && artifact?.name === 'loop-l8-revenue-attribution-${{ github.run_id }}'
+    && artifact?.path === '${{ runner.temp }}/l8-public/loop-fleet-evidence.json'
+    && artifact?.['if-no-files-found'] === 'error';
+  const privateInputs = /\bsecrets\s*[.\[]|\bnode\s+scripts\/|\b(?:GH_TOKEN|FIREBASE_SERVICE_ACCOUNT_JSON)\b/u;
+  if (!onlyReadPermission || !onlyStatusJob || !writesSummary
+    || (artifactMode && !publishesStatusArtifact) || privateInputs.test(source)) {
+    findings.push(finding(
+      file,
+      'loop-registry.public-status-binding',
+      `${loopId} workflow must publish only its declared ${mode} with read-only permissions and without private producers or credentials`,
+    ));
+  }
+}
+
 function declaredActionClasses(registry) {
   return new Set(registry.loops.flatMap((loop) => loop.actionClasses
     .flatMap((value) => value.split('+').map((part) => part.trim()).filter(Boolean))));
@@ -265,6 +303,16 @@ export function auditLoopFleetBindings({
     const producerFile = declaredProducer?.startsWith('scripts/ci/') && declaredProducer.endsWith('.mjs')
       ? declaredProducer
       : null;
+    const expectedPublicMode = PRIVATE_LOOP_PUBLIC_MODES.get(loopId);
+    if (binding.publicWorkflowMode !== expectedPublicMode) {
+      findings.push(finding(
+        registryPath,
+        'loop-registry.public-workflow-mode',
+        expectedPublicMode
+          ? `${loopId} binding.publicWorkflowMode must be ${expectedPublicMode}`
+          : `${loopId} binding.publicWorkflowMode is only supported for private-evidence loops`,
+      ));
+    }
     const denyByConstruction = allocationDenyReport(loop);
     const declaredKeys = Object.keys(loop.actionPolicy || {}).sort();
     const bindingReport = {
@@ -367,41 +415,45 @@ export function auditLoopFleetBindings({
     const boundProducerFile = producerCandidates[0];
     const workflowSource = fs.readFileSync(path.join(root, boundWorkflowFile), 'utf8');
     const producerSource = fs.readFileSync(path.join(root, boundProducerFile), 'utf8');
-    const registryToken = '--registry data/loop-fleet/loop-registry.json';
-    requireToken(
-      findings,
-      boundWorkflowFile,
-      workflowSource,
-      registryToken,
-      'loop-registry.workflow-registry-binding',
-      `${loopId} workflow does not pass the canonical registry to its runner/evidence recorder`,
-    );
-    requireToken(
-      findings,
-      boundWorkflowFile,
-      workflowSource,
-      `record-loop-fleet-evidence.mjs --loop ${loopId}`,
-      'loop-registry.evidence-binding',
-      `${loopId} workflow does not record evidence with its registry-bound loop id`,
-    );
-    if (loopId === 'L11') {
-      requireToken(
-        findings,
-        boundWorkflowFile,
-        workflowSource,
-        'scripts/ci/technical-operations-audit.mjs',
-        'loop-registry.audit-binding',
-        'L11 workflow does not execute the technical operations audit',
-      );
+    if (expectedPublicMode && binding.publicWorkflowMode === expectedPublicMode) {
+      auditPublicStatusWorkflow(findings, boundWorkflowFile, workflowSource, loopId, expectedPublicMode);
     } else {
+      const registryToken = '--registry data/loop-fleet/loop-registry.json';
       requireToken(
         findings,
         boundWorkflowFile,
         workflowSource,
-        boundProducerFile,
-        'loop-registry.runner-binding',
-        `${loopId} workflow does not execute its registry-bound producer ${boundProducerFile}`,
+        registryToken,
+        'loop-registry.workflow-registry-binding',
+        `${loopId} workflow does not pass the canonical registry to its runner/evidence recorder`,
       );
+      requireToken(
+        findings,
+        boundWorkflowFile,
+        workflowSource,
+        `record-loop-fleet-evidence.mjs --loop ${loopId}`,
+        'loop-registry.evidence-binding',
+        `${loopId} workflow does not record evidence with its registry-bound loop id`,
+      );
+      if (loopId === 'L11') {
+        requireToken(
+          findings,
+          boundWorkflowFile,
+          workflowSource,
+          'scripts/ci/technical-operations-audit.mjs',
+          'loop-registry.audit-binding',
+          'L11 workflow does not execute the technical operations audit',
+        );
+      } else {
+        requireToken(
+          findings,
+          boundWorkflowFile,
+          workflowSource,
+          boundProducerFile,
+          'loop-registry.runner-binding',
+          `${loopId} workflow does not execute its registry-bound producer ${boundProducerFile}`,
+        );
+      }
     }
 
     const requiredProducerTokens = loopId === 'L11'

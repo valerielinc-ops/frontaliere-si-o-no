@@ -13,7 +13,7 @@ import { realpathSync } from 'node:fs';
  *   3. segnali di estrazione dati senza una validazione visibile.
  *
  * Le azioni esterne sono intenzionalmente limitate: `--issue` apre o aggiorna
- * una issue canonica con le prove e lascia che il normale ciclo issue→PR→review
+ * una issue canonica dal supervisore su main (schedule o dispatch) e lascia che il normale ciclo issue→PR→review
  * scelga la correzione. Il comando non modifica workflow o dati da solo.
  *
  * Uso:
@@ -31,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'yaml';
 import { createGithubIssue, ensureLabelsExist } from '../lib/github-issue-creator.mjs';
 import { loadLoopPolicy } from '../lib/loop-fleet-contract.mjs';
-import { auditLoopFleetBindings } from './loop-fleet-registry-audit.mjs';
+import { auditLoopFleetBindings, L11_WORKFLOW } from './loop-fleet-registry-audit.mjs';
 import { lineAt } from './line-at.mjs';
 import { workflowInputReferences } from './lib/workflow-input-references.mjs';
 
@@ -3313,6 +3313,17 @@ function setOutput(name, value) {
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
 }
 
+export function canReportL11Issue(env = process.env) {
+  const ref = 'refs/heads/main';
+  const repo = env.GITHUB_REPOSITORY;
+  return env.GITHUB_ACTIONS === 'true'
+    && Boolean(repo)
+    && (!env.GH_REPO || env.GH_REPO === repo)
+    && env.GITHUB_REF === ref
+    && env.GITHUB_WORKFLOW_REF === `${repo}/.github/workflows/${L11_WORKFLOW}@${ref}`
+    && (env.GITHUB_EVENT_NAME === 'schedule' || env.GITHUB_EVENT_NAME === 'workflow_dispatch');
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const workflowReport = auditWorkflowFiles(ROOT);
@@ -3366,7 +3377,12 @@ async function main() {
   else console.log(renderMarkdown(report));
 
   let issuePersisted = false;
-  if (argv.includes('--issue') && report.findings.length > 0) {
+  const issueRequested = argv.includes('--issue');
+  const issueAllowed = !issueRequested || canReportL11Issue();
+  if (!issueAllowed) {
+    console.error('--issue richiede il Technical operations supervisor su main (schedule o workflow_dispatch).');
+  }
+  if (issueRequested && issueAllowed && report.findings.length > 0) {
     const runUrl = process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
       ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
       : null;
@@ -3410,7 +3426,7 @@ async function main() {
   setOutput('warning_count', summary.warning);
   setOutput('issue_reported', issuePersisted ? 'true' : 'false');
 
-  if (argv.includes('--strict') && summary.error > 0 && !issuePersisted) process.exitCode = 1;
+  if (!issueAllowed || (argv.includes('--strict') && summary.error > 0 && !issuePersisted)) process.exitCode = 1;
 }
 
 const isMain = process.argv[1] && (() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })();

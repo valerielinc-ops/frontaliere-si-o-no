@@ -1,7 +1,41 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { auditWorkflowText } from '../scripts/ci/technical-operations-audit.mjs';
+import { auditWorkflowText, canReportL11Issue } from '../scripts/ci/technical-operations-audit.mjs';
+
+describe('technical operations issue publishing', () => {
+  const repository = 'owner/repo';
+  const mainRef = 'refs/heads/main';
+  const supervisorRef = `${repository}/.github/workflows/technical-operations-supervisor.yml@${mainRef}`;
+  const context = {
+    GITHUB_ACTIONS: 'true',
+    GITHUB_REPOSITORY: repository,
+    GH_REPO: repository,
+    GITHUB_REF: mainRef,
+    GITHUB_WORKFLOW_REF: supervisorRef,
+    GITHUB_EVENT_NAME: 'schedule',
+  };
+
+  it.each(['schedule', 'workflow_dispatch'])('permits the canonical %s on main', (event) => {
+    expect(canReportL11Issue({ ...context, GITHUB_EVENT_NAME: event })).toBe(true);
+  });
+
+  it.each([
+    { GITHUB_EVENT_NAME: 'issues', GITHUB_WORKFLOW_REF: `${repository}/.github/workflows/issue-fix.yml@${mainRef}` },
+    { GITHUB_EVENT_NAME: 'push' },
+    { GITHUB_EVENT_NAME: 'pull_request' },
+    { GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REF: 'refs/heads/fix', GITHUB_WORKFLOW_REF: supervisorRef.replace(mainRef, 'refs/heads/fix') },
+    { GITHUB_WORKFLOW_REF: supervisorRef.replace(mainRef, 'refs/heads/fix') },
+    { GH_REPO: 'owner/another-repo' },
+    { GITHUB_ACTIONS: undefined },
+  ])('refuses a different or incomplete workflow context (%j)', (override) => {
+    expect(canReportL11Issue({ ...context, ...override })).toBe(false);
+  });
+
+  it('refuses local runs without Actions metadata', () => {
+    expect(canReportL11Issue({})).toBe(false);
+  });
+});
 
 describe('technical operations output audit', () => {
   it('keeps all printf keys in a continued GITHUB_OUTPUT command', () => {

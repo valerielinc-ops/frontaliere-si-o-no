@@ -377,6 +377,7 @@
       "loopId": "L8",
       "binding": {
         "workflow": "loop-l8-revenue-attribution.yml",
+        "publicWorkflowMode": "status-artifact",
         "producer": "scripts/ci/loop-l8-revenue-attribution.mjs"
       },
       "goal": "Revenue & Attribution Reconciliation",
@@ -412,6 +413,7 @@
       "loopId": "L9",
       "binding": {
         "workflow": "loop-l9-employer-activation.yml",
+        "publicWorkflowMode": "status-summary",
         "producer": "scripts/ci/loop-l9-employer-activation.mjs"
       },
       "goal": "Employer Supply to Paid Activation",
