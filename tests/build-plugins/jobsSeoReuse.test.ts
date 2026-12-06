@@ -554,6 +554,24 @@ describe('jobs SEO disk HTML reuse', () => {
     expect(emittedBridge).not.toContain('old-date');
   });
 
+  it('emits the same bytes for a retained bridge on every pass, with no blank lines around the noindex marker', () => {
+    const head = '<html><head>\n'
+      + ' <meta name="robots" content="noindex,follow">\n'
+      + ' <link rel="canonical" href="https://example.invalid/old/">\n'
+      + ' <script>window.__BRIDGE_TARGET_SLUG__="old-route";</script>\n'
+      + ' <!--JOB_BOARD_NOINDEX_TARGET-->\n'
+      + ' </head><body></body></html>';
+    const target = 'https://example.invalid/cerca-lavoro-zurigo/new-route/';
+    const fresh = ensureRetainedActiveBridgeMetadata(head, 'new-route', target);
+    const cached = ensureRetainedActiveBridgeMetadata(fresh, 'new-route', target);
+
+    expect(cached).toBe(fresh);
+    expect(normalizeHtmlForReuse(cached)).toBe(normalizeHtmlForReuse(fresh));
+    expect(fresh).not.toMatch(/\n[ \t]*\n/);
+    expect(fresh).toContain('<!--JOB_BOARD_NOINDEX_TARGET-->');
+    expect(hasExactCanonicalHref(fresh, target)).toBe(true);
+  });
+
   it('replaces the complete archived JobPosting script and leaves other JSON-LD alone', () => {
     const html = '<html><head>'
       + '<script type="application/ld+json">{"@type":"WebPage","description":"Keep me"}</script>'
