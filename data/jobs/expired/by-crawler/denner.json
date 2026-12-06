@@ -125,12 +125,11 @@
       "it": "venditore-venditore-denner-rennaz",
       "en": "seller-seller-denner-rennaz",
       "de": "verkaufer-verkaufer-denner-rennaz",
-      "fr": "vendeur-vendeuse-denner"
+      "fr": "vendeur-vendeuse-denner-0fab5cac"
     },
     "sector": "",
     "expiredAt": "2026-11-18T21:21:50.131Z",
     "previousSlugs": [
-      "vendeur-vendeuse-denner",
       "vendeur-vendeuse-denner-rennaz",
       "venditore-venditore-denner-avry-centre-fr",
       "vendeur-vendeuse-denner-avry-centre-fr",
@@ -142,9 +141,7 @@
       "vendeur-vendeuse-denner-peseux",
       "venditore-venditore-denner-fully",
       "vendeur-vendeuse-denner-7fbc85c6",
-      "vendeur-vendeuse-denner-3",
       "vendeur-vendeuse-denner-fully",
-      "vendeur-vendeuse-denner-2",
       "venditore-venditore-denner-romanel-sur-lausanne",
       "vendeur-vendeuse-denner-4",
       "vendeur-vendeuse-denner-romanel-sur-lausanne",
@@ -157,48 +154,79 @@
       "seller-seller-denner-sion",
       "verkaufer-verkaufer-denner-fully",
       "verkaufer-verkaufer-denner-romanel-sur-lausanne",
-      "verkaufer-verkaufer-denner-sion"
+      "verkaufer-verkaufer-denner-sion",
+      "vendeur-vendeuse-denner-e7d8c08e",
+      "vendeur-vendeuse-denner-3-bd94dcbf",
+      "vendeur-vendeuse-denner-2-e70bb345",
+      "venditore-venditore-denner-epalinges-9788da8c",
+      "vendeur-vendeuse-denner-0fab5cac",
+      "vendeur-vendeuse-denner-3",
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner-2-4e66617e",
+      "vendeur-vendeuse-denner-5656ef82",
+      "seller-seller-denner-epalinges-7ab14ca2",
+      "verkaufer-verkaufer-denner-epalinges-92959746",
+      "vendeur-vendeuse-denner-epalinges-d6b06850",
+      "vendeur-vendeuse-denner"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-e7d8c08e",
         "vendeur-vendeuse-denner-rennaz",
         "venditore-venditore-denner-avry-centre-fr",
         "vendeur-vendeuse-denner-avry-centre-fr",
         "venditore-venditore-denner-peseux",
         "venditore-venditore-denner-fully",
         "vendeur-vendeuse-denner-7fbc85c6",
-        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-3-bd94dcbf",
         "vendeur-vendeuse-denner-fully",
-        "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-2-e70bb345",
         "venditore-venditore-denner-romanel-sur-lausanne",
         "vendeur-vendeuse-denner-4",
         "vendeur-vendeuse-denner-romanel-sur-lausanne",
         "venditore-venditore-denner-sion",
         "vendeur-vendeuse-denner-sion",
         "vendeur-vendeuse-denner-fa8f37db",
-        "vendeur-vendeuse-denner-e4246a2a"
+        "vendeur-vendeuse-denner-e4246a2a",
+        "venditore-venditore-denner-epalinges-9788da8c",
+        "vendeur-vendeuse-denner-2-4e66617e",
+        "vendeur-vendeuse-denner-5656ef82",
+        "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-2"
       ],
       "en": [
-        "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-0fab5cac",
         "seller-seller-denner-avry-centre-fr",
         "seller-seller-denner-peseux",
         "seller-seller-denner-fully",
-        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-3-bd94dcbf",
         "seller-seller-denner-romanel-sur-lausanne",
         "vendeur-vendeuse-denner-4",
         "seller-seller-denner-sion",
+        "vendeur-vendeuse-denner-2-e70bb345",
+        "seller-seller-denner-epalinges-7ab14ca2",
+        "vendeur-vendeuse-denner-5656ef82",
+        "vendeur-vendeuse-denner-2-4e66617e",
+        "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-3",
         "vendeur-vendeuse-denner-2"
       ],
       "de": [
-        "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-0fab5cac",
         "verkaufer-verkaufer-denner-avry-centre-fr",
         "verkaufer-verkaufer-denner-peseux",
         "verkaufer-verkaufer-denner-fully",
-        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-3-bd94dcbf",
         "verkaufer-verkaufer-denner-romanel-sur-lausanne",
         "vendeur-vendeuse-denner-4",
         "verkaufer-verkaufer-denner-sion",
+        "vendeur-vendeuse-denner-2-e70bb345",
+        "verkaufer-verkaufer-denner-epalinges-92959746",
+        "vendeur-vendeuse-denner-5656ef82",
+        "vendeur-vendeuse-denner-2-4e66617e",
+        "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-3",
         "vendeur-vendeuse-denner-2"
       ],
       "fr": [
@@ -208,7 +236,12 @@
         "vendeur-vendeuse-denner-romanel-sur-lausanne",
         "vendeur-vendeuse-denner-sion",
         "vendeur-vendeuse-denner-fa8f37db",
-        "vendeur-vendeuse-denner-e4246a2a"
+        "vendeur-vendeuse-denner-e4246a2a",
+        "vendeur-vendeuse-denner-0fab5cac",
+        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-epalinges-d6b06850",
+        "vendeur-vendeuse-denner-5656ef82"
       ]
     },
     "postalCode": "1847",
@@ -312,7 +345,7 @@
       },
       {
         "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/b4e3154c-44de-483e-8e03-5896705b602b",
-        "firstSeenAt": "2026-09-10T23:08:47.336Z",
+        "firstSeenAt": "2026-08-07T10:12:30.428Z",
         "title": "Vendeur / vendeuse"
       },
       {
@@ -344,14 +377,11 @@
     "previousSlugCantonByLocale": {
       "it": {
         "venditore-venditore-denner-avry-centre-fr": "FR",
-        "vendeur-vendeuse-denner": "VD",
         "vendeur-vendeuse-denner-avry-centre-fr": "FR",
         "vendeur-vendeuse-denner-rennaz": "VD",
         "venditore-venditore-denner-fully": "VS",
         "vendeur-vendeuse-denner-7fbc85c6": "VS",
-        "vendeur-vendeuse-denner-3": "VD",
         "vendeur-vendeuse-denner-fully": "VS",
-        "vendeur-vendeuse-denner-2": "VS",
         "venditore-venditore-denner-romanel-sur-lausanne": "VD",
         "vendeur-vendeuse-denner-4": "VD",
         "vendeur-vendeuse-denner-romanel-sur-lausanne": "VD",
@@ -359,29 +389,32 @@
         "vendeur-vendeuse-denner-sion": "VS",
         "vendeur-vendeuse-denner-fa8f37db": "VS",
         "vendeur-vendeuse-denner-e4246a2a": "VS",
-        "venditore-venditore-denner-peseux": "VD"
+        "venditore-venditore-denner-peseux": "VD",
+        "vendeur-vendeuse-denner-e7d8c08e": "VD",
+        "vendeur-vendeuse-denner-3-bd94dcbf": "VD",
+        "vendeur-vendeuse-denner-2-e70bb345": "VS"
       },
       "en": {
         "seller-seller-denner-avry-centre-fr": "FR",
-        "vendeur-vendeuse-denner": "FR",
         "seller-seller-denner-fully": "VS",
-        "vendeur-vendeuse-denner-3": "VS",
         "seller-seller-denner-romanel-sur-lausanne": "VD",
         "vendeur-vendeuse-denner-4": "VD",
         "seller-seller-denner-sion": "VS",
-        "vendeur-vendeuse-denner-2": "VS",
-        "seller-seller-denner-peseux": "VD"
+        "seller-seller-denner-peseux": "VD",
+        "vendeur-vendeuse-denner-0fab5cac": "FR",
+        "vendeur-vendeuse-denner-3-bd94dcbf": "VS",
+        "vendeur-vendeuse-denner-2-e70bb345": "VS"
       },
       "de": {
         "verkaufer-verkaufer-denner-avry-centre-fr": "FR",
-        "vendeur-vendeuse-denner": "FR",
         "verkaufer-verkaufer-denner-fully": "VS",
-        "vendeur-vendeuse-denner-3": "VS",
         "verkaufer-verkaufer-denner-romanel-sur-lausanne": "VD",
         "vendeur-vendeuse-denner-4": "VD",
         "verkaufer-verkaufer-denner-sion": "VS",
-        "vendeur-vendeuse-denner-2": "VS",
-        "verkaufer-verkaufer-denner-peseux": "VD"
+        "verkaufer-verkaufer-denner-peseux": "VD",
+        "vendeur-vendeuse-denner-0fab5cac": "FR",
+        "vendeur-vendeuse-denner-3-bd94dcbf": "VS",
+        "vendeur-vendeuse-denner-2-e70bb345": "VS"
       },
       "fr": {
         "vendeur-vendeuse-denner-fully": "VS",
@@ -390,7 +423,8 @@
         "vendeur-vendeuse-denner-sion": "VS",
         "vendeur-vendeuse-denner-fa8f37db": "VS",
         "vendeur-vendeuse-denner-e4246a2a": "VS",
-        "vendeur-vendeuse-denner-peseux": "VD"
+        "vendeur-vendeuse-denner-peseux": "VD",
+        "vendeur-vendeuse-denner-0fab5cac": "VD"
       }
     },
     "canton": "VD"
@@ -900,7 +934,11 @@
       "seller-denner-ag-ibach",
       "verkaufer-in-denner-ibach",
       "salesperson-denner-ibach",
-      "vendeur-denner-ag-ibach"
+      "vendeur-denner-ag-ibach",
+      "venditore-denner-grenchen",
+      "verkaufer-in-denner-grenchen",
+      "shop-assistant-denner-grenchen",
+      "vendeur-denner-grenchen"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1226,6 +1264,8 @@
         "venditore-trice-denner-menziken",
         "verkaufer-in-denner-menziken",
         "venditore-denner-buchs-ag",
+        "venditore-denner-grenchen",
+        "verkaufer-in-denner-grenchen",
         "venditore-denner-ag-thun",
         "verkaufer-in-denner-ag-thun",
         "venditore-denner-ag-ibach"
@@ -1400,6 +1440,8 @@
         "salesperson-denner-menziken",
         "verkaufer-in-denner-menziken",
         "shop-assistant-denner-buchs-ag",
+        "shop-assistant-denner-grenchen",
+        "verkaufer-in-denner-grenchen",
         "verkaufer-in-denner",
         "seller-denner-ag-thun",
         "verkaufer-in-denner-ag-thun",
@@ -1577,6 +1619,8 @@
         "vendeur-euse-denner-menziken",
         "verkaufer-in-denner-menziken",
         "vendeur-denner-buchs-ag",
+        "vendeur-denner-grenchen",
+        "verkaufer-in-denner-grenchen",
         "verkaufer-in-denner",
         "vendeur-denner-ag-thun",
         "verkaufer-in-denner-ag-thun",
@@ -2613,7 +2657,9 @@
         "venditore-denner-meilen": "ZH",
         "venditore-trice-denner-menziken": "AG",
         "verkaufer-in-denner-menziken": "AG",
-        "venditore-denner-buchs-ag": "AG"
+        "venditore-denner-buchs-ag": "AG",
+        "venditore-denner-grenchen": "SO",
+        "verkaufer-in-denner-grenchen": "SO"
       },
       "en": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -2784,7 +2830,9 @@
         "shop-assistant-denner-meilen": "ZH",
         "salesperson-denner-menziken": "AG",
         "verkaufer-in-denner-menziken": "AG",
-        "shop-assistant-denner-buchs-ag": "AG"
+        "shop-assistant-denner-buchs-ag": "AG",
+        "shop-assistant-denner-grenchen": "SO",
+        "verkaufer-in-denner-grenchen": "SO"
       },
       "de": {
         "verkaufer-in-denner-w0gyz7": "GR",
@@ -3106,7 +3154,9 @@
         "vendeur-denner-meilen": "ZH",
         "vendeur-euse-denner-menziken": "AG",
         "verkaufer-in-denner-menziken": "AG",
-        "vendeur-denner-buchs-ag": "AG"
+        "vendeur-denner-buchs-ag": "AG",
+        "vendeur-denner-grenchen": "SO",
+        "verkaufer-in-denner-grenchen": "SO"
       }
     },
     "canton": "BE"
@@ -6669,7 +6719,13 @@
       "assistant-branch-manager-denner-cham",
       "assistent-in-filialleitung-denner-dielsdorf",
       "assistant-e-de-direction-de-filiale-denner-dielsdorf",
-      "assistant-e-de-direction-de-succursale-denner-cham"
+      "assistant-e-de-direction-de-succursale-denner-cham",
+      "assistente-responsabile-di-filiale-denner-ag-grenchen",
+      "assistent-in-filialleitung-denner-ag-grenchen",
+      "assistent-in-filialleitung-denner-ag-grenchen-e1987t",
+      "assistent-in-filialleitung-denner-grenchen",
+      "store-manager-assistant-denner-ag-grenchen",
+      "assistant-responsable-de-magasin-denner-ag-grenchen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6753,7 +6809,12 @@
         "assistente-nella-direzione-della-filiale-denner-baar",
         "assistent-in-filialleitung-denner-16",
         "assistente-alla-direzione-della-filiale-denner-dielsdorf",
-        "assistente-nella-direzione-della-filiale-denner-cham"
+        "assistente-nella-direzione-della-filiale-denner-cham",
+        "assistente-responsabile-di-filiale-denner-ag-grenchen",
+        "assistent-in-filialleitung-denner-ag-grenchen",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t",
+        "assistent-in-filialleitung-denner-grenchen",
+        "assistent-in-filialleitung-denner-e1987t"
       ],
       "en": [
         "assistent-in-filialleitung-denner-11",
@@ -6829,7 +6890,9 @@
         "assistant-branch-manager-denner-baar",
         "assistent-in-filialleitung-denner-16",
         "assistant-store-manager-denner-dielsdorf",
-        "assistant-branch-manager-denner-cham"
+        "assistant-branch-manager-denner-cham",
+        "store-manager-assistant-denner-ag-grenchen",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t"
       ],
       "de": [
         "assistent-in-filialleitung-denner-langenthal",
@@ -6893,7 +6956,8 @@
         "assistent-in-filialleitung-denner-rorschach",
         "assistent-in-filialleitung-denner-weinfelden",
         "assistent-in-filialleitung-denner-baar",
-        "assistent-in-filialleitung-denner-dielsdorf"
+        "assistent-in-filialleitung-denner-dielsdorf",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t"
       ],
       "fr": [
         "assistent-in-filialleitung-denner-11",
@@ -6969,7 +7033,9 @@
         "assistant-e-de-direction-de-succursale-denner-baar",
         "assistent-in-filialleitung-denner-16",
         "assistant-e-de-direction-de-filiale-denner-dielsdorf",
-        "assistant-e-de-direction-de-succursale-denner-cham"
+        "assistant-e-de-direction-de-succursale-denner-cham",
+        "assistant-responsable-de-magasin-denner-ag-grenchen",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t"
       ]
     },
     "postalCode": "4900",
@@ -7529,7 +7595,12 @@
         "assistente-nella-direzione-della-filiale-denner-baar": "ZG",
         "assistent-in-filialleitung-denner-16": "ZG",
         "assistente-alla-direzione-della-filiale-denner-dielsdorf": "ZH",
-        "assistente-nella-direzione-della-filiale-denner-cham": "ZG"
+        "assistente-nella-direzione-della-filiale-denner-cham": "ZG",
+        "assistente-responsabile-di-filiale-denner-ag-grenchen": "SO",
+        "assistent-in-filialleitung-denner-ag-grenchen": "SO",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t": "SO",
+        "assistent-in-filialleitung-denner-grenchen": "SO",
+        "assistent-in-filialleitung-denner-e1987t": "SO"
       },
       "en": {
         "assistant-branch-manager-denner-walenstadt": "SG",
@@ -7605,7 +7676,9 @@
         "assistant-branch-manager-denner-baar": "ZG",
         "assistent-in-filialleitung-denner-16": "ZG",
         "assistant-store-manager-denner-dielsdorf": "ZH",
-        "assistant-branch-manager-denner-cham": "ZG"
+        "assistant-branch-manager-denner-cham": "ZG",
+        "store-manager-assistant-denner-ag-grenchen": "SO",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t": "SO"
       },
       "fr": {
         "assistant-e-de-direction-de-succursale-denner-walenstadt": "SG",
@@ -7681,7 +7754,9 @@
         "assistant-e-de-direction-de-succursale-denner-baar": "ZG",
         "assistent-in-filialleitung-denner-16": "ZG",
         "assistant-e-de-direction-de-filiale-denner-dielsdorf": "ZH",
-        "assistant-e-de-direction-de-succursale-denner-cham": "ZG"
+        "assistant-e-de-direction-de-succursale-denner-cham": "ZG",
+        "assistant-responsable-de-magasin-denner-ag-grenchen": "SO",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t": "SO"
       },
       "de": {
         "assistent-in-filialleitung-denner-rorschach": "SG",
@@ -7745,7 +7820,8 @@
         "assistent-in-filialleitung-denner-flims-dorf-6a1c7589": "BE",
         "assistent-in-filialleitung-denner-flims-dorf-gzl76k-d080c18a": "BE",
         "assistent-in-filialleitung-denner-baar": "ZG",
-        "assistent-in-filialleitung-denner-dielsdorf": "ZH"
+        "assistent-in-filialleitung-denner-dielsdorf": "ZH",
+        "assistent-in-filialleitung-denner-ag-grenchen-e1987t": "SO"
       }
     },
     "canton": "BE"
@@ -8694,6 +8770,7 @@
         "assistent-in-filialleitung-denner-10",
         "assistent-in-filialleitung-denner-5c703029",
         "assistent-in-filialleitung-denner",
+        "assistant-branch-manager-denner-schiers-4771ecac",
         "assistant-branch-manager-denner-schiers"
       ],
       "de": [
@@ -23059,9 +23136,7 @@
       "vendeur-vendeuse-denner-geneve",
       "venditore-venditore-denner-fully",
       "vendeur-vendeuse-denner-7fbc85c6",
-      "vendeur-vendeuse-denner-3",
       "vendeur-vendeuse-denner-fully",
-      "vendeur-vendeuse-denner-2",
       "venditore-venditore-denner-romanel-sur-lausanne",
       "vendeur-vendeuse-denner-4",
       "vendeur-vendeuse-denner-romanel-sur-lausanne",
@@ -23085,7 +23160,11 @@
       "vendeur-vendeuse-denner-602fbcbd",
       "vendeur-vendeuse-denner-f4b7854c",
       "vendeur-vendeuse-denner-6a7aba31",
-      "vendeur-vendeuse-denner"
+      "vendeur-vendeuse-denner-3",
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner",
+      "vendeur-vendeuse-denner-3-9cdb0e0f",
+      "vendeur-vendeuse-denner-2-0e8af002"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -23093,9 +23172,9 @@
         "vendeur-vendeuse-denner-geneve",
         "venditore-venditore-denner-fully",
         "vendeur-vendeuse-denner-7fbc85c6",
-        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-3-9cdb0e0f",
         "vendeur-vendeuse-denner-fully",
-        "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-2-0e8af002",
         "venditore-venditore-denner-romanel-sur-lausanne",
         "vendeur-vendeuse-denner-4",
         "vendeur-vendeuse-denner-romanel-sur-lausanne",
@@ -23113,16 +23192,18 @@
         "vendeur-vendeuse-denner-602fbcbd",
         "vendeur-vendeuse-denner-f4b7854c",
         "vendeur-vendeuse-denner-6a7aba31",
+        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-2",
         "vendeur-vendeuse-denner"
       ],
       "en": [
         "vendeur-vendeuse-denner-959e945b",
         "seller-seller-denner-fully",
-        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-3-9cdb0e0f",
         "seller-seller-denner-romanel-sur-lausanne",
         "vendeur-vendeuse-denner-4",
         "seller-seller-denner-sion",
-        "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-2-0e8af002",
         "vendeur-vendeuse-denner-47c3d3a9",
         "vendeur-vendeuse-denner-84168eed",
         "vendeur-vendeuse-denner-64a72b32",
@@ -23133,16 +23214,18 @@
         "vendeur-vendeuse-denner-602fbcbd",
         "vendeur-vendeuse-denner-f4b7854c",
         "vendeur-vendeuse-denner-6a7aba31",
+        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-2",
         "vendeur-vendeuse-denner"
       ],
       "de": [
         "vendeur-vendeuse-denner-959e945b",
         "verkaufer-verkaufer-denner-fully",
-        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-3-9cdb0e0f",
         "verkaufer-verkaufer-denner-romanel-sur-lausanne",
         "vendeur-vendeuse-denner-4",
         "verkaufer-verkaufer-denner-sion",
-        "vendeur-vendeuse-denner-2",
+        "vendeur-vendeuse-denner-2-0e8af002",
         "vendeur-vendeuse-denner-47c3d3a9",
         "vendeur-vendeuse-denner-84168eed",
         "vendeur-vendeuse-denner-64a72b32",
@@ -23153,6 +23236,8 @@
         "vendeur-vendeuse-denner-602fbcbd",
         "vendeur-vendeuse-denner-f4b7854c",
         "vendeur-vendeuse-denner-6a7aba31",
+        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-2",
         "vendeur-vendeuse-denner"
       ],
       "fr": [
@@ -23171,6 +23256,9 @@
         "vendeur-vendeuse-denner-fa2090dc",
         "vendeur-vendeuse-denner-602fbcbd",
         "vendeur-vendeuse-denner-f4b7854c",
+        "vendeur-vendeuse-denner-959e945b",
+        "vendeur-vendeuse-denner-3",
+        "vendeur-vendeuse-denner-2",
         "vendeur-vendeuse-denner"
       ]
     },
@@ -23272,14 +23360,11 @@
     "canton": "GE",
     "previousSlugCantonByLocale": {
       "it": {
-        "vendeur-vendeuse-denner": "GE",
         "vendeur-vendeuse-denner-geneve": "GE",
         "vendeur-vendeuse-denner-959e945b": "GE",
         "venditore-venditore-denner-fully": "GE",
         "vendeur-vendeuse-denner-7fbc85c6": "GE",
-        "vendeur-vendeuse-denner-3": "GE",
         "vendeur-vendeuse-denner-fully": "GE",
-        "vendeur-vendeuse-denner-2": "GE",
         "venditore-venditore-denner-romanel-sur-lausanne": "GE",
         "vendeur-vendeuse-denner-4": "GE",
         "vendeur-vendeuse-denner-romanel-sur-lausanne": "GE",
@@ -23296,17 +23381,16 @@
         "vendeur-vendeuse-denner-fa2090dc": "GE",
         "vendeur-vendeuse-denner-602fbcbd": "GE",
         "vendeur-vendeuse-denner-f4b7854c": "GE",
-        "vendeur-vendeuse-denner-6a7aba31": "GE"
+        "vendeur-vendeuse-denner-6a7aba31": "GE",
+        "vendeur-vendeuse-denner-3-9cdb0e0f": "GE",
+        "vendeur-vendeuse-denner-2-0e8af002": "GE"
       },
       "en": {
-        "vendeur-vendeuse-denner": "GE",
         "vendeur-vendeuse-denner-959e945b": "GE",
         "seller-seller-denner-fully": "GE",
-        "vendeur-vendeuse-denner-3": "GE",
         "seller-seller-denner-romanel-sur-lausanne": "GE",
         "vendeur-vendeuse-denner-4": "GE",
         "seller-seller-denner-sion": "GE",
-        "vendeur-vendeuse-denner-2": "GE",
         "vendeur-vendeuse-denner-47c3d3a9": "GE",
         "vendeur-vendeuse-denner-84168eed": "GE",
         "vendeur-vendeuse-denner-64a72b32": "GE",
@@ -23316,17 +23400,16 @@
         "vendeur-vendeuse-denner-fa2090dc": "GE",
         "vendeur-vendeuse-denner-602fbcbd": "GE",
         "vendeur-vendeuse-denner-f4b7854c": "GE",
-        "vendeur-vendeuse-denner-6a7aba31": "GE"
+        "vendeur-vendeuse-denner-6a7aba31": "GE",
+        "vendeur-vendeuse-denner-3-9cdb0e0f": "GE",
+        "vendeur-vendeuse-denner-2-0e8af002": "GE"
       },
       "de": {
-        "vendeur-vendeuse-denner": "GE",
         "vendeur-vendeuse-denner-959e945b": "GE",
         "verkaufer-verkaufer-denner-fully": "GE",
-        "vendeur-vendeuse-denner-3": "GE",
         "verkaufer-verkaufer-denner-romanel-sur-lausanne": "GE",
         "vendeur-vendeuse-denner-4": "GE",
         "verkaufer-verkaufer-denner-sion": "GE",
-        "vendeur-vendeuse-denner-2": "GE",
         "vendeur-vendeuse-denner-47c3d3a9": "GE",
         "vendeur-vendeuse-denner-84168eed": "GE",
         "vendeur-vendeuse-denner-64a72b32": "GE",
@@ -23336,10 +23419,11 @@
         "vendeur-vendeuse-denner-fa2090dc": "GE",
         "vendeur-vendeuse-denner-602fbcbd": "GE",
         "vendeur-vendeuse-denner-f4b7854c": "GE",
-        "vendeur-vendeuse-denner-6a7aba31": "GE"
+        "vendeur-vendeuse-denner-6a7aba31": "GE",
+        "vendeur-vendeuse-denner-3-9cdb0e0f": "GE",
+        "vendeur-vendeuse-denner-2-0e8af002": "GE"
       },
       "fr": {
-        "vendeur-vendeuse-denner": "GE",
         "vendeur-vendeuse-denner-fully": "GE",
         "vendeur-vendeuse-denner-7fbc85c6": "GE",
         "vendeur-vendeuse-denner-romanel-sur-lausanne": "GE",
@@ -23354,7 +23438,8 @@
         "vendeur-vendeuse-denner-ad369b07": "GE",
         "vendeur-vendeuse-denner-fa2090dc": "GE",
         "vendeur-vendeuse-denner-602fbcbd": "GE",
-        "vendeur-vendeuse-denner-f4b7854c": "GE"
+        "vendeur-vendeuse-denner-f4b7854c": "GE",
+        "vendeur-vendeuse-denner-959e945b": "GE"
       }
     }
   },
@@ -74020,14 +74105,17 @@
       "vendeur-vendeuse-denner-768b1ed9",
       "vendeur-vendeuse-denner-2-9e7e30a2",
       "vendeur-vendeuse-denner-86661f85",
-      "vendeur-vendeuse-denner-2",
       "vendeur-vendeuse-denner-fe541775",
       "vendeur-vendeuse-denner-0cc88840",
       "vendeur-vendeuse-denner-f8e644d1",
       "vendeur-vendeuse-denner-ad86cf29",
       "vendeur-vendeuse-denner-1984a2e0",
       "vendeur-vendeuse-denner-68a78f0b",
-      "vendeur-vendeuse-denner"
+      "vendeur-vendeuse-denner-2",
+      "vendeur-vendeuse-denner",
+      "vendeur-vendeuse-denner-226d35f8",
+      "vendeur-vendeuse-denner-2-a3e4edaf",
+      "vendeur-vendeuse-denner-7d5a1e97"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -74062,6 +74150,8 @@
         "vendeur-vendeuse-denner-ad86cf29",
         "vendeur-vendeuse-denner-1984a2e0",
         "vendeur-vendeuse-denner-68a78f0b",
+        "vendeur-vendeuse-denner-226d35f8",
+        "vendeur-vendeuse-denner-2-a3e4edaf",
         "vendeur-vendeuse-denner",
         "vendeur-vendeuse-denner-2"
       ],
@@ -74095,6 +74185,8 @@
         "vendeur-vendeuse-denner-ad86cf29",
         "vendeur-vendeuse-denner-1984a2e0",
         "vendeur-vendeuse-denner-68a78f0b",
+        "vendeur-vendeuse-denner-2-a3e4edaf",
+        "vendeur-vendeuse-denner-7d5a1e97",
         "vendeur-vendeuse-denner-2"
       ],
       "de": [
@@ -74127,6 +74219,8 @@
         "vendeur-vendeuse-denner-ad86cf29",
         "vendeur-vendeuse-denner-1984a2e0",
         "vendeur-vendeuse-denner-68a78f0b",
+        "vendeur-vendeuse-denner-2-a3e4edaf",
+        "vendeur-vendeuse-denner-7d5a1e97",
         "vendeur-vendeuse-denner-2"
       ],
       "fr": [
@@ -74141,6 +74235,7 @@
         "vendeur-vendeuse-denner-fa072802",
         "vendeur-vendeuse-denner-ec5583b6",
         "vendeur-vendeuse-denner-2cfdf729",
+        "vendeur-vendeuse-denner-7d5a1e97",
         "vendeur-vendeuse-denner"
       ]
     },
@@ -74237,8 +74332,6 @@
     "canton": "FR",
     "previousSlugCantonByLocale": {
       "it": {
-        "vendeur-vendeuse-denner": "FR",
-        "vendeur-vendeuse-denner-2": "FR",
         "vendeur-vendeuse-denner-fribourg": "FR",
         "vendeur-vendeuse-denner-47495b3a": "FR",
         "vendeur-vendeuse-denner-2-abcadf68": "FR",
@@ -74269,10 +74362,11 @@
         "vendeur-vendeuse-denner-f8e644d1": "FR",
         "vendeur-vendeuse-denner-ad86cf29": "FR",
         "vendeur-vendeuse-denner-1984a2e0": "FR",
-        "vendeur-vendeuse-denner-68a78f0b": "FR"
+        "vendeur-vendeuse-denner-68a78f0b": "FR",
+        "vendeur-vendeuse-denner-226d35f8": "FR",
+        "vendeur-vendeuse-denner-2-a3e4edaf": "FR"
       },
       "en": {
-        "vendeur-vendeuse-denner-2": "FR",
         "vendeur-vendeuse-denner-2-abcadf68": "FR",
         "seller-seller-denner-lausanne": "FR",
         "vendeur-vendeuse-denner-b7017d67": "FR",
@@ -74301,10 +74395,11 @@
         "vendeur-vendeuse-denner-f8e644d1": "FR",
         "vendeur-vendeuse-denner-ad86cf29": "FR",
         "vendeur-vendeuse-denner-1984a2e0": "FR",
-        "vendeur-vendeuse-denner-68a78f0b": "FR"
+        "vendeur-vendeuse-denner-68a78f0b": "FR",
+        "vendeur-vendeuse-denner-2-a3e4edaf": "FR",
+        "vendeur-vendeuse-denner-7d5a1e97": "FR"
       },
       "de": {
-        "vendeur-vendeuse-denner-2": "FR",
         "vendeur-vendeuse-denner-2-abcadf68": "FR",
         "verkaufer-verkaufer-denner-lausanne": "FR",
         "vendeur-vendeuse-denner-b7017d67": "FR",
@@ -74333,10 +74428,11 @@
         "vendeur-vendeuse-denner-f8e644d1": "FR",
         "vendeur-vendeuse-denner-ad86cf29": "FR",
         "vendeur-vendeuse-denner-1984a2e0": "FR",
-        "vendeur-vendeuse-denner-68a78f0b": "FR"
+        "vendeur-vendeuse-denner-68a78f0b": "FR",
+        "vendeur-vendeuse-denner-2-a3e4edaf": "FR",
+        "vendeur-vendeuse-denner-7d5a1e97": "FR"
       },
       "fr": {
-        "vendeur-vendeuse-denner": "FR",
         "vendeur-vendeuse-denner-b7017d67": "FR",
         "vendeur-vendeuse-denner-lausanne": "FR",
         "vendeur-vendeuse-denner-2": "FR",
@@ -74347,7 +74443,8 @@
         "vendeur-vendeuse-denner-6a4ce9c7": "FR",
         "vendeur-vendeuse-denner-fa072802": "FR",
         "vendeur-vendeuse-denner-ec5583b6": "FR",
-        "vendeur-vendeuse-denner-2cfdf729": "FR"
+        "vendeur-vendeuse-denner-2cfdf729": "FR",
+        "vendeur-vendeuse-denner-7d5a1e97": "FR"
       }
     }
   },
@@ -80241,8 +80338,10 @@
       "vendeur-vendeuse-denner-632ad8d6",
       "vendeur-vendeuse-denner-73f9d0c9",
       "vendeur-vendeuse-denner-9a279278",
+      "vendeur-vendeuse-denner-lausanne-3f55e22156",
       "vendeur-vendeuse-denner",
-      "vendeur-vendeuse-denner-lausanne-3f55e22156"
+      "vendeur-vendeuse-denner-b91faa04",
+      "vendeur-vendeuse-denner-e7d8c08e"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -80252,10 +80351,11 @@
         "vendeur-vendeuse-denner-632ad8d6",
         "vendeur-vendeuse-denner-73f9d0c9",
         "vendeur-vendeuse-denner-9a279278",
-        "vendeur-vendeuse-denner",
+        "vendeur-vendeuse-denner-b91faa04",
         "seller-seller-denner-lausanne",
         "verkaufer-verkaufer-denner-lausanne",
-        "vendeur-vendeuse-denner-lausanne-3f55e22156"
+        "vendeur-vendeuse-denner-lausanne-3f55e22156",
+        "vendeur-vendeuse-denner"
       ],
       "en": [
         "vendeur-vendeuse-denner-b7017d67",
@@ -80263,6 +80363,7 @@
         "vendeur-vendeuse-denner-632ad8d6",
         "vendeur-vendeuse-denner-73f9d0c9",
         "vendeur-vendeuse-denner-9a279278",
+        "vendeur-vendeuse-denner-e7d8c08e",
         "vendeur-vendeuse-denner"
       ],
       "de": [
@@ -80271,10 +80372,12 @@
         "vendeur-vendeuse-denner-632ad8d6",
         "vendeur-vendeuse-denner-73f9d0c9",
         "vendeur-vendeuse-denner-9a279278",
+        "vendeur-vendeuse-denner-e7d8c08e",
         "vendeur-vendeuse-denner"
       ],
       "fr": [
         "vendeur-vendeuse-denner-lausanne",
+        "vendeur-vendeuse-denner-e7d8c08e",
         "vendeur-vendeuse-denner"
       ]
     },
@@ -80411,7 +80514,6 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "vendeur-vendeuse-denner": "VD",
         "vendeur-vendeuse-denner-lausanne": "VD",
         "seller-seller-denner-lausanne": "VD",
         "verkaufer-verkaufer-denner-lausanne": "VD",
@@ -80420,27 +80522,28 @@
         "vendeur-vendeuse-denner-963b0f02": "VD",
         "vendeur-vendeuse-denner-632ad8d6": "VD",
         "vendeur-vendeuse-denner-73f9d0c9": "VD",
-        "vendeur-vendeuse-denner-9a279278": "VD"
+        "vendeur-vendeuse-denner-9a279278": "VD",
+        "vendeur-vendeuse-denner-b91faa04": "VD"
       },
       "en": {
-        "vendeur-vendeuse-denner": "VD",
         "vendeur-vendeuse-denner-b7017d67": "VD",
         "vendeur-vendeuse-denner-963b0f02": "VD",
         "vendeur-vendeuse-denner-632ad8d6": "VD",
         "vendeur-vendeuse-denner-73f9d0c9": "VD",
-        "vendeur-vendeuse-denner-9a279278": "VD"
+        "vendeur-vendeuse-denner-9a279278": "VD",
+        "vendeur-vendeuse-denner-e7d8c08e": "VD"
       },
       "de": {
-        "vendeur-vendeuse-denner": "VD",
         "vendeur-vendeuse-denner-b7017d67": "VD",
         "vendeur-vendeuse-denner-963b0f02": "VD",
         "vendeur-vendeuse-denner-632ad8d6": "VD",
         "vendeur-vendeuse-denner-73f9d0c9": "VD",
-        "vendeur-vendeuse-denner-9a279278": "VD"
+        "vendeur-vendeuse-denner-9a279278": "VD",
+        "vendeur-vendeuse-denner-e7d8c08e": "VD"
       },
       "fr": {
-        "vendeur-vendeuse-denner": "VD",
-        "vendeur-vendeuse-denner-lausanne": "VD"
+        "vendeur-vendeuse-denner-lausanne": "VD",
+        "vendeur-vendeuse-denner-e7d8c08e": "VD"
       }
     }
   },
@@ -105876,7 +105979,6 @@
       "vendeur-vendeuse-denner-cabde0c6-bbe7a6fa",
       "vendeur-vendeuse-denner-9d5898fd-7402ed09",
       "vendeur-vendeuse-denner-06262537",
-      "vendeur-vendeuse-denner-chavannes-pres-renens",
       "vendeur-vendeuse-denner-chavannes-pres-renens-e65a87b3",
       "vendeur-vendeuse-denner-f50a2efd",
       "vendeur-vendeuse-denner-83f797d8",
@@ -105884,7 +105986,9 @@
       "vendeur-vendeuse-denner-b57bc531",
       "vendeur-vendeuse-denner-cabde0c6",
       "vendeur-vendeuse-denner-9d5898fd",
-      "vendeur-vendeuse-denner-6a7aba31"
+      "vendeur-vendeuse-denner-6a7aba31",
+      "vendeur-vendeuse-denner-chavannes-pres-renens",
+      "vendeur-vendeuse-denner-chavannes-pres-renens-2dbc2585"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -105902,6 +106006,7 @@
         "vendeur-vendeuse-denner-9d5898fd-7402ed09",
         "vendeur-vendeuse-denner-f81fdd7f",
         "vendeur-vendeuse-denner-06262537",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2dbc2585",
         "vendeur-vendeuse-denner-chavannes-pres-renens"
       ],
       "en": [
@@ -153980,7 +154085,6 @@
       "vendeur-vendeuse-denner-1095edab",
       "vendeur-vendeuse-denner-sierre",
       "vendeur-vendeuse-denner-4",
-      "vendeur-vendeuse-denner-3",
       "vendeur-vendeuse-denner-sierre-b111a8ce"
     ],
     "previousSlugsByLocale": {
@@ -154169,7 +154273,6 @@
         "vendeur-vendeuse-denner-8e2b916e",
         "vendeur-vendeuse-denner-59216abe",
         "vendeur-vendeuse-denner-lausanne-a6ead7f5",
-        "vendeur-vendeuse-denner-3",
         "vendeur-vendeuse-denner-2-ba39b92f",
         "venditore-venditore-denner-lausanne-e328a7cd",
         "seller-seller-denner-lausanne-4ada81e1",
@@ -154659,7 +154762,6 @@
         "vendeur-vendeuse-denner-8e2b916e": "VD",
         "vendeur-vendeuse-denner-59216abe": "VD",
         "vendeur-vendeuse-denner-lausanne-a6ead7f5": "VD",
-        "vendeur-vendeuse-denner-3": "VD",
         "vendeur-vendeuse-denner-2-ba39b92f": "VD",
         "venditore-venditore-denner-lausanne-e328a7cd": "VD",
         "seller-seller-denner-lausanne-4ada81e1": "VD",
@@ -154784,7 +154886,8 @@
         "vendeur-vendeuse-denner-4-0fb5f65f": "VD",
         "vendeur-vendeuse-denner-4-fdcd3569": "VD",
         "vendeur-vendeuse-denner-4-74fdc867": "VD",
-        "vendeur-vendeuse-denner-4-386b138d": "VD"
+        "vendeur-vendeuse-denner-4-386b138d": "VD",
+        "vendeur-vendeuse-denner-3-4abc7bf1": "VD"
       },
       "en": {
         "seller-seller-denner-sa-sierre": "VD",
@@ -173776,8 +173879,8 @@
       "verkaufer-in-denner-ag-wetzikon",
       "seller-denner-ag-wetzikon-8256103e",
       "vendeur-denner-ag-wetzikon-0566ff3b",
-      "verkaufer-in-denner-kappel-am-albis",
       "verkaufer-in-denner-kappel-am-albis-7d9d2602",
+      "verkaufer-in-denner-kappel-am-albis",
       "verkaufer-in-denner-interlaken",
       "verkaufer-in-denner-luzern-2b89992b"
     ],
@@ -290092,7 +290195,6 @@
       "verkaufer-verkauferin-denner-payerne",
       "verkaufer-verkauferin-denner-champlan",
       "verkaufer-in-denner-geneve",
-      "vendeur-vendeuse-denner-epalinges",
       "vendeur-vendeuse-denner-peseux",
       "venditore-venditore-denner-thonex",
       "vendeur-vendeuse-denner-thonex",
@@ -290103,7 +290205,9 @@
       "venditore-venditrice-denner-champlan",
       "venditore-venditrice-denner-geneve",
       "vendeur-vendeuse-denner-7d5a1e97",
-      "vendeur-vendeuse-denner-avenches-190a0342"
+      "vendeur-vendeuse-denner-avenches-190a0342",
+      "vendeur-vendeuse-denner-epalinges",
+      "vendeur-vendeuse-denner-epalinges-d6b06850"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -290238,11 +290342,12 @@
         "verkaufer-in-denner-geneve",
         "verkaufer-verkaufer-denner-nyon-4f2f85bf",
         "verkaufer-verkaufer-denner-epalinges",
-        "vendeur-vendeuse-denner-epalinges",
+        "vendeur-vendeuse-denner-epalinges-d6b06850",
         "vendeur-vendeuse-denner-peseux",
         "vendeur-vendeuse-denner-payerne-a675a64c",
         "vendeur-vendeuse-denner-nyon-d7952bc9",
-        "vendeur-vendeuse-denner-7d5a1e97"
+        "vendeur-vendeuse-denner-7d5a1e97",
+        "vendeur-vendeuse-denner-epalinges"
       ],
       "en": [
         "seller-seller-denner-nyon-734eb0b7",
@@ -291082,7 +291187,6 @@
         "verkaufer-in-denner-geneve": "VD",
         "verkaufer-verkaufer-denner-nyon-4f2f85bf": "VD",
         "verkaufer-verkaufer-denner-epalinges": "VD",
-        "vendeur-vendeuse-denner-epalinges": "VD",
         "vendeur-vendeuse-denner-peseux": "VD",
         "vendeur-vendeuse-denner-payerne-a675a64c": "VD",
         "vendeur-vendeuse-denner-nyon-d7952bc9": "VD",
@@ -291240,7 +291344,8 @@
         "vendeur-vendeuse-denner-geneve-203a7613": "VD",
         "vendeur-vendeuse-denner-47c0785a": "VD",
         "vendeur-vendeuse-denner-geneve-4491782d": "VD",
-        "vendeur-vendeuse-denner-5fee4c70": "VD"
+        "vendeur-vendeuse-denner-5fee4c70": "VD",
+        "vendeur-vendeuse-denner-epalinges-d6b06850": "VD"
       },
       "en": {
         "vendeur-vendeuse-denner-preverenges": "VD",
@@ -294309,187 +294414,6 @@
         "firstSeenAt": "2026-07-10T23:02:40.827Z",
         "title": "Verkäufer*in"
       }
-    ]
-  },
-  {
-    "slug": "venditore-venditore-denner-epalinges-9788da8c",
-    "title": "Vendeur / vendeuse",
-    "titleByLocale": {
-      "it": "Venditore / venditore",
-      "en": "Seller/seller",
-      "de": "Verkäufer/Verkäufer",
-      "fr": "Vendeur / vendeuse"
-    },
-    "company": "Denner",
-    "companyKey": "denner",
-    "location": "Epalinges",
-    "addressLocality": "Epalinges",
-    "descriptionByLocale": {
-      "it": "Prodotti freschi che meritano il loro nome. I raggi ben riempiti. Un negozio pulito. Un importo corretto. Clienti soddisfatti. Siamo Denner. Unisciti alla nostra squadra vincente.\n\n## Mansioni\n- Utilizzare la caisse e fare i conti\n- Ricevi prodotti freschi e tutte le altre merci, controllali e conservarli nel tuo negozio\n- Controllare le date di scadenza del prodotto\n- Assicurare ordine e pulizia in negozio e magazzino\n- correttamente implementare i concetti nel negozio\n\n## Obbligo\n- Idealmente, più di due anni di esperienza professionale: nel commercio al dettaglio (cibo)\n- Apprendimento Professionale Completato (AFP): nel commercio al dettaglio (cibo) o la professione correlata è un vantaggio\n- disponibilità a lavorare irregolarmente - e godere del tempo libero quando altri lavorano\n- In buona forma fisica, alcuni pacchetti pesano fino a 10 kg\n- Buona conoscenza del computer, tablet e smartphone, velocità di adattamento ad altri strumenti digitali (ad esempio per la gestione delle merci)\n- Attitudine socia e cordiale, atteggiamento positivo\n- Francese (Buona conoscenza)\n\n## Cosa fare\n- Parte del Gruppo Migros: un marchio forte, ben ancorato nel commercio al dettaglio all'interno del Gruppo Migros.\n- Lavorare in buona salute: elevati standard nella sicurezza del lavoro, nell'ergonomia e nell'igiene.\n- Premaman / congedo di maternità: 5 settimane supplementari di congedo di maternità (19 settimane in totale) con uno stipendio di 100% e 4 settimane di congedo di paternità.\n- Paga equa: 13 stipendi all'anno e aumenta per tutti invece di un bonus per una minoranza.\n- Abbonamento mobile: L'imbarazzo della scelta: abbonamento Galaxus Mobile, Wingo o Sunrise da 10 franchi.\n- Migros Bank: migliori tassi di interesse e meno oneri sui vostri conti privati, di investimento o ipotecario.\n- Offerte per i dipendenti: sconto del 10% sul prossimo grande acquisto (due volte all'anno).\n- Vacanze: 6 settimane di vacanza per tutti e giorni extra per anniversari di servizio.\n- Tempo libero e cultura: sconti con società di noleggio auto, hotel, eventi e in molte altre aree.\n\n## Contatto\n## Applicazione e contatto Aldisa Sulejmanovic HR Specialist - LinkedIn ## Processo di reclutamento Rivediamo costantemente le applicazioni ricevute, pre-schermo e le inviamo al gestore. La decisione di perseguire o eliminare il processo di reclutamento è comunicata telefonicamente o via e-mail. Tempo di ritorno: fino a 3 settimane Intervista personale video o telefono Nel caso di un gran numero di candidati, i video personali o le interviste telefoniche sono facoltativi. Questo ci permette di conoscere più candidati in breve tempo in modo da invitare le persone interessate per il prossimo round. Tempo di ritorno: fino a 1 settimana Lavoro di prova Un giorno o mezza giornata di prova consente di familiarizzare con il futuro ambiente di lavoro e membri del team. Al contrario, abbiamo l'opportunità di vedere quanto siano compatibili i candidati con il team. Tempo di ritorno: fino a 3 settimane Intervista professionale Durante l'intervista professionale, il manager e/o altra persona specializzata, o anche il team, pone domande specifiche sulla conoscenza per realizzare il lavoro. Se possibile, allora c'è più tempo per conoscere la workstation e la squadra in una discussione a bastone rotto. Tempo di ritorno: fino a 3 settimane I punti principali del contratto sono controllati di nuovo dopo la nostra offerta di lavoro verbale. L'instaurazione del contratto viene quindi avviata da un accordo reciproco prima di essere inviata per posta. Tempo di ritorno: fino a 3 settimane ## Nota per il fornitore di servizi del personale Per questa posizione, consideriamo solo applicazioni dirette.",
-      "en": "Fresh products that deserve their name. Well-filled rays. A clean shop. A correct cash amount. Satisfied clients. We're Denner. Join our winning team now.\n\n## Mansioni\n- Use the caisse and make the counts\n- Receive fresh products and all other goods, check them and store them in your store\n- Check product expiry dates\n- Ensure order and cleanliness in store and stock\n- correctly implement the concepts in the store\n\n## Required\n- Ideally, more than two years of professional experience: in the retail trade (food)\n- Completed Professional Learning (AFP): in the retail trade (food) or related profession is an advantage\n- willingness to work irregularly - and enjoy free time when others work\n- In good physical shape, some packages weigh up to 10 kilos\n- Good knowledge of the computer, tablet and smartphone, speed of adaptation to other digital tools (e.g. for goods management)\n- Sociable and cordial attitude, positive attitude\n- French (Good knowledge)\n\n## Cosa offeriamo\n- Part of the Migros Group: A strong brand, well anchored in the retail trade within the Migros Group.\n- Working in good health: High standards in occupational safety, ergonomics and hygiene.\n- Maternity/paternity leave: 5 additional weeks of maternity leave (19 weeks in total) with a salary of 100% and 4 weeks of paternity leave.\n- Fair pay: 13 salaries per year and increases for everyone instead of a bonus for a minority.\n- Mobile subscription: The embarrassment of choice: subscription Galaxus Mobile, Wingo or Sunrise from 10 francs.\n- Migros Bank: Better interest rates and less charges on your private, investment or mortgage accounts.\n- Offers for employees: 10 percent discount on the next big purchase (twice a year).\n- Holidays: 6 weeks of vacation for everyone and extra days for anniversaries of service.\n- Leisure and culture: Discounts with car rental companies, hotels, events and in many other areas.\n\n## Contatto\n## Application and contact Aldisa Sulejmanovic HR Specialist - LinkedIn ## Recruitment process Preselection of files We constantly review the applications received, pre-screen and forward them to the manager. The decision to pursue or eliminate the recruitment process is communicated by telephone or e-mail. Return time: up to 3 weeks Personal interview video or telephone In the case of a large number of candidates, personal video or telephone interviews are optional. This allows us to get to know more candidates in a short time so as to invite the people concerned for the next round. Return time: up to 1 week Trial work A day or half-day on trial allows you to become familiar with the future working environment and team members. Conversely, we have the opportunity to see how compatible the candidates are with the team. Return time: up to 3 weeks Professional interview During the professional interview, the manager and/or other specialized person, or even the team, asks specific questions about knowledge to accomplish the work. If possible, then there is more time to get to know the workstation and team in a broken stick discussion. Return time: up to 3 weeks Contract offer and establishment The main points of the contract are checked again after our verbal job offer. The establishment of the contract is then initiated by mutual agreement before being sent by post. Return time: up to 3 weeks ## Note for the personnel service provider For this position, we only consider direct applications.",
-      "de": "Frische Produkte, die ihren Namen verdienen. Gut gefüllte Strahlen. Ein Clean Shop. Ein korrekter Barbetrag. Zufriedene Kunden. Wir sind Denner. Treten Sie unserem Siegerteam jetzt bei.\n\n## Mansioni\n- Verwenden Sie die Caisse und machen Sie die Zählungen\n- Erhalten Sie frische Produkte und alle anderen Waren, überprüfen Sie sie und lagern Sie sie in Ihrem Geschäft\n- Verfallsdatum des Produkts überprüfen\n- Stellen Sie Ordnung und Sauberkeit in Lager und Lager sicher\n- Die Konzepte im Store richtig umsetzen\n\n## erforderlich\n- Idealerweise mehr als zwei Jahre Berufserfahrung: im Einzelhandel (Lebensmittel)\n- Absolviertes Professional Learning (AFP): im Einzelhandel (Lebensmittel) oder verwandten Beruf ist von Vorteil\n- Bereitschaft, unregelmäßig zu arbeiten - und Freizeit zu genießen, wenn andere arbeiten\n- In guter körperlicher Verfassung wiegen einige Pakete bis zu 10 Kilo\n- Gute Kenntnisse von Computer, Tablet und Smartphone, Geschwindigkeit der Anpassung an andere digitale Tools (z.B. für die Warenverwaltung)\n- Gesellige und herzliche Haltung, positive Haltung\n- Französisch (Gute Kenntnisse)\n\n## Cosa offeriamo\n- Teil der Migros-Gruppe: Eine starke Marke, gut im Einzelhandel innerhalb der Migros-Gruppe verankert.\n- Arbeiten bei guter Gesundheit: Hohe Ansprüche an Arbeitssicherheit, Ergonomie und Hygiene.\n- Mutterschafts- / Vaterschaftsurlaub: 5 zusätzliche Wochen Mutterschaftsurlaub (19 Wochen insgesamt) mit einem Gehalt von 100% und 4 Wochen Vaterschaftsurlaub.\n- Faire Bezahlung: 13 Gehälter pro Jahr und Erhöhungen für alle anstelle eines Bonus für eine Minderheit.\n- Mobiles Abonnement: Die Peinlichkeit der Wahl: Abonnement Galaxus Mobile, Wingo oder Sunrise ab 10 Franken.\n- Migros Bank: Bessere Zinssätze und weniger Gebühren für Ihre privaten, Investitions- oder Hypothekenkonten.\n- Angebote für Mitarbeiter: 10 Prozent Rabatt auf den nächsten großen Kauf (zweimal im Jahr).\n- Feiertage: 6 Wochen Urlaub für alle und zusätzliche Tage für Dienstjubiläen.\n- Freizeit und Kultur: Rabatte bei Mietwagenfirmen, Hotels, Veranstaltungen und in vielen anderen Bereichen.\n\n## Contatto\n## Bewerbung und Kontakt Aldisa Sulejmanovic HR Specialist - LinkedIn ## Recruitment Prozess Vorauswahl von Dateien Wir überprüfen ständig die eingegangenen Bewerbungen, prüfen sie vorab und leiten sie an den Manager weiter. Die Entscheidung, den Rekrutierungsprozess fortzusetzen oder abzuschaffen, wird telefonisch oder per E-Mail mitgeteilt. Rückkehrzeit: bis zu 3 Wochen Persönliches Interview Video oder Telefon Bei einer großen Anzahl von Kandidaten sind persönliche Video- oder Telefoninterviews optional. Dadurch können wir in kurzer Zeit mehr Kandidaten kennenlernen, um die Betroffenen für die nächste Runde einzuladen. Rückgabezeit: bis zu 1 Woche Probearbeit Ein Tag oder ein halber Tag auf Probe ermöglicht es Ihnen, sich mit der zukünftigen Arbeitsumgebung und den Teammitgliedern vertraut zu machen. Umgekehrt haben wir die Möglichkeit zu sehen, wie kompatibel die Kandidaten mit dem Team sind. Rückkehrzeit: bis zu 3 Wochen Professionelles Interview Während des professionellen Interviews stellt der Manager und / oder eine andere spezialisierte Person oder sogar das Team spezifische Fragen zum Wissen, um die Arbeit zu erledigen. Wenn möglich, dann gibt es mehr Zeit, den Arbeitsplatz und das Team in einer Broken-Stick-Diskussion kennenzulernen. Rückgabezeit: bis zu 3 Wochen Vertragsangebot und Einrichtung Die wesentlichen Punkte des Vertrages werden nach unserem mündlichen Stellenangebot nochmals überprüft. Der Vertragsabschluss wird dann im gegenseitigen Einvernehmen initiiert, bevor er per Post verschickt wird. Rückkehrzeit: bis zu 3 Wochen ## Hinweis für den Personaldienstleister Für diese Position berücksichtigen wir nur Direktbewerbungen.",
-      "fr": "Des produits frais qui méritent leur nom. Des rayons bien remplis. Un magasin propre. Un montant en caisse correct. Des clientes et clients satisfaits. Nous sommes Denner. Rejoins dès maintenant notre équipe gagnante.\n\n## Mansioni\n- Utiliser la caisse et faire les décomptes\n- Réceptionner les produits frais et toutes les autres marchandises, les contrôler et les ranger dans ton magasin\n- Contrôler les dates de péremption des produits\n- Veiller à l'ordre et à la propreté dans le magasin et le stock\n- Mettre correctement en œuvre les concepts dans le magasin\n\n## Requisiti\n- Dans l’idéal, plus de deux ans d'expérience professionnelle: dans le commerce de détail (alimentaire)\n- Apprentissage professionnel achevé (AFP): dans le commerce de détail (alimentaire) ou une profession apparentée est un avantage\n- Disposition à travailler de manière irrégulière - et de profiter du temps libre lorsque les autres travaillent\n- En bonne forme physique, certains colis pèsent jusqu'à 10 kilos\n- Bonnes connaissances de l’ordinateur, de la tablette et du smartphone, rapidité d'adaptation à d’autres outils numériques (par ex. pour la gestion des marchandises)\n- Attitude sociable et cordiale, état d’esprit positif\n- Français (Bonnes connaissances)\n\n## Cosa offriamo\n- Partie du groupe Migros: Une marque forte, bien ancrée dans le commerce de détail au sein du Groupe Migros.\n- Travailler en bonne santé: Des standards élevés en matière de sécurité au travail, d'ergonomie et d'hygiène.\n- Congé maternité/congé paternité: 5 semaines de congé maternité en plus (19 semaines au total) avec un salaire de 100% et 4 semaines de congé paternité.\n- Rémunération equitable: 13 salaires par année et augmentations pour tout le monde au lieu de bonus pour une minorité.\n- Abonnement mobile: L’embarras du choix: abonnement Galaxus Mobile, Wingo ou Sunrise à partir de 10 francs.\n- Banque Migros: De meilleurs taux d'intérêts et moins de frais sur tes comptes privés, de placement ou hypothécaires.\n- Offres pour les collaborateurs: 10 pour cent de rabais sur le prochain gros achat (deux fois par an).\n- Vacances: 6 semaines de vacances pour tout le monde et des jours supplémentaires pour les anniversaires de service.\n- Offre loisirs et culture: Des réductions auprès de sociétés de location de voitures, d'hôtels, d'événements et dans de nombreux autres domaines.\n\n## Contatto\n## Candidature et contact Aldisa Sulejmanovic Spécialiste RH - LinkedIn ## Processus de recrutement Présélection des dossiers Nous étudions constamment les candidatures reçues, établissons une présélection et la transmettons au/à la manager. La décision de la poursuite ou de l’élimination du processus de recrutement est communiquée par téléphone ou par e-mail. Délai de retour: jusqu’à 3 semaines Entretien personnel vidéo ou téléphonique En cas de nombre important de candidat-es, l’entretien personnel vidéo ou téléphonique est facultatif. Cela nous permet de mieux connaître davantage de candidat-es en peu de temps de manière à inviter les personnes concernées pour le tour suivant. Délai de retour: jusqu’à 1 semaine Travail à l’essai Une journée ou demi-journée à l’essai permet de se familiariser avec le futur environnement de travail et les membres de l’équipe. Inversement, nous avons la possibilité de voir à quel point les candidat-es sont compatibles avec l’équipe. Délai de retour: jusqu’à 3 semaines Entretien professionnel Durant l’entretien professionnel, le/la manager et/ou une autre personne spécialisée, voire l’équipe, pose des questions spécifiques sur les connaissances pour accomplir le travail. Si cela est possible, il reste encore du temps ensuite pour mieux apprendre à connaître le poste de travail et l’équipe dans une discussion à bâtons rompus. Délai de retour: jusqu’à 3 semaines Offre et établissement du contrat Les principaux points du contrat sont vérifiés à nouveau après notre offre d’emploi verbale. L’établissement du contrat est alors lancé d’un commun accord avant d’être envoyé par la poste. Délai de retour: jusqu’à 3 semaines ## Note pour le prestataire de service en personnel Pour ce poste, nous ne prenons en considération que les candidatures directes."
-    },
-    "slugByLocale": {
-      "it": "venditore-venditore-denner-epalinges-9788da8c",
-      "en": "seller-seller-denner-epalinges-7ab14ca2",
-      "de": "verkaufer-verkaufer-denner-epalinges-92959746",
-      "fr": "vendeur-vendeuse-denner-epalinges-d6b06850"
-    },
-    "sector": "",
-    "expiredAt": "2026-09-22T00:03:17.230Z",
-    "previousSlugsByLocale": {
-      "it": [
-        "vendeur-vendeuse-denner-2-4e66617e",
-        "vendeur-vendeuse-denner-5656ef82"
-      ],
-      "en": [
-        "vendeur-vendeuse-denner-5656ef82",
-        "vendeur-vendeuse-denner-2-4e66617e"
-      ],
-      "de": [
-        "vendeur-vendeuse-denner-5656ef82",
-        "vendeur-vendeuse-denner-2-4e66617e"
-      ],
-      "fr": [
-        "vendeur-vendeuse-denner-2",
-        "vendeur-vendeuse-denner-5656ef82"
-      ]
-    },
-    "postalCode": "1066",
-    "streetAddress": "Denner Epalinges",
-    "salaryMin": 72000,
-    "salaryMax": 111000,
-    "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/b4e3154c-44de-483e-8e03-5896705b602b",
-    "firstSeenAt": "2026-08-07T10:12:30.428Z",
-    "sourceIdentityHistory": [
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/0b1e3758-6f4a-4aad-9375-cbc8741aae2e",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/0ef44ef3-bfb6-46bf-ba40-676d2b77a630",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/1718c28e-27f7-49ac-bffe-b12242f41b33",
-        "firstSeenAt": "2026-09-23T23:38:01.573Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/239898a3-0760-452e-8314-b10a27f7dbbd",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/2d1dd5fa-06ea-46f4-84dc-2e68332931e0",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/2fd584f8-afcc-4a9a-bc0d-7e5bccb6209b",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/5c7c1875-1ca5-46f2-a6ef-d232857701b0",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/65f032ac-efc6-4d44-9b1f-3cd41eea76f1",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/665425df-61fc-4f1d-94bb-7e3950550b37",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/73357b7b-9faf-4040-a1cb-715e1fd497f2",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/84361b5c-937f-4dbf-8ac8-8009d1f1154f",
-        "firstSeenAt": "2026-08-07T10:12:30.428Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/8742dc82-7453-4524-8553-12616458a1c6",
-        "firstSeenAt": "2026-09-23T23:38:01.573Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/896e51b6-aced-4c66-937f-b07c5c997ccc",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/8a8bd6f4-ac8e-4323-b15e-0545b1bdaedb",
-        "firstSeenAt": "2026-09-04T22:59:13.257Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/8b6831a1-71c1-4110-869d-c38f73b11fa9",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/90df8ddb-6b30-468c-823c-3c48772b4f73",
-        "firstSeenAt": "2026-09-23T23:38:01.573Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/962826a8-ce61-430a-bea6-a310985f3a00",
-        "firstSeenAt": "2026-09-23T23:38:01.573Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/9e8604a8-7be4-441e-8b8c-5ac43f99cb4e",
-        "firstSeenAt": "2026-09-23T23:38:01.573Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/b4e3154c-44de-483e-8e03-5896705b602b",
-        "firstSeenAt": "2026-08-07T10:12:30.428Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/b856efe7-1f0a-4472-a51d-1025236ae919",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/d0a8240f-31f2-4ec3-8dea-5928c7c49ea2",
-        "firstSeenAt": "2026-09-07T15:04:55.350Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/e191e6b6-32ea-4bf1-b8e2-4560bdf734f5",
-        "firstSeenAt": "2026-09-17T03:47:30.862Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/ea6a7dec-7cbc-43f3-9c3e-0e50d820f32e",
-        "firstSeenAt": "2026-09-23T23:38:01.573Z",
-        "title": "Vendeur / vendeuse"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.migros.ch/fr/nos-entreprises/job/denner-sa/vendeur-vendeuse/ee4a298b-f372-47a5-836c-4c9f4bfbcfc2",
-        "firstSeenAt": "2026-08-13T10:50:29.341Z",
-        "title": "Vendeur / vendeuse"
-      }
-    ],
-    "previousSlugs": [
-      "vendeur-vendeuse-denner-2-4e66617e",
-      "vendeur-vendeuse-denner-5656ef82",
-      "vendeur-vendeuse-denner-2"
     ]
   },
   {

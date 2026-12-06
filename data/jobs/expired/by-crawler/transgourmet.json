@@ -1,5 +1,164 @@
 [
   {
+    "id": "transgourmet-6bc8cfbd-daf",
+    "slug": "system-ingegnere-windows-transgourmet-moosseedorf",
+    "title": "Senior System Engineer - Plattform Management",
+    "titleByLocale": {
+      "it": "System Ingegnere Windows",
+      "en": "System Engineer Windows",
+      "de": "Senior System Engineer - Plattform Management",
+      "fr": "System Ingénieur Windows"
+    },
+    "company": "Transgourmet",
+    "companyKey": "transgourmet",
+    "location": "Moosseedorf",
+    "canton": "BE",
+    "addressLocality": "Moosseedorf",
+    "descriptionByLocale": {
+      "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\n\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Progettare, implementare e gestire moderne piattaforme basate su Windows e svilupparle attivamente ulteriormente (attenzione sull'ingegneria, con la cooperazione attiva in azienda)\n\n• Insieme al team, garantisci un funzionamento stabile e sicuro in tutto il ciclo di vita (run/operate & better): monitoraggio/alerting, gestione incidente/problem, gestione patch/release, capacità/performance e disponibilità.\n\n• Si avanza la standardizzazione, l'automazione e la sicurezza degli ambienti di sistema (ad esempio tramite IaC/Skripting)\n\n• Si assume la responsabilità di ingegneria per gli argomenti del ciclo di vita: progettazione, costruzione, patch/release management, capacità, prestazioni e disponibilità\n\n• Analizzi le perturbazioni in modo sostenibile, esegui analisi causa radice e crei miglioramenti duraturi (gestione dei problemi)\n\n• Lavori in progetti aziendali come lead tecnico o specialista e contribuisci al tuo know-how\n\n• Si consiglia ai responsabili delle applicazioni e ai team interni di infrastrutture, architettura, sicurezza e modelli operativi\n\n• Mantenete il sistema, l'architettura e la documentazione operativa, gli standard e i runbook e garantite la loro disponibilità\n\n• Dopo la formazione, si assume i servizi Pikett su una base definita e garantire la sicurezza operativa anche al di fuori delle ore di ufficio\n\n• Finestre di manutenzione programmate e modifiche avvengono regolarmente al di fuori delle ore di ufficio e nei fine settimana (come richiesto)\n\n## Requisiti\n• Formazione informatica completata (EFZ/HF/FH) o comparabile, diversi anni di esperienza pratica come ingegnere di sistema di Windows\n\n• Ottima conoscenza dell'ecosistema Microsoft, ad esempio Microsoft 365, Azure, Windows Server & Clients, MS SQL (funzionale), Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n\n• Esperienza con le tecnologie di virtualizzazione, idealmente VMware (vSphere/ESXi/vCenter)\n\n• Buona conoscenza delle tecnologie di rete e dei fondamenti di sicurezza (LAN/WLAN, Cisco, 802.1x, indurimento, identità e concetti di accesso)\n\n• Esperienza con backup/restore e storage (ad esempio Veeam) e monitoraggio/logging\n\n• Forti competenze nell'automazione e nello scripting (PowerShell; metodo di lavoro idealmente supportato da Git, metodi correlati a CI/CD di vantaggio)\n\n• Vantaggiosamente, si ha familiarità con Ansible e gestione del codice sorgente con Git\n\n• Metodi di lavoro strutturati e auto-responsabili, orientamento ad alto servizio e buona comunicazione; Esperienza utente nella Suite Cloud Atlassian\n\n• Molto buono tedesco; La conoscenza del francese e/o italiano è un vantaggio",
+      "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\n\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You design, implement and operate modern Windows-based platforms and actively develop them further (focus on engineering, with active cooperation in the company)\n\n• Together with the team, you ensure stable and secure operation throughout the entire lifecycle (run/operate & improve): monitoring/alerting, incident/problem management, patch/release management, capacity/performance and availability.\n\n• You advance standardization, automation and security of system environments (e.g. via IaC/Skripting)\n\n• You take over engineering responsibility for lifecycle topics: design, build, patch/release management, capacity, performance and availability\n\n• You analyze disruptions sustainably, perform root-cause analyses and establish lasting improvements (problem management)\n\n• You work in company-wide projects as a technical lead or specialist and contribute your know-how\n\n• You advise application managers and internal teams on infrastructure, architecture, security and operational models\n\n• You maintain system, architecture and operational documentation, standards and runbooks and ensure their availability\n\n• After training, you take on Pikett services on a defined basis and ensure operational safety even outside of office hours\n\n• Scheduled maintenance windows and changes take place regularly outside office hours and on weekends (as required)\n\n## Requirements\n• Completed computer science training (EFZ/HF/FH) or comparable, several years of practical experience as a Windows System Engineer\n\n• Very good knowledge of the Microsoft ecosystem, e.g. Microsoft 365, Azure, Windows Server & Clients, MS SQL (operational), Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n\n• Experience with virtualization technologies, ideally VMware (vSphere/ESXi/vCenter)\n\n• Good knowledge of network technologies and security fundamentals (LAN/WLAN, Cisco, 802.1x, hardening, identity & access concepts)\n\n• Experience with backup/restore and storage (e.g. Veeam) and monitoring/logging\n\n• Strong skills in automation & scripting (PowerShell; ideally Git-assisted working method, CI/CD-related methods of advantage)\n\n• Advantageously, you are familiar with Ansible and source code management with Git\n\n• Structured, self-responsible working methods, high service orientation and good communication; User experience in the Atlassian Cloud Suite\n\n• Very good German; Knowledge of French and/or Italian is an advantage",
+      "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du konzipierst, implementierst und betreibst moderne Windows-basierte Plattformen und entwickelst sie aktiv weiter (Fokus der Stelle auf Engineering, mit aktiver Mitarbeit im Betrieb)\n• Du stellst zusammen mit dem Team den stabilen und sicheren Betrieb über den gesamten Lifecycle sicher (Run/Operate & Improve): Monitoring / Alerting, Incident- / Problem-Management, Patch- / Release-Management, Capacity / Performance sowie Verfügbarkeit sicher\n• Du treibst Standardisierung, Automatisierung und Härtung (Security) der Systemumgebungen voran (z. B. via IaC/Scripting)\n• Du übernimmst Engineering-Verantwortung für Lifecycle-Themen: Design, Build, Patch- / Release-Management, Capacity, Performance sowie Verfügbarkeit\n• Du analysierst Störungen (2nd / 3rd Level) nachhaltig, führst Root-Cause-Analysen durch und etablierst dauerhafte Verbesserungen (Problem Management)\n• Du arbeitest in unternehmensweiten Projekten als technischer Lead oder Spezialist mit und bringst dein Know-how ein\n• Du berätst Applikationsverantwortliche und interne Teams zu Infrastruktur, Architektur, Security und Betriebsmodellen\n• Du pflegst System-, Architektur- und Betriebsdokumentationen, Standards und Runbooks und sorgst für deren Verfügbarkeit\n• Du übernimmst nach der Einarbeitung Pikett-Dienste im definierten Turnus und stellst die Betriebssicherheit auch ausserhalb der Bürozeiten sicher\n• Geplante Wartungsfenster und Changes finden regelmässig ausserhalb der Bürozeiten sowie an Wochenenden statt (je nach Bedarf)\n\n## Anforderungen\n• Abgeschlossene Informatikausbildung (EFZ/HF/FH) oder vergleichbare, mehrjährige Praxiserfahrung als Windows System Engineer\n• Sehr gute Kenntnisse im Microsoft-Ökosystem, z. B. Microsoft 365, Azure, Windows Server & Clients, Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n• Gute Kenntnisse in Netzwerktechnologien und Security-Konzepten(LAN/WLAN, FW, WAF, Zonen / VLANs Härtung, Identity- & Access-Konzepte)\n• Erfahrung mit Virtualisierungstechnologien, idealerweise HPE VM Essentials / Morpheus oder VMware (vSphere/ESXi/vCenter)\n• Erfahrung mit Backup / Restore und Storage (z. B. Veeam) sowie Monitoring / Logging\n• Starke Skills in Automatisierung & Scripting (PowerShell; idealerweise Git-gestützte Arbeitsweise, CI/CD-nahe Methoden von Vorteil)\n• Von Vorteil bist du vertraut mit Ansible und Quellcodeverwaltung mit Git\n• Strukturierte, eigenverantwortliche Arbeitsweise, hohe Serviceorientierung und gute Kommunikation; Anwenderkenntnisse in der Atlassian Cloud Suite\n• Sehr gutes Deutsch; Französisch- und / oder Italienischkenntnisse sind von Vorteil\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nInformatik\nArbeitsort\nAufgaben\nAnforderungen",
+      "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\n\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâche\n• Vous concevez, implémentez et exploitez des plates-formes modernes basées sur Windows et les développez activement (axez-vous sur l'ingénierie, avec une coopération active dans l'entreprise)\n\n• En collaboration avec l'équipe, vous assurez un fonctionnement stable et sécurisé tout au long du cycle de vie (course/exploitation & amélioration): surveillance/alerte, gestion des incidents/problèmes, gestion des patchs/libérations, capacité/performance et disponibilité.\n\n• Vous faites progresser la normalisation, l'automatisation et la sécurité des environnements système (par exemple via IaC/Skripting)\n\n• Vous assumez la responsabilité de l'ingénierie pour les sujets du cycle de vie : conception, construction, gestion des patchs/libérations, capacité, performance et disponibilité\n\n• Vous analysez les perturbations de façon durable, effectuez des analyses de causes profondes et établissez des améliorations durables (gestion des problèmes)\n\n• Vous travaillez dans des projets à l'échelle de l'entreprise en tant que responsable technique ou spécialiste et apportez votre savoir-faire\n\n• Vous conseillez les gestionnaires d'applications et les équipes internes sur l'infrastructure, l'architecture, la sécurité et les modèles opérationnels\n\n• Vous maintenez le système, l'architecture et la documentation opérationnelle, les normes et les runbooks et assurez leur disponibilité\n\n• Après la formation, vous prenez des services Pikett sur une base définie et assurer la sécurité opérationnelle même en dehors des heures de bureau\n\n• Les fenêtres d'entretien et les changements prévus ont lieu régulièrement en dehors des heures de bureau et les fins de semaine (au besoin)\n\n## Exigences\n• Formation en informatique terminée (EFZ/HF/FH) ou comparable, plusieurs années d'expérience pratique en tant qu'ingénieur système Windows\n\n• Très bonne connaissance de l'écosystème Microsoft, par exemple Microsoft 365, Azure, Windows Server & Clients, MS SQL (opérationnel), Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n\n• Expérience des technologies de virtualisation, idéalement VMware (vSphere/ESXi/vCenter)\n\n• Bonne connaissance des technologies de réseau et des fondamentaux de sécurité (LAN/WLAN, Cisco, 802.1x, durcissement, identité et concepts d'accès)\n\n• Expérience avec sauvegarde/restauration et stockage (par exemple Veeam) et surveillance/logging\n\n• Fortes compétences en automatisation et en scripts (PowerShell; idéalement une méthode de travail assistée par Git, des méthodes d'avantage liées à l'IC/CD)\n\n• Avantageusement, vous connaissez Ansible et la gestion de code source avec Git\n\n• Méthodes de travail structurées et auto-responsables, orientation de service élevée et bonne communication; Expérience utilisateur dans la suite Cloud Atlassian\n\n• Très bon allemand; la connaissance du français et/ou de l'italien est un avantage"
+    },
+    "slugByLocale": {
+      "it": "system-ingegnere-windows-transgourmet-moosseedorf",
+      "en": "system-engineer-windows-transgourmet-moosseedorf",
+      "de": "senior-system-engineer-plattform-management-transgourmet-moosseedorf",
+      "fr": "system-ingenieur-windows-transgourmet-moosseedorf"
+    },
+    "sector": "Commercio all'ingrosso alimentare",
+    "expiredAt": "2026-12-06T21:12:10.709Z",
+    "previousSlugs": [
+      "senior-system-engineer-plattform-management-transgourmet-moosseedorf"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "senior-system-engineer-plattform-management-transgourmet-moosseedorf"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "senior-system-engineer-plattform-management-transgourmet-moosseedorf": "BE"
+      }
+    },
+    "postalCode": "3302",
+    "streetAddress": "Lochackerweg 5",
+    "salaryMin": 105500,
+    "salaryMax": 160000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.transgourmet.ch/offene-stellen/senior-system-engineer-plattform-management/6bc8cfbd-daf3-4898-9126-8ae767242b34",
+    "firstSeenAt": "2026-09-07T15:03:07.167Z"
+  },
+  {
+    "id": "transgourmet-8f04e114-218",
+    "slug": "system-ingegnere-windows-transgourmet-schlieren",
+    "title": "Senior System Engineer - Plattform Management",
+    "titleByLocale": {
+      "it": "System Ingegnere Windows",
+      "en": "System Engineer Windows",
+      "de": "Senior System Engineer - Plattform Management",
+      "fr": "System Ingénieur Windows"
+    },
+    "company": "Transgourmet",
+    "companyKey": "transgourmet",
+    "location": "Schlieren",
+    "canton": "ZH",
+    "addressLocality": "Schlieren",
+    "descriptionByLocale": {
+      "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di approvvigionamento e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Progettare, implementare e gestire moderne piattaforme basate su Windows e svilupparle attivamente ulteriormente (attenzione all'ingegneria, con partecipazione attiva all'azienda)\n• Insieme al team, garantisci un funzionamento stabile e sicuro su tutto il ciclo di vita (run/operate & better): monitoraggio/alerting, gestione incidente/problem, gestione patch/release, capacità/performance e disponibilità.\n• Si avanza la standardizzazione, l'automazione e la sicurezza degli ambienti di sistema (ad esempio tramite IaC/Skripting)\n• Si assume la responsabilità ingegneristica per gli argomenti del ciclo di vita: progettazione, costruzione, patch/release management, capacità, prestazioni e disponibilità\n• Analizzi le perturbazioni in modo sostenibile, esegua analisi causa radice e crei miglioramenti duraturi (gestione dei problemi)\n• Lavori in progetti aziendali come lead tecnico o specialista e contribuisci al tuo know-how\n• Si consiglia ai responsabili delle applicazioni e ai team interni di infrastrutture, architettura, sicurezza e modelli operativi\n• Mantenete il sistema, l'architettura e la documentazione operativa, gli standard e i runbook e garantite la loro disponibilità\n• Dopo la formazione, si assume i servizi Pikett su una base definita e garantire la sicurezza operativa anche al di fuori delle ore di ufficio\n• Finestre di manutenzione programmate e modifiche avvengono regolarmente al di fuori delle ore di ufficio e nei fine settimana (come richiesto)\n\n## Requisiti\n• Formazione informatica completata (EFZ/HF/FH) o comparabile, diversi anni di esperienza pratica come ingegnere di sistema di Windows\n• Ottima conoscenza dell'ecosistema Microsoft, ad esempio Microsoft 365, Azure, Windows Server & Clients, MS SQL (funzionale), Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n• Esperienza con le tecnologie di virtualizzazione, idealmente VMware (vSphere/ESXi/vCenter)\n• Buona conoscenza delle tecnologie di rete e dei fondamenti di sicurezza (LAN/WLAN, Cisco, 802.1x, indurimento, identità e concetti di accesso)\n• Esperienza con backup/restore e storage (ad esempio Veeam) e monitoraggio/logging\n• Forti competenze nell'automazione e nello scripting (PowerShell; metodo di lavoro idealmente supportato da Git, metodi correlati a CI/CD vantaggiosi)\n• Vantaggiosamente, si ha familiarità con Ansible e gestione del codice sorgente con Git\n• Metodo di lavoro strutturato e responsabile, orientamento di servizio elevato e buona comunicazione; Esperienza utente nella Suite Cloud Atlassian\n• Molto buono tedesco; La conoscenza del francese e/o italiano è un vantaggio\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nGaswerkstrasse 6\n8952 Incisioni\nStrizione\n100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nScienza informatica\nLuogo di lavoro\nCompiti\nRequisiti",
+      "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss supply and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals as well as retailers).\n\n## Tasks\n• You design, implement and operate modern Windows-based platforms and actively develop them further (focus on engineering, with active participation in the company)\n• Together with the team, you ensure stable and secure operation over the entire lifecycle (run/operate & improve): monitoring/alerting, incident/problem management, patch/release management, capacity/performance and availability.\n• You advance standardization, automation and security of system environments (e.g. via IaC/Skripting)\n• You assume engineering responsibility for lifecycle topics: design, build, patch/release management, capacity, performance and availability\n• You analyze disruptions sustainably, perform root-cause analyses and establish lasting improvements (problem management)\n• You work in company-wide projects as a technical lead or specialist and contribute your know-how\n• You advise application managers and internal teams on infrastructure, architecture, security and operational models\n• You maintain system, architecture and operational documentation, standards and runbooks and ensure their availability\n• After training, you take on Pikett services on a defined basis and ensure operational security even outside of office hours\n• Scheduled maintenance windows and changes take place regularly outside office hours and on weekends (as required)\n\n## Requirements\n• Completed computer science training (EFZ/HF/FH) or comparable, several years of practical experience as a Windows System Engineer\n• Very good knowledge of the Microsoft ecosystem, e.g. Microsoft 365, Azure, Windows Server & Clients, MS SQL (operational), Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n• Experience with virtualization technologies, ideally VMware (vSphere/ESXi/vCenter)\n• Good knowledge of network technologies and security fundamentals (LAN/WLAN, Cisco, 802.1x, hardening, identity & access concepts)\n• Experience with backup/restore and storage (e.g. Veeam) and monitoring/logging\n• Strong skills in automation & scripting (PowerShell; ideally Git-assisted working method, CI/CD-related methods beneficial)\n• Advantageously, you are familiar with Ansible and source code management with Git\n• Structured, self-responsible working method, high service orientation and good communication; User experience in the Atlassian Cloud Suite\n• Very good German; Knowledge of French and/or Italian is an advantage\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nGaswerkstrasse 6\n8952 Engravings\nStriction\n100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nComputer science\nPlace of work\nTasks\nRequirements",
+      "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du konzipierst, implementierst und betreibst moderne Windows-basierte Plattformen und entwickelst sie aktiv weiter (Fokus der Stelle auf Engineering, mit aktiver Mitarbeit im Betrieb)\n• Du stellst zusammen mit dem Team den stabilen und sicheren Betrieb über den gesamten Lifecycle sicher (Run/Operate & Improve): Monitoring / Alerting, Incident- / Problem-Management, Patch- / Release-Management, Capacity / Performance sowie Verfügbarkeit sicher\n• Du treibst Standardisierung, Automatisierung und Härtung (Security) der Systemumgebungen voran (z. B. via IaC/Scripting)\n• Du übernimmst Engineering-Verantwortung für Lifecycle-Themen: Design, Build, Patch- / Release-Management, Capacity, Performance sowie Verfügbarkeit\n• Du analysierst Störungen (2nd / 3rd Level) nachhaltig, führst Root-Cause-Analysen durch und etablierst dauerhafte Verbesserungen (Problem Management)\n• Du arbeitest in unternehmensweiten Projekten als technischer Lead oder Spezialist mit und bringst dein Know-how ein\n• Du berätst Applikationsverantwortliche und interne Teams zu Infrastruktur, Architektur, Security und Betriebsmodellen\n• Du pflegst System-, Architektur- und Betriebsdokumentationen, Standards und Runbooks und sorgst für deren Verfügbarkeit\n• Du übernimmst nach der Einarbeitung Pikett-Dienste im definierten Turnus und stellst die Betriebssicherheit auch ausserhalb der Bürozeiten sicher\n• Geplante Wartungsfenster und Changes finden regelmässig ausserhalb der Bürozeiten sowie an Wochenenden statt (je nach Bedarf)\n\n## Anforderungen\n• Abgeschlossene Informatikausbildung (EFZ/HF/FH) oder vergleichbare, mehrjährige Praxiserfahrung als Windows System Engineer\n• Sehr gute Kenntnisse im Microsoft-Ökosystem, z. B. Microsoft 365, Azure, Windows Server & Clients, Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n• Gute Kenntnisse in Netzwerktechnologien und Security-Konzepten(LAN/WLAN, FW, WAF, Zonen / VLANs Härtung, Identity- & Access-Konzepte)\n• Erfahrung mit Virtualisierungstechnologien, idealerweise HPE VM Essentials / Morpheus oder VMware (vSphere/ESXi/vCenter)\n• Erfahrung mit Backup / Restore und Storage (z. B. Veeam) sowie Monitoring / Logging\n• Starke Skills in Automatisierung & Scripting (PowerShell; idealerweise Git-gestützte Arbeitsweise, CI/CD-nahe Methoden von Vorteil)\n• Von Vorteil bist du vertraut mit Ansible und Quellcodeverwaltung mit Git\n• Strukturierte, eigenverantwortliche Arbeitsweise, hohe Serviceorientierung und gute Kommunikation; Anwenderkenntnisse in der Atlassian Cloud Suite\n• Sehr gute Deutschkenntnisse; Französisch- und / oder Italienischkenntnisse sind von Vorteil\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nGaswerkstrasse 6\n8952 Schlieren\nSchlieren\n100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nInformatik\nArbeitsort\nAufgaben\nAnforderungen",
+      "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. L'entreprise est leader dans le commerce de gros suisse d'approvisionnement et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons et hôpitaux ainsi que détaillants).\n\n## Tâche\n• Vous concevez, implémentez et exploitez des plates-formes modernes basées sur Windows et les développez activement (centrez-vous sur l'ingénierie, avec une participation active dans l'entreprise)\n• Avec l'équipe, vous assurez une exploitation stable et sécurisée tout au long du cycle de vie (cours/exploitation & amélioration) : surveillance/alerte, gestion des incidents/problèmes, gestion des patchs/libérations, capacité/performance et disponibilité.\n• Vous faites progresser la normalisation, l'automatisation et la sécurité des environnements système (par exemple via IaC/Skripting)\n• Vous assumez la responsabilité de l'ingénierie pour les sujets du cycle de vie : conception, construction, gestion des patchs/libérations, capacité, performance et disponibilité\n• Vous analysez les perturbations de manière durable, effectuez des analyses de causes profondes et établissez des améliorations durables (gestion des problèmes)\n• Vous travaillez dans des projets à l'échelle de l'entreprise en tant que responsable technique ou spécialiste et apportez votre savoir-faire\n• Vous conseillez les gestionnaires d'applications et les équipes internes sur l'infrastructure, l'architecture, la sécurité et les modèles opérationnels\n• Vous maintenez le système, l'architecture et la documentation opérationnelle, les normes et les runbooks et assurez leur disponibilité\n• Après la formation, vous prenez les services Pikett sur une base définie et assurer la sécurité opérationnelle même en dehors des heures de bureau\n• Les fenêtres d'entretien et les changements prévus ont lieu régulièrement en dehors des heures de bureau et les fins de semaine (au besoin)\n\n## Exigences\n• Formation informatique terminée (EFZ/HF/FH) ou comparable, plusieurs années d'expérience pratique en tant qu'ingénieur système Windows\n• Très bonne connaissance de l'écosystème Microsoft, par exemple Microsoft 365, Azure, Windows Server & Clients, MS SQL (opérationnel), Active Directory/Entra ID, Exchange (Online/Hybrid), Teams/VoIP\n• Expérience des technologies de virtualisation, idéalement VMware (vSphere/ESXi/vCenter)\n• Bonne connaissance des technologies de réseau et des fondamentaux de sécurité (LAN/WLAN, Cisco, 802.1x, durcissement, identité et concepts d'accès)\n• Expérience avec sauvegarde/restauration et stockage (par exemple Veeam) et surveillance/logging\n• Fortes compétences en automatisation et en scripts (PowerShell; idéalement Git-aided working method, IC/CD-related methods bestial)\n• Avantageusement, vous connaissez Ansible et la gestion de code source avec Git\n• Méthode de travail structurée et autoresponsable, orientation de service élevée et bonne communication; Expérience utilisateur dans la suite Cloud Atlassian\n• Très bon allemand; La connaissance du français et/ou de l'italien est un avantage\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nGaswerkstrasse 6\n8952 Gravures\nStriction\n100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nInformatique\nLieu de travail\nTâche\nExigences"
+    },
+    "slugByLocale": {
+      "it": "system-ingegnere-windows-transgourmet-schlieren",
+      "en": "system-engineer-windows-transgourmet-schlieren",
+      "de": "senior-system-engineer-plattform-management-transgourmet-schlieren",
+      "fr": "system-ingenieur-windows-transgourmet-schlieren"
+    },
+    "sector": "Commercio all'ingrosso alimentare",
+    "expiredAt": "2026-12-06T21:12:10.708Z",
+    "previousSlugs": [
+      "senior-system-engineer-plattform-management-transgourmet-schlieren"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "senior-system-engineer-plattform-management-transgourmet-schlieren"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "senior-system-engineer-plattform-management-transgourmet-schlieren": "ZH"
+      }
+    },
+    "postalCode": "8952",
+    "streetAddress": "Gaswerkstrasse 6",
+    "salaryMin": 113500,
+    "salaryMax": 172000,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.transgourmet.ch/offene-stellen/senior-system-engineer-plattform-management/8f04e114-2185-4e6d-a8ee-ece2bc93c119",
+    "firstSeenAt": "2026-10-06T21:13:39.110Z"
+  },
+  {
+    "id": "transgourmet-be8598e6-5a9",
+    "slug": "business-intelligence-sviluppatore-transgourmet-moosseedorf",
+    "title": "Business Intelligence Developer",
+    "titleByLocale": {
+      "it": "Business Intelligence Sviluppatore",
+      "en": "Business Intelligence Developer",
+      "de": "Business Intelligence Developer",
+      "fr": "Business Intelligence Développeur"
+    },
+    "company": "Transgourmet",
+    "companyKey": "transgourmet",
+    "location": "Moosseedorf",
+    "canton": "BE",
+    "addressLocality": "Moosseedorf",
+    "descriptionByLocale": {
+      "it": "Il nostro cuore batte per la gastronomia svizzera. Con un sacco di impegno, siamo lì per i nostri clienti. Nei nostri 31 mercati di pick-up, per servizio di campo e consegna, così come nel mondo digitale. Con una gamma versatile, marchi propri attraenti, consulenza specialistica professionale e servizi innovativi.\nTransgourmet Schweiz AG fa parte del Gruppo Transgourmet internazionale. L'azienda è leader nel commercio all'ingrosso di consegna e pick-up svizzero e ha circa 2.100 dipendenti e 100.000 clienti (ristoranti, hotel, mense, case e ospedali e rivenditori).\n\n## Compiti\n• Implementare nuove dashboard e report con Power BI\n• Analizza, progetta e implementa nuovi requisiti aziendali con i componenti Microsoft, inclusi test e documentazione\n• Supporterete continuamente e svilupperete la nostra soluzione BI esistente basata su Microsoft MSSQL, SSIS, SSAS e Power BI\n• Attui i processi ETL con i pacchetti SSIS\n\n## Requisiti\n• Avete completato o siete in formazione in Business Informatics o una qualifica simile\n• Porti esperienza nell'ambiente Microsoft DWH/BI\n• Hai una conoscenza approfondita delle tecnologie Microsoft BI Power BI, MSSQL, SSIS e SSAS\n• Le competenze dell'IA sono vantaggiose\n• Hai una passione per i dati, un occhio per i dettagli e portare creatività\n• Lavori esattamente, in modo indipendente e affidabile\nCosa offriamo\n\n## Luogo di lavoro\nTransgourmet/Prodega\nPercorso perforato 5\n3302 Moosseedorf\nMoosseedorf\n60–100%\nPerpetuo\nApertura del lavoro: immediatamente o per accordo\n\n## Specializzazione\nFinanza / Controllo\nLuogo di lavoro\nCompiti\nRequisiti",
+      "en": "Our heart beats for Swiss gastronomy. With a lot of commitment, we are there for our customers. In our 31 pick-up markets, by field service and delivery, as well as in the digital world. With a versatile range, attractive own brands, professional specialist advice and innovative services.\nTransgourmet Schweiz AG is part of the international Transgourmet Group. The company is a leader in the Swiss delivery and pick-up wholesale trade and has around 2,100 employees and 100,000 customers (restaurants, hotels, canteens, homes and hospitals and retailers).\n\n## Tasks\n• Implement new dashboards and reports with Power BI\n• You analyze, design and implement new business requirements with Microsoft components – including testing and documentation\n• You will continuously support and develop our existing BI solution based on Microsoft MSSQL, SSIS, SSAS and Power BI\n• You implement ETL processes with SSIS packages\n\n## Requirements\n• You have completed or are in training in Business Informatics or a comparable qualification\n• You bring experience in the Microsoft DWH/BI environment\n• You have in-depth knowledge of Microsoft BI technologies Power BI, MSSQL, SSIS and SSAS\n• AI skills are beneficial\n• You have a passion for data, an eye for detail and bring creativity\n• You work exactly, independently and reliably\nWhat we offer\n\n## Place of work\nTransgourmet/Prodega\nPerforated path 5\n3302 Moosseedorf\nMoosseedorf\n60–100%\nPerpetual\nJob opening: immediately or by agreement\n\n## Specialisation\nFinance / Controlling\nPlace of work\nTasks\nRequirements",
+      "de": "Unser Herz schlägt für die Schweizer Gastronomie. Mit viel Engagement sind wir für unsere Kunden da. In unseren 31 Abholmärkten, per Aussendienst und Belieferung, genauso wie in der digitalen Welt. Mit einem vielseitigen Sortiment, attraktiven Eigenmarken, professioneller Fachberatung und innovativen Services.\nTransgourmet Schweiz AG gehört zur internationalen Transgourmet-Gruppe. Das Unternehmen ist führend im Schweizer Belieferungs- und Abholgrosshandel und zählt rund 2'100 Mitarbeitende sowie 100'000 Kunden (Restaurants, Hotels, Kantinen, Heime und Spitäler sowie Detailhandel).\n\n## Aufgaben\n• Du implementierst neue Dashboards und Reports mit Power BI\n• Du analysierst, designst und setzt neue Business-Anforderungen mit Microsoft-Komponenten um – inklusive Testing und Dokumentation\n• Du betreust und entwickelst unsere bestehende BI-Lösung auf Basis von Microsoft MSSQL, SSIS, SSAS und Power BI kontinuierlich weiter\n• Du setzt ETL-Prozesse mit SSIS-Packages um\n\n## Anforderungen\n• Du hast ein Studium oder eine Ausbildung im Bereich Wirtschaftsinformatik oder eine vergleichbare Qualifikation abgeschlossen oder bist in Ausbildung dazu\n• Du bringst Erfahrung im Microsoft-DWH-/BI-Umfeld mit\n• Du verfügst über fundierte Kenntnisse in den Microsoft-BI-Technologien Power BI, MSSQL, SSIS und SSAS\n• KI-Kenntnisse sind von Vorteil\n• Du hast eine Leidenschaft für Daten, ein Auge fürs Detail und bringst Kreativität mit\n• Du arbeitest exakt, selbstständig und zuverlässig\nWas wir bieten\n\n## Arbeitsort\nTransgourmet/Prodega\nLochackerweg 5\n3302 Moosseedorf\nMoosseedorf\n60–100%\nunbefristet\nStellenantritt: per sofort oder nach Vereinbarung\n\n## Fachrichtung\nFinanzen / Controlling\nArbeitsort\nAufgaben\nAnforderungen",
+      "fr": "Notre cœur bat pour la gastronomie suisse. Avec beaucoup d'engagement, nous sommes là pour nos clients. Dans nos 31 marchés de ramassage, par service sur le terrain et par livraison, ainsi que dans le monde numérique. Avec une gamme polyvalente, des marques propres attrayantes, des conseils professionnels spécialisés et des services innovants.\nTransgourmet Schweiz AG fait partie du groupe international Transgourmet. La société est leader dans le commerce de gros suisse de livraison et de ramassage et compte environ 2 100 employés et 100 000 clients (restaurants, hôtels, cantines, maisons, hôpitaux et détaillants).\n\n## Tâche\n• Mettre en œuvre de nouveaux tableaux de bord et rapports avec Power BI\n• Vous analysez, concevez et implémentez de nouvelles exigences commerciales avec des composants Microsoft – y compris les tests et la documentation\n• Vous supporterez et développerez en permanence notre solution BI existante basée sur Microsoft MSSQL, SSIS, SSAS et Power BI\n• Vous implémentez les processus ETL avec les paquets SSIS\n\n## Exigences\n• Vous avez terminé ou êtes en formation en informatique des affaires ou une qualification comparable\n• Vous apportez de l'expérience dans l'environnement Microsoft DWH/BI\n• Vous avez une connaissance approfondie des technologies Microsoft BI Power BI, MSSQL, SSIS et SSAS\n• Les compétences en intelligence artificielle sont bénéfiques\n• Vous avez une passion pour les données, un œil pour le détail et apporter la créativité\n• Vous travaillez exactement, indépendamment et fiable\nCe que nous offrons\n\n## Lieu de travail\nTransgourmet/Prodega\nVoie perforée 5\n3302 Mooseedorf\nMousseedorf\n60–100%\nPerpétuelle\nOuverture d'emploi: immédiatement ou par accord\n\n## Spécialisation\nFinancement / Contrôle\nLieu de travail\nTâche\nExigences"
+    },
+    "slugByLocale": {
+      "it": "business-intelligence-sviluppatore-transgourmet-moosseedorf",
+      "en": "business-intelligence-developer-transgourmet-moosseedorf",
+      "de": "business-intelligence-developer-transgourmet-moosseedorf",
+      "fr": "business-intelligence-developpeur-transgourmet-moosseedorf"
+    },
+    "sector": "Commercio all'ingrosso alimentare",
+    "expiredAt": "2026-12-06T21:12:10.706Z",
+    "previousSlugs": [
+      "business-intelligence-developer-transgourmet-moosseedorf"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "business-intelligence-developer-transgourmet-moosseedorf"
+      ],
+      "fr": [
+        "business-intelligence-developer-transgourmet-moosseedorf"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "business-intelligence-developer-transgourmet-moosseedorf": "BE"
+      },
+      "fr": {
+        "business-intelligence-developer-transgourmet-moosseedorf": "BE"
+      }
+    },
+    "postalCode": "3302",
+    "streetAddress": "Lochackerweg 5",
+    "salaryMin": 73000,
+    "salaryMax": 124500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.transgourmet.ch/offene-stellen/business-intelligence-developer/be8598e6-5a96-42c6-99a1-8c5206446fbc",
+    "firstSeenAt": "2026-11-05T21:25:36.685Z"
+  },
+  {
     "id": "transgourmet-044fb809-462",
     "slug": "addetta-addetto-alla-vendita-di-prodotti-freschi-transgourmet-winterthur",
     "title": "Mitarbeiterin / Mitarbeiter Verkauf Frischeprodukte",
@@ -511,6 +670,7 @@
         "capo-dipartimento-capo-dipartimento-bevande-transgourmet-st-gallen-9111491592",
         "head-of-department-head-of-department-drinks-transgourmet-st-gallen",
         "chef-de-departement-chef-de-departement-boissons-transgourmet-st-gallen",
+        "capo-dipartimento-capo-dipartimento-bevande-transgourmet-st-gallen-baff9d3e",
         "abteilungsleiterin-abteilungsleiter-getranke-transgourmet-st-gallen",
         "capo-dipartimento-capo-dipartimento-bevande-transgourmet-st-gallen"
       ],
@@ -518,12 +678,14 @@
         "abteilungsleiterin-abteilungsleiter-getranke-transgourmet-st-gallen",
         "capo-dipartimento-capo-dipartimento-bevande-transgourmet-st-gallen",
         "chef-de-departement-chef-de-departement-boissons-transgourmet-st-gallen",
+        "head-of-department-head-of-department-drinks-transgourmet-st-gallen-21f447bb",
         "head-of-department-head-of-department-drinks-transgourmet-st-gallen"
       ],
       "fr": [
         "abteilungsleiterin-abteilungsleiter-getranke-transgourmet-st-gallen",
         "capo-dipartimento-capo-dipartimento-bevande-transgourmet-st-gallen",
         "head-of-department-head-of-department-drinks-transgourmet-st-gallen",
+        "chef-de-departement-chef-de-departement-boissons-transgourmet-st-gallen-31c683bd",
         "chef-de-departement-chef-de-departement-boissons-transgourmet-st-gallen"
       ],
       "de": [
@@ -785,6 +947,7 @@
         "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-food-transgourmet-73835aa0"
       ],
       "de": [
+        "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-food-transgourmet-73835aa0",
         "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-food-transgourmet"
       ]
     },
@@ -1066,6 +1229,9 @@
       "fr": [
         "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-food-transgourmet-83d9a6b9",
         "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-food-transgourmet"
+      ],
+      "de": [
+        "stellvertretende-abteilungsleiterin-stellvertretender-abteilungsleiter-food-transgourmet-83d9a6b9"
       ]
     },
     "postalCode": "3812",
@@ -4300,7 +4466,7 @@
         "ingenieur-systemes-windows-transgourmet-moosseedorf",
         "finestre-del-system-engineer-transgourmet-moosseedorf",
         "system-ingegnere-windows-transgourmet-moosseedorf-f63a6444",
-        "system-ingegnere-windows-transgourmet-moosseedorf"
+        "system-ingegnere-windows-transgourmet-moosseedorf-fb343d7e"
       ],
       "en": [
         "system-ingegnere-windows-transgourmet-moosseedorf",
@@ -4317,7 +4483,7 @@
         "system-ingegnere-windows-transgourmet-moosseedorf",
         "system-ingenieur-windows-transgourmet-moosseedorf-d3facd46",
         "system-engineer-windows-transgourmet-moosseedorf",
-        "system-ingenieur-windows-transgourmet-moosseedorf"
+        "system-ingenieur-windows-transgourmet-moosseedorf-0853bda0"
       ]
     },
     "canton": "BE",
@@ -4345,9 +4511,7 @@
       "finestre-del-system-engineer-transgourmet-moosseedorf",
       "system-ingegnere-windows-transgourmet-moosseedorf-f63a6444",
       "system-engineer-windows-transgourmet-moosseedorf-aea4ce53",
-      "system-ingenieur-windows-transgourmet-moosseedorf-d3facd46",
-      "system-ingenieur-windows-transgourmet-moosseedorf",
-      "system-ingegnere-windows-transgourmet-moosseedorf"
+      "system-ingenieur-windows-transgourmet-moosseedorf-d3facd46"
     ]
   },
   {
@@ -4386,7 +4550,7 @@
     "previousSlugsByLocale": {
       "it": [
         "system-ingenieur-windows-transgourmet-schlieren",
-        "system-ingegnere-windows-transgourmet-schlieren"
+        "system-ingegnere-windows-transgourmet-schlieren-0a25ff42"
       ],
       "en": [
         "system-ingegnere-windows-transgourmet-schlieren",
@@ -4399,7 +4563,7 @@
       ],
       "fr": [
         "system-ingegnere-windows-transgourmet-schlieren",
-        "system-ingenieur-windows-transgourmet-schlieren"
+        "system-ingenieur-windows-transgourmet-schlieren-cb1844e5"
       ]
     },
     "canton": "ZH",
@@ -4417,11 +4581,7 @@
       "fr": {
         "system-ingenieur-windows-transgourmet-schlieren-cb1844e5": "ZH"
       }
-    },
-    "previousSlugs": [
-      "system-ingegnere-windows-transgourmet-schlieren",
-      "system-ingenieur-windows-transgourmet-schlieren"
-    ]
+    }
   },
   {
     "slug": "dipendenti-dipendenti-vendita-di-bevande-transgourmet-dubendorf",
@@ -4945,7 +5105,8 @@
         "mitarbeiterin-mitarbeiter-verkauf-warenannahme-amp-non-food-transgourmet-bellach"
       ],
       "de": [
-        "mitarbeiterin-addetto-a-alle-vendite-warenannahme-non-food-transgourmet-bellach"
+        "mitarbeiterin-addetto-a-alle-vendite-warenannahme-non-food-transgourmet-bellach",
+        "mitarbeiterin-mitarbeiter-verkauf-warenannahme-amp-non-food-transgourmet-bellach-f31e9030"
       ]
     },
     "postalCode": "4512",

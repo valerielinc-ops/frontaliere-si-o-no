@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hopital-du-valais",
-  "assembledAt": "2026-12-05T21:39:50.935Z",
-  "runId": "47570755471",
+  "assembledAt": "2026-12-06T21:12:52.182Z",
+  "runId": "47701795348",
   "jobs": [
     {
       "id": "hopital-du-valais-58323e4bcee1",
@@ -47,7 +47,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4efe0cbb87918f54dbd6ebd30cbb35be/ATSANN0004722/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:41.206Z",
+      "crawledAt": "2026-12-06T21:12:42.903Z",
       "_hvsMeta": {
         "number": "ATSANN0004722",
         "sysId": "4efe0cbb87918f54dbd6ebd30cbb35be",
@@ -87,7 +87,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:41.206Z",
+      "validThrough": "2027-01-05T21:12:42.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/022404fb83d9c39417a39d20ceaad393/ATSANN0004721/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:40.759Z",
+      "crawledAt": "2026-12-06T21:12:42.550Z",
       "_hvsMeta": {
         "number": "ATSANN0004721",
         "sysId": "022404fb83d9c39417a39d20ceaad393",
@@ -174,7 +174,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:40.759Z",
+      "validThrough": "2027-01-05T21:12:42.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/470810f387d58f54dbd6ebd30cbb3533/ATSANN0004731/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:40.360Z",
+      "crawledAt": "2026-12-06T21:12:42.200Z",
       "_hvsMeta": {
         "number": "ATSANN0004731",
         "sysId": "470810f387d58f54dbd6ebd30cbb3533",
@@ -263,7 +263,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:40.360Z",
+      "validThrough": "2027-01-05T21:12:42.200Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -310,7 +310,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3706103387958f54dbd6ebd30cbb35f5/ATSANN0004728/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:39.968Z",
+      "crawledAt": "2026-12-06T21:12:41.851Z",
       "_hvsMeta": {
         "number": "ATSANN0004728",
         "sysId": "3706103387958f54dbd6ebd30cbb35f5",
@@ -346,7 +346,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:39.968Z",
+      "validThrough": "2027-01-05T21:12:41.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7659a0d287f20f50dbd6ebd30cbb35ab/ATSANN0004855/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:39.542Z",
+      "crawledAt": "2026-12-06T21:12:41.500Z",
       "_hvsMeta": {
         "number": "ATSANN0004855",
         "sysId": "7659a0d287f20f50dbd6ebd30cbb35ab",
@@ -427,7 +427,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:39.542Z",
+      "validThrough": "2027-01-05T21:12:41.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/fb1bef51470f8310296bd1eb736d4347/ATSANN0004869/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:39.153Z",
+      "crawledAt": "2026-12-06T21:12:41.110Z",
       "_hvsMeta": {
         "number": "ATSANN0004869",
         "sysId": "fb1bef51470f8310296bd1eb736d4347",
@@ -511,7 +511,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:39.153Z",
+      "validThrough": "2027-01-05T21:12:41.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -558,7 +558,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dfdd86de976626501b87322f2153af9d/ATSANN0004228/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:38.747Z",
+      "crawledAt": "2026-12-06T21:12:40.754Z",
       "_hvsMeta": {
         "number": "ATSANN0004228",
         "sysId": "dfdd86de976626501b87322f2153af9d",
@@ -592,7 +592,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:38.747Z",
+      "validThrough": "2027-01-05T21:12:40.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +639,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/3925254147538354ff8065f8736d4338/ATSANN0004899/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:38.347Z",
+      "crawledAt": "2026-12-06T21:12:40.397Z",
       "_hvsMeta": {
         "number": "ATSANN0004899",
         "sysId": "3925254147538354ff8065f8736d4338",
@@ -678,7 +678,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:38.347Z",
+      "validThrough": "2027-01-05T21:12:40.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +725,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6456fbb5479f0710ff8065f8736d4368/ATSANN0004904/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:37.934Z",
+      "crawledAt": "2026-12-06T21:12:40.042Z",
       "_hvsMeta": {
         "number": "ATSANN0004904",
         "sysId": "6456fbb5479f0710ff8065f8736d4368",
@@ -765,7 +765,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:37.934Z",
+      "validThrough": "2027-01-05T21:12:40.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +812,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/17bdd6924757cb14296bd1eb736d4385/ATSANN0004919/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:37.520Z",
+      "crawledAt": "2026-12-06T21:12:39.689Z",
       "_hvsMeta": {
         "number": "ATSANN0004919",
         "sysId": "17bdd6924757cb14296bd1eb736d4385",
@@ -852,7 +852,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:37.520Z",
+      "validThrough": "2027-01-05T21:12:39.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -899,7 +899,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/facd39e6979f839012f9322f2153af5a/ATSANN0004920/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:37.099Z",
+      "crawledAt": "2026-12-06T21:12:39.305Z",
       "_hvsMeta": {
         "number": "ATSANN0004920",
         "sysId": "facd39e6979f839012f9322f2153af5a",
@@ -933,7 +933,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:37.099Z",
+      "validThrough": "2027-01-05T21:12:39.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -980,7 +980,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/6886e7be47570354296bd1eb736d43b3/ATSANN0004921/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:36.699Z",
+      "crawledAt": "2026-12-06T21:12:38.949Z",
       "_hvsMeta": {
         "number": "ATSANN0004921",
         "sysId": "6886e7be47570354296bd1eb736d43b3",
@@ -1014,7 +1014,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:36.699Z",
+      "validThrough": "2027-01-05T21:12:38.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1061,7 +1061,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8f38b372974e0390316bb0b71153afa1/ATSANN0004805/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:36.306Z",
+      "crawledAt": "2026-12-06T21:12:38.600Z",
       "_hvsMeta": {
         "number": "ATSANN0004805",
         "sysId": "8f38b372974e0390316bb0b71153afa1",
@@ -1101,7 +1101,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:36.306Z",
+      "validThrough": "2027-01-05T21:12:38.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1148,7 +1148,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/dd66a35bc3ab0f18a043be4c05013142/ATSANN0004943/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:35.909Z",
+      "crawledAt": "2026-12-06T21:12:38.250Z",
       "_hvsMeta": {
         "number": "ATSANN0004943",
         "sysId": "dd66a35bc3ab0f18a043be4c05013142",
@@ -1188,7 +1188,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:39:35.909Z",
+      "validThrough": "2027-01-05T21:12:38.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1235,7 +1235,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/cf1d6c8a477f8350ff8065f8736d4390/ATSANN0004961/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:35.517Z",
+      "crawledAt": "2026-12-06T21:12:37.898Z",
       "_hvsMeta": {
         "number": "ATSANN0004961",
         "sysId": "cf1d6c8a477f8350ff8065f8736d4390",
@@ -1277,7 +1277,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:39:35.517Z",
+      "validThrough": "2027-01-07T21:12:37.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1324,7 +1324,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4cd23cbe4747cb90ff8065f8736d43a7/ATSANN0004885/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:35.104Z",
+      "crawledAt": "2026-12-06T21:12:37.543Z",
       "_hvsMeta": {
         "number": "ATSANN0004885",
         "sysId": "4cd23cbe4747cb90ff8065f8736d43a7",
@@ -1361,7 +1361,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T21:39:35.104Z",
+      "validThrough": "2027-01-17T21:12:37.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1408,7 +1408,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/984d5d11470853d0ff8065f8736d4347/ATSANN0004973/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:34.702Z",
+      "crawledAt": "2026-12-06T21:12:37.189Z",
       "_hvsMeta": {
         "number": "ATSANN0004973",
         "sysId": "984d5d11470853d0ff8065f8736d4347",
@@ -1448,7 +1448,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-17T21:39:34.702Z",
+      "validThrough": "2027-01-17T21:12:37.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1495,7 +1495,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/b96018e8c3d45350a043be4c05013111/ATSANN0004983/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:34.309Z",
+      "crawledAt": "2026-12-06T21:12:36.799Z",
       "_hvsMeta": {
         "number": "ATSANN0004983",
         "sysId": "b96018e8c3d45350a043be4c05013111",
@@ -1521,7 +1521,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:39:34.309Z",
+      "validThrough": "2027-01-27T21:12:36.799Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1568,7 +1568,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/f73d0f828794d350dbd6ebd30cbb354c/ATSANN0004990/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:33.910Z",
+      "crawledAt": "2026-12-06T21:12:36.445Z",
       "_hvsMeta": {
         "number": "ATSANN0004990",
         "sysId": "f73d0f828794d350dbd6ebd30cbb354c",
@@ -1608,7 +1608,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:39:33.910Z",
+      "validThrough": "2027-02-01T21:12:36.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1655,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0d1fc59997e0db10316bb0b71153af28/ATSANN0005020/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:33.521Z",
+      "crawledAt": "2026-12-06T21:12:36.088Z",
       "_hvsMeta": {
         "number": "ATSANN0005020",
         "sysId": "0d1fc59997e0db10316bb0b71153af28",
@@ -1695,7 +1695,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:39:33.521Z",
+      "validThrough": "2027-02-11T21:12:36.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1742,7 +1742,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9027681a8720db50dbd6ebd30cbb35af/ATSANN0004677/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:32.224Z",
+      "crawledAt": "2026-12-06T21:12:35.114Z",
       "_hvsMeta": {
         "number": "ATSANN0004677",
         "sysId": "9027681a8720db50dbd6ebd30cbb35af",
@@ -1782,7 +1782,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:39:32.224Z",
+      "validThrough": "2027-02-14T21:12:35.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1829,7 +1829,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e771404b8301cb9017a39d20ceaad319/ATSANN0004696/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:31.788Z",
+      "crawledAt": "2026-12-06T21:12:34.764Z",
       "_hvsMeta": {
         "number": "ATSANN0004696",
         "sysId": "e771404b8301cb9017a39d20ceaad319",
@@ -1863,7 +1863,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:39:31.788Z",
+      "validThrough": "2027-02-14T21:12:34.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1910,7 +1910,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9e8ded2a97a0df10e7ce346e2153af72/ATSANN0005038/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:31.396Z",
+      "crawledAt": "2026-12-06T21:12:34.412Z",
       "_hvsMeta": {
         "number": "ATSANN0005038",
         "sysId": "9e8ded2a97a0df10e7ce346e2153af72",
@@ -1950,7 +1950,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:39:31.396Z",
+      "validThrough": "2027-02-15T21:12:34.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1997,7 +1997,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/bc1392ab97a09b90316bb0b71153affe/ATSANN0005047/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:30.999Z",
+      "crawledAt": "2026-12-06T21:12:34.055Z",
       "_hvsMeta": {
         "number": "ATSANN0005047",
         "sysId": "bc1392ab97a09b90316bb0b71153affe",
@@ -2037,7 +2037,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T21:39:30.999Z",
+      "validThrough": "2027-02-18T21:12:34.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2084,7 +2084,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0ddcac8774d3d0dbd6ebd30cbb35be/ATSANN0005050/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:30.608Z",
+      "crawledAt": "2026-12-06T21:12:33.704Z",
       "_hvsMeta": {
         "number": "ATSANN0005050",
         "sysId": "9f0ddcac8774d3d0dbd6ebd30cbb35be",
@@ -2124,7 +2124,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:39:30.608Z",
+      "validThrough": "2027-02-20T21:12:33.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2171,7 +2171,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1b00242487f4d3d0dbd6ebd30cbb35b7/ATSANN0005053/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:30.212Z",
+      "crawledAt": "2026-12-06T21:12:33.351Z",
       "_hvsMeta": {
         "number": "ATSANN0005053",
         "sysId": "1b00242487f4d3d0dbd6ebd30cbb35b7",
@@ -2211,7 +2211,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T21:39:30.212Z",
+      "validThrough": "2027-02-20T21:12:33.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2258,7 +2258,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/b0b587a497341b90e7ce346e2153af66/ATSANN0005056/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:29.820Z",
+      "crawledAt": "2026-12-06T21:12:32.972Z",
       "_hvsMeta": {
         "number": "ATSANN0005056",
         "sysId": "b0b587a497341b90e7ce346e2153af66",
@@ -2298,7 +2298,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:39:29.820Z",
+      "validThrough": "2027-02-21T21:12:32.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2345,7 +2345,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/8ebf06b097309310e7ce346e2153af81/ATSANN0005068/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:28.684Z",
+      "crawledAt": "2026-12-06T21:12:32.147Z",
       "_hvsMeta": {
         "number": "ATSANN0005068",
         "sysId": "8ebf06b097309310e7ce346e2153af81",
@@ -2379,7 +2379,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:28.684Z",
+      "validThrough": "2027-02-22T21:12:32.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2426,7 +2426,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/d38d42f083b8931017a39d20ceaad3e2/ATSANN0005062/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:28.286Z",
+      "crawledAt": "2026-12-06T21:12:31.792Z",
       "_hvsMeta": {
         "number": "ATSANN0005062",
         "sysId": "d38d42f083b8931017a39d20ceaad3e2",
@@ -2466,7 +2466,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:28.286Z",
+      "validThrough": "2027-02-22T21:12:31.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2513,7 +2513,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/94afc23883f8931017a39d20ceaad3dc/ATSANN0005065/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:27.872Z",
+      "crawledAt": "2026-12-06T21:12:31.434Z",
       "_hvsMeta": {
         "number": "ATSANN0005065",
         "sysId": "94afc23883f8931017a39d20ceaad3dc",
@@ -2553,7 +2553,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:27.872Z",
+      "validThrough": "2027-02-22T21:12:31.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2600,7 +2600,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/004eee7487bc9310dbd6ebd30cbb350c/ATSANN0004932/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:27.458Z",
+      "crawledAt": "2026-12-06T21:12:31.079Z",
       "_hvsMeta": {
         "number": "ATSANN0004932",
         "sysId": "004eee7487bc9310dbd6ebd30cbb350c",
@@ -2642,7 +2642,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:27.458Z",
+      "validThrough": "2027-02-22T21:12:31.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2689,7 +2689,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/7f41da34833c931017a39d20ceaad366/ATSANN0005071/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:27.061Z",
+      "crawledAt": "2026-12-06T21:12:30.727Z",
       "_hvsMeta": {
         "number": "ATSANN0005071",
         "sysId": "7f41da34833c931017a39d20ceaad366",
@@ -2726,7 +2726,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:27.061Z",
+      "validThrough": "2027-02-22T21:12:30.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2773,7 +2773,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/e65dc27497fc5310e7ce346e2153af30/ATSANN0005059/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:26.666Z",
+      "crawledAt": "2026-12-06T21:12:30.371Z",
       "_hvsMeta": {
         "number": "ATSANN0005059",
         "sysId": "e65dc27497fc5310e7ce346e2153af30",
@@ -2810,7 +2810,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:39:26.666Z",
+      "validThrough": "2027-02-22T21:12:30.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2857,7 +2857,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/08be834197309710e7ce346e2153af85/ATSANN0005077/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:26.270Z",
+      "crawledAt": "2026-12-06T21:12:30.018Z",
       "_hvsMeta": {
         "number": "ATSANN0005077",
         "sysId": "08be834197309710e7ce346e2153af85",
@@ -2897,7 +2897,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:39:26.270Z",
+      "validThrough": "2027-02-23T21:12:30.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2944,7 +2944,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/18ece4478350575017a39d20ceaad370/ATSANN0004996/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:25.875Z",
+      "crawledAt": "2026-12-06T21:12:29.666Z",
       "_hvsMeta": {
         "number": "ATSANN0004996",
         "sysId": "18ece4478350575017a39d20ceaad370",
@@ -2984,7 +2984,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:39:25.875Z",
+      "validThrough": "2027-02-03T21:12:29.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3031,7 +3031,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/9f0f2a8f87f81390dbd6ebd30cbb358b/ATSANN0005083/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:25.472Z",
+      "crawledAt": "2026-12-06T21:12:29.313Z",
       "_hvsMeta": {
         "number": "ATSANN0005083",
         "sysId": "9f0f2a8f87f81390dbd6ebd30cbb358b",
@@ -3070,7 +3070,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:39:25.472Z",
+      "validThrough": "2027-03-01T21:12:29.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3117,7 +3117,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/848d1bbe87e98b90dbd6ebd30cbb3527/ATSANN0004749/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:25.042Z",
+      "crawledAt": "2026-12-06T21:12:28.959Z",
       "_hvsMeta": {
         "number": "ATSANN0004749",
         "sysId": "848d1bbe87e98b90dbd6ebd30cbb3527",
@@ -3151,7 +3151,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:39:25.042Z",
+      "validThrough": "2027-03-01T21:12:28.959Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3198,7 +3198,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/0fd60b5397f49390e7ce346e2153af2f/ATSANN0005086/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:24.622Z",
+      "crawledAt": "2026-12-06T21:12:28.599Z",
       "_hvsMeta": {
         "number": "ATSANN0005086",
         "sysId": "0fd60b5397f49390e7ce346e2153af2f",
@@ -3238,7 +3238,7 @@
       "addressRegion": "VS",
       "streetAddress": "Martigny",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:39:24.622Z",
+      "validThrough": "2027-03-02T21:12:28.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3285,7 +3285,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1d524df747f89310339c9146736d4303/ATSANN0005092/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:24.215Z",
+      "crawledAt": "2026-12-06T21:12:28.221Z",
       "_hvsMeta": {
         "number": "ATSANN0005092",
         "sysId": "1d524df747f89310339c9146736d4303",
@@ -3325,7 +3325,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:39:24.215Z",
+      "validThrough": "2027-03-03T21:12:28.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3372,7 +3372,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/1eb0817b47b89310339c9146736d434d/ATSANN0005089/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:23.781Z",
+      "crawledAt": "2026-12-06T21:12:27.868Z",
       "_hvsMeta": {
         "number": "ATSANN0005089",
         "sysId": "1eb0817b47b89310339c9146736d434d",
@@ -3412,7 +3412,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:39:23.781Z",
+      "validThrough": "2027-03-03T21:12:27.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3459,7 +3459,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/d4b271c0870d5310dbd6ebd30cbb35d3/ATSANN0005098/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:23.352Z",
+      "crawledAt": "2026-12-06T21:12:27.489Z",
       "_hvsMeta": {
         "number": "ATSANN0005098",
         "sysId": "d4b271c0870d5310dbd6ebd30cbb35d3",
@@ -3467,6 +3467,9 @@
         "famille": "Soins",
         "site": "SION"
       },
+      "previousSlugs": [
+        "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
@@ -3478,9 +3481,6 @@
           "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
         ]
       },
-      "previousSlugs": [
-        "infirmier-ere-a-80-pour-le-service-de-medecine-generale-h4-de-l-hopital-de-sion-hopital-du"
-      ],
       "firstSeenAt": "2026-12-04T21:18:07.930Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -3499,7 +3499,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:39:23.352Z",
+      "validThrough": "2027-03-04T21:12:27.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3546,7 +3546,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/5fe8ca048309db9017a39d20ceaad322/ATSANN0005104/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:39:22.534Z",
+      "crawledAt": "2026-12-06T21:12:26.772Z",
       "_hvsMeta": {
         "number": "ATSANN0005104",
         "sysId": "5fe8ca048309db9017a39d20ceaad322",
@@ -3588,7 +3588,7 @@
       "addressRegion": "VS",
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:39:22.534Z",
+      "validThrough": "2027-03-04T21:12:26.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3635,7 +3635,7 @@
       "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/54f3f5c4870d5310dbd6ebd30cbb3513/ATSANN0005101/params/language/fr",
       "source": "HVS Dedicated Parser (ServiceNow API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:39:22.141Z",
+      "crawledAt": "2026-12-06T21:12:26.405Z",
       "_hvsMeta": {
         "number": "ATSANN0005101",
         "sysId": "54f3f5c4870d5310dbd6ebd30cbb3513",
@@ -3675,187 +3675,8 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:39:22.141Z",
+      "validThrough": "2027-03-04T21:12:26.405Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hopital-du-valais-654bd4616701",
-      "slug": "80-tecnico-di-simulazione-hopital-du-valais-sierre",
-      "slugByLocale": {
-        "it": "80-tecnico-di-simulazione-hopital-du-valais-sierre",
-        "en": "80-simulation-technician-hopital-du-valais-sierre",
-        "de": "80-simulationstechniker-hopital-du-valais-sierre",
-        "fr": "technicien-ne-en-simulation-a-80-hopital-du-valais-sierre"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Technicien-ne en simulation à 80%",
-      "titleByLocale": {
-        "it": "80% tecnico di simulazione",
-        "en": "80% simulation technician",
-        "de": "80% Simulationstechniker",
-        "fr": "Technicien-ne en simulation à 80%"
-      },
-      "description": "L’Hôpital du Valais cherche un-e :\n\nTechnicien-ne en simulation à 80%\n\nContribuez au développement des compétences des professionnels grâce à la simulation.\n\nAu sein du Centre de formation, vous jouez un rôle clé dans la préparation, la mise en œuvre et le bon déroulement des activités de simulation. Véritable partenaire des formateurs, vous mettez vos compétences techniques, organisationnelles et logistiques au service d'un environnement d'apprentissage performant et sécurisé.\n\nMission:\n• Assurer la coordination et la préparation des salles, équipements et infrastructures nécessaires aux activités de simulation ;\n\n• programmer, paramétrer et piloter les simulateurs, mannequins et équipements audiovisuels ;\n\n• garantir le bon fonctionnement, l'entretien et la maintenance de premier niveau des équipements techniques, informatiques et audiovisuels ;\n\n• gérer les équipements, stocks et consommables nécessaires aux activités du service ;\n\n• accompagner les formateurs et utilisateurs dans la mise en œuvre technique des scénarios de simulation ;\n\n• assurer la coordination technique et logistique des prestations ainsi que l'accueil des participants ;\n\n• participer à l'amélioration continue, aux projets de développement et à l'intégration de nouvelles technologies de simulation.\n\nProfil:\n• Formation tertiaire reconnue dans le domaine de la santé, de la technique ou dans un domaine jugé équivalent ;\n\n• expérience professionnelle dans le domaine de la santé ;\n\n• formation en simulation ; le DU Santé parcours Spécialiste des techniques et de l'enseignement par simulation constitue un atout ou disposition à la suivre ;\n\n• bonnes connaissances des outils informatiques, audiovisuels et numériques ;\n\n• aisance dans l'utilisation et l'apprentissage de technologies variées ;\n\n• sens de l'organisation, autonomie et capacité à gérer plusieurs activités simultanément ;\n\n• esprit d'initiative, orientation solutions et intérêt pour l'innovation ;\n\n• excellentes aptitudes relationnelles et plaisir à collaborer avec des professionnels issus de différents horizons ;\n\n• habileté manuelle, créativité et capacité à résoudre des problèmes techniques et à développer des solutions pratiques adaptées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "L'Ospedale Vallese sta cercando un:\n\n80% tecnico di simulazione\n\nContribuire allo sviluppo delle competenze professionali attraverso la simulazione.\n\nAll'interno del Centro di Formazione, svolgete un ruolo chiave nella preparazione, nell'implementazione e nel regolare svolgimento delle attività di simulazione. Un vero partner di formatori, mettete le vostre competenze tecniche, organizzative e logistiche al servizio di un ambiente di apprendimento sicuro ed efficiente.\n\nMissione:\n• Coordinare e preparare sale, attrezzature e infrastrutture per le attività di simulazione;\n\n• programmazione, impostazione e simulatori pilota, manichini e attrezzature audiovisive;\n\n• garantire il corretto funzionamento, la manutenzione e la manutenzione di primo livello di attrezzature tecniche, computer e audiovisive;\n\n• gestire le attrezzature, le scorte e i materiali di consumo necessari per le attività di servizio;\n\n• sostenere i formatori e gli utenti nell'attuazione tecnica degli scenari di simulazione;\n\n• garantire il coordinamento tecnico e logistico dei servizi e la ricezione dei partecipanti;\n\n• partecipare a continui miglioramenti, progetti di sviluppo e integrazione di nuove tecnologie di simulazione.\n\nProfilo:\n• Formazione terziaria riconosciuta nel campo della salute, della tecnologia o in un settore considerato equivalente;\n\n• esperienza professionale nel campo della salute;\n\n• formazione di simulazione; Il DU Santé route Specialist in tecniche di simulazione e insegnamento è un bene o la volontà di seguirlo;\n\n• buona conoscenza degli strumenti informatici, audiovisivi e digitali;\n\n• facilità nell'uso e nell'apprendimento di varie tecnologie;\n\n• senso di organizzazione, autonomia e capacità di gestire simultaneamente più attività;\n\n• spirito di iniziativa, soluzioni di orientamento e interesse per l'innovazione;\n\n• eccellenti capacità relazionali e piacere nella collaborazione con professionisti di diversa provenienza;\n\n• manualità, creatività e capacità di risolvere i problemi tecnici e sviluppare soluzioni pratiche adeguate.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The Valais Hospital is looking for a:\n\n80% simulation technician\n\nContribute to professional skills development through simulation.\n\nWithin the Training Centre, you play a key role in the preparation, implementation and smooth running of simulation activities. A true partner of trainers, you put your technical, organisational and logistical skills at the service of a safe and efficient learning environment.\n\nMission:\n• Coordinate and prepare rooms, equipment and infrastructure for simulation activities;\n\n• programming, setting and piloting simulators, dummies and audiovisual equipment;\n\n• ensure the proper functioning, maintenance and first-level maintenance of technical, computer and audiovisual equipment;\n\n• manage the equipment, stocks and consumables required for service activities;\n\n• support trainers and users in the technical implementation of simulation scenarios;\n\n• ensure the technical and logistical coordination of services and the reception of participants;\n\n• participate in continuous improvement, development projects and integration of new simulation technologies.\n\nProfile:\n• Tertiary training recognized in the field of health, technology or in an area deemed equivalent;\n\n• professional experience in the field of health;\n\n• simulation training; The DU Santé route Specialist in simulation techniques and teaching is an asset or willingness to follow it;\n\n• good knowledge of computer, audiovisual and digital tools;\n\n• ease in the use and learning of various technologies;\n\n• sense of organization, autonomy and ability to manage multiple activities simultaneously;\n\n• spirit of initiative, orientation solutions and interest in innovation;\n\n• excellent relational skills and pleasure in collaborating with professionals from different backgrounds;\n\n• manual skill, creativity and ability to solve technical problems and develop suitable practical solutions.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Das Walliser Krankenhaus sucht eine:\n\n80% Simulationstechniker\n\nBeitrag zur Entwicklung beruflicher Fähigkeiten durch Simulation.\n\nInnerhalb des Trainingszentrums spielen Sie eine Schlüsselrolle bei der Vorbereitung, Durchführung und dem reibungslosen Ablauf von Simulationsaktivitäten. Als echter Partner von Trainern stellen Sie Ihre technischen, organisatorischen und logistischen Fähigkeiten in den Dienst einer sicheren und effizienten Lernumgebung.\n\nMission:\n• Koordination und Vorbereitung von Räumen, Ausrüstung und Infrastruktur für Simulationsaktivitäten;\n\n• Programmierung, Einstellung und Pilotierung von Simulatoren, Dummies und audiovisuellen Geräten;\n\n• Gewährleistung des ordnungsgemäßen Funktionierens, der Wartung und der Erstinstandhaltung von technischen Geräten, Computergeräten und audiovisuellen Geräten;\n\n• Verwaltung der für Servicetätigkeiten erforderlichen Ausrüstungen, Lagerbestände und Verbrauchsgüter;\n\n• Unterstützung von Ausbildern und Anwendern bei der technischen Umsetzung von Simulationsszenarien;\n\n• Gewährleistung der technischen und logistischen Koordinierung der Dienste und der Aufnahme der Teilnehmer;\n\n• an kontinuierlicher Verbesserung, Entwicklungsprojekten und der Integration neuer Simulationstechnologien mitwirken.\n\nProfil:\n• Anerkennung der tertiären Ausbildung in den Bereichen Gesundheit, Technologie oder in einem als gleichwertig erachteten Bereich;\n\n• Berufserfahrung im Gesundheitsbereich;\n\n• Simulationsschulung; Der DU Santé Route Spezialist für Simulationstechniken und Lehre ist ein Vorteil oder die Bereitschaft, es zu folgen;\n\n• gute Kenntnisse der Computer-, audiovisuellen und digitalen Instrumente;\n\n• Leichtigkeit bei der Nutzung und dem Erlernen verschiedener Technologien;\n\n• Sinn für Organisation, Autonomie und Fähigkeit, mehrere Aktivitäten gleichzeitig zu verwalten;\n\n• Initiativgeist, Orientierungslösungen und Interesse an Innovationen;\n\n• ausgezeichnete Beziehungsfähigkeiten und Freude an der Zusammenarbeit mit Fachleuten mit unterschiedlichem Hintergrund;\n\n• handwerkliches Geschick, Kreativität und Fähigkeit, technische Probleme zu lösen und geeignete praktische Lösungen zu entwickeln.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
-        "fr": "L’Hôpital du Valais cherche un-e :\n\nTechnicien-ne en simulation à 80%\n\nContribuez au développement des compétences des professionnels grâce à la simulation.\n\nAu sein du Centre de formation, vous jouez un rôle clé dans la préparation, la mise en œuvre et le bon déroulement des activités de simulation. Véritable partenaire des formateurs, vous mettez vos compétences techniques, organisationnelles et logistiques au service d'un environnement d'apprentissage performant et sécurisé.\n\nMission:\n• Assurer la coordination et la préparation des salles, équipements et infrastructures nécessaires aux activités de simulation ;\n\n• programmer, paramétrer et piloter les simulateurs, mannequins et équipements audiovisuels ;\n\n• garantir le bon fonctionnement, l'entretien et la maintenance de premier niveau des équipements techniques, informatiques et audiovisuels ;\n\n• gérer les équipements, stocks et consommables nécessaires aux activités du service ;\n\n• accompagner les formateurs et utilisateurs dans la mise en œuvre technique des scénarios de simulation ;\n\n• assurer la coordination technique et logistique des prestations ainsi que l'accueil des participants ;\n\n• participer à l'amélioration continue, aux projets de développement et à l'intégration de nouvelles technologies de simulation.\n\nProfil:\n• Formation tertiaire reconnue dans le domaine de la santé, de la technique ou dans un domaine jugé équivalent ;\n\n• expérience professionnelle dans le domaine de la santé ;\n\n• formation en simulation ; le DU Santé parcours Spécialiste des techniques et de l'enseignement par simulation constitue un atout ou disposition à la suivre ;\n\n• bonnes connaissances des outils informatiques, audiovisuels et numériques ;\n\n• aisance dans l'utilisation et l'apprentissage de technologies variées ;\n\n• sens de l'organisation, autonomie et capacité à gérer plusieurs activités simultanément ;\n\n• esprit d'initiative, orientation solutions et intérêt pour l'innovation ;\n\n• excellentes aptitudes relationnelles et plaisir à collaborer avec des professionnels issus de différents horizons ;\n\n• habileté manuelle, créativité et capacité à résoudre des problèmes techniques et à développer des solutions pratiques adaptées.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Sierre",
-      "canton": "VS",
-      "addressLocality": "Sierre",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3960",
-      "category": "healthcare",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "80%",
-      "featured": false,
-      "datePosted": "2026-10-16",
-      "postedDate": "2026-10-16",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c47fc994470cd790ff8065f8736d4339/ATSANN0004972/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/c47fc994470cd790ff8065f8736d4339/ATSANN0004972/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:18:20.139Z",
-      "_hvsMeta": {
-        "number": "ATSANN0004972",
-        "sysId": "c47fc994470cd790ff8065f8736d4339",
-        "societe": "DG & Centre de Services",
-        "famille": "Ressources humaines",
-        "site": "SIERRE"
-      },
-      "previousSlugs": [
-        "technicien-ne-en-simulation-a-80-hopital-du-valais-sierre"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technicien-ne-en-simulation-a-80-hopital-du-valais-sierre"
-        ],
-        "en": [
-          "technicien-ne-en-simulation-a-80-hopital-du-valais-sierre"
-        ],
-        "de": [
-          "technicien-ne-en-simulation-a-80-hopital-du-valais-sierre"
-        ]
-      },
-      "firstSeenAt": "2026-10-16T21:17:25.813Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Sierre",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-14T21:18:20.139Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T21:39:41.422Z"
-    },
-    {
-      "id": "hopital-du-valais-29b05d1c79ae",
-      "slug": "controllore-di-gestione-del-50-hopital-du-valais-sion",
-      "slugByLocale": {
-        "it": "controllore-di-gestione-del-50-hopital-du-valais-sion",
-        "en": "50-management-controller-hopital-du-valais-sion",
-        "de": "50-management-controller-hopital-du-valais-sion",
-        "fr": "controleur-euse-de-gestion-a-50-hopital-du-valais-sion"
-      },
-      "company": "Hôpital du Valais",
-      "companyKey": "hopital-du-valais",
-      "companyDomain": "hopitalvs.ch",
-      "title": "Contrôleur-euse de gestion à 50%",
-      "titleByLocale": {
-        "it": "Controllore di gestione del 50%",
-        "en": "50% management controller",
-        "de": "50% Management Controller",
-        "fr": "Contrôleur-euse de gestion à 50%"
-      },
-      "description": "L’Hôpital du Valais cherche un-e :\n\nContrôleur-euse de gestion à 50%\n\npour l’unité fournisseurs, stocks et immobilisations\n\nVous souhaitez mettre votre expertise au service d'une gestion financière rigoureuse et contribuer au pilotage des investissements ? Budgets, immobilisations, reporting et amélioration des outils de suivi rythmeront votre quotidien. Rejoignez notre équipe et participez activement à la performance financière de notre unité.\n\nMission:\nEn qualité de contrôleur-euse de gestion, vous effectuez le suivi des investissements ordinaires annuels, de la création du budget jusqu’à la clôture. Vous participez aux processus du bouclement financier et analytique (trimestriels et annuels) des immobilisations et préparez les différents rapports à destination des organes dirigeants. À la demande du responsable, vous soutenez l’unité dans le suivi des comptabilités fournisseurs et des stocks. Vous participez à l’élaboration et au suivi budgétaire des investissements ordinaires et stratégiques, contribuez à la gestion des immobilisations, notamment par l’activation et la mise au rebut des biens et collaborez aux bouclements trimestriels et annuels. Vous développez des tableaux de bord et des outils de reporting adaptés aux besoins de l’unité, participez à l’établissement des rapports destinés à l'État du Valais et assistez le responsable dans la réalisation de ses différentes missions. Enfin, vous participez activement à l’élaboration des directives techniques de comptabilisation propres aux immobilisations.\n\nProfil:\n• Brevet de spécialiste en finance et comptabilité ou Bachelor HES en économie d’entreprise ou formation jugée équivalente ;\n\n• 5 ans d’expérience dans un poste similaire ;\n\n• aisance avec les chiffres et les outils informatiques ;\n\n• connaissance et maîtrise des règles comptables ;\n\n• aisance rédactionnelle ;\n\n• langue maternelle française avec de bonnes connaissances de l’allemand.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices.",
-      "descriptionByLocale": {
-        "it": "L'Ospedale Vallese sta cercando un:\n\nControllore di gestione del 50%\n\nper il fornitore, inventario e unità di capitale\n\nVuoi mettere le tue competenze al servizio della rigorosa gestione finanziaria e contribuire alla gestione degli investimenti? Bilanci, capitale, reporting e strumenti di monitoraggio migliorati velocizzeranno la vostra vita quotidiana. Partecipa al nostro team e partecipa attivamente alle prestazioni finanziarie della nostra unità.\n\nMissione:\nCome committente di gestione, si tracciano gli investimenti regolari annuali, dalla creazione di budget alla chiusura. Lei è coinvolto nella liquidazione finanziaria e analitica (quasi e annualmente) delle attività di capitale e prepara le varie relazioni agli organi di governo. Su richiesta del gestore, supporti l'unità nei conti dei fornitori di tracciamento e nell'inventario. Sei coinvolto nello sviluppo e nel monitoraggio di bilancio degli investimenti regolari e strategici, contribuisci alla gestione dei capitali, incluso l'attivazione e lo smaltimento dei beni, e collabora alle transazioni trimestrali e annuali. Sviluppi cruscotti e strumenti di reporting su misura per le esigenze dell'unità, partecipi alla preparazione dei rapporti allo Stato del Vallese e assisti la persona responsabile nell'esecuzione delle sue varie missioni. Infine, si Ã ̈ attivamente coinvolti nello sviluppo di linee guida di contabilità tecnica per le attivitÃ di capitale.\n\nProfilo:\n• Laurea professionale in finanza e contabilità o laurea in economia aziendale o formazione equivalente;\n\n• 5 anni di esperienza in una posizione simile;\n\n• facilità con numeri e strumenti informatici;\n\n• conoscenza e controllo delle regole contabili;\n\n• convenienza editoriale;\n\n• Lingua madre francese con buona conoscenza del tedesco.\n\nOfferta:\nUn ambiente stimolante e diversificato con l'opportunità di sfruttare le tue conoscenze e le tue esperienze; condizioni di lavoro attraenti; opportunità di formazione continua e formazione continua. Trova qui tutti i vantaggi per i nostri dipendenti.",
-        "en": "The Valais Hospital is looking for a:\n\n50% management controller\n\nfor the supplier, inventory and capital unit\n\nDo you want to put your expertise at the service of rigorous financial management and contribute to the management of investments? Budgets, capital assets, reporting and improved monitoring tools will speed up your daily lives. Join our team and actively participate in our unit's financial performance.\n\nMission:\nAs a management comptroller, you track annual regular investments, from budget creation to closure. You are involved in the financial and analytical (quarterly and yearly) winding-up of capital assets and prepare the various reports to the governing bodies. At the request of the manager, you support the unit in tracking supplier accounts and inventory. You are involved in the development and budgetary monitoring of regular and strategic investments, contribute to the management of capital assets, including the activation and disposal of assets, and collaborate on quarterly and annual transactions. You develop dashboards and reporting tools tailored to the needs of the unit, participate in the preparation of reports to the State of Valais and assist the person responsible in carrying out his or her various missions. Finally, you are actively involved in the development of technical accounting guidelines for capital assets.\n\nProfile:\n• Professional degree in finance and accounting or Bachelor's degree in business economics or equivalent training;\n\n• 5 years of experience in a similar position;\n\n• ease with numbers and computer tools;\n\n• knowledge and control of accounting rules;\n\n• editorial convenience;\n\n• French mother tongue with good knowledge of German.\n\nOffer:\nA stimulating and diverse environment with the opportunity to leverage your knowledge and experience; attractive conditions of employment; opportunities for continuing training and further training. Find here all the advantages for our employees.",
-        "de": "Das Walliser Krankenhaus sucht eine:\n\n50% Management Controller\n\nfür Lieferanten, Inventar und Kapitaleinheit\n\nMöchten Sie Ihre Expertise in den Dienst eines rigorosen Finanzmanagements stellen und zum Management von Investitionen beitragen? Budgets, Kapitalanlagen, Reporting und verbesserte Monitoring-Tools werden Ihr tägliches Leben beschleunigen. Treten Sie unserem Team bei und beteiligen Sie sich aktiv an der finanziellen Performance unserer Einheit.\n\nMission:\nAls Management Comptroller verfolgen Sie jährliche regelmäßige Investitionen, von der Erstellung des Budgets bis zur Schließung. Sie sind an der finanziellen und analytischen (quartalsweise und jährlich) Abwicklung von Kapitalvermögen beteiligt und erstellen die verschiedenen Berichte an die Leitungsgremien. Auf Wunsch des Managers unterstützen Sie die Einheit beim Tracking von Lieferantenkonten und Inventar. Sie sind an der Entwicklung und Haushaltsüberwachung regelmäßiger und strategischer Investitionen beteiligt, tragen zur Verwaltung des Kapitalvermögens bei, einschließlich der Aktivierung und Veräußerung von Vermögenswerten, und arbeiten an vierteljährlichen und jährlichen Transaktionen mit. Sie entwickeln Dashboards und Reporting-Tools, die auf die Bedürfnisse des Referats zugeschnitten sind, beteiligen sich an der Erstellung von Berichten an das Walliser Land und unterstützen den Verantwortlichen bei der Durchführung seiner verschiedenen Missionen. Schließlich sind Sie aktiv an der Entwicklung technischer Rechnungslegungsrichtlinien für Kapitalanlagen beteiligt.\n\nProfil:\n• Berufsabschluss in Finanzen und Rechnungswesen oder Bachelor-Abschluss in Betriebswirtschaft oder gleichwertige Ausbildung;\n\n• 5 Jahre Erfahrung in einer ähnlichen Position;\n\n• Leichtigkeit mit Zahlen und Computer-Tools;\n\n• Kenntnis und Kontrolle der Rechnungslegungsvorschriften;\n\n• redaktionelle Bequemlichkeit;\n\n• Französische Muttersprache mit guten Deutschkenntnissen.\n\nAngebot:\nEin anregendes und vielfältiges Umfeld mit der Möglichkeit, Ihr Wissen und Ihre Erfahrung zu nutzen; attraktive Beschäftigungsbedingungen; Möglichkeiten zur Weiterbildung und Weiterbildung. Hier finden Sie alle Vorteile für unsere Mitarbeiter.",
-        "fr": "L’Hôpital du Valais cherche un-e :\n\nContrôleur-euse de gestion à 50%\n\npour l’unité fournisseurs, stocks et immobilisations\n\nVous souhaitez mettre votre expertise au service d'une gestion financière rigoureuse et contribuer au pilotage des investissements ? Budgets, immobilisations, reporting et amélioration des outils de suivi rythmeront votre quotidien. Rejoignez notre équipe et participez activement à la performance financière de notre unité.\n\nMission:\nEn qualité de contrôleur-euse de gestion, vous effectuez le suivi des investissements ordinaires annuels, de la création du budget jusqu’à la clôture. Vous participez aux processus du bouclement financier et analytique (trimestriels et annuels) des immobilisations et préparez les différents rapports à destination des organes dirigeants. À la demande du responsable, vous soutenez l’unité dans le suivi des comptabilités fournisseurs et des stocks. Vous participez à l’élaboration et au suivi budgétaire des investissements ordinaires et stratégiques, contribuez à la gestion des immobilisations, notamment par l’activation et la mise au rebut des biens et collaborez aux bouclements trimestriels et annuels. Vous développez des tableaux de bord et des outils de reporting adaptés aux besoins de l’unité, participez à l’établissement des rapports destinés à l'État du Valais et assistez le responsable dans la réalisation de ses différentes missions. Enfin, vous participez activement à l’élaboration des directives techniques de comptabilisation propres aux immobilisations.\n\nProfil:\n• Brevet de spécialiste en finance et comptabilité ou Bachelor HES en économie d’entreprise ou formation jugée équivalente ;\n\n• 5 ans d’expérience dans un poste similaire ;\n\n• aisance avec les chiffres et les outils informatiques ;\n\n• connaissance et maîtrise des règles comptables ;\n\n• aisance rédactionnelle ;\n\n• langue maternelle française avec de bonnes connaissances de l’allemand.\n\nOffre:\nUn environnement stimulant et diversifié avec la possibilité de mettre à profit vos connaissances et votre expérience ; des conditions d’emploi attrayantes ; des possibilités de formation continue et de perfectionnement. Retrouvez ici tous les avantages pour nos collaborateurs-trices."
-      },
-      "location": "Sion",
-      "canton": "VS",
-      "addressLocality": "Sion",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1950",
-      "category": "finance",
-      "sector": "Santé / Hôpital",
-      "contract": "full-time",
-      "employmentType": "50%",
-      "featured": false,
-      "datePosted": "2026-11-12",
-      "postedDate": "2026-11-12",
-      "postingDateSource": "reported",
-      "url": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4f30855d47645b10339c9146736d43ad/ATSANN0005014/params/language/fr",
-      "applyUrl": "https://vs.service-now.com/x/hdvi2/hvs-ats-portal/annonce-details-page/x_hdvi2_hvs_applic_annonce/4f30855d47645b10339c9146736d43ad/ATSANN0005014/params/language/fr",
-      "source": "HVS Dedicated Parser (ServiceNow API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-04T21:18:18.187Z",
-      "_hvsMeta": {
-        "number": "ATSANN0005014",
-        "sysId": "4f30855d47645b10339c9146736d43ad",
-        "societe": "DG & Centre de Services",
-        "famille": "Finances",
-        "site": "SION"
-      },
-      "previousSlugs": [
-        "controleur-euse-de-gestion-a-50-hopital-du-valais-sion"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "controleur-euse-de-gestion-a-50-hopital-du-valais-sion"
-        ],
-        "en": [
-          "controleur-euse-de-gestion-a-50-hopital-du-valais-sion"
-        ],
-        "de": [
-          "controleur-euse-de-gestion-a-50-hopital-du-valais-sion"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-11-13T09:18:52.651Z",
-      "salaryMin": 52300,
-      "salaryMax": 91800,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 52300,
-          "maxValue": 91800,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "VS",
-      "streetAddress": "Sion",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:18:18.187Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T21:39:41.422Z"
     }
   ]
 }

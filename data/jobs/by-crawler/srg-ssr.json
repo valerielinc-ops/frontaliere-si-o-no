@@ -1,7 +1,7 @@
 {
   "crawlerKey": "srg-ssr",
-  "assembledAt": "2026-12-05T21:35:18.625Z",
-  "runId": "47570755471",
+  "assembledAt": "2026-12-06T21:10:47.379Z",
+  "runId": "47701795348",
   "jobs": [
     {
       "id": "srg-ssr-25dd75af254b",
@@ -35,7 +35,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-05T21:35:05.693Z",
+      "crawledAt": "2026-12-06T21:10:38.490Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -87,7 +87,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:35:05.693Z",
+      "validThrough": "2027-01-05T21:10:38.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "sourceLang": "rm",
       "sourceLangOriginal": "rm",
       "needsRetranslation": true,
-      "crawledAt": "2026-12-05T21:35:05.127Z",
+      "crawledAt": "2026-12-06T21:10:37.883Z",
       "addressLocality": "Cuira",
       "addressCountry": "CH",
       "country": "CH",
@@ -196,7 +196,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:35:05.127Z",
+      "validThrough": "2027-01-05T21:10:37.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -230,7 +230,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/grundausbildung-als-fachfrau-fachmann-information-und-dokumentation-efz/91370784-d240-4500-8efe-5f54893b9dfa",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:35:04.515Z",
+      "crawledAt": "2026-12-06T21:10:36.989Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -290,7 +290,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:35:04.515Z",
+      "validThrough": "2027-01-05T21:10:36.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -324,7 +324,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/lehrstelle-als-informatiker-in-efz-applikationsentwicklung-2027-biel/3e3fcff3-e194-4a1b-831f-f105b491094e",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:35:03.823Z",
+      "crawledAt": "2026-12-06T21:10:36.490Z",
       "addressLocality": "Bern 16",
       "addressCountry": "CH",
       "country": "CH",
@@ -388,7 +388,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:35:03.823Z",
+      "validThrough": "2027-01-05T21:10:36.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -422,7 +422,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/lehrstelle-als-informatiker-in-efz-plattformentwicklung-2027-bern/0d740af4-8667-4a66-a530-ccc338291c67",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:35:03.145Z",
+      "crawledAt": "2026-12-06T21:10:35.944Z",
       "addressLocality": "Bern 16",
       "addressCountry": "CH",
       "country": "CH",
@@ -486,7 +486,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T21:35:03.145Z",
+      "validThrough": "2027-01-05T21:10:35.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,7 +520,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/product-owner-erp-technologie/91256988-dc3b-43fa-8779-5a8c7f034f08",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:35:02.463Z",
+      "crawledAt": "2026-12-06T21:10:35.427Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -580,7 +580,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-19T21:35:02.463Z",
+      "validThrough": "2027-01-19T21:10:35.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -614,7 +614,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/cdab3202-3570-4d61-98a2-13659a1b7814",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:35:01.772Z",
+      "crawledAt": "2026-12-06T21:10:34.847Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -699,16 +699,8 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T21:35:01.772Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "iam-ingegnere-identity-access-management-srg-ssr-zurich-5c8ab1e635": "ZH",
-          "iam-engineer-identity-amp-access-management-srg-ssr-zurich": "ZH",
-          "iam-ingegnere-identity-access-management-srg-ssr-zurich-f668282fcd": "ZH",
-          "iam-engineer-identity-access-management-srg-ssr-zurich-40c2b211a3": "ZH"
-        }
-      }
+      "validThrough": "2027-02-10T21:10:34.847Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "srg-ssr-3009b69e1894",
@@ -741,7 +733,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-gesundheitsredaktion-puls/ddc49563-5c65-41d8-b958-5acb9ee67341",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:35:01.105Z",
+      "crawledAt": "2026-12-06T21:10:34.277Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -807,7 +799,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:35:01.105Z",
+      "validThrough": "2027-02-10T21:10:34.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -841,7 +833,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-data-engineer-data-hub/9e715710-6b86-4ae5-b2aa-f01b012b1e20",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:35:00.423Z",
+      "crawledAt": "2026-12-06T21:10:33.774Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -890,7 +882,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:35:00.423Z",
+      "validThrough": "2027-02-10T21:10:33.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -924,7 +916,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/assistent-in-accessibility-services/fe7a7fe9-883b-4e35-94aa-1ea94c9194bb",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:59.573Z",
+      "crawledAt": "2026-12-06T21:10:33.214Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -993,7 +985,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:34:59.573Z",
+      "validThrough": "2027-02-18T21:10:33.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1027,7 +1019,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/themenmanager-in-kommunikation-dialog-srf/b08dc677-8e66-429f-9664-ac9db3a1c959",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:58.977Z",
+      "crawledAt": "2026-12-06T21:10:32.683Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1088,7 +1080,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:34:58.977Z",
+      "validThrough": "2027-02-22T21:10:32.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1122,7 +1114,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-product-manager-digital-workplace-f-m-d/3f3f6da2-69ad-476f-b9bd-3fb2ccd5a757",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:58.369Z",
+      "crawledAt": "2026-12-06T21:10:32.148Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1183,7 +1175,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:34:58.369Z",
+      "validThrough": "2027-02-21T21:10:32.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1217,7 +1209,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-produktmanager-in-digital-workplace/831c3379-8762-48fb-9be4-0549ffd6396f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:57.703Z",
+      "crawledAt": "2026-12-06T21:10:31.573Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1281,7 +1273,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:34:57.703Z",
+      "validThrough": "2027-02-21T21:10:31.573Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1315,7 +1307,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-product-manager-digital-workplace/cd862341-c886-464d-9694-a79deacf5a05",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T21:34:57.024Z",
+      "crawledAt": "2026-12-06T21:10:30.979Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1378,7 +1370,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:34:57.024Z",
+      "validThrough": "2027-02-21T21:10:30.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1412,7 +1404,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/hr-partner/e0cccf83-7b30-4669-82a2-7668f2d3652c",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:56.321Z",
+      "crawledAt": "2026-12-06T21:10:30.415Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1473,7 +1465,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:34:56.321Z",
+      "validThrough": "2027-02-21T21:10:30.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1507,7 +1499,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/camerawomen-ou-cameramen-de-reportages/cdc6d1eb-efd9-4892-9c5f-beec6a00b5ff",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:55.617Z",
+      "crawledAt": "2026-12-06T21:10:29.834Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1585,7 +1577,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:34:55.617Z",
+      "validThrough": "2027-02-21T21:10:29.834Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1619,7 +1611,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/realisatrice-ou-realisateur-actualites/426c8003-156a-4889-b60e-641f43c87a9f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:55.046Z",
+      "crawledAt": "2026-12-06T21:10:29.330Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1698,7 +1690,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:34:55.046Z",
+      "validThrough": "2027-02-22T21:10:29.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1732,7 +1724,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/infosec-consultant/ae822f8c-b588-4fb6-bcf1-fbd7fa3d4ef5",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:54.494Z",
+      "crawledAt": "2026-12-06T21:10:28.845Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1807,7 +1799,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:34:54.494Z",
+      "validThrough": "2027-02-22T21:10:28.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1841,7 +1833,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/consultant-infosec/345c37e5-9b8f-40d4-879a-8bddfae42dbf",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:53.826Z",
+      "crawledAt": "2026-12-06T21:10:28.271Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1909,7 +1901,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:34:53.826Z",
+      "validThrough": "2027-02-22T21:10:28.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1943,7 +1935,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/senior-spezialist-in-informationssicherheits-grc/c6a23b9c-d5e0-40d0-ab0a-cdd2d5f9cbc1",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:53.146Z",
+      "crawledAt": "2026-12-06T21:10:27.714Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2011,7 +2003,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:34:53.146Z",
+      "validThrough": "2027-02-22T21:10:27.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2045,7 +2037,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/assistent-in-abteilung-audience-angebotsportfolio/67813d90-cb06-42a3-a9e0-db92320b9e01",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:52.476Z",
+      "crawledAt": "2026-12-06T21:10:27.155Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2114,8 +2106,313 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:34:52.476Z",
+      "validThrough": "2027-02-23T21:10:27.155Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "srg-ssr-4afedc13ea1a",
+      "slug": "iam-ingegnere-identity-access-management-srg-ssr-zurich-5c8ab1e635",
+      "slugByLocale": {
+        "fr": "iam-engineer-identity-amp-access-management-srg-ssr-zurich",
+        "it": "iam-ingegnere-identity-access-management-srg-ssr-zurich-5c8ab1e635",
+        "en": "iam-ingegnere-identity-access-management-srg-ssr-zurich-5c8ab1e635",
+        "de": "iam-ingegnere-identity-access-management-srg-ssr-zurich-5c8ab1e635"
+      },
+      "company": "SRG SSR",
+      "companyKey": "srg-ssr",
+      "companyDomain": "srgssr.ch",
+      "title": "IAM Engineer Identity & Access Management",
+      "titleByLocale": {
+        "fr": "IAM Engineer Identity & Access Management",
+        "it": "IAM Ingegnere Identity & Access Management",
+        "en": "IAM Engineer Identity & Access Management",
+        "de": "IAM Ingenieur Identity & Access Management"
+      },
+      "description": "Le secteur Opérations définit et pilote les orientations stratégiques de la SSR en matière de technologie et de production. Une gestion sûre et fiable des identités et des accès garantit au personnel et aux autres personnes habilitées les droits d'accès nécessaires aux applications et aux systèmes.\n\nAvec votre équipe, vous assurez l'exploitation et l'évolution de notre solution IAM dans le cloud, basée sur Omada Identity. Vous intégrez de nouveaux systèmes cibles, automatisez les processus et faites évoluer les modèles de rôles et d'habilitations. Vous contribuez ainsi à une gestion sûre, efficace et traçable des identités numériques et des droits d'accès.\n\n## Votre mission\n\nAu sein du secteur Opérations, vous intervenez sur les aspects suivants de la gestion des identités et des accès.\n\n• Vous administrez et supervisez la solution cloud Omada Identity. Pour en garantir le bon fonctionnement, vous diagnostiquez les incidents, en analysez les causes et y apportez des solutions durables.\n\n• Vous concevez et mettez en œuvre les connexions à de nouveaux systèmes cibles au moyen de connecteurs et d'API. Vous veillez à la fiabilité des échanges de données.\n\n• Vous développez et automatisez les processus qui couvrent tout le cycle de vie des identités, en particulier lors des entrées en service, des changements de fonction et des départs.\n\n• En concertation avec les responsables métier, vous faites évoluer les workflows, les modèles de rôles et d'habilitations ainsi que les processus d'approbation et de recertification des droits.\n\n• Vous planifiez et mettez en œuvre les changements, les tests et les mises en production. Vous tenez à jour la documentation technique dans le respect des exigences de sécurité, de qualité et de gouvernance.\n\n• Vous collaborez étroitement avec les unités métier, les équipes informatiques et de sécurité, les partenaires externes et les fournisseurs. Vous participez à la conception des solutions techniques et partagez vos connaissances au sein de l'équipe.\n\n## Votre profil\n\n• Vous avez achevé une formation professionnelle ou des études supérieures en informatique, ou acquis des qualifications équivalentes par la pratique.\n\n• Vous avez au moins deux ans d'expérience professionnelle en gestion des identités et des accès (IAM) ou en gouvernance et administration des identités (IGA).\nUne expérience pratique avec Omada Identity constitue un atout.\n• Vous avez déjà intégré des systèmes cibles au moyen de connecteurs et d'interfaces (API REST, SCIM ou LDAP, par exemple) et vous connaissez les services d'annuaire tels qu'Active Directory et Microsoft Entra ID.\n\n• Vous maîtrisez les langages de scripting, par exemple en PowerShell ou en Python, et vous avez déjà automatisé des processus et des workflows. Des connaissances en Infrastructure as Code (IaC) constituent un atout.\n\n• Vous abordez les problèmes avec méthode et esprit d'analyse, notamment lors du diagnostic d'incidents. Vous connaissez les modèles de rôles, le principe du moindre privilège et les processus d'attribution sécurisée des droits. Vous appréciez le travail en équipe et adaptez votre communication à votre public.\n\n• Vous maîtrisez le français, l'allemand ou l'italien au niveau C1. Vous avez également un bon niveau d'anglais pour échanger avec les partenaires et les fournisseurs et travailler avec la documentation technique.\n\n## Ce que nous vous offrons\n\n• Un poste à responsabilités qui vous permet de contribuer directement à la sécurité de l'information et à la mise à disposition fiable des outils de travail numériques à la SSR.\n\n• Une réelle marge de manœuvre pour faire évoluer une solution IAM dans le cloud et automatiser les principaux processus de gestion des identités et des habilitations.\n\n• Un environnement technologique varié et une collaboration étroite avec les unités métier, les spécialistes informatiques et les partenaires externes.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+      "descriptionByLocale": {
+        "fr": "Le secteur Opérations définit et pilote les orientations stratégiques de la SSR en matière de technologie et de production. Une gestion sûre et fiable des identités et des accès garantit au personnel et aux autres personnes habilitées les droits d'accès nécessaires aux applications et aux systèmes.\n\nAvec votre équipe, vous assurez l'exploitation et l'évolution de notre solution IAM dans le cloud, basée sur Omada Identity. Vous intégrez de nouveaux systèmes cibles, automatisez les processus et faites évoluer les modèles de rôles et d'habilitations. Vous contribuez ainsi à une gestion sûre, efficace et traçable des identités numériques et des droits d'accès.\n\n## Votre mission\n\nAu sein du secteur Opérations, vous intervenez sur les aspects suivants de la gestion des identités et des accès.\n\n• Vous administrez et supervisez la solution cloud Omada Identity. Pour en garantir le bon fonctionnement, vous diagnostiquez les incidents, en analysez les causes et y apportez des solutions durables.\n\n• Vous concevez et mettez en œuvre les connexions à de nouveaux systèmes cibles au moyen de connecteurs et d'API. Vous veillez à la fiabilité des échanges de données.\n\n• Vous développez et automatisez les processus qui couvrent tout le cycle de vie des identités, en particulier lors des entrées en service, des changements de fonction et des départs.\n\n• En concertation avec les responsables métier, vous faites évoluer les workflows, les modèles de rôles et d'habilitations ainsi que les processus d'approbation et de recertification des droits.\n\n• Vous planifiez et mettez en œuvre les changements, les tests et les mises en production. Vous tenez à jour la documentation technique dans le respect des exigences de sécurité, de qualité et de gouvernance.\n\n• Vous collaborez étroitement avec les unités métier, les équipes informatiques et de sécurité, les partenaires externes et les fournisseurs. Vous participez à la conception des solutions techniques et partagez vos connaissances au sein de l'équipe.\n\n## Votre profil\n\n• Vous avez achevé une formation professionnelle ou des études supérieures en informatique, ou acquis des qualifications équivalentes par la pratique.\n\n• Vous avez au moins deux ans d'expérience professionnelle en gestion des identités et des accès (IAM) ou en gouvernance et administration des identités (IGA).\nUne expérience pratique avec Omada Identity constitue un atout.\n• Vous avez déjà intégré des systèmes cibles au moyen de connecteurs et d'interfaces (API REST, SCIM ou LDAP, par exemple) et vous connaissez les services d'annuaire tels qu'Active Directory et Microsoft Entra ID.\n\n• Vous maîtrisez les langages de scripting, par exemple en PowerShell ou en Python, et vous avez déjà automatisé des processus et des workflows. Des connaissances en Infrastructure as Code (IaC) constituent un atout.\n\n• Vous abordez les problèmes avec méthode et esprit d'analyse, notamment lors du diagnostic d'incidents. Vous connaissez les modèles de rôles, le principe du moindre privilège et les processus d'attribution sécurisée des droits. Vous appréciez le travail en équipe et adaptez votre communication à votre public.\n\n• Vous maîtrisez le français, l'allemand ou l'italien au niveau C1. Vous avez également un bon niveau d'anglais pour échanger avec les partenaires et les fournisseurs et travailler avec la documentation technique.\n\n## Ce que nous vous offrons\n\n• Un poste à responsabilités qui vous permet de contribuer directement à la sécurité de l'information et à la mise à disposition fiable des outils de travail numériques à la SSR.\n\n• Une réelle marge de manœuvre pour faire évoluer une solution IAM dans le cloud et automatiser les principaux processus de gestion des identités et des habilitations.\n\n• Un environnement technologique varié et une collaboration étroite avec les unités métier, les spécialistes informatiques et les partenaires externes.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "it": "Le secteur Opérations définit et pilote les orientations stratégiques de la SSR en matière de technologie et de production. Une gestion sûre et fiable des identités et des accès garantit au personnel et aux autres personnes habilitées les droits d'accès nécessaires aux applications et aux systèmes.\n\nAvec votre équipe, vous assurez l'exploitation et l'évolution de notre solution IAM dans le cloud, basée sur Omada Identity. Vous intégrez de nouveaux systèmes cibles, automatisez les processus et faites évoluer les modèles de rôles et d'habilitations. Vous contribuez ainsi à une gestion sûre, efficace et traçable des identités numériques et des droits d'accès.\n\n## Votre mission\n\nAu sein du secteur Opérations, vous intervenez sur les aspects suivants de la gestion des identités et des accès.\n\n• Vous administrez et supervisez la solution cloud Omada Identity. Pour en garantir le bon fonctionnement, vous diagnostiquez les incidents, en analysez les causes et y apportez des solutions durables.\n\n• Vous concevez et mettez en œuvre les connexions à de nouveaux systèmes cibles au moyen de connecteurs et d'API. Vous veillez à la fiabilité des échanges de données.\n\n• Vous développez et automatisez les processus qui couvrent tout le cycle de vie des identités, en particulier lors des entrées en service, des changements de fonction et des départs.\n\n• En concertation avec les responsables métier, vous faites évoluer les workflows, les modèles de rôles et d'habilitations ainsi que les processus d'approbation et de recertification des droits.\n\n• Vous planifiez et mettez en œuvre les changements, les tests et les mises en production. Vous tenez à jour la documentation technique dans le respect des exigences de sécurité, de qualité et de gouvernance.\n\n• Vous collaborez étroitement avec les unités métier, les équipes informatiques et de sécurité, les partenaires externes et les fournisseurs. Vous participez à la conception des solutions techniques et partagez vos connaissances au sein de l'équipe.\n\n## Votre profil\n\n• Vous avez achevé une formation professionnelle ou des études supérieures en informatique, ou acquis des qualifications équivalentes par la pratique.\n\n• Vous avez au moins deux ans d'expérience professionnelle en gestion des identités et des accès (IAM) ou en gouvernance et administration des identités (IGA).\nUne expérience pratique avec Omada Identity constitue un atout.\n• Vous avez déjà intégré des systèmes cibles au moyen de connecteurs et d'interfaces (API REST, SCIM ou LDAP, par exemple) et vous connaissez les services d'annuaire tels qu'Active Directory et Microsoft Entra ID.\n\n• Vous maîtrisez les langages de scripting, par exemple en PowerShell ou en Python, et vous avez déjà automatisé des processus et des workflows. Des connaissances en Infrastructure as Code (IaC) constituent un atout.\n\n• Vous abordez les problèmes avec méthode et esprit d'analyse, notamment lors du diagnostic d'incidents. Vous connaissez les modèles de rôles, le principe du moindre privilège et les processus d'attribution sécurisée des droits. Vous appréciez le travail en équipe et adaptez votre communication à votre public.\n\n• Vous maîtrisez le français, l'allemand ou l'italien au niveau C1. Vous avez également un bon niveau d'anglais pour échanger avec les partenaires et les fournisseurs et travailler avec la documentation technique.\n\n## Ce que nous vous offrons\n\n• Un poste à responsabilités qui vous permet de contribuer directement à la sécurité de l'information et à la mise à disposition fiable des outils de travail numériques à la SSR.\n\n• Une réelle marge de manœuvre pour faire évoluer une solution IAM dans le cloud et automatiser les principaux processus de gestion des identités et des habilitations.\n\n• Un environnement technologique varié et une collaboration étroite avec les unités métier, les spécialistes informatiques et les partenaires externes.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "en": "Le secteur Opérations définit et pilote les orientations stratégiques de la SSR en matière de technologie et de production. Une gestion sûre et fiable des identités et des accès garantit au personnel et aux autres personnes habilitées les droits d'accès nécessaires aux applications et aux systèmes.\n\nAvec votre équipe, vous assurez l'exploitation et l'évolution de notre solution IAM dans le cloud, basée sur Omada Identity. Vous intégrez de nouveaux systèmes cibles, automatisez les processus et faites évoluer les modèles de rôles et d'habilitations. Vous contribuez ainsi à une gestion sûre, efficace et traçable des identités numériques et des droits d'accès.\n\n## Votre mission\n\nAu sein du secteur Opérations, vous intervenez sur les aspects suivants de la gestion des identités et des accès.\n\n• Vous administrez et supervisez la solution cloud Omada Identity. Pour en garantir le bon fonctionnement, vous diagnostiquez les incidents, en analysez les causes et y apportez des solutions durables.\n\n• Vous concevez et mettez en œuvre les connexions à de nouveaux systèmes cibles au moyen de connecteurs et d'API. Vous veillez à la fiabilité des échanges de données.\n\n• Vous développez et automatisez les processus qui couvrent tout le cycle de vie des identités, en particulier lors des entrées en service, des changements de fonction et des départs.\n\n• En concertation avec les responsables métier, vous faites évoluer les workflows, les modèles de rôles et d'habilitations ainsi que les processus d'approbation et de recertification des droits.\n\n• Vous planifiez et mettez en œuvre les changements, les tests et les mises en production. Vous tenez à jour la documentation technique dans le respect des exigences de sécurité, de qualité et de gouvernance.\n\n• Vous collaborez étroitement avec les unités métier, les équipes informatiques et de sécurité, les partenaires externes et les fournisseurs. Vous participez à la conception des solutions techniques et partagez vos connaissances au sein de l'équipe.\n\n## Votre profil\n\n• Vous avez achevé une formation professionnelle ou des études supérieures en informatique, ou acquis des qualifications équivalentes par la pratique.\n\n• Vous avez au moins deux ans d'expérience professionnelle en gestion des identités et des accès (IAM) ou en gouvernance et administration des identités (IGA).\nUne expérience pratique avec Omada Identity constitue un atout.\n• Vous avez déjà intégré des systèmes cibles au moyen de connecteurs et d'interfaces (API REST, SCIM ou LDAP, par exemple) et vous connaissez les services d'annuaire tels qu'Active Directory et Microsoft Entra ID.\n\n• Vous maîtrisez les langages de scripting, par exemple en PowerShell ou en Python, et vous avez déjà automatisé des processus et des workflows. Des connaissances en Infrastructure as Code (IaC) constituent un atout.\n\n• Vous abordez les problèmes avec méthode et esprit d'analyse, notamment lors du diagnostic d'incidents. Vous connaissez les modèles de rôles, le principe du moindre privilège et les processus d'attribution sécurisée des droits. Vous appréciez le travail en équipe et adaptez votre communication à votre public.\n\n• Vous maîtrisez le français, l'allemand ou l'italien au niveau C1. Vous avez également un bon niveau d'anglais pour échanger avec les partenaires et les fournisseurs et travailler avec la documentation technique.\n\n## Ce que nous vous offrons\n\n• Un poste à responsabilités qui vous permet de contribuer directement à la sécurité de l'information et à la mise à disposition fiable des outils de travail numériques à la SSR.\n\n• Une réelle marge de manœuvre pour faire évoluer une solution IAM dans le cloud et automatiser les principaux processus de gestion des identités et des habilitations.\n\n• Un environnement technologique varié et une collaboration étroite avec les unités métier, les spécialistes informatiques et les partenaires externes.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse.",
+        "de": "Le secteur Opérations définit et pilote les orientations stratégiques de la SSR en matière de technologie et de production. Une gestion sûre et fiable des identités et des accès garantit au personnel et aux autres personnes habilitées les droits d'accès nécessaires aux applications et aux systèmes.\n\nAvec votre équipe, vous assurez l'exploitation et l'évolution de notre solution IAM dans le cloud, basée sur Omada Identity. Vous intégrez de nouveaux systèmes cibles, automatisez les processus et faites évoluer les modèles de rôles et d'habilitations. Vous contribuez ainsi à une gestion sûre, efficace et traçable des identités numériques et des droits d'accès.\n\n## Votre mission\n\nAu sein du secteur Opérations, vous intervenez sur les aspects suivants de la gestion des identités et des accès.\n\n• Vous administrez et supervisez la solution cloud Omada Identity. Pour en garantir le bon fonctionnement, vous diagnostiquez les incidents, en analysez les causes et y apportez des solutions durables.\n\n• Vous concevez et mettez en œuvre les connexions à de nouveaux systèmes cibles au moyen de connecteurs et d'API. Vous veillez à la fiabilité des échanges de données.\n\n• Vous développez et automatisez les processus qui couvrent tout le cycle de vie des identités, en particulier lors des entrées en service, des changements de fonction et des départs.\n\n• En concertation avec les responsables métier, vous faites évoluer les workflows, les modèles de rôles et d'habilitations ainsi que les processus d'approbation et de recertification des droits.\n\n• Vous planifiez et mettez en œuvre les changements, les tests et les mises en production. Vous tenez à jour la documentation technique dans le respect des exigences de sécurité, de qualité et de gouvernance.\n\n• Vous collaborez étroitement avec les unités métier, les équipes informatiques et de sécurité, les partenaires externes et les fournisseurs. Vous participez à la conception des solutions techniques et partagez vos connaissances au sein de l'équipe.\n\n## Votre profil\n\n• Vous avez achevé une formation professionnelle ou des études supérieures en informatique, ou acquis des qualifications équivalentes par la pratique.\n\n• Vous avez au moins deux ans d'expérience professionnelle en gestion des identités et des accès (IAM) ou en gouvernance et administration des identités (IGA).\nUne expérience pratique avec Omada Identity constitue un atout.\n• Vous avez déjà intégré des systèmes cibles au moyen de connecteurs et d'interfaces (API REST, SCIM ou LDAP, par exemple) et vous connaissez les services d'annuaire tels qu'Active Directory et Microsoft Entra ID.\n\n• Vous maîtrisez les langages de scripting, par exemple en PowerShell ou en Python, et vous avez déjà automatisé des processus et des workflows. Des connaissances en Infrastructure as Code (IaC) constituent un atout.\n\n• Vous abordez les problèmes avec méthode et esprit d'analyse, notamment lors du diagnostic d'incidents. Vous connaissez les modèles de rôles, le principe du moindre privilège et les processus d'attribution sécurisée des droits. Vous appréciez le travail en équipe et adaptez votre communication à votre public.\n\n• Vous maîtrisez le français, l'allemand ou l'italien au niveau C1. Vous avez également un bon niveau d'anglais pour échanger avec les partenaires et les fournisseurs et travailler avec la documentation technique.\n\n## Ce que nous vous offrons\n\n• Un poste à responsabilités qui vous permet de contribuer directement à la sécurité de l'information et à la mise à disposition fiable des outils de travail numériques à la SSR.\n\n• Une réelle marge de manœuvre pour faire évoluer une solution IAM dans le cloud et automatiser les principaux processus de gestion des identités et des habilitations.\n\n• Un environnement technologique varié et une collaboration étroite avec les unités métier, les spécialistes informatiques et les partenaires externes.\n\n## Notre promesse\nToucher l'ensemble de la population Suisse avec des formats de grande qualité nécessite de l'expertise, de l'enthousiasme et un environnement stimulant et propice à la création, au sein duquel tout le monde peut s'investir et évoluer. Pour que les meilleurs donnent le meilleur d'eux-mêmes, ils ont besoin d'avoir une source d'inspiration: Bienvenue dans l'univers de la SSR!\n- Créer du contenu: Le journalisme de qualité constitue le cœur de notre activité et notre passion. Nous jouissons d’une liberté totale de rédaction, encourageons la créativité et accordons une autonomie favorisant la nouveauté et la qualité.\n- Vivre le numérique: Chez nous, le journalisme de qualité peut aussi revêtir une forme numérique. C’est pourquoi nous explorons de nouvelles opportunités et expérimentons de nouveaux formats et pratiques: numériques, interactifs et cross-médias. Nos contenus s’inscrivent dans l’air du temps et répondent aux préoccupations du public.\n- Etre humain: Nous entretenons des relations informelles, travaillons de manière autonome et contribuons à une bonne atmosphère de travail. Notre réussite repose aussi bien sur les points forts de chacun que sur les compétences techniques de l’ensemble de nos collaborateurs.\n- Donner du sens: Avec notre programme, nous touchons toute la Suisse. Nous agissons de manière indépendante et respectueuse pour encourager la formation de l’opinion et renforcer la diversité culturelle. Nous sommes fiers de notre travail et de ce que nous apportons à la Suisse."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8ea5fe64-0de6-40ce-b87f-0cfef1d878a2",
+      "source": "SRG SSR Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-06T21:10:26.558Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Fernsehstrasse 1-4",
+      "category": "Produzione Media",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Media / Broadcasting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8ea5fe64-0de6-40ce-b87f-0cfef1d878a2",
+      "requirements": [
+        "Vous avez achevé une formation professionnelle ou des études supérieures en informatique, ou acquis des qualifications équivalentes par la pratique.",
+        "Vous avez au moins deux ans d'expérience professionnelle en gestion des identités et des accès (IAM) ou en gouvernance et administration des identités (IGA).",
+        "Vous avez déjà intégré des systèmes cibles au moyen de connecteurs et d'interfaces (API REST, SCIM ou LDAP, par exemple) et vous connaissez les services d'annuaire tels qu'Active Directory et Microsoft Entra ID.",
+        "Vous maîtrisez les langages de scripting, par exemple en PowerShell ou en Python, et vous avez déjà automatisé des processus et des workflows. Des connaissances en Infrastructure as Code (IaC) constituent un atout.",
+        "Vous abordez les problèmes avec méthode et esprit d'analyse, notamment lors du diagnostic d'incidents. Vous connaissez les modèles de rôles, le principe du moindre privilège et les processus d'attribution sécurisée des droits. Vous appréciez le travail en équipe et adaptez votre communication à votre public.",
+        "Vous maîtrisez le français, l'allemand ou l'italien au niveau C1. Vous avez également un bon niveau d'anglais pour échanger avec les partenaires et les fournisseurs et travailler avec la documentation technique."
+      ],
+      "requirementsByLocale": {
+        "fr": [
+          "Vous avez achevé une formation professionnelle ou des études supérieures en informatique, ou acquis des qualifications équivalentes par la pratique.",
+          "Vous avez au moins deux ans d'expérience professionnelle en gestion des identités et des accès (IAM) ou en gouvernance et administration des identités (IGA).",
+          "Vous avez déjà intégré des systèmes cibles au moyen de connecteurs et d'interfaces (API REST, SCIM ou LDAP, par exemple) et vous connaissez les services d'annuaire tels qu'Active Directory et Microsoft Entra ID.",
+          "Vous maîtrisez les langages de scripting, par exemple en PowerShell ou en Python, et vous avez déjà automatisé des processus et des workflows. Des connaissances en Infrastructure as Code (IaC) constituent un atout.",
+          "Vous abordez les problèmes avec méthode et esprit d'analyse, notamment lors du diagnostic d'incidents. Vous connaissez les modèles de rôles, le principe du moindre privilège et les processus d'attribution sécurisée des droits. Vous appréciez le travail en équipe et adaptez votre communication à votre public.",
+          "Vous maîtrisez le français, l'allemand ou l'italien au niveau C1. Vous avez également un bon niveau d'anglais pour échanger avec les partenaires et les fournisseurs et travailler avec la documentation technique."
+        ]
+      },
+      "_srgMeta": {
+        "uuid": "8ea5fe64-0de6-40ce-b87f-0cfef1d878a2",
+        "org": "srg",
+        "orgLabel": "SRG SSR",
+        "pensumMin": 80,
+        "pensumMax": 80
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+      ],
+      "salaryMin": 77000,
+      "salaryMax": 136000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77000,
+          "maxValue": 136000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-10T21:10:26.558Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-11T21:15:28.585Z"
+    },
+    {
+      "id": "srg-ssr-e1cba656b011",
+      "slug": "iam-ingegnere-identity-access-management-srg-ssr-zurich-f668282fcd",
+      "slugByLocale": {
+        "de": "iam-engineer-identity-amp-access-management-srg-ssr-zurich",
+        "it": "iam-ingegnere-identity-access-management-srg-ssr-zurich-f668282fcd",
+        "en": "iam-ingegnere-identity-access-management-srg-ssr-zurich-f668282fcd",
+        "fr": "iam-ingegnere-identity-access-management-srg-ssr-zurich-f668282fcd"
+      },
+      "company": "SRG SSR",
+      "companyKey": "srg-ssr",
+      "companyDomain": "srgssr.ch",
+      "title": "IAM Engineer Identity & Access Management",
+      "titleByLocale": {
+        "de": "IAM Engineer Identity & Access Management",
+        "it": "IAM Ingegnere Identity & Access Management",
+        "en": "IAM Engineer Identity & Access Management",
+        "fr": "IAM Ingénieur Identity & Access Management"
+      },
+      "description": "Der Bereich Operationen übernimmt die zentrale strategische und steuernde Rolle für die technologische Ausrichtung und die Produktion der SRG SSR. Ein sicheres und zuverlässiges Identity & Access Management stellt sicher, dass Mitarbeitende und weitere berechtigte Personen die passenden Zugriffe auf Anwendungen und Systeme erhalten.\n\nAls Engineer Identity & Access Management IAM verantworten Sie gemeinsam mit dem Team den Betrieb und die Weiterentwicklung unserer cloudbasierten IAM-Lösung auf Basis von Omada Identity. Sie integrieren neue Zielsysteme, automatisieren Prozesse und entwickeln Rollen- und Berechtigungskonzepte weiter. Damit leisten Sie einen wesentlichen Beitrag zu einer sicheren, effizienten und nachvollziehbaren Verwaltung digitaler Identitäten und Zugriffsrechte.\n\n## Das ist Ihr Beitrag\n\nIm Bereich Operationen engagieren Sie sich im Identity & Access Management für folgende Themen:\n\n• Administration, Überwachung und zuverlässiger Betrieb der cloudbasierten IAM-Lösung Omada Identity, einschliesslich Troubleshooting, Fehleranalyse und nachhaltiger Behebung von Störungen\n\n• Konzeption und Implementierung neuer Anbindungen an Zielsysteme über Connectors und APIs sowie Sicherstellung eines zuverlässigen Datenaustauschs\n\n• Entwicklung und Automatisierung von Prozessen entlang des gesamten Identitätslebenszyklus, insbesondere für Eintritte, interne Wechsel und Austritte\n\n• Weiterentwicklung von Workflows, Rollen- und Berechtigungskonzepten sowie Genehmigungs- und Rezertifizierungsprozessen in Abstimmung mit den fachlich Verantwortlichen\n\n• Planung und Umsetzung von Changes, Tests und Releases sowie Pflege der technischen Dokumentation unter Berücksichtigung von Sicherheits-, Qualitäts- und Governance-Anforderungen\n\n• Enge Zusammenarbeit mit internen Fachbereichen, IT- und Security-Teams sowie externen Partnern und Herstellern; aktive Mitgestaltung technischer Lösungen und Weitergabe von Wissen im Team\n\n## Damit begeistern Sie uns\n\n• Abgeschlossene Ausbildung oder Studium in Informatik beziehungsweise vergleichbare, durch Berufserfahrung erworbene Qualifikationen.\n\n• Mindestens zwei Jahre Berufserfahrung im Identity & Access Management beziehungsweise in Identity Governance & Administration.\n\n• Von Vorteil Omada Identity Erfahrungen\n\n• Erfahrung in der Integration von Zielsystemen über Connectors und Schnittstellen, beispielsweise REST-APIs, SCIM oder LDAP, sowie Verständnis für Verzeichnisdienste wie Active Directory und Microsoft Entra ID\n\n• Gute Kenntnisse im Scripting, beispielsweise mit PowerShell oder Python, sowie Erfahrung in der Automatisierung von Prozessen und Workflows; Kenntnisse in Infrastructure as Code sind von Vorteil\n\n• Strukturierte, analytische und lösungsorientierte Arbeitsweise, insbesondere im Troubleshooting, sowie Verständnis für Rollenmodelle, das Least-Privilege-Prinzip und sichere Berechtigungsprozesse. Du arbeitest gerne im Team und kommunizierst adressatengerecht\n\n• Sehr gute Deutsch-, Italienisch oder Französischkenntnisse auf Niveau C1 sowie gute Englischkenntnisse für die Zusammenarbeit mit Partnern und Herstellern und den Umgang mit technischer Dokumentation\n\n## Damit begeistern wir Sie\n\n• Eine verantwortungsvolle Aufgabe mit direktem Beitrag zur Informationssicherheit und zur zuverlässigen Bereitstellung digitaler Arbeitsmittel bei der SRG SSR\n\n• Gestaltungsspielraum bei der Weiterentwicklung einer cloudbasierten IAM-Lösung und der Automatisierung zentraler Identitäts- und Berechtigungsprozesse\n\n• Ein vielseitiges technologisches Umfeld und enge Zusammenarbeit mit Fachbereichen, IT-Spezialistinnen und -Spezialisten sowie externen Partnern\n\n• Flexible Arbeitszeiten und Homeoffice-Möglichkeiten in einer Kultur, die von Respekt, Vertrauen und Offenheit geprägt ist\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+      "descriptionByLocale": {
+        "de": "Der Bereich Operationen übernimmt die zentrale strategische und steuernde Rolle für die technologische Ausrichtung und die Produktion der SRG SSR. Ein sicheres und zuverlässiges Identity & Access Management stellt sicher, dass Mitarbeitende und weitere berechtigte Personen die passenden Zugriffe auf Anwendungen und Systeme erhalten.\n\nAls Engineer Identity & Access Management IAM verantworten Sie gemeinsam mit dem Team den Betrieb und die Weiterentwicklung unserer cloudbasierten IAM-Lösung auf Basis von Omada Identity. Sie integrieren neue Zielsysteme, automatisieren Prozesse und entwickeln Rollen- und Berechtigungskonzepte weiter. Damit leisten Sie einen wesentlichen Beitrag zu einer sicheren, effizienten und nachvollziehbaren Verwaltung digitaler Identitäten und Zugriffsrechte.\n\n## Das ist Ihr Beitrag\n\nIm Bereich Operationen engagieren Sie sich im Identity & Access Management für folgende Themen:\n\n• Administration, Überwachung und zuverlässiger Betrieb der cloudbasierten IAM-Lösung Omada Identity, einschliesslich Troubleshooting, Fehleranalyse und nachhaltiger Behebung von Störungen\n\n• Konzeption und Implementierung neuer Anbindungen an Zielsysteme über Connectors und APIs sowie Sicherstellung eines zuverlässigen Datenaustauschs\n\n• Entwicklung und Automatisierung von Prozessen entlang des gesamten Identitätslebenszyklus, insbesondere für Eintritte, interne Wechsel und Austritte\n\n• Weiterentwicklung von Workflows, Rollen- und Berechtigungskonzepten sowie Genehmigungs- und Rezertifizierungsprozessen in Abstimmung mit den fachlich Verantwortlichen\n\n• Planung und Umsetzung von Changes, Tests und Releases sowie Pflege der technischen Dokumentation unter Berücksichtigung von Sicherheits-, Qualitäts- und Governance-Anforderungen\n\n• Enge Zusammenarbeit mit internen Fachbereichen, IT- und Security-Teams sowie externen Partnern und Herstellern; aktive Mitgestaltung technischer Lösungen und Weitergabe von Wissen im Team\n\n## Damit begeistern Sie uns\n\n• Abgeschlossene Ausbildung oder Studium in Informatik beziehungsweise vergleichbare, durch Berufserfahrung erworbene Qualifikationen.\n\n• Mindestens zwei Jahre Berufserfahrung im Identity & Access Management beziehungsweise in Identity Governance & Administration.\n\n• Von Vorteil Omada Identity Erfahrungen\n\n• Erfahrung in der Integration von Zielsystemen über Connectors und Schnittstellen, beispielsweise REST-APIs, SCIM oder LDAP, sowie Verständnis für Verzeichnisdienste wie Active Directory und Microsoft Entra ID\n\n• Gute Kenntnisse im Scripting, beispielsweise mit PowerShell oder Python, sowie Erfahrung in der Automatisierung von Prozessen und Workflows; Kenntnisse in Infrastructure as Code sind von Vorteil\n\n• Strukturierte, analytische und lösungsorientierte Arbeitsweise, insbesondere im Troubleshooting, sowie Verständnis für Rollenmodelle, das Least-Privilege-Prinzip und sichere Berechtigungsprozesse. Du arbeitest gerne im Team und kommunizierst adressatengerecht\n\n• Sehr gute Deutsch-, Italienisch oder Französischkenntnisse auf Niveau C1 sowie gute Englischkenntnisse für die Zusammenarbeit mit Partnern und Herstellern und den Umgang mit technischer Dokumentation\n\n## Damit begeistern wir Sie\n\n• Eine verantwortungsvolle Aufgabe mit direktem Beitrag zur Informationssicherheit und zur zuverlässigen Bereitstellung digitaler Arbeitsmittel bei der SRG SSR\n\n• Gestaltungsspielraum bei der Weiterentwicklung einer cloudbasierten IAM-Lösung und der Automatisierung zentraler Identitäts- und Berechtigungsprozesse\n\n• Ein vielseitiges technologisches Umfeld und enge Zusammenarbeit mit Fachbereichen, IT-Spezialistinnen und -Spezialisten sowie externen Partnern\n\n• Flexible Arbeitszeiten und Homeoffice-Möglichkeiten in einer Kultur, die von Respekt, Vertrauen und Offenheit geprägt ist\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+        "it": "Der Bereich Operationen übernimmt die zentrale strategische und steuernde Rolle für die technologische Ausrichtung und die Produktion der SRG SSR. Ein sicheres und zuverlässiges Identity & Access Management stellt sicher, dass Mitarbeitende und weitere berechtigte Personen die passenden Zugriffe auf Anwendungen und Systeme erhalten.\n\nAls Engineer Identity & Access Management IAM verantworten Sie gemeinsam mit dem Team den Betrieb und die Weiterentwicklung unserer cloudbasierten IAM-Lösung auf Basis von Omada Identity. Sie integrieren neue Zielsysteme, automatisieren Prozesse und entwickeln Rollen- und Berechtigungskonzepte weiter. Damit leisten Sie einen wesentlichen Beitrag zu einer sicheren, effizienten und nachvollziehbaren Verwaltung digitaler Identitäten und Zugriffsrechte.\n\n## Das ist Ihr Beitrag\n\nIm Bereich Operationen engagieren Sie sich im Identity & Access Management für folgende Themen:\n\n• Administration, Überwachung und zuverlässiger Betrieb der cloudbasierten IAM-Lösung Omada Identity, einschliesslich Troubleshooting, Fehleranalyse und nachhaltiger Behebung von Störungen\n\n• Konzeption und Implementierung neuer Anbindungen an Zielsysteme über Connectors und APIs sowie Sicherstellung eines zuverlässigen Datenaustauschs\n\n• Entwicklung und Automatisierung von Prozessen entlang des gesamten Identitätslebenszyklus, insbesondere für Eintritte, interne Wechsel und Austritte\n\n• Weiterentwicklung von Workflows, Rollen- und Berechtigungskonzepten sowie Genehmigungs- und Rezertifizierungsprozessen in Abstimmung mit den fachlich Verantwortlichen\n\n• Planung und Umsetzung von Changes, Tests und Releases sowie Pflege der technischen Dokumentation unter Berücksichtigung von Sicherheits-, Qualitäts- und Governance-Anforderungen\n\n• Enge Zusammenarbeit mit internen Fachbereichen, IT- und Security-Teams sowie externen Partnern und Herstellern; aktive Mitgestaltung technischer Lösungen und Weitergabe von Wissen im Team\n\n## Damit begeistern Sie uns\n\n• Abgeschlossene Ausbildung oder Studium in Informatik beziehungsweise vergleichbare, durch Berufserfahrung erworbene Qualifikationen.\n\n• Mindestens zwei Jahre Berufserfahrung im Identity & Access Management beziehungsweise in Identity Governance & Administration.\n\n• Von Vorteil Omada Identity Erfahrungen\n\n• Erfahrung in der Integration von Zielsystemen über Connectors und Schnittstellen, beispielsweise REST-APIs, SCIM oder LDAP, sowie Verständnis für Verzeichnisdienste wie Active Directory und Microsoft Entra ID\n\n• Gute Kenntnisse im Scripting, beispielsweise mit PowerShell oder Python, sowie Erfahrung in der Automatisierung von Prozessen und Workflows; Kenntnisse in Infrastructure as Code sind von Vorteil\n\n• Strukturierte, analytische und lösungsorientierte Arbeitsweise, insbesondere im Troubleshooting, sowie Verständnis für Rollenmodelle, das Least-Privilege-Prinzip und sichere Berechtigungsprozesse. Du arbeitest gerne im Team und kommunizierst adressatengerecht\n\n• Sehr gute Deutsch-, Italienisch oder Französischkenntnisse auf Niveau C1 sowie gute Englischkenntnisse für die Zusammenarbeit mit Partnern und Herstellern und den Umgang mit technischer Dokumentation\n\n## Damit begeistern wir Sie\n\n• Eine verantwortungsvolle Aufgabe mit direktem Beitrag zur Informationssicherheit und zur zuverlässigen Bereitstellung digitaler Arbeitsmittel bei der SRG SSR\n\n• Gestaltungsspielraum bei der Weiterentwicklung einer cloudbasierten IAM-Lösung und der Automatisierung zentraler Identitäts- und Berechtigungsprozesse\n\n• Ein vielseitiges technologisches Umfeld und enge Zusammenarbeit mit Fachbereichen, IT-Spezialistinnen und -Spezialisten sowie externen Partnern\n\n• Flexible Arbeitszeiten und Homeoffice-Möglichkeiten in einer Kultur, die von Respekt, Vertrauen und Offenheit geprägt ist\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+        "en": "Der Bereich Operationen übernimmt die zentrale strategische und steuernde Rolle für die technologische Ausrichtung und die Produktion der SRG SSR. Ein sicheres und zuverlässiges Identity & Access Management stellt sicher, dass Mitarbeitende und weitere berechtigte Personen die passenden Zugriffe auf Anwendungen und Systeme erhalten.\n\nAls Engineer Identity & Access Management IAM verantworten Sie gemeinsam mit dem Team den Betrieb und die Weiterentwicklung unserer cloudbasierten IAM-Lösung auf Basis von Omada Identity. Sie integrieren neue Zielsysteme, automatisieren Prozesse und entwickeln Rollen- und Berechtigungskonzepte weiter. Damit leisten Sie einen wesentlichen Beitrag zu einer sicheren, effizienten und nachvollziehbaren Verwaltung digitaler Identitäten und Zugriffsrechte.\n\n## Das ist Ihr Beitrag\n\nIm Bereich Operationen engagieren Sie sich im Identity & Access Management für folgende Themen:\n\n• Administration, Überwachung und zuverlässiger Betrieb der cloudbasierten IAM-Lösung Omada Identity, einschliesslich Troubleshooting, Fehleranalyse und nachhaltiger Behebung von Störungen\n\n• Konzeption und Implementierung neuer Anbindungen an Zielsysteme über Connectors und APIs sowie Sicherstellung eines zuverlässigen Datenaustauschs\n\n• Entwicklung und Automatisierung von Prozessen entlang des gesamten Identitätslebenszyklus, insbesondere für Eintritte, interne Wechsel und Austritte\n\n• Weiterentwicklung von Workflows, Rollen- und Berechtigungskonzepten sowie Genehmigungs- und Rezertifizierungsprozessen in Abstimmung mit den fachlich Verantwortlichen\n\n• Planung und Umsetzung von Changes, Tests und Releases sowie Pflege der technischen Dokumentation unter Berücksichtigung von Sicherheits-, Qualitäts- und Governance-Anforderungen\n\n• Enge Zusammenarbeit mit internen Fachbereichen, IT- und Security-Teams sowie externen Partnern und Herstellern; aktive Mitgestaltung technischer Lösungen und Weitergabe von Wissen im Team\n\n## Damit begeistern Sie uns\n\n• Abgeschlossene Ausbildung oder Studium in Informatik beziehungsweise vergleichbare, durch Berufserfahrung erworbene Qualifikationen.\n\n• Mindestens zwei Jahre Berufserfahrung im Identity & Access Management beziehungsweise in Identity Governance & Administration.\n\n• Von Vorteil Omada Identity Erfahrungen\n\n• Erfahrung in der Integration von Zielsystemen über Connectors und Schnittstellen, beispielsweise REST-APIs, SCIM oder LDAP, sowie Verständnis für Verzeichnisdienste wie Active Directory und Microsoft Entra ID\n\n• Gute Kenntnisse im Scripting, beispielsweise mit PowerShell oder Python, sowie Erfahrung in der Automatisierung von Prozessen und Workflows; Kenntnisse in Infrastructure as Code sind von Vorteil\n\n• Strukturierte, analytische und lösungsorientierte Arbeitsweise, insbesondere im Troubleshooting, sowie Verständnis für Rollenmodelle, das Least-Privilege-Prinzip und sichere Berechtigungsprozesse. Du arbeitest gerne im Team und kommunizierst adressatengerecht\n\n• Sehr gute Deutsch-, Italienisch oder Französischkenntnisse auf Niveau C1 sowie gute Englischkenntnisse für die Zusammenarbeit mit Partnern und Herstellern und den Umgang mit technischer Dokumentation\n\n## Damit begeistern wir Sie\n\n• Eine verantwortungsvolle Aufgabe mit direktem Beitrag zur Informationssicherheit und zur zuverlässigen Bereitstellung digitaler Arbeitsmittel bei der SRG SSR\n\n• Gestaltungsspielraum bei der Weiterentwicklung einer cloudbasierten IAM-Lösung und der Automatisierung zentraler Identitäts- und Berechtigungsprozesse\n\n• Ein vielseitiges technologisches Umfeld und enge Zusammenarbeit mit Fachbereichen, IT-Spezialistinnen und -Spezialisten sowie externen Partnern\n\n• Flexible Arbeitszeiten und Homeoffice-Möglichkeiten in einer Kultur, die von Respekt, Vertrauen und Offenheit geprägt ist\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
+        "fr": "Der Bereich Operationen übernimmt die zentrale strategische und steuernde Rolle für die technologische Ausrichtung und die Produktion der SRG SSR. Ein sicheres und zuverlässiges Identity & Access Management stellt sicher, dass Mitarbeitende und weitere berechtigte Personen die passenden Zugriffe auf Anwendungen und Systeme erhalten.\n\nAls Engineer Identity & Access Management IAM verantworten Sie gemeinsam mit dem Team den Betrieb und die Weiterentwicklung unserer cloudbasierten IAM-Lösung auf Basis von Omada Identity. Sie integrieren neue Zielsysteme, automatisieren Prozesse und entwickeln Rollen- und Berechtigungskonzepte weiter. Damit leisten Sie einen wesentlichen Beitrag zu einer sicheren, effizienten und nachvollziehbaren Verwaltung digitaler Identitäten und Zugriffsrechte.\n\n## Das ist Ihr Beitrag\n\nIm Bereich Operationen engagieren Sie sich im Identity & Access Management für folgende Themen:\n\n• Administration, Überwachung und zuverlässiger Betrieb der cloudbasierten IAM-Lösung Omada Identity, einschliesslich Troubleshooting, Fehleranalyse und nachhaltiger Behebung von Störungen\n\n• Konzeption und Implementierung neuer Anbindungen an Zielsysteme über Connectors und APIs sowie Sicherstellung eines zuverlässigen Datenaustauschs\n\n• Entwicklung und Automatisierung von Prozessen entlang des gesamten Identitätslebenszyklus, insbesondere für Eintritte, interne Wechsel und Austritte\n\n• Weiterentwicklung von Workflows, Rollen- und Berechtigungskonzepten sowie Genehmigungs- und Rezertifizierungsprozessen in Abstimmung mit den fachlich Verantwortlichen\n\n• Planung und Umsetzung von Changes, Tests und Releases sowie Pflege der technischen Dokumentation unter Berücksichtigung von Sicherheits-, Qualitäts- und Governance-Anforderungen\n\n• Enge Zusammenarbeit mit internen Fachbereichen, IT- und Security-Teams sowie externen Partnern und Herstellern; aktive Mitgestaltung technischer Lösungen und Weitergabe von Wissen im Team\n\n## Damit begeistern Sie uns\n\n• Abgeschlossene Ausbildung oder Studium in Informatik beziehungsweise vergleichbare, durch Berufserfahrung erworbene Qualifikationen.\n\n• Mindestens zwei Jahre Berufserfahrung im Identity & Access Management beziehungsweise in Identity Governance & Administration.\n\n• Von Vorteil Omada Identity Erfahrungen\n\n• Erfahrung in der Integration von Zielsystemen über Connectors und Schnittstellen, beispielsweise REST-APIs, SCIM oder LDAP, sowie Verständnis für Verzeichnisdienste wie Active Directory und Microsoft Entra ID\n\n• Gute Kenntnisse im Scripting, beispielsweise mit PowerShell oder Python, sowie Erfahrung in der Automatisierung von Prozessen und Workflows; Kenntnisse in Infrastructure as Code sind von Vorteil\n\n• Strukturierte, analytische und lösungsorientierte Arbeitsweise, insbesondere im Troubleshooting, sowie Verständnis für Rollenmodelle, das Least-Privilege-Prinzip und sichere Berechtigungsprozesse. Du arbeitest gerne im Team und kommunizierst adressatengerecht\n\n• Sehr gute Deutsch-, Italienisch oder Französischkenntnisse auf Niveau C1 sowie gute Englischkenntnisse für die Zusammenarbeit mit Partnern und Herstellern und den Umgang mit technischer Dokumentation\n\n## Damit begeistern wir Sie\n\n• Eine verantwortungsvolle Aufgabe mit direktem Beitrag zur Informationssicherheit und zur zuverlässigen Bereitstellung digitaler Arbeitsmittel bei der SRG SSR\n\n• Gestaltungsspielraum bei der Weiterentwicklung einer cloudbasierten IAM-Lösung und der Automatisierung zentraler Identitäts- und Berechtigungsprozesse\n\n• Ein vielseitiges technologisches Umfeld und enge Zusammenarbeit mit Fachbereichen, IT-Spezialistinnen und -Spezialisten sowie externen Partnern\n\n• Flexible Arbeitszeiten und Homeoffice-Möglichkeiten in einer Kultur, die von Respekt, Vertrauen und Offenheit geprägt ist\n\n## Unser Versprechen\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertise, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt der SRG!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/993744af-40f7-4f75-835e-2a8938d004f0",
+      "source": "SRG SSR Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:10:25.975Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Fernsehstrasse 1-4",
+      "category": "Media / Giornalismo",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Media / Broadcasting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/993744af-40f7-4f75-835e-2a8938d004f0",
+      "requirements": [
+        "Abgeschlossene Ausbildung oder Studium in Informatik beziehungsweise vergleichbare, durch Berufserfahrung erworbene Qualifikationen.",
+        "Mindestens zwei Jahre Berufserfahrung im Identity & Access Management beziehungsweise in Identity Governance & Administration.",
+        "Von Vorteil Omada Identity Erfahrungen",
+        "Erfahrung in der Integration von Zielsystemen über Connectors und Schnittstellen, beispielsweise REST-APIs, SCIM oder LDAP, sowie Verständnis für Verzeichnisdienste wie Active Directory und Microsoft Entra ID",
+        "Gute Kenntnisse im Scripting, beispielsweise mit PowerShell oder Python, sowie Erfahrung in der Automatisierung von Prozessen und Workflows; Kenntnisse in Infrastructure as Code sind von Vorteil",
+        "Strukturierte, analytische und lösungsorientierte Arbeitsweise, insbesondere im Troubleshooting, sowie Verständnis für Rollenmodelle, das Least-Privilege-Prinzip und sichere Berechtigungsprozesse. Du arbeitest gerne im Team und kommunizierst adressatengerecht",
+        "Sehr gute Deutsch-, Italienisch oder Französischkenntnisse auf Niveau C1 sowie gute Englischkenntnisse für die Zusammenarbeit mit Partnern und Herstellern und den Umgang mit technischer Dokumentation"
+      ],
+      "requirementsByLocale": {
+        "de": [
+          "Abgeschlossene Ausbildung oder Studium in Informatik beziehungsweise vergleichbare, durch Berufserfahrung erworbene Qualifikationen.",
+          "Mindestens zwei Jahre Berufserfahrung im Identity & Access Management beziehungsweise in Identity Governance & Administration.",
+          "Von Vorteil Omada Identity Erfahrungen",
+          "Erfahrung in der Integration von Zielsystemen über Connectors und Schnittstellen, beispielsweise REST-APIs, SCIM oder LDAP, sowie Verständnis für Verzeichnisdienste wie Active Directory und Microsoft Entra ID",
+          "Gute Kenntnisse im Scripting, beispielsweise mit PowerShell oder Python, sowie Erfahrung in der Automatisierung von Prozessen und Workflows; Kenntnisse in Infrastructure as Code sind von Vorteil",
+          "Strukturierte, analytische und lösungsorientierte Arbeitsweise, insbesondere im Troubleshooting, sowie Verständnis für Rollenmodelle, das Least-Privilege-Prinzip und sichere Berechtigungsprozesse. Du arbeitest gerne im Team und kommunizierst adressatengerecht",
+          "Sehr gute Deutsch-, Italienisch oder Französischkenntnisse auf Niveau C1 sowie gute Englischkenntnisse für die Zusammenarbeit mit Partnern und Herstellern und den Umgang mit technischer Dokumentation"
+        ]
+      },
+      "_srgMeta": {
+        "uuid": "993744af-40f7-4f75-835e-2a8938d004f0",
+        "org": "srg",
+        "orgLabel": "SRG SSR",
+        "pensumMin": 80,
+        "pensumMax": 80
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+      ],
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-10T21:10:25.975Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-11T21:15:28.585Z"
+    },
+    {
+      "id": "srg-ssr-f8cf1b21427c",
+      "slug": "iam-engineer-identity-access-management-srg-ssr-zurich-40c2b211a3",
+      "slugByLocale": {
+        "it": "iam-engineer-identity-access-management-srg-ssr-zurich-40c2b211a3",
+        "en": "iam-engineer-identity-amp-access-management-srg-ssr-zurich",
+        "de": "iam-engineer-identity-amp-access-management-srg-ssr-zurich",
+        "fr": "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+      },
+      "company": "SRG SSR",
+      "companyKey": "srg-ssr",
+      "companyDomain": "srgssr.ch",
+      "title": "IAM Engineer Identity & Access Management",
+      "titleByLocale": {
+        "en": "IAM Engineer Identity & Access Management",
+        "it": "IAM Engineer Identity & Access Management",
+        "de": "IAM Ingenieur Identity & Access Management",
+        "fr": "IAM Ingénieur Identity & Access Management"
+      },
+      "description": "Il settore Operazioni definisce e coordina gli indirizzi strategici della SSR in ambito tecnologico e produttivo. Una gestione sicura e affidabile delle identità e degli accessi garantisce al personale e alle altre persone autorizzate i diritti di accesso necessari alle applicazioni e ai sistemi.\n\nInsieme al team, assicura il funzionamento e l'evoluzione della nostra soluzione IAM in cloud basata su Omada Identity. Integra nuovi sistemi di destinazione, automatizza i processi e perfeziona i modelli di ruolo e di autorizzazione. Contribuisce così a una gestione sicura, efficiente e tracciabile delle identità digitali e dei diritti di accesso.\n\n## Mansioni\n\nNel settore Operazioni si occupa dei seguenti aspetti della gestione delle identità e degli accessi.\n\n• Amministra e monitora la soluzione cloud Omada Identity e ne assicura il funzionamento. Individua le anomalie, ne analizza le cause e adotta soluzioni durature.\n\n• Progetta e realizza collegamenti a nuovi sistemi di destinazione tramite connettori e API, garantendo uno scambio affidabile dei dati.\n\n• Sviluppa e automatizza i processi lungo l'intero ciclo di vita delle identità, in particolare in occasione di assunzioni, cambiamenti di funzione e uscite dall'azienda.\n\n• In collaborazione con i responsabili di settore, perfeziona i flussi di lavoro, i modelli di ruolo e di autorizzazione e i processi di approvazione e ricertificazione dei diritti di accesso.\n\n• Pianifica e gestisce le modifiche, i test e i rilasci. Tiene aggiornata la documentazione tecnica nel rispetto dei requisiti di sicurezza, qualità e governance.\n\n• Collabora a stretto contatto con le unità aziendali, i team IT e di sicurezza, i partner esterni e i fornitori. Partecipa alla progettazione delle soluzioni tecniche e condivide le Sue conoscenze con il team.\n\n## Requisiti\n\n• Ha completato una formazione professionale o un percorso universitario in informatica, oppure ha acquisito qualifiche equivalenti attraverso l'esperienza lavorativa.\n\n• Ha almeno due anni di esperienza professionale nella gestione delle identità e degli accessi (IAM) o nella governance e amministrazione delle identità (IGA).\nL'esperienza con Omada Identity costituisce un vantaggio.\n• Ha esperienza nell'integrazione di sistemi di destinazione tramite connettori e interfacce, ad esempio API REST, SCIM o LDAP. Conosce i servizi di directory come Active Directory e Microsoft Entra ID.\n\n• Ha buone competenze di scripting, ad esempio con PowerShell o Python, ed esperienza nell'automazione di processi e flussi di lavoro. La conoscenza dell'Infrastructure as Code (IaC) costituisce un vantaggio.\n\n• Affronta i problemi con metodo e capacità di analisi, soprattutto quando deve analizzare le cause degli incidenti e individuare soluzioni. Conosce i modelli di ruolo, il principio del minimo privilegio e le procedure per l'assegnazione sicura delle autorizzazioni. Le piace lavorare in team e sa adattare la comunicazione a chi ha di fronte.\n\n• Padroneggia l'italiano, il tedesco o il francese a livello C1. Ha inoltre una buona conoscenza dell'inglese per collaborare con partner e fornitori e consultare la documentazione tecnica.\n\n## Cosa offriamo\n\n• Un ruolo di responsabilità che Le permette di contribuire direttamente alla sicurezza delle informazioni e di garantire la disponibilità degli strumenti di lavoro digitali della SSR.\n\n• Un ampio margine di autonomia per far evolvere una soluzione IAM in cloud e automatizzare i principali processi di gestione delle identità e delle autorizzazioni.\n\n• Un ambiente tecnologico variegato in cui collabora a stretto contatto con le unità aziendali, il personale specializzato in informatica e i partner esterni.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della SSR!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
+      "descriptionByLocale": {
+        "it": "Il settore Operazioni definisce e coordina gli indirizzi strategici della SSR in ambito tecnologico e produttivo. Una gestione sicura e affidabile delle identità e degli accessi garantisce al personale e alle altre persone autorizzate i diritti di accesso necessari alle applicazioni e ai sistemi.\n\nInsieme al team, assicura il funzionamento e l'evoluzione della nostra soluzione IAM in cloud basata su Omada Identity. Integra nuovi sistemi di destinazione, automatizza i processi e perfeziona i modelli di ruolo e di autorizzazione. Contribuisce così a una gestione sicura, efficiente e tracciabile delle identità digitali e dei diritti di accesso.\n\n## Mansioni\n\nNel settore Operazioni si occupa dei seguenti aspetti della gestione delle identità e degli accessi.\n\n• Amministra e monitora la soluzione cloud Omada Identity e ne assicura il funzionamento. Individua le anomalie, ne analizza le cause e adotta soluzioni durature.\n\n• Progetta e realizza collegamenti a nuovi sistemi di destinazione tramite connettori e API, garantendo uno scambio affidabile dei dati.\n\n• Sviluppa e automatizza i processi lungo l'intero ciclo di vita delle identità, in particolare in occasione di assunzioni, cambiamenti di funzione e uscite dall'azienda.\n\n• In collaborazione con i responsabili di settore, perfeziona i flussi di lavoro, i modelli di ruolo e di autorizzazione e i processi di approvazione e ricertificazione dei diritti di accesso.\n\n• Pianifica e gestisce le modifiche, i test e i rilasci. Tiene aggiornata la documentazione tecnica nel rispetto dei requisiti di sicurezza, qualità e governance.\n\n• Collabora a stretto contatto con le unità aziendali, i team IT e di sicurezza, i partner esterni e i fornitori. Partecipa alla progettazione delle soluzioni tecniche e condivide le Sue conoscenze con il team.\n\n## Requisiti\n\n• Ha completato una formazione professionale o un percorso universitario in informatica, oppure ha acquisito qualifiche equivalenti attraverso l'esperienza lavorativa.\n\n• Ha almeno due anni di esperienza professionale nella gestione delle identità e degli accessi (IAM) o nella governance e amministrazione delle identità (IGA).\nL'esperienza con Omada Identity costituisce un vantaggio.\n• Ha esperienza nell'integrazione di sistemi di destinazione tramite connettori e interfacce, ad esempio API REST, SCIM o LDAP. Conosce i servizi di directory come Active Directory e Microsoft Entra ID.\n\n• Ha buone competenze di scripting, ad esempio con PowerShell o Python, ed esperienza nell'automazione di processi e flussi di lavoro. La conoscenza dell'Infrastructure as Code (IaC) costituisce un vantaggio.\n\n• Affronta i problemi con metodo e capacità di analisi, soprattutto quando deve analizzare le cause degli incidenti e individuare soluzioni. Conosce i modelli di ruolo, il principio del minimo privilegio e le procedure per l'assegnazione sicura delle autorizzazioni. Le piace lavorare in team e sa adattare la comunicazione a chi ha di fronte.\n\n• Padroneggia l'italiano, il tedesco o il francese a livello C1. Ha inoltre una buona conoscenza dell'inglese per collaborare con partner e fornitori e consultare la documentazione tecnica.\n\n## Cosa offriamo\n\n• Un ruolo di responsabilità che Le permette di contribuire direttamente alla sicurezza delle informazioni e di garantire la disponibilità degli strumenti di lavoro digitali della SSR.\n\n• Un ampio margine di autonomia per far evolvere una soluzione IAM in cloud e automatizzare i principali processi di gestione delle identità e delle autorizzazioni.\n\n• Un ambiente tecnologico variegato in cui collabora a stretto contatto con le unità aziendali, il personale specializzato in informatica e i partner esterni.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della SSR!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
+        "en": "Il settore Operazioni definisce e coordina gli indirizzi strategici della SSR in ambito tecnologico e produttivo. Una gestione sicura e affidabile delle identità e degli accessi garantisce al personale e alle altre persone autorizzate i diritti di accesso necessari alle applicazioni e ai sistemi.\n\nInsieme al team, assicura il funzionamento e l'evoluzione della nostra soluzione IAM in cloud basata su Omada Identity. Integra nuovi sistemi di destinazione, automatizza i processi e perfeziona i modelli di ruolo e di autorizzazione. Contribuisce così a una gestione sicura, efficiente e tracciabile delle identità digitali e dei diritti di accesso.\n\n## Mansioni\n\nNel settore Operazioni si occupa dei seguenti aspetti della gestione delle identità e degli accessi.\n\n• Amministra e monitora la soluzione cloud Omada Identity e ne assicura il funzionamento. Individua le anomalie, ne analizza le cause e adotta soluzioni durature.\n\n• Progetta e realizza collegamenti a nuovi sistemi di destinazione tramite connettori e API, garantendo uno scambio affidabile dei dati.\n\n• Sviluppa e automatizza i processi lungo l'intero ciclo di vita delle identità, in particolare in occasione di assunzioni, cambiamenti di funzione e uscite dall'azienda.\n\n• In collaborazione con i responsabili di settore, perfeziona i flussi di lavoro, i modelli di ruolo e di autorizzazione e i processi di approvazione e ricertificazione dei diritti di accesso.\n\n• Pianifica e gestisce le modifiche, i test e i rilasci. Tiene aggiornata la documentazione tecnica nel rispetto dei requisiti di sicurezza, qualità e governance.\n\n• Collabora a stretto contatto con le unità aziendali, i team IT e di sicurezza, i partner esterni e i fornitori. Partecipa alla progettazione delle soluzioni tecniche e condivide le Sue conoscenze con il team.\n\n## Requisiti\n\n• Ha completato una formazione professionale o un percorso universitario in informatica, oppure ha acquisito qualifiche equivalenti attraverso l'esperienza lavorativa.\n\n• Ha almeno due anni di esperienza professionale nella gestione delle identità e degli accessi (IAM) o nella governance e amministrazione delle identità (IGA).\nL'esperienza con Omada Identity costituisce un vantaggio.\n• Ha esperienza nell'integrazione di sistemi di destinazione tramite connettori e interfacce, ad esempio API REST, SCIM o LDAP. Conosce i servizi di directory come Active Directory e Microsoft Entra ID.\n\n• Ha buone competenze di scripting, ad esempio con PowerShell o Python, ed esperienza nell'automazione di processi e flussi di lavoro. La conoscenza dell'Infrastructure as Code (IaC) costituisce un vantaggio.\n\n• Affronta i problemi con metodo e capacità di analisi, soprattutto quando deve analizzare le cause degli incidenti e individuare soluzioni. Conosce i modelli di ruolo, il principio del minimo privilegio e le procedure per l'assegnazione sicura delle autorizzazioni. Le piace lavorare in team e sa adattare la comunicazione a chi ha di fronte.\n\n• Padroneggia l'italiano, il tedesco o il francese a livello C1. Ha inoltre una buona conoscenza dell'inglese per collaborare con partner e fornitori e consultare la documentazione tecnica.\n\n## Cosa offriamo\n\n• Un ruolo di responsabilità che Le permette di contribuire direttamente alla sicurezza delle informazioni e di garantire la disponibilità degli strumenti di lavoro digitali della SSR.\n\n• Un ampio margine di autonomia per far evolvere una soluzione IAM in cloud e automatizzare i principali processi di gestione delle identità e delle autorizzazioni.\n\n• Un ambiente tecnologico variegato in cui collabora a stretto contatto con le unità aziendali, il personale specializzato in informatica e i partner esterni.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della SSR!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
+        "de": "Il settore Operazioni definisce e coordina gli indirizzi strategici della SSR in ambito tecnologico e produttivo. Una gestione sicura e affidabile delle identità e degli accessi garantisce al personale e alle altre persone autorizzate i diritti di accesso necessari alle applicazioni e ai sistemi.\n\nInsieme al team, assicura il funzionamento e l'evoluzione della nostra soluzione IAM in cloud basata su Omada Identity. Integra nuovi sistemi di destinazione, automatizza i processi e perfeziona i modelli di ruolo e di autorizzazione. Contribuisce così a una gestione sicura, efficiente e tracciabile delle identità digitali e dei diritti di accesso.\n\n## Mansioni\n\nNel settore Operazioni si occupa dei seguenti aspetti della gestione delle identità e degli accessi.\n\n• Amministra e monitora la soluzione cloud Omada Identity e ne assicura il funzionamento. Individua le anomalie, ne analizza le cause e adotta soluzioni durature.\n\n• Progetta e realizza collegamenti a nuovi sistemi di destinazione tramite connettori e API, garantendo uno scambio affidabile dei dati.\n\n• Sviluppa e automatizza i processi lungo l'intero ciclo di vita delle identità, in particolare in occasione di assunzioni, cambiamenti di funzione e uscite dall'azienda.\n\n• In collaborazione con i responsabili di settore, perfeziona i flussi di lavoro, i modelli di ruolo e di autorizzazione e i processi di approvazione e ricertificazione dei diritti di accesso.\n\n• Pianifica e gestisce le modifiche, i test e i rilasci. Tiene aggiornata la documentazione tecnica nel rispetto dei requisiti di sicurezza, qualità e governance.\n\n• Collabora a stretto contatto con le unità aziendali, i team IT e di sicurezza, i partner esterni e i fornitori. Partecipa alla progettazione delle soluzioni tecniche e condivide le Sue conoscenze con il team.\n\n## Requisiti\n\n• Ha completato una formazione professionale o un percorso universitario in informatica, oppure ha acquisito qualifiche equivalenti attraverso l'esperienza lavorativa.\n\n• Ha almeno due anni di esperienza professionale nella gestione delle identità e degli accessi (IAM) o nella governance e amministrazione delle identità (IGA).\nL'esperienza con Omada Identity costituisce un vantaggio.\n• Ha esperienza nell'integrazione di sistemi di destinazione tramite connettori e interfacce, ad esempio API REST, SCIM o LDAP. Conosce i servizi di directory come Active Directory e Microsoft Entra ID.\n\n• Ha buone competenze di scripting, ad esempio con PowerShell o Python, ed esperienza nell'automazione di processi e flussi di lavoro. La conoscenza dell'Infrastructure as Code (IaC) costituisce un vantaggio.\n\n• Affronta i problemi con metodo e capacità di analisi, soprattutto quando deve analizzare le cause degli incidenti e individuare soluzioni. Conosce i modelli di ruolo, il principio del minimo privilegio e le procedure per l'assegnazione sicura delle autorizzazioni. Le piace lavorare in team e sa adattare la comunicazione a chi ha di fronte.\n\n• Padroneggia l'italiano, il tedesco o il francese a livello C1. Ha inoltre una buona conoscenza dell'inglese per collaborare con partner e fornitori e consultare la documentazione tecnica.\n\n## Cosa offriamo\n\n• Un ruolo di responsabilità che Le permette di contribuire direttamente alla sicurezza delle informazioni e di garantire la disponibilità degli strumenti di lavoro digitali della SSR.\n\n• Un ampio margine di autonomia per far evolvere una soluzione IAM in cloud e automatizzare i principali processi di gestione delle identità e delle autorizzazioni.\n\n• Un ambiente tecnologico variegato in cui collabora a stretto contatto con le unità aziendali, il personale specializzato in informatica e i partner esterni.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della SSR!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
+        "fr": "Il settore Operazioni definisce e coordina gli indirizzi strategici della SSR in ambito tecnologico e produttivo. Una gestione sicura e affidabile delle identità e degli accessi garantisce al personale e alle altre persone autorizzate i diritti di accesso necessari alle applicazioni e ai sistemi.\n\nInsieme al team, assicura il funzionamento e l'evoluzione della nostra soluzione IAM in cloud basata su Omada Identity. Integra nuovi sistemi di destinazione, automatizza i processi e perfeziona i modelli di ruolo e di autorizzazione. Contribuisce così a una gestione sicura, efficiente e tracciabile delle identità digitali e dei diritti di accesso.\n\n## Mansioni\n\nNel settore Operazioni si occupa dei seguenti aspetti della gestione delle identità e degli accessi.\n\n• Amministra e monitora la soluzione cloud Omada Identity e ne assicura il funzionamento. Individua le anomalie, ne analizza le cause e adotta soluzioni durature.\n\n• Progetta e realizza collegamenti a nuovi sistemi di destinazione tramite connettori e API, garantendo uno scambio affidabile dei dati.\n\n• Sviluppa e automatizza i processi lungo l'intero ciclo di vita delle identità, in particolare in occasione di assunzioni, cambiamenti di funzione e uscite dall'azienda.\n\n• In collaborazione con i responsabili di settore, perfeziona i flussi di lavoro, i modelli di ruolo e di autorizzazione e i processi di approvazione e ricertificazione dei diritti di accesso.\n\n• Pianifica e gestisce le modifiche, i test e i rilasci. Tiene aggiornata la documentazione tecnica nel rispetto dei requisiti di sicurezza, qualità e governance.\n\n• Collabora a stretto contatto con le unità aziendali, i team IT e di sicurezza, i partner esterni e i fornitori. Partecipa alla progettazione delle soluzioni tecniche e condivide le Sue conoscenze con il team.\n\n## Requisiti\n\n• Ha completato una formazione professionale o un percorso universitario in informatica, oppure ha acquisito qualifiche equivalenti attraverso l'esperienza lavorativa.\n\n• Ha almeno due anni di esperienza professionale nella gestione delle identità e degli accessi (IAM) o nella governance e amministrazione delle identità (IGA).\nL'esperienza con Omada Identity costituisce un vantaggio.\n• Ha esperienza nell'integrazione di sistemi di destinazione tramite connettori e interfacce, ad esempio API REST, SCIM o LDAP. Conosce i servizi di directory come Active Directory e Microsoft Entra ID.\n\n• Ha buone competenze di scripting, ad esempio con PowerShell o Python, ed esperienza nell'automazione di processi e flussi di lavoro. La conoscenza dell'Infrastructure as Code (IaC) costituisce un vantaggio.\n\n• Affronta i problemi con metodo e capacità di analisi, soprattutto quando deve analizzare le cause degli incidenti e individuare soluzioni. Conosce i modelli di ruolo, il principio del minimo privilegio e le procedure per l'assegnazione sicura delle autorizzazioni. Le piace lavorare in team e sa adattare la comunicazione a chi ha di fronte.\n\n• Padroneggia l'italiano, il tedesco o il francese a livello C1. Ha inoltre una buona conoscenza dell'inglese per collaborare con partner e fornitori e consultare la documentazione tecnica.\n\n## Cosa offriamo\n\n• Un ruolo di responsabilità che Le permette di contribuire direttamente alla sicurezza delle informazioni e di garantire la disponibilità degli strumenti di lavoro digitali della SSR.\n\n• Un ampio margine di autonomia per far evolvere una soluzione IAM in cloud e automatizzare i principali processi di gestione delle identità e delle autorizzazioni.\n\n• Un ambiente tecnologico variegato in cui collabora a stretto contatto con le unità aziendali, il personale specializzato in informatica e i partner esterni.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della SSR!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8810aeb1-e256-4d86-8e75-8957b6ad74e8",
+      "source": "SRG SSR Dedicated Parser",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-06T21:10:25.391Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Fernsehstrasse 1-4",
+      "category": "Produzione Media",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Media / Broadcasting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/iam-engineer-identity-access-management/8810aeb1-e256-4d86-8e75-8957b6ad74e8",
+      "requirements": [
+        "Ha completato una formazione professionale o un percorso universitario in informatica, oppure ha acquisito qualifiche equivalenti attraverso l'esperienza lavorativa.",
+        "Ha almeno due anni di esperienza professionale nella gestione delle identità e degli accessi (IAM) o nella governance e amministrazione delle identità (IGA).",
+        "Ha esperienza nell'integrazione di sistemi di destinazione tramite connettori e interfacce, ad esempio API REST, SCIM o LDAP. Conosce i servizi di directory come Active Directory e Microsoft Entra ID.",
+        "Ha buone competenze di scripting, ad esempio con PowerShell o Python, ed esperienza nell'automazione di processi e flussi di lavoro. La conoscenza dell'Infrastructure as Code (IaC) costituisce un vantaggio.",
+        "Affronta i problemi con metodo e capacità di analisi, soprattutto quando deve analizzare le cause degli incidenti e individuare soluzioni. Conosce i modelli di ruolo, il principio del minimo privilegio e le procedure per l'assegnazione sicura delle autorizzazioni. Le piace lavorare in team e sa adattare la comunicazione a chi ha di fronte.",
+        "Padroneggia l'italiano, il tedesco o il francese a livello C1. Ha inoltre una buona conoscenza dell'inglese per collaborare con partner e fornitori e consultare la documentazione tecnica."
+      ],
+      "requirementsByLocale": {
+        "it": [
+          "Ha completato una formazione professionale o un percorso universitario in informatica, oppure ha acquisito qualifiche equivalenti attraverso l'esperienza lavorativa.",
+          "Ha almeno due anni di esperienza professionale nella gestione delle identità e degli accessi (IAM) o nella governance e amministrazione delle identità (IGA).",
+          "Ha esperienza nell'integrazione di sistemi di destinazione tramite connettori e interfacce, ad esempio API REST, SCIM o LDAP. Conosce i servizi di directory come Active Directory e Microsoft Entra ID.",
+          "Ha buone competenze di scripting, ad esempio con PowerShell o Python, ed esperienza nell'automazione di processi e flussi di lavoro. La conoscenza dell'Infrastructure as Code (IaC) costituisce un vantaggio.",
+          "Affronta i problemi con metodo e capacità di analisi, soprattutto quando deve analizzare le cause degli incidenti e individuare soluzioni. Conosce i modelli di ruolo, il principio del minimo privilegio e le procedure per l'assegnazione sicura delle autorizzazioni. Le piace lavorare in team e sa adattare la comunicazione a chi ha di fronte.",
+          "Padroneggia l'italiano, il tedesco o il francese a livello C1. Ha inoltre una buona conoscenza dell'inglese per collaborare con partner e fornitori e consultare la documentazione tecnica."
+        ]
+      },
+      "_srgMeta": {
+        "uuid": "8810aeb1-e256-4d86-8e75-8957b6ad74e8",
+        "org": "srg",
+        "orgLabel": "SRG SSR",
+        "pensumMin": 80,
+        "pensumMax": 80
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "iam-engineer-identity-amp-access-management-srg-ssr-zurich"
+      ],
+      "salaryMin": 77000,
+      "salaryMax": 136000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77000,
+          "maxValue": 136000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-10T21:10:25.391Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-11T21:15:28.585Z"
     },
     {
       "id": "srg-ssr-da2cef2d4bbe",
@@ -2148,7 +2445,7 @@
       "url": "https://jobs.srgssr.ch/rts/offene-stellen/channel-manager-video/faae577f-f375-41ee-8873-7fbd0b20dd55",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:49.752Z",
+      "crawledAt": "2026-12-06T21:10:24.835Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2208,7 +2505,7 @@
       },
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:34:49.752Z",
+      "validThrough": "2027-02-24T21:10:24.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2242,7 +2539,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/projektleiter-in-audience-angebotsportfolio/4fb8949f-f091-40b9-bfd8-616d4724bca4",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:49.210Z",
+      "crawledAt": "2026-12-06T21:10:24.312Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2310,7 +2607,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:34:49.210Z",
+      "validThrough": "2027-02-25T21:10:24.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2344,7 +2641,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/cheffe-de-projet-audience-portefeuille-des-offres/c792bd36-937a-48b0-977a-19525096736d",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:48.552Z",
+      "crawledAt": "2026-12-06T21:10:23.748Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2411,7 +2708,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:34:48.552Z",
+      "validThrough": "2027-02-25T21:10:23.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2445,7 +2742,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/responsable-developpement/99f03942-3f14-45f1-9960-a9c4ebf79732",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:47.866Z",
+      "crawledAt": "2026-12-06T21:10:23.183Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2512,7 +2809,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:34:47.866Z",
+      "validThrough": "2027-02-25T21:10:23.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2546,7 +2843,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/una-un-system-manager/706c0358-c726-4577-a24a-e017af598e67",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T21:34:47.198Z",
+      "crawledAt": "2026-12-06T21:10:22.618Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "country": "CH",
@@ -2623,7 +2920,7 @@
       },
       "addressRegion": "TI",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:34:47.198Z",
+      "validThrough": "2027-02-28T21:10:22.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2657,7 +2954,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/manager-in-angebotspartnerschaften/4ab46cda-7692-42f0-86db-5802787925bc",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:46.638Z",
+      "crawledAt": "2026-12-06T21:10:22.106Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2726,7 +3023,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T21:34:46.638Z",
+      "validThrough": "2027-02-28T21:10:22.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2760,7 +3057,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/monteuse-ou-monteur-pour-l-information-rts/39514aba-ac6b-48d6-ba49-e8104ef1d318",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:46.099Z",
+      "crawledAt": "2026-12-06T21:10:21.606Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2838,7 +3135,7 @@
       },
       "addressRegion": "VD",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:34:46.099Z",
+      "validThrough": "2027-03-02T21:10:21.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2872,7 +3169,7 @@
       "url": "https://jobs.srgssr.ch/srf/offene-stellen/realisator-in-srf-impact/6f05b305-f631-4206-bc90-759560654616",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:45.400Z",
+      "crawledAt": "2026-12-06T21:10:21.016Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -2930,7 +3227,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:34:45.400Z",
+      "validThrough": "2027-03-01T21:10:21.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2964,7 +3261,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/responsabile-di-progetti-it-initiative-owner/f90ec0b7-593a-43fa-8324-bffac67593e0",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T21:34:44.842Z",
+      "crawledAt": "2026-12-06T21:10:20.499Z",
       "addressLocality": "Comano",
       "addressCountry": "CH",
       "country": "CH",
@@ -3006,7 +3303,7 @@
       },
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:34:44.842Z",
+      "validThrough": "2027-03-02T21:10:20.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3040,7 +3337,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/cheffe-de-projet-it-initiative-owner/fa5e6c6a-8f57-4236-9d59-fb5c16da8c9d",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:34:44.159Z",
+      "crawledAt": "2026-12-06T21:10:19.918Z",
       "addressLocality": "Comano",
       "addressCountry": "CH",
       "country": "CH",
@@ -3096,7 +3393,7 @@
       },
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:34:44.159Z",
+      "validThrough": "2027-03-02T21:10:19.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3130,7 +3427,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/it-projektleiter-in-initiative-owner/7460d2b1-a0f2-480f-9eb4-ba895d5e762f",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:43.488Z",
+      "crawledAt": "2026-12-06T21:10:19.328Z",
       "addressLocality": "Comano",
       "addressCountry": "CH",
       "country": "CH",
@@ -3186,7 +3483,7 @@
       },
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:34:43.488Z",
+      "validThrough": "2027-03-02T21:10:19.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3220,7 +3517,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/fachspezialist-in-projekte-und-jugendschutz/b6616a03-88b6-4af0-86b3-da897128cb22",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:42.795Z",
+      "crawledAt": "2026-12-06T21:10:18.703Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -3291,7 +3588,7 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:34:42.795Z",
+      "validThrough": "2027-03-03T21:10:18.703Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3325,7 +3622,7 @@
       "url": "https://jobs.srgssr.ch/rsi/offene-stellen/responsabile-informazione-rsi-br-unita-d-offerta-regionale-membro-del-comitato-di-direzione-rsi/8923e354-1990-4b0e-a39e-c7834c7bed98",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T21:34:42.132Z",
+      "crawledAt": "2026-12-06T21:10:18.145Z",
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "country": "CH",
@@ -3388,7 +3685,7 @@
       },
       "addressRegion": "TI",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:34:42.132Z",
+      "validThrough": "2027-03-04T21:10:18.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3422,7 +3719,7 @@
       "url": "https://jobs.srgssr.ch/srg/offene-stellen/betriebswirtschafter-in-finance-sap-befristet-bis-31-12-2027/bd5cd1b4-e060-4cdc-bcf7-31c07c142a17",
       "source": "SRG SSR Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:34:41.423Z",
+      "crawledAt": "2026-12-06T21:10:17.511Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -3492,216 +3789,8 @@
       },
       "addressRegion": "ZH",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:34:41.423Z",
+      "validThrough": "2027-03-05T21:10:17.511Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "srg-ssr-a7c742e8540f",
-      "slug": "una-un-network-orchestration-engineer-srg-ssr-lugano-ef2c4aa83d",
-      "slugByLocale": {
-        "it": "una-un-network-orchestration-engineer-srg-ssr-lugano-ef2c4aa83d",
-        "en": "una-un-network-amp-orchestration-engineer-srg-ssr-lugano",
-        "de": "una-un-network-amp-orchestration-engineer-srg-ssr-lugano",
-        "fr": "una-un-network-amp-orchestration-engineer-srg-ssr-lugano"
-      },
-      "company": "SRG SSR",
-      "companyKey": "srg-ssr",
-      "companyDomain": "srgssr.ch",
-      "title": "Una/Un Network & Orchestration Engineer",
-      "titleByLocale": {
-        "it": "Una/Un Network & Orchestration Engineer",
-        "en": "A Network & Orchestration Engineer",
-        "de": "Una/Un Network & Orchestration Ingenieur",
-        "fr": "Una/Un Network & Orchestration Ingénieur"
-      },
-      "description": "Il dipartimento Operazioni è responsabile della gestione strategica nazionale dell'orientamento tecnologico e produttivo della SRG SSR. Il settore Operazioni People Pool garantisce, attraverso ruoli chiari, una pianificazione delle risorse basata sulle competenze e un supporto regionale per lingua, che i collaboratori possano sviluppare il proprio potenziale in modo mirato ed essere impegnati laddove le loro competenze generano il massimo valore.\nPer rafforzare il team Network Core & Datacenter, SRG SSR è alla ricerca di un Realtime Network & Orchestration Engineer, con una solida esperienza nulle reti media critiche per la produzione broadcast, sull'orchestrazione tramite Nevion VideoIPath e sulle infrastrutture di rete basate su sistemi Arista.\n\n## La tua missione e le tue responsabilità\n\nCome Network & Orchestration Engineer, entrerai a far parte del team Network Core & Datacenter di SRG SSR, contribuendo allo sviluppo e all'evoluzione delle infrastrutture di rete che supportano i moderni ambienti di produzione radiofonica e televisiva.\nIn questo ruolo lavorerai negli ambienti networking IP, datacenter e tecnologie media realtime, partecipando alla progettazione, implementazione e gestione di reti ad alte prestazioni basate su moderne architetture datacenter, su prodotti Arista e tecnologie media IP.\n\nLe tue principali responsabilità saranno:\n• Progettare, implementare e gestire infrastrutture di rete IP ad alta disponibilità a supporto degli ambienti di produzione e distribuzione media di SRG SSR.\n\n• Amministrare e sviluppare piattaforme di orchestrazione e Software-Defined Networking (SDN), con particolare attenzione al sistema Nevion VideoIPath, favorendo l'integrazione tra reti, sistemi di produzione e strumenti di monitoraggio.\n\n• Operare su infrastrutture media IP basate su standard quali SMPTE ST 2110, multicast e Precision Time Protocol (PTP), contribuendo alla loro evoluzione e ottimizzazione.\n\n• Collaborare a stretto contatto con i team di produzione radiofonica e televisiva, gli specialisti broadcast e i colleghi del team Network Core & Datacenter per garantire servizi affidabili, performanti e scalabili.\n\n• Supportare le attività operative e di troubleshooting, analizzando e risolvendo problematiche tecniche complesse in ambienti mission-critical.\n\n• Contribuire all'evoluzione dell'architettura di rete, alla standardizzazione delle soluzioni, alla gestione del ciclo di vita delle infrastrutture e ai progetti di innovazione tecnologica di SRG SSR.\n\n• Monitorare disponibilità, prestazioni e capacità delle infrastrutture, sviluppando e migliorando strumenti di telemetria, automazione e diagnostica, e mantenendo aggiornata la documentazione tecnica secondo gli standard aziendali.\n\n• Dopo un adeguato periodo di formazione e inserimento, partecipare a un servizio di reperibilità a rotazione per garantire la continuità operativa delle infrastrutture critiche.\n\n## Profilo professionale e competenze tecniche\n\n• Cerchiamo una persona con una solida esperienza nelle reti IP e nelle moderne infrastrutture datacenter, capace di operare in contesti ad alta disponibilità e di contribuire all'evoluzione delle piattaforme di rete e orchestrazione a supporto della produzione media.\n\n• Hai una formazione universitaria in informatica, telecomunicazioni o reti, oppure un percorso professionale equivalente. Almeno 5 anni di esperienza nella progettazione, gestione e troubleshooting di reti IP complesse.\n\n• Possiedi una solida conoscenza delle tecnologie di routing e switching, del networking multicast e delle architetture datacenter moderne.\n\n• Hai esperienza con ambienti Arista EOS e CloudVision e con tecnologie quali BGP, EVPN, VXLAN, MLAG o equivalenti.\n\n• Conosci le piattaforme di orchestrazione di rete e i controller SDN, idealmente Nevion VideoIPath.\n\n• Hai familiarità con gli ecosistemi media IP basati su SMPTE ST 2110, AMWA NMOS, API REST e strumenti di automazione come Python e Ansible.\n\n• Conosci i principi di sincronizzazione PTP (SMPTE ST 2059) e hai idealmente esperienza con gateway SDI/IP e infrastrutture broadcast radiofoniche o televisive.\n\n• Ti distingui per l'approccio analitico, il metodo nella risoluzione dei problemi e la capacità di comprendere le interazioni tra reti, datacenter e sistemi di produzione media.\n\n• Hai una buona conoscenza dell'inglese; la conoscenza di una seconda lingua nazionale rappresenta un plus.\n\n## Cosa offriamo\n\n• Un lavoro dinamico, stimolante e di responsabilità.\n\n• Possibilità di interagire con i molteplici settori dell'azienda.\n\n• Prestazioni lavorative complete e all'avanguardia.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della SSR!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
-      "descriptionByLocale": {
-        "it": "Il dipartimento Operazioni è responsabile della gestione strategica nazionale dell'orientamento tecnologico e produttivo della SRG SSR. Il settore Operazioni People Pool garantisce, attraverso ruoli chiari, una pianificazione delle risorse basata sulle competenze e un supporto regionale per lingua, che i collaboratori possano sviluppare il proprio potenziale in modo mirato ed essere impegnati laddove le loro competenze generano il massimo valore.\nPer rafforzare il team Network Core & Datacenter, SRG SSR è alla ricerca di un Realtime Network & Orchestration Engineer, con una solida esperienza nulle reti media critiche per la produzione broadcast, sull'orchestrazione tramite Nevion VideoIPath e sulle infrastrutture di rete basate su sistemi Arista.\n\n## La tua missione e le tue responsabilità\n\nCome Network & Orchestration Engineer, entrerai a far parte del team Network Core & Datacenter di SRG SSR, contribuendo allo sviluppo e all'evoluzione delle infrastrutture di rete che supportano i moderni ambienti di produzione radiofonica e televisiva.\nIn questo ruolo lavorerai negli ambienti networking IP, datacenter e tecnologie media realtime, partecipando alla progettazione, implementazione e gestione di reti ad alte prestazioni basate su moderne architetture datacenter, su prodotti Arista e tecnologie media IP.\n\nLe tue principali responsabilità saranno:\n• Progettare, implementare e gestire infrastrutture di rete IP ad alta disponibilità a supporto degli ambienti di produzione e distribuzione media di SRG SSR.\n\n• Amministrare e sviluppare piattaforme di orchestrazione e Software-Defined Networking (SDN), con particolare attenzione al sistema Nevion VideoIPath, favorendo l'integrazione tra reti, sistemi di produzione e strumenti di monitoraggio.\n\n• Operare su infrastrutture media IP basate su standard quali SMPTE ST 2110, multicast e Precision Time Protocol (PTP), contribuendo alla loro evoluzione e ottimizzazione.\n\n• Collaborare a stretto contatto con i team di produzione radiofonica e televisiva, gli specialisti broadcast e i colleghi del team Network Core & Datacenter per garantire servizi affidabili, performanti e scalabili.\n\n• Supportare le attività operative e di troubleshooting, analizzando e risolvendo problematiche tecniche complesse in ambienti mission-critical.\n\n• Contribuire all'evoluzione dell'architettura di rete, alla standardizzazione delle soluzioni, alla gestione del ciclo di vita delle infrastrutture e ai progetti di innovazione tecnologica di SRG SSR.\n\n• Monitorare disponibilità, prestazioni e capacità delle infrastrutture, sviluppando e migliorando strumenti di telemetria, automazione e diagnostica, e mantenendo aggiornata la documentazione tecnica secondo gli standard aziendali.\n\n• Dopo un adeguato periodo di formazione e inserimento, partecipare a un servizio di reperibilità a rotazione per garantire la continuità operativa delle infrastrutture critiche.\n\n## Profilo professionale e competenze tecniche\n\n• Cerchiamo una persona con una solida esperienza nelle reti IP e nelle moderne infrastrutture datacenter, capace di operare in contesti ad alta disponibilità e di contribuire all'evoluzione delle piattaforme di rete e orchestrazione a supporto della produzione media.\n\n• Hai una formazione universitaria in informatica, telecomunicazioni o reti, oppure un percorso professionale equivalente. Almeno 5 anni di esperienza nella progettazione, gestione e troubleshooting di reti IP complesse.\n\n• Possiedi una solida conoscenza delle tecnologie di routing e switching, del networking multicast e delle architetture datacenter moderne.\n\n• Hai esperienza con ambienti Arista EOS e CloudVision e con tecnologie quali BGP, EVPN, VXLAN, MLAG o equivalenti.\n\n• Conosci le piattaforme di orchestrazione di rete e i controller SDN, idealmente Nevion VideoIPath.\n\n• Hai familiarità con gli ecosistemi media IP basati su SMPTE ST 2110, AMWA NMOS, API REST e strumenti di automazione come Python e Ansible.\n\n• Conosci i principi di sincronizzazione PTP (SMPTE ST 2059) e hai idealmente esperienza con gateway SDI/IP e infrastrutture broadcast radiofoniche o televisive.\n\n• Ti distingui per l'approccio analitico, il metodo nella risoluzione dei problemi e la capacità di comprendere le interazioni tra reti, datacenter e sistemi di produzione media.\n\n• Hai una buona conoscenza dell'inglese; la conoscenza di una seconda lingua nazionale rappresenta un plus.\n\n## Cosa offriamo\n\n• Un lavoro dinamico, stimolante e di responsabilità.\n\n• Possibilità di interagire con i molteplici settori dell'azienda.\n\n• Prestazioni lavorative complete e all'avanguardia.\n\n## La nostra promessa\nQuali sono gli ingredienti per raggiungere gli abitanti della Svizzera con format di qualità? Know-how, entusiasmo e un ambiente ricco di stimoli, nel quale tutti possono crescere. Per dare il meglio ci vuole una fonte d'ispirazione: Benvenuta*o nel mondo della SSR!\n- Produrre contenuti: Il giornalismo di qualità è la nostra attività principale e la nostra passione. Godiamo di libertà redazionale, promuoviamo la creatività e diamo ampio spazio alla produzione di contenuti nuovi e di alto livello.\n- Dare forma al digitale: Il giornalismo di qualità è da noi anche digitale. Esploriamo quindi nuove possibilità e sperimentiamo forme innovative: digitali, interattive e crossmediali. Uno sguardo al domani per i nostri spettatori di oggi.\n- Valorizzare la persona: Coltiviamo rapporti solidali, lavoriamo in modo autonomo e contribuiamo insieme a un buon clima di lavoro. Il nostro successo si fonda anche sulle qualità personali e professionali di tutti i collaboratori.\n- Dare senso: Con i nostri programmi raggiungiamo ed emozioniamo la Svizzera intera. Agiamo con rispetto e senso di indipendenza; promuoviamo così la libera formazione delle opinioni e rafforziamo il pluralismo. Siamo fieri del contributo che diamo alla Svizzera.",
-        "en": "The Operations department is responsible for the national strategic management of the technological and productive orientation of SRG SSR. The People Pool Operations sector guarantees, through clear roles, a skill-based resource planning and regional language support, that employees can develop their own potential in a targeted manner and be committed where their skills generate maximum value.\nTo strengthen the Network Core & Datacenter team, SRG SSR is looking for a Realtime Network & Orchestration Engineer, with a solid experience of zero critical media networks for broadcast production, orchestration through Nevion VideoIPath and network infrastructure based on Arista systems.\n\n## Your mission and responsibility\n\nAs a Network & Orchestration Engineer, you will join the Network Core & Datacenter team of SRG SSR, contributing to the development and evolution of network infrastructure that support modern radio and television production environments.\nIn this role you will work in IP networking environments, datacenters and realtime media technologies, participating in the design, implementation and management of high-performance networks based on modern datacenter architectures, Arista products and IP media technologies.\n\nYour main responsibilities will be:\n• Design, implement and manage high availability IP network infrastructure to support SRG SSR's production and media distribution environments.\n\n• Administer and develop orchestration platforms and Software-Defined Networking (SDN), with particular attention to the Nevion VideoIPath system, promoting integration between networks, production systems and monitoring tools.\n\n• Operating on standard-based IP media infrastructure such as SMPTE ST 2110, multicast and Precision Time Protocol (PTP), contributing to their evolution and optimization.\n\n• Collaborate closely with radio and television production teams, broadcast specialists and colleagues from the Network Core & Datacenter team to ensure reliable, performing and scalable services.\n\n• Support operational and troubleshooting activities, analyzing and solving complex technical issues in mission-critical environments.\n\n• Contribute to the evolution of network architecture, standardization of solutions, management of the lifecycle of infrastructure and SRG SSR technological innovation projects.\n\n• Monitor availability, performance and infrastructure capabilities, developing and improving telemetry, automation and diagnostic tools, and keeping technical documentation up to date according to company standards.\n\n• After an appropriate training and insertion period, participate in a rotational availability service to ensure the operational continuity of critical infrastructure.\n\n## Professional profile and technical skills\n\n• We are looking for a person with a solid experience in IP networks and modern datacenter infrastructures, able to operate in high availability contexts and to contribute to the evolution of network platforms and orchestration in support of media production.\n\n• You have university education in computer science, telecommunications or networks, or an equivalent professional path. At least 5 years of experience in designing, managing and troubleshooting complex IP networks.\n\n• You have a solid knowledge of routing and switching technologies, multicast networking and modern datacenter architectures.\n\n• You have experience with Arista EOS and CloudVision environments and technologies such as BGP, EVPN, VXLAN, MLAG or equivalents.\n\n• Know network orchestration platforms and SDN controllers, ideally Nevion VideoIPath.\n\n• You are familiar with SMPTE ST 2110, AMWA NMOS, REST APIs and automation tools such as Python and Ansible.\n\n• Know the principles of PTP synchronization (SMPTE ST 2059) and ideally experience with SDI/IP gateways and radio or television broadcast infrastructure.\n\n• You stand out for the analytical approach, the method in troubleshooting and the ability to understand interactions between networks, datacenters and media production systems.\n\n• You have a good knowledge of English; knowledge of a second national language is a plus.\n\n## What we offer\n\n• A dynamic, stimulating and responsible work.\n\n• Possibility to interact with the many sectors of the company.\n\n• Complete and cutting-edge work performance.\n\n## Our promise\nWhat are the ingredients to reach the inhabitants of Switzerland with quality format? Know-how, enthusiasm and an environment rich in stimuli, in which everyone can grow. To give the best it takes a source of inspiration: Welcome to the SSR world!\n- Produce content: Quality journalism is our main activity and our passion. We enjoy editorial freedom, promote creativity and give ample space to the production of new and high-level content.\n- Give shape to digital: Quality journalism is also digital. We explore new possibilities and experience innovative forms: digital, interactive and crossmedia. A look at tomorrow for our spectators today.\n- Valorize the person: We cultivate solidarity relations, work independently and contribute together with a good working climate. Our success is also based on the personal and professional qualities of all employees.\n- Make sense: With our programs we reach and thrill Switzerland. We act with respect and sense of independence; we promote the free formation of opinions and strengthen pluralism. We are proud of the contribution we make to Switzerland.",
-        "de": "Die Abteilung Operations ist für das nationale strategische Management der technologischen und produktiven Ausrichtung der SRG SSR verantwortlich. Der Bereich People Pool Operations garantiert durch klare Rollen, eine kompetenzbasierte Ressourcenplanung und regionale Sprachunterstützung, dass Mitarbeiter ihr eigenes Potenzial gezielt entfalten und sich dort engagieren können, wo ihre Fähigkeiten maximalen Wert generieren.\nUm das Network Core & Datacenter-Team zu stärken, sucht SRG SSR einen Realtime Network & Orchestration Engineer mit einer soliden Erfahrung von null kritischen Mediennetzwerken für die Broadcast-Produktion, Orchestrierung durch Nevion VideoIPath und Netzwerkinfrastruktur auf Basis von Arista-Systemen.\n\n## Ihre Mission und Verantwortung\n\nAls Network & Orchestration Engineer treten Sie dem Network Core & Datacenter Team von SRG SSR bei und tragen zur Entwicklung und Weiterentwicklung der Netzwerkinfrastruktur bei, die moderne Radio- und Fernsehproduktionsumgebungen unterstützt.\nIn dieser Rolle arbeiten Sie in IP-Netzwerkumgebungen, Rechenzentren und Echtzeit-Medientechnologien und beteiligen sich an der Gestaltung, Implementierung und Verwaltung von Hochleistungsnetzwerken, die auf modernen Rechenzentrumsarchitekturen, Arista-Produkten und IP-Medientechnologien basieren.\n\nIhre Hauptaufgaben werden sein:\n• Entwerfen, Implementieren und Verwalten einer hochverfügbaren IP-Netzwerkinfrastruktur zur Unterstützung der Produktions- und Medienverteilungsumgebungen von SRG SSR.\n\n• Verwaltung und Entwicklung von Orchestrierungsplattformen und Software-Defined Networking (SDN), mit besonderem Augenmerk auf das Nevion VideoIPath-System, Förderung der Integration zwischen Netzwerken, Produktionssystemen und Überwachungstools.\n\n• Betrieb auf standardbasierter IP-Medieninfrastruktur wie SMPTE ST 2110, Multicast und Precision Time Protocol (PTP), die zu ihrer Entwicklung und Optimierung beitragen.\n\n• Arbeiten Sie eng mit Radio- und Fernsehproduktionsteams, Broadcast-Spezialisten und Kollegen des Network Core & Datacenter-Teams zusammen, um zuverlässige, leistungsstarke und skalierbare Dienste zu gewährleisten.\n\n• Unterstützen Sie operative und Fehlerbehebungsaktivitäten, analysieren und lösen Sie komplexe technische Probleme in unternehmenskritischen Umgebungen.\n\n• Beitrag zur Entwicklung der Netzwerkarchitektur, Standardisierung von Lösungen, Management des Lebenszyklus der Infrastruktur und SRG SSR technologische Innovationsprojekte.\n\n• Überwachung von Verfügbarkeit, Leistung und Infrastrukturfähigkeiten, Entwicklung und Verbesserung von Telemetrie-, Automatisierungs- und Diagnosetools sowie Aktualisierung der technischen Dokumentation gemäß den Unternehmensstandards.\n\n• Nach einer angemessenen Schulungs- und Einführungszeit nehmen Sie an einem Rotationsverfügbarkeitsdienst teil, um die Betriebskontinuität kritischer Infrastrukturen zu gewährleisten.\n\n## Berufsprofil und technische Fähigkeiten\n\n• Wir suchen eine Person mit solider Erfahrung in IP-Netzwerken und modernen Rechenzentrumsinfrastrukturen, die in hochverfügbaren Kontexten arbeiten und zur Entwicklung von Netzwerkplattformen und zur Orchestrierung zur Unterstützung der Medienproduktion beitragen kann.\n\n• Sie haben eine Hochschulausbildung in Informatik, Telekommunikation oder Netzwerken oder einen gleichwertigen beruflichen Weg. Mindestens 5 Jahre Erfahrung in der Gestaltung, Verwaltung und Fehlerbehebung komplexer IP-Netzwerke.\n\n• Sie verfügen über fundierte Kenntnisse in Routing- und Switching-Technologien, Multicast-Netzwerken und modernen Rechenzentrumsarchitekturen.\n\n• Sie haben Erfahrung mit Arista EOS- und CloudVision-Umgebungen und -Technologien wie BGP, EVPN, VXLAN, MLAG oder vergleichbaren Produkten.\n\n• Kennen Sie Netzwerk-Orchestrierungsplattformen und SDN-Controller, idealerweise Nevion VideoIPath.\n\n• Sie kennen SMPTE ST 2110, AMWA NMOS, REST APIs und Automatisierungstools wie Python und Ansible.\n\n• Kennen Sie die Prinzipien der PTP-Synchronisation (SMPTE ST 2059) und idealerweise Erfahrung mit SDI / IP-Gateways und Radio- oder Fernsehinfrastruktur.\n\n• Sie zeichnen sich durch den analytischen Ansatz, die Methode der Fehlersuche und die Fähigkeit aus, Interaktionen zwischen Netzwerken, Rechenzentren und Medienproduktionssystemen zu verstehen.\n\n• Sie haben gute Englischkenntnisse; Kenntnisse einer zweiten Landessprache sind ein Plus.\n\n## Was wir bieten\n\n• Eine dynamische, anregende und verantwortungsvolle Arbeit.\n\n• Möglichkeit, mit den vielen Sektoren des Unternehmens zu interagieren.\n\n• Vollständige und hochmoderne Arbeitsleistung.\n\n## Unser Versprechen\nWas sind die Zutaten, um die Einwohner der Schweiz mit Qualitätsformat zu erreichen? Know-how, Begeisterung und ein Umfeld reich an Reizen, in dem jeder wachsen kann. Um das Beste zu geben, braucht es eine Quelle der Inspiration: Willkommen in der SSR-Welt!\n- Content produzieren: Qualitätsjournalismus ist unsere Haupttätigkeit und unsere Leidenschaft. Wir genießen redaktionelle Freiheit, fördern Kreativität und geben der Produktion neuer und hochrangiger Inhalte viel Raum.\n- Digital gestalten: Qualitätsjournalismus ist auch digital. Wir erkunden neue Möglichkeiten und erleben innovative Formen: digital, interaktiv und crossmedial. Ein Blick auf morgen für unsere Zuschauer heute.\n- Den Menschen wertschätzen: Wir pflegen solidarische Beziehungen, arbeiten selbstständig und tragen gemeinsam zu einem guten Arbeitsklima bei. Unser Erfolg basiert auch auf den persönlichen und beruflichen Qualitäten aller Mitarbeiter.\n- Sinnvoll: Mit unseren Programmen erreichen und begeistern wir die Schweiz. Wir handeln mit Respekt und Unabhängigkeit; wir fördern die freie Meinungsbildung und stärken den Pluralismus. Wir sind stolz auf den Beitrag, den wir für die Schweiz leisten.",
-        "fr": "Le service des opérations est responsable de la gestion stratégique nationale de l'orientation technologique et productive du SSR. Le secteur des opérations du groupe de personnes garantit, grâce à des rôles clairs, une planification des ressources axée sur les compétences et un soutien linguistique régional, que les employés peuvent développer leur propre potentiel de façon ciblée et être engagés là où leurs compétences génèrent le maximum de valeur.\nPour renforcer l'équipe Network Core & Datacenter, SRG SSR est à la recherche d'un ingénieur du réseau et de l'orchestration en temps réel, avec une solide expérience des réseaux de médias critiques zéro pour la production de radiodiffusion, l'orchestration via Nevion VideoIPath et l'infrastructure réseau basée sur les systèmes Arista.\n\n## Votre mission et votre responsabilité\n\nEn tant qu'ingénieur réseau & orchestre, vous rejoindrez l'équipe réseau Core & Datacenter de SRG SSR, contribuant au développement et à l'évolution de l'infrastructure réseau qui soutient les environnements modernes de production de radio et de télévision.\nDans ce rôle, vous travaillerez dans des environnements de réseautage IP, des datacenters et des technologies de médias en temps réel, participant à la conception, la mise en œuvre et la gestion de réseaux de haute performance basés sur des architectures modernes de datacenters, des produits Arista et des technologies de médias IP.\n\nVos principales responsabilités seront les suivantes :\n• Concevoir, mettre en œuvre et gérer une infrastructure de réseau IP à haute disponibilité pour soutenir les environnements de production et de distribution multimédia de SSR.\n\n• Administrer et développer des plates-formes d'orchestration et un réseau défini par logiciel (SDN), en accordant une attention particulière au système Nevion VideoIPath, en favorisant l'intégration des réseaux, des systèmes de production et des outils de surveillance.\n\n• Fonctionnant sur une infrastructure de médias IP standard comme SMPTE ST 2110, multicast et Precision Time Protocol (PTP), contribuant à leur évolution et à leur optimisation.\n\n• Collaborer étroitement avec les équipes de production de la radio et de la télévision, les spécialistes de la diffusion et les collègues de l'équipe Network Core & Datacenter pour assurer des services fiables, performants et évolutifs.\n\n• Appuyer les activités opérationnelles et de dépannage, analyser et résoudre des problèmes techniques complexes dans des environnements critiques pour la mission.\n\n• Contribuer à l'évolution de l'architecture de réseau, à la normalisation des solutions, à la gestion du cycle de vie des infrastructures et aux projets d'innovation technologique SSR SRG.\n\n• Surveiller la disponibilité, les performances et les capacités d'infrastructure, développer et améliorer les outils de télémétrie, d'automatisation et de diagnostic, et tenir la documentation technique à jour selon les normes de l'entreprise.\n\n• Après une période de formation et d'insertion appropriée, participer à un service de disponibilité par rotation pour assurer la continuité opérationnelle des infrastructures essentielles.\n\n## Profil professionnel et compétences techniques\n\n• Nous recherchons une personne ayant une solide expérience dans les réseaux IP et les infrastructures modernes de datacenter, capable de fonctionner dans des contextes de grande disponibilité et de contribuer à l'évolution des plateformes réseau et de l'orchestration en soutien à la production de médias.\n\n• Vous avez une formation universitaire en informatique, télécommunications ou réseaux, ou un parcours professionnel équivalent. Au moins 5 ans d'expérience dans la conception, la gestion et le dépannage de réseaux IP complexes.\n\n• Vous avez une solide connaissance des technologies de routage et de commutation, des réseaux multicasts et des architectures modernes des datacenters.\n\n• Vous avez une expérience avec les environnements et technologies Arista EOS et CloudVision tels que BGP, EVPN, VXLAN, MLAG ou des équivalents.\n\n• Connaître les plateformes d'orchestration réseau et les contrôleurs SDN, idéalement Nevion VideoIPath.\n\n• Vous connaissez SMPTE ST 2110, AMWA NMOS, les API REST et les outils d'automatisation tels que Python et Ansible.\n\n• Connaître les principes de la synchronisation PTP (SMPTE ST 2059) et idéalement faire l'expérience des passerelles SDI/IP et de l'infrastructure de radiodiffusion ou de télévision.\n\n• Vous vous démarquez pour l'approche analytique, la méthode de dépannage et la capacité de comprendre les interactions entre les réseaux, les datacenters et les systèmes de production des médias.\n\n• Vous avez une bonne connaissance de l'anglais; la connaissance d'une deuxième langue nationale est un plus.\n\n## Ce que nous offrons\n\n• Un travail dynamique, stimulant et responsable.\n\n• Possibilité d'interagir avec les nombreux secteurs de l'entreprise.\n\n• Rendement professionnel complet et de pointe.\n\n## Notre promesse\nQuels sont les ingrédients pour atteindre les habitants de Suisse avec un format de qualité? Savoir-faire, enthousiasme et environnement riche en stimuli, dans lequel chacun peut grandir. Pour donner le meilleur il faut une source d'inspiration: Bienvenue dans le monde de la SSR!\n- Produire du contenu : Le journalisme de qualité est notre activité principale et notre passion. Nous jouissons de la liberté éditoriale, promouvons la créativité et donnons une large place à la production de contenus nouveaux et de haut niveau.\n- Donner forme au numérique : Le journalisme de qualité est aussi numérique. Nous explorons de nouvelles possibilités et faisons l'expérience de formes innovantes : numériques, interactives et multimédias. Un regard sur demain pour nos spectateurs aujourd'hui.\n- Valoriser la personne : Nous cultivons les relations de solidarité, travaillons indépendamment et contribuons ensemble avec un bon climat de travail. Notre succès repose également sur les qualités personnelles et professionnelles de tous les employés.\n- C'est logique : avec nos programmes, nous atteignons et palpitons la Suisse. Nous agissons dans le respect et le sens de l'indépendance; nous favorisons la libre formation des opinions et renforçons le pluralisme. Nous sommes fiers de la contribution que nous apportons à la Suisse."
-      },
-      "location": "Lugano",
-      "canton": "TI",
-      "url": "https://jobs.srgssr.ch/srg/offene-stellen/una-un-network-orchestration-engineer/f34b399e-5264-4099-9fe0-9e32519ef459",
-      "source": "SRG SSR Dedicated Parser",
-      "sourceLang": "it",
-      "crawledAt": "2026-12-04T21:17:48.767Z",
-      "addressLocality": "Lugano",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6900",
-      "streetAddress": "Casella postale",
-      "category": "Produzione Media",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Media / Broadcasting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.srgssr.ch/srg/offene-stellen/una-un-network-orchestration-engineer/f34b399e-5264-4099-9fe0-9e32519ef459",
-      "requirements": [
-        "Cerchiamo una persona con una solida esperienza nelle reti IP e nelle moderne infrastrutture datacenter, capace di operare in contesti ad alta disponibilità e di contribuire all'evoluzione delle piattaforme di rete e orchestrazione a supporto della produzione media.",
-        "Hai una formazione universitaria in informatica, telecomunicazioni o reti, oppure un percorso professionale equivalente. Almeno 5 anni di esperienza nella progettazione, gestione e troubleshooting di reti IP complesse.",
-        "Possiedi una solida conoscenza delle tecnologie di routing e switching, del networking multicast e delle architetture datacenter moderne.",
-        "Hai esperienza con ambienti Arista EOS e CloudVision e con tecnologie quali BGP, EVPN, VXLAN, MLAG o equivalenti.",
-        "Conosci le piattaforme di orchestrazione di rete e i controller SDN, idealmente Nevion VideoIPath.",
-        "Hai familiarità con gli ecosistemi media IP basati su SMPTE ST 2110, AMWA NMOS, API REST e strumenti di automazione come Python e Ansible.",
-        "Conosci i principi di sincronizzazione PTP (SMPTE ST 2059) e hai idealmente esperienza con gateway SDI/IP e infrastrutture broadcast radiofoniche o televisive.",
-        "Ti distingui per l'approccio analitico, il metodo nella risoluzione dei problemi e la capacità di comprendere le interazioni tra reti, datacenter e sistemi di produzione media.",
-        "Hai una buona conoscenza dell'inglese; la conoscenza di una seconda lingua nazionale rappresenta un plus."
-      ],
-      "requirementsByLocale": {
-        "it": [
-          "Hai esperienza con ambienti Arista EOS e CloudVision e con tecnologie quali BGP, EVPN, VXLAN, MLAG o equivalenti.",
-          "Conosci le piattaforme di orchestrazione di rete e i controller SDN, idealmente Nevion VideoIPath.",
-          "Hai una buona conoscenza dell'inglese; la conoscenza di una seconda lingua nazionale rappresenta un plus."
-        ]
-      },
-      "_srgMeta": {
-        "uuid": "f34b399e-5264-4099-9fe0-9e32519ef459",
-        "org": "srg",
-        "orgLabel": "SRG SSR",
-        "pensumMin": 80,
-        "pensumMax": 100
-      },
-      "previousSlugsByLocale": {
-        "it": [
-          "una-un-network-amp-orchestration-engineer-srg-ssr-lugano"
-        ],
-        "en": [
-          "una-un-network-amp-orchestration-engineer-srg-ssr-lugano-aja7g1"
-        ],
-        "de": [
-          "una-un-network-amp-orchestration-engineer-srg-ssr-lugano-aja7g1"
-        ],
-        "fr": [
-          "una-un-network-amp-orchestration-engineer-srg-ssr-lugano-aja7g1"
-        ]
-      },
-      "previousSlugs": [
-        "una-un-network-amp-orchestration-engineer-srg-ssr-lugano",
-        "una-un-network-amp-orchestration-engineer-srg-ssr-lugano-aja7g1"
-      ],
-      "firstSeenAt": "2026-11-20T21:20:29.983Z",
-      "salaryMin": 50500,
-      "salaryMax": 89000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 50500,
-          "maxValue": 89000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "TI",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T21:17:48.767Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T21:35:06.025Z"
-    },
-    {
-      "id": "srg-ssr-783b2c576a8e",
-      "slug": "tirocinante-news-nazionali-srg-ssr-zurich",
-      "slugByLocale": {
-        "it": "tirocinante-news-nazionali-srg-ssr-zurich",
-        "en": "intern-news-domestic-srg-ssr-zurich",
-        "de": "praktikant-in-news-inland-srg-ssr-zurich",
-        "fr": "praktikant-in-news-inland-srg-ssr-zurich"
-      },
-      "company": "SRG SSR",
-      "companyKey": "srg-ssr",
-      "companyDomain": "srgssr.ch",
-      "title": "Praktikant:in News Inland",
-      "titleByLocale": {
-        "it": "Tirocinante News nazionali",
-        "en": "Intern News Domestic",
-        "de": "Praktikant:in News Inland",
-        "fr": "Stagiaire :in News Inland"
-      },
-      "description": "Die Abteilung Information produziert zahlreiche Angebote für Audio, Video und die digitalen Kanäle von SRF. Mit vielseitigen News- und Hintergrundformaten sowie einordnenden Diskussions- und Ratgebersendungen zum aktuellen Geschehen in Politik, Wirtschaft und Gesellschaft erleichtert SRF dem Publikum dessen Meinungsbildung – informativ, kompetent und unabhängig.\n\n## Was sind Ihre Aufgaben?\n\nDie TV-Redaktion Inland im SRF Newsroom beliefert die tagesaktuellen TV-Sendungen «Schweiz aktuell», «Tagesschau» und «10vor10» mit TV-Berichten aus der Schweiz. Für unsere Redaktion suchen wir ab dem 1. April 2027 eine:n Praktikant:in für die Dauer von sechs Monaten (bis zum 30. September 2027).\n\n• Sie arbeiten im SRF Newsroom und unterstützen erfahrene TV-Journalist:innen\n\n• Sie übernehmen Abklärungen und Recherchen und bringen sich mit eigenen Ideen ein\n\n• Sie führen selbstständig TV-Interviews\n\n• Sie adaptieren TV-Beiträge von RTS/RSI/RTR für SRF und setzen nach Möglichkeit TV-Beiträge eigenhändig um\n\n## Was bringen Sie mit?\n\n• Offenheit und Freude an journalistischen Fragestellungen - hohe Eigenständigkeit, Hartnäckigkeit und Ausdauer\n\n• Erste Erfahrung im journalistischen Handwerk auf einer Redaktion (Print, Online, Radio oder TV)\n\n• Grosses Interesse an Innenpolitik, an der Funktionsweise der Schweiz und an Alltagsthemen\n\n• Begeisterung für das Erzählen in Bildern und das Fernsehhandwerk (auch, was die technischen Belange betrifft, allenfalls VJ-Erfahrung)\n\n## Worauf können Sie sich freuen?\n\n• Mitarbeit im News-Alltag, im grössten bimedialen Newsroom der Schweiz\n\n• Grundlagen des TV-Handwerks erlernen, auch mittels Einführungskursen\n\n• Weiterbildung im Umgang mit Newsthemen, Entwicklung von Inhalten und von Recherchen\n\n• Möglichkeit zur Umsetzung eigener TV-Beiträge\n\n## Was wir bieten\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertenwissen, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt von SRF!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
-      "descriptionByLocale": {
-        "it": "Il reparto informazioni produce numerose offerte per canali audio, video e digitali SRF. Grazie ai formati di notizie e di background versatili e alla classificazione dei programmi di discussione e consulenza sugli eventi attuali in politica, business e società, SRF rende più facile per il pubblico formare opinioni – informative, competenti e indipendenti.\n\n## Quali sono i tuoi compiti?\n\nL’équipe editoriale della SRF Newsroom fornisce agli attuali programmi televisivi “Svizzera corrente”, “Tagesschau” e “10vor10” con rapporti televisivi della Svizzera. Dal 1 aprile 2027, stiamo cercando un tirocinante per un periodo di sei mesi (fino al 30 settembre 2027).\n\n• Lavori in sala stampa SRF e supporti giornalisti TV esperti:\n\n• Accetti chiarimenti e ricerche e contribuisci con le tue idee\n\n• Conducono in modo indipendente interviste TV\n\n• Adattano i contributi TV da RTS/RSI/RTR per SRF e, se possibile, implementano contributi TV a mano\n\n## Cosa porti?\n\n• Apertura e gioia nelle questioni giornalistiche - alta indipendenza, tenacia e perseveranza\n\n• Prima esperienza nell'artigianato giornalistico su una redazione (stampa, online, radio o TV)\n\n• Grande interesse per la politica interna, il funzionamento della Svizzera e le questioni quotidiane\n\n• Entusiasmo per la narrazione in immagini e artigianato televisivo (anche per quanto riguarda gli aspetti tecnici, alla maggior parte dell'esperienza VJ)\n\n## Cosa puoi aspettare?\n\n• Collaborazione nelle notizie quotidiane, nella più grande sala stampa bimedia in Svizzera\n\n• Imparare le basi dell'artigianato TV, anche attraverso corsi introduttivi\n\n• Ulteriore formazione nel trattare argomenti di notizie, sviluppo dei contenuti e ricerca\n\n• Possibilità di implementare i propri contributi TV\n\n## Cosa offriamo\nCosa ci vuole per raggiungere le persone in Svizzera con formati di alta qualità? Conoscenza, entusiasmo e un ambiente stimolante e stimolante in cui tutti possono contribuire e sviluppare. Per il meglio per ottenere il meglio da soli, hanno bisogno di una casa ispiratrice: Benvenuti nel mondo della SRF!\n- Fare i media: il giornalismo di qualità è il nostro core business e la nostra passione. Siamo editorialmente liberi, promuoviamo la creatività e offriamo un sacco di spazio di progettazione per prodotti nuovi e di alta qualità.\n- La digitalizzazione dello schermo: il giornalismo di qualità è anche digitale per noi. Ecco perché esploriamo nuove possibilità e sperimentiamo nuove forme e formati: digitale, interattivo e cross-mediale. Progettiamo sul polso del tempo e sul nervo del pubblico.\n- Essere umani: Ci incontriamo collegialmente, lavoriamo in modo indipendente e modellamo la nostra atmosfera di lavoro individualmente. Il nostro successo si basa sui punti di forza personali e sulle qualità professionali di tutti i dipendenti.\n- Creare un significato: raggiungiamo e muoviamo tutta la Svizzera con i nostri programmi. Nel farlo, agiamo con rispetto e indipendentemente; in questo modo promuoviamo la formazione dell'opinione e rafforziamo la diversità. Siamo orgogliosi del nostro lavoro e del nostro contributo alla Svizzera.",
-        "en": "The Information department produces numerous offers for SRF audio, video and digital channels. With versatile news and background formats as well as classifying discussion and advisory programmes on current events in politics, business and society, SRF makes it easier for the audience to form opinions – informative, competent and independent.\n\n## What are your tasks?\n\nThe domestic TV editorial team in the SRF Newsroom supplies the current TV shows “Switzerland current”, “Tagesschau” and “10vor10” with TV reports from Switzerland. From April 1, 2027, we are looking for an intern for a period of six months (until September 30, 2027).\n\n• You work in the SRF Newsroom and support experienced TV journalists:\n\n• You take on clarifications and research and contribute with your own ideas\n\n• They independently conduct TV interviews\n\n• They adapt TV contributions from RTS/RSI/RTR for SRF and, if possible, implement TV contributions by hand\n\n## What do you bring?\n\n• Openness and joy in journalistic questions - high independence, tenacity and perseverance\n\n• First experience in journalistic crafts on an editorial board (print, online, radio or TV)\n\n• Great interest in domestic politics, the functioning of Switzerland and everyday issues\n\n• Enthusiasm for the storytelling in pictures and the television craft (also as far as the technical aspects are concerned, at most VJ experience)\n\n## What can you look forward to?\n\n• Collaboration in daily news, in the largest bimedia newsroom in Switzerland\n\n• Learning basics of the TV craft, also through introductory courses\n\n• Further training in dealing with news topics, content development and research\n\n• Possibility to implement own TV contributions\n\n## What we offer\nWhat does it take to reach the people in Switzerland with high-quality formats? Expert knowledge, enthusiasm and an inspiring and stimulating environment in which everyone can contribute and develop. For the best to get the best out of themselves, they need an inspiring home: Welcome to the world of SRF!\n- Making media: Quality journalism is our core business and our passion. We are editorially free, promote creativity and offer a lot of design space for new and high-quality products.\n- Shaping digitalization: Quality journalism is also digital for us. That’s why we explore new possibilities and experiment with new forms and formats: digital, interactive and cross-medial. We design on the pulse of time and on the nerve of the audience.\n- Being human: We meet each other collegially, work independently and shape our working atmosphere individually. Our success is based on the personal strengths as well as on the professional qualities of all employees.\n- Creating meaning: We reach and move the whole of Switzerland with our programs. In doing so, we act respectfully and independently; in this way we promote opinion formation and strengthen diversity. We are proud of our work and our contribution to Switzerland.",
-        "de": "Die Abteilung Information produziert zahlreiche Angebote für Audio, Video und die digitalen Kanäle von SRF. Mit vielseitigen News- und Hintergrundformaten sowie einordnenden Diskussions- und Ratgebersendungen zum aktuellen Geschehen in Politik, Wirtschaft und Gesellschaft erleichtert SRF dem Publikum dessen Meinungsbildung – informativ, kompetent und unabhängig.\n\n## Was sind Ihre Aufgaben?\n\nDie TV-Redaktion Inland im SRF Newsroom beliefert die tagesaktuellen TV-Sendungen «Schweiz aktuell», «Tagesschau» und «10vor10» mit TV-Berichten aus der Schweiz. Für unsere Redaktion suchen wir ab dem 1. April 2027 eine:n Praktikant:in für die Dauer von sechs Monaten (bis zum 30. September 2027).\n\n• Sie arbeiten im SRF Newsroom und unterstützen erfahrene TV-Journalist:innen\n\n• Sie übernehmen Abklärungen und Recherchen und bringen sich mit eigenen Ideen ein\n\n• Sie führen selbstständig TV-Interviews\n\n• Sie adaptieren TV-Beiträge von RTS/RSI/RTR für SRF und setzen nach Möglichkeit TV-Beiträge eigenhändig um\n\n## Was bringen Sie mit?\n\n• Offenheit und Freude an journalistischen Fragestellungen - hohe Eigenständigkeit, Hartnäckigkeit und Ausdauer\n\n• Erste Erfahrung im journalistischen Handwerk auf einer Redaktion (Print, Online, Radio oder TV)\n\n• Grosses Interesse an Innenpolitik, an der Funktionsweise der Schweiz und an Alltagsthemen\n\n• Begeisterung für das Erzählen in Bildern und das Fernsehhandwerk (auch, was die technischen Belange betrifft, allenfalls VJ-Erfahrung)\n\n## Worauf können Sie sich freuen?\n\n• Mitarbeit im News-Alltag, im grössten bimedialen Newsroom der Schweiz\n\n• Grundlagen des TV-Handwerks erlernen, auch mittels Einführungskursen\n\n• Weiterbildung im Umgang mit Newsthemen, Entwicklung von Inhalten und von Recherchen\n\n• Möglichkeit zur Umsetzung eigener TV-Beiträge\n\n## Was wir bieten\nWas es braucht, um mit hochwertigen Formaten die Menschen in der Schweiz zu erreichen? Expertenwissen, Enthusiasmus und ein inspirierendes sowie anregendes Umfeld, in dem sich alle einbringen und weiterentwickeln können. Damit die Besten das Beste aus sich herausholen, brauchen sie eine inspirierende Heimat: Willkommen in der Welt von SRF!\n- Medien machen: Qualitätsjournalismus ist unser Kerngeschäft und unsere Leidenschaft. Wir sind redaktionell frei, fördern Kreativität und bieten viel Gestaltungsraum für Neues und Hochwertiges.\n- Digitalisierung gestalten: Qualitätsjournalismus ist bei uns auch digital. Deshalb loten wir neue Möglichkeiten aus und experimentieren mit neuen Formen und Formaten: digital, interaktiv und crossmedial. Wir gestalten am Puls der Zeit und am Nerv des Publikums.\n- Mensch sein: Wir begegnen einander kollegial, arbeiten selbstbestimmt und prägen ganz individuell unser Arbeitsklima mit. Unser Erfolg baut ebenso auf den persönlichen Stärken wie auf den fachlichen Qualitäten aller Mitarbeitenden.\n- Sinn schaffen: Wir erreichen und bewegen mit unseren Programmen die ganze Schweiz. Dabei agieren wir respektvoll und unabhängig; so fördern wir die Meinungsbildung und stärken die Vielfalt. Wir sind stolz auf unsere Arbeit und unseren Beitrag an die Schweiz.",
-        "fr": "Le service Information produit de nombreuses offres pour les canaux audio, vidéo et numérique SRF. Avec des formats d'information et d'information polyvalents ainsi que la classification des programmes de discussion et de conseil sur les événements actuels en politique, en affaires et dans la société, SRF facilite la formation d'opinions – informatives, compétentes et indépendantes.\n\n## Quelles sont vos tâches ?\n\nL'équipe de rédaction de la SRF Newsroom fournit les émissions de télévision actuelles, Tagesschau et 10vor10. À partir du 1er avril 2027, nous cherchons un stagiaire pour une période de six mois (jusqu'au 30 septembre 2027).\n\n• Vous travaillez dans le SRF Newsroom et soutiennez des journalistes expérimentés de la télévision :\n\n• Vous prenez des clarifications et des recherches et contribuez avec vos propres idées\n\n• Ils mènent indépendamment des interviews télévisées\n\n• Ils adaptent les contributions TV de RTS/RSI/RTR pour le SRF et, si possible, mettent en œuvre les contributions TV à la main\n\n## Qu'est-ce que tu apportes ?\n\n• Ouverture et joie dans les questions journalistiques - haute indépendance, ténacité et persévérance\n\n• Première expérience dans l'artisanat journalistique au sein d'un comité de rédaction (impression, en ligne, radio ou télévision)\n\n• Grand intérêt pour la politique intérieure, le fonctionnement de la Suisse et les questions quotidiennes\n\n• Enthousiasme pour la narration dans les images et l'artisanat de télévision (aussi en ce qui concerne les aspects techniques, tout au plus l'expérience VJ)\n\n## Que pouvez-vous attendre avec impatience?\n\n• Collaboration dans l'actualité quotidienne, dans la plus grande salle de nouvelles bimedia en Suisse\n\n• Apprendre les bases de l'artisanat de la télévision, également par des cours d'initiation\n\n• Formation continue sur les sujets d'actualité, le développement du contenu et la recherche\n\n• Possibilité de mettre en œuvre ses propres contributions à la télévision\n\n## Ce que nous offrons\nQue faut-il pour atteindre les Suissens avec des formats de qualité ? Connaissances expertes, enthousiasme et environnement stimulant et stimulant dans lequel chacun peut contribuer et se développer. Pour tirer le meilleur parti d'eux-mêmes, ils ont besoin d'une maison inspirante : Bienvenue dans le monde du SRF !\n- Faire des médias : Le journalisme de qualité est notre métier principal et notre passion. Nous sommes éditorialement libres, promouvons la créativité et offrons beaucoup d'espace de design pour des produits nouveaux et de haute qualité.\n- Façonner la numérisation : Le journalisme de qualité est aussi numérique pour nous. C'est pourquoi nous explorons de nouvelles possibilités et expérimenterons de nouvelles formes et de nouveaux formats : numériques, interactifs et intermédiaux. Nous concevons sur le pouls du temps et sur le nerf du public.\n- Être humain: Nous nous rencontrons collégialement, travaillons indépendamment et formons notre atmosphère de travail individuellement. Notre succès repose sur les forces personnelles ainsi que sur les qualités professionnelles de tous les employés.\n- Création de sens : Nous atteignons et déplaçons toute la Suisse avec nos programmes. Ce faisant, nous agissons avec respect et indépendance; de cette façon, nous favorisons la formation d'opinions et renforçons la diversité. Nous sommes fiers de notre travail et de notre contribution à la Suisse."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-news-inland/e789fd8c-8eb8-428f-912c-e91b8c3919c5",
-      "source": "SRG SSR Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:16:42.496Z",
-      "addressLocality": "Zürich",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Fernsehstrasse 1-4",
-      "category": "Media / Giornalismo",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Media / Broadcasting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10",
-      "postedDate": "2026-11-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.srgssr.ch/srf/offene-stellen/praktikant-in-news-inland/e789fd8c-8eb8-428f-912c-e91b8c3919c5",
-      "requirements": [
-        "Offenheit und Freude an journalistischen Fragestellungen - hohe Eigenständigkeit, Hartnäckigkeit und Ausdauer",
-        "Erste Erfahrung im journalistischen Handwerk auf einer Redaktion (Print, Online, Radio oder TV)",
-        "Grosses Interesse an Innenpolitik, an der Funktionsweise der Schweiz und an Alltagsthemen",
-        "Begeisterung für das Erzählen in Bildern und das Fernsehhandwerk (auch, was die technischen Belange betrifft, allenfalls VJ-Erfahrung)"
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "Offenheit und Freude an journalistischen Fragestellungen - hohe Eigenständigkeit, Hartnäckigkeit und Ausdauer",
-          "Erste Erfahrung im journalistischen Handwerk auf einer Redaktion (Print, Online, Radio oder TV)",
-          "Grosses Interesse an Innenpolitik, an der Funktionsweise der Schweiz und an Alltagsthemen"
-        ]
-      },
-      "_srgMeta": {
-        "uuid": "e789fd8c-8eb8-428f-912c-e91b8c3919c5",
-        "org": "srf",
-        "orgLabel": "SRF",
-        "pensumMin": 100,
-        "pensumMax": 100
-      },
-      "previousSlugs": [
-        "praktikant-in-news-inland-srg-ssr-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "praktikant-in-news-inland-srg-ssr-zurich"
-        ]
-      },
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:16:42.496Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:35:06.025Z"
     }
   ]
 }
