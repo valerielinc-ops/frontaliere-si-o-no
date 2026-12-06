@@ -640,20 +640,20 @@
     },
     "slugByLocale": {
       "it": "tecnico-meccanico-elettromeccanico-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-geneva-switzerland",
-      "en": "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva",
-      "de": "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva",
-      "fr": "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva"
+      "en": "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d",
+      "de": "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d",
+      "fr": "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d"
     },
     "sector": "Ricerca / Scienza",
     "expiredAt": "2026-11-28T22:03:59.433Z",
     "previousSlugs": [
-      "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva",
-      "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d"
+      "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d",
+      "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva",
-        "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d"
+        "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d",
+        "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva"
       ],
       "en": [
         "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d"
@@ -667,8 +667,7 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d": "GE",
-        "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva": "GE"
+        "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d": "GE"
       },
       "en": {
         "mechanical-electromechanical-technician-atlas-itk-upgrade-ep-dt-eo-2026-215-ld-cern-geneva-d3afd35d": "GE"
@@ -1693,6 +1692,9 @@
       "fr": [
         "electrical-engineer-for-einstein-telescope-en-el-epm-2026-170-grap-cern-geneva-geneva-e86e981e",
         "electrical-engineer-for-einstein-telescope-en-el-epm-2026-170-grap-cern-geneva-geneva"
+      ],
+      "it": [
+        "electrical-engineer-for-einstein-telescope-en-el-epm-2026-170-grap-cern-geneva-geneva-e86e981e"
       ]
     },
     "previousSlugCantonByLocale": {
