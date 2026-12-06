@@ -184,18 +184,22 @@ describe('Argos description structure', () => {
     expect(result.sourceText).toBe(source);
   });
 
-  it('retains numbered entries and leaves HTML, ordinary hyphens and ambiguous dates intact', () => {
+  it('retains numbered entries and leaves HTML and ordinary hyphens intact', () => {
     const prose = 'Bouchère - Boucher / Charcutière - Charcutier avec expérience en magasin.';
-    const date = '• Einsatz am 24. & 31. Dezember im Betrieb';
     const html = '<p>Programme : 1) Analyser 2) Réparer</p><ul><li>Contrôler</li></ul>';
     const numbered = 'Ablauf: 1) Anlagen testen 2) Berichte schreiben';
     const prepare = (text: string) => buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' }).request;
     expect(prepare(prose).text).toBe(prose);
-    expect(prepare(date).text).toBe(date);
     expect(prepare(html).text).toBe(html);
     const prepared = prepare(numbered);
     expect(prepared.text).toBe('Ablauf:\n1) Anlagen testen\n2) Berichte schreiben');
     const { responses } = runArgosWorker([prepared]);
     expect(countListItems(responses[0].text)).toBe(2);
+  });
+
+  it.each(['24. & 31.', '1. & 2.', '1. und 2.'])('keeps the dates %s in the same prose line', (dates) => {
+    const text = '• Einsatz am ' + dates + ' Dezember im Betrieb';
+    const { request } = buildMopupRequest({ id: 'list', text, from: 'de', to: 'it', field: 'description' });
+    expect(request.text).toBe(text);
   });
 });

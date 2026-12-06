@@ -170,17 +170,21 @@ export function expandInlineListEntries(source) {
     const { inlineMarkers, allInlineMarkers } = scanned[index];
     if (!inlineMarkers.length || HAS_MARKUP_RE.test(line)) return line;
 
-    // The scanner also counts some prose ordinals in list context, e.g.
-    // "am 24. & 31. Dezember". Only reflow a numbered run with consecutive
-    // ordinals and a common delimiter, starting at 1 or a numbered prefix.
+    // Consecutive prose ordinals can also look like a list ("am 1. und 2.
+    // Dezember"). Require an existing numbered prefix or a colon introducing
+    // the first ordinal, in addition to the sequence and the common delimiter.
     const isNumbered = (marker) => /^\d+[.)]$/u.test(marker);
     const markerText = ({ index, length }) => line.slice(index, index + length);
     const leading = LIST_ITEM_LINE_RE.exec(line)?.[0].trim();
-    const numbered = allInlineMarkers.map(markerText).map((text) => text.trim()).filter(isNumbered);
+    const inlineNumbers = allInlineMarkers.filter((marker) => isNumbered(markerText(marker).trim()));
+    const numbered = inlineNumbers.map((marker) => markerText(marker).trim());
     const startsNumbered = leading && isNumbered(leading);
+    const firstInlineNumber = inlineNumbers[0];
+    const hasNumberedIntro = startsNumbered
+      || (firstInlineNumber && /:\s*$/u.test(line.slice(0, firstInlineNumber.index)));
     if (startsNumbered) numbered.unshift(leading);
     const first = startsNumbered ? Number.parseInt(leading, 10) : 1;
-    const isNumberedRun = numbered.length >= 2 && numbered.every((marker, i) =>
+    const isNumberedRun = hasNumberedIntro && numbered.length >= 2 && numbered.every((marker, i) =>
       Number.parseInt(marker, 10) === first + i && marker.at(-1) === numbered[0].at(-1));
 
     let output = '';
