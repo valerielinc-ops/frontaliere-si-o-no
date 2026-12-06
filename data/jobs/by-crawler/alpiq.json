@@ -230,7 +230,8 @@
       "slugByLocale": {
         "it": "commercio-di-opzione-senior-alpiq-lausanne",
         "en": "senior-option-trader-alpiq-lausanne",
-        "fr": "operateur-principal-alpiq-lausanne"
+        "fr": "operateur-principal-alpiq-lausanne",
+        "de": "leitender-optionshandler-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -276,7 +277,8 @@
       ],
       "previousSlugsByLocale": {
         "de": [
-          "senior-option-trader-alpiq-lausanne"
+          "senior-option-trader-alpiq-lausanne",
+          "commercio-di-opzione-senior-alpiq-lausanne"
         ],
         "fr": [
           "senior-option-trader-alpiq-lausanne"
@@ -368,11 +370,12 @@
     },
     {
       "id": "alpiq-dddf07529865",
-      "slug": "asset-trader-alpiq-lausanne",
+      "slug": "commerciante-di-beni-alpiq-lausanne",
       "slugByLocale": {
         "en": "asset-trader-alpiq-lausanne",
         "de": "vermogensverwalter-alpiq-lausanne",
-        "fr": "trafic-d-actifs-alpiq-lausanne"
+        "fr": "trafic-d-actifs-alpiq-lausanne",
+        "it": "commerciante-di-beni-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -422,6 +425,9 @@
         ],
         "fr": [
           "asset-trader-alpiq-lausanne"
+        ],
+        "it": [
+          "asset-trader-alpiq-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-25T21:49:30.032Z",
@@ -448,7 +454,8 @@
       "slugByLocale": {
         "it": "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten",
         "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
-        "fr": "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten"
+        "fr": "ingenieur-quantitative-ingenieur-en-systemes-quantitatifs-alpiq-lausanne-or-olten",
+        "de": "quantitative-ingenieure-quantitative-systemingenieure-alpiq-lausanne-or-olten"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -494,7 +501,8 @@
       ],
       "previousSlugsByLocale": {
         "de": [
-          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
+          "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten",
+          "ingegnere-quantitativo-ingegnere-di-sistemi-quantitativi-alpiq-lausanne-or-olten"
         ],
         "fr": [
           "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne-or-olten"
@@ -520,10 +528,12 @@
     },
     {
       "id": "alpiq-7bbd67c3dfa0",
-      "slug": "social-media-content-creator-alpiq-switzerland",
+      "slug": "creatore-di-contenuti-social-media-alpiq-lausanne",
       "slugByLocale": {
         "en": "social-media-content-creator-alpiq-switzerland",
-        "fr": "creation-de-contenu-sur-les-medias-sociaux-alpiq-lausanne"
+        "fr": "creation-de-contenu-sur-les-medias-sociaux-alpiq-lausanne",
+        "it": "creatore-di-contenuti-social-media-alpiq-lausanne",
+        "de": "inhaltlicher-schopfer-sozialer-medien-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -569,6 +579,12 @@
       ],
       "previousSlugsByLocale": {
         "fr": [
+          "social-media-content-creator-alpiq-switzerland"
+        ],
+        "it": [
+          "social-media-content-creator-alpiq-switzerland"
+        ],
+        "de": [
           "social-media-content-creator-alpiq-switzerland"
         ]
       },

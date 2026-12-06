@@ -1622,11 +1622,11 @@
     },
     {
       "id": "seco-jobroom-eb078d6a-5a03-4d1d-af2e-fb1c18c128fa",
-      "slug": "quality-gxp-compliance-engineer-avec-competence-gmbh-eyholz-eb078d6a",
+      "slug": "ingegnere-per-la-qualita-e-la-conformita-gxp-avec-competence-gmbh-eyholz-eb078d6a",
       "slugByLocale": {
-        "it": "quality-gxp-compliance-engineer-avec-competence-gmbh-eyholz-eb078d6a",
-        "en": "quality-gxp-compliance-engineer-avec-competence-gmbh-eyholz-eb078d6a",
         "de": "quality-gxp-compliance-engineer-avec-competence-gmbh-eyholz-eb078d6a",
+        "it": "ingegnere-per-la-qualita-e-la-conformita-gxp-avec-competence-gmbh-eyholz-eb078d6a",
+        "en": "quality-gxp-compliance-engineer-avec-competence-gmbh-eyholz-eb078d6a",
         "fr": "qualite-gxp-compliance-ingenieur-avec-competence-gmbh-eyholz-eb078d6a"
       },
       "slugDisambiguator": "eb078d6a",
@@ -1694,6 +1694,9 @@
       "translationHoldSince": "2026-12-05T10:11:23.135Z",
       "previousSlugsByLocale": {
         "fr": [
+          "quality-gxp-compliance-engineer-avec-competence-gmbh-eyholz-eb078d6a"
+        ],
+        "it": [
           "quality-gxp-compliance-engineer-avec-competence-gmbh-eyholz-eb078d6a"
         ]
       },
@@ -2808,12 +2811,12 @@
     },
     {
       "id": "seco-jobroom-45e3801b-f0e9-4aa0-97cb-3a6e5b9ec442",
-      "slug": "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b",
+      "slug": "consulente-di-vendita-swisscom-shop-m-f-visp-80-flexsis-ag-visp-45e3801b",
       "slugByLocale": {
-        "it": "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b",
-        "en": "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b",
+        "it": "consulente-di-vendita-swisscom-shop-m-f-visp-80-flexsis-ag-visp-45e3801b",
+        "en": "sales-consultants-sweevin-shop-m-f-d-visp-80-flexsis-ag-visp-45e3801b",
         "de": "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b",
-        "fr": "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b"
+        "fr": "conseiller-de-vente-swisscom-shop-h-f-visp-80-flexsis-ag-visp-45e3801b"
       },
       "slugDisambiguator": "45e3801b",
       "company": "Flexsis AG",
@@ -2878,7 +2881,18 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "translationHoldReleasedAt": "2026-12-05T03:27:51.391Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b"
+        ],
+        "en": [
+          "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b"
+        ],
+        "fr": [
+          "sales-consultant-swisscom-shop-m-w-d-visp-80-flexsis-ag-visp-45e3801b"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-4f7741bf-d5fc-4686-9382-edd041c85d68",
@@ -3230,11 +3244,11 @@
     },
     {
       "id": "seco-jobroom-728b27fd-80c4-4ba8-8a22-6c94c9ac1e23",
-      "slug": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd",
+      "slug": "appena-possibile-reporting-finanziario-senior-accountant-m-f-d-michael-page-chur-728b27fd",
       "slugByLocale": {
-        "it": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd",
-        "en": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd",
         "de": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd",
+        "it": "appena-possibile-reporting-finanziario-senior-accountant-m-f-d-michael-page-chur-728b27fd",
+        "en": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd",
         "fr": "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd"
       },
       "slugDisambiguator": "728b27fd",
@@ -3300,7 +3314,12 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-05T10:07:20.655Z",
       "translationHoldReleasedAt": "2026-12-05T14:55:43.075Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "asap-senior-accountant-financial-reporting-m-w-d-michael-page-chur-728b27fd"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-76278b59-a487-48ee-8752-cfafcd5900d3",
@@ -63549,7 +63568,7 @@
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-100-coop-pronto-maienfeld",
         "en": "associate-sales-100-coop-pronto-maienfeld-26c72b9f",
-        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f",
+        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld",
         "fr": "collaborateur-trice-vente-100-coop-pronto-maienfeld-26c72b9f"
       },
       "slugDisambiguator": "26c72b9f",
@@ -63607,6 +63626,9 @@
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ],
         "fr": [
+          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
+        ],
+        "de": [
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-26c72b9f"
         ]
       },
