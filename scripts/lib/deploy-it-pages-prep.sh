@@ -2204,6 +2204,29 @@ step_pack_new_sitemaps() {
   rm -f "$_pack_log"
 }
 
+# ── 5b. Keep the IT left-out receipts out of the dist/assets drop ─────────────
+# The IT low-yield rule writes its receipts to dist/assets/sitemap-left-out-
+# <family>-it.json (the non-IT legs upload theirs as artifacts before the
+# prune). step_drop_assets deletes dist/assets, and the retention evidence of
+# step 8 needs those receipts: without them every removed IT URL is "no
+# left-out receipt" and the publisher fast gate rejects the removal (publish
+# 47623892532: 217 IT events URLs, entries=0). So they are copied out of dist
+# BEFORE the drop, into a folder that step 8 reads. Moving step 8 before step 5
+# is not an option: it reads /tmp/new-sitemap-urls.json from step 7.
+# NON-FATAL: a build with no IT left-out URL has no receipts to keep.
+IT_LEFT_OUT_STASH="${SITEMAP_LEFT_OUT_IT_DIR:-/tmp/sitemap-left-out-it}"
+step_stash_it_left_out_receipts() {
+  local receipt count=0
+  rm -rf "$IT_LEFT_OUT_STASH"
+  mkdir -p "$IT_LEFT_OUT_STASH" || { echo "::error title=Sitemap receipts::cannot create $IT_LEFT_OUT_STASH"; return 1; }
+  for receipt in dist/assets/sitemap-left-out-*-it.json; do
+    [ -f "$receipt" ] || continue
+    cp -f "$receipt" "$IT_LEFT_OUT_STASH/" || { echo "::error title=Sitemap receipts::cannot keep $receipt before dist/assets is dropped"; return 1; }
+    count=$((count + 1))
+  done
+  echo "kept $count IT left-out receipt(s) in $IT_LEFT_OUT_STASH before dist/assets is dropped"
+}
+
 # ── 8. Record bridge evidence for data-driven sitemap churn ──────────────────
 # The publisher fast gate must distinguish a live data-driven retirement from a
 # silent 404. Keep only URL/path/hash receipts here; the complete dist tree
@@ -2227,13 +2250,29 @@ step_build_sitemap_family_bridge_evidence() {
     --dist dist \
     --out "$out" \
     --retention-out "$retention_out" \
-    --left-out-dir dist/assets
+    --left-out-dir "$IT_LEFT_OUT_STASH"
   # The IT receipts ride the sitemaps bundle: the publisher gate validates the
   # retention entries against them (the non-IT ones arrive as artifacts). They
-  # are not part of the published site, so they leave dist before it is packed.
+  # are not part of the published site, so they never travel in dist: the copy
+  # comes from the stash made before the drop, and any left in dist/assets (the
+  # drop keeps it when a page still references it) is removed.
   mkdir -p /tmp/sitemaps-bundle
-  cp -f dist/assets/sitemap-left-out-*-it.json /tmp/sitemaps-bundle/ 2>/dev/null || true
-  rm -f dist/assets/sitemap-left-out-*.json
+  local kept=0 receipt
+  for receipt in "$IT_LEFT_OUT_STASH"/sitemap-left-out-*-it.json; do
+    [ -f "$receipt" ] || continue
+    cp -f "$receipt" /tmp/sitemaps-bundle/ || { echo "::error title=Sitemap receipts::cannot copy $receipt into the sitemaps bundle"; return 1; }
+    kept=$((kept + 1))
+  done
+  rm -f dist/assets/sitemap-left-out-*.json 2>/dev/null || true
+  # Say so when the receipts are missing, and fail only if the evidence needed
+  # them: a build with no IT removal has no receipt and needs none.
+  if [ "$kept" -eq 0 ]; then
+    if grep -q 'no left-out receipt for this family and language' "$retention_out" 2>/dev/null; then
+      echo "::error title=Sitemap receipts::no IT left-out receipt reached the sitemaps bundle but removed IT URL(s) need one: the publisher gate will reject them"
+      return 1
+    fi
+    echo "no IT left-out receipt in the bundle (no removed IT URL needed one)"
+  fi
 }
 
 # ── 9. Stage sitemaps bundle (pre-deploy + new + build-id + bridge evidence) ─
@@ -2382,6 +2421,7 @@ main() {
   fi
   run_nonfatal "Offload og refs + data base into dist" step_offload  # non-fatal
   run_nonfatal "Prune superseded CDN asset hashes" step_prune_cdn    # non-fatal
+  run_nonfatal "Keep IT left-out receipts before the drop" step_stash_it_left_out_receipts # non-fatal
   run_fatal "Drop dist/assets after CDN push" step_drop_assets       # FATAL
   run_nonfatal "Capture pre-deploy sitemap URLs" step_capture_sitemaps   # non-fatal
   run_nonfatal "Pack new sitemap URLs from dist/" step_pack_new_sitemaps # non-fatal
