@@ -4564,10 +4564,18 @@ export function repairOffensiveExpiredSlices({ sliceDir = EXPIRED_SLICES_DIR } =
   const total = { slices: 0, records: 0, slugs: 0, titles: 0 };
   for (const slicePath of listSliceFiles(sliceDir)) {
     const entries = readJson(slicePath, null);
-    if (!Array.isArray(entries)) continue;
+    // The full run refuses a malformed expired slice; a skip here would hide
+    // an unrepaired one.
+    if (!Array.isArray(entries)) {
+      throw new Error(`offensive_repair: expired slice ${path.basename(slicePath)} is unreadable or not an array`);
+    }
     const repaired = repairOffensiveJobsInPlace(entries);
     if (repaired.records === 0) continue;
-    writeJson(slicePath, entries);
+    try {
+      writeJson(slicePath, entries);
+    } catch (err) {
+      throw new Error(`offensive_repair: cannot persist expired slice ${path.basename(slicePath)}: ${err?.message || err}`, { cause: err });
+    }
     total.slices += 1;
     total.records += repaired.records;
     total.slugs += repaired.slugs;
@@ -5469,14 +5477,12 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       // K7c: the aggregates are repaired, the expired slices of this checkout
       // are not (the cache does not carry them): repair them before the deploy
       // snapshot packs `data/`. Then the same line the full run prints.
+      // No try/catch on purpose: a slice that cannot be repaired or written
+      // must stop the deploy, not ship the offensive slug it still carries.
       if (withExpired) {
-        try {
-          const onHit = repairOffensiveExpiredSlices();
-          if (onHit.records > 0) {
-            console.log(`  🛡️  offensive_repair (cache hit, expired slices): ${onHit.records} records, ${onHit.slugs} slugs in ${onHit.slices} slices`);
-          }
-        } catch (err) {
-          console.warn(`⚠️  offensive_repair on cache hit failed: ${err.message}`);
+        const onHit = repairOffensiveExpiredSlices();
+        if (onHit.records > 0) {
+          console.log(`  🛡️  offensive_repair (cache hit, expired slices): ${onHit.records} records, ${onHit.slugs} slugs in ${onHit.slices} slices`);
         }
       }
       console.log(`  🛡️  ${formatOffensiveRepairLog({ records: manifest.offensiveRepair?.records ?? 0, slugs: manifest.offensiveRepair?.slugs ?? 0 })} (from the cache manifest)`);

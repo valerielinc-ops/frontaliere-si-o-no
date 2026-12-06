@@ -29,6 +29,7 @@ import {
   utimesSync,
   cpSync,
   existsSync,
+  chmodSync,
   readFileSync,
   realpathSync,
 } from 'node:fs';
@@ -464,6 +465,28 @@ describe('offensive_repair on expired slices when assemble-jobs hits its cache',
     })]));
   }
 
+  function seedCache() {
+    const { inputFingerprint, cacheKey, includeTranslationHeld } = computeAssembleCacheKey({});
+    const dir = path.join(tmpRoot, '.cache', 'assemble-jobs', cacheKey);
+    mkdirSync(dir, { recursive: true });
+    const files = ['jobs.json', 'jobs-meta.json', 'expired-jobs.json', 'jobs-crawler-summaries.json'];
+    for (const name of files) writeFileSync(path.join(dir, name), name === 'jobs-meta.json' ? '{}' : '[]', 'utf8');
+    writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify({
+      inputFingerprint,
+      cacheKey,
+      outputCacheVersion: assembleOutputCacheVersion,
+      nodeMajor: process.versions.node.split('.')[0],
+      includeTranslationHeld,
+      withStats: false,
+      withSummaries: true,
+      withExpired: true,
+      projectionOnly: false,
+      snapshotFiles: files,
+      offensiveRepair: { records: 7, slugs: 11 },
+      fileCount: files.length,
+    }), 'utf8');
+  }
+
   function cleanup() {
     for (const rel of [SLICE, CLEAN_SLICE, '.cache', 'data/jobs.json', 'data/jobs-meta.json', 'data/expired-jobs.json', 'data/jobs-crawler-summaries.json', 'public']) {
       rmSync(path.join(tmpRoot, rel), { recursive: true, force: true });
@@ -497,25 +520,7 @@ describe('offensive_repair on expired slices when assemble-jobs hits its cache',
     const logs: string[] = [];
     const logSpy = vi.spyOn(console, 'log').mockImplementation((...args) => { logs.push(args.join(' ')); });
     try {
-      const { inputFingerprint, cacheKey, includeTranslationHeld } = computeAssembleCacheKey({});
-      const dir = path.join(tmpRoot, '.cache', 'assemble-jobs', cacheKey);
-      mkdirSync(dir, { recursive: true });
-      const files = ['jobs.json', 'jobs-meta.json', 'expired-jobs.json', 'jobs-crawler-summaries.json'];
-      for (const name of files) writeFileSync(path.join(dir, name), name === 'jobs-meta.json' ? '{}' : '[]', 'utf8');
-      writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify({
-        inputFingerprint,
-        cacheKey,
-        outputCacheVersion: assembleOutputCacheVersion,
-        nodeMajor: process.versions.node.split('.')[0],
-        includeTranslationHeld,
-        withStats: false,
-        withSummaries: true,
-        withExpired: true,
-        projectionOnly: false,
-        snapshotFiles: files,
-        offensiveRepair: { records: 7, slugs: 11 },
-        fileCount: files.length,
-      }), 'utf8');
+      seedCache();
 
       await assembleJobsDataset();
 
@@ -526,6 +531,69 @@ describe('offensive_repair on expired slices when assemble-jobs hits its cache',
       const [job] = JSON.parse(readFileSync(path.join(tmpRoot, SLICE), 'utf8'));
       expect(job.slugByLocale.fr).toBe('aiuto-muratore-sample-sa-lugano-e09d893f');
       expect(job.previousSlugsByLocale.fr).toContain('aide-au-meurtre-sample-sa-lugano-06f025bc');
+    } finally {
+      logSpy.mockRestore();
+      cleanup();
+    }
+  });
+
+  it('a write failure on an expired slice during a cache HIT rejects assembleJobsDataset', async () => {
+    seedExpiredSlices();
+    const sliceDir = path.dirname(path.join(tmpRoot, SLICE));
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      seedCache();
+      // A read-only directory makes the atomic rewrite of the slice fail.
+      chmodSync(sliceDir, 0o555);
+      let writable = true;
+      try { writeFileSync(path.join(sliceDir, '.probe'), ''); rmSync(path.join(sliceDir, '.probe')); } catch { writable = false; }
+      if (writable) return; // running as root: permissions cannot be enforced
+      await expect(assembleJobsDataset()).rejects.toThrow(/offensive_repair: cannot persist expired slice k7c-sample\.json/);
+      // nothing was published: the slice still carries the old slug
+      const [job] = JSON.parse(readFileSync(path.join(tmpRoot, SLICE), 'utf8'));
+      expect(job.slugByLocale.fr).toBe('aide-au-meurtre-sample-sa-lugano-06f025bc');
+    } finally {
+      chmodSync(sliceDir, 0o755);
+      logSpy.mockRestore();
+      warnSpy.mockRestore();
+      cleanup();
+    }
+  });
+
+  it('an unreadable expired slice during a cache HIT rejects instead of being skipped', async () => {
+    seedExpiredSlices();
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      seedCache();
+      await expect(assembleJobsDataset()).resolves.toBeUndefined();
+      writeSlice(SLICE, '{ not json');
+      expect(() => repairOffensiveExpiredSlices()).toThrow(/k7c-sample\.json is unreadable or not an array/);
+    } finally {
+      logSpy.mockRestore();
+      cleanup();
+    }
+  });
+
+  it('is idempotent: a second pass changes no byte and a second HIT prints no new repair', async () => {
+    seedExpiredSlices();
+    const logs: string[] = [];
+    const logSpy = vi.spyOn(console, 'log').mockImplementation((...args) => { logs.push(args.join(' ')); });
+    try {
+      seedCache();
+      await assembleJobsDataset();
+      const afterFirst = readFileSync(path.join(tmpRoot, SLICE), 'utf8');
+      expect(repairOffensiveExpiredSlices()).toMatchObject({ slices: 0, records: 0, slugs: 0 });
+      expect(readFileSync(path.join(tmpRoot, SLICE), 'utf8')).toBe(afterFirst);
+      // The repair changed the slice bytes after the key was computed, so the
+      // key of the NEXT process differs: seed that cache and hit it again.
+      logs.length = 0;
+      seedCache();
+      await assembleJobsDataset();
+      const out = logs.join('\n');
+      expect(out).toContain('assemble-jobs cache HIT');
+      expect(out).not.toContain('offensive_repair (cache hit, expired slices)');
+      expect(readFileSync(path.join(tmpRoot, SLICE), 'utf8')).toBe(afterFirst);
     } finally {
       logSpy.mockRestore();
       cleanup();
