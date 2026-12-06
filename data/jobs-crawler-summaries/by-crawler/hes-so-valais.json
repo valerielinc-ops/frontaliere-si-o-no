@@ -1,16 +1,16 @@
 {
   "key": "hes-so-valais",
   "label": "HES-SO Valais-Wallis",
-  "generatedAt": "2026-12-05T21:39:38.706Z",
+  "generatedAt": "2026-12-06T21:24:43.704Z",
   "total": 3,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 8957,
-  "avgDurationMs": 8957,
+  "durationMs": 8571,
+  "avgDurationMs": 8571,
   "durationHistory": [
-    8957
+    8571
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -48,7 +48,7 @@
       },
       "id": "hes-so-valais-d7f85c7f5103",
       "firstSeenAt": "2026-12-02T14:55:40.948Z",
-      "crawledAt": "2026-12-05T21:39:24.272Z",
+      "crawledAt": "2026-12-06T21:24:34.548Z",
       "salaryMin": 51000,
       "salaryMax": 94500,
       "currency": "CHF",
@@ -57,7 +57,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:39:24.272Z",
+      "validThrough": "2027-03-02T21:24:34.548Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -98,7 +98,7 @@
       },
       "id": "hes-so-valais-42e989966a8b",
       "firstSeenAt": "2026-11-17T21:17:34.119Z",
-      "crawledAt": "2026-12-05T21:39:24.272Z",
+      "crawledAt": "2026-12-06T21:24:34.548Z",
       "salaryMin": 51000,
       "salaryMax": 94500,
       "currency": "CHF",
@@ -107,7 +107,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:39:24.272Z",
+      "validThrough": "2027-02-15T21:24:34.548Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -148,7 +148,7 @@
       },
       "id": "hes-so-valais-7b4d1a0026cc",
       "firstSeenAt": "2026-11-16T21:16:07.969Z",
-      "crawledAt": "2026-12-05T21:39:24.272Z",
+      "crawledAt": "2026-12-06T21:24:34.548Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
       "currency": "CHF",
@@ -157,7 +157,7 @@
       "addressRegion": "VS",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:39:24.272Z",
+      "validThrough": "2027-02-14T21:24:34.548Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -168,5 +168,5 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
