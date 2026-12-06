@@ -23,6 +23,7 @@ import { computeTickerArticles } from '../packages/articles/engine/newsTickerDat
 import {
   readArticleArchiveUnionSlugs,
   countArticleArchivePages,
+  readArticleSectionBodyIds,
 } from '../build-plugins/shared/articleArchiveUnion';
 import { readBlogUrlSlugs } from '../build-plugins/shared/articleReaders';
 import { buildSectionFeeds, RSS_SECTIONS } from '../packages/articles/engine/rssFeeds.mjs';
@@ -249,7 +250,7 @@ describe('partial publication · hubs, archive, feeds, cards, ticker', () => {
     const titles = new Map([[ALPHA.id, 'Alpha'], [BETA.id, 'Beta']]);
     const rowsFor = (locale: Locale) => buildLocaleRows({
       locale, itTitles: titles, itExcerpts: new Map(), localeTitles: titles, localeExcerpts: new Map(),
-      urlSlugs: slugs, dates: new Map(),
+      urlSlugs: slugs, bodyIds: readArticleSectionBodyIds(fs, path, rootDir, 'frontaliere'), dates: new Map(),
     });
     expect([...rowsFor('de').keys()]).toEqual([ALPHA.id]);
     expect([...rowsFor('en').keys()]).toEqual([ALPHA.id, BETA.id]);
