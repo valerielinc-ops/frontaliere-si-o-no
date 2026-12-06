@@ -771,6 +771,71 @@ describe('runner final guard across three application stages', () => {
     expect(f.openClick).not.toHaveBeenCalled();
   });
 
+  describe('Oerlikon Jobs2Web redirect replay', () => {
+    const postingUrl = 'https://careers.oerlikon.com/job/senior-project-manager/2048/';
+    const redirectedPostingUrl = 'https://careers.oerlikon.com/job/senior-project-manager/4723-en_US/';
+    const moduleUrl = 'https://career5.successfactors.eu/career?company=OERLIKON&career_job_req_id=4723&lang=en_US&career_ns=job_application';
+    const job = { company: 'Oerlikon', title: 'Senior Project Manager' };
+    const postingRouteProof = { via: 'successfactors', applyUrl: moduleUrl, postingUrl };
+    const buttons = [
+      { id: 'alerts', text: 'Job Alerts Link', href: 'https://careers.oerlikon.com/job-alerts', chrome: true },
+      { id: 'apply-now', text: 'Apply now', href: moduleUrl, section: job.title, frame: 0, disabled: false },
+    ];
+    const posting = snapshot(postingUrl, 'Oerlikon careers', buttons);
+    const redirectedPosting = snapshot(redirectedPostingUrl, 'Oerlikon careers', buttons);
+    const registration = {
+      ...snapshot(moduleUrl, 'Sign in to continue your application', [{ id: 'sign-in', text: 'Sign in' }]),
+      fields: [
+        { id: 'email', label: 'Email address', kind: 'text', inputType: 'email', required: true },
+        { id: 'password', label: 'Password', kind: 'text', inputType: 'password', required: true },
+      ],
+      passwordVisible: true,
+    };
+
+    function replay(proof?: any) {
+      const applyNowClick = vi.fn(async () => { state.snapshot = registration; });
+      const f = fixture(posting, null, review, null, {
+        applyUrl: moduleUrl,
+        postingUrl,
+        postingRouteProof: proof,
+        channelType: 'successfactors',
+        job,
+        applySnapshot: registration,
+        onGoto: (url: string) => {
+          if (url === postingUrl) state.snapshot = redirectedPosting;
+        },
+        buttonTransitions: { '[data-aa-id="apply-now"]': applyNowClick },
+      });
+      return { ...f, applyNowClick };
+    }
+
+    it('opens the module only after the posting redirects to the proven requisition', async () => {
+      const f = replay(postingRouteProof);
+
+      const result = await f.run();
+
+      expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl, moduleUrl]);
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      expect(f.applyNowClick).not.toHaveBeenCalled();
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+
+    it('stops at the posting when the redirect has no requisition proof', async () => {
+      const f = replay();
+
+      const result = await f.run();
+
+      expect(result.event).toMatchObject({ type: 'submit_handoff' });
+      expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual([postingUrl]);
+      expect(f.applyNowClick).not.toHaveBeenCalled();
+      expect(f.guard).not.toHaveBeenCalled();
+      expect(f.click).not.toHaveBeenCalled();
+      expect(state.snapshot.fields.every((field: any) => !field.value)).toBe(true);
+    });
+  });
+
   it('clicks one duplicated custom-domain Postuler entry and continues to the bound SuccessFactors sign-in', async () => {
     const applyUrl = 'https://career55.sapsf.eu/career?company=Fixture&career_job_req_id=77123&career_ns=job_application';
     const postingUrl = 'https://jobs.fictional-employer.test/job/customer-success-manager/990021/';

@@ -1583,6 +1583,21 @@ export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {})
   return umantisApplicationEntryUrl({ applyUrl: directUrl, postingUrl }) || directUrl;
 }
 
+/** Use the selected posting as the browser entry when a SuccessFactors module lacks source-route proof. */
+function unprovenSuccessFactorsPostingEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
+  if (!postingUrl) return '';
+  try {
+    const apply = new URL(String(applyUrl || ''));
+    const posting = new URL(String(postingUrl));
+    if (!isSuccessFactorsModuleRoute(apply)
+      || !isSecureOrLocalhostUrl(posting)
+      || isSuccessFactorsPostingEntry({ applyUrl: apply.href, postingUrl: posting.href, postingRouteProof })) return '';
+    return posting.href;
+  } catch {
+    return '';
+  }
+}
+
 const ENGELVOELKERS_POSTING_PATH_RE = /^\/ch\/(?:it|en|de|fr)\/azienda\/carriera\/offerte-di-lavoro\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/iu;
 const ENGELVOELKERS_LEVER_HOSTS = new Set(['jobs.lever.co', 'jobs.eu.lever.co']);
 
@@ -2545,7 +2560,16 @@ function applicationEntryBelongsToPosting(control, {
   const expectedIdentity = expectedPostingIdentity({ applyUrl, postingUrl, sourceProtocol, job });
   if (identity === null || (identity && identity !== expectedIdentity)) return false;
   const href = String(control?.href || '').trim();
-  if (href && samePortalRoute(href, applyUrl, applyUrl)) return true;
+  if (href && samePortalRoute(href, applyUrl, applyUrl)) {
+    try {
+      const selectedApply = new URL(String(applyUrl || ''));
+      if (isSuccessFactorsModuleRoute(selectedApply)
+        && !isSuccessFactorsPostingEntry({ applyUrl: href, postingUrl, postingRouteProof })) return false;
+    } catch {
+      // The exact selected URL can still bind other portal routes below.
+    }
+    return true;
+  }
   if (href && samePortalRoute(href, postingUrl, postingUrl)) return true;
   if (href && isVerifiedPostingEntry({ applyUrl: href, postingUrl, postingRouteProof })) return true;
   if (href && isVerifiedPostingEntry({ applyUrl: href, postingUrl: applyUrl })) return true;
@@ -13938,6 +13962,10 @@ export async function submitViaPortal(ctx) {
     // virtual screen or headless, and the user agent it sent.
     evidence.browser = { headed: headedBrowser(), engine: browserEngine(browser).engine, userAgent: await page.evaluate(() => navigator.userAgent).catch(() => '') };
     let entryUrl = portalEntryUrl(ctx);
+    // A module route with no resolver proof is not the selected posting: warm
+    // the selected public page and let only its proved same-requisition
+    // redirect open the module.
+    entryUrl = unprovenSuccessFactorsPostingEntryUrl(ctx) || entryUrl;
     await diagnostics.beginAttempt();
     let response = await page.goto(entryUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     workdayApplicationEntryProven = isWorkdayApplicationRouteBound(entryUrl, ctx.applyUrl);
