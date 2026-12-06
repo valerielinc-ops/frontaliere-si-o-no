@@ -3,21 +3,10 @@
  * Concordia (CONCORDIA Schweizerische Kranken- und Unfallversicherung AG) job
  * parser — jobs.concordia.ch board.
  *
- * Live source: https://jobs.concordia.ch/  — a Prospective.ch (Aequivital AG)
- * "careercenter" tenant (id 1000725) served directly on the corporate
- * subdomain, server-rendered HTML with GET-based pagination:
- *
- *   https://jobs.concordia.ch/?offset={N}&limit={L}&lang=de
- *
- * Unlike the `medium`-scoped Prospective tenants covered by
- * `prospective-ch-job-parser-common.mjs`, this tenant's JSON listing API
- * (`ohws.prospective.ch/public/v1/medium/1000725/jobs`) returns HTTP 400 —
- * verified live 2026-07-03. There is no working JSON endpoint for this
- * tenant, so the shared Prospective factory does not apply here; this parser
- * scrapes the rendered listing HTML instead, same as `spital-zofingen-job-parser.mjs`.
- *
- * Listing cards link to
- *   https://jobs.concordia.ch/offene-stellen/{slug}/{uuid}
+ * The board at https://jobs.concordia.ch/ loads its listings from the public
+ * Prospective medium 1000725. Its JSON API requires the language, limit and
+ * offset used by the board. The listing's directlink supplies the original
+ * https://jobs.concordia.ch/offene-stellen/{slug}/{uuid}
  * detail pages, each carrying a clean schema.org/JobPosting JSON-LD block
  * (title, description, jobLocation w/ postalCode + streetAddress +
  * addressRegion, employmentType, datePosted, hiringOrganization.name =
@@ -34,7 +23,7 @@
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { slugify } from './crawler-template.mjs';
+import { fetchJson, slugify } from './crawler-template.mjs';
 import { fetchHtml } from './hospital-custom-html-helpers.mjs';
 import { inferAnyCanton, isTargetSwissLocation } from './target-swiss-locations.mjs';
 import { extractJobPostingLd, jobPostingDescriptionText, jobPostingAddress } from './jsonld-jobposting.mjs';
@@ -46,9 +35,11 @@ export const CONCORDIA_COMPANY_NAME = 'Concordia';
 export const CONCORDIA_COMPANY_DOMAIN = 'concordia.ch';
 
 const BOARD_HOST = 'jobs.concordia.ch';
-const LISTING_URL = `https://${BOARD_HOST}/`;
+const MEDIUM_ID = '1000725';
+const LISTING_URL = `https://ohws.prospective.ch/public/v1/medium/${MEDIUM_ID}/jobs`;
+const DETAIL_PATH = /^\/offene-stellen\/[^/]+\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})\/?$/i;
 const CAREER_URL = 'https://www.concordia.ch/de/ueber-uns/jobs/offene-stellen.html';
-const PAGE_SIZE = 100;
+const PAGE_SIZE = 20;
 // The declared source total is the normal stop condition. This finite ceiling
 // is only a runaway guard when the board omits or misreports its total; it is
 // deliberately far above the current national board size and fails loudly.
@@ -117,128 +108,76 @@ export function isTrustedDomain(rawUrl = '') {
   }
 }
 
-/** Extract unique detail URLs from a listing page. */
-export function parseConcordiaListing(html) {
-  const seen = new Set();
-  const out = [];
-  const rx = /href="((?:https?:\/\/jobs\.concordia\.ch)?\/offene-stellen\/[^"/]+\/[^"/]+\/?)"/gi;
-  let m;
-  while ((m = rx.exec(html))) {
-    const raw = m[1];
-    const url = raw.startsWith('http') ? raw : `https://${BOARD_HOST}${raw}`;
-    if (seen.has(url)) continue;
-    seen.add(url);
-    out.push(url);
-  }
-  return out;
-}
-
-/** Read the total declared by the source board, when its listing page exposes it. */
-export function parseConcordiaListingTotal(html = '') {
-  const normalizedHtml = String(html || '')
-    .replace(/&(nbsp|#160|#xA0|thinsp|#8239|#x202F);/gi, ' ');
-  const match = normalizedHtml.match(
-    /<([a-z][\w:-]*)\b[^>]*\bclass=["'][^"']*\btotal-jobs\b[^"']*["'][^>]*>([\s\S]*?)<\/\1>/i,
-  );
-  if (!match) return null;
-  const text = match[2].replace(/<[^>]+>/g, ' ');
-  const numberMatch = text.match(/[\d][\d\s.,'’\u00a0]*/);
-  if (!numberMatch) return null;
-  const total = Number(numberMatch[0].replace(/[^\d]/g, ''));
-  return Number.isInteger(total) ? total : null;
-}
-
-/** Fetch every listing page (offset-paginated) and return the union of detail URLs. */
+/** Fetch the complete medium. Reject an inconsistent snapshot before reading details. */
 export async function fetchConcordiaListingUrls({
-  fetchPage = fetchHtml,
+  fetchListing = fetchJson,
   maxPages = MAX_PAGES,
   delayMs = POLITE_DELAY_MS,
 } = {}) {
-  const seen = new Set();
-  const out = [];
-  let offset = 0;
-  let expectedTotal = null;
-  let pagesRead = 0;
+  const seenIds = new Set();
+  const seenViewkeys = new Set();
+  const urls = [];
+  let expectedTotal;
   const pageLimit = Number.isInteger(maxPages) && maxPages > 0 ? maxPages : MAX_PAGES;
-  while (true) {
-    const pageUrl = `${LISTING_URL}?offset=${offset}&limit=${PAGE_SIZE}&lang=de`;
-    const html = await fetchPage(pageUrl);
-    pagesRead += 1;
-    const declaredTotal = parseConcordiaListingTotal(html);
-    if (declaredTotal !== null) {
-      if (expectedTotal !== null && declaredTotal !== expectedTotal) {
-        throw new Error(
-          `Concordia listing total changed during pagination: ${expectedTotal} → ${declaredTotal} at offset=${offset}`,
-        );
+
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const page = await fetchListing(`${LISTING_URL}?lang=de&limit=${PAGE_SIZE}&offset=${offset}`);
+    if (page?.medium_id !== MEDIUM_ID || page.offset !== offset
+      || !Number.isSafeInteger(page.total) || page.total < 0 || !Array.isArray(page.jobs)) {
+      throw new Error(`Invalid Concordia listing response at offset=${offset}`);
+    }
+    expectedTotal ??= page.total;
+    if (page.total !== expectedTotal) {
+      throw new Error(`Concordia listing total changed during pagination at offset=${offset}`);
+    }
+    if (expectedTotal > pageLimit * PAGE_SIZE) {
+      throw new Error(`Concordia listing exceeds pagination safety bound (${pageLimit} pages)`);
+    }
+    if (page.jobs.length !== Math.min(PAGE_SIZE, expectedTotal - offset)) {
+      throw new Error(`Concordia listing pagination incomplete at offset=${offset} (source total=${expectedTotal})`);
+    }
+
+    for (const listing of page.jobs) {
+      const directlink = listing?.links?.directlink;
+      const link = typeof directlink === 'string' && URL.canParse(directlink)
+        ? new URL(directlink)
+        : null;
+      const viewkey = link?.pathname.match(DETAIL_PATH)?.[1].toLowerCase();
+      if (!link || link.origin !== `https://${BOARD_HOST}` || link.username || link.password
+        || link.search || link.hash || !viewkey || typeof listing.viewkey !== 'string' || viewkey !== listing.viewkey.toLowerCase()
+        || typeof listing.id !== 'string' || !/^\d+$/.test(listing.id)) {
+        throw new Error(`Invalid Concordia listing identity at offset=${offset}`);
       }
-      expectedTotal = declaredTotal;
-    }
-    const urls = parseConcordiaListing(html);
-    let added = 0;
-    for (const url of urls) {
-      if (seen.has(url)) continue;
-      seen.add(url);
-      out.push(url);
-      added += 1;
-    }
-    if (expectedTotal !== null && out.length > expectedTotal) {
-      throw new Error(
-        `Concordia listing pagination exceeded declared total: source=${expectedTotal}, read=${out.length}`,
-      );
-    }
-    if (urls.length === 0) {
-      if (expectedTotal !== null && out.length < expectedTotal) {
-        throw new Error(
-          `Concordia listing pagination incomplete: source declares ${expectedTotal} jobs, read ${out.length}`,
-        );
+      if (seenIds.has(listing.id) || seenViewkeys.has(viewkey)) {
+        throw new Error(`Duplicate Concordia listing identity at offset=${offset}`);
       }
-      break;
+      seenIds.add(listing.id);
+      seenViewkeys.add(viewkey);
+      urls.push(link.href);
     }
-    if (added === 0) {
-      throw new Error(
-        `Concordia listing pagination did not advance at offset=${offset}; source repeated a page and read ${out.length} unique URLs`,
-      );
-    }
-    if (expectedTotal !== null && out.length >= expectedTotal) break;
-    if (urls.length < PAGE_SIZE) {
-      if (expectedTotal !== null && out.length < expectedTotal) {
-        throw new Error(
-          `Concordia listing pagination incomplete: source declares ${expectedTotal} jobs, read ${out.length}`,
-        );
-      }
-      break;
-    }
-    if (pagesRead >= pageLimit) {
-      throw new Error(
-        `Concordia listing pagination exhausted safety bound (${pageLimit} pages) without reaching the source total/end marker`,
-      );
-    }
-    offset += PAGE_SIZE;
-    await new Promise((r) => setTimeout(r, delayMs));
+
+    if (urls.length === expectedTotal) return urls;
+    if (delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
-  if (expectedTotal !== null) {
-    console.log(`  ✓ board declares ${expectedTotal} jobs; read ${out.length} listing URLs`);
-  } else {
-    console.log(`  ✓ board has no declared total; read ${out.length} listing URLs until pagination end`);
-  }
-  return out;
 }
 
 export async function fetchAllConcordiaJobs({
+  fetchListing = fetchJson,
   fetchPage = fetchHtml,
   maxPages = MAX_PAGES,
   delayMs = POLITE_DELAY_MS,
 } = {}) {
   console.log(`🏢 Fetching ${CONCORDIA_COMPANY_NAME} jobs`);
-  console.log(`   Source: ${LISTING_URL} (Prospective careercenter 1000725, HTML+JSON-LD)\n`);
+  console.log(`   Source: ${LISTING_URL} (Prospective listing API + JSON-LD details)\n`);
 
-  const detailUrls = await fetchConcordiaListingUrls({ fetchPage, maxPages, delayMs });
+  const detailUrls = await fetchConcordiaListingUrls({ fetchListing, maxPages, delayMs });
   console.log(`  ✓ ${detailUrls.length} jobs from board listing`);
   if (!detailUrls.length) return [];
 
   const jobs = [];
   let detailFetchFailures = 0;
   let missingPostingData = 0;
+  let unexpectedEmployers = 0;
   let shortDescriptions = 0;
   let unresolvedLocations = 0;
   for (const url of detailUrls) {
@@ -254,12 +193,17 @@ export async function fetchAllConcordiaJobs({
       continue;
     }
     await new Promise((r) => setTimeout(r, delayMs));
-    if (!ld || !ld.title) {
+    const title = normalizeSpace(ld?.title);
+    if (!ld || !title) {
       missingPostingData += 1;
       continue;
     }
 
-    const title = normalizeSpace(ld.title);
+    const hiringOrgName = normalizeSpace(ld.hiringOrganization?.name) || CONCORDIA_COMPANY_NAME;
+    if (!/^concordia(?: schweizerische kranken- und unfallversicherung ag)?$/i.test(hiringOrgName)) {
+      unexpectedEmployers += 1;
+      continue;
+    }
     const ldDescription = jobPostingDescriptionText(ld.description || '');
     if (!ldDescription || ldDescription.split(/\s+/).length < 20) {
       shortDescriptions += 1;
@@ -286,7 +230,6 @@ export async function fetchAllConcordiaJobs({
       : /FULL_TIME/i.test(ld.employmentType) ? 'FULL_TIME' : 'OTHER';
     const publication = sourcePostingDateFields(ld.datePosted);
 
-    const hiringOrgName = normalizeSpace(ld?.hiringOrganization?.name || '') || CONCORDIA_COMPANY_NAME;
     // Language of the vacancy body (JSON-LD), not of the page template.
     const sourceLang = detectLang(ldDescription || title, 'de');
     const jobSlug = slugify(`${title} ${CONCORDIA_KEY} ${location}`);
@@ -331,17 +274,11 @@ export async function fetchAllConcordiaJobs({
     });
   }
 
-  console.log(`  ✓ detail pages: ${detailUrls.length}, fetched failures: ${detailFetchFailures}, missing JobPosting: ${missingPostingData}, short descriptions: ${shortDescriptions}, unresolved locations: ${unresolvedLocations}`);
-  if (detailFetchFailures > 0 || missingPostingData > 0) {
+  if (jobs.length !== detailUrls.length) {
     throw new Error(
-      `Concordia detail extraction incomplete: ${detailFetchFailures + missingPostingData}/${detailUrls.length} detail page(s) failed or lacked JobPosting `
-      + `(fetch failures=${detailFetchFailures}, missing JobPosting=${missingPostingData}); refusing to publish a partial dataset`,
-    );
-  }
-  if (detailUrls.length > 0 && jobs.length === 0) {
-    throw new Error(
-      `Concordia source returned ${detailUrls.length} listing URLs but 0 valid Swiss JobPosting records `
-      + `(fetch failures=${detailFetchFailures}, missing data=${missingPostingData}, short descriptions=${shortDescriptions}, unresolved locations=${unresolvedLocations})`,
+      `Concordia detail extraction incomplete: ${detailUrls.length - jobs.length}/${detailUrls.length} invalid details; `
+      + `fetch failures=${detailFetchFailures}, missing JobPosting=${missingPostingData}, unexpected employers=${unexpectedEmployers}, `
+      + `short descriptions=${shortDescriptions}, unresolved locations=${unresolvedLocations}; refusing to publish a partial dataset`,
     );
   }
   console.log(`\n📋 Total ${CONCORDIA_COMPANY_NAME} jobs discovered: ${jobs.length}`);

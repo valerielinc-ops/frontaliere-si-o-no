@@ -18,11 +18,11 @@ for (const [name, producer] of [['Kuhn', fetchAllKuhnRikonJobs], ['BKW', fetchAl
       const listing = name === 'Kuhn'
         ? `jb_ShowJsonHtml(${JSON.stringify({ error: '', html: `<a href="${detail}" class="reflink"><span class="title">Fachperson Beratung</span><span class="city">Bern</span><span class="zip">3000</span><span class="country">Schweiz</span></a>` })}, 'kuhn-rikon');`
         : name === 'BKW' ? `<a id="job-123" href="${detail}" title="Fachperson Beratung" data-location="Bern" data-workload="100%"></a>`
-        : name === 'Concordia' ? `<div class="total-jobs">1 Jobs</div><a href="${detail}">Fachperson Beratung</a>`
+        : name === 'Concordia' ? JSON.stringify({ medium_id: '1000725', offset: 0, total: 1, jobs: [{ id: '1', viewkey: uuid, links: { directlink: detail } }] })
         : `<a class="job-title" href="${detail}" title="Fachperson Beratung">Fachperson Beratung<p class="job-meta">Liestal</p></a>`;
       const fetchPage = async (url: string) => url === detail ? html : listing;
       vi.stubGlobal('fetch', vi.fn(async (url) => new Response(await fetchPage(String(url)), { status: 200 })));
-      const jobs = name === 'Concordia' ? await fetchAllConcordiaJobs({ fetchPage, delayMs: 0 }) : await producer();
+      const jobs = name === 'Concordia' ? await fetchAllConcordiaJobs({ delayMs: 0 }) : await producer();
       expect(jobs).toHaveLength(1);
       expect(jobs[0]).toMatchObject(kind === 'valid' ? { datePosted: raw, postedDate: raw, postingDateSource: 'reported' } : { datePosted: '', postedDate: '', postingDateSource: 'unknown' });
       expect(jobs[0].description).toContain('engagierten Team');
