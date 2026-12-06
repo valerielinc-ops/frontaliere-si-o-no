@@ -1609,7 +1609,9 @@ export async function runStandardCrawlerPipeline(config) {
   await writeJobsCrawlerSliceVerified(companyKey, sliceJobs, {
     isTargetJob: isCompanyJob,
     preserveExistingSlugs,
-    ...(typeof projectArchiveRow === 'function' ? { projectArchiveRow } : {}),
+    ...(typeof projectArchiveRow === 'function'
+      ? { projectArchiveRow, observedJobs: fetchMetadata.observedJobs }
+      : {}),
     ...(housekeepingProof.length > 0 ? { housekeepingProof } : {}),
     ...(sourceFailureHousekeepingProof || (retiredSourceProof.length > 0 && !retiredSource.coversAll)
       ? { verifyUnprovenHousekeeping: true }

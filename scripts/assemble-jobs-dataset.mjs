@@ -738,7 +738,9 @@ export function normalizeParsedJobsForSlice(jobs) {
       }
     }
 
-    if (typeof job.company === 'string') {
+    if (isEmployerAttributionHeld(job)) {
+      job.company = '';
+    } else if (typeof job.company === 'string') {
       const cleanedCompany = sanitizeJobCompanyField(job.company, humanizeCompanyKey(job.companyKey));
       if (cleanedCompany !== job.company) {
         job.company = cleanedCompany;
@@ -773,7 +775,7 @@ export function normalizeParsedJobsForSlice(jobs) {
       regionDefaulted++;
     }
 
-    if (!job.companyRegisteredAddress) {
+    if (!isEmployerAttributionHeld(job) && !job.companyRegisteredAddress) {
       const registered = cachedRegisteredCompanyAddress(job, addressCache);
       if (registered) job.companyRegisteredAddress = registered;
     }
@@ -3783,7 +3785,10 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   }
   // `currentEntry.slice.jobs` is the array decontamination rewrote in place:
   // exactly the jobs now in the slice file.
-  recordPublishedSlice(crawlerKey, { beforeJobs: beforeJobsForSummary, afterJobs: currentEntry.slice.jobs });
+  recordPublishedSlice(crawlerKey, {
+    beforeJobs: beforeJobsForSummary?.filter((job) => !isEmployerAttributionHeld(job)),
+    afterJobs: currentEntry.slice.jobs.filter((job) => !isEmployerAttributionHeld(job)),
+  });
   // ── Retired rows → expired archive ────────────────────────────────────
   // A row of the previous run that this write no longer carries leaves the
   // site. Without an archive record its indexed URL is served as the noindex
@@ -4766,7 +4771,6 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
   const expiredKey = (entry) => `${entry.companyKey || ''}::${entry.slug}`;
   const bySlug = new Map();
   const projectedArchiveIdentities = new Map();
-  const archiveIdentity = (row) => row.sourceIdentity ? `${row.sourceIdentity}:${row.slug}` : '';
   let totalSliceEntries = 0;
   const malformedExpired = [];
 
@@ -4805,8 +4809,11 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
     });
     for (const entry of entries) {
       if (!entry.slug) continue;
-      const identity = archiveIdentity(entry);
-      if (identity && entry.employerAttribution) projectedArchiveIdentities.set(identity, entry);
+      if (entry.sourceIdentity && entry.employerAttribution) {
+        const owners = projectedArchiveIdentities.get(entry.sourceIdentity) || [];
+        owners.push(entry);
+        projectedArchiveIdentities.set(entry.sourceIdentity, owners);
+      }
       const key = expiredKey(entry);
       const existing = bySlug.get(key);
       // Keep the most recently expired entry for each slug
@@ -4826,9 +4833,11 @@ export function assembleExpiredJobs({ sliceDir = EXPIRED_SLICES_DIR, aggregatePa
   if (Array.isArray(existingAgg)) {
     normalizeExpiredAtEntries(existingAgg, { source: 'assemble/existing-aggregate' });
     for (const entry of existingAgg) {
-      // The owning slice's evidence supersedes the cached copy of the exact route.
+      // The owning slice's evidence supersedes a cached copy of this posting.
+      // Move its historical routes even when the cache still has an older slug.
       if (!entry.slug) continue;
-      const projected = projectedArchiveIdentities.get(archiveIdentity(entry));
+      const projectedOwners = projectedArchiveIdentities.get(entry.sourceIdentity);
+      const projected = projectedOwners?.find((row) => row.slug === entry.slug) || projectedOwners?.[0];
       if (projected) {
         if (!carryReplacedExpiredEntry(projected, entry, 'assemble/expired-employer-attribution')) {
           throw new Error(`Cannot retain historical routes for repaired archive entry ${projected.slug}`);

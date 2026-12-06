@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import fs, { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildArchivedJobPosting, resolveArchivedEmployer } from '../build-plugins/shared/archivedJobPosting';
-import { assembleExpiredJobs } from '../scripts/assemble-jobs-dataset.mjs';
+import { assembleExpiredJobs, normalizeParsedJobsForSlice } from '../scripts/assemble-jobs-dataset.mjs';
 import { localeRouteKeys, writeSliceWithArchiveProjection } from '../scripts/lib/expired-jobs-archive.mjs';
 import { isHeldFromPublication, publishedOnNextDeploy } from '../scripts/lib/translation-publication-hold.mjs';
 import { fetchAllChJobs, reconcileTalentEmployerEvidence } from '../scripts/lib/ch-job-parser.mjs';
@@ -123,6 +123,8 @@ describe('Talent.com employer reconciliation', () => {
     ]);
     expect(plan.jobs).toEqual([confirmed, { ...unknown, company: '', companyDomain: '', employerAttributionHold: true }]);
     expect(isHeldFromPublication(plan.jobs[1])).toBe(true);
+    normalizeParsedJobsForSlice(plan.jobs);
+    expect(plan.jobs[1].company).toBe('');
     expect(publishedOnNextDeploy(plan.jobs)).toEqual([confirmed]);
     const released = reconcileTalentEmployerEvidence([plan.jobs[1]], [], new Map([['4', { employer: 'Global Sana AG' }]]));
     expect(isHeldFromPublication(released.jobs[0])).toBe(false);
@@ -171,6 +173,35 @@ describe('Talent.com employer reconciliation', () => {
 
     writeSliceWithArchiveProjection(sliceFile, candidate, { ...opts, retiringRoutes: [] });
     expect(readFileSync(archiveFile, 'utf8')).toBe(migratedBytes);
+  });
+
+  it('restores archive bytes if the active atomic rename fails', () => {
+    const activeDir = join(dir, 'data/jobs/by-crawler');
+    const expiredDir = join(dir, 'data/jobs/expired/by-crawler');
+    mkdirSync(activeDir, { recursive: true });
+    mkdirSync(expiredDir, { recursive: true });
+    const slice = join(activeDir, 'ch.json');
+    const archived = join(expiredDir, 'ch.json');
+    const row = stored('2');
+    const activeBytes = JSON.stringify({ crawlerKey: 'ch', jobs: [row] });
+    const archivedBytes = JSON.stringify([archive(row)]);
+    writeFileSync(slice, activeBytes);
+    writeFileSync(archived, archivedBytes);
+    const plan = reconcileTalentEmployerEvidence([row], [], new Map([['2', { employer: 'Adecco' }]]));
+    const rename = fs.renameSync;
+    const spy = vi.spyOn(fs, 'renameSync').mockImplementation((from, to) => {
+      if (to === slice) throw new Error('injected active write failure');
+      rename(from, to);
+    });
+    try {
+      expect(() => writeSliceWithArchiveProjection(slice, { crawlerKey: 'ch', jobs: [] }, {
+        dir: expiredDir, retiringRoutes: [row], visible: [], projectRow: plan.projectArchiveRow,
+      })).toThrow('injected active write failure');
+    } finally {
+      spy.mockRestore();
+    }
+    expect(readFileSync(slice, 'utf8')).toBe(activeBytes);
+    expect(readFileSync(archived, 'utf8')).toBe(archivedBytes);
   });
 
   it('keeps archive attribution authoritative while retaining routes cached in the aggregate', () => {

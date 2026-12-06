@@ -1336,7 +1336,7 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
  * fails, restore the archive files the transaction touched.
  */
 export function writeSliceWithArchiveProjection(file, payload, {
-  housekeepingProof, retiringRoutes, visible, projectRow, dir,
+  housekeepingProof = null, retiringRoutes, visible, projectRow, dir = DEFAULT_EXPIRED_SLICES_DIR,
 }) {
   const archiveJournal = new Map();
   try {

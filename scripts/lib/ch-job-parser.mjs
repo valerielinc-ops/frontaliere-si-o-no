@@ -102,8 +102,8 @@ export function reconcileTalentEmployerEvidence(existingJobs, freshJobs, evidenc
     retiredSourceProof,
     projectArchiveRow(row) {
       const id = rowPostingId(row);
-      if (!id) return row;
-      const verified = evidence.get(id)?.employer;
+      if (!id && row.employerAttribution == null && !isChJob(row)) return row;
+      const verified = id ? evidence.get(id)?.employer : '';
       const company = verified || (row.employerAttribution === 'verified' ? row.company : '');
       const { companySlug, companyWebsite, companyDomain, companyLogoUrl, ...archive } = row;
       return {
@@ -347,6 +347,7 @@ export async function fetchAllChJobs({ existingJobs, ...runtime } = {}) {
     + `${plan.jobs.filter((job) => job.employerAttributionHold).length} held: employer unverified.`);
   return Object.assign(copySpecFetchMetadata(plan.jobs, listings), {
     retiredSourceProof: plan.retiredSourceProof,
+    observedJobs: jobs,
     projectArchiveRow: plan.projectArchiveRow,
   });
 }
