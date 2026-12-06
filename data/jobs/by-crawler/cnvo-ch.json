@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cnvo-ch",
-  "assembledAt": "2026-12-05T22:09:43.715Z",
-  "runId": "47571162231",
+  "assembledAt": "2026-12-06T21:17:58.363Z",
+  "runId": "47702244392",
   "jobs": [
     {
       "id": "cnvo-ch-331408950081",
@@ -34,7 +34,7 @@
       "url": "https://www.cnvo.ch/offres-demploi",
       "source": "CNVO SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:09:37.489Z",
+      "crawledAt": "2026-12-06T21:17:52.373Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -104,7 +104,7 @@
         "checkedAt": "2026-11-16T15:23:20.848Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-13T22:09:37.489Z",
+      "validThrough": "2027-02-14T21:17:52.373Z",
       "validThroughSource": "last-observed-window"
     }
   ]

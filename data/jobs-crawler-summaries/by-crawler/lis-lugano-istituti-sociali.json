@@ -1,20 +1,20 @@
 {
   "key": "lis-lugano-istituti-sociali",
   "label": "LIS",
-  "generatedAt": "2026-12-05T22:13:17.581Z",
+  "generatedAt": "2026-12-06T21:18:09.367Z",
   "total": 14,
   "discovered": 14,
   "parsed": 14,
   "lastFetchOutcome": "ok",
   "abortKind": null,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 4,
   "removedCount": 0,
-  "unchangedCount": 11,
-  "durationMs": 83213,
-  "avgDurationMs": 83213,
+  "unchangedCount": 10,
+  "durationMs": 77545,
+  "avgDurationMs": 77545,
   "durationHistory": [
-    83213
+    77545
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -39,7 +39,7 @@
       "salaryMax": 86305,
       "salaryCurrency": "CHF",
       "salaryClass": "12",
-      "crawledAt": "2026-12-05T22:11:49.880Z",
+      "crawledAt": "2026-12-06T21:16:46.640Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -91,7 +91,7 @@
       "salaryMax": 102575,
       "salaryCurrency": "CHF",
       "salaryClass": "15",
-      "crawledAt": "2026-12-05T22:11:48.675Z",
+      "crawledAt": "2026-12-06T21:16:45.457Z",
       "currency": "CHF",
       "salaryExtraction": {
         "strategyVersion": "lis_salary_v2",
@@ -135,7 +135,7 @@
       "country": "CH",
       "postalCode": "6963",
       "streetAddress": "Via alla Bozzoreda 15",
-      "crawledAt": "2026-12-05T22:11:40.233Z",
+      "crawledAt": "2026-12-06T21:16:37.086Z",
       "datePosted": "2026-11-20",
       "postedDate": "2026-11-20",
       "postingDateSource": "reported",
@@ -173,6 +173,57 @@
         "translation": 25,
         "completeness": 25
       }
+    },
+    {
+      "title": "Caposezione Risorse Umane",
+      "company": "LIS – Lugano Istituti Sociali",
+      "companyKey": "lis-lugano-istituti-sociali",
+      "companyDomain": "lugano-lis.ch",
+      "url": "https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=51-caposezione-risorse-umane-pregassona&language=it",
+      "slug": "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona",
+      "location": "Pregassona",
+      "canton": "TI",
+      "country": "CH",
+      "postalCode": "6963",
+      "streetAddress": "Via alla Bozzoreda 15",
+      "crawledAt": "2026-12-06T21:16:35.863Z",
+      "datePosted": "2026-11-26",
+      "postedDate": "2026-11-26",
+      "postingDateSource": "reported",
+      "validThrough": "2026-12-20T23:59:59.999Z",
+      "sector": "Ospedaliero/Medicale/Sanitario/Educativo",
+      "role": "Medicina/Sanità",
+      "source": "arca24",
+      "salaryMin": 115340,
+      "salaryMax": 136102,
+      "salaryCurrency": "CHF",
+      "salaryClass": "19",
+      "sourceLang": "it",
+      "currency": "CHF",
+      "salaryExtraction": {
+        "strategyVersion": "lis_salary_v2",
+        "textHash": "9ec59d27657d806ea681",
+        "source": "lis_regex_text",
+        "confidence": 0.98,
+        "extractedAt": "2026-11-27T09:24:29.332Z"
+      },
+      "id": "lis-lugano-istituti-sociali-cb9620d95274",
+      "salarySource": "reported",
+      "addressLocality": "Pregassona",
+      "addressRegion": "TI",
+      "employmentType": "FULL_TIME",
+      "applyUrl": "https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=51-caposezione-risorse-umane-pregassona&language=it",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-11-27T09:23:15.074Z",
+      "sourceIdentity": "url:https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=51-caposezione-risorse-umane-pregassona&language=it",
+      "_qualityScore": 99,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 25
+      }
     }
   ],
   "removedJobs": [],
@@ -198,7 +249,7 @@
       "salaryMax": 67725,
       "salaryCurrency": "CHF",
       "salaryClass": "7",
-      "crawledAt": "2026-12-05T22:11:54.726Z",
+      "crawledAt": "2026-12-06T21:16:51.436Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -250,7 +301,7 @@
       "salaryMax": 77502,
       "salaryCurrency": "CHF",
       "salaryClass": "10",
-      "crawledAt": "2026-12-05T22:11:53.526Z",
+      "crawledAt": "2026-12-06T21:16:50.233Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -302,7 +353,7 @@
       "salaryMax": 86305,
       "salaryCurrency": "CHF",
       "salaryClass": "12",
-      "crawledAt": "2026-12-05T22:11:52.306Z",
+      "crawledAt": "2026-12-06T21:16:49.055Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -354,7 +405,7 @@
       "salaryMax": 97199,
       "salaryCurrency": "CHF",
       "salaryClass": "14",
-      "crawledAt": "2026-12-05T22:11:51.074Z",
+      "crawledAt": "2026-12-06T21:16:47.843Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -406,7 +457,7 @@
       "salaryMax": 102575,
       "salaryCurrency": "CHF",
       "salaryClass": "15",
-      "crawledAt": "2026-12-05T22:11:47.458Z",
+      "crawledAt": "2026-12-06T21:16:44.252Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -458,7 +509,7 @@
       "salaryMax": 97199,
       "salaryCurrency": "CHF",
       "salaryClass": "14",
-      "crawledAt": "2026-12-05T22:11:46.275Z",
+      "crawledAt": "2026-12-06T21:16:43.033Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -510,7 +561,7 @@
       "salaryMax": 67725,
       "salaryCurrency": "CHF",
       "salaryClass": "7",
-      "crawledAt": "2026-12-05T22:11:45.058Z",
+      "crawledAt": "2026-12-06T21:16:41.856Z",
       "currency": "CHF",
       "salaryExtraction": {
         "strategyVersion": "lis_salary_v2",
@@ -562,7 +613,7 @@
       "salaryMax": 77502,
       "salaryCurrency": "CHF",
       "salaryClass": "10",
-      "crawledAt": "2026-12-05T22:11:43.836Z",
+      "crawledAt": "2026-12-06T21:16:40.660Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -614,7 +665,7 @@
       "salaryMax": 86305,
       "salaryCurrency": "CHF",
       "salaryClass": "12",
-      "crawledAt": "2026-12-05T22:11:42.650Z",
+      "crawledAt": "2026-12-06T21:16:39.447Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -666,7 +717,7 @@
       "salaryMax": 102575,
       "salaryCurrency": "CHF",
       "salaryClass": "15",
-      "crawledAt": "2026-12-05T22:11:41.442Z",
+      "crawledAt": "2026-12-06T21:16:38.261Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -696,58 +747,7 @@
         "translation": 25,
         "completeness": 25
       }
-    },
-    {
-      "title": "Caposezione Risorse Umane",
-      "company": "LIS – Lugano Istituti Sociali",
-      "companyKey": "lis-lugano-istituti-sociali",
-      "companyDomain": "lugano-lis.ch",
-      "url": "https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=51-caposezione-risorse-umane-pregassona&language=it",
-      "slug": "caposezione-risorse-umane-lis-lugano-istituti-sociali-pregassona",
-      "location": "Pregassona",
-      "canton": "TI",
-      "country": "CH",
-      "postalCode": "6963",
-      "streetAddress": "Via alla Bozzoreda 15",
-      "crawledAt": "2026-12-05T22:11:39.037Z",
-      "datePosted": "2026-11-27",
-      "postedDate": "2026-11-27",
-      "postingDateSource": "reported",
-      "validThrough": "2026-12-20T23:59:59.999Z",
-      "sector": "Ospedaliero/Medicale/Sanitario/Educativo",
-      "role": "Medicina/Sanità",
-      "source": "arca24",
-      "salaryMin": 115340,
-      "salaryMax": 136102,
-      "salaryCurrency": "CHF",
-      "salaryClass": "19",
-      "sourceLang": "it",
-      "currency": "CHF",
-      "salaryExtraction": {
-        "strategyVersion": "lis_salary_v2",
-        "textHash": "9ec59d27657d806ea681",
-        "source": "lis_regex_text",
-        "confidence": 0.98,
-        "extractedAt": "2026-11-27T09:24:29.332Z"
-      },
-      "id": "lis-lugano-istituti-sociali-cb9620d95274",
-      "salarySource": "reported",
-      "addressLocality": "Pregassona",
-      "addressRegion": "TI",
-      "employmentType": "FULL_TIME",
-      "applyUrl": "https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=51-caposezione-risorse-umane-pregassona&language=it",
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-11-27T09:23:15.074Z",
-      "sourceIdentity": "url:https://lavoraconnoi.lugano-lis.ch/job/view-job.php?id=51-caposezione-risorse-umane-pregassona&language=it",
-      "_qualityScore": 99,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 25
-      }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }

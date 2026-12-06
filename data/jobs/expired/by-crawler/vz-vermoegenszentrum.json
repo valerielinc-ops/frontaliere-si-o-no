@@ -159,7 +159,8 @@
       ],
       "fr": [
         "bankeinstieg-nach-matura-bem-praktikum-ab-august-2027-vz-vermoegenszentrum-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -577,10 +578,12 @@
         "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug"
       ],
       "en": [
-        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch"
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch",
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug-09ec4188"
       ],
       "de": [
-        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug"
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug",
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch-0e0b6230"
       ]
     },
     "postalCode": "6300",
@@ -758,7 +761,10 @@
       "junior-consultant-independent-asset-advice-vz-vermogenszentrum-wil-sankt-gallen",
       "consultant-junior-conseil-en-patrimoine-independant-vz-vermogenszentrum-basel-basel-stadt",
       "consultant-junior-conseil-en-actifs-independants-vz-vermogenszentrum-wil-sankt-gallen",
-      "junior-consultant-unabhangige-vermogensberatung-vz-vermogenszentrum-basel"
+      "junior-consultant-unabhangige-vermogensberatung-vz-vermogenszentrum-basel",
+      "junior-consultant-unabhangige-vermogensberatung-vz-vermogenszentrum-liestal",
+      "junior-consultant-independent-asset-advice-vz-vermogenszentrum-liestal-basel-landschaft",
+      "consultant-junior-conseil-en-actifs-independants-vz-vermogenszentrum-liestal-basel-landschaft"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -767,12 +773,14 @@
         "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch-n2hd05",
         "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch-hms8cf",
         "junior-consultant-unabhangige-vermogensberatung-vz-vermogenszentrum-basel",
-        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
+        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+        "junior-consultant-unabhangige-vermogensberatung-vz-vermogenszentrum-liestal"
       ],
       "en": [
         "junior-consultant-independent-wealth-advice-vz-vermogenszentrum-basel-basel-stadt",
         "junior-consultant-independent-asset-advice-vz-vermogenszentrum-wil-sankt-gallen",
-        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
+        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+        "junior-consultant-independent-asset-advice-vz-vermogenszentrum-liestal-basel-landschaft"
       ],
       "de": [
         "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch-hms8cf",
@@ -782,7 +790,8 @@
       "fr": [
         "consultant-junior-conseil-en-patrimoine-independant-vz-vermogenszentrum-basel-basel-stadt",
         "consultant-junior-conseil-en-actifs-independants-vz-vermogenszentrum-wil-sankt-gallen",
-        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch"
+        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch",
+        "consultant-junior-conseil-en-actifs-independants-vz-vermogenszentrum-liestal-basel-landschaft"
       ]
     },
     "postalCode": "6300",
@@ -837,11 +846,13 @@
         "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch-n2hd05": "ZG",
         "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch-hms8cf": "ZG",
         "junior-consultant-unabhangige-vermogensberatung-vz-vermogenszentrum-basel": "ZG",
-        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch": "ZG"
+        "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch": "ZG",
+        "junior-consultant-unabhangige-vermogensberatung-vz-vermogenszentrum-liestal": "BL"
       },
       "en": {
         "junior-consultant-independent-wealth-advice-vz-vermogenszentrum-basel-basel-stadt": "ZG",
-        "junior-consultant-independent-asset-advice-vz-vermogenszentrum-wil-sankt-gallen": "ZG"
+        "junior-consultant-independent-asset-advice-vz-vermogenszentrum-wil-sankt-gallen": "ZG",
+        "junior-consultant-independent-asset-advice-vz-vermogenszentrum-liestal-basel-landschaft": "BL"
       },
       "de": {
         "junior-consultant-unabhangige-vermogensberatung-vz-vermoegenszentrum-ch-hms8cf": "ZG",
@@ -850,7 +861,8 @@
       },
       "fr": {
         "consultant-junior-conseil-en-patrimoine-independant-vz-vermogenszentrum-basel-basel-stadt": "ZG",
-        "consultant-junior-conseil-en-actifs-independants-vz-vermogenszentrum-wil-sankt-gallen": "ZG"
+        "consultant-junior-conseil-en-actifs-independants-vz-vermogenszentrum-wil-sankt-gallen": "ZG",
+        "consultant-junior-conseil-en-actifs-independants-vz-vermogenszentrum-liestal-basel-landschaft": "BL"
       }
     }
   },
