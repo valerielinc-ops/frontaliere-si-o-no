@@ -964,7 +964,10 @@ async function dateRegistered(locator, value) {
  * none has been in flight for UPLOAD_QUIET_MS — bounded, and a short pause on
  * a form that sends its files with the submit.
  */
-async function observeFileUpload(page, setFiles, { settleMs = UPLOAD_SETTLE_MS, quietMs = UPLOAD_QUIET_MS, now = Date.now, onSelection = () => {}, expectedNames = [] } = {}) {
+async function observeFileUpload(page, setFiles, {
+  settleMs = UPLOAD_SETTLE_MS, quietMs = UPLOAD_QUIET_MS, now = Date.now,
+  onSelection = () => {}, expectedNames = [], checkWidgetReceipt,
+} = {}) {
   const inFlight = new Set();
   const uploads = new Set();
   const failed = new Set();
@@ -1034,7 +1037,7 @@ async function observeFileUpload(page, setFiles, { settleMs = UPLOAD_SETTLE_MS, 
     while (now() < deadline) {
       await dismissOptionalAutofill(page);
       if (inFlight.size) quietSince = now();
-      else if (now() - quietSince >= quietMs) break;
+      else if (now() - quietSince >= quietMs && (failed.size || !checkWidgetReceipt || await checkWidgetReceipt() !== 'pending')) break;
       await page.waitForTimeout(150);
     }
   } finally {
@@ -1044,21 +1047,70 @@ async function observeFileUpload(page, setFiles, { settleMs = UPLOAD_SETTLE_MS, 
     page.off('response', received);
   }
   if (failed.size) throw new Error('upload_http_failed');
+  if (checkWidgetReceipt) {
+    const outcome = await checkWidgetReceipt();
+    if (outcome === 'rejected') throw new Error('upload_widget_rejected');
+    if (outcome !== 'accepted') throw new Error('upload_not_confirmed');
+    return { accepted: true };
+  }
   return { accepted: accepted.size > 0 };
 }
 
-export function chooseFiles(page, locator, paths, options = {}) {
-  return observeFileUpload(page, () => locator.setInputFiles(paths, { timeout: UPLOAD_INPUT_TIMEOUT_MS }), {
+async function readLbwpUpload(locator) {
+  if (typeof locator?.evaluate !== 'function') return null;
+  const state = await locator.evaluate((element) => {
+    const widget = element.closest?.('.lbwp-form .upload-field');
+    if (!widget || element.type !== 'file' || element.multiple) return null;
+    const container = element.closest('.default-container');
+    const fileInputs = widget.querySelectorAll('input[type="file"]');
+    const references = container?.querySelectorAll('input[type="hidden"][data-cfg-key]');
+    const states = container?.querySelectorAll('.upload-state-container');
+    if (fileInputs.length !== 1 || references?.length !== 1 || states?.length !== 1) {
+      return { slot: '', reference: '', uploaded: false, rejected: false };
+    }
+    const finished = !states[0].classList.contains('in-progress');
+    const uploaded = finished && widget.classList.contains('file-uploaded');
+    // LBWP writes the reset link when its response handler finishes, even for
+    // an application error. Only status=success adds .file-uploaded.
+    return {
+      slot: references[0].getAttribute('data-cfg-key') || '',
+      reference: references[0].value.trim(),
+      uploaded,
+      rejected: finished && !uploaded && Boolean(states[0].querySelector('.resetUpload')),
+    };
+  }, undefined, { timeout: ACTION_TIMEOUT_MS }).catch(() => null);
+  return typeof state?.slot === 'string' && typeof state.reference === 'string' && typeof state.uploaded === 'boolean' ? state : null;
+}
+
+async function chooseUploadControl(page, locator, setFiles, paths, options) {
+  const before = await readLbwpUpload(locator);
+  return observeFileUpload(page, async () => {
+    try {
+      await setFiles();
+    } catch (error) {
+      if (before) throw new Error('upload_selection_failed');
+      throw error;
+    }
+  }, {
     ...options,
     expectedNames: (Array.isArray(paths) ? paths : [paths]).map((file) => path.basename(file)),
+    ...(before ? { checkWidgetReceipt: async () => {
+      const current = await readLbwpUpload(locator);
+      if (!current?.slot || current.slot !== before.slot) return 'pending';
+      if (current?.uploaded && current.reference && current.reference !== before.reference) return 'accepted';
+      if (current?.rejected && (!before.rejected || current.reference !== before.reference)) return 'rejected';
+      return 'pending';
+    } } : {}),
   });
 }
 
-export function chooseChooserFiles(page, chooser, paths, options = {}) {
-  return observeFileUpload(page, () => chooser.setFiles(paths), {
-    ...options,
-    expectedNames: (Array.isArray(paths) ? paths : [paths]).map((file) => path.basename(file)),
-  });
+export function chooseFiles(page, locator, paths, options = {}) {
+  return chooseUploadControl(page, locator, () => locator.setInputFiles(paths, { timeout: UPLOAD_INPUT_TIMEOUT_MS }), paths, options);
+}
+
+export async function chooseChooserFiles(page, chooser, paths, options = {}) {
+  const input = await Promise.resolve().then(() => chooser.element()).catch(() => null);
+  return chooseUploadControl(page, input, () => chooser.setFiles(paths), paths, options);
 }
 
 /** The files a file input can actually accept from this document. */
@@ -1066,10 +1118,14 @@ function selectedUploadPaths(paths, multiple) {
   return paths.length > 1 && multiple ? paths : paths.slice(0, 1);
 }
 
-/** A successful upload response is a receipt even when a portal replaces the file input after upload. */
+/** Check the receipt for the selected control before proceeding with the form. */
 export async function uploadReceipt(page, locator, paths, { acceptedResponse = false, timeoutMs = 60_000 } = {}) {
   const names = paths.map((file) => path.basename(file));
   if (!names.length) return false;
+  const widget = await readLbwpUpload(locator);
+  // For LBWP, chooseUploadControl emits accepted only after the selected slot
+  // receives a fresh application-level receipt. Recheck that slot before submit.
+  if (widget) return acceptedResponse && names.length === 1 && widget.uploaded && Boolean(widget.slot && widget.reference);
   const requiresPortalReceipt = /workday/i.test(page.url());
   const deadline = Date.now() + timeoutMs;
   do {
