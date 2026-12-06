@@ -1,7 +1,7 @@
 {
   "crawlerKey": "weisse-arena",
-  "assembledAt": "2026-12-06T15:00:00.586Z",
-  "runId": "47571063164",
+  "assembledAt": "2026-12-06T21:20:27.608Z",
+  "runId": "47702130563",
   "jobs": [
     {
       "id": "weisse-arena-b9c99a08dc28",
@@ -34,7 +34,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4861&jobTitle=Hilfskoch%2FHilfsk%C3%B6chin",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:42:30.519Z",
+      "crawledAt": "2026-12-06T21:20:22.712Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:42:30.519Z",
+      "validThrough": "2027-01-05T21:20:22.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4857&jobTitle=Multimedia+Producer",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:42:30.519Z",
+      "crawledAt": "2026-12-06T21:20:22.712Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:42:30.519Z",
+      "validThrough": "2027-02-08T21:20:22.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4862&jobTitle=Agent+Hospitality+Services",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:42:30.518Z",
+      "crawledAt": "2026-12-06T21:20:22.711Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -256,7 +256,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:42:30.518Z",
+      "validThrough": "2027-03-02T21:20:22.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -265,7 +265,7 @@
       "slugByLocale": {
         "it": "portiere-notturno-weisse-arena-gruppe-laax",
         "en": "night-porter-weisse-arena-gruppe-laax",
-        "de": "nachtportier-weisse-arena-gruppe-laax",
+        "de": "nachtportier-weisse-arena-ch",
         "fr": "porteur-de-nuit-weisse-arena-gruppe-laax"
       },
       "company": "Weisse Arena Gruppe",
@@ -290,7 +290,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4865&jobTitle=Nachtportier",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:42:30.517Z",
+      "crawledAt": "2026-12-06T21:20:22.707Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -312,10 +312,10 @@
       "jobNumber": "WAG02615",
       "pensum": "60 - 80%",
       "contractLabel": "Saisonanstellung",
-      "previousSlugs": [
-        "nachtportier-weisse-arena-ch"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "nachtportier-weisse-arena-gruppe-laax"
+        ],
         "it": [
           "nachtportier-weisse-arena-ch"
         ],
@@ -324,11 +324,12 @@
         ],
         "fr": [
           "nachtportier-weisse-arena-ch"
-        ],
-        "de": [
-          "nachtportier-weisse-arena-ch"
         ]
       },
+      "previousSlugs": [
+        "nachtportier-weisse-arena-ch",
+        "nachtportier-weisse-arena-gruppe-laax"
+      ],
       "firstSeenAt": "2026-12-03T21:18:55.279Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -346,7 +347,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:42:30.517Z",
+      "validThrough": "2027-02-01T21:20:22.707Z",
       "validThroughSource": "last-observed-window"
     }
   ]

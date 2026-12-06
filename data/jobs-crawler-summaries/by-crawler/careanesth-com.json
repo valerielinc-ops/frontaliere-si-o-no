@@ -1,14 +1,11 @@
 {
-  "detailCandidates": 20,
-  "detailGone": 0,
-  "detailRejected": 1,
   "key": "careanesth-com",
   "label": "Careanesth AG",
-  "generatedAt": "2026-12-05T21:43:31.796Z",
+  "generatedAt": "2026-12-06T21:21:51.898Z",
   "total": 0,
   "discovered": 20,
   "parsed": 0,
-  "lastFetchOutcome": null,
+  "lastFetchOutcome": "filtered_empty",
   "fetchReceipt": {
     "specKey": "careanesth-com",
     "seedUrls": [
@@ -20,22 +17,6 @@
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/?mainDivision=acute&amp;profession%5B%5D=14926&amp;profession%5B%5D=7849&amp;profession%5B%5D=7851&amp;profession%5B%5D=7852&amp;profession%5B%5D=10252&amp;profession%5B%5D=7850&amp;profession%5B%5D=1092&amp;profession%5B%5D=1124&amp;profession%5B%5D=7853&amp;profession%5B%5D=10251&amp;profession%5B%5D=7855&amp;profession%5B%5D=14912&amp;division%5B%5D=1211&amp;division%5B%5D=1199&amp;division%5B%5D=1200&amp;division%5B%5D=1207&amp;division%"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/fachfrau-fachmann-gesundheit-efz-gesucht-952368/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-pflegefachperson-mit-imc-weiterbildung-gesucht-im-kanton-zuerich-und-in-der-ostschweiz-959783/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/lagerungspflege-958180/"
-      },
-      {
-        "status": 200,
-        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-experte-in-anaesthesiepflege-nds-hf-gesucht-fuer-basel-solothurn-und-bern-952362/"
       },
       {
         "status": 200,
@@ -100,6 +81,22 @@
       {
         "status": 200,
         "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-experte-in-intensivpflege-nds-hf-fuer-die-deutschschweiz-80-100-954854/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-pflegefachperson-mit-imc-weiterbildung-952377/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-experte-in-intensivpflege-nds-hf-gesucht-in-zuerich-und-in-der-ostschweiz-952349/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-pflegefachperson-mit-imc-weiterbildung-gesucht-im-kanton-zuerich-und-in-allen-kantonen-der-ostschweiz-952335/"
+      },
+      {
+        "status": 200,
+        "url": "https://careanesth.com/de/fuer-stellensuchende/stellen/dipl-op-pflegefachfrau-mann-toa-ota-fuer-die-deutschschweiz-80-100-954855/"
       }
     ],
     "listingTerminalStatus": 200,
@@ -108,19 +105,24 @@
     "fetchOutcome": null,
     "fetchDetail": null
   },
+  "authoritativeEmptySnapshot": false,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "no-jobs-parsed",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 23535,
+  "avgDurationMs": 23535,
+  "durationHistory": [
+    23535
+  ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
+  "earlyExit": false,
   "exitCode": 0,
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
