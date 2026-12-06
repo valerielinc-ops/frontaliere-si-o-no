@@ -87,6 +87,7 @@ const cLogo = (domain: string) => `https://logo.clearbit.com/${domain}`;
  * 4. Test: a grey globe from Google favicon is exactly 726 bytes at sz=128
  */
 export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
+ '4-b-ch': 'https://i0.wp.com/www.4-b.ch/wp-content/uploads/2021/04/cropped-4b-logo-schwarz-weiss-1.jpg?fit=192%2C192&',
  'a-group': '/images/brands/a-group.png',
  'a2nails-ch': 'https://a2nails.ch/favicon.ico',
  'aarreha-schinznach': cLogo('aarreha.ch'),
@@ -146,6 +147,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'berit-klinik': cLogo('beritklinik.ch'),
  'berner-klinik-montana': cLogo('bernerklinik.ch'),
  'berner-montage': '/images/brands/berner-montage.png',
+ 'bernertagesschulen-ch': 'https://bernertagesschulen.ch/wp-content/uploads/2023/03/VBT_Favicon-150x150.png',
  'bethesda-spital': cLogo('bethesda-spital.ch'),
  'bitfinex': '/images/brands/bitfinex.png',
  'bodmerfischer-ch': 'https://bodmerfischer.ch/wp-content/uploads/2024/01/cropped-Faficon_Bodmer_Fischer-192x192.jpg',
@@ -184,6 +186,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'citta-di-mendrisio': gFavicon('mendrisio.ch'),
  'claraspital': cLogo('claraspital.ch'),
  'clienia-ag': cLogo('clienia.ch'),
+ 'climeco-ch': 'https://climeco.ch/wp-content/uploads/2017/05/climecoIcon.png',
  'climeworks': cLogo('climeworks.com'),
  'clinica-hildebrand': cLogo('clinica-hildebrand.ch'),
  'clinica-holistica-engiadina': cLogo('clinica-holistica.ch'),
@@ -207,6 +210,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'convit-holding': 'https://convit.ch/images/convit-logo.png',
  'coop-ticino': gFavicon('coop.ch'),
  'coopers': '/images/brands/coopers.png',
+ 'corealis-consulting-ag': 'https://cdn.prod.website-files.com/6a8c67df014f88a892b4317e/6ac65a44d3a4dbb32108e6e9_Webclip_Corealis.png',
  'corner-banca': gFavicon('corner.ch'),
  'creditx-ch': 'https://creditx.ch/favicon.ico?favicon.0tapaohsdwvhp.ico',
  'crr-suva-sion': cLogo('crr-suva.ch'),
@@ -342,6 +346,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'ipw': cLogo('ipw.ch'),
  'jensen-ag': 'https://www.jensen.ch/_Resources/Static/Packages/Jensen.Components/Icons/favicon.svg',
  'jobdoor-ch': 'https://jobdoor.ch/wp-content/uploads/2022/04/jobdoor-fav-icon-150x150.png',
+ 'jobmatchpro-ch': 'https://jobmatchpro.ch/assets/img/favicon.png.webp?v=1789742862',
  'julius-baer': cLogo('juliusbaer.com'),
  'jumbo': '/images/brands/jumbo.png',
  'jysk': '/images/brands/jysk.png',
