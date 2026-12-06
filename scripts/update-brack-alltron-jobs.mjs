@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runStandardCrawlerPipeline } from './lib/crawler-template.mjs';
 import {
+  brackAlltronMatchKey,
   fetchAllBrackAlltronJobs,
   isBrackAlltronJob,
   isTrustedDomain,
@@ -23,6 +24,8 @@ runStandardCrawlerPipeline({
   fetchJobs: fetchAllBrackAlltronJobs,
   isCompanyJob: isBrackAlltronJob,
   isTrustedDomain,
+  matchKey: brackAlltronMatchKey,
+  preserveExistingSlugs: true,
   defaultSourceLang: 'de',
 }).catch((err) => {
   console.error(`❌ Brack.Alltron crawler failed: ${err?.message || err}`);
