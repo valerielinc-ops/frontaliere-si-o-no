@@ -11,11 +11,13 @@
  * section sidesteps it entirely by validating ids at runtime via REVERSE_SWISS.
  */
 import type { ArticleLocale } from '../engine/siteShell';
+/** See PartialArticleSlugs in routerBlogData.ts: `it` required, the other locales optional. */
+export type PartialArticleSlugs = { it: string } & Partial<Record<Exclude<ArticleLocale, 'it'>, string>>;
 // Colocated under packages/articles/content (issue #4881 Fase 6):
 // `ArticleLocale` (siteShell.ts) is identical to the site's `Locale`
 // union ('it'|'en'|'de'|'fr') — package-local alias, confinement.
 
-export const SWISS_SLUGS: Record<string, Record<ArticleLocale, string>> = {
+export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
   'costo-vita-svizzera-2026': {
     it: 'costo-vita-svizzera-2026',
     en: 'cost-of-living-switzerland-2026',
@@ -2963,7 +2965,10 @@ export const REVERSE_SWISS: Record<ArticleLocale, Record<string, string>> = (() 
   const result = { it: {}, en: {}, de: {}, fr: {} } as Record<ArticleLocale, Record<string, string>>;
   for (const [articleId, locSlugs] of Object.entries(SWISS_SLUGS)) {
     for (const locale of ['it', 'en', 'de', 'fr'] as ArticleLocale[]) {
-      result[locale][locSlugs[locale]] = articleId;
+      const slug = locSlugs[locale];
+      // Lingua non pubblicata: nessuna rotta inversa (mai la chiave «undefined»).
+      if (typeof slug !== 'string' || slug === '') continue;
+      result[locale][slug] = articleId;
     }
   }
   return result;

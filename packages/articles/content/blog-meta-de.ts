@@ -13787,6 +13787,9 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.ticino-deduzioni-figli-gennaio.title': 'Tessin streicht ab Januar die Kinderabzüge',
     'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno berichtet, dass der Kanton Tessin ab Januar die Kinderabzüge streicht; die Überschrift nennt weder das Jahr noch Beträge oder den betroffenen Personenkreis.',
     'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.visibilita-stipendi-fisco-2027.title': 'Gehälter von Grenzgängern ab 2027 für die Steuerbehörde einsehbar',
+    'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno titelt über die Einsehbarkeit der Gehälter von Grenzgängern für die Steuerbehörde ab 2027, doch die Schlagzeile präzisiert weder die zuständige Behörde noch die Modalitäten oder den betroffenen Personenkreis.',
+    'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaDe;

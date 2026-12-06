@@ -48924,6 +48924,16 @@ const RAW_ARTICLES_CHUNK_19: Article[] = [
  authorSlug: 'marco-ferrari',
  authorName: 'Marco Ferrari',
  },
+ {
+ id: 'visibilita-stipendi-fisco-2027',
+ category: 'fiscale',
+ date: '2026-12-06T13:42:53.443Z',
+ image: '/images/blog/article-aumenti-stipendi-frontalieri-2027.webp',
+ hasCalculator: true,
+ articleType: 'news',
+ authorSlug: 'marco-ferrari',
+ authorName: 'Marco Ferrari',
+ },
 ];
 
 const RAW_ARTICLES: Article[] = [
