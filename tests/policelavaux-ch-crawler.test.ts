@@ -162,8 +162,12 @@ describe('Police Lavaux authoritative listing evidence', () => {
     page().replace('</body></html>', ''),
     page('<script>loadOffers()</script>'),
     page().replace('</section>', '<a href="/emplois/offres-demploi/agent/">Agent</a></section>'),
+    page().replace('</main>', '<div class="accordion"><div class="accordion-item"><a href="/emplois/offres-demploi/agent/">Agent</a></div></div></main>'),
   ])('does not prove an occupied or incomplete container', (html) => {
     expect(hasVerifiedEmptyPoliceLavauxListing(html)).toBe(false);
+  });
+  it('accepts an unrelated empty accordion outside the listing section', () => {
+    expect(hasVerifiedEmptyPoliceLavauxListing(page().replace('</main>', '<div class="accordion">  </div></main>'))).toBe(true);
   });
   it('does not stamp an unsuccessful fetch, preserving the previous slice guard', async () => {
     source.status = 503; source.listings = [];

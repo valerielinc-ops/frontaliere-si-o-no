@@ -136,6 +136,11 @@ export function hasVerifiedEmptyPoliceLavauxListing(html) {
   collect(sections[0]);
   const accordions = descendants.filter((node) => node.tagName === 'div' && classes(node).includes('accordion'));
   if (accordions.length !== 1 || !accordions[0].sourceCodeLocation?.endTag) return false;
+  // Another populated accordion can contain offers outside the expected section.
+  // Empty unrelated accordions do not contradict the empty listing evidence.
+  if (nodes.some((node) => node !== accordions[0] && node.tagName
+    && classes(node).includes('accordion')
+    && (node.childNodes || []).some((child) => child.nodeName === '#text' ? child.value.trim() : child.tagName))) return false;
   if (descendants.some((node) => node.nodeName === '#text' ? node.value.trim() :
     node.tagName && !['section', 'div', 'h4'].includes(node.tagName))) return false;
   return accordions[0].childNodes.every((node) => node.nodeName === '#text' && !node.value.trim());
