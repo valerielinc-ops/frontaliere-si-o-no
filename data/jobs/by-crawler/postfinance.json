@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postfinance",
-  "assembledAt": "2026-12-06T14:46:39.684Z",
-  "runId": "47572469125",
+  "assembledAt": "2026-12-06T21:46:58.663Z",
+  "runId": "47703720180",
   "jobs": [
     {
       "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkunden-Basel-Steinenberg/75211-de_DE",
@@ -42,8 +42,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:28.594Z",
-      "validThrough": "2027-02-16T22:20:28.594Z",
+      "crawledAt": "2026-12-06T21:46:51.645Z",
+      "validThrough": "2027-02-16T21:46:51.645Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -116,7 +116,7 @@
       "slugByLocale": {
         "it": "gestione-del-team-pianificazione-finanziaria-postfinance-bern",
         "en": "team-management-financial-planning-postfinance-bern",
-        "de": "teamleitung-finanzplanung-postfinance-bern",
+        "de": "teamleitung-finanzplanung-postfinance",
         "fr": "planification-financiere-de-la-gestion-de-l-equipe-postfinance-bern"
       },
       "sourceLang": "de",
@@ -129,8 +129,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:27.930Z",
-      "validThrough": "2027-02-21T22:20:27.930Z",
+      "crawledAt": "2026-12-06T21:46:51.003Z",
+      "validThrough": "2027-02-21T21:46:51.003Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -141,23 +141,24 @@
         "location": "Bern"
       },
       "id": "postfinance-d7aef0876caa",
-      "previousSlugs": [
-        "teamleitung-finanzplanung-postfinance"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "teamleitung-finanzplanung-postfinance-bern"
+        ],
         "it": [
           "teamleitung-finanzplanung-postfinance"
         ],
         "en": [
           "teamleitung-finanzplanung-postfinance"
         ],
-        "de": [
-          "teamleitung-finanzplanung-postfinance"
-        ],
         "fr": [
           "teamleitung-finanzplanung-postfinance"
         ]
       },
+      "previousSlugs": [
+        "teamleitung-finanzplanung-postfinance",
+        "teamleitung-finanzplanung-postfinance-bern"
+      ],
       "firstSeenAt": "2026-11-23T09:52:04.992Z",
       "salaryMin": 77500,
       "salaryMax": 118500,
@@ -219,8 +220,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:27.273Z",
-      "validThrough": "2027-02-21T22:20:27.273Z",
+      "crawledAt": "2026-12-06T21:46:50.358Z",
+      "validThrough": "2027-02-21T21:46:50.358Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -306,8 +307,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:26.627Z",
-      "validThrough": "2027-02-21T22:20:26.627Z",
+      "crawledAt": "2026-12-06T21:46:49.720Z",
+      "validThrough": "2027-02-21T21:46:49.720Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -393,8 +394,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:25.978Z",
-      "validThrough": "2027-02-21T22:20:25.978Z",
+      "crawledAt": "2026-12-06T21:46:49.061Z",
+      "validThrough": "2027-02-21T21:46:49.061Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -482,8 +483,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:25.313Z",
-      "validThrough": "2027-02-21T22:20:25.313Z",
+      "crawledAt": "2026-12-06T21:46:48.411Z",
+      "validThrough": "2027-02-21T21:46:48.411Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -562,7 +563,7 @@
       "slugByLocale": {
         "it": "proprietario-dell-architettura-m-f-d-postfinance-bern",
         "en": "architecture-owner-m-f-d-postfinance-bern",
-        "de": "architecture-owner-w-m-d-postfinance-bern",
+        "de": "architecture-owner-w-m-d-postfinance",
         "fr": "proprietaire-de-l-architecture-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
@@ -575,8 +576,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:24.663Z",
-      "validThrough": "2027-02-21T22:20:24.663Z",
+      "crawledAt": "2026-12-06T21:46:47.752Z",
+      "validThrough": "2027-02-21T21:46:47.752Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -587,10 +588,10 @@
         "location": "Bern"
       },
       "id": "postfinance-db3ae37bd0a1",
-      "previousSlugs": [
-        "architecture-owner-w-m-d-postfinance"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "architecture-owner-w-m-d-postfinance-bern"
+        ],
         "it": [
           "architecture-owner-w-m-d-postfinance"
         ],
@@ -599,11 +600,12 @@
         ],
         "fr": [
           "architecture-owner-w-m-d-postfinance"
-        ],
-        "de": [
-          "architecture-owner-w-m-d-postfinance"
         ]
       },
+      "previousSlugs": [
+        "architecture-owner-w-m-d-postfinance",
+        "architecture-owner-w-m-d-postfinance-bern"
+      ],
       "firstSeenAt": "2026-11-23T09:51:59.547Z",
       "salaryMin": 73000,
       "salaryMax": 124500,
@@ -665,8 +667,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:24.005Z",
-      "validThrough": "2027-01-04T22:20:24.005Z",
+      "crawledAt": "2026-12-06T21:46:47.084Z",
+      "validThrough": "2027-01-05T21:46:47.084Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -746,8 +748,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:23.355Z",
-      "validThrough": "2027-02-21T22:20:23.355Z",
+      "crawledAt": "2026-12-06T21:46:46.427Z",
+      "validThrough": "2027-02-21T21:46:46.427Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -831,8 +833,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:22.703Z",
-      "validThrough": "2027-01-04T22:20:22.703Z",
+      "crawledAt": "2026-12-06T21:46:45.782Z",
+      "validThrough": "2027-01-05T21:46:45.782Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -907,7 +909,7 @@
       "slugByLocale": {
         "it": "consulente-clienti-privati-postfinance-stans",
         "en": "private-customer-advisor-postfinance-stans",
-        "de": "kundenberater-in-privatkunden-postfinance-stans",
+        "de": "kundenberater-in-privatkunden-postfinance",
         "fr": "conseiller-conseillere-clientele-privee-postfinance-stans"
       },
       "sourceLang": "de",
@@ -920,8 +922,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:22.041Z",
-      "validThrough": "2027-02-25T22:20:22.041Z",
+      "crawledAt": "2026-12-06T21:46:45.132Z",
+      "validThrough": "2027-02-25T21:46:45.132Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -932,11 +934,10 @@
         "location": "Stans"
       },
       "id": "postfinance-b876d6965970",
-      "previousSlugs": [
-        "kundenberater-in-privatkunden-postfinance",
-        "kundenberater-in-privatkunden-postfinance-stans"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "kundenberater-in-privatkunden-postfinance-stans"
+        ],
         "it": [
           "kundenberater-in-privatkunden-postfinance",
           "kundenberater-in-privatkunden-postfinance-stans"
@@ -944,13 +945,14 @@
         "en": [
           "kundenberater-in-privatkunden-postfinance-stans"
         ],
-        "de": [
-          "kundenberater-in-privatkunden-postfinance"
-        ],
         "fr": [
           "kundenberater-in-privatkunden-postfinance-stans"
         ]
       },
+      "previousSlugs": [
+        "kundenberater-in-privatkunden-postfinance",
+        "kundenberater-in-privatkunden-postfinance-stans"
+      ],
       "firstSeenAt": "2026-11-27T10:02:27.716Z",
       "salaryMin": 79000,
       "salaryMax": 121500,
@@ -1012,8 +1014,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:21.375Z",
-      "validThrough": "2027-02-25T22:20:21.375Z",
+      "crawledAt": "2026-12-06T21:46:44.456Z",
+      "validThrough": "2027-02-26T21:46:44.456Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1099,8 +1101,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:20.726Z",
-      "validThrough": "2027-02-03T22:20:20.726Z",
+      "crawledAt": "2026-12-06T21:46:43.808Z",
+      "validThrough": "2027-02-04T21:46:43.808Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1186,8 +1188,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:20.075Z",
-      "validThrough": "2027-02-25T22:20:20.075Z",
+      "crawledAt": "2026-12-06T21:46:43.155Z",
+      "validThrough": "2027-02-26T21:46:43.155Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1271,8 +1273,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:19.414Z",
-      "validThrough": "2027-02-25T22:20:19.414Z",
+      "crawledAt": "2026-12-06T21:46:42.499Z",
+      "validThrough": "2027-02-26T21:46:42.499Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1360,8 +1362,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:18.743Z",
-      "validThrough": "2027-03-02T22:20:18.743Z",
+      "crawledAt": "2026-12-06T21:46:41.861Z",
+      "validThrough": "2027-03-02T21:46:41.861Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1444,8 +1446,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:18.081Z",
-      "validThrough": "2027-01-04T22:20:18.081Z",
+      "crawledAt": "2026-12-06T21:46:41.205Z",
+      "validThrough": "2027-01-05T21:46:41.205Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1525,8 +1527,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:17.399Z",
-      "validThrough": "2027-03-02T22:20:17.399Z",
+      "crawledAt": "2026-12-06T21:46:40.564Z",
+      "validThrough": "2027-03-02T21:46:40.564Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1609,8 +1611,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:16.727Z",
-      "validThrough": "2027-03-02T22:20:16.727Z",
+      "crawledAt": "2026-12-06T21:46:39.910Z",
+      "validThrough": "2027-03-02T21:46:39.910Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1694,8 +1696,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:16.059Z",
-      "validThrough": "2027-03-02T22:20:16.059Z",
+      "crawledAt": "2026-12-06T21:46:39.239Z",
+      "validThrough": "2027-03-02T21:46:39.239Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1781,8 +1783,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:15.389Z",
-      "validThrough": "2027-03-02T22:20:15.389Z",
+      "crawledAt": "2026-12-06T21:46:38.586Z",
+      "validThrough": "2027-03-02T21:46:38.586Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1855,7 +1857,7 @@
       "slugByLocale": {
         "it": "consulente-alla-clientela-postfinance-corner-postfinance-baden",
         "en": "customer-advisor-postfinance-corner-postfinance-baden",
-        "de": "kundenberater-in-postfinance-corner-postfinance-baden",
+        "de": "kundenberater-in-postfinance-corner-postfinance",
         "fr": "conseiller-ere-a-la-clientele-postfinance-corner-postfinance-baden"
       },
       "sourceLang": "de",
@@ -1868,8 +1870,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:14.723Z",
-      "validThrough": "2027-02-03T22:20:14.723Z",
+      "crawledAt": "2026-12-06T21:46:37.922Z",
+      "validThrough": "2027-02-04T21:46:37.922Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -1880,11 +1882,10 @@
         "location": "Baden"
       },
       "id": "postfinance-50df3386614a",
-      "previousSlugs": [
-        "kundenberater-in-postfinance-corner-postfinance",
-        "kundenberater-in-postfinance-corner-postfinance-baden"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "kundenberater-in-postfinance-corner-postfinance-baden"
+        ],
         "it": [
           "kundenberater-in-postfinance-corner-postfinance",
           "kundenberater-in-postfinance-corner-postfinance-baden"
@@ -1892,13 +1893,14 @@
         "en": [
           "kundenberater-in-postfinance-corner-postfinance-baden"
         ],
-        "de": [
-          "kundenberater-in-postfinance-corner-postfinance"
-        ],
         "fr": [
           "kundenberater-in-postfinance-corner-postfinance-baden"
         ]
       },
+      "previousSlugs": [
+        "kundenberater-in-postfinance-corner-postfinance",
+        "kundenberater-in-postfinance-corner-postfinance-baden"
+      ],
       "firstSeenAt": "2026-11-05T21:49:38.040Z",
       "salaryMin": 74000,
       "salaryMax": 113500,
@@ -1960,7 +1962,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:14.051Z",
+      "crawledAt": "2026-12-06T21:46:37.283Z",
       "validThrough": "2027-01-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -2041,8 +2043,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:13.399Z",
-      "validThrough": "2027-03-03T22:20:13.399Z",
+      "crawledAt": "2026-12-06T21:46:36.619Z",
+      "validThrough": "2027-03-03T21:46:36.619Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -2126,8 +2128,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:12.743Z",
-      "validThrough": "2027-03-03T22:20:12.743Z",
+      "crawledAt": "2026-12-06T21:46:35.970Z",
+      "validThrough": "2027-03-03T21:46:35.970Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -2200,7 +2202,7 @@
       "slugByLocale": {
         "it": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
         "en": "corporate-account-manager-postfinance-zurich-oerlikon",
-        "de": "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon",
+        "de": "accountmanager-in-firmenkunden-postfinance",
         "fr": "gestionnaire-de-comptes-clients-entreprises-postfinance-zurich-oerlikon"
       },
       "sourceLang": "de",
@@ -2213,8 +2215,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:12.034Z",
-      "validThrough": "2027-03-03T22:20:12.034Z",
+      "crawledAt": "2026-12-06T21:46:35.292Z",
+      "validThrough": "2027-03-03T21:46:35.292Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -2225,10 +2227,10 @@
         "location": "Zürich-Oerlikon"
       },
       "id": "postfinance-057b318c04d5",
-      "previousSlugs": [
-        "accountmanager-in-firmenkunden-postfinance"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
+        ],
         "it": [
           "accountmanager-in-firmenkunden-postfinance"
         ],
@@ -2237,11 +2239,12 @@
         ],
         "fr": [
           "accountmanager-in-firmenkunden-postfinance"
-        ],
-        "de": [
-          "accountmanager-in-firmenkunden-postfinance"
         ]
       },
+      "previousSlugs": [
+        "accountmanager-in-firmenkunden-postfinance",
+        "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
+      ],
       "firstSeenAt": "2026-12-03T21:40:53.772Z",
       "salaryMin": 117000,
       "salaryMax": 180000,
@@ -2303,7 +2306,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-05T22:20:11.374Z",
+      "crawledAt": "2026-12-06T21:46:34.648Z",
       "validThrough": "2027-01-01T00:00:00.000Z",
       "source": "postfinance-careers-crawler",
       "employmentType": "FULL_TIME",
@@ -2352,95 +2355,6 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source"
-    },
-    {
-      "url": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkundinnen/75142-de_DE",
-      "applyUrl": "https://jobs.postfinance.ch/job/Kundenberaterin-Privatkundinnen/75142-de_DE",
-      "title": "Kundenberater:in Privatkund:innen",
-      "company": "PostFinance",
-      "companyKey": "postfinance",
-      "location": "Zug",
-      "canton": "ZG",
-      "country": "CH",
-      "description": "Bei PostFinance stehen unsere Kund:innen im Mittelpunkt. Als Kundenberater:in weisst du, was Menschen rund um Finanzfragen wirklich brauchen. Du begleitest sie mit einer kompetenten Beratung auf Augenhöhe - ob digital, am Telefon oder vor Ort. Du wirst Teil eines dynamischen und ambitionierten Teams, das über umfassende Erfahrung im Finanz- und Versicherungsbereich verfügt. Gemeinsam gestalten wir die Zukunft der Beratung: persönlich, relevant und mit Wirkung.\n\nDas kannst du bewirken\n\n- Du übernimmst Verantwortung für dein eigenes Kundenportefeuille, indem du dieses ausbaust und die Kundenbeziehungen pflegst.\n\n- Du führst ganzheitliche Beratungsgespräche rund um die Teilmärkte Zahlen und Sparen, Anlegen, Vorsorgen sowie Finanzieren.\n\n- Du vereinbarst Kundentermine und gestaltest deinen Alltag mit grosser Autonomie.\n\n- Du bringst deine Ideen ein und erreichst gemeinsam mit dem Team ambitionierte Ziele.\n\n- Du entwickelst dein Wissen gezielt weiter, insbesondere in den Themen Anlegen, Vorsorgen und Finanzieren, und teilst dein Know-how aktiv im Team.\n\nDas bringst du mit\n\n- Erfahrung in der Vorsorge- und Anlageberatung sowie Begeisterung für Finanzthemen\n\n- Ein offenes, empathisches Auftreten, das Vertrauen schafft und Kund:innen ins Zentrum stellt\n\n- Motivierte, zuverlässige und selbstständige Persönlichkeit mit Macher-Mindset\n\n- Sehr gute Deutschkenntnisse, weitere Sprachen sind ein Vorteil",
-      "descriptionByLocale": {
-        "it": "A PostFinance, i nostri clienti sono al centro. Come consulente del cliente: sai di cosa le persone hanno veramente bisogno per questioni finanziarie. Li accompagni con consigli competenti a livello degli occhi - sia digitale, al telefono o in loco. Diventerai parte di un team dinamico e ambizioso con una vasta esperienza finanziaria e assicurativa. Insieme formiamo il futuro della consulenza: personalmente, pertinentemente e con effetto.\n\nPuoi farlo.\n\n- Si assume la responsabilità del proprio portafoglio clienti ampliandolo e mantenendo le relazioni con i clienti.\n\n- Condurrai consultazioni olistiche intorno ai sottomercati di numeri e risparmi, investimenti, pensioni e finanziamenti.\n\n- Conciliate gli appuntamenti dei clienti e modellate la vostra vita quotidiana con grande autonomia.\n\n- Contribuisci le tue idee e ottieni obiettivi ambiziosi insieme alla squadra.\n\n- Sviluppi le tue conoscenze in modo mirato, soprattutto nei temi di investimento, provisioning e finanziamento, e condividi attivamente il tuo know-how nel team.\n\nLo porti con te.\n\n- Esperienza nella consulenza per la pensione e gli investimenti e l'entusiasmo per gli argomenti finanziari\n\n- Un aspetto aperto, empatico che crea fiducia e si concentra sui clienti\n\n- Personalità motivata, affidabile e indipendente con Macher-Mindset\n\n- Conoscenza molto buona del tedesco, altre lingue sono un vantaggio",
-        "en": "At PostFinance, our customers are the focus. As a customer advisor: you know what people really need around financial issues. You accompany them with competent advice at eye level - whether digital, on the phone or on site. You will become part of a dynamic and ambitious team with extensive financial and insurance experience. Together we shape the future of consulting: personally, relevantly and with effect.\n\nYou can do that.\n\n- You take responsibility for your own customer portfolio by expanding it and maintaining customer relationships.\n\n- You will conduct holistic consultations around the submarkets of numbers and savings, investing, pensions and financing.\n\n- You reconcile customer appointments and shape your everyday life with great autonomy.\n\n- You contribute your ideas and achieve ambitious goals together with the team.\n\n- You develop your knowledge in a targeted way, especially in the topics of investing, provisioning and financing, and actively share your know-how in the team.\n\nYou bring that with you\n\n- Experience in pension and investment advice as well as enthusiasm for financial topics\n\n- An open, empathetic appearance that creates trust and focuses on customers\n\n- Motivated, reliable and independent personality with Macher-Mindset\n\n- Very good knowledge of German, other languages are an advantage",
-        "de": "Bei PostFinance stehen unsere Kund:innen im Mittelpunkt. Als Kundenberater:in weisst du, was Menschen rund um Finanzfragen wirklich brauchen. Du begleitest sie mit einer kompetenten Beratung auf Augenhöhe - ob digital, am Telefon oder vor Ort. Du wirst Teil eines dynamischen und ambitionierten Teams, das über umfassende Erfahrung im Finanz- und Versicherungsbereich verfügt. Gemeinsam gestalten wir die Zukunft der Beratung: persönlich, relevant und mit Wirkung.\n\nDas kannst du bewirken\n\n- Du übernimmst Verantwortung für dein eigenes Kundenportefeuille, indem du dieses ausbaust und die Kundenbeziehungen pflegst.\n\n- Du führst ganzheitliche Beratungsgespräche rund um die Teilmärkte Zahlen und Sparen, Anlegen, Vorsorgen sowie Finanzieren.\n\n- Du vereinbarst Kundentermine und gestaltest deinen Alltag mit grosser Autonomie.\n\n- Du bringst deine Ideen ein und erreichst gemeinsam mit dem Team ambitionierte Ziele.\n\n- Du entwickelst dein Wissen gezielt weiter, insbesondere in den Themen Anlegen, Vorsorgen und Finanzieren, und teilst dein Know-how aktiv im Team.\n\nDas bringst du mit\n\n- Erfahrung in der Vorsorge- und Anlageberatung sowie Begeisterung für Finanzthemen\n\n- Ein offenes, empathisches Auftreten, das Vertrauen schafft und Kund:innen ins Zentrum stellt\n\n- Motivierte, zuverlässige und selbstständige Persönlichkeit mit Macher-Mindset\n\n- Sehr gute Deutschkenntnisse, weitere Sprachen sind ein Vorteil",
-        "fr": "Chez PostFinance, nos clients sont au centre des préoccupations. En tant que conseiller client: vous savez ce dont les gens ont vraiment besoin autour des questions financières. Vous les accompagnez avec des conseils compétents au niveau des yeux - qu'ils soient numériques, au téléphone ou sur place. Vous ferez partie d'une équipe dynamique et ambitieuse avec une vaste expérience financière et d'assurance. Ensemble, nous façonnons l'avenir de la consultation : personnellement, pertinentement et avec effet.\n\nTu peux le faire.\n\n- Vous assumez la responsabilité de votre propre portefeuille de clients en l'élargissant et en maintenant des relations avec la clientèle.\n\n- Vous organiserez des consultations holistiques sur les sous-marchés du nombre et de l'épargne, de l'investissement, des pensions et du financement.\n\n- Vous conciliez les rendez-vous clients et façonnez votre vie quotidienne avec une grande autonomie.\n\n- Vous apportez vos idées et atteindre des objectifs ambitieux avec l'équipe.\n\n- Vous développez vos connaissances de manière ciblée, en particulier dans les domaines de l'investissement, de l'approvisionnement et du financement, et partagez activement votre savoir-faire dans l'équipe.\n\nApporte ça avec toi.\n\n- Expérience en matière de conseils en matière de retraite et d'investissement et enthousiasme pour les sujets financiers\n\n- Une apparence ouverte et empathique qui crée la confiance et se concentre sur les clients\n\n- Personnalité motivée, fiable et indépendante avec Macher-Mindset\n\n- Très bonne connaissance de l'allemand, d'autres langues sont un avantage"
-      },
-      "titleByLocale": {
-        "it": "Consulente alla clientela privata",
-        "en": "Customer advisor private customers",
-        "de": "Kundenberater:in Privatkund:innen",
-        "fr": "Conseiller·ère à la clientèle privée"
-      },
-      "slug": "consulente-alla-clientela-privata-postfinance-zug",
-      "slugByLocale": {
-        "it": "consulente-alla-clientela-privata-postfinance-zug",
-        "en": "customer-advisor-private-customers-postfinance-zug",
-        "de": "kundenberater-in-privatkund-innen-postfinance",
-        "fr": "conseiller-ere-a-la-clientele-privee-postfinance-zug"
-      },
-      "sourceLang": "de",
-      "department": [
-        "Verkauf und Kundenberatung"
-      ],
-      "category": [
-        "Verkauf und Kundenberatung"
-      ],
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-04T21:58:48.531Z",
-      "validThrough": "2027-02-03T21:58:48.531Z",
-      "source": "postfinance-careers-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "",
-      "sector": "Consulenza",
-      "workload": "80-100%",
-      "_targetScope": {
-        "canton": "ZG",
-        "location": "Zug"
-      },
-      "id": "postfinance-afbcc97d744e",
-      "previousSlugs": [
-        "kundenberater-in-privatkund-innen-postfinance"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kundenberater-in-privatkund-innen-postfinance"
-        ],
-        "en": [
-          "kundenberater-in-privatkund-innen-postfinance"
-        ],
-        "fr": [
-          "kundenberater-in-privatkund-innen-postfinance"
-        ]
-      },
-      "firstSeenAt": "2026-11-05T21:49:43.241Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "6300",
-      "addressLocality": "Zug",
-      "addressRegion": "ZG",
-      "streetAddress": "Zug",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:20:28.608Z"
     }
   ]
 }

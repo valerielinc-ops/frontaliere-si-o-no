@@ -1,7 +1,7 @@
 {
   "key": "christinavassalli",
   "label": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät",
-  "generatedAt": "2026-12-05T22:15:47.082Z",
+  "generatedAt": "2026-12-06T21:41:08.411Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -43,18 +43,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 5354,
-  "avgDurationMs": 5354,
+  "unchangedCount": 0,
+  "durationMs": 5493,
+  "avgDurationMs": 5493,
   "durationHistory": [
-    5354
+    5493
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "christinavassalli-071b4a3c9bc3",
       "slug": "assistente-telefonico-20-40-piu-rappresentazione-vacanza-christina-vassalli-services-inhaberin-denise-tschappat-wollerau",
@@ -67,7 +65,7 @@
       "url": "https://christinavassalli.ch/job/telefonistin-40-wollerau/",
       "source": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:35.062Z",
+      "crawledAt": "2026-12-06T21:40:52.017Z",
       "addressLocality": "Wollerau",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -90,7 +88,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-11-19T21:45:13.248Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:15:35.062Z",
+      "validThrough": "2027-01-05T21:40:52.017Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -112,7 +110,7 @@
       "url": "https://christinavassalli.ch/job/telefonistin-20-40-zuerich/",
       "source": "CHRISTINA VASSALLI Services, Inhaberin Denise Tschäppät Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:35.061Z",
+      "crawledAt": "2026-12-06T21:40:52.015Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -135,7 +133,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-09-26T14:25:57.444Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:15:35.061Z",
+      "validThrough": "2027-01-05T21:40:52.015Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -146,5 +144,7 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }

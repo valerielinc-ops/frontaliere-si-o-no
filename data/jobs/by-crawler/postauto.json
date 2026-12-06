@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postauto",
-  "assembledAt": "2026-12-05T22:16:07.563Z",
-  "runId": "47572469125",
+  "assembledAt": "2026-12-06T21:36:15.037Z",
+  "runId": "47703720180",
   "jobs": [
     {
       "id": "postauto-d95f40df02dd",
@@ -34,7 +34,7 @@
       "url": "https://job.post.ch/default/job/Auxiliaire-ConductriceConducteur-CarPostal-Transport-scolaire%2C-Aubonne/75188-fr_FR",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:15:38.697Z",
+      "crawledAt": "2026-12-06T21:35:31.006Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -121,7 +121,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75118-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:37.710Z",
+      "crawledAt": "2026-12-06T21:35:29.940Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "streetAddress": "Bad Ragaz",
@@ -206,7 +206,7 @@
       "url": "https://job.post.ch/default/job/Fachspezialistin-Kundenservice-Inkasso/75246-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:36.553Z",
+      "crawledAt": "2026-12-06T21:35:28.857Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -305,7 +305,7 @@
       "url": "https://job.post.ch/default/job/Teamleiterin-Fahrpersonal/75248-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:35.569Z",
+      "crawledAt": "2026-12-06T21:35:27.880Z",
       "addressLocality": "Freienbach",
       "addressRegion": "SZ",
       "streetAddress": "Freienbach",
@@ -390,7 +390,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75305-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:34.579Z",
+      "crawledAt": "2026-12-06T21:35:26.888Z",
       "addressLocality": "Hausen am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Hausen am Albis",
@@ -475,7 +475,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75309-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:33.497Z",
+      "crawledAt": "2026-12-06T21:35:25.907Z",
       "addressLocality": "Balsthal",
       "addressRegion": "SO",
       "streetAddress": "Balsthal",
@@ -560,7 +560,7 @@
       "url": "https://job.post.ch/default/job/Ticketkontrolleurin-und-Kundenberatung/75337-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:32.514Z",
+      "crawledAt": "2026-12-06T21:35:24.902Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "streetAddress": "Interlaken",
@@ -652,7 +652,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75339-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:31.434Z",
+      "crawledAt": "2026-12-06T21:35:23.896Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "streetAddress": "Reichenburg",
@@ -735,7 +735,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75304-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:29.358Z",
+      "crawledAt": "2026-12-06T21:35:21.928Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -803,20 +803,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "servizio-clienti-impiegato-dei-trasporti-pubblici-postauto-ag-bern": "BE",
-          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2": "BE",
-          "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern": "BE"
-        },
-        "en": {
-          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2": "BE"
-        },
-        "fr": {
-          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2": "BE"
+      "validThroughSource": "source"
+    },
+    {
+      "id": "postauto-e386d1060831",
+      "slug": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+      "slugByLocale": {
+        "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
+        "it": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
+        "en": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "fr": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+      },
+      "company": "PostAuto AG",
+      "companyKey": "postauto",
+      "companyDomain": "postauto.ch",
+      "title": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
+      "titleByLocale": {
+        "de": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
+        "it": "Collaboratore/trice Kundenservice öffentlicher Verkehr",
+        "en": "Associate Kundenservice öffentlicher Verkehr",
+        "fr": "Collaborateur/trice Kundenservice öffentlicher Verkehr"
+      },
+      "description": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
+      "descriptionByLocale": {
+        "de": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
+        "it": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
+        "en": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
+        "fr": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil."
+      },
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
+      "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:35:20.953Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "streetAddress": "Wankdorfallee 4",
+      "postalCode": "3004",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Assistenza clienti",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Trasporti pubblici / Autobus",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-25",
+      "postedDate": "2026-11-25",
+      "postingDateSource": "reported",
+      "validThrough": "2026-12-16T23:59:59.999Z",
+      "pensum": "80-100%",
+      "applyUrl": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
+      "jobReqId": "75344",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+        ]
+      },
+      "previousSlugs": [
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+      ],
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
         }
-      }
+      },
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-11-25T21:47:14.900Z"
     },
     {
       "id": "postauto-17bc607eec90",
@@ -849,7 +918,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75357-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:27.432Z",
+      "crawledAt": "2026-12-06T21:35:19.954Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "streetAddress": "Sarnen",
@@ -932,7 +1001,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75394-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:26.604Z",
+      "crawledAt": "2026-12-06T21:35:19.054Z",
       "addressLocality": "Schiers",
       "addressRegion": "GR",
       "streetAddress": "Schiers",
@@ -1017,7 +1086,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75404-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:15:25.582Z",
+      "crawledAt": "2026-12-06T21:35:17.957Z",
       "addressLocality": "Uznach",
       "addressRegion": "SG",
       "streetAddress": "Uznach",
