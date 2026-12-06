@@ -19,6 +19,7 @@
  * conclusion, which would incorrectly reflect sibling crawlers' failures too.
  */
 import { describe, it, expect, afterEach } from 'vitest';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -34,6 +35,7 @@ import {
   CRAWLER_QUARANTINE_OUTCOMES_NOTICE_TITLE,
   crawlerRunToken,
   crawlerWorkflowReference,
+  corpusEvidenceUnavailableForIssue,
   checkRunApiPath,
   decideCrawlerMemberConclusion,
   buildRunListArgs,
@@ -279,9 +281,9 @@ describe('findCrawlerGroupWorkflowName — resolves a crawler slug to its CURREN
   it('wires the site reconciler to the repository that now hosts crawler runs', () => {
     const workflowPath = path.resolve(import.meta.dirname, '..', '.github', 'workflows', 'close-recovered-failure-issues.yml');
     const workflow = fs.readFileSync(workflowPath, 'utf8');
-    expect(workflow).toContain('CRAWLER_RUN_REPO: nanakokyobashi-rgb/frontaliere-articles');
+    expect(workflow).toContain('CRAWLER_RUN_REPO: ${{ env.CORPUS_REPOSITORY }}');
     expect(workflow).toContain('Load cross-repo token from Remote Config');
-    expect(workflow).toContain('GITHUB_PAT_NANAKO non caricato');
+    expect(workflow).toContain('CORPUS_GITHUB_PAT non caricato');
   });
 });
 
@@ -338,6 +340,139 @@ describe('failureRunHistorySource — a crawler GROUP failure is judged on its p
   it('resolves the real issue 10019 title against the committed workflows', () => {
     expect(failureRunHistorySource('Crawler Group 19 (27 crawlers)', { issueRepo: site, runRepo: corpus }))
       .toEqual({ workflowRef: 'crawler-group-19.yml', repo: corpus, includeCrawlerShadowBranches: true });
+  });
+});
+
+describe('corpus pause — site proof remains active and corpus proof is non-determinable', () => {
+  const site = 'valerielinc-ops/frontaliere-si-o-no';
+  const corpus = 'nanakokyobashi-rgb/frontaliere-articles';
+  let tmpDir: string;
+
+  afterEach(() => {
+    if (tmpDir) fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('returns no corpus token/reference only when the pause is explicitly true', () => {
+    const group = { filename: 'crawler-group-19.yml', name: 'Crawler Group 19 (28 crawlers)' };
+    expect(crawlerRunToken(corpus, site, corpus, 'corpus-token', true)).toBeUndefined();
+    expect(crawlerRunToken(corpus, site, corpus, 'corpus-token', false)).toBe('corpus-token');
+    expect(crawlerWorkflowReference(group, site, corpus, true)).toBeNull();
+    expect(crawlerWorkflowReference(group, site, corpus, false)).toBe('crawler-group-19.yml');
+
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'close-recovered-pause-'));
+    fs.writeFileSync(
+      path.join(tmpDir, 'crawler-group-19.yml'),
+      'name: Crawler Group 19 (28 crawlers)\non:\n  workflow_dispatch: {}\njobs: {}\n',
+    );
+    expect(failureRunHistorySource('Crawler Group 19 (27 crawlers)', {
+      workflowsDir: tmpDir,
+      issueRepo: site,
+      runRepo: corpus,
+      corpusAccountPaused: true,
+    })).toEqual({
+      workflowRef: null,
+      repo: corpus,
+      includeCrawlerShadowBranches: true,
+      corpusEvidenceUnavailable: true,
+    });
+    expect(corpusEvidenceUnavailableForIssue({
+      title: 'Workflow Failure: Crawler Group 19 (27 crawlers)',
+      workflow: 'Crawler Group 19 (27 crawlers)',
+    }, {
+      workflowsDir: tmpDir,
+      issueRepo: site,
+      runRepo: corpus,
+      corpusAccountPaused: true,
+    })).toBe(true);
+    expect(corpusEvidenceUnavailableForIssue({
+      title: 'Workflow Failure: site-workflow',
+      workflow: 'site-workflow',
+    }, { issueRepo: site, runRepo: corpus, corpusAccountPaused: true })).toBe(false);
+  });
+
+  it('chiude una issue del sito senza leggere o toccare una issue del corpus', () => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'close-recovered-cli-'));
+    const fakeGh = path.join(tmpDir, 'gh');
+    const logPath = path.join(tmpDir, 'gh.log');
+    const statePath = path.join(tmpDir, 'site-issue.closed');
+    const verdictPath = path.join(tmpDir, 'verdicts.json');
+    fs.writeFileSync(fakeGh, `#!/bin/sh
+set -eu
+printf '%s\\n' "$*" >> "$FAKE_GH_LOG"
+if [ "\${1:-}" = issue ] && [ "\${2:-}" = list ]; then
+  printf '%s\\n' '[{"number":101,"title":"Workflow Failure: site-workflow","body":"","createdAt":"2026-11-28T00:00:00Z","labels":[]},{"number":102,"title":"Crawler Failure: Run roche","body":"","createdAt":"2026-11-28T00:00:00Z","labels":[]}]'
+  exit 0
+fi
+if [ "\${1:-}" = run ] && [ "\${2:-}" = list ]; then
+  case "$*" in
+    *"--status success"*) printf '%s\\n' '[{"databaseId":501,"conclusion":"success","status":"completed","createdAt":"2026-11-29T00:00:00Z","headBranch":"main","event":"push"}]' ;;
+    *) printf '%s\\n' '[]' ;;
+  esac
+  exit 0
+fi
+if [ "\${1:-}" = api ]; then
+  case "$*" in
+    *"/issues/101/comments"*) printf '%s\\n' '[]' ;;
+    *) printf '%s\\n' '{"total_count":0,"jobs":[]}' ;;
+  esac
+  exit 0
+fi
+if [ "\${1:-}" = issue ] && [ "\${2:-}" = view ]; then
+  if [ -f "$FAKE_GH_STATE" ]; then
+    printf '%s\\n' '{"number":101,"state":"CLOSED","title":"Workflow Failure: site-workflow","url":"https://example.invalid/issues/101"}'
+  else
+    printf '%s\\n' '{"number":101,"state":"OPEN","title":"Workflow Failure: site-workflow","url":"https://example.invalid/issues/101"}'
+  fi
+  exit 0
+fi
+if [ "\${1:-}" = issue ] && [ "\${2:-}" = close ]; then
+  touch "$FAKE_GH_STATE"
+  exit 0
+fi
+if [ "\${1:-}" = issue ] && [ "\${2:-}" = comment ]; then
+  exit 0
+fi
+echo "unexpected gh invocation: $*" >&2
+exit 99
+`);
+    fs.chmodSync(fakeGh, 0o755);
+
+    const result = spawnSync(process.execPath, [
+      path.resolve(import.meta.dirname, '..', 'scripts/ci/close-recovered-failure-issues.mjs'),
+      '--verdicts-out', verdictPath,
+    ], {
+      cwd: path.resolve(import.meta.dirname, '..'),
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${tmpDir}:${process.env.PATH ?? ''}`,
+        FAKE_GH_LOG: logPath,
+        FAKE_GH_STATE: statePath,
+        GH_REPO: site,
+        GITHUB_REPOSITORY: site,
+        CRAWLER_RUN_REPO: corpus,
+        CORPUS_ACCOUNT_PAUSED: 'true',
+        CORPUS_GITHUB_PAT: '',
+        GITHUB_STEP_SUMMARY: '',
+      },
+    });
+
+    expect(result.status, result.stderr || result.stdout).toBe(0);
+    const verdicts = JSON.parse(fs.readFileSync(verdictPath, 'utf8')) as Array<{
+      number: number;
+      action: string;
+      reason?: string;
+    }>;
+    expect(verdicts.find((verdict) => verdict.number === 101)).toMatchObject({ action: 'close' });
+    expect(verdicts.find((verdict) => verdict.number === 102)).toMatchObject({
+      action: 'keep',
+      reason: 'corpus-account-paused',
+    });
+    expect(fs.existsSync(statePath)).toBe(true);
+    const ghLog = fs.readFileSync(logPath, 'utf8');
+    expect(ghLog).toContain('issue close 101');
+    expect(ghLog).not.toContain(corpus);
+    expect(ghLog).not.toContain('issue close 102');
   });
 });
 

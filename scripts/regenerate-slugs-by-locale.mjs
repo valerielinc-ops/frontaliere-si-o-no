@@ -95,10 +95,16 @@ function servedSlugOwnershipConflict(job, locale, slug, {
  */
 export function servedSlugCandidates(job, locale) {
   if (!job || typeof job !== 'object' || !LOCALES.includes(locale)) return [];
+  // Every slug keeps the SET of origins that claim it. A URL that is both in
+  // the locale history and what the deploy derives from the title is the
+  // title-derived URL the deploy serves on every build: the first writer used
+  // to win, so it was labelled `locale-history` and FU-007 never persisted it.
   const candidates = new Map();
   const add = (slug, origin) => {
     const clean = String(slug || '').trim();
-    if (clean && !candidates.has(clean)) candidates.set(clean, origin);
+    if (!clean) return;
+    if (!candidates.has(clean)) candidates.set(clean, new Set());
+    candidates.get(clean).add(origin);
   };
 
   // Ownership must mirror the renderer, including its master-slug fallback
@@ -120,7 +126,15 @@ export function servedSlugCandidates(job, locale) {
     add(slugifyLocalizedLabel([title, company, location].filter(Boolean).join(' ')), 'title-derived');
   }
 
-  return [...candidates].map(([slug, origin]) => ({ slug, origin }));
+  return [...candidates].map(([slug, originSet]) => {
+    const origins = [...originSet];
+    // `active` stays authoritative for the current slot; a history slug that
+    // is also derived from the title is title-derived.
+    const origin = originSet.has('active')
+      ? 'active'
+      : originSet.has('title-derived') ? 'title-derived' : origins[0];
+    return { slug, origin, origins };
+  });
 }
 
 /**
@@ -176,9 +190,11 @@ export function servedSlugSliceWriter(job, locale, {
     // FU-007 is specifically the title-derived URL that the deploy already
     // served while the slice retained a never-served value. Historical
     // candidates belong to the separately approved FU-005 restoration.
+    // A history URL that is also title-derived stays a FU-005 restoration
+    // candidate (it is still historical) and is also a FU-007 candidate.
     .filter((candidate) => (
       currentServedAt
-        ? candidate.origin !== 'title-derived'
+        ? candidate.origins.some((origin) => origin !== 'title-derived')
         : candidate.origin === 'title-derived'
     ))
     .map((candidate) => ({
@@ -422,6 +438,10 @@ async function main() {
       const disambiguator = String(job.slugDisambiguator || '').trim();
       const flatLegacyOnlyBefore = alignUnservedOnly ? flatOnlyPreviousSlugs(job) : [];
       const selectedAlignmentSlugs = new Set();
+      const previousMasterSlug = alignUnservedOnly ? '' : String(job.slug || '').trim();
+      const fallbackLocales = previousMasterSlug
+        ? LOCALES.filter((locale) => !String(sbl[locale] || '').trim())
+        : [];
 
       totalJobs++;
 
@@ -504,7 +524,7 @@ async function main() {
             console.warn(`[registry-pin] ${locale} slug "${pinnedSlug}" registered to ${job.id} also owned by ${owner} — canonical split (pre-existing registry collision)`);
           }
           if (currentSlug && currentSlug !== pinnedSlug) {
-            addPreviousSlugForLocale(job, locale, currentSlug, 20);
+            addPreviousSlugForLocale(job, locale, currentSlug, 20, 'regenerate-slugs-by-locale', { syncLegacy: false });
             if (slugMap.get(currentSlug) === job.id) slugMap.delete(currentSlug);
             slugMap.set(pinnedSlug, job.id);
             sbl[locale] = pinnedSlug;
@@ -631,9 +651,9 @@ async function main() {
         }
 
         // Preserve old slug in previousSlugsByLocale for SEO bridge pages
-        // Uses locale-aware storage so bridge page is generated under correct locale prefix
+        // The locale bucket already serves the bridge without evicting flat-only aliases.
         if (currentSlug && currentSlug !== newSlug) {
-          addPreviousSlugForLocale(job, locale, currentSlug, 20);
+          addPreviousSlugForLocale(job, locale, currentSlug, 20, 'regenerate-slugs-by-locale', { syncLegacy: false });
         }
 
         // Update the cross-job uniqueness map: this job now owns newSlug
@@ -656,6 +676,14 @@ async function main() {
         sliceChanged = true;
         totalFixed++;
         if (sourceBrandRefresh) totalSourceRefreshed++;
+      }
+
+      // A missing locale slot served the master slug before regeneration.
+      // Preserve that exact locale route when it gains a different active slug.
+      for (const locale of fallbackLocales) {
+        if (localizedActiveJobSlug(job, locale) === previousMasterSlug) continue;
+        addPreviousSlugForLocale(job, locale, previousMasterSlug, 20,
+          'regenerate-slugs-by-locale/displaced-master-fallback', { syncLegacy: false });
       }
 
       if (alignUnservedOnly && selectedAlignmentSlugs.size > 0) {

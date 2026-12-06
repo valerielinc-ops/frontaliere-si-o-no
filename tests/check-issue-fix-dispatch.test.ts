@@ -115,12 +115,60 @@ function dailyInProgressIssue() {
 }
 
 describe('issue-fix dispatch admission', () => {
+  it.each([0, 3])('accepts webhook comment count %i and verifies the live issue', (comments) => {
+    const frozen = issue();
+    const result = runGate('--verify', {
+      frozen,
+      event: { ...frozen, state: 'open', comments },
+      expectedScopeFingerprint: scopeFingerprint(frozen),
+      expectedIsDaily: 'false',
+    });
+
+    expect(result.status).toBe(0);
+    expect(result.output).toContain('proceed=true');
+    expect(result.calls).toEqual([
+      `issue view ${ISSUE_NUMBER} --repo owner/repo --json number,state,title,body,labels,comments`,
+    ]);
+  });
+
+  it.each([-1, 0.5, '0', null, {}])('rejects invalid webhook comments %j before capabilities', (comments) => {
+    const frozen = issue();
+    const result = runGate('--verify', {
+      frozen,
+      event: { ...frozen, comments },
+      expectedScopeFingerprint: scopeFingerprint(frozen),
+      expectedIsDaily: 'false',
+    });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('issue event snapshot comments are not readable');
+    expect(result.output).toContain('proceed=false');
+    expect(result.calls).toEqual([]);
+  });
+
+  it('requires comment arrays for the frozen and live snapshots', () => {
+    const frozen = issue();
+    const frozenWithCount = runGate('--select', { frozen: issue({ comments: 0 }) });
+    expect(frozenWithCount.status).toBe(1);
+    expect(frozenWithCount.stderr).toContain('frozen issue snapshot comments are not readable');
+
+    const liveWithCount = runGate('--verify', {
+      frozen,
+      event: { ...frozen, comments: 0 },
+      live: issue({ comments: 0 }),
+      expectedScopeFingerprint: scopeFingerprint(frozen),
+      expectedIsDaily: 'false',
+    });
+    expect(liveWithCount.status).toBe(1);
+    expect(liveWithCount.stderr).toContain('live issue snapshot comments are not readable');
+  });
+
   it('denies missing live routing and daily in-progress scopes before capabilities', () => {
     const frozen = issue();
 
     const stale = runGate('--verify', {
       frozen,
-      event: frozen,
+      event: { ...frozen, comments: 0 },
       live: issue({ labels: [] }),
       expectedScopeFingerprint: scopeFingerprint(frozen),
       expectedIsDaily: 'false',

@@ -172,6 +172,12 @@ function nativeQuestionText(value, counter = null) {
     if (element.type === 'file') return !hiddenAncestor(element);
     const min = typedInto(element) ? MIN_TYPED_BOX_PX : 0;
     const shown = !['hidden', 'collapse'].includes(style.visibility) && style.display !== 'none' && rect.width > 0 && rect.height > 0 && rect.width >= min && rect.height >= min;
+    if (shown && typedInto(element) && Number.isFinite(rect.right) && Number.isFinite(rect.bottom)) {
+      const offscreen = style.position === 'fixed'
+        ? (rect.right <= -100 || rect.bottom <= -100)
+        : (rect.right + (window.scrollX || 0) <= -100 || rect.bottom + (window.scrollY || 0) <= -100);
+      if (offscreen) return false;
+    }
     if (shown || !['checkbox', 'radio'].includes(element.type)) return shown;
     // Custom-styled checkbox/radio: the native input is hidden, its label is what people click.
     const label = (element.id && document.querySelector(`label[for="${CSS.escape(element.id)}"]`)) || element.closest('label');
@@ -425,6 +431,14 @@ function nativeQuestionText(value, counter = null) {
         && (linked.length > 0 || oneQuestion);
     });
   };
+  const fileCaptionText = (node, element, source = node) => {
+    const text = node?.innerText || node?.textContent || '';
+    // Workable upload icons contain SVG fallback copy. It is not a field
+    // label, even when textContent exposes it inside an ARIA reference.
+    if (element?.type !== 'file' || !source?.matches
+      || !(source.closest('svg') || source.querySelector('svg'))) return text;
+    return text.replace(/\bSVGs not supported by this browser\.?/gi, '');
+  };
   const accessibleDescriptionFor = (element) => {
     const values = [];
     const direct = clean(element.getAttribute('aria-description'));
@@ -437,7 +451,10 @@ function nativeQuestionText(value, counter = null) {
         ambiguous = true;
         continue;
       }
-      const text = clean(nodes[0].innerText || nodes[0].textContent);
+      const source = nodes[0];
+      const text = clean(fileCaptionText(source, element));
+      // An empty result from removing known SVG fallback is not a missing reference.
+      if (!text && clean(source.innerText || source.textContent)) continue;
       if (!text) ambiguous = true;
       else values.push(text);
     }
@@ -447,17 +464,17 @@ function nativeQuestionText(value, counter = null) {
   // the label. Its button name is an action, not part of the field caption;
   // keeping it in the caption hides the password words from the semantic
   // classifier when the control is temporarily rendered as `type=text`.
-  const captionTextWithoutInteractiveControls = (node) => {
+  const captionTextWithoutInteractiveControls = (node, element) => {
     if (!node) return '';
     const clone = typeof node.cloneNode === 'function' ? node.cloneNode(true) : null;
-    if (!clone) return nativeQuestionText(node.innerText || node.textContent || '');
+    if (!clone) return nativeQuestionText(fileCaptionText(node, element));
     for (const control of clone.querySelectorAll?.('button, [role="button"]') || []) control.remove();
-    return nativeQuestionText(clone.innerText || clone.textContent || '');
+    return nativeQuestionText(fileCaptionText(clone, element, node));
   };
   // Only a counter leaf belonging unambiguously to this control may lose
   // its live numerator. Requirements containing ratios remain literal text.
   const captionText = (node, element) => {
-    let text = captionTextWithoutInteractiveControls(node);
+    let text = captionTextWithoutInteractiveControls(node, element);
     const maximum = element?.getAttribute('maxlength');
     if (!node || !element || !/^\d{1,6}$/.test(maximum || '') || typeof element.value !== 'string') return text;
     const unique = id => [...document.querySelectorAll('[id]')].filter(candidate => candidate.id === id).length === 1;
@@ -514,8 +531,38 @@ function nativeQuestionText(value, counter = null) {
     // Last resort: the closest container's own text before the control.
     const container = element.closest('li, .field, .form-group, [class*="question"], [class*="field"]');
     const text = container && ownContext && (!group || container === group || container.closest(QUESTION_GROUP_SELECTOR) === group)
-      ? clean((container.innerText || '').split('\n')[0]) : '';
+      ? clean((element.type === 'file' ? fileCaptionText(container, element) : container.innerText || '').split('\n')[0]) : '';
     if (text) return text;
+    if (element.type === 'file') {
+      const uploadWrap = element.closest('.upload-field, .forms-item, .field, .form-group, li');
+      if (uploadWrap && uploadWrap.querySelectorAll('input[type="file"]').length === 1
+        && uploadWrap.querySelectorAll('select, textarea, input:not([type="hidden"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"])').length === 0) {
+        const hiddenIds = [...uploadWrap.querySelectorAll('input[type="hidden"][id]')].map(node => node.id).filter(Boolean);
+        for (const hiddenId of hiddenIds) {
+          const scope = element.form || document;
+          const hiddenLabels = [...scope.querySelectorAll(`label[for="${CSS.escape(hiddenId)}"]`)];
+          const hiddenLabel = hiddenLabels.length === 1 && uploadWrap.contains(hiddenLabels[0]) ? hiddenLabels[0] : null;
+          const hiddenText = hiddenLabel && clean(captionText(hiddenLabel, element));
+          if (hiddenText) return hiddenText;
+        }
+      }
+    }
+    const autocompleteToken = clean(element.getAttribute('autocomplete') || '').split(/\s+/).at(-1);
+    if (autocompleteToken === 'address-level2' || autocompleteToken === 'postal-code') {
+      const fieldWrap = element.closest('.forms-item, .field, .form-group, fieldset, li');
+      const wrapLabels = fieldWrap ? [...fieldWrap.querySelectorAll('label')] : [];
+      if (wrapLabels.length === 1) {
+        const rawWrapText = clean(captionText(wrapLabels[0], element));
+        if (rawWrapText.includes('/')) {
+          const requiredSuffix = /\*\s*$/.test(rawWrapText) ? ' *' : '';
+          const partMatcher = autocompleteToken === 'address-level2'
+            ? /^(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort)$/i
+            : /^(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa)$/i;
+          const part = rawWrapText.replace(/\s*\*+\s*$/, '').split('/').map(s => s.trim()).find(s => partMatcher.test(s));
+          if (part) return `${part}${requiredSuffix}`;
+        }
+      }
+    }
     // The first of name and id that is not generated ("input-7" never hides "email-address").
     const names = [element.getAttribute('name'), element.id].map(clean).filter(Boolean);
     const technical = names.find((value) => !GENERATED_ID_RE.test(value));
@@ -994,6 +1041,7 @@ function nativeQuestionText(value, counter = null) {
           const siblingWalker = document.createTreeWalker(sibling, 4);
           const siblingParts = [];
           for (let siblingText = siblingWalker.nextNode(); siblingText; siblingText = siblingWalker.nextNode()) {
+            if (file && siblingText.parentElement?.closest('svg')) continue;
             if (siblingText.parentElement?.closest(`${QUESTION_CONTROL_SELECTOR}, select, option, textarea, [role="listbox"], [role="option"], h1, h2, h3, h4, legend`)) continue;
             siblingParts.push(siblingText.textContent || '');
           }
@@ -1018,6 +1066,7 @@ function nativeQuestionText(value, counter = null) {
       for (let text = walker.nextNode(); text; text = walker.nextNode()) {
         // Never from inside a control: a select's first option is an answer, not a question.
         const owner = text.parentElement;
+        if (file && owner?.closest('svg')) continue;
         if (owner?.closest(`${QUESTION_CONTROL_SELECTOR}, select, option, textarea, [role="listbox"], [role="option"], h1, h2, h3, h4, legend`)) continue;
         if (questionSiblings.some((sibling) => sibling.contains(owner))) continue;
         const value = clean(text.textContent);
@@ -1476,7 +1525,21 @@ function nativeQuestionText(value, counter = null) {
     if (type === 'checkbox') field.checked = element.checked;
     fields.push(field);
   }
-  for (const entry of radios.values()) fields.push(entry);
+  // SuccessFactors validates this registration group on the server even
+  // when the mandatory heading sits outside the native radios.
+  const successFactorsVisibilityOptions = [
+    'any company recruiter worldwide',
+    'any company recruiter in my country/region of residence',
+    'only recruiters managing jobs i apply to',
+  ];
+  for (const entry of radios.values()) {
+    if (isSuccessFactorsPage() && entry.options.length === successFactorsVisibilityOptions.length
+      && successFactorsVisibilityOptions.every(label => entry.options.some(option => normalizeInstructionText(option.label) === label))) {
+      entry.label = 'Make My Profile Visible to';
+      entry.required = true;
+    }
+    fields.push(entry);
+  }
   // SAP UI5's date picker (SuccessFactors' «Geburtsdatum», Coop 2026-10-03):
   // a web component whose input lives in its shadow root, out of the loop above.
   for (const element of document.querySelectorAll('[ui5-date-picker]')) {
@@ -1588,10 +1651,8 @@ function nativeQuestionText(value, counter = null) {
       ? (native.length === 1 && native[0].tagName === 'SELECT' ? native[0] : null)
       : identifiedElements.get(field.id);
     const form = node?.form || node?.closest?.('form');
-    if (form) {
-      field.form = forms.indexOf(form);
-      field.formId = idFor(form);
-    }
+    field.form = form ? forms.indexOf(form) : -1;
+    field.formId = form ? idFor(form) : '';
   }
   let pinpointApplicantBinding = applyPinpointApplicantAddressOwnership();
   if (pinpointApplicantBinding?.fieldIds?.length) {
@@ -1603,6 +1664,59 @@ function nativeQuestionText(value, counter = null) {
       fields.splice(0, fields.length, ...applicantFields);
     } else {
       pinpointApplicantBinding = null;
+    }
+  }
+  // A single address block in the applicant's native form can establish ownership
+  // even when its fields have generic labels and no personal-information heading.
+  const addressRole = (field) => {
+    const token = String(field.autocomplete || '').trim().split(/\s+/).at(-1);
+    if (['street-address', 'address-line1'].includes(token)) return 'street';
+    if (token === 'address-level2') return 'city';
+    if (token === 'postal-code') return 'postalCode';
+    const caption = pinpointCaption(field);
+    if (/^(?:address|street address|street|via|indirizzo|rue|adresse|stra(?:ss|ß)e)$/i.test(caption)
+      || /^(?:street|address|via|indirizzo|rue|strasse|straße)\s*(?:\/|\s+(?:and|e|et|und|&)\s+)\s*(?:(?:the|il|la|le|die)\s+)?(?:house number|street number|number|nr\.?|no\.?|n[°ºo]?|numero(?: civico)?|hausnummer|nummer)$/i.test(caption)) return 'street';
+    if (/^(?:house number|street number|civico|numero civico|hausnummer|numéro de rue)$/i.test(caption)) return 'house';
+    if (/^(?:city|town|città|comune|località|ville|stadt|ort)$/i.test(caption)) return 'city';
+    if (/^(?:zip(?: code)?|post\s*code|postal code|cap|code postal|plz|npa)$/i.test(caption)) return 'postalCode';
+    return '';
+  };
+  const applicantBlockIdentityField = (field, kind) => {
+    if (pinpointIdentityField(field, kind)) return true;
+    const caption = pinpointCaption(field);
+    const autocomplete = clean(field?.autocomplete || '');
+    const fieldName = clean(field?.name || '');
+    if (kind === 'email') return /^(?:e-?mail(?:\s*adresse)?|indirizzo\s+e-?mail|courriel)$/i.test(caption);
+    if (kind === 'given') return autocomplete === 'given-name' || /^(?:given\s*name|vorname|pr[ée]nom|nome)$/i.test(caption);
+    return autocomplete === 'family-name'
+      || /^(?:family\s*name|nachname|familienname|cognome|nom(?:\s+de\s+famille)?)$/i.test(caption)
+      || (/^name$/i.test(caption) && /(?:last|family|sur)_?name|nachname|cognome/i.test(fieldName));
+  };
+  const applicantAddressSection = /^(?:address|postal address|residential address|home address|applicant address|indirizzo|indirizzo di residenza|adresse|adresse personnelle|adresse postale|anschrift|adresse privat|wohnadresse)$/i;
+  // Match both Référence and Références after folding each metadata value.
+  const unrelatedAddress = /\b(?:emergency|billing|shipping|delivery|references?|referees?|employer|company|office|guardian|corrispondenza|fatturazione|emergenza|datore|azienda|referenze|facturation|employeur|arbeitgeber|notfall|rechnung)\b/i;
+  for (const [formIndex] of forms.entries()) {
+    const group = fields.filter(field => field.form === formIndex);
+    if (!['given', 'family', 'email'].every(kind =>
+      group.filter(field => applicantBlockIdentityField(field, kind)).length === 1)) continue;
+    if (!group.some(field => field.kind === 'file'
+      && /\b(?:cv|resume|curriculum|lebenslauf)\b/i.test(normalizeInstructionText(field.label)))) continue;
+    const address = group.map((field, index) => ({ field, index, role: addressRole(field) })).filter(item => item.role);
+    if (!['street', 'city', 'postalCode'].every(role => address.filter(item => item.role === role).length === 1)) continue;
+    if (address.filter(item => item.role === 'house').length > 1 || address.at(-1).index - address[0].index > 6) continue;
+    const containers = new Set(address.map(({ field }) =>
+      identifiedElements.get(field.id)?.closest('fieldset, [role="group"]') || null));
+    if (containers.size !== 1 || new Set(address.map(({ field }) => field.sectionGroupId || '')).size !== 1) continue;
+    if (address.some(({ field }) => {
+      const contract = field.addressContext;
+      return !contract || contract.unknown || (contract.owners || []).length > 0
+        || [field.sectionGroup, contract.section].some(value => value
+          && !applicantAddressSection.test(normalizeInstructionText(value)))
+        || [field.label, field.name, field.section, field.sectionGroup, contract.section, field.autocomplete]
+          .some(value => unrelatedAddress.test(normalizeInstructionText(value)));
+    })) continue;
+    for (const { field } of address) {
+      if (field.required) field.addressContext = { ...field.addressContext, owners: ['Personal information'] };
     }
   }
   // aria-hidden is about the accessibility tree, not about what is drawn: a button with it is still one to
@@ -1729,24 +1843,6 @@ function nativeQuestionText(value, counter = null) {
       || /(?:^|\s)[([{«»“”‘’"'›•*-]*(?:apply(?:-now)?|bewerben|bewerbung starten|zur bewerbung|candidati|candidarsi|invia (?:la (?:tua|sua) )?candidatura|invii la sua candidatura|inviate (?:la (?:vostra|sua) )?candidatura|candidatura\s+online|postuler|postulez|je postule)[.!?:,;)\]}«»›“”‘’"']*(?=\s|$)/i.test(label))
       && !/(?:später|spaeter|\blater\b|più tardi|piu tardi|plus tard|merken)/i.test(label);
   };
-  // Text around an external Apply link is useful only inside a bounded job
-  // card. Never collect a form, dialog, or an entire page as vacancy evidence.
-  const vacancyContext = (element) => {
-    if (!applicationEntryLabel(buttonName(element)) || element.closest('form, [role="form"], dialog, [role="dialog"]')) return '';
-    for (let node = element.parentElement; node; node = node.parentElement) {
-      if (node.matches(VACANCY_CARD_SELECTOR)) {
-        if (node.querySelector('form, [role="form"], dialog, [role="dialog"]')) return '';
-        const text = clean(node.innerText || node.textContent);
-        return text.length <= 700 ? text : '';
-      }
-      if (node.matches('body, main, [role="main"]')) break;
-    }
-    return '';
-  };
-  const vacancyContextMetadata = (element) => {
-    const context = vacancyContext(element);
-    return context ? { vacancyContext: context } : {};
-  };
   const fileContext = (element) => {
     for (let node = element.parentElement, depth = 0; node && depth < 6; node = node.parentElement, depth += 1) {
       const text = clean(node.innerText || node.textContent);
@@ -1786,6 +1882,51 @@ function nativeQuestionText(value, counter = null) {
   };
   const openModal = [...document.querySelectorAll('[aria-modal="true"]')].find(visible) || null;
   const behindModal = (element) => Boolean(openModal) && !openModal.contains(element) && hiddenFromPeople(element);
+  // Text around an external Apply link comes first from a bounded job card.
+  // Never collect a form, dialog, or an entire listing page as vacancy
+  // evidence. Action toolbars wrapped in `<ul><li><a>Apply</a></li></ul>`
+  // only repeat the button label, so keep walking up to the enclosing card or
+  // fall back to a fieldless single-vacancy detail root with one visible CTA
+  // and one visible H1.
+  const hasVisibleInteractiveFormOrDialog = (root) => [...root.querySelectorAll('form, [role="form"], dialog, [role="dialog"]')]
+    .some((node) => visible(node)
+      && !behindModal(node)
+      && !cookieSurfaceFor(node)
+      && (node.getAttribute('role') || '').toLowerCase() !== 'search'
+      && !node.matches('header form, nav form, footer form'));
+  const vacancyContext = (element) => {
+    const buttonText = clean(buttonName(element));
+    if (!applicationEntryLabel(buttonText) || element.closest('form, [role="form"], dialog, [role="dialog"]')) return '';
+    for (let node = element.parentElement; node; node = node.parentElement) {
+      if (node.matches(VACANCY_CARD_SELECTOR)) {
+        const text = clean(node.innerText || node.textContent);
+        if (node.matches('li, [role="listitem"]') && text === buttonText) continue;
+        if (node.querySelector('form, [role="form"], dialog, [role="dialog"]')) return '';
+        return text.length <= 700 ? text : '';
+      }
+      if (node.matches('body, main, [role="main"]')) break;
+    }
+    if (isSiteChromeControl(element) || pinpointFormChrome(element)) return '';
+    const detailRoot = element.closest('main, [role="main"]') || document.body;
+    if (!detailRoot || hasVisibleInteractiveFormOrDialog(detailRoot)) return '';
+    const visibleEntries = [...detailRoot.querySelectorAll(BUTTONS)]
+      .filter((node) => visible(node) && !behindModal(node) && !isSiteChromeControl(node) && !pinpointFormChrome(node) && applicationEntryLabel(buttonName(node)));
+    if (visibleEntries.length !== 1 || visibleEntries[0] !== element) return '';
+    const mainHeadings = [...new Set([...detailRoot.querySelectorAll('h1, [role="heading"][aria-level="1"]')]
+      .filter((node) => visible(node) && !behindModal(node) && !isSiteChromeControl(node))
+      .map((node) => clean(node.innerText || node.textContent))
+      .filter(Boolean))];
+    if (mainHeadings.length !== 1) return '';
+    const docTitle = clean(document.title || '');
+    const titleParts = docTitle && docTitle.toLowerCase().includes(mainHeadings[0].toLowerCase())
+      ? [docTitle]
+      : [mainHeadings[0], docTitle];
+    return [...titleParts, buttonText].filter(Boolean).join(' · ').slice(0, 700);
+  };
+  const vacancyContextMetadata = (element) => {
+    const context = vacancyContext(element);
+    return context ? { vacancyContext: context } : {};
+  };
   const candidateButtons = [...new Set([...document.querySelectorAll(`${BUTTONS}, form div, form span, form p, form li, form a`)]
     .filter((element) => element.matches(BUTTONS) || submitControlCandidate(element)))]
     .filter((element) => (visible(element) && !underClickFilter(element) && !behindModal(element) && element.getAttribute('aria-haspopup') !== 'listbox')

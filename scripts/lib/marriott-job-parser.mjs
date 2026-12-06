@@ -25,7 +25,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { assertJsonListShape } from './assert-json-list-shape.mjs';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionBullets } from './crawler-template.mjs';
-import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
+import {  inferSwissTargetCanton, inferAnyCanton, normalizeSwissCantonCode  } from './target-swiss-locations.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -330,11 +330,15 @@ function buildJobFromApi(listing) {
   const locationName = normalizeSpace(loc.locationName || '');
   const apiZipCode = String(loc.zipCode || loc.postalCode || '').trim();
 
-  // Use the state abbreviation if available (e.g., "VS" for Valais).
+  // Use the state abbreviation if it is a real canton code (e.g., "VS" for
+  // Valais). The Paradox payload also carries truncated state names there
+  // ("Walli", "Lucer"): written verbatim they became an unresolvable canton on
+  // the record, so only a validated code is trusted and anything else falls
+  // through to the city/state inference below.
   // City-first: resolve the specific city before the broader state, so it wins
   // over inferAnyCanton's TARGET_CANTONS array-order sensitivity (a combined
   // "city + state" string could let the state's canton override the city).
-  const canton = stateAbbr || inferAnyCanton(city) || inferAnyCanton(state) || 'VS';
+  const canton = normalizeSwissCantonCode(stateAbbr) || inferAnyCanton(city) || inferAnyCanton(state) || 'VS';
   const postalCode = inferPostalCode(city, apiZipCode);
   const location = city || state || 'Verbier';
 

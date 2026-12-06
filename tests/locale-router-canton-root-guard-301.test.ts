@@ -161,7 +161,7 @@ describe('locale-router canton-root-validity guard — pruned company hub (#3015
 const EXPIRED = (prefix: string, locale: string) => ({ 'expired-old-job-slug': { [locale]: prefix } });
 
 describe('locale-router canton-root-validity guard — expired job-detail slug (#3015b)', () => {
-  it('reads only v2 shards for both canton recovery and the expired-job registry check', async () => {
+  it('reads only v2 shards, once, for both canton recovery and the expired-job registry check', async () => {
     const target = '/de/jobs-im-tessin/';
     const map = EXPIRED('/de/jobs-im-tessin', 'de');
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
@@ -193,7 +193,9 @@ describe('locale-router canton-root-validity guard — expired job-detail slug (
       const requestUrl = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
       return new URL(requestUrl).pathname;
     }).filter((pathname) => pathname.startsWith('/job-canon/'));
-    expect(canonPaths).toHaveLength(2);
+    // One read: the expired-job check reuses the map the canton recovery already
+    // fetched for this request (F16 M3) instead of fetching the same shard again.
+    expect(canonPaths).toHaveLength(1);
     for (const canonPath of canonPaths) {
       expect(canonPath).toMatch(/^\/job-canon\/releases\/1001\/v2\/[0-9a-f]{3}\.json$/);
     }
@@ -298,5 +300,47 @@ describe('locale-router canton-root-validity guard — expired job-detail slug (
     expect(res.status).toBe(200);
     const calls = fetchMock.mock.calls;
     expect(calls.some((c) => String(c[0]).includes('/job-canon/'))).toBe(false);
+  });
+});
+
+describe('locale-router canton-root-validity guard — pruned ITALIAN company hub', () => {
+  it('301s a pruned Italian hub to its canton section root when the root resolves 200', async () => {
+    mockFetch('/cerca-lavoro-vaud/', 200);
+
+    const res = await worker.fetch(
+      new Request(`${APEX}/cerca-lavoro-vaud/azienda-globex-pruned-lausanne/?utm_source=gsc`),
+      {},
+      ctx,
+    );
+
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('/cerca-lavoro-vaud/?utm_source=gsc');
+  });
+
+  it('falls through to the soft 404 when the Italian section root does not resolve', async () => {
+    mockFetch('/cerca-lavoro-vaud/', 404);
+
+    const res = await worker.fetch(
+      new Request(`${APEX}/cerca-lavoro-vaud/azienda-globex-pruned-lausanne/`),
+      {},
+      ctx,
+    );
+
+    expect(res.status).toBe(404);
+  });
+
+  it('does not treat a foreign company prefix on an Italian slug as a hub (no prefix swap, no redirect)', async () => {
+    // Italian job slugs can legitimately start with `company-`/`entreprise-`:
+    // only the Italian `azienda-` prefix identifies a pruned hub.
+    mockFetch('/cerca-lavoro-vaud/', 200);
+
+    const res = await worker.fetch(
+      new Request(`${APEX}/cerca-lavoro-vaud/company-controller-lausanne-globex/`),
+      {},
+      ctx,
+    );
+
+    expect(res.status).toBe(404);
+    expect(res.headers.get('Location')).toBeNull();
   });
 });

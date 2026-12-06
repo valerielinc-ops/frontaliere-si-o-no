@@ -8,13 +8,22 @@
 // see the first `describe` block below, which is the direct regression test
 // for that latent defect.
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { execSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, execSync } from 'node:child_process';
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { isAbsolute, join, relative } from 'node:path';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — runtime-neutral Worker helper has no separate declarations.
 import { ticinoTreeBucket } from '../infra/cloudflare-worker/ticino-tree-bucket.js';
+import corpusIdentity from '../scripts/lib/corpus-identity.json';
 
 const HELPERS =
   process.env.SHARD_GIT_HELPERS_PATH || join(process.cwd(), 'scripts/lib/shard-git-helpers.sh');
@@ -699,18 +708,35 @@ describe('shard-git-helpers.sh (runtime, temp git fixtures)', () => {
       ]);
     });
 
-    it('selects the PAT for the canonical shard owner, with an explicit override first', () => {
+    it('selects GITHUB_PAT for the site-owned shards, with an explicit override first', () => {
       const out = runHelperScript(
-        'GITHUB_PAT=site-token; unset GITHUB_PAT_NANAKO; ' +
-          'token="$(shard_push_token_for_repo "git@github.com:nanakokyobashi-rgb/frontaliere-uri-en.git")"; ' +
-          '[ -z "$token" ] && echo empty; ' +
-          'GITHUB_PAT_NANAKO=nanako-token; ' +
-          'echo "$(shard_push_token_for_repo "git@github.com:nanakokyobashi-rgb/frontaliere-uri-en.git")"; ' +
-          'echo "$(shard_push_token_for_repo "https://github.com/valerielinc-ops/frontaliere-uri-en.git")"; ' +
+        'GITHUB_PAT=site-token; ' +
+          'echo "$(shard_push_token_for_repo "git@github.com:valerielinc-ops/frontaliere-uri-en.git")"; ' +
+          'echo "$(shard_push_token_for_repo "https://github.com/valerielinc-ops/frontaliere-vaud-de.git")"; ' +
           'SHARD_PUSH_PAT=explicit-token; ' +
-          'echo "$(shard_push_token_for_repo "git@github.com:nanakokyobashi-rgb/frontaliere-uri-en.git")"',
+          'echo "$(shard_push_token_for_repo "git@github.com:valerielinc-ops/frontaliere-uri-en.git")"',
       );
-      expect(out.split('\n')).toEqual(['empty', 'nanako-token', 'site-token', 'explicit-token']);
+      expect(out.split('\n')).toEqual(['site-token', 'site-token', 'explicit-token']);
+    });
+
+    it('never falls back to a per-account PAT of the former corpus owner', () => {
+      const out = runHelperScript(
+        'GITHUB_PAT=site-token; GITHUB_PAT_NANAKO=stale-token; ' +
+          'echo "$(shard_push_token_for_repo "git@github.com:valerielinc-ops/frontaliere-uri-en.git")"',
+      );
+      expect(out).toBe('site-token');
+    });
+
+    it('recognises the editorial shards of the corpus identity owner, and only those', () => {
+      const owner = corpusIdentity.articleShardOwner;
+      const out = runHelperScript(
+        `for r in git@github.com:${owner}/frontaliere-articolifrontaliere-it.git ` +
+          `https://github.com/${owner}/frontaliere-articolisvizzera-fr.git ` +
+          `git@github.com:${owner}/frontaliere-uri-it.git ` +
+          'git@github.com:valerielinc-ops/frontaliere-articolifrontaliere-it.git; do ' +
+          'if shard_uses_editorial_server_auth "$r"; then echo yes; else echo no; fi; done',
+      );
+      expect(out.split('\n')).toEqual(['yes', 'yes', 'no', 'no']);
     });
 
     it('classifies the real uri-it refusal as auth and a torn connection as transient', () => {
@@ -722,7 +748,7 @@ describe('shard-git-helpers.sh (runtime, temp git fixtures)', () => {
       const commitRefsRulesLog = join(root, 'classify-commit-refs-rules-transient.log');
       writeFileSync(
         authLog,
-        'ERROR: Permission to nanakokyobashi-rgb/frontaliere-uri-it.git denied to deploy key\n' +
+        'ERROR: Permission to owner/frontaliere-uri-it.git denied to deploy key\n' +
           'fatal: Could not read from remote repository.\n',
       );
       writeFileSync(transientLog, 'fatal: early EOF\nfatal: index-pack failed\n');
@@ -950,5 +976,67 @@ describe('shard-git-helpers.sh (runtime, temp git fixtures)', () => {
       expect(out).toContain('RC=0');
       expect(sh(`git -C "${accepting}" rev-list --count main`)).toBe('1');
     }, 25_000);
+  });
+});
+
+// The publishers source this file through a path RELATIVE to the repository
+// root and then `cd` into a staging clone before calling its functions.
+// Resolving BASH_SOURCE[0] inside a function re-reads that relative path
+// against the clone ("cd: scripts/lib: No such file or directory", then
+// "Cannot find module '/corpus-identity.mjs'"). These tests source the file the
+// same way, move away, and call the functions that locate a sibling module.
+describe('shard-git-helpers.sh sibling modules after a cd', () => {
+  const helpersRel = 'scripts/lib/shard-git-helpers.sh';
+  const helpersDir = realpathSync(join(process.cwd(), 'scripts/lib'));
+  let elsewhere: string;
+
+  beforeAll(() => {
+    elsewhere = mkdtempSync(join(tmpdir(), 'shard-helpers-cwd-'));
+  });
+
+  afterAll(() => {
+    rmSync(elsewhere, { recursive: true, force: true });
+  });
+
+  function runFromElsewhere(statements: string): string {
+    return execFileSync(
+      'bash',
+      ['-c', `set -uo pipefail; source "${helpersRel}"; cd "${elsewhere}"; ${statements}`],
+      {
+        cwd: process.cwd(),
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        timeout: 10_000,
+        env: { ...process.env, CORPUS_ARTICLE_SHARD_OWNER: '' },
+      },
+    ).trim();
+  }
+
+  it('does not re-derive the helper directory from BASH_SOURCE inside a function', () => {
+    const uses = readFileSync(join(process.cwd(), helpersRel), 'utf8')
+      .split('\n')
+      .filter((line) => !line.trimStart().startsWith('#') && line.includes('BASH_SOURCE'));
+    expect(uses).toEqual([
+      'SHARD_GIT_HELPERS_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"',
+    ]);
+  });
+
+  it('keeps SHARD_GIT_HELPERS_DIR absolute after a relative source and a cd', () => {
+    const dir = runFromElsewhere('printf "%s" "$SHARD_GIT_HELPERS_DIR"');
+    expect(isAbsolute(dir)).toBe(true);
+    expect(realpathSync(dir)).toBe(helpersDir);
+  });
+
+  it('shard_article_shard_owner finds corpus-identity.mjs after a cd', () => {
+    expect(runFromElsewhere('shard_article_shard_owner')).toBe(corpusIdentity.articleShardOwner);
+  });
+
+  it('shard_use_editorial_https_credentials points at an existing absolute helper after a cd', () => {
+    const helper = runFromElsewhere(
+      'shard_use_editorial_https_credentials; printf "%s" "$EDITORIAL_CREDENTIAL_HELPER"',
+    );
+    expect(isAbsolute(helper)).toBe(true);
+    expect(existsSync(helper)).toBe(true);
+    expect(relative(helpersDir, realpathSync(helper))).toBe('editorial-shard-git-credential.mjs');
   });
 });

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ur-2465",
+      "sourceKey": "UR",
+      "sourceRecordId": "2465",
+      "canton": "Uri",
+      "platePrefix": "UR",
+      "plateNumber": "2465",
+      "normalizedPlate": "UR2465",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 1000,
+      "closedAt": "2026-12-03T07:18:24.627Z",
+      "officialAuctionUrl": "https://www.ur.ch/dienstleistungen/4046",
+      "officialDetailUrl": "https://www.ur.ch/_rtr/publikation_4932",
+      "sourceFetchedAt": "2026-12-03T07:18:24.627Z",
+      "lastVerifiedAt": "2026-12-03T07:18:24.627Z",
+      "firstSeenAt": "2026-09-15T06:51:17.132Z",
+      "lastSeenAt": "2026-12-03T07:18:24.627Z",
+      "sourceCategory": "fixed-price-list",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "88e3050f5f0c"
+    }
+  ]
+}

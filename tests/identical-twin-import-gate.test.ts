@@ -169,6 +169,10 @@ describe('identical-twin-import-gate.mjs end-to-end', () => {
     for (const script of ['corpus-ahead-check.mjs', 'identical-twin-import-gate.mjs']) {
       write(root, `scripts/ci/${script}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/ci', script), 'utf8'));
     }
+    // corpus-ahead-check.mjs takes its default corpus repository from the corpus identity.
+    for (const file of ['corpus-identity.mjs', 'corpus-identity.json']) {
+      write(root, `scripts/lib/${file}`, fs.readFileSync(path.join(REPO_ROOT, 'scripts/lib', file), 'utf8'));
+    }
     git(root, 'init', '-q', '-b', 'main');
     git(root, 'config', 'user.email', 'test@example.com');
     git(root, 'config', 'user.name', 'test');
@@ -295,7 +299,7 @@ describe('tests.yml', () => {
   it('il cancello e\' nel roster dei gate indipendenti, solo su PR e merge queue', () => {
     expect(workflow).toContain('expected_labels+=(twin-imports)');
     expect(workflow).toContain(
-      `start_gate twin-imports 'node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
+      `start_gate twin-imports 'CORPUS_REPO=consolatoliechtenstein-art/frontaliere-articles node scripts/ci/identical-twin-import-gate.mjs \${TWIN_GATE_BASE:+--base "$TWIN_GATE_BASE"}'`,
     );
     expect(workflow).toContain(
       'TWIN_GATE_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}',

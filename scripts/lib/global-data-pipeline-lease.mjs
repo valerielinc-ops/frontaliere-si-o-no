@@ -104,6 +104,7 @@ export const GLOBAL_DATA_PIPELINE_LEASE_RELEASE_WAIT_MS = 60 * 1000;
 export const GLOBAL_DATA_PIPELINE_LEASE_RELEASE_POLL_MS = 2 * 1000;
 export const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 export const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore';
+const LEASE_AUDIENCE = 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/claimDataPipelineLease';
 
 /**
  * Firestore transaction writes use a resource name, not the REST endpoint URL.
@@ -590,6 +591,57 @@ async function transact({
   throw new Error('Firestore lease transaction exhausted');
 }
 
+async function transactViaOidc({ action, deadlineAt, leaseDoc = GLOBAL_DATA_PIPELINE_LEASE_DOC }) {
+  const group = /^ci_leases\/crawler-group-live-\d{2}$/u.test(leaseDoc);
+  if (leaseDoc !== GLOBAL_DATA_PIPELINE_LEASE_DOC && !group) throw new Error('Invalid GitHub OIDC data pipeline lease document');
+  const requestUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+  const requestToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+  if (!requestUrl || !requestToken) throw new Error('GitHub OIDC credentials are not available for the data pipeline lease');
+  const url = new URL(requestUrl);
+  url.searchParams.set('audience', LEASE_AUDIENCE);
+  const tokenReply = await fetch(url, {
+    headers: { Authorization: `Bearer ${requestToken}` },
+    redirect: 'error',
+    signal: AbortSignal.timeout(requestTimeoutFor(deadlineAt)),
+  });
+  if (!tokenReply.ok) throw Object.assign(new Error('GitHub OIDC token request failed'), { status: tokenReply.status });
+  const { value } = await tokenReply.json();
+  if (typeof value !== 'string' || !value) throw new Error('GitHub OIDC token is missing');
+
+  const leaseReply = await fetch(LEASE_AUDIENCE, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${value}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(group ? { action, scope: 'group' } : { action }),
+    redirect: 'error',
+    signal: AbortSignal.timeout(requestTimeoutFor(deadlineAt)),
+  });
+  if (!leaseReply.ok) throw Object.assign(new Error('Data pipeline lease request failed'), { status: leaseReply.status });
+  const result = await leaseReply.json();
+  if (typeof result?.acquired !== 'boolean' || typeof result.released !== 'boolean' || typeof result.busy !== 'boolean') {
+    throw new Error('Data pipeline lease response is invalid');
+  }
+  return result;
+}
+
+async function acquireThroughFirestore(options) {
+  // Only a snapshot that could be acquired enters a read-write transaction.
+  const timeout = requestTimeoutFor(options.deadlineAt);
+  const context = await createFirestoreContext(options.credentials, timeout);
+  const snapshot = await readLeaseSnapshot(context.baseUrl, context.token, options.leaseDoc, requestTimeoutFor(options.deadlineAt));
+  const decision = leaseDecision(snapshot.lease, options.owner, options.now === undefined ? Date.now() : options.now);
+  if (decision.action === 'busy') {
+    return {
+      acquired: false,
+      released: false,
+      busy: true,
+      reason: decision.reason,
+      expiresAt: decision.expiresAt,
+      holder: snapshot.lease,
+    };
+  }
+  return transact({ ...options, firestoreContext: context });
+}
+
 export async function acquireLease(options = {}) {
   const waitMs = options.waitMs === undefined
     ? nonNegativeEnvInteger('DATA_PIPELINE_LEASE_WAIT_MS', GLOBAL_DATA_PIPELINE_LEASE_WAIT_MS)
@@ -613,10 +665,12 @@ export async function acquireLease(options = {}) {
   const sleepFn = typeof options.sleep === 'function' ? options.sleep : sleep;
   const jitter = options.jitterFn || options.jitter;
 
+  const useOidc = process.env.DATA_PIPELINE_LEASE_AUTH === 'github-oidc';
+  const acquireOnce = useOidc ? transactViaOidc : acquireThroughFirestore;
   const transactionOptions = {
     ...options,
     action: 'acquire',
-    credentials: options.credentials || credentialsFromEnvironment(),
+    credentials: useOidc ? null : options.credentials || credentialsFromEnvironment(),
     owner,
     repo: options.repo || process.env.GITHUB_REPOSITORY || 'local',
     workflow: options.workflow || process.env.GITHUB_WORKFLOW || 'manual',
@@ -635,41 +689,7 @@ export async function acquireLease(options = {}) {
   while (true) {
     let result;
     try {
-      // A normal waiter must not repeatedly acquire a pessimistic Firestore
-      // read lock. The simple snapshot is lock-free; only a snapshot that
-      // could be acquired is rechecked inside a transaction, where a race is
-      // resolved atomically before the write.
-      const context = await createFirestoreContext(
-        transactionOptions.credentials,
-        requestTimeoutFor(requestDeadline),
-      );
-      const snapshot = await readLeaseSnapshot(
-        context.baseUrl,
-        context.token,
-        transactionOptions.leaseDoc,
-        requestTimeoutFor(requestDeadline),
-      );
-      const decision = leaseDecision(
-        snapshot.lease,
-        transactionOptions.owner,
-        transactionOptions.now === undefined ? Date.now() : transactionOptions.now,
-      );
-      if (decision.action === 'busy') {
-        result = {
-          acquired: false,
-          released: false,
-          busy: true,
-          reason: decision.reason,
-          expiresAt: decision.expiresAt,
-          holder: snapshot.lease,
-        };
-      } else {
-        result = await transact({
-          ...transactionOptions,
-          deadlineAt: requestDeadline,
-          firestoreContext: context,
-        });
-      }
+      result = await acquireOnce({ ...transactionOptions, deadlineAt: requestDeadline });
     } catch (error) {
       if (!isRetryableLeaseError(error)) throw error;
       transientErrorCount += 1;
@@ -711,6 +731,9 @@ export async function acquireLease(options = {}) {
       remaining,
     );
     await sleepFn(delay);
+    // A final bounded poll sleep can consume the entire wait. Keep the actual
+    // busy response instead of starting an attempt with no request budget.
+    if (Date.now() >= deadline) return result;
   }
 }
 
@@ -766,7 +789,9 @@ export async function releaseLease(options = {}) {
   const owner = options.owner || ownerFromEnvironment();
   const sleepFn = typeof options.sleep === 'function' ? options.sleep : sleep;
   const jitter = options.jitterFn || options.jitter;
-  const credentials = options.credentials || credentialsFromEnvironment();
+  const useOidc = process.env.DATA_PIPELINE_LEASE_AUTH === 'github-oidc';
+  const releaseOnce = useOidc ? transactViaOidc : transact;
+  const credentials = useOidc ? null : options.credentials || credentialsFromEnvironment();
   // waitMs=0 still permits one immediate release attempt; it means “no
   // retry”, not “skip the GET”. The normal path remains capped at 60 seconds.
   const deadline = waitMs === 0
@@ -781,7 +806,7 @@ export async function releaseLease(options = {}) {
   while (true) {
     attempts += 1;
     try {
-      const result = await transact({
+      const result = await releaseOnce({
         ...options,
         action: 'release',
         credentials,
@@ -827,10 +852,48 @@ export async function releaseLease(options = {}) {
   };
 }
 
+// Check parent liveness every minute so a killed writer cannot leave a
+// detached process renewing the lease. Retry a failed request on the next
+// tick, well inside the server TTL. A definitive ownership loss stops us.
+export async function maintainFederatedLease({
+  parentAlive,
+  sleepFn = sleep,
+  renew = () => transactViaOidc({ action: 'renew' }),
+} = {}) {
+  let minutesUntilRenewal = 15;
+  while (parentAlive()) {
+    await sleepFn(60_000);
+    if (!parentAlive()) return;
+    minutesUntilRenewal -= 1;
+    if (minutesUntilRenewal > 0) continue;
+
+    let result;
+    try {
+      result = await renew();
+    } catch (error) {
+      if (!isRetryableLeaseError(error)) throw error;
+      continue;
+    }
+    if (!result.acquired) throw new Error('Lost the global data pipeline lease during renewal');
+    minutesUntilRenewal = 15;
+  }
+}
+
 async function main() {
   const action = process.argv[2];
+  if (action === 'heartbeat') {
+    const parentPid = Number(process.argv[3]);
+    if (!Number.isSafeInteger(parentPid) || parentPid <= 1) throw new Error('Invalid lease heartbeat parent PID');
+    await maintainFederatedLease({ parentAlive: () => process.ppid === parentPid });
+    return;
+  }
+  if (action === 'renew') {
+    const result = await transactViaOidc({ action });
+    if (!result.acquired) throw new Error('Cannot renew the global data pipeline lease before writing');
+    return;
+  }
   if (action !== 'acquire' && action !== 'release') {
-    throw new Error('usage: global-data-pipeline-lease.mjs acquire|release [--resume-wait]');
+    throw new Error('usage: global-data-pipeline-lease.mjs acquire|release|renew [--resume-wait], heartbeat <parent-pid>');
   }
   // `--resume-wait`: il writer sta RIPRENDENDO il lease dopo il sonno del
   // backoff, non entrando in coda da zero. Aveva gia' il suo turno e lo ha

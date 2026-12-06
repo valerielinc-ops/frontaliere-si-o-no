@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-109995",
+      "sourceKey": "TG",
+      "sourceRecordId": "109995",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "11620",
+      "normalizedPlate": "TG11620",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 610,
+      "bidCount": 2,
+      "endsAt": "2026-12-02T18:00:00.000Z",
+      "closedAt": "2026-12-02T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109995",
+      "sourceFetchedAt": "2026-12-02T02:20:31.163Z",
+      "lastVerifiedAt": "2026-12-02T02:20:31.163Z",
+      "firstSeenAt": "2026-11-20T20:20:21.056Z",
+      "lastSeenAt": "2026-12-02T02:20:31.163Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "a519df59138c"
+    }
+  ]
+}

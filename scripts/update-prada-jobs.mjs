@@ -6,7 +6,7 @@ import { realpathSync } from 'node:fs';
  * Dedicated Prada Group crawler runner.
  *
  * Source:
- *   https://jobs.pradagroup.com/
+ *   https://jobs.1913group.com/
  *
  * Prada Group operates luxury fashion brands with offices and boutiques across Switzerland.
  * The careers portal is likely SAP SuccessFactors-based.
@@ -49,6 +49,7 @@ import {
   fetchPradaJobUrls,
   fetchPradaDetailPage,
   resolvePradaSwissLocation,
+  normalizePradaJobUrl,
   slugify, inferEmploymentType,
 } from './lib/prada-job-parser.mjs';
 import { inferAnyCanton } from './lib/target-swiss-locations.mjs';
@@ -72,10 +73,25 @@ const DATA_JOBS = crawlerScratchPathFor(COMPANY_KEY);
 const PUBLIC_DATA_JOBS = `${DATA_JOBS}.public.json`;
 const COMPANY_NAME = 'Prada Group';
 
-function isCompanyJob(job) {
+export function isCompanyJob(job) {
   const key = String(job?.companyKey || job?.company || '').toLowerCase();
   const url = String(job?.url || '').toLowerCase();
-  return key.includes('prada') || url.includes('pradagroup.com');
+  return key.includes('prada') || url.includes('pradagroup.com') || Boolean(normalizePradaJobUrl(url));
+}
+
+// The original URLs determined persisted IDs before the careers host changed.
+export function pradaJobId(url) {
+  const normalized = normalizePradaJobUrl(url);
+  if (!normalized) return null;
+  const legacyUrl = new URL(normalized);
+  legacyUrl.hostname = 'jobs.pradagroup.com';
+  return `prada-${createHash('sha1').update(legacyUrl.href).digest('hex').slice(0, 12)}`;
+}
+
+// SuccessFactors numeric requisition IDs remain stable if a title changes.
+export function pradaMatchKey(job) {
+  const normalized = normalizePradaJobUrl(job?.url);
+  return normalized ? new URL(normalized).pathname.match(/\/(\d+)\/?$/)?.[1] || '' : '';
 }
 
 function writeJobsFiles(jobs) {
@@ -117,7 +133,7 @@ function mergeCompanyJobs(parsedJobs, companyExisting) {
   const deduped = [...byUrl.values()];
   const fossils = companyExisting.filter((job) => dropPradaFabricatedText(job)).length;
   if (fossils > 0) console.log(`  🧹 Removed the former invented descriptions from ${fossils} stored Prada Group job(s); they will be retranslated`);
-  const merged = mergePreserveLocaleData(companyExisting, deduped);
+  const merged = mergePreserveLocaleData(companyExisting, deduped, { matchKey: pradaMatchKey });
   // Non-source slots the merge kept that are not in their own language go
   // back to the translation pipeline.
   for (const job of merged) dropStaleLocaleDescriptions(job);
@@ -216,10 +232,9 @@ async function main() {
       console.log(`  ⚠️  ${raw.title}: description too short (${description.length} chars) — skipping`);
       continue;
     }
-    const urlHash = createHash('sha1').update(raw.url).digest('hex').slice(0, 12);
     const jobSlug = slugify(`${raw.title}-prada-group-${safeLocationToken(loc)}`);
     parsedJobs.push({
-      id: `prada-${urlHash}`,
+      id: pradaJobId(raw.url),
       slug: jobSlug,
       slugByLocale: { [sourceLang]: jobSlug },
       company: COMPANY_NAME,

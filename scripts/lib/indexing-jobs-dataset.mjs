@@ -105,14 +105,23 @@ export function datasetJobEntries(index, slugMap, { resolvers = loadCantonResolv
     const canton = resolvers.resolveJobCanton({ canton: job.canton, location: job.location });
     const lastmod = jobSitemapLastmodDay(job, now) || null;
     const slugs = slugsById.get(job.id) || { it: job.slug };
+    const urls = [];
     for (const locale of DATASET_LOCALES) {
       const slug = locale === 'it' ? slugs.it || job.slug : slugs[locale];
       if (!slug) continue;
       const loc = jobDetailUrl(resolvers, locale, canton, slug);
       if (!loc || seen.has(loc) || !isJobDetailCandidate(loc)) continue;
       seen.add(loc);
-      out.push({ loc, lastmod, id: job.id });
+      urls.push(loc);
     }
+    // The locale URLs of one job share its Italian URL as identity — the
+    // hreflang x-default the sitemaps carry — so both sources agree on the
+    // grouping the planner uses to notify a job through a single URL.
+    // `sourceLang` is read when the published index carries it (it does not
+    // yet: the planner then falls back to the Italian URL).
+    const group = urls.find((u) => !/^https:\/\/[^/]+\/(?:en|de|fr)\//.test(u)) || urls[0];
+    const sourceLang = DATASET_LOCALES.includes(job.sourceLang) ? job.sourceLang : null;
+    for (const loc of urls) out.push({ loc, lastmod, id: job.id, group, ...(sourceLang ? { sourceLang } : {}) });
   }
   return out;
 }
@@ -125,7 +134,7 @@ export function datasetJobEntries(index, slugMap, { resolvers = loadCantonResolv
  */
 export function mergeJobSources(sitemapEntries, datasetEntries) {
   const byUrl = new Map();
-  for (const e of sitemapEntries) byUrl.set(e.loc, { loc: e.loc, lastmod: e.lastmod ?? null });
+  for (const e of sitemapEntries) byUrl.set(e.loc, { loc: e.loc, lastmod: e.lastmod ?? null, ...(e.group ? { group: e.group } : {}) });
   const datasetOnly = new Map();
   const both = new Set();
   for (const e of datasetEntries) {
@@ -133,9 +142,16 @@ export function mergeJobSources(sitemapEntries, datasetEntries) {
     if (prev) {
       both.add(e.loc);
       if (e.lastmod && (!prev.lastmod || e.lastmod > prev.lastmod)) prev.lastmod = e.lastmod;
+      if (!prev.group && e.group) prev.group = e.group;
+      if (e.sourceLang) prev.sourceLang = e.sourceLang;
       continue;
     }
-    byUrl.set(e.loc, { loc: e.loc, lastmod: e.lastmod ?? null });
+    byUrl.set(e.loc, {
+      loc: e.loc,
+      lastmod: e.lastmod ?? null,
+      ...(e.group ? { group: e.group } : {}),
+      ...(e.sourceLang ? { sourceLang: e.sourceLang } : {}),
+    });
     datasetOnly.set(e.loc, e.id ?? null);
   }
   return {

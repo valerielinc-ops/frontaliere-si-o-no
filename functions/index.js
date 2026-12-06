@@ -231,7 +231,11 @@ import {
 } from './src/jobAlertCronDispatch.js';
 import { GCP_COST_MONITOR_CLOUD_SCHEDULE, dispatchGcpCostMonitorWorkflow } from './src/gcpCostMonitorDispatch.js';
 import { LOOP_CLOCK_CLOUD_SCHEDULE, dispatchLoopClock as runLoopClock } from './src/loopClockDispatch.js';
+import { LOOP_CLOCK_GENERATION_PAUSED } from './src/loopClockCorpusPause.js';
+import { CADENCE_CONTROLLER_CLOUD_SCHEDULE, dispatchCadenceController } from './src/cadenceControllerDispatch.js';
+import { getRemoteConfig } from 'firebase-admin/remote-config';
 import { handleGenerationSlotClaimRequest } from './src/generationSlotLedger.js';
+import { handleDataPipelineLease } from './src/dataPipelineLease.js';
 import {
  allowGenerationClaimRequest,
  GENERATION_SLOT_CLAIM_AUDIENCE,
@@ -3993,9 +3997,10 @@ export const dispatchTrafficCollection = onSchedule(
 
 // Same move for the crawler wave: GitHub created the `0 9`/`0 21` scheduled
 // runs of orchestrate-crawlers.yml hours late (non-round minutes were just as
-// late, see orchestratorCronDispatch.js). Cloud Scheduler owns the two slots;
-// the workflow keeps workflow_dispatch as its only entrypoint. Two retries
-// cover a transient GitHub 5xx (a failed slot otherwise waits 12 h); they
+// late, see orchestratorCronDispatch.js). Cloud Scheduler owns the one daily
+// slot (21:00 UTC since 2026-12-05); the workflow keeps workflow_dispatch as
+// its only entrypoint. Two retries
+// cover a transient GitHub 5xx (a failed slot otherwise waits 24 h); they
 // cannot start a second wave, because each slot owns a Firestore claim and a
 // retry first looks up the slot's marked run (see orchestratorCronDispatch.js).
 // minBackoffSeconds (60) must stay above CLAIM_LEASE_MS (45 s).
@@ -4082,6 +4087,47 @@ export const claimGenerationSlot = onRequest(
  },
 );
 
+export const claimDataPipelineLease = onRequest(
+ {
+  region: 'europe-west6',
+  timeoutSeconds: 10,
+  maxInstances: 2,
+  concurrency: 2,
+  cors: false,
+ },
+ (req, res) => handleDataPipelineLease(req, res, getAdminDb),
+);
+
+/**
+ * Controllore automatico della cadenza del corpus: separato da `dispatchLoopClock`, un suo
+ * guasto non ferma il loop clock. Default sicuro: il parametro Remote Config
+ * `CADENCE_CONTROLLER_MODE` si rilegge dal template a ogni tick (`getTemplate()` di
+ * firebase-admin, nessuna cache ne' `fetchAndActivate`); assente, vuoto o non valido vale
+ * `off` e il tick non legge stato ne' PAT e non scrive niente. Accensione: `observe`, poi `on`.
+ * Dipendenze (repo del corpus, chiave del PAT) composte in src/cadenceControllerDispatch.js.
+ */
+export const cadenceController = onSchedule(
+ {
+  region: 'europe-west6',
+  schedule: CADENCE_CONTROLLER_CLOUD_SCHEDULE,
+  timeZone: 'UTC',
+  retryCount: 0,
+ },
+ async (event) => {
+  try {
+   const result = await dispatchCadenceController({
+    scheduledAt: event.scheduleTime,
+    getRemoteConfigClient: () => getRemoteConfig(ensureAdminApp()),
+    getDb: getAdminDb,
+   });
+   console.log('[cadenceController]', JSON.stringify(result));
+  } catch (error) {
+   console.error('[cadenceController]', error instanceof Error ? error.message : 'cadence_controller_failed');
+   throw error;
+  }
+ },
+);
+
 export const dispatchLoopClock = onSchedule(
  {
   region: 'europe-west6',
@@ -4095,6 +4141,7 @@ export const dispatchLoopClock = onSchedule(
     scheduledAt: event.scheduleTime,
     getAdminDbImpl: getAdminDb,
     includeGenerationSlots: true,
+    generationPaused: LOOP_CLOCK_GENERATION_PAUSED,
    });
    console.log('[dispatchLoopClock]', JSON.stringify(result));
   } catch (error) {

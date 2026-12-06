@@ -35,7 +35,7 @@ import {
   registerActiveArticleSections,
   SITE_RENDERED_ARTICLE_SECTIONS,
 } from './shared/articleSectionCore.mjs';
-import { parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, parseArticleUrlSlugs, readArticleBodyIds } from './shared/articleReaderSource.mjs';
 import { parseStaticArticleTranslationSource, parseStaticBlogBodySource } from './shared/articleStaticSource.mjs';
 import {
   findAllSeoEntryMatches,
@@ -431,7 +431,7 @@ const FALLBACK_IMAGE = `${BASE_URL}/icons/icon-512x512.png`;
 
 // ── Feed rendering ────────────────────────────────────────────────────
 
-function renderFeed(section, locale, articles, slugs, titles, excerpts, bodies, images, credits, repairSerpSnippet) {
+function renderFeed(section, locale, articles, slugs, titles, excerpts, bodies, bodyIds, images, credits, repairSerpSnippet) {
   const meta = section.localeMeta[locale];
 
   // The IT per-locale feed's self-link points at the section's main feed
@@ -443,6 +443,11 @@ function renderFeed(section, locale, articles, slugs, titles, excerpts, bodies, 
   const items = [];
   for (const [articleId, article] of articles) {
     const locSlugs = slugs.get(articleId);
+    // A translation that is not published yet has no page in this locale: it
+    // is left out of the locale's feed instead of linking a missing URL. The
+    // page exists only with its slug AND its body (`isArticleLocaleEmitted`),
+    // the rule og-pages applies when it writes the page.
+    if (!isArticleLocaleEmitted(locSlugs, locale, articleId, bodyIds)) continue;
     // Section-aware slug fallback: frontaliere → IT-slug then id; svizzera → id.
     const slug =
       locSlugs?.[locale] ||
@@ -633,13 +638,17 @@ export function buildSectionFeeds({ fs, path, rootDir, section, registry = [], l
     )))
     : articles;
 
+  // Which locales own a body file, per article: the same availability og-pages
+  // judges a page by, read once per section (directory listing only).
+  const bodyIds = readArticleBodyIds(fs, path, path.join(rootDir, localesDir, section.bodyDir));
+
   const feeds = [];
   for (const locale of RSS_LOCALES) {
     const metaFileName = section.metaFile(locale);
     const { titles, excerpts } = parseLocalizedFields(fs, path, rootDir, localesDir, metaFileName);
     const bodies = parseBlogBodies(fs, path, rootDir, localesDir, section.bodyDir, locale);
 
-    const xml = renderFeed(section, locale, feedArticles, slugs, titles, excerpts, bodies, images, credits, repairSerpSnippet);
+    const xml = renderFeed(section, locale, feedArticles, slugs, titles, excerpts, bodies, bodyIds, images, credits, repairSerpSnippet);
     if (!xml) continue;
 
     feeds.push([section.feedFile(locale), xml]);

@@ -1516,11 +1516,15 @@ export async function handleAssistedApplicationOrderWritten(
         nowMs,
       }));
     }
-    if (toStatus === 'withdrawn') {
+    // Automated closures send their own cause-specific emails.
+    const requestedAt = after.candidateWithdrawalRequestedAt;
+    if (toStatus === 'withdrawn' && requestedAt > 0 && requestedAt === after.withdrawnAt) {
       results.push(await sendOrderNotification({
         db,
         orderId,
         key: NOTIFICATION_KEYS.customerWithdrawn,
+        eligible: (order) => isPaid(order) && order.submissionStatus === 'withdrawn'
+          && order.candidateWithdrawalRequestedAt === requestedAt && order.withdrawnAt === requestedAt,
         build: (order, { autologin } = {}) => buildCustomerEmail('withdrawn', order, orderId, { nowMs, autologin }),
         nowMs,
       }));

@@ -57,7 +57,6 @@ export const SITE_ONLY_RC_KEYS = new Set([
   // Stealth browser and crawler policy (owner decision 2026-11-09), read only
   // by site scripts: scripts/lib/stealth-browser.mjs, robots-policy.mjs.
   'CLOAKBROWSER_LICENSE_KEY_ASSISTED',
-  'CLOAKBROWSER_LICENSE_KEY_CRAWLER',
   'STEALTH_BROWSER_ASSISTED',
   'STEALTH_BROWSER_CRAWLER',
   'STEALTH_BROWSER_PROXY',
@@ -90,12 +89,9 @@ export const RC_TO_ENV = {
   FB_PAGE_ID:                     ['FB_PAGE_ID'],
   PHARMACY_FACEBOOK_PAGE_ID:      ['PHARMACY_FACEBOOK_PAGE_ID'],
   GITHUB_PAT:                     ['GITHUB_PAT', 'GH_MODELS_PAT'],
-  // Provisioned in Remote Config for the nanako-side pushes but never mapped
-  // here, which made it inert: this file is the ONLY Remote Config → env
-  // bridge, so an unmapped param stays `undefined` no matter what RC holds —
-  // exactly the trap the OMNIROUTE_PROVIDER_ALLOWLIST note below describes.
-  // Absent from RC on any project that has not created it: simply skipped.
-  GITHUB_PAT_NANAKO:              ['GITHUB_PAT_NANAKO'],
+  // The corpus PAT is NOT mapped here: it lives in the server Remote Config namespace and
+  // is exported as CORPUS_GITHUB_PAT by scripts/ci/export-corpus-github-pat.mjs
+  // (key and namespace in scripts/lib/corpus-identity.json).
   // Extra GitHub Models PATs from additional free accounts. GitHub Models'
   // free-tier rate limit is per-account, so each extra PAT multiplies the free
   // generation quota; ai-models.mjs rotates across them on daily-limit/429.
@@ -620,12 +616,12 @@ export const RC_TO_ENV = {
   ENABLE_OMNIROUTE_FALLBACK:      ['ENABLE_OMNIROUTE_FALLBACK'],
 
   // Stealth browser (owner decision 2026-11-09, scripts/lib/stealth-browser.mjs):
-  // one CloakBrowser license key per use (one concurrent session each), the
-  // per-use switches ('1' = on; unset or '0' = the usual Chromium), and an
-  // optional upstream proxy for the stealth browser only (may carry
-  // credentials, so it stays masked).
+  // ONE CloakBrowser license key shared by crawler and assisted runner (one
+  // concurrent session; the assisted application has the seat first, see
+  // scripts/lib/cloakbrowser-seat.mjs), the per-use switches ('1' = on; unset
+  // or '0' = the usual Chromium), and an optional upstream proxy for the
+  // stealth browser only (may carry credentials, so it stays masked).
   CLOAKBROWSER_LICENSE_KEY_ASSISTED: ['CLOAKBROWSER_LICENSE_KEY_ASSISTED'],
-  CLOAKBROWSER_LICENSE_KEY_CRAWLER:  ['CLOAKBROWSER_LICENSE_KEY_CRAWLER'],
   STEALTH_BROWSER_ASSISTED:       ['STEALTH_BROWSER_ASSISTED'],
   STEALTH_BROWSER_CRAWLER:        ['STEALTH_BROWSER_CRAWLER'],
   STEALTH_BROWSER_PROXY:          ['STEALTH_BROWSER_PROXY'],
@@ -898,9 +894,10 @@ function parseArgs(argv) {
 
 async function main({ onlyEnvKeys = null } = {}) {
   const isCI = !!process.env.GITHUB_ENV;
+  const federatedAccessToken = process.env.REMOTE_CONFIG_ACCESS_TOKEN;
+  const federatedProjectId = process.env.REMOTE_CONFIG_PROJECT_ID;
 
-  // 1. Check for GOOGLE_APPLICATION_CREDENTIALS
-  if (!process.env.GOOGLE_APPLICATION_CREDENTIALS) {
+  if (!federatedAccessToken && !process.env.GOOGLE_APPLICATION_CREDENTIALS) {
     console.warn('⚠️  GOOGLE_APPLICATION_CREDENTIALS not set — skipping RC secret loading.');
     console.warn('   Secrets must come from environment variables or GH Secrets.');
     process.exit(0);
@@ -908,16 +905,18 @@ async function main({ onlyEnvKeys = null } = {}) {
 
   // 2. Init Firebase Admin (absent on no-install fast paths — see step 3)
   let admin = null;
-  try {
-    const { applicationDefault, getApps, initializeApp } = await import('firebase-admin/app');
-    const { getRemoteConfig } = await import('firebase-admin/remote-config');
-    if (!getApps().length) {
-      initializeApp({ credential: applicationDefault() });
+  if (!federatedAccessToken) {
+    try {
+      const { applicationDefault, getApps, initializeApp } = await import('firebase-admin/app');
+      const { getRemoteConfig } = await import('firebase-admin/remote-config');
+      if (!getApps().length) {
+        initializeApp({ credential: applicationDefault() });
+      }
+      admin = { remoteConfig: getRemoteConfig };
+    } catch (err) {
+      console.warn(`ℹ️  Firebase Admin unavailable (${err.message}) — using the dependency-free REST path.`);
+      admin = null;
     }
-    admin = { remoteConfig: getRemoteConfig };
-  } catch (err) {
-    console.warn(`ℹ️  Firebase Admin unavailable (${err.message}) — using the dependency-free REST path.`);
-    admin = null;
   }
 
   // 3. Fetch the Remote Config template: admin SDK when installed, REST
@@ -926,7 +925,12 @@ async function main({ onlyEnvKeys = null } = {}) {
   //    zero secrets there.
   let template;
   try {
-    template = admin ? await admin.remoteConfig().getTemplate() : await fetchTemplateViaRest();
+    if (federatedAccessToken) {
+      if (!federatedProjectId) throw new Error('REMOTE_CONFIG_PROJECT_ID is missing');
+      template = await fetchRemoteConfigTemplate({ projectId: federatedProjectId, accessToken: federatedAccessToken });
+    } else {
+      template = admin ? await admin.remoteConfig().getTemplate() : await fetchTemplateViaRest();
+    }
   } catch (err) {
     console.warn(`⚠️  Failed to fetch Remote Config via ${admin ? 'admin SDK' : 'REST'}: ${err.message}`);
     if (admin) {

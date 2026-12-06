@@ -49,6 +49,8 @@ const REPLAY_CODE_THAT_WRITES_NOTHING: Record<string, string> = {
   'scripts/cf-purge-cache.mjs': 'cache purge',
   'scripts/lib/cf-analytics.mjs': 'zone lookup for the cache purge',
   'scripts/lib/cf-purge-variants.mjs': 'request bodies of the cache purge',
+  // Only the per-call URL cap publish-edge-files splits its purge by.
+  'scripts/lib/cf-purge-limits.mjs': 'URL cap per cache-purge call',
   // The replay runs the generator with --no-ticker and uploads the committed
   // ticker file, which is an article surface of its own.
   'build-plugins/newsTickerDataPlugin.ts': 'ticker computation, skipped by --no-ticker',

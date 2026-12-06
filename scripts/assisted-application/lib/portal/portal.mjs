@@ -44,7 +44,7 @@ import { AGENT_MAX_RUNTIME_MS, AGENT_ROUNDS, advanceLocator, agentNavigationEnab
 import { avaturePostingJobKey, avatureProtocolMatches, readAvatureSignInRouteInPage, readPortalProtocolInPage } from './protocol.mjs';
 import { CREATE_ACCOUNT_RE, RESEND_VERIFICATION_RE, SIGN_IN_RE, VERIFY_PAGE_RE, accountResponseText, asksExistingPassword, authPageKind, codeField, hasExistingAccountPrompt, inlineAccountForm, isAccountVerificationResponse, isExplicitSignInNavigationLabel, loginFields, newPortalPassword, registrationOutcome, sameSite, successFactorsRegistrationTarget, successFactorsSignInTarget, usesOtpAccountCreation, verificationIsPending, verificationOutcome, verifiedSignInTarget } from './account.mjs';
 import { extractFields as extractFieldsRaw, registerPortalChannelType } from './fields.mjs';
-import { startPortalDiagnostics, portalHandoffReason } from './diagnostics.mjs';
+import { startPortalDiagnostics, portalHandoffReason, portalXhrRateLimit } from './diagnostics.mjs';
 import { applicationContractFromPreflight, applicationContractFromSubmission } from './application-contract.mjs';
 import { NO_PORTAL_KNOWLEDGE, labelsAt, learnedButton } from './knowledge.mjs';
 import { addressAnswerNeedsOwnership, candidateAnswerForField, expectedValueShape, holdsValue, isOpenEndedExperienceEnd, isPermitHistoricalQuestion, ownConsent, planPage, questionTopic, targetEmployerNoOption } from './plan.mjs';
@@ -911,7 +911,9 @@ function hasResendVerificationControl(snapshot = {}) {
 
 function successFactorsModuleIdentity(url) {
   if (!url || !isSuccessFactorsPortalUrl(url) || url.username || url.password || url.hash
-    || url.pathname.replace(/\/+$/, '') !== '/career') return null;
+    // `/careers` is the module path some tenants publish in their own «Apply» links
+
+    || !['/career', '/careers'].includes(url.pathname.replace(/\/+$/, ''))) return null;
   const valuesFor = (key) => [...url.searchParams.entries()]
     .filter(([name]) => name.toLowerCase() === key)
     .map(([, value]) => value);
@@ -1538,6 +1540,25 @@ function isStadtZurichPostingRoute({ pageUrl, postingUrl } = {}) {
 export function isPostingRouteBound({ pageUrl, postingUrl, postingRouteProof } = {}) {
   return isStadtZurichPostingRoute({ pageUrl, postingUrl })
     || isVerifiedPostingEntry({ applyUrl: pageUrl, postingUrl, postingRouteProof });
+}
+
+/** A same-site Jobs2Web redirect can expose the module's requisition in the canonical posting path. */
+export function successFactorsRedirectedPostingTarget({ entryUrl, landedUrl, applyUrl, postingRouteProof } = {}) {
+  if (!isSuccessFactorsPostingEntry({ applyUrl, postingUrl: entryUrl, postingRouteProof })) return '';
+  try {
+    const entry = new URL(entryUrl);
+    const landed = new URL(landedUrl);
+    const apply = new URL(applyUrl);
+    const module = successFactorsModuleIdentity(apply);
+    if (!module || landed.origin !== entry.origin || landed.username || landed.password || landed.hash) return '';
+    const detail = /^(\/(?:[a-z0-9%._-]+\/)?job\/[^/]+\/)([0-9]+)(?:-[a-z]{2}_[a-z]{2})?\/?$/i;
+    const source = detail.exec(entry.pathname);
+    const target = detail.exec(landed.pathname);
+    return source && target && source[1] === target[1] && source[2] !== target[2]
+      && target[2] === module.requisition ? apply.href : '';
+  } catch {
+    return '';
+  }
 }
 
 export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
@@ -3584,7 +3605,7 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
       resolve(opened);
     });
   }) : null;
-  if (opened) return opened;
+  if (opened) return adoptOpenedPage(page, opened, { href, baseUrl: before });
   if (page.url() !== before) return null;
   if (clickError) {
     if (!href || /^(?:#|javascript:|mailto:|tel:)/i.test(String(href).trim())) throw clickError;
@@ -3611,6 +3632,32 @@ export async function clickPortalLink(page, link, { context = null } = {}) {
   const target = opensAnotherWindow(linkTarget) ? linkNavigationTarget(href, before) : '';
   if (target && target !== before) await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   return null;
+}
+
+/**
+ * A window the click opened is adopted only once it has left about:blank: Chromium announces it before its first
+ * navigation, and settle() waits the full POPUP_WAIT_TIMEOUT_MS for that. One that is still blank after that wait
+ * never answered (the portal_needs_candidate on an empty /blank page): it is closed and the link's own http(s)
+ * address (a relative href resolved against the origin URL captured before the click, since the click may move the
+ * origin) is opened once in the page the click came from, where it loads or fails as a navigation
+ * (net::ERR_*, timeout: navigation_unavailable in submit.mjs, retried by the transport ladder). Without such an
+ * address the run stops the same way. Nothing is ever sent from a blank page.
+ */
+async function adoptOpenedPage(origin, opened, { href = '', baseUrl = '' } = {}) {
+  if (!opened || opened === origin) return opened || origin;
+  if (await waitForNonBlankPage(opened)) return opened;
+  await opened.close?.().catch?.(() => {});
+  const target = linkNavigationTarget(href, baseUrl || origin.url());
+  if (!target) throw blankPopupNeverNavigated();
+  await origin.goto(target, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  if (origin.url() === 'about:blank') throw blankPopupNeverNavigated();
+  return origin;
+}
+
+function blankPopupNeverNavigated() {
+  const error = new Error('popup_never_navigated: the window the application entry opened stayed about:blank');
+  error.code = 'popup_never_navigated';
+  return error;
 }
 
 /** A link target that opens another browsing context: `_blank` or a named window, not this page or its parents. */
@@ -4969,8 +5016,9 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
         page = (await clickPortalLink(page, locatorFor(page, manual || apply), { context })) || page;
       } else {
         const popup = context.waitForEvent('page', { timeout: POPUP_GRACE_MS }).catch(() => null);
+        const urlBeforeClick = page.url();
         await clickButton(page, manual || apply);
-        page = (await popup) || page;
+        page = await adoptOpenedPage(page, await popup, { href: (manual || apply)?.href, baseUrl: urlBeforeClick });
       }
     } else {
       followedApplicationEntryThisHop = true;
@@ -5252,6 +5300,71 @@ function employerHostPrefixMatches(pageText, job = {}, pageUrl = '') {
   return named.includes(` ${hostWords.join(' ')} `) && titleMatchesJob(pageText, job);
 }
 
+const SHARED_JOB_BOARD_OR_ATS_DOMAINS = new Set([
+  'myworkdayjobs.com', 'pinpointhq.com', 'successfactors.com', 'successfactors.eu', 'sapsf.com', 'sapsf.eu',
+  'umantis.com', 'smartrecruiters.com', 'lever.co', 'greenhouse.io', 'personio.de', 'personio.com',
+  'refline.ch', 'softgarden.io', 'manatal.com', 'join.com', 'talent-soft.com', 'job-room.ch', 'jobs.ch',
+  'jobup.ch', 'indeed.com', 'indeed.ch', 'stepstone.ch', 'stepstone.de', 'linkedin.com', 'monster.ch',
+  'work.swiss', 'recruitee.com', 'breezy.hr', 'workable.com', 'bamboohr.com', 'icims.com', 'brassring.com',
+  'taleo.net', 'dayforcehcm.com', 'adp.com', 'team.jobs',
+]);
+const GENERIC_HOST_BRAND_WORDS = new Set([
+  'career', 'careers', 'karriere', 'carriere', 'carriera', 'job', 'jobs', 'stelle', 'stellen', 'work',
+  'hiring', 'apply', 'recruit', 'recruiting', 'recruitment', 'talent', 'portal', 'group', 'gruppe',
+  'gruppo', 'groupe', 'holding', 'swiss', 'mail', 'web', 'www', 'app', 'online', 'cloud',
+]);
+
+function hostBrandWordsFromUrl(rawUrl, job = {}) {
+  try {
+    const parsed = new URL(String(rawUrl || ''));
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return [];
+    const labels = registrableHostLabels(parsed.hostname);
+    const domain = labels.join('.');
+    if (!domain || SHARED_JOB_BOARD_OR_ATS_DOMAINS.has(domain)) return [];
+    const others = new Set((Array.isArray(job?.otherEmployerNames) ? job.otherEmployerNames : [])
+      .flatMap(name => normalizeWords(name).split(' ').filter(Boolean)));
+    return normalizeWords(labels[0] || '').split(' ').filter(word => word.length >= 3
+      && !BRANCH_WORDS.has(word) && !NOT_A_NAME.has(word) && !FORM_VOCABULARY.has(word)
+      && !EMPLOYER_KIND_WORDS.has(word) && !GENERIC_HOST_BRAND_WORDS.has(word) && !others.has(word));
+  } catch {
+    return [];
+  }
+}
+
+function postingHostBrandWords({ pageUrl = '', postingUrl = '', paidPostingUrl = '', applyUrl = '', job = {} } = {}) {
+  const refs = [postingUrl, paidPostingUrl, applyUrl, job?.url].filter(Boolean);
+  if (!pageUrl || !refs.length) return [];
+  let pageDomain = '';
+  try {
+    pageDomain = registrableHostLabels(new URL(String(pageUrl)).hostname).join('.');
+  } catch {
+    return [];
+  }
+  if (!pageDomain || !refs.some((ref) => {
+    try { return registrableHostLabels(new URL(String(ref)).hostname).join('.') === pageDomain; } catch { return false; }
+  })) return [];
+  return hostBrandWordsFromUrl(pageUrl, job);
+}
+
+/**
+ * Subsidiary employers on a parent group's dedicated career site can omit the
+ * trailing group suffix and prepend the parent host brand («Oerlikon Riri» on
+ * `careers.oerlikon.com` for «Riri Group»). Accept that co-occurrence only on a
+ * non-shared employer domain together with the posting's own role title.
+ */
+function parentGroupEmployerMatches(pageText, job = {}, pageUrl = '') {
+  const full = companyIdentityWords(job.company);
+  if (full.length < 2 || !CORPORATE_GROUP_WORDS.has(full.at(-1))) return false;
+  const core = full.slice(0, -1);
+  if (!core.some(word => word.length >= 4 && !EMPLOYER_KIND_WORDS.has(word) && !BRANCH_WORDS.has(word) && !FORM_VOCABULARY.has(word))) return false;
+  const hostBrands = hostBrandWordsFromUrl(pageUrl, job);
+  if (!hostBrands.length) return false;
+  const named = ` ${companyEvidenceWords(pageText).join(' ')} `;
+  const corePhrase = core.join(' ');
+  const combined = hostBrands.some(brand => named.includes(` ${brand} ${corePhrase} `) || named.includes(` ${corePhrase} ${brand} `));
+  return combined && titleMatchesJob(pageText, job);
+}
+
 export function postingMatch(pageText, job = {}, pageUrl = '') {
   const company = companyIdentityWords(job.company);
   const titles = jobTitleCandidates(job);
@@ -5268,7 +5381,8 @@ export function postingMatch(pageText, job = {}, pageUrl = '') {
       || (longForm.length > 0 && named.includes(` ${longForm.join(' ')} `))
       || talentSoftEmployerAliasMatches(pageText, job, pageUrl)
       || workdayEmployerBrandMatches(pageText, job, pageUrl)
-      || employerHostPrefixMatches(pageText, job, pageUrl) ? 'match' : 'mismatch';
+      || employerHostPrefixMatches(pageText, job, pageUrl)
+      || parentGroupEmployerMatches(pageText, job, pageUrl) ? 'match' : 'mismatch';
   }
   return titleMatchesJob(pageText, job) ? 'match' : 'mismatch';
 }
@@ -5550,10 +5664,56 @@ const PLACEMENT_PROSE_NOUNS = new Set(['fragen', 'ruckfragen', 'rueckfragen', 'i
 const ORGANISATION_NOUNS = new Set(['employer', 'employers', 'arbeitgeber', 'unternehmen', 'firma', 'company', 'datore', 'azienda', 'societe', 'entreprise', 'employeur']);
 // A line of business next to the employer's name is the same group's entity, not another employer: «Deloitte»,
 // «Deloitte AG» and «Deloitte Consulting AG» name one employer. International/Europe stay names (review of #12292).
+// A word of corporate grouping next to the order's distinctive name says the same group, for any employer: «du groupe
+// Migros» (the portal's own header «Le portail de l'emploi du groupe Migros»), «X-Gruppe», «X Holding». It is another
+// employer only when what stands on its far side is another name («Migros Group Beta», «Migros Gruppe Muster»), or
+// when it forms its own legal entity elsewhere (the title rules: «Muster Group AG»).
+const CORPORATE_GROUP_WORDS = new Set(['groupe', 'gruppe', 'gruppo', 'group', 'konzern', 'holding', 'unternehmensgruppe', 'groupement', 'firmengruppe', 'gruppen']);
+// The months of a date next to the employer's name (read only beside a number, never as a general neutral word) («Société coopérative Migros Genève20 novembre 2026»).
+const DATE_MONTH_WORDS = new Set([
+  // French
+  'janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre',
+  // German (March also as «März» / «Maerz»)
+  'januar', 'februar', 'marz', 'maerz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember',
+  // Italian
+  'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre',
+  // English
+  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
+]);
 const CORPORATE_DESCRIPTOR_WORDS = new Set(['consulting', 'advisory', 'services']);
-// Calls to action and sentence openers that stand next to the employer's name in its own marketing copy
-// («Why join Deloitte?», «Join Deloitte today», «Life at Deloitte»): grammar, not another name.
-const EMPLOYER_COPY_WORDS = new Set(['join', 'joining', 'why', 'discover', 'meet', 'visit', 'explore', 'learn', 'today', 'now', 'here', 'working', 'life', 'about', 'choose', 'careers']);
+// Calls to action, navigation items, prepositions, and brand-section labels that
+// stand next to the employer's name on its own career portal across DE/FR/IT/EN:
+// grammar and site chrome, not another employer. Keep "uber" (without umlaut)
+// and "partners"/"immobilien" out so brand names like "Uber" or "Acme Partners"
+// remain distinguishable.
+const EMPLOYER_COPY_WORDS = new Set([
+  'join', 'joining', 'why', 'discover', 'meet', 'visit', 'explore', 'learn', 'today', 'now', 'here', 'working', 'work', 'life', 'about', 'choose', 'careers', 'career',
+  'what', 'who', 'how', 'inside', 'people', 'clients', 'customers', 'benefits', 'culture', 'values', 'mission', 'vision', 'history', 'sustainability', 'diversity',
+  'academy', 'training', 'campus', 'school', 'college', 'institute', 'alumni', 'magazine', 'journal', 'blog', 'news', 'newsroom', 'stories', 'story',
+  'events', 'event', 'forum', 'summit', 'rewards', 'club', 'hub', 'lab', 'labs', 'studio', 'digital', 'platform', 'network', 'press', 'media', 'podcast', 'video',
+  'channel', 'insights', 'library', 'help', 'support', 'faq', 'service', 'solutions', 'shop', 'store', 'market', 'app', 'apps', 'privacy', 'terms', 'conditions', 'legal',
+  'imprint', 'cookie', 'cookies', 'contact', 'locations', 'branches', 'offices', 'search', 'find', 'back', 'follow', 'share', 'copyright', 'reserved', 'internships',
+  'internship', 'graduate', 'graduates', 'apprenticeship', 'our', 'your', 'more', 'all',
+  // German
+  'ueber', 'warum', 'wieso', 'wie', 'wer', 'entdecken', 'arbeiten', 'leben', 'karriere', 'stellen', 'lehre', 'lehrstellen', 'praktikum', 'trainee', 'trainees',
+  'kontakt', 'kontaktieren', 'besuchen', 'informieren', 'starten', 'nutzen', 'impressum', 'datenschutz', 'rechtliches', 'agb', 'hilfe', 'fragen', 'losungen', 'loesungen', 'angebot', 'angebote', 'vorteile', 'kultur', 'werte',
+  'geschichte', 'akademie', 'schule', 'institut', 'magazin', 'aktuell', 'aktuelles', 'medien', 'presse', 'mitarbeitende', 'kunden', 'netzwerk',
+  'standort', 'standorte', 'filiale', 'filialen', 'suche', 'finden', 'zuruck', 'zurueck', 'mehr', 'alle', 'folgen', 'teilen', 'unser', 'unsere', 'unserer',
+  'unseren', 'unseres', 'ihr', 'ihre', 'ihnen', 'ihrem', 'ihres', 'sie', 'wir', 'man', 'du', 'dich', 'dir', 'euch', 'dein', 'deine', 'willkommen', 'vorbehalten', 'nachhaltigkeit', 'vielfalt', 'plattform',
+  // French
+  'propos', 'pourquoi', 'comment', 'decouvrir', 'rejoindre', 'travailler', 'carriere', 'emplois', 'emploi', 'stage', 'stages', 'apprentissage', 'contacter',
+  'mentions', 'legales', 'confidentialite', 'cgu', 'cgv', 'aide', 'offres', 'avantages', 'valeurs', 'histoire', 'academie', 'ecole', 'actualites',
+  'evenements', 'medias', 'equipe', 'reseau', 'sites', 'agences', 'trouver', 'rechercher', 'retour', 'suivre', 'partager', 'bienvenue', 'notre', 'nos', 'votre',
+  'vos', 'vous', 'nous', 'toi', 'tu', 'reserves', 'durabilite', 'diversite', 'plateforme', 'tous',
+  // Italian
+  'perche', 'chi', 'siamo', 'scopri', 'scoprire', 'lavorare', 'lavora', 'carriera', 'posizioni', 'offerte', 'tirocinio', 'tirocini', 'apprendistato', 'contatti',
+  'contatto', 'contattaci', 'riservatezza', 'note', 'legali', 'aiuto', 'domande', 'servizi', 'soluzioni', 'vantaggi', 'benefici', 'cultura', 'valori', 'storia',
+  'accademia', 'scuola', 'istituto', 'rivista', 'notizie', 'eventi', 'stampa', 'squadra', 'clienti', 'rete', 'sedi', 'filiali', 'cerca', 'trova',
+  'indietro', 'segui', 'condividi', 'benvenuti', 'nostro', 'nostra', 'nostri', 'nostre', 'vostro', 'vostra', 'lei', 'loro', 'voi', 'te', 'ti', 'vi', 'ci', 'riguardo', 'su', 'riservati', 'sostenibilita',
+  'diversita', 'piattaforma', 'tutti',
+]);
+const NON_ENTITY_COMPOUND_TOPIC_RE = /(?:standards?|berichte?|angebote?|portale?|netzwerke?|strategien?|konzepte?|losungen|loesungen|beratungen?|ausbildungen?|weiterbildungen?|karrieren?|plattform(?:en)?|geschichten?|philosophien?|qualitat|qualitaet|richtlinien?|erklarungen?|erklaerungen?|erfahrungen?|kompetenzen?|programme?|magazine?|chancen)$/i;
+const AFFILIATE_CONFLICT_WORDS = new Set(['partner', 'partners', 'immobilien', 'realty']);
 const HIRING_VERBS = new Set(['sucht', 'cerca', 'recherche', 'recrute', 'engagiert', 'embauche']);
 const HIRING_SUBJECT_NON_NAMES = new Set(['wir', 'noi', 'nous', 'we', 'firma', 'unternehmen', 'azienda', 'societe', 'company', 'team', 'betrieb', 'arbeitgeber']);
 const STAFFING_AGENCY_WORDS = new Set(['personal', 'personnel', 'staffing', 'recruiting', 'recruitment', 'rekrutierung', 'temporary', 'interim', 'manpower', 'adecco', 'randstad', 'kelly', 'hays', 'synergie', 'workforce', 'personaldienstleistungen', 'personaldienstleistung', 'stellenvermittlung', 'arbeitsvermittlung', 'collocamento', 'reclutamento', 'somministrazione', 'temporaire', 'placement']);
@@ -5592,7 +5752,8 @@ function foreignEmployerEvidenceInSegment(segment, { neutral, job, agency, known
   const nameWord = (index) => {
     const word = norm[index];
     if (!word || word.includes(' ')) return Boolean(word) && capitalised(index);
-    return capitalised(index) && !neutral.has(word) && !filler(word) && !LEGAL_FORM_TOKENS.has(raw[index]) && !EMPLOYER_KIND_WORDS.has(word);
+    // A word of grouping is never itself the name next to another group word («Acme Group Holding»).
+    return capitalised(index) && !neutral.has(word) && !filler(word) && !LEGAL_FORM_TOKENS.has(raw[index]) && !EMPLOYER_KIND_WORDS.has(word) && !CORPORATE_GROUP_WORDS.has(word);
   };
   const companyWords = jobCompanyWords(job);
   // An entity is the order's own agency only when it carries the order's distinctive name («STA») and the rest of
@@ -5646,7 +5807,7 @@ function foreignEmployerEvidenceInSegment(segment, { neutral, job, agency, known
       if (hit) return hit;
     }
     // 5. A kind of employer with a capitalised name next to it («Hotel Splendide», «Muster Bank»).
-    if (EMPLOYER_KIND_WORDS.has(norm[index]) && capitalised(index)) {
+    if ((EMPLOYER_KIND_WORDS.has(norm[index]) || CORPORATE_GROUP_WORDS.has(norm[index])) && capitalised(index)) {
       for (const neighbour of [index + 1, index - 1]) {
         if (neighbour >= 0 && neighbour < raw.length && nameWord(neighbour)) {
           const hit = found('kind_with_name', [Math.min(index, neighbour), Math.max(index, neighbour)]);
@@ -5754,7 +5915,11 @@ function withoutLegalNoticeLines(text, job = {}) {
   }).join('\n');
 }
 
-export function namesAnotherEmployer(formText, job = {}, { allowPostingLocation = false, evidence = null } = {}) {
+export function namesAnotherEmployer(formText, job = {}, {
+  allowPostingLocation = false,
+  hostBrandWords = [],
+  evidence = null,
+} = {}) {
   // With an `evidence` object the call also says which line and entity made it a conflict (run diagnostics only).
   const hit = (reason, entity, line) => {
     if (evidence && typeof evidence === 'object') Object.assign(evidence, { reason, entity: String(entity || '').slice(0, 80), line: String(line || '').slice(0, 160) });
@@ -5784,12 +5949,18 @@ export function namesAnotherEmployer(formText, job = {}, { allowPostingLocation 
       ...nameWords(job.workplace),
     ])
     : new Set();
+  const knownOtherWordSet = new Set((Array.isArray(job.otherEmployerNames) ? job.otherEmployerNames : [])
+    .flatMap((name) => nameWords(name)));
+  const safeHostBrands = (Array.isArray(hostBrandWords) ? hostBrandWords : [])
+    .map((word) => normalizeWords(word).trim())
+    .filter((word) => word && !OTHER_EMPLOYER_MARKER_WORDS.has(word) && !knownOtherWordSet.has(word));
   // A bounded posting card can put its own place after the employer (for
   // example «Coop Genossenschaft, Rickenbach»). Neutralize only that
   // employer-bound suffix; an unbound employer named like the place remains a
   // mismatch («Zurich AG» is not Coop's posting).
   const neutral = new Set([
     ...ours,
+    ...safeHostBrands,
     ...jobTitleCandidates(job).flatMap(title => nameWords(title)),
     ...postingLocationSuffixWords(text, ours, postingLocationWords),
     ...NOT_A_NAME,
@@ -5839,85 +6010,148 @@ export function namesAnotherEmployer(formText, job = {}, { allowPostingLocation 
     if (titleEvidence) return hit(titleEvidence.reason, titleEvidence.entity, titleEvidence.line);
   }
   // The order's employer named whole: its name, its name without the short form in brackets, or that short form.
-  for (const phrase of text.split(PHRASE_END_RE)) {
-    if (isFormDateFieldLabel(phrase)) continue;
-    // Employer-like names in the recruiting platform's attribution footer do
-    // not identify the employer that owns the application form.
-    if (/^\s*(?:powered|provided|developed|hosted)\s+by\b/iu.test(phrase)) continue;
-    const words = normalizeWords(phrase).split(' ').filter(Boolean);
-    // The same words with their case, when they line up one to one: a phrase in normal case (upper and lower
-    // letters, no web address) writes a name with a capital and the sentence around it in lower case.
-    const raw = String(phrase).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
-    const cased = raw.length === words.length && /[a-z]/.test(phrase) && /[A-Z]/.test(phrase)
-      && !/[a-z0-9-]+\.[a-z]{2,}/i.test(phrase);
-    const proseWord = (at) => cased && /^[a-z]+$/.test(raw[at] || '');
-    // Where the employer stands named whole (legal forms and filler between its words allowed).
-    const wholeStarts = new Set();
-    const wholeEnds = new Set();
-    const wholeMatchEnds = new Map();
-    for (let index = 0; index < words.length; index += 1) {
-      for (const identity of identities) {
-        let at = index;
-        let matched = 0;
-        while (at < words.length && matched < identity.length) {
-          if (words[at] === identity[matched]) matched += 1;
-          else if (!(matched > 0 && (filler(words[at]) || NOT_A_NAME.has(words[at])))) break;
-          at += 1;
-        }
-        if (matched === identity.length) {
-          wholeStarts.add(index);
-          wholeEnds.add(at - 1);
-          const prevEnd = wholeMatchEnds.get(index) ?? -1;
-          if (at - 1 > prevEnd) wholeMatchEnds.set(index, at - 1);
+  for (const [lineIndex, textLine] of text.split(/\r?\n/).entries()) {
+    const isBodyLine = lineIndex > 0;
+    for (const phrase of textLine.split(PHRASE_END_RE)) {
+      if (isFormDateFieldLabel(phrase)) continue;
+      // Employer-like names in the recruiting platform's attribution footer do
+      // not identify the employer that owns the application form.
+      if (/^\s*(?:powered|provided|developed|hosted)\s+by\b/iu.test(phrase)) continue;
+      const words = normalizeWords(phrase).split(' ').filter(Boolean);
+      // Match `normalizeWords` splitting while keeping original character casing
+      // so concatenated DOM digits («Genève20») do not break token alignment
+      // and embedded site domains («fachkraft.ch») do not disable sentence casing.
+      const raw = String(phrase)
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/([a-z]{3,})(?=\d)/gi, '$1 ')
+        .replace(/(\d)(?=[a-z]{3,})/gi, '$1 ')
+        .replace(/[^A-Za-z0-9]+/g, ' ')
+        .trim()
+        .split(' ')
+        .filter(Boolean);
+      const rawWithDiacritics = String(phrase)
+        .normalize('NFC')
+        .replace(/(\p{Ll}{3,})(?=\d)/giu, '$1 ')
+        .replace(/(\d)(?=\p{Ll}{3,})/giu, '$1 ')
+        .replace(/[^\p{L}\p{N}]+/gu, ' ')
+        .trim()
+        .split(' ')
+        .filter(Boolean);
+      const cased = raw.length === words.length && /\p{Ll}/u.test(phrase) && /\p{Lu}/u.test(phrase);
+      const allCapsBodyPhrase = isBodyLine && raw.length === words.length && /\p{Lu}/u.test(phrase) && !/\p{Ll}/u.test(phrase);
+      const joinedByDomainDot = (leftWord, rightWord) => {
+        if (!leftWord || !rightWord || !phrase.includes('.')) return false;
+        const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(?:\\b${escape(leftWord)}\\.[a-z0-9.-]*${escape(rightWord)}|\\b${escape(rightWord)}\\.[a-z0-9.-]*${escape(leftWord)})`, 'i');
+        return re.test(phrase);
+      };
+      const proseWord = (at) => cased && /^[a-z]+$/.test(raw[at] || '');
+      // German "Über <Employer>" ("About <Employer>") keeps its umlaut; "Uber" without umlaut remains a company name.
+      const isGermanAboutPreposition = (at) => rawWithDiacritics.length === words.length && /^über$/iu.test(rawWithDiacritics[at] || '');
+      // Where the employer stands named whole (legal forms and filler between its words allowed).
+      const wholeStarts = new Set();
+      const wholeEnds = new Set();
+      const wholeMatchEnds = new Map();
+      for (let index = 0; index < words.length; index += 1) {
+        for (const identity of identities) {
+          let at = index;
+          let matched = 0;
+          while (at < words.length && matched < identity.length) {
+            if (words[at] === identity[matched]) matched += 1;
+            else if (!(matched > 0 && (filler(words[at]) || NOT_A_NAME.has(words[at])))) break;
+            at += 1;
+          }
+          if (matched === identity.length) {
+            wholeStarts.add(index);
+            wholeEnds.add(at - 1);
+            const prevEnd = wholeMatchEnds.get(index) ?? -1;
+            if (at - 1 > prevEnd) wholeMatchEnds.set(index, at - 1);
+          }
         }
       }
-    }
-    const networkDefinition = /\brefers\s+to\s+(?:one\s+or\s+more\s+of\s+)?/iu.exec(phrase);
-    if (networkDefinition) {
-      const prefixCount = normalizeWords(phrase.slice(0, networkDefinition.index)).split(' ').filter(Boolean).length;
-      const suffixOffset = normalizeWords(phrase.slice(0, networkDefinition.index + networkDefinition[0].length))
-        .split(' ').filter(Boolean).length;
-      const suffixMatchEnd = wholeMatchEnds.get(suffixOffset);
-      if (prefixCount > 0 && wholeStarts.has(0) && wholeEnds.has(prefixCount - 1) && suffixMatchEnd !== undefined) {
-        if (words.slice(suffixMatchEnd + 1).every((word) => NOT_A_NAME.has(word))) continue;
-        const trimmedPhrase = phrase.trim();
-        const isMemberFirmBoilerplate = trimmedPhrase.length > 0 && text.split(/\r?\n/).some((line) =>
-          line.includes(trimmedPhrase)
-          && /\brefers\s+to\s+one\s+or\s+more\s+of\b[^\n]{1,180}\b(?:network\s+of\s+member\s+firms|member\s+firms?\b[^\n]{0,80}\b(?:legal(?:ly)?\s+separate|independent\s+entit(?:y|ies)|related\s+entities))\b/iu.test(line)
-          && !normalizeWords(line).split(' ').some((word) => OTHER_EMPLOYER_MARKER_WORDS.has(word)));
-        if (isMemberFirmBoilerplate) continue;
-        return hit('network_definition', phrase, phrase);
-      }
-    }
-    for (const [index, word] of words.entries()) {
-      if (!ours.has(word)) continue;
-      // The country of the order's company is on any form as a country too: next to it, the word that labels
-      // the field says nothing about the employer. Next to any other word of the company, it still would.
-      const labels = BRANCH_WORDS.has(word) ? FIELD_LABEL_WORDS : null;
-      for (const step of [-1, 1]) {
-        let at = index + step;
-        let separated = false;
-        // A legal form is skipped like filler: «Rituals Cosmetics Germany GmbH» ends in no one's name.
-        while (words[at] !== undefined && (filler(words[at]) || NOT_A_NAME.has(words[at]))) {
-          if (filler(words[at]) && !/^\d+$/.test(words[at]) && !JOINING_WORDS.has(words[at])) separated = true;
-          at += step;
+      const networkDefinition = /\brefers\s+to\s+(?:one\s+or\s+more\s+of\s+)?/iu.exec(phrase);
+      if (networkDefinition) {
+        const prefixCount = normalizeWords(phrase.slice(0, networkDefinition.index)).split(' ').filter(Boolean).length;
+        const suffixOffset = normalizeWords(phrase.slice(0, networkDefinition.index + networkDefinition[0].length))
+          .split(' ').filter(Boolean).length;
+        const suffixMatchEnd = wholeMatchEnds.get(suffixOffset);
+        if (prefixCount > 0 && wholeStarts.has(0) && wholeEnds.has(prefixCount - 1) && suffixMatchEnd !== undefined) {
+          if (words.slice(suffixMatchEnd + 1).every((word) => NOT_A_NAME.has(word))) continue;
+          const trimmedPhrase = phrase.trim();
+          const isMemberFirmBoilerplate = trimmedPhrase.length > 0 && text.split(/\r?\n/).some((line) =>
+            line.includes(trimmedPhrase)
+            && /\brefers\s+to\s+one\s+or\s+more\s+of\b[^\n]{1,180}\b(?:network\s+of\s+member\s+firms|member\s+firms?\b[^\n]{0,80}\b(?:legal(?:ly)?\s+separate|independent\s+entit(?:y|ies)|related\s+entities))\b/iu.test(line)
+            && !normalizeWords(line).split(' ').some((word) => OTHER_EMPLOYER_MARKER_WORDS.has(word)));
+          if (isMemberFirmBoilerplate) continue;
+          return hit('network_definition', phrase, phrase);
         }
-        if (words[at] === undefined) continue;
-        // Around the employer named whole, a sentence is not another name: an article or a preposition before
-        // it («Rapporto di lavoro con l'ECAM», «oder die Bank Cler AG»: ECAM's form, CVRDEqJ3, 2026-11-11),
-        // or a word in lower case next to it in a phrase in normal case («Die Bank Cler ist eine
-        // Tochtergesellschaft …», Bank Cler's posting, 8BhQom09). A capitalised word there («Acme GmbH
-        // Partners», «Coop One»), and any word next to a part of the name («Other Hotel», «other hotel»),
-        // still declare someone else.
-        const whole = step === -1 ? wholeStarts.has(index) : wholeEnds.has(index);
-        if (whole && ((step === -1 && separated) || proseWord(at))) continue;
-        // A lower-case word of a sentence in normal case next to the employer's name is prose, not a name
-        // («Why join Deloitte?»): only a capitalised word, a marker («other») or a kind of employer («hotel») names someone.
-        if (proseWord(at) && !OTHER_EMPLOYER_MARKER_WORDS.has(words[at]) && !EMPLOYER_KIND_WORDS.has(words[at])) continue;
-        if (!neutral.has(words[at]) && !labels?.has(words[at])
-          && !(EMPLOYER_KIND_CLASS.has(words[at]) && ourKinds.has(EMPLOYER_KIND_CLASS.get(words[at])))
-          && !isSelectOneLabelToken(words, at)
-          && !(agencyOrder && isAgencyVariantWord(words[at]) && !isAgencyVariantWord(word))) return hit('name_next_to_ours', `${words[at]} next to ${word}`, phrase);
+      }
+      const positiveConflictNeighbour = (at, word, farAt) => {
+        const token = words[at];
+        if (OTHER_EMPLOYER_MARKER_WORDS.has(token)
+          || ORGANISATION_NOUNS.has(token)
+          || knownOtherWordSet.has(token)
+          || LEGAL_FORM_TOKENS.has(raw[at] || '')
+          || AFFILIATE_CONFLICT_WORDS.has(token)
+          || (EMPLOYER_KIND_WORDS.has(token) && !ourKinds.has(EMPLOYER_KIND_CLASS.get(token)))) return true;
+        if (CORPORATE_GROUP_WORDS.has(token)) {
+          const far = words[farAt];
+          if (far !== undefined && !neutral.has(far) && !filler(far) && !NOT_A_NAME.has(far)
+            && !CORPORATE_GROUP_WORDS.has(far) && !proseWord(farAt)) return true;
+        }
+        // An employer-kind word of our own name («Bank» in «Bank Cler») beside a capitalised name («Muster Bank», «MUSTER BANK CLER»).
+        if (EMPLOYER_KIND_WORDS.has(word)) return true;
+        return false;
+      };
+      for (const [index, word] of words.entries()) {
+        if (!ours.has(word)) continue;
+        // The country of the order's company is on any form as a country too: next to it, the word that labels
+        // the field says nothing about the employer. Next to any other word of the company, it still would.
+        const labels = BRANCH_WORDS.has(word) ? FIELD_LABEL_WORDS : null;
+        for (const step of [-1, 1]) {
+          let at = index + step;
+          let separated = false;
+          // A legal form is skipped like filler: «Rituals Cosmetics Germany GmbH» ends in no one's name.
+          while (words[at] !== undefined && (filler(words[at]) || NOT_A_NAME.has(words[at]))) {
+            if (filler(words[at]) && !/^\d+$/.test(words[at]) && !JOINING_WORDS.has(words[at])) separated = true;
+            at += step;
+          }
+          if (words[at] === undefined) continue;
+          // Around the employer named whole, a sentence is not another name: an article or a preposition before
+          // it («Rapporto di lavoro con l'ECAM», «oder die Bank Cler AG»: ECAM's form, CVRDEqJ3, 2026-11-11),
+          // or a word in lower case next to it in a phrase in normal case («Die Bank Cler ist eine
+          // Tochtergesellschaft …», Bank Cler's posting, 8BhQom09). A capitalised word there («Acme GmbH
+          // Partners», «Coop One»), and any word next to a part of the name («Other Hotel», «other hotel»),
+          // still declare someone else.
+          const whole = step === -1 ? wholeStarts.has(index) : wholeEnds.has(index);
+          const dotAdjacent = joinedByDomainDot(words[at], word);
+          if (whole && ((step === -1 && separated) || (!dotAdjacent && proseWord(at)))) continue;
+          // A lower-case word of a sentence in normal case next to the employer's name is prose, not a name
+          // («Why join Deloitte?»): only a capitalised word, a marker («other») or a kind of employer («hotel») names someone.
+          if (!dotAdjacent && proseWord(at) && !OTHER_EMPLOYER_MARKER_WORDS.has(words[at]) && !EMPLOYER_KIND_WORDS.has(words[at])) continue;
+          // «Teil der Migros-Gruppe», «Mitglied du groupe Migros»: a noun joined to the name by a preposition, with the group
+          // word right after the name, describes the group's member and names nobody.
+          if (step === -1 && separated && CORPORATE_GROUP_WORDS.has(words[index + 1])) continue;
+          // A month next to a number is a date («Genève20 novembre 2026»); a month on its own is a name («April GmbH»).
+          if (DATE_MONTH_WORDS.has(words[at]) && (/^\d+$/.test(words[at - 1] || '') || /^\d+$/.test(words[at + 1] || ''))) continue;
+          if (CORPORATE_GROUP_WORDS.has(words[at])) {
+            // The word on the far side of the group word: a function word, a legal form, the end of the phrase or a
+            // lower-case word of a sentence leave it the same group; a capitalised name there is someone else.
+            const farAt = at + step;
+            const far = words[farAt];
+            if (far === undefined || neutral.has(far) || filler(far) || NOT_A_NAME.has(far) || CORPORATE_GROUP_WORDS.has(far) || proseWord(farAt)) continue;
+          }
+          if (!neutral.has(words[at]) && !labels?.has(words[at])
+            && !isGermanAboutPreposition(at)
+            && !(EMPLOYER_KIND_CLASS.has(words[at]) && ourKinds.has(EMPLOYER_KIND_CLASS.get(words[at])))
+            && !isSelectOneLabelToken(words, at)
+            && !(agencyOrder && isAgencyVariantWord(words[at]) && !isAgencyVariantWord(word))
+            && !(isBodyLine && NON_ENTITY_COMPOUND_TOPIC_RE.test(words[at]) && !knownOtherWordSet.has(words[at]) && !AFFILIATE_CONFLICT_WORDS.has(words[at]))
+            && !(allCapsBodyPhrase && !positiveConflictNeighbour(at, word, at + step))) {
+            return hit('name_next_to_ours', `${words[at]} next to ${word}`, phrase);
+          }
+        }
       }
     }
   }
@@ -6048,7 +6282,11 @@ export function hasVacancySpecificPostingEvidence(pageText, job = {}, {
     ? (renderedHeading || (noHeadingPostingIdentityProven ? documentTitle : ''))
     : '';
   const conflictText = routeBound ? (routeTitleLine ? `${routeTitleLine}\n${pageText}` : pageText) : sourceText;
-  if (!organizationCompatible || namesAnotherEmployer(conflictText, job, { allowPostingLocation: routeBound })) return false;
+  const hostBrandWords = postingHostBrandWords({ pageUrl, postingUrl, job });
+  if (!organizationCompatible || namesAnotherEmployer(conflictText, job, {
+    allowPostingLocation: routeBound,
+    hostBrandWords,
+  })) return false;
   if (routeBound) return true;
   const titleMatched = Boolean(jobTitleCandidates(job).length && titleMatchesJob(pageTitle, job));
   // The source page must identify the role in its title. Its employer may be
@@ -6465,6 +6703,7 @@ function normalizeFormRoleTitle(value) {
     .replace(/\(\s*\d{1,20}\s*\)/g, ' ');
   return text
     .replace(/(?:\s*[-–—|:]\s*|\s+)(?:(?:hotel|hospital|hotellerie|ospedale|hopital|clinica|clinique|resort)\s+)?(?:bewerbung(?:sformular)?|application|candidatura|candidature|postulation)\b[\s\S]*$/iu, ' ')
+    .replace(/(?:\s*[-–—|:]\s*|\s+)(?:job\s+details?|stellen\s*details?|dettagli(?:\s+(?:dell['’]?\s*offerta|posizione|annuncio))?|d[ée]tails(?:\s+(?:de\s+l['’]?\s*offre|du\s+poste))?)\b[\s\S]*$/iu, ' ')
     .replace(/\s*[-–—|:]?\s*(?:career\s+portal|careerportal|karriereportal|jobportal)\s*$/iu, ' ')
     .split(PHRASE_END_RE).map((segment) => segment.trim())
     .filter((segment) => segment && !isGenericFormChromeSegment(segment))
@@ -6728,6 +6967,7 @@ export function formPostingMatch(formText, job = {}, {
   applyUrl = '',
   diagnostics = null,
 } = {}) {
+  const hostBrandWords = postingHostBrandWords({ pageUrl, postingUrl, paidPostingUrl, applyUrl, job });
   // The guard that decided a mismatch, and its normalized inputs, for the run's encrypted evidence only.
   const decide = (guard) => {
     if (diagnostics && typeof diagnostics === 'object') {
@@ -6751,10 +6991,14 @@ export function formPostingMatch(formText, job = {}, {
         // The line and the entity that made the text a conflict, with the reason (one entry per source: the page, each heading).
         conflictLines: () => [formText, ...headingCandidates].flatMap((source) => {
           const found = {};
-          return namesAnotherEmployer(source, job, { allowPostingLocation: true, evidence: found })
+          return namesAnotherEmployer(source, job, {
+            allowPostingLocation: true,
+            hostBrandWords,
+            evidence: found,
+          })
             ? [`${found.reason}: «${found.entity}» in «${found.line}»`] : [];
         }),
-        conflictHeadings: () => headingCandidates.filter((heading) => namesAnotherEmployer(heading, job, { allowPostingLocation: true })),
+        conflictHeadings: () => headingCandidates.filter((heading) => namesAnotherEmployer(heading, job, { allowPostingLocation: true, hostBrandWords })),
       });
     }
     return 'mismatch';
@@ -6900,7 +7144,7 @@ export function formPostingMatch(formText, job = {}, {
   const rawDirect = postingMatch(withoutNativeQuestionLines(formText), job, pageUrl);
   const formTitleLine = genericOnlyTitleLine ? '' : stripGenericStageTitleSegments(rawFormTitleLine);
   const headingConflict = [...employerHeadingCandidates, formTitleLine].filter(Boolean)
-    .some((headingText) => namesAnotherEmployer(headingText, job, { allowPostingLocation: postingLocationBound }));
+    .some((headingText) => namesAnotherEmployer(headingText, job, { allowPostingLocation: postingLocationBound, hostBrandWords }));
   const talentSoftAlias = talentSoftEmployerAliasMatches(identityFormText, job, pageUrl);
   const heading = rawFormTitleLine;
   const umantisPostingPair = isUmantisPostingEntry({
@@ -6949,7 +7193,10 @@ export function formPostingMatch(formText, job = {}, {
     && (trustedUmantisApplication
       ? umantisHeadingConflict
       : (headingConflict || (!boundPinpointApplication
-        && namesAnotherEmployer(employerConflictText, job, { allowPostingLocation: allowBoundEmployerLocation }))))) return decide('direct_match_employer_conflict');
+        && namesAnotherEmployer(employerConflictText, job, {
+          allowPostingLocation: allowBoundEmployerLocation,
+          hostBrandWords,
+        }))))) return decide('direct_match_employer_conflict');
   // If the browser cannot return a bounded heading set on a TalentSoft form,
   // the tenant alias and title alone do not resolve who owns the final page.
   let isTalentSoftHost = false;
@@ -7012,7 +7259,10 @@ export function formPostingMatch(formText, job = {}, {
   // exact, and an apply route still goes through the employer-conflict guard.
   if (bound && samePostingAddress(pageUrl, formPostingUrl)) {
     if (roleHeading === 'mismatch') return decide('bound_route_role_heading_mismatch');
-    if (namesAnotherEmployer(boundPostingConflictText(employerText, job, { pageUrl, postingUrl: formPostingUrl }), job, { allowPostingLocation: true })) return decide('bound_route_employer_conflict');
+    if (namesAnotherEmployer(boundPostingConflictText(employerText, job, { pageUrl, postingUrl: formPostingUrl }), job, {
+      allowPostingLocation: true,
+      hostBrandWords,
+    })) return decide('bound_route_employer_conflict');
     return 'match';
   }
   // Talentsoft tenants may expose the employer under a localized name in the
@@ -7024,10 +7274,16 @@ export function formPostingMatch(formText, job = {}, {
   // The requisition the runner entered, shown with its role on the same SuccessFactors tenant.
   // A conflicting employer identity on the form: no fallback to the role.
   if (successFactorsBound) return 'match';
-  if (namesAnotherEmployer(employerConflictText, job, { allowPostingLocation: allowBoundEmployerLocation })
+  if (namesAnotherEmployer(employerConflictText, job, {
+    allowPostingLocation: allowBoundEmployerLocation,
+    hostBrandWords,
+  })
     || (/\bhttps?:\/\//iu.test(formText)
       && !formTextMentionsEmployerHost(formText, job)
-      && namesAnotherEmployer(formText, job, { allowPostingLocation: allowBoundEmployerLocation }))) return decide('employer_text_conflict');
+      && namesAnotherEmployer(formText, job, {
+        allowPostingLocation: allowBoundEmployerLocation,
+        hostBrandWords,
+      }))) return decide('employer_text_conflict');
   if (roleHeading === 'mismatch') return decide('role_heading_mismatch');
   // A verified posting can expose a generic application shell whose heading
   // normalizer deliberately remains uncertain (for example across languages),
@@ -10441,6 +10697,8 @@ export async function openVerifiedSignInNavigation(page, snapshot) {
     currentSnapshot = cookieResult?.snapshot || await extractFields(page, NAVIGATION).catch(() => null);
     if (!currentSnapshot || currentSnapshot.dialogs?.length) return false;
   }
+  // Coop's registration screen calls this link «Melde dich hier an.».
+  // Use the navigation classifier here, then verify the live link and its destination.
   const candidates = [...(currentSnapshot?.links || []), ...(currentSnapshot?.buttons || [])]
     .filter((control) => !control.dialog && isExplicitSignInNavigationLabel(
       control.text, control.label, control.title, control.ariaLabel,
@@ -10791,6 +11049,26 @@ async function awaitPasswordResetRequestSurface(page, before) {
   return { snapshot, surface: null };
 }
 
+/**
+ * The page a reset link opens can sit behind the portal's cookie manager and draw its form late, exactly like the
+ * request page. Resolve the consent once (same origin) and observe, bounded, until the two password fields show;
+ * a page that says the link is expired or used ends the wait at once. Reads only: nothing is typed or sent here.
+ */
+async function awaitPasswordResetLinkSurface(page, view) {
+  const refused = (snapshot) => PASSWORD_RESET_REFUSED_RE.test([snapshot?.text, ...(snapshot?.errors || [])].filter(Boolean).join(' '));
+  const observations = Math.ceil(AUTH_VIEW_TIMEOUT_MS / AUTH_OUTCOME_POLL_MS) + 1;
+  let current = view;
+  if (resetPasswordFields(current)) return current;
+  // The consent layer's own text is not the portal's verdict on the link: judge only what is read after it.
+  await resolveCookieConsent(page, current).catch(() => null);
+  for (let observation = 0; observation < observations; observation += 1) {
+    current = await extractFields(page, NAVIGATION).catch(() => null) || current;
+    if (resetPasswordFields(current) || refused(current)) return current;
+    if (observation + 1 < observations) await page.waitForTimeout(AUTH_OUTCOME_POLL_MS);
+  }
+  return current;
+}
+
 function passwordResetRequestFailure(snapshot) {
   const refused = PASSWORD_RESET_REFUSED_RE.test([snapshot?.text, ...(snapshot?.errors || [])].filter(Boolean).join(' '));
   return refused ? 'account_recovery_rejected' : 'account_recovery_timeout';
@@ -10877,6 +11155,7 @@ export async function recoverAccountPassword({ page, snapshot, ctx, host, accoun
       await page.goto(resetUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
       await settle(page);
       resetView = await extractFields(page, NAVIGATION);
+      if (!temporaryPassword) resetView = await awaitPasswordResetLinkSurface(page, resetView);
     }
     const pageUrl = new URL(page.url());
     const resetFields = resetView ? resetPasswordFields(resetView) : null;
@@ -13164,7 +13443,10 @@ const RATE_LIMITED_PAGE_STOPS = new Set([
 // a navigation is its own «this job can no longer be applied for», which reads as another posting, as no
 // application stage, or (with no form control left) as a page for the candidate. The closure is the cause
 // (the flow notifies and refunds it), not a page to teach.
-const CLOSURE_RECHECK_STOPS = new Set(['posting_mismatch', 'application_stage_unknown', 'portal_needs_candidate']);
+const CLOSURE_RECHECK_STOPS = new Set(['posting_mismatch', 'application_stage_unknown', 'portal_needs_candidate', 'posting_unbound']);
+// Stops on a page that names no posting (a portal's home or hub): only the order's own address can say whether the
+// posting still exists.
+const POSTING_NOT_NAMED_STOPS = new Set(['posting_unbound', 'posting_mismatch']);
 const PORTAL_AUTH_FIELD_RE = /(?:login|sign[\s-]?in|username|user\s*id|password|account|anmeldung|connexion|identifiant|accedi|accesso)/iu;
 
 function isApplicationOwnedPortalField(field) {
@@ -13292,6 +13574,7 @@ export async function submitViaPortal(ctx) {
   const keptCvUrls = new Set();
   const cvFileNames = documentPaths(ctx.files, 'cv').map((file) => path.basename(file));
   let accountRecoveryUsed = false;
+  let unboundPostingRecheckUsed = false;
   let recoveryMarkerUnreadable = false;
   let recoveredApplicationHistoryChecked = false;
   // Where the runner stopped, for whoever takes over (encrypted with the rest of the evidence).
@@ -13316,9 +13599,43 @@ export async function submitViaPortal(ctx) {
           applyControls,
           locale: ctx.language,
         });
-        if (isHardClosed(current)) {
+        // The current page of a stop that names no posting is not bound to the order's posting, so its closure
+        // text (a hub saying another job is filled) proves nothing: only the order-URL recheck decides.
+        if (!POSTING_NOT_NAMED_STOPS.has(reason) && isHardClosed(current)) {
           evidence.livenessAtStop = { result: current.result, code: current.code, stop: reason };
           return { event: { type: 'posting_closed', reason: current.code }, evidence };
+        }
+        // A page with no application field and no posting id (a portal's home or hub) says nothing of the posting
+        // itself: read the order's own posting address once, through the entry URL, and stop as closed only on a
+        // hard closure. Bounded by a marker, never presses the final submit; a live posting keeps its stop.
+        if (POSTING_NOT_NAMED_STOPS.has(reason) && !unboundPostingRecheckUsed) {
+          unboundPostingRecheckUsed = true;
+          const recheckUrl = portalEntryUrl(ctx);
+          if (recheckUrl) {
+            try {
+              const recheckResponse = await page.goto(recheckUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+              await settle(page);
+              const recheckSnapshot = await extractFields(page, NAVIGATION).catch(() => null);
+              const recheck = classifyLiveness({
+                status: recheckResponse?.status?.() || 0,
+                requestedUrl: recheckUrl,
+                finalUrl: page.url(),
+                bodyText: await pageText(page).catch(() => ''),
+                applyControls: [
+                  ...(recheckSnapshot?.buttons || []).map((button) => button.text || button.label || ''),
+                  ...(recheckSnapshot?.links || []).map((link) => link.text || link.label || ''),
+                ],
+                locale: ctx.language,
+              });
+              evidence.unboundPostingRecheck = { result: recheck.result, code: recheck.code, reentered: true };
+              if (isHardClosed(recheck)) {
+                evidence.livenessAtStop = { result: recheck.result, code: recheck.code, stop: reason };
+                return { event: { type: 'posting_closed', reason: recheck.code }, evidence };
+              }
+            } catch {
+              evidence.unboundPostingRecheck = { result: 'uncertain', code: 'recheck_failed', reentered: true };
+            }
+          }
         }
       }
     }
@@ -13336,11 +13653,23 @@ export async function submitViaPortal(ctx) {
       if (!metadata.retryAfterMs && pageRateLimit.retryAfterMs) metadata = { ...metadata, retryAfterMs: pageRateLimit.retryAfterMs };
       evidence.rateLimit = { host: pageRateLimit.host, path: pageRateLimit.path, status: pageRateLimit.status };
     }
+    const portalUrl = page?.url?.() || ctx.applyUrl || '';
+    const xhrRateLimit = portalXhrRateLimit(reason, {
+      diagnostics: evidence.diagnostics,
+      attempt: diagnostics?.currentAttempt(),
+      finalClickAttempt,
+      portalUrl,
+    });
     reason = portalHandoffReason(reason, {
       diagnostics: evidence.diagnostics,
       attempt: diagnostics?.currentAttempt(),
       finalClickAttempt,
+      portalUrl,
     });
+    if (reason === 'portal_rate_limited' && xhrRateLimit && !evidence.rateLimit) {
+      if (!metadata.retryAfterMs && xhrRateLimit.retryAfterMs) metadata = { ...metadata, retryAfterMs: xhrRateLimit.retryAfterMs };
+      evidence.rateLimit = { host: xhrRateLimit.host, path: xhrRateLimit.path, status: xhrRateLimit.status };
+    }
     if (page) {
       if (ctx.portalReplay !== true) evidence.handoffScreenshot = (await page.screenshot({ fullPage: true }).catch(() => Buffer.from(''))).toString('base64');
       // What a fixer needs to teach the runner this page (level 3); a CAPTCHA
@@ -13589,6 +13918,17 @@ export async function submitViaPortal(ctx) {
     await settle(page);
     const initialChallenge = await passAssistedPortalChallenge(page, browser, log);
     if (!initialChallenge.passed) return await handoff('captcha');
+    const redirectedModule = successFactorsRedirectedPostingTarget({
+      entryUrl, landedUrl: page.url(), applyUrl: ctx.applyUrl, postingRouteProof: ctx.postingRouteProof,
+    });
+    if (redirectedModule) {
+      response = await page.goto(redirectedModule, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+      const moduleRateLimit = portalRateLimitOf(response);
+      if (moduleRateLimit) return await handoff('portal_rate_limited', moduleRateLimit);
+      await settle(page);
+      const moduleChallenge = await passAssistedPortalChallenge(page, browser, log);
+      if (!moduleChallenge.passed) return await handoff('captcha');
+    }
     let snapshot = await extractFields(page, NAVIGATION);
     const bareLocaleFallback = workdayBareLocaleFallbackUrl(page.url());
     if (bareLocaleFallback && isWorkdayBareLocaleSearchShell(snapshot, await page.title().catch(() => ''))) {
@@ -13716,6 +14056,11 @@ export async function submitViaPortal(ctx) {
     const selectedPostingIsApplicationUrl = Boolean(ctx.applyUrl && ctx.postingUrl
       && (samePostingAddress(ctx.applyUrl, ctx.postingUrl) || sameBrassRingPostingAddress(ctx.applyUrl, ctx.postingUrl))
       && (samePostingAddress(postingUrl, ctx.postingUrl) || sameBrassRingPostingAddress(postingUrl, ctx.postingUrl)));
+    // An explicit title for a different role on the selected posting wins
+    // over body text and over the entry link when the page has no role heading.
+    if (selectedPostingIsApplicationUrl && !postingHeading
+      && hasExplicitFormRoleHeading(postingTitle, portalJob)
+      && !titleMatchesJob(postingTitle, portalJob)) return await handoff('posting_mismatch');
     // When the selected posting URL is the page currently open, a failed
     // vacancy-identity check is terminal. Do not let a company-only match on
     // the same page turn a stale role into an application form.

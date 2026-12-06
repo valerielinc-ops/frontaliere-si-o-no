@@ -50,6 +50,12 @@ const AUTHORIZED_MODULES = new Set([
   'lib/dedicated-crawler-common.mjs',   // addPreviousSlugForLocale / captureLostSlugs
   'lib/slug-history-journal.mjs',       // mutation boundary, route removal, capSlugArray, restoreExistingSlugIdentity
   'lib/slug-preservation-guard.mjs',    // the write-boundary guard
+  // Writes the suffixed active slug of a job that LOSES a (locale, canton, slug)
+  // route to its recorded owner. It cannot use addPreviousSlugForLocale(): the
+  // plain slug is the owner's and must never be captured as the loser's
+  // previous slug (invariant I4, cfr. #6784). Every write is journaled through
+  // recordSlugMutation() and never touches previousSlugs.
+  'lib/locale-slug-route-claims.mjs',
 ]);
 
 /**
@@ -92,7 +98,6 @@ const DIRECT_WRITE_BASELINE: Record<string, number> = {
   'migrate-prospected-slugs.mjs': 2,
   'migrate-previous-slugs-to-locale-aware.mjs': 6,
   'quality-alerts.mjs': 1,
-  'reconcile-job-slugs.mjs': 4,
   'regenerate-slugs-by-locale.mjs': 3, // Italian master replacement now delegates to the journal boundary.
   'repair-translations.mjs': 1,
   'repair-unicode-escape-titles.mjs': 4,
@@ -105,10 +110,9 @@ const DIRECT_WRITE_BASELINE: Record<string, number> = {
   'update-medacta-jobs.mjs': 1,
   'update-postch-jobs.mjs': 1,
   'update-postfinance-jobs.mjs': 1,
-  'update-skyguide-jobs.mjs': 1,
-  'update-sunrise-jobs.mjs': 3,
+  'update-sunrise-jobs.mjs': 2,
   'update-supsi-jobs.mjs': 1,
-  'update-usi-jobs.mjs': 5,
+  'update-usi-jobs.mjs': 4,
 };
 
 interface Write {

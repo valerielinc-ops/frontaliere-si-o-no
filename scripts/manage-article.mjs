@@ -505,6 +505,9 @@ function addRedirectMapping(fromId, toId) {
 
   let added = 0;
   for (const locale of ARTICLE_LOCALES) {
+    // A redirect needs a page on both ends: skip a locale whose translation is
+    // not published yet for either article, instead of writing `undefined`.
+    if (!fromSlugs[locale] || !toSlugs[locale]) continue;
     const prefix = (indexSlug) => (locale === 'it' ? `/${indexSlug[locale]}/` : `/${locale}/${indexSlug[locale]}/`);
     const from = `${prefix(fromSection.indexSlug)}${fromSlugs[locale]}/`;
     const to = `${prefix(toSection.indexSlug)}${toSlugs[locale]}/`;

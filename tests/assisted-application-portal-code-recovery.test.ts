@@ -182,6 +182,38 @@ describe('automatic recovery after a portal fix', () => {
     expect(store.list(`${base}/events/`)).toHaveLength(1);
   });
 
+  it('recovers a pre-click application_stage_unknown hold once on a portal engine update', async () => {
+    const store = fixture();
+    const oldVersion = 'a'.repeat(64);
+    const flowPath = `${base}/automation/flow`;
+    const submissionPath = `${base}/automation/submission`;
+    store.docs.set(flowPath, {
+      ...store.read(flowPath),
+      heldBy: ['portal:application_stage_unknown'],
+      portalAutoRetryCount: 1,
+      portalRecoveryVersion: oldVersion,
+    });
+    store.docs.set(submissionPath, {
+      ...store.read(submissionPath),
+      r1: { ...store.read(submissionPath).r1, reason: 'application_stage_unknown', confirmedNotSent: true, clickedAt: null },
+      portalCodeRecovery: { version: oldVersion, round: 1, queuedAt: now - 1000 },
+    });
+
+    const ctx = { db: store.db, version, apply: true, nowMs: now, isEnabled: async () => true };
+    expect(await reconcilePortalCode(ctx)).toMatchObject({ eligible: 1, queued: 1 });
+    expect(store.read(flowPath)).toMatchObject({ portalRecoveryVersion: version, portalAutoRetryAt: now, portalAutoRetryCount: 1 });
+
+    // Any unconfirmed clicked round stays non-recoverable even if the hold is application_stage_unknown.
+    const clickedStore = fixture();
+    clickedStore.docs.set(flowPath, { ...clickedStore.read(flowPath), heldBy: ['portal:application_stage_unknown'], portalAutoRetryCount: 1 });
+    clickedStore.docs.set(submissionPath, {
+      ...clickedStore.read(submissionPath),
+      r1: { ...clickedStore.read(submissionPath).r1, clickedAt: now - 50, confirmedNotSent: false },
+    });
+    expect(await reconcilePortalCode({ db: clickedStore.db, version, apply: true, nowMs: now, isEnabled: async () => true }))
+      .toMatchObject({ eligible: 0, queued: 0 });
+  });
+
   it('allows one bounded repair after the portal budget is exhausted', async () => {
     const store = fixture();
     const flowPath = `${base}/automation/flow`;

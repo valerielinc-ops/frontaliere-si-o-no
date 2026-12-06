@@ -574,6 +574,8 @@ export function readPublishedArticlePaths(rootDir, io = {}) {
     let count = 0;
     for (const bySlug of Object.values(registry)) {
       for (const locale of ARTICLE_LOCALES) {
+        // A translation that is not published yet has no page, so no path.
+        if (!bySlug[locale]) continue;
         const hub = indexSlug[locale];
         const prefix = locale === 'it' ? `/${hub}/` : `/${locale}/${hub}/`;
         paths.add(`${prefix}${bySlug[locale]}/`);

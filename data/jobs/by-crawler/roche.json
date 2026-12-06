@@ -9594,11 +9594,11 @@
     },
     {
       "id": "roche-0dd45815e80a",
-      "slug": "lifecycle-leader-ras-portfolio-roche-ch",
+      "slug": "leader-del-ciclo-di-vita-ras-portfolio-roche-basel",
       "slugByLocale": {
         "en": "lifecycle-leader-ras-portfolio-roche-ch",
-        "it": "lifecycle-leader-ras-portfolio-roche-ch",
-        "de": "lifecycle-leader-ras-portfolio-roche-ch",
+        "it": "leader-del-ciclo-di-vita-ras-portfolio-roche-basel",
+        "de": "lifecycle-leiter-ras-portfolio-roche-basel",
         "fr": "leader-du-cycle-de-vie-portefeuille-ras-roche-basel"
       },
       "company": "Roche",
@@ -9667,11 +9667,13 @@
           "lifecycle-leader-ras-portfolio-roche-ch"
         ],
         "it": [
-          "leader-del-ciclo-di-vita-ras-portfolio-roche-basel"
+          "lifecycle-leader-ras-portfolio-roche-ch"
+        ],
+        "de": [
+          "lifecycle-leader-ras-portfolio-roche-ch"
         ]
       },
       "previousSlugs": [
-        "leader-del-ciclo-di-vita-ras-portfolio-roche-basel",
         "lifecycle-leader-ras-portfolio-roche-ch"
       ],
       "sourceIdentity": "url:https://roche.wd3.myworkdayjobs.com/en/roche-ext/job/basel/lifecycle-leader---ras-portfolio_202607-119839-3"
@@ -10184,7 +10186,7 @@
       "titleByLocale": {
         "de": "Sampling Employee",
         "it": "Sampling dipendente",
-        "en": "Sampling Employee",
+        "en": "Employee Sampling",
         "fr": "Employé échantillonné"
       },
       "description": "At Roche you can show up as yourself, embraced for the unique qualities you bring. Our culture encourages personal expression, open dialogue, and genuine connections, where you are valued, accepted and respected for who you are, allowing you to thrive both personally and professionally. This is how we aim to prevent, stop and cure diseases and ensure everyone has access to healthcare today and for generations to come. Join Roche, where every voice matters.\n\nThe Position\nDas Sample Management Team Kaiseraugst trägt mit seinen Leistungen innerhalb der Qualitätskontrolle dazu bei, dass unsere heutigen und zukünftigen Medikamente schnell in hoher Qualität getestet und an die Patienten geliefert werden können. Diese Serviceleistungen beinhalten:\nMusterzug/Verwaltung von Referenzsubstanzen, Stabilitätsmustern und Rückstellmustern/Verteilung, Versand und Lagerung von Mustern/Gewährleistung des GMP-konformen, termintreuen und effizienten Proben-Managements.\n\nDie Möglichkeit\nAktuell wird innerhalb des Sample Managements ein Musterzieher/Musterzieherin gesucht, die das bestehende Team tatkräftig unterstützt und am reibungslosen Ablauf im Musterzug mitwirkt. Ihre Aufgabenschwerpunkte liegen in:\n\n• Musterzug: Erstellung und Dokumentation von GMP-Mustern von Rohstoffen bis hin zu Wirksubstanzen und Packmitteln in Musterzugskabinen für die Qualitätskontrolle am Standort Basel; das Heben von Lasten und Tragen von Schutzkleidung ist hierfür erforderlich\n\n• Mischen von Musters aus verschiedenen Gebinden und ggf. Begasen von Mustern mit Schutzgasen\n\n• Sichtkontrolle und Zertifikatsprüfung von Materialien im Bereich «Single use Technology» und Eingabe im Labormanagementsystem\n\n• Durchführung von Identitätsprüfungen mittels RAMAN-Spektroskopie\n\n• Reinigung der Musterzugskabinen und –räume sowie Reinigung der Musterzugsutensilien\n\n• Erstellung von Musterzugsberichten inklusive der Dokumentation von außergewöhnlichen Ereignissen und Beobachtungen\n\n• Kontrolle, Pflege und Wartung der Laborgeräte des Musterzugs\n\n• Verantwortung für die Einhaltung der Sicherheitsrichtlinien im eigenen Umfeld\n\nWer Sie sind\nSie haben Interesse an einer praktischen Tätigkeit im Musterzug im GMP-Umfeld im Bereich Sample Management und möchten in einem motivierten, selbstständigen Team mitarbeiten. Sie arbeiten nach internen Vorgaben und der Umgang mit Chemikalien ist Ihnen vertraut.\nIhre Qualifikationen:\n\n• Abgeschlossene Berufsausbildung, z. B. als Chemielaborant, Chemikant, Pharmakant, Lagerist oder Vergleichbares\n\n• Berufserfahrung im GMP-Bereich unter Einhaltung von regulatorischen Vorgaben\n\n• Erfahrung im Bereich von Proben- und Chemikalien-Handhabung, idealerweise im Musterzug\n\n• Teamfähige, engagierte und praxisaffine Persönlichkeit\n\n• Zuverlässige, selbstständige und sorgfältige Arbeitsweise in einem GMP-gerechten Umfeld unter verantwortungsvollem Handeln\n\n• Bewusstsein für geltende Sicherheitsvorschriften\n\n• Kenntnisse in MS-Office Kenntnisse und Umgang mit IT-Systeme (Labormanagement, Dokumentenmanagement)\n\n• Fließende Deutschkenntnisse, Englischkenntnisse wünschenswert\n\nBereit für den nächsten Schritt? Wir freuen uns darauf, von Ihnen zu hören.\n\nWho we are\nA healthier future drives us to innovate. Together, more than 100’000 employees across the globe are dedicated to advance science, ensuring everyone has access to healthcare today and for generations to come. Our efforts result in more than 26 million people treated with our medicines and over 30 billion tests conducted using our Diagnostics products. We empower each other to explore new possibilities, foster creativity, and keep our ambitions high, so we can deliver life-changing healthcare solutions that make a global impact.\n\nLet’s build a healthier future, together.\n\nRoche is an Equal Opportunity Employer.",
@@ -10218,7 +10220,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",

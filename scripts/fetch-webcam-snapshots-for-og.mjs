@@ -105,6 +105,13 @@ export async function fetchImageBytes(url, timeoutMs = FETCH_TIMEOUT_MS, fetchFn
   }
 }
 
+// libvips rifiuta un JPEG con byte spuri prima di un marker (camedo: «608
+// extraneous bytes before marker 0xfe»); `failOn: 'none'` lo tollera. Piu' stretto
+// del ritaglio manuale: non tocca i byte e la decodifica resta in libvips. Un buffer
+// che non e' un'immagine continua a lanciare («unsupported image format»), quindi
+// il chiamante lo salta come prima: nessuna immagine grigia o vuota.
+const SHARP_INPUT_OPTIONS = { animated: false, failOn: 'none' };
+
 /**
  * Resize a raw image buffer to 1200×675 JPEG at quality 80.
  *
@@ -113,7 +120,7 @@ export async function fetchImageBytes(url, timeoutMs = FETCH_TIMEOUT_MS, fetchFn
  */
 export async function resizeToOgJpeg(buf) {
   let quality = JPEG_QUALITY;
-  let out = await sharp(buf, { animated: false })
+  let out = await sharp(buf, SHARP_INPUT_OPTIONS)
     .resize(TARGET_WIDTH, TARGET_HEIGHT, { fit: 'cover', position: 'centre' })
     .jpeg({ quality, progressive: true })
     .toBuffer();
@@ -121,7 +128,7 @@ export async function resizeToOgJpeg(buf) {
   // Q80, but webcam frames with heavy noise can balloon), step quality down.
   while (out.byteLength > MAX_BYTES && quality > 50) {
     quality -= 10;
-    out = await sharp(buf, { animated: false })
+    out = await sharp(buf, SHARP_INPUT_OPTIONS)
       .resize(TARGET_WIDTH, TARGET_HEIGHT, { fit: 'cover', position: 'centre' })
       .jpeg({ quality, progressive: true })
       .toBuffer();

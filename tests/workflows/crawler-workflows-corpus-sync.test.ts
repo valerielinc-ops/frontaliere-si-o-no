@@ -44,12 +44,15 @@ describe('crawler workflow corpus transport', () => {
     expect(on.workflow_dispatch).toBeDefined();
   });
 
-  it('usa sparse checkout e l unica credenziale cross-repo gia esistente', () => {
+  it('usa sparse checkout e legge la credenziale cross-repo dal template server', () => {
     const checkout = workflow.jobs.sync.steps.find((step: any) => step.uses === 'actions/checkout@v7');
     expect(checkout.with['sparse-checkout']).toContain('/.github/corpus-workflows/');
-    expect(workflowSource).toContain('ARTICLES_REPO_PAT: ${{ secrets.ARTICLES_REPO_PAT }}');
+    expect(checkout.with['sparse-checkout']).toContain('/scripts/lib/corpus-github-pat.mjs');
+    expect(workflowSource).toContain('FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}');
+    expect(workflowSource).toContain('const token = await readCorpusGitHubPat()');
+    expect(workflowSource).toContain('CORPUS_GITHUB_PAT: token');
     expect(workflow.permissions).toEqual({ contents: 'read' });
-    expect(workflowSource).not.toMatch(/GITHUB_PAT|APP_TOKEN/);
+    expect(workflowSource).not.toMatch(/(?<!CORPUS_)GITHUB_PAT|APP_TOKEN/);
   });
 
   it('materializza la closure degli import del gate body prima di aprire la PR corpus', () => {
@@ -79,8 +82,8 @@ describe('crawler workflow corpus transport', () => {
   });
 
   it('ritenta con backoff e fallisce loud dopo tre tentativi', () => {
-    expect(workflowSource).toMatch(/for attempt in 1 2 3/);
-    expect(workflowSource).toMatch(/delay=\$\(\(attempt \* 30\)\)/);
+    expect(workflowSource).toContain('for (const attempt of [1, 2, 3])');
+    expect(workflowSource).toContain('const delay = attempt * 30');
     expect(workflowSource).toMatch(/transport exhausted 3 attempts/);
     expect(workflow.concurrency['cancel-in-progress']).toBe(false);
   });
@@ -402,7 +405,7 @@ describe('crawler workflow corpus transport', () => {
       fs.writeFileSync(ghStub, `#!/usr/bin/env bash
 set -euo pipefail
 if [ "$1 $2" = "api user" ]; then
-  printf '%s\\n' 'valerielinc-ops'
+  printf '%s\\n' 'consolatoliechtenstein-art'
 elif [ "$1 $2" = "pr list" ]; then
   printf '%s\\n' "$GH_STUB_LIST_JSON"
 elif [ "$1 $2" = "pr create" ]; then
@@ -420,7 +423,7 @@ fi
       const env = {
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
-        ARTICLES_REPO_PAT: 'test-token-not-a-secret',
+        CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
         GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
         GITHUB_WORKSPACE: ROOT,
         CRAWLER_SYNC_TARGET_URL: remote,
@@ -505,7 +508,7 @@ fi
           baseRefName: 'main',
           headRepositoryOwner: { login: 'foreign-owner' },
           headRepository: { name: 'frontaliere-articles' },
-          author: { login: 'valerielinc-ops' },
+          author: { login: 'consolatoliechtenstein-art' },
           isCrossRepository: true,
         }]),
       };
@@ -606,7 +609,7 @@ fi
 set -euo pipefail
 printf '%s\\n' "$*" >> "$GH_STUB_CALLS"
 if [ "$1 $2" = "api user" ]; then
-  printf '%s\\n' 'valerielinc-ops'
+  printf '%s\\n' 'consolatoliechtenstein-art'
 elif [ "$1 $2" = "pr list" ]; then
   printf '%s\\n' "$GH_STUB_LIST_JSON"
 elif [ "$1 $2" = "pr create" ]; then
@@ -623,7 +626,7 @@ fi
       const env = {
         ...process.env,
         PATH: `${bin}:${process.env.PATH}`,
-        ARTICLES_REPO_PAT: 'test-token-not-a-secret',
+        CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
         GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
         GITHUB_WORKSPACE: ROOT,
         CRAWLER_SYNC_TARGET_URL: remote,
@@ -648,9 +651,9 @@ fi
         number: 2008,
         headRefName: branch,
         baseRefName: 'main',
-        headRepositoryOwner: { login: 'nanakokyobashi-rgb' },
+        headRepositoryOwner: { login: 'consolatoliechtenstein-art' },
         headRepository: { name: 'frontaliere-articles' },
-        author: { login: 'valerielinc-ops' },
+        author: { login: 'consolatoliechtenstein-art' },
         isCrossRepository: false,
       }]);
       expect(() => execFileSync('bash', [scriptPath], {
@@ -763,7 +766,7 @@ describe('crawler workflow corpus transport — pin del watchdog translate', () 
     fs.writeFileSync(ghStub, `#!/usr/bin/env bash
 set -euo pipefail
 if [ "$1 $2" = "api user" ]; then
-  printf '%s\\n' 'valerielinc-ops'
+  printf '%s\\n' 'consolatoliechtenstein-art'
 elif [ "$1 $2" = "pr list" ]; then
   printf '%s\\n' "\${GH_STUB_LIST_JSON:-[]}"
 elif [ "$1 $2" = "pr view" ]; then
@@ -784,7 +787,7 @@ fi
     const env = {
       ...process.env,
       PATH: `${bin}:${process.env.PATH}`,
-      ARTICLES_REPO_PAT: 'test-token-not-a-secret',
+      CORPUS_GITHUB_PAT: 'test-token-not-a-secret',
       GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
       GITHUB_WORKSPACE: siteRoot,
       CRAWLER_SYNC_TARGET_URL: remote,
@@ -1179,9 +1182,9 @@ fi
           number: 2066,
           headRefName: corpus.branch,
           baseRefName: 'main',
-          headRepositoryOwner: { login: 'nanakokyobashi-rgb' },
+          headRepositoryOwner: { login: 'consolatoliechtenstein-art' },
           headRepository: { name: 'frontaliere-articles' },
-          author: { login: 'valerielinc-ops' },
+          author: { login: 'consolatoliechtenstein-art' },
           isCrossRepository: false,
         }]);
         corpus.run({ GH_STUB_LIST_JSON: openPr });

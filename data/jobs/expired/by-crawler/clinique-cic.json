@@ -85,10 +85,20 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "assistant-e-en-soins-et-sante-communautaire-assc-clinique-cic-clarens": "VD"
+        "assistant-e-en-soins-et-sante-communautaire-assc-clinique-cic-clarens": "VD",
+        "assistente-per-la-salute-e-la-cura-della-comunita-chs-clinique-cic-clarens-clarens-7c6771": "VD",
+        "assistant-e-en-soins-et-sante-communautaire-assc-clinique-cic-clarens-2": "VD",
+        "assistente-in-cure-e-salute-comunitaria-assc-clinique-cic-clarens-clarens": "VD"
       },
       "en": {
-        "assistant-e-en-soins-et-sante-communautaire-assc-clinique-cic-clarens": "VD"
+        "assistant-e-en-soins-et-sante-communautaire-assc-clinique-cic-clarens": "VD",
+        "community-health-and-care-assistant-chs-clinique-cic-clarens-clarens-7c6771": "VD",
+        "assistant-e-en-soins-et-sante-communautaire-assc-clinique-cic-clarens-2": "VD",
+        "assistant-in-community-health-and-care-assc-clinique-cic-clarens-clarens": "VD"
+      },
+      "de": {
+        "assistant-e-en-soins-et-sante-communautaire-assc-clinique-cic-clarens-2": "VD",
+        "assistent-in-der-gemeinschafts-und-gesundheitsversorgung-assc-clinique-cic-clarens-clarens": "VD"
       }
     }
   },
@@ -290,16 +300,17 @@
       "it": "infermiera-clinique-cic-clarens-clarens",
       "en": "nurse-clinique-cic-clarens-clarens",
       "de": "krankenschwester-clinique-cic-clarens-clarens",
-      "fr": "infirmier-ere-clinique-cic-clarens"
+      "fr": "infirmier-ere-clinique-cic-clarens-dda93841"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-09-17T14:24:17.067Z",
     "previousSlugs": [
-      "infirmier-ere-clinique-cic-clarens",
-      "infirmier-ere-clinique-cic-clarens-clarens"
+      "infirmier-ere-clinique-cic-clarens-clarens",
+      "infirmier-ere-clinique-cic-clarens"
     ],
     "previousSlugsByLocale": {
       "it": [
+        "infirmier-ere-clinique-cic-clarens-dda93841",
         "infirmier-ere-clinique-cic-clarens"
       ],
       "en": [
@@ -318,6 +329,16 @@
     "sourceIdentity": "url:https://www.jobup.ch/fr/emplois/detail/892fa79e-2cec-4004-8349-99a4215f03e9",
     "firstSeenAt": "2026-07-10T10:50:11.262Z",
     "sourceIdentityHistory": [
+      {
+        "sourceIdentity": "url:https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/1850b95b-869c-4232-a33f-3c5f798aeece",
+        "firstSeenAt": "2026-07-10T10:50:11.262Z",
+        "title": "Infirmier/ère"
+      },
+      {
+        "sourceIdentity": "url:https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/2595683c-c4ce-4b48-85de-374801a645d0",
+        "firstSeenAt": "2026-07-10T10:50:11.262Z",
+        "title": "Infirmier/ère"
+      },
       {
         "sourceIdentity": "url:https://www.jobup.ch/fr/emplois/detail/892fa79e-2cec-4004-8349-99a4215f03e9",
         "firstSeenAt": "2026-07-10T10:50:11.262Z",

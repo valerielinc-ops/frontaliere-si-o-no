@@ -361,6 +361,7 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
     writeFileSync(join(lib, 'section-shard-slugs.json'), JSON.stringify(slugs));
     writeFileSync(join(lib, 'section-shard-batches.json'), JSON.stringify(sections));
     writeFileSync(join(lib, 'section-shard-owners.json'), JSON.stringify({}));
+    writeFileSync(join(lib, 'section-shard-site-owners.json'), JSON.stringify({}));
 
     const writePage = (p: string) => {
       mkdirSync(join(p, '..'), { recursive: true });

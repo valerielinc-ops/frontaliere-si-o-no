@@ -1214,7 +1214,10 @@
       ? [...nativeAddressContext.owners, nativeAddressContext.section] : entry.purposeScopes || [];
     const nativeOwner = nativeAddressContext ? [nativeAddressContext.section, ...nativeAddressContext.owners].join(' ') : '';
     const addressContext = normalize(`${labels.join(' ')} ${entry.section || ''} ${nativeOwner}`);
-    const addressRole = residenceFieldRole(primaryLabel);
+    const compoundPostalCity = /^\W*(?:(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa)\s*\/\s*(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)|(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)\s*\/\s*(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa))\W*$/i.test(primaryLabel);
+    const addressRole = residenceFieldRole(primaryLabel)
+      || (compoundPostalCity && auto === 'postal-code' ? 'postalCode' : '')
+      || (compoundPostalCity && auto === 'address-level2' ? 'city' : '');
     // Once the native reader has supplied an ownership contract, an address
     // role may use it only when that contract itself proves candidate
     // residence. Do not let flattened labels or entry.section rehabilitate an
@@ -1304,6 +1307,13 @@
     for (const document of extras) {
       if ((document.keywords || []).some((keyword) => normalize(keyword).length > 2 && ` ${label} `.includes(` ${normalize(keyword)} `))) return document.slot;
       if (words(document.label).filter((word) => label.includes(word)).length >= 2) return document.slot;
+    }
+    // Manually requested documents may have a localized label and no keywords.
+    // Use the shared document term only when it identifies a single attachment.
+    const portfolio = /\bportfolio\b/;
+    if (portfolio.test(label)) {
+      const matches = extras.filter(document => portfolio.test(normalize(document.label)));
+      return matches.length === 1 ? matches[0].slot : null;
     }
     return OTHER_DOCS_RE.test(label) ? 'extra_all' : null;
   }

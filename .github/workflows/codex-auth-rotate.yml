@@ -38,7 +38,8 @@ name: Codex auth rotate
 #      solo resource owner), permesso «Secrets: Read and write» sul solo repo:
 #        CODEX_SECRET_WRITER_TOKEN                     owner valerielinc-ops → frontaliere-si-o-no
 #        CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB  owner nanakokyobashi-rgb → frontaliere-articles
-#      Un target di un altro owner usa CODEX_SECRET_WRITER_TOKEN_<OWNER> (va
+#      Consolato usa il PAT del corpus dal template firebase-server.
+#      Un altro target usa CODEX_SECRET_WRITER_TOKEN_<OWNER> (va
 #      aggiunto anche in `env` degli step «Preflight» e «Write»).
 #   3. Il login in CODEX_AUTH_JSON deve essere dedicato alla CI (mai usato da
 #      una sessione `codex` interattiva) e va caricato SOLO in questo repo: la
@@ -79,7 +80,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CODEX_AUTH_ROTATE_TARGETS: ${{ inputs.targets || vars.CODEX_AUTH_ROTATE_TARGETS || 'valerielinc-ops/frontaliere-si-o-no nanakokyobashi-rgb/frontaliere-articles' }}
+  CODEX_AUTH_ROTATE_TARGETS: ${{ inputs.targets || vars.CODEX_AUTH_ROTATE_TARGETS || 'valerielinc-ops/frontaliere-si-o-no consolatoliechtenstein-art/frontaliere-articles' }}
   CODEX_AUTH_ROTATE_SOURCE_REPO: ${{ github.repository }}
   CODEX_AUTH_REFRESH_MARGIN_HOURS: '48'
   CODEX_AUTH_MAX_AGE_HOURS: '96'
@@ -97,6 +98,7 @@ jobs:
       action: ${{ steps.plan.outputs.action }}
       auth_digest: ${{ steps.plan.outputs.auth_digest }}
       expires_at: ${{ steps.plan.outputs.expires_at }}
+      targets: ${{ steps.resolve_targets.outputs.targets }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -133,11 +135,29 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Resolve rotation targets under corpus pause
+        id: resolve_targets
+        env:
+          RAW_TARGETS: ${{ env.CODEX_AUTH_ROTATE_TARGETS }}
+        run: |
+          set -euo pipefail
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          targets="$(CORPUS_ACCOUNT_PAUSED="$paused" node --input-type=module -e "import { filterCorpusTargets } from './scripts/ci/lib/corpus-account-pause.mjs'; console.log(filterCorpusTargets(process.env.RAW_TARGETS, process.env.CORPUS_ACCOUNT_PAUSED === 'true'))")"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. CODEX_AUTH_JSON rotation keeps only the site source target.'
+          fi
+          if [ -z "$targets" ]; then
+            echo '::error::Corpus pause removed every requested Codex rotation target; the mandatory site source target is missing.'
+            exit 1
+          fi
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
+
       - name: Plan the rotation (no side effects)
         id: plan
         env:
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           CODEX_AUTH_ROTATE_FORCE: ${{ inputs.force == true && 'true' || 'false' }}
+          CODEX_AUTH_ROTATE_TARGETS: ${{ steps.resolve_targets.outputs.targets }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/ci/codex-auth-rotate.mjs plan
 
@@ -180,6 +200,7 @@ jobs:
       new_digest: ${{ steps.summary.outputs.new_digest }}
     env:
       CODEX_AUTH_ROTATE_ACTION: ${{ needs.plan.outputs.action }}
+      CODEX_AUTH_ROTATE_TARGETS: ${{ needs.plan.outputs.targets }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -223,6 +244,7 @@ jobs:
         env:
           CODEX_SECRET_WRITER_TOKEN: ${{ secrets.CODEX_SECRET_WRITER_TOKEN }}
           CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB: ${{ secrets.CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/ci/codex-auth-rotate.mjs preflight
 
       - name: Install pinned Codex CLI (without credentials)
@@ -257,6 +279,7 @@ jobs:
         env:
           CODEX_SECRET_WRITER_TOKEN: ${{ secrets.CODEX_SECRET_WRITER_TOKEN }}
           CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB: ${{ secrets.CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/ci/codex-auth-rotate.mjs write
 
       # Copia per il rung Codex delle Cloud Functions (functions/src/codexFallback.js):

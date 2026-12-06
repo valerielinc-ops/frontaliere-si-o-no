@@ -59,6 +59,7 @@ import {
 } from '../../build-plugins/shared/pillarGuideHrefs';
 import { SLUG_TABLES } from '../../services/routeSlugs.data';
 import { FAQ_HUB_SLUG } from '../../data/faq-hub/routes';
+import { FRONTALIERE_PILLAR_SLUGS } from '../../build-plugins/frontalierePillarData';
 
 const REPO_ROOT = np.resolve(np.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BUILD_PLUGINS_DIR = np.join(REPO_ROOT, 'build-plugins');
@@ -148,6 +149,7 @@ describe('pillar rail hrefs — every pill resolves to a page the build emits (#
       const known = new Set<string>([
         ...Object.values(SLUG_TABLES[locale]),
         FAQ_HUB_SLUG[locale],
+        FRONTALIERE_PILLAR_SLUGS[locale],
         ...STANDALONE_LANDING_SECTIONS[locale],
       ]);
       const unknown = ORPHAN_PILLAR_LINKS[locale]

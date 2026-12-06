@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "bossard-b82ab6ba23ff",
-      "slug": "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag-bossard-group-zug",
+      "slug": "impiegato-a-amministrativo-a-intercompany-business-100-tutti-i-generi-12-mesi-a-tempo-determinato-bossard-ag-bossard",
       "slugByLocale": {
         "de": "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag",
-        "it": "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag-bossard-group-zug",
-        "en": "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag",
-        "fr": "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag"
+        "it": "impiegato-a-amministrativo-a-intercompany-business-100-tutti-i-generi-12-mesi-a-tempo-determinato-bossard-ag-bossard",
+        "en": "intercompany-business-administrator-100-all-genders-12-months-fixed-term-bossard-ag-bossard-group-zug",
+        "fr": "gestionnaire-administratif-ve-intercompany-business-100-tous-genres-contrat-a-duree-determinee-de-12-mois-bossard-ag"
       },
       "company": "Bossard Group",
       "companyKey": "bossard",
@@ -59,11 +59,19 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag",
+          "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag-bossard-group-zug"
+        ],
+        "en": [
+          "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag"
+        ],
+        "fr": [
           "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag"
+        "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag",
+        "sachbearbeiter-in-intercompany-business-100-all-genders-12-monate-befristet-bossard-ag-bossard-group-zug"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,

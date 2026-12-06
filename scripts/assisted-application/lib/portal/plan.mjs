@@ -746,7 +746,7 @@ const HOUSE_NUMBER_RE = /\b(house\s*(?:number|no)|street\s*(?:number|no)|numero\
 // Its wording is one address question even though «numéro» is not followed by
 // «civique» or «de la rue». Keep the conjunction bounded so a phone number or
 // another unrelated number in a longer label cannot become an address alias.
-const STREET_NUMBER_PAIR_RE = /\b(?:address|adresse|indirizzo|via|rue|strasse|straße|street)\b\s*(?:and|et|e|und|&)\s*(?:(?:house|street|the|il|la|die|your|tuo|tua|vostro|vostra)\s*)*(?:number|no\.?|n[°ºo]?|numero|numéro|nummer)(?=\s|$|[?.,;:)])/i;
+const STREET_NUMBER_PAIR_RE = /\b(?:address|adresse|indirizzo|via|rue|strasse|straße|street)\b\s*(?:\/|\s*(?:and|et|e|und|&)\s*)\s*(?:(?:house|street|the|il|la|die|your|tuo|tua|vostro|vostra)\s*)*(?:number|nr\.?|no\.?|n[°ºo]?|numero|numéro|nummer)(?=\s|$|[?.,;:)])/i;
 const POSTAL_CODE_RE = /\b(?:cap|codice\s+(?:di\s+)?(?:avviamento\s+)?postale|postal\s*code|postcode|zip\s*code|postleitzahl|plz|code\s+postal|nap|npa)\b/i;
 const COUNTRY_RE = /\b(?:country|land|pays|nazione|paese)\b/i;
 const CITY_RE = /(?<![\p{L}\p{N}_])(?:city|citt(?:à|a)|town|locality|ville|ort|comune|localit(?:à|a)|lieu)(?![\p{L}\p{N}_])/iu;
@@ -827,12 +827,16 @@ export function addressQuestionTopic(text, context = '', metadata = {}) {
   const pinpointApplicantCountry = PINPOINT_APPLICATION_COUNTRY_FIELD_RE.test(String(metadata?.name || '').trim())
     && Object.hasOwn(metadata || {}, 'addressContext')
     && hasAddressContextOwnership(metadata);
+  const autocompleteToken = String(metadata?.autocomplete || '').trim().split(/\s+/).at(-1);
+  const compoundPostalCityLabel = /^\W*(?:(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa)\s*\/\s*(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)|(?:city|town|citt[àa]|comune|localit[àa]|ville|stadt|ort|wohnort|lieu)\s*\/\s*(?:zip(?:\s*code)?|post\s*code|postal\s*code|cap|code\s*postal|plz|npa))\W*$/i.test(value);
   const role = residenceFieldRole(value)
     || (STREET_NUMBER_PAIR_RE.test(value) ? 'address' : '')
     || (CANDIDATE_CONTACT_ADDRESS_RE.test(value) ? 'street' : '')
     || (pinpointApplicantCountry ? 'country' : '')
     || (COUNTRY_RE.test(value) && (RESIDENCE_CONTEXT_RE.test(value) || RESIDENCE_COUNTRY_QUESTION_RE.test(value)) && !BIRTH_LOCATION_RE.test(value) ? 'country' : '')
-    || (POSTAL_CODE_RE.test(value) && RESIDENCE_CONTEXT_RE.test(value) ? 'postalCode' : '');
+    || (POSTAL_CODE_RE.test(value) && RESIDENCE_CONTEXT_RE.test(value) ? 'postalCode' : '')
+    || (compoundPostalCityLabel && autocompleteToken === 'postal-code' ? 'postalCode' : '')
+    || (compoundPostalCityLabel && autocompleteToken === 'address-level2' ? 'city' : '');
   if (!role) return '';
   const surrounding = String(context || '').trim();
   const hasOwnership = Object.hasOwn(metadata || {}, 'addressContext');
@@ -1507,6 +1511,14 @@ const LAST_NAME_FIELD_RE = /\b(?:last name|surname|family name|nachname|nom de f
 const BARE_FIRST_NAME_FIELD_RE = /^first$/i;
 const BARE_LAST_NAME_FIELD_RE = /^last$/i;
 const FULL_NAME_FIELD_RE = /^\s*(?:full name|complete name|vollst[äa]ndiger name|nome completo|nom complet)\s*$/i;
+const isPairedLastNameField = (field = {}) => {
+  const bare = questionFromLabel(field?.label);
+  const auto = String(field?.autocomplete || '').trim().split(/\s+/).at(-1)?.toLowerCase() || '';
+  const context = String(field?.context || '');
+  if (/^name$/i.test(bare)) return auto === 'family-name' || /\bvorname\b/i.test(context);
+  if (/^nom$/i.test(bare)) return auto === 'family-name' || /\bpr[ée]nom\b/i.test(context);
+  return false;
+};
 const NON_CANDIDATE_NAME_RE = /\b(?:company|employer|organisation|organization|school|institution|university|azienda|datore|scuola|istituto|universit|entreprise|employeur|école|arbeitgeber|unternehmen|firma|reference|referee|emergency|contact person|supervisor|manager|recruiter|interviewer)\b/i;
 const AVAILABILITY_FIELD_RE = /availability|available for work|available to start|when can you start|earliest (?:possible )?start|possible start date|date you can start|starting date|data di inizio|data di assunzione|eintrittsdatum|notice period|k(?:ü|ue)ndigungsfrist|pr[ée]avis|preavviso|d[ée]lai de pr[ée]avis|disponibilit[àa]|verf(?:ü|ue)gbarkeit|disponibilit[ée]/i;
 const SALARY_FIELD_RE = /salary expectation|expected salary|desired salary|salary desired|salary requirement|expected annual compensation|wage expectation|aspettativ\w+ salarial\w+|retribuzione desiderat\w+|salario desiderat\w+|pretese salarial|pr[ée]tentions salariales|salaire souhait[ée]|lohnvorstellung|gehaltsvorstellung|r[eé]mun[ée]ration souhait[ée]e|salario esperado|expectativa salarial/i;
@@ -1859,6 +1871,7 @@ export function expectedValueShape(field) {
   const bare = questionFromLabel(label);
   if (FIRST_NAME_FIELD_RE.test(label) || BARE_FIRST_NAME_FIELD_RE.test(bare)
     || LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(bare)
+    || isPairedLastNameField(field)
     || FULL_NAME_FIELD_RE.test(label)) {
     // «E-Mail (Vorname.Nachname@…)» describes an e-mail, not a name.
     return inputType === 'email' || IDENTITY_EMAIL_RE.test(label) ? 'email' : 'name';
@@ -2007,7 +2020,7 @@ function rawCandidateAnswerForField(candidate, field, { includeProfileWorkPermit
   const otherPersonField = NON_CANDIDATE_NAME_RE.test(`${label} ${fieldOwnershipContext}`);
   let identityValue = '';
   if ((FIRST_NAME_FIELD_RE.test(label) || BARE_FIRST_NAME_FIELD_RE.test(questionFromLabel(label))) && !otherPersonField) identityValue = identity.firstName || '';
-  else if ((LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(questionFromLabel(label))) && !otherPersonField) identityValue = identity.lastName || '';
+  else if ((LAST_NAME_FIELD_RE.test(label) || BARE_LAST_NAME_FIELD_RE.test(questionFromLabel(label)) || isPairedLastNameField(field)) && !otherPersonField) identityValue = identity.lastName || '';
   else if (FULL_NAME_FIELD_RE.test(label) && !otherPersonField) identityValue = identity.fullName || '';
   // ATS registration forms can require the same identity email twice. The
   // second field is still the applicant's email; never substitute it into a

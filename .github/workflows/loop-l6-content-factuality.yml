@@ -18,6 +18,8 @@ on:
       - 'scripts/lib/loop-fleet-issue.mjs'
       - 'scripts/ci/produce-l6-source-verdicts.mjs'
       - 'scripts/lib/l6-source-check.mjs'
+      - 'scripts/lib/corpus-identity.mjs'
+      - 'scripts/lib/corpus-identity.json'
       - 'scripts/lib/blog-body-io.mjs'
       - 'scripts/lib/unescape-ts-string.mjs'
       - '.github/workflows/loop-l6-content-factuality.yml'
@@ -35,6 +37,8 @@ on:
       - 'scripts/lib/loop-fleet-issue.mjs'
       - 'scripts/ci/produce-l6-source-verdicts.mjs'
       - 'scripts/lib/l6-source-check.mjs'
+      - 'scripts/lib/corpus-identity.mjs'
+      - 'scripts/lib/corpus-identity.json'
       - 'scripts/lib/blog-body-io.mjs'
       - 'scripts/lib/unescape-ts-string.mjs'
       - '.github/workflows/loop-l6-content-factuality.yml'
@@ -77,6 +81,8 @@ jobs:
             /scripts/ci/produce-l6-source-verdicts.mjs
             /scripts/lib/l6-source-check.mjs
             /scripts/lib/bounded-response-body.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
             /scripts/lib/blog-body-io.mjs
             /scripts/lib/unescape-ts-string.mjs
             /packages/articles/content/blog-articles-data.ts

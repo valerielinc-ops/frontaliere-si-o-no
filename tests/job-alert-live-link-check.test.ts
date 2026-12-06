@@ -39,12 +39,12 @@ function fixtureJob(overrides: Record<string, unknown> = {}) {
 describe('jobPageUrl', () => {
   it('builds the IT (canonical, no prefix) job-board URL from the slug', () => {
     const url = jobPageUrl(fixtureJob(), 'it');
-    expect(url).toBe('https://frontaliereticino.ch/cerca-lavoro-ticino/senior-software-engineer-acme-corp-lugano');
+    expect(url).toBe('https://frontaliereticino.ch/cerca-lavoro-ticino/senior-software-engineer-acme-corp-lugano/');
   });
 
   it('builds a locale-prefixed URL for non-IT locales', () => {
     const url = jobPageUrl(fixtureJob(), 'en');
-    expect(url).toBe('https://frontaliereticino.ch/en/find-jobs-ticino/senior-software-engineer-acme-corp-lugano');
+    expect(url).toBe('https://frontaliereticino.ch/en/find-jobs-ticino/senior-software-engineer-acme-corp-lugano/');
   });
 
   it('prefers the locale-specific slug over the default slug', () => {
@@ -77,7 +77,7 @@ describe('filterLiveJobs', () => {
     expect(out).toHaveLength(1);
     expect(out[0]).toBe(liveJob);
     expect(fetchSpy).toHaveBeenCalledWith(
-      'https://frontaliereticino.ch/cerca-lavoro-ticino/live-job',
+      'https://frontaliereticino.ch/cerca-lavoro-ticino/live-job/',
       expect.any(Object),
     );
     // GET, not HEAD — a HEAD response has no body to inspect for the expired marker.

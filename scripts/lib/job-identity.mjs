@@ -140,7 +140,7 @@ export function archiveRecordSourceIdentities(expiredJob = {}) {
  * @param {object} record
  * @returns {Set<string>}
  */
-function declaredSourcePostingIdentities(record = {}) {
+export function declaredSourcePostingIdentities(record = {}) {
   const identities = new Set();
   if (!record || typeof record !== 'object' || Array.isArray(record)) return identities;
 

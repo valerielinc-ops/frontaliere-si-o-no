@@ -1,6 +1,24 @@
-import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { deduplicateAssembledJobsBySlug } from '../../scripts/lib/assemble-job-slug-dedup.mjs';
 import { deduplicateJobsBySlug } from '../../scripts/lib/job-slug-dedup.mjs';
+
+// The served-URL ledger is hundreds of MB on a full checkout: these cases never
+// need it, so they read an empty fixture instead of the live one.
+let emptyLedger = '';
+const previousLedgerOverride = process.env.URL_FIRST_SEEN_PATH_OVERRIDE;
+beforeEach(() => {
+  emptyLedger = path.join(os.tmpdir(), `assemble-slug-dedup-empty-ledger-${process.pid}.json`);
+  fs.writeFileSync(emptyLedger, '{}', 'utf8');
+  process.env.URL_FIRST_SEEN_PATH_OVERRIDE = emptyLedger;
+});
+afterEach(() => {
+  fs.rmSync(emptyLedger, { force: true });
+  if (previousLedgerOverride === undefined) delete process.env.URL_FIRST_SEEN_PATH_OVERRIDE;
+  else process.env.URL_FIRST_SEEN_PATH_OVERRIDE = previousLedgerOverride;
+});
 
 describe('assembled job slug deduplication', () => {
   it('keeps distinct URLs active, preserves the established route, and carries marks only across confirmed duplicates', () => {

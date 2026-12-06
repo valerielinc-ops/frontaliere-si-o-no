@@ -23,6 +23,8 @@ export const CRON_MANAGED_GLOBS = Object.freeze([
   'data/jobs-stats-history.json',
   'data/jobs-stats-history/*',
   'data/jobs-snapshots-history/*',
+  // Memoria dei titolari delle route tradotte (deploy housekeeping, commit post-deploy).
+  'data/locale-slug-route-owners.json',
   'public/data/expired-jobs.json',
 
   // SEO / GSC pipelines

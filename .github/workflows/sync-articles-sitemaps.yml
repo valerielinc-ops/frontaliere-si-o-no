@@ -1,7 +1,7 @@
 name: Sync article sitemaps, feeds and ticker from the articles API
 
 # The article data surface is produced by the repository that owns the corpus
-# (nanakokyobashi-rgb/frontaliere-articles) and consumed here. This workflow is
+# (consolatoliechtenstein-art/frontaliere-articles) and consumed here. This workflow is
 # the consumption: it pulls the published files into public/ and commits them
 # when they actually changed.
 #
@@ -134,6 +134,15 @@ jobs:
       - name: Install sync dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Article corpus pull, provenance reads and publisher recovery are skipped; site-only replay jobs remain active.'
+          fi
+
       # The corpus worker must send this exact contract in client_payload:
       # schema_version=1; source_repository, source_workflow,
       # source_workflow_path, source_run_id, source_run_attempt, source_sha,
@@ -145,16 +154,17 @@ jobs:
       # only a bounded retry for those transient reads. Mismatches and
       # terminal/unknown states go once to the verifier only after both metadata
       # lookups have a complete, valid shape, and remain fail-closed.
-      # The live emitter is paired in nanakokyobashi-rgb/frontaliere-articles
+      # The live emitter is paired in consolatoliechtenstein-art/frontaliere-articles
       # PR #1531 (.github/workflows/publish-api.yml); keep both contracts live.
       - name: Verify publisher provenance via read-only metadata API
         id: publisher_provenance
-        if: github.event_name == 'repository_dispatch' && github.event.client_payload != null
+        if: github.event_name == 'repository_dispatch' && github.event.client_payload != null && steps.corpus_pause.outputs.paused != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISHER_SOURCE_RUN_ID: ${{ github.event.client_payload.source_run_id || '' }}
         run: |
           set -euo pipefail
+          publisher_repository="$(node --input-type=module -e 'import { PUBLISHER_SOURCE_REPOSITORY } from "./scripts/ci/verify-publisher-dispatch.mjs"; process.stdout.write(PUBLISHER_SOURCE_REPOSITORY)')"
           run_metadata="$RUNNER_TEMP/frontaliere-publisher-run.json"
           workflow_metadata="$RUNNER_TEMP/frontaliere-publisher-workflow.json"
           printf '{}' > "$run_metadata"
@@ -174,7 +184,7 @@ jobs:
               if ! gh api --method GET \
                 --header 'Accept: application/vnd.github+json' \
                 --header 'X-GitHub-Api-Version: 2022-11-28' \
-                "repos/nanakokyobashi-rgb/frontaliere-articles/actions/runs/$PUBLISHER_SOURCE_RUN_ID" \
+                "repos/$publisher_repository/actions/runs/$PUBLISHER_SOURCE_RUN_ID" \
                 > "$run_metadata"; then
                 run_lookup_ok=false
                 printf '{}' > "$run_metadata"
@@ -182,7 +192,7 @@ jobs:
               if ! gh api --method GET \
                 --header 'Accept: application/vnd.github+json' \
                 --header 'X-GitHub-Api-Version: 2022-11-28' \
-                'repos/nanakokyobashi-rgb/frontaliere-articles/actions/workflows/publish-api.yml' \
+                "repos/$publisher_repository/actions/workflows/publish-api.yml" \
                 > "$workflow_metadata"; then
                 workflow_lookup_ok=false
                 printf '{}' > "$workflow_metadata"
@@ -254,6 +264,11 @@ jobs:
         run: |
           test -f scripts/load-rc-env.mjs
           node scripts/load-rc-env.mjs
+          node scripts/ci/export-corpus-github-pat.mjs --optional
+
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'CORPUS_GITHUB_PAT=' >> "$GITHUB_ENV"
 
       # The corpus, not just the published surface. pull-articles-api.mjs brings
       # in the sitemaps, feeds and ticker — everything a MACHINE reads — and
@@ -266,7 +281,7 @@ jobs:
       # The published API cannot substitute: articles.json carries no title
       # (§7.1), and a list needs titles.
       #
-      # A pull, never a push — nanako owns the corpus. See the script header.
+      # The corpus is the source of the pulled article content.
       #
       # Pull the corpus and all published HTTP artifacts as one pinned pair.
       # The wrapper retries BOTH pulls when the manifest advances during the
@@ -275,6 +290,8 @@ jobs:
       # fail-closed and is surfaced through one output for the workflow gates.
       - name: Pull the article corpus and published HTTP surface
         id: pull-article-surface
+        env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
         run: node scripts/ci/pull-articles-surface.mjs
 
       # The corpus registry and the published sitemap must also be internally
@@ -292,12 +309,16 @@ jobs:
         id: gate
         env:
           SURFACE_SKIPPED: ${{ steps.pull-article-surface.outputs.skipped }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           ALLOW_SIDE_EFFECT: 'true'
           EFFECTIVE_DRY_RUN: ${{ inputs.dry_run == true || inputs.dry_run == 'true' }}
         run: |
           set -euo pipefail
           reason=''
-          if [ "${EFFECTIVE_DRY_RUN:-}" = 'true' ]; then
+          if [ "${CORPUS_ACCOUNT_PAUSED:-false}" = 'true' ]; then
+            reason='corpus repository temporarily unavailable; corpus calls are paused; no corpus snapshot was read or committed'
+            echo "::notice::${reason}"
+          elif [ "${EFFECTIVE_DRY_RUN:-}" = 'true' ]; then
             reason='dry-run requested'
           elif [ "${SURFACE_SKIPPED:-}" = 'true' ]; then
             reason='the corpus and published HTTP artifacts could not agree on one upstream commit after bounded retries'
@@ -350,7 +371,7 @@ jobs:
       # schedule or a publisher dispatch that goes quiet does. The counter is
       # neither advanced nor reset by a preview, which is the intent.
       - name: Escalate a sync that keeps being skipped
-        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch'
+        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch' && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -365,13 +386,13 @@ jobs:
           # block". YAML strips the block indent uniformly, so the shell — and
           # the issue — see flush-left markdown.
           DESC=$(cat <<EOF
-          This sync committed nothing. Either the corpus and published HTTP artifacts could not agree on one upstream commit after bounded retries (background: \`scripts/lib/articles-sync-pin.mjs\` and \`scripts/lib/articles-sync-retry.mjs\`), or the run was an explicit dry-run. The reason below says which.
+          This sync committed nothing.
 
           **Reason:** ${GATE_REASON:-}${SURFACE_REASON:+ | ${SURFACE_REASON}}
 
           **Run:** ${RUN_URL}
 
-          One occurrence self-heals on the next \`articles-published\` dispatch and is not worth an issue. This one is open because the condition survived three consecutive runs, so the likely causes are structural: nanako's Pages/CDN surface is serving a manifest naming a commit that is no longer on the mirror's \`main\` (force-push, or a stale Pages deploy), or the mirror has stopped receiving pushes altogether. Start from \`publish-api.yml\` on nanakokyobashi-rgb/frontaliere-articles.
+          The corpus repository is temporarily unavailable, so corpus calls are paused. No corpus snapshot was read or committed in this run.
 
           While this is open the site keeps serving the last consistent pair — the sitemaps are stale, not wrong.
           EOF
@@ -396,7 +417,7 @@ jobs:
       # push dispatch or the schedule remains the path that consumes the
       # rebuilt surface.
       - name: Request bounded publisher recovery after persistent skip
-        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch'
+        if: steps.gate.outputs.skipped == 'true' && github.event_name != 'workflow_dispatch' && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -405,15 +426,10 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "::error::GITHUB_PAT_NANAKO missing from Remote Config — cannot request publish-api recovery"
-            exit 1
-          fi
-          PUBLISHER_GH_TOKEN="$GITHUB_PAT_NANAKO" \
-            node scripts/ci/request-article-publisher-replay.mjs
+          node scripts/ci/request-article-publisher-replay.mjs
 
       - name: Clear the skip escalation
-        if: steps.gate.outputs.skipped != 'true'
+        if: steps.gate.outputs.skipped != 'true' && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -977,7 +993,7 @@ jobs:
       # ONE automated writer: scripts/publish-article-chunks.mjs, run by
       # fast-publish-article.yml — the path an article takes when it is created
       # in THIS repo. Since the corpus cutover, articles are created and
-      # published by nanakokyobashi-rgb/frontaliere-articles, so that workflow
+      # published by consolatoliechtenstein-art/frontaliere-articles, so that workflow
       # stopped firing and nothing rewrote the key. Measured 2026-08-08: the
       # object was frozen at 2026-08-07T15:29:57Z — 27 hours, spanning ~40
       # published articles — while public/news-ticker-live.json here was being
@@ -1132,6 +1148,7 @@ jobs:
       - name: Assert the pulled corpus actually reached main
         if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'
         env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
 
@@ -1144,6 +1161,7 @@ jobs:
       - name: Assert the refresh snapshot was committed
         if: github.event.inputs.dry_run != 'true' && steps.commit.outputs.published-via-pr != 'true'
         env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
 
@@ -1155,6 +1173,7 @@ jobs:
       - name: Assert the non-preview sync snapshot was committed
         if: github.event.inputs.dry_run != 'true'
         env:
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           SKIP_REASON: ${{ steps.gate.outputs.skip-reason }}
         run: node scripts/ci/assert-articles-sync-delivered.mjs
 
@@ -1570,10 +1589,20 @@ jobs:
           node-version: '22'
           cache: npm
 
+      - name: Check corpus account pause for discovery snapshot
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Discovery article snapshot pull and PR are skipped.'
+          fi
+
       - name: Install snapshot publisher dependencies
         run: npm ci --no-audit --no-fund
 
       - name: Prepare Firebase credentials for PR publishing
+        if: steps.corpus_pause.outputs.paused != 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -1586,6 +1615,7 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load publishing credentials from Remote Config
+        if: steps.corpus_pause.outputs.paused != 'true'
         run: node scripts/load-rc-env.mjs
 
       # The legacy stable PR still contains the two discovery paths until the
@@ -1614,11 +1644,11 @@ jobs:
 
       - name: Pull and verify ready discovery article routes
         id: snapshot
-        if: steps.legacy_branch.outputs.clean == 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.legacy_branch.outputs.clean == 'true'
         run: node scripts/ci/pull-discovery-article-snapshot.mjs
 
       - name: Publish discovery-only snapshot through a stable PR
-        if: steps.legacy_branch.outputs.clean == 'true' && steps.snapshot.outputs.status == 'ready' && steps.snapshot.outputs.changed == 'true'
+        if: steps.corpus_pause.outputs.paused != 'true' && steps.legacy_branch.outputs.clean == 'true' && steps.snapshot.outputs.status == 'ready' && steps.snapshot.outputs.changed == 'true'
         run: |
           set -euo pipefail
           body="$RUNNER_TEMP/discovery-articles-pr-body.md"
@@ -1647,6 +1677,7 @@ jobs:
         run: |
           {
             echo '### Discovery article snapshot'
+            echo "- Corpus calls paused: \`${{ steps.corpus_pause.outputs.paused || 'false' }}\`"
             echo "- Legacy branch clean: \`${{ steps.legacy_branch.outputs.clean || 'not checked' }}\`"
             echo "- Writer status: \`${{ steps.snapshot.outputs.status || 'not run' }}\`"
             echo "- Snapshot changed: \`${{ steps.snapshot.outputs.changed || 'false' }}\`"

@@ -3,6 +3,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
   SOURCE_RELAY_AUTH_ACTION,
   SOURCE_RELAY_AUTH_STEP_ID,
   SOURCE_RELAY_CRAWLER_SLUGS,
@@ -83,14 +84,23 @@ describe('crawler groups: WIF auth for the jobs source relay', () => {
     }
   });
 
-  it('only the job of a group with a relay member gets id-token: write and the auth step', () => {
+  it('grants job OIDC for the corpus lease or a relay member, and scopes relay auth to relay groups', () => {
     for (const { file, doc, job } of artifacts) {
       const relays = relayLaunches(job);
-      const authSteps = (job.steps as any[]).filter((step) => String(step?.uses ?? '').startsWith('google-github-actions/auth@'));
+      const portable = file.startsWith('.github/corpus-workflows/');
+      const authSteps = (job.steps as any[]).filter((step) => step?.id === SOURCE_RELAY_AUTH_STEP_ID);
+      const remoteConfigAuth = (job.steps as any[]).find((step) => step?.id === 'corpus_remote_config_auth');
+      if (portable) {
+        expect(remoteConfigAuth?.with?.token_format, file).toBe('access_token');
+        const lease = (job.steps as any[]).find((step) => step?.name === 'Prepare federated global data lease');
+        expect(lease?.run, file).toContain('DATA_PIPELINE_LEASE_AUTH=github-oidc');
+      } else {
+        expect(remoteConfigAuth, file).toBeUndefined();
+      }
       // Never at workflow level: the scope stays on the job that needs it.
       expect(doc.permissions?.['id-token'], file).toBeUndefined();
       if (relays.length === 0) {
-        expect(job.permissions, file).toBeUndefined();
+        expect(job.permissions, file).toEqual(portable ? { ...doc.permissions, 'id-token': 'write' } : undefined);
         expect(authSteps, file).toEqual([]);
         for (const step of launchSteps(job)) {
           expect(Object.keys(step.env ?? {}).filter((key) => key.startsWith('JOBS_SOURCE_RELAY_')), `${file} ${step.id}`).toEqual([]);
@@ -106,7 +116,9 @@ describe('crawler groups: WIF auth for the jobs source relay', () => {
         uses: SOURCE_RELAY_AUTH_ACTION,
         'continue-on-error': true,
         with: {
-          workload_identity_provider: SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
+          workload_identity_provider: file.startsWith('.github/corpus-workflows/')
+            ? CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER
+            : SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
           service_account: SOURCE_RELAY_SERVICE_ACCOUNT,
           token_format: 'id_token',
           id_token_audience: SOURCE_RELAY_URL,

@@ -176,6 +176,7 @@ import {
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { selectRetiredSourceProof } from './retired-source-proof.mjs';
 import {
   buildThinSourceHousekeepingProof,
   buildSourceBodyFailureHousekeepingProof,
@@ -1402,6 +1403,10 @@ export async function runStandardCrawlerPipeline(config) {
   const mergeOpts = {
     ...(matchKey ? { matchKey } : {}),
     ...(authoritativeSnapshotVerified ? { retainMissingJobs: false } : {}),
+    // A partial listing that reports a failed fetch (anti-bot block, selector
+    // drift, exhausted retries, ...) did not observe the whole source: its
+    // unmatched stored jobs keep their miss streak instead of being charged.
+    ...(reportedFetchOutcome != null ? { fetchOutcome: reportedFetchOutcome } : {}),
   };
   const confirmedOmissions = new Set((weisseArenaOmissionProof || []).map(({ job }) => job.url));
   const mergeBaseline = confirmedOmissions.size > 0
@@ -1466,12 +1471,24 @@ export async function runStandardCrawlerPipeline(config) {
 
   // Invoke the helper even when no job disappeared: it also persists repairs
   // to legacy entries already present in the expired slice.
+  const retainedLive = [];
   const archived = archiveRemovedJobsToSlice(diff.removedJobs, companyKey, {
     activeJobs: clean,
+    retainedLive,
   });
   if (archived > 0) {
     console.log(
       `📦 Archived ${archived} removed jobs → data/jobs/expired/by-crawler/${companyKey}.json`,
+    );
+  }
+  if (retainedLive.length > 0) {
+    // A removed record whose posting is still active under another slug did not
+    // expire: its routes now sit in that active record's history, which has to
+    // reach the scratch file the next steps read.
+    writeJsonAtomic(DATA_JOBS, clean);
+    console.log(
+      `↪️ ${companyLabel}: ${retainedLive.length} removed job(s) still active under another slug `
+      + 'were not archived as expired; their routes moved to the active record.',
     );
   }
 
@@ -1551,11 +1568,32 @@ export async function runStandardCrawlerPipeline(config) {
     Array.isArray(parsedJobs) ? parsedJobs.filter(hasSourceBodyFailure) : [],
     sourceBodyMatchKey,
   );
+  // Evidence the parser gathered on the surface it now reads, for stored jobs
+  // whose own URLs live on a surface it stopped reading (see
+  // retired-source-proof.mjs). Skipped when another proof already covers every
+  // removal, so a job is never named twice.
+  const retiredSource = selectRetiredSourceProof(
+    removedWithoutDetailProof,
+    fetchMetadata?.retiredSourceProof,
+  );
+  const alreadyProvenUrls = new Set([
+    ...(weisseArenaOmissionProof || []),
+    ...(thinHousekeepingProof || []),
+    ...(sourceFailureHousekeepingProof || []),
+  ].map(({ job }) => job?.url));
+  const retiredSourceProof = retiredSource.proof.filter(({ job }) => !alreadyProvenUrls.has(job.url));
   const housekeepingProof = [
     ...(weisseArenaOmissionProof || []),
     ...(thinHousekeepingProof || []),
     ...(sourceFailureHousekeepingProof || []),
+    ...retiredSourceProof,
   ];
+  if (retiredSourceProof.length > 0) {
+    console.log(
+      `  🧾 ${companyLabel}: the parser proved ${retiredSourceProof.length} stored job(s) `
+      + `gone from the source it reads (${[...new Set(retiredSourceProof.map(({ reason }) => reason))].join(', ')}).`,
+    );
+  }
 
   // Evidence-gated write (#5016/#5017). Identical to writeJobsCrawlerSlice
   // until the anti-shrink guard trips; then every disappearing job needs
@@ -1564,7 +1602,9 @@ export async function runStandardCrawlerPipeline(config) {
     isTargetJob: isCompanyJob,
     preserveExistingSlugs,
     ...(housekeepingProof.length > 0 ? { housekeepingProof } : {}),
-    ...(sourceFailureHousekeepingProof ? { verifyUnprovenHousekeeping: true } : {}),
+    ...(sourceFailureHousekeepingProof || (retiredSourceProof.length > 0 && !retiredSource.coversAll)
+      ? { verifyUnprovenHousekeeping: true }
+      : {}),
     // The source-specific validator has already proven that every attempted
     // detail became one rich, unique published row. If the central guard trips,
     // URL probes remain weaker for WordPress archives that keep retired detail

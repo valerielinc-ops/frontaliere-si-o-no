@@ -203,7 +203,7 @@ function jobPageUrl(job, locale) {
   const jobBoardPath = resolveCantonSection(locale, cantonCode);
   const localizedJobBoardPath = `${localePathPrefix(locale)}/${jobBoardPath}`;
   const slug = job.slugByLocale?.[locale] || job.slugByLocale?.it || job.slug || '';
-  return slug ? `${BASE_URL}${localizedJobBoardPath}/${slug}` : legacyJobBoardUrl(locale);
+  return slug ? `${BASE_URL}${localizedJobBoardPath}/${slug}/` : legacyJobBoardUrl(locale);
 }
 
 function jobTitle(job, locale) {

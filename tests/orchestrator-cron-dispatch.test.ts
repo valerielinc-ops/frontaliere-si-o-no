@@ -81,18 +81,20 @@ function fakeGithub({ loseResponse = false, workflowTitle = 'Orchestrate Job Cra
 }
 
 describe('crawler orchestrator Cloud Scheduler dispatch', () => {
-  it('keeps the two nominal UTC slots and refuses any other instant', () => {
-    expect(isOrchestratorSlot('2026-09-28T09:00:00Z')).toBe(true);
+  it('keeps the single nominal UTC slot (21:00, owner decision 2026-12-05) and refuses any other instant', () => {
+    expect(ORCHESTRATOR_SLOTS_UTC).toEqual(['21:00']);
     expect(isOrchestratorSlot('2026-09-28T21:00:00Z')).toBe(true);
+    // 09:00 was the first of two slots: a leftover or forced tick there is no wave now.
+    expect(isOrchestratorSlot('2026-09-28T09:00:00Z')).toBe(false);
     // A Cloud Console "force run" carries the current time: no extra wave.
-    expect(isOrchestratorSlot('2026-09-28T09:01:00Z')).toBe(false);
+    expect(isOrchestratorSlot('2026-09-28T21:01:00Z')).toBe(false);
     expect(isOrchestratorSlot('2026-09-28T13:00:00Z')).toBe(false);
   });
 
   it('normalizes Cloud Scheduler delivery seconds before claiming and marking a slot', async () => {
-    const rawSlot = '2026-09-28T09:00:03.022Z';
+    const rawSlot = '2026-09-28T21:00:03.022Z';
     const normalizedSlot = normalizeOrchestratorSlot(rawSlot);
-    expect(normalizedSlot.toISOString()).toBe('2026-09-28T09:00:00.000Z');
+    expect(normalizedSlot.toISOString()).toBe('2026-09-28T21:00:00.000Z');
     expect(isOrchestratorSlot(rawSlot)).toBe(true);
 
     const github = fakeGithub();
@@ -104,9 +106,9 @@ describe('crawler orchestrator Cloud Scheduler dispatch', () => {
       claimStore,
     });
 
-    expect(result).toMatchObject({ dispatched: true, scheduledAt: '2026-09-28T09:00:00.000Z' });
-    expect(github.runs[0].display_title).toContain(schedulerRunMarker('2026-09-28T09:00:00.000Z'));
-    expect(claimStore.docs.get(`${ORCHESTRATOR_WORKFLOW}_2026-09-28T09:00:00.000Z`)?.status)
+    expect(result).toMatchObject({ dispatched: true, scheduledAt: '2026-09-28T21:00:00.000Z' });
+    expect(github.runs[0].display_title).toContain(schedulerRunMarker('2026-09-28T21:00:00.000Z'));
+    expect(claimStore.docs.get(`${ORCHESTRATOR_WORKFLOW}_2026-09-28T21:00:00.000Z`)?.status)
       .toBe('dispatched');
   });
 
@@ -115,6 +117,7 @@ describe('crawler orchestrator Cloud Scheduler dispatch', () => {
     const hours = ORCHESTRATOR_SLOTS_UTC.map((slot) => Number(slot.slice(0, 2)));
     expect(ORCHESTRATOR_SLOTS_UTC.every((slot) => slot.endsWith(':00'))).toBe(true);
     expect(ORCHESTRATOR_CLOUD_SCHEDULE).toBe(`0 ${hours.join(',')} * * *`);
+    expect(ORCHESTRATOR_CLOUD_SCHEDULE).toBe('0 21 * * *');
   });
 
   it('dispatches the default wave on main, marked with its slot', async () => {
@@ -145,8 +148,10 @@ describe('crawler orchestrator Cloud Scheduler dispatch', () => {
     const fetchImpl = vi.fn();
     const getRepoConfigImpl = vi.fn();
     const claimStore = { acquire: vi.fn(), markDispatched: vi.fn() };
-    const result = await dispatchOrchestrator({ scheduledAt: '2026-09-28T09:30:00Z', fetchImpl, getRepoConfigImpl, claimStore });
+    const result = await dispatchOrchestrator({ scheduledAt: '2026-09-28T21:30:00Z', fetchImpl, getRepoConfigImpl, claimStore });
     expect(result).toMatchObject({ dispatched: false, reason: 'not_orchestrator_slot' });
+    const morning = await dispatchOrchestrator({ scheduledAt: '2026-09-28T09:00:00Z', fetchImpl, getRepoConfigImpl, claimStore });
+    expect(morning).toMatchObject({ dispatched: false, reason: 'not_orchestrator_slot' });
     expect(claimStore.acquire).not.toHaveBeenCalled();
     expect(getRepoConfigImpl).not.toHaveBeenCalled();
     expect(fetchImpl).not.toHaveBeenCalled();
@@ -154,13 +159,13 @@ describe('crawler orchestrator Cloud Scheduler dispatch', () => {
 
   it('throws when the dispatch is rejected, so Cloud Scheduler retries the slot', async () => {
     await expect(dispatchOrchestrator({
-      scheduledAt: '2026-09-28T09:00:00Z',
+      scheduledAt: '2026-09-28T21:00:00Z',
       fetchImpl: async () => new Response('denied', { status: 403 }),
       getRepoConfigImpl: repoConfig,
       claimStore: memoryClaimStore(),
     })).rejects.toThrow('orchestrator_dispatch_failed:403:denied');
     await expect(dispatchOrchestrator({
-      scheduledAt: '2026-09-28T09:00:00Z',
+      scheduledAt: '2026-09-28T21:00:00Z',
       fetchImpl: vi.fn(),
       getRepoConfigImpl: async () => ({ pat: '', owner: 'owner', repo: 'repo' }),
       claimStore: memoryClaimStore(),
@@ -170,9 +175,9 @@ describe('crawler orchestrator Cloud Scheduler dispatch', () => {
   it('a retry after an accepted dispatch whose response was lost sends no second POST', async () => {
     const github = fakeGithub({ loseResponse: true });
     const claimStore = memoryClaimStore();
-    const t0 = Date.parse('2026-09-28T09:00:01Z');
+    const t0 = Date.parse('2026-09-28T21:00:01Z');
     const call = (nowMs: number) => dispatchOrchestrator({
-      scheduledAt: '2026-09-28T09:00:00Z',
+      scheduledAt: '2026-09-28T21:00:00Z',
       fetchImpl: github.fetchImpl,
       getRepoConfigImpl: repoConfig,
       claimStore,
@@ -220,7 +225,7 @@ describe('crawler orchestrator Cloud Scheduler dispatch', () => {
   });
 
   it('shares one marker between dispatcher, workflow run-name and heartbeat', () => {
-    expect(schedulerRunMarker('2026-09-28T09:00:00.000Z').startsWith(SCHEDULER_RUN_MARKER_PREFIX)).toBe(true);
+    expect(schedulerRunMarker('2026-09-28T21:00:00.000Z').startsWith(SCHEDULER_RUN_MARKER_PREFIX)).toBe(true);
     const workflow = YAML.parse(readFileSync(`${root}/.github/workflows/${ORCHESTRATOR_WORKFLOW}`, 'utf8'));
     expect(workflow['run-name']).toContain(`inputs.trigger_source == '${ORCHESTRATOR_TRIGGER_SOURCE}'`);
     expect(workflow['run-name']).toContain("inputs.dry_run != 'true'");
@@ -376,15 +381,15 @@ describe('job-alert primary Cloud Scheduler dispatch', () => {
     const github = fakeGithub();
     const claimStore = memoryClaimStore();
     const result = await dispatchOrchestrator({
-      scheduledAt: '2026-11-27T09:00:00Z',
+      scheduledAt: '2026-11-27T21:00:00Z',
       fetchImpl: github.fetchImpl,
       getRepoConfigImpl: repoConfig,
       claimStore,
     });
-    expect(result).toMatchObject({ dispatched: true, scheduledAt: '2026-11-27T09:00:00.000Z' });
+    expect(result).toMatchObject({ dispatched: true, scheduledAt: '2026-11-27T21:00:00.000Z' });
     expect(JSON.parse(String(github.fetchImpl.mock.calls[0][1]?.body))).toEqual({
       ref: 'main',
-      inputs: { trigger_source: ORCHESTRATOR_TRIGGER_SOURCE, scheduled_slot: '2026-11-27T09:00:00.000Z' },
+      inputs: { trigger_source: ORCHESTRATOR_TRIGGER_SOURCE, scheduled_slot: '2026-11-27T21:00:00.000Z' },
     });
   });
 });

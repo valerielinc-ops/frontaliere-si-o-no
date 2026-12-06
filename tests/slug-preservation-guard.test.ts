@@ -15,6 +15,7 @@ import {
 import { clear, getEvents } from '../scripts/lib/slug-history-journal.mjs';
 import { restoreLocaleSlug, mergePreserveLocaleData, getPreviousSlugsForLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic } from '../scripts/lib/atomic-write-json.mjs';
+import { DEFAULT_JOB_LOCALES } from '../scripts/lib/job-locale-core.mjs';
 
 /**
  * Regression tests for issue #5157 — "previousSlugs writer regression detected".
@@ -788,5 +789,61 @@ describe('slug-preservation-guard never narrows a flat-only route', () => {
     expect((next.jobs[0].previousSlugsByLocale as Record<string, string[]>).en).toEqual([GONE]);
     expect((next.jobs[0].previousSlugsByLocale as Record<string, string[]>).it ?? []).toEqual([]);
     expect(next.jobs[0].previousSlugs).toContain(OLD);
+  });
+});
+
+describe('slug-preservation-guard completes a flat-only route the payload bucketed in part', () => {
+  const OLD = 'addetto-magazzino-serale-acme-lugano';
+  const record = (history: Record<string, unknown>) => ({
+    jobs: [{
+      id: 'company-flat2',
+      slug: 'magazziniere-turno-serale-acme-lugano',
+      slugByLocale: { it: 'magazziniere-turno-serale-acme-lugano' },
+      ...history,
+    }],
+  });
+  const guard = (previousValue: unknown, next: unknown) => preserveSlugHistory(
+    path.join('data', 'jobs', 'by-crawler', 'acme.json'),
+    next,
+    { previousValue, denylist: new Set<string>() },
+  );
+
+  beforeEach(() => {
+    clear();
+    delete process.env.SLUG_PRESERVATION_GUARD;
+  });
+
+  it('keeps the route on every locale, keeping the attribution the payload added', () => {
+    const next = record({ previousSlugs: [OLD], previousSlugsByLocale: { it: [OLD] } });
+
+    const result = guard(record({ previousSlugs: [OLD] }), next);
+
+    // The guard is a leaf module with its own locale list: iterating the
+    // shared one makes this fail if the two ever diverge.
+    for (const locale of DEFAULT_JOB_LOCALES) {
+      expect(getPreviousSlugsForLocale(next.jobs[0], locale)).toContain(OLD);
+      expect((next.jobs[0].previousSlugsByLocale as Record<string, string[]>)[locale]).toEqual([OLD]);
+    }
+    expect(result.restored).toBe(DEFAULT_JOB_LOCALES.length - 1);
+    expect(guard(structuredClone(next), structuredClone(next)).restored).toBe(0);
+  });
+
+  it('adds past a full bucket instead of evicting another served route', () => {
+    const full = Array.from({ length: GUARD_PER_LOCALE_CAP }, (_, i) => `ruolo-en-${i}`);
+    const next = record({ previousSlugs: [OLD, ...full], previousSlugsByLocale: { it: [OLD], en: [...full] } });
+
+    guard(record({ previousSlugs: [OLD, ...full], previousSlugsByLocale: { en: [...full] } }), next);
+
+    expect((next.jobs[0].previousSlugsByLocale as Record<string, string[]>).en).toEqual([OLD, ...full]);
+  });
+
+  it('leaves out the locale where the slug is the active route', () => {
+    const next = record({ previousSlugs: [OLD], previousSlugsByLocale: { it: [OLD] } });
+    (next.jobs[0].slugByLocale as Record<string, string>).en = OLD;
+
+    guard(record({ previousSlugs: [OLD] }), next);
+
+    expect((next.jobs[0].previousSlugsByLocale as Record<string, string[]>).en).toBeUndefined();
+    expect((next.jobs[0].previousSlugsByLocale as Record<string, string[]>).de).toEqual([OLD]);
   });
 });

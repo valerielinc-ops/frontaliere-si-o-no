@@ -1,16 +1,16 @@
 {
   "key": "medacta-international",
   "label": "Medacta",
-  "generatedAt": "2026-11-28T09:21:58.536Z",
-  "total": 5,
+  "generatedAt": "2026-12-05T21:49:18.237Z",
+  "total": 4,
   "newCount": 0,
   "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 90972,
-  "avgDurationMs": 90972,
+  "unchangedCount": 3,
+  "durationMs": 62648,
+  "avgDurationMs": 62648,
   "durationHistory": [
-    90972
+    62648
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -103,53 +103,6 @@
       "validThrough": "2026-12-26T09:49:09.755Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=105719&ln=it&ft=465&sg=2",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    },
-    {
-      "id": "medacta-104173",
-      "slug": "progettista-associato-medacta-international-sa-castel-san-pietro",
-      "company": "Medacta International SA",
-      "companyKey": "medacta-international",
-      "title": "Associate Designer",
-      "location": "Castel San Pietro",
-      "canton": "TI",
-      "country": "CH",
-      "category": "engineering",
-      "department": "Production",
-      "contract": "contract",
-      "currency": "CHF",
-      "featured": false,
-      "isUrgent": true,
-      "postedDate": "",
-      "url": "https://joblink.allibo.com/ats3/job-offer.aspx?DM=1818&ID=104173&LN=IT&FT=455&SG=2",
-      "source": "Allibo ATS detail page",
-      "companyDomain": "medacta.com",
-      "sector": "Dispositivi medici",
-      "crawledAt": "2026-11-26T09:49:04.963Z",
-      "sourceLang": "en",
-      "addressLocality": "Castel San Pietro",
-      "addressCountry": "CH",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
-      "streetAddress": "Strada Regina",
-      "postalCode": "6874",
-      "addressRegion": "TI",
-      "employmentType": "FULL_TIME",
-      "firstSeenAt": "2026-07-06T15:24:01.961Z",
-      "salarySource": "estimated",
-      "applyUrl": "https://joblink.allibo.com/ats3/job-offer.aspx?DM=1818&ID=104173&LN=IT&FT=455&SG=2",
-      "datePosted": "",
-      "postingDateSource": "unknown",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-26T09:49:04.963Z",
-      "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://joblink.allibo.com/ats3/job-offer.aspx?dm=1818&id=104173&ln=it&ft=455&sg=2",
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -253,5 +206,5 @@
       }
     }
   ],
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

@@ -11,6 +11,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import * as router from '../infra/cloudflare-worker/locale-router.js';
+import { useShardMirrorOff } from './helpers/shardMirrorOff';
+
+useShardMirrorOff();
 
 const { isDocumentPath } = router;
 

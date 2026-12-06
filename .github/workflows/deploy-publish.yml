@@ -1753,6 +1753,22 @@ jobs:
               node scripts/publish-edge-files.mjs --producer=build
               node scripts/publish-edge-files.mjs --producer=jobs-fast --from-dir="$GITHUB_WORKSPACE/dist"
             '
+      # The sitemap files the Worker serves from R2 are refreshed by the step
+      # above. Every OTHER file the sitemap index lists (sitemap-jobs-legacy-NNN,
+      # the expired and archive families, sitemap-eventi-storici...) is Pages
+      # passthrough with s-maxage=86400 at the edge, and nothing purged it: on
+      # 2026-12-05 sitemap-jobs-legacy-001.xml was right at origin and a day old
+      # at the edge. This records the index-derived list and the sha256 of each
+      # file; validate-live purges, after the propagation gate, only those whose
+      # edge copy differs (scripts/ci/purge-stale-sitemap-edge.mjs). The manifest
+      # travels in the sitemaps bundle that step already downloads.
+      - name: Write sitemap edge manifest (Pages-served sitemap files listed by the index)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sitemaps-bundle
+          node scripts/ci/purge-stale-sitemap-edge.mjs --write-manifest \
+            --dist=dist --out=/tmp/sitemaps-bundle/sitemap-edge-manifest.json
       - name: Upload Pages artifact (compression-level 9)
         id: upload-pages-artifact
         continue-on-error: true

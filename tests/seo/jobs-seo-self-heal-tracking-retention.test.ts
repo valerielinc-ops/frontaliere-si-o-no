@@ -170,4 +170,23 @@ describe('self-heal tracking retention', () => {
     expect(trackingRelease).toBeGreaterThan(afterSelfHeal);
     expect(trackingProbeRelease).toBeGreaterThan(trackingRelease);
   });
+
+  it('never serves a stub at a registry path whose archive page lives in another section', () => {
+    const selfHealHeader = pluginSource.indexOf('/* ── Self-healing: cover any tracking paths not yet written');
+    const workerCheck = pluginSource.indexOf('if (legacyTiPathRecoveredByWorker(locale, slug, relPath)) continue;', selfHealHeader);
+    const archiveRoute = pluginSource.indexOf('const __archiveRoutePrefix = expiredRouteLedger.get(', workerCheck);
+    const shardFilter = pluginSource.indexOf('if (!shouldEmitLocale(locale)) continue;', workerCheck);
+    const stubWrite = pluginSource.indexOf('const wroteHistorical = writeSoftLandingPage(', workerCheck);
+
+    expect(selfHealHeader).toBeGreaterThan(-1);
+    expect(workerCheck).toBeGreaterThan(selfHealHeader);
+    // Decided before the shard filter, so every BUILD_LOCALE shard skips the same paths.
+    expect(archiveRoute).toBeGreaterThan(workerCheck);
+    expect(archiveRoute).toBeLessThan(shardFilter);
+    expect(shardFilter).toBeLessThan(stubWrite);
+    // The ledger is filled by the expired phase, which runs before this pass.
+    const ledgerWrite = pluginSource.indexOf('expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug)');
+    expect(ledgerWrite).toBeGreaterThan(-1);
+    expect(ledgerWrite).toBeLessThan(selfHealHeader);
+  });
 });

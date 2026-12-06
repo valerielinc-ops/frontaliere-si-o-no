@@ -13,10 +13,13 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 import { isCantonCorpusPath, mirrorTree } from './corpus-canton-exclusion.mjs';
+import { corpusCloneUrl } from './corpus-identity.mjs';
 import { destinationOnlyPaths, isPreservedTreePath } from './corpus-local-preserve.mjs';
 import { COMMIT_RE as CORPUS_COMMIT_RE, normalizeCommit as normalizeCorpusCommit } from './articles-sync-pin.mjs';
 
-const CORPUS_REMOTE = 'https://github.com/nanakokyobashi-rgb/frontaliere-articles.git';
+// The clone URL comes from the single corpus identity (`scripts/lib/corpus-identity.json`).
+// `ARTICLES_CORPUS_REMOTE` still overrides it for a run (see `prepareCorpusContentOverlay`).
+export const CORPUS_REMOTE = corpusCloneUrl();
 const REQUIRED_FILES = [
   'blog-articles-data.ts',
   'swiss-articles-data.ts',

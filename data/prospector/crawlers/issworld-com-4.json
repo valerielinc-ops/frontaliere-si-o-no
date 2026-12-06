@@ -1,0 +1,27 @@
+{
+  "companyKey": "issworld-com-4",
+  "companyName": "ISS Facility Services AG",
+  "companyHost": "jobs.issworld.com",
+  "verifiedEmployerDomain": "issworld.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobs.issworld.com/search/?createNewAlert=false"
+  ],
+  "detailTemplate": "/job/*/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 20,
+  "sampleTitles": [
+    "ISS søger en faglært kok til vores kunde beliggende i Hørsholm",
+    "ISS søger Servicemedarbejder til Ringsted",
+    "Data Privacy Counsel",
+    "Analytics Engineer",
+    "ISS søger erfaren Service Manager med stærkt kundefokus og personaleledelse"
+  ],
+  "canton": "VS",
+  "sourceLang": "en",
+  "learnedAt": "2026-11-30T16:47:01.444Z",
+  "candidateKey": "iss-facility-services@sion"
+}

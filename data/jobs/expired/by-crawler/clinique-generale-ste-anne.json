@@ -1,6 +1,6 @@
 [
   {
-    "slug": "infermiera-clinique-generale-ste-anne-fribourg",
+    "slug": "infermiera-clinique-generale-ste-anne-fribourg-87db187a",
     "title": "Infirmier(ère)",
     "titleByLocale": {
       "fr": "Infirmier(ère)",
@@ -19,25 +19,22 @@
       "de": "Krankenschwester CDI\n\n• Ein autonomer reflexiver Gesundheitspraktiker\n\n• Verantwortung für eine qualitativ hochwertige Versorgung des Patienten auf der Grundlage der ärztlichen Verschreibung oder der Kriterien seiner unabhängigen Rolle\n\n• Anspruch auf ein vom Roten Kreuz anerkanntes HES-Diplom oder eine gleichwertige Ausbildung\n\n• Erfahrung in der Chirurgie, ein Asset\n\n• Sie sprechen Französisch oder Deutsch, mit guten Kenntnissen der Partnersprache\n\n• Fähigkeit, sich in einen Gruppen- und Teamgeist zu integrieren\n\n• Hohes fachliches Bewusstsein, Motivation, Flexibilität und Dynamik\n\n• Fähigkeit, Stress zu bewältigen\n\n• Eigenständigkeit und Führung\n\n• Eine Vielzahl von Arbeiten (mehrere medizinische Disziplinen), die ein dynamisches und engagiertes Team motivieren\n\n• Ein angenehmes Arbeitsumfeld\n\n• Interessante Lohn- und Sozialbedingungen\n\nDie Clinique Générale wurde 1932 gegründet und hat sich zum Ziel gesetzt, Exzellenz zu bieten, die für alle in einer Einrichtung von menschlicher Größe zugänglich ist.\nDie Clinique Générale und ihre Mitarbeiter begrüßen Patienten in einer modernen und angenehmen Umgebung im Herzen der Stadt Freiburg. Die Clinique Générale bietet qualitativ hochwertige medizinische Versorgung und personalisierte Nachsorge in den folgenden Bereichen: Orthopädie, Muskel-Skelett-Trauma, Handchirurgie, Neurochirurgie, Chirurgie, Gynäkologie sowie Oto-Rhino-Laryngologie (ORL), Onkologie und Schmerzbehandlung."
     },
     "slugByLocale": {
-      "fr": "infirmier-ere-clinique-generale-ste-anne",
-      "it": "infermiera-clinique-generale-ste-anne-fribourg",
-      "en": "nurse-clinique-generale-ste-anne-fribourg",
-      "de": "krankenschwester-clinique-generale-ste-anne-fribourg"
+      "fr": "infirmier-ere-clinique-generale-ste-anne-a27f137c",
+      "it": "infermiera-clinique-generale-ste-anne-fribourg-87db187a",
+      "en": "nurse-clinique-generale-ste-anne-fribourg-4c162c19",
+      "de": "krankenschwester-clinique-generale-ste-anne-fribourg-3e411fdb"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-13T09:19:19.552Z",
-    "previousSlugs": [
-      "infirmier-ere-clinique-generale-ste-anne"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "infirmier-ere-clinique-generale-ste-anne"
+        "infirmier-ere-clinique-generale-ste-anne-a27f137c"
       ],
       "en": [
-        "infirmier-ere-clinique-generale-ste-anne"
+        "infirmier-ere-clinique-generale-ste-anne-a27f137c"
       ],
       "de": [
-        "infirmier-ere-clinique-generale-ste-anne"
+        "infirmier-ere-clinique-generale-ste-anne-a27f137c"
       ]
     },
     "postalCode": "1700",
@@ -51,13 +48,19 @@
     "canton": "FR",
     "previousSlugCantonByLocale": {
       "it": {
-        "infirmier-ere-clinique-generale-ste-anne": "FR"
+        "infirmier-ere-clinique-generale-ste-anne-a27f137c": "FR",
+        "infermiera-clinique-generale-ste-anne-fribourg-87db187a": "FR"
       },
       "en": {
-        "infirmier-ere-clinique-generale-ste-anne": "FR"
+        "infirmier-ere-clinique-generale-ste-anne-a27f137c": "FR",
+        "nurse-clinique-generale-ste-anne-fribourg-4c162c19": "FR"
       },
       "de": {
-        "infirmier-ere-clinique-generale-ste-anne": "FR"
+        "infirmier-ere-clinique-generale-ste-anne-a27f137c": "FR",
+        "krankenschwester-clinique-generale-ste-anne-fribourg-3e411fdb": "FR"
+      },
+      "fr": {
+        "infirmier-ere-clinique-generale-ste-anne-a27f137c": "FR"
       }
     }
   },
@@ -183,7 +186,8 @@
         "aide-en-salle-d-operation-ou-assistant-e-technique-specialise-e-en-salle-d-operation-atsso-clinique-generale-ste-anne": "FR"
       },
       "de": {
-        "aide-en-salle-d-operation-ou-assistant-e-technique-specialise-e-en-salle-d-operation-atsso-clinique-generale-ste-anne": "FR"
+        "aide-en-salle-d-operation-ou-assistant-e-technique-specialise-e-en-salle-d-operation-atsso-clinique-generale-ste-anne": "FR",
+        "unterstutzung-im-operationssaal-oder-technischer-assistent-spezialisiert-auf-den-operationssaal-atsso-clinique-generale": "FR"
       }
     }
   },

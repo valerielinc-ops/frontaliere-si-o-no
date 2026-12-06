@@ -61,6 +61,8 @@ import {
 } from './shared/seoContentTokens';
 import { ARTICLES } from '../data/blog-articles-data';
 import { BLOG_SLUGS } from '../services/routerBlogData';
+import { isArticleLocaleEmitted, type ArticleBodyIds } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { readArticleSectionBodyIds } from '../packages/articles/engine/shared/articleArchiveUnion';
 // From the corpus package, not the router: the union is corpus data (#4992),
 // and the router only re-exports it. Importing it here from the router made a
 // build plugin depend on the site's routing module for a type that has nothing
@@ -841,6 +843,7 @@ function pickLatestArticles(
   section: SectionConfig,
   locale: SectionLocale,
   fallbackAuthor: string,
+  bodyIds: ArticleBodyIds,
 ): MatchedArticle[] {
   const all = safeArticles();
   if (all.length === 0) return [];
@@ -850,7 +853,11 @@ function pickLatestArticles(
     if (!isSlugMatch(a.id, section.keywords)) continue;
     const slugRow = BLOG_SLUGS[a.id as BlogArticleId];
     if (!slugRow) continue;
-    const localeSlug = slugRow[locale] ?? slugRow.it ?? a.id;
+    // No Italian-slug or id fallback: a locale without a page for this article
+    // (no slug, or a slug without its body: `isArticleLocaleEmitted`) does not
+    // list it.
+    const localeSlug = slugRow[locale];
+    if (!localeSlug || !isArticleLocaleEmitted(slugRow, locale, a.id, bodyIds)) continue;
     matched.push({
       id: a.id as BlogArticleId,
       date: a.date,
@@ -977,15 +984,16 @@ function renderSectionPage(opts: {
   locale: SectionLocale;
   distDir: string;
   dateStamp: string;
+  bodyIds: ArticleBodyIds;
 }): RenderResult {
-  const { section, locale, distDir, dateStamp } = opts;
+  const { section, locale, distDir, dateStamp, bodyIds } = opts;
   const copy = section.copy[locale];
   const localeCopy = LOCALE_COPY[locale];
   const urlPath = section.paths[locale];
   const canonicalUrl = `${BASE_URL}${urlPath}`;
   const homeUrl = locale === 'it' ? `${BASE_URL}/` : `${BASE_URL}/${locale}/`;
 
-  const articles = pickLatestArticles(section, locale, localeCopy.editorialFallbackAuthor);
+  const articles = pickLatestArticles(section, locale, localeCopy.editorialFallbackAuthor, bodyIds);
 
   // Hreflang — all 4 locales + x-default → IT canonical.
   const hreflangLines = LOCALES.map(
@@ -1079,12 +1087,18 @@ function renderSectionPage(opts: {
  * Every section page in every locale (7 × 4 = 28), in emit order. Exported so
  * tests can read the exact HTML the plugin writes without running a build.
  */
-export function renderAllSectionPages(distDir: string, dateStamp: string): RenderResult[] {
+export function renderAllSectionPages(
+  distDir: string,
+  dateStamp: string,
+  rootDir: string = process.cwd(),
+): RenderResult[] {
   const out: RenderResult[] = [];
+  // Read once: which locales own a body file (the page rule needs the slug AND the body).
+  const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, 'frontaliere');
   for (const sectionId of SECTION_IDS) {
     const section = SECTIONS[sectionId];
     for (const locale of LOCALES) {
-      out.push(renderSectionPage({ section, locale, distDir, dateStamp }));
+      out.push(renderSectionPage({ section, locale, distDir, dateStamp, bodyIds }));
     }
   }
   return out;

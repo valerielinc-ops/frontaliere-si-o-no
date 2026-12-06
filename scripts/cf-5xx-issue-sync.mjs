@@ -461,9 +461,10 @@ export async function main() {
 
   // Il 530 delle superfici del tunnel webhook non e' un difetto del sito: vedi
   // `isTunnelOffline530`. Resta visibile nel log del run e nello snapshot.
-  const overThreshold = [];
-  const tunnelOffline = [];
-  for (const r of overThresholdAll) (isTunnelOffline530(r) ? tunnelOffline : overThreshold).push(r);
+  const hourly = data.detailByHour;
+  const hourlyComplete = Array.isArray(hourly) && data.detailByHourComplete === true;
+  const tunnelOffline = overThresholdAll.filter(isTunnelOffline530);
+  const overThreshold = overThresholdAll.filter((row) => !isTunnelOffline530(row));
   for (const r of tunnelOffline) {
     console.log(
       `::notice title=cf-5xx webhook tunnel offline::${sanitizeUrlLikeText(r.url)} ${r.count} risposte ` +
@@ -485,8 +486,6 @@ export async function main() {
 
   // Recency gate. See the docblock: without it a 60-second blip from yesterday
   // afternoon is indistinguishable from an outage happening right now.
-  const hourly = data.detailByHour;
-  const hourlyComplete = Array.isArray(hourly) && data.detailByHourComplete === true;
   if (!hourlyComplete) {
     console.log(
       '::warning title=cf-5xx recency evidence unavailable::cf-status-report.mjs returned no complete `detailByHour` ' +

@@ -13,7 +13,7 @@
  *    il suo ultimo step ri-dispaccia se stesso, una spinta trimestrale è diventata
  *    ~22h di scritture non presidiate sul corpus.
  * 2. #5341 — la diagnosi sbagliata. Il fixer autonomo ha concluso «bloccato dai
- *    secret» perché ha cercato `GITHUB_PAT_NANAKO` fra gli Actions secrets. Quel
+ *    secret» perché ha cercato `CORPUS_GITHUB_PAT` fra gli Actions secrets. Quel
  *    PAT vive in Firebase Remote Config e viene caricato dallo step
  *    `Load secrets from Remote Config`, che scrive in $GITHUB_ENV.
  *
@@ -93,8 +93,9 @@ describe('il dispatch punta al corpus, non a questo repo (#5289 non si ripete)',
 
   it('il helper comune riceve sempre il repo del corpus', () => {
     expect(dispatch.run).toContain('dispatch_workflow_once generate-article.yml');
-    expect(dispatch.run).toContain(CORPUS);
-    expect(dispatch.run).not.toContain('GH_TOKEN="$GITHUB_PAT_NANAKO" gh workflow run');
+    expect(dispatch.run).toContain('${CORPUS_REPOSITORY}');
+    expect(dispatch.run).not.toContain('nanakokyobashi-rgb');
+    expect(dispatch.run).not.toContain('GH_TOKEN="$CORPUS_GITHUB_PAT" gh workflow run');
   });
 
   it('il workflow non richiede `actions: write` locale: il dispatch è cross-repo e PAT-autenticato', () => {
@@ -106,7 +107,10 @@ describe('il dispatch punta al corpus, non a questo repo (#5289 non si ripete)',
 describe('il dispatch scatta SOLO sulla transizione di trimestre', () => {
   it('è gated su new_quarter non vuoto', () => {
     // Senza questo gate genererebbe un articolo a ogni run (2/giorno).
-    expect(dispatch.if).toBe(
+    // The corpus pause adds exactly one leading clause; the original condition
+    // must be unchanged once that clause is removed.
+    expect(dispatch.if).toContain("steps.corpus_pause.outputs.paused != 'true' && ");
+    expect(dispatch.if.replace("steps.corpus_pause.outputs.paused != 'true' && ", '')).toBe(
       "steps.refresh.outputs.new_quarter != '' && steps.article_probe.outputs.exists != 'true'",
     );
   });
@@ -241,18 +245,18 @@ describe('il PAT viene da Remote Config e non finisce nei log', () => {
     expect(dispatchIdx).toBeGreaterThan(loadIdx);
   });
 
-  it('GITHUB_PAT_NANAKO è referenziata per NOME, mai interpolata da Actions', () => {
-    // `${{ env.GITHUB_PAT_NANAKO }}` metterebbe il segreto nella command line espansa.
+  it('CORPUS_GITHUB_PAT è referenziata per NOME, mai interpolata da Actions', () => {
+    // `${{ env.CORPUS_GITHUB_PAT }}` metterebbe il segreto nella command line espansa.
     expect(dispatch.run).toContain('source scripts/lib/github-workflow-dispatch-with-retry.sh');
-    expect(dispatch.run).toContain('${GITHUB_PAT_NANAKO:-}');
-    expect(raw).not.toContain('${{ env.GITHUB_PAT_NANAKO }}');
-    expect(raw).not.toContain('secrets.GITHUB_PAT_NANAKO');
+    expect(dispatch.run).toContain('${CORPUS_GITHUB_PAT:-}');
+    expect(raw).not.toContain('${{ env.CORPUS_GITHUB_PAT }}');
+    expect(raw).not.toContain('secrets.CORPUS_GITHUB_PAT');
   });
 
   it('un PAT assente fallisce esplicitamente invece di dispacciare a vuoto', () => {
     // Il loader RC esce 0 anche quando non carica niente: questo è l'unico punto
     // in cui la sua assenza diventa visibile.
-    expect(dispatch.run).toContain('if [ -z "${GITHUB_PAT_NANAKO:-}" ]');
+    expect(dispatch.run).toContain('if [ -z "${CORPUS_GITHUB_PAT:-}" ]');
     expect(dispatch.run).toContain('exit 1');
   });
 });
@@ -281,7 +285,7 @@ describe('un dispatch fallito non è mai silenzioso (PAT che ruota)', () => {
 describe("il commento d'intestazione non dichiara più un blocco inesistente", () => {
   it('non afferma che il dispatch cross-repo sia da fare / bloccato', () => {
     // La frase rimossa («It is not done here on purpose: it needs
-    // GITHUB_PAT_NANAKO and a receiving trigger on that side») ha già depistato
+    // CORPUS_GITHUB_PAT and a receiving trigger on that side») ha già depistato
     // due run del fixer autonomo.
     expect(raw).not.toContain('It is not done');
     expect(raw).not.toContain('which is a change in a repo this workflow cannot test against');

@@ -1,0 +1,24 @@
+{
+  "companyKey": "he-arc-ch",
+  "companyName": "Haute Ecole Arc, Direction générale",
+  "companyHost": "hes-so.ch",
+  "verifiedEmployerDomain": "he-arc.ch",
+  "platform": "hes-so.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hes-so.ch/la-hes-so/carrieres"
+  ],
+  "detailTemplate": "/la-hes-so/carrieres/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Offres d’emploi dans les hautes écoles",
+    "Offres de stages et jobs étudiant·es"
+  ],
+  "canton": "NE",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-04T08:09:33.039Z",
+  "candidateKey": "haute-ecole-arc-direction-generale@neuchatel"
+}

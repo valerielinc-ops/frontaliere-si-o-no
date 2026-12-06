@@ -9,7 +9,7 @@ import {
  HelpCircle,
  Receipt,
 } from 'lucide-react';
-import { adjustRateForChildren, getTicinoTaxRate } from '@/services/calculationService';
+import { getTicinoTaxRate } from '@/services/calculationService';
 import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
 
@@ -512,8 +512,8 @@ function formatPercent(locale: Locale, value: number): string {
 
 function computeRate(code: TableCode, income: number): number {
  const scenario = SCENARIOS.find((item) => item.code === code)!;
- const base = getTicinoTaxRate(income, scenario.state, scenario.children, scenario.spouseWorks);
- return adjustRateForChildren(base.rate, base.tableCode, scenario.children);
+ // Tariffa ufficiale AFC: il numero di figli e' gia' nel codice tariffa, nessuna riduzione a mano.
+ return getTicinoTaxRate(income, scenario.state, scenario.children, scenario.spouseWorks).rate;
 }
 
 export default function WithholdingRatesHub() {

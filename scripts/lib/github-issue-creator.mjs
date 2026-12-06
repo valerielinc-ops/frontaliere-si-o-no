@@ -922,7 +922,7 @@ function countRecentFailureEvents(issueNumber, windowHours) {
 // read-then-create race is not cosmetic: two ledgers split the streak counters
 // between them, so a crawler sitting at 2/3 on one ledger never reaches 3/3 and
 // NEVER escalates — the counter stops counting, silently. That is what happened
-// on the corpus repo (nanakokyobashi-rgb/frontaliere-articles #24 and #25,
+// on the corpus repo (frontaliere-articles #24 and #25 on the former corpus account,
 // created 3 seconds apart on 2026-08-07).
 //
 // So this lookup does NOT go through the search index at all. `gh issue list

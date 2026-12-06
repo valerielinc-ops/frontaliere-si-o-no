@@ -1,0 +1,492 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  RECENCY_HUB_MAX_LINKED_JOBS,
+  buildJobRecencyLandingModel,
+  type JobRecencyVariant,
+} from '../build-plugins/jobRecencyLanding';
+import {
+  jobRecencyPagesPlugin,
+  renderRecencyCompactListHtml,
+} from '../build-plugins/jobRecencyPagesPlugin';
+import { setActiveJobSitemapLocs } from '../build-plugins/shared/buildSignals';
+import { reset as resetWriteRegistry } from '../build-plugins/sharedWriteRegistry';
+import {
+  RECENCY_HUB_LINK_LABEL,
+  recencyHubPath,
+} from '../build-plugins/shared/recencyHubLink';
+import {
+  renderTiHubLatestJobsBlock,
+  type TiHubInventoryStats,
+} from '../build-plugins/shared/tiHubLatestJobs';
+
+const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+const SECTION = { it: 'cerca-lavoro-ticino', en: 'find-jobs-ticino', de: 'jobs-im-tessin', fr: 'trouver-emploi-tessin' } as const;
+const PREFIX = { it: '', en: '/en', de: '/de', fr: '/fr' } as const;
+const BASE = 'https://frontaliereticino.ch';
+
+const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+
+function job(slug: string, postedHoursAgo: number, extra: Record<string, unknown> = {}) {
+  const posted = hoursAgo(postedHoursAgo);
+  return {
+    slug,
+    title: `Titolo ${slug}`,
+    company: `Azienda ${slug}`,
+    location: 'Lugano',
+    canton: 'TI',
+    postingDateSource: 'reported',
+    datePosted: posted,
+    postedDate: posted,
+    crawledAt: posted,
+    ...extra,
+  };
+}
+
+const modelOptions = (jobs: Array<Record<string, unknown>>, locale: (typeof LOCALES)[number], extra = {}) => ({
+  jobs,
+  locale,
+  variant: 'last-3-days' as JobRecencyVariant,
+  now: new Date(),
+  localizedSlug: (j: Record<string, unknown>) => String(j.slug),
+  baseUrl: BASE,
+  sectionSlug: SECTION[locale],
+  localePrefix: PREFIX[locale],
+  ...extra,
+});
+
+describe('recency hub model: every admitted job of the window is linked', () => {
+  it.each(LOCALES)('%s: window of 72 hours, newest first, cards then compact rows', (locale) => {
+    const jobs = [
+      job('vecchio', 80),
+      job('terzo', 60),
+      job('primo', 1),
+      job('secondo', 30),
+      job('quarto', 71),
+    ];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, locale, { maxJobs: 2, maxLinkedJobs: 10 }));
+    // 'vecchio' is outside the 72 h window.
+    expect(model.totalJobs).toBe(4);
+    expect(model.jobs.map((j) => j.slug)).toEqual(['primo', 'secondo']);
+    expect(model.moreJobs.map((j) => j.href)).toEqual([
+      `${BASE}${PREFIX[locale]}/${SECTION[locale]}/terzo/`,
+      `${BASE}${PREFIX[locale]}/${SECTION[locale]}/quarto/`,
+    ]);
+  });
+
+  it('without maxLinkedJobs there is no compact list (router/legacy callers)', () => {
+    const model = buildJobRecencyLandingModel(modelOptions([job('a', 1), job('b', 2), job('c', 3)], 'it', { maxJobs: 1 }));
+    expect(model.jobs).toHaveLength(1);
+    expect(model.moreJobs).toEqual([]);
+    expect(model.totalJobs).toBe(3);
+  });
+
+  it('the admission gate runs before counting: only indexable URLs are linked and counted', () => {
+    const jobs = [job('indicizzabile', 1), job('noindex', 2), job('altro', 3)];
+    const admitted = new Set([`${BASE}/cerca-lavoro-ticino/indicizzabile/`, `${BASE}/cerca-lavoro-ticino/altro/`]);
+    const seen: string[] = [];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', {
+      maxJobs: 1,
+      maxLinkedJobs: 10,
+      isLinkable: (_j: unknown, href: string) => { seen.push(href); return admitted.has(href); },
+    }));
+    expect(model.totalJobs).toBe(2);
+    expect([...model.jobs.map((j) => j.href), ...model.moreJobs.map((j) => j.href)]).toEqual([
+      `${BASE}/cerca-lavoro-ticino/indicizzabile/`,
+      `${BASE}/cerca-lavoro-ticino/altro/`,
+    ]);
+    expect(seen).toContain(`${BASE}/cerca-lavoro-ticino/noindex/`);
+  });
+
+  it('two postings on one canonical URL are linked once, keeping the freshest', () => {
+    const jobs = [job('uguale', 50, { company: 'Vecchia' }), job('uguale', 2, { company: 'Fresca' })];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxJobs: 1, maxLinkedJobs: 5 }));
+    expect(model.totalJobs).toBe(1);
+    expect(model.jobs[0].company).toBe('Fresca');
+    expect(model.moreJobs).toEqual([]);
+  });
+
+  it('caps cards plus compact rows at maxLinkedJobs and drops the OLDEST of the window', () => {
+    const jobs = Array.from({ length: 12 }, (_, i) => job(`j${i}`, i + 1));
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxJobs: 3, maxLinkedJobs: 8 }));
+    expect(model.jobs).toHaveLength(3);
+    expect(model.moreJobs).toHaveLength(5);
+    expect(model.moreJobs.at(-1)!.href).toContain('/j7/');
+    expect(RECENCY_HUB_MAX_LINKED_JOBS).toBeGreaterThan(30);
+  });
+
+  it('provenance is untouched: a first-seen-only job is not promoted to a publication date', () => {
+    const observed = job('osservato', 1, { postingDateSource: 'unknown', firstSeenAt: hoursAgo(1) });
+    const model = buildJobRecencyLandingModel(modelOptions([observed, job('riportato', 2)], 'it', { maxJobs: 1, maxLinkedJobs: 5 }));
+    expect(model.totalJobs).toBe(1);
+    expect(model.jobs[0].slug).toBe('riportato');
+  });
+});
+
+// A posting the site only OBSERVED: no reported publication date, so the
+// freshness lists cannot place it, but `firstSeenAt` says we met it recently.
+function observed(slug: string, firstSeenHoursAgo: number, extra: Record<string, unknown> = {}) {
+  return {
+    slug,
+    title: `Titolo ${slug}`,
+    company: `Azienda ${slug}`,
+    location: 'Lugano',
+    canton: 'TI',
+    postingDateSource: 'unknown',
+    firstSeenAt: hoursAgo(firstSeenHoursAgo),
+    ...extra,
+  };
+}
+
+const ADMIT_ALL = { isLinkable: () => true };
+
+describe('recency hub model: "recently added to the site" (firstSeenAt) is a separate list', () => {
+  const hrefOf = (locale: (typeof LOCALES)[number], slug: string) => `${BASE}${PREFIX[locale]}/${SECTION[locale]}/${slug}/`;
+
+  it.each(LOCALES)('%s: lists observed postings from the last 72 hours, newest first, outside the main lists', (locale) => {
+    const jobs = [
+      job('riportato', 2),
+      observed('visto-ieri', 20),
+      observed('visto-ora', 1),
+      observed('visto-due-giorni', 50),
+      observed('visto-da-una-settimana', 24 * 7),
+    ];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, locale, { maxJobs: 5, maxLinkedJobs: 10, maxAddedJobs: 10, ...ADMIT_ALL }));
+    expect(model.jobs.map((j) => j.slug)).toEqual(['riportato']);
+    expect(model.addedJobs.map((j) => j.href)).toEqual([
+      hrefOf(locale, 'visto-ora'),
+      hrefOf(locale, 'visto-ieri'),
+      hrefOf(locale, 'visto-due-giorni'),
+    ]);
+  });
+
+  it('is off by default (router and older callers keep their model)', () => {
+    const model = buildJobRecencyLandingModel(modelOptions([observed('x', 1)], 'it'));
+    expect(model.addedJobs).toEqual([]);
+  });
+
+  it('never repeats a URL already linked above, cards or compact rows', () => {
+    // 'carta' and 'riga' have a reported date in the window AND a recent firstSeenAt.
+    const jobs = [
+      job('carta', 1, { firstSeenAt: hoursAgo(1) }),
+      job('riga', 5, { firstSeenAt: hoursAgo(5) }),
+      observed('solo-osservato', 3),
+    ];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxJobs: 1, maxLinkedJobs: 10, maxAddedJobs: 10, ...ADMIT_ALL }));
+    const main = new Set([...model.jobs.map((j) => j.href), ...model.moreJobs.map((j) => j.href)]);
+    expect(main.size).toBe(2);
+    expect(model.addedJobs.map((j) => j.href)).toEqual([hrefOf('it', 'solo-osservato')]);
+    for (const row of model.addedJobs) expect(main.has(row.href)).toBe(false);
+  });
+
+  it('links a canonical URL once even when two observed postings share it', () => {
+    const jobs = [observed('uguale', 2, { company: 'A' }), observed('uguale', 9, { company: 'B' })];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
+    expect(model.addedJobs).toHaveLength(1);
+    expect(model.addedJobs[0].company).toBe('A');
+  });
+
+  it('ignores a missing, broken, future or too old firstSeenAt', () => {
+    const jobs = [
+      { ...observed('senza', 1), firstSeenAt: undefined },
+      observed('rotto', 1, { firstSeenAt: 'ieri sera' }),
+      observed('futuro', 1, { firstSeenAt: hoursAgo(-2) }),
+      observed('vecchio', 73),
+      observed('buono', 71),
+    ];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
+    expect(model.addedJobs.map((j) => j.href)).toEqual([hrefOf('it', 'buono')]);
+  });
+
+  it('fails closed: with no admission gate the section stays empty', () => {
+    const model = buildJobRecencyLandingModel(modelOptions([observed('ok', 1)], 'it', { maxAddedJobs: 10 }));
+    expect(model.addedJobs).toEqual([]);
+  });
+
+  it('only links what the admission gate admits', () => {
+    const seen: string[] = [];
+    const jobs = [observed('ok', 1), observed('noindex', 2)];
+    const model = buildJobRecencyLandingModel(modelOptions(jobs, 'it', {
+      maxAddedJobs: 10,
+      isLinkable: (_j: unknown, href: string) => { seen.push(href); return !href.includes('noindex'); },
+    }));
+    expect(model.addedJobs.map((j) => j.href)).toEqual([hrefOf('it', 'ok')]);
+    expect(seen).toContain(hrefOf('it', 'noindex'));
+  });
+
+  it('is capped, and equal moments are ordered by canonical URL whatever the input order', () => {
+    const at = hoursAgo(4);
+    const jobs = ['c', 'a', 'b', 'd'].map((slug) => observed(slug, 4, { firstSeenAt: at }));
+    const forward = buildJobRecencyLandingModel(modelOptions(jobs, 'it', { maxAddedJobs: 3, ...ADMIT_ALL }));
+    const backward = buildJobRecencyLandingModel(modelOptions([...jobs].reverse(), 'it', { maxAddedJobs: 3, ...ADMIT_ALL }));
+    expect(forward.addedJobs.map((j) => j.href)).toEqual(['a', 'b', 'c'].map((s) => hrefOf('it', s)));
+    expect(backward.addedJobs).toEqual(forward.addedJobs);
+  });
+
+  it('does not feed the publication surfaces: count, title, description and datePosted are unchanged', () => {
+    const base = [job('riportato', 2), job('altro', 10)];
+    const withObserved = [...base, observed('visto-1', 1), observed('visto-2', 2)];
+    const a = buildJobRecencyLandingModel(modelOptions(base, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
+    const b = buildJobRecencyLandingModel(modelOptions(withObserved, 'it', { maxAddedJobs: 10, ...ADMIT_ALL }));
+    expect(b.addedJobs).toHaveLength(2);
+    expect(b.totalJobs).toBe(a.totalJobs);
+    expect(b.title).toBe(a.title);
+    expect(b.heading).toBe(a.heading);
+    expect(b.description).toBe(a.description);
+    expect(b.jobs).toEqual(a.jobs);
+    expect(b.moreJobs).toEqual(a.moreJobs);
+    for (const row of b.addedJobs) expect(Object.keys(row)).not.toContain('datePosted');
+  });
+});
+
+describe('compact list markup', () => {
+  const rows = [
+    { title: 'Cuoco & pizzaiolo', company: 'Rossi "SA"', location: 'Locarno', href: `${BASE}/cerca-lavoro-ticino/cuoco/` },
+    { title: 'Operatore', company: '', location: 'Bern', href: `${BASE}/cerca-lavoro-berna/operatore` },
+  ];
+
+  it('emits relative hrefs with the trailing slash, escaped text and a 44px tap target', () => {
+    const html = renderRecencyCompactListHtml(rows, 'Tutti gli annunci');
+    expect(html).toContain('href="/cerca-lavoro-ticino/cuoco/"');
+    expect(html).toContain('href="/cerca-lavoro-berna/operatore/"');
+    expect(html).not.toContain(BASE);
+    expect(html).toContain('Cuoco &amp; pizzaiolo');
+    expect(html).toContain('Rossi &quot;SA&quot;');
+    expect(html).toContain('min-height:44px');
+    expect(html).toContain('<h2');
+    expect((html.match(/<a /g) || []).length).toBe(2);
+  });
+
+  it('is empty when there is nothing beyond the cards', () => {
+    expect(renderRecencyCompactListHtml([], 'x')).toBe('');
+  });
+
+  it('uses semantic colour tokens only', () => {
+    const html = renderRecencyCompactListHtml(rows, 'x');
+    expect(html).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(html).not.toContain('text-slate-400');
+  });
+});
+
+describe('links from the Ticino hub and the canton hubs to the recency hub', () => {
+  it.each(LOCALES)('%s: href is the canonical last-3-days hub with the trailing slash', (locale) => {
+    const hrefs: Record<(typeof LOCALES)[number], string> = {
+      it: '/cerca-lavoro-ticino/ultimi-3-giorni/',
+      en: '/en/find-jobs-ticino/last-3-days/',
+      de: '/de/jobs-im-tessin/letzte-3-tage/',
+      fr: '/fr/trouver-emploi-tessin/derniers-3-jours/',
+    };
+    expect(recencyHubPath(locale)).toBe(hrefs[locale]);
+    expect(RECENCY_HUB_LINK_LABEL[locale].length).toBeGreaterThan(10);
+  });
+
+  it('Italian anchor text is the one the brief asks for', () => {
+    expect(RECENCY_HUB_LINK_LABEL.it).toBe('Annunci degli ultimi 3 giorni');
+  });
+
+  const stats: TiHubInventoryStats = { topCity: null, employerCount: 0, topEmployer: null };
+  const cards = [{ job: { title: 'T', company: 'C', location: 'Lugano', canton: 'TI', datePosted: hoursAgo(5) } as never, href: `${BASE}/cerca-lavoro-ticino/t/` }];
+
+  it.each(LOCALES)('%s: the Ticino hub data area carries a visible, descriptive link', (locale) => {
+    const html = renderTiHubLatestJobsBlock({
+      locale,
+      jobs: cards,
+      stats,
+      todayHref: `${PREFIX[locale]}/x/oggi/`,
+      allHref: `${PREFIX[locale]}/x/tutti/`,
+      recencyHref: recencyHubPath(locale),
+    });
+    expect(html).toContain(`<a data-recency-hub-link href="${recencyHubPath(locale)}">${RECENCY_HUB_LINK_LABEL[locale]}</a>`);
+  });
+
+  it('no recency href, no link (older callers keep their markup)', () => {
+    const html = renderTiHubLatestJobsBlock({ locale: 'it', jobs: cards, stats, todayHref: '/a/', allHref: '/b/' });
+    expect(html).not.toContain('data-recency-hub-link');
+  });
+});
+
+describe('static rendering of the recency hubs', () => {
+  let root: string;
+
+  beforeEach(() => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'recency-hub-links-'));
+    fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    resetWriteRegistry();
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.stubEnv('FAST_BUILD', '');
+  });
+
+  afterEach(() => {
+    setActiveJobSitemapLocs(null);
+    resetWriteRegistry();
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  const read = (locale: (typeof LOCALES)[number], variantSlug: string) =>
+    fs.readFileSync(path.join(root, 'dist', `${PREFIX[locale]}/${SECTION[locale]}/${variantSlug}/index.html`.replace(/^\//, '')), 'utf8');
+
+  const anchors = (html: string, prefix: string) =>
+    [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.startsWith(prefix));
+
+  it.each(LOCALES)('%s: the hub HTML links every admitted window job and none of the others', async (locale) => {
+    // 40 admitted jobs inside the window (more than the 30 rich cards), one
+    // not admitted (noindex), one outside the window.
+    const admitted = Array.from({ length: 40 }, (_, i) => job(`attivo-${i}`, i + 1));
+    const jobs = [...admitted, job('non-indicizzabile', 0.5), job('scaduto-da-giorni', 200)];
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify(jobs));
+    setActiveJobSitemapLocs(new Set(admitted.map((j) => `${BASE}${PREFIX[locale]}/${SECTION[locale]}/${j.slug}/`)));
+    // The registry holds only this locale's URLs: the other three hubs of the
+    // run are empty-state pages, and only this locale's hub is asserted.
+
+    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const html = read(locale, locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale]);
+    const jobLinks = anchors(html, `${PREFIX[locale]}/${SECTION[locale]}/`).filter((h) => /\/attivo-|non-indicizzabile|scaduto/.test(h));
+    const normalized = jobLinks.map((h) => h.replace(BASE, ''));
+    const unique = new Set(normalized);
+    for (const j of admitted) expect(unique, j.slug).toContain(`${PREFIX[locale]}/${SECTION[locale]}/${j.slug}/`);
+    expect([...unique].some((h) => h.includes('non-indicizzabile'))).toBe(false);
+    expect([...unique].some((h) => h.includes('scaduto-da-giorni'))).toBe(false);
+    expect(html).toContain('data-recency-all-jobs');
+    for (const href of unique) expect(href.endsWith('/'), href).toBe(true);
+    // Newest first: the freshest posting comes before the oldest one.
+    expect(html.indexOf('/attivo-0/')).toBeLessThan(html.indexOf('/attivo-39/'));
+  });
+
+  it.each(LOCALES)('%s: the hub renders a separate "added to the site" section, gated, deduplicated and kept out of JSON-LD', async (locale) => {
+    const reported = Array.from({ length: 3 }, (_, i) => job(`riportato-${i}`, i + 1, { firstSeenAt: hoursAgo(i + 1) }));
+    const seen = [observed('visto-ok', 2), observed('visto-noindex', 3), observed('visto-vecchio', 100)];
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([...reported, ...seen]));
+    setActiveJobSitemapLocs(new Set(
+      [...reported, seen[0]].map((j) => `${BASE}${PREFIX[locale]}/${SECTION[locale]}/${j.slug}/`),
+    ));
+
+    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+
+    const variantSlug = locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale];
+    const html = read(locale, variantSlug);
+    const section = /<section[^>]*data-recency-added-jobs[^>]*>[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    const heading = { it: 'Aggiunti di recente sul sito', en: 'Recently added to the site', de: 'Kürzlich zur Website hinzugefügt', fr: 'Récemment ajoutées sur le site' }[locale];
+    expect(section).toContain(heading);
+    expect(section).toContain(`${PREFIX[locale]}/${SECTION[locale]}/visto-ok/`);
+    // Not admitted, too old, and already linked above: none in the section.
+    expect(section).not.toContain('visto-noindex');
+    expect(section).not.toContain('visto-vecchio');
+    expect(section).not.toContain('riportato-');
+    expect((section.match(/<a /g) || []).length).toBe(1);
+    // "Added", never "published": the heading does not claim a publication.
+    expect(/<h2[^>]*>([^<]*)<\/h2>/.exec(section)?.[1]).not.toMatch(/pubblicat|published|veröffentlicht|publiée/i);
+    // The observed posting stays out of the structured data.
+    const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+    expect(jsonLd).not.toContain('visto-ok');
+  });
+
+  it('with no registry (no admission gate) no first-seen posting is linked from any hub', async () => {
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1), observed('visto-senza-registro', 2)]));
+    setActiveJobSitemapLocs(null);
+    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    for (const locale of LOCALES) {
+      const variantSlug = locale === 'it' ? 'ultimi-3-giorni' : { en: 'last-3-days', de: 'letzte-3-tage', fr: 'derniers-3-jours' }[locale];
+      const html = read(locale, variantSlug);
+      expect(html, locale).not.toContain('data-recency-added-jobs');
+      expect(html, locale).not.toContain('visto-senza-registro');
+    }
+  });
+
+  it('a locale this build does not render (shouldEmitLocale false) never links a first-seen href absent from the registry', async () => {
+    // BUILD_LOCALE is read once at module load: re-import the chain fresh.
+    vi.resetModules();
+    vi.stubEnv('BUILD_LOCALE', 'it');
+    const fresh = await import('../build-plugins/jobRecencyPagesPlugin');
+    const signals = await import('../build-plugins/shared/buildSignals');
+    const registry = await import('../build-plugins/sharedWriteRegistry');
+    registry.reset();
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([observed('visto-ok', 1), observed('visto-fuori-registro', 2)]));
+    // The registry lists the Italian URL of 'visto-ok' only.
+    signals.setActiveJobSitemapLocs(new Set([`${BASE}/cerca-lavoro-ticino/visto-ok/`]));
+    try {
+      await (fresh.jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    } finally {
+      signals.setActiveJobSitemapLocs(null);
+      registry.reset();
+    }
+    const itHub = fs.readFileSync(path.join(root, 'dist/cerca-lavoro-ticino/ultimi-3-giorni/index.html'), 'utf8');
+    expect(itHub).toContain('/cerca-lavoro-ticino/visto-ok/');
+    expect(itHub).not.toContain('visto-fuori-registro');
+    // Locales the shard does not render: whatever was written has no anchor for either href.
+    for (const [locale, variantSlug] of [['en', 'last-3-days'], ['de', 'letzte-3-tage'], ['fr', 'derniers-3-jours']] as const) {
+      const file = path.join(root, 'dist', `${PREFIX[locale]}/${SECTION[locale]}/${variantSlug}/index.html`.replace(/^\//, ''));
+      if (!fs.existsSync(file)) continue;
+      const html = fs.readFileSync(file, 'utf8');
+      expect(html, locale).not.toContain('visto-fuori-registro');
+      expect(html, locale).not.toContain('data-recency-added-jobs');
+    }
+  });
+
+  it('with no recently added posting the section is not emitted', async () => {
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1)]));
+    setActiveJobSitemapLocs(null);
+    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    expect(read('it', 'ultimi-3-giorni')).not.toContain('data-recency-added-jobs');
+  });
+
+  it('with no registry (FAST_BUILD / no jobs producer) the window is unfiltered, as before', async () => {
+    fs.writeFileSync(path.join(root, 'data/jobs.json'), JSON.stringify([job('uno', 1), job('due', 2)]));
+    setActiveJobSitemapLocs(null);
+    await (jobRecencyPagesPlugin(root) as unknown as { closeBundle(this: unknown): Promise<void> }).closeBundle.call({});
+    const html = read('it', 'ultimi-3-giorni');
+    expect(html).toContain('/cerca-lavoro-ticino/uno/');
+    expect(html).toContain('/cerca-lavoro-ticino/due/');
+  });
+});
+
+describe('recency hub model: main list is scoped to the canton of the hub', () => {
+  const mixed = () => [
+    job('ti-1', 1),
+    job('ti-2', 5),
+    job('zh-1', 2, { canton: 'ZH', location: 'Zurigo' }),
+    job('ge-1', 3, { canton: 'GE', location: 'Ginevra' }),
+    job('ti-vecchio', 90),
+  ];
+
+  it.each(LOCALES)('%s: count, cards and compact list hold only Ticino; others are linked separately', (locale) => {
+    const model = buildJobRecencyLandingModel(modelOptions(mixed(), locale, {
+      maxJobs: 1, maxLinkedJobs: 10, scopeCanton: 'TI', maxOtherCantonJobs: 10,
+    }));
+    expect(model.totalJobs).toBe(2);
+    expect(model.heading).toContain('(2)');
+    expect(model.title).toContain('2');
+    const main = [...model.jobs, ...model.moreJobs];
+    expect(main.map((j) => j.href)).toEqual([
+      `${BASE}${PREFIX[locale]}/${SECTION[locale]}/ti-1/`,
+      `${BASE}${PREFIX[locale]}/${SECTION[locale]}/ti-2/`,
+    ]);
+    expect(model.jobs.every((j) => j.canton === 'TI')).toBe(true);
+    // Other cantons keep their own canton section in the URL.
+    expect(model.otherCantonJobs.map((j) => j.href.split('/').filter(Boolean).pop())).toEqual(['zh-1', 'ge-1']);
+    expect(model.otherCantonJobs.every((j) => !j.href.includes(`/${SECTION[locale]}/`))).toBe(true);
+  });
+
+  it('every href linked without scoping is still linked with scoping (no link lost)', () => {
+    const hrefs = (m: ReturnType<typeof buildJobRecencyLandingModel>) =>
+      [...m.jobs, ...m.moreJobs, ...m.otherCantonJobs].map((j) => j.href).sort();
+    const before = buildJobRecencyLandingModel(modelOptions(mixed(), 'it', { maxJobs: 2, maxLinkedJobs: 10 }));
+    const after = buildJobRecencyLandingModel(modelOptions(mixed(), 'it', {
+      maxJobs: 2, maxLinkedJobs: 10, scopeCanton: 'TI', maxOtherCantonJobs: 10,
+    }));
+    expect(before.totalJobs).toBe(4);
+    expect(hrefs(after)).toEqual(hrefs(before));
+  });
+
+  it('without scopeCanton nothing changes (router/legacy callers)', () => {
+    const model = buildJobRecencyLandingModel(modelOptions(mixed(), 'it', { maxJobs: 10 }));
+    expect(model.totalJobs).toBe(4);
+    expect(model.otherCantonJobs).toEqual([]);
+  });
+});

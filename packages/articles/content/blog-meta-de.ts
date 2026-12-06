@@ -13775,6 +13775,18 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.bollettino-frontaliere-2026-11-28.imageAlt': 'Illustratives Bild zum Thema des Artikels',
     'blog.article.bollettino-frontaliere-2026-11-28.seoDescription': 'Grenzgänger-Bulletin am 28. November 2026: aktuelle Wartezeiten, Benzinpreise, CHF/EUR-Kurs und offene Stellen in der Schweiz.',
     'blog.article.bollettino-frontaliere-2026-11-28.ogDescription': 'Die Zahlen vom 28. November 2026 für Grenzgänger: wie lange man an jedem Übergang wartet, wo das Benzin am günstigsten ist, der aktuelle Franken-Euro-Kurs und die Zahl aktiver Stellenanzeigen auf unserem Job-Board in der Schweiz.',
+    'blog.article.salario-non-basta-attirare-frontalieri.title': 'Ein gutes Gehalt reicht nicht mehr aus, um neue Grenzgänger ins Tessin zu locken',
+    'blog.article.salario-non-basta-attirare-frontalieri.excerpt': 'Im April 2024 reichte das Gehalt allein nicht aus, um Personal anzuziehen.',
+    'blog.article.salario-non-basta-attirare-frontalieri.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.lpp-prelievo-frontalieri-2026.title': 'Wie Grenzgänger die zweite Säule (BVG) beziehen können',
+    'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Männer: Referenzalter 65 Jahre. Für Frauen ist der Übergang auf 65 Jahre bis 2028 vorgesehen.',
+    'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.tutela-maternita-contributi-svizzeri.title': 'Kassationsgerichtshof schützt Mutterschaft mit Schweizer Beiträgen',
+    'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'Die Entscheidung Nr. 2204, die am 2. Februar 2026 hinterlegt wurde, stellt klar, dass das italienische Mutterschaftsgeld unter bestimmten Voraussetzungen auch Arbeitnehmerinnen zustehen kann, die in Italien wohnen und ausschließlich in der Schweiz beschäftigt sind.',
+    'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.ticino-deduzioni-figli-gennaio.title': 'Tessin streicht ab Januar die Kinderabzüge',
+    'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno berichtet, dass der Kanton Tessin ab Januar die Kinderabzüge streicht; die Überschrift nennt weder das Jahr noch Beträge oder den betroffenen Personenkreis.',
+    'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaDe;

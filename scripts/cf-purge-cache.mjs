@@ -100,7 +100,12 @@ import { purgeBodiesForUrls } from './lib/cf-purge-variants.mjs';
 // move the copy a visitor is served (#5483).
 import { apexPurgeBlindSpots } from './lib/cf-worker-routes.mjs';
 
-const PURGE_SETTLE_MS = Number(process.env.CF_PURGE_SETTLE_MS) || 20_000;
+const MAX_CF_PURGE_SETTLE_MS = 30_000;
+const requestedSettleMs = Number(process.env.CF_PURGE_SETTLE_MS);
+const PURGE_SETTLE_MS = Number.isSafeInteger(requestedSettleMs) && requestedSettleMs > 0
+  ? requestedSettleMs
+  : 20_000;
+const boundedSettleMs = Math.min(PURGE_SETTLE_MS, MAX_CF_PURGE_SETTLE_MS);
 
 const REST_BASE = 'https://api.cloudflare.com/client/v4';
 const ZONE_NAME = process.env.CF_ZONE_NAME || 'frontaliereticino.ch';
@@ -343,8 +348,8 @@ try {
     );
   } else {
     console.log(`✅ Cloudflare edge cache purged (zone ${zoneId}).`);
-    console.log(`⏳ Settling ${PURGE_SETTLE_MS}ms for the purge to propagate across edge PoPs before the caller probes LIVE_BASE_URL...`);
-    await new Promise(resolve => setTimeout(resolve, PURGE_SETTLE_MS));
+    console.log(`⏳ Settling ${boundedSettleMs}ms for the purge to propagate across edge PoPs before the caller probes LIVE_BASE_URL...`);
+    await new Promise(resolve => setTimeout(resolve, boundedSettleMs));
   }
 } catch (err) {
   const reason = describeCfError(err, token);

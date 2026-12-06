@@ -45,6 +45,7 @@ routes = [
   { pattern = "frontaliereticino.ch/sitemap_index.xml*", zone_name = "frontaliereticino.ch" },
   { pattern = "frontaliereticino.ch/sitemap-index.xml*", zone_name = "frontaliereticino.ch" },
   { pattern = "frontaliereticino.ch/sitemap-jobs.xml*", zone_name = "frontaliereticino.ch" },
+  { pattern = "frontaliereticino.ch/sitemap-new-jobs.xml*", zone_name = "frontaliereticino.ch" },
   # Job sitemap parts are allowlisted by locale-router.js against the canonical
   # canton slug set; numbered parts use the same R2-backed publisher.
   { pattern = "frontaliereticino.ch/sitemap-jobs-*", zone_name = "frontaliereticino.ch" },
@@ -347,4 +348,4 @@ routes = [
 # wrangler field: scripts/cf-worker-observability-settings.mjs asserts it after deploy.
 [observability]
 enabled = true
-head_sampling_rate = 1
+head_sampling_rate = 0.1

@@ -6,7 +6,8 @@ import { lazyRetry } from '@/services/lazyRetry';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import type { UserProfileData } from '@/components/pages/UserProfile';
-import { calculateProgressiveWorkDeduction, calculateProportionalTaxCredit, calculateIrpefGross, irpefMarginalRate } from '@/services/calculationService';
+import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
+import { calculateEmployeeDeduction, calculateProportionalTaxCredit, calculateIrpefGross, irpefMarginalRate, getTicinoTaxRate } from '@/services/calculationService';
 import { clampBonusInteger, clampBonusNumber, BONUS_CHILDREN_MAX } from '@/services/bonusCalculatorInput';
 import { DEFAULT_EXCHANGE_RATE, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { parseProfileChildren } from './bonusProfilePrefill';
@@ -81,20 +82,13 @@ const getIrpefBracketLabel = (annualIncome: number): string => {
  return `${pct} (>€50k)`;
 };
 
-// Swiss withholding rate approximation based on annual gross
-const estimateSwissWithholding = (annualGrossCHF: number, isMarried: boolean, children: number): number => {
- let rate = 0;
- if (annualGrossCHF <= 40000) rate = 0.02;
- else if (annualGrossCHF <= 60000) rate = 0.05;
- else if (annualGrossCHF <= 80000) rate = 0.08;
- else if (annualGrossCHF <= 120000) rate = 0.10;
- else if (annualGrossCHF <= 160000) rate = 0.12;
- else rate = 0.14;
-
- if (isMarried) rate *= 0.85;
- rate -= children * 0.01;
- return Math.max(0, rate);
-};
+// Swiss withholding rate from the official AFC Ticino tariff (via the shared engine):
+// new frontaliere within 20 km, tariff S (married, one income) or R/U (single, U with
+// children); the 80% cap of the Accordo is already inside R/S/T/U. Same profile and
+// franchigia assumptions as the rest of this calculator. The tariff row is looked up on
+// gross + family allowances (the AFC taxable base, same helper as the main engine).
+export const estimateSwissWithholding = (annualGrossCHF: number, isMarried: boolean, children: number): number =>
+ getTicinoTaxRate(ticinoSourceTaxableIncomeCHF(annualGrossCHF, children), isMarried ? 'MARRIED' : 'SINGLE', children, false, true).rate;
 
 interface BonusCalcProps {
  userProfile?: UserProfileData | null;
@@ -152,7 +146,7 @@ const BonusCalculator: React.FC<BonusCalcProps> = ({ userProfile }) => {
  // Italian taxable base: gross EUR - social - franchigia (Art. 1 c.175 L.147/2013)
  const baseTaxableEUR = Math.max(0, baseGrossEUR - baseSocialEUR - FRANCHIGIA_NUOVI_FRONTALIERI);
  const baseMarginalRate = calculateIrpefMarginalRate(baseTaxableEUR);
- const baseDetrazioni = calculateProgressiveWorkDeduction(baseTaxableEUR);
+ const baseDetrazioni = calculateEmployeeDeduction(baseTaxableEUR);
  const baseIrpefTax = Math.max(0, calculateIrpefTax(baseTaxableEUR) - baseDetrazioni);
  const baseEffectiveIrpef = baseGrossEUR > 0 ? baseIrpefTax / baseGrossEUR : 0;
 
@@ -164,7 +158,7 @@ const BonusCalculator: React.FC<BonusCalcProps> = ({ userProfile }) => {
  const withBonusSocialEUR = withBonusSocialCHF * exchangeRate;
  const withBonusTaxableEUR = Math.max(0, withBonusGrossEUR - withBonusSocialEUR - FRANCHIGIA_NUOVI_FRONTALIERI);
  const withBonusMarginalRate = calculateIrpefMarginalRate(withBonusTaxableEUR);
- const withBonusDetrazioni = calculateProgressiveWorkDeduction(withBonusTaxableEUR);
+ const withBonusDetrazioni = calculateEmployeeDeduction(withBonusTaxableEUR);
  const withBonusIrpefTax = Math.max(0, calculateIrpefTax(withBonusTaxableEUR) - withBonusDetrazioni);
  const withBonusEffectiveIrpef = withBonusGrossEUR > 0 ? withBonusIrpefTax / withBonusGrossEUR : 0;
 

@@ -8771,6 +8771,15 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.minimo-obvaldo-contratti.title': 'Obvaldo senza salario minimo cantonale generale',
     'blog.article.minimo-obvaldo-contratti.excerpt': 'Obvaldo non ha un salario minimo cantonale legale generale. Minimi possono essere previsti da CCL o GAV pertinenti.',
     'blog.article.minimo-obvaldo-contratti.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.sondaggio-preoccupazioni-impiego.title': 'In Svizzera, il 54% è preoccupato per l\'impiego',
+    'blog.article.sondaggio-preoccupazioni-impiego.excerpt': 'Il 54% dei lavoratori interpellati si definisce preoccupato per il proprio impiego: è il dato più netto del sondaggio rappresentativo pubblicato da Travail.Suisse.',
+    'blog.article.sondaggio-preoccupazioni-impiego.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.ritiro-previdenza-casa-italia.title': 'Secondo pilastro per comprare casa in Italia: regole',
+    'blog.article.ritiro-previdenza-casa-italia.excerpt': 'La PPA può finanziare la casa principale anche in Italia. Il prelievo minimo indicato è di 20’000 CHF.',
+    'blog.article.ritiro-previdenza-casa-italia.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.mps-notifiche-contratti-ticino.title': 'MPS propone notifiche e controlli sul lavoro in Ticino',
+    'blog.article.mps-notifiche-contratti-ticino.excerpt': 'L’iniziativa MPS propone la notifica obbligatoria dei contratti.',
+    'blog.article.mps-notifiche-contratti-ticino.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaChIt;

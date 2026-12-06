@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { describe, expect, it, vi } from 'vitest';
-import { diagnosticLocation, diagnosticText, isChallengeRequest, portalHandoffReason, responseErrors, startPortalDiagnostics } from '../scripts/assisted-application/lib/portal/diagnostics.mjs';
+import { diagnosticLocation, diagnosticText, isChallengeRequest, portalHandoffReason, portalXhrRateLimit, responseErrors, startPortalDiagnostics } from '../scripts/assisted-application/lib/portal/diagnostics.mjs';
 
 function fixture() {
   const page = Object.assign(new EventEmitter(), {
@@ -193,5 +193,50 @@ describe('transient CAPTCHA provider failures', () => {
       attempt: diagnostics.currentAttempt(),
     })).toBe('portal_needs_candidate');
     await diagnostics.finish();
+  });
+
+  it('promotes pre-click upload and form stops to portal_rate_limited on XHR HTTP 429 responses', () => {
+    const upload429 = {
+      host: 'www.example-portal.ch',
+      path: '/wp-content/plugins/lbwp/views/api/upload.php',
+      method: 'POST',
+      status: 429,
+      attempt: 1,
+      rateLimited: true,
+      retryAfterMs: 120_000,
+    };
+    expect(portalXhrRateLimit('upload_failed', {
+      diagnostics: { responses: [upload429] },
+      attempt: 1,
+      portalUrl: 'https://www.example-portal.ch/bewerbung/',
+    })).toEqual(upload429);
+    expect(portalHandoffReason('upload_failed', {
+      diagnostics: { responses: [upload429] },
+      attempt: 1,
+      portalUrl: 'https://www.example-portal.ch/bewerbung/',
+    })).toBe('portal_rate_limited');
+    expect(portalHandoffReason('cv_upload_failed', {
+      diagnostics: { responses: [upload429] },
+      attempt: 1,
+      portalUrl: 'https://www.example-portal.ch/bewerbung/',
+    })).toBe('portal_rate_limited');
+    expect(portalHandoffReason('refused', {
+      diagnostics: { responses: [{ host: 'api.example-portal.ch', path: '/nonce/', method: 'POST', status: 429, attempt: 1 }] },
+      attempt: 1,
+      portalUrl: 'https://www.example-portal.ch/bewerbung/',
+    })).toBe('portal_rate_limited');
+    // Unrelated third-party analytics 429 cannot mask a form stop.
+    expect(portalHandoffReason('refused', {
+      diagnostics: { responses: [{ host: 'analytics.other.test', path: '/collect', method: 'POST', status: 429, attempt: 1 }] },
+      attempt: 1,
+      portalUrl: 'https://www.example-portal.ch/bewerbung/',
+    })).toBe('refused');
+    // Once final submit was clicked on this attempt, never reclassify as pre-click rate limit.
+    expect(portalHandoffReason('upload_failed', {
+      diagnostics: { responses: [upload429] },
+      attempt: 1,
+      finalClickAttempt: 1,
+      portalUrl: 'https://www.example-portal.ch/bewerbung/',
+    })).toBe('upload_failed');
   });
 });

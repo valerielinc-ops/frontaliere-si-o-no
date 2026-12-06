@@ -2,48 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "record-organi-importati-2025",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/record-organi-importati-2025/",
-      "ts": "2026-05-07T16:00:00.964Z",
-      "seed": true
-    },
-    {
-      "id": "svizzera-hockey-finlandia-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/svizzera-hockey-finlandia-2026/",
-      "ts": "2026-05-07T17:49:31.880Z",
-      "seed": true
-    },
-    {
-      "id": "tax-free-dirinella-orari-ridotti",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/tax-free-dirinella-orari-ridotti/",
-      "ts": "2026-05-07T18:01:35.285Z",
-      "seed": true
-    },
-    {
-      "id": "lombardia-chiede-completamento-alptransit",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/lombardia-chiede-completamento-alptransit/",
-      "ts": "2026-05-07T18:13:55.730Z",
-      "seed": true
-    },
-    {
-      "id": "campagna-politica-frontalieri-15-milioni-franchi",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/campagna-politica-frontalieri-15-milioni-franchi/",
-      "ts": "2026-05-07T18:22:38.744Z",
-      "seed": true
-    },
-    {
-      "id": "colf-badanti-ticino-2029",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/colf-badanti-ticino-2029/",
-      "ts": "2026-05-07T18:35:37.210Z",
-      "seed": true
-    },
-    {
-      "id": "turismo-varesotto-2026-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/turismo-varesotto-2026-frontalieri/",
-      "ts": "2026-05-07T18:47:16.303Z",
-      "seed": true
-    },
-    {
       "id": "filtri-pfas-san-antonino-2024",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/filtri-pfas-san-antonino-2024/",
       "ts": "2026-05-07T18:59:03.678Z",
@@ -6549,6 +6507,125 @@
       "copyPillarId": "strumenti-utili",
       "copyAngleIntent": "both",
       "copyHook": "Mobilità oltreconfine: una domanda precisa per leggere meglio la guida.",
+      "copyCta": "Consulta la guida."
+    },
+    {
+      "id": "minimo-obvaldo-contratti",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/minimo-obvaldo-contratti/",
+      "ts": "2026-11-28T20:20:10.366Z",
+      "fbPostId": "951226518080080_122132685363272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "f0d80b4606e89a89",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: una domanda precisa per leggere meglio la guida.",
+      "copyCta": "Consulta la guida."
+    },
+    {
+      "id": "bollettino-frontaliere-2026-11-28",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/bollettino-frontaliere-2026-11-28/",
+      "ts": "2026-11-28T20:20:15.024Z",
+      "fbPostId": "951226518080080_122132685387272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "f0d80b4606e89a89",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: una domanda precisa per leggere meglio la guida.",
+      "copyCta": "Consulta la guida."
+    },
+    {
+      "id": "salario-minimo-ticino-compromesso",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/salario-minimo-ticino-compromesso/",
+      "ts": "2026-11-28T20:20:20.405Z",
+      "fbPostId": "951226518080080_122132685429272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "f0d80b4606e89a89",
+      "copyTemplateId": "fb-article-practical",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: un passaggio pratico da verificare nella guida.",
+      "copyCta": "Leggi l'approfondimento."
+    },
+    {
+      "id": "mps-notifiche-contratti-ticino",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/mps-notifiche-contratti-ticino/",
+      "ts": "2026-12-05T01:56:47.201Z",
+      "fbPostId": "951226518080080_122133225237272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "4ebae0a661472ede",
+      "copyTemplateId": "fb-article-context",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di trarre conclusioni.",
+      "copyCta": "Approfondisci il tema."
+    },
+    {
+      "id": "ritiro-previdenza-casa-italia",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/ritiro-previdenza-casa-italia/",
+      "ts": "2026-12-05T01:56:52.551Z",
+      "fbPostId": "951226518080080_122133225267272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "4ebae0a661472ede",
+      "copyTemplateId": "fb-article-context",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di trarre conclusioni.",
+      "copyCta": "Approfondisci il tema."
+    },
+    {
+      "id": "lpp-prelievo-frontalieri-2026",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/lpp-prelievo-frontalieri-2026/",
+      "ts": "2026-12-05T01:56:59.797Z",
+      "fbPostId": "951226518080080_122133225303272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "4ebae0a661472ede",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità tra Italia e Svizzera: quale domanda porta alla fonte giusta?",
+      "copyCta": "Consulta la guida."
+    },
+    {
+      "id": "tutela-maternita-contributi-svizzeri",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/tutela-maternita-contributi-svizzeri/",
+      "ts": "2026-12-05T10:55:24.797Z",
+      "fbPostId": "951226518080080_122133256113272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "4ebae0a661472ede",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità tra Italia e Svizzera: quale domanda porta alla fonte giusta?",
       "copyCta": "Consulta la guida."
     }
   ]

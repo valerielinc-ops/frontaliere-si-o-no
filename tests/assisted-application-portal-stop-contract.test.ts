@@ -52,4 +52,17 @@ describe('portal stop code contract', () => {
     expect(isPortalNeedsCandidateHold('  PORTAL : PORTAL_NEEDS_CANDIDATE  ')).toBe(true);
     expect(isPortalNeedsCandidateHold('portal_needs_candidate')).toBe(false);
   });
+
+  it('keeps pre-click application_stage_unknown holds source-recoverable on code updates', () => {
+    expect(PORTAL_STOP_RECOVERY_HOLDS.has('portal:application_stage_unknown')).toBe(true);
+    expect(portalStopContract('portal:application_stage_unknown')).toMatchObject({
+      normalized: 'portal:application_stage_unknown',
+      code: 'application_stage_unknown',
+      known: true,
+      category: PORTAL_STOP_CLASSES.SOURCE_RECOVERABLE,
+      sourceRecovery: true,
+      retryLane: 'none',
+      automaticRetry: false,
+    });
+  });
 });

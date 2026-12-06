@@ -33,6 +33,7 @@ import type { Plugin } from 'vite';
 import { articleSourceDate } from './shared/sourceDates';
 import { ARTICLES, type Article } from '../content/blog-articles-data';
 import { readArticleSlugs, readBlogUrlSlugs } from './shared/articleReaders';
+import { isArticleLocaleEmitted, readArticleBodyIds } from './shared/articleReaderSource.mjs';
 import { getSiteShell, type ArticleLocale as HubLocale } from './siteShell';
 
 const TICKER_MODULE_REL = 'data/news-ticker-data.ts';
@@ -69,6 +70,15 @@ export interface TickerSourceLayout {
   metaDir?: string;
   /** Module exporting `BLOG_SLUGS`. Default: `services/routerBlogData.ts`. */
   slugDataFile?: string;
+  /**
+   * Directory holding the per-locale article bodies
+   * (`<bodyDir>/<locale>/<id>.ts`), relative to `rootDir`. Default:
+   * `services/locales/blog-body`. A page exists only with its slug AND its body,
+   * so a layout that keeps the bodies elsewhere (the articles repository:
+   * `content/blog-body`) must say where, or the ticker cannot tell an
+   * unpublished translation from a missing one and judges by the slug alone.
+   */
+  bodyDir?: string;
 }
 
 /**
@@ -97,8 +107,18 @@ export function computeTickerArticles(
   // The shell is only consulted when the caller did not supply the locales —
   // reading it unconditionally is what made this unusable outside the site.
   const HUB_LOCALES = layout?.hubLocales ?? getSiteShell().hubLocales;
+  const urlSlugs = readBlogUrlSlugs(fs, np, rootDir, layout?.slugDataFile);
+  const bodyIds = readArticleBodyIds(
+    fs,
+    np,
+    np.resolve(rootDir, layout?.bodyDir ?? 'services/locales/blog-body'),
+  );
   const latest = [...(articlesOverride ?? ARTICLES)]
     .filter((article) => articleSourceDate(article.date) !== undefined)
+    // The payload carries one slug per locale, so an article whose translation
+    // is not published yet (no slug, or a slug without its body: no page) stays
+    // out of the ticker until it is complete; the next article takes its place.
+    .filter((article) => HUB_LOCALES.every((locale) => isArticleLocaleEmitted(urlSlugs[article.id], locale, article.id, bodyIds)))
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, TICKER_COUNT);
 
@@ -117,7 +137,6 @@ export function computeTickerArticles(
     }
     titlesByLocale.set(locale, map);
   }
-  const urlSlugs = readBlogUrlSlugs(fs, np, rootDir, layout?.slugDataFile);
 
   return latest.map((a) => {
     const title = {} as Record<HubLocale, string>;

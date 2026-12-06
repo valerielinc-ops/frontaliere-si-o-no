@@ -13,7 +13,9 @@
  * (trafficSchedulerDispatch.js, #9548) creates the run about 6 s after the
  * Cloud Scheduler tick with the same `GITHUB_PAT` from Remote Config.
  *
- * The cadence and nominal slots remain 09:00 and 21:00 UTC. The native GitHub
+ * The cadence is one wave a day, at the 21:00 UTC slot (owner decision
+ * 2026-12-05; before it the slots were 09:00 and 21:00, which is why the
+ * measurements above name both). The native GitHub
  * cron is removed so a delayed cron cannot create a second wave. A second wave
  * is not harmless: it doubles the crawler work and the translate-pending
  * dispatches into an already saturated queue. The shared claim in
@@ -23,7 +25,7 @@
  * The heartbeat opens an issue when a slot has no marked run.
  *
  * The shared contract normalizes `scheduleTime` to the minute, rejects a
- * Cloud Console force run whose current time is outside 09:00/21:00, and uses
+ * Cloud Console force run whose current time is outside the nominal slot (21:00), and uses
  * the marker `[cloud-scheduler <slot ISO>]`; its 45 s lease is longer than the
  * 20 s POST timeout and shorter than the 60 s retry backoff in functions/index.js.
  *

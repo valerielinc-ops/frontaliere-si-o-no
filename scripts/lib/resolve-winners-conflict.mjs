@@ -73,11 +73,14 @@ if (!conflicted.includes(TARGET)) {
   process.exit(0);
 }
 
-if (conflicted.length > 1) {
-  // Sync step only commits one file by design. Any other conflicted path
-  // is unexpected — surface it instead of silently merging.
+// The sync step commits this file together with the locale slug route owners
+// file, which has its own resolver chained after this one.
+const unexpectedConflicts = conflicted.filter((f) => f !== TARGET && f !== 'data/locale-slug-route-owners.json');
+if (unexpectedConflicts.length > 0) {
+  // Any other conflicted path is unexpected — surface it instead of
+  // silently merging.
   process.stderr.write(
-    `[resolve-winners] unexpected conflicted files: ${conflicted.filter((f) => f !== TARGET).join(', ')}\n`,
+    `[resolve-winners] unexpected conflicted files: ${unexpectedConflicts.join(', ')}\n`,
   );
   process.exit(1);
 }

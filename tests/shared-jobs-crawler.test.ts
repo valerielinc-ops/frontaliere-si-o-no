@@ -1017,3 +1017,162 @@ afterEach(() => {
   __testables.setCompanyAdaptersForTests(new Map());
   vi.restoreAllMocks();
 });
+
+describe('pruneStaleCrawlerJobs — only a successful crawl may charge a missed observation', () => {
+  const { pruneStaleCrawlerJobs } = __testables;
+  const host = 'careers.example.test';
+  const stored = (over: Record<string, unknown> = {}) => ({
+    id: 'stored',
+    companyKey: 'acme',
+    source: 'Company Careers Crawler',
+    url: `https://${host}/jobs/stored-role`,
+    ...over,
+  });
+  const listed = { url: `https://${host}/jobs/listed-role`, companyKey: 'acme', source: 'Company Careers Crawler' };
+  const run = (over: Record<string, unknown> = {}) => ({
+    companyKey: 'acme',
+    companyDomain: host,
+    processedCandidates: 1,
+    scrapedJobPages: 1,
+    sourceFetchFailures: 0,
+    ...over,
+  });
+  const streakOf = (rows: Array<Record<string, unknown>>) => rows.find((job) => job.id === 'stored')?.crawlerMissStreak;
+
+  const t0 = Date.parse('2026-12-10T21:00:00Z');
+  const hours = (n: number) => n * 3_600_000;
+
+  it('charges one miss to a job a successful crawl did not list, and retires it at the crawl 24 h later', () => {
+    const first = pruneStaleCrawlerJobs([stored()], [listed], [run()], { nowMs: t0 });
+    expect(streakOf(first.prunedExisting)).toBe(1);
+    expect(first.removed).toBe(0);
+    const second = pruneStaleCrawlerJobs(first.prunedExisting, [listed], [run()], { nowMs: t0 + hours(24) });
+    expect(second.removed).toBe(1);
+    expect(second.prunedExisting.some((job: { id?: string }) => job.id === 'stored')).toBe(false);
+  });
+
+  it('two successful crawls 12 h apart do NOT retire a job: the second miss waits for the minimum interval', () => {
+    const first = pruneStaleCrawlerJobs([stored()], [listed], [run()], { nowMs: t0 });
+    const second = pruneStaleCrawlerJobs(first.prunedExisting, [listed], [run()], { nowMs: t0 + hours(12) });
+    expect(second.removed).toBe(0);
+    expect(streakOf(second.prunedExisting)).toBe(1);
+    const third = pruneStaleCrawlerJobs(second.prunedExisting, [listed], [run()], { nowMs: t0 + hours(24) });
+    expect(third.removed).toBe(1);
+  });
+
+  it('a row carrying a streak from before crawlerMissAt existed restarts the interval', () => {
+    const first = pruneStaleCrawlerJobs([stored({ crawlerMissStreak: 1 })], [listed], [run()], { nowMs: t0 });
+    expect(first.removed).toBe(0);
+    expect(first.prunedExisting.find((job: { id?: string }) => job.id === 'stored')).toMatchObject({
+      crawlerMissStreak: 1,
+      crawlerMissAt: new Date(t0).toISOString(),
+    });
+  });
+
+  it.each([
+    ['a failed transport / timeout / block counted by the run', { sourceFetchFailures: 2 }],
+    ['a failure fetchOutcome of a feed', { fetchOutcome: 'connection_error' }],
+    ['an anti-bot block outcome', { fetchOutcome: 'anti_bot_block' }],
+    ['an unavailable feed endpoint', { fetchOutcome: 'feed_endpoint_unavailable' }],
+  ])('keeps the job and its streak untouched after %s', (_label, over) => {
+    const clean = pruneStaleCrawlerJobs([stored()], [listed], [run(over)]);
+    expect(clean.removed).toBe(0);
+    expect(clean.prunedExisting.find((job: { id?: string }) => job.id === 'stored')).not.toHaveProperty('crawlerMissStreak');
+
+    const atCeiling = pruneStaleCrawlerJobs([stored({ crawlerMissStreak: 1 })], [listed], [run(over)]);
+    expect(atCeiling.removed).toBe(0);
+    expect(streakOf(atCeiling.prunedExisting)).toBe(1);
+  });
+
+  it('does not touch the jobs of a company whose run observed nothing at all (empty parse)', () => {
+    const { prunedExisting, removed } = pruneStaleCrawlerJobs(
+      [stored({ crawlerMissStreak: 1 })],
+      [],
+      [run({ processedCandidates: 0, scrapedJobPages: 0, discardedCount: 0, sourceFetchFailures: 1 })],
+    );
+    expect(removed).toBe(0);
+    expect(streakOf(prunedExisting)).toBe(1);
+  });
+
+  it('still clears the streak of a job a later run lists again, even if that run had failed requests', () => {
+    const { prunedExisting } = pruneStaleCrawlerJobs(
+      [stored({ crawlerMissStreak: 1, crawlerMissAt: new Date(t0).toISOString() })],
+      [{ ...listed, url: `https://${host}/jobs/stored-role` }],
+      [run({ sourceFetchFailures: 1 })],
+    );
+    const reappeared = prunedExisting.find((job: { id?: string }) => job.id === 'stored');
+    expect(reappeared).not.toHaveProperty('crawlerMissStreak');
+    expect(reappeared).not.toHaveProperty('crawlerMissAt');
+  });
+});
+
+describe('transport failures in the shared crawler — HTTP 401 is a failed fetch, not an observation', () => {
+  const { processCompany, pruneStaleCrawlerJobs, setCompanyAdaptersForTests } = __testables;
+  const okUrl = 'https://jobs.fust.ch/postes-vacants/conseiller-de-vente/d7dc248c-e5eb-4e25-b42a-93c2a9e445d6';
+  const walledUrl = 'https://jobs.fust.ch/postes-vacants/conseiller-de-vente/aaaaaaaa-e5eb-4e25-b42a-93c2a9e445d6';
+  const node = {
+    '@type': 'JobPosting',
+    title: 'Conseillère ou conseiller de vente électroménager',
+    description: 'Conseiller notre clientèle, gérer les commandes et travailler avec une équipe expérimentée. Exigences: expérience dans la vente et sens du service.',
+    hiringOrganization: { name: 'Fust | Swiss Household Services AG' },
+    jobLocation: { '@type': 'Place', address: { addressCountry: 'Suisse', addressLocality: 'Crissier', addressRegion: 'VD' } },
+  };
+  const crawl = async (walledStatus: number) => {
+    setCompanyAdaptersForTests(new Map([['fust', {
+      enabled: true,
+      crawlerModes: ['html', 'jsonld'],
+      seedDetailUrls: [okUrl, walledUrl],
+      seedMetaByUrl: {
+        [okUrl]: { location: 'Crissier', canton: 'VD', company: 'Fust' },
+        [walledUrl]: { location: 'Crissier', canton: 'VD', company: 'Fust' },
+      },
+    }]]));
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === okUrl) {
+        return new Response(
+          `<script type="application/ld+json">${JSON.stringify(node)}</script>`,
+          { status: 200, headers: { 'content-type': 'text/html' } },
+        );
+      }
+      if (url === walledUrl) return new Response('', { status: walledStatus });
+      return new Response('not found', { status: 404 });
+    });
+    return processCompany(
+      { key: 'fust', name: 'Fust', website: 'https://www.fust.ch/', city: 'Oberbüren' },
+      /(job|career|vacanc|stellen|emploi)/i,
+      {
+        sourceSeeds: { byDomain: {}, byName: {} },
+        companyCrawlerMode: { fust: ['html', 'jsonld'] },
+        webDiscoveryEnabled: false,
+        minQualityScore: 0,
+        minDescriptionChars: 0,
+      },
+    );
+  };
+
+  it('counts a 401 detail page next to a successful sibling as a failed fetch and leaves the stored job untouched', async () => {
+    const result = await crawl(401);
+    expect(result.extractedJobs).toHaveLength(1);
+    expect(result.sourceFetchFailures).toBeGreaterThan(0);
+
+    const stored = {
+      id: 'stored',
+      companyKey: 'fust',
+      source: 'Company Careers Crawler',
+      url: 'https://www.fust.ch/jobs/stored-role',
+    };
+    const { prunedExisting, removed } = pruneStaleCrawlerJobs([stored], result.extractedJobs, [result]);
+    expect(removed).toBe(0);
+    const kept = prunedExisting.find((job: { id?: string }) => job.id === 'stored');
+    expect(kept).toBeDefined();
+    expect(kept).not.toHaveProperty('crawlerMissStreak');
+    expect(kept).not.toHaveProperty('crawlerMissAt');
+  });
+
+  it('still treats a 404 detail page as an answer, not a failed fetch', async () => {
+    const result = await crawl(404);
+    expect(result.extractedJobs).toHaveLength(1);
+    expect(result.sourceFetchFailures).toBe(0);
+  });
+});

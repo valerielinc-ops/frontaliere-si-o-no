@@ -24,8 +24,8 @@
 # shard under the cap.
 #
 # GitHub owner defaults to valerielinc-ops; scripts/lib/section-shard-owners.json
-# can override per-section (used when a section's Pages https_certificate got
-# permanently stuck on the default owner and was moved to a fallback account).
+# contains the shared per-section overrides. The site-only owner map takes
+# precedence when a job shard has been restored independently of the corpus.
 #
 # Runs per build-locale matrix leg × section (one (section, locale) pair per
 # invocation, its own repo → no concurrent-push race, exactly like
@@ -50,10 +50,10 @@
 #                              an owner-aware PAT fallback for a complete full
 #                              publish; if no matching token is available, fail
 #                              closed.
-#   SHARD_PUSH_PAT/GITHUB_PAT  — HTTPS fallback token. For shards owned by
-#                                nanakokyobashi-rgb, GITHUB_PAT_NANAKO is
-#                                selected instead (all are hydrated from
-#                                Remote Config in the deploy workflow).
+#   SHARD_PUSH_PAT/GITHUB_PAT  — HTTPS fallback token (hydrated from Remote
+#                                Config in the deploy workflow). The editorial
+#                                articoli* shards use the corpus PAT instead,
+#                                through editorial-shard-git-credential.mjs.
 # Optional env:
 #   RUNNER_TEMP / SHARD_HISTORY_CAP / GITHUB_SHA / GITHUB_RUN_ID — as the locale shard.
 #   SHARD_PUSH_MODE — `full` (default, current byte-identical path) or `delta`.
@@ -146,16 +146,26 @@ if [ ! -r "$owners_json" ]; then
   echo "::error::cannot resolve section shard owner: missing or unreadable $owners_json" >&2
   exit 1
 fi
-if ! SHARD_OWNER="$(jq -er --arg s "$section" '
-  if has($s) then
+if ! SHARD_OWNER="$(jq -ers --arg s "$section" '
+  add | if has($s) then
     .[$s] | select(type == "string" and length > 0)
   else
     "valerielinc-ops"
   end
-' "$owners_json" 2>/dev/null)"; then
+' "$owners_json" "$repo_root/scripts/lib/section-shard-site-owners.json" 2>/dev/null)"; then
   echo "::error::cannot resolve section shard owner for '$section' from $owners_json" >&2
   exit 1
 fi
+# The two editorial sections use public project Pages paths on the new owner.
+# Other shards keep their existing custom origins.
+# The owner of the editorial shards comes from the corpus identity, not a literal.
+ARTICLE_SHARD_OWNER="$(jq -er '.articleShardOwner | select(type == "string" and length > 0)' "$repo_root/scripts/lib/corpus-identity.json" 2>/dev/null)" || {
+  echo "::error::cannot resolve the editorial shard owner from scripts/lib/corpus-identity.json" >&2
+  exit 1
+}
+case "$SHARD_OWNER/$section" in
+  "$ARTICLE_SHARD_OWNER"/articolifrontaliere|"$ARTICLE_SHARD_OWNER"/articolisvizzera) ORIGIN_HOST='' ;;
+esac
 SHARD_REPO="${SHARD_REPO_OVERRIDE:-git@github.com:$SHARD_OWNER/frontaliere-$section-$loc.git}"
 CDN_BASE_FIXED="https://cdn.frontaliereticino.ch"
 
@@ -210,7 +220,7 @@ shard_phase() {
 }
 
 push_section_shard() {
-  local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token source_path_layout manifest_path_layout
+  local key_var key_val stage stage_src keyfile src_n prev_n rc missing_deploy_key fallback_token editorial_server_auth=0 source_path_layout manifest_path_layout
   local private_tmp previous_tmpdir
   _shard_phase_t="$SECONDS"
   SHARD_PUSH_FAIL_REASON_FILE="${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$loc"
@@ -220,7 +230,9 @@ push_section_shard() {
   key_var="SHARD_${SECTION_UPPER}_${LOC_UPPER}_DEPLOY_KEY"
   key_val="${!key_var:-}"
   missing_deploy_key=0
-  if [ -z "$key_val" ]; then
+  if shard_uses_editorial_server_auth "$SHARD_REPO"; then
+    editorial_server_auth=1
+  elif [ -z "$key_val" ]; then
     fallback_token="$(shard_push_token_for_repo "$SHARD_REPO")"
     if [ -z "$fallback_token" ]; then
       echo "::error::no $key_var secret and no PAT for $SHARD_REPO — cannot publish $loc $section shard" >&2
@@ -288,7 +300,9 @@ push_section_shard() {
 
   stage="$RUNNER_TEMP/shard-$section-$loc"
   keyfile="$RUNNER_TEMP/shard_${section}_${loc}_key"
-  if [ "$missing_deploy_key" = 0 ]; then
+  if [ "$editorial_server_auth" = 1 ]; then
+    unset GIT_SSH_COMMAND
+  elif [ "$missing_deploy_key" = 0 ]; then
     printf '%s\n' "$key_val" > "$keyfile" && chmod 600 "$keyfile"
     # Keep long section pushes alive while GitHub is processing multi-GB packs;
     # the PAT fallback still handles a remote that closes the transport.
@@ -306,6 +320,10 @@ push_section_shard() {
   # growth).
   (
     set -e
+    if [ "$editorial_server_auth" = 1 ]; then
+      SHARD_REPO="$(shard_https_push_url "$SHARD_REPO")"
+      shard_use_editorial_https_credentials
+    fi
     rm -rf "$stage"; mkdir -p "$stage"
     SHARD_HISTORY_CAP="${SHARD_HISTORY_CAP:-50}"
     incremental=0
@@ -435,7 +453,7 @@ push_section_shard() {
         fi
         if [ "$delta_apply_ok" = 1 ]; then
           if ! shard_delta_add_text "$stage" .nojekyll ''; then delta_apply_ok=0; fi
-          if ! shard_delta_add_text "$stage" CNAME "$ORIGIN_HOST"; then delta_apply_ok=0; fi
+          if ! shard_delta_sync_cname "$stage" "$ORIGIN_HOST"; then delta_apply_ok=0; fi
           if [ -f "$stage_src/dist/404.html" ]; then
             if ! shard_delta_add_file "$stage" "$stage_src/dist/404.html" 404.html; then delta_apply_ok=0; fi
           elif ! shard_delta_remove_file "$stage" 404.html; then
@@ -645,7 +663,11 @@ push_section_shard() {
         shard_phase fast-overlay
       else
       : > "$stage/.nojekyll"
-      printf '%s' "$ORIGIN_HOST" > "$stage/CNAME"
+      if [ -n "$ORIGIN_HOST" ]; then
+        printf '%s' "$ORIGIN_HOST" > "$stage/CNAME"
+      else
+        rm -f -- "$stage/CNAME" || exit 1
+      fi
       if [ -f "$stage_src/dist/404.html" ]; then cp "$stage_src/dist/404.html" "$stage/404.html"; fi
       printf '<!doctype html><meta charset=utf-8><title>frontaliereticino.ch %s-%s shard</title>' "$section" "$loc" > "$stage/index.html"
       # Copy the offloaded subtree at its canonical path (hardlink when same-fs).

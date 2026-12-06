@@ -13,7 +13,14 @@ import type { Plugin } from 'vite';
 import fs from 'node:fs';
 import np from 'node:path';
 
-import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords, DRIVEBY_AD_SNIPPET } from './constants';
+import { BASE_URL, BUILD_DATE_STAMP, MIN_INDEXABLE_WORDS, countHtmlBodyWords, DRIVEBY_AD_SNIPPET } from './constants';
+import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
+import {
+  createLowYieldSitemapRule,
+  lowYieldSitemapEvidenceFrom,
+  lowYieldSitemapNowMs,
+} from './shared/lowYieldSitemapPolicy';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { adSlotHtml, endOfContentMultiplexHtml } from './lib/adSlotHtml';
 import { WriteCollector } from './batchWrite';
@@ -130,7 +137,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Svizzera',
     metaTitle: (r, c) => `Lavoro ${r} Canton ${c} — offerte e stipendio`,
-    metaDesc: (n, r, c) => `${n} offerte per ${r} nel Canton ${c}: datori reali, fonti salariali e candidatura diretta. Aggiornato ogni 12 ore.`,
+    metaDesc: (n, r, c) => `${n} offerte per ${r} nel Canton ${c}: datori reali, fonti salariali e candidatura diretta. Aggiornato ogni giorno.`,
     salaryLink: (r, c) => `Stipendio ${r} nel Canton ${c}: lordo, netto e confronto`,
     peerHeading: (c) => `Come si colloca fra le professioni del Canton ${c}`,
     peerMetric: 'offerte attive',
@@ -151,7 +158,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Switzerland',
     metaTitle: (r, c) => `${r} jobs Canton ${c} — openings and salary`,
-    metaDesc: (n, r, c) => `${n} ${r} openings in Canton ${c}: real employers, salary sources and direct apply. Updated every 12 hours.`,
+    metaDesc: (n, r, c) => `${n} ${r} openings in Canton ${c}: real employers, salary sources and direct apply. Updated daily.`,
     salaryLink: (r, c) => `${r} salary in Canton ${c}: gross, net and comparison`,
     peerHeading: (c) => `How this ranks among the professions of Canton ${c}`,
     peerMetric: 'active openings',
@@ -172,7 +179,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Schweiz',
     metaTitle: (r, c) => `${r} Stellen Kanton ${c} — Angebote und Lohn`,
-    metaDesc: (n, r, c) => `${n} ${r}-Stellen im Kanton ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Alle 12 Stunden aktualisiert.`,
+    metaDesc: (n, r, c) => `${n} ${r}-Stellen im Kanton ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Täglich aktualisiert.`,
     salaryLink: (r, c) => `${r}-Lohn im Kanton ${c}: brutto, netto und Vergleich`,
     peerHeading: (c) => `Im Vergleich mit den Berufen im Kanton ${c}`,
     peerMetric: 'aktive Stellen',
@@ -196,7 +203,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     breadcrumbHome: 'Accueil',
     breadcrumbCh: 'Suisse',
     metaTitle: (r, c) => `Emploi ${r} canton ${c} — offres et salaire`,
-    metaDesc: (n, r, c) => `${n} offres ${r} dans le canton ${c} : employeurs réels, sources salariales et candidature directe. Mis à jour toutes les 12 heures.`,
+    metaDesc: (n, r, c) => `${n} offres ${r} dans le canton ${c} : employeurs réels, sources salariales et candidature directe. Mis à jour chaque jour.`,
     salaryLink: (r, c) => `Salaire ${r} dans le canton ${c} : brut, net et comparaison`,
     peerHeading: (c) => `Face aux professions du canton ${c}`,
     peerMetric: 'offres actives',
@@ -534,7 +541,10 @@ export interface ProfessionCantonEmitResult {
   pagesSkippedForWordCount: number;
   /** Below-floor pairs bridged to the salary-stats hub instead of left to 404. */
   bridgesWritten: number;
+  /** Every page that shipped; consumed by the internal-links plugin (NOT filtered by the sitemap rule). */
   emittedPaths: string[];
+  /** Subset of `emittedPaths` listed in the sitemap (low-yield rule, F8b). */
+  sitemapPaths: string[];
 }
 
 function buildSitemap(paths: readonly string[], dateStamp: string): string {
@@ -581,7 +591,7 @@ function removeSitemapFromIndex(distDir: string): void {
 }
 
 export async function emitProfessionCantonPages(opts: { rootDir: string; distDir: string }): Promise<ProfessionCantonEmitResult> {
-  const result: ProfessionCantonEmitResult = { pagesWritten: 0, pagesSkippedForJobs: 0, pagesSkippedForWordCount: 0, bridgesWritten: 0, emittedPaths: [] };
+  const result: ProfessionCantonEmitResult = { pagesWritten: 0, pagesSkippedForJobs: 0, pagesSkippedForWordCount: 0, bridgesWritten: 0, emittedPaths: [], sitemapPaths: [] };
   const byCanton = aggregateProfessionJobsByCanton(opts.rootDir);
   const collector = new WriteCollector({ distDir: opts.distDir, pluginName: 'professionCantonLandings' });
 
@@ -660,8 +670,22 @@ export async function emitProfessionCantonPages(opts: { rootDir: string; distDir
 
   cleanSitemapFiles(opts.distDir, [SITEMAP_FILE]);
   const dateStamp = buildDayStampIso();
-  if (result.emittedPaths.length > 0) {
-    fs.writeFileSync(np.join(opts.distDir, SITEMAP_FILE), buildSitemap(result.emittedPaths, dateStamp), 'utf-8');
+  // Low-yield family (5.6 % of its URLs ever get an impression): a URL stays
+  // in the sitemap only with a 90-day GSC impression or a first listing < 30
+  // days ago. SITEMAP MEMBERSHIP ONLY: every page above is written, linked
+  // (`emittedPaths`) and published as before.
+  const lowYieldFilter = getTrafficEvidenceFilter(opts.rootDir);
+  const lowYieldRule = createLowYieldSitemapRule(
+    'profession-cantons',
+    lowYieldSitemapEvidenceFrom(lowYieldFilter, lowYieldSitemapNowMs(BUILD_DATE_STAMP)),
+  );
+  result.sitemapPaths = result.emittedPaths.filter((p) => lowYieldRule.keeps([p]));
+  // eslint-disable-next-line no-console
+  console.log(`[profession-cantons] ${lowYieldRule.summary()}`);
+  // Receipt of the rule's `left-out` decisions for the coverage ratchet.
+  writeLowYieldLeftOutReceipts({ distDir: opts.distDir, family: 'profession-cantons', leftOutPaths: lowYieldRule.leftOutPaths });
+  if (result.sitemapPaths.length > 0) {
+    fs.writeFileSync(np.join(opts.distDir, SITEMAP_FILE), buildSitemap(result.sitemapPaths, dateStamp), 'utf-8');
     patchSitemapIndex(opts.distDir, dateStamp);
   } else {
     // Zero pages this build: drop any dangling <loc> a prior build left in the

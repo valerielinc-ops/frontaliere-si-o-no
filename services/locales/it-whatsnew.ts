@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31023.title': 'Il calcolatore segue le regole fiscali 2026',
+  'whatsNew.v31023.fiscal2026.title': 'Imposta alla fonte, assegni e detrazioni aggiornati',
+  'whatsNew.v31023.fiscal2026.desc': 'Il calcolatore usa la tariffa ufficiale di imposta alla fonte del Ticino 2026, gli assegni familiari a 2.580 CHF, le detrazioni italiane per figli e coniuge e la LPP sul minimo legale. Le pagine di simulazione mostrano otto esempi dal lordo al netto.',
   'whatsNew.v31022.title': 'Più controllo sulle e-mail delle candidature',
   'whatsNew.v31022.inbound-forward.title': 'Messaggi inoltrati quando serve agire',
   'whatsNew.v31022.inbound-forward.desc': 'Ricevute e avvisi automatici restano in Application Concierge. I messaggi che richiedono un’azione arrivano al candidato; le notifiche automatiche non chiare attendono la revisione del proprietario.',

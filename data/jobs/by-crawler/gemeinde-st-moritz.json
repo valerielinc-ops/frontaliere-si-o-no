@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gemeinde-st-moritz",
-  "assembledAt": "2026-11-28T09:36:03.765Z",
-  "runId": "46129730939",
+  "assembledAt": "2026-12-05T21:50:04.257Z",
+  "runId": "47571770954",
   "jobs": [
     {
       "id": "gemeinde-st-moritz-26220aaafb72",
@@ -34,7 +34,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:35:57.261Z",
+      "crawledAt": "2026-12-05T21:49:59.720Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -106,7 +106,92 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:35:57.261Z",
+      "validThrough": "2027-01-04T21:49:59.720Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "gemeinde-st-moritz-d9ebb7e772d2",
+      "slug": "capo-cantiere-nel-settore-del-genio-civile-100-m-f-gemeinde-st-moritz-st-moritz",
+      "slugByLocale": {
+        "it": "capo-cantiere-nel-settore-del-genio-civile-100-m-f-gemeinde-st-moritz-st-moritz",
+        "en": "civil-engineering-manager-100-m-f-gemeinde-st-moritz-st-moritz",
+        "de": "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
+        "fr": "directeur-du-genie-civil-100-h-f-gemeinde-st-moritz-st-moritz"
+      },
+      "company": "Gemeinde St. Moritz",
+      "companyKey": "gemeinde-st-moritz",
+      "companyDomain": "gemeinde-stmoritz.ch",
+      "title": "Bauleiter Tiefbau 100 % (m/w)",
+      "titleByLocale": {
+        "it": "Capo cantiere nel settore del genio civile 100 % (m/f)",
+        "en": "Civil engineering manager 100% (m/f)",
+        "de": "Bauleiter Tiefbau 100 % (m/w)",
+        "fr": "Directeur du génie civil 100% (h/f)"
+      },
+      "description": "Die Abteilung Infrastruktur & Umwelt der Gemeinde St. Moritz ist massgeblich für den Unterhalt und die Erneuerung der dafür notwendigen Infrastruktur verantwortlich. Im Hinblick auf die Pensionierung unseres Mitarbeiters suchen wir per 01. August 2027 oder nach Vereinbarung eine ausgewiesene Fachkraft für die Nachfolge der Betreuung von Unterhalts- und Sanierungsprojekten im Bereich Tiefbau als BAULEITER TIEFBAU 100 % (m/w) In dieser Funktion sind Sie in einem kleinen Team für die laufenden Unterhaltsarbeiten an Strassen, Kunstbauten und Werkleitungen von der Initialisierung bis zum Abschluss verantwortlich. Als erfahrene Persönlichkeit mit grossem Fachwissen und Verhandlungsgeschick koordinieren Sie die Bedürfnisse aller Beteiligten und stellen damit einen reibungslosen und erfolgreichen Projektablauf sicher. Daneben unter- stützen Sie den Leiter Tiefbau bei der Projektierung und Umsetzung von Ersatz- und Neubauprojekten.\n\nIhr Aufgabenbereich\n- Aufsicht über die gemeindeeigene Infrastruktur (Erschliessung, Schmutz- und Meteorwasser)\n- Baulicher Unterhalt von Belägen und Kunstbauten (Planung/Submission/Umsetzung/ Abrechnung)\n- Sicherstellung des laufenden Unterhalts von Leitungen und Schächten\n- Koordination und fachliche Begleitung der Spühlmannschaft\n- Begleitung von Instandhaltungsprojekten von der Planung bis zum Abschluss\n- Projektverantwortung für Kosten, Qualität und Termine\n- Mitarbeit bei der laufenden Kontrolle der Infrastruktur (Strassen/Leitungen/Kunstbauten)\n- Dokumentation der Arbeiten und Kontrollen\n- Mitarbeit bei der langfristigen Infrastrukturplanung sowie im Budget Prozess\n\nWir erwarten\n- Ausbildung in der Baubranche vorzugsweise Tiefbau und mehrjährige Berufserfahrung\n- Führungserfahrung als Bauleiter/Projektleiter in der Umsetzung von Bauprojekten\n- EDV-Kenntnisse und Umgang mit einschlägiger Fachsoftware (BauPlus o.ä)\n- Unternehmerisches Denken und Verhandlungsgeschick\n- Hohes Mass an Flexibilität, Leistungsbereitschaft und Selbständigkeit\n- Qualitäts- und Kostenbewusstsein\n- Aktive Zusammenarbeit mit den übrigen Fachbereichen der Gemeinde\n\nWir bieten\n- Vielseitige und verantwortungsvolle Arbeitsstelle\n- Interessante und abwechslungsreiche Tätigkeit in diversen Bereichen der Infrastrukturen\n- Dynamische Zusammenarbeit in kleinem Team\n- Zeitgemässe Arbeits- und Anstellungsbedingungen der Gemeinde St. Moritz\n- Gründliche Einarbeitung\n- Weiterbildungsmöglichkeiten",
+      "descriptionByLocale": {
+        "it": "Il dipartimento Infrastructure & Environment del comune di St. Moritz è responsabile della manutenzione e del rinnovamento delle infrastrutture necessarie. Per quanto riguarda il ritiro del nostro dipendente, stiamo cercando 01. Agosto 2027 o d'intesa un professionista designato per la successione del supporto di progetti di manutenzione e ristrutturazione nel settore dell'ingegneria civile come BAULEITER TIEFBAU 100 % (m/f) In questo ruolo, sei responsabile dei lavori di manutenzione in corso su strade, edifici d'arte e gestione delle piante dall'inizializzazione al completamento. Come persona esperta con grandi competenze e competenze di negoziazione, coordina le esigenze di tutte le parti coinvolte e assicura quindi un processo di progetto fluido e di successo. Inoltre, supporta il Direttore di Ingegneria Civile nella pianificazione e nell'implementazione di progetti di sostituzione e costruzione.\n\nLe tue responsabilità\n- Supervisione delle infrastrutture comunali (sviluppo, sporcizia e acqua meteorologica)\n- Manutenzione strutturale di superfici ed edifici artificiali (pianificazione/sottomissione/attuazione/contabilità)\n- Garantire la manutenzione continua di tubi e alberi\n- Coordinamento e supporto professionale del team di interpretariato\n- Sostegno ai progetti di manutenzione dalla pianificazione al completamento\n- Responsabilità del progetto per costi, qualità e scadenze\n- Cooperazione nell'ispezione quotidiana delle infrastrutture (strada/linee/edifici d'arte)\n- Documentazione dei lavori e dei controlli\n- Partecipazione alla pianificazione delle infrastrutture a lungo termine e al processo di bilancio\n\nCi aspettiamo\n- Formazione nel settore delle costruzioni, preferibilmente ingegneria civile e diversi anni di esperienza professionale\n- Esperienza di leadership come direttore di costruzione / project manager nell'attuazione dei progetti di costruzione\n- Conoscenza del computer e gestione del software specializzato (BauPlus o simili)\n- Imprenditorialità e capacità di negoziazione\n- Alto grado di flessibilità, disponibilità a svolgere e indipendenza\n- Qualità e consapevolezza dei costi\n- Cooperazione attiva con gli altri dipartimenti del comune\n\nOffriamo\n- Lavoro multiforme e responsabile\n- Attività interessante e variegata in vari settori delle infrastrutture\n- Collaborazione dinamica in un piccolo team\n- Condizioni di lavoro e di lavoro contemporanee del comune di St. Moritz\n- Formazione accurata\n- Opportunità di formazione",
+        "en": "The Infrastructure & Environment department of the municipality of St. Moritz is responsible for the maintenance and renewal of the necessary infrastructure. With regard to the retirement of our employee, we are looking for 01. August 2027 or by agreement a designated professional for the succession of the support of maintenance and renovation projects in the field of civil engineering as BAULEITER TIEFBAU 100 % (m/f) In this role, you are responsible for the ongoing maintenance work on streets, art buildings and plant management from initialization to completion. As an experienced person with great expertise and negotiating skills, you coordinate the needs of all parties involved and thus ensure a smooth and successful project process. In addition, you support the Director of Civil Engineering in the planning and implementation of replacement and new construction projects.\n\nYour responsibilities\n- Oversight of municipal infrastructure (development, dirt and meteor water)\n- Structural maintenance of surfaces and artificial buildings (planning/submission/implementation/accounting)\n- Ensuring ongoing maintenance of pipes and shafts\n- Coordination and professional support of the interpreting team\n- Support of maintenance projects from planning to completion\n- Project responsibility for costs, quality and deadlines\n- Cooperation in the day-to-day inspection of infrastructure (roads/lines/art buildings)\n- Documentation of work and controls\n- Participation in long-term infrastructure planning and in the budget process\n\nWe expect\n- Training in the construction sector, preferably civil engineering and several years of professional experience\n- Leadership experience as construction manager/project manager in the implementation of construction projects\n- Computer knowledge and handling of relevant specialist software (BauPlus or similar)\n- Entrepreneurial thinking and negotiating skills\n- High degree of flexibility, willingness to perform and independence\n- Quality and cost awareness\n- Active cooperation with the other departments of the municipality\n\nWe offer\n- Multifaceted and responsible job\n- Interesting and varied activity in various areas of infrastructure\n- Dynamic collaboration in a small team\n- Contemporary working and employment conditions of the municipality of St. Moritz\n- Thorough training\n- Training opportunities",
+        "de": "Die Abteilung Infrastruktur & Umwelt der Gemeinde St. Moritz ist massgeblich für den Unterhalt und die Erneuerung der dafür notwendigen Infrastruktur verantwortlich. Im Hinblick auf die Pensionierung unseres Mitarbeiters suchen wir per 01. August 2027 oder nach Vereinbarung eine ausgewiesene Fachkraft für die Nachfolge der Betreuung von Unterhalts- und Sanierungsprojekten im Bereich Tiefbau als BAULEITER TIEFBAU 100 % (m/w) In dieser Funktion sind Sie in einem kleinen Team für die laufenden Unterhaltsarbeiten an Strassen, Kunstbauten und Werkleitungen von der Initialisierung bis zum Abschluss verantwortlich. Als erfahrene Persönlichkeit mit grossem Fachwissen und Verhandlungsgeschick koordinieren Sie die Bedürfnisse aller Beteiligten und stellen damit einen reibungslosen und erfolgreichen Projektablauf sicher. Daneben unter- stützen Sie den Leiter Tiefbau bei der Projektierung und Umsetzung von Ersatz- und Neubauprojekten.\n\nIhr Aufgabenbereich\n- Aufsicht über die gemeindeeigene Infrastruktur (Erschliessung, Schmutz- und Meteorwasser)\n- Baulicher Unterhalt von Belägen und Kunstbauten (Planung/Submission/Umsetzung/ Abrechnung)\n- Sicherstellung des laufenden Unterhalts von Leitungen und Schächten\n- Koordination und fachliche Begleitung der Spühlmannschaft\n- Begleitung von Instandhaltungsprojekten von der Planung bis zum Abschluss\n- Projektverantwortung für Kosten, Qualität und Termine\n- Mitarbeit bei der laufenden Kontrolle der Infrastruktur (Strassen/Leitungen/Kunstbauten)\n- Dokumentation der Arbeiten und Kontrollen\n- Mitarbeit bei der langfristigen Infrastrukturplanung sowie im Budget Prozess\n\nWir erwarten\n- Ausbildung in der Baubranche vorzugsweise Tiefbau und mehrjährige Berufserfahrung\n- Führungserfahrung als Bauleiter/Projektleiter in der Umsetzung von Bauprojekten\n- EDV-Kenntnisse und Umgang mit einschlägiger Fachsoftware (BauPlus o.ä)\n- Unternehmerisches Denken und Verhandlungsgeschick\n- Hohes Mass an Flexibilität, Leistungsbereitschaft und Selbständigkeit\n- Qualitäts- und Kostenbewusstsein\n- Aktive Zusammenarbeit mit den übrigen Fachbereichen der Gemeinde\n\nWir bieten\n- Vielseitige und verantwortungsvolle Arbeitsstelle\n- Interessante und abwechslungsreiche Tätigkeit in diversen Bereichen der Infrastrukturen\n- Dynamische Zusammenarbeit in kleinem Team\n- Zeitgemässe Arbeits- und Anstellungsbedingungen der Gemeinde St. Moritz\n- Gründliche Einarbeitung\n- Weiterbildungsmöglichkeiten",
+        "fr": "Le service Infrastructure & Environnement de la municipalité de St. Moritz est responsable de l'entretien et du renouvellement des infrastructures nécessaires. En ce qui concerne la retraite de notre employé, nous cherchons 01. Août 2027 ou par accord un professionnel désigné pour la succession du soutien des projets d'entretien et de rénovation dans le domaine du génie civil comme BAULEITER TIEFBAU 100 % (h/f) Dans ce rôle, vous êtes responsable des travaux d'entretien continus sur les rues, les bâtiments d'art et la gestion des installations, de l'initialisation à l'achèvement. En tant que personne expérimentée ayant une grande expertise et des compétences en matière de négociation, vous coordonnez les besoins de toutes les parties concernées et assurez ainsi un processus de projet harmonieux et réussi. De plus, vous aidez le directeur du génie civil à planifier et à exécuter des projets de remplacement et de construction.\n\nVos responsabilités\n- Surveillance des infrastructures municipales (développement, salissure et eau de météorite)\n- Entretien structurel des surfaces et des bâtiments artificiels (planification/présentation/mise en œuvre/comptabilité)\n- Assurer l'entretien continu des tuyaux et des puits\n- Coordination et soutien professionnel de l'équipe d'interprétation\n- Appui aux projets d ' entretien, de la planification à l ' achèvement\n- Responsabilité du projet en matière de coûts, de qualité et de délais\n- Coopération dans l'inspection quotidienne des infrastructures (routes/lignes/bâtiments d'art)\n- Documentation des travaux et des contrôles\n- Participation à la planification à long terme des infrastructures et au processus budgétaire\n\nNous nous attendons\n- Formation dans le secteur de la construction, de préférence le génie civil et plusieurs années d'expérience professionnelle\n- Expérience de leadership en tant que gestionnaire de projets de construction dans la mise en œuvre de projets de construction\n- Connaissances informatiques et manipulation de logiciels spécialisés pertinents (BauPlus ou similaire)\n- Capacités de pensée entrepreneuriale et de négociation\n- Haute flexibilité, volonté de faire preuve d'indépendance\n- Sensibilisation à la qualité et aux coûts\n- Coopération active avec les autres services de la municipalité\n\nNous offrons\n- Emploi polyvalent et responsable\n- Activités intéressantes et variées dans divers domaines d'infrastructure\n- Collaboration dynamique dans une petite équipe\n- Conditions de travail et d'emploi contemporaines de la municipalité de St. Moritz\n- Formation approfondie\n- Possibilités de formation"
+      },
+      "location": "St. Moritz",
+      "canton": "GR",
+      "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
+      "source": "Gemeinde St. Moritz Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:49:57.504Z",
+      "addressLocality": "St. Moritz",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7500",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Amministrazione Pubblica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
+        "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch",
+          "bauleiter-genio-civile-100-m-w-d-gemeinde-st-moritz"
+        ],
+        "en": [
+          "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+        ],
+        "fr": [
+          "bauleiter-tiefbau-100-m-w-gemeinde-st-moritz-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:58:21.855Z",
+      "salaryMin": 79000,
+      "salaryMax": 120000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 120000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddress": "St. Moritz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T21:49:57.504Z",
       "validThroughSource": "last-observed-window"
     }
   ]

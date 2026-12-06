@@ -83,12 +83,29 @@ jobs:
             !/data/evidence-index.json
             !/data/health-premiums/
             !/data/jobs-crawler-summaries/
+            /scripts/ci/export-corpus-github-pat.mjs
+            /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/remote-config-template-url.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
           sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: '22'
+
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          echo "CORPUS_OWNER=$(node scripts/lib/corpus-identity.mjs owner)" >> "$GITHUB_ENV"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Corpus-run reconciliation is skipped; site-run issues remain eligible.'
+          fi
 
       - name: Prepare Firebase credentials for cross-repo reads
         env:
@@ -102,19 +119,26 @@ jobs:
           echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
 
       - name: Load cross-repo token from Remote Config
-        run: node scripts/load-rc-env.mjs
+        run: |
+          node scripts/load-rc-env.mjs
+          node scripts/ci/export-corpus-github-pat.mjs --optional
+
+      - name: Clear corpus token while calls are paused
+        if: steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'CORPUS_GITHUB_PAT=' >> "$GITHUB_ENV"
 
       - name: Close recovered failure issues
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           # Le definizioni dei gruppi restano qui, ma le run sono ospitate nel
           # corpus dopo la migrazione cross-repo.
-          CRAWLER_RUN_REPO: nanakokyobashi-rgb/frontaliere-articles
+          CRAWLER_RUN_REPO: ${{ env.CORPUS_REPOSITORY }}
         run: |
           set -euo pipefail
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "::error::GITHUB_PAT_NANAKO non caricato — il GITHUB_TOKEN del sito non puo' leggere le run del corpus."
+          if [ "${CORPUS_ACCOUNT_PAUSED:-false}" != 'true' ] && [ -z "${CORPUS_GITHUB_PAT:-}" ]; then
+            echo "::error::CORPUS_GITHUB_PAT non caricato — il GITHUB_TOKEN del sito non puo' leggere le run del corpus."
             exit 1
           fi
           ARGS=""

@@ -127,6 +127,13 @@ describe('cf-purge-cache.mjs as a process (fake fetch)', () => {
       import fs from 'node:fs';
       const plan = JSON.parse(process.env.FAKE_CF_PLAN);
       let calls = 0;
+      if (process.env.FAKE_CF_TIMERS) {
+        globalThis.setTimeout = (callback, ms) => {
+          fs.appendFileSync(process.env.FAKE_CF_TIMERS, String(ms) + '\\n');
+          queueMicrotask(callback);
+          return 0;
+        };
+      }
       globalThis.fetch = async (url, init = {}) => {
         const step = plan[Math.min(calls++, plan.length - 1)];
         fs.appendFileSync(process.env.FAKE_CF_LOG, (init.method || 'GET') + ' ' + new URL(url).pathname + '\\n');
@@ -140,11 +147,12 @@ describe('cf-purge-cache.mjs as a process (fake fetch)', () => {
 
   afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-  function run(name: string, plan: unknown[], zoneId = '') {
+  function run(name: string, plan: unknown[], zoneId = '', options: { targeted?: boolean; settle?: string } = {}) {
     const log = path.join(dir, `${name}.log`);
+    const timers = path.join(dir, `${name}.timers`);
     const result = spawnSync(
       process.execPath,
-      ['--import', pathToFileURL(preload).href, SCRIPT, '--files=https://frontaliereticino.ch/sitemap.xml'],
+      ['--import', pathToFileURL(preload).href, SCRIPT, ...(options.targeted === false ? [] : ['--files=https://frontaliereticino.ch/sitemap.xml'])],
       {
         encoding: 'utf8',
         timeout: 30_000,
@@ -152,19 +160,37 @@ describe('cf-purge-cache.mjs as a process (fake fetch)', () => {
           PATH: process.env.PATH,
           CF_API_TOKEN: TOKEN,
           CF_ZONE_ID: zoneId,
+          CF_PURGE_ZONE_WIDE: '1',
+          ...(options.settle === undefined ? {} : { CF_PURGE_SETTLE_MS: options.settle }),
+          ...(name.startsWith('settle-') ? { FAKE_CF_TIMERS: timers } : {}),
           FAKE_CF_PLAN: JSON.stringify(plan),
           FAKE_CF_LOG: log,
         },
       },
     );
     const requests = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : [];
-    return { ...result, output: `${result.stdout}\n${result.stderr}`, requests };
+    const delays = fs.existsSync(timers) ? fs.readFileSync(timers, 'utf8').trim().split('\n').map(Number) : [];
+    return { ...result, output: `${result.stdout}\n${result.stderr}`, requests, delays };
   }
 
   const ZONE_OK = { status: 200, body: { success: true, result: [{ id: 'zone-1' }] } };
   const PURGE_OK = { status: 200, body: { success: true } };
   const denied = (status: number) => ({
     status, body: { success: false, errors: [{ code: 10000, message: 'Authentication error' }] },
+  });
+
+  it.each([
+    [undefined, 20_000], ['60000', 30_000], ['-1', 20_000], ['1.5', 20_000], ['Infinity', 20_000], ['1000', 1000],
+  ])('bounds the zone-wide settle delay for override %s', (settle, expected) => {
+    const r = run(`settle-${settle}`, [PURGE_OK], 'zone-from-env', { targeted: false, settle });
+    expect(r.status, r.output).toBe(0);
+    expect(r.delays).toEqual([expected]);
+  });
+
+  it('does not wait after a targeted purge even with an excessive override', () => {
+    const r = run('settle-targeted', [PURGE_OK], 'zone-from-env', { settle: '60000' });
+    expect(r.status, r.output).toBe(0);
+    expect(r.delays).toEqual([]);
   });
 
   for (const status of [401, 403]) {

@@ -35,7 +35,10 @@ import {
   isLocationExplicitlyForeign,
   mergeLocaleTextMap,
   captureLostSlugs,
+  assignTitleSlugGuarded,
+  addPreviousSlugForLocale,
 } from './lib/dedicated-crawler-common.mjs';
+import { mayReplacePublishedSlug } from './lib/published-slug-stability.mjs';
 import { dropStaleLocaleDescriptions } from './lib/source-locale-slots.mjs';
 import {
   parseSunriseSearchPage,
@@ -415,15 +418,17 @@ function alignItalianDescriptions() {
       changed = true;
     }
     const cleanSlug = String(job.slug || '').trim().toLowerCase();
-    if (cleanSlug && cleanSlug !== job.slug) {
+    if (cleanSlug && cleanSlug !== job.slug
+      && mayReplacePublishedSlug(job.slug, { company: job.company || '', location: job.addressLocality || job.location || '' }, { job, locale: 'it' })) {
+      addPreviousSlugForLocale(job, 'it', job.slug, 20, 'update-sunrise-jobs/master');
       job.slug = cleanSlug;
       changed = true;
     }
     if (job.slugByLocale && typeof job.slugByLocale === 'object') {
       for (const [locale, slug] of Object.entries(job.slugByLocale)) {
         const nextSlug = String(slug || '').trim().toLowerCase();
-        if (nextSlug && nextSlug !== slug) {
-          job.slugByLocale[locale] = nextSlug;
+        if (nextSlug && nextSlug !== slug
+          && assignTitleSlugGuarded(job, locale, nextSlug, undefined, { source: 'update-sunrise-jobs/normalize', emptySlotServed: job.slug })) {
           changed = true;
         }
       }

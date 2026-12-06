@@ -51,6 +51,15 @@ const RITUALS_CAREER_ENTRY_URLS = [
 const RITUALS_CAREERS_HOST = 'careers.rituals.com';
 const KALIBER_CAREERS_HOST = 'rituals-careers-prd.kaliber.io';
 const LEGACY_WORKDAY_HOST = 'rituals.wd3.myworkdayjobs.com';
+const RITUALS_SITEMAP_URL = 'https://careers.rituals.com/api/sitemap/';
+// The official site rate-limits bursts (429, then connection timeouts from the
+// same IP, measured at ~3 requests per second), so every stored req is probed
+// one at a time with a pause, a bounded backoff on throttling, and a stop after
+// a run of unanswered probes. The pause is the unit the backoff scales from.
+const RETIRED_PROBE_PAUSE_MS = 1200;
+const RETIRED_PROBE_BACKOFF_FACTORS = [4, 12, 36];
+const RETIRED_PROBE_MAX_UNANSWERED = 5;
+const RETIRED_PROOF_MAX = 400;
 const LISTING_PAGE_SIZE = 20;
 const MAX_LISTING_PAGES = 100;
 
@@ -158,10 +167,13 @@ function detectEmploymentType(timeType = '', title = '') {
 
 /* ── Official careers-site fetcher ────────────────────────── */
 
-function attachFetchMetadata(jobs, { discoveredCount = 0, fetchOutcome = 'selector_miss' } = {}) {
+function attachFetchMetadata(jobs, { discoveredCount = 0, fetchOutcome = 'selector_miss', retiredSourceProof = [] } = {}) {
   Object.defineProperties(jobs, {
     discoveredCount: { value: discoveredCount, enumerable: false },
     fetchOutcome: { value: fetchOutcome, enumerable: false },
+    ...(retiredSourceProof.length > 0
+      ? { retiredSourceProof: { value: retiredSourceProof, enumerable: false } }
+      : {}),
   });
   return jobs;
 }
@@ -499,6 +511,126 @@ function indexPublishedRitualsJobs(existingJobs = []) {
   return { byReqId, byId };
 }
 
+/** Requisition IDs of the Swiss postings the official sitemap publishes. */
+export function parseRitualsSitemapReqIds(xml = '') {
+  const reqIds = new Set();
+  for (const match of String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
+    const found = /^https:\/\/careers\.rituals\.com\/[a-z]{2}-CH\/jobs\/[^/]+\/(R\d+)\/?$/i.exec(match[1]);
+    if (found) reqIds.add(normalizeReqId(found[1]));
+  }
+  return reqIds;
+}
+
+function storedReqId(job) {
+  const own = normalizeReqId(job?.jobReqId);
+  if (own) return own;
+  const fromUrl = /_(R\d+)(?:[-/?#]|$)/i.exec(String(job?.url || ''))
+    || /\/(R\d+)\/?$/i.exec(String(job?.url || ''));
+  return fromUrl ? normalizeReqId(fromUrl[1]) : '';
+}
+
+function canonicalDetailUrl(reqId) {
+  return `https://${RITUALS_CAREERS_HOST}/de-CH/jobs/posting/${reqId}/`;
+}
+
+/**
+ * Evidence that stored jobs left the official careers site for good.
+ *
+ * The former Workday-sourced rows carry URLs on a host this crawler no longer
+ * reads and that answers datacenter egress with 429, so the central guard can
+ * never obtain a definitive verdict from them. The official site is the
+ * surface this parser reads, so absence is proved there, and only when the run
+ * is internally consistent:
+ *   1. the listing was read completely (the caller passes only a complete
+ *      listing) and the official sitemap, which publishes the job pages of the
+ *      site, lists every req the listing shows;
+ *   2. the canonical detail route is slug-agnostic: a control probe on a
+ *      listed req answers 200;
+ *   3. each stored req that is absent from the sitemap answers a definitive
+ *      404/410 on its own canonical detail. The sitemap only selects the
+ *      candidates; it is never the proof. A req whose probe is throttled
+ *      (retried with a bounded backoff), live, or unreadable gets no proof,
+ *      and the probing stops after a run of unanswered requests.
+ * Anything short of that returns less proof, never more, and the guard keeps
+ * its ordinary source probe for the rest.
+ */
+export async function buildRitualsRetiredSourceProof({
+  existingJobs = [],
+  listings = [],
+  fetchHtmlImpl = fetchHtml,
+  pauseMs = RETIRED_PROBE_PAUSE_MS,
+} = {}) {
+  const liveReqIds = new Set(listings.map((listing) => normalizeReqId(listing.jobReqId)).filter(Boolean));
+  const liveUrls = new Set(listings.map((listing) => listing.url));
+  if (liveReqIds.size === 0 || liveReqIds.size !== listings.length) return [];
+
+  const candidates = [];
+  for (const job of Array.isArray(existingJobs) ? existingJobs : []) {
+    if (!job || typeof job !== 'object' || !isRitualsCosmeticsJob(job)) continue;
+    if (typeof job.url !== 'string' || !job.url || liveUrls.has(job.url)) continue;
+    const reqId = storedReqId(job);
+    if (!reqId || liveReqIds.has(reqId)) continue;
+    candidates.push({ job, reqId });
+  }
+  if (candidates.length === 0 || candidates.length > RETIRED_PROOF_MAX) return [];
+
+  const read = (url) => fetchHtmlImpl(url, {
+    headers: { Accept: 'text/html,application/xhtml+xml,application/xml' },
+    validateRedirectUrl: isTrustedDomain,
+  });
+  const wait = (ms) => (ms > 0 ? new Promise((resolve) => setTimeout(resolve, ms)) : null);
+
+  let sitemapReqIds;
+  try {
+    sitemapReqIds = parseRitualsSitemapReqIds(await read(RITUALS_SITEMAP_URL));
+  } catch {
+    return [];
+  }
+  for (const reqId of liveReqIds) if (!sitemapReqIds.has(reqId)) return [];
+  const absent = candidates.filter(({ reqId }) => !sitemapReqIds.has(reqId));
+  if (absent.length === 0) return [];
+
+  try {
+    await wait(pauseMs);
+    await read(canonicalDetailUrl([...liveReqIds][0]));
+  } catch {
+    return [];
+  }
+
+  // 'gone' = definitive 404/410, 'live' = answered 200, 'unanswered' = anything else.
+  const probe = async (reqId) => {
+    for (let attempt = 0; attempt <= RETIRED_PROBE_BACKOFF_FACTORS.length; attempt += 1) {
+      try {
+        await read(canonicalDetailUrl(reqId));
+        return 'live';
+      } catch (error) {
+        if (error?.status === 404 || error?.status === 410) return 'gone';
+        if (attempt < RETIRED_PROBE_BACKOFF_FACTORS.length) {
+          await wait(pauseMs * RETIRED_PROBE_BACKOFF_FACTORS[attempt]);
+        }
+      }
+    }
+    return 'unanswered';
+  };
+
+  const proof = [];
+  let unanswered = 0;
+  for (const { job, reqId } of absent) {
+    await wait(pauseMs);
+    const verdict = await probe(reqId);
+    if (verdict === 'gone') {
+      unanswered = 0;
+      proof.push({ job, reason: 'official-detail-gone', definitive: true });
+    } else if (verdict === 'unanswered') {
+      unanswered += 1;
+      if (unanswered >= RETIRED_PROBE_MAX_UNANSWERED) break;
+    } else {
+      unanswered = 0;
+    }
+  }
+  return proof;
+}
+
 /**
  * @param {{ existingJobs?: object[] }} [options] `existingJobs` is the
  *   published slice: a req already in it keeps the route it is indexed under
@@ -506,7 +638,11 @@ function indexPublishedRitualsJobs(existingJobs = []) {
  *   a new `slugDisambiguator`, because a new suffix on a published job is an
  *   explicit route migration for the slug pipeline.
  */
-export async function fetchAllRitualsCosmeticsJobs({ existingJobs = [], _fetchHtml = fetchHtml } = {}) {
+export async function fetchAllRitualsCosmeticsJobs({
+  existingJobs = [],
+  _fetchHtml = fetchHtml,
+  _retiredProofPauseMs = RETIRED_PROBE_PAUSE_MS,
+} = {}) {
   const published = indexPublishedRitualsJobs(existingJobs);
   console.log(`🏭 Fetching ${RITUALS_COSMETICS_COMPANY_NAME} jobs`);
   console.log(`   Source: ${RITUALS_COSMETICS_CAREER_URL}\n`);
@@ -646,5 +782,18 @@ export async function fetchAllRitualsCosmeticsJobs({ existingJobs = [], _fetchHt
     console.log(`  ⏭️  ${withoutBody} req(s) without vacancy text in the Rituals detail — not published.`);
   }
   console.log(`\n📋 Total ${RITUALS_COSMETICS_COMPANY_NAME} jobs discovered: ${jobs.length}`);
-  return attachFetchMetadata(jobs, { discoveredCount, fetchOutcome });
+  // Stored rows from the retired Workday surface can only leave the slice
+  // with proof from the surface read here (see buildRitualsRetiredSourceProof).
+  const retiredSourceProof = fetchOutcome === 'ok'
+    ? await buildRitualsRetiredSourceProof({
+      existingJobs,
+      listings,
+      fetchHtmlImpl: _fetchHtml,
+      pauseMs: _retiredProofPauseMs,
+    })
+    : [];
+  if (retiredSourceProof.length > 0) {
+    console.log(`  🧾 ${retiredSourceProof.length} stored req(s) answer 404 on the official site.`);
+  }
+  return attachFetchMetadata(jobs, { discoveredCount, fetchOutcome, retiredSourceProof });
 }

@@ -5,12 +5,15 @@
  * cannot start — a run never fails because CloakBrowser could not open.
  */
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   browserEngine,
   chromeUserAgent,
   classifyStealthFailure,
   isStealthBrowser,
   launchStealthOrChromium,
+  STEALTH_LICENSE_KEY_ENV,
   stealthConfig,
 } from '../scripts/lib/stealth-browser.mjs';
 import { challengeState, passChallenge } from '../scripts/lib/challenge-pass.mjs';
@@ -31,25 +34,48 @@ function deps({ launch, denial = null as unknown }: { launch: () => Promise<unkn
       launchChromium: vi.fn(async () => vanilla),
       ensureChromiumInstalled: vi.fn(async () => {}),
       denialWaitMs: 0,
+      assistedState: vi.fn(async () => 'idle'),
+      watchIntervalMs: 3_600_000,
+      seatRetryMs: 0,
     },
   };
 }
 
 describe('stealthConfig', () => {
+  const crawlerEnv = { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_ASSISTED: KEY };
+
   it('is off by default and needs both the flag and a cb_ key', () => {
     expect(stealthConfig('crawler', {})).toMatchObject({ enabled: false, reason: 'disabled' });
     expect(stealthConfig('crawler', { STEALTH_BROWSER_CRAWLER: '1' })).toMatchObject({ enabled: false, reason: 'no_license_key' });
-    expect(stealthConfig('crawler', { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: 'nope' }).enabled).toBe(false);
-    expect(stealthConfig('crawler', { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: KEY })).toMatchObject({ enabled: true, licenseKey: KEY });
+    expect(stealthConfig('crawler', { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_ASSISTED: 'nope' }).enabled).toBe(false);
+    expect(stealthConfig('crawler', crawlerEnv)).toMatchObject({ enabled: true, licenseKey: KEY });
   });
 
-  it('keeps crawler and assisted purposes on separate flags and keys', () => {
-    const crawlerEnv = { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: KEY };
+  it('keeps separate flags per purpose but one shared key', () => {
     const assistedEnv = { STEALTH_BROWSER_ASSISTED: '1', CLOAKBROWSER_LICENSE_KEY_ASSISTED: KEY };
-    expect(stealthConfig('crawler', crawlerEnv).enabled).toBe(true);
+    expect(STEALTH_LICENSE_KEY_ENV).toBe('CLOAKBROWSER_LICENSE_KEY_ASSISTED');
+    expect(stealthConfig('crawler', crawlerEnv).licenseKey).toBe(KEY);
     expect(stealthConfig('assisted', assistedEnv)).toMatchObject({ enabled: true, licenseKey: KEY });
     expect(stealthConfig('assisted', crawlerEnv).reason).toBe('disabled');
+    expect(stealthConfig('crawler', assistedEnv).reason).toBe('disabled');
     expect(() => stealthConfig('other' as never, crawlerEnv)).toThrow(/unknown purpose/);
+  });
+
+  it('never reads the removed crawler key, whatever the environment holds', () => {
+    const touched: string[] = [];
+    const env = new Proxy({ ...crawlerEnv, CLOAKBROWSER_LICENSE_KEY_CRAWLER: 'cb_ffffffffffffffffffffffffffffffff' } as Record<string, string>, {
+      get(target, name) { touched.push(String(name)); return target[name as string]; },
+    });
+    expect(stealthConfig('crawler', env).licenseKey).toBe(KEY);
+    // A crawler key alone no longer enables anything.
+    expect(stealthConfig('crawler', { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: KEY }).reason).toBe('no_license_key');
+    expect(touched).not.toContain('CLOAKBROWSER_LICENSE_KEY_CRAWLER');
+  });
+
+  it('keeps the removed key name out of every site script', () => {
+    for (const file of ['scripts/lib/stealth-browser.mjs', 'scripts/lib/cloakbrowser-seat.mjs', 'scripts/lib/ats-clients/playwright-runtime.mjs', 'scripts/load-rc-env.mjs']) {
+      expect(readFileSync(resolve(process.cwd(), file), 'utf8'), file).not.toContain('CLOAKBROWSER_LICENSE_KEY_CRAWLER');
+    }
   });
 });
 
@@ -67,7 +93,7 @@ describe('classifyStealthFailure', () => {
 });
 
 describe('launchStealthOrChromium', () => {
-  const env = { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: KEY };
+  const env = { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_ASSISTED: KEY };
 
   it('uses Chromium, untouched, when the flag is off', async () => {
     const { deps: d, vanilla } = deps({ launch: async () => fakeBrowser('cloak') });
@@ -104,6 +130,94 @@ describe('launchStealthOrChromium', () => {
     expect(d.cloak.launch.mock.calls[0][0]).toMatchObject({ proxy: 'socks5://100.64.0.1:1080' });
   });
 
+  describe('one shared seat, the assisted application first', () => {
+    const assistedEnv = { STEALTH_BROWSER_ASSISTED: '1', CLOAKBROWSER_LICENSE_KEY_ASSISTED: KEY };
+    const INVALID = 'CloakBrowser Pro: license key is invalid, expired, or missing. Check CLOAKBROWSER_LICENSE_KEY.';
+
+    it('lets the crawler take the seat only when no assisted run is live', async () => {
+      const cloak = fakeBrowser('cloak');
+      const { deps: d } = deps({ launch: async () => cloak });
+      const browser = await launchStealthOrChromium({ purpose: 'crawler', env, deps: d, log: () => {} });
+      expect(browser).toBe(cloak);
+      expect(d.assistedState).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ['active', 'assisted_priority'],
+      ['unknown', 'seat_signal_unavailable'],
+    ])('keeps the crawler on Chromium when the assisted state is %s, without touching CloakBrowser', async (state, reason) => {
+      const { deps: d, vanilla } = deps({ launch: async () => fakeBrowser('cloak') });
+      d.assistedState.mockResolvedValue(state);
+      const browser = await launchStealthOrChromium({ purpose: 'crawler', env, deps: d, log: () => {} });
+      expect(browser).toBe(vanilla);
+      expect(browserEngine(browser)).toEqual({ engine: 'chromium', reason });
+      expect(d.cloak.launch).not.toHaveBeenCalled();
+    });
+
+    it('never asks the assisted state for the assisted purpose: it has the seat first', async () => {
+      const cloak = fakeBrowser('assisted-cloak');
+      const { deps: d } = deps({ launch: async () => cloak });
+      const browser = await launchStealthOrChromium({ purpose: 'assisted', env: assistedEnv, deps: d, log: () => {} });
+      expect(browser).toBe(cloak);
+      expect(d.assistedState).not.toHaveBeenCalled();
+    });
+
+    it('leaves the seat to an assisted run that appears while the crawler holds it', async () => {
+      vi.useFakeTimers();
+      try {
+        const cloak = fakeBrowser('cloak');
+        const { deps: d } = deps({ launch: async () => cloak });
+        d.watchIntervalMs = 1_000;
+        const lines: string[] = [];
+        await launchStealthOrChromium({ purpose: 'crawler', env, deps: d, log: (line: string) => lines.push(line) });
+        d.assistedState.mockResolvedValue('unknown'); // an unreadable look keeps the seat
+        await vi.advanceTimersByTimeAsync(1_000);
+        expect(cloak.close).not.toHaveBeenCalled();
+        d.assistedState.mockResolvedValue('active');
+        await vi.advanceTimersByTimeAsync(1_000);
+        expect(cloak.close).toHaveBeenCalledTimes(1);
+        expect(lines.join('\n')).toMatch(/leaves the seat/);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('retries a seat a crawler still holds for a few seconds, then gets CloakBrowser', async () => {
+      const cloak = fakeBrowser('assisted-cloak');
+      const { deps: d } = deps({ launch: async () => cloak });
+      d.cloak.launch
+        .mockImplementationOnce(async () => { throw new Error(SESSION_LIMIT); })
+        .mockImplementationOnce(async () => cloak);
+      const browser = await launchStealthOrChromium({ purpose: 'assisted', env: assistedEnv, deps: d, log: () => {} });
+      expect(browser).toBe(cloak);
+      expect(d.cloak.launch).toHaveBeenCalledTimes(2);
+    });
+
+    it('falls back to Chromium, never fails, when the crawler keeps the seat', async () => {
+      const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(SESSION_LIMIT); } });
+      const browser = await launchStealthOrChromium({ purpose: 'assisted', env: assistedEnv, deps: d, log: () => {} });
+      expect(browser).toBe(vanilla);
+      expect(d.cloak.launch).toHaveBeenCalledTimes(3); // 1 + 2 bounded retries
+      expect(browserEngine(browser).reason).toBe('session_in_use');
+    });
+
+    it('does not retry a refused license: the crawler cannot be the cause', async () => {
+      const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(INVALID); } });
+      const browser = await launchStealthOrChromium({ purpose: 'assisted', env: assistedEnv, deps: d, log: () => {} });
+      expect(browser).toBe(vanilla);
+      expect(d.cloak.launch).toHaveBeenCalledTimes(1);
+      expect(browserEngine(browser).reason).toBe('license_invalid');
+    });
+
+    it('launches only with the shared key, never logging it', async () => {
+      const { deps: d } = deps({ launch: async () => fakeBrowser('cloak') });
+      const lines: string[] = [];
+      await launchStealthOrChromium({ purpose: 'crawler', env: { ...env, CLOAKBROWSER_LICENSE_KEY_CRAWLER: 'cb_fedcba9876543210fedcba9876543210' }, deps: d, log: (l: string) => lines.push(l) });
+      expect(d.cloak.launch.mock.calls.map((call: any[]) => call[0].licenseKey)).toEqual([KEY]);
+      expect(lines.join('\n')).not.toContain(KEY);
+    });
+  });
+
   it('falls back to Chromium when the key\'s only seat is in use', async () => {
     const { deps: d, vanilla } = deps({ launch: async () => { throw new Error(SESSION_LIMIT); } });
     const lines: string[] = [];
@@ -127,7 +241,7 @@ describe('launchStealthOrChromium', () => {
     const cloak = fakeBrowser('cloak');
     let calls = 0;
     const { deps: d } = deps({ launch: async () => { calls += 1; if (calls === 1) throw new Error('error while loading shared libraries: libnss3.so'); return cloak; } });
-    const browser = await launchStealthOrChromium({ purpose: 'crawler', env: { STEALTH_BROWSER_CRAWLER: '1', CLOAKBROWSER_LICENSE_KEY_CRAWLER: KEY }, deps: d, log: () => {} });
+    const browser = await launchStealthOrChromium({ purpose: 'crawler', env, deps: d, log: () => {} });
     expect(browser).toBe(cloak);
     expect(d.ensureChromiumInstalled).toHaveBeenCalledTimes(1);
   });

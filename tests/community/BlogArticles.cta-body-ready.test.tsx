@@ -32,6 +32,9 @@ vi.mock('@/services/i18n', async (importOriginal) => ({
 vi.mock('@/services/router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/router')>()),
   preloadBlogData: vi.fn(async () => {}),
+  // The slug maps are not what these tests count: `resilientImport` calls here
+  // are the Swiss registry bootstrap only.
+  preloadSwissData: vi.fn(async () => {}),
 }));
 vi.mock('@/services/articlesOverlay', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/articlesOverlay')>()),

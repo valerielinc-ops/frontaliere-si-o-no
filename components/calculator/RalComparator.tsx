@@ -11,7 +11,8 @@ import { AD_SLOTS } from '@/services/adsenseSlots';
 import { Euro, ChevronDown, ChevronUp, Info, TrendingUp, TrendingDown, Minus, ArrowLeftRight, RefreshCw } from 'lucide-react';
 import { Analytics } from '@/services/analytics';
 import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS } from '@/constants';
-import { calculateProgressiveWorkDeduction, calculateIrpefGross, getTicinoTaxRate } from '@/services/calculationService';
+import { calculateEmployeeDeduction, calculateSpouseDeduction, calculateChildrenDeduction, calculateIrpefGross, getTicinoTaxRate } from '@/services/calculationService';
+import { lppCoordinatedSalaryCHF } from '@/services/pensionParameters';
 
 // ─── Italian INPS Contribution Rates 2026 ────────────────────────────────
 
@@ -19,7 +20,7 @@ const INPS_EMPLOYEE_RATE = 0.0919; // 9.19% carico dipendente
 const INPS_EMPLOYER_RATE = 0.2381; // 23.81% carico datore (not shown to user, but relevant for cost)
 const ADDIZIONALE_REGIONALE_AVG = 0.02; // ~2% media (varies by region)
 const ADDIZIONALE_COMUNALE_AVG = 0.008; // ~0.8% media
-// DETRAZIONI_LAVORO_DIPENDENTE: progressive per Art. 13 TUIR (via calculateProgressiveWorkDeduction)
+// DETRAZIONI_LAVORO_DIPENDENTE: progressive per Art. 13 TUIR (via calculateEmployeeDeduction)
 
 // ─── Swiss Rates (same as calculationService) ────────────────────────────
 
@@ -35,11 +36,10 @@ const LPP_RATES: Record<string, number> = {
 };
 
 // Ticino withholding tax — single source of truth: `getTicinoTaxRate` in
-// `services/calculationService.ts`. This file used to carry its own barème A/B
-// tables (14/12 calibration points vs the 20/16 of calculationService), which
-// diverged from the shared source by up to 0.85pt (barème A) / 3.7pt (barème
-// B) — same defect fixed for `PermitCompare` in #5375/#5895, same fix here
-// (issue #5374). `spouseWorks`/`children` are not modeled on the Swiss side of
+// `services/calculationService.ts`, che legge la tariffa ufficiale AFC 2026
+// (`services/withholdingTariffTi.ts`). This file used to carry its own barème
+// A/B tables (issue #5374, same defect fixed for `PermitCompare` in #5375/#5895).
+// `spouseWorks`/`children` are not modeled on the Swiss side of
 // this comparator (pre-existing behavior, unchanged): SINGLE maps to barème A,
 // MARRIED to barème B, same as before.
 export const getRalComparatorSwissTaxRate = (grossCHF: number, maritalStatus: string): number =>
@@ -68,11 +68,13 @@ function calculateItalianNet(ral: number, maritalStatus: string, children: numbe
  // IRPEF progressive
  const irpefGross = calculateIrpefGross(taxableIncome);
 
- // Progressive work deduction per Art. 13 TUIR
- let detrazioni = calculateProgressiveWorkDeduction(taxableIncome);
- // Children bonus (ANF/assegno unico not included — separate system)
- detrazioni += children * 950;
- if (maritalStatus === 'MARRIED') detrazioni += 690;
+ // Detrazioni: lavoro dipendente (art. 13, con +65 e ulteriore detrazione), coniuge
+ // a carico (art. 12 c.1 lett. a-b). Figli: la detrazione di 950 EUR spetta solo
+ // ai figli da 21 a 29 anni; il comparatore non chiede l'eta', quindi i figli sono
+ // minorenni e non danno detrazione (assegno unico: sistema separato, non incluso).
+ let detrazioni = calculateEmployeeDeduction(taxableIncome);
+ if (maritalStatus === 'MARRIED') detrazioni += calculateSpouseDeduction(taxableIncome);
+ detrazioni += calculateChildrenDeduction(taxableIncome, Array.from({ length: children }, () => 0));
 
  const irpefNet = Math.max(0, irpefGross - detrazioni);
  const addizionali = taxableIncome * (ADDIZIONALE_REGIONALE_AVG + ADDIZIONALE_COMUNALE_AVG);
@@ -117,7 +119,8 @@ function calculateSwissNet(grossCHF: number, ageGroup: string, maritalStatus: st
  const ac = Math.min(grossCHF, AC_SALARY_CAP_CHF) * AC_RATE;
  const laa = grossCHF * LAA_RATE;
  const ijm = grossCHF * IJM_RATE;
- const lpp = grossCHF * (LPP_RATES[ageGroup] || 0.05);
+ // LPP sul salario coordinato (minimo legale), come il motore principale.
+ const lpp = lppCoordinatedSalaryCHF(grossCHF) * (LPP_RATES[ageGroup] || 0.05);
  const totalSocial = avs + ac + laa + ijm + lpp;
 
  const taxRate = getRalComparatorSwissTaxRate(grossCHF, maritalStatus);

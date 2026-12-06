@@ -136,6 +136,17 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          echo "CORPUS_OWNER=$(node scripts/lib/corpus-identity.mjs owner)" >> "$GITHUB_ENV"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Fairness peer-queue read is skipped; the site follow-up drain remains active.'
+          fi
+
       - name: Verify dependency-free import closure
         run: node scripts/ci/check-dependency-free-import-closure.mjs
 
@@ -271,7 +282,7 @@ jobs:
           # UTC dopo il reset tipico (07:00Z osservato), se la coda del corpus
           # supera la soglia, QUESTO drainer non promuove e lascia la finestra
           # al peer. Solo qui: il corpus non ha (e non deve avere) queste env.
-          FAIRNESS_PEER_REPO: nanakokyobashi-rgb/frontaliere-articles
+          FAIRNESS_PEER_REPO: ${{ steps.corpus_pause.outputs.paused != 'true' && env.CORPUS_REPOSITORY || '' }}
           FAIRNESS_HOURS_UTC: '7'
           FAIRNESS_PEER_QUEUE_MIN: '10'
           # issue-fix usa Codex come provider primario e Claude come fallback.

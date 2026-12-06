@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bankslm",
-  "assembledAt": "2026-11-28T09:22:24.857Z",
-  "runId": "46129559843",
+  "assembledAt": "2026-12-05T21:51:08.472Z",
+  "runId": "47571554004",
   "jobs": [
     {
       "id": "bankslm-2f173056316e",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "consulente-clienti-privato-basato-sul-60-bank-slm-ag-munsingen",
         "en": "private-client-advisor-based-on-60-bank-slm-ag-munsingen",
-        "de": "privatkundenberater-in-basis-60-munsingen-bankslm-ch",
+        "de": "privatkundenberater-in-basis-60-bank-slm-ag-munsingen",
         "fr": "conseiller-client-prive-selon-60-bank-slm-ag-munsingen"
       },
       "company": "Bank SLM AG",
@@ -34,7 +34,7 @@
       "url": "https://karriere.bankslm.ch/jobs/7019430-privatkundenberater-in-basis-60",
       "source": "Bank SLM AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:22:15.256Z",
+      "crawledAt": "2026-12-05T21:51:03.657Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -67,7 +67,7 @@
           "privatkundenberater-in-basis-60-bank-slm-ag-munsingen"
         ],
         "de": [
-          "privatkundenberater-in-basis-60-bank-slm-ag-munsingen"
+          "privatkundenberater-in-basis-60-munsingen-bankslm-ch"
         ],
         "fr": [
           "privatkundenberater-in-basis-60-bank-slm-ag-munsingen"
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:22:15.256Z",
+      "validThrough": "2027-01-04T21:51:03.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -97,7 +97,7 @@
       "slugByLocale": {
         "it": "specialista-di-pianificazione-finanziaria-nei-clienti-pensioni-60-80-bank-slm-ag-munsingen",
         "en": "financial-planning-specialist-for-pension-clients-60-80-bank-slm-ag-munsingen",
-        "de": "finanzplanungsspezialist-in-vorsorgekunden-60-80-munsingen-bankslm-ch",
+        "de": "finanzplanungsspezialist-in-vorsorgekunden-60-80-bank-slm-ag-munsingen",
         "fr": "specialiste-de-la-planification-financiere-chez-les-beneficiaires-de-pensions-60-80-bank-slm-ag-munsingen"
       },
       "company": "Bank SLM AG",
@@ -122,7 +122,7 @@
       "url": "https://karriere.bankslm.ch/jobs/8690206-finanzplanungsspezialist-in-vorsorgekunden-60-80",
       "source": "Bank SLM AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:22:15.254Z",
+      "crawledAt": "2026-12-05T21:51:03.655Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -155,7 +155,7 @@
           "finanzplanungsspezialist-in-vorsorgekunden-60-80-bank-slm-ag-munsingen"
         ],
         "de": [
-          "finanzplanungsspezialist-in-vorsorgekunden-60-80-bank-slm-ag-munsingen"
+          "finanzplanungsspezialist-in-vorsorgekunden-60-80-munsingen-bankslm-ch"
         ],
         "fr": [
           "finanzplanungsspezialist-in-vorsorgekunden-60-80-bank-slm-ag-munsingen"
@@ -176,41 +176,41 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:22:15.254Z",
+      "validThrough": "2027-02-07T21:51:03.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "bankslm-f5eafef0ca66",
-      "slug": "impiegato-a-in-rischio-compliance-40-50-bank-slm-ag-munsingen",
+      "id": "bankslm-542e41d14776",
+      "slug": "impiegato-a-per-l-infrastruttura-80-100-bank-slm-ag-munsingen",
       "slugByLocale": {
-        "it": "impiegato-a-in-rischio-compliance-40-50-bank-slm-ag-munsingen",
-        "en": "risk-compliance-administrator-40-50-bank-slm-ag-munsingen",
-        "de": "sachbearbeiter-in-risiko-compliance-40-50-munsingen-bankslm-ch",
-        "fr": "personnel-en-matiere-de-risque-et-de-conformite-40-50-bank-slm-ag-munsingen"
+        "it": "impiegato-a-per-l-infrastruttura-80-100-bank-slm-ag-munsingen",
+        "en": "infrastructure-administrative-assistant-80-100-bank-slm-ag-munsingen",
+        "de": "sachbearbeiter-in-infrastruktur-80-100-munsingen-bankslm-ch",
+        "fr": "personnel-dans-les-infrastructures-80-100-bank-slm-ag-munsingen"
       },
       "company": "Bank SLM AG",
       "companyKey": "bankslm",
       "companyDomain": "karriere.bankslm.ch",
-      "title": "Sachbearbeiter: in Risiko & Compliance 40 - 50%",
+      "title": "Sachbearbeiter: in Infrastruktur 80-100%",
       "titleByLocale": {
-        "it": "Impiegato/a in Rischio & Compliance 40 - 50%",
-        "en": "Risk & Compliance Administrator 40 - 50%",
-        "de": "Sachbearbeiter: in Risiko & Compliance 40 - 50%",
-        "fr": "Personnel : en matière de risque et de conformité 40 - 50 %"
+        "it": "Impiegato/a per l’infrastruttura 80-100%",
+        "en": "Infrastructure administrative assistant 80-100%",
+        "de": "Sachbearbeiter: in Infrastruktur 80-100%",
+        "fr": "Personnel: dans les infrastructures 80-100 %"
       },
-      "description": "Das sind deine Hauptaufgaben:\n• Unterstützung der Leitung Risiko & Compliance im operativen Tagesgeschäft\n• Mitarbeit bei der Umsetzung regulatorischer und gesetzlicher Vorgaben\n• Durchführung und Dokumentation von Kontrollen\n• Unterstützung bei Meldungen an Behörden und Meldestellen\n• Pflege und Weiterentwicklung des internen Kontrollsystems\n• Unterstützung bei der Umsetzung, Überwachung und Weiterentwicklung des Risikomanagements und der Compliance-Prozesse\nDas wünschen wir uns von dir:\n• Kaufmännische Grundausbildung, idealerweise im Bankwesen\n• Weiterbildung und/oder Erfahrung im Bereich Risiko & Compliance\n• Freude an administrativen, organisatorischen und regulatorischen Aufgaben\n• Analytisches und vernetztes Denkvermögen\n• Selbstständige, strukturierte und exakte Arbeitsweise\n• Hohe Diskretion und ein verantwortungsvoller Umgang mit sensiblen Daten\nDas bieten wir dir:\nBei uns findest du ein persönliches Umfeld mit viel Freiraum, das du dank kurzer Entscheidungswege aktiv mitgestalten kannst. Du triffst auf lokal verankerte, motivierte und offene Mitarbeitende. Leistungswille, Teamarbeit und die nachhaltige Betreuung unserer Kundschaft stehen im Mittelpunkt. Zudem bieten wir moderne und attraktive Anstellungsbedingungen.\nSpricht dich diese Herausforderung an?\nDann bewirb dich via Karriereportal: Bank SLM. Hie zeut wär du bisch. – Bank SLM\nGerne gibt dir Bremiga Vadivelu, Leiterin Risiko und Compliance, unter bremiga.vadivelu@bankslm.ch oder telefonisch unter 031 700 10 92 weitere Auskünfte.\nWir freuen uns auf deine Bewerbung!",
+      "description": "Infrastruktur\n·\nMünsingen\nSachbearbeiter: in Infrastruktur 80-100%\nJetzt bewerben\nDas sind deine Hauptaufgaben:\n- Verantwortung für Gebäudemanagement und Technische Infrastruktur: Organisation des technischen und infrastrukturellen Gebäudebetriebs inkl. Planung und Überwachung von Wartungen, Inspektionen und Instandsetzungen unter Einhaltung gesetzlicher Vorgaben zu Brandschutz und Arbeitssicherheit\n- Planung und Umsetzung von Umzügen, Standortverlagerungen oder Flächenoptimierungen, Montage und Demontage von Möbeln und technischen Einrichtungen sowie Entwicklung und Einführung neuer Arbeitsplatzkonzepte\n- Verantwortung für die laufende Instandhaltung und Pflege der bankeigenen Liegenschaften\n- Durchführung von regelmässigen Kontroll- und Wartungsrundgängen im gesamten Gebäudebereich und Behebung kleinerer technischer Störungen und Reparaturen sowie Meldung und Dokumentation grösserer Schäden\n- Leitung und Koordination von Bauprojekten: Neubau, Umbau und Sanierungen / Renovationsarbeiten\n- Verantwortung fürs Sicherheitsmanagement: Organisation und Überwachung von Zutrittskontrollen, Alarmanlagen und Videoüberwachung\nDas wünschen wir uns von dir:\n- Ausbildung als Fachperson Betriebsunterhalt EFZ / Elektriker EFZ oder handwerkliche Grundausbildung mit Weiterbildung als Hauswart / Haustechnik / Facility Management\n- Erfahrung in der Leitung von Bauprojekten\n- Kooperations- und Schnittstellenkompetenzen\nDas bieten wir dir:\nBei uns findest du ein familiäres Umfeld mit viel Freiraum, dass du durch kurze Entscheidungswege aktiv beeinflussen kannst. Du triffst bei uns auf lokal verankerte, motivierte und offene Mitarbeitende. Dabei stehen Leistungswille, Teamarbeit und die nachhaltige Betreuung unserer Kundschaft im Vordergrund. Unsere Anstellungsbedingungen sind modern und attraktiv.\nSpricht dich diese Herausforderung an?\nDann sende deine Bewerbungsunterlagen an: Bank SLM. Hie zeut wär du bisch. - Bank SLM\nGerne gibt dir Thomas Spycher, Leiter Finanzen und Services, thomas.spycher@bankslm.ch, Tel. 031 700 10 22 weitere Auskünfte.\nWir freuen uns auf deine Bewerbung!\nAbteilung\nInfrastruktur\nRolle\nMitarbeiter:in Infrastruktur\nStandort\nMünsingen\nÜber Bank SLM\nDie Bank SLM ist stark mit der Region verbunden und verwurzelt. Die Kenntnisse der regionalen Gegebenheiten nutzt sie zugunsten der Kundschaft, denn die Region und ihre Menschen liegen ihr am Herzen. Auch deshalb engagiert sich die Bank SLM als Sponsorin von kulturellen und sportlichen Vereinen und Anlässen im ganzen Einzugsgebiet.\nDie Bank SLM zeichnet sich durch eine gradlinige, der Ethik verpflichtete und auf den Menschen bezogene Geschäftspolitik sowie moderne und überblickbare Strukturen aus. Ein ausgereiftes und umfassendes Produkteangebot, abgestimmt auf die Bedürfnisse der Kundschaft, sowie die Fach- und Entscheidungskompetenz vor Ort, haben sie zum Marktleader in der Region gemacht.\nGegründet\n1870\nMitarbeitende\n80\nJetzt bewerben\nInfrastruktur\n·\nMünsingen\nSachbearbeiter: in Infrastruktur 80-100%\nLaden des Bewerbungsformulars\nModal schließen",
       "descriptionByLocale": {
-        "it": "Questi sono i vostri compiti principali:\n• Sostegno alla gestione del rischio e della conformità nelle operazioni quotidiane\n• Cooperazione nell'attuazione dei requisiti normativi e giuridici\n• Attuazione e documentazione dei controlli\n• Assistenza per la segnalazione alle autorità e alle hotline\n• Manutenzione e sviluppo del sistema di controllo interno\n• Supporto per l'implementazione, il monitoraggio e l'ulteriore sviluppo dei processi di gestione e conformità dei rischi\nQuesto è ciò che vogliamo da voi:\n• Istruzione commerciale di base, idealmente nel settore bancario\n• Ulteriore istruzione e/o esperienza nel rischio e nella conformità\n• Godere di attività amministrative, organizzative e regolamentari\n• pensiero analitico e in rete\n• Metodo di lavoro indipendente, strutturato ed esatto\n• Alta discrezione e gestione responsabile dei dati sensibili\nQuesto è ciò che vi offriamo:\nCon noi troverai un ambiente personale con molta libertà, che puoi plasmare attivamente grazie a brevi percorsi decisionali. Vi incontrerete dipendenti locali ancorati, motivati e aperti. Le prestazioni, il lavoro di squadra e il supporto sostenibile dei nostri clienti sono al centro. Offriamo anche condizioni di lavoro moderne e attraenti.\nQuesta sfida ti attrae?\nQuindi applicare tramite il portale di carriera: Bank SLM. Ciao, ti saresti presentato. - Banca SLM\nBremiga Vadivelu, Head of Risk and Compliance, è lieta di fornirvi ulteriori informazioni a bremiga.vadivelu@bankslm.ch o per telefono al 031 700 10 92.\nAttendiamo con ansia la vostra applicazione!",
-        "en": "These are your main tasks:\n• Support of the Management of Risk & Compliance in day-to-day operations\n• Cooperation in the implementation of regulatory and legal requirements\n• Implementation and documentation of controls\n• Assistance in reporting to authorities and hotlines\n• Maintenance and further development of the internal control system\n• Support in the implementation, monitoring and further development of risk management and compliance processes\nThis is what we want from you:\n• Basic commercial education, ideally in banking\n• Further education and/or experience in risk & compliance\n• Enjoy administrative, organizational and regulatory tasks\n• Analytical and networked thinking\n• Independent, structured and exact working method\n• High discretion and a responsible handling of sensitive data\nThis is what we offer you:\nWith us you will find a personal environment with a lot of freedom, which you can actively shape thanks to short decision paths. You will meet locally anchored, motivated and open employees. Performance, teamwork and the sustainable support of our customers are the focus. We also offer modern and attractive employment conditions.\nDoes this challenge appeal to you?\nThen apply via career portal: Bank SLM. Hie, you'd show up. - Bank SLM\nBremiga Vadivelu, Head of Risk and Compliance, is happy to provide you with further information at bremiga.vadivelu@bankslm.ch or by telephone at 031 700 10 92.\nWe look forward to your application!",
-        "de": "Das sind deine Hauptaufgaben:\n• Unterstützung der Leitung Risiko & Compliance im operativen Tagesgeschäft\n• Mitarbeit bei der Umsetzung regulatorischer und gesetzlicher Vorgaben\n• Durchführung und Dokumentation von Kontrollen\n• Unterstützung bei Meldungen an Behörden und Meldestellen\n• Pflege und Weiterentwicklung des internen Kontrollsystems\n• Unterstützung bei der Umsetzung, Überwachung und Weiterentwicklung des Risikomanagements und der Compliance-Prozesse\nDas wünschen wir uns von dir:\n• Kaufmännische Grundausbildung, idealerweise im Bankwesen\n• Weiterbildung und/oder Erfahrung im Bereich Risiko & Compliance\n• Freude an administrativen, organisatorischen und regulatorischen Aufgaben\n• Analytisches und vernetztes Denkvermögen\n• Selbstständige, strukturierte und exakte Arbeitsweise\n• Hohe Diskretion und ein verantwortungsvoller Umgang mit sensiblen Daten\nDas bieten wir dir:\nBei uns findest du ein persönliches Umfeld mit viel Freiraum, das du dank kurzer Entscheidungswege aktiv mitgestalten kannst. Du triffst auf lokal verankerte, motivierte und offene Mitarbeitende. Leistungswille, Teamarbeit und die nachhaltige Betreuung unserer Kundschaft stehen im Mittelpunkt. Zudem bieten wir moderne und attraktive Anstellungsbedingungen.\nSpricht dich diese Herausforderung an?\nDann bewirb dich via Karriereportal: Bank SLM. Hie zeut wär du bisch. – Bank SLM\nGerne gibt dir Bremiga Vadivelu, Leiterin Risiko und Compliance, unter bremiga.vadivelu@bankslm.ch oder telefonisch unter 031 700 10 92 weitere Auskünfte.\nWir freuen uns auf deine Bewerbung!",
-        "fr": "Voici vos principales tâches :\n• Appui à la gestion des risques et de la conformité dans les opérations quotidiennes\n• Coopération dans la mise en œuvre des exigences réglementaires et juridiques\n• Mise en œuvre et documentation des contrôles\n• Assistance aux autorités et aux lignes téléphoniques directes\n• Entretien et développement du système de contrôle interne\n• Appui à la mise en œuvre, au suivi et au développement des processus de gestion des risques et de conformité\nC'est ce que nous voulons de vous :\n• Enseignement commercial de base, idéalement dans le secteur bancaire\n• Formation continue et/ou expérience en matière de risque et de conformité\n• Profitez des tâches administratives, organisationnelles et réglementaires\n• Analyse et réflexion en réseau\n• Méthode de travail indépendante, structurée et exacte\n• Haute discrétion et traitement responsable des données sensibles\nVoici ce que nous vous proposons :\nAvec nous vous trouverez un environnement personnel avec beaucoup de liberté, que vous pouvez façonner activement grâce à de courts chemins de décision. Vous rencontrerez des employés locaux, motivés et ouverts. La performance, le travail d'équipe et le soutien durable de nos clients sont au centre des préoccupations. Nous offrons également des conditions d'emploi modernes et attrayantes.\nEst-ce que cette contestation vous plaît ?\nPuis postuler via le portail carrière: Bank SLM. Bonjour, tu viendrais. - Banque SLM\nBremiga Vadivelu, responsable des risques et de la conformité, est heureuse de vous fournir de plus amples informations à l'adresse bremiga.vadivelu@bankslm.ch ou par téléphone au 031 700 10 92.\nNous attendons avec impatience votre candidature!"
+        "it": "Infrastrutture\n·\nMünsingen\nPersonale: in Infrastrutture 80-100 %\nApplicare ora\nQuesti sono i vostri compiti principali:\n- Responsabilità per la gestione degli edifici e delle infrastrutture tecniche: organizzazione delle operazioni di costruzione tecnica e infrastrutturale incl. Pianificazione e monitoraggio della manutenzione, delle ispezioni e delle riparazioni nel rispetto dei requisiti legali per la protezione antincendio e la sicurezza sul lavoro\n- Pianificazione e realizzazione di delocalizzazioni, ricollocazioni o ottimizzazione delle aree, assemblaggio e smontaggio di mobili e strutture tecniche, sviluppo e introduzione di nuovi concetti di lavoro\n- Responsabilità per la manutenzione e la manutenzione in corso delle proprietà bancarie\n- Eseguire regolarmente visite di ispezione e manutenzione in tutta l'area dell'edificio e riparare guasti tecnici minori e riparazioni, nonché segnalare e documentare gravi danni\n- Gestione e coordinamento dei progetti di costruzione: nuovi lavori di costruzione, ristrutturazione e ristrutturazione\n- Responsabilità per la gestione della sicurezza: organizzazione e monitoraggio dei controlli di accesso, sistemi di allarme e videosorveglianza\nQuesto è ciò che vogliamo da voi:\n- Formazione come specialista Manutenzione operativa EFZ / Electrician EFZ o formazione artigianale di base con ulteriore formazione come portiere / Tecnologia di costruzione / Gestione delle strutture\n- Esperienza nella gestione dei progetti di costruzione\n- Competenze di cooperazione e di interfaccia\nQuesto è ciò che vi offriamo:\nCon noi troverete un ambiente familiare con molta libertà che si può influenzare attivamente attraverso brevi processi decisionali. Vi incontrerete dipendenti locali ancorati, motivati e aperti. Il focus è sulle prestazioni, il lavoro di squadra e il supporto sostenibile dei nostri clienti. Le nostre condizioni di lavoro sono moderne e attraenti.\nQuesta sfida ti attrae?\nQuindi inviare i documenti di richiesta a: Banca SLM. Ciao, ti saresti presentato. - Banca SLM\nThomas Spycher, Head of Finance and Services, thomas.spycher@bankslm.ch, Tel. 031 700 10 22 sarà lieto di fornirvi ulteriori informazioni.\nAttendiamo con ansia la vostra applicazione!\nDivisione\nInfrastrutture\nRole\nDipendenti: in infrastrutture\nLocation\nMünsingen\nInformazioni su Bank SLM\nBank SLM è fortemente collegata e radicata nella regione. Usa la conoscenza delle condizioni regionali a beneficio della clientela, perché la regione e il suo popolo sono vicini al suo cuore. Anche per questo, Bank SLM si impegna a sponsorizzare club e eventi culturali e sportivi in tutta la zona di cattura.\nBank SLM è caratterizzata da una politica aziendale diretta, etica e umana, nonché da strutture moderne e gestibili. Una gamma sofisticata e completa di prodotti, adattati alle esigenze del cliente e alle competenze specialistiche e decisionali in loco, li ha resi leader di mercato nella regione.\nTrovato\n1870\nPersonale\n80\nApplicare ora\nInfrastrutture\n·\nMünsingen\nPersonale: in Infrastrutture 80-100 %\nCaricamento del modulo di domanda\nChiudere il modal",
+        "en": "Infrastructure\n·\nMünsingen\nPersonnel: in Infrastructure 80-100 %\nApply now\nThese are your main tasks:\n- Responsibility for building management and technical infrastructure: organisation of technical and infrastructural building operations incl. Planning and monitoring of maintenance, inspections and repairs in compliance with legal requirements for fire protection and occupational safety\n- Planning and implementation of relocations, relocations or area optimisation, assembly and dismantling of furniture and technical facilities, and development and introduction of new workplace concepts\n- Responsibility for the ongoing maintenance and maintenance of the bank-owned properties\n- Perform regular inspection and maintenance tours throughout the building area and repair minor technical failures and repairs as well as report and document major damages\n- Management and coordination of construction projects: new construction, renovation and renovation work\n- Responsibility for security management: organisation and monitoring of access controls, alarm systems and video surveillance\nThis is what we want from you:\n- Training as a specialist Operational maintenance EFZ / Electrician EFZ or basic craft training with further training as a housekeeper / Building technology / Facility Management\n- Experience in managing construction projects\n- Cooperation and interface competencies\nThis is what we offer you:\nWith us you will find a family environment with a lot of freedom that you can actively influence through short decision-making processes. You will meet locally anchored, motivated and open employees. The focus is on performance, teamwork and the sustainable support of our customers. Our employment conditions are modern and attractive.\nDoes this challenge appeal to you?\nThen send your application documents to: Bank SLM. Hie, you'd show up. - Bank SLM\nThomas Spycher, Head of Finance and Services, thomas.spycher@bankslm.ch, Tel. 031 700 10 22 will be happy to provide you with further information.\nWe look forward to your application!\nDivision\nInfrastructure\nRole\nEmployees: in Infrastructure\nLocation\nMünsingen\nAbout Bank SLM\nBank SLM is strongly connected and rooted in the region. She uses the knowledge of the regional conditions for the benefit of the clientele, because the region and its people are close to her heart. For this reason too, Bank SLM is committed to sponsoring cultural and sporting clubs and events throughout the catchment area.\nBank SLM is characterised by a straightforward, ethical and human-related business policy as well as modern and manageable structures. A sophisticated and comprehensive range of products, tailored to the needs of the customer as well as the specialist and decision-making competence on site, have made them market leaders in the region.\nFounded\n1870\nStaff\n80\nApply now\nInfrastructure\n·\nMünsingen\nPersonnel: in Infrastructure 80-100 %\nLoading of the application form\nClose the modal",
+        "de": "Infrastruktur\n·\nMünsingen\nSachbearbeiter: in Infrastruktur 80-100%\nJetzt bewerben\nDas sind deine Hauptaufgaben:\n- Verantwortung für Gebäudemanagement und Technische Infrastruktur: Organisation des technischen und infrastrukturellen Gebäudebetriebs inkl. Planung und Überwachung von Wartungen, Inspektionen und Instandsetzungen unter Einhaltung gesetzlicher Vorgaben zu Brandschutz und Arbeitssicherheit\n- Planung und Umsetzung von Umzügen, Standortverlagerungen oder Flächenoptimierungen, Montage und Demontage von Möbeln und technischen Einrichtungen sowie Entwicklung und Einführung neuer Arbeitsplatzkonzepte\n- Verantwortung für die laufende Instandhaltung und Pflege der bankeigenen Liegenschaften\n- Durchführung von regelmässigen Kontroll- und Wartungsrundgängen im gesamten Gebäudebereich und Behebung kleinerer technischer Störungen und Reparaturen sowie Meldung und Dokumentation grösserer Schäden\n- Leitung und Koordination von Bauprojekten: Neubau, Umbau und Sanierungen / Renovationsarbeiten\n- Verantwortung fürs Sicherheitsmanagement: Organisation und Überwachung von Zutrittskontrollen, Alarmanlagen und Videoüberwachung\nDas wünschen wir uns von dir:\n- Ausbildung als Fachperson Betriebsunterhalt EFZ / Elektriker EFZ oder handwerkliche Grundausbildung mit Weiterbildung als Hauswart / Haustechnik / Facility Management\n- Erfahrung in der Leitung von Bauprojekten\n- Kooperations- und Schnittstellenkompetenzen\nDas bieten wir dir:\nBei uns findest du ein familiäres Umfeld mit viel Freiraum, dass du durch kurze Entscheidungswege aktiv beeinflussen kannst. Du triffst bei uns auf lokal verankerte, motivierte und offene Mitarbeitende. Dabei stehen Leistungswille, Teamarbeit und die nachhaltige Betreuung unserer Kundschaft im Vordergrund. Unsere Anstellungsbedingungen sind modern und attraktiv.\nSpricht dich diese Herausforderung an?\nDann sende deine Bewerbungsunterlagen an: Bank SLM. Hie zeut wär du bisch. - Bank SLM\nGerne gibt dir Thomas Spycher, Leiter Finanzen und Services, thomas.spycher@bankslm.ch, Tel. 031 700 10 22 weitere Auskünfte.\nWir freuen uns auf deine Bewerbung!\nAbteilung\nInfrastruktur\nRolle\nMitarbeiter:in Infrastruktur\nStandort\nMünsingen\nÜber Bank SLM\nDie Bank SLM ist stark mit der Region verbunden und verwurzelt. Die Kenntnisse der regionalen Gegebenheiten nutzt sie zugunsten der Kundschaft, denn die Region und ihre Menschen liegen ihr am Herzen. Auch deshalb engagiert sich die Bank SLM als Sponsorin von kulturellen und sportlichen Vereinen und Anlässen im ganzen Einzugsgebiet.\nDie Bank SLM zeichnet sich durch eine gradlinige, der Ethik verpflichtete und auf den Menschen bezogene Geschäftspolitik sowie moderne und überblickbare Strukturen aus. Ein ausgereiftes und umfassendes Produkteangebot, abgestimmt auf die Bedürfnisse der Kundschaft, sowie die Fach- und Entscheidungskompetenz vor Ort, haben sie zum Marktleader in der Region gemacht.\nGegründet\n1870\nMitarbeitende\n80\nJetzt bewerben\nInfrastruktur\n·\nMünsingen\nSachbearbeiter: in Infrastruktur 80-100%\nLaden des Bewerbungsformulars\nModal schließen",
+        "fr": "Infrastructure\n·\nMünsingen\nPersonnel: dans les infrastructures 80-100 %\nAppliquer maintenant\nVoici vos principales tâches :\n- Responsabilité de la gestion des bâtiments et de l'infrastructure technique: organisation des opérations de construction technique et d'infrastructure Planification et surveillance de l'entretien, des inspections et des réparations conformément aux exigences légales en matière de protection contre l'incendie et de sécurité au travail\n- Planification et mise en œuvre des délocalisations, des délocalisations ou de l'optimisation de la zone, montage et démontage du mobilier et des installations techniques, et élaboration et introduction de nouveaux concepts de lieu de travail\n- Responsabilité de l'entretien et de l'entretien continus des biens appartenant à la banque\n- Effectuer régulièrement des visites d'inspection et d'entretien dans toute la zone du bâtiment et réparer les défaillances et réparations techniques mineures, ainsi que signaler et documenter les dommages importants\n- Gestion et coordination des projets de construction: travaux de construction, de rénovation et de rénovation\n- Responsabilité de la gestion de la sécurité: organisation et surveillance des contrôles d'accès, des systèmes d'alarme et de la vidéosurveillance\nC'est ce que nous voulons de vous :\n- Formation en tant que spécialiste de la maintenance opérationnelle EFZ / EFZ électricien ou formation artisanale de base avec une formation continue en tant que femme de ménage / Technologie du bâtiment / Gestion des installations\n- Expérience dans la gestion de projets de construction\n- Compétences de coopération et d'interface\nVoici ce que nous vous proposons :\nAvec nous, vous trouverez un environnement familial avec beaucoup de liberté que vous pouvez influencer activement par de courts processus de décision. Vous rencontrerez des employés locaux, motivés et ouverts. L'accent est mis sur la performance, le travail d'équipe et le soutien durable de nos clients. Nos conditions d'emploi sont modernes et attrayantes.\nEst-ce que cette contestation vous plaît ?\nEnvoyez ensuite vos documents de candidature à: Bank SLM. Bonjour, tu viendrais. - Banque SLM\nThomas Spycher, responsable des finances et des services, thomas.spycher@bankslm.ch, tél. 031 700 10 22, sera heureux de vous fournir de plus amples informations.\nNous attendons avec impatience votre candidature!\nDivision\nInfrastructure\nRôle\nEmployés: dans Infrastructure\nLieu\nMünsingen\nÀ propos de Bank SLM\nBank SLM est fortement connectée et enracinée dans la région. Elle utilise la connaissance des conditions régionales au profit de la clientèle, car la région et ses habitants sont proches de son cœur. Pour cette raison également, Bank SLM s'engage à parrainer des clubs culturels et sportifs et des événements dans l'ensemble du bassin versant.\nBank SLM se caractérise par une politique commerciale simple, éthique et humaine, ainsi que par des structures modernes et gérables. Une gamme de produits sophistiqués et complets, adaptés aux besoins des clients ainsi qu'aux compétences de spécialistes et de décision sur place, en ont fait des leaders du marché dans la région.\nFondée\n1870\nPersonnel\n80\nAppliquer maintenant\nInfrastructure\n·\nMünsingen\nPersonnel: dans les infrastructures 80-100 %\nChargement du formulaire de demande\nFermer le modal"
       },
       "location": "Münsingen",
       "canton": "BE",
-      "url": "https://karriere.bankslm.ch/jobs/8690578-sachbearbeiter-in-risiko-compliance-40-50",
+      "url": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
       "source": "Bank SLM AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:22:15.252Z",
+      "crawledAt": "2026-12-05T21:51:03.654Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -224,47 +224,44 @@
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-09T13:43:45+01:00",
-      "postedDate": "2026-11-09T13:43:45+01:00",
+      "datePosted": "2026-12-04T13:51:33+01:00",
+      "postedDate": "2026-12-04T13:51:33+01:00",
       "postingDateSource": "reported",
-      "applyUrl": "https://karriere.bankslm.ch/jobs/8690578-sachbearbeiter-in-risiko-compliance-40-50",
+      "applyUrl": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "sachbearbeiter-in-risiko-compliance-40-50-munsingen-bankslm-ch",
-        "sachbearbeiter-in-risiko-compliance-40-50-bank-slm-ag-munsingen"
+        "sachbearbeiter-in-infrastruktur-80-100-munsingen-bankslm-ch",
+        "sachbearbeiter-in-infrastruktur-80-100-bank-slm-ag-munsingen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-risiko-compliance-40-50-munsingen-bankslm-ch",
-          "sachbearbeiter-in-risiko-compliance-40-50-bank-slm-ag-munsingen"
+          "sachbearbeiter-in-infrastruktur-80-100-munsingen-bankslm-ch",
+          "sachbearbeiter-in-infrastruktur-80-100-bank-slm-ag-munsingen"
         ],
         "en": [
-          "sachbearbeiter-in-risiko-compliance-40-50-bank-slm-ag-munsingen"
-        ],
-        "de": [
-          "sachbearbeiter-in-risiko-compliance-40-50-bank-slm-ag-munsingen"
+          "sachbearbeiter-in-infrastruktur-80-100-bank-slm-ag-munsingen"
         ],
         "fr": [
-          "sachbearbeiter-in-risiko-compliance-40-50-bank-slm-ag-munsingen"
+          "sachbearbeiter-in-infrastruktur-80-100-bank-slm-ag-munsingen"
         ]
       },
-      "firstSeenAt": "2026-11-15T09:26:33.332Z",
-      "salaryMin": 34300,
-      "salaryMax": 52000,
+      "firstSeenAt": "2026-12-04T21:27:35.002Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 34300,
-          "maxValue": 52000,
+          "minValue": 68500,
+          "maxValue": 104000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T09:22:15.252Z",
+      "validThrough": "2027-03-04T21:51:03.654Z",
       "validThroughSource": "last-observed-window"
     }
   ]

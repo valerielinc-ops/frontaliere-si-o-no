@@ -74,7 +74,8 @@ const cardsFor = (source: string): string => {
     locale: 'it',
     sectionSlug: 'articoli-frontaliere',
     localePrefix: '',
-    resolveSlug: () => undefined,
+    // The card needs a slug (an article without one has no page and no card).
+    resolveSlug: (id) => id,
     resolveMeta: () => null,
   });
 };

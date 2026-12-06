@@ -4,7 +4,7 @@
   "detailRejected": 0,
   "key": "locarno-film-festival",
   "label": "Locarno Film Festival",
-  "generatedAt": "2026-11-28T09:47:16.115Z",
+  "generatedAt": "2026-12-05T22:19:26.587Z",
   "total": 0,
   "discovered": 0,
   "parsed": 0,
@@ -33,7 +33,7 @@
       "browser"
     ],
     "fetchOutcome": "anti_bot_block",
-    "fetchDetail": "https://www.locarnofestival.ch/it/about/organization/work-with-us.html: title=\"Locarno Film Festival · Lavora con noi\", links=113, bytes=100241"
+    "fetchDetail": "https://www.locarnofestival.ch/it/about/organization/work-with-us.html: title=\"Forbidden\", links=0, bytes=2934"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -49,5 +49,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "4d2131802d23df25be2e54564977613fa1840a64"
+  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
 }

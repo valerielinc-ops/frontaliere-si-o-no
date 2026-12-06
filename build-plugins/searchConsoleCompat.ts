@@ -1,6 +1,6 @@
 import { LEGACY_LUGANO_COMPETITION_REDIRECTS } from './shared/legacyLuganoCompetitionRedirects';
 import { isEmittedEventArchivePath } from './shared/eventArchiveCompat';
-import { resolveCantonSection, AGGREGATE_KEY, type CantonLocale } from './shared/cantonSection';
+import { resolveCantonSection, ALL_CANTON_CODES, AGGREGATE_KEY, type CantonLocale } from './shared/cantonSection';
 import {
  LEGACY_GERMAN_SECTION_ALIASES,
  resolveLegacyGermanSectionPath,
@@ -46,6 +46,7 @@ import { isFrenchBorderMunicipalityPath } from './frenchBorderMunicipalityData';
 import { isGermanBorderMunicipalityPath } from './germanBorderMunicipalityData';
 import { isLiechtensteinBorderMunicipalityPath } from './liechtensteinBorderMunicipalityData';
 import { isAustrianBorderMunicipalityPath } from './austrianBorderMunicipalityData';
+import { EXPIRED_ARCHIVE_OTHER_CANTON, isExpiredArchiveGuaranteedPath } from './shared/expiredArchiveIndex';
 import { isBorderMunicipalityPath, isBorderMunicipalityHubPath } from './borderMunicipalityData';
 import { isBorderWaitPath } from './borderWaitData';
 import { SECTION_LEGACY_TI } from './shared/cantonSection';
@@ -382,6 +383,12 @@ const SECTION_FALLBACKS: Array<{ pattern: RegExp; canonical: string; locale: Sup
  { pattern: /^\/en\/lavoro\//, canonical: '/en/find-jobs-ticino/', locale: 'en' },
 ];
 
+/** Canton URL keys of the expired-jobs archive bridge domain (precomputed once). */
+const EXPIRED_ARCHIVE_CANTON_KEYS: ReadonlySet<string> = new Set([
+  ...ALL_CANTON_CODES.map((code) => code.toLowerCase()),
+  EXPIRED_ARCHIVE_OTHER_CANTON,
+]);
+
 export type SearchConsoleCompatKind = 'search' | 'expired-job' | 'company' | 'legacy' | 'canton-moved';
 
 export interface SearchConsoleCompatResolution {
@@ -550,6 +557,10 @@ export const SEARCH_COMBO_SEGMENT_PATTERN = /\/(ricerca|search|suche|recherche)-
 // to SEARCH_CLUSTER_301_MAP, then the canton-aware JOB_BOARD_SECTION_COMPAT_PATTERN
 // listing-root fallback) — the bridge itself is additionally always-live
 // (200 OK), so it never reaches this resolver in the first place.
+// Legacy/mistyped Italian name of the weekly-employers section (see the
+// resolver branch that consumes it). Compiled once at module load.
+const WEEKLY_EMPLOYERS_SECTION_ALIAS_PATTERN = /^\/aziende-assumono(?:\/(.+))?$/;
+
 // Event-detail leaves that are not represented by the permanent event archive
 // (for example an old route from before route history was persisted, or a
 // rescheduled/cancelled source record that never reached a crawl). Capture
@@ -860,6 +871,20 @@ export function resolveSearchConsoleCompatTarget(
  };
  }
 
+ // Expired-jobs archive (expiredArchiveIndexPlugin.ts, BFS-1): the index and
+ // the first page of every canton x month group of the window exist at every
+ // build, as a full page or a noindex,follow bridge, so a stale-snapshot 404
+ // on that shape has a live target at the SAME path. `page-N` is not in the
+ // domain: the last page of a group can legitimately disappear. The canton set
+ // is precomputed at module load (EXPIRED_ARCHIVE_CANTON_KEYS), never per call.
+ if (isExpiredArchiveGuaranteedPath(path, EXPIRED_ARCHIVE_CANTON_KEYS)) {
+ return {
+ canonicalPath: ensureTrailingSlash(path),
+ kind: 'legacy',
+ locale,
+ };
+ }
+
  // Per-municipality ITALIAN border pages (borderMunicipalityPagesPlugin.ts) —
  // the largest of the five families and, until now, the only one without a
  // self-map. Its URLs matched the SECTION_FALLBACKS entries below
@@ -1051,6 +1076,25 @@ export function resolveSearchConsoleCompatTarget(
  canonicalPath: `${prefix}/${urlSection}/`.replace(/\/+/g, '/'),
  kind: 'expired-job',
  locale,
+ };
+ }
+
+ // `/aziende-assumono/…` is a section-name alias of the Italian company-hub
+ // section (`/aziende-che-assumono/…`): Google indexed and clicked
+ // `/aziende-assumono/ticino/settimana-corrente/` although the section was
+ // never emitted under that name, so no SECTION_FALLBACKS entry matched and the
+ // path stayed unresolvable. Keep the tail: the same city/week leaf usually
+ // exists under the real section, and the consuming plugins gap-fill to
+ // `fallbackPath` (the hub root) when it does not.
+ const weeklyAliasMatch = WEEKLY_EMPLOYERS_SECTION_ALIAS_PATTERN.exec(path);
+ if (weeklyAliasMatch && !sourceBackedOnly) {
+ return {
+ canonicalPath: weeklyAliasMatch[1]
+ ? `/${WEEKLY_EMPLOYERS_SECTION.it}/${weeklyAliasMatch[1]}/`
+ : `/${WEEKLY_EMPLOYERS_SECTION.it}/`,
+ kind: 'legacy',
+ locale: 'it',
+ fallbackPath: `/${WEEKLY_EMPLOYERS_SECTION.it}/`,
  };
  }
 

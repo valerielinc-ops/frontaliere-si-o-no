@@ -11,7 +11,7 @@
     "https://jobs.thelivingcircle.ch/#jobs"
   ],
   "notes": "Dedicated The Living Circle crawler uses the public Softgarden jobs.feed.json feed and keeps vacancies anywhere in Switzerland.",
-  "updatedAt": "2026-11-28T09:13:34.596Z",
+  "updatedAt": "2026-12-05T21:39:11.004Z",
   "seedMetaByUrl": {
     "https://jobs.thelivingcircle.ch/jobs/66625183/Demi-Chef-de-Partie-Restaurant-Buech-80-100-all-genders-/": {
       "location": "Zürich",
@@ -61,14 +61,6 @@
       "postedDate": "2026-09-29T14:36:18.420+02:00",
       "postingDateSource": "reported"
     },
-    "https://jobs.thelivingcircle.ch/jobs/67757892/Commis-de-Rang---So%C3%AF-28-by-Stefan-Heilemann-80-100-all-genders-/": {
-      "location": "Zürich",
-      "canton": "ZH",
-      "company": "The Living Circle",
-      "datePosted": "2026-09-29T14:40:28.192+02:00",
-      "postedDate": "2026-09-29T14:40:28.192+02:00",
-      "postingDateSource": "reported"
-    },
     "https://jobs.thelivingcircle.ch/jobs/67764052/Senior-Techniker-SIBE-100-all-genders-/": {
       "location": "Zürich",
       "canton": "ZH",
@@ -93,30 +85,6 @@
       "postedDate": "2026-10-28T09:22:39.751+01:00",
       "postingDateSource": "reported"
     },
-    "https://jobs.thelivingcircle.ch/jobs/68583292/Praktikum-F-B-Allrounder-100-all-genders-/": {
-      "location": "Zürich",
-      "canton": "ZH",
-      "company": "The Living Circle",
-      "datePosted": "2026-11-05T15:32:50.254+01:00",
-      "postedDate": "2026-11-05T15:32:50.254+01:00",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.thelivingcircle.ch/jobs/68591442/Praktikant-Front-Office-100-all-genders-/": {
-      "location": "Zürich",
-      "canton": "ZH",
-      "company": "The Living Circle",
-      "datePosted": "2026-11-06T08:59:06.792+01:00",
-      "postedDate": "2026-11-06T08:59:06.792+01:00",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.thelivingcircle.ch/jobs/68621013/Front-Office-Manager-80-100-all-genders-/": {
-      "location": "Thalwil",
-      "canton": "ZH",
-      "company": "The Living Circle",
-      "datePosted": "2026-11-09T09:42:54.045+01:00",
-      "postedDate": "2026-11-09T09:42:54.045+01:00",
-      "postingDateSource": "reported"
-    },
     "https://jobs.thelivingcircle.ch/jobs/68624818/Kaderpraktikum-HR-Operations-Betriebsassistenz-100-all-genders-/": {
       "location": "Grindelwald",
       "canton": "BE",
@@ -131,14 +99,6 @@
       "company": "The Living Circle",
       "datePosted": "2026-11-13T15:57:36.473+01:00",
       "postedDate": "2026-11-13T15:57:36.473+01:00",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.thelivingcircle.ch/jobs/68767090/Chef-de-Partie-Restaurant-Buech-80-100-all-genders-/": {
-      "location": "Zürich",
-      "canton": "ZH",
-      "company": "The Living Circle",
-      "datePosted": "2026-11-16T15:09:10.432+01:00",
-      "postedDate": "2026-11-16T15:09:10.432+01:00",
       "postingDateSource": "reported"
     },
     "https://jobs.thelivingcircle.ch/jobs/68840985/Chef-de-Rang-Bankett-Roomservice-80-100-all-genders-/": {
@@ -179,6 +139,78 @@
       "company": "The Living Circle",
       "datePosted": "2026-11-25T09:50:08.486+01:00",
       "postedDate": "2026-11-25T09:50:08.486+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69105297/F-B-Manager-80-100-all-genders-/": {
+      "location": "Zürich",
+      "canton": "ZH",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-01T13:52:29.483+01:00",
+      "postedDate": "2026-12-01T13:52:29.483+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69124302/Assistant-Front-Office-Manager-80-100-all-genders-/": {
+      "location": "Zürich",
+      "canton": "ZH",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-02T09:34:21.590+01:00",
+      "postedDate": "2026-12-02T09:34:21.590+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69145647/Femme-Homme-de-Chambre-Saisonnier-20-40-Ch%C3%A2teau-de-Raymontpierre-all-genders-/": {
+      "location": "Val Terbi",
+      "canton": "JU",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-02T16:42:36.670+01:00",
+      "postedDate": "2026-12-02T16:42:36.670+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69145802/Servicemitarbeiter-Fr%C3%BChst%C3%BCck-Saisonstelle-20-40-Ch%C3%A2teau-de-Raymontpierre-all-genders-/": {
+      "location": "Val Terbi",
+      "canton": "JU",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-02T16:45:54.986+01:00",
+      "postedDate": "2026-12-02T16:45:54.986+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69145847/Sous-Chef-Chef-de-Partie-80-100-Ch%C3%A2teau-de-Raymontpierre-all-genders-/": {
+      "location": "Val Terbi",
+      "canton": "JU",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-02T16:47:50.319+01:00",
+      "postedDate": "2026-12-02T16:47:50.319+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69146147/Housekeeping-Supervisor-Saisonstelle-80-Ch%C3%A2teau-de-Raymontpierre-all-genders-/": {
+      "location": "Val Terbi",
+      "canton": "JU",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-02T16:52:19.802+01:00",
+      "postedDate": "2026-12-02T16:52:19.802+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69146512/Servicemitarbeiter-Fr%C3%BChst%C3%BCck-Saisonstelle-80-Ch%C3%A2teau-de-Raymontpierre-all-genders-/": {
+      "location": "Val Terbi",
+      "canton": "JU",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-02T17:02:19.981+01:00",
+      "postedDate": "2026-12-02T17:02:19.981+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69188712/Floristin-100-all-genders-Castello-del-Sole/": {
+      "location": "Ascona",
+      "canton": "TI",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-04T11:55:08.974+01:00",
+      "postedDate": "2026-12-04T11:55:08.974+01:00",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.thelivingcircle.ch/jobs/69188737/Kids-Club-Mitarbeiter--in-100/": {
+      "location": "Ascona",
+      "canton": "TI",
+      "company": "The Living Circle",
+      "datePosted": "2026-12-04T12:15:57.688+01:00",
+      "postedDate": "2026-12-04T12:15:57.688+01:00",
       "postingDateSource": "reported"
     }
   }

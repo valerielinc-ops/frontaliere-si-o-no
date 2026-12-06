@@ -1,0 +1,27 @@
+{
+  "companyKey": "hirslanden-ch",
+  "companyName": "Clinique Cecil",
+  "companyHost": "hirslanden.ch",
+  "verifiedEmployerDomain": "hirslanden.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hirslanden.ch/corporate/de/jobs-und-karriere/aus-und-weiterbildung/angebote-berufliche-bildung"
+  ],
+  "detailTemplate": "/corporate/de/jobs-und-karriere/aus-und-weiterbildung/angebote-berufliche-bildung/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 22,
+  "sampleTitles": [
+    "Pflegefachfrau/-mann",
+    "Physiotherapeut/-in",
+    "Pflegefachfrau/-mann",
+    "Radiologiefachfrau/-mann",
+    "Biomedizinische/-r Analytiker/-in"
+  ],
+  "canton": "VD",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-03T05:33:24.665Z",
+  "candidateKey": "clinique-cecil@lausanne"
+}

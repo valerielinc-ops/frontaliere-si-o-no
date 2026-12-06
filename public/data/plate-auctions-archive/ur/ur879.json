@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ur-879",
+      "sourceKey": "UR",
+      "sourceRecordId": "879",
+      "canton": "Uri",
+      "platePrefix": "UR",
+      "plateNumber": "879",
+      "normalizedPlate": "UR879",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 3000,
+      "closedAt": "2026-12-04T05:47:05.989Z",
+      "officialAuctionUrl": "https://www.ur.ch/dienstleistungen/4046",
+      "officialDetailUrl": "https://www.ur.ch/_rtr/publikation_4932",
+      "sourceFetchedAt": "2026-12-04T05:47:05.989Z",
+      "lastVerifiedAt": "2026-12-04T05:47:05.989Z",
+      "firstSeenAt": "2026-12-03T11:47:05.214Z",
+      "lastSeenAt": "2026-12-04T05:47:05.989Z",
+      "sourceCategory": "fixed-price-list",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "50885cd5b9d8"
+    }
+  ]
+}

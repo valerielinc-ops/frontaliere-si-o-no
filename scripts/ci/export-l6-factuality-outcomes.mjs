@@ -73,6 +73,7 @@ import { realpathSync } from 'node:fs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { CORPUS_OWNER } from '../lib/corpus-identity.mjs';
 
 export const LOOP_ID = 'L6';
 export const DEFAULT_LEDGER_PATH = path.join('data', 'editorial-factuality-verdicts.jsonl');
@@ -91,7 +92,7 @@ const OWN_HOSTS = [
   'frontaliereticino.ch',
   'frontaliere-ticino.web.app',
   'frontaliere-ticino.firebaseapp.com',
-  'nanakokyobashi-rgb.github.io',
+  `${CORPUS_OWNER}.github.io`,
   'valerielinc-ops.github.io',
 ];
 const CLOCK_SKEW_MS = 5 * 60_000;

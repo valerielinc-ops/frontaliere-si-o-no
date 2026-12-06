@@ -115395,6 +115395,162 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     }
   },
 
+  'blog-salario-non-basta-attirare-frontalieri': {
+    title: 'Non basta più un buon salario per attirare nuovi frontalieri in Ticino',
+    description: 'Nell\'aprile 2024, il salario da solo non bastava ad attirare personale. Adecco indicava formazione, benefit e crescita professionale.',
+    keywords: 'frontalieri, ticino, svizzera, italia, basta, buon, salario, attirare',
+    ogTitle: 'Non basta più un buon salario per attirare nuovi frontalieri in Ticino',
+    ogDescription: 'Nell\'aprile 2024, il salario da solo non bastava ad attirare personale.',
+    canonicalPath: '/articoli-frontaliere/salario-non-basta-attirare-frontalieri/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Non basta più un buon salario per attirare nuovi frontalieri in Ticino",
+      "description": "Nell'aprile 2024, il salario da solo non bastava ad attirare personale. Adecco indicava formazione, benefit e crescita professionale.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-salario-non-basta-attirare-frontalieri.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-11-28T20:28:57+00:00",
+      "dateModified": "2026-11-28T20:28:57+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/salario-non-basta-attirare-frontalieri/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-lpp-prelievo-frontalieri-2026': {
+    title: 'Come prelevare il secondo pilastro LPP per i frontalieri',
+    description: 'Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.',
+    keywords: 'frontalieri, ticino, svizzera, italia, prelevare, secondo, pilastro, uomini',
+    ogTitle: 'Prelievo LPP per i frontalieri: età e modalità',
+    ogDescription: 'Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.',
+    canonicalPath: '/articoli-frontaliere/lpp-prelievo-frontalieri-2026/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Come prelevare il secondo pilastro LPP per i frontalieri",
+      "description": "Uomini: età di riferimento a 65 anni. Per le donne il passaggio a 65 anni è previsto entro il 2028.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-lpp-prelievo-frontalieri-2026.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-03T19:51:44+00:00",
+      "dateModified": "2026-12-03T19:51:44+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/laura-bianchi/#person",
+        "name": "Laura Bianchi",
+        "url": "https://frontaliereticino.ch/autori/laura-bianchi/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/lpp-prelievo-frontalieri-2026/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-tutela-maternita-contributi-svizzeri': {
+    title: 'Cassazione tutela la maternità con contributi svizzeri',
+    description: 'La sentenza n. 2204 della Cassazione riconosce, a determinate condizioni, l\'indennità italiana di maternità anche con contributi versati in Svizzera.',
+    keywords: 'indennità maternità, frontalieri, Cassazione, contributi svizzeri, NASpI, Regolamento 883/2004, USTAT',
+    ogTitle: 'Cassazione tutela la maternità con contributi svizzeri',
+    ogDescription: 'In Ticino sono oltre 78 mila i frontalieri impiegati secondo gli ultimi dati USTAT citati. La cifra non stima le potenziali beneficiarie: la sentenza riguarda periodi assicurativi svizzeri e riconosce la tutela a determinate condizioni.',
+    canonicalPath: '/articoli-frontaliere/tutela-maternita-contributi-svizzeri/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Cassazione tutela la maternità con contributi svizzeri",
+      "description": "La sentenza n. 2204 della Cassazione riconosce, a determinate condizioni, l'indennità italiana di maternità anche con contributi versati in Svizzera.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-pensione-multipla-francia-svizzera-2026.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-05T08:16:34+00:00",
+      "dateModified": "2026-12-05T08:16:34+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/redazione/#person",
+        "name": "Redazione Frontaliere Ticino",
+        "url": "https://frontaliereticino.ch/autori/redazione/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/tutela-maternita-contributi-svizzeri/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
+  'blog-ticino-deduzioni-figli-gennaio': {
+    title: 'Ticino cancella le deduzioni per i figli da gennaio',
+    description: 'Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.',
+    keywords: 'frontalieri, ticino, svizzera, italia, cancella, deduzioni, figli, gennaio',
+    ogTitle: 'Ticino cancella le deduzioni per i figli da gennaio',
+    ogDescription: 'Il titolo del Giorno annuncia che il Canton Ticino cancella da gennaio le deduzioni per i figli e presenta la misura come una stangata per i frontalieri. Non indica però anno, importi o criteri per identificare i lavoratori interessati.',
+    canonicalPath: '/articoli-frontaliere/ticino-deduzioni-figli-gennaio/',
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Ticino cancella le deduzioni per i figli da gennaio",
+      "description": "Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.",
+      "image": {
+        "@type": "ImageObject",
+        "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
+        "copyrightNotice": "Generated media; provider terms apply.",
+        "license": "https://openai.com/policies/terms-of-use/",
+        "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "frontaliereticino.ch", "url": "https://frontaliereticino.ch/" },
+        "creditText": "frontaliereticino.ch",
+        "url": `${BASE_URL}/images/blog/article-ticino-deduzioni-figli-gennaio.webp`,
+        "width": 1200,
+        "height": 675,
+        "caption": "Immagine illustrativa pertinente al tema dell’articolo"
+      },
+      "datePublished": "2026-12-06T08:40:57+00:00",
+      "dateModified": "2026-12-06T08:40:57+00:00",
+      "inLanguage": "it",
+      "author": {
+        "@type": "Person",
+        "@id": "https://frontaliereticino.ch/autori/marco-ferrari/#person",
+        "name": "Marco Ferrari",
+        "url": "https://frontaliereticino.ch/autori/marco-ferrari/"
+      },
+      "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
+      "mainEntityOfPage": `${BASE_URL}/articoli-frontaliere/ticino-deduzioni-figli-gennaio/`,
+      "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["article h1", "article h2", "article p"] }
+    }
+  },
+
 };
 
 export default BLOG_SEO_METADATA_5;

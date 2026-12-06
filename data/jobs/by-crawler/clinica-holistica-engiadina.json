@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinica-holistica-engiadina",
-  "assembledAt": "2026-11-28T09:38:22.631Z",
-  "runId": "46130218074",
+  "assembledAt": "2026-12-05T22:11:59.614Z",
+  "runId": "47572375700",
   "jobs": [
     {
       "id": "clinica-holistica-engiadina-72c9c3974d19",
@@ -50,7 +50,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/oberaerztin-oder-oberarzt-mit-facharzttitel-psychiatrie-und-psychotherapie-80-100-bei",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:38:17.710Z",
+      "crawledAt": "2026-12-05T22:11:50.956Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "oberarztin-oder-oberarzt-mit-facharzttitel-in-psychiatrie-und-psychotherapie-80-100-bei",
@@ -92,7 +92,7 @@
       },
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:38:17.710Z",
+      "validThrough": "2027-01-04T22:11:50.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -142,7 +142,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/node/293",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:38:15.040Z",
+      "crawledAt": "2026-12-05T22:11:48.491Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "somatische-arztin-oder-somatischer-arzt-facharzttitel-allgemeinmedizin-innere-medizin",
@@ -184,7 +184,7 @@
       },
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:38:15.040Z",
+      "validThrough": "2027-01-04T22:11:48.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -234,7 +234,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/hilfskoch-kuechenhilfe-mwd",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:38:12.496Z",
+      "crawledAt": "2026-12-05T22:11:46.105Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "hilfskoch-kuchenhilfe-m-w-d-clinica-holistica-engiadina-susch",
@@ -274,7 +274,7 @@
       },
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:38:12.496Z",
+      "validThrough": "2027-01-04T22:11:46.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -324,7 +324,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/tanz-und-bewegungstherapeutin",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:38:09.823Z",
+      "crawledAt": "2026-12-05T22:11:43.644Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "tanz-und-bewegungstherapeut-in-clinica-holistica-engiadina-susch"
@@ -356,7 +356,7 @@
       },
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:38:09.823Z",
+      "validThrough": "2027-01-04T22:11:43.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/leiterin-kunsttherapie",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:38:07.144Z",
+      "crawledAt": "2026-12-05T22:11:41.084Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "leiter-in-kunsttherapie-clinica-holistica-engiadina-susch"
@@ -438,7 +438,159 @@
       },
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:38:07.144Z",
+      "validThrough": "2027-01-04T22:11:41.084Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "clinica-holistica-engiadina-e3213e732af1",
+      "slug": "camera-clinica-holistica-engiadina-susch",
+      "slugByLocale": {
+        "it": "camera-clinica-holistica-engiadina-susch",
+        "en": "roomkeeper-clinica-holistica-engiadina-susch",
+        "de": "raumpfleger-in-clinica-holistica-engiadina-susch",
+        "fr": "chef-de-chambre-clinica-holistica-engiadina-susch"
+      },
+      "company": "Clinica Holistica Engiadina",
+      "companyKey": "clinica-holistica-engiadina",
+      "companyDomain": "clinica-holistica.ch",
+      "title": "Raumpfleger/in",
+      "titleByLocale": {
+        "it": "Addetto/a alle pulizie",
+        "en": "Cleaner",
+        "de": "Raumpfleger/in",
+        "fr": "Agent·e d’entretien"
+      },
+      "description": "Deine Hauptaufgaben\n• Fachgerechte Reinigung von Patientenzimmer und Einrichtungen wie z.B. Wellnessbereich, Therapieräume, Büros, Toiletten etc.\n• Einhaltung der Hygiene-, Sicherheits- und Qualitätsrichtlinien\n• Meldung von technischen Mängeln oder vergessenen Gegenständen\n• Unterstützung bei allgemeinen Aufgaben in der Etage (z. B. Wäscheverteilung, Ordnung in den Office-Bereichen)\n• Diverse Arbeiten in der Lingerie\n\nDein Profil\n• Berufserfahrung in dieser oder ähnlicher Tätigkeit\n• Selbstständige, zuverlässige und sorgfältige Arbeitsweise\n• Freundliches und gepflegtes Auftreten\n• Körperliche Belastbarkeit\n• Bereitschaft auch an Wochenenden sowie bei Bedarf an Feiertagen zu arbeiten\n• Gute Deutschkenntnisse\n\nsofort oder nach Vereinbarung\n\n100 %\n\nUnser Angebot\n• Geregelte Arbeitszeiten\n• Förderung von fachlichen Weiterbildungen und persönlicher Entwicklung\n• Kollegiales und wertschätzendes Arbeitsumfeld\n• Ein einzigartiger Arbeitsort im Engadin – umgeben von einer beeindruckenden Bergwelt und Natur mit vielfältigen Möglichkeiten für Sport und Erholung",
+      "descriptionByLocale": {
+        "it": "I compiti principali\n• Pulizia professionale di camere e strutture del paziente come area benessere, sale terapia, uffici, servizi igienici, ecc\n• Rispetto delle linee guida per l'igiene, la sicurezza e la qualità\n• Notifica di difetti tecnici o articoli dimenticati\n• Supporto per compiti generali sul pavimento (ad esempio distribuzione lavanderia, ordine nelle aree di ufficio)\n• Varie opere in lingerie\n\nIl tuo profilo\n• Esperienza professionale in questa o simile attività\n• Metodi di lavoro indipendenti, affidabili e attenti\n• Aspetto amichevole e curato\n• Capacità fisica\n• Volontà di lavorare nei fine settimana e festivi quando necessario\n• Buona conoscenza del tedesco\n\nimmediatamente o per accordo\n\n100 %\n\nLa nostra offerta\n• Ore lavorative regolamentate\n• Promozione della formazione professionale e dello sviluppo personale\n• Ambiente di lavoro collegiale e accresciuto\n• Un luogo unico per lavorare nell'Engadin – circondato da un impressionante ambiente montano e natura con una vasta gamma di possibilità per lo sport e la ricreazione",
+        "en": "Your main tasks\n• Professional cleaning of patient rooms and facilities such as wellness area, therapy rooms, offices, toilets etc.\n• Compliance with hygiene, safety and quality guidelines\n• Notification of technical defects or forgotten articles\n• Support for general tasks on the floor (e.g. laundry distribution, order in the office areas)\n• Various works in the lingerie\n\nYour profile\n• Professional experience in this or similar activity\n• Independent, reliable and careful working methods\n• Friendly and well-groomed appearance\n• Physical capacity\n• Willingness to work on weekends as well as public holidays when needed\n• Good knowledge of German\n\nimmediately or by agreement\n\n100 %\n\nOur offer\n• Regulated working hours\n• Promotion of professional training and personal development\n• Collegial and appreciative working environment\n• A unique place to work in the Engadin – surrounded by an impressive mountain environment and nature with a wide range of possibilities for sports and recreation",
+        "de": "Deine Hauptaufgaben\n• Fachgerechte Reinigung von Patientenzimmer und Einrichtungen wie z.B. Wellnessbereich, Therapieräume, Büros, Toiletten etc.\n• Einhaltung der Hygiene-, Sicherheits- und Qualitätsrichtlinien\n• Meldung von technischen Mängeln oder vergessenen Gegenständen\n• Unterstützung bei allgemeinen Aufgaben in der Etage (z. B. Wäscheverteilung, Ordnung in den Office-Bereichen)\n• Diverse Arbeiten in der Lingerie\n\nDein Profil\n• Berufserfahrung in dieser oder ähnlicher Tätigkeit\n• Selbstständige, zuverlässige und sorgfältige Arbeitsweise\n• Freundliches und gepflegtes Auftreten\n• Körperliche Belastbarkeit\n• Bereitschaft auch an Wochenenden sowie bei Bedarf an Feiertagen zu arbeiten\n• Gute Deutschkenntnisse\n\nsofort oder nach Vereinbarung\n\n100 %\n\nUnser Angebot\n• Geregelte Arbeitszeiten\n• Förderung von fachlichen Weiterbildungen und persönlicher Entwicklung\n• Kollegiales und wertschätzendes Arbeitsumfeld\n• Ein einzigartiger Arbeitsort im Engadin – umgeben von einer beeindruckenden Bergwelt und Natur mit vielfältigen Möglichkeiten für Sport und Erholung",
+        "fr": "Vos principales tâches\n• Nettoyage professionnel de chambres et d'installations pour patients telles que espace de bien-être, salles de thérapie, bureaux, toilettes, etc.\n• Respect des directives en matière d'hygiène, de sécurité et de qualité\n• Notification des défauts techniques ou des objets oubliés\n• Appui aux tâches générales au sol (par exemple, distribution de blanchisserie, commande dans les bureaux)\n• Diverses œuvres dans la lingerie\n\nVotre profil\n• Expérience professionnelle dans cette activité ou activité similaire\n• Méthodes de travail indépendantes, fiables et prudentes\n• Aspect amical et soigné\n• Capacité physique\n• Volonté de travailler les week-ends ainsi que les jours fériés au besoin\n• Bonne connaissance de l'allemand\n\nimmédiatement ou par accord\n\n100 %\n\nNotre offre\n• Heures de travail réglementées\n• Promotion de la formation professionnelle et du développement personnel\n• Environnement de travail collégial et apprécié\n• Un endroit unique pour travailler dans l'Engadin – entouré d'un environnement montagneux impressionnant et de la nature avec un large éventail de possibilités de sports et de loisirs"
+      },
+      "location": "Susch",
+      "canton": "GR",
+      "addressLocality": "Susch",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7542",
+      "category": "healthcare",
+      "sector": "Salute / Psichiatria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.clinica-holistica.ch/de/job/raumpflegerin",
+      "applyUrl": "https://www.clinica-holistica.ch/de/job/raumpflegerin",
+      "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T22:11:38.527Z",
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "raumpfleger-in-clinica-holistica-engiadina-susch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "raumpfleger-in-clinica-holistica-engiadina-susch"
+        ]
+      },
+      "firstSeenAt": "2026-07-29T22:12:41.672Z",
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Susch",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-04T22:11:38.527Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "clinica-holistica-engiadina-332bb3bd93db",
+      "slug": "kunsttherapeut-in-specializzazione-gestaltungs-e-maltherapie-o-intermediale-therapie-clinica-holistica-engiadina-susch",
+      "slugByLocale": {
+        "it": "kunsttherapeut-in-specializzazione-gestaltungs-e-maltherapie-o-intermediale-therapie-clinica-holistica-engiadina-susch",
+        "en": "art-therapist-specialising-in-design-and-painting-therapy-or-intermedia-therapy-clinica-holistica-engiadina-susch",
+        "de": "kunsttherapeut-in-fachrichtung-gestaltungs-und-maltherapie-oder-intermediale-therapie",
+        "fr": "art-therapeute-specialise-en-design-et-peinture-therapie-ou-therapie-intermediaire-clinica-holistica-engiadina-susch"
+      },
+      "company": "Clinica Holistica Engiadina",
+      "companyKey": "clinica-holistica-engiadina",
+      "companyDomain": "clinica-holistica.ch",
+      "title": "Kunsttherapeut/in, Fachrichtung Gestaltungs- und Maltherapie oder intermediale Therapie",
+      "titleByLocale": {
+        "it": "Arteterapeuta, specializzazione in terapia espressiva e pittorica o terapia intermediale",
+        "en": "Art Therapist, specializing in design and painting therapy or intermedial therapy",
+        "de": "Kunsttherapeut/in, Fachrichtung Gestaltungs- und Maltherapie oder intermediale Therapie",
+        "fr": "Art-thérapeute, spécialisation en thérapie par les arts plastiques et la peinture ou en thérapie intermédiatique"
+      },
+      "description": "Deine Hauptaufgaben\n• Gestaltung und Durchführung von Gruppen- und Einzeltherapien mit Schwerpunkt Malen und Gestalten\n• Gestaltungstherapeutische Begleitung während aktuellen persönlichen Krisen\n• Unterstützung zur Erreichung interdisziplinär festgelegter Therapieziele\n\nDein Profil\n• Branchenzertifikat oder anerkanntes Fachdiplom\n• Klinische Erfahrung\n• Selbständigkeit und Eigenverantwortung\n• Team- und Introspektionsfähigkeit\n• Flexibilität und Offenheit für neue Entwicklungen\n• Belastbarkeit und soziale Kompetenz\n• Therapeutische Gesprächsführung- und Interventionsfähigkeit\n• Strukturierte und selbständige Arbeitsweise, Organisationsfähigkeit\n• Kommunikations- und Konfliktfähigkeit\n\nsofort oder nach Vereinbarung\n\n60 - 100 %\n\nUnser Angebot\n• Sinnstiftende Tätigkeit in einer Fachklinik für Stressfolgeerkrankungen und Burnout mit ganzheitlichem Therapieansatz\n• Wertschätzende interdisziplinäre Zusammenarbeit – geprägt von fachlichem Austausch und gegenseitigem Lernen.\n• Persönliche und fachliche Weiterentwicklung durch Weiterbildungen, Supervisionen und den Austausch im Team.\n• Ein einzigartiger Arbeitsort im Engadin – umgeben von einer beeindruckenden Bergwelt und Natur mit vielfältigen Möglichkeiten für Sport und Erholung.",
+      "descriptionByLocale": {
+        "it": "I compiti principali\n• Progettazione e realizzazione di terapie di gruppo e individuali con particolare attenzione alla pittura e al design\n• Supporto terapeutico durante le crisi personali attuali\n• Supporto per raggiungere obiettivi terapeutici interdisciplinari\n\nIl tuo profilo\n• Certificato di industria o diploma professionale riconosciuto\n• Esperienza clinica\n• Indipendenza e responsabilità personale\n• Team e capacità di introspezione\n• Flessibilità e apertura ai nuovi sviluppi\n• Resilienza e competenza sociale\n• Conversazione terapeutica e capacità di intervento\n• Metodi di lavoro strutturati e indipendenti, capacità organizzativa\n• Capacità di comunicazione e conflitto\n\nimmediatamente o con accordo\n\n60 - 100 %\n\nLa nostra offerta\n• Lavoro significativo in una clinica specializzata per lo stress malattie secondarie e burnout con un approccio di terapia olistica\n• Cooperazione interdisciplinare apprezzata – caratterizzata da scambio professionale e apprendimento reciproco.\n• Sviluppo personale e professionale attraverso ulteriore formazione, supervisione e lo scambio nel team.\n• Un luogo unico per lavorare nell'Engadin – circondato da un impressionante mondo montano e natura con una vasta gamma di opportunità per lo sport e la ricreazione.",
+        "en": "Your main tasks\n• Design and implementation of group and individual therapies with a focus on painting and design\n• Therapeutic support during current personal crises\n• Support for achieving interdisciplinary therapeutic goals\n\nYour profile\n• Industry certificate or recognised professional diploma\n• Clinical experience\n• Independence and personal responsibility\n• Team and introspection capability\n• Flexibility and openness to new developments\n• Resilience and social competence\n• Therapeutic conversation and intervention ability\n• Structured and independent working methods, organisational capacity\n• Communication and conflict capability\n\nimmediately or by agreement\n\n60 - 100 %\n\nOur offer\n• Meaningful work in a specialist clinic for stress secondary diseases and burnout with a holistic therapy approach\n• Appreciative interdisciplinary cooperation – characterized by professional exchange and mutual learning.\n• Personal and professional development through further training, supervision and the exchange in the team.\n• A unique place to work in the Engadin – surrounded by an impressive mountain world and nature with a wide range of opportunities for sport and recreation.",
+        "de": "Deine Hauptaufgaben\n• Gestaltung und Durchführung von Gruppen- und Einzeltherapien mit Schwerpunkt Malen und Gestalten\n• Gestaltungstherapeutische Begleitung während aktuellen persönlichen Krisen\n• Unterstützung zur Erreichung interdisziplinär festgelegter Therapieziele\n\nDein Profil\n• Branchenzertifikat oder anerkanntes Fachdiplom\n• Klinische Erfahrung\n• Selbständigkeit und Eigenverantwortung\n• Team- und Introspektionsfähigkeit\n• Flexibilität und Offenheit für neue Entwicklungen\n• Belastbarkeit und soziale Kompetenz\n• Therapeutische Gesprächsführung- und Interventionsfähigkeit\n• Strukturierte und selbständige Arbeitsweise, Organisationsfähigkeit\n• Kommunikations- und Konfliktfähigkeit\n\nsofort oder nach Vereinbarung\n\n60 - 100 %\n\nUnser Angebot\n• Sinnstiftende Tätigkeit in einer Fachklinik für Stressfolgeerkrankungen und Burnout mit ganzheitlichem Therapieansatz\n• Wertschätzende interdisziplinäre Zusammenarbeit – geprägt von fachlichem Austausch und gegenseitigem Lernen.\n• Persönliche und fachliche Weiterentwicklung durch Weiterbildungen, Supervisionen und den Austausch im Team.\n• Ein einzigartiger Arbeitsort im Engadin – umgeben von einer beeindruckenden Bergwelt und Natur mit vielfältigen Möglichkeiten für Sport und Erholung.",
+        "fr": "Vos principales tâches\n• Conception et mise en œuvre de thérapies de groupe et individuelles avec un accent sur la peinture et le design\n• Soutien thérapeutique pendant les crises personnelles actuelles\n• Soutien à la réalisation d'objectifs thérapeutiques interdisciplinaires\n\nVotre profil\n• Certificat de l'industrie ou diplôme professionnel reconnu\n• Expérience clinique\n• Indépendance et responsabilité personnelle\n• Capacité d'équipe et d'introspection\n• Flexibilité et ouverture aux nouveaux développements\n• Résilience et compétence sociale\n• Capacité de conversation thérapeutique et d'intervention\n• Méthodes de travail structurées et indépendantes, capacité organisationnelle\n• Capacité de communication et de conflit\n\nimmédiatement ou par accord\n\n60 - 100 %\n\nNotre offre\n• Travail significatif dans une clinique spécialisée pour les maladies secondaires de stress et l'épuisement avec une approche de thérapie holistique\n• Appréciation de la coopération interdisciplinaire – caractérisée par des échanges professionnels et l'apprentissage mutuel.\n• Développement personnel et professionnel par la formation continue, la supervision et l'échange au sein de l'équipe.\n• Un endroit unique pour travailler dans l'Engadin – entouré d'un monde montagneux impressionnant et de la nature avec un large éventail de possibilités de sport et de loisirs."
+      },
+      "location": "Susch",
+      "canton": "GR",
+      "addressLocality": "Susch",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "7542",
+      "category": "healthcare",
+      "sector": "Salute / Psichiatria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.clinica-holistica.ch/de/job/kunsttherapeutin-fachrichtung-gestaltungs-und-maltherapie-oder-intermediale-therapie",
+      "applyUrl": "https://www.clinica-holistica.ch/de/job/kunsttherapeutin-fachrichtung-gestaltungs-und-maltherapie-oder-intermediale-therapie",
+      "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T22:11:36.275Z",
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "kunsttherapeut-in-fachrichtung-gestaltungs-und-maltherapie-oder-intermediale-therapie"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "kunsttherapeut-in-fachrichtung-gestaltungs-und-maltherapie-oder-intermediale-therapie"
+        ]
+      },
+      "firstSeenAt": "2026-09-24T14:43:39.529Z",
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Susch",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-04T22:11:36.275Z",
       "validThroughSource": "last-observed-window"
     }
   ]

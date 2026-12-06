@@ -9,6 +9,14 @@ import {
 } from '../scripts/lib/expired-jobs-archive.mjs';
 import { LEGACY_PREV_SLUGS_CAP } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
+import {
+  archiveOwnedRoutePath,
+  resolveArchiveRouteCanton,
+  expiredRouteLedgerKey,
+  expiredRoutePrefix,
+  parseExpiredRouteLedgerKey,
+} from '../build-plugins/shared/expiredArchiveRoute';
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 
 describe('expired route evidence', () => {
   it('persists canton in new archive records and carries old locale routes into history', () => {
@@ -261,5 +269,58 @@ describe('transferSlugHistory flat-only attribution', () => {
     for (const locale of ['it', 'en', 'de', 'fr']) {
       expect([...routes]).toContain(`${locale}:ruolo-storico`);
     }
+  });
+});
+
+describe('archive-owned expired route', () => {
+  it('follows the per-alias canton evidence of a transferred route, not only the top-level canton', () => {
+    const survivor: Record<string, any> = {
+      slug: 'canonical',
+      canton: 'ZH',
+      slugByLocale: { en: 'new' },
+    };
+    const historical: Record<string, any> = {
+      slug: 'canonical',
+      canton: 'LU',
+      slugByLocale: { en: 'old' },
+    };
+    mergeExpiredRouteEvidence(survivor, historical);
+
+    // The old alias was served under Lucerne, the current slug under Zurich.
+    expect(archiveOwnedRoutePath({ locale: 'en', slug: 'old', archive: survivor, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('en', 'LU', 'old'));
+    expect(archiveOwnedRoutePath({ locale: 'en', slug: 'new', archive: survivor, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('en', 'ZH', 'new'));
+  });
+
+  it('owns no route without identity, canton, or outside non-Ticino sections', () => {
+    expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: { canton: 'LU' }, identityRecorded: false })).toBeNull();
+    expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: {}, identityRecorded: true })).toBeNull();
+    expect(archiveOwnedRoutePath({ locale: 'de', slug: 'x', archive: { canton: 'TI' }, identityRecorded: true })).toBeNull();
+    expect(archiveOwnedRoutePath({ locale: 'it', slug: 'x', archive: { canton: 'LU' }, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('it', 'LU', 'x'));
+    expect(archiveOwnedRoutePath({ locale: 'it', slug: 'x', archive: { canton: 'TI' }, identityRecorded: true })).toBeNull();
+  });
+
+  it('owns the route of a canton recorded as a truncated name, but not of an ambiguous or unknown one', () => {
+    // Crawler payloads cut the canton name short ("Walli", "Lucer"): the archive
+    // still names exactly one canton, so it owns that canton's section.
+    expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Walli' }, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('fr', 'VS', 'x'));
+    expect(archiveOwnedRoutePath({ locale: 'en', slug: 'x', archive: { canton: 'Lucer' }, identityRecorded: true }))
+      .toBe(buildCanonicalJobDetailPath('en', 'LU', 'x'));
+    expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Wal' }, identityRecorded: true })).toBeNull();
+    expect(archiveOwnedRoutePath({ locale: 'fr', slug: 'x', archive: { canton: 'Nowhere' }, identityRecorded: true })).toBeNull();
+    expect(resolveArchiveRouteCanton({ canton: 'Walli' }, 'fr', 'x')).toBe('VS');
+    expect(resolveArchiveRouteCanton({ canton: 'Nowhere' }, 'fr', 'x')).toBe('NOWHERE');
+    expect(resolveArchiveRouteCanton({}, 'fr', 'x')).toBeUndefined();
+  });
+
+  it('round-trips the ledger key and derives the job-canon prefix from the emitted path', () => {
+    const key = expiredRouteLedgerKey('fr', 'synthetic-slug');
+    expect(parseExpiredRouteLedgerKey(key)).toEqual({ locale: 'fr', slug: 'synthetic-slug' });
+    expect(parseExpiredRouteLedgerKey('no-separator')).toBeNull();
+    const emitted = buildCanonicalJobDetailPath('fr', 'LU', 'synthetic-slug');
+    expect(`${expiredRoutePrefix(emitted)}/synthetic-slug/`).toBe(emitted);
   });
 });

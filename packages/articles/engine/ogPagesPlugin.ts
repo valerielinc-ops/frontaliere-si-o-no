@@ -10,7 +10,7 @@
 import path from 'path';
 import { readArticleRegistryMetadata } from './shared/articleRegistryMetadata';
 import { decodeHtmlText } from './shared/htmlEntities';
-import { buildRelatedArticlesIndex } from './relatedArticlesIndex';
+import { buildRelatedArticlesIndex, pickCrossSectionRelated, RELATED_TOTAL_MAX, type CrossSectionCandidate, type CrossSectionLocale } from './relatedArticlesIndex';
 import { hasCompleteGoogleEventData } from './shared/googleEventDataQuality.mjs';
 import type { Plugin } from 'vite';
 import { getSiteShell, type ArticleAuthor, type SiteShellContract } from './siteShell';
@@ -45,7 +45,7 @@ import {
   staticPropertyState,
 } from './shared/seo-entry.mjs';
 export { parseStaticBlogBodySource };
-import { parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, parseArticleUrlSlugs, readArticleBodyIds } from './shared/articleReaderSource.mjs';
 import {
  ARTICLE_DETAIL_ATF_AD_TEST_VARIANT_RC_KEY,
  ARTICLE_DETAIL_ATF_EXPERIMENT_ID,
@@ -384,6 +384,13 @@ export interface RenderArticlePagesOptions {
  * dimensions) instead of being patched afterwards. A local file always wins.
  */
  remoteHeroSizes?: Record<string, { width: number; height: number }>;
+ /**
+ * Articles of the OTHER sections, from the published API (never an import
+ * from the other repo), for the cross-section related links (F6.3a). Without
+ * it the page renders exactly as before. Only `indexable` destinations with a
+ * canonical page in the page's own locale are linked.
+ */
+ crossSectionCandidates?: CrossSectionCandidate[];
 }
 
 export interface RenderArticlePagesResult {
@@ -1013,8 +1020,10 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // at the emission point below without mutating their schema headline.
 
  /* ── 2. Parse blog slug map from slug-data ── */
- // {slugConst}: Record<ArticleId, { it, en, de, fr }> — flat lookup
- const blogSlugs: Record<string, Record<string, string>> = {};
+ // {slugConst}: Record<ArticleId, { it, en?, de?, fr? }> — flat lookup. A row
+ // may lack a translation that is not published yet: that locale then has no
+ // page, no hreflang, no locale-nav entry and no inbound link.
+ const blogSlugs: Record<string, Partial<Record<string, string>>> = {};
  try {
  const rSrc = fs.readFileSync(np.resolve(rootDir, SECTION.slugData), 'utf-8');
  // Parse the section's slug-const map ({slugConst})
@@ -1134,6 +1143,13 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
    (article) => titleCollisionKey(articleTitleFor[locale](article)),
   );
  }
+
+ // Which locales own a body file, per article id (directory listing, so it
+ // also answers for articles whose body the bounded modes above do not parse:
+ // the related-articles list judges OTHER articles). One availability, one
+ // rule (`isArticleLocaleEmitted`) for the page emission below and for every
+ // link to a page in the related blocks.
+ const bodyIds = readArticleBodyIds(fs, np, np.resolve(rootDir, 'services', 'locales', SECTION.bodyDir));
 
  const blogBodyByLocale = {
  it: parseBlogBodyLocale('it'),
@@ -1352,13 +1368,32 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  return `<li class="s-65FRzB"><a class="s-ty-PxH" href="${esc(href)}">${esc(label)}</a></li>`;
  };
 
- const buildRelatedArticlesHtml = (currentId: string, _currentCategory: string, locale: string): string => {
+ const crossSectionCandidates = opts.crossSectionCandidates ?? [];
+ const buildRelatedArticlesHtml = (
+ currentId: string,
+ _currentCategory: string,
+ locale: string,
+ source?: { title: string; excerpt?: string; keywords?: string },
+ ): string => {
  const picks = (relatedArticlesMap.get(currentId) ?? [])
  .map(id => entryById.get(id))
- .filter((e): e is typeof entries[number] => Boolean(e));
+ .filter((e): e is typeof entries[number] => Boolean(e))
+ // Never link an article that has no page in this locale (translation not
+ // published yet, or a slug without its body): the link would 404 and the id
+ // is not a URL.
+ .filter(e => isArticleLocaleEmitted(blogSlugs[e.articleId], locale, e.articleId, bodyIds));
  const hubItem = buildTopicHubLinkHtml(currentId, locale);
- if (picks.length === 0 && !hubItem) return '';
- const items = hubItem + picks.map(art => {
+ const crossLinks = source && crossSectionCandidates.length > 0 && ['it', 'en', 'de', 'fr'].includes(locale)
+ ? pickCrossSectionRelated(
+ { articleId: currentId, section: SECTION.name, locale: locale as CrossSectionLocale, ...source },
+ crossSectionCandidates,
+ )
+ : [];
+ if (picks.length === 0 && !hubItem && crossLinks.length === 0) return '';
+ // Total ceiling: hub link + same-section picks + cross-section links <= RELATED_TOTAL_MAX.
+ // The same-section tail yields first; the cross-section links are the scarce ones.
+ const sameSectionRoom = Math.max(0, RELATED_TOTAL_MAX - (hubItem ? 1 : 0) - crossLinks.length);
+ const items = hubItem + picks.slice(0, sameSectionRoom).map(art => {
  const slug = blogSlugs[art.articleId]?.[locale] ?? art.articleId;
  const indexSlug = blogIndexSlug[locale] ?? SECTION.indexSlug[locale as 'it' | 'en' | 'de' | 'fr'] ?? SECTION.indexSlug.it;
  const href = resolveArticleRouteHref(
@@ -1367,7 +1402,9 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  );
  const title = art.ogT.replace(/\s*\|\s*Frontaliere Ticino\s*$/i, '');
  return `<li class="s-65FRzB"><a class="s-ty-PxH" href="${esc(href)}">${esc(title)}</a></li>`;
- }).join('');
+ }).join('') + crossLinks.map(link =>
+ `<li class="s-65FRzB" data-related-cross-section="${esc(link.section)}"><a class="s-ty-PxH" href="${esc(link.href)}">${esc(link.title)}</a></li>`,
+ ).join('');
  return `<section class="s-zzuqwx" data-article-related="true"><h2 class="s-GipLjS">${esc(relatedArticlesLabel[locale] ?? relatedArticlesLabel.it)}</h2><ul class="s-9oHkUE">${items}</ul></section>`;
  };
 
@@ -1389,9 +1426,13 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
 
  const lp: Record<string, string | null> = { it: en.path, en: null, de: null, fr: null };
  if (locSlugs) {
- for (const l of ['en', 'de', 'fr']) {
+ for (const l of ['en', 'de', 'fr'] as const) {
  const as = locSlugs[l], bs = blogIndexSlug[l];
- if (as && bs) lp[l] = `${localizedArticleSectionPath(bs, l)}/${as}`;
+ // A locale whose body is missing while the Italian one exists is not
+ // published: the page would carry the Italian text under another language's
+ // URL (and an hreflang that claims otherwise), so it is not emitted at all.
+ const pageEmitted = isArticleLocaleEmitted(locSlugs, l, en.articleId, bodyIds);
+ if (bs && pageEmitted) lp[l] = `${localizedArticleSectionPath(bs, l)}/${as}`;
  }
  }
 
@@ -1556,7 +1597,10 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
   ? differentiateH1FromTitle(localizedTitle, htmlPageTitle, articleLocale)
   : localizedTitle;
  const articleBodyLocale = (locale === 'it' || locale === 'en' || locale === 'de' || locale === 'fr') ? locale : 'it';
- const localizedBody = blogBodyByLocale[articleBodyLocale][en.articleId] ?? blogBodyByLocale.it[en.articleId];
+ // No Italian fallback: a non-Italian page is only emitted when its own body
+ // exists (see the `lp` construction), so Italian text never ships under
+ // another language's URL.
+ const localizedBody = blogBodyByLocale[articleBodyLocale][en.articleId];
  const articleBodyHasPromptPlaceholder = hasArticleBodyPromptPlaceholder(localizedBody);
  const articleWithheldFromIndex = SECTION.kind !== 'canton' && (
   articleBodyHasPromptPlaceholder
@@ -1919,7 +1963,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
 
  // Try structured FAQ from body data first (new articles with AI-generated FAQ)
  let faqPairsFromData: Array<{ question: string; answer: string }> | null = null;
- const articleBodyData = blogBodyByLocale[articleBodyLocale]?.[en.articleId] ?? blogBodyByLocale.it?.[en.articleId];
+ const articleBodyData = blogBodyByLocale[articleBodyLocale]?.[en.articleId];
  if (articleBodyData) {
  const faqRaw = articleBodyData['faq'];
  if (faqRaw) {
@@ -1949,7 +1993,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // Use structured FAQ if available, otherwise fall back to heuristic for evergreen articles
  const useFaqPairs = faqPairsFromData ?? (() => {
  if (!EVERGREEN_CATEGORIES.has(articleCategory)) return null;
- const rawBody = blogBodyByLocale[articleBodyLocale]?.[en.articleId] ?? blogBodyByLocale.it?.[en.articleId];
+ const rawBody = blogBodyByLocale[articleBodyLocale]?.[en.articleId];
  if (!rawBody) return null;
  const rawBodyKeys = Object.keys(rawBody).sort((a, b) => {
  const na = parseInt(a.replace(/\D/g, ''), 10);
@@ -2143,7 +2187,7 @@ ${headTags}
  ${OFFERWALL_FC_SNIPPET}
  </head>
  <body class="bg-surface-alt text-heading overflow-x-hidden">
-${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"><h1>${esc(h1Display)}</h1><p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${articleAtfMarkup}${articleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale)}${articleLocaleNav}<nav><a href="/">Simulatore Fiscale</a> | <a href="/compara-servizi/">Confronta Servizi</a> | <a href="/tasse-e-pensione/">Tasse e Pensione</a> | <a href="/guida-frontaliere/">Guida Frontaliere</a> | <a href="/domande-frequenti-frontalieri/">FAQ</a> | <a href="/glossario-frontaliere/">Glossario</a> | <a href="${articleSectionNavPath}">Articoli</a></nav>${buildArticleLegalNav(locale)}</article></main>${ARTICLE_FOOTER_ROOT}
+${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"><h1>${esc(h1Display)}</h1><p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${articleAtfMarkup}${articleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale, { title: localizedTitle, excerpt: localizedDesc, keywords: en.keywords })}${articleLocaleNav}<nav><a href="/">Simulatore Fiscale</a> | <a href="/compara-servizi/">Confronta Servizi</a> | <a href="/tasse-e-pensione/">Tasse e Pensione</a> | <a href="/guida-frontaliere/">Guida Frontaliere</a> | <a href="/domande-frequenti-frontalieri/">FAQ</a> | <a href="/glossario-frontaliere/">Glossario</a> | <a href="${articleSectionNavPath}">Articoli</a></nav>${buildArticleLegalNav(locale)}</article></main>${ARTICLE_FOOTER_ROOT}
  <script type="module" crossorigin fetchpriority="high" src="/assets/${entryJs}"></script>
  </body>
 </html>`;

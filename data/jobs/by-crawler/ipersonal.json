@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ipersonal",
-  "assembledAt": "2026-11-28T09:20:38.644Z",
-  "runId": "46128824440",
+  "assembledAt": "2026-12-05T21:32:39.844Z",
+  "runId": "47570651277",
   "jobs": [
     {
       "id": "ipersonal-b14d0297131a",
@@ -34,7 +34,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-fachpersonen-langzeitpflege-betreuung-in-littenheid-jetzt-bewerben/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:30.614Z",
+      "crawledAt": "2026-12-05T21:32:31.720Z",
       "addressLocality": "Littenheid",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       },
       "streetAddress": "Littenheid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:20:30.614Z",
+      "validThrough": "2027-01-24T21:32:31.720Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://med-ipersonal.ch/jobs/advanced-practice-nurse-apn-master-of-science-in-pflege-80-100-in-sursee-und-umgebung-gesucht/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:30.313Z",
+      "crawledAt": "2026-12-05T21:32:31.419Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -169,14 +169,14 @@
       },
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:20:30.313Z",
+      "validThrough": "2027-01-24T21:32:31.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipersonal-73624a3fc984",
-      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
+      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
       "slugByLocale": {
-        "it": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung",
+        "it": "posizioni-aperte-per-l-assistenza-medipersonal-aarberg",
         "en": "care-vacancies-medipersonal-aarberg-und-umgebung",
         "de": "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
         "fr": "emplois-vacants-medipersonal-aarberg-und-umgebung"
@@ -203,7 +203,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-betreuung-in-aarberg-werde-teil-eines-engagierten-teams/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:30.012Z",
+      "crawledAt": "2026-12-05T21:32:31.117Z",
       "addressLocality": "Aarberg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -234,7 +234,7 @@
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
         "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
+        "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -247,7 +247,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-462f871861",
           "fachfrau-mann-betreuung-medipersonal-aarberg-und-umgebung",
           "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg"
+          "posizioni-aperte-per-l-assistenza-medipersonal-aarberg-und-umgebung"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-aarberg-bern",
@@ -282,7 +282,7 @@
       "postalCode": "3270",
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:20:30.012Z",
+      "validThrough": "2027-01-24T21:32:31.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +316,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-pflege-in-langenthal-dein-engagement-zaehlt/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:29.710Z",
+      "crawledAt": "2026-12-05T21:32:30.815Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -393,7 +393,7 @@
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:20:29.710Z",
+      "validThrough": "2027-01-24T21:32:30.815Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -427,7 +427,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-fachfrau-gesundheit-efz-m-w-d-temporaerstellen-fuer-pflege-st-gallen-mit-zukunft/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:29.409Z",
+      "crawledAt": "2026-12-05T21:32:30.514Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -493,14 +493,14 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:20:29.409Z",
+      "validThrough": "2027-01-24T21:32:30.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipersonal-b6bfedc76300",
-      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
+      "slug": "posizioni-aperte-per-l-assistenza-medipersonal-bern",
       "slugByLocale": {
-        "it": "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung",
+        "it": "posizioni-aperte-per-l-assistenza-medipersonal-bern",
         "en": "care-vacancies-medipersonal-bern-und-umgebung",
         "de": "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
         "fr": "emplois-vacants-medipersonal-bern-und-umgebung"
@@ -527,7 +527,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-betreuung-in-bern-werde-teil-eines-engagierten-teams/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:29.108Z",
+      "crawledAt": "2026-12-05T21:32:30.213Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -558,7 +558,7 @@
         "care-vacancies-medipersonal-berna",
         "emplois-vacants-medipersonal-berna",
         "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-        "posizioni-aperte-per-l-assistenza-medipersonal-bern"
+        "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -571,7 +571,7 @@
           "posizioni-aperte-per-l-assistenza-medipersonal-bern-1cb64a7a44",
           "fachfrau-mann-betreuung-medipersonal-bern-und-umgebung",
           "posizioni-aperte-per-l-assistenza-medipersonal-berna",
-          "posizioni-aperte-per-l-assistenza-medipersonal-bern"
+          "posizioni-aperte-per-l-assistenza-medipersonal-bern-und-umgebung"
         ],
         "en": [
           "offene-stellen-fur-betreuung-medipersonal-bern-bern",
@@ -606,7 +606,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:20:29.108Z",
+      "validThrough": "2027-01-24T21:32:30.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -640,7 +640,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-pflege-in-frauenfeld-dein-engagement-zaehlt/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:28.807Z",
+      "crawledAt": "2026-12-05T21:32:29.912Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -715,7 +715,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:20:28.807Z",
+      "validThrough": "2027-01-24T21:32:29.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -749,7 +749,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-bern-i-2026-0006/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:28.506Z",
+      "crawledAt": "2026-12-05T21:32:29.611Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -809,7 +809,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:20:28.506Z",
+      "validThrough": "2027-01-27T21:32:29.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -843,7 +843,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-100-flawil-i-2026-0009/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:28.205Z",
+      "crawledAt": "2026-12-05T21:32:29.309Z",
       "addressLocality": "Flawil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -905,7 +905,7 @@
       },
       "streetAddress": "Flawil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:20:28.205Z",
+      "validThrough": "2027-02-01T21:32:29.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -939,7 +939,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-stein-am-rhein-i-2026-0026/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:27.904Z",
+      "crawledAt": "2026-12-05T21:32:29.009Z",
       "addressLocality": "Stein am Rhein",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1005,7 +1005,7 @@
       },
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:20:27.904Z",
+      "validThrough": "2027-02-04T21:32:29.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1039,7 +1039,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-biel-bienne-i-2026-0027/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:27.603Z",
+      "crawledAt": "2026-12-05T21:32:28.708Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1101,7 +1101,7 @@
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:20:27.603Z",
+      "validThrough": "2027-02-04T21:32:28.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1135,7 +1135,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-rain-i-2026-0045/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:27.302Z",
+      "crawledAt": "2026-12-05T21:32:28.407Z",
       "addressLocality": "Rain",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1184,7 +1184,7 @@
       },
       "streetAddress": "Rain",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:20:27.302Z",
+      "validThrough": "2027-02-09T21:32:28.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1218,7 +1218,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-50-70-koppigen-i-2026-0044/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:27.001Z",
+      "crawledAt": "2026-12-05T21:32:28.106Z",
       "addressLocality": "Koppigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1267,7 +1267,7 @@
       },
       "streetAddress": "Koppigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:20:27.001Z",
+      "validThrough": "2027-02-09T21:32:28.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1301,7 +1301,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-langnau-im-emmental-i-2026-0046/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:26.699Z",
+      "crawledAt": "2026-12-05T21:32:27.805Z",
       "addressLocality": "Langnau im Emmental",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1352,7 +1352,7 @@
       },
       "streetAddress": "Langnau im Emmental",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:20:26.699Z",
+      "validThrough": "2027-02-09T21:32:27.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1386,7 +1386,7 @@
       "url": "https://med-ipersonal.ch/jobs/personalvermittler-in-100-personalberater-in-gesundheitswesen-wallisellen-i-2026-0039/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:26.394Z",
+      "crawledAt": "2026-12-05T21:32:27.504Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1433,7 +1433,7 @@
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:20:26.394Z",
+      "validThrough": "2027-02-10T21:32:27.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1467,7 +1467,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-stein-am-rhein-i-2026-0059/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:26.093Z",
+      "crawledAt": "2026-12-05T21:32:27.201Z",
       "addressLocality": "Stein am Rhein",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1518,7 +1518,7 @@
       },
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:20:26.093Z",
+      "validThrough": "2027-02-15T21:32:27.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1552,7 +1552,7 @@
       "url": "https://med-ipersonal.ch/jobs/experte-in-anaesthesiepflege-nds-hf-50-brugg-ag-i-2026-0062/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:25.791Z",
+      "crawledAt": "2026-12-05T21:32:26.900Z",
       "addressLocality": "Brugg AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1599,7 +1599,7 @@
       "postalCode": "5000",
       "streetAddress": "Brugg AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:20:25.791Z",
+      "validThrough": "2027-02-16T21:32:26.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1633,7 +1633,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-olten-i-2026-0067/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:25.490Z",
+      "crawledAt": "2026-12-05T21:32:26.599Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1682,7 +1682,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:20:25.490Z",
+      "validThrough": "2027-02-18T21:32:26.599Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1704,19 +1704,19 @@
         "de": "Medizinische/r Praxisassistent/in EFZ",
         "fr": "Assistant(e) médical(e) CFC"
       },
-      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen selbständig erstellen\n• Blut abnehmen und die Proben fachgerecht vorbereiten\n• Infusionen verabreichen\n• Patientendossiers korrekt und vollständig führen\n• Instrumente reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgaben versorgen\nIhre Stärken\n• Abschluss als Medizinische/r Praxisassistent/in EFZ\n• Sie können Röntgenaufnahmen eigenständig durchführen\n• Selbständige, sorgfältige Arbeitsweise\n• Belastbarkeit auch bei hohem Betrieb\n• Diskretion und Zuverlässigkeit im Umgang mit Patientendaten\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal, vom ersten Gespräch bis zum letzten Einsatz\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über den Verleih abgewickelt\n• Die Vermittlung ist für Fachpersonen kostenlos\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen selbständig erstellen\n• Blut abnehmen und die Proben fachgerecht vorbereiten\n• Infusionen verabreichen\n• Patientendossiers korrekt und vollständig führen\n• Instrumente reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgaben versorgen\nIhre Stärken\n• Abschluss als Medizinische/r Praxisassistent/in EFZ\n• Sie können Röntgenaufnahmen eigenständig durchführen\n• Selbständige, sorgfältige Arbeitsweise\n• Belastbarkeit auch bei hohem Betrieb\n• Diskretion und Zuverlässigkeit im Umgang mit Patientendaten\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal, vom ersten Gespräch bis zum letzten Einsatz\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über den Verleih abgewickelt\n• Die Vermittlung ist für Fachpersonen kostenlos\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
       "descriptionByLocale": {
-        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Crea immagini a raggi X indipendentemente\n• Prendere il sangue e preparare correttamente i campioni\n• Infusioni di amministrazione\n• Tenere i dossier dei pazienti correttamente e completamente\n• Strumenti di pulizia e sterilizzazione\n• Cambiare condimenti e fornire ferite secondo le specifiche\nLe loro forze\n• Laurea in medicina/assistente pratico/EFZ\n• È possibile fare raggi X indipendentemente\n• Metodi di lavoro autonomi e attenti\n• Resistenza anche in alto funzionamento\n• Discrezione e affidabilità nel trattare i dati dei pazienti\nI tuoi vantaggi con MediPersonal\n• Pagamenti ogni settimana, anche per brevi incarichi\n• Supporto personale della persona di contatto a MediPersonal, dalla prima intervista all'ultimo incarico\n• Servizi, carico di lavoro e posizione che pianifichiamo insieme a voi\n• Una successiva posizione permanente nell'istituzione è possibile, se entrambe le parti lo desiderano.\n• Assistenza nel riconoscimento del diploma e nella concessione\n• Contratto, payroll e assicurazione sono gestiti tramite il noleggio\n• La mediazione è gratuita per specialisti\n• Supporto personale della persona di contatto a MediPersonal\nIl tuo ambiente di lavoro\nPratica di gruppo professionale e MPA\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: Assistente medico/pratico\nCome assistente medico o assistente medico EFZ, sei il legame tra pazienti, medici e amministrazione.",
-        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Create X-ray images independently\n• Take blood and prepare the samples properly\n• Administer infusions\n• Keep patient dossiers correctly and completely\n• Cleaning and sterilising instruments\n• Change dressings and provide wounds according to specifications\nTheir strengths\n• Degree as medical/practical assistant/EFZ\n• You can do X-rays independently\n• Self-employed, careful working methods\n• Resistance even in high operation\n• Discretion and reliability in dealing with patient data\nYour advantages with MediPersonal\n• Payout every week, even for short assignments\n• Personal support by your contact person at MediPersonal, from the first interview to the last assignment\n• Services, workload and location we plan together with you\n• A later permanent position in the institution is possible, if both sides wish so.\n• Assistance in the recognition of your diploma and in granting\n• Contract, payroll and insurance are handled via the rental\n• Mediation is free of charge for specialists\n• Personal support from your contact person at MediPersonal\nYour working environment\nProfessional Group Practice and MPA\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: Medical/practice assistant\nAs a medical practice assistant or medical practice assistant EFZ, you are the link between patients, doctors and administration.",
-        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen selbständig erstellen\n• Blut abnehmen und die Proben fachgerecht vorbereiten\n• Infusionen verabreichen\n• Patientendossiers korrekt und vollständig führen\n• Instrumente reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgaben versorgen\nIhre Stärken\n• Abschluss als Medizinische/r Praxisassistent/in EFZ\n• Sie können Röntgenaufnahmen eigenständig durchführen\n• Selbständige, sorgfältige Arbeitsweise\n• Belastbarkeit auch bei hohem Betrieb\n• Diskretion und Zuverlässigkeit im Umgang mit Patientendaten\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal, vom ersten Gespräch bis zum letzten Einsatz\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über den Verleih abgewickelt\n• Die Vermittlung ist für Fachpersonen kostenlos\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
-        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Créer des images de rayons X indépendamment\n• Prenez du sang et préparez les échantillons correctement.\n• Administrer les perfusions\n• Conserver les dossiers des patients correctement et complètement\n• Instruments de nettoyage et de stérilisation\n• Changer les pansements et fournir des blessures selon les spécifications\nLeurs forces\n• Diplôme d'assistant médical/pratique/EFZ\n• Vous pouvez faire des radiographies indépendamment\n• Travailleurs indépendants, méthodes de travail prudentes\n• Résistance même en fonctionnement élevé\n• Discrétion et fiabilité dans le traitement des données du patient\nVos avantages avec Medipersonal\n• Paiement chaque semaine, même pour de courtes affectations\n• Support personnel de votre personne de contact à Medipersonal, de la première entrevue à la dernière affectation\n• Services, charge de travail et emplacement que nous planifions avec vous\n• Une position permanente ultérieure dans l'institution est possible, si les deux parties le souhaitent.\n• Aide à la reconnaissance de votre diplôme et à l'octroi\n• Le contrat, la paie et l'assurance sont traités par la location\n• La médiation est gratuite pour les spécialistes\n• Support personnel de votre personne de contact chez MediPersonal\nVotre environnement de travail\nPratique professionnelle de groupe et MPA\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: Assistant médical/professionnel\nEn tant qu'assistant de pratique médicale ou assistant de pratique médicale EFZ, vous êtes le lien entre les patients, les médecins et l'administration."
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Creazione di immagini a raggi X in modo indipendente\n• Prendere il sangue e preparare correttamente i campioni\n• Infusioni di amministrazione\n• Tenere i dossier dei pazienti correttamente e completamente\n• Strumenti di pulizia e sterilizzazione\n• Cambiare condimenti e fornire ferite secondo le specifiche\nLe loro forze\n• Laurea come assistente medico/assistente professionale/EFZ\n• È possibile fare raggi X indipendentemente\n• Metodi di lavoro autonomi e attenti\n• Resistenza anche in alto funzionamento\n• Discrezione e affidabilità nel trattare i dati dei pazienti\nI tuoi vantaggi con MediPersonal\n• Pagamenti ogni settimana, anche per brevi incarichi\n• Supporto personale della persona di contatto a MediPersonal, dalla prima intervista all'ultimo incarico\n• Progettiamo servizi, carico di lavoro e posizione insieme a voi\n• Una successiva posizione permanente nell'istituzione è possibile, se entrambe le parti lo desiderano.\n• Assistenza nel riconoscimento del diploma e nella concessione\n• Contratto, payroll e assicurazione sono gestiti tramite il noleggio\n• Il posizionamento è gratuito per gli specialisti\n• Supporto personale della persona di contatto a MediPersonal\n• Supporto personale della persona di contatto a MediPersonal\nIl vostro ambiente di lavoro\nPratica di gruppo professionale e MPA\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: Assistente medico/pratico\nCome assistente medico o assistente medico EFZ, sei il legame tra pazienti, medici e amministrazione.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Creating X-ray images independently\n• Take blood and prepare the samples properly\n• Administer infusions\n• Keep patient dossiers correctly and completely\n• Cleaning and sterilising instruments\n• Change dressings and provide wounds according to specifications\nTheir strengths\n• Degree as medical assistant/practice assistant/EFZ\n• You can do X-rays independently\n• Self-employed, careful working methods\n• Resistance even in high operation\n• Discretion and reliability in dealing with patient data\nYour advantages with MediPersonal\n• Payout every week, even for short assignments\n• Personal support by your contact person at MediPersonal, from the first interview to the last assignment\n• We plan services, workload and location together with you\n• A later permanent position in the institution is possible, if both sides wish so.\n• Assistance in the recognition of your diploma and in granting\n• Contract, payroll and insurance are handled via the rental\n• The placement is free of charge for specialists\n• Personal support from your contact person at MediPersonal\n• Personal support from your contact person at MediPersonal\nYour working environment\nProfessional Group Practice and MPA\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: Medical/practice assistant\nAs a medical practice assistant or medical practice assistant EFZ, you are the link between patients, doctors and administration.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen selbständig erstellen\n• Blut abnehmen und die Proben fachgerecht vorbereiten\n• Infusionen verabreichen\n• Patientendossiers korrekt und vollständig führen\n• Instrumente reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgaben versorgen\nIhre Stärken\n• Abschluss als Medizinische/r Praxisassistent/in EFZ\n• Sie können Röntgenaufnahmen eigenständig durchführen\n• Selbständige, sorgfältige Arbeitsweise\n• Belastbarkeit auch bei hohem Betrieb\n• Diskretion und Zuverlässigkeit im Umgang mit Patientendaten\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal, vom ersten Gespräch bis zum letzten Einsatz\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über den Verleih abgewickelt\n• Die Vermittlung ist für Fachpersonen kostenlos\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez postuler de toute façon. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Création indépendante d'images à rayons X\n• Prenez du sang et préparez les échantillons correctement\n• Administrer des perfusions\n• Conserver les dossiers des patients correctement et complètement\n• Instruments de nettoyage et de stérilisation\n• Changer les pansements et fournir des blessures selon les spécifications\nLeurs forces\n• Diplôme d'assistant médical/assistant professionnel/EFZ\n• Vous pouvez faire des radios indépendamment\n• Indépendants, méthodes de travail prudentes\n• Résistance même en fonctionnement élevé\n• Discrétion et fiabilité dans le traitement des données du patient\nVos avantages avec MediPersonal\n• Paiement chaque semaine, même pour de courtes affectations\n• Soutien personnel de votre personne-ressource à Medipersonal, de la première entrevue à la dernière affectation\n• Nous planifions les services, la charge de travail et l'emplacement avec vous\n• Une position permanente ultérieure dans l'institution est possible, si les deux parties le souhaitent.\n• Aide à la reconnaissance de votre diplôme et à l'octroi\n• Le contrat, la paie et l'assurance sont traités par le biais de la location\n• Le placement est gratuit pour les spécialistes\n• Support personnel de votre personne de contact chez MediPersonal\n• Support personnel de votre personne de contact chez MediPersonal\nVotre environnement de travail\nPratique professionnelle de groupe et MPA\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: Assistant médical/professionnel\nEn tant qu'assistant de pratique médicale ou assistant de pratique médicale EFZ, vous êtes le lien entre les patients, les médecins et l'administration."
       },
       "location": "Ziefen, BL",
       "canton": "BL",
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-ziefen-i-2026-0073/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:25.189Z",
+      "crawledAt": "2026-12-05T21:32:26.298Z",
       "addressLocality": "Ziefen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1765,7 +1765,7 @@
       },
       "streetAddress": "Ziefen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:20:25.189Z",
+      "validThrough": "2027-02-22T21:32:26.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1799,7 +1799,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-evilard-i-2026-0074/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:20:24.887Z",
+      "crawledAt": "2026-12-05T21:32:25.996Z",
       "addressLocality": "Evilard",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1850,7 +1850,760 @@
       "postalCode": "2533",
       "streetAddress": "Evilard",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:20:24.887Z",
+      "validThrough": "2027-02-22T21:32:25.996Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-1b9ffa48ff0b",
+      "slug": "infermiere-a-diplomato-a-sss-medipersonal-granichen-ag",
+      "slugByLocale": {
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-granichen-ag",
+        "en": "nursing-professional-hf-medipersonal-granichen-ag",
+        "de": "pflegefachmann-frau-hf-medipersonal-granichen-ag",
+        "fr": "infirmier-diplome-es-infirmiere-diplomee-es-medipersonal-granichen-ag"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Pflegefachmann/frau HF",
+      "titleByLocale": {
+        "it": "Infermiere/a diplomato/a SSS",
+        "en": "Nursing Professional HF",
+        "de": "Pflegefachmann/frau HF",
+        "fr": "Infirmier diplômé ES / Infirmière diplômée ES"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Beobachten des Gesundheitszustands und Weitergeben wichtiger Veränderungen\n• Dokumentation im Klinik- oder Pflegeinformationssystem\n• Anleiten von Fachpersonen Gesundheit und Lernenden\n• Mithilfe bei Ein- und Austritten\nIhre Stärken\n• Pflegefachmann/frau HF mit Schweizer Diplom oder vom SRK anerkanntem Abschluss\n• Ruhige und klare Art im Umgang mit Patientinnen und Patienten\n• Gute Kenntnisse der deutschen Sprache (mindestens B2)\n• Bereitschaft für Dienste nach Dienstplan\nIhre Vorteile mit MediPersonal\n• Für Fachpersonen kostenlos\n• Ihre Kontaktperson begleitet Sie persönlich bis zum unterschriebenen Vertrag\n• Vorstellung bei der Institution durch Ihre Kontaktperson\n• Offene Angaben zu Lohn, Diensten und Pensum vor dem ersten Gespräch\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Osservare lo stato di salute e passare a cambiamenti importanti\n• Documentazione in clinica o sistema informativo per l'allattamento\n• Guida ai professionisti della salute e agli studenti\n• Assistenza all'ingresso e all'uscita\nLe loro forze\n• Professionista infermieristico con diploma svizzero o diploma riconosciuto dalla SRC\n• Tranquillo e chiaro modo di trattare con i pazienti\n• Buona conoscenza della lingua tedesca (almeno B2)\n• Prontezza per i servizi in programma\nI tuoi vantaggi con MediPersonal\n• Gratis per i professionisti\n• Il tuo referente ti accompagna personalmente fino al contratto firmato\n• Presentazione presso l'istituzione da parte della persona di contatto\n• Aprire le informazioni sui salari, i servizi e il carico di lavoro prima della prima intervista\n• Assistenza nel riconoscimento del diploma presso la SRC\nIl tuo ambiente di lavoro\nGruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: infermiera n/donna\nCome infermiera qualificata o infermiera qualificata HF o FH, sei responsabile del processo di allattamento. Essi registrano la necessità di cura, pianificare le misure, effettuare cure esigenti, monitorare i pazienti e lavorare a stretto contatto con medici, terapie e parenti.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Observing health status and passing on important changes\n• Documentation in the clinic or nursing information system\n• Guidance for health professionals and learners\n• Entry and exit assistance\nTheir strengths\n• Nursing professional with a Swiss diploma or a degree recognised by the SRC\n• Quiet and clear way of dealing with patients\n• Good knowledge of the German language (at least B2)\n• Readiness for scheduled services\nYour advantages with MediPersonal\n• Free of charge for professionals\n• Your contact person accompanies you personally until the signed contract\n• Presentation at the institution by your contact person\n• Open information on wages, services and workload before the first interview\n• Assistance in the recognition of your diploma with the SRC\nYour working environment\nCare professional group\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: nurse n/woman\nAs a qualified nurse or qualified nurse HF or FH, you are responsible for the nursing process. They record the need for care, plan measures, carry out demanding care, monitor patients and work closely with doctors, therapies and relatives.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Beobachten des Gesundheitszustands und Weitergeben wichtiger Veränderungen\n• Dokumentation im Klinik- oder Pflegeinformationssystem\n• Anleiten von Fachpersonen Gesundheit und Lernenden\n• Mithilfe bei Ein- und Austritten\nIhre Stärken\n• Pflegefachmann/frau HF mit Schweizer Diplom oder vom SRK anerkanntem Abschluss\n• Ruhige und klare Art im Umgang mit Patientinnen und Patienten\n• Gute Kenntnisse der deutschen Sprache (mindestens B2)\n• Bereitschaft für Dienste nach Dienstplan\nIhre Vorteile mit MediPersonal\n• Für Fachpersonen kostenlos\n• Ihre Kontaktperson begleitet Sie persönlich bis zum unterschriebenen Vertrag\n• Vorstellung bei der Institution durch Ihre Kontaktperson\n• Offene Angaben zu Lohn, Diensten und Pensum vor dem ersten Gespräch\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Observer l'état de santé et transmettre des changements importants\n• Documentation dans la clinique ou le système d'information infirmière\n• Conseils aux professionnels de la santé et aux apprenants\n• Aide à l ' entrée et à la sortie\nLeurs forces\n• Professionnel infirmier titulaire d'un diplôme suisse ou d'un diplôme reconnu par le SRC\n• Une façon tranquille et claire de traiter les patients\n• Bonne connaissance de la langue allemande (au moins B2)\n• Préparation aux services réguliers\nVos avantages avec Medipersonal\n• Gratuit pour les professionnels\n• Votre personne de contact vous accompagne personnellement jusqu'au contrat signé\n• Présentation à l'établissement par votre personne à contacter\n• Information ouverte sur les salaires, les services et la charge de travail avant la première entrevue\n• Assistance à la reconnaissance de votre diplôme auprès du SRC\nVotre environnement de travail\nGroupe professionnel de soins\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: infirmière n/femme\nEn tant qu'infirmière ou infirmière qualifiée HF ou FH, vous êtes responsable du processus infirmier. Ils enregistrent les besoins en soins, planifient les mesures, effectuent des soins exigeants, surveillent les patients et travaillent en étroite collaboration avec les médecins, les thérapies et les proches."
+      },
+      "location": "Gränichen, AG",
+      "canton": "AG",
+      "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-graenichen-i-2026-0081/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:25.695Z",
+      "addressLocality": "Gränichen",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5722",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-30",
+      "postedDate": "2026-11-30",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-graenichen-i-2026-0081/",
+      "previousSlugs": [
+        "pflegefachmann-frau-hf-medipersonal-granichen",
+        "pflegefachmann-frau-hf-medipersonal-granichen-ag"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachmann-frau-hf-medipersonal-granichen",
+          "pflegefachmann-frau-hf-medipersonal-granichen-ag"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-granichen-ag"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-granichen-ag"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:54.227Z",
+      "salaryMin": 62000,
+      "salaryMax": 94000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 94000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Gränichen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-28T21:32:25.695Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-67bc63a167c4",
+      "slug": "segretario-a-medico-a-medipersonal-kussnacht-am-rigi-sz",
+      "slugByLocale": {
+        "it": "segretario-a-medico-a-medipersonal-kussnacht-am-rigi-sz",
+        "en": "medical-secretary-medipersonal-kussnacht-am-rigi-sz",
+        "de": "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz",
+        "fr": "secretaire-medical-e-medipersonal-kussnacht-am-rigi-sz"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Medizinische/r Sekretär/in",
+      "titleByLocale": {
+        "it": "Segretario/a medico/a",
+        "en": "Medical Secretary",
+        "de": "Medizinische/r Sekretär/in",
+        "fr": "Secrétaire médical/e"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Schreiben von Berichten nach Diktat\n• Planen von Terminen und Untersuchungen\n• Telefon und Korrespondenz mit Patientinnen, Patienten und Zuweisenden\n• Erfassen von Leistungen für die Abrechnung\nIhre Stärken\n• Abschluss als Medizinische/r Sekretär/in oder kaufmännische Ausbildung mit Erfahrung im Gesundheitswesen\n• Sicher in der medizinischen Fachsprache\n• Freundliches Auftreten am Telefon\n• Sicher mit Klinikinformationssystem und Office\nIhre Vorteile mit MediPersonal\n• Wöchentliche Lohnauszahlung, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Medizinische Administration und Leitung\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Sekretär/in\nAls Arztsekretärin oder Arztsekretär organisieren Sie den administrativen Alltag von Ärztinnen und Ärzten.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Scrivere rapporti secondo dettati\n• Nominazioni e indagini\n• Telefono e corrispondenza con pazienti e arbitri\n• Servizi di registrazione per la fatturazione\nLe loro forze\n• Laurea come segretario medico o educazione commerciale con esperienza nell'assistenza sanitaria\n• Sicuro in lingua medica\n• Amichevole aspetto sul telefono\n• Sicuro con il sistema di informazione clinica e ufficio\nI tuoi vantaggi con MediPersonal\n• Pagamento settimanale, anche per brevi incarichi\n• La tua persona di contatto a MediPersonal ti accompagna personalmente, dalla prima conversazione all'ultimo servizio\n• Servizi, impegno e posizione che pianifichiamo insieme a voi\n• Occupazione permanente successiva nell'istituzione possibile se entrambe le parti vogliono\n• Assistenza nel riconoscimento del diploma presso la SRC e nel concederlo\n• Contratto, payroll e assicurazione tramite iPersonal AG\n• Gratis per i professionisti\nIl tuo ambiente di lavoro\nAmministrazione e gestione professionali del gruppo\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: medico / segretario\nCome segretaria medica, si organizza la vita quotidiana amministrativa dei medici.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Writing reports according to dictates\n• Scheduling appointments and investigations\n• Telephone and correspondence with patients and referees\n• Recording services for billing\nTheir strengths\n• Degree as medical secretary or commercial education with experience in health care\n• Safe in medical language\n• Friendly appearance on the phone\n• Secure with Clinic Information System and Office\nYour advantages with MediPersonal\n• Weekly payout, even for short assignments\n• Your contact person at MediPersonal accompanies you personally, from the first conversation to the last service\n• Services, effort and location we plan together with you\n• Later permanent employment in the institution possible if both sides want\n• Assistance in the recognition of your diploma with the SRC and in granting it\n• Contract, payroll and insurance through iPersonal AG\n• Free of charge for professionals\nYour working environment\nProfessional Group Medical Administration and Management\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: Medical / secretary\nAs a medical secretary, you organize the administrative everyday life of doctors.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Schreiben von Berichten nach Diktat\n• Planen von Terminen und Untersuchungen\n• Telefon und Korrespondenz mit Patientinnen, Patienten und Zuweisenden\n• Erfassen von Leistungen für die Abrechnung\nIhre Stärken\n• Abschluss als Medizinische/r Sekretär/in oder kaufmännische Ausbildung mit Erfahrung im Gesundheitswesen\n• Sicher in der medizinischen Fachsprache\n• Freundliches Auftreten am Telefon\n• Sicher mit Klinikinformationssystem und Office\nIhre Vorteile mit MediPersonal\n• Wöchentliche Lohnauszahlung, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Medizinische Administration und Leitung\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Sekretär/in\nAls Arztsekretärin oder Arztsekretär organisieren Sie den administrativen Alltag von Ärztinnen und Ärzten.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Écrire des rapports selon les prescriptions\n• Calendrier des nominations et des enquêtes\n• Téléphone et correspondance avec les patients et les arbitres\n• Services d'enregistrement pour la facturation\nLeurs forces\n• Diplôme de secrétaire médical ou d'éducation commerciale avec expérience en soins de santé\n• En sécurité dans le langage médical\n• Aspect amical au téléphone\n• Sécurité avec le système d'information de la clinique et le bureau\nVos avantages avec Medipersonal\n• Paiement hebdomadaire, même pour les missions courtes\n• Votre contact chez MediPersonal vous accompagne personnellement, de la première conversation au dernier service\n• Services, effort et emplacement que nous planifions avec vous\n• Emploi permanent ultérieur dans l'institution possible si les deux parties veulent\n• Aide à la reconnaissance de votre diplôme auprès du SRC et à son octroi\n• Contrat, paie et assurance par l'intermédiaire de iPersonal AG\n• Gratuit pour les professionnels\nVotre environnement de travail\nGestion et administration médicales de groupe professionnel\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: Médecin / Secrétaire\nEn tant que secrétaire médical, vous organisez la vie administrative quotidienne des médecins."
+      },
+      "location": "Küssnacht am Rigi, SZ",
+      "canton": "SZ",
+      "url": "https://med-ipersonal.ch/jobs/medizinische-r-sekretaer-in-80-kuessnacht-am-rigi-i-2026-0084/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:25.393Z",
+      "addressLocality": "Küssnacht am Rigi",
+      "addressRegion": "SZ",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6403",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-30",
+      "postedDate": "2026-11-30",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/medizinische-r-sekretaer-in-80-kuessnacht-am-rigi-i-2026-0084/",
+      "previousSlugs": [
+        "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+        ],
+        "en": [
+          "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+        ],
+        "fr": [
+          "medizinische-r-sekretar-in-medipersonal-kussnacht-am-rigi-sz"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:53.924Z",
+      "salaryMin": 69500,
+      "salaryMax": 106000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69500,
+          "maxValue": 106000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Küssnacht am Rigi",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-28T21:32:25.393Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-7f96a069b08e",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-medipersonal-aarau-ag",
+      "slugByLocale": {
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-aarau-ag",
+        "en": "healthcare-assistant-efz-medipersonal-aarau-ag",
+        "de": "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-aarau-ag"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Fachmann/frau Gesundheit EFZ",
+      "titleByLocale": {
+        "it": "Operatore/operatrice sociosanitario/a AFC",
+        "en": "Healthcare Assistant EFZ",
+        "de": "Fachmann/frau Gesundheit EFZ",
+        "fr": "Assistant(e) en soins et santé communautaire CFC"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Begleitung der Ein- und Austritte\n• Eintragen aller Angaben ins Pflegeinformationssystem\n• Gemeinsames Arbeiten im Team der Pflege\n• Untersuchungen vorbereiten und Patientinnen und Patienten dabei begleiten\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Gute Kenntnisse der deutschen Sprache\n• Bereitschaft, Dienste gemäss Dienstplan zu übernehmen\n• Teamfähigkeit\nIhre Vorteile mit MediPersonal\n• Auszahlung des Lohns jede Woche, auch bei kurzen Einsätzen\n• Ihre Kontaktperson begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, wenn beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms durch das SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden zentral über einen Partnerbetrieb abgewickelt\n• Für Fachpersonen ist dieses Angebot kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Entrata e uscita di accompagnamento\n• Inserisci tutte le informazioni nel sistema informativo di assistenza\n• Lavorare insieme nel team di assistenza\n• Preparare gli esami e accompagnare i pazienti\nLe loro forze\n• Laurea come esperto / donna Salute EFZ\n• Buona conoscenza della lingua tedesca\n• Volontà di accettare servizi secondo il piano di servizio\n• Lavoro di squadra\nI tuoi vantaggi con MediPersonal\n• Pagamento dei salari ogni settimana, anche per brevi incarichi\n• La tua persona di contatto ti accompagna personalmente, dalla prima conversazione all'ultimo servizio\n• Servizi, carico di lavoro e posizione che pianifichiamo insieme a voi\n• Una successiva posizione permanente nell'istituzione è possibile se entrambe le parti lo desiderano\n• Assistenza nel riconoscimento del diploma da parte del CCR e nel concederlo\n• Il contratto, il libro paga e l'assicurazione sono gestiti centralmente tramite una società partner\n• Per i professionisti, questa offerta è gratuita\nIl tuo ambiente di lavoro\nGruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa vostra professione: salute professionale/donna\nCome specialista o assistenza sanitaria EFZ sei vicino alla gente. Aiutano con la cura personale, misurano segni vitali, diretti e amministrano farmaci secondo prescrizione medica, cambiano bende e documentano attentamente ciò che osservate.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Accompanying entry and exit\n• Enter all information into the care information system\n• Working together in the care team\n• Prepare examinations and accompany patients\nTheir strengths\n• Degree as an expert/woman Health EFZ\n• Good knowledge of the German language\n• Willingness to accept services according to the service plan\n• Teamwork\nYour advantages with MediPersonal\n• Payout of wages every week, even for short assignments\n• Your contact person accompanies you personally, from the first conversation to the last service\n• Services, workload and location we plan together with you\n• A later permanent position in the institution is possible if both sides wish it\n• Assistance in the recognition of your diploma by the SRC and in granting it\n• Contract, payroll and insurance are handled centrally via a partner company\n• For professionals, this offer is free of charge\nYour working environment\nCare professional group\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: professional/woman health\nAs a specialist or health care EFZ you are close to the people. They assist with personal care, measure vital signs, direct and administer medications according to medical prescription, change bandages and carefully document what you observe.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Begleitung der Ein- und Austritte\n• Eintragen aller Angaben ins Pflegeinformationssystem\n• Gemeinsames Arbeiten im Team der Pflege\n• Untersuchungen vorbereiten und Patientinnen und Patienten dabei begleiten\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Gute Kenntnisse der deutschen Sprache\n• Bereitschaft, Dienste gemäss Dienstplan zu übernehmen\n• Teamfähigkeit\nIhre Vorteile mit MediPersonal\n• Auszahlung des Lohns jede Woche, auch bei kurzen Einsätzen\n• Ihre Kontaktperson begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, wenn beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms durch das SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden zentral über einen Partnerbetrieb abgewickelt\n• Für Fachpersonen ist dieses Angebot kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Entrée et sortie\n• Entrez toutes les informations dans le système d'information sur les soins\n• Travailler ensemble dans l'équipe de soins\n• Préparer les examens et accompagner les patients\nLeurs forces\n• Diplôme d'expert/femme en santé EFZ\n• Bonne connaissance de la langue allemande\n• Volonté d'accepter des services selon le plan de service\n• Travail d'équipe\nVos avantages avec Medipersonal\n• Paiement des salaires chaque semaine, même pour les affectations courtes\n• Votre personne de contact vous accompagne personnellement, de la première conversation au dernier service\n• Services, charge de travail et emplacement que nous planifions avec vous\n• Une position permanente ultérieure dans l'institution est possible si les deux parties le souhaitent\n• Assistance à la reconnaissance de votre diplôme par le SRC et à son octroi\n• Les contrats, la paie et l'assurance sont gérés centralement par une société partenaire\n• Pour les professionnels, cette offre est gratuite\nVotre environnement de travail\nGroupe professionnel de soins\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: santé professionnelle/de la femme\nEn tant que spécialiste ou de soins de santé EFZ, vous êtes proche des gens. Ils aident aux soins personnels, mesurent les signes vitaux, dirigent et administrent les médicaments selon les prescriptions médicales, changent les bandages et documentent soigneusement ce que vous observez."
+      },
+      "location": "Aarau, AG",
+      "canton": "AG",
+      "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-aarau-i-2026-0082/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:25.092Z",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5000",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-30",
+      "postedDate": "2026-11-30",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-aarau-i-2026-0082/",
+      "previousSlugs": [
+        "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag",
+        "fachmann-frau-gesundheit-cfc-medipersonal-aarau",
+        "fachmann-frau-gesundheit-cfc-medipersonal-aarau-ag"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag",
+          "fachmann-frau-gesundheit-cfc-medipersonal-aarau",
+          "fachmann-frau-gesundheit-cfc-medipersonal-aarau-ag"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-aarau-ag"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:53.623Z",
+      "salaryMin": 62000,
+      "salaryMax": 94000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 94000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Aarau",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-28T21:32:25.092Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-1b217767e3cb",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-medipersonal-granichen-ag",
+      "slugByLocale": {
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-granichen-ag",
+        "en": "healthcare-assistant-efz-medipersonal-granichen-ag",
+        "de": "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-granichen-ag"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Fachmann/frau Gesundheit EFZ",
+      "titleByLocale": {
+        "it": "Operatore/operatrice sociosanitario/a AFC",
+        "en": "Healthcare Assistant EFZ",
+        "de": "Fachmann/frau Gesundheit EFZ",
+        "fr": "Assistant(e) en soins et santé communautaire CFC"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Mithilfe bei Ein- und Austritten\n• Kooperation mit dem Pflegeteam\n• Unterstützen bei der Mobilisation und Lagerung\n• Vorbereiten und Begleiten von Untersuchungen\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Freundlicher Umgang mit Patientinnen, Patienten und Angehörigen\n• Gute Kenntnisse der deutschen Sprache\n• Sicher im Umgang mit der Pflegedokumentation\nIhre Vorteile mit MediPersonal\n• Für Fachpersonen kostenlos\n• Ihre Kontaktperson begleitet Sie persönlich bis zum unterschriebenen Vertrag\n• Vorstellung bei der Institution durch Ihre Kontaktperson\n• Offene Angaben zu Lohn, Diensten und Pensum vor dem ersten Gespräch\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Assistenza all'ingresso e all'uscita\n• Cooperazione con il team di assistenza\n• Sostegno alla mobilitazione e allo stoccaggio\n• Preparazione e sostegno delle indagini\nLe loro forze\n• Laurea come esperto / donna Salute EFZ\n• Trattamento amichevole di pazienti e parenti\n• Buona conoscenza della lingua tedesca\n• Gestione sicura della documentazione di assistenza\nI tuoi vantaggi con MediPersonal\n• Gratis per i professionisti\n• Il tuo referente ti accompagna personalmente fino al contratto firmato\n• Presentazione presso l'istituzione da parte della persona di contatto\n• Aprire le informazioni sui salari, i servizi e il carico di lavoro prima della prima intervista\n• Assistenza nel riconoscimento del diploma presso la SRC\nIl tuo ambiente di lavoro\nGruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa vostra professione: salute professionale/donna\nCome specialista o assistenza sanitaria EFZ sei vicino alla gente. Aiutano con la cura personale, misurano segni vitali, diretti e amministrano farmaci secondo prescrizione medica, cambiano bende e documentano attentamente ciò che osservate.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Entry and exit assistance\n• Cooperation with the care team\n• Support for mobilisation and storage\n• Preparation and support of investigations\nTheir strengths\n• Degree as an expert/woman Health EFZ\n• Friendly treatment of patients and relatives\n• Good knowledge of the German language\n• Safe handling of care documentation\nYour advantages with MediPersonal\n• Free of charge for professionals\n• Your contact person accompanies you personally until the signed contract\n• Presentation at the institution by your contact person\n• Open information on wages, services and workload before the first interview\n• Assistance in the recognition of your diploma with the SRC\nYour working environment\nCare professional group\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: professional/woman health\nAs a specialist or health care EFZ you are close to the people. They assist with personal care, measure vital signs, direct and administer medications according to medical prescription, change bandages and carefully document what you observe.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Mithilfe bei Ein- und Austritten\n• Kooperation mit dem Pflegeteam\n• Unterstützen bei der Mobilisation und Lagerung\n• Vorbereiten und Begleiten von Untersuchungen\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Freundlicher Umgang mit Patientinnen, Patienten und Angehörigen\n• Gute Kenntnisse der deutschen Sprache\n• Sicher im Umgang mit der Pflegedokumentation\nIhre Vorteile mit MediPersonal\n• Für Fachpersonen kostenlos\n• Ihre Kontaktperson begleitet Sie persönlich bis zum unterschriebenen Vertrag\n• Vorstellung bei der Institution durch Ihre Kontaktperson\n• Offene Angaben zu Lohn, Diensten und Pensum vor dem ersten Gespräch\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Aide à l ' entrée et à la sortie\n• Coopération avec l'équipe de soins\n• Soutien à la mobilisation et au stockage\n• Préparation et appui des enquêtes\nLeurs forces\n• Diplôme d'expert/femme en santé EFZ\n• Traitement amical des patients et des proches\n• Bonne connaissance de la langue allemande\n• Gestion sécuritaire des documents de soins\nVos avantages avec Medipersonal\n• Gratuit pour les professionnels\n• Votre personne de contact vous accompagne personnellement jusqu'au contrat signé\n• Présentation à l'établissement par votre personne à contacter\n• Information ouverte sur les salaires, les services et la charge de travail avant la première entrevue\n• Assistance à la reconnaissance de votre diplôme auprès du SRC\nVotre environnement de travail\nGroupe professionnel de soins\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: santé professionnelle/de la femme\nEn tant que spécialiste ou de soins de santé EFZ, vous êtes proche des gens. Ils aident aux soins personnels, mesurent les signes vitaux, dirigent et administrent les médicaments selon les prescriptions médicales, changent les bandages et documentent soigneusement ce que vous observez."
+      },
+      "location": "Gränichen, AG",
+      "canton": "AG",
+      "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-50-100-graenichen-i-2026-0080/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:24.791Z",
+      "addressLocality": "Gränichen",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5722",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-30",
+      "postedDate": "2026-11-30",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-50-100-graenichen-i-2026-0080/",
+      "previousSlugs": [
+        "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag",
+        "fachmann-frau-gesundheit-cfc-medipersonal-granichen",
+        "fachmann-frau-gesundheit-cfc-medipersonal-granichen-ag"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag",
+          "fachmann-frau-gesundheit-cfc-medipersonal-granichen",
+          "fachmann-frau-gesundheit-cfc-medipersonal-granichen-ag"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-granichen-ag"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:53.321Z",
+      "salaryMin": 62000,
+      "salaryMax": 94000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62000,
+          "maxValue": 94000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Gränichen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-28T21:32:24.791Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-349348c0cef1",
+      "slug": "infermiere-a-diplomato-a-sss-medipersonal-ostermundigen-be",
+      "slugByLocale": {
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-ostermundigen-be",
+        "en": "nursing-professional-hf-medipersonal-ostermundigen-be",
+        "de": "pflegefachmann-frau-hf-medipersonal-ostermundigen-be",
+        "fr": "infirmier-diplome-es-infirmiere-diplomee-es-medipersonal-ostermundigen-be"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Pflegefachmann/frau HF",
+      "titleByLocale": {
+        "it": "Infermiere/a diplomato/a SSS",
+        "en": "Nursing Professional HF",
+        "de": "Pflegefachmann/frau HF",
+        "fr": "Infirmier diplômé ES / Infirmière diplômée ES"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Mithilfe bei Visiten und in der Pflegeplanung\n• Anleiten von Fachpersonen Gesundheit und Lernenden\n• Kooperation mit Ärzteschaft, Therapien und Sozialdienst\n• Mitwirken bei der Qualitätssicherung der Pflege\nIhre Stärken\n• Diplomabschluss Pflegefachmann/frau HF; ein ausländisches Diplom braucht die Anerkennung des SRK\n• Sicheres Arbeiten nach dem Pflegeprozess\n• Ruhige und klare Art im Umgang mit Patientinnen und Patienten\n• Belastbar auch in hektischen Momenten\nIhre Vorteile mit MediPersonal\n• Auszahlung des Lohns jede Woche, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Aiuto con visite e pianificazione della cura\n• Guida ai professionisti della salute e agli studenti\n• Cooperazione con la professione medica, le terapie e il servizio sociale\n• Partecipazione alla garanzia di qualità della cura\nLe loro forze\n• Diploma di infermiera/madre HF; un diploma straniero richiede il riconoscimento del SRC\n• Lavorare in modo sicuro dopo il processo di cura\n• Tranquillo e chiaro modo di trattare con i pazienti\n• Resiliente anche nei momenti frenetici\nI tuoi vantaggi con MediPersonal\n• Pagamento dei salari ogni settimana, anche per brevi incarichi\n• La tua persona di contatto a MediPersonal ti accompagna personalmente, dalla prima conversazione all'ultimo servizio\n• Servizi, impegno e posizione che pianifichiamo insieme a voi\n• Occupazione permanente successiva nell'istituzione possibile se entrambe le parti vogliono\n• Assistenza nel riconoscimento del diploma presso la SRC e nel concederlo\n• Contratto, payroll e assicurazione tramite iPersonal AG\n• Gratis per i professionisti\nIl tuo ambiente di lavoro\nGruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: infermiera n/donna\nCome infermiera qualificata o infermiera qualificata HF o FH, sei responsabile del processo di allattamento. Essi registrano la necessità di cura, pianificare le misure, effettuare cure esigenti, monitorare i pazienti e lavorare a stretto contatto con medici, terapie e parenti.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Help with visits and care planning\n• Guidance for health professionals and learners\n• Cooperation with the medical profession, therapies and social service\n• Participation in quality assurance of care\nTheir strengths\n• Diploma of nurse/mother HF; a foreign diploma requires recognition of the SRC\n• Working safely after the care process\n• Quiet and clear way of dealing with patients\n• Resilient even in hectic moments\nYour advantages with MediPersonal\n• Payout of wages every week, even for short assignments\n• Your contact person at MediPersonal accompanies you personally, from the first conversation to the last service\n• Services, effort and location we plan together with you\n• Later permanent employment in the institution possible if both sides want\n• Assistance in the recognition of your diploma with the SRC and in granting it\n• Contract, payroll and insurance through iPersonal AG\n• Free of charge for professionals\nYour working environment\nCare professional group\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: nurse n/woman\nAs a qualified nurse or qualified nurse HF or FH, you are responsible for the nursing process. They record the need for care, plan measures, carry out demanding care, monitor patients and work closely with doctors, therapies and relatives.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Mithilfe bei Visiten und in der Pflegeplanung\n• Anleiten von Fachpersonen Gesundheit und Lernenden\n• Kooperation mit Ärzteschaft, Therapien und Sozialdienst\n• Mitwirken bei der Qualitätssicherung der Pflege\nIhre Stärken\n• Diplomabschluss Pflegefachmann/frau HF; ein ausländisches Diplom braucht die Anerkennung des SRK\n• Sicheres Arbeiten nach dem Pflegeprozess\n• Ruhige und klare Art im Umgang mit Patientinnen und Patienten\n• Belastbar auch in hektischen Momenten\nIhre Vorteile mit MediPersonal\n• Auszahlung des Lohns jede Woche, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Aide pour les visites et la planification des soins\n• Conseils aux professionnels de la santé et aux apprenants\n• Coopération avec la profession médicale, les thérapies et les services sociaux\n• Participation à l'assurance qualité des soins\nLeurs forces\n• Diplôme d'infirmière/mère HF; un diplôme étranger exige la reconnaissance du SRC\n• Travailler en toute sécurité après le processus de soins\n• Une façon tranquille et claire de traiter les patients\n• Résilient même dans des moments agités\nVos avantages avec Medipersonal\n• Paiement des salaires chaque semaine, même pour les affectations courtes\n• Votre contact chez MediPersonal vous accompagne personnellement, de la première conversation au dernier service\n• Services, effort et emplacement que nous planifions avec vous\n• Emploi permanent ultérieur dans l'institution possible si les deux parties veulent\n• Aide à la reconnaissance de votre diplôme auprès du SRC et à son octroi\n• Contrat, paie et assurance par l'intermédiaire de iPersonal AG\n• Gratuit pour les professionnels\nVotre environnement de travail\nGroupe professionnel de soins\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: infirmière n/femme\nEn tant qu'infirmière ou infirmière qualifiée HF ou FH, vous êtes responsable du processus infirmier. Ils enregistrent les besoins en soins, planifient les mesures, effectuent des soins exigeants, surveillent les patients et travaillent en étroite collaboration avec les médecins, les thérapies et les proches."
+      },
+      "location": "Ostermundigen, BE",
+      "canton": "BE",
+      "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-ostermundigen-i-2026-0087/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:24.489Z",
+      "addressLocality": "Ostermundigen",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3072",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-ostermundigen-i-2026-0087/",
+      "previousSlugs": [
+        "pflegefachmann-frau-hf-medipersonal-ostermundigen",
+        "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachmann-frau-hf-medipersonal-ostermundigen",
+          "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-ostermundigen-be"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:53.016Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Ostermundigen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T21:32:24.489Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-11036bad0204",
+      "slug": "infermiere-a-diplomato-a-sss-medipersonal-region-wil-sg-sg",
+      "slugByLocale": {
+        "it": "infermiere-a-diplomato-a-sss-medipersonal-region-wil-sg-sg",
+        "en": "nursing-professional-hf-medipersonal-region-wil-sg-sg",
+        "de": "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg",
+        "fr": "infirmier-diplome-es-infirmiere-diplomee-es-medipersonal-region-wil-sg-sg"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Pflegefachmann/frau HF",
+      "titleByLocale": {
+        "it": "Infermiere/a diplomato/a SSS",
+        "en": "Nursing Professional HF",
+        "de": "Pflegefachmann/frau HF",
+        "fr": "Infirmier diplômé ES / Infirmière diplômée ES"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Beobachten des Gesundheitszustands und Weitergeben wichtiger Veränderungen\n• Dokumentation im Klinik- oder Pflegeinformationssystem\n• Mitarbeit bei Ein- und Austritten\n• Zusammenarbeit mit Ärzteschaft, Therapien und Sozialdienst\nIhre Stärken\n• Diplom als Pflegefachmann/frau, dipl., SRK (ausländische Diplome mit Anerkennung des SRK)\n• Gute Deutschkenntnisse (mindestens B2)\n• Bereitschaft für Dienste nach Dienstplan\n• Erfahrung mit elektronischer Pflegedokumentation\nIhre Vorteile mit MediPersonal\n• Wöchentliche Lohnauszahlung, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Osservare lo stato di salute e passare a cambiamenti importanti\n• Documentazione in clinica o sistema informativo per l'allattamento\n• Cooperazione su voci e prelievi\n• Cooperazione con la professione medica, le terapie e il servizio sociale\nLe loro forze\n• Diploma in infermiera, dipl., SRC (diploma straniero con riconoscimento del SRC)\n• Buona conoscenza del tedesco (almeno B2)\n• Prontezza per i servizi in programma\n• Esperienza con documentazione di manutenzione elettronica\nI tuoi vantaggi con MediPersonal\n• Pagamento settimanale, anche per brevi incarichi\n• La tua persona di contatto a MediPersonal ti accompagna personalmente, dalla prima conversazione all'ultimo servizio\n• Servizi, impegno e posizione che pianifichiamo insieme a voi\n• Occupazione permanente successiva nell'istituzione possibile se entrambe le parti vogliono\n• Assistenza nel riconoscimento del diploma presso la SRC e nel concederlo\n• Contratto, payroll e assicurazione tramite iPersonal AG\n• Gratis per i professionisti\nIl tuo ambiente di lavoro\nGruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: infermiera n/donna\nCome infermiera qualificata o infermiera qualificata HF o FH, sei responsabile del processo di allattamento. Essi registrano la necessità di cura, pianificare le misure, effettuare cure esigenti, monitorare i pazienti e lavorare a stretto contatto con medici, terapie e parenti.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Observing health status and passing on important changes\n• Documentation in the clinic or nursing information system\n• Co-operation on entries and withdrawals\n• Cooperation with the medical profession, therapies and social service\nTheir strengths\n• Diploma as nurse, dipl., SRC (foreign diplomas with recognition of the SRC)\n• Good knowledge of German (at least B2)\n• Readiness for scheduled services\n• Experience with electronic maintenance documentation\nYour advantages with MediPersonal\n• Weekly payout, even for short assignments\n• Your contact person at MediPersonal accompanies you personally, from the first conversation to the last service\n• Services, effort and location we plan together with you\n• Later permanent employment in the institution possible if both sides want\n• Assistance in the recognition of your diploma with the SRC and in granting it\n• Contract, payroll and insurance through iPersonal AG\n• Free of charge for professionals\nYour working environment\nCare professional group\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: nurse n/woman\nAs a qualified nurse or qualified nurse HF or FH, you are responsible for the nursing process. They record the need for care, plan measures, carry out demanding care, monitor patients and work closely with doctors, therapies and relatives.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Beobachten des Gesundheitszustands und Weitergeben wichtiger Veränderungen\n• Dokumentation im Klinik- oder Pflegeinformationssystem\n• Mitarbeit bei Ein- und Austritten\n• Zusammenarbeit mit Ärzteschaft, Therapien und Sozialdienst\nIhre Stärken\n• Diplom als Pflegefachmann/frau, dipl., SRK (ausländische Diplome mit Anerkennung des SRK)\n• Gute Deutschkenntnisse (mindestens B2)\n• Bereitschaft für Dienste nach Dienstplan\n• Erfahrung mit elektronischer Pflegedokumentation\nIhre Vorteile mit MediPersonal\n• Wöchentliche Lohnauszahlung, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Observer l'état de santé et transmettre des changements importants\n• Documentation dans la clinique ou le système d'information infirmière\n• Coopération sur les entrées et retraits\n• Coopération avec la profession médicale, les thérapies et les services sociaux\nLeurs forces\n• Diplôme d'infirmière, dipl., SRC (dipl. étranger avec reconnaissance du SRC)\n• Bonne connaissance de l'allemand (au moins B2)\n• Préparation aux services réguliers\n• Expérience de la documentation de maintenance électronique\nVos avantages avec Medipersonal\n• Paiement hebdomadaire, même pour les missions courtes\n• Votre contact chez MediPersonal vous accompagne personnellement, de la première conversation au dernier service\n• Services, effort et emplacement que nous planifions avec vous\n• Emploi permanent ultérieur dans l'institution possible si les deux parties veulent\n• Aide à la reconnaissance de votre diplôme auprès du SRC et à son octroi\n• Contrat, paie et assurance par l'intermédiaire de iPersonal AG\n• Gratuit pour les professionnels\nVotre environnement de travail\nGroupe professionnel de soins\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: infirmière n/femme\nEn tant qu'infirmière ou infirmière qualifiée HF ou FH, vous êtes responsable du processus infirmier. Ils enregistrent les besoins en soins, planifient les mesures, effectuent des soins exigeants, surveillent les patients et travaillent en étroite collaboration avec les médecins, les thérapies et les proches."
+      },
+      "location": "Region Wil SG (SG)",
+      "canton": "SG",
+      "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-wil-sg-i-2026-0085/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:24.188Z",
+      "addressLocality": "Wil (SG)",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-wil-sg-i-2026-0085/",
+      "previousSlugs": [
+        "pflegefachmann-frau-hf-medipersonal-wil-sg",
+        "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachmann-frau-hf-medipersonal-wil-sg",
+          "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
+        ],
+        "en": [
+          "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
+        ],
+        "fr": [
+          "pflegefachmann-frau-hf-medipersonal-region-wil-sg-sg"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:52.713Z",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "9500",
+      "streetAddress": "Wil (SG)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T21:32:24.188Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-52c21b8a1aaa",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-medipersonal-ostermundigen-be",
+      "slugByLocale": {
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-ostermundigen-be",
+        "en": "healthcare-assistant-efz-medipersonal-ostermundigen-be",
+        "de": "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-ostermundigen-be"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Fachmann/frau Gesundheit EFZ",
+      "titleByLocale": {
+        "it": "Operatore/operatrice sociosanitario/a AFC",
+        "en": "Healthcare Assistant EFZ",
+        "de": "Fachmann/frau Gesundheit EFZ",
+        "fr": "Assistant(e) en soins et santé communautaire CFC"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Mithilfe bei Ein- und Austritten\n• Dokumentation im Pflegeinformationssystem\n• Kooperation mit dem Pflegeteam\n• Vorbereiten und Begleiten von Untersuchungen\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Gute Kenntnisse der deutschen Sprache\n• Bereitschaft für Dienste nach Dienstplan\n• Teamfähig\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Assistenza all'ingresso e all'uscita\n• Documentazione nel sistema informativo di assistenza\n• Cooperazione con il team di assistenza\n• Preparazione e sostegno delle indagini\nLe loro forze\n• Laurea come esperto / donna Salute EFZ\n• Buona conoscenza della lingua tedesca\n• Prontezza per i servizi in programma\n• Lavoro di squadra\nI tuoi vantaggi con MediPersonal\n• Pagamenti ogni settimana, anche per brevi incarichi\n• La tua persona di contatto a MediPersonal ti accompagna personalmente, dalla prima conversazione all'ultimo servizio\n• Servizi, impegno e posizione che pianifichiamo insieme a voi\n• Occupazione permanente successiva nell'istituzione possibile se entrambe le parti vogliono\n• Assistenza nel riconoscimento del diploma presso la SRC e nel concederlo\n• Contratto, payroll e assicurazione tramite iPersonal AG\n• Gratis per i professionisti\nIl tuo ambiente di lavoro\nGruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa vostra professione: salute professionale/donna\nCome specialista o assistenza sanitaria EFZ sei vicino alla gente. Aiutano con la cura personale, misurano segni vitali, diretti e amministrano farmaci secondo prescrizione medica, cambiano bende e documentano attentamente ciò che osservate.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Entry and exit assistance\n• Documentation in the care information system\n• Cooperation with the care team\n• Preparation and support of investigations\nTheir strengths\n• Degree as an expert/woman Health EFZ\n• Good knowledge of the German language\n• Readiness for scheduled services\n• Teamwork\nYour advantages with MediPersonal\n• Payout every week, even for short assignments\n• Your contact person at MediPersonal accompanies you personally, from the first conversation to the last service\n• Services, effort and location we plan together with you\n• Later permanent employment in the institution possible if both sides want\n• Assistance in the recognition of your diploma with the SRC and in granting it\n• Contract, payroll and insurance through iPersonal AG\n• Free of charge for professionals\nYour working environment\nCare professional group\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: professional/woman health\nAs a specialist or health care EFZ you are close to the people. They assist with personal care, measure vital signs, direct and administer medications according to medical prescription, change bandages and carefully document what you observe.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Mithilfe bei Ein- und Austritten\n• Dokumentation im Pflegeinformationssystem\n• Kooperation mit dem Pflegeteam\n• Vorbereiten und Begleiten von Untersuchungen\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Gute Kenntnisse der deutschen Sprache\n• Bereitschaft für Dienste nach Dienstplan\n• Teamfähig\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich, vom ersten Gespräch bis zum letzten Dienst\n• Dienste, Pensum und Einsatzort planen wir mit Ihnen zusammen\n• Spätere Festanstellung in der Institution möglich, wenn beide Seiten wollen\n• Unterstützung bei der Anerkennung Ihres Diploms beim SRK und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen über die iPersonal AG\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Aide à l ' entrée et à la sortie\n• Documentation dans le système d'information sur les soins\n• Coopération avec l'équipe de soins\n• Préparation et appui des enquêtes\nLeurs forces\n• Diplôme d'expert/femme en santé EFZ\n• Bonne connaissance de la langue allemande\n• Préparation aux services réguliers\n• Travail d'équipe\nVos avantages avec Medipersonal\n• Paiement chaque semaine, même pour de courtes affectations\n• Votre contact chez MediPersonal vous accompagne personnellement, de la première conversation au dernier service\n• Services, effort et emplacement que nous planifions avec vous\n• Emploi permanent ultérieur dans l'institution possible si les deux parties veulent\n• Aide à la reconnaissance de votre diplôme auprès du SRC et à son octroi\n• Contrat, paie et assurance par l'intermédiaire de iPersonal AG\n• Gratuit pour les professionnels\nVotre environnement de travail\nGroupe professionnel de soins\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: santé professionnelle/de la femme\nEn tant que spécialiste ou de soins de santé EFZ, vous êtes proche des gens. Ils aident aux soins personnels, mesurent les signes vitaux, dirigent et administrent les médicaments selon les prescriptions médicales, changent les bandages et documentent soigneusement ce que vous observez."
+      },
+      "location": "Ostermundigen, BE",
+      "canton": "BE",
+      "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-ostermundigen-i-2026-0086/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:23.886Z",
+      "addressLocality": "Ostermundigen",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3072",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-ostermundigen-i-2026-0086/",
+      "previousSlugs": [
+        "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be",
+        "fachmann-frau-gesundheit-cfc-medipersonal-ostermundigen",
+        "fachmann-frau-gesundheit-cfc-medipersonal-ostermundigen-be"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be",
+          "fachmann-frau-gesundheit-cfc-medipersonal-ostermundigen",
+          "fachmann-frau-gesundheit-cfc-medipersonal-ostermundigen-be"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-ostermundigen-be"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:52.411Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Ostermundigen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T21:32:23.886Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-caeb2f3639f6",
+      "slug": "operatore-operatrice-sociosanitario-a-afc-medipersonal-bern-be",
+      "slugByLocale": {
+        "it": "operatore-operatrice-sociosanitario-a-afc-medipersonal-bern-be",
+        "en": "healthcare-assistant-efz-medipersonal-bern-be",
+        "de": "fachmann-frau-gesundheit-efz-medipersonal-bern-be",
+        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-medipersonal-bern-be"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Fachmann/frau Gesundheit EFZ",
+      "titleByLocale": {
+        "it": "Operatore/operatrice sociosanitario/a AFC",
+        "en": "Healthcare Assistant EFZ",
+        "de": "Fachmann/frau Gesundheit EFZ",
+        "fr": "Assistant(e) en soins et santé communautaire CFC"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Vitalzeichen erfassen und medizinaltechnische Verrichtungen gemäss Verordnung durchführen\n• Pflegerische Einträge im Pflegeinformationssystem vornehmen\n• Eng mit dem Pflegeteam zusammenarbeiten\n• Verwaltungsarbeiten auf Ihrer Abteilung übernehmen\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Sie verfügen über gute Deutschkenntnisse\n• Sie arbeiten gern im Team\n• Sie handeln bei der Pflegedokumentation sicher\nIhre Vorteile mit MediPersonal\n• Für Fachpersonen ist unsere Dienstleistung kostenlos\n• Ihre Kontaktperson begleitet Sie persönlich bis zur Vertragsunterzeichnung\n• Sie werden durch Ihre Kontaktperson bei der Institution vorgestellt\n• Angaben zu Lohn, Diensten und Pensum erhalten Sie vor dem ersten Gespräch\n• Ihre Kontaktperson unterstützt Sie bei der Anerkennung Ihres Diploms durch das SRK\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Acquisire segni vitali e eseguire procedure mediche in conformità con la prescrizione\n• Fare infermieri nel sistema di informazione per l'allattamento\n• Lavorare a stretto contatto con il team di assistenza\n• Assumere il lavoro amministrativo nel vostro dipartimento\nLe loro forze\n• Laurea come esperto / donna Salute EFZ\n• Hai una buona conoscenza del tedesco\n• A loro piace lavorare in una squadra\n• Si agisce in modo sicuro nella documentazione di cura\nI tuoi vantaggi con MediPersonal\n• Per i professionisti, il nostro servizio è gratuito\n• Il vostro referente vi accompagnerà personalmente fino alla firma del contratto\n• Sarai introdotto all'istituzione dal tuo referente\n• Le informazioni sui salari, i servizi e le spese possono essere ottenute prima della prima intervista\n• La persona di contatto supporta Quando il diploma è riconosciuto dalla SRC\nIl tuo ambiente di lavoro\nGruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa vostra professione: salute professionale/donna\nCome specialista o assistenza sanitaria EFZ sei vicino alla gente. Aiutano con la cura personale, misurano segni vitali, diretti e amministrano farmaci secondo prescrizione medica, cambiano bende e documentano attentamente ciò che osservate.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Capture vital signs and carry out medical procedures in accordance with the prescription\n• Make nursing entries in the nursing information system\n• Working closely with the care team\n• Taking over administrative work in your department\nTheir strengths\n• Degree as an expert/woman Health EFZ\n• You have good knowledge of German\n• They like to work in a team\n• You act safely in the care documentation\nYour advantages with MediPersonal\n• For professionals, our service is free of charge\n• Your contact person will personally accompany you until the contract is signed\n• You will be introduced to the institution by your contact person\n• Information on wages, services and expenses can be obtained before the first interview\n• Your contact person supports When your diploma is recognised by the SRC\nYour working environment\nCare professional group\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: professional/woman health\nAs a specialist or health care EFZ you are close to the people. They assist with personal care, measure vital signs, direct and administer medications according to medical prescription, change bandages and carefully document what you observe.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Vitalzeichen erfassen und medizinaltechnische Verrichtungen gemäss Verordnung durchführen\n• Pflegerische Einträge im Pflegeinformationssystem vornehmen\n• Eng mit dem Pflegeteam zusammenarbeiten\n• Verwaltungsarbeiten auf Ihrer Abteilung übernehmen\nIhre Stärken\n• Abschluss als Fachmann/frau Gesundheit EFZ\n• Sie verfügen über gute Deutschkenntnisse\n• Sie arbeiten gern im Team\n• Sie handeln bei der Pflegedokumentation sicher\nIhre Vorteile mit MediPersonal\n• Für Fachpersonen ist unsere Dienstleistung kostenlos\n• Ihre Kontaktperson begleitet Sie persönlich bis zur Vertragsunterzeichnung\n• Sie werden durch Ihre Kontaktperson bei der Institution vorgestellt\n• Angaben zu Lohn, Diensten und Pensum erhalten Sie vor dem ersten Gespräch\n• Ihre Kontaktperson unterstützt Sie bei der Anerkennung Ihres Diploms durch das SRK\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Capturer les signes vitaux et effectuer les procédures médicales conformément à la prescription\n• Faire des entrées dans le système d'information infirmière\n• Travailler en étroite collaboration avec l'équipe de soins\n• Reprise du travail administratif dans votre département\nLeurs forces\n• Diplôme d'expert/femme en santé EFZ\n• Vous avez une bonne connaissance de l'allemand\n• Ils aiment travailler en équipe\n• Vous agissez en toute sécurité dans la documentation de soins\nVos avantages avec Medipersonal\n• Pour les professionnels, notre service est gratuit\n• Votre personne de contact vous accompagnera personnellement jusqu'à la signature du contrat\n• Vous serez présenté à l'établissement par votre personne-ressource\n• Des renseignements sur les salaires, les services et les dépenses peuvent être obtenus avant la première entrevue.\n• Votre personne de contact soutient Lorsque votre diplôme est reconnu par le SRC\nVotre environnement de travail\nGroupe professionnel de soins\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: santé professionnelle/de la femme\nEn tant que spécialiste ou de soins de santé EFZ, vous êtes proche des gens. Ils aident aux soins personnels, mesurent les signes vitaux, dirigent et administrent les médicaments selon les prescriptions médicales, changent les bandages et documentent soigneusement ce que vous observez."
+      },
+      "location": "Bern, BE",
+      "canton": "BE",
+      "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-60-100-bern-i-2026-0092/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:23.584Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-60-100-bern-i-2026-0092/",
+      "previousSlugs": [
+        "fachmann-frau-gesundheit-efz-medipersonal-bern-be",
+        "fachmann-frau-gesundheit-cfc-medipersonal-bern",
+        "fachmann-frau-gesundheit-cfc-medipersonal-bern-be"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-frau-gesundheit-efz-medipersonal-bern-be",
+          "fachmann-frau-gesundheit-cfc-medipersonal-bern",
+          "fachmann-frau-gesundheit-cfc-medipersonal-bern-be"
+        ],
+        "en": [
+          "fachmann-frau-gesundheit-efz-medipersonal-bern-be"
+        ],
+        "fr": [
+          "fachmann-frau-gesundheit-efz-medipersonal-bern-be"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:52.109Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T21:32:23.584Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ipersonal-a92a7a0c1138",
+      "slug": "assistente-di-studio-medico-afc-medipersonal-region-burgdorf-be",
+      "slugByLocale": {
+        "it": "assistente-di-studio-medico-afc-medipersonal-region-burgdorf-be",
+        "en": "medical-practice-assistant-efz-medipersonal-region-burgdorf-be",
+        "de": "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be",
+        "fr": "assistant-e-medical-e-cfc-medipersonal-region-burgdorf-be"
+      },
+      "company": "MediPersonal",
+      "companyKey": "ipersonal",
+      "companyDomain": "med-ipersonal.ch",
+      "title": "Medizinische/r Praxisassistent/in EFZ",
+      "titleByLocale": {
+        "it": "Assistente di studio medico AFC",
+        "en": "Medical Practice Assistant EFZ",
+        "de": "Medizinische/r Praxisassistent/in EFZ",
+        "fr": "Assistant(e) médical(e) CFC"
+      },
+      "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen anfertigen, sobald die Ausbildung dazu abgeschlossen ist\n• Patientendossiers vollständig und laufend führen\n• Instrumente aufbereiten, reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgabe versorgen\nIhre Stärken\n• Eidgenössisches Fähigkeitszeugnis als Medizinische/r Praxisassistent/in\n• Sie arbeiten selbstständig und sorgfältig.\n• Sie bleiben auch bei hohem Andrang belastbar.\n• Sie gehen mit vertraulichen Informationen diskret um und sind verlässlich.\nIhre Vorteile mit MediPersonal\n• Diese Dienstleistung ist für Fachpersonen kostenfrei.\n• Ihre Kontaktperson begleitet Sie persönlich bis zur Unterzeichnung des Vertrags.\n• Ihre Kontaktperson stellt Sie der Institution persönlich vor.\n• Angaben zu Lohn, Diensten und Pensum erhalten Sie offen vor dem ersten Gespräch.\n• Wir unterstützen Sie bei der Anerkennung Ihres Diploms beim SRK.\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
+      "descriptionByLocale": {
+        "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• prendere i raggi X non appena l'allenamento è completato\n• Fascicoli completi e in corso dei pazienti\n• Preparare, pulire e sterilizzare gli strumenti\n• Cambiare condimenti e trattare le ferite come richiesto\nLe loro forze\n• Certificato federale di competenza come assistente medico/pratico\n• Lavorano in modo indipendente e attento.\n• Rimangono resilienti anche in numeri alti.\n• Si occupano di informazioni riservate in modo discreto e sono affidabili.\nI tuoi vantaggi con MediPersonal\n• Questo servizio è gratuito per i professionisti.\n• Il vostro referente vi accompagnerà personalmente fino alla firma del contratto.\n• Il tuo referente ti presenta personalmente all'istituto.\n• Le informazioni sui salari, i servizi e le spese possono essere ottenute apertamente prima della prima intervista.\n• Vi sosteniamo nel riconoscimento del vostro diploma al SRK.\n• Gratis per i professionisti\nIl tuo ambiente di lavoro\nPratica di gruppo professionale e MPA\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: Assistente medico/pratico\nCome assistente medico o assistente medico EFZ, sei il legame tra pazienti, medici e amministrazione.",
+        "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• take X-rays as soon as the training is completed\n• Complete and ongoing patient dossiers\n• Prepare, clean and sterilise instruments\n• Change dressings and treat wounds as required\nTheir strengths\n• Federal certificate of competence as medical/practice assistant\n• They work independently and carefully.\n• They remain resilient even in high numbers.\n• They handle confidential information discreetly and are reliable.\nYour advantages with MediPersonal\n• This service is free of charge for professionals.\n• Your contact person will accompany you personally until the contract is signed.\n• Your contact person introduces you to the institution personally.\n• Information on wages, services and expenses can be obtained openly before the first interview.\n• We support you in the recognition of your diploma at the SRK.\n• Free of charge for professionals\nYour working environment\nProfessional Group Practice and MPA\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: Medical/practice assistant\nAs a medical practice assistant or medical practice assistant EFZ, you are the link between patients, doctors and administration.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen anfertigen, sobald die Ausbildung dazu abgeschlossen ist\n• Patientendossiers vollständig und laufend führen\n• Instrumente aufbereiten, reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgabe versorgen\nIhre Stärken\n• Eidgenössisches Fähigkeitszeugnis als Medizinische/r Praxisassistent/in\n• Sie arbeiten selbstständig und sorgfältig.\n• Sie bleiben auch bei hohem Andrang belastbar.\n• Sie gehen mit vertraulichen Informationen diskret um und sind verlässlich.\nIhre Vorteile mit MediPersonal\n• Diese Dienstleistung ist für Fachpersonen kostenfrei.\n• Ihre Kontaktperson begleitet Sie persönlich bis zur Unterzeichnung des Vertrags.\n• Ihre Kontaktperson stellt Sie der Institution persönlich vor.\n• Angaben zu Lohn, Diensten und Pensum erhalten Sie offen vor dem ersten Gespräch.\n• Wir unterstützen Sie bei der Anerkennung Ihres Diploms beim SRK.\n• Für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
+        "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez poser votre candidature. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• prendre des radiographies dès que la formation est terminée\n• Dossiers de patients complets et en cours\n• Préparer, nettoyer et stériliser les instruments\n• Changer les pansements et traiter les blessures selon les besoins\nLeurs forces\n• Certificat fédéral de compétence en tant qu'assistant médical ou professionnel\n• Ils travaillent indépendamment et soigneusement.\n• Ils restent résistants même en grand nombre.\n• Ils traitent les informations confidentielles discrètement et sont fiables.\nVos avantages avec Medipersonal\n• Ce service est gratuit pour les professionnels.\n• Votre personne de contact vous accompagnera personnellement jusqu'à la signature du contrat.\n• Votre personne-ressource vous présente personnellement l'établissement.\n• Les renseignements sur les salaires, les services et les dépenses peuvent être obtenus ouvertement avant la première entrevue.\n• Nous vous soutenons dans la reconnaissance de votre diplôme au SRK.\n• Gratuit pour les professionnels\nVotre environnement de travail\nPratique professionnelle de groupe et MPA\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: Assistant médical/professionnel\nEn tant qu'assistant de pratique médicale ou assistant de pratique médicale EFZ, vous êtes le lien entre les patients, les médecins et l'administration."
+      },
+      "location": "Region Burgdorf (BE)",
+      "canton": "BE",
+      "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-burgdorf-i-2026-0093/",
+      "source": "MediPersonal Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:32:23.283Z",
+      "addressLocality": "Burgdorf",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-02",
+      "postedDate": "2026-12-02",
+      "postingDateSource": "reported",
+      "applyUrl": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-burgdorf-i-2026-0093/",
+      "previousSlugs": [
+        "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be",
+        "medizinische-r-praxisassistent-in-cfc-medipersonal-region-burgdorf-be"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be",
+          "medizinische-r-praxisassistent-in-cfc-medipersonal-region-burgdorf-be"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-region-burgdorf-be"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:54:51.805Z",
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3400",
+      "streetAddress": "Burgdorf",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T21:32:23.283Z",
       "validThroughSource": "last-observed-window"
     }
   ]

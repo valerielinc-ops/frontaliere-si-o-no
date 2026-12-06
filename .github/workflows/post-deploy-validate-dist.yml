@@ -86,6 +86,9 @@ jobs:
             scripts/lib/weather-border-links.mjs
             scripts/lib/fuel-station-aliases.mjs
             scripts/lib/borderWaitSections.mjs
+            scripts/lib/new-jobs-sitemap.mjs
+            scripts/lib/job-posting-date.mjs
+            scripts/lib/sitemap-limits.mjs
             build-plugins/shared/redirectStubMarker.mjs
             build-plugins/shared/fuelRouteSlugs.mjs
             build-plugins/shared/cdnAssetOffloadRx.mjs
@@ -353,6 +356,21 @@ jobs:
           repository: ${{ github.repository }}
           run-id: ${{ steps.artifact-runs.outputs.fr }}
 
+      # Receipts of the URLs each low-yield plugin left out of its sitemap, one
+      # artifact per non-IT language (uploaded by deploy.yml before the shard
+      # prune). Without them the retention evidence below has no entry and a
+      # sitemap decrease falls back to the tolerance/declaration paths.
+      - name: Download sitemap left-out receipts
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: sitemap-left-out-*-${{ inputs.deploy_run_id }}
+          path: ${{ runner.temp }}/publisher-fast-gate/sitemaps
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.deploy_run_id }}
+
       - name: Build non-IT sitemap family bridge evidence
         run: |
           set -euo pipefail
@@ -362,12 +380,15 @@ jobs:
           for locale in en de fr; do
             tar_file="$locale_dist_root/locale-dist-$locale.tar"
             evidence_file="$sitemaps_dir/sitemap-family-bridge-evidence-$locale.json"
+            retention_file="$sitemaps_dir/sitemap-family-retention-evidence-$locale.json"
             node scripts/ci/build-sitemap-family-bridge-evidence.mjs \
               --locale "$locale" \
               --previous "$sitemaps_dir/pre-deploy-sitemap-urls.json" \
               --current "$sitemaps_dir/new-sitemap-urls.json" \
               --dist-tar "$tar_file" \
-              --out "$evidence_file"
+              --out "$evidence_file" \
+              --retention-out "$retention_file" \
+              --left-out-dir "$sitemaps_dir"
             rm -f "$tar_file"
           done
 

@@ -1,0 +1,26 @@
+{
+  "companyKey": "erowa-com",
+  "companyName": "EROWA AG",
+  "companyHost": "yousty.ch",
+  "verifiedEmployerDomain": "erowa.com",
+  "platform": "yousty.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.yousty.ch/de-CH/lehrstellen/firmen/2360624-erowa-ag"
+  ],
+  "detailTemplate": "/de-CH/lehrstellen/profile/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Informatiker/in EFZ, Büron",
+    "Polymechaniker/in EFZ, Reinach",
+    "Produktionsmechaniker/in EFZ, Reinach",
+    "ICT-Fachmann/-frau EFZ, Büron"
+  ],
+  "canton": "LU",
+  "sourceLang": "de",
+  "learnedAt": "2026-11-30T16:59:41.640Z",
+  "candidateKey": "erowa@buron"
+}

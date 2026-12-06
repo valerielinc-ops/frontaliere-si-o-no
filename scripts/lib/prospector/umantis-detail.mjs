@@ -6,7 +6,7 @@
  * current layouts while keeping the generic crawler fail-closed: no employer
  * default is invented when a page does not expose a vacancy location.
  */
-import { readAttr, readMetaContent, scanHtmlTags } from '../html-attr.mjs';
+import { readAttr, readMetaContent, scanMarkupTags } from '../html-attr.mjs';
 import { decodeEntities } from './entities.mjs';
 import { isKnownSwissMunicipality } from '../target-swiss-locations.mjs';
 
@@ -23,7 +23,7 @@ function classTokens(raw) {
 
 /** @param {string} html */
 function indexContainers(html) {
-  const tags = scanHtmlTags(html);
+  const tags = scanMarkupTags(html);
   const pending = new Map();
   const bounds = new Map();
   for (const tag of tags) {

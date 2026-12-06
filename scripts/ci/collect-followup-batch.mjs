@@ -1,5 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 /**
  * collect-followup-batch.mjs — produce the FINAL batch of merged PRs to triage in
  * ONE scheduled Claude session (zero-Claude, deterministico).
@@ -149,6 +150,8 @@ const REPO = process.env.GH_REPO || process.env.GITHUB_REPOSITORY || '';
 const repoArgs = REPO
   ? ['--repo', REPO]
   : [];
+const FOLLOWUP_CORPUS_REPO = process.env.FOLLOWUP_CORPUS_REPO || CORPUS_FULL_NAME;
+const CORPUS_ACCOUNT_PAUSED = process.env.CORPUS_ACCOUNT_PAUSED === 'true';
 
 /**
  * I repository in cui puo' vivere un bucket giornaliero: un item del sito con
@@ -160,8 +163,8 @@ const repoArgs = REPO
 const BUCKET_REPOS = [...new Set([
   REPO,
   process.env.FOLLOWUP_SITE_REPO || 'valerielinc-ops/frontaliere-si-o-no',
-  process.env.FOLLOWUP_CORPUS_REPO || 'nanakokyobashi-rgb/frontaliere-articles',
-].filter(Boolean))];
+  FOLLOWUP_CORPUS_REPO,
+].filter((repo) => repo && !(CORPUS_ACCOUNT_PAUSED && repo === FOLLOWUP_CORPUS_REPO)))];
 
 function gh(args, token = '') {
   try {
@@ -184,9 +187,10 @@ function gh(args, token = '') {
  */
 export function bucketRepoToken(repo, env = process.env) {
   const site = env.FOLLOWUP_SITE_REPO || 'valerielinc-ops/frontaliere-si-o-no';
-  const corpus = env.FOLLOWUP_CORPUS_REPO || 'nanakokyobashi-rgb/frontaliere-articles';
+  const corpus = env.FOLLOWUP_CORPUS_REPO || CORPUS_FULL_NAME;
   if (repo === site) return env.GITHUB_PAT_SITE || env.GITHUB_PAT || env.GH_TOKEN || '';
-  if (repo === corpus) return env.GITHUB_PAT_NANAKO || env.GITHUB_PAT || env.GH_TOKEN || '';
+  if (repo === corpus && env.CORPUS_ACCOUNT_PAUSED === 'true') return '';
+  if (repo === corpus) return env.CORPUS_GITHUB_PAT || env.GITHUB_PAT || env.GH_TOKEN || '';
   return env.GH_TOKEN || env.GITHUB_PAT || '';
 }
 

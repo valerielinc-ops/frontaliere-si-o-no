@@ -556,7 +556,13 @@
       "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
       "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
       "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
-      "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5"
+      "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+      "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital",
+      "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital-cd61c5",
+      "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital",
+      "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital-cd61c5",
+      "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+      "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -573,7 +579,9 @@
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital",
         "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital",
-        "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5"
+        "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+        "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital",
+        "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital-cd61c5"
       ],
       "en": [
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-aaa40c9a",
@@ -585,7 +593,9 @@
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-cbddcf38",
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
         "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
-        "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5"
+        "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+        "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital",
+        "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital-cd61c5"
       ],
       "fr": [
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-aaa40c9a",
@@ -597,7 +607,9 @@
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital-cbddcf38",
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
         "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
-        "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5"
+        "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+        "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+        "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5"
       ],
       "de": [
         "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-aaa40c9a",
@@ -657,7 +669,21 @@
         "firstSeenAt": "2026-07-18T21:58:23.063Z",
         "title": "Dipl. Pflegefachfrau/-mann FH/HF"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital": "BE",
+        "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital-cd61c5": "BE"
+      },
+      "en": {
+        "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital": "BE",
+        "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital-cd61c5": "BE"
+      },
+      "fr": {
+        "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital": "BE",
+        "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5": "BE"
+      }
+    }
   },
   {
     "slug": "assistente-di-cura-del-centro-di-emergenza-lindenhofgruppe-lindenhofspital",
@@ -681,27 +707,29 @@
     "slugByLocale": {
       "it": "assistente-di-cura-del-centro-di-emergenza-lindenhofgruppe-lindenhofspital",
       "en": "nursing-assistant-emergency-center-lindenhofgruppe-lindenhofspital",
-      "de": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
+      "de": "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27",
       "fr": "assistant-e-en-soins-au-centre-des-urgences-lindenhofgruppe-lindenhofspital"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-11T21:33:46.188Z",
-    "previousSlugs": [
-      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
-      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
       ],
       "en": [
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       ],
       "de": [
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       ],
       "fr": [
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch",
         "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital"
       ]
     },
@@ -716,19 +744,25 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch": "BE",
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27": "BE",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81": "BE"
       },
       "en": {
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81": "BE"
       },
       "de": {
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE",
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch-28838c27": "BE"
       },
       "fr": {
-        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital": "BE"
+        "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital-c4e50e81",
+      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-lindenhofspital",
+      "pflegeassistent-in-notfallzentrum-lindenhofgruppe-ch"
+    ]
   },
   {
     "slug": "operatrice-sociosanitaria-operatore-sociosanitario-lindenhofgruppe-lindenhofspital",

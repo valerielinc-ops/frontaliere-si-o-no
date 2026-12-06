@@ -19,10 +19,11 @@ import { realpathSync } from 'node:fs';
  */
 
 import { createHash } from 'node:crypto';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 
 export const CLAIM_SCHEMA = 'translate-queue-recovery-claim/v1';
 export const CLAIM_ROOT = 'data/translation-queue-recovery/claims/v1';
-export const TARGET_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+export const TARGET_REPOSITORY = CORPUS_FULL_NAME;
 export const TARGET_BRANCH = 'main';
 export const TARGET_WORKFLOW_ID = 342441975;
 export const TARGET_WORKFLOW_PATH = '.github/workflows/translate-pending.yml';

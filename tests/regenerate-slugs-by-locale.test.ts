@@ -9,6 +9,7 @@ import {
   servedSlugSliceWriter,
   syncItalianMasterSlug,
 } from '../scripts/regenerate-slugs-by-locale.mjs';
+import { cleanPreviousSlugsPerLocale } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { getEvents, clear as clearSlugJournal } from '../scripts/lib/slug-history-journal.mjs';
 import { jobDetailPathsFor } from '../scripts/lib/published-slug-stability.mjs';
 
@@ -97,6 +98,20 @@ describe('Italian master route synchronization', () => {
 
     expect(syncItalianMasterSlug(job, '', 'pinned-italian-route')).toBe(true);
     expect(job.slug).toBe('pinned-italian-route');
+    expect(job.previousSlugsByLocale.it).toEqual(['fallback-master-route']);
+  });
+
+  it('preserves flat-only aliases at capacity when a master route is displaced', () => {
+    const legacy = Array.from({ length: 81 }, (_, index) => `historical-route-${index}`);
+    const job = {
+      slug: 'fallback-master-route',
+      slugByLocale: {},
+      previousSlugs: [...legacy],
+      previousSlugsByLocale: { it: [] as string[] },
+    };
+
+    expect(syncItalianMasterSlug(job, '', 'pinned-italian-route')).toBe(true);
+    expect(job.previousSlugs).toEqual(legacy);
     expect(job.previousSlugsByLocale.it).toEqual(['fallback-master-route']);
   });
 
@@ -212,6 +227,99 @@ describe('served slug slice writer', () => {
 
     expect(result).toMatchObject({ changed: false, reason: 'no-served-candidate' });
     expect(job).toEqual(before);
+  });
+});
+
+describe('K3-3b: a URL that is both history and title-derived is persisted', () => {
+  it('labels a history slug that is also the title-derived slug as title-derived, keeping both origins', () => {
+    const job = jobFor('en');
+    const derived = candidateFor(job, 'en');
+    const withHistory = {
+      ...job,
+      previousSlugsByLocale: { en: ['unrelated-old-route', derived] },
+    };
+
+    const candidates = servedSlugCandidates(withHistory, 'en');
+    const merged = candidates.filter((entry) => entry.slug === derived);
+
+    // One candidate per slug, not one per origin.
+    expect(merged).toHaveLength(1);
+    expect(merged[0].origin).toBe('title-derived');
+    expect(merged[0].origins).toEqual(expect.arrayContaining(['locale-history', 'title-derived']));
+    // A pure history slug keeps its own label.
+    expect(candidates.find((entry) => entry.slug === 'unrelated-old-route')?.origin).toBe('locale-history');
+  });
+
+  it('writes the derived URL even though it already sits in the locale history, with no redirect chain', () => {
+    const job = jobFor('en');
+    const derived = candidateFor(job, 'en');
+    const withHistory = {
+      ...job,
+      previousSlugsByLocale: { en: [derived] },
+    };
+    useLedger(ledgerFor(withHistory, 'en', derived));
+
+    const result = servedSlugSliceWriter(withHistory, 'en', {
+      usedSlugs: new Map([['old-english-slice-route', withHistory.id]]),
+      candidateClaims: claimsFor(withHistory).get('en'),
+      source: 'test/FU-007',
+    });
+
+    expect(result).toMatchObject({ changed: true, previousSlug: 'old-english-slice-route', nextSlug: derived });
+    expect(withHistory.slugByLocale.en).toBe(derived);
+
+    // The regeneration run cleans every job of a changed slice right after the
+    // writer: the live slug must leave the bridge list, the old one must stay.
+    cleanPreviousSlugsPerLocale(withHistory);
+    expect(withHistory.previousSlugsByLocale.en).toEqual(['old-english-slice-route']);
+    expect(withHistory.previousSlugs || []).not.toContain(derived);
+  });
+
+  it('does not touch a slug that is already published and served (F14 non-regression)', () => {
+    const job = jobFor('en');
+    const derived = candidateFor(job, 'en');
+    const withHistory = {
+      ...job,
+      slugByLocale: { ...job.slugByLocale, en: 'published-english-route' },
+      previousSlugsByLocale: { en: [derived] },
+    };
+    useLedger({
+      ...ledgerFor(withHistory, 'en', derived),
+      ...ledgerFor(withHistory, 'en', 'published-english-route'),
+    });
+    const before = snapshot(withHistory);
+
+    const result = servedSlugSliceWriter(withHistory, 'en', {
+      usedSlugs: new Map([['published-english-route', withHistory.id]]),
+      candidateClaims: claimsFor(withHistory).get('en'),
+      source: 'test/FU-007',
+    });
+
+    expect(result).toMatchObject({ changed: false, reason: 'current-served' });
+    expect(withHistory).toEqual(before);
+  });
+
+  it('keeps the FU-005 restoration eligible for a history URL that is also title-derived', () => {
+    const job = jobFor('en');
+    const derived = candidateFor(job, 'en');
+    const withHistory = {
+      ...job,
+      slugByLocale: { ...job.slugByLocale, en: 'later-served-english-route' },
+      previousSlugsByLocale: { en: [derived] },
+    };
+    useLedger({
+      ...ledgerFor(withHistory, 'en', 'later-served-english-route'),
+      ...Object.fromEntries(jobDetailPathsFor('en', derived, withHistory).map((route: string) => [route, '2026-10-01'])),
+    });
+
+    const result = servedSlugSliceWriter(withHistory, 'en', {
+      usedSlugs: new Map([['later-served-english-route', withHistory.id]]),
+      candidateClaims: claimsFor(withHistory).get('en'),
+      allowFirstServedRestore: true,
+      source: 'test/FU-005',
+    });
+
+    expect(result).toMatchObject({ changed: true, reason: 'restore-first-served', nextSlug: derived });
   });
 });
 

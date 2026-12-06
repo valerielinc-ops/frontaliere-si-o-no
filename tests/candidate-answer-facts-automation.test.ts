@@ -190,7 +190,7 @@ describe('typed facts use the complete producer and automation path', () => {
   });
 
   it('promotes a legacy answer flow to v3 when a new answer is confirmed', async () => {
-    const now = Date.now(), orderId = 'legacy_flow_upgrade', path = `assisted_applications/${orderId}`;
+    const now = Date.UTC(2026, 10, 20), orderId = 'legacy_flow_upgrade', path = `assisted_applications/${orderId}`;
     const order = orderWithCv(orderId, { userId: 'synthetic', paymentStatus: 'paid', jobId: 'legacy-job', jobUrl: 'https://example.test/jobs/legacy/' });
     const question = { id: 'availability', question: 'When can you start?', type: 'date' };
     const flow = { round: 1, state: 'candidate_review', answers: { old_id: 'legacy value' }, questionAnswers: { old_key: 'legacy value' },

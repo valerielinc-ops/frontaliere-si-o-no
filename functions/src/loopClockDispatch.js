@@ -1,6 +1,6 @@
 import { GITHUB_API, getRepoConfig } from './githubProxy.js';
 import { githubApiHeaders } from './githubApiHeaders.js';
-import { getRemoteConfigValue } from './remoteConfigSecrets.js';
+import { CORPUS_GITHUB_PAT_KEY, getRemoteConfigValue } from './remoteConfigSecrets.js';
 import { dispatchGenerationSlot } from './generationSlotDispatch.js';
 import {
   cantonSlotIsKept,
@@ -15,6 +15,7 @@ import {
   LOOP_CLOCK_INPUT,
   loopClockInputValue,
 } from './loopClockTable.js';
+import { LOOP_CLOCK_CORPUS_PAUSED, withoutPausedCorpusEntries } from './loopClockCorpusPause.js';
 import {
   LOOP_CLOCK_ISSUES_MAX_PAGES,
   LOOP_CLOCK_ISSUES_PAGE_SIZE,
@@ -22,6 +23,7 @@ import {
 } from './loopClockIssueCondition.js';
 
 export { LOOP_CLOCK_ENTRIES } from './loopClockTable.js';
+export { LOOP_CLOCK_CORPUS_PAUSED } from './loopClockCorpusPause.js';
 
 export const LOOP_CLOCK_TICK_MINUTES = 5;
 export const LOOP_CLOCK_CLOUD_SCHEDULE = '*/5 * * * *';
@@ -245,12 +247,16 @@ export async function dispatchLoopClock({
   getAdminDbImpl,
   includeGenerationSlots = false,
   entries = LOOP_CLOCK_ENTRIES,
+  corpusPaused = LOOP_CLOCK_CORPUS_PAUSED,
+  generationPaused = corpusPaused,
 } = {}) {
   const tick = validDate(scheduledAt);
   validateEntries(entries);
   const slot = loopClockSlot(tick);
-  const due = dueLoopClockEntries(tick, entries);
-  if (includeGenerationSlots) due.push(...dueGenerationSlotEntries(tick));
+  // Recurring workflows and editorial generation can resume independently.
+  const due = withoutPausedCorpusEntries(dueLoopClockEntries(tick, entries), corpusPaused);
+  const readGenerationSlots = includeGenerationSlots && !generationPaused;
+  if (readGenerationSlots) due.push(...dueGenerationSlotEntries(tick));
   const warnings = [];
   const disabledRaw = await readRemoteConfig('LOOP_CLOCK_DISABLED', getRemoteConfigValueImpl, warnings);
   const disabled = parseLoopClockDisabled(disabledRaw);
@@ -265,11 +271,11 @@ export async function dispatchLoopClock({
   }
 
   let corpusToken = '';
-  if (includeGenerationSlots || due.some((entry) => entry.repo === 'corpus' && !isDisabled(disabled, entry.id))) {
-    corpusToken = await readRemoteConfig('GITHUB_PAT_NANAKO', getRemoteConfigValueImpl, warnings);
+  if (readGenerationSlots || due.some((entry) => entry.repo === 'corpus' && !isDisabled(disabled, entry.id))) {
+    corpusToken = await readRemoteConfig(CORPUS_GITHUB_PAT_KEY, getRemoteConfigValueImpl, warnings);
   }
 
-  if (includeGenerationSlots && corpusToken) {
+  if (readGenerationSlots && corpusToken) {
     try {
       const cantonSchedule = await readCantonGenerationSchedule(corpusToken, fetchImpl);
       // Slots outside the base cadence are only for CANTON_HIGH_CADENCE_SECTIONS;
@@ -335,6 +341,7 @@ export async function dispatchLoopClock({
     dueCount: due.length,
     results,
     warnings,
+    ...(corpusPaused ? { corpusPaused: true } : {}),
   });
   if (results.some((result) => result.failed)) throw new LoopClockDispatchError(report);
   return report;

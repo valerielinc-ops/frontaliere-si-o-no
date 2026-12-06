@@ -64,6 +64,7 @@ describe('shared positive residence field captions', () => {
     ['Postal code', 'postalCode'], ['ZIP / Postal code', 'postalCode'], ['CAP (obbligatorio)', 'postalCode'], ['NAP', 'postalCode'], ['Postleitzahl', 'postalCode'], ['Code postal', 'postalCode'],
     ['Street name', 'street'], ['Via', 'street'], ['Strasse', 'street'], ['Rue', 'street'],
     ['Rue et numéro', 'address'], ['Via e numero civico', 'address'], ['Strasse und Hausnummer', 'address'],
+    ['Strasse / Nr.', 'address'], ['Via / N.', 'address'], ['Rue / N°', 'address'], ['Street / No.', 'address'],
   ])('recognizes %s as %s without deciding its owner', (caption, expected) => {
     expect(role(caption)).toBe(expected);
   });

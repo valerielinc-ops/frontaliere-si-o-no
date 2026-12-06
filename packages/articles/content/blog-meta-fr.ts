@@ -13778,6 +13778,18 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.bollettino-frontaliere-2026-11-28.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
     'blog.article.bollettino-frontaliere-2026-11-28.seoDescription': 'Bulletin frontalier 28 novembre 2026 : attentes aux douanes, prix du carburant, taux CHF/EUR et offres d\'emploi actives en Suisse.',
     'blog.article.bollettino-frontaliere-2026-11-28.ogDescription': 'Les chiffres du 28 novembre 2026 pour les frontaliers : attentes aux douanes, communes où le carburant coûte le moins cher, dernier taux CHF/EUR et offres d\'emploi actives sur notre job board suisse au quotidien.',
+    'blog.article.salario-non-basta-attirare-frontalieri.title': 'Un bon salaire ne suffit plus à attirer les frontaliers',
+    'blog.article.salario-non-basta-attirare-frontalieri.excerpt': 'En avril 2024, le salaire à lui seul ne suffisait pas à attirer du personnel.',
+    'blog.article.salario-non-basta-attirare-frontalieri.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.lpp-prelievo-frontalieri-2026.title': 'Comment retirer le deuxième pilier LPP pour les frontaliers',
+    'blog.article.lpp-prelievo-frontalieri-2026.excerpt': 'Hommes : âge de référence à 65 ans. Pour les femmes, le passage à 65 ans est prévu d’ici 2028.',
+    'blog.article.lpp-prelievo-frontalieri-2026.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.tutela-maternita-contributi-svizzeri.title': 'La Cour de cassation protège la maternité grâce aux cotisations suisses',
+    'blog.article.tutela-maternita-contributi-svizzeri.excerpt': 'La décision n° 2204, déposée le 2 février 2026, précise que, sous réserve de certaines conditions, l’indemnité de maternité italienne peut également être accordée aux travailleuses résidant en Italie et exerçant une activité exclusivement en Suisse.',
+    'blog.article.tutela-maternita-contributi-svizzeri.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.ticino-deduzioni-figli-gennaio.title': 'Le Tessin supprime les déductions pour enfants à partir de janvier',
+    'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno rapporte que le canton du Tessin supprime à partir de janvier les déductions pour enfants ; le titre n’indique ni année, ni montants, ni public concerné.',
+    'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaFr;

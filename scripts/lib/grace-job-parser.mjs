@@ -237,3 +237,29 @@ export function parseGracePublicationLabel(raw = '') {
   const match = String(raw).trim().match(/^(?:Date posted|Posted on|Published on|Posted):?\s+(\d{2})\/(\d{2})\/(\d{4})$/i);
   return match ? `${match[3]}-${match[1]}-${match[2]}` : '';
 }
+
+export function parseGraceHoteljobEntries(html) {
+  const script = html.match(/<script\b[^>]*\bid=["']__NEXT_DATA__["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (!script) throw new Error('Grace Hoteljob profile has no structured data');
+
+  const data = JSON.parse(script[1])?.props?.pageProps?.data;
+  if (data?.companySlug !== 'grace-la-margna-st-moritz'
+      || !Array.isArray(data.entries) || !data.entries.length) {
+    throw new Error('Grace Hoteljob profile has no verified active entries');
+  }
+
+  const ids = new Set();
+  for (const entry of data.entries) {
+    const id = entry?.id;
+    const url = new URL(entry?.url);
+    if (typeof id !== 'string' || !/^\d+$/.test(id) || ids.has(id)
+        || entry.companySlug !== data.companySlug || !compact(entry.positionTitle)
+        || url.origin !== 'https://www.hotelcareer.ch' || url.pathname !== '/popup.php'
+        || url.searchParams.get('id') !== id) {
+      throw new Error('Grace Hoteljob profile has an invalid or duplicate job entry');
+    }
+    ids.add(id);
+  }
+
+  return data.entries;
+}

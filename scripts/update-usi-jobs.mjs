@@ -56,7 +56,11 @@ import {
 import { validateJobUrls } from './lib/validate-job-url.mjs';
 import { translateMissingJobLocales, validateDedicatedLocaleCoverage, mergePreserveLocaleData,
   isSlugStable,
+  assignTitleSlugGuarded,
+  addPreviousSlugForLocale,
+  DEFAULT_PREV_SLUG_CAP,
 } from './lib/dedicated-crawler-common.mjs';
+import { mayReplacePublishedSlug } from './lib/published-slug-stability.mjs';
 import { sourceLocaleDescription } from './lib/source-locale-description.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { buildPdfBackedDescription, extractPdfJobContentFromUrl } from './lib/pdf-job-content.mjs';
@@ -1290,6 +1294,38 @@ function localizeUsiJobs() {
 // ──────────────────────────────────────────────────────────────
 
 /**
+ * Re-derive one locale slug from its title through the published-slug guard.
+ * An empty slot served the master slug, which the guard then protects.
+ * Returns true when the slot changed.
+ */
+export function refreshUsiLocaleSlug(job, locale, localizedTitle, citySuffix) {
+  const newSlug = slugify(localizedTitle, citySuffix);
+  const existingSlug = String(job.slugByLocale?.[locale] || '').trim();
+  // Pass per-job location hint so isSlugStable can never collapse two
+  // distinct city openings into the same slug.
+  const _slugLocationHint = String(job.addressLocality || job.location || '');
+  return Boolean(newSlug)
+    && !isSlugStable(existingSlug, newSlug, {
+      existingLocation: _slugLocationHint,
+      newLocation: _slugLocationHint,
+    })
+    && assignTitleSlugGuarded(job, locale, newSlug, undefined, { source: 'update-usi-jobs/postProcess', emptySlotServed: job.slug });
+}
+
+/**
+ * The master slug serves the Italian path: it follows the Italian slot only
+ * when the guard would have let the served Italian slug change.
+ */
+export function syncUsiMasterSlug(job) {
+  const canonicalItSlug = String(job.slugByLocale?.it || '').trim();
+  if (!canonicalItSlug || job.slug === canonicalItSlug) return false;
+  if (!mayReplacePublishedSlug(job.slug, { company: job.company || '', location: job.addressLocality || job.location || '' }, { job, locale: 'it' })) return false;
+  if (job.slug) addPreviousSlugForLocale(job, 'it', job.slug, DEFAULT_PREV_SLUG_CAP, 'update-usi-jobs/master');
+  job.slug = canonicalItSlug;
+  return true;
+}
+
+/**
  * Post-process all USI jobs in data/jobs.json to ensure consistent
  * company name, location, and canton after the base crawler pass.
  */
@@ -1388,48 +1424,32 @@ async function postProcessUsiJobs() {
 
       const localizedTitle = String(job.titleByLocale?.[locale] || '').trim()
         || (hasUsableTitle(sourceTitle) ? sourceTitle : '');
-      if (localizedTitle) {
-        const newSlug = slugify(localizedTitle, citySuffix);
-        const existingSlug = String(job.slugByLocale?.[locale] || '').trim();
-        // Pass per-job location hint so isSlugStable can never collapse two
-        // distinct city openings into the same slug.
-        const _slugLocationHint = String(job.addressLocality || job.location || '');
-        if (newSlug && !isSlugStable(existingSlug, newSlug, {
-          existingLocation: _slugLocationHint,
-          newLocation: _slugLocationHint,
-        })) {
-          job.slugByLocale[locale] = newSlug;
-          fixed++;
-        }
-      }
+      if (localizedTitle && refreshUsiLocaleSlug(job, locale, localizedTitle, citySuffix)) fixed++;
     }
 
     if (/^Startup coach Life Science$/i.test(sourceTitle)) {
       job.titleByLocale.de = 'Startup-Coach Life Science';
-      job.slugByLocale.de = slugify(job.titleByLocale.de, citySuffix);
+      assignTitleSlugGuarded(job, 'de', slugify(job.titleByLocale.de, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
       fixed++;
     }
     if (/^Bibliotecaria\/o specializzata\/o in risorse elettroniche/i.test(sourceTitle)) {
       job.titleByLocale.de = 'Spezialisierte/r Bibliothekar/in für elektronische Ressourcen';
-      job.slugByLocale.de = slugify(job.titleByLocale.de, citySuffix);
+      assignTitleSlugGuarded(job, 'de', slugify(job.titleByLocale.de, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
       fixed++;
     }
     if (/^Apprendista Operatore\/trice di edifici e infrastrutture/i.test(sourceTitle)) {
       job.titleByLocale.en = 'Apprentice building and infrastructure operator, concierge services - AFC';
-      job.slugByLocale.en = slugify(job.titleByLocale.en, citySuffix);
+      assignTitleSlugGuarded(job, 'en', slugify(job.titleByLocale.en, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
       fixed++;
     }
     if (/^Posizione PostDoc nel campo/i.test(sourceTitle)) {
       job.titleByLocale.fr = 'Poste de PostDoc dans le domaine de la durabilité, de l’architecture et de la technologie';
-      job.slugByLocale.fr = slugify(job.titleByLocale.fr, citySuffix);
+      assignTitleSlugGuarded(job, 'fr', slugify(job.titleByLocale.fr, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
       fixed++;
     }
 
     const canonicalItSlug = String(job.slugByLocale?.it || '').trim();
-    if (canonicalItSlug && job.slug !== canonicalItSlug) {
-      job.slug = canonicalItSlug;
-      fixed++;
-    }
+    if (syncUsiMasterSlug(job)) fixed++;
 
     const pdfUrl = /\.pdf(?:$|[?#])/i.test(String(job.url || '')) ? job.url : '';
     if (pdfUrl) {
@@ -1473,7 +1493,7 @@ async function postProcessUsiJobs() {
       const forcedDeTitle = 'Startup-Coach im Bereich Life Sciences';
       if (job.titleByLocale.de !== forcedDeTitle) {
         job.titleByLocale.de = forcedDeTitle;
-        job.slugByLocale.de = slugify(forcedDeTitle, citySuffix);
+        assignTitleSlugGuarded(job, 'de', slugify(forcedDeTitle, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
         fixed++;
       }
     }
@@ -1481,7 +1501,7 @@ async function postProcessUsiJobs() {
       const forcedFrTitle = 'Poste de PostDoc dans le domaine de la durabilité, de l’architecture et de la technologie';
       if (job.titleByLocale.fr !== forcedFrTitle) {
         job.titleByLocale.fr = forcedFrTitle;
-        job.slugByLocale.fr = slugify(forcedFrTitle, citySuffix);
+        assignTitleSlugGuarded(job, 'fr', slugify(forcedFrTitle, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
         fixed++;
       }
     }
@@ -1510,7 +1530,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Startup-Coach im Bereich Life Sciences';
       if (job.titleByLocale.de !== title) {
         job.titleByLocale.de = title;
-        job.slugByLocale.de = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'de', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
         fixed++;
       }
     }
@@ -1518,7 +1538,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Startup-Coach im Bereich Life Sciences';
       if (job.titleByLocale.de !== title) {
         job.titleByLocale.de = title;
-        job.slugByLocale.de = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'de', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
         fixed++;
       }
     }
@@ -1526,7 +1546,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Poste de PostDoc dans le domaine de la durabilité, de l’architecture et de la technologie';
       if (job.titleByLocale.fr !== title) {
         job.titleByLocale.fr = title;
-        job.slugByLocale.fr = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'fr', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
         fixed++;
       }
     }
@@ -1534,7 +1554,7 @@ function applyUsiLocaleOverrides() {
       const title = 'Logistics collaborator - plant engineer';
       if (job.titleByLocale.en !== title) {
         job.titleByLocale.en = title;
-        job.slugByLocale.en = slugify(title, citySuffix);
+        assignTitleSlugGuarded(job, 'en', slugify(title, citySuffix), undefined, { source: 'update-usi-jobs/override', emptySlotServed: job.slug });
         fixed++;
       }
     }

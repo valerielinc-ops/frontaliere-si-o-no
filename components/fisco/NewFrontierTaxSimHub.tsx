@@ -49,14 +49,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  it: {
  badge: 'Nuovo accordo 2024',
  title: 'Simulazione Tasse Nuovi Frontalieri',
- intro: 'Se hai iniziato a lavorare in Svizzera dopo il 17 luglio 2023, rientri nella categoria dei"nuovi frontalieri" e sei soggetto a una tassazione concorrente in Svizzera e in Italia. Questa guida spiega come funziona il regime fiscale e come calcolare il tuo stipendio netto.',
+ intro: 'Sei un "nuovo frontaliere" se risiedi in un comune dell\'elenco entro i 20 km, lavori in Ticino, Grigioni o Vallese, rientri ogni giorno e non beneficiavi del regime transitorio (attività da frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023): la tassazione è concorrente in Svizzera e in Italia. Questa guida spiega come funziona il regime fiscale e come calcolare il tuo stipendio netto.',
  disclaimer: 'Le informazioni sono aggiornate all\'accordo fiscale Italia-Svizzera 2024 e alle tabelle Ticino 2026. Per casi particolari si consiglia di consultare un professionista fiscale.',
  regimeTitle: 'Come funziona la tassazione dei nuovi frontalieri',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Imposta alla fonte in Svizzera',
- body: 'Il datore di lavoro svizzero trattiene l\'imposta alla fonte direttamente dalla busta paga. Per i frontalieri in Ticino si applica l\'80% dell\'aliquota ordinaria, calcolata in base a stato civile, figli e reddito lordo annuo.',
+ body: 'Il datore di lavoro svizzero trattiene l\'imposta alla fonte direttamente dalla busta paga. Per i nuovi frontalieri in Ticino si legge la tariffa ufficiale 2026 R, S, T o U, che include già il tetto dell\'80% dell\'aliquota ordinaria, in base a stato civile, figli e reddito lordo annuo.',
  },
  {
  icon: 'receipt',
@@ -71,14 +71,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'calculator',
  title: 'Calcolo automatico nel simulatore',
- body: 'Il simulatore Frontaliere Ticino applica automaticamente tutti questi meccanismi: inserisci il lordo annuo, lo stato civile, i figli e il comune di residenza per ottenere il netto mensile in pochi secondi.',
+ body: 'Il simulatore Frontaliere Ticino applica automaticamente tutti questi meccanismi: inserisci il lordo annuo, lo stato civile, i figli, il tipo di frontaliere e la zona di residenza per ottenere il netto mensile in pochi secondi.',
  },
  ],
  howTitle: 'Passaggi chiave per calcolare il netto',
  howSteps: [
  'Parti dallo stipendio lordo annuo in CHF indicato nel contratto svizzero.',
- 'Sottrai i contributi sociali: AVS 5,3%, AC 1,1%, LAINF, IGM e LPP (variabile per eta).',
- 'Applica l\'imposta alla fonte ticinese con la tabella corretta (A, B, C o H) — per i frontalieri al 80%.',
+ 'Sottrai i contributi sociali: AVS 5,3%, AC 1,1%, LAINF, IGM e LPP (sul salario coordinato, minimo legale).',
+ 'Leggi l\'imposta alla fonte ticinese nella tariffa corretta: R, S, T o U per i nuovi frontalieri (già all\'80%), A, B, C o H negli altri casi.',
  'Converti il reddito netto svizzero in EUR al tasso di cambio medio annuo.',
  'Calcola l\'IRPEF italiana sul reddito estero meno la franchigia di \u20AC10.000.',
  'Detrai il credito d\'imposta per le tasse svizzere gia pagate.',
@@ -89,14 +89,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  exampleRows: [
  { label: 'Lordo annuo', value: `CHF ${EXAMPLE.grossCHF.toLocaleString('it-IT')}` },
  { label: 'Contributi CH (AVS, AC, LPP...)', value: `~ CHF ${hundreds(EXAMPLE.socialCHF).toLocaleString('it-IT')}` },
- { label: 'Imposta alla fonte Ticino (80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('it-IT')}` },
+ { label: 'Imposta alla fonte Ticino (tariffa R0, già all\'80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('it-IT')}` },
  { label: 'Netto CH annuo', value: `~ CHF ${hundreds(EXAMPLE.swissNetCHF).toLocaleString('it-IT')}` },
  { label: `Conversione EUR (cambio ${exampleRateComma}, ${exampleDate})`, value: `~ \u20AC${hundreds(EXAMPLE.swissNetEUR).toLocaleString('it-IT')}` },
  { label: 'IRPEF e addizionali su reddito estero (con franchigia)', value: `~ \u20AC${hundreds(EXAMPLE.irpefEUR).toLocaleString('it-IT')}` },
  { label: 'Credito d\'imposta (tasse CH)', value: `~ -\u20AC${hundreds(EXAMPLE.creditEUR).toLocaleString('it-IT')}` },
  { label: 'Netto finale annuo', value: `~ \u20AC${hundreds(EXAMPLE.newNetAnnualEUR).toLocaleString('it-IT')}` },
  ],
- exampleNote: 'Stima del calcolatore con queste ipotesi: 30 anni, tabella A, 12 mensilità, nessun premio sanitario. Il simulatore calcola il netto con i tuoi parametri.',
+ exampleNote: 'Stima del calcolatore con queste ipotesi: 30 anni, tariffa R0, 12 mensilità, nessun premio sanitario. Il simulatore calcola il netto con i tuoi parametri.',
  deepLinksTitle: 'Calcola il tuo netto adesso',
  deepLinksIntro: 'Passa dalla teoria alla pratica: usa gli strumenti gratuiti per simulare la tua situazione reale.',
  openLabel: 'Apri',
@@ -104,7 +104,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faq: [
  {
  question: 'Chi sono i"nuovi frontalieri"?',
- answer: 'Sono i lavoratori che hanno iniziato l\'attivita in Svizzera dopo il 17 luglio 2023. A differenza dei vecchi frontalieri, pagano tasse sia in Svizzera (imposta alla fonte) sia in Italia (IRPEF con franchigia).',
+ answer: 'Sono i frontalieri fiscali che non beneficiano del regime transitorio (attività da frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023), con comune entro i 20 km, lavoro in Ticino, Grigioni o Vallese e rientro quotidiano. A differenza dei vecchi frontalieri, pagano tasse sia in Svizzera (imposta alla fonte) sia in Italia (IRPEF con franchigia). La sola data di assunzione non basta.',
  },
  {
  question: 'La franchigia di \u20AC10.000 si applica sempre?',
@@ -140,14 +140,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  en: {
  badge: 'New Agreement 2024',
  title: 'Tax Simulation for New Cross-Border Workers',
- intro: 'If you started working in Switzerland after 17 July 2023, you are classified as a"new cross-border worker" and subject to concurrent taxation in Switzerland and Italy. This guide explains how the tax regime works and how to calculate your net salary.',
+ intro: 'You are a "new cross-border worker" if you live in a municipality on the official list within 20 km, work in Ticino, Graubünden or Valais, return home daily and did not benefit from the transitional regime (work as a cross-border worker between 31 December 2018 and 17 July 2023): you are taxed concurrently in Switzerland and Italy. This guide explains how the tax regime works and how to calculate your net salary.',
  disclaimer: 'Information is based on the Italy-Switzerland fiscal agreement 2024 and Ticino 2026 tax tables. For complex cases, consult a tax professional.',
  regimeTitle: 'How new cross-border worker taxation works',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Withholding tax in Switzerland',
- body: 'Your Swiss employer withholds tax at source from your payslip. In Ticino, new cross-border workers pay 80% of the ordinary rate, based on marital status, children, and gross annual income.',
+ body: 'Your Swiss employer withholds tax at source from your payslip. In Ticino, new cross-border workers are read in the official 2026 tariff R, S, T or U, which already includes the 80% cap on the ordinary rate, based on marital status, children, and gross annual income.',
  },
  {
  icon: 'receipt',
@@ -162,14 +162,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'calculator',
  title: 'Automatic calculation in the simulator',
- body: 'The Frontaliere Ticino simulator applies all these mechanisms automatically: enter your gross salary, marital status, children, and municipality to get your monthly net in seconds.',
+ body: 'The Frontaliere Ticino simulator applies all these mechanisms automatically: enter your gross salary, marital status, children, cross-border status and residence zone to get your monthly net in seconds.',
  },
  ],
  howTitle: 'Key steps to calculate your net salary',
  howSteps: [
  'Start from the gross annual salary in CHF stated in your Swiss contract.',
- 'Deduct social contributions: AVS 5.3%, unemployment 1.1%, accident insurance, sickness benefits, and LPP (varies by age).',
- 'Apply Ticino withholding tax using the correct table (A, B, C or H) — at 80% for cross-border workers.',
+ 'Deduct social contributions: AVS 5.3%, unemployment 1.1%, accident insurance, sickness benefits, and LPP (on the coordinated salary, legal minimum).',
+ 'Read Ticino withholding tax in the right tariff: R, S, T or U for new cross-border workers (already at 80%), A, B, C or H in the other cases.',
  'Convert Swiss net income to EUR at the annual average exchange rate.',
  'Calculate Italian IRPEF on foreign income minus the EUR 10,000 franchise.',
  'Deduct the tax credit for Swiss taxes already paid.',
@@ -180,14 +180,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  exampleRows: [
  { label: 'Annual gross', value: `CHF ${EXAMPLE.grossCHF.toLocaleString('en-US')}` },
  { label: 'Swiss contributions (AVS, AC, LPP...)', value: `~ CHF ${hundreds(EXAMPLE.socialCHF).toLocaleString('en-US')}` },
- { label: 'Ticino withholding tax (80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('en-US')}` },
+ { label: 'Ticino withholding tax (tariff R0, already at 80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('en-US')}` },
  { label: 'Swiss net annual', value: `~ CHF ${hundreds(EXAMPLE.swissNetCHF).toLocaleString('en-US')}` },
  { label: `EUR conversion (rate ${exampleRate}, ${exampleDate})`, value: `~ EUR ${hundreds(EXAMPLE.swissNetEUR).toLocaleString('en-US')}` },
  { label: 'IRPEF and local surcharges on foreign income (with franchise)', value: `~ EUR ${hundreds(EXAMPLE.irpefEUR).toLocaleString('en-US')}` },
  { label: 'Tax credit (Swiss taxes)', value: `~ -EUR ${hundreds(EXAMPLE.creditEUR).toLocaleString('en-US')}` },
  { label: 'Final net annual', value: `~ EUR ${hundreds(EXAMPLE.newNetAnnualEUR).toLocaleString('en-US')}` },
  ],
- exampleNote: 'Calculator estimate with these assumptions: age 30, table A, 12 salaries, no health premium. The simulator works out the net with your own parameters.',
+ exampleNote: 'Calculator estimate with these assumptions: age 30, tariff R0, 12 salaries, no health premium. The simulator works out the net with your own parameters.',
  deepLinksTitle: 'Calculate your net now',
  deepLinksIntro: 'Go from theory to practice: use the free tools to simulate your real situation.',
  openLabel: 'Open',
@@ -195,7 +195,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faq: [
  {
  question: 'Who are"new cross-border workers"?',
- answer: 'Workers who started employment in Switzerland after 17 July 2023. Unlike old cross-border workers, they pay taxes in both Switzerland (withholding tax) and Italy (IRPEF with franchise).',
+ answer: 'Tax cross-border workers who do not benefit from the transitional regime (work as a cross-border worker between 31 December 2018 and 17 July 2023), living in a municipality within 20 km, working in Ticino, Graubünden or Valais and returning home daily. Unlike old cross-border workers, they pay taxes in both Switzerland (withholding tax) and Italy (IRPEF with franchise). The hiring date alone is not enough.',
  },
  {
  question: 'Does the EUR 10,000 franchise always apply?',
@@ -231,14 +231,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  de: {
  badge: 'Neues Abkommen 2024',
  title: 'Steuerberechnung fuer neue Grenzgaenger',
- intro: 'Wenn Sie nach dem 17. Juli 2023 in der Schweiz zu arbeiten begonnen haben, gelten Sie als"neuer Grenzgaenger" und unterliegen der konkurrierenden Besteuerung in der Schweiz und in Italien. Dieser Leitfaden erklaert das Steuersystem und wie Sie Ihr Nettogehalt berechnen.',
+ intro: 'Sie sind ein "neuer Grenzgaenger", wenn Sie in einer Gemeinde der offiziellen Liste innerhalb von 20 km wohnen, im Tessin, in Graubuenden oder im Wallis arbeiten, taeglich zurueckkehren und nicht vom Uebergangsregime profitieren (Grenzgaengertaetigkeit zwischen dem 31. Dezember 2018 und dem 17. Juli 2023): Sie unterliegen der konkurrierenden Besteuerung in der Schweiz und in Italien. Dieser Leitfaden erklaert das Steuersystem und wie Sie Ihr Nettogehalt berechnen.',
  disclaimer: 'Die Angaben basieren auf dem Steuerabkommen Italien-Schweiz 2024 und den Tessiner Tabellen 2026. Bei besonderen Faellen empfehlen wir eine professionelle Steuerberatung.',
  regimeTitle: 'So funktioniert die Besteuerung neuer Grenzgaenger',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Quellensteuer in der Schweiz',
- body: 'Ihr Schweizer Arbeitgeber zieht die Quellensteuer direkt vom Lohn ab. Im Tessin zahlen neue Grenzgaenger 80% des ordentlichen Satzes, berechnet nach Zivilstand, Kindern und Bruttojahreseinkommen.',
+ body: 'Ihr Schweizer Arbeitgeber zieht die Quellensteuer direkt vom Lohn ab. Im Tessin gilt fuer neue Grenzgaenger der offizielle Tarif 2026 R, S, T oder U, der die 80%-Grenze des ordentlichen Satzes bereits enthaelt, nach Zivilstand, Kindern und Bruttojahreseinkommen.',
  },
  {
  icon: 'receipt',
@@ -253,14 +253,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'calculator',
  title: 'Automatische Berechnung im Simulator',
- body: 'Der Frontaliere Ticino-Simulator wendet alle diese Mechanismen automatisch an: Geben Sie Ihr Bruttogehalt, Zivilstand, Kinder und Wohngemeinde ein, um Ihr monatliches Netto in Sekunden zu erhalten.',
+ body: 'Der Frontaliere Ticino-Simulator wendet alle diese Mechanismen automatisch an: Geben Sie Ihr Bruttogehalt, Zivilstand, Kinder, Grenzgaengerstatus und Wohnzone ein, um Ihr monatliches Netto in Sekunden zu erhalten.',
  },
  ],
  howTitle: 'Wichtige Schritte zur Berechnung Ihres Nettogehalts',
  howSteps: [
  'Ausgangspunkt ist das Bruttojahresgehalt in CHF laut Schweizer Vertrag.',
- 'Sozialabzuege abziehen: AHV 5,3%, ALV 1,1%, UVG, KTG und BVG (variiert nach Alter).',
- 'Tessiner Quellensteuer mit der richtigen Tabelle (A, B, C oder H) anwenden — fuer Grenzgaenger zu 80%.',
+ 'Sozialabzuege abziehen: AHV 5,3%, ALV 1,1%, UVG, KTG und BVG (auf dem koordinierten Lohn, gesetzliches Minimum).',
+ 'Tessiner Quellensteuer im richtigen Tarif ablesen: R, S, T oder U fuer neue Grenzgaenger (bereits zu 80%), A, B, C oder H in den anderen Faellen.',
  'Schweizer Nettoeinkommen zum Jahres-Durchschnittskurs in EUR umrechnen.',
  'Italienische IRPEF auf das auslaendische Einkommen abzueglich der EUR 10.000 Franchise berechnen.',
  'Steuergutschrift fuer bereits gezahlte Schweizer Steuern abziehen.',
@@ -271,14 +271,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  exampleRows: [
  { label: 'Jahresbrutto', value: `CHF ${EXAMPLE.grossCHF.toLocaleString('de-DE')}` },
  { label: 'CH-Beitraege (AHV, ALV, BVG...)', value: `~ CHF ${hundreds(EXAMPLE.socialCHF).toLocaleString('de-DE')}` },
- { label: 'Quellensteuer Tessin (80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('de-DE')}` },
+ { label: 'Quellensteuer Tessin (Tarif R0, bereits zu 80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('de-DE')}` },
  { label: 'CH-Netto jaehrlich', value: `~ CHF ${hundreds(EXAMPLE.swissNetCHF).toLocaleString('de-DE')}` },
  { label: `EUR-Umrechnung (Kurs ${exampleRateComma}, ${exampleDate})`, value: `~ EUR ${hundreds(EXAMPLE.swissNetEUR).toLocaleString('de-DE')}` },
  { label: 'IRPEF und Zuschläge auf ausländisches Einkommen (mit Freibetrag)', value: `~ EUR ${hundreds(EXAMPLE.irpefEUR).toLocaleString('de-DE')}` },
  { label: 'Steuergutschrift (CH-Steuern)', value: `~ -EUR ${hundreds(EXAMPLE.creditEUR).toLocaleString('de-DE')}` },
  { label: 'Endgueltiges Jahresnetto', value: `~ EUR ${hundreds(EXAMPLE.newNetAnnualEUR).toLocaleString('de-DE')}` },
  ],
- exampleNote: 'Schätzung des Rechners mit diesen Annahmen: 30 Jahre, Tarif A, 12 Monatslöhne, keine Krankenkassenprämie. Der Simulator berechnet das Netto mit Ihren eigenen Angaben.',
+ exampleNote: 'Schätzung des Rechners mit diesen Annahmen: 30 Jahre, Tarif R0, 12 Monatslöhne, keine Krankenkassenprämie. Der Simulator berechnet das Netto mit Ihren eigenen Angaben.',
  deepLinksTitle: 'Berechnen Sie jetzt Ihr Netto',
  deepLinksIntro: 'Von der Theorie zur Praxis: Nutzen Sie die kostenlosen Tools, um Ihre reale Situation zu simulieren.',
  openLabel: 'Oeffnen',
@@ -286,7 +286,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faq: [
  {
  question: 'Wer sind"neue Grenzgaenger"?',
- answer: 'Arbeitnehmer, die nach dem 17. Juli 2023 in der Schweiz begonnen haben. Im Unterschied zu alten Grenzgaengern zahlen sie Steuern in der Schweiz (Quellensteuer) und in Italien (IRPEF mit Franchise).',
+ answer: 'Steuerliche Grenzgaenger, die nicht vom Uebergangsregime profitieren (Grenzgaengertaetigkeit zwischen dem 31. Dezember 2018 und dem 17. Juli 2023), in einer Gemeinde innerhalb von 20 km wohnen, im Tessin, in Graubuenden oder im Wallis arbeiten und taeglich zurueckkehren. Im Unterschied zu alten Grenzgaengern zahlen sie Steuern in der Schweiz (Quellensteuer) und in Italien (IRPEF mit Franchise). Das Einstellungsdatum allein genuegt nicht.',
  },
  {
  question: 'Gilt die Franchise von EUR 10.000 immer?',
@@ -322,14 +322,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  fr: {
  badge: 'Nouvel accord 2024',
  title: 'Simulation fiscale pour nouveaux frontaliers',
- intro: 'Si vous avez commence a travailler en Suisse apres le 17 juillet 2023, vous etes classe comme"nouveau frontalier" et soumis a la taxation concurrente en Suisse et en Italie. Ce guide explique le regime fiscal et comment calculer votre salaire net.',
+ intro: 'Vous etes un "nouveau frontalier" si vous residez dans une commune de la liste officielle a moins de 20 km, travaillez au Tessin, aux Grisons ou en Valais, rentrez chaque jour et ne beneficiez pas du regime transitoire (activite de frontalier entre le 31 decembre 2018 et le 17 juillet 2023) : vous etes impose de facon concurrente en Suisse et en Italie. Ce guide explique le regime fiscal et comment calculer votre salaire net.',
  disclaimer: 'Les informations sont basees sur l\'accord fiscal Italie-Suisse 2024 et les baremes du Tessin 2026. Pour les cas complexes, consultez un professionnel fiscal.',
  regimeTitle: 'Comment fonctionne la taxation des nouveaux frontaliers',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Impot a la source en Suisse',
- body: 'Votre employeur suisse preleve l\'impot a la source directement sur votre salaire. Au Tessin, les nouveaux frontaliers paient 80% du taux ordinaire, calcule selon l\'etat civil, les enfants et le revenu brut annuel.',
+ body: 'Votre employeur suisse preleve l\'impot a la source directement sur votre salaire. Au Tessin, les nouveaux frontaliers relevent du bareme officiel 2026 R, S, T ou U, qui inclut deja le plafond de 80% du taux ordinaire, selon l\'etat civil, les enfants et le revenu brut annuel.',
  },
  {
  icon: 'receipt',
@@ -344,14 +344,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'calculator',
  title: 'Calcul automatique dans le simulateur',
- body: 'Le simulateur Frontaliere Ticino applique automatiquement tous ces mecanismes : entrez votre salaire brut, etat civil, enfants et commune de residence pour obtenir votre net mensuel en quelques secondes.',
+ body: 'Le simulateur Frontaliere Ticino applique automatiquement tous ces mecanismes : entrez votre salaire brut, etat civil, enfants, statut de frontalier et zone de residence pour obtenir votre net mensuel en quelques secondes.',
  },
  ],
  howTitle: 'Etapes cles pour calculer votre net',
  howSteps: [
  'Partez du salaire brut annuel en CHF indique dans votre contrat suisse.',
- 'Deduisez les cotisations sociales : AVS 5,3%, AC 1,1%, LAA, IJM et LPP (variable selon l\'age).',
- 'Appliquez l\'impot a la source tessinois avec le bon bareme (A, B, C ou H) — a 80% pour les frontaliers.',
+ 'Deduisez les cotisations sociales : AVS 5,3%, AC 1,1%, LAA, IJM et LPP (sur le salaire coordonne, minimum legal).',
+ 'Lisez l\'impot a la source tessinois dans le bon bareme : R, S, T ou U pour les nouveaux frontaliers (deja a 80%), A, B, C ou H dans les autres cas.',
  'Convertissez le net suisse en EUR au taux de change moyen annuel.',
  'Calculez l\'IRPEF italienne sur le revenu etranger moins la franchise de 10 000 EUR.',
  'Deduisez le credit d\'impot pour les impots suisses deja payes.',
@@ -362,14 +362,14 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  exampleRows: [
  { label: 'Brut annuel', value: `CHF ${EXAMPLE.grossCHF.toLocaleString('fr-FR')}` },
  { label: 'Cotisations CH (AVS, AC, LPP...)', value: `~ CHF ${hundreds(EXAMPLE.socialCHF).toLocaleString('fr-FR')}` },
- { label: 'Impot a la source Tessin (80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('fr-FR')}` },
+ { label: 'Impot a la source Tessin (bareme R0, deja a 80%)', value: `~ CHF ${hundreds(EXAMPLE.sourceTaxCHF).toLocaleString('fr-FR')}` },
  { label: 'Net CH annuel', value: `~ CHF ${hundreds(EXAMPLE.swissNetCHF).toLocaleString('fr-FR')}` },
  { label: `Conversion EUR (taux ${exampleRateComma}, ${exampleDate})`, value: `~ EUR ${hundreds(EXAMPLE.swissNetEUR).toLocaleString('fr-FR')}` },
  { label: 'IRPEF et additionnels sur revenu étranger (avec franchise)', value: `~ EUR ${hundreds(EXAMPLE.irpefEUR).toLocaleString('fr-FR')}` },
  { label: 'Credit d\'impot (impots CH)', value: `~ -EUR ${hundreds(EXAMPLE.creditEUR).toLocaleString('fr-FR')}` },
  { label: 'Net final annuel', value: `~ EUR ${hundreds(EXAMPLE.newNetAnnualEUR).toLocaleString('fr-FR')}` },
  ],
- exampleNote: 'Estimation du calculateur avec ces hypothèses : 30 ans, barème A, 12 salaires, aucune prime maladie. Le simulateur calcule le net avec vos propres paramètres.',
+ exampleNote: 'Estimation du calculateur avec ces hypothèses : 30 ans, barème R0, 12 salaires, aucune prime maladie. Le simulateur calcule le net avec vos propres paramètres.',
  deepLinksTitle: 'Calculez votre net maintenant',
  deepLinksIntro: 'Passez de la theorie a la pratique : utilisez les outils gratuits pour simuler votre situation reelle.',
  openLabel: 'Ouvrir',
@@ -377,7 +377,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faq: [
  {
  question: 'Qui sont les"nouveaux frontaliers" ?',
- answer: 'Les travailleurs ayant debute en Suisse apres le 17 juillet 2023. Contrairement aux anciens frontaliers, ils paient des impots en Suisse (impot a la source) et en Italie (IRPEF avec franchise).',
+ answer: 'Les frontaliers fiscaux qui ne beneficient pas du regime transitoire (activite de frontalier entre le 31 decembre 2018 et le 17 juillet 2023), residant dans une commune a moins de 20 km, travaillant au Tessin, aux Grisons ou en Valais et rentrant chaque jour. Contrairement aux anciens frontaliers, ils paient des impots en Suisse (impot a la source) et en Italie (IRPEF avec franchise). La seule date d\'embauche ne suffit pas.',
  },
  {
  question: 'La franchise de 10 000 EUR s\'applique-t-elle toujours ?',

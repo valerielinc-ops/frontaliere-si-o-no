@@ -1,0 +1,27 @@
+{
+  "companyKey": "jobgate-ch-jobgate-ch",
+  "companyName": "jobgate ag",
+  "companyHost": "jobgate.ch",
+  "verifiedEmployerDomain": "jobgate.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobgate.ch/stellenangebote/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Sachbearbeiter HR und Rechnungswesen (a)",
+    "Magaziner Logistiker / Equipmentverantwortlicher (a)",
+    "Autolackierer / Carrosserielackierer EFZ (a)",
+    "Allrounder Baustellenlogistik (a)",
+    "CNC Dreher (a)"
+  ],
+  "canton": "VS",
+  "sourceLang": "de",
+  "learnedAt": "2026-11-30T16:47:31.966Z",
+  "candidateKey": "jobgate@eyholz"
+}

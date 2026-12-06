@@ -11,6 +11,8 @@ import {
   JOB_CANON_MAX_SAMPLE_INTERVAL,
   JOB_CANON_WINDOW_LADDER_MS,
   collectJobCanonDailyWindows,
+  countInvocationEvents,
+  REQUEST_PROFILE_EVENT,
   jobCanonV2ShardKey,
   evaluateJobCanonV1Retirement,
   isCloudflareFullSamplingInterval,
@@ -401,5 +403,99 @@ describe('job-canon retirement evidence in day windows', () => {
     const receipt = evaluateJobCanonV1Retirement(snapshot as never);
     expect(receipt.blockers.some((b: string) => b.startsWith('sampling-interval-too-coarse:2026-11-21:100'))).toBe(true);
     expect(receipt.blockers.some((b: string) => b.includes('2026-11-20:'))).toBe(false);
+  });
+});
+
+describe('request_profile lines stay out of the share denominators (F16 phase 0)', () => {
+  // Invented Workers Logs sample, flat `key -> value` like the telemetry API
+  // indexes it. Invocation events carry the $workers.* keys; the Worker's own
+  // request_profile line carries a bare `event` plus a bare `status` (which must
+  // never be mistaken for the response status).
+  type Row = Record<string, string | number>;
+  const UA = '$workers.event.request.headers.user-agent';
+  const STATUS = '$workers.event.response.status';
+  const PATH = '$workers.event.path';
+  const invocation = (fields: Row): Row => ({ '$metadata.type': 'cf-worker', ...fields });
+  const invocations: Row[] = [
+    ...Array.from({ length: 800 }, () => invocation({ [UA]: 'Mozilla/5.0', [STATUS]: 200, [PATH]: '/en/' })),
+    ...Array.from({ length: 60 }, () => invocation({ [UA]: 'Mozilla/5.0', [STATUS]: 404, [PATH]: '/en/x/' })),
+    ...Array.from({ length: 90 }, () => invocation({ [UA]: 'frontaliere-bing-tree-crawler/1.0', [STATUS]: 200, [PATH]: '/en/y/' })),
+    ...Array.from({ length: 20 }, () => invocation({ [UA]: 'Mozilla/5.0', [STATUS]: 200, [PATH]: '/commit-hash.txt' })),
+    // Another structured log and a decoy that merely mentions the word.
+    ...Array.from({ length: 10 }, () => ({ event: 'origin_failure', reason: 'origin-timeout' })),
+    { '$metadata.message': 'GET https://frontaliereticino.ch/request_profile-notes/' },
+  ];
+  const profileLines: Row[] = Array.from({ length: 1_000 }, (_, i) => ({
+    event: REQUEST_PROFILE_EVENT,
+    class: i % 3 === 0 ? 'scaduto' : 'annuncio',
+    subrequests: 2,
+    overlapped: 0,
+    status: i % 2 === 0 ? 404 : 200,
+  }));
+
+  type Filter = { key: string; operation: string; value: string | number };
+  const counter = (rows: Row[]) => async (...filters: Filter[]) => rows.filter((row) => filters.every((f) => {
+    const actual = row[f.key];
+    if (f.operation === 'eq') return actual === f.value;
+    if (f.operation === 'includes') return String(actual ?? '').includes(String(f.value));
+    throw new Error(`unsupported operation ${f.operation}`);
+  })).length;
+
+  async function snapshotOf(rows: Row[]) {
+    const count = counter(rows);
+    const { total, requestProfileEvents } = await countInvocationEvents(count);
+    return {
+      ...healthy,
+      total,
+      requestProfileEvents,
+      count404: await count({ key: STATUS, operation: 'eq', value: 404 }),
+      internalCrawlerRequests: await count({ key: UA, operation: 'includes', value: 'frontaliere-bing-tree-crawler' }),
+      versionRequests: await count({ key: PATH, operation: 'eq', value: '/commit-hash.txt' }),
+      topUserAgents: [{ ua: 'Mozilla/5.0', count: await count({ key: UA, operation: 'eq', value: 'Mozilla/5.0' }) }],
+    };
+  }
+
+  it('keeps total and every share what they were without the request_profile lines', async () => {
+    const without = await snapshotOf(invocations);
+    const mixed = await snapshotOf([...invocations.slice(0, 500), ...profileLines, ...invocations.slice(500)]);
+
+    expect(without.total).toBe(invocations.length);
+    expect(mixed.total).toBe(without.total);
+    expect(mixed.requestProfileEvents).toBe(1_000);
+    expect(without.requestProfileEvents).toBe(0);
+    // The bare `status` of the profile lines never reaches the response-status filter.
+    expect(mixed.count404).toBe(60);
+    expect(mixed.internalCrawlerRequests).toBe(without.internalCrawlerRequests);
+    expect(mixed.versionRequests).toBe(without.versionRequests);
+
+    // Every check except the log budget (which bills the profile lines on purpose).
+    const shares = (snapshot: typeof mixed) => evaluateChecks(snapshot, before)
+      .filter((check) => check.id !== 'log-budget')
+      .map((check) => [check.id, check.value, check.failed]);
+    expect(shares(mixed)).toEqual(shares(without));
+  });
+
+  it('would have diluted the shares if the lines were counted, which is what the exclusion prevents', async () => {
+    const mixedRows = [...invocations, ...profileLines];
+    const naiveTotal = await counter(mixedRows)();
+    expect(naiveTotal).toBe(invocations.length + profileLines.length);
+    expect(60 / naiveTotal).toBeLessThan(0.5 * (60 / invocations.length));
+    const { total } = await countInvocationEvents(counter(mixedRows));
+    expect(total).toBe(invocations.length);
+  });
+
+  it('recognises the lines by their structured event field, not by a substring', async () => {
+    const decoyOnly = [{ '$metadata.message': 'request_profile' }, { event: 'request_profile_notes' }];
+    const { total, requestProfileEvents } = await countInvocationEvents(counter(decoyOnly));
+    expect(requestProfileEvents).toBe(0);
+    expect(total).toBe(2);
+  });
+
+  it('bills the volume on every stored event, the profile lines included', () => {
+    const base = { ...healthy, requestProfileEvents: 0 };
+    const withLines = { ...healthy, requestProfileEvents: 500_000 };
+    const volumeOf = (snapshot: typeof base) => evaluateChecks({ ...snapshot, total: 4_000_000_000 }, before)
+      .find((check) => check.id === 'log-budget')?.value;
+    expect(volumeOf(withLines)).not.toBe(volumeOf(base));
   });
 });

@@ -116,6 +116,8 @@ export function shardOriginForApexUrl(url) {
       url.pathname === `${route.prefix}.html` ||
       url.pathname.startsWith(`${route.prefix}/`),
   );
+  // The two editorial sections have no origin host (the Worker renders them
+  // from the corpus project pages): SECTION_ORIGIN has no entry, hence null.
   if (section) return SECTION_ORIGIN[section.section]?.[section.locale] ?? null;
   // The Worker deliberately keeps query variants of these legacy aliases on
   // the apex Pages origin, even though the no-query forms are shard routes.

@@ -1,0 +1,23 @@
+{
+  "companyKey": "4-b-ch",
+  "companyName": "4B AG",
+  "companyHost": "jobs.4-b.ch",
+  "verifiedEmployerDomain": "4-b.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://jobs.4-b.ch/Fachspezialist-Payroll-mwd-40-im-Job-Sharing-de-j736.html"
+  ],
+  "detailTemplate": "/Fachspezialist-Payroll-mwd-40-im-Job-Sharing-de-j736.html",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Fachspezialist Payroll (m/w/d) 40% im Job Sharing"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-02T00:12:01.974Z",
+  "candidateKey": "4b"
+}

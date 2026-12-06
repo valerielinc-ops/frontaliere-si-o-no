@@ -1,7 +1,7 @@
 {
   "crawlerKey": "city-pop",
-  "assembledAt": "2026-11-28T09:21:04.891Z",
-  "runId": "46129559843",
+  "assembledAt": "2026-12-05T21:50:44.390Z",
+  "runId": "47571554004",
   "jobs": [
     {
       "id": "city-pop-0f55e4bf8abf",
@@ -34,7 +34,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/5e424093-b70a-4bfc-9797-db08aee48ab8/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T09:20:53.802Z",
+      "crawledAt": "2026-12-05T21:50:04.284Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "City Pop, Militärstrasse 106, 8004 Zürich",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T09:20:53.802Z",
+      "validThrough": "2027-02-11T21:50:04.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/f005cb73-dad5-4cfb-b13f-f828ea5a2d9d/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T09:20:53.116Z",
+      "crawledAt": "2026-12-05T21:50:03.901Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:20:53.116Z",
+      "validThrough": "2027-02-07T21:50:03.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -187,7 +187,7 @@
       "titleByLocale": {
         "it": "Tecnico tuttofare",
         "en": "Techniker Allrounder",
-        "de": "Techniker Allrounder",
+        "de": "Technischer Allrounder",
         "fr": "Technicien polyvalent"
       },
       "description": "Join City Pop AG as a Techniker Allrounder in Zurich! Enjoy a supportive work culture and long-term career growth.\n\nTasks\n\n• Perform various technical repairs and maintenance tasks.\n\n• Conduct regular inspections of building systems like HVAC.\n\n• Ensure all technical equipment is in good condition and documented.\n\nSkills\n\n• Experience in technical and maintenance work is required.\n\n• Ability to manage time and prioritize tasks effectively.\n\n• Fluent in German with basic English knowledge preferred.\n\n🔧 Technician Allrounder (100%) – City Pop | Zurich\n\nWe are looking for an experienced and versatile technician to strengthen our team in the long term. If you combine manual skills with technical know-how and enjoy working independently – then you are exactly right with us.\n\n🛠️ Your Tasks\n\n• Carrying out technical repairs (electrical, manual)\n\n• Ongoing maintenance and inspection of our properties (including equipment, outdoor areas)\n\n• Rapid fault analysis and troubleshooting\n\n• Regular inspections of building systems (heating, ventilation, air conditioning etc.)\n\n• Ensuring flawless technical condition of all systems\n\n• General building maintenance\n\n• Documentation of work and reporting to supervisors\n\n• Collaboration with internal departments\n\n• Contact person for technical concerns of our customers\n\n• Participation in the 24/7 on-call duty in rotation\n\n• Compliance with emergency processes and safety standards\n\n✅ Your Profile\n\n• Experience in the technical field / facility management\n\n• Knowledge in several areas (electrics, plumbing, assembly, painting etc.)\n\n• Independent, reliable and structured working style\n\n• Good organisational skills (e.g. warehouse & spare parts)\n\n• Willingness to work emergency services outside working hours\n\n• Preferably age in active professional phase\n\n• Residence in Zurich or surrounding area\n\n• Driving licence category B\n\n• Good German skills + basic English knowledge (or vice versa)\n\n💼 We Offer\n\n• Permanent full-time position (100%)\n\n• Attractive and performance-based remuneration\n\n• Modern work equipment & company vehicle\n\n• Pleasant, collegial working atmosphere\n\n• Training and development opportunities\n\n• Long-term perspective in a growing company\n\n• Clear advancement opportunities within City Pop\n\n💡 Why City Pop?\n With us, you work in a dynamic environment with real development opportunities. We value quality, teamwork and long-term collaboration.\n\n👉 Interested?\n Then we look forward to your application!",
@@ -202,7 +202,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/21e69afe-9b32-4875-b679-5278ef8d2e9b/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-11-28T09:20:48.563Z",
+      "crawledAt": "2026-12-05T21:50:03.105Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bernerstrasse Süd 169",
@@ -235,7 +235,6 @@
           "technicien-polyvalent-city-pop-zurich"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-09T21:20:14.395Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
@@ -251,7 +250,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:20:48.563Z",
+      "validThrough": "2027-02-25T21:50:03.105Z",
       "validThroughSource": "last-observed-window"
     }
   ]

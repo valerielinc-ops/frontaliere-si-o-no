@@ -181,16 +181,21 @@ function resolveBlogLocaleMismatch(orphanPath, blogIdToSlug) {
   const candidate = m[3];
 
   // Look up by article-id first
+  // An article whose translation in this locale is not published yet has no
+  // canonical page there: it falls through to the locale hub, never to an
+  // `undefined` or foreign-language URL.
   if (blogIdToSlug.has(candidate)) {
     const slug = blogIdToSlug.get(candidate)[locale];
-    return { kind: 'matched', canonicalPath: `${BLOG_HUB_PATH[locale]}/${slug}/` };
+    if (slug) return { kind: 'matched', canonicalPath: `${BLOG_HUB_PATH[locale]}/${slug}/` };
+    return { kind: 'unmatched', canonicalPath: `${BLOG_HUB_PATH[locale]}/` };
   }
   // Then by slug-in-any-locale
   for (const [, slugs] of blogIdToSlug) {
     for (const [, s] of Object.entries(slugs)) {
       if (s === candidate) {
         const slug = slugs[locale];
-        return { kind: 'matched', canonicalPath: `${BLOG_HUB_PATH[locale]}/${slug}/` };
+        if (slug) return { kind: 'matched', canonicalPath: `${BLOG_HUB_PATH[locale]}/${slug}/` };
+        return { kind: 'unmatched', canonicalPath: `${BLOG_HUB_PATH[locale]}/` };
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "localsearch",
-  "assembledAt": "2026-11-28T09:13:53.473Z",
-  "runId": "46129152056",
+  "assembledAt": "2026-12-05T21:39:47.620Z",
+  "runId": "47571063164",
   "jobs": [
     {
       "id": "localsearch-6d1ddda45eca",
@@ -34,7 +34,7 @@
       "url": "https://emp.jobylon.com/jobs/360117-localsearch-verkaufsberaterin-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:41.580Z",
+      "crawledAt": "2026-12-05T21:39:37.808Z",
       "addressLocality": "Graubünden, Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -77,15 +77,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "consulente-di-vendita-servizio-esterno-localsearch-graubunden-schweiz",
-          "verkaufsberater-in-aussendienst-localsearch-ch",
-          "consulente-di-vendita-in-servizio-esterno-localsearch-aargau-schweiz",
-          "verkaufsberater-in-aussendienst-localsearch-aargau-schweiz",
-          "verkaufsberater-aussendienst-localsearch-ch",
-          "verkaufsberater-aussendienst-localsearch-ch-2",
-          "verkaufsberater-in-aussendienst-localsearch-ch-4",
-          "verkaufsberater-in-aussendienst-localsearch-graubunden-schweiz",
-          "verkaufsberater-in-aussendienst-localsearch-ch-3",
           "verkaufsberater-in-aussendienst-localsearch-zurich",
           "verkaufsberater-aussendienst-localsearch-zurich",
           "consulenti-di-vendita-localsearch-graubunden-schweiz",
@@ -96,7 +87,16 @@
           "sales-consultant-field-localsearch-zurich",
           "consultant-en-ventes-service-sur-le-terrain-localsearch-aargau-schweiz",
           "consultant-en-ventes-en-service-exterieur-localsearch-zurich",
-          "conseiller-commercial-terrain-localsearch-zurich"
+          "conseiller-commercial-terrain-localsearch-zurich",
+          "consulente-di-vendita-servizio-esterno-localsearch-graubunden-schweiz",
+          "verkaufsberater-in-aussendienst-localsearch-ch",
+          "consulente-di-vendita-in-servizio-esterno-localsearch-aargau-schweiz",
+          "verkaufsberater-in-aussendienst-localsearch-aargau-schweiz",
+          "verkaufsberater-aussendienst-localsearch-ch",
+          "verkaufsberater-aussendienst-localsearch-ch-2",
+          "verkaufsberater-in-aussendienst-localsearch-ch-4",
+          "verkaufsberater-in-aussendienst-localsearch-graubunden-schweiz",
+          "verkaufsberater-in-aussendienst-localsearch-ch-3"
         ],
         "en": [
           "verkaufsberater-in-aussendienst-localsearch-graubunden-schweiz"
@@ -126,7 +126,7 @@
       "addressRegion": "GR",
       "streetAddress": "Graubünden, Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:13:41.580Z",
+      "validThrough": "2027-01-04T21:39:37.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -160,7 +160,7 @@
       "url": "https://emp.jobylon.com/jobs/360110-localsearch-verkaufsberaterin-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:41.243Z",
+      "crawledAt": "2026-12-05T21:39:36.681Z",
       "addressLocality": "Baselland, Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -213,7 +213,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Baselland, Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:13:41.243Z",
+      "validThrough": "2027-01-04T21:39:36.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -247,7 +247,7 @@
       "url": "https://emp.jobylon.com/jobs/393356-localsearch-outbound-sales-agent-60-100/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:40.443Z",
+      "crawledAt": "2026-12-05T21:39:35.568Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -296,7 +296,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T09:13:40.443Z",
+      "validThrough": "2027-02-07T21:39:35.568Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -330,7 +330,7 @@
       "url": "https://emp.jobylon.com/jobs/396122-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:40.117Z",
+      "crawledAt": "2026-12-05T21:39:34.452Z",
       "addressLocality": "Urdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -381,7 +381,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:13:40.117Z",
+      "validThrough": "2027-02-08T21:39:34.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -415,7 +415,7 @@
       "url": "https://emp.jobylon.com/jobs/396167-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:39.793Z",
+      "crawledAt": "2026-12-05T21:39:33.302Z",
       "addressLocality": "Unterentfelden",
       "addressCountry": "CH",
       "country": "CH",
@@ -468,7 +468,7 @@
       "addressRegion": "AG",
       "streetAddress": "Unterentfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:39.793Z",
+      "validThrough": "2027-02-08T21:39:33.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,7 +502,7 @@
       "url": "https://emp.jobylon.com/jobs/396184-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:39.472Z",
+      "crawledAt": "2026-12-05T21:39:32.139Z",
       "addressLocality": "Langenthal",
       "addressCountry": "CH",
       "country": "CH",
@@ -547,7 +547,7 @@
       "addressRegion": "BE",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:39.472Z",
+      "validThrough": "2027-02-08T21:39:32.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -581,7 +581,7 @@
       "url": "https://emp.jobylon.com/jobs/396188-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:39.151Z",
+      "crawledAt": "2026-12-05T21:39:30.957Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -626,7 +626,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:39.151Z",
+      "validThrough": "2027-02-08T21:39:30.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -660,7 +660,7 @@
       "url": "https://emp.jobylon.com/jobs/396191-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:38.817Z",
+      "crawledAt": "2026-12-05T21:39:29.794Z",
       "addressLocality": "Muttenz",
       "addressCountry": "CH",
       "country": "CH",
@@ -705,7 +705,7 @@
       "addressRegion": "BL",
       "streetAddress": "Muttenz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:38.817Z",
+      "validThrough": "2027-02-08T21:39:29.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -739,7 +739,7 @@
       "url": "https://emp.jobylon.com/jobs/396200-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:38.492Z",
+      "crawledAt": "2026-12-05T21:39:29.038Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -784,7 +784,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:38.492Z",
+      "validThrough": "2027-02-08T21:39:29.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -818,7 +818,7 @@
       "url": "https://emp.jobylon.com/jobs/396208-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:38.165Z",
+      "crawledAt": "2026-12-05T21:39:27.847Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -863,7 +863,7 @@
       "addressRegion": "BE",
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:38.165Z",
+      "validThrough": "2027-02-08T21:39:27.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -897,7 +897,7 @@
       "url": "https://emp.jobylon.com/jobs/396214-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:37.834Z",
+      "crawledAt": "2026-12-05T21:39:26.673Z",
       "addressLocality": "Visp",
       "addressCountry": "CH",
       "country": "CH",
@@ -942,7 +942,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:37.834Z",
+      "validThrough": "2027-02-08T21:39:26.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +976,7 @@
       "url": "https://emp.jobylon.com/jobs/396219-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:37.499Z",
+      "crawledAt": "2026-12-05T21:39:25.477Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1041,7 +1041,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:37.499Z",
+      "validThrough": "2027-02-08T21:39:25.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1065,17 +1065,17 @@
       },
       "description": "Region: Bezirk Meilen\n localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU.\nWir machen Kunden erfolgreich in der digitalen Welt.\n Verkaufen ist deine Passion? Schlägt dein Herz für digitales Marketing? Bist du gerne unterwegs und möchtest in die KMU-Welt eintauchen? Und willst du deinen Verdienst selbst beeinflussen? Dann bist du hier genau richtig!\n Wir suchen dich als   Verkaufstalent im Aussendienst\n Du besuchst sowohl bestehende KMU-Kunden als auch potenzielle Neukunden und präsentierst ihnen massgeschneiderte digitale Marketinglösungen. Dein Ziel ist es, nachhaltige Mehrwerte zu schaffen und so KMU digital erfolgreich zu machen.\n Skills und Anforderungen\n Das bringst du mit, um bei uns erfolgreich zu sein:\n\n• Freude am Verkaufen und Beraten: Du brennst für den persönlichen und telefonischen Kundenkontakt und legst grossen Wert darauf, unsere Kunden wirklich zu verstehen.\n\n• Selbstorganisation: Du planst deine Aufgaben eigenständig, behältst den Überblick und arbeitest strukturiert – auch wenn viel gleichzeitig passiert.\n\n• Kundenorientierung : Du baust vertrauensvolle Beziehungen zu deinen Kunden auf und erklärst erfolgreich den Nutzen unserer Online-Marketing-Lösungen.\n\n• Erfolgsorientierung : Deine Eigenmotivation und dein Ehrgeiz sind deine Erfolgsfaktoren. Auch in turbulenten Zeiten bleibst du fokussiert und zielstrebig.\n\n• Kommunikativ : Du sprichst fliessend Deutsch und beherrschst die gängigen Kommunikationsmittel.\n\n• Ausstrahlung : Du hast Humor und zeigst gerne deine Persönlichkeit.\n\n• Abgeschlossene Ausbildung: Du verfügst über eine abgeschlossene Berufsausbildung (EBA/EFZ), oder ein Studium.\n\n• Mobilität:  Du besitzt einen gültigen Führerausweis (Kat. B) und ein eigenes Auto, sodass du unsere Kunden zuverlässig vor Ort besuchen kannst.\n\n• Verantwortungsvolles Handeln : Dein Auftritt ist professionell und dein Ruf einwandfrei (Leumund).\n\n• Flexibilität:  Teilzeitarbeit ist grundsätzlich in einem Pensum von 60–100 % möglich, jedoch frühestens ab dem zweiten Anstellungsmonat. Im ersten Anstellungsmonat ist die Teilnahme an der Grundausbildung an unserem Hauptsitz in Zürich erforderlich..\n Das bieten wir dir:\n Darum willst du Teil von localsearch werden:\n\n• Teamwork:  Du bist integriert in einem lebhaften Team, das sich gegenseitig unterstützt und sich zu regelmässigen Meetings trifft.\n\n• Eigenes Verkaufsgebiet: Dir wird ein Gebiet mit bestehenden KMU-Kunden und potenziellen Neukunden zugeteilt.\n\n• Marketinglösungen:  Dir steht eine abwechslungsreiche Produktepalette aus dem digitalen Marketing zur Verfügung.\n\n• Selbstständiges Arbeiten:  Du übernimmst Verantwortung für deine Aufgaben, planst deine Kundentermine eigenverantwortlich und handelst mit einem hohen Mass an Eigeninitiative.\n\n• Umfassende Schulungen und Weiterentwicklung:  Du startest mit einer mehrwöchigen Ausbildung und erhältst regelmässig Begleitungen und Schulungen im Bereich Verkauf und Produkte.\n\n• Ein attraktives Provisionierungsmodell:  Dein Erfolg wird unmittelbar belohnt – jede gute Beratung, die zu einem Auftrag führt, bestimmt dein Einkommen.\n\n• Auslagenpauschale:  Dein eigenes Fahrzeug bringt dich sicher zum Kundentermin und wir entschädigen dich hierfür zeitgemäss.\n Kontakt & Bewerbung\n Bei fachlichen Fragen zur Stelle kannst du dich direkt an unseren Sales Manager Simone Conversano wenden: +41 79 941 93 25.\n Wir freuen uns darauf, dich kennenzulernen!\n Zusätzliche Informationen über die Stelle und localsearch findest du hier .",
       "descriptionByLocale": {
-        "it": "Regione: distretto di Miles\nlocalsearch è il principale partner commerciale e pubblicitario per le PMI svizzere.\nFacciamo i clienti di successo nel mondo digitale.\nVende la tua passione? Il tuo cuore batte per il marketing digitale? Ti piace viaggiare e immergerti nel mondo delle PMI? Vuoi influenzare i tuoi guadagni? Allora sei proprio qui!\nSiamo alla ricerca di voi come un talento di vendita nel servizio di campo\nVisiterai sia i clienti delle PMI esistenti che i potenziali nuovi clienti e li presenterai con soluzioni di marketing digitale su misura. Il vostro obiettivo è quello di creare un valore aggiunto sostenibile e quindi rendere le PMI digitalmente di successo.\nCompetenze e requisiti\nQuesto è ciò che porti con te per avere successo con noi:\n\n• Il piacere della vendita e della consulenza: Lei brucia per il contatto personale e telefonico del cliente e attribuisce grande importanza alla comprensione veramente dei nostri clienti.\n\n• Auto-organizzazione: Pianifichi i tuoi compiti in modo indipendente, mantieni una panoramica e lavori in modo strutturato – anche se molto accade allo stesso tempo.\n\n• L'orientamento del cliente: si costruisce relazioni di fiducia con i clienti e spiegare con successo i vantaggi delle nostre soluzioni di marketing online.\n\n• L'orientamento di successo: la vostra auto-motivazione e l'ambizione sono i vostri fattori di successo. Anche in tempi turbolenti, rimani concentrato e mirato.\n\n• Comunicare: Lei parla fluentemente tedesco e padroneggia i mezzi comuni di comunicazione.\n\n• Radiance: Hai umorismo e ti piace mostrare la tua personalità.\n\n• Formazione completa: hai completato la formazione professionale (EBA/EFZ), o lo studio.\n\n• Mobilità: Hai una patente valida (cat. B) e la tua auto, in modo da poter visitare i nostri clienti in modo affidabile sul sito.\n\n• Azione responsabile: Il vostro aspetto è professionale e la vostra reputazione è impeccabile (reputable).\n\n• Flessibilità: Il lavoro a tempo parziale è generalmente possibile con un carico di lavoro del 60-100%, ma al più presto dal secondo mese di occupazione. Nel primo mese di lavoro è richiesta la partecipazione alla formazione di base presso la nostra sede a Zurigo.\nQuesto è ciò che vi offriamo:\nQuesto è il motivo per cui si desidera entrare a far parte della ricerca locale:\n\n• Lavoro di squadra: Sei integrato in un team vivace che si sostiene e si riunisce per incontri regolari.\n\n• Zona di vendita: Vi verrà assegnato un'area con i clienti delle PMI esistenti e potenziali nuovi clienti.\n\n• Soluzioni di marketing: hai a disposizione una vasta gamma di prodotti dal marketing digitale.\n\n• Lavorare indipendentemente: Si assume la responsabilità per i vostri compiti, pianificare i vostri appuntamenti del cliente in modo indipendente e agire con un alto grado di iniziativa.\n\n• Formazione completa e ulteriore sviluppo: si inizia con diverse settimane di formazione e ricevere regolarmente supporto e formazione nel settore delle vendite e dei prodotti.\n\n• Un attraente modello di provisioning: il vostro successo è immediatamente ricompensato – ogni buon consiglio che porta ad un incarico determina il vostro reddito.\n\n• Spese a tasso piatto: il tuo veicolo ti porterà in modo sicuro all'appuntamento del cliente e ti compenseremo in modo tempestivo.\nContatto e applicazione\nPer domande professionali è possibile contattare direttamente il nostro Sales Manager Simone Conversano: +41 79 941 93 25.\nNon vediamo l'ora di incontrarvi!\nUlteriori informazioni sul lavoro e localsearch possono essere trovate qui.",
-        "en": "Region: Miles district\nlocalsearch is the leading marketing and advertising partner for Swiss SMEs.\nWe make customers successful in the digital world.\nIs selling your passion? Is your heart beating for digital marketing? Do you like to travel and immerse yourself in the SME world? Do you want to influence your own earnings? Then you are exactly right here!\nWe are looking for you as a sales talent in the field service\nYou will visit both existing SME customers and potential new customers and present them with tailor-made digital marketing solutions. Your goal is to create sustainable added value and thus make SMEs digitally successful.\nSkills and requirements\nThis is what you bring with you to be successful with us:\n\n• The pleasure of selling and consulting: You burn for personal and telephone customer contact and attach great importance to really understanding our customers.\n\n• Self-organization: You plan your tasks independently, keep an overview and work in a structured way – even if a lot happens at the same time.\n\n• Customer orientation: You build trusting relationships with your customers and successfully explain the benefits of our online marketing solutions.\n\n• Success orientation: Your self-motivation and ambition are your success factors. Even in turbulent times, you remain focused and purposeful.\n\n• Communicative : You speak fluent German and master the common means of communication.\n\n• Radiance: You have humor and like to show your personality.\n\n• Completed training: You have completed vocational training (EBA/EFZ), or study.\n\n• Mobility: You have a valid driver’s license (cat. B) and your own car, so you can visit our customers reliably on site.\n\n• Responsible action: Your appearance is professional and your reputation is impeccable (reputable).\n\n• Flexibility: Part-time work is generally possible with a workload of 60-100%, but at the earliest from the second month of employment. In the first month of employment, participation in basic training at our headquarters in Zurich is required.\nThis is what we offer you:\nThis is why you want to become part of localsearch:\n\n• Teamwork: You are integrated into a lively team that supports each other and meets for regular meetings.\n\n• Own sales area: You will be assigned an area with existing SME customers and potential new customers.\n\n• Marketing solutions: You have a varied range of products from digital marketing at your disposal.\n\n• Working independently: You take responsibility for your tasks, plan your customer appointments independently and act with a high degree of initiative.\n\n• Comprehensive training and further development: You start with several weeks of training and receive regular support and training in the area of sales and products.\n\n• An attractive provisioning model: Your success is immediately rewarded – every good advice that leads to an assignment determines your income.\n\n• Flat-rate expenses: Your own vehicle will bring you safely to the customer appointment and we will compensate you for this in a timely manner.\nContact and Application\nFor professional questions you can contact our Sales Manager Simone Conversano directly: +41 79 941 93 25.\nWe look forward to meeting you!\nAdditional information about the job and localsearch can be found here.",
+        "it": "Regione: distretto di Miles\nlocalsearch è il principale partner commerciale e pubblicitario per le PMI svizzere.\nFacciamo i clienti di successo nel mondo digitale.\nVende la tua passione? Il tuo cuore batte per il marketing digitale? Ti piace viaggiare e immergerti nel mondo delle PMI? Vuoi influenzare i tuoi guadagni? Allora sei proprio qui!\nSiamo alla ricerca di voi come un talento di vendita nel servizio di campo\nVisiterai sia i clienti delle PMI esistenti che i potenziali nuovi clienti e li presenterai con soluzioni di marketing digitale personalizzate. Il vostro obiettivo è quello di creare un valore aggiunto sostenibile e quindi rendere le PMI digitalmente di successo.\nCompetenze e requisiti\nQuesto è ciò che porti con te per avere successo con noi:\n\n• Il piacere della vendita e della consulenza: Lei brucia per il contatto personale e telefonico del cliente e attribuisce grande importanza per comprendere veramente i nostri clienti.\n\n• Auto-organizzazione: Pianifichi i tuoi compiti in modo indipendente, mantieni una panoramica e lavori in modo strutturato – anche se molto accade allo stesso tempo.\n\n• L'orientamento del cliente: si costruisce relazioni di fiducia con i vostri clienti e spiegare con successo i vantaggi delle nostre soluzioni di marketing online.\n\n• L'orientamento di successo: la vostra auto-motivazione e l'ambizione sono i vostri fattori di successo. Anche in tempi turbolenti, rimani concentrato e mirato.\n\n• Comunicare: Lei parla fluentemente tedesco e padroneggia i mezzi comuni di comunicazione.\n\n• Radiance: Hai umorismo e ti piace mostrare la tua personalità.\n\n• Formazione completa: hai completato la formazione professionale (EBA/EFZ), o lo studio.\n\n• Mobilità: hai una patente valida (cat. B) e la tua auto, in modo da poter visitare i nostri clienti in modo affidabile sul sito.\n\n• Azione responsabile: Il vostro aspetto è professionale e la vostra reputazione è impeccabile (reputable).\n\n• Flessibilità: Il lavoro a tempo parziale è generalmente possibile con un carico di lavoro del 60-100%, ma al più presto dal secondo mese di occupazione. Nel primo mese di lavoro è richiesta la partecipazione alla formazione di base presso la nostra sede a Zurigo.\nQuesto è ciò che vi offriamo:\nQuesto è il motivo per cui si desidera entrare a far parte della ricerca locale:\n\n• Lavoro di squadra: Sei integrato in un team vivace che si sostiene e si riunisce per incontri regolari.\n\n• Zona di vendita: Vi verrà assegnato un'area con i clienti PMI esistenti e potenziali nuovi clienti.\n\n• Soluzioni di marketing: hai a disposizione una vasta gamma di prodotti dal marketing digitale.\n\n• Lavorare indipendentemente: Si assume la responsabilità per i vostri compiti, pianificare i vostri appuntamenti del cliente in modo indipendente e agire con un alto grado di iniziativa.\n\n• Formazione completa e ulteriore sviluppo: si inizia con diverse settimane di formazione e ricevere regolarmente supporto e formazione nel settore delle vendite e dei prodotti.\n\n• Un attraente modello di provisioning: il vostro successo è immediatamente ricompensato – ogni buon consiglio che porta ad un incarico determina il vostro reddito.\n\n• Spese a tasso piatto: il tuo veicolo ti porterà in modo sicuro all'appuntamento del cliente e ti compenseremo in modo tempestivo.\nContatto e applicazione\nPer domande professionali è possibile contattare direttamente il nostro Sales Manager Simone Conversano: +41 79 941 93 25.\nNon vediamo l'ora di incontrarvi!\nUlteriori informazioni sul lavoro e localsearch possono essere trovate qui.",
+        "en": "Region: Miles district\nlocalsearch is the leading marketing and advertising partner for Swiss SMEs.\nWe make customers successful in the digital world.\nIs selling your passion? Is your heart beating for digital marketing? Do you like to travel and immerse yourself in the SME world? Do you want to influence your own earnings? Then you are exactly right here!\nWe are looking for you as a sales talent in the field service\nYou will visit both existing SME customers and potential new customers and present them with customized digital marketing solutions. Your goal is to create sustainable added value and thus make SMEs digitally successful.\nSkills and requirements\nThis is what you bring with you to be successful with us:\n\n• The pleasure of selling and consulting: You burn for personal and telephone customer contact and attach great importance to really understanding our customers.\n\n• Self-organization: You plan your tasks independently, keep an overview and work in a structured way – even if much happens at the same time.\n\n• Customer orientation: You build trusting relationships with your customers and successfully explain the benefits of our online marketing solutions.\n\n• Success orientation: Your self-motivation and ambition are your success factors. Even in turbulent times, you remain focused and purposeful.\n\n• Communicative : You speak fluent German and master the common means of communication.\n\n• Radiance: You have humor and like to show your personality.\n\n• Completed education: You have completed vocational training (EBA/EFZ), or study.\n\n• Mobility: You have a valid driver’s license (cat. B) and your own car, so you can visit our customers reliably on site.\n\n• Responsible action: Your appearance is professional and your reputation is impeccable (reputable).\n\n• Flexibility: Part-time work is generally possible with a workload of 60-100%, but at the earliest from the second month of employment. In the first month of employment, participation in basic training at our headquarters in Zurich is required.\nThis is what we offer you:\nThis is why you want to become part of localsearch:\n\n• Teamwork: You are integrated into a lively team that supports each other and meets for regular meetings.\n\n• Own sales area: You will be assigned an area with existing SME customers and potential new customers.\n\n• Marketing solutions: You have a varied range of products from digital marketing at your disposal.\n\n• Working independently: You take responsibility for your tasks, plan your customer appointments independently and act with a high degree of initiative.\n\n• Comprehensive training and further development: You start with several weeks of training and receive regular support and training in the area of sales and products.\n\n• An attractive provisioning model: Your success is immediately rewarded – every good advice that leads to an assignment determines your income.\n\n• Flat-rate expenses: Your own vehicle will bring you safely to the customer appointment and we will compensate you for this in a timely manner.\nContact and Application\nFor professional questions you can contact our Sales Manager Simone Conversano directly: +41 79 941 93 25.\nWe look forward to meeting you!\nAdditional information about the job and localsearch can be found here.",
         "de": "Region: Bezirk Meilen\nlocalsearch ist der führende Marketing- und Werbepartner für Schweizer KMU.\nWir machen Kunden erfolgreich in der digitalen Welt.\nVerkaufen ist deine Passion? Schlägt dein Herz für digitales Marketing? Bist du gerne unterwegs und möchtest in die KMU-Welt eintauchen? Und willst du deinen Verdienst selbst beeinflussen? Dann bist du hier genau richtig!\nWir suchen dich als Verkaufstalent im Aussendienst\nDu besuchst sowohl bestehende KMU-Kunden als auch potenzielle Neukunden und präsentierst ihnen massgeschneiderte digitale Marketinglösungen. Dein Ziel ist es, nachhaltige Mehrwerte zu schaffen und so KMU digital erfolgreich zu machen.\nSkills und Anforderungen\nDas bringst du mit, um bei uns erfolgreich zu sein:\n\n• Freude am Verkaufen und Beraten: Du brennst für den persönlichen und telefonischen Kundenkontakt und legst grossen Wert darauf, unsere Kunden wirklich zu verstehen.\n\n• Selbstorganisation: Du planst deine Aufgaben eigenständig, behältst den Überblick und arbeitest strukturiert – auch wenn viel gleichzeitig passiert.\n\n• Kundenorientierung : Du baust vertrauensvolle Beziehungen zu deinen Kunden auf und erklärst erfolgreich den Nutzen unserer Online-Marketing-Lösungen.\n\n• Erfolgsorientierung : Deine Eigenmotivation und dein Ehrgeiz sind deine Erfolgsfaktoren. Auch in turbulenten Zeiten bleibst du fokussiert und zielstrebig.\n\n• Kommunikativ : Du sprichst fliessend Deutsch und beherrschst die gängigen Kommunikationsmittel.\n\n• Ausstrahlung : Du hast Humor und zeigst gerne deine Persönlichkeit.\n\n• Abgeschlossene Ausbildung: Du verfügst über eine abgeschlossene Berufsausbildung (EBA/EFZ), oder ein Studium.\n\n• Mobilität: Du besitzt einen gültigen Führerausweis (Kat. B) und ein eigenes Auto, sodass du unsere Kunden zuverlässig vor Ort besuchen kannst.\n\n• Verantwortungsvolles Handeln : Dein Auftritt ist professionell und dein Ruf einwandfrei (Leumund).\n\n• Flexibilität: Teilzeitarbeit ist grundsätzlich in einem Pensum von 60–100 % möglich, jedoch frühestens ab dem zweiten Anstellungsmonat. Im ersten Anstellungsmonat ist die Teilnahme an der Grundausbildung an unserem Hauptsitz in Zürich erforderlich..\nDas bieten wir dir:\nDarum willst du Teil von localsearch werden:\n\n• Teamwork: Du bist integriert in einem lebhaften Team, das sich gegenseitig unterstützt und sich zu regelmässigen Meetings trifft.\n\n• Eigenes Verkaufsgebiet: Dir wird ein Gebiet mit bestehenden KMU-Kunden und potenziellen Neukunden zugeteilt.\n\n• Marketinglösungen: Dir steht eine abwechslungsreiche Produktepalette aus dem digitalen Marketing zur Verfügung.\n\n• Selbstständiges Arbeiten: Du übernimmst Verantwortung für deine Aufgaben, planst deine Kundentermine eigenverantwortlich und handelst mit einem hohen Mass an Eigeninitiative.\n\n• Umfassende Schulungen und Weiterentwicklung: Du startest mit einer mehrwöchigen Ausbildung und erhältst regelmässig Begleitungen und Schulungen im Bereich Verkauf und Produkte.\n\n• Ein attraktives Provisionierungsmodell: Dein Erfolg wird unmittelbar belohnt – jede gute Beratung, die zu einem Auftrag führt, bestimmt dein Einkommen.\n\n• Auslagenpauschale: Dein eigenes Fahrzeug bringt dich sicher zum Kundentermin und wir entschädigen dich hierfür zeitgemäss.\nKontakt & Bewerbung\nBei fachlichen Fragen zur Stelle kannst du dich direkt an unseren Sales Manager Simone Conversano wenden: +41 79 941 93 25.\nWir freuen uns darauf, dich kennenzulernen!\nZusätzliche Informationen über die Stelle und localsearch findest du hier .",
-        "fr": "Région: Miles district\nlocalsearch est le principal partenaire commercial et publicitaire des PME suisses.\nNous faisons des clients un succès dans le monde numérique.\nVous vendez votre passion ? Votre cœur bat pour le marketing numérique ? Vous aimez voyager et vous immerger dans le monde des PME ? Voulez-vous influencer vos propres gains? Alors vous êtes exactement là !\nNous vous recherchons comme un talent de vente dans le service de terrain\nVous visiterez les PME existantes et les nouveaux clients potentiels et les présenterez avec des solutions de marketing numérique sur mesure. Votre objectif est de créer une valeur ajoutée durable et de faire ainsi des PME un succès numérique.\nCompétences et exigences\nVoici ce que vous apportez avec vous pour réussir avec nous :\n\n• Le plaisir de vendre et de consulter: Vous brûlez pour le contact client personnel et téléphonique et attachez une grande importance à vraiment comprendre nos clients.\n\n• L'auto-organisation : Vous planifiez vos tâches de façon indépendante, gardez une vue d'ensemble et travaillez de manière structurée – même si beaucoup se produit en même temps.\n\n• Orientation client: Vous créez des relations de confiance avec vos clients et expliquez avec succès les avantages de nos solutions marketing en ligne.\n\n• Orientation du succès : Votre motivation et votre ambition sont vos facteurs de réussite. Même dans les temps agités, vous restez concentré et objectif.\n\n• Communicative : Vous parlez couramment allemand et maîtrisez les moyens de communication communs.\n\n• Radiance : Vous avez de l'humour et aimez montrer votre personnalité.\n\n• Formation complète: vous avez suivi une formation professionnelle (EBA/EFZ) ou une étude.\n\n• Mobilité: Vous avez un permis de conduire valide (cat. B) et votre propre voiture, de sorte que vous pouvez visiter nos clients de manière fiable sur le site.\n\n• Action responsable : Votre apparence est professionnelle et votre réputation est impeccable (réputable).\n\n• Flexibilité: Le travail à temps partiel est généralement possible avec une charge de travail de 60 à 100 %, mais au plus tôt à partir du deuxième mois d'emploi. Dans le premier mois d'emploi, la participation à la formation de base à notre siège à Zurich est requise.\nVoici ce que nous vous proposons :\nC'est pourquoi vous voulez faire partie de la recherche locale:\n\n• Travail d'équipe: Vous êtes intégré dans une équipe animée qui se soutient mutuellement et se réunit régulièrement.\n\n• Espace de vente propre: Vous recevrez une zone avec des clients PME existants et de nouveaux clients potentiels.\n\n• Solutions marketing : Vous disposez d'une gamme variée de produits du marketing numérique.\n\n• Travailler de manière indépendante : Vous assumez la responsabilité de vos tâches, planifiez vos rendez-vous de façon indépendante et agissez avec un degré élevé d'initiative.\n\n• Formation complète et perfectionnement: Vous commencez par plusieurs semaines de formation et recevez un soutien et une formation réguliers dans le domaine des ventes et des produits.\n\n• Un modèle de provisionnement attrayant : Votre succès est immédiatement récompensé – chaque bon conseil qui mène à une affectation détermine votre revenu.\n\n• Frais à taux forfaitaire: Votre propre véhicule vous amènera en toute sécurité au rendez-vous client et nous vous indemniserons en temps opportun.\nContact et demande\nPour toute question professionnelle, veuillez contacter notre responsable des ventes Simone Conversano directement: +41 79 941 93 25.\nNous sommes impatients de vous rencontrer!\nDes informations supplémentaires sur l'emploi et la recherche locale peuvent être trouvées ici."
+        "fr": "Région: Miles district\nlocalsearch est le principal partenaire commercial et publicitaire des PME suisses.\nNous faisons des clients un succès dans le monde numérique.\nTu vends ta passion ? Votre cœur bat pour le marketing numérique ? Vous aimez voyager et vous immerger dans le monde des PME ? Voulez-vous influencer vos propres gains? Alors vous êtes exactement là !\nNous vous recherchons comme un talent de vente dans le service de terrain\nVous visiterez les PME existantes et les nouveaux clients potentiels et les présenterez avec des solutions de marketing numérique personnalisées. Votre objectif est de créer une valeur ajoutée durable et donc de faire des PME un succès numérique.\nCompétences et exigences\nC'est ce que vous apportez avec vous pour réussir avec nous:\n\n• Le plaisir de vendre et de consulter: Vous brûlez pour le contact client personnel et téléphonique et attachez une grande importance à vraiment comprendre nos clients.\n\n• Auto-organisation : Vous planifiez vos tâches de façon indépendante, gardez une vue d'ensemble et travaillez de manière structurée – même si beaucoup se produit en même temps.\n\n• Orientation client: Vous créez des relations de confiance avec vos clients et expliquez avec succès les avantages de nos solutions marketing en ligne.\n\n• Orientation du succès : Votre motivation et votre ambition sont vos facteurs de réussite. Même dans les temps agités, vous restez concentré et objectif.\n\n• Communicative : Vous parlez couramment allemand et maîtrisez les moyens de communication communs.\n\n• Radiance : Vous avez de l'humour et aimez montrer votre personnalité.\n\n• Études terminées: Vous avez suivi une formation professionnelle (EBA/EFZ) ou des études.\n\n• Mobilité: Vous avez un permis de conduire valide (cat. B) et votre propre voiture, de sorte que vous pouvez visiter nos clients de manière fiable sur le site.\n\n• Action responsable : Votre apparence est professionnelle et votre réputation est impeccable (réputable).\n\n• Flexibilité : Le travail à temps partiel est généralement possible avec une charge de travail de 60 à 100 %, mais au plus tôt à partir du deuxième mois d'emploi. Dans le premier mois d'emploi, la participation à la formation de base à notre siège à Zurich est requise.\nVoici ce que nous vous proposons :\nC'est pourquoi vous voulez faire partie de la recherche locale:\n\n• Travail d'équipe: Vous êtes intégré dans une équipe animée qui se soutient mutuellement et se réunit régulièrement.\n\n• Espace de vente propre: Un espace vous sera attribué avec des clients PME existants et de nouveaux clients potentiels.\n\n• Solutions marketing : Vous disposez d'une gamme variée de produits du marketing numérique.\n\n• Travailler de manière indépendante: Vous assumez la responsabilité de vos tâches, planifiez vos rendez-vous de manière indépendante et agissez avec un haut degré d'initiative.\n\n• Formation complète et perfectionnement: Vous commencez par plusieurs semaines de formation et recevez régulièrement un soutien et une formation dans le domaine des ventes et des produits.\n\n• Un modèle de provisionnement attrayant : Votre succès est immédiatement récompensé – chaque bon conseil qui mène à une affectation détermine votre revenu.\n\n• Frais à taux fixe: Votre propre véhicule vous amènera en toute sécurité au rendez-vous client et nous vous indemniserons en temps opportun.\nContact et demande\nPour toute question professionnelle, vous pouvez contacter notre responsable des ventes Simone Conversano directement: +41 79 941 93 25.\nNous sommes impatients de vous rencontrer!\nDes informations supplémentaires sur le travail et la recherche locale peuvent être trouvées ici."
       },
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://emp.jobylon.com/jobs/396222-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:37.171Z",
+      "crawledAt": "2026-12-05T21:39:24.348Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1118,7 +1118,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:37.171Z",
+      "validThrough": "2027-02-08T21:39:24.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1152,7 +1152,7 @@
       "url": "https://emp.jobylon.com/jobs/396224-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:36.845Z",
+      "crawledAt": "2026-12-05T21:39:23.247Z",
       "addressLocality": "Volketswil",
       "addressCountry": "CH",
       "country": "CH",
@@ -1197,7 +1197,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Volketswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:36.845Z",
+      "validThrough": "2027-02-08T21:39:23.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,7 +1231,7 @@
       "url": "https://emp.jobylon.com/jobs/396228-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:36.512Z",
+      "crawledAt": "2026-12-05T21:39:22.157Z",
       "addressLocality": "Landquart",
       "addressCountry": "CH",
       "country": "CH",
@@ -1276,7 +1276,7 @@
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:36.512Z",
+      "validThrough": "2027-02-08T21:39:22.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1310,7 +1310,7 @@
       "url": "https://emp.jobylon.com/jobs/396231-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:36.151Z",
+      "crawledAt": "2026-12-05T21:39:20.991Z",
       "addressLocality": "Horgen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1355,7 +1355,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:36.151Z",
+      "validThrough": "2027-02-08T21:39:20.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1389,7 +1389,7 @@
       "url": "https://emp.jobylon.com/jobs/396234-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:35.811Z",
+      "crawledAt": "2026-12-05T21:39:19.822Z",
       "addressLocality": "Buchrain",
       "addressCountry": "CH",
       "country": "CH",
@@ -1434,7 +1434,7 @@
       "addressRegion": "LU",
       "streetAddress": "Buchrain",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:35.811Z",
+      "validThrough": "2027-02-08T21:39:19.822Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1468,7 +1468,7 @@
       "url": "https://emp.jobylon.com/jobs/396236-localsearch-verkauferin-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:35.471Z",
+      "crawledAt": "2026-12-05T21:39:18.662Z",
       "addressLocality": "Bremgarten",
       "addressCountry": "CH",
       "country": "CH",
@@ -1512,7 +1512,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Bremgarten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:35.471Z",
+      "validThrough": "2027-02-08T21:39:18.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1546,7 +1546,7 @@
       "url": "https://emp.jobylon.com/jobs/396241-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:35.134Z",
+      "crawledAt": "2026-12-05T21:39:17.469Z",
       "addressLocality": "Sirnach",
       "addressCountry": "CH",
       "country": "CH",
@@ -1591,7 +1591,7 @@
       "addressRegion": "TG",
       "streetAddress": "Sirnach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:35.134Z",
+      "validThrough": "2027-02-08T21:39:17.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1625,7 +1625,7 @@
       "url": "https://emp.jobylon.com/jobs/396250-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:34.782Z",
+      "crawledAt": "2026-12-05T21:39:16.254Z",
       "addressLocality": "Rapperswil-Jona",
       "addressCountry": "CH",
       "country": "CH",
@@ -1676,7 +1676,7 @@
       "addressRegion": "SG",
       "streetAddress": "Rapperswil-Jona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:34.782Z",
+      "validThrough": "2027-02-08T21:39:16.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1710,7 +1710,7 @@
       "url": "https://emp.jobylon.com/jobs/396261-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:34.447Z",
+      "crawledAt": "2026-12-05T21:39:15.084Z",
       "addressLocality": "Regensdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -1761,7 +1761,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Regensdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:34.447Z",
+      "validThrough": "2027-02-08T21:39:15.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1795,7 +1795,7 @@
       "url": "https://emp.jobylon.com/jobs/396272-localsearch-verkauferin-verkaufer-im-aussendienst/",
       "source": "localsearch Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:34.095Z",
+      "crawledAt": "2026-12-05T21:39:13.907Z",
       "addressLocality": "Lyssach",
       "addressCountry": "CH",
       "country": "CH",
@@ -1846,7 +1846,171 @@
       "addressRegion": "BE",
       "streetAddress": "Lyssach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:13:34.095Z",
+      "validThrough": "2027-02-08T21:39:13.907Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "localsearch-2b71261f3f68",
+      "slug": "senior-manager-delle-performance-di-vendita-e-della-strategia-degli-incentivi-80-100-localsearch-zurich",
+      "slugByLocale": {
+        "it": "senior-manager-delle-performance-di-vendita-e-della-strategia-degli-incentivi-80-100-localsearch-zurich",
+        "en": "senior-manager-sales-performance-incentive-strategy-80-100-localsearch-ch",
+        "de": "senior-manager-sales-performance-incentive-strategy-80-100-localsearch-ch",
+        "fr": "responsable-senior-de-la-performance-commerciale-et-de-la-strategie-d-incitation-80-100-localsearch-zurich"
+      },
+      "company": "localsearch",
+      "companyKey": "localsearch",
+      "companyDomain": "localsearch.ch",
+      "title": "Senior Manager Sales Performance & Incentive Strategy 80-100%",
+      "titleByLocale": {
+        "it": "Senior Manager delle performance di vendita e della strategia degli incentivi 80-100%",
+        "en": "Senior Manager Sales Performance & Incentive Strategy 80-100%",
+        "de": "Senior Manager Sales Performance & Incentive Strategy 80-100%",
+        "fr": "Responsable senior de la performance commerciale et de la stratégie d’incitation 80-100%"
+      },
+      "description": "localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Für unseren Bereich Sales Excellence suchen wir ein neues Teammitglied.\n Du hast in der Beratung oder in einer analytisch geprägten Funktion gelernt, komplexe Probleme strukturiert zu lösen. Mit Daten, mit Hypothesen, mit dem Anspruch die Wurzel zu treffen und nicht das Symptom. Jetzt willst du das dort einsetzen, wo es direkt wirkt.\n Die Rolle sitzt im Zentrum unserer Transformation. Wir entwickeln unsere Vertriebssteuerung laufend weiter, von der Datenbasis über die Prozesse bis zum Vergütungsmodell. Compensation ist dabei der grösste und sichtbarste Baustein, aber nicht der einzige. Wer hier gestaltet, gestaltet mit, wie Vertriebssteuerung bei localsearch künftig funktioniert.\n Konkret verantwortest du Compensation als Ganzes für rund 300 Digital Marketing Consultants (DMC): das Modell, die Governance, die Prozesse und die Systeme dahinter. Du entwickelst, simulierst und vertrittst deine Empfehlung gegenüber Sales, Finance und Geschäftsleitung. Du hörst zu, bevor du modellierst, und bleibst im Dialog, wenn Rückfragen kommen.\n Wir bieten dir folgende spannende Aufgaben\n Compensation Architektur & Behavioral Design\n\n• Gestaltung und Umsetzung der Compensation-Architektur: Provisionslogiken, Acceleratoren, Threshold-Mechaniken, Zielkurven\n\n• Simulation und Backtesting auf realen Vertriebsdaten. Wie verändert eine Anpassung der Struktur das Verhalten im Feld?\n\n• Ablösung manueller Steuerungsinstrumente durch strukturelle Logik. Einfachheit als Designprinzip, nicht als Kompromiss\n Operating Model Compensation\n\n• Du leitest die Transformation des Vergütungssystems als Projekt und führst den Change im Vertrieb, bis das neue Modell im Alltag ankommt.\n\n• Governance und Prozesse: Du legst fest, wie Ziele gesetzt, Modelle freigegeben und Auszahlungen ausgelöst werden\n\n• Fachliche Verantwortung für die Systemlandschaft (Xactly, Salesforce, Qlik, Workato). Du verstehst die Datenflüsse und gestaltest sie mit.\n\n• Automatisierung des Wiederkehrenden, gezielt auch mit AI.\n\n• Du wertest aus, welche Fragen aus dem Feld immer wieder kommen, und behebst die Ursache im Modell statt nur die einzelne Anfrage\n Performance Management und Analytics\n\n• Aufbau eines Sales Performance Frameworks über alle Kanäle: Metriken, Steuerungslogik, Frühwarnsysteme\n\n• Reporting-Standards, die Leistung über alle Ebenen vergleichbar machen, und Transparenz über Ziele und Vergütung bis zum einzelnen DMC\n\n• Wirkungsanalyse im laufenden Betrieb. Was verändert Verhalten, was erzeugt nur Komplexität?\n\n• Identifikation von Steuerungslücken, bevor sie jemand meldet\n Das bringst du mit\n\n• Abgeschlossenes Studium in Betriebswirtschaft, Finance, Wirtschaftsinformatik oder einem quantitativ geprägten Bereich\n\n• 5 Jahre Erfahrung, davon ein wesentlicher Teil in der Unternehmensberatung, in Strategy und Transformation oder in einer vergleichbaren Rolle mit Gestaltungsauftrag\n\n• Du hast schon ein Steuerungsmodell gebaut, an dem Geld hängt: Provision, Bonus, Zielsystematik oder Pricing. Eigenständig, von der Problemdefinition bis zur Implementierung\n\n• Erfahrung darin, Prozesse und Systeme zu gestalten und nicht nur zu beschreiben\n\n• Erfahrung in der Leitung von Transformationsprojekten in Vertriebsorganisationen, inklusive Change Management.\n\n• Sicherheit auf Führungsebene. Du reduzierst Komplexität, ohne sie zu verfälschen\n\n• Sehr gute Deutschkenntnisse, gute Englischkenntnisse (mindestens B2), jede weitere Sprache von Vorteil\n\n• Erfahrung mit Compensation-Systemen (Xactly, Spiff oder vergleichbar) und Salesforce ist ein Vorteil, keine Bedingung\n Was uns wichtig ist:\n\n• Hypothesengetriebenes Arbeiten. Du definierst das Problem, bevor du die Lösung baust, und belegst sie mit Daten\n\n• Analytische Tiefe und Gestaltungssinn. Du rechnest präzise und übersetzt das Ergebnis in ein Modell, das im Alltag funktioniert\n\n• Gespür dafür, wie Menschen auf Anreize reagieren, auch auf die, die nicht gemeint waren\n\n• Blick für Automatisierungspotenzial. Wo Aufwand wiederkehrt, suchst du die strukturelle Lösung\n\n• Ownership über den ganzen Zyklus. Du verantwortest die Wirkung deines Modells im Feld, nicht nur das Konzept\n Das bieten wir dir\n\n• Ein klares Mandat. Du verantwortest Compensation für den Aussendienst über Modell, Prozesse und Systeme hinweg und gestaltest dessen strukturelle Weiterentwicklung\n\n• Direkten Zugang zum Leadership Team. Deine Analysen und Empfehlungen landen dort, wo entschieden wird\n\n• Ein Thema mit Sichtbarkeit im Unternehmen und messbarer Wirkung auf die Vertriebsleistung\n\n• Ein Umfeld, das strukturiertes Denken und Eigeninitiative belohnt\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Fabian Scherrer freut sich auf deine Online-Bewerbung!",
+      "descriptionByLocale": {
+        "it": "localsearch è il principale partner commerciale e pubblicitario per le PMI svizzere. Facciamo i clienti di successo nel mondo digitale. Per la nostra divisione Sales Excellence, stiamo cercando un nuovo membro del team.\nIn consulenza o in funzione analitica, hai imparato a risolvere problemi complessi in modo strutturato. Con i dati, con ipotesi, con la pretesa di incontrare la radice e non il sintomo. Ora vuoi metterlo dove funziona direttamente.\nIl ruolo è al centro della nostra trasformazione. Stiamo sviluppando continuamente la nostra gestione delle vendite, dal database ai processi e al modello di compensazione. La compensazione è il componente più grande e visibile, ma non l'unico. Chi progetta qui, modella come la gestione delle vendite lavora a localsearch in futuro.\nIn particolare, sei responsabile della Compensazione nel suo complesso per circa 300 Consulenti Digitali di Marketing (DMC): il modello, la governance, i processi e i sistemi dietro di essa. Sviluppi, simula e rappresenti la tua raccomandazione alle vendite, finanza e gestione. Ascolti prima di modellare e rimanere in dialogo quando arrivano le domande.\nVi offriamo i seguenti compiti interessanti\nCompensazione Architettura e design comportamentale\n\n• Progettazione e realizzazione dell'architettura di compensazione: logiche di commissione, acceleratori, meccanica delle minacce, curve di destinazione\n\n• Simulazione e backtest sui dati di vendita reali. Come cambia il comportamento della struttura nel campo?\n\n• Sostituzione di strumenti di controllo manuali per logica strutturale. Semplicità come principio di progettazione, non un compromesso\nCompensazione del modello operativo\n\n• Si guida la trasformazione del sistema di compensazione come progetto e portare il cambiamento delle vendite fino a quando il nuovo modello arriva nella vita quotidiana.\n\n• Governance and Processes: Definisci come sono impostati gli obiettivi, i modelli vengono rilasciati e i pagamenti vengono attivati\n\n• Responsabilità professionale per il panorama del sistema (Xactly, Salesforce, Qlik, Workato). Lei comprende i flussi di dati e li modella.\n\n• Automazione del ricorrente, mirata anche con AI.\n\n• Selezioni quali domande dal campo continuano a tornare, e fissi la causa nel modello invece di solo la singola richiesta\nGestione delle prestazioni e analisi\n\n• Sviluppo di un quadro di performance di vendita in tutti i canali: metriche, logica di controllo, sistemi di allarme precoce\n\n• Norme di reporting che rendono le prestazioni paragonabili a tutti i livelli, e la trasparenza sugli obiettivi e sulla compensazione fino al DMC individuale\n\n• Analisi degli effetti in funzionamento continuo. Quali cambiamenti comportamentali, cosa crea solo complessità?\n\n• Identificazione delle lacune di controllo prima che qualcuno le riferisca\nLo porti con te.\n\n• Studi completi in amministrazione aziendale, finanza, informatica aziendale o un'area quantitativa\n\n• 5 anni di esperienza, di cui una parte essenziale nella consulenza di gestione, nella strategia e nella trasformazione o in un ruolo comparabile con un mandato di progettazione\n\n• Hai già costruito un modello di controllo su cui il denaro dipende: commissione, bonus, sistema di destinazione o prezzi. Indipendente, dalla definizione dei problemi all'attuazione\n\n• Esperienza nella progettazione di processi e sistemi e non solo descriverli\n\n• Scopri i principali progetti di trasformazione nelle organizzazioni di vendita, tra cui la gestione dei cambiamenti.\n\n• sicurezza di gestione. Ridurre la complessità senza falsificarla\n\n• Conoscenza molto buona del tedesco, buona conoscenza dell'inglese (almeno B2), qualsiasi altra lingua benefica\n\n• Esperienza con sistemi di compensazione (Xactly, Spiff o simili) e Salesforce è un vantaggio, non una condizione\nCiò che è importante per noi:\n\n• Lavoro guidato da ipotesi. Definisci il problema prima di costruire la soluzione e documentarlo con i dati\n\n• Profondità analitica e senso del design. Si calcola con precisione e tradurre il risultato in un modello che funziona nella vita quotidiana\n\n• Sentirsi per come le persone rispondono agli incentivi, anche quelli che non erano destinati\n\n• Cerca il potenziale di automazione. Dove si fa fatica, si cerca la soluzione strutturale\n\n• Proprietà in tutto il ciclo. Sei responsabile dell'impatto del tuo modello sul campo, non solo del concetto\nQuesto è ciò che vi offriamo\n\n• Un mandato chiaro. Sei responsabile della compensazione per il servizio sul campo attraverso modelli, processi e sistemi e modellare il suo sviluppo strutturale\n\n• Accesso diretto al team di leadership. Le vostre analisi e raccomandazioni finiscono per prendere decisioni\n\n• Un argomento con visibilità in azienda e un effetto misurabile sulle prestazioni di vendita\n\n• Un ambiente che premia il pensiero strutturato e l'iniziativa\nContatto e applicazione\nUlteriori informazioni su localsearch come datore di lavoro possono essere trovate qui.\nFabian Scherrer non vede l'ora della tua applicazione online!",
+        "en": "localsearch is the leading marketing and advertising partner for Swiss SMEs. We make customers successful in the digital world. For our Sales Excellence division, we are looking for a new team member.\nIn consulting or in an analytical function, you have learned to solve complex problems in a structured manner. With data, with hypotheses, with the claim to meet the root and not the symptom. Now you want to put that where it works directly.\nThe role is at the heart of our transformation. We are continuously developing our sales management, from the database to the processes and the compensation model. Compensation is the largest and most visible component, but not the only one. Whoever designs here, shapes how sales management works at localsearch in the future.\nSpecifically, you are responsible for Compensation as a whole for around 300 Digital Marketing Consultants (DMC): the model, governance, processes and systems behind it. You develop, simulate and represent your recommendation to sales, finance and management. You listen before you model and stay in dialogue when questions come up.\nWe offer you the following exciting tasks\nCompensation Architecture and Behavioral Design\n\n• Design and implementation of the compensation architecture: commission logics, accelerators, threat mechanics, target curves\n\n• Simulation and backtesting on real sales data. How does an adjustment of the structure change the behavior in the field?\n\n• Replacement of manual control instruments by structural logic. Simplicity as a design principle, not a compromise\nOperating model compensation\n\n• You lead the transformation of the compensation system as a project and lead the change in sales until the new model arrives in everyday life.\n\n• Governance and Processes: You define how goals are set, models are released and payouts are triggered\n\n• Professional responsibility for the system landscape (Xactly, Salesforce, Qlik, Workato). You understand the data flows and shape them.\n\n• Automation of the recurring, targeted also with AI.\n\n• You select which questions from the field keep coming back, and fix the cause in the model instead of just the single request\nPerformance Management and Analytics\n\n• Development of a sales performance framework across all channels: metrics, control logic, early warning systems\n\n• Reporting standards that make performance comparable across all levels, and transparency about goals and compensation up to the individual DMC\n\n• Effect analysis in ongoing operation. What changes behavior, what only creates complexity?\n\n• Identification of control gaps before someone reports them\nYou bring that with you\n\n• Completed studies in business administration, finance, business informatics or a quantitatively shaped area\n\n• 5 years of experience, of which an essential part in management consulting, in strategy and transformation or in a comparable role with a design mandate\n\n• You have already built a control model on which money depends: commission, bonus, target system or pricing. Independent, from problem definition to implementation\n\n• Experience in designing processes and systems and not just describing them\n\n• Experience leading transformation projects in sales organizations, including change management.\n\n• management security. Reduce complexity without falsifying it\n\n• Very good knowledge of German, good knowledge of English (at least B2), any other language beneficial\n\n• Experience with compensation systems (Xactly, Spiff or similar) and Salesforce is an advantage, not a condition\nWhat is important to us:\n\n• Hypothesis-driven work. You define the problem before you build the solution and document it with data\n\n• Analytical depth and design sense. You calculate precisely and translate the result into a model that works in everyday life\n\n• Feeling for how people respond to incentives, even those that were not meant\n\n• Look for automation potential. Where effort recurs, you seek the structural solution\n\n• Ownership throughout the cycle. You are responsible for the impact of your model in the field, not just the concept\nThis is what we offer you\n\n• A clear mandate. You are responsible for compensation for the field service across models, processes and systems and shape its structural development\n\n• Direct access to the leadership team. Your analyses and recommendations end up where decisions are made\n\n• A topic with visibility in the company and a measurable effect on sales performance\n\n• An environment that rewards structured thinking and initiative\nContact and Application\nMore information about localsearch as an employer can be found here.\nFabian Scherrer is looking forward to your online application!",
+        "de": "localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Für unseren Bereich Sales Excellence suchen wir ein neues Teammitglied.\nDu hast in der Beratung oder in einer analytisch geprägten Funktion gelernt, komplexe Probleme strukturiert zu lösen. Mit Daten, mit Hypothesen, mit dem Anspruch die Wurzel zu treffen und nicht das Symptom. Jetzt willst du das dort einsetzen, wo es direkt wirkt.\nDie Rolle sitzt im Zentrum unserer Transformation. Wir entwickeln unsere Vertriebssteuerung laufend weiter, von der Datenbasis über die Prozesse bis zum Vergütungsmodell. Compensation ist dabei der grösste und sichtbarste Baustein, aber nicht der einzige. Wer hier gestaltet, gestaltet mit, wie Vertriebssteuerung bei localsearch künftig funktioniert.\nKonkret verantwortest du Compensation als Ganzes für rund 300 Digital Marketing Consultants (DMC): das Modell, die Governance, die Prozesse und die Systeme dahinter. Du entwickelst, simulierst und vertrittst deine Empfehlung gegenüber Sales, Finance und Geschäftsleitung. Du hörst zu, bevor du modellierst, und bleibst im Dialog, wenn Rückfragen kommen.\nWir bieten dir folgende spannende Aufgaben\nCompensation Architektur & Behavioral Design\n\n• Gestaltung und Umsetzung der Compensation-Architektur: Provisionslogiken, Acceleratoren, Threshold-Mechaniken, Zielkurven\n\n• Simulation und Backtesting auf realen Vertriebsdaten. Wie verändert eine Anpassung der Struktur das Verhalten im Feld?\n\n• Ablösung manueller Steuerungsinstrumente durch strukturelle Logik. Einfachheit als Designprinzip, nicht als Kompromiss\nOperating Model Compensation\n\n• Du leitest die Transformation des Vergütungssystems als Projekt und führst den Change im Vertrieb, bis das neue Modell im Alltag ankommt.\n\n• Governance und Prozesse: Du legst fest, wie Ziele gesetzt, Modelle freigegeben und Auszahlungen ausgelöst werden\n\n• Fachliche Verantwortung für die Systemlandschaft (Xactly, Salesforce, Qlik, Workato). Du verstehst die Datenflüsse und gestaltest sie mit.\n\n• Automatisierung des Wiederkehrenden, gezielt auch mit AI.\n\n• Du wertest aus, welche Fragen aus dem Feld immer wieder kommen, und behebst die Ursache im Modell statt nur die einzelne Anfrage\nPerformance Management und Analytics\n\n• Aufbau eines Sales Performance Frameworks über alle Kanäle: Metriken, Steuerungslogik, Frühwarnsysteme\n\n• Reporting-Standards, die Leistung über alle Ebenen vergleichbar machen, und Transparenz über Ziele und Vergütung bis zum einzelnen DMC\n\n• Wirkungsanalyse im laufenden Betrieb. Was verändert Verhalten, was erzeugt nur Komplexität?\n\n• Identifikation von Steuerungslücken, bevor sie jemand meldet\nDas bringst du mit\n\n• Abgeschlossenes Studium in Betriebswirtschaft, Finance, Wirtschaftsinformatik oder einem quantitativ geprägten Bereich\n\n• 5 Jahre Erfahrung, davon ein wesentlicher Teil in der Unternehmensberatung, in Strategy und Transformation oder in einer vergleichbaren Rolle mit Gestaltungsauftrag\n\n• Du hast schon ein Steuerungsmodell gebaut, an dem Geld hängt: Provision, Bonus, Zielsystematik oder Pricing. Eigenständig, von der Problemdefinition bis zur Implementierung\n\n• Erfahrung darin, Prozesse und Systeme zu gestalten und nicht nur zu beschreiben\n\n• Erfahrung in der Leitung von Transformationsprojekten in Vertriebsorganisationen, inklusive Change Management.\n\n• Sicherheit auf Führungsebene. Du reduzierst Komplexität, ohne sie zu verfälschen\n\n• Sehr gute Deutschkenntnisse, gute Englischkenntnisse (mindestens B2), jede weitere Sprache von Vorteil\n\n• Erfahrung mit Compensation-Systemen (Xactly, Spiff oder vergleichbar) und Salesforce ist ein Vorteil, keine Bedingung\nWas uns wichtig ist:\n\n• Hypothesengetriebenes Arbeiten. Du definierst das Problem, bevor du die Lösung baust, und belegst sie mit Daten\n\n• Analytische Tiefe und Gestaltungssinn. Du rechnest präzise und übersetzt das Ergebnis in ein Modell, das im Alltag funktioniert\n\n• Gespür dafür, wie Menschen auf Anreize reagieren, auch auf die, die nicht gemeint waren\n\n• Blick für Automatisierungspotenzial. Wo Aufwand wiederkehrt, suchst du die strukturelle Lösung\n\n• Ownership über den ganzen Zyklus. Du verantwortest die Wirkung deines Modells im Feld, nicht nur das Konzept\nDas bieten wir dir\n\n• Ein klares Mandat. Du verantwortest Compensation für den Aussendienst über Modell, Prozesse und Systeme hinweg und gestaltest dessen strukturelle Weiterentwicklung\n\n• Direkten Zugang zum Leadership Team. Deine Analysen und Empfehlungen landen dort, wo entschieden wird\n\n• Ein Thema mit Sichtbarkeit im Unternehmen und messbarer Wirkung auf die Vertriebsleistung\n\n• Ein Umfeld, das strukturiertes Denken und Eigeninitiative belohnt\nKontakt & Bewerbung\nWeitere Informationen zu localsearch als Arbeitgeber findest du hier .\nFabian Scherrer freut sich auf deine Online-Bewerbung!",
+        "fr": "localsearch est le principal partenaire commercial et publicitaire des PME suisses. Nous faisons des clients un succès dans le monde numérique. Pour notre division d'excellence en ventes, nous cherchons un nouveau membre de l'équipe.\nEn consultant ou dans une fonction analytique, vous avez appris à résoudre des problèmes complexes de manière structurée. Avec des données, avec des hypothèses, avec l'allégation de rencontrer la racine et non le symptôme. Maintenant, vous voulez mettre cela là où il fonctionne directement.\nLe rôle est au cœur de notre transformation. Nous développons continuellement notre gestion des ventes, de la base de données aux processus et au modèle de rémunération. La rémunération est la composante la plus importante et la plus visible, mais pas la seule. Quiconque conçoit ici, façonne comment la gestion des ventes fonctionne à la recherche locale dans le futur.\nPlus précisément, vous êtes responsable de la rémunération dans son ensemble pour environ 300 consultants en marketing numérique (DMC) : le modèle, la gouvernance, les processus et les systèmes qui l'accompagnent. Vous développez, simulez et représentez votre recommandation à la vente, la finance et la gestion. Vous écoutez avant de modéliser et de rester en dialogue lorsque des questions surgissent.\nNous vous proposons les tâches passionnantes suivantes\nArchitecture de la rémunération et conception comportementale\n\n• Conception et mise en œuvre de l'architecture de compensation : logiques de commande, accélérateurs, mécanique des menaces, courbes cibles\n\n• Simulation et contre-essais sur les données de ventes réelles. Comment un ajustement de la structure change-t-il le comportement sur le terrain ?\n\n• Remplacement des instruments de commande manuelle par une logique structurelle. Simplicité en tant que principe de conception, pas de compromis\nCompensation du modèle de fonctionnement\n\n• Vous dirigez la transformation du système de compensation comme un projet et dirigez le changement des ventes jusqu'à ce que le nouveau modèle arrive dans la vie quotidienne.\n\n• Gouvernance et processus: Vous définissez comment les objectifs sont fixés, les modèles sont libérés et les paiements sont déclenchés\n\n• Responsabilité professionnelle du paysage système (Xactly, Salesforce, Qlik, Workato). Vous comprenez les flux de données et les façonnez.\n\n• Automatisation du récurrent, ciblé également avec l'IA.\n\n• Vous sélectionnez quelles questions du champ continuent de revenir, et corrigez la cause dans le modèle au lieu de la seule requête\nGestion des performances et analyse\n\n• Élaboration d'un cadre de performance des ventes pour tous les canaux : mesures, logique de contrôle, systèmes d'alerte précoce\n\n• Normes de rapport qui rendent le rendement comparable à tous les niveaux, et transparence sur les objectifs et la rémunération jusqu'au CGM individuel\n\n• Analyse des effets en cours. Quels changements de comportement, qu'est-ce qui crée seulement la complexité?\n\n• Identification des lacunes de contrôle avant que quelqu'un les signale\nApporte ça avec toi.\n\n• Études achevées en administration des entreprises, finances, informatique des entreprises ou dans un domaine de forme quantitative\n\n• 5 années d'expérience, dont une partie essentielle dans le conseil en gestion, dans la stratégie et la transformation ou dans un rôle comparable avec un mandat de conception\n\n• Vous avez déjà construit un modèle de contrôle sur lequel dépend l'argent : commission, bonus, système cible ou prix. Indépendant, de la définition du problème à la mise en œuvre\n\n• Expérience dans la conception de processus et de systèmes et pas seulement les décrire\n\n• Expérience des projets de transformation dans les organisations de vente, y compris la gestion du changement.\n\n• sécurité de la gestion. Réduire la complexité sans la falsifier\n\n• Très bonne connaissance de l'allemand, bonne connaissance de l'anglais (au moins B2), toute autre langue utile\n\n• Expérience des systèmes de compensation (Xactly, Spiff ou similaire) et Salesforce est un avantage, pas une condition\nCe qui est important pour nous:\n\n• Travail hypothéqué. Vous définissez le problème avant de construire la solution et de le documenter avec des données\n\n• Profondeur analytique et sens de conception. Vous calculez précisément et traduisez le résultat en un modèle qui fonctionne dans la vie quotidienne\n\n• Se sentir pour la façon dont les gens réagissent aux incitatifs, même ceux qui n'étaient pas\n\n• Cherchez le potentiel d'automatisation. Lorsque l'effort se reproduit, vous cherchez la solution structurelle\n\n• La propriété tout au long du cycle. Vous êtes responsable de l'impact de votre modèle sur le terrain, pas seulement du concept\nC'est ce que nous vous offrons.\n\n• Un mandat clair. Vous êtes responsable de la compensation du service sur le terrain à travers les modèles, les processus et les systèmes et façonnez son développement structurel\n\n• Accès direct à l'équipe de direction. Vos analyses et recommandations finissent là où les décisions sont prises\n\n• Un sujet avec une visibilité dans l'entreprise et un effet mesurable sur la performance des ventes\n\n• Un environnement qui récompense la pensée et l'initiative structurées\nContact et demande\nVous trouverez plus d'informations sur la recherche locale en tant qu'employeur ici.\nFabian Scherrer est impatient de recevoir votre candidature en ligne!"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://emp.jobylon.com/jobs/400738-localsearch-senior-manager-sales-performance-incentive-strategy-80-100/",
+      "source": "localsearch Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:39:12.721Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Commerciale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Marketing digitale / Tecnologia",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emp.jobylon.com/jobs/400738-localsearch-senior-manager-sales-performance-incentive-strategy-80-100/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-manager-sales-performance-incentive-strategy-80-100-localsearch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-manager-sales-performance-incentive-strategy-80-100-localsearch-ch"
+        ],
+        "fr": [
+          "senior-manager-sales-performance-incentive-strategy-80-100-localsearch-ch"
+        ]
+      },
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-09-07T15:08:22.740Z",
+      "salaryMin": 117000,
+      "salaryMax": 180000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 117000,
+          "maxValue": 180000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-04T21:39:12.721Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "localsearch-6cb0dbc1e39c",
+      "slug": "sales-excellence-specialista-80-bis-100-localsearch-zurich",
+      "slugByLocale": {
+        "it": "sales-excellence-specialista-80-bis-100-localsearch-zurich",
+        "en": "sales-excellence-specialist-80-to-100-localsearch-zurich",
+        "de": "sales-excellence-specialist-80-bis-100-localsearch-ch",
+        "fr": "sales-excellence-specialiste-80-bis-100-localsearch-zurich"
+      },
+      "company": "localsearch",
+      "companyKey": "localsearch",
+      "companyDomain": "localsearch.ch",
+      "title": "Sales Excellence Specialist 80 bis 100 %",
+      "titleByLocale": {
+        "it": "Sales Excellence Specialista 80 bis 100 %",
+        "en": "Sales Excellence Specialist 80 to 100%",
+        "de": "Sales Excellence Specialist 80 bis 100 %",
+        "fr": "Sales Excellence Spécialiste 80 bis 100 %"
+      },
+      "description": "localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Für unser Team Sales Excellence suchen wir eine Person, die sich in den nächsten Jahren stark weiterentwickeln will.\n Unser Vertrieb entwickelt sich laufend weiter. Neue Produkte, neue Kundenbedürfnisse und KI prägen, wie wir verkaufen und wie wir steuern. Genau hier lernst du, wie Veränderung in einem Unternehmen wirklich funktioniert.\n Du startest im Tagesgeschäft von Sales Excellence. Im ersten Jahr ist das rund die Hälfte deiner Zeit. Dein Auftrag ist, diesen Teil kleiner zu machen. Was sich wiederholt, automatisierst du. Die gewonnene Zeit steckst du in Projekte. So wächst du Schritt für Schritt in die Projektleitung hinein.\n Du berichtest direkt an den Head of Sales Excellence und arbeitest in einem kleinen Team. Start nach Vereinbarung, idealerweise bis Juni 2027.\n So entwickelst du deine Rolle\n Am Anfang: den Vertrieb verstehen\n\n• Du beantwortest Anfragen aus dem Aussendienst, zum Beispiel zu Provisionen und Zielen.\n\n• Du verantwortest den Monatsabschluss und den Provisionslauf. Bevor die Zahlen rausgehen, prüfst du sie.\n\n• Du erstellst die regelmässigen Auswertungen für Vertrieb und Führung.\n\n• Dabei lernst du, wo es im Alltag hakt und was die Leute im Feld brauchen.\n Dann: das Tagesgeschäft vereinfachen\n\n• Du findest heraus, welche Arbeit sich ständig wiederholt.\n\n• Du automatisierst sie mit unseren Werkzeugen und mit KI. Dabei arbeitest du eng mit unseren Fachleuten für Salesforce, Workato und Data & AI zusammen.\n\n• So lernst du, an der Ursache anzusetzen, statt dieselbe Frage immer wieder zu beantworten.\n Mit der Zeit: Veränderung treiben\n\n• Du arbeitest in Projekten zur Weiterentwicklung des Vertriebs mit, zum Beispiel bei Vergütung, Steuerung und digitalen Werkzeugen.\n\n• Du gestaltest Verbesserungen im Vertrieb, vom ersten Konzept bis zur Umsetzung. Zuerst in Teilprojekten, später als Projektleitung.\n\n• Du lernst, Menschen für Neues zu gewinnen. Denn eine Lösung wirkt erst, wenn sie im Alltag ankommt.\n Das bringst du mit\n\n• Ein Studium oder eine höhere Fachschule (HF) in Wirtschaft, Wirtschaftsinformatik oder einem ähnlichen Fach\n\n• Erste Berufserfahrung in einer Rolle, in der du Abläufe verbessert oder in Projekten mitgearbeitet hast.\n\n• Du denkst konzeptionell. Ein unklares Problem zerlegst du in seine Teile und findest eine Lösung, die auch im Alltag funktioniert.\n\n• Du hast ein gutes Verständnis für digitale Werkzeuge. Salesforce kennst du idealerweise schon.\n\n• Sehr gute Deutschkenntnisse, gute Englischkenntnisse. Französisch ist ein Vorteil.\n Was uns wichtig ist:\n\n• Du willst wachsen. Du suchst Feedback, lernst aus Fehlern und traust dir Neues zu, bevor du es ganz beherrschst.\n\n• Du übernimmst Verantwortung, bevor man sie dir gibt.\n\n• Du lieferst korrekte Zahlen. Und du sorgst dafür, dass sie bald niemand mehr von Hand rechnen muss.\n\n• Du denkst in Lösungen. Wenn etwas nicht geht, fragst du, wie es gehen könnte, und bringst es ins Ziel.\n Das bieten wir dir\n\n• Eine Rolle mit Perspektive. Wie weit du sie entwickelst, gestaltest du mit\n\n• Regelmässige Entwicklungsgespräche. Wir fordern dich und fördern dich.\n\n• Nähe zur Führung. Du siehst, wie Entscheidungen entstehen und wie Veränderung umgesetzt wird.\n Kontakt & Bewerbung\n Weitere Informationen zu localsearch als Arbeitgeber findest du hier .\n Fabian Scherrer freut sich auf deine Online-Bewerbung!",
+      "descriptionByLocale": {
+        "it": "localsearch è il principale partner commerciale e pubblicitario per le PMI svizzere. Facciamo i clienti di successo nel mondo digitale. Per il nostro team Sales Excellence, stiamo cercando una persona che vuole sviluppare fortemente nei prossimi anni.\nLe nostre vendite sono in continua evoluzione. Nuovi prodotti, nuove esigenze del cliente e AI modellano come vendiamo e come gestiamo. Qui è dove si impara come il cambiamento funziona veramente in una società.\nSi inizia nel business giorno per giorno di Sales Excellence. Nel primo anno, questa e' la meta' del tuo tempo. Il tuo lavoro e' rendere questa parte piu' piccola. Cosa si ripete, si automatizza. Hai messo il tempo guadagnato in progetti. In questo modo si sviluppa passo dopo passo nella gestione del progetto.\nSi riferisce direttamente al Capo di Eccellenza di Vendite e lavorare in una piccola squadra. Inizia su appuntamento, idealmente fino al giugno 2027.\nQuesto è il modo in cui sviluppate il vostro ruolo\nAll'inizio: la distribuzione della comprensione\n\n• Rispondi alle domande del servizio sul campo, ad esempio su commissioni e obiettivi.\n\n• Lei è responsabile per la fine del mese e la commissione di esecuzione. Prima che escano i numeri, controllali.\n\n• Si creano le valutazioni regolari per le vendite e la leadership.\n\n• Impara dove si trova nella vita di tutti i giorni e di cosa hanno bisogno le persone nel campo.\nQuindi: semplificare il business giorno per giorno\n\n• Scoprite che lavoro è costantemente ripetuto.\n\n• Li automatizzate con i nostri strumenti e con l'IA. Potrai lavorare a stretto contatto con i nostri professionisti Salesforce, Workato e Data & AI.\n\n• Così impari a iniziare alla causa invece di rispondere alla stessa domanda più e più volte.\nCon il tempo: cambio di guida\n\n• Lavori in progetti per lo sviluppo ulteriore delle vendite, ad esempio in compensazione, gestione e strumenti digitali.\n\n• Progetta miglioramenti nelle vendite, dal primo concetto all'implementazione. Prima in sottoprogetti, poi come project management.\n\n• Impara a vincere le persone a cose nuove. Perché una soluzione funziona solo quando arriva nella vita quotidiana.\nLo porti con te.\n\n• Una laurea o una scuola tecnica superiore (HF) in economia, informatica aziendale o un soggetto simile\n\n• Prima esperienza professionale in un ruolo in cui hai migliorato i processi o lavorato in progetti.\n\n• Pensi concettualmente. Si rompe un problema poco chiaro nelle sue parti e trovare una soluzione che funziona anche nella vita quotidiana.\n\n• Hai una buona comprensione degli strumenti digitali. Conosci già Salesforce.\n\n• Molto buona conoscenza del tedesco, buona conoscenza dell'inglese. Il francese è un vantaggio.\nCiò che è importante per noi:\n\n• Vuoi crescere. Cercate feedback, imparate dagli errori e fidatevi di voi stessi prima di padroneggiarlo completamente.\n\n• Ti assumerai la responsabilità prima che ti venga dato.\n\n• Fornisci numeri corretti. E si assicuri che presto nessuno deve contare a mano.\n\n• Pensi nelle soluzioni. Se qualcosa non va, chiedi come potrebbe andare a finire.\nQuesto è ciò che vi offriamo\n\n• Un ruolo con prospettiva. Quanto lontano lo sviluppi, aiuta a modellarlo.\n\n• Regolari colloqui di sviluppo. Ti sfidiamo e ti promuoviamo.\n\n• Prossimità alla leadership. Vedete come vengono prese le decisioni e come si attua il cambiamento.\nContatto e applicazione\nUlteriori informazioni su localsearch come datore di lavoro possono essere trovate qui.\nFabian Scherrer non vede l'ora della tua applicazione online!",
+        "en": "localsearch is the leading marketing and advertising partner for Swiss SMEs. We make customers successful in the digital world. For our Sales Excellence team, we are looking for a person who wants to develop strongly in the coming years.\nOur sales are constantly evolving. New products, new customer needs and AI shape how we sell and how we manage. This is where you learn how change really works in a company.\nYou start in the day-to-day business of Sales Excellence. In the first year, this is about half of your time. Your job is to make this part smaller. What is repeated, you automate. You put the time gained into projects. This way you grow step by step into the project management.\nYou report directly to the Head of Sales Excellence and work in a small team. Start by appointment, ideally until June 2027.\nThis is how you develop your role\nIn the beginning: understanding distribution\n\n• You answer questions from the field service, for example about commissions and goals.\n\n• You are responsible for the end of the month and the commission run. Before the numbers go out, check them.\n\n• You create the regular evaluations for sales and leadership.\n\n• You learn where it is in everyday life and what the people in the field need.\nThen: simplify day-to-day business\n\n• You find out what work is constantly repeated.\n\n• You automate them with our tools and with AI. You will work closely with our Salesforce, Workato and Data & AI professionals.\n\n• So you learn to start at the cause instead of answering the same question over and over again.\nWith time: driving change\n\n• You work in projects for the further development of sales, for example in compensation, management and digital tools.\n\n• You design improvements in sales, from the first concept to implementation. First in sub-projects, later as project management.\n\n• You learn to win people to new things. Because a solution only works when it arrives in everyday life.\nYou bring that with you\n\n• A degree or higher technical school (HF) in economics, business informatics or a similar subject\n\n• First professional experience in a role in which you have improved processes or worked in projects.\n\n• You think conceptually. You break down an unclear problem into its parts and find a solution that also works in everyday life.\n\n• You have a good understanding of digital tools. You ideally already know Salesforce.\n\n• Very good knowledge of German, good knowledge of English. French is an advantage.\nWhat is important to us:\n\n• You want to grow. You seek feedback, learn from mistakes, and trust yourself before you master it completely.\n\n• You take responsibility before it is given to you.\n\n• You provide correct numbers. And you make sure that soon no one has to count by hand.\n\n• You think in solutions. If something does not go, ask how it could go and get it to the finish.\nThis is what we offer you\n\n• A role with perspective. How far you develop it, you help shape it.\n\n• Regular development talks. We challenge you and promote you.\n\n• Proximity to the leadership. You see how decisions are made and how change is implemented.\nContact and Application\nMore information about localsearch as an employer can be found here.\nFabian Scherrer is looking forward to your online application!",
+        "de": "localsearch ist der führende Marketing- und Werbepartner für Schweizer KMU. Wir machen Kunden erfolgreich in der digitalen Welt. Für unser Team Sales Excellence suchen wir eine Person, die sich in den nächsten Jahren stark weiterentwickeln will.\nUnser Vertrieb entwickelt sich laufend weiter. Neue Produkte, neue Kundenbedürfnisse und KI prägen, wie wir verkaufen und wie wir steuern. Genau hier lernst du, wie Veränderung in einem Unternehmen wirklich funktioniert.\nDu startest im Tagesgeschäft von Sales Excellence. Im ersten Jahr ist das rund die Hälfte deiner Zeit. Dein Auftrag ist, diesen Teil kleiner zu machen. Was sich wiederholt, automatisierst du. Die gewonnene Zeit steckst du in Projekte. So wächst du Schritt für Schritt in die Projektleitung hinein.\nDu berichtest direkt an den Head of Sales Excellence und arbeitest in einem kleinen Team. Start nach Vereinbarung, idealerweise bis Juni 2027.\nSo entwickelst du deine Rolle\nAm Anfang: den Vertrieb verstehen\n\n• Du beantwortest Anfragen aus dem Aussendienst, zum Beispiel zu Provisionen und Zielen.\n\n• Du verantwortest den Monatsabschluss und den Provisionslauf. Bevor die Zahlen rausgehen, prüfst du sie.\n\n• Du erstellst die regelmässigen Auswertungen für Vertrieb und Führung.\n\n• Dabei lernst du, wo es im Alltag hakt und was die Leute im Feld brauchen.\nDann: das Tagesgeschäft vereinfachen\n\n• Du findest heraus, welche Arbeit sich ständig wiederholt.\n\n• Du automatisierst sie mit unseren Werkzeugen und mit KI. Dabei arbeitest du eng mit unseren Fachleuten für Salesforce, Workato und Data & AI zusammen.\n\n• So lernst du, an der Ursache anzusetzen, statt dieselbe Frage immer wieder zu beantworten.\nMit der Zeit: Veränderung treiben\n\n• Du arbeitest in Projekten zur Weiterentwicklung des Vertriebs mit, zum Beispiel bei Vergütung, Steuerung und digitalen Werkzeugen.\n\n• Du gestaltest Verbesserungen im Vertrieb, vom ersten Konzept bis zur Umsetzung. Zuerst in Teilprojekten, später als Projektleitung.\n\n• Du lernst, Menschen für Neues zu gewinnen. Denn eine Lösung wirkt erst, wenn sie im Alltag ankommt.\nDas bringst du mit\n\n• Ein Studium oder eine höhere Fachschule (HF) in Wirtschaft, Wirtschaftsinformatik oder einem ähnlichen Fach\n\n• Erste Berufserfahrung in einer Rolle, in der du Abläufe verbessert oder in Projekten mitgearbeitet hast.\n\n• Du denkst konzeptionell. Ein unklares Problem zerlegst du in seine Teile und findest eine Lösung, die auch im Alltag funktioniert.\n\n• Du hast ein gutes Verständnis für digitale Werkzeuge. Salesforce kennst du idealerweise schon.\n\n• Sehr gute Deutschkenntnisse, gute Englischkenntnisse. Französisch ist ein Vorteil.\nWas uns wichtig ist:\n\n• Du willst wachsen. Du suchst Feedback, lernst aus Fehlern und traust dir Neues zu, bevor du es ganz beherrschst.\n\n• Du übernimmst Verantwortung, bevor man sie dir gibt.\n\n• Du lieferst korrekte Zahlen. Und du sorgst dafür, dass sie bald niemand mehr von Hand rechnen muss.\n\n• Du denkst in Lösungen. Wenn etwas nicht geht, fragst du, wie es gehen könnte, und bringst es ins Ziel.\nDas bieten wir dir\n\n• Eine Rolle mit Perspektive. Wie weit du sie entwickelst, gestaltest du mit\n\n• Regelmässige Entwicklungsgespräche. Wir fordern dich und fördern dich.\n\n• Nähe zur Führung. Du siehst, wie Entscheidungen entstehen und wie Veränderung umgesetzt wird.\nKontakt & Bewerbung\nWeitere Informationen zu localsearch als Arbeitgeber findest du hier .\nFabian Scherrer freut sich auf deine Online-Bewerbung!",
+        "fr": "localsearch est le principal partenaire commercial et publicitaire des PME suisses. Nous faisons des clients un succès dans le monde numérique. Pour notre équipe d'excellence en ventes, nous cherchons une personne qui veut se développer fortement dans les années à venir.\nNos ventes évoluent constamment. De nouveaux produits, de nouveaux besoins des clients et de l'IA façonnent notre façon de vendre et de gérer. C'est là que vous apprenez comment le changement fonctionne vraiment dans une entreprise.\nVous commencez dans les affaires quotidiennes de Sales Excellence. La première année, c'est la moitié de votre temps. Votre travail est de réduire cette partie. Ce qui est répété, vous automatisez. Vous avez mis le temps gagné dans les projets. De cette façon, vous grandissez étape par étape dans la gestion du projet.\nVous êtes directement responsable de l'excellence des ventes et travaillez dans une petite équipe. Commencez sur rendez-vous, idéalement jusqu'en juin 2027.\nVoilà comment vous développez votre rôle\nAu début : comprendre la distribution\n\n• Vous répondez aux questions du service sur le terrain, par exemple sur les commissions et les objectifs.\n\n• Vous êtes responsable de la fin du mois et la commission fonctionne. Avant que les chiffres sortent, vérifiez-les.\n\n• Vous créez les évaluations régulières pour les ventes et le leadership.\n\n• Vous apprenez où il est dans la vie quotidienne et ce dont les gens sur le terrain ont besoin.\nPuis: simplifier les affaires quotidiennes\n\n• Vous découvrez quel travail est constamment répété.\n\n• Vous les automatisez avec nos outils et avec l'IA. Vous travaillerez en étroite collaboration avec nos professionnels Salesforce, Workato et Data & AI.\n\n• Donc vous apprenez à commencer à la cause au lieu de répondre à la même question encore et encore.\nAvec le temps: changement de conduite\n\n• Vous travaillez dans des projets pour le développement ultérieur des ventes, par exemple en rémunération, gestion et outils numériques.\n\n• Vous concevez des améliorations dans les ventes, du premier concept à la mise en œuvre. D'abord dans les sous-projets, plus tard comme gestion de projet.\n\n• Tu apprends à gagner des gens à de nouvelles choses. Parce qu'une solution ne fonctionne que lorsqu'elle arrive dans la vie quotidienne.\nApporte ça avec toi.\n\n• Un diplôme ou une école technique supérieure (HF) en économie, en informatique commerciale ou dans un domaine similaire\n\n• Première expérience professionnelle dans un rôle dans lequel vous avez amélioré les processus ou travaillé dans des projets.\n\n• Vous pensez conceptuellement. Vous décomposez un problème peu clair en ses parties et trouvez une solution qui fonctionne également dans la vie quotidienne.\n\n• Vous avez une bonne compréhension des outils numériques. Vous connaissez parfaitement Salesforce.\n\n• Très bonne connaissance de l'allemand, bonne connaissance de l'anglais. Le français est un avantage.\nCe qui est important pour nous:\n\n• Tu veux grandir. Vous recherchez des commentaires, apprenez des erreurs et faites confiance avant de le maîtriser complètement.\n\n• Vous prenez la responsabilité avant qu'elle ne vous soit donnée.\n\n• Vous fournissez des chiffres exacts. Et vous assurez que bientôt personne ne doit compter à la main.\n\n• Vous pensez à des solutions. Si quelque chose ne va pas, demandez comment il pourrait aller et l'amener à la fin.\nC'est ce que nous vous offrons.\n\n• Un rôle avec perspective. Jusqu'où vous le développez, vous aidez à le façonner.\n\n• Des discussions régulières sur le développement. Nous vous défions et vous promouvons.\n\n• La proximité des dirigeants. Vous voyez comment les décisions sont prises et comment le changement est mis en oeuvre.\nContact et demande\nVous trouverez plus d'informations sur la recherche locale en tant qu'employeur ici.\nFabian Scherrer est impatient de recevoir votre candidature en ligne!"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://emp.jobylon.com/jobs/400758-localsearch-sales-excellence-specialist-80-bis-100/",
+      "source": "localsearch Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:39:11.596Z",
+      "addressLocality": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Commerciale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Marketing digitale / Tecnologia",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01T13:34:55+00:00",
+      "postedDate": "2026-12-01T13:34:55+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://emp.jobylon.com/jobs/400758-localsearch-sales-excellence-specialist-80-bis-100/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "sales-excellence-specialist-80-bis-100-localsearch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-excellence-specialist-80-bis-100-localsearch-ch"
+        ],
+        "en": [
+          "sales-excellence-specialist-80-bis-100-localsearch-ch"
+        ],
+        "fr": [
+          "sales-excellence-specialist-80-bis-100-localsearch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:57:01.967Z",
+      "salaryMin": 83000,
+      "salaryMax": 127500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 127500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "addressRegion": "ZH",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T21:39:11.596Z",
       "validThroughSource": "last-observed-window"
     }
   ]

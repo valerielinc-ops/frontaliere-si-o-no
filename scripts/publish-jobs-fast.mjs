@@ -23,6 +23,10 @@ import {
   staleActiveJobDetailLocs,
 } from "./lib/jobs-fast-sitemap.mjs";
 import { SITEMAP_SHARD_CAP } from "./lib/sitemap-limits.mjs";
+import {
+  NEW_JOBS_SITEMAP_PATH,
+  mergeNewJobsSitemap,
+} from "./lib/new-jobs-sitemap.mjs";
 import { isAuthoritativeJobSitemapShardFilename } from "./lib/sitemap-shard.mjs";
 import {
   acquireShardWriterLeases,
@@ -38,7 +42,10 @@ import {
   buildActiveJobPathOwners,
   localizedActiveJobSlug,
 } from "../build-plugins/shared/activeJobPageSelection.ts";
-import { getJobSitemapAllowlist } from "../build-plugins/shared/buildSignals.ts";
+import {
+  getEmittedJobCategoryHubLocs,
+  getJobSitemapAllowlist,
+} from "../build-plugins/shared/buildSignals.ts";
 import {
   isListingInventoryJob,
   normalizeListingIdentity,
@@ -889,6 +896,7 @@ async function prepareSitemapUpdates(
   const stalePublishedRemovals = stalePublishedActiveJobDetailLocs(
     activeSitemapSources,
     fullBuildSitemapLocs,
+    getEmittedJobCategoryHubLocs(),
   );
   const stalePublishedCount = [...stalePublishedRemovals.values()].reduce(
     (count, locs) => count + locs.size,
@@ -1160,6 +1168,9 @@ async function verifyPublishedPagesAndSitemaps(
     if (!pagesById.has(page.id)) pagesById.set(page.id, []);
     pagesById.get(page.id).push(page);
   }
+  // Paths whose live page was fetched (HTTP 200) and is not noindex: the only
+  // URLs sitemap-new-jobs.xml may list from this run.
+  const liveIndexablePaths = new Set();
   for (const page of receipt.pages || []) {
     const html = await fetchLiveTextWithRetry(`${BASE_URL}${page.path}`);
     const posting = extractJobPosting(html);
@@ -1211,6 +1222,8 @@ async function verifyPublishedPagesAndSitemaps(
       expectedPages,
       `live ${page.path}`,
     );
+    if (!robots.some((value) => /\bnoindex\b/u.test(value)))
+      liveIndexablePaths.add(page.path);
   }
 
   for (const update of receipt.hubUpdates || []) {
@@ -1248,6 +1261,99 @@ async function verifyPublishedPagesAndSitemaps(
   console.log(
     `[jobs-fast] live verification=passed detail_pages=${(receipt.pages || []).length} sitemap_files=${sitemapUpdates.size}`,
   );
+  return { liveIndexablePaths };
+}
+
+/**
+ * sitemap-new-jobs.xml rows of this run: only locs whose page this run published
+ * and verified live (HTTP 200, not noindex), so a listed URL is always a live,
+ * indexable page. Pure: unit-tested.
+ */
+export function newJobsSitemapBlocksForRun(receipt, liveIndexablePaths, baseUrl = BASE_URL) {
+  const blocks = [];
+  for (const entry of receipt?.sitemapEntries || []) {
+    for (const item of entry.newJobBlocks || []) {
+      if (typeof item?.loc !== "string" || typeof item?.block !== "string")
+        continue;
+      if (!item.loc.startsWith(baseUrl)) continue;
+      if (liveIndexablePaths.has(item.loc.slice(baseUrl.length)))
+        blocks.push(item.block);
+    }
+  }
+  return blocks;
+}
+
+/**
+ * Second, independent publication of sitemap-new-jobs.xml. It runs AFTER the
+ * detail pages, section shards and job sitemaps of the batch are verified live
+ * and the state is recorded, and it is best-effort: a failure here is logged
+ * loudly and never fails the batch or marks it unpublished (a sitemap of new
+ * jobs must not be able to hold back the jobs themselves). The next full
+ * publish rewrites the file from the whole dataset, so a miss self-heals.
+ */
+async function publishNewJobsSitemap({
+  receipt,
+  liveIndexablePaths,
+  removalsByPath,
+  tempDir,
+  rootDir,
+  heartbeat,
+}) {
+  const blocks = newJobsSitemapBlocksForRun(receipt, liveIndexablePaths);
+  const removeLocs = new Set();
+  for (const locs of removalsByPath.values())
+    for (const loc of locs) removeLocs.add(loc);
+  try {
+    const liveXml =
+      (await fetchLiveText(`${BASE_URL}${NEW_JOBS_SITEMAP_PATH}`, {
+        allowMissing: true,
+      })) ?? "";
+    const merged = mergeNewJobsSitemap(liveXml, blocks, {
+      removeLocs: [...removeLocs],
+    });
+    const mergedForCompare = merged || "";
+    if (mergedForCompare === liveXml) {
+      console.log("[jobs-fast] new-jobs sitemap unchanged");
+      return;
+    }
+    // Nothing left in the window: the Worker serves an empty urlset when its
+    // R2 copy has no row inside 72 hours, so there is nothing to upload.
+    if (!merged) {
+      console.log("[jobs-fast] new-jobs sitemap has no row inside the window; not uploaded");
+      return;
+    }
+    const dir = path.join(tempDir, "new-jobs-sitemap-payload");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, NEW_JOBS_SITEMAP_PATH.slice(1)), merged);
+    const result = await runChild(
+      process.execPath,
+      [
+        path.join(rootDir, "scripts/publish-edge-files.mjs"),
+        `--only=${NEW_JOBS_SITEMAP_PATH}`,
+        `--from-dir=${dir}`,
+        "--strict",
+      ],
+      (running) => heartbeat.setChild(running),
+    );
+    heartbeat.setChild(null);
+    if (result.error) throw result.error;
+    if (result.code !== 0)
+      throw new Error(`edge publish failed (exit ${result.code})`);
+    const liveAfter = await fetchLiveTextWithRetry(
+      `${BASE_URL}${NEW_JOBS_SITEMAP_PATH}`,
+    );
+    const liveLocs = extractXmlLocs(liveAfter);
+    for (const loc of extractXmlLocs(merged))
+      if (!liveLocs.has(loc)) throw new Error(`live file is missing ${loc}`);
+    console.log(
+      `[jobs-fast] new-jobs sitemap published urls=${extractXmlLocs(merged).size} added=${blocks.length}`,
+    );
+  } catch (error) {
+    heartbeat.setChild(null);
+    console.error(
+      `[jobs-fast] new-jobs sitemap NOT updated (batch unaffected, next full publish rewrites it): ${error?.message || error}`,
+    );
+  }
 }
 
 async function selectLiveParitySample(
@@ -1382,17 +1488,11 @@ function assertPublishPrerequisites(rootDir, scopes) {
     "R2_BUCKET",
   ];
   const missing = required.filter((name) => !process.env[name]);
-  const owners = JSON.parse(
-    fs.readFileSync(
-      path.join(rootDir, "scripts/lib/section-shard-owners.json"),
-      "utf8",
-    ),
-  );
+  // Every job section shard is owned by valerielinc-ops (section-shard-owners.json,
+  // decision D3), so the HTTPS fallback is always GITHUB_PAT.
   for (const { section, locale } of scopes) {
     if (section === "__sitemaps__") continue;
-    const owner = owners[section] || "valerielinc-ops";
-    const tokenName =
-      owner === "nanakokyobashi-rgb" ? "GITHUB_PAT_NANAKO" : "GITHUB_PAT";
+    const tokenName = "GITHUB_PAT";
     const deployKeyName = `SHARD_${section.toUpperCase()}_${locale.toUpperCase()}_DEPLOY_KEY`;
     if (!process.env[tokenName] && !process.env[deployKeyName])
       missing.push(tokenName);
@@ -1974,7 +2074,7 @@ export async function runJobsFastPublish({
             `[jobs-fast] edge sitemap publish failed (exit ${result.code})`,
           );
       }
-      await verifyPublishedPagesAndSitemaps(
+      const { liveIndexablePaths } = await verifyPublishedPagesAndSitemaps(
         receipt,
         sitemapPayload.updates,
         distDir,
@@ -2004,6 +2104,14 @@ export async function runJobsFastPublish({
         );
       }
       await markFastPublishJobsPublished(stateRecords);
+      await publishNewJobsSitemap({
+        receipt,
+        liveIndexablePaths,
+        removalsByPath: sitemapPayload.removalsByPath,
+        tempDir,
+        rootDir,
+        heartbeat,
+      });
       const crawlToLiveSamples = candidates
         .filter((candidate) => discoveredIds.has(candidate.id))
         .map((candidate) => candidate.crawlAtMs)

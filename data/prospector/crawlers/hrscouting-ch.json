@@ -1,0 +1,27 @@
+{
+  "companyKey": "hrscouting-ch",
+  "companyName": "H&R scouting AG",
+  "companyHost": "hrscouting.ch",
+  "verifiedEmployerDomain": "hrscouting.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hrscouting.ch/Jobs.htm"
+  ],
+  "detailTemplate": "/Jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "Chauffeur Kat. C/E",
+    "Metallbauer / Monteur",
+    "Polymechaniker w/m/d",
+    "Praktikant Personalberatung",
+    "Personalberater w/m/d 100%"
+  ],
+  "canton": "SZ",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-05T14:55:56.964Z",
+  "candidateKey": "h-r-scouting@frick"
+}

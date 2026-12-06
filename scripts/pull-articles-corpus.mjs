@@ -98,6 +98,7 @@ import {
 import { articleExcerptFiles } from './ci/check-article-excerpt-completeness.mjs';
 import { repairArticleExcerptFiles } from './lib/article-excerpt-repair.mjs';
 import { emitSkip, pinVerdict, publishPin, readPin } from './lib/articles-sync-pin.mjs';
+import { PUBLISHER_SOURCE_REPOSITORY } from './ci/verify-publisher-dispatch.mjs';
 import { countFiles, isCantonCorpusPath, mirrorTree } from './lib/corpus-canton-exclusion.mjs';
 
 // Canton article sections stay in the corpus: served from R2 by the Worker,
@@ -118,7 +119,7 @@ const REGISTRY_FILES = ['routerBlogData.ts', 'routerSwissData.ts'];
 
 
 const REMOTE = process.env.ARTICLES_CORPUS_REMOTE
-  ?? 'https://github.com/nanakokyobashi-rgb/frontaliere-articles.git';
+  ?? `https://github.com/${PUBLISHER_SOURCE_REPOSITORY}.git`;
 const BRANCH = process.env.ARTICLES_CORPUS_BRANCH ?? 'main';
 const ROOT = process.cwd();
 const DEST = path.join(ROOT, 'packages', 'articles', 'content');
@@ -620,7 +621,7 @@ try {
     console.error(
       '[pull-articles-corpus] nothing written. Two legitimate ways forward:\n' +
       '  (a) the article should live → restore it in the corpus repo, which OWNS it ' +
-      '(nanakokyobashi-rgb/frontaliere-articles), then re-run this sync;\n' +
+      `(${PUBLISHER_SOURCE_REPOSITORY}), then re-run this sync;\n` +
       '  (b) the article should go → add its four locale URLs to the `redirects` table in ' +
       'build-plugins/legacyRedirectsPlugin.ts (pattern: PR #5299), then re-run.\n' +
       'Editing the sitemaps or the registry by hand is neither: the page stays live on the ' +

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "vd-120880",
+      "sourceKey": "VD",
+      "sourceRecordId": "120880",
+      "canton": "Vaud",
+      "platePrefix": "VD",
+      "plateNumber": "1851",
+      "normalizedPlate": "VD1851",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 2000,
+      "bidCount": 0,
+      "endsAt": "2026-11-29T21:00:00.000Z",
+      "closedAt": "2026-11-29T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.encheres-vd.ch/fr/",
+      "officialDetailUrl": "https://www.encheres-vd.ch/fr/auction/120880",
+      "sourceFetchedAt": "2026-11-29T20:38:26.852Z",
+      "lastVerifiedAt": "2026-11-29T20:38:26.852Z",
+      "firstSeenAt": "2026-11-23T07:36:50.671Z",
+      "lastSeenAt": "2026-11-29T20:38:26.852Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "be49cb30e992"
+    }
+  ]
+}

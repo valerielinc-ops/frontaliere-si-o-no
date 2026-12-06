@@ -82,24 +82,34 @@
     },
     "slugByLocale": {
       "it": "leader-della-produzione-straumann-villeret",
-      "en": "leading-production-straumann-villeret",
-      "de": "produktionsleiter-straumann-villeret",
-      "fr": "production-leader-straumann-ch"
+      "en": "leading-production-straumann-villeret-33eb2b59",
+      "de": "produktionsleiter-straumann-villeret-59c72934",
+      "fr": "production-leader-straumann-ch-9f883c2b"
     },
     "sector": "Dental / Medical Devices (MedTech)",
     "expiredAt": "2026-11-10T13:23:23.976Z",
-    "previousSlugs": [
-      "production-leader-straumann-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "production-leader-straumann-ch-9f883c2b",
+        "leading-production-straumann-villeret",
+        "produktionsleiter-straumann-villeret",
         "production-leader-straumann-ch"
       ],
       "en": [
-        "production-leader-straumann-ch"
+        "production-leader-straumann-ch-9f883c2b",
+        "produktionsleiter-straumann-villeret",
+        "production-leader-straumann-ch",
+        "leading-production-straumann-villeret"
       ],
       "de": [
-        "production-leader-straumann-ch"
+        "production-leader-straumann-ch-9f883c2b",
+        "leading-production-straumann-villeret",
+        "production-leader-straumann-ch",
+        "produktionsleiter-straumann-villeret"
+      ],
+      "fr": [
+        "leading-production-straumann-villeret",
+        "produktionsleiter-straumann-villeret"
       ]
     },
     "postalCode": "2613",
@@ -113,15 +123,25 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "production-leader-straumann-ch": "BE"
+        "production-leader-straumann-ch-9f883c2b": "BE"
       },
       "en": {
-        "production-leader-straumann-ch": "BE"
+        "leading-production-straumann-villeret-33eb2b59": "BE",
+        "production-leader-straumann-ch-9f883c2b": "BE"
       },
       "de": {
-        "production-leader-straumann-ch": "BE"
+        "produktionsleiter-straumann-villeret-59c72934": "BE",
+        "production-leader-straumann-ch-9f883c2b": "BE"
+      },
+      "fr": {
+        "production-leader-straumann-ch-9f883c2b": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "production-leader-straumann-ch",
+      "leading-production-straumann-villeret",
+      "produktionsleiter-straumann-villeret"
+    ]
   },
   {
     "slug": "tirocinante-rdi-academy-product-development-straumann-basel",

@@ -56,14 +56,16 @@ const postMergeFollowup = readFileSync(fileURLToPath(new URL('../.github/workflo
 
 describe('routing corpus del bridge Codex', () => {
   it('non espone il PAT al sandbox e istruisce il provider a usare gh --repo', () => {
-    expect(codexAction).toContain('codex_corpus_github_auth="${CODEX_CORPUS_GH_AUTH:-${GITHUB_PAT_NANAKO:-${GITHUB_PAT:-}}}"');
-    expect(codexAction).toContain('unset CODEX_GH_AUTH CODEX_CORPUS_GH_AUTH GITHUB_PAT_NANAKO GITHUB_PAT');
-    const start = postMergeFollowup.indexOf('Per Nanako usa SEMPRE');
+    expect(codexAction).toContain("if [ \"${CORPUS_ACCOUNT_PAUSED:-false}\" = 'true' ]; then");
+    expect(codexAction).toContain("codex_corpus_github_auth=''");
+    expect(codexAction).toContain('codex_corpus_github_auth="${CODEX_CORPUS_GH_AUTH:-${CORPUS_GITHUB_PAT:-${GITHUB_PAT:-}}}"');
+    expect(codexAction).toContain('unset CODEX_GH_AUTH CODEX_CORPUS_GH_AUTH CORPUS_GITHUB_PAT GITHUB_PAT');
+    const start = postMergeFollowup.indexOf('Per il corpus usa SEMPRE');
     const end = postMergeFollowup.indexOf('Parse PR body', start);
     expect(start).toBeGreaterThanOrEqual(0);
     expect(end).toBeGreaterThan(start);
     const routing = postMergeFollowup.slice(start, end);
-    expect(routing).toContain('gh issue create --repo nanakokyobashi-rgb/frontaliere-articles');
+    expect(routing).toContain('gh issue create --repo ${{ env.CORPUS_REPOSITORY }}');
     expect(routing).not.toContain('GH_TOKEN="$GITHUB_PAT"');
   });
 });

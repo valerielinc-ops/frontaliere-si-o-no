@@ -631,8 +631,8 @@ describe('gate sul conio — pin sul sorgente', () => {
     const src = readFileSync(GATE_SRC, 'utf-8');
     const wf = readFileSync(WORKFLOW, 'utf-8');
     expect((wf.match(/node scripts\/ci\/gate-minted-followups\.mjs/g) || [])).toHaveLength(2);
-    expect(wf).toContain('GH_REPO: nanakokyobashi-rgb/frontaliere-articles');
-    expect(wf).toContain('GH_TOKEN: ${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}');
+    expect(wf).toContain('GH_REPO: ${{ env.CORPUS_REPOSITORY }}');
+    expect(wf).toContain('GH_TOKEN: ${{ env.CORPUS_GITHUB_PAT }}');
     expect(wf).toContain('GATE_PR_REPO: ${{ github.repository }}');
     expect(src).toContain('GATE_PR_TOKEN');
     expect(src).toContain('function ghPr(');
@@ -641,8 +641,8 @@ describe('gate sul conio — pin sul sorgente', () => {
     expect(src).toContain("['pr', 'comment', String(pr), ...prRepoArgs");
     // I daily del sito portano anche Sources del corpus (#9443): lo step del sito
     // dichiara il repository gemello in cui risolverle, con il token del corpus.
-    expect(wf).toContain('GATE_ALT_PR_REPO: nanakokyobashi-rgb/frontaliere-articles');
-    expect(wf).toContain('GATE_ALT_PR_TOKEN: ${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}');
+    expect(wf).toContain('GATE_ALT_PR_REPO: ${{ env.CORPUS_REPOSITORY }}');
+    expect(wf).toContain('GATE_ALT_PR_TOKEN: ${{ steps.corpus_pause.outputs.paused != \'true\' && (env.CORPUS_GITHUB_PAT || env.GITHUB_PAT) || \'\' }}');
   });
 
   it('PIN: un summary non scrivibile non cambia il verdetto dopo le scritture', () => {

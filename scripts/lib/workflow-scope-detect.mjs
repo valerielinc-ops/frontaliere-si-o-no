@@ -112,7 +112,7 @@ export const BARE_YML_RE = /\b[A-Za-z0-9][A-Za-z0-9._-]*\.ya?ml\b/g;
 // the corpus it could never match anything. Measured there: 0 overlaps detected, ever —
 // the pre-flight that exists to stop the fixer from working on a file another PR already
 // has in flight was inert, which is the upstream cause of the `overlap-skip` markers that
-// nanakokyobashi-rgb/frontaliere-articles#229 and #274 were opened about.
+// frontaliere-articles#229 and #274 (former corpus account) were opened about.
 //
 // Two changes, both PROMOTE-only for `detectWorkflowScoped` (they can add code refs,
 // never remove one):

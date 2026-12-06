@@ -17,8 +17,10 @@ import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { unlockAchievement } from '@/services/gamificationService';
 import { useExchangeRate } from '@/services/exchangeRateService';
-import { getTicinoTaxRate, adjustRateForChildren, calculateLombardiaRegionale, calculateProgressiveWorkDeduction, calculateProportionalTaxCredit, calculateIrpefGross, NEW_FRONTIER_WITHIN_20KM_CH_SHARE } from '@/services/calculationService';
+import { getTicinoTaxRate, calculateLombardiaRegionale, calculateItalianFrontierTax, normalizeChildrenAges } from '@/services/calculationService';
+import { lppEmployeeContributionCHF } from '@/services/pensionParameters';
 import { DEFAULT_TECH_PARAMS, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
+import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
 
 // ─── Constants ───────────────────────────────────────────────
 
@@ -109,25 +111,23 @@ const TaxCreditCalculator: React.FC = () => {
 
  // ─── Calculations ───
  const result = useMemo(() => {
- // Social deductions (same as main calculator)
- const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itWorkDeduction } = DEFAULT_TECH_PARAMS;
- const lppRate = age < 25 ? 0 : age <= 34 ? lppRate25_34 : age <= 44 ? lppRate35_44 : age <= 54 ? lppRate45_54 : lppRate55_plus;
- const totalSocialRate = avsRate + acRate + laaRate + ijmRate + lppRate;
- const socialDeductionsCHF = grossSalaryCHF * totalSocialRate;
+ // Social deductions (same as main calculator): LPP sul salario coordinato
+ const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus } = DEFAULT_TECH_PARAMS;
+ const lppAmountCHF = lppEmployeeContributionCHF(grossSalaryCHF, age, { lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus });
+ const socialDeductionsCHF = grossSalaryCHF * (avsRate + acRate + laaRate + ijmRate) + lppAmountCHF;
  const socialDeductionsEUR = socialDeductionsCHF * exchangeRate;
 
- // Swiss withholding tax (imposta alla fonte) — same tables as main calculator.
- // Within 20km: CH retains 80% of the ordinary source-tax rate; beyond 20km: 100%.
- // Applied once, upfront (matching calculateSimulation's convention), so the
- // displayed swissTaxCHF/swissTaxEUR and totalTaxBurden/effectiveRate reflect the
- // actual CH withholding, not the full un-reduced rate.
- const { rate: baseRate, tableCode } = getTicinoTaxRate(grossSalaryCHF, maritalStatus, children, spouseWorks);
- const effectiveSwissRate = adjustRateForChildren(baseRate, tableCode, children);
- const chTaxShare = withinTwentyKm ? NEW_FRONTIER_WITHIN_20KM_CH_SHARE : 1.0;
- const swissTaxCHF = grossSalaryCHF * effectiveSwissRate * chTaxShare;
+ // Swiss withholding tax (imposta alla fonte): tariffa ufficiale AFC come nel
+ // motore principale. Entro 20 km tariffa R/S/T/U (gia' all'80%, nessun fattore
+ // ulteriore); oltre 20 km tariffa ordinaria A/B/C/H. La base soggetta include gli
+ // assegni familiari (2.580 CHF/figlio), che non sono invece reddito IRPEF.
+ const sourceTaxableCHF = ticinoSourceTaxableIncomeCHF(grossSalaryCHF, children);
+ const { rate: effectiveSwissRate, tableCode } = getTicinoTaxRate(sourceTaxableCHF, maritalStatus, children, spouseWorks, withinTwentyKm);
+ const swissTaxCHF = sourceTaxableCHF * effectiveSwissRate;
  const paidSourceTaxCHF = swissTaxCHF;
 
  const grossEUR = grossSalaryCHF * exchangeRate;
+ const sourceTaxableEUR = sourceTaxableCHF * exchangeRate;
  const swissTaxEUR = swissTaxCHF * exchangeRate;
  const paidSourceTaxEUR = paidSourceTaxCHF * exchangeRate;
 
@@ -138,28 +138,36 @@ const TaxCreditCalculator: React.FC = () => {
  // Total Italian income (foreign + other)
  const totalIncome = taxableInItaly + otherItalianIncome;
 
- // Calculate IRPEF on total income
- const irpef = calculateIrpefGross(totalIncome);
-
- // Progressive work deduction per Art. 13 TUIR
- const progressiveWorkDeduction = calculateProgressiveWorkDeduction(totalIncome);
- const itDeductions = progressiveWorkDeduction + (maritalStatus === 'MARRIED' && !spouseWorks ? 690 : 0) + (children * 950);
-
  // Addizionali (use real Lombardia progressive brackets for regional)
- const addizionaleRegionale = calculateLombardiaRegionale(totalIncome);
- const addizionaleComunale = totalIncome * ADDIZIONALE_COMUNALE_RATE;
- const totalItalianTax = Math.max(0, irpef + addizionaleRegionale + addizionaleComunale - itDeductions);
+ const addizionaleRegionaleFull = calculateLombardiaRegionale(totalIncome);
+ const addizionaleComunaleFull = totalIncome * ADDIZIONALE_COMUNALE_RATE;
 
- // Proportional foreign tax credit per Art. 165 c.10 TUIR + Ris. 38/E/2017
- // Step 1: Reduce Swiss tax proportionally (taxable base vs gross foreign income)
- const proportionalSwissTax = calculateProportionalTaxCredit(paidSourceTaxEUR, taxableInItaly, grossEUR);
- // Step 2: Cap at Italian tax attributable to foreign income
+ // Regola unica del motore: detrazioni (lavoro, coniuge, figli), credito sull'IRPEF
+ // netta nel limite dell'imposta attribuibile al reddito estero (art. 185 c.1 e 10 TU),
+ // addizionali dovute solo se resta IRPEF.
  const foreignIncomeRatio = totalIncome > 0 ? taxableInItaly / totalIncome : 0;
- const italianTaxOnForeignIncome = totalItalianTax * foreignIncomeRatio;
- const taxCredit = Math.min(proportionalSwissTax, italianTaxOnForeignIncome);
+ const italian = calculateItalianFrontierTax({
+  taxableBaseEUR: totalIncome,
+  creditBaseEUR: taxableInItaly,
+  paidSourceTaxEUR,
+  grossForeignIncomeEUR: sourceTaxableEUR,
+  addizionaleEUR: addizionaleRegionaleFull + addizionaleComunaleFull,
+  maritalStatus,
+  spouseWorks,
+  childrenAges: normalizeChildrenAges(children),
+  creditCapShare: foreignIncomeRatio,
+ });
+ const irpef = italian.irpefGrossEUR;
+ const itDeductions = italian.deductionsEUR;
+ const addDue = italian.addizionaleDueEUR > 0;
+ const addizionaleRegionale = addDue ? addizionaleRegionaleFull : 0;
+ const addizionaleComunale = addDue ? addizionaleComunaleFull : 0;
+ const totalItalianTax = italian.irpefNetEUR + addizionaleRegionale + addizionaleComunale;
+ const italianTaxOnForeignIncome = italian.irpefNetEUR * foreignIncomeRatio;
+ const taxCredit = italian.creditUsedEUR;
 
  // Net Italian tax after credit
- const netItalianTax = Math.max(0, totalItalianTax - taxCredit);
+ const netItalianTax = italian.totalEUR;
 
  // Total tax burden (Swiss + net Italian)
  const totalTaxBurden = swissTaxEUR + netItalianTax;

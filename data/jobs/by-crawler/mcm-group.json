@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mcm-group",
-  "assembledAt": "2026-11-28T09:13:51.162Z",
-  "runId": "46128567212",
+  "assembledAt": "2026-12-05T21:33:33.977Z",
+  "runId": "47570338685",
   "jobs": [
     {
       "id": "mcm-group-f97b21c3a139",
@@ -34,7 +34,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-2",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:46.140Z",
+      "crawledAt": "2026-12-05T21:33:27.163Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:13:46.140Z",
+      "validThrough": "2027-02-08T21:33:27.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:46.139Z",
+      "crawledAt": "2026-12-05T21:33:27.162Z",
       "addressLocality": "Malans",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
       "postalCode": "7208",
       "streetAddress": "Malans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:13:46.139Z",
+      "validThrough": "2027-02-08T21:33:27.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:46.139Z",
+      "crawledAt": "2026-12-05T21:33:27.162Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -261,7 +261,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:13:46.139Z",
+      "validThrough": "2027-01-04T21:33:27.162Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -270,7 +270,7 @@
       "slugByLocale": {
         "it": "dottore-di-famiglia-medico-di-famiglia-50-100-medizinisches-center-bonaduz-mannedorf",
         "en": "family-doctor-family-doctor-50-100-medizinisches-center-bonaduz-mannedorf",
-        "de": "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch",
+        "de": "hausarztin-hausarzt-50-100-mannedorf-medizinisches-center-bonaduz-mannedorf",
         "fr": "medecin-de-famille-medecin-de-famille-50-100-medizinisches-center-bonaduz-mannedorf"
       },
       "company": "Medizinisches Center Bonaduz",
@@ -295,7 +295,7 @@
       "url": "https://mcm-group.ch/jobs/hausaerztin-hausarzt-50-100-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:46.138Z",
+      "crawledAt": "2026-12-05T21:33:27.161Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -317,8 +317,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch",
-        "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch",
-        "hausarztin-hausarzt-50-100-mannedorf-medizinisches-center-bonaduz-mannedorf"
+        "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -330,7 +329,7 @@
         ],
         "de": [
           "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch",
-          "hausarztin-hausarzt-50-100-mannedorf-medizinisches-center-bonaduz-mannedorf"
+          "hausarztin-hausarzt-50-100-mannedorf-mannedorf-mcm-group-ch"
         ],
         "fr": [
           "hausarztin-hausarzt-50-100-mannedorf-mcm-group-ch"
@@ -351,7 +350,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-28T09:13:46.138Z",
+      "validThrough": "2027-01-04T21:33:27.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -385,7 +384,7 @@
       "url": "https://mcm-group.ch/jobs/hausarzt-hausaerztin",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:13:46.136Z",
+      "crawledAt": "2026-12-05T21:33:27.158Z",
       "addressLocality": "Bonaduz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -436,7 +435,7 @@
       "postalCode": "7402",
       "streetAddress": "Bonaduz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:13:46.136Z",
+      "validThrough": "2027-01-04T21:33:27.158Z",
       "validThroughSource": "last-observed-window"
     }
   ]

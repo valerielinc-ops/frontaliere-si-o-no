@@ -191,7 +191,23 @@ describe('Interdiscount source coverage and location contract', () => {
     expect(jobs).toHaveLength(rows.length);
   });
 
-  it('fails when pagination repeats a source identity before the declared total', async () => {
+  it('restarts from offset zero when a source identity briefly overlaps pages', async () => {
+    const rows = Array.from({ length: 201 }, (_, index) => makeListing(index));
+    const requestedOffsets: number[] = [];
+    const jobs = await fetchAllInterdiscountJobs({
+      fetchPage: async (url: string) => {
+        const offset = Number(new URL(url).searchParams.get('offset'));
+        requestedOffsets.push(offset);
+        const page = requestedOffsets.length === 2 ? rows.slice(99, 199) : rows.slice(offset, offset + 100);
+        return { total: rows.length, jobs: page };
+      },
+    });
+
+    expect(requestedOffsets).toEqual([0, 100, 0, 100, 200]);
+    expect(jobs).toHaveLength(rows.length);
+  });
+
+  it('fails when pagination still repeats a source identity after a fresh snapshot', async () => {
     const rows = Array.from({ length: 201 }, (_, index) => makeListing(index));
     const requestedOffsets: number[] = [];
 
@@ -204,7 +220,7 @@ describe('Interdiscount source coverage and location contract', () => {
       },
     })).rejects.toThrow(/repeated source identity/);
 
-    expect(requestedOffsets).toEqual([0, 100]);
+    expect(requestedOffsets).toEqual([0, 100, 0, 100]);
   });
 
   it('fails when a short page arrives before the declared total', async () => {

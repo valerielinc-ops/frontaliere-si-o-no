@@ -24,6 +24,7 @@ import { detectAiReasoningLeak, detectDegenerateRepetition } from './ai-output-f
 import { detectAiMetaResponse } from './ai-meta-response.mjs';
 import { decodeEntities } from './prospector/entities.mjs';
 import { hasMojibake } from './repair-mojibake.mjs';
+import { introducesOffensiveTerm } from './offensive-term-guard.mjs';
 
 // The deploy validator rejects locale titles shorter than three characters.
 // Keep this floor shared by every writer so a provider cannot persist a title
@@ -311,11 +312,17 @@ export function isStructureFlattenedCopy(source, candidate) {
  *
  * @param {string} source - original (source-language) text being translated
  * @param {string} translated - candidate translation to validate
- * @returns {null | 'not-text' | 'too-short' | 'mojibake' | 'model-meta' | 'degenerate-repetition' | 'below-source-ratio' | 'lost-list-items'}
+ * @param {{ locale?: string }} [opts] - `locale`: target locale of a TITLE
+ *   translation. When given, a candidate that introduces an offensive term the
+ *   source lacks is refused ('offensive-term', scripts/lib/offensive-term-guard.mjs).
+ * @returns {null | 'not-text' | 'too-short' | 'mojibake' | 'model-meta' | 'degenerate-repetition' | 'below-source-ratio' | 'lost-list-items' | 'offensive-term'}
  */
-export function translationRejectionReason(source, translated) {
+export function translationRejectionReason(source, translated, opts = {}) {
   if (typeof translated !== 'string') return 'not-text';
   const candidate = translated.trim();
+  if (opts && opts.locale && introducesOffensiveTerm(candidate, opts.locale, typeof source === 'string' ? source : '')) {
+    return 'offensive-term';
+  }
   if (candidate.length < MIN_TRANSLATION_CHARS) return 'too-short';
   // A provider result with double-encoded UTF-8 is not publishable content.
   // Reject it here so the cascade can try another provider, and so an old
@@ -340,8 +347,8 @@ export function translationRejectionReason(source, translated) {
  * @param {string} translated - candidate translation to validate
  * @returns {boolean} true if the candidate is acceptable to persist
  */
-export function isAcceptableTranslation(source, translated) {
-  return translationRejectionReason(source, translated) === null;
+export function isAcceptableTranslation(source, translated, opts = {}) {
+  return translationRejectionReason(source, translated, opts) === null;
 }
 
 // Locales where a single run of MIN_LEN+ letters with no internal space is a

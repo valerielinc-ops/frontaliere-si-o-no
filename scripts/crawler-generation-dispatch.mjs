@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { readCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
 import { cancelReaderWithDeadline } from './lib/bounded-response-body.mjs';
 import { assertSafeRunnerReportOutput } from './lib/crawler-generation-receipt.mjs';
 import {
@@ -70,6 +71,15 @@ const TERMINAL_CONCLUSIONS = new Set([
 export const CRAWLER_GENERATION_REF_RETENTION_MS = 24 * 60 * 60 * 1_000;
 export const MAX_CRAWLER_GENERATION_REAPER_CANDIDATES = 4;
 export const DISPATCH_REF_CONFLICT_BACKOFF_MS = Object.freeze([250, 500, 1_000, 2_000]);
+// The dispatch PAT shares its 5,000/h bucket with the corpus CI and is drained
+// 45-52 minutes into every hour (the 05 Dec 2026 21:00Z wave found it at
+// remaining=0, reset 14 minutes away). The wave waits for the reset instead of
+// failing, within one shared budget that must fit the job timeout
+// (orchestrate-crawlers.yml: the wait comes on top of a ~25 minute wave).
+export const RATE_LIMIT_MIN_REMAINING = 50;
+export const RATE_LIMIT_MAX_WAIT_SECONDS = 1_200;
+export const RATE_LIMIT_RESET_MARGIN_MS = 5_000;
+const RATE_LIMIT_MAX_WAIT_SECONDS_CEILING = 3_000;
 
 function compareCodePoint(left, right) {
   return left < right ? -1 : left > right ? 1 : 0;
@@ -140,7 +150,28 @@ async function boundedResponseBody(response) {
   }
 }
 
-export function createGitHubActionsRequester({ apiUrl, token, fetchImpl = fetch }) {
+/** A refusal for quota (primary or secondary limit), not for missing permissions. */
+function isRateLimitRefusal({ status, body, retryAfter, rateLimitRemaining }) {
+  if (status === 429) return true;
+  return status === 403 && (rateLimitRemaining === '0' || Boolean(retryAfter)
+    || /rate limit/i.test(typeof body?.message === 'string' ? body.message : ''));
+}
+
+/**
+ * `readFallbackToken` is a second quota for GET only. The dispatch PAT shares its
+ * hourly quota with the whole corpus CI: on 28 Nov 2026 (run 46128375214) the
+ * POSTs of groups 10-25 created their runs while reads with the same PAT were
+ * refused, so no run could be confirmed and a launched wave was rejected with
+ * 16 failures. The fallback answer goes through the same validation as the
+ * primary one; writes never use it.
+ */
+export function createGitHubActionsRequester({
+  apiUrl,
+  token,
+  readFallbackToken = null,
+  onRateLimitRefusal = (/** @type {Record<string, unknown>} */ _refusal) => {},
+  fetchImpl = fetch,
+}) {
   if (!/^https?:\/\//.test(apiUrl ?? '') || typeof token !== 'string' || token.length === 0) {
     throw new TypeError('Missing GitHub dispatch API configuration');
   }
@@ -151,20 +182,21 @@ export function createGitHubActionsRequester({ apiUrl, token, fetchImpl = fetch 
     body,
     apiVersion = GITHUB_API_VERSION,
     timeoutMs = 30_000,
+    readFallback = true,
   }) => {
     const controller = new AbortController();
     const boundedTimeoutMs = Number.isFinite(timeoutMs) && timeoutMs > 0
       ? Math.min(30_000, Math.ceil(timeoutMs))
       : 30_000;
     const timer = setTimeout(() => controller.abort(), boundedTimeoutMs);
-    try {
+    const send = async (bearer) => {
       const response = await fetchImpl(`${base}${pathname}`, {
         method,
         redirect: 'error',
         signal: controller.signal,
         headers: {
           accept: 'application/vnd.github+json',
-          authorization: `Bearer ${token}`,
+          authorization: `Bearer ${bearer}`,
           'content-type': 'application/json',
           'x-github-api-version': apiVersion,
         },
@@ -174,7 +206,35 @@ export function createGitHubActionsRequester({ apiUrl, token, fetchImpl = fetch 
         status: response.status,
         body: await boundedResponseBody(response),
         retryAfter: response.headers.get('retry-after'),
+        rateLimitRemaining: response.headers.get('x-ratelimit-remaining'),
+        rateLimitReset: response.headers.get('x-ratelimit-reset'),
       };
+    };
+    const publicShape = ({
+      status, body: responseBody, retryAfter, rateLimitRemaining, rateLimitReset,
+    }) => ({
+      status, body: responseBody, retryAfter, rateLimitRemaining, rateLimitReset,
+    });
+    try {
+      const primary = await send(token);
+      if (!isRateLimitRefusal(primary)) return publicShape(primary);
+      let fallback = null;
+      if (method === 'GET' && readFallbackToken && readFallback) {
+        try {
+          fallback = await send(readFallbackToken);
+        } catch {
+          // The primary refusal stays the verdict.
+        }
+      }
+      onRateLimitRefusal({
+        method,
+        path: pathname,
+        status: primary.status,
+        remaining: primary.rateLimitRemaining,
+        reset: primary.rateLimitReset,
+        fallbackStatus: fallback?.status ?? null,
+      });
+      return publicShape(fallback?.status === 200 || fallback?.status === 404 ? fallback : primary);
     } finally {
       clearTimeout(timer);
     }
@@ -477,30 +537,155 @@ async function requestWithTransientRetry({ request, sleep, ...requestArgs }) {
   return undefined;
 }
 
+/**
+ * Epoch milliseconds at which a refused request may be retried, from the
+ * server's own words: `Retry-After` (seconds, the secondary-limit signal) or
+ * `x-ratelimit-reset` (epoch seconds). `null` when the answer names neither.
+ */
+export function rateLimitRetryAtMs(response, nowMs) {
+  const retryAfterMs = retryAfterMilliseconds(response?.retryAfter);
+  if (retryAfterMs !== null) return nowMs + retryAfterMs;
+  const reset = String(response?.rateLimitReset ?? '');
+  return /^[1-9][0-9]{8,12}$/.test(reset) ? Number(reset) * 1_000 : null;
+}
+
+export function resolveRateLimitMinRemaining(value) {
+  const text = String(value ?? '').trim();
+  return /^[0-9]+$/.test(text) ? Number(text) : RATE_LIMIT_MIN_REMAINING;
+}
+
+export function resolveRateLimitMaxWaitMs(value) {
+  const text = String(value ?? '').trim();
+  const seconds = /^[0-9]+$/.test(text) ? Number(text) : RATE_LIMIT_MAX_WAIT_SECONDS;
+  return Math.min(seconds, RATE_LIMIT_MAX_WAIT_SECONDS_CEILING) * 1_000;
+}
+
+/**
+ * One wait budget for the whole wave: the pre-wave check and the pin retry
+ * draw from the same pool, so two waits can never add up past the job timeout.
+ */
+export function createRateLimitWaiter({
+  maxWaitMs = RATE_LIMIT_MAX_WAIT_SECONDS * 1_000,
+  sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
+  now = () => Date.now(),
+  log = (/** @type {string} */ line) => { process.stderr.write(`${line}\n`); },
+} = {}) {
+  let budgetMs = maxWaitMs;
+  return {
+    now,
+    log,
+    get remainingBudgetMs() { return budgetMs; },
+    /** Sleeps until `resetAtMs` plus a margin. `false` (never throws) when it cannot or must not wait. */
+    async waitUntilReset({ resetAtMs, label }) {
+      if (!Number.isFinite(resetAtMs)) {
+        log(`::error::GitHub rate limit on ${label}: no reset time in the answer, not waiting`);
+        return false;
+      }
+      const waitMs = Math.max(0, resetAtMs - now()) + RATE_LIMIT_RESET_MARGIN_MS;
+      if (waitMs > budgetMs) {
+        log(`::error::GitHub rate limit on ${label}: reset in ${Math.ceil(waitMs / 1_000)}s exceeds the`
+          + ` remaining wait budget of ${Math.floor(budgetMs / 1_000)}s; not waiting`
+          + ` (CRAWLER_GENERATION_RATE_LIMIT_MAX_WAIT_SECONDS)`);
+        return false;
+      }
+      budgetMs -= waitMs;
+      log(`::notice::GitHub rate limit on ${label}: waiting ${Math.ceil(waitMs / 1_000)}s for the reset`
+        + ` (at ${new Date(resetAtMs).toISOString()}, ${Math.floor(budgetMs / 1_000)}s of budget left)`);
+      await sleep(waitMs);
+      return true;
+    },
+  };
+}
+
+/**
+ * `GET /rate_limit` is free (it does not consume quota). When the PAT is nearly
+ * drained, wait for its reset before the wave touches the corpus: the ref pin
+ * and the dispatches are writes and have no second token. An unreadable answer
+ * never blocks the wave; a reset too far away fails it explicitly.
+ */
+export async function waitForRateLimitBudget({
+  request,
+  waiter,
+  minRemaining = RATE_LIMIT_MIN_REMAINING,
+}) {
+  let response;
+  try {
+    // The read fallback is off: its answer would describe another token's bucket.
+    response = await request({
+      method: 'GET', path: '/rate_limit', apiVersion: GITHUB_API_VERSION, readFallback: false,
+    });
+  } catch {
+    response = null;
+  }
+  const core = response?.status === 200 ? response.body?.resources?.core : null;
+  // `Number('')` and `Number(null)` are 0: validate the raw value first, or a
+  // malformed answer would read as an empty bucket resetting in 1970.
+  const numeric = (value) => (
+    typeof value === 'number' || (typeof value === 'string' && value.trim() !== '')
+      ? Number(value)
+      : Number.NaN
+  );
+  const remaining = numeric(core?.remaining);
+  const reset = numeric(core?.reset);
+  if (!Number.isFinite(remaining)) {
+    waiter.log('::notice::GitHub rate limit pre-check unreadable; continuing without it');
+    return { status: 'unknown', remaining: null };
+  }
+  if (remaining >= minRemaining) return { status: 'ok', remaining };
+  if (!Number.isFinite(reset)) {
+    waiter.log(`::warning::GitHub rate limit low (remaining=${remaining}) with no reset time; continuing`);
+    return { status: 'unknown', remaining };
+  }
+  const waited = await waiter.waitUntilReset({
+    resetAtMs: reset * 1_000,
+    label: `the corpus PAT (remaining=${remaining}<${minRemaining})`,
+  });
+  if (!waited) throw new Error('crawler_generation_rate_limit_reset_too_far');
+  return { status: 'waited', remaining };
+}
+
 /** Pin one dedicated branch before the wave so a moving corpus main cannot split the generation. */
 export async function ensureCrawlerGenerationDispatchRef({
   request,
   generationToken,
   corpusCodeCommit,
   sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
+  rateLimitWaiter = null,
 }) {
   if (!COMMIT_RE.test(corpusCodeCommit ?? '')) throw new TypeError('Invalid corpus code commit');
   const dispatchRef = crawlerGenerationDispatchRef(generationToken);
   const endpoint = `/repos/${CALLER_REPOSITORY}/git/ref/heads/${dispatchRef}`;
-  const current = await requestWithTransientRetry({
+  const readRef = () => requestWithTransientRetry({
     request, sleep, method: 'GET', path: endpoint, apiVersion: GITHUB_API_VERSION,
   });
+  let current = await readRef();
   if (exactPinnedRef(current, dispatchRef, corpusCodeCommit)) return dispatchRef;
 
   if (current?.status === 404) {
-    const created = await requestWithTransientRetry({
-      request,
-      sleep,
-      method: 'POST',
-      path: `/repos/${CALLER_REPOSITORY}/git/refs`,
-      apiVersion: GITHUB_API_VERSION,
-      body: { ref: `refs/heads/${dispatchRef}`, sha: corpusCodeCommit },
-    });
+    let created;
+    // One retry, only when the POST was refused for quota and the server names a
+    // reset inside the shared wait budget. The ref is read again first: the
+    // refused POST created nothing, but a same-SHA ref that appeared meanwhile is
+    // a success, and any other state is terminal.
+    for (let pass = 0; ; pass += 1) {
+      created = await requestWithTransientRetry({
+        request,
+        sleep,
+        method: 'POST',
+        path: `/repos/${CALLER_REPOSITORY}/git/refs`,
+        apiVersion: GITHUB_API_VERSION,
+        body: { ref: `refs/heads/${dispatchRef}`, sha: corpusCodeCommit },
+      });
+      if (pass > 0 || !rateLimitWaiter || !isRateLimitRefusal(created ?? {})) break;
+      const waited = await rateLimitWaiter.waitUntilReset({
+        resetAtMs: rateLimitRetryAtMs(created, rateLimitWaiter.now()),
+        label: 'the generation ref pin (POST git/refs)',
+      });
+      if (!waited) break;
+      current = await readRef();
+      if (exactPinnedRef(current, dispatchRef, corpusCodeCommit)) return dispatchRef;
+      if (current?.status !== 404) throw new Error('crawler_generation_ref_pin_failed');
+    }
     const normalizedCreated = created?.status === 201 ? { ...created, status: 200 } : created;
     if (exactPinnedRef(normalizedCreated, dispatchRef, corpusCodeCommit)) return dispatchRef;
 
@@ -1167,13 +1352,18 @@ async function measureSiteCodeLag({ request, sleep, siteCodeCommit, siteMainComm
 }
 
 async function readPreflightSnapshot({ request, localContract, localObserver, sleep }) {
-  const commitResponse = await requestPreflightRead({
+  // Read the ref directly. The commit endpoint can include a large file diff.
+  const refResponse = await requestPreflightRead({
     request,
     sleep,
-    input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/commits/main`, apiVersion: GITHUB_API_VERSION },
+    input: { method: 'GET', path: `/repos/${CALLER_REPOSITORY}/git/ref/heads/main`, apiVersion: GITHUB_API_VERSION },
   });
-  const corpusCodeCommit = commitResponse?.status === 200 && COMMIT_RE.test(commitResponse.body?.sha ?? '')
-    ? commitResponse.body.sha
+  const object = refResponse?.body?.object;
+  const corpusCodeCommit = refResponse?.status === 200
+    && refResponse.body?.ref === 'refs/heads/main'
+    && object?.type === 'commit'
+    && COMMIT_RE.test(object.sha ?? '')
+    ? object.sha
     : null;
   if (corpusCodeCommit === null) throw new Error('corpus_commit_response_invalid');
   const contentRef = encodeURIComponent(corpusCodeCommit);
@@ -1347,15 +1537,27 @@ function safeCheckpoint(values) {
   );
 }
 
-export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(2), env = process.env) {
+async function dispatchRequesterOptions(env, readPat) {
+  return {
+    apiUrl: env.GITHUB_API_URL,
+    token: await readPat(env),
+    readFallbackToken: env.CRAWLER_GENERATION_READ_FALLBACK_TOKEN || null,
+    onRateLimitRefusal: ({ method, path: pathname, status, remaining, reset, fallbackStatus }) => {
+      process.stderr.write(
+        `::warning::GitHub rate limit refused ${method} ${pathname} (status=${status},`
+        + ` remaining=${remaining ?? 'unknown'}, reset=${reset ?? 'unknown'},`
+        + ` read_fallback_status=${fallbackStatus ?? 'not_used'})\n`,
+      );
+    },
+  };
+}
+
+export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(2), env = process.env, readPat = readCorpusGitHubPat) {
   const { mode, values } = parseArguments(argv);
   if (mode === 'preflight') {
     let result;
     try {
-      const request = createGitHubActionsRequester({
-        apiUrl: env.GITHUB_API_URL,
-        token: env.GITHUB_PAT_NANAKO,
-      });
+      const request = createGitHubActionsRequester(await dispatchRequesterOptions(env, readPat));
       result = await runPreflight({
         request,
         contractPath: path.resolve(values['--contract']),
@@ -1414,10 +1616,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
   const generationToken = values['--generation-token'];
   let request;
   try {
-    request = createGitHubActionsRequester({
-      apiUrl: env.GITHUB_API_URL,
-      token: env.GITHUB_PAT_NANAKO,
-    });
+    request = createGitHubActionsRequester(await dispatchRequesterOptions(env, readPat));
   } catch {
     request = async () => { throw new Error('dispatch_api_unavailable'); };
   }
@@ -1442,6 +1641,9 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
       throw new TypeError('Dispatch booleans must be true or false');
     }
     if (!shadowReady) throw new Error('crawler_generation_preflight_not_ready');
+    const rateLimitWaiter = createRateLimitWaiter({
+      maxWaitMs: resolveRateLimitMaxWaitMs(env.CRAWLER_GENERATION_RATE_LIMIT_MAX_WAIT_SECONDS),
+    });
     const delaySeconds = Number(values['--delay-seconds']);
     const failureTolerance = Number(values['--failure-tolerance']);
     if (!Number.isInteger(delaySeconds) || delaySeconds < 10 || delaySeconds > 90) {
@@ -1451,6 +1653,13 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
       throw new TypeError('Dispatch failure tolerance is invalid');
     }
     if (!dryRun) {
+      // Before any call to the corpus: a drained PAT is waited out (free
+      // GET /rate_limit), not discovered one refused write at a time.
+      await waitForRateLimitBudget({
+        request,
+        waiter: rateLimitWaiter,
+        minRemaining: resolveRateLimitMinRemaining(env.CRAWLER_GENERATION_RATE_LIMIT_MIN_REMAINING),
+      });
       const reaper = await reapStaleCrawlerGenerationDispatchRefs({
         request,
         currentGenerationToken: generationToken,
@@ -1460,6 +1669,7 @@ export async function runCrawlerGenerationDispatchCli(argv = process.argv.slice(
         request,
         generationToken,
         corpusCodeCommit: values['--corpus-code-commit'],
+        rateLimitWaiter,
       });
     }
     const result = await runCrawlerGenerationDispatchWave({

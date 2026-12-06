@@ -1,0 +1,27 @@
+{
+  "companyKey": "marinalachen-ch",
+  "companyName": "Marina Gastro AG",
+  "companyHost": "marinalachen.ch",
+  "verifiedEmployerDomain": "marinalachen.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.marinalachen.ch/de/karriere/jobs/"
+  ],
+  "detailTemplate": "/assets/PDF/Stellenausschreibungen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "PDF Stellenbeschreibung HR-Verantwortliche:r",
+    "PDF Stellenbeschreibung Leiter:in Bankette & Catering",
+    "PDF Stellenbeschreibung Servicemitarbeiter:in Osteria Vista",
+    "PDF Stellenbeschreibung Servicemitarbeiter:in Lago Lounge",
+    "PDF Stellenbeschreibung Servicemitarbeiter:in The Steakhouse"
+  ],
+  "canton": "SZ",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-05T14:56:13.059Z",
+  "candidateKey": "marina-gastro@lachen-sz"
+}

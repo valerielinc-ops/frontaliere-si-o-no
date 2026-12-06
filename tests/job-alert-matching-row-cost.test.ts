@@ -758,7 +758,7 @@ describe('bounded live-link shortlist (#9314)', () => {
         limit: 3,
         check: async (url) => {
           checked.push(url);
-          return !url.endsWith('/bounded-0');
+          return !url.endsWith('/bounded-0/');
         },
       },
     );
@@ -778,7 +778,7 @@ describe('bounded live-link shortlist (#9314)', () => {
         limit: 10,
         check: async (url) => {
           checked.push(url);
-          const index = Number(url.match(/bounded-(\d+)$/)?.[1]);
+          const index = Number(url.match(/bounded-(\d+)\/?$/)?.[1]);
           return index >= 10;
         },
       },
@@ -827,7 +827,7 @@ describe('bounded live-link shortlist (#9314)', () => {
     const matched = rankedJobs(20);
     const cache = new Map(
       matched.slice(0, 5).map((job) => [
-        `https://frontaliereticino.ch/cerca-lavoro-ticino/${job.slug}`,
+        `https://frontaliereticino.ch/cerca-lavoro-ticino/${job.slug}/`,
         true,
       ]),
     );

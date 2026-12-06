@@ -1,0 +1,24 @@
+{
+  "companyKey": "bainsdesaillon-ch",
+  "companyName": "Bains de Saillon SA",
+  "companyHost": "boas-swiss-hotels.ch",
+  "verifiedEmployerDomain": "bainsdesaillon.ch",
+  "platform": "boas-swiss-hotels.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.boas-swiss-hotels.ch/carrieres"
+  ],
+  "detailTemplate": "/carrieres/detail/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "GESTIONNAIRE RH- 50-60%",
+    "Un.e Technicien.ne de maintenance- CDI 100%"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-11-30T16:46:41.365Z",
+  "candidateKey": "bains-de-saillon@saillon"
+}

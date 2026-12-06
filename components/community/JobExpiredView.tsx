@@ -176,7 +176,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  // Collapses the 300px xlw rail gutter when ArticleRailAdStack resolves an
  // all-empty verdict per side — shared with JobBoard/JobOrphanView/
  // BlogArticles (issue 4830).
- const { onLeftEmptyResolved, onRightEmptyResolved, style: railStyle } = useRailGridCollapse({ collapseOnEmpty: true });
+ const { onLeftEmptyResolved, onRightEmptyResolved, style: railStyle } = useRailGridCollapse({ collapseOnEmpty: false });
 
  // Hide login block if user is already authenticated (prop) or has email access (localStorage)
  const isCrawlerVisitor = isCrawlerVisitorAgent(navigator.userAgent || '');
@@ -576,7 +576,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  </p>
  </div>
  </div>
- <JobDetailMetadataRow>
+ <JobDetailMetadataRow reserveRows={3}>
  {job.sector && <JobDetailMetaPill tone="neutral">{job.sector}</JobDetailMetaPill>}
  {jobContract && <JobDetailMetaPill tone="accent">{jobContract}</JobDetailMetaPill>}
  {jobPosted && <JobDetailMetaPill tone="success" icon={<Clock className="w-3 h-3" aria-hidden="true" />}>{jobPosted}</JobDetailMetaPill>}

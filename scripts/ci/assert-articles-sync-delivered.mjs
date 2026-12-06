@@ -200,6 +200,12 @@ function readCommittedRegistry(rel, constName, git) {
 }
 
 function main() {
+  if (process.env.CORPUS_ACCOUNT_PAUSED === 'true') {
+    // Nothing was pulled while corpus calls are paused, so no delivery is
+    // claimed and no residue is measured.
+    console.log(`${LOG} corpus calls are paused: nothing was pulled, delivery not asserted`);
+    return;
+  }
   let pendingBySection;
   try {
     pendingBySection = measureResidue({});

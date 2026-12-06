@@ -79,6 +79,13 @@ async function runCase(input: RuntimeCase) {
 describe('Prospector Umantis detail boundary', () => {
   beforeEach(() => clearPoliteFetchStateForTests());
 
+  it('extracts vacancy fields after script text containing incomplete markup', () => {
+    const script = `<script>if (a < b) { const example = "<div title='unterminated>"; }</script>`;
+    const detail = extractUmantisDetailFields(script + fixture('umantis-prospector-jsafrasarasin.html'));
+    expect(detail.description.length).toBeGreaterThan(100);
+    expect(detail.locationCandidates.length).toBeGreaterThan(0);
+  });
+
   it('extracts J. Safra content and Basel evidence without navigation chrome', () => {
     const detail = extractUmantisDetailFields(fixture('umantis-prospector-jsafrasarasin.html'));
     expect(detail.description).toContain('Your Role');

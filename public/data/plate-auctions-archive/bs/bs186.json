@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "bs-186",
+      "sourceKey": "BS",
+      "sourceRecordId": "186",
+      "canton": "Basilea Città",
+      "platePrefix": "BS",
+      "plateNumber": "186",
+      "normalizedPlate": "BS186",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 4000,
+      "closedAt": "2026-12-04T07:56:10.909Z",
+      "officialAuctionUrl": "https://www.bs.ch/themen/mobilitaet/kontrollschilder/wunschkontrollschilder",
+      "officialDetailUrl": "https://media.bs.ch/original_file/e1863c2b08d41250696b7238e6f46adb9aaedaca/wuko-pw-38.pdf",
+      "sourceFetchedAt": "2026-12-04T07:56:10.909Z",
+      "lastVerifiedAt": "2026-12-04T07:56:10.909Z",
+      "firstSeenAt": "2026-09-15T06:51:07.559Z",
+      "lastSeenAt": "2026-12-04T07:56:10.909Z",
+      "sourceCategory": "fixed-price-order",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "f060c4501611"
+    }
+  ]
+}

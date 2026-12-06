@@ -142,7 +142,7 @@ export function transportPathsAtBase({ changed, headPaths, readBase, listBase })
 /** Il rimedio, uguale per ogni pericolo introdotto: detto una volta sola. */
 export const REMEDY = [
   'Rimedio, prima del merge: registra il file importato nel manifest del corpus',
-  '(`scripts/ci/loop-sync-manifest.json` in nanakokyobashi-rgb/frontaliere-articles, `mode: identical`)',
+  '(`scripts/ci/loop-sync-manifest.json` nel repository del corpus frontaliere-articles, `mode: identical`)',
   'e crealo nel corpus con gli stessi byte, come nella PR corpus #1892; poi rilancia questo job.',
   'Se il modulo entra nel grafo di un bootstrap trusted del corpus (es. `scripts/ci/review-gate-bootstrap-manifest.json`),',
   "quella voce va nello stesso merge dell'importatore. In alternativa evita l'import nel gemello `identical`.",

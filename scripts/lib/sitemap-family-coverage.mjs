@@ -3,6 +3,8 @@
  * Counts include each unique canonical loc and its listed hreflang URLs.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
 import { isExternallyServedUrl } from './externally-served-paths.mjs';
 
 export const SITEMAP_FAMILY_COVERAGE_KEYS = Object.freeze([
@@ -46,7 +48,18 @@ export const SITEMAP_FAMILY_COVERAGE_KEYS = Object.freeze([
  * NOT here by construction: events. Its sitemap URLs are content pages, ended events
  * move to the indexable sitemap-eventi-storici.xml and the redirect bridge is
  * `noindex: false` (build-plugins/eventsSeoPagesPlugin.ts:5155-5160), so an
- * events decrease has no noindex,follow bridge and must stay a regression.
+ * events decrease has no noindex,follow bridge and cannot use the tolerance above.
+ * The one exception is the municipal event hub: a comune whose last event ended
+ * keeps its hub URL as a `noindex,follow` page (renderHistoricalEventsArchivePage,
+ * `municipalHub`) and leaves sitemap-eventi.xml. That is not churn the gate
+ * tolerates, it is a retention case with its own receipt
+ * (SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES, SITEMAP_FAMILY_NOINDEX_HUB_REASON below):
+ * every such URL needs a hub receipt entry, event DETAIL URLs do not qualify.
+ * A decrease WITH retention evidence is a different case and is accepted (see
+ * SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND): the page stays at the same URL,
+ * `index`, canonical on itself, byte-identical to the build output, which is a
+ * stronger proof than a noindex,follow bridge. An events decrease WITHOUT that
+ * evidence stays a regression.
  */
 export const SITEMAP_FAMILY_CHURN_TOLERANCE = Object.freeze({
   'fuel-italian-stations': 0.1,
@@ -58,6 +71,121 @@ export const SITEMAP_FAMILY_CHURN_TOLERANCE = Object.freeze({
 });
 
 export const SITEMAP_FAMILY_BRIDGE_EVIDENCE_VERSION = 1;
+
+/**
+ * Retention evidence (F8b): symmetric to the bridge evidence. A URL that leaves
+ * a family's sitemap while its page stays published at the same URL (`index`,
+ * canonical on itself) is not a lost page, it is the owner decision of
+ * 2026-12-04: "leave the sitemap, never the site". The build receipt carries,
+ * for every removed URL, the path in dist, the SHA-256 (`hash`) of that file,
+ * the robots verdict and the canonical-self verdict. The builder
+ * (scripts/ci/build-sitemap-family-bridge-evidence.mjs, `--retention-out`)
+ * checked the file in the dist it was given; the gate validates the receipt,
+ * as it does for the bridge evidence.
+ */
+export const SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION = 1;
+export const SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND = 'sitemap-family-retention-evidence';
+export const SITEMAP_FAMILY_RETENTION_REASON = 'low-yield-sitemap-left-out';
+/**
+ * Second retention reason: a municipal event hub that lost its last event. The
+ * page stays at the same URL, `noindex,follow`, canonical on itself, and leaves
+ * the sitemap by construction. The entry says so with `robots: 'noindex,follow'`
+ * and this reason; the standard reason still demands `index`.
+ */
+export const SITEMAP_FAMILY_NOINDEX_HUB_REASON = 'event-hub-noindex-follow';
+/**
+ * Retention family -> family key of the hub receipt, written by the plugin with
+ * the same left-out receipt schema and folder as the low-yield one
+ * (`sitemap-left-out-events-noindex-hubs-<locale>.json`). It lists only hub URLs,
+ * so a detail URL can never be covered through it.
+ */
+export const SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES = Object.freeze({
+  events: 'events-noindex-hubs',
+});
+/**
+ * Families whose build applies the low-yield sitemap rule
+ * (build-plugins/shared/lowYieldSitemapPolicy.ts) and may therefore leave a
+ * still-published page out of the sitemap. A family joins this list in the same
+ * commit that wires the rule into its plugin; any other family keeps the old
+ * contract (tolerance with bridge, or an exact declaration).
+ *
+ * `fuel-italian-stations` (F8c) is also in SITEMAP_FAMILY_CHURN_TOLERANCE: a
+ * station that loses its price becomes a noindex,follow bridge (bridge
+ * evidence), a station the rule leaves out stays `index` (retention evidence).
+ * A decrease may mix the two: every removed URL is covered by exactly one of
+ * them (retention first; the bridge share stays under the tolerance bound).
+ */
+export const SITEMAP_FAMILY_RETENTION_FAMILIES = Object.freeze([
+  'events',
+  'fuel-italian-stations',
+  'profession-cantons',
+]);
+const RETENTION_ERROR_SAMPLE = 5;
+
+/**
+ * Left-out receipt: what makes retention evidence a statement about the rule.
+ * Each low-yield plugin writes, for every language, the URLs its rule decided
+ * `left-out` into `dist/assets/sitemap-left-out-<family>-<locale>.json`; the
+ * evidence builder accepts a removed URL only if it is listed there. A URL the
+ * rule kept (an impression, a fresh page, dormant evidence) and that a bug then
+ * dropped from the sitemap is not in the receipt and so gets no retention entry.
+ */
+export const SITEMAP_LEFT_OUT_RECEIPT_KIND = 'sitemap-left-out-receipt';
+export const SITEMAP_LEFT_OUT_RECEIPT_VERSION = 1;
+export function sitemapLeftOutReceiptName(family, locale) {
+  return `sitemap-left-out-${family}-${locale}.json`;
+}
+
+const RECEIPT_LOCALES = Object.freeze(['it', 'en', 'de', 'fr']);
+
+/** Language of a sitemap URL, from its path prefix (no prefix is Italian). */
+export function sitemapUrlLocale(url) {
+  const pathname = new URL(url).pathname;
+  for (const locale of ['en', 'de', 'fr']) {
+    if (pathname.startsWith(`/${locale}/`)) return locale;
+  }
+  return 'it';
+}
+
+/**
+ * The ONE loader of the left-out receipts, used by the evidence builder and by
+ * the gate's validator so the two cannot read them differently. Returns
+ * `Map<family, Map<locale, Set<url>>>` with only the receipts that are valid for
+ * their own slot: right kind, schema version, `complete: true`, and the family
+ * and locale of the file name they were read from. An absent, unreadable or
+ * mismatched file leaves its slot out, and a slot that is out covers nothing.
+ */
+export function loadSitemapLeftOutReceipts(dir, families = [
+  ...SITEMAP_FAMILY_RETENTION_FAMILIES,
+  ...Object.values(SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES),
+]) {
+  const receipts = new Map();
+  if (!dir) return receipts;
+  for (const family of families) {
+    const byLocale = new Map();
+    for (const locale of RECEIPT_LOCALES) {
+      try {
+        const receipt = JSON.parse(fs.readFileSync(path.join(dir, sitemapLeftOutReceiptName(family, locale)), 'utf8'));
+        if (receipt?.kind === SITEMAP_LEFT_OUT_RECEIPT_KIND
+          && receipt.schemaVersion === SITEMAP_LEFT_OUT_RECEIPT_VERSION
+          && receipt.complete === true
+          && receipt.family === family
+          && receipt.locale === locale
+          && Array.isArray(receipt.urls)) {
+          byLocale.set(locale, new Set(receipt.urls.map(String)));
+        }
+      } catch { /* absent or unreadable: no receipt for this slot */ }
+    }
+    receipts.set(family, byLocale);
+  }
+  return receipts;
+}
+
+function leftOutSetFor(leftOutReceipts, family, url) {
+  let locale;
+  try { locale = sitemapUrlLocale(url); } catch { return null; }
+  return leftOutReceipts?.get?.(family)?.get?.(locale) ?? null;
+}
 
 /**
  * Keep the family-count ratchet inside the same ownership boundary as the
@@ -218,6 +346,152 @@ export function validateSitemapFamilyBridgeEvidence(
   return { valid: errors.length === 0, errors, entries };
 }
 
+function retentionEvidenceEntriesForFamily(retentionEvidence, family) {
+  if (!retentionEvidence || retentionEvidence.schemaVersion !== SITEMAP_FAMILY_RETENTION_EVIDENCE_VERSION
+    || retentionEvidence.kind !== SITEMAP_FAMILY_RETENTION_EVIDENCE_KIND
+    || retentionEvidence.complete !== true
+    || !Array.isArray(retentionEvidence.entries)) {
+    return { entries: [], validShape: false };
+  }
+  return {
+    entries: retentionEvidence.entries.filter((entry) => entry?.family === family),
+    validShape: true,
+  };
+}
+
+function entryPathIsSafe(entryPath) {
+  return typeof entryPath === 'string' && entryPath !== ''
+    && !entryPath.startsWith('/') && !entryPath.split('/').includes('..');
+}
+
+/**
+ * Validate the build receipt for URLs that left a family's sitemap while the
+ * page stayed published. Every removed URL needs a valid retention entry of its
+ * own family (page in dist, SHA-256, robots `index`, canonical on itself); a
+ * family-tolerant family may also cover a removed URL with a valid
+ * noindex,follow bridge entry, bounded by the same tolerance as before. A
+ * family left empty is a collapse and is never accepted here (the caller checks
+ * `currentCount > 0`; this function re-checks it from the snapshots).
+ */
+export function validateSitemapFamilyRetentionEvidence(
+  previousSnapshot,
+  currentSnapshot,
+  retentionEvidence,
+  bridgeEvidence,
+  family,
+  leftOutReceipts = null,
+) {
+  if (!SITEMAP_FAMILY_RETENTION_FAMILIES.includes(family)) {
+    return { valid: false, errors: [`${family}: the family does not use the low-yield sitemap rule, retention evidence does not apply`], retainedCount: 0, bridgedCount: 0 };
+  }
+  const previousUrls = sitemapFamilyUrlSets(previousSnapshot).get(family) ?? new Set();
+  const currentUrls = sitemapFamilyUrlSets(currentSnapshot).get(family) ?? new Set();
+  const removedUrls = [...previousUrls]
+    .filter((url) => !currentUrls.has(url) && !isExternallyServedUrl(url))
+    .sort();
+  if (removedUrls.length === 0) return { valid: true, errors: [], retainedCount: 0, bridgedCount: 0 };
+  if (currentUrls.size === 0) {
+    return { valid: false, errors: [`${family}: the family is empty, a collapse is never accepted as retention`], retainedCount: 0, bridgedCount: 0 };
+  }
+
+  const { entries, validShape } = retentionEvidenceEntriesForFamily(retentionEvidence, family);
+  if (!validShape) {
+    return {
+      valid: false,
+      errors: [`${family}: retention evidence is missing, incomplete or has an unsupported schema`],
+      retainedCount: 0,
+      bridgedCount: 0,
+    };
+  }
+
+  const errors = [];
+  const removedSet = new Set(removedUrls);
+  const retainedByUrl = new Map();
+  const hubUrls = new Set();
+  for (const entry of entries) {
+    const url = String(entry?.url ?? '');
+    if (!url || retainedByUrl.has(url)) {
+      errors.push(`${family}: retention evidence has a missing or duplicate URL ${JSON.stringify(url)}`);
+      continue;
+    }
+    if (!removedSet.has(url)) {
+      errors.push(`${family}: retention evidence URL is not a removed sitemap URL: ${url}`);
+      continue;
+    }
+    let entryOk = true;
+    const isHub = entry.reason === SITEMAP_FAMILY_NOINDEX_HUB_REASON;
+    if (isHub && SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES[family] === undefined) {
+      errors.push(`${family}: retention evidence reason is unsupported for ${url}`);
+      entryOk = false;
+    }
+    if (!entryPathIsSafe(entry.path)) { errors.push(`${family}: retention evidence path is invalid for ${url}`); entryOk = false; }
+    if (!/^[0-9a-f]{64}$/u.test(String(entry.hash ?? '').toLowerCase())) { errors.push(`${family}: retention evidence hash is invalid for ${url}`); entryOk = false; }
+    if (isHub) {
+      if (entry.robots !== 'noindex,follow') { errors.push(`${family}: retention evidence of a hub is not noindex,follow for ${url}`); entryOk = false; }
+    } else if (entry.robots !== 'index') { errors.push(`${family}: retention evidence is not index for ${url}`); entryOk = false; }
+    if (entry.canonicalSelf !== true) { errors.push(`${family}: retention evidence canonical is not the page itself for ${url}`); entryOk = false; }
+    if (!isHub && entry.reason !== SITEMAP_FAMILY_RETENTION_REASON) { errors.push(`${family}: retention evidence reason is unsupported for ${url}`); entryOk = false; }
+    if (entryOk) {
+      retainedByUrl.set(url, entry);
+      if (isHub) hubUrls.add(url);
+    }
+  }
+
+  // Tolerant families may cover part of the removal with noindex,follow bridges.
+  const tolerance = SITEMAP_FAMILY_CHURN_TOLERANCE[family];
+  const bridgeUrls = new Set();
+  if (tolerance !== undefined) {
+    const bridge = bridgeEvidenceEntriesForFamily(bridgeEvidence, family);
+    if (bridge.validShape) {
+      for (const entry of bridge.entries) {
+        if (entry.robots === 'noindex,follow' && entryPathIsSafe(entry.path)
+          && /^[0-9a-f]{64}$/u.test(String(entry.sha256 ?? '').toLowerCase())) {
+          bridgeUrls.add(String(entry.url ?? ''));
+        }
+      }
+    }
+  }
+
+  // Defense in depth: an entry only counts if the URL is ALSO in the left-out
+  // receipt of its family and language, i.e. the rule decided `left-out`. An
+  // entry from a different or faulty builder cannot cover a URL the rule kept.
+  const unreceipted = [];
+  for (const url of [...retainedByUrl.keys()]) {
+    // A hub entry is backed by the hub receipt, never by the low-yield one.
+    const receiptFamily = hubUrls.has(url) ? SITEMAP_NOINDEX_HUB_RECEIPT_FAMILIES[family] : family;
+    const leftOut = leftOutSetFor(leftOutReceipts, receiptFamily, url);
+    if (!leftOut || !leftOut.has(url)) {
+      retainedByUrl.delete(url);
+      unreceipted.push({ url, missing: !leftOut });
+    }
+  }
+  if (unreceipted.length > 0) {
+    const noReceipt = unreceipted.filter((item) => item.missing).length;
+    errors.push(
+      `${family}: ${unreceipted.length} retention entr${unreceipted.length === 1 ? 'y is' : 'ies are'} not backed by the left-out receipt `
+      + `(${noReceipt} for lack of a valid receipt of its family and language; first ${Math.min(RETENTION_ERROR_SAMPLE, unreceipted.length)}: `
+      + `${unreceipted.slice(0, RETENTION_ERROR_SAMPLE).map((item) => item.url).join(' ')})`,
+    );
+  }
+
+  const uncovered = [];
+  let bridgedCount = 0;
+  for (const url of removedUrls) {
+    if (retainedByUrl.has(url)) continue;
+    if (bridgeUrls.has(url)) { bridgedCount += 1; continue; }
+    uncovered.push(url);
+  }
+  if (uncovered.length > 0) {
+    errors.push(
+      `${family}: ${uncovered.length} removed URL(s) have no retention evidence (first ${Math.min(RETENTION_ERROR_SAMPLE, uncovered.length)}: ${uncovered.slice(0, RETENTION_ERROR_SAMPLE).join(' ')})`,
+    );
+  }
+  if (tolerance !== undefined && bridgedCount > Math.floor(previousUrls.size * tolerance)) {
+    errors.push(`${family}: ${bridgedCount} URL(s) are covered only by a noindex,follow bridge, above the ${tolerance * 100}% bound`);
+  }
+  return { valid: errors.length === 0, errors, retainedCount: retainedByUrl.size, bridgedCount };
+}
+
 function declarationsByFamily(declarations) {
   if (!declarations || declarations.version !== 1 || !Array.isArray(declarations.decreases)) {
     throw new Error('Coverage declarations must use schema version 1 and a decreases array');
@@ -244,7 +518,7 @@ function declarationsByFamily(declarations) {
 }
 
 /** Compare current family counts with the pre-deploy snapshot. */
-export function evaluateSitemapFamilyCoverage(previous, current, declarations, bridgeEvidence = null) {
+export function evaluateSitemapFamilyCoverage(previous, current, declarations, bridgeEvidence = null, retentionEvidence = null, leftOutReceipts = null) {
   const before = countSitemapFamilyUrls(previous);
   const after = countSitemapFamilyUrls(current);
   const { byFamily, invalid } = declarationsByFamily(declarations);
@@ -258,11 +532,16 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
   const regressions = [];
   const allowedDecreases = [];
   const churn = [];
+  const retained = [];
   const bridgeEvidenceErrors = [];
+  const retentionEvidenceErrors = [];
 
   for (const entry of families) {
     if (entry.delta >= 0) continue;
     const tolerance = SITEMAP_FAMILY_CHURN_TOLERANCE[entry.family];
+    let heldBridgeErrors = [];
+    let heldRetentionErrors = [];
+    // 1. tolerance with a noindex,follow bridge for every removed URL.
     if (tolerance !== undefined
       && entry.currentCount > 0
       && entry.previousCount - entry.currentCount <= Math.floor(entry.previousCount * tolerance)) {
@@ -271,13 +550,27 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
         churn.push({ ...entry, tolerance });
         continue;
       }
-      bridgeEvidenceErrors.push(...bridge.errors);
+      heldBridgeErrors = bridge.errors;
     }
+    // 2. retention evidence: the removed pages are still served, index, on their own URL.
+    // A family left empty is a collapse and never takes this path.
+    if (entry.currentCount > 0 && retentionEvidence) {
+      const retention = validateSitemapFamilyRetentionEvidence(previous, current, retentionEvidence, bridgeEvidence, entry.family, leftOutReceipts);
+      if (retention.valid) {
+        retained.push({ ...entry, retainedCount: retention.retainedCount, bridgedCount: retention.bridgedCount });
+        continue;
+      }
+      heldRetentionErrors = retention.errors;
+    }
+    bridgeEvidenceErrors.push(...heldBridgeErrors);
+    // 3. exact declaration.
     const declaration = byFamily.get(entry.family);
     if (!declaration
       || declaration.previousCount !== entry.previousCount
       || declaration.currentCount !== entry.currentCount) {
       regressions.push(entry);
+      // Only a decrease that ends as a regression reports why retention failed.
+      retentionEvidenceErrors.push(...heldRetentionErrors);
       continue;
     }
     usedDeclarations.add(entry.family);
@@ -306,7 +599,9 @@ export function evaluateSitemapFamilyCoverage(previous, current, declarations, b
     regressions,
     allowedDecreases,
     churn,
+    retained,
     bridgeEvidenceErrors,
+    retentionEvidenceErrors,
     consumedDeclarations,
     invalidDeclarations: invalid,
     staleDeclarations,

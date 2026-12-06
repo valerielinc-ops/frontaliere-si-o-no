@@ -12,6 +12,7 @@ on:
       - 'scripts/lib/loop-fleet-contract.mjs'
       - 'scripts/lib/loop-fleet-outcome.mjs'
       - 'scripts/lib/articles-api-base.mjs'
+      - 'scripts/lib/articles-api-default-base.mjs'
       - '.github/workflows/loop-l0-data-truth.yml'
   pull_request:
     paths:
@@ -21,6 +22,7 @@ on:
       - 'scripts/lib/loop-fleet-contract.mjs'
       - 'scripts/lib/loop-fleet-outcome.mjs'
       - 'scripts/lib/articles-api-base.mjs'
+      - 'scripts/lib/articles-api-default-base.mjs'
       - '.github/workflows/loop-l0-data-truth.yml'
   workflow_dispatch:
     inputs:
@@ -58,6 +60,14 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. L0 manifest audit, evidence and publisher recovery are skipped.'
+          fi
       - name: Start loop operational telemetry
         run: |
           {
@@ -70,6 +80,7 @@ jobs:
       # Keep this family prefix aligned with VERDICT_STEPS in the central failure scanner.
       - name: Audit corpus manifest
         id: audit-manifest
+        if: steps.corpus_pause.outputs.paused != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}
@@ -90,6 +101,7 @@ jobs:
         env:
           AUDIT_OUTCOME: ${{ steps.audit-manifest.outcome }}
           RECOVERY_ENABLED: ${{ github.event_name == 'schedule' || github.event_name == 'push' || inputs.issue == true }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           REPORT_DIR: ${{ runner.temp }}/loop-fleet-l0
         run: |
           set -euo pipefail
@@ -99,13 +111,15 @@ jobs:
             quality="$(jq -r '.quality // empty' "$result" 2>/dev/null || true)"
           fi
           needed=false
-          if [ "$AUDIT_OUTCOME" = 'failure' ] && [ "$quality" = 'stale' ] && [ "$RECOVERY_ENABLED" = 'true' ]; then
+          if [ "$CORPUS_ACCOUNT_PAUSED" = 'true' ] && [ "$AUDIT_OUTCOME" = 'failure' ] && [ "$quality" = 'stale' ] && [ "$RECOVERY_ENABLED" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. L0 publisher recovery is skipped.'
+          elif [ "$AUDIT_OUTCOME" = 'failure' ] && [ "$quality" = 'stale' ] && [ "$RECOVERY_ENABLED" = 'true' ]; then
             needed=true
           fi
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
           echo "quality=$quality" >> "$GITHUB_OUTPUT"
       - name: Prepare Firebase credentials for stale-manifest recovery
-        if: always() && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outputs.paused != 'true' && steps.stale-recovery.outputs.needed == 'true'
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
@@ -116,11 +130,8 @@ jobs:
           fi
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
-      - name: Load publisher recovery credentials from Remote Config
-        if: always() && steps.stale-recovery.outputs.needed == 'true'
-        run: node scripts/load-rc-env.mjs
       - name: Request bounded publisher recovery for stale manifest
-        if: always() && steps.stale-recovery.outputs.needed == 'true'
+        if: always() && steps.corpus_pause.outputs.paused != 'true' && steps.stale-recovery.outputs.needed == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -131,18 +142,22 @@ jobs:
           REPORT_DIR: ${{ runner.temp }}/loop-fleet-l0
         run: |
           set -euo pipefail
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo '::error::GITHUB_PAT_NANAKO missing from Remote Config — cannot request publish-api recovery'
-            exit 1
-          fi
           reason="$(jq -r '.reason // "stale corpus manifest"' "$REPORT_DIR/l0-result.json")"
-          GATE_REASON="$reason" PUBLISHER_GH_TOKEN="$GITHUB_PAT_NANAKO" \
+          GATE_REASON="$reason" \
             node scripts/ci/request-article-publisher-replay.mjs
       - name: Record canonical L0 evidence
-        if: always()
+        if: always() && steps.corpus_pause.outputs.paused != 'true'
         env:
           REPORT_DIR: ${{ runner.temp }}/loop-fleet-l0
         run: node scripts/ci/record-loop-fleet-evidence.mjs --loop L0 --report-dir "$REPORT_DIR" --registry data/loop-fleet/loop-registry.json
+      - name: Record paused L0 observation
+        if: always() && steps.corpus_pause.outputs.paused == 'true'
+        env:
+          REPORT_DIR: ${{ runner.temp }}/loop-fleet-l0
+        run: |
+          set -euo pipefail
+          mkdir -p "$REPORT_DIR"
+          printf '%s\n' '{"status":"paused","reason":"corpus repository temporarily unavailable; corpus calls are paused"}' > "$REPORT_DIR/paused.json"
       - name: Upload L0 observation and decision
         if: always()
         uses: actions/upload-artifact@v7

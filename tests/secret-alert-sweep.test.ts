@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   diagnosisLines,
+  enableSecretScanningCommand,
   parseRepositoryAllowlist,
   runSweep,
   sweepOwner,
@@ -154,6 +155,57 @@ describe('secret alert sweep', () => {
       expect(fs.existsSync(diagFile)).toBe(false);
       expect(diagnosisLines({ owner: 'example', openAlerts: [], unexpectedUnavailable: [] })).toEqual([]);
     } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('distingue il secret scanning disattivato da un repo non visibile e dice cosa fare', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'secret-sweep-diag-'));
+    const diagFile = path.join(dir, 'diag.txt');
+    const fetchImpl = async (input: URL) => {
+      if (input.pathname === '/user') return response({ login: 'example' });
+      if (input.pathname === '/user/repos') {
+        return response([{ full_name: 'example/off' }, { full_name: 'example/hidden' }, { full_name: 'example/ok' }]);
+      }
+      if (input.pathname.startsWith('/repos/example/off/')) {
+        return response({ message: 'Secret scanning is disabled on this repository.' }, 404);
+      }
+      if (input.pathname.startsWith('/repos/example/hidden/')) return response({ message: 'Not Found' }, 404);
+      return response([]);
+    };
+    const stderr: string[] = [];
+    const realWrite = process.stderr.write.bind(process.stderr);
+    process.stderr.write = ((chunk: string | Uint8Array) => {
+      stderr.push(String(chunk));
+      return true;
+    }) as typeof process.stderr.write;
+    try {
+      const result = await sweepOwner({ owner: 'example', token: 'test-token', fetchImpl });
+      expect(result.unavailable).toEqual(['example/off', 'example/hidden']);
+      expect(result.disabled).toEqual(['example/off']);
+
+      await expect(runSweep({
+        owner: 'example',
+        token: 'test-token',
+        fetchImpl,
+        allowedUnavailable: '',
+        failOnUnavailable: true,
+        diagFile,
+      })).rejects.toMatchObject({
+        code: 'UNMONITORED_REPOSITORIES',
+        message: expect.stringContaining('1 con secret scanning disattivato'),
+      });
+
+      const diag = fs.readFileSync(diagFile, 'utf8');
+      expect(diag).toContain(`secret scanning DISATTIVATO su example/off`);
+      expect(diag).toContain(enableSecretScanningCommand('example/off'));
+      expect(diag).toContain('secret scanning non monitorabile su example/hidden');
+      expect(diag).not.toContain('DISATTIVATO su example/hidden');
+      const annotation = stderr.join('').split('\n').find((line) => line.startsWith('::error title=Secret scanning disattivato::'));
+      expect(annotation).toContain('example/off');
+      expect(annotation).not.toContain('example/hidden');
+    } finally {
+      process.stderr.write = realWrite;
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });

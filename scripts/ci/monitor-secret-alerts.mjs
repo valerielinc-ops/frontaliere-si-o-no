@@ -44,11 +44,34 @@ function createClient({ token, apiUrl = DEFAULT_API_URL, fetchImpl = fetch }) {
       if (!response.ok) {
         const error = new Error(`GitHub API ${response.status} su ${path}`);
         error.status = response.status;
+        // GitHub's own message ("Secret scanning is disabled on this repository.")
+        // is what tells a repo setting apart from a token that cannot see the repo.
+        try {
+          const body = await response.json();
+          if (typeof body?.message === 'string') error.apiMessage = body.message.slice(0, 200);
+        } catch {
+          // no JSON body: the status alone has to do
+        }
         throw error;
       }
       return response.json();
     },
   };
+}
+
+/** GitHub answers 404 "Secret scanning is disabled on this repository." when the repo setting is off. */
+export function isSecretScanningDisabledMessage(message) {
+  return /secret scanning is disabled/iu.test(String(message || ''));
+}
+
+/**
+ * The one command that fixes a disabled repo. Only an admin of the repository
+ * (its owner) can run it; the sweep token of a collaborator cannot.
+ */
+export function enableSecretScanningCommand(repository) {
+  return `gh api -X PATCH repos/${repository}`
+    + " -f 'security_and_analysis[secret_scanning][status]=enabled'"
+    + " -f 'security_and_analysis[secret_scanning_push_protection][status]=enabled'";
 }
 
 export async function listOwnerRepos(client, owner) {
@@ -90,6 +113,7 @@ export async function sweepOwner({ owner, token, apiUrl, fetchImpl = fetch }) {
   const repos = await listOwnerRepos(client, owner);
   const openAlerts = [];
   const unavailable = [];
+  const disabled = [];
 
   for (const repo of repos) {
     const fullName = repo.full_name || `${owner}/${repo.name}`;
@@ -108,13 +132,14 @@ export async function sweepOwner({ owner, token, apiUrl, fetchImpl = fetch }) {
       // is reported explicitly so the sweep cannot silently claim full cover.
       if (error.status === 404) {
         unavailable.push(fullName);
+        if (isSecretScanningDisabledMessage(error.apiMessage)) disabled.push(fullName);
         continue;
       }
       throw error;
     }
   }
 
-  return { owner, repositories: repos.length, openAlerts, unavailable };
+  return { owner, repositories: repos.length, openAlerts, unavailable, disabled };
 }
 
 /**
@@ -122,7 +147,7 @@ export async function sweepOwner({ owner, token, apiUrl, fetchImpl = fetch }) {
  * Built from the already-normalized alert metadata only: the raw API alert
  * (which carries the detected value) never reaches this function.
  */
-export function diagnosisLines({ owner, openAlerts, unexpectedUnavailable }) {
+export function diagnosisLines({ owner, openAlerts, unexpectedUnavailable, disabled = [] }) {
   const lines = [];
   for (const alert of openAlerts) {
     lines.push(
@@ -132,7 +157,14 @@ export function diagnosisLines({ owner, openAlerts, unexpectedUnavailable }) {
     );
   }
   for (const repository of unexpectedUnavailable) {
-    lines.push(`[secret-alert-sweep] ${owner}: secret scanning non monitorabile su ${repository}`);
+    if (disabled.includes(repository)) {
+      lines.push(
+        `[secret-alert-sweep] ${owner}: secret scanning DISATTIVATO su ${repository} (impostazione del repo, `
+        + `solo l'admin/proprietario puo' abilitarla): ${enableSecretScanningCommand(repository)}`,
+      );
+    } else {
+      lines.push(`[secret-alert-sweep] ${owner}: secret scanning non monitorabile su ${repository}`);
+    }
   }
   return lines;
 }
@@ -167,6 +199,16 @@ export async function runSweep({
     const suffix = allowlist.has(repository) ? ' (gap noto e dichiarato)' : '';
     process.stderr.write(`[secret-alert-sweep] secret scanning non disponibile: ${repository}${suffix}\n`);
   }
+  const disabledUnexpected = unexpectedUnavailable.filter((repository) => result.disabled.includes(repository));
+  if (disabledUnexpected.length && failOnUnavailable) {
+    // One annotation instead of N cryptic lines: names the setting, the repos and who can change it.
+    process.stderr.write(
+      `::error title=Secret scanning disattivato::${disabledUnexpected.length} repo di ${result.owner} hanno `
+      + 'il secret scanning DISATTIVATO (404 "Secret scanning is disabled on this repository"). '
+      + "E' un'impostazione del repo: la abilita solo l'admin/proprietario, non il token della sweep. "
+      + `Per ciascuno: ${enableSecretScanningCommand('<owner>/<repo>')} - repo: ${disabledUnexpected.join(', ')}\n`,
+    );
+  }
   for (const alert of result.openAlerts) {
     process.stderr.write(
       `[secret-alert-sweep] ALERT ${alert.repository}#${alert.number} — ${alert.type}`
@@ -179,6 +221,7 @@ export async function runSweep({
       owner: result.owner,
       openAlerts: result.openAlerts,
       unexpectedUnavailable: failOnUnavailable ? unexpectedUnavailable : [],
+      disabled: result.disabled,
     });
     // Appended: the workflow sweeps one owner per step into the same file.
     if (lines.length) fs.appendFileSync(diagFile, `${lines.join('\n')}\n`);
@@ -190,7 +233,10 @@ export async function runSweep({
     throw error;
   }
   if (unexpectedUnavailable.length && failOnUnavailable) {
-    const error = new Error(`${unexpectedUnavailable.length} repo senza secret scanning monitorabile`);
+    const error = new Error(
+      `${unexpectedUnavailable.length} repo senza secret scanning monitorabile`
+      + (disabledUnexpected.length ? ` (${disabledUnexpected.length} con secret scanning disattivato: azione del proprietario)` : ''),
+    );
     error.code = 'UNMONITORED_REPOSITORIES';
     throw error;
   }

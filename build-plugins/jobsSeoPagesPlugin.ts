@@ -12,6 +12,7 @@ import { buildArchivedJobPosting } from './shared/archivedJobPosting';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
+import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, newJobFirstSeenIso, renderNewJobsSitemap, renderNewJobsSitemapEntry } from '../scripts/lib/new-jobs-sitemap.mjs';
 import { inferOrphanSlugAliases } from '../scripts/lib/orphan-slug-fuzzy-match.mjs';
 import { resolveRolloutPostingDate, resolveRolloutSchemaPostingDate } from '../scripts/lib/job-posting-date-rollout.mjs';
 import { createActiveJobPostingCoverage } from '../scripts/lib/active-jobposting-coverage.mjs';
@@ -45,10 +46,19 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 // staticPagesPlugin): le hero card venivano drenate prima di essere registrate.
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
+import { EXPIRED_JOB_SITEMAP_GRACE_DAYS, expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
+import {
+  EXPIRED_ARCHIVE_LOCALES,
+  expiredArchiveCantonKey,
+  expiredSitemapClusterLocales,
+  type ExpiredArchiveLocale,
+  type ExpiredArchiveRow,
+} from './shared/expiredArchiveIndex';
 import { jobSitemapLastmodDay, renderJobSitemapLastmod } from './shared/jobSitemapLastmod';
 import { decodeHtmlText } from '../packages/articles/engine/shared/htmlEntities';
 import { parseArticleRegistryEntries } from '../packages/articles/engine/shared/articleRegistryEntries';
-import { parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { isArticleLocaleEmitted, parseArticleUrlSlugs } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { readArticleSectionBodyIds } from '../packages/articles/engine/shared/articleArchiveUnion';
 
 function isMissingPathError(error: unknown): boolean {
  return (error as NodeJS.ErrnoException)?.code === 'ENOENT';
@@ -125,7 +135,20 @@ import { expiredJobSlugVariants } from './shared/expiredSlugVariants';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
 import { augmentExpiredSliceIndex, ExpiredSliceOverflow } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
-import { resolveExpiredRouteCanton } from '../scripts/lib/expired-route-canton.mjs';
+import { activeJobOrderTimestamp, compareActiveJobsByStableOrder } from './shared/activeJobOrder.mjs';
+import {
+ archiveOwnedRoutePath,
+ resolveArchiveRouteCanton,
+ expiredRouteLedgerKey,
+ expiredRoutePrefix,
+} from './shared/expiredArchiveRoute';
+import {
+ collectRegistryOwnersOfCandidates,
+ demandRouteKey,
+ demandRouteSlug,
+ expiredDemandRoutePaths,
+ normalizeDemandRoutePath,
+} from './shared/expiredDemandRoutes';
 import {
  isEdgeServedExpiredJob,
  isExpiredJobGa4EvidenceUsable,
@@ -134,6 +157,8 @@ import {
 import { createExpiredJobEdgeDatasetWriter } from '../scripts/lib/expired-job-edge-dataset-writer.mjs';
 import { normalizeExpiredJobEdgePath, parseExpiredJobEdgeSections } from '../scripts/lib/expired-job-edge-dataset.mjs';
 import { truncateCodeUnits } from './shared/safeTruncate';
+import { loadArticleLinkIndex } from './shared/publishedArticleLinkIndex';
+import { selectRelevantArticles, renderRelevantArticlesBlock } from './shared/relevantArticleLinks';
 import { buildGscKeywordThinBody, GSC_KEYWORD_THIN_HEAD_SCRIPT } from './shared/gscKeywordThinShell';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { editorialSitemapEmitGate } from './shared/editorialSitemapEmitGate';
@@ -266,6 +291,8 @@ import {
 } from '../services/previousSlugWinners';
 import {
  buildActiveJobBridgePathPlan,
+ demandedPreviousSlugKey,
+ extendPreviousSlugsForDemand,
  buildTrackedJobCanonEntriesFromPersistedRegistry,
  classifyBridgePathsFromFinalWorkerMap,
  planActiveJobCanonAliases,
@@ -358,6 +385,7 @@ import {
 import { HUB_SLUG_BY_LOCALE, SEO_HUB_RESERVED_SLUGS, hubSlugFor } from './seoHubsData';
 import { buildCantonHubArchiveNavigation, buildCantonHubEditorial, buildCantonRealDataBlock } from './shared/cantonHubEditorial';
 import { renderCantonJobListingGrid } from './shared/cantonJobListingGrid';
+import { RECENCY_HUB_LINK_LABEL, recencyHubPath } from './shared/recencyHubLink';
 import { isRegionalJobGuidanceTarget, renderRegionalJobGuidance, type RegionalGuidanceCanton } from './shared/regionalJobGuidance';
 // Issue #4303 item 1 — real BFS/BAG-sourced axes for the cathedral canton
 // real-data block (wage-level factor + LAMal premium vs Ticino; no
@@ -416,8 +444,10 @@ import {
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
-import { registerJobsSeoPagesProducer } from './shared/buildSignals';
-import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
+import { registerJobsSeoPagesProducer, setExpiredRoutePrefixes } from './shared/buildSignals';
+import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
+import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
+import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
@@ -464,7 +494,7 @@ import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
 import { buildJobMetaDescription } from './shared/jobMetaDescription';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
-import { SECTION_LEGACY_TI } from './shared/cantonSection';
+import { SECTION_LEGACY_TI, resolveCantonFromSection } from './shared/cantonSection';
 import {
   JOB_CATEGORY_KEYS,
   buildJobCategoryPath,
@@ -509,6 +539,49 @@ export function groupCategoryListingJobs<T extends CategoryListingJob>(jobs: rea
   else grouped.set(category, [job]);
  }
  return grouped;
+}
+
+/** Minimum jobs in one (canton, category) bucket for its hub page to be emitted. */
+export const CATEGORY_LISTING_MIN_JOBS = 3;
+
+/**
+ * The single decision "is this category hub emitted?". Both the page emitter
+ * and the published-sitemap cleanup of the jobs fast publisher read it, so a
+ * hub whose category dropped below the floor is never advertised again.
+ * `acceptLocale` narrows the emitted paths to the locales one process renders;
+ * the default keeps every locale (the sitemap lists all of them).
+ */
+export function collectEmittedCategoryHubPaths(
+  jobs: readonly (CategoryListingJob & Record<string, unknown>)[],
+  locales: readonly ('it' | 'en' | 'de' | 'fr')[],
+  legacySectionByLocale: Record<'it' | 'en' | 'de' | 'fr', string>,
+  acceptLocale: (locale: 'it' | 'en' | 'de' | 'fr') => boolean = () => true,
+): {
+  paths: Set<string>;
+  jobsByCanton: Map<string, Map<JobCategoryKey, (CategoryListingJob & Record<string, unknown>)[]>>;
+} {
+  const paths = new Set<string>();
+  const jobsByCanton = new Map<string, Map<JobCategoryKey, (CategoryListingJob & Record<string, unknown>)[]>>();
+  for (const canton of SHARED_ALL_CANTON_CODES) {
+    if (canton === 'TI') continue;
+    const categoryJobs = groupCategoryListingJobs(selectJobBoardInventory(jobs as never[], canton) as (CategoryListingJob & Record<string, unknown>)[]);
+    jobsByCanton.set(canton, categoryJobs);
+    for (const [catKey, catJobs] of categoryJobs) {
+      if (catJobs.length < CATEGORY_LISTING_MIN_JOBS) continue;
+      for (const locale of locales) {
+        if (!acceptLocale(locale)) continue;
+        paths.add(buildJobCategoryPath(locale, sharedResolveCantonSection(locale, canton), catKey));
+      }
+    }
+  }
+  for (const [catKey, catJobs] of groupCategoryListingJobs(jobs)) {
+    if (catJobs.length < CATEGORY_LISTING_MIN_JOBS) continue;
+    for (const locale of locales) {
+      if (!acceptLocale(locale)) continue;
+      paths.add(buildJobCategoryPath(locale, legacySectionByLocale[locale], catKey));
+    }
+  }
+  return { paths, jobsByCanton };
 }
 
 // Bound repeated company-job payloads only at the shared in-feed boundary.
@@ -888,6 +961,37 @@ export function nativeJobPathRecoveredByWorker(
   !== canonicalGermanRoutePath(locale, normalized);
 }
 
+/**
+ * The expired archive owns a route of its own in another section than the one
+ * the registry still names for the same slug and locale (registry written once,
+ * never corrected). `relPath` must be that archive route, the registry path must
+ * differ ONLY by section (same slug segment), and no other record may claim the
+ * slug in this locale under yet another prefix. Then the page is emitted at the
+ * archive's section instead of being skipped as "recovered by the Worker", and
+ * the registry path stops serving a stub (see the self-healing pass).
+ */
+export function expiredArchiveRouteReplacesRegistry(
+ locale: JobSeoLocale,
+ slug: string,
+ relPath: string,
+ tracking: JobRouteTracking,
+ nativeJobPrefixByLocaleAndSlug: NativeJobPrefixIndex,
+ archiveRoute: string | null,
+): boolean {
+ if (!archiveRoute) return false;
+ const canon = (path: string): string => canonicalGermanRoutePath(locale, normalizedRoutePath(path));
+ const emitted = canon(relPath);
+ if (canon(archiveRoute) !== emitted) return false;
+ const registryPath = tracking[slug]?.[locale];
+ if (!registryPath) return false;
+ const registry = canon(registryPath);
+ if (registry === emitted) return false;
+ const registryEnd = registry.length - 1;
+ if (registry.slice(registry.lastIndexOf('/', registryEnd - 1) + 1, registryEnd) !== slug) return false;
+ const nativePrefix = nativeJobPrefixByLocaleAndSlug.nativePrefixFor(locale, slug, tracking);
+ return nativePrefix === undefined || canon(`${nativePrefix}${slug}/`) === registry;
+}
+
 // Shared anti-doorway floor (AGENTS.md non-negotiable #4 — no thin indexed
 // content): every GSC search-landing family needs at least this many
 // matching jobs before it can emit an HTML page or sitemap entry.
@@ -941,6 +1045,16 @@ function noindexJobAliasHtml(html: string): string {
 const ACTIVE_BRIDGE_TARGET_SCRIPT_RE = /<script\b[^>]*>\s*window\.__BRIDGE_TARGET_SLUG__\s*=\s*[\s\S]*?;\s*<\/script\s*>/gi;
 const ACTIVE_BRIDGE_CANONICAL_LINK_RE = /<link\b(?=[^>]*\srel\s*=\s*(?:"canonical"|'canonical'|canonical)(?=[\s>]))[^>]*>/gi;
 
+/**
+ * Widen a head-element pattern so its removal also consumes the indentation and
+ * the line break around it. Removing only the tag leaves a whitespace-only line
+ * behind (next to JOB_BOARD_NOINDEX_TARGET), which makes a retained bridge differ
+ * from a fresh one by blank lines and invalidates previous-slug-legacy reuse.
+ */
+function withWholeLine(re: RegExp): RegExp {
+ return new RegExp(`[ \\t]*(?:${re.source})[ \\t]*(?:\\r?\\n)?`, re.flags);
+}
+
 /** Reapply the planned target metadata after cached active-bridge HTML reuse. */
 export function ensureRetainedActiveBridgeMetadata(
  html: string,
@@ -948,8 +1062,8 @@ export function ensureRetainedActiveBridgeMetadata(
  targetCanonicalHref: string,
 ): string {
  const withoutOldMetadata = String(html)
-  .replace(ACTIVE_BRIDGE_CANONICAL_LINK_RE, '')
-  .replace(ACTIVE_BRIDGE_TARGET_SCRIPT_RE, '');
+  .replace(withWholeLine(ACTIVE_BRIDGE_CANONICAL_LINK_RE), '')
+  .replace(withWholeLine(ACTIVE_BRIDGE_TARGET_SCRIPT_RE), '');
  const headClose = /<\/head\s*>/i;
  if (!headClose.test(withoutOldMetadata)) {
   throw new Error('retained active bridge HTML is missing </head>');
@@ -1482,33 +1596,55 @@ export type ActiveJobReuseFragments = {
  recentArticles: string;
 };
 
-/**
- * Return the stable ordering timestamp used by the active-job corpus.
- *
- * `crawledAt` is a liveness heartbeat: it changes when a crawler sees the
- * same listing again, but it does not change the active page's related-job
- * pool. Using it to order `validJobs` made that pool (and therefore the page
- * reuse input) move on every crawl. `datePosted` and `firstSeenAt` are the
- * durable timestamps that can decide which duplicate route wins without
- * turning a heartbeat into a content change.
- */
-export function activeJobOrderTimestamp(job: unknown): number {
- const record = job && typeof job === 'object' ? job as Record<string, unknown> : null;
- for (const value of [record?.datePosted, record?.firstSeenAt]) {
-  const timestamp = value ? new Date(String(value)).getTime() : 0;
-  if (timestamp > 0 && !Number.isNaN(timestamp)) return timestamp;
+// The durable active-job order lives in a shared module so raw-node scripts
+// (the locale slug route claims at deploy housekeeping) rank claimants exactly
+// as this renderer does. Re-exported: other plugins and tests import it here.
+export { activeJobOrderTimestamp, compareActiveJobsByStableOrder };
+
+type ActiveJobRouteDiscard = { locale: string; canton: string; count: number; sample: string[] };
+
+/** Count one active job that lost its `(canton, locale, slug)` route to another job. */
+function recordActiveJobRouteDiscard(
+ discards: Map<string, ActiveJobRouteDiscard>,
+ locale: string,
+ canton: string,
+ jobId: string,
+): void {
+ const key = `${locale}|${canton}`;
+ let entry = discards.get(key);
+ if (!entry) {
+  entry = { locale, canton, count: 0, sample: [] };
+  discards.set(key, entry);
  }
- return 0;
+ entry.count += 1;
+ if (entry.sample.length < 5) entry.sample.push(jobId);
 }
 
-export function compareActiveJobsByStableOrder(left: unknown, right: unknown): number {
- const leftTimestamp = activeJobOrderTimestamp(left);
- const rightTimestamp = activeJobOrderTimestamp(right);
- if (leftTimestamp !== rightTimestamp) return rightTimestamp - leftTimestamp;
- const leftRecord = left && typeof left === 'object' ? left as Record<string, unknown> : null;
- const rightRecord = right && typeof right === 'object' ? right as Record<string, unknown> : null;
- return String(leftRecord?.id || leftRecord?.slug || '')
-  .localeCompare(String(rightRecord?.id || rightRecord?.slug || ''));
+/**
+ * Print the discard counters per locale and section (expected: none, since the
+ * locale slug route claims run at deploy housekeeping) and, when a path is
+ * given, write them to a sidecar. Never throws and never fails the build: the
+ * gate on this counter waits for a week of observed zeros.
+ */
+function reportActiveJobRouteDiscards(
+ discards: Map<string, ActiveJobRouteDiscard>,
+ options: { sectionFor: (locale: string, canton: string) => string; sidecarPath?: string },
+): void {
+ const rows = [...discards.values()]
+  .map((entry) => ({ ...entry, section: options.sectionFor(entry.locale, entry.canton) }))
+  .sort((a, b) => a.locale.localeCompare(b.locale) || a.section.localeCompare(b.section));
+ const total = rows.reduce((sum, row) => sum + row.count, 0);
+ console.log(`[jobs-seo-pages] active-job route discards: ${total}`);
+ for (const row of rows) {
+  console.log(`[jobs-seo-pages]   ${row.locale} ${row.section}: ${row.count} (sample ${row.sample.join(', ')})`);
+ }
+ if (!options.sidecarPath) return;
+ try {
+  fs.mkdirSync(np.dirname(options.sidecarPath), { recursive: true });
+  fs.writeFileSync(options.sidecarPath, JSON.stringify({ total, rows }, null, 1));
+ } catch (error) {
+  console.warn(`[jobs-seo-pages] could not write the route discard sidecar: ${error instanceof Error ? error.message : error}`);
+ }
 }
 
 type ActiveJobHtmlRewrite = { html: string; changed: boolean };
@@ -1976,6 +2112,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  },
  async closeBundle() {
  let expiredSliceOverflow: ExpiredSliceOverflow<any> | undefined;
+ // A previous generation's ledger must never reach the job-canon map.
+ setExpiredRoutePrefixes(null);
  try {
  if (options.fastLane && (
   options.activeJobIds === undefined
@@ -2101,6 +2239,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // BUILD_LOCALE shard of one deploy reaches the same verdict for a job.
  const p1TodayMs = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
  let expiredDemandNoindexCount = 0;
+ // `<loc>` left out of sitemap-jobs-expired* by the per-language demand rule.
+ let expiredSitemapLocaleDemandDropped = 0;
+ // Rows of the expired archive (BFS-1): the `<loc>` this build's sitemap rule keeps
+ // for en/de/fr, collected where that rule decides. Each language shard collects
+ // its own language, the main build all three, from the same predicate.
+ const expiredArchiveRowsByLocale: Record<ExpiredArchiveLocale, ExpiredArchiveRow[]> = { en: [], de: [], fr: [] };
  let bridgeFullCount = 0;
  let bridgeThinCount = 0;
  let softLandingFullCount = 0;
@@ -2699,9 +2843,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  };
 
  // ── Load blog article data for cross-linking (SEO: internal links from job → article pages) ──
+ // Published article index (HTTP, fail-soft → null) for relevance-based reverse links (F6.3c).
+ const articleLinkIndex = await loadArticleLinkIndex();
  interface RecentArticle { id: string; category: string; date: string; image: string }
  let recentArticles: RecentArticle[] = [];
  const articleSlugByLocale: Record<'it' | 'en' | 'de' | 'fr', Record<string, string>> = { it: {}, en: {}, de: {}, fr: {} };
+ let articleSlugRows: Record<string, Partial<Record<'it' | 'en' | 'de' | 'fr', string>>> = {};
  const articleTitleByLocale: Record<'it' | 'en' | 'de' | 'fr', Record<string, string>> = { it: {}, en: {}, de: {}, fr: {} };
  const blogSectionByLocale: Record<'it' | 'en' | 'de' | 'fr', string> = {
  it: 'articoli-frontaliere', en: 'cross-border-articles', de: 'grenzgaenger-artikel', fr: 'articles-frontalier',
@@ -2718,19 +2865,21 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  recentArticles = parseArticleRegistryEntries(blogDataSrc)
  .filter(a => a.date !== '')
  .map(({ id, category, date, image }) => ({ id, category, date, image }))
- .sort((a, b) => b.date.localeCompare(a.date))
- .slice(0, 5);
+ .sort((a, b) => b.date.localeCompare(a.date));
+ // The five shown per locale are picked from this list below, after the
+ // articles without a page in that locale have been skipped.
  } catch (err) {
  if (!isMissingPathError(err)) throw err;
  }
  try {
  const routerBlogSrc = fs.readFileSync(np.resolve(rootDir, 'services/routerBlogData.ts'), 'utf-8');
  const registry = parseArticleUrlSlugs(routerBlogSrc, 'BLOG_SLUGS');
+ articleSlugRows = registry;
  for (const [articleId, slugs] of Object.entries(registry)) {
- articleSlugByLocale.it[articleId] = slugs.it;
- articleSlugByLocale.en[articleId] = slugs.en;
- articleSlugByLocale.de[articleId] = slugs.de;
- articleSlugByLocale.fr[articleId] = slugs.fr;
+ for (const loc of ['it', 'en', 'de', 'fr'] as const) {
+ const localeSlug = slugs[loc];
+ if (localeSlug) articleSlugByLocale[loc][articleId] = localeSlug;
+ }
  }
  } catch (err) {
  if (!isMissingPathError(err)) throw err;
@@ -2755,7 +2904,14 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
 
  const buildRecentArticlesHtml = (locale: 'it' | 'en' | 'de' | 'fr'): string => {
  if (recentArticles.length === 0) return '';
- const items = recentArticles.map(art => {
+ // Five newest articles that have a page in this locale (the locale's slug
+ // AND its body, `isArticleLocaleEmitted`): a translation not published yet is
+ // skipped, never linked through its id.
+ const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, 'frontaliere');
+ const items = recentArticles
+ .filter(art => isArticleLocaleEmitted(articleSlugRows[art.id], locale, art.id, bodyIds))
+ .slice(0, 5)
+ .map(art => {
  const slug = articleSlugByLocale[locale]?.[art.id] ?? art.id;
  const prefix = locale === 'it' ? '' : `/${locale}`;
  // Relative href: browsers and Google resolve against the page's <link rel="canonical">
@@ -2764,6 +2920,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const title = articleTitleByLocale.it[art.id] || art.id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
  return `<li class="s-86Qi7h"><a class="s-KkZ9xy" href="${href}">${esc(title)}</a></li>`;
  }).join('');
+ if (!items) return '';
  return `<section class="related s-Duf2at"><h2 class="s-F8Mkz3">${esc(recentArticlesLabel[locale])}</h2><ul class="s-QkRjp8">${items}</ul></section>`;
  };
  // Compute once per locale — this block is identical across all job pages
@@ -2780,7 +2937,31 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // template literal, by which point every closeBundle-scoped const is
  // initialized.
  const _recentArticlesHtmlCache: Partial<Record<'it' | 'en' | 'de' | 'fr', string>> = {};
- const recentArticlesHtmlFor = (locale: 'it' | 'en' | 'de' | 'fr'): string => {
+ const _relevantArticlesHtmlCache = new Map<string, string>();
+ const recentArticlesHtmlFor = (
+ locale: 'it' | 'en' | 'de' | 'fr',
+ jobCtx?: { canton?: string | null; title?: string; category?: string },
+ ): string => {
+ // F6.3c: with the published article index, pick articles relevant to THIS
+ // offer (canton, profession/sector, title keywords; fallback latest of the
+ // canton section, then frontaliere). Without the index (offline build,
+ // vitest, API down) keep the previous "latest 5" block byte for byte.
+ if (articleLinkIndex && jobCtx) {
+ const selected = selectRelevantArticles(articleLinkIndex, {
+ locale, canton: jobCtx.canton ?? null, title: jobCtx.title, category: jobCtx.category,
+ });
+ if (selected.length > 0) {
+ const key = `${locale}|${selected.map((x) => x.article.href).join('|')}`;
+ const hit = _relevantArticlesHtmlCache.get(key);
+ if (hit !== undefined) return hit;
+ const html = renderRelevantArticlesBlock(selected, recentArticlesLabel[locale], {
+ sectionClass: 'related s-Duf2at', headingClass: 's-F8Mkz3', listClass: 's-QkRjp8',
+ itemClass: 's-86Qi7h', linkClass: 's-KkZ9xy',
+ }, esc);
+ _relevantArticlesHtmlCache.set(key, html);
+ return html;
+ }
+ }
  const cached = _recentArticlesHtmlCache[locale];
  if (cached !== undefined) return cached;
  const html = buildRecentArticlesHtml(locale);
@@ -3063,6 +3244,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // with an empty/jobless sitemap instead of awaiting writes that never run.
  setActiveJobSitemapLocs(new Set());
  setJobSitemapAllowlist(new Set());
+ setEmittedJobCategoryHubLocs(null);
  resolveJobsSeoPagesFlushed();
  return;
  }
@@ -4128,6 +4310,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // risponde «la pagina e' viva?» senza scaricarla (perf-plan PR 5).
  const activeJobPagePathsForManifest = new Set<string>();
  const renderedActiveJobPaths = new Set<string>();
+ const activeJobRouteDiscards = new Map<string, ActiveJobRouteDiscard>();
  const activeJobPathOwners = buildActiveJobPathOwners(
   validJobs,
   localeList,
@@ -4201,6 +4384,11 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  }
  setActiveJobSitemapLocs(activeJobSitemapLocs);
  setJobSitemapAllowlist(new Set(jobSitemapLocOwner.keys()));
+ // Category hubs the full build emits, in every locale: the fast publisher prunes
+ // published hub URLs outside this set (cross-locale safe by construction).
+ setEmittedJobCategoryHubLocs(new Set(
+  [...collectEmittedCategoryHubPaths(validJobs, localeList, sectionByLocale).paths].map((p) => `${BASE_URL}${p}`),
+ ));
  if (options.fastLaneSitemapOnly) {
   if (activeJobIds === null || activeJobIds.size > 0) {
    throw new Error('[jobs-seo-pages] fastLaneSitemapOnly requires an empty activeJobIds batch');
@@ -4241,7 +4429,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  {
   const tiPool = selectJobBoardInventory(validJobs, 'TI');
   const tiStats = summarizeTiHubInventory(tiPool);
-  const tiRecent = [...tiPool].sort((a, b) => _jobRecency(b) - _jobRecency(a));
+  const tiRecent = [...tiPool].sort(compareHubLatestJobs);
   const tiBlocks: Record<string, string> = {};
   for (const locale of localeList) {
    const visibleIds = fastLaneVisibleIdsByLocale?.get(locale);
@@ -4261,9 +4449,30 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     stats: tiStats,
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,
     allHref: hubSlugFor('TI', locale, 'tutti'),
+    recencyHref: recencyHubPath(locale),
    });
   }
   setTiHubLatestJobsBlocks(tiBlocks);
+ }
+ // Homepage "just added" block: the jobs the site saw most recently
+ // (`firstSeenAt`), admitted only through the same active-detail registry as
+ // every other internal job link, rendered per locale and spliced into the
+ // four homepage roots by homeNewJobsPlugin. The fast lane renders a subset
+ // of the corpus and never writes the homepage: it publishes no block.
+ if (!options.fastLane && !options.fastLaneSitemapOnly) {
+  const homeBlocks: Record<string, string> = {};
+  for (const locale of localeList) {
+   homeBlocks[locale] = renderHomeNewJobsBlock({
+    locale,
+    jobs: selectHomeNewJobs({
+     jobs: validJobs,
+     hrefFor: (job) => activeCanonicalJobHref(job, locale),
+     titleFor: (job) => localizedJobDisplayTitle(job, locale),
+     baseUrl: BASE_URL,
+    }),
+   });
+  }
+  setHomeNewJobsBlocks(homeBlocks);
  }
  // Shared with the expired soft-landing sweep below: an active localized
  // path must reserve its cluster slot before any BUILD_LOCALE filter.
@@ -4689,7 +4898,14 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // collision in dist/.write-collisions.json without changing the
  // bytes on disk (Map last-add-wins inside the WriteCollector).
  const __activeJobKey = activeJobPathOwnerKey(jobCanton, locale, perLocaleSlug[locale]);
- if (activeJobPathOwners.get(__activeJobKey) !== job || renderedActiveJobPaths.has(__activeJobKey)) {
+ const __activeJobRouteOwner = activeJobPathOwners.get(__activeJobKey);
+ if (__activeJobRouteOwner !== job || renderedActiveJobPaths.has(__activeJobKey)) {
+ // A different job owns this route: this active job gets no page in this
+ // locale. Counted (and sampled) so the loss is no longer silent; the
+ // locale slug route claims at deploy housekeeping keep the count at 0.
+ if (__activeJobRouteOwner !== job) {
+  recordActiveJobRouteDiscard(activeJobRouteDiscards, locale, jobCanton, String((job as any).id || (job as any).slug || ''));
+ }
  consumeCanonicalFallbackUse(job, locale);
  recordEmit('active-job', __tActiveJob);
  continue;
@@ -4719,7 +4935,11 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // The page itself is still emitted with its own URL (breadcrumbs,
  // JobPosting, etc. describe THIS page) so existing backlinks resolve.
  const effectiveCanonicalUrl = resolveCanonicalUrl(perLocaleSlug[locale], canonicalUrl);
- const recentArticlesHtml = recentArticlesHtmlFor(locale);
+ const recentArticlesHtml = recentArticlesHtmlFor(locale, {
+  canton: jobCanton,
+  title: String(job?.titleByLocale?.[locale] || job.title || ''),
+  category: String(job.category || ''),
+ });
  // `relatedArticlesHtml` is the SAME string the template below interpolates:
  // the publish input digests exactly the bytes the page emits, so the two
  // cannot drift apart. The reuse input keeps the hreflang/employer context,
@@ -5916,6 +6136,10 @@ ${staticAnalyticsHtml}
  // collision/foreign-writer edge cases; the normal path drops the full HTML
  // cache before the marker.
  await releaseActiveHtmlCacheChunk();
+ reportActiveJobRouteDiscards(activeJobRouteDiscards, {
+  sectionFor: (locale, canton) => sharedResolveCantonSection(locale as CantonLocale, canton),
+  sidecarPath: process.env.ACTIVE_JOB_ROUTE_DISCARDS_OUT,
+ });
  if (process.env.JOBPOSTING_COVERAGE_OUT) {
   fs.mkdirSync(np.dirname(process.env.JOBPOSTING_COVERAGE_OUT), { recursive: true });
   fs.writeFileSync(process.env.JOBPOSTING_COVERAGE_OUT, JSON.stringify(activeJobPostingCoverage.sidecar()));
@@ -5954,7 +6178,17 @@ ${staticAnalyticsHtml}
     changefreq: 'weekly',
     priority: 0.6,
    }));
-   return [{ id: stableJobId(job), loc: itUrl, urlEntry, cantonSlug, variants }];
+   // sitemap-new-jobs.xml rows for this job: every language it lists in the
+   // regular sitemap, same hreflang group, `lastmod` = first seen. Empty when the
+   // job was not first seen in the last 72 hours.
+   const newJobFirstSeen = newJobFirstSeenIso(job, Date.now());
+   const newJobBlocks = newJobFirstSeen
+    ? [...urls.values()].map((loc) => ({
+     loc,
+     block: renderNewJobsSitemapEntry({ loc, alternates: [...alternates, xDefault], lastmod: newJobFirstSeen }),
+    }))
+    : [];
+   return [{ id: stableJobId(job), loc: itUrl, urlEntry, cantonSlug, variants, newJobBlocks }];
   });
   const affectedCantons = new Set<string>([
    ...activeJobsToRender.map((job) => sharedResolveJobCanton(job as { canton?: string; location?: string })),
@@ -5975,14 +6209,13 @@ ${staticAnalyticsHtml}
     const display = getCantonDisplayLabel(canton, locale);
     const cantonInventory = selectJobBoardInventory(validJobs, canton);
     const visibleIds = fastLaneVisibleIdsByLocale?.get(locale);
-    const latest = (visibleIds
-     ? filterFastLaneHubInventory(cantonInventory, visibleIds)
-     : cantonInventory)
-     .sort((a, b) => _jobRecency(b) - _jobRecency(a))
-     .slice(0, TI_HUB_LATEST_JOBS_LIMIT);
-    const linkable = latest
-     .map((job) => ({ job, href: activeCanonicalJobHref(job, locale) }))
-     .filter((item): item is { job: any; href: string } => item.href !== null);
+    const linkable = pickHubLatestJobs(
+     visibleIds
+      ? filterFastLaneHubInventory(cantonInventory, visibleIds)
+      : cantonInventory,
+     TI_HUB_LATEST_JOBS_LIMIT,
+     (job) => activeCanonicalJobHref(job, locale),
+    );
     const grid = renderCantonJobListingGrid({
      locale,
      canton,
@@ -9681,34 +9914,13 @@ ${staticAnalyticsHtml}
  let categoryPageCount = 0;
  const categorySitemapEntries: string[] = [];
  const legacyCategoryJobs = groupCategoryListingJobs(sortedForPagination);
- const categoryListingJobsByCanton = new Map<string, Map<JobCategoryKey, typeof validJobs>>();
- const emittedCategoryListingPaths = new Set<string>();
-
  // The per-canton category emitter and every category navigator must consume
  // the same de-duplicated job-board inventory. Keeping the floor and canonical
  // path in this precomputed set prevents a nav-only category alias from being
  // emitted when its listing page was skipped.
- for (const canton of SHARED_ALL_CANTON_CODES) {
-  if (canton === 'TI') continue;
-  const categoryJobs = groupCategoryListingJobs(selectJobBoardInventory(validJobs, canton));
-  categoryListingJobsByCanton.set(canton, categoryJobs);
-  for (const [catKey, catJobs] of categoryJobs) {
-   if (catJobs.length < 3) continue;
-   for (const locale of localeList) {
-    if (!shouldEmitLocale(locale)) continue;
-    emittedCategoryListingPaths.add(
-     buildJobCategoryPath(locale, sharedResolveCantonSection(locale, canton), catKey),
-    );
-   }
-  }
- }
- for (const [catKey, catJobs] of legacyCategoryJobs) {
-  if (catJobs.length < 3) continue;
-  for (const locale of localeList) {
-   if (!shouldEmitLocale(locale)) continue;
-   emittedCategoryListingPaths.add(buildJobCategoryPath(locale, sectionByLocale[locale], catKey));
-  }
- }
+ const emittedCategoryHubs = collectEmittedCategoryHubPaths(validJobs, localeList, sectionByLocale, shouldEmitLocale);
+ const categoryListingJobsByCanton = emittedCategoryHubs.jobsByCanton as unknown as Map<string, Map<JobCategoryKey, typeof validJobs>>;
+ const emittedCategoryListingPaths = emittedCategoryHubs.paths;
 
  for (const catKey of JOB_CATEGORY_KEYS) {
  const catJobs = legacyCategoryJobs.get(catKey) ?? [];
@@ -12257,6 +12469,10 @@ ${staticAnalyticsHtml}
  // registry; the final dist pass consumes it after all shards are assembled.
  // `activeJobSitemapLocs` was populated before the active emitter so the
  // same allowlist also gates every internal job-detail target.
+ // sitemap-new-jobs.xml: active jobs first seen in the last 72 h, every owned
+ // indexable language, rendered by the same loop as the regular job entries.
+ const newJobsSitemapBlocks: string[] = [];
+ const newJobsSitemapNowMs = Date.now();
  const jobSitemapHreflangGroups: Array<{
   canton: string;
   lastmod: string | undefined;
@@ -12325,6 +12541,17 @@ ${staticAnalyticsHtml}
    .filter(([l]) => l !== 'it')
    .map(([l, p]) => ({ locale: l, loc: `${BASE_URL}${p}` })),
  });
+ // Same URLs, same hreflang group, `lastmod` = when the job was first seen.
+ const newJobFirstSeen = newJobFirstSeenIso(job, newJobsSitemapNowMs);
+ if (newJobFirstSeen) {
+  const newJobAlternates = [
+   ...[...sitemapLocalePaths.entries()].map(([l, p]) => ({ hreflang: l, href: `${BASE_URL}${p}` })),
+   { hreflang: 'x-default', href: `${BASE_URL}${itPath}` },
+  ];
+  for (const [, p] of sitemapLocalePaths) {
+   newJobsSitemapBlocks.push(renderNewJobsSitemapEntry({ loc: `${BASE_URL}${p}`, alternates: newJobAlternates, lastmod: newJobFirstSeen }));
+  }
+ }
  return ` <url>\n <loc>${itUrl}</loc>\n${alternateLinks}\n${xDefault}\n${jobLastmod ? ` ${jobLastmod}\n` : ''} <changefreq>weekly</changefreq>\n <priority>0.6</priority>\n </url>`;
  }).filter((s) => s.length > 0).join('\n');
 
@@ -12547,6 +12774,14 @@ ${staticAnalyticsHtml}
    if (error?.code !== 'ENOENT') throw error;
   }
  }
+
+ // sitemap-new-jobs.xml (F4b): rewritten on every full build, removed when no
+ // job was first seen in the window so an empty urlset is never published.
+ const newJobsSitemapXml = renderNewJobsSitemap(newJobsSitemapBlocks);
+ const newJobsSitemapPath = np.join(distDir, NEW_JOBS_SITEMAP_FILE);
+ if (newJobsSitemapXml) fs.writeFileSync(newJobsSitemapPath, newJobsSitemapXml, 'utf-8');
+ else fs.rmSync(newJobsSitemapPath, { force: true });
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m ${NEW_JOBS_SITEMAP_FILE}: ${newJobsSitemapBlocks.length} <loc> for jobs first seen in the last ${NEW_JOBS_WINDOW_HOURS} h`);
 
  await syncAuthoritativeJobSitemapIndex(distDir, BASE_URL, dateStamp);
 
@@ -12876,18 +13111,17 @@ ${staticAnalyticsHtml}
      // The list and its counters use the same canton membership as the SPA,
      // including half-canton groups and the complete national inventory.
      const cantonJobsAll = selectJobBoardInventory(validJobs, entry.key);
-     const cantonJobs = [...cantonJobsAll]
-       .sort((a, b) => _jobRecency(b) - _jobRecency(a))
-       .slice(0, TI_HUB_LATEST_JOBS_LIMIT);
      const realDataJobPool = cantonJobsAll;
-     const collectionListJobs = cantonJobs;
      const collectionListTotal = cantonCount;
-     const linkableCantonJobs = cantonJobs
-       .map((job) => ({ job, href: activeCanonicalJobHref(job, entry.locale) }))
-       .filter((item): item is { job: any; href: string } => item.href !== null);
-     const linkableCollectionJobs = collectionListJobs
-       .map((job) => ({ job, href: activeCanonicalJobHref(job, entry.locale) }))
-       .filter((item): item is { job: any; href: string } => item.href !== null);
+     // Cards AND ItemList JSON-LD come from this one selection: shown-date
+     // order, linkable only, filtered BEFORE the cut to 12 (the cut used to
+     // precede the filter: 7-10 cards, and the ItemList could differ).
+     const linkableCantonJobs = pickHubLatestJobs(
+       cantonJobsAll,
+       TI_HUB_LATEST_JOBS_LIMIT,
+       (job) => activeCanonicalJobHref(job, entry.locale),
+     );
+     const linkableCollectionJobs = linkableCantonJobs;
 
      // Aggregate stats for the tile grid.
      const totalJobs = cantonCount;
@@ -12996,6 +13230,9 @@ ${staticAnalyticsHtml}
        `<a class="s-_B_R2g" href="${sectionBase}${subSlugs.all}/">${esc(subLabels.all)}</a>` +
        `<a class="s-vs4C20" href="${sectionBase}${subSlugs.sectors}/">${esc(subLabels.sectors)}</a>` +
        `<a class="s-A-Kq2m" href="${sectionBase}${subSlugs.companies}/">${esc(subLabels.companies)}</a>` +
+       // Every canton hub links the 72-hour recency hub (same anchor text and
+       // href as the Ticino hub block, one definition in recencyHubLink).
+       `<a class="s-_B_R2g" data-recency-hub-link href="${recencyHubPath(entry.locale)}">${esc(RECENCY_HUB_LINK_LABEL[entry.locale])}</a>` +
        `</nav>`;
      // P6 — aggregator landing (`/cerca-lavoro-svizzera/`) lists every
      // canton section so the link graph fans out from one root URL.
@@ -14280,6 +14517,21 @@ ${staticAnalyticsHtml}
  const legacyTiPathRecoveredByWorker = (locale: 'it' | 'en' | 'de' | 'fr', slug: string, relPath: string): boolean => {
   return nativeJobPathRecoveredByWorker(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug);
  };
+ // Expired pages whose ARCHIVE names the section (recorded identity, known
+ // non-Ticino canton) are published there even when the registry still names
+ // another section for the slug: they are not "recovered by the Worker".
+ // `expiredRouteLedger` records those pages (decided before the BUILD_LOCALE
+ // ownership filter, so every shard agrees) for the job-canon map and for the
+ // self-healing pass, which must not serve a stub at the registry path.
+ const expiredRouteLedger = new Map<string, string>();
+ setExpiredRoutePrefixes(expiredRouteLedger);
+ const expiredPathRecoveredByWorker = (
+  locale: 'it' | 'en' | 'de' | 'fr',
+  slug: string,
+  relPath: string,
+  archiveRoute: string | null,
+ ): boolean => legacyTiPathRecoveredByWorker(locale, slug, relPath)
+  && !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute);
  // NB: the hub-pagination compound keys were already `delete`d from `tracking`
  // up at the reserved-hub strip block (before the tracking write AND before this
  // expiredSlugs computation), so they are absent from BOTH `expiredSlugs` here
@@ -14998,6 +15250,18 @@ ${staticAnalyticsHtml}
  };
  const activeBridgeJobs: ActiveBridgeJob[] = validJobs.map(compactActiveBridgeJob);
 
+ // A previous slug is bridged only in the locale whose list names it, while the
+ // registry tracks it in all four under the job's canton section, so the other
+ // locales serve an "unverified job reference" stub there. Add the locales whose
+ // canton path had Search Console impressions in 90 days to the same lists the
+ // plan, the Worker map reconciliation below and the emitter read. Dormant
+ // evidence adds nothing (today's behaviour); P1 is not consulted or changed.
+ const demandPreviousSlugs = extendPreviousSlugsForDemand(activeBridgeJobs, {
+  demand: gscDemand,
+  reservedHubSlugs: RESERVED_HUB_SLUGS,
+ });
+ let demandPreviousSlugBridgesPlanned = 0;
+
  // The locale split serializes the Worker alias input before fuzzy-orphan and
  // implicit job.slug reconciliation run. Mirror the final old-slug fields into
  // that exact file now, before PR-B classification; jobCanonRedirectMapPlugin
@@ -15094,6 +15358,15 @@ ${staticAnalyticsHtml}
     return true;
    },
   });
+  for (const bridge of bridgePlan.bridgePaths) {
+   if (
+    bridge.kind === 'previousSlug'
+    && demandPreviousSlugs.addedKeys.has(
+     demandedPreviousSlugKey(bridge.sourceJobIdentifier ?? '', bridge.locale, bridge.slug),
+    )
+   ) demandPreviousSlugBridgesPlanned++;
+  }
+  demandPreviousSlugs.addedKeys.clear();
   emittedActiveJobOwnerIds.clear();
   previousSlugWinners = bridgePlan.resolvedWinners;
   winnerByPrevSlugKey = bridgePlan.multiClaimantWinnerByKey;
@@ -15185,6 +15458,10 @@ ${staticAnalyticsHtml}
   // references fall out of scope rather than mutating through a cast.
   sampleBridgePlanHeap();
  }
+ console.log(
+  `[jobs-seo-pages] previousSlug demand bridges: ${demandPreviousSlugBridgesPlanned} `
+  + `(evidence: ${gscDemand.active ? 'active' : 'dormant'}, locale entries added: ${demandPreviousSlugs.added})`,
+ );
  const activeBridgeRedirectCount = Object.values(activeBridgeRedirectCounts).reduce((sum, count) => sum + count, 0);
  const activeBridgeKeepCount = Object.values(activeBridgeKeepCounts).reduce((sum, count) => sum + count, 0);
  let reservedJobAliasDirCount = 0;
@@ -15508,6 +15785,15 @@ ${staticAnalyticsHtml}
   expiredSlugs[expiredSlugIndex] = '';
  };
 
+ // Same safety predicate the sitemap candidate set applies: a route the
+ // writer would refuse is never handed to the job-canon map.
+ const expiredRouteWritable = (relPath: string): boolean => {
+  const fullPath = withSlash(relPath);
+  return !isDistPathOverFilesystemLimits(fullPath)
+   && isSafeDistPath(fullPath)
+   && getSafeDistPageTargets(distDir, fullPath) !== null;
+ };
+
  // One path-claim set covers active job pages and the recency-ordered
  // soft-landing sweep. Multiple distinct slugs can map to the same
  // `tracking[slug][locale]` value (1349 IT / 2999 EN / 3072 DE / 3224 FR
@@ -15519,13 +15805,39 @@ ${staticAnalyticsHtml}
  // a localized URL belonging to a different live job. The registry is
  // intentionally claimed before BUILD_LOCALE filtering so every shard picks
  // the same winner, even though only one shard writes each locale's HTML.
+ // Demand evidence for the same job under another section (same locale and
+ // slug): probe candidates, and the registry keys that name those exact paths,
+ // gathered up front so the sweep stays O(1) per job. Candidates are slug
+ // variants a job can be emitted under (its key and its registry slug).
+ const demandRouteCandidates = new Set<string>();
+ let demandRouteOwners = new Map<string, Set<string>>();
+ if (gscDemand.active && gscDemand.impressedRoutePaths) {
+  for (const candidateSlug of expiredSlugs) {
+   for (const candidateLocale of localeList) {
+    const registryLeaf = demandRouteSlug(tracking[candidateSlug]?.[candidateLocale] ?? '');
+    for (const variant of registryLeaf && registryLeaf !== candidateSlug ? [candidateSlug, registryLeaf] : [candidateSlug]) {
+     for (const found of gscDemand.impressedRoutePaths(candidateLocale, variant)) {
+      demandRouteCandidates.add(demandRouteKey(candidateLocale, found));
+     }
+    }
+   }
+  }
+  demandRouteOwners = collectRegistryOwnersOfCandidates(tracking, localeList, demandRouteCandidates);
+ }
+ const isCantonJobRoutePath = (locale: string, normalizedPath: string): boolean => {
+  const segments = normalizedPath.split('/').filter(Boolean);
+  if (locale === 'it' ? segments.length !== 2 : segments.length !== 3 || segments[0] !== locale) return false;
+  const section = segments[segments.length - 2];
+  const canton = resolveCantonFromSection(locale as CantonLocale, section);
+  return canton !== null && canton !== AGGREGATE_KEY;
+ };
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSlugs.length; expiredSlugIndex++) {
  const slug = expiredSlugs[expiredSlugIndex];
  const expiredRouteOwner = expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug);
  const trackedPaths = tracking[slug];
  const routeAwarePaths = { ...trackedPaths };
  for (const locale of localeList) {
-  const routeCanton = resolveExpiredRouteCanton(expiredRouteOwner, locale, slug);
+  const routeCanton = resolveArchiveRouteCanton(expiredRouteOwner, locale, slug);
   if (routeCanton) routeAwarePaths[locale] = buildCanonicalJobDetailPath(locale, routeCanton, slug);
  }
  let paths = routeAwarePaths;
@@ -15554,6 +15866,11 @@ ${staticAnalyticsHtml}
  }
  const expiredArchiveOverflowOwned = !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
  const ejData = expiredRouteOwner;
+ // Section owned by the archive record (non-IT, recorded identity, known
+ // non-Ticino canton); see expiredArchiveRouteReplacesRegistry.
+ const __slArchiveIdentity = hasRecordedJobIdentity(ejData) || orphanGscData.get(slug)?.recordedIdentity === true;
+ const __slArchiveRoute = (routeLocale: JobSeoLocale): string | null =>
+  archiveOwnedRoutePath({ locale: routeLocale, slug, archive: ejData, identityRecorded: __slArchiveIdentity });
 
  // For orphan slugs with no ejData, extract info from the slug itself
  const slugInfo = !ejData?.title ? extractInfoFromSlug(slug) : null;
@@ -15592,8 +15909,41 @@ ${staticAnalyticsHtml}
   if (paths?.[__l]) __slDemandPaths.push(paths[__l]);
   __slDemandPaths.push(`/${localePrefix[__l]}/${sectionByLocale[__l]}/${slug}`.replace(/\/+/g, '/'));
  }
+ // Read once: the per-language sitemap decision further down needs the same
+ // value after `expiredBySlug` may have released this slug.
+ const __slExpiredAt = (expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug))?.expiredAt;
+ // The same job indexed under ANOTHER section (same locale and slug) lends its
+ // impressions too, unless another record emits that exact path. Only the set
+ // of probed paths grows: the policy and its thresholds are unchanged.
+ const __slOwnDemandPaths = new Set<string>(__slDemandPaths.map(normalizeDemandRoutePath));
+ const __slExtraDemandByLocale = expiredDemandRoutePaths({
+  locales: localeList,
+  slugForLocale: (demandLocale) => {
+   const emittedPath = (paths as Record<string, string | undefined>)[demandLocale];
+   return emittedPath ? demandRouteSlug(emittedPath) : undefined;
+  },
+  ownPaths: __slOwnDemandPaths,
+  evidence: gscDemand,
+  isJobRoutePath: (demandLocale, demandPath) => isCantonJobRoutePath(demandLocale, demandPath),
+  emittedByAnotherRecord: (demandLocale, demandPath) => {
+   const demandFull = withSlash(demandPath);
+   const demandSection = resolveCantonFromSection(demandLocale as CantonLocale, demandPath.split('/').filter(Boolean).slice(-2)[0] ?? '');
+   const demandSlug = demandRouteSlug(demandPath);
+   return pagePathClaims.has(demandLocale as JobSeoLocale, demandFull)
+    || claimedJobPaths.has(localePathClaimKey(demandFull))
+    || bridgeClaimedPaths.has(demandPath)
+    || bridgeClaimedPaths.has(demandFull)
+    || activeJobDirs.has(localePathClaimKey(demandFull))
+    || (demandSection !== null && emittedActiveJobPaths.has(activeJobPathOwnerKey(demandSection, demandLocale, demandSlug)))
+    || [...(demandRouteOwners.get(demandRouteKey(demandLocale, demandPath)) ?? [])].some((ownerKey) => ownerKey !== slug)
+    // Fail closed: a candidate the up-front scan did not look at cannot be proven free.
+    || !demandRouteCandidates.has(demandRouteKey(demandLocale, demandPath));
+  },
+ });
+ const __slP1DemandPaths = __slDemandPaths.slice();
+ for (const __l of localeList) __slP1DemandPaths.push(...(__slExtraDemandByLocale[__l] ?? []));
  const expiredDemandIndexable = isExpiredJobDemandIndexable(
-  { expiredAt: (expiredBySlug.get(slug) ?? expiredSliceOverflow.get(slug))?.expiredAt, paths: __slDemandPaths },
+  { expiredAt: __slExpiredAt, paths: __slP1DemandPaths },
   gscDemand,
   p1TodayMs,
  );
@@ -15614,7 +15964,8 @@ ${staticAnalyticsHtml}
   (candidateLocale) => {
    const candidatePath = paths[candidateLocale];
    if (!candidatePath || !expiredClusterClaim.unclaimedLocales.has(candidateLocale)) return false;
-   if (bridgeClaimedPaths.has(candidatePath) || legacyTiPathRecoveredByWorker(candidateLocale, slug, candidatePath)) return false;
+   if (bridgeClaimedPaths.has(candidatePath)
+       || expiredPathRecoveredByWorker(candidateLocale, slug, candidatePath, __slArchiveRoute(candidateLocale))) return false;
    const candidatePathKey = candidatePath.replace(/^\/+|\/+$/g, '');
    if (pagePathClaims.has(candidateLocale, candidatePath)
        || (shouldEmitLocale(candidateLocale) && activeJobDirs.has(candidatePathKey))) return false;
@@ -15678,6 +16029,37 @@ ${staticAnalyticsHtml}
  // the canton display name varies by locale (e.g. GR → "Grigioni" it,
  // "Graubünden" de/en, "Grisons" fr) — resolved per-locale in the loop below.
 
+ // Search Console paths of ONE language for the per-language sitemap rule.
+ // Shared by the F4 decision further down and by the archive anchor below so
+ // the two read the same evidence.
+ const __slSitemapDemandPathsFor = (locale: typeof localeList[number]): string[] => {
+  const ownPaths: string[] = [];
+  if (paths?.[locale]) ownPaths.push(paths[locale]);
+  ownPaths.push(`/${localePrefix[locale]}/${sectionByLocale[locale]}/${slug}`.replace(/\/+/g, '/'));
+  // Same widening as the P1 verdict above: the sitemap never lists a language
+  // whose page P1 would noindex.
+  ownPaths.push(...(__slExtraDemandByLocale[locale] ?? []));
+  return ownPaths;
+ };
+ // BFS-1: a language shard (no IT) lists a job in its archive only when the
+ // main build lists it in `sitemap-jobs-expired-*`, and that group decision is
+ // anchored on the IT page (content floor + robots). The shard therefore also
+ // renders the IT body, decision-only (no shell, no write), for the jobs whose
+ // language the sitemap rule keeps; every other job costs nothing.
+ const archiveItAnchorNeeded = !shouldEmitLocale('it')
+  && hasRealTitle
+  && expiredDemandIndexable
+  && expiredSitemapCandidateLocales.has('it')
+  && EXPIRED_ARCHIVE_LOCALES.some((archiveLocale) => shouldEmitLocale(archiveLocale)
+   && expiredSitemapCandidateLocales.has(archiveLocale)
+   && expiredJobSitemapLocales(
+    { expiredAt: __slExpiredAt },
+    new Set([archiveLocale]),
+    __slSitemapDemandPathsFor,
+    gscDemand,
+    p1TodayMs,
+   ).has(archiveLocale));
+
  for (const locale of localeList) {
  const relPath = paths[locale];
  if (!relPath) continue;
@@ -15686,7 +16068,7 @@ ${staticAnalyticsHtml}
  // the old path: it would shadow the Worker redirect and create a duplicate
  // canonical surface. The same guard is applied in the self-healing pass
  // below, which otherwise could recreate this page after the expired phase.
- if (legacyTiPathRecoveredByWorker(locale, slug, relPath)) continue;
+ if (expiredPathRecoveredByWorker(locale, slug, relPath, __slArchiveRoute(locale))) continue;
  // Preserve a compact archive payload for locale-variant bridge paths. The
  // normal previous-slug phase will replace this with the active job's full
  // content when it has a readable canonical page; this snapshot is the
@@ -15743,6 +16125,14 @@ ${staticAnalyticsHtml}
  // reserve the same winner for a colliding tracking path, even though only
  // one shard writes that locale's HTML.
  claimedJobPaths.claim(__slPathKey);
+ // The page is emitted at the archive's section while the registry still names
+ // another one: hand the section to the job-canon map (`expired-route`), so the
+ // registry path (404 at the origin, no stub) is 301ed here by the Worker.
+ // Decided here, before the shard filter, like the claim itself.
+ if (expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale))
+     && expiredRouteWritable(relPath)) {
+  expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));
+ }
  // Per-locale shard build (BUILD_LOCALE): sibling pages are not written here.
  // The IT sitemap still needs each sibling's exact content-floor/noindex
  // verdict, so an IT build renders only the sibling's static body for that
@@ -15755,7 +16145,9 @@ ${staticAnalyticsHtml}
   && hasRealTitle
   && expiredDemandIndexable
   && itBodyWordCount >= MIN_INDEXABLE_WORDS;
- if (!localeOwned && !decideSiblingIndexability) continue;
+ // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
+ const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
+ if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
  const __tExpiredSoftLanding = startTimer();
  const __tEjpTitle = phaseTimer();
  const selfUrl = `${BASE_URL}${withSlash(relPath)}`;
@@ -16540,20 +16932,56 @@ ${staticAnalyticsHtml}
  // alternates. `unclaimedLocales` is captured BEFORE this cluster claims its
  // own paths, so an active path (or an earlier expired winner) can never leak
  // back into an expired `<loc>` after the render loop mutates claimedJobPaths.
- const expiredSitemapLocales = indexableLocalePageSet(
+ const expiredIndexableSitemapLocales = indexableLocalePageSet(
   localeList,
   (locale) => expiredIndexableLocales.has(locale),
  );
- const lastmod = renderSitemapLastmod(ejData?.expiredAt);
- appendExpiredSitemapEntries(
-  buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
-   eligibleLocales: expiredSitemapLocales,
-   emitAlternates: expiredClusterHasHreflang,
-   hrefFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
-   locFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
-   lastmod,
-  }),
+ // Sitemap membership only (HTML, robots, hreflang and publication stay as
+ // P1 decided): a language is listed while the job is inside the 7-day sitemap
+ // window (P1 keeps its own 30-day indexability window) or that language's own
+ // URL has Search Console demand. Dormant evidence or
+ // an unknown `expiredAt` keep every indexable language.
+ const expiredSitemapLocales = expiredJobSitemapLocales(
+  { expiredAt: __slExpiredAt },
+  expiredIndexableSitemapLocales,
+  __slSitemapDemandPathsFor,
+  gscDemand,
+  p1TodayMs,
  );
+ // BFS-1: the archive lists exactly the non-IT languages this block writes a
+ // `<loc>` for (same membership as buildExpiredSitemapClusterEntries below).
+ for (const archiveLocale of expiredSitemapClusterLocales(paths, expiredClusterClaim, expiredSitemapLocales)) {
+  if (archiveLocale === 'it' || (!shouldEmitLocale(archiveLocale) && !shouldEmitLocale('it'))) continue;
+  const archiveRowPath = withSlash(paths[archiveLocale] ?? '');
+  expiredArchiveRowsByLocale[archiveLocale].push({
+   path: archiveRowPath,
+   title: stripLiteralMarkdownFromTitle(String(recordedTitleForLocale(archiveLocale) || recordedJobTitle || slug)),
+   company: jobCompany,
+   location: jobLocation,
+   canton: jobCanton === AGGREGATE_KEY ? '' : expiredArchiveCantonKey(jobCanton),
+   expiredAt: String(__slExpiredAt ?? ''),
+  });
+ }
+ // A language shard runs this block only for the archive anchor: the expired
+ // sitemap stays the main build's, exactly as before (no shard ever wrote one).
+ if (shouldEmitLocale('it')) {
+  for (const locale of expiredIndexableSitemapLocales) {
+   // Count only `<loc>` that buildExpiredSitemapClusterEntries would have written.
+   if (!expiredSitemapLocales.has(locale) && paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) {
+    expiredSitemapLocaleDemandDropped++;
+   }
+  }
+  const lastmod = renderSitemapLastmod(ejData?.expiredAt);
+  appendExpiredSitemapEntries(
+   buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
+    eligibleLocales: expiredSitemapLocales,
+    emitAlternates: expiredClusterHasHreflang,
+    hrefFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
+    locFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
+    lastmod,
+   }),
+  );
+ }
  }
  releaseExpiredSweepSlug(slug, expiredSlugIndex);
  // Bound the WriteCollector background-flush backlog INSIDE this
@@ -16606,10 +17034,14 @@ ${staticAnalyticsHtml}
  // eligible entries: the cleanup above may have removed stale shards, so the
  // index must drop their references on an empty incremental build as well.
  patchExpiredSitemapIndex(dateStamp);
+ // BFS-1: hand the archive rows over once the sweep is complete. A fast lane
+ // never runs the sweep, so it publishes nothing (consumers then emit nothing).
+ if (!options.fastLane && !options.fastLaneSitemapOnly) setExpiredArchiveRows(expiredArchiveRowsByLocale);
 
  if (expiredCount > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Generated ${expiredCount} soft-landing pages for ${expiredSlugs.length} expired jobs`);
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m P1 expired-job demand gate ${gscDemand.active ? 'active' : 'DORMANT'}: ${expiredDemandNoindexCount} job(s) noindex,follow (expired > 30 d, no GSC impression in 90 d)`);
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} <loc> left out (expired > ${EXPIRED_JOB_SITEMAP_GRACE_DAYS} d, no GSC impression on that language's own URL); pages unchanged`);
  // Backpressure between expired-soft-landing (~150k pages) and the
  // next big emit (previousSlugs full-content ~65k pages).
  await collector.awaitDrainSlot(2);
@@ -16727,7 +17159,7 @@ ${staticAnalyticsHtml}
  // not let a job bridge occupy `/azienda-*` and produce a page without the
  // company-hub canonical contract (issue #2976).
  if (isCompanyHubNamespaceSlug(foreignSlug, baseLocale)) continue;
- const routeCanton = resolveExpiredRouteCanton(ej, baseLocale, foreignSlug);
+ const routeCanton = resolveArchiveRouteCanton(ej, baseLocale, foreignSlug);
  const trackedPath = routeCanton
   ? buildCanonicalJobDetailPath(baseLocale, routeCanton, foreignSlug)
   : `${localePrefix[baseLocale]}/${sectionByLocale[baseLocale]}/${foreignSlug}`.replace(/\/+/g, '/');
@@ -17826,6 +18258,12 @@ ${staticAnalyticsHtml}
  // the legacy-TI URL with a redirect. Recreating a 200 tombstone here would
  // make the result depend on phase ordering.
  if (legacyTiPathRecoveredByWorker(locale, slug, relPath)) continue;
+ // The archive publishes this slug in another section (expired phase,
+ // `expiredRouteLedger`): this registry path must 404 at the origin so the
+ // job-canon `expired-route` prefix lets the Worker 301 it to the real page.
+ // A stub here would answer 200 and shadow that redirect.
+ const __archiveRoutePrefix = expiredRouteLedger.get(expiredRouteLedgerKey(locale, slug));
+ if (__archiveRoutePrefix !== undefined && __archiveRoutePrefix !== expiredRoutePrefix(relPath)) continue;
  // Per-locale shard build (BUILD_LOCALE): the self-healing tombstone is
  // written under this locale's prefix, so skip it for locales this shard
  // doesn't own (Fase 1c, same class as the bridge loops above). No-op in the

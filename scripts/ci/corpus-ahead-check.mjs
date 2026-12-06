@@ -119,10 +119,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-export const CORPUS_REPO = process.env.CORPUS_REPO || 'nanakokyobashi-rgb/frontaliere-articles';
+export const CORPUS_REPO = process.env.CORPUS_REPO || CORPUS_FULL_NAME;
 export const CORPUS_REF = process.env.CORPUS_REF || 'main';
 const DEFAULT_CORPUS_AHEAD_FETCH_TIMEOUT_MS = 15_000;
 const MAX_CORPUS_AHEAD_FETCH_TIMEOUT_MS = 120_000;

@@ -16,6 +16,7 @@ import { staticScriptsPlugin } from './build-plugins/staticScriptsPlugin';
 import { versionedCdnAssetsPlugin } from './build-plugins/versionedCdnAssetsPlugin';
 import { metaPixelBaseCodePlugin } from './build-plugins/metaPixelBaseCodePlugin';
 import { assetIntegrityManifestPlugin } from './build-plugins/shared/assetIntegrity';
+import { esbuildModuleMapOverrides } from './build-plugins/shared/esbuildModuleMaps';
 import { asyncCssPlugin } from './build-plugins/asyncCssPlugin';
 import { minifyCriticalIndexCssPlugin } from './build-plugins/minifyCriticalIndexCss';
 import { minifySeoStaticCssPlugin } from './build-plugins/minifySeoStaticCss';
@@ -27,6 +28,7 @@ import { withBuildStopAfter } from './build-plugins/buildStopAfterPlugin';
 import { withBuildAbortOnError } from './build-plugins/shared/buildAbortOnError';
 import jobOgImagesPlugin from './build-plugins/jobOgImagesPlugin';
 import { jobRecencyPagesPlugin } from './build-plugins/jobRecencyPagesPlugin';
+import { expiredArchiveIndexPlugin } from './build-plugins/expiredArchiveIndexPlugin';
 import { jobSectorPagesPlugin } from './build-plugins/jobSectorPagesPlugin';
 import { orphanQueryLandingPlugin } from './build-plugins/orphanQueryLandingPlugin';
 import { relatedSearchClustersPlugin } from './build-plugins/relatedSearchClustersPlugin';
@@ -117,6 +119,7 @@ import { salaryProfessionCantonLinksPlugin } from './build-plugins/salaryProfess
 import { salaryHubIndexLinkPlugin } from './build-plugins/salaryHubIndexLinkPlugin';
 import { sectorHubLinksPlugin } from './build-plugins/sectorHubLinksPlugin';
 import { tiHubLatestJobsPlugin } from './build-plugins/tiHubLatestJobsPlugin';
+import { homeNewJobsPlugin } from './build-plugins/homeNewJobsPlugin';
 import { autoSectorHubPagesPlugin } from './build-plugins/autoSectorHubPagesPlugin';
 import { comparisonsHubPlugin } from './build-plugins/comparisonsHubPlugin';
 import { comparisonsHubLinksPlugin } from './build-plugins/comparisonsHubLinksPlugin';
@@ -159,7 +162,7 @@ const __dirname = path.dirname(__filename);
 /* ================================================================
  * Vite configuration
  * ================================================================ */
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
  // Read env inside the callback so tests/callers that mutate FAST_BUILD
  // after importing this module still see the current value.
  const isFastBuild = !!process.env.FAST_BUILD;
@@ -248,6 +251,10 @@ export default defineConfig(({ mode }) => {
  // archived-listing card for historical URLs.
  ...(process.env.SKIP_JOB_OG_IMAGES !== '1' ? [jobOgImagesPlugin()] : []),
  jobRecencyPagesPlugin(__dirname),
+ // Expired-jobs archive (BFS-1): index + canton x month pages that give the
+ // `sitemap-jobs-expired-*` URLs an internal path (depth 4 from `/`). Awaits
+ // jobsSeoPagesFlushed (the rows are collected there), so it stays AFTER it.
+ expiredArchiveIndexPlugin(__dirname),
  jobSectorPagesPlugin(__dirname),
  autoSectorHubPagesPlugin(__dirname),
  fuelDailyPagesPlugin(__dirname),
@@ -583,6 +590,12 @@ export default defineConfig(({ mode }) => {
  // staticPagesFlushed + jobsSeoPagesFlushed; registered before the sequential
  // postWalkCoordinator so the patch lands before the shared HTML walk.
  tiHubLatestJobsPlugin(__dirname),
+ // Homepage "just added" block — splice the 10 most recently seen active jobs
+ // (firstSeenAt, registry-checked) into `#homepage-discovery` of the four
+ // homepage roots. Awaits staticPagesFlushed + jobsSeoPagesFlushed; emits
+ // nothing without a producer block (FAST_BUILD). Registered before the
+ // postWalkCoordinator for the same reason as tiHubLatestJobsPlugin.
+ homeNewJobsPlugin(__dirname),
  llmsTxtPlugin(__dirname),
  webpPlugin(__dirname),
  pdfWhitepapersPlugin(__dirname),
@@ -667,6 +680,9 @@ export default defineConfig(({ mode }) => {
  },
  }
  : {}),
+ // Drop the per-module esbuild maps that `build.sourcemap: false` still leaves
+ // in Rollup's graph (measurement in the helper).
+ ...esbuildModuleMapOverrides(command, process.env.PUBLIC_SOURCEMAPS === '1'),
  server: {
  port: 3000,
  host: '0.0.0.0',
@@ -915,6 +931,10 @@ export default defineConfig(({ mode }) => {
  // public URL. Still a standalone chunk either way — it is dynamic-only, imported
  // by seoService just for `blog-*` keys.
  if (id === RESOLVED_SEO_BLOG_SHARD_INDEX_ID) return 'seo-blog-shard-index';
+ // Official AFC withholding tariff (~136 KB raw, ~37 KB gzip): only reached from
+ // calculationService and the calculators, never from the entry graph. A named
+ // lazy chunk keeps it out of every chunk that merely shares the engine.
+ if (id.includes('/data/withholding-tax/')) return 'withholding-tariff-ti';
  // Vendor chunks for node_modules
  if (id.includes('node_modules')) {
  // Keep React core separate so it's not pulled into vendor-charts by recharts

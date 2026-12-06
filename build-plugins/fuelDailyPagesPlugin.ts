@@ -53,6 +53,14 @@ import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { WriteCollector } from './batchWrite';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
+import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
+import {
+  createLowYieldSitemapRule,
+  lowYieldSitemapEvidenceFrom,
+  lowYieldSitemapNowMs,
+  type LowYieldSitemapRule,
+} from './shared/lowYieldSitemapPolicy';
+import { writeLowYieldLeftOutReceipts } from './shared/lowYieldLeftOutReceipt';
 import {
   FUEL_DAILY_LOCALES,
   FUEL_SITEMAP_FILES,
@@ -81,6 +89,8 @@ import {
   type ItalianCityEntry,
 } from './fuelDailyData';
 import { assignItalianStationSlugs } from '../scripts/lib/fuel-italian-station-routes.mjs';
+import { LEGACY_FUEL_SECTIONS } from '../scripts/lib/fuel-station-aliases.mjs';
+import { FUEL_ITALY_SLUG, FUEL_SECTION_SLUG } from './shared/fuelRouteSlugs.mjs';
 import { generateRelatedLinksBlock, JOB_LISTING_ROOT, renderAboveFoldJobCta } from './shared/relatedLinks';
 import {
   generateFuelIndexPages,
@@ -208,6 +218,31 @@ const FUEL_BRIDGE_COPY: Record<FuelDailyLocale, { title: string; description: st
     ctaLabel: 'Voir les statistiques des prix du carburant',
   },
 };
+
+/**
+ * Known legacy URLs of an Italian fuel page (city page or per-station page), for
+ * the low-yield sitemap rule (impressions on them keep the current URL listed).
+ * The source is the repo's own retired-section table (`LEGACY_FUEL_SECTIONS`,
+ * the one the legacy-station redirects resolve through): each retired section
+ * slug served one locale and one fuel, so the page
+ * `<prefix>/<section>/<italy>/<city>/<today>/` (or
+ * `<prefix>/<section>/<italy>/<city>/<stations>/<station>/`) of that locale and
+ * fuel used to live under it, which is the 4-segment shape `resolveFuelStation`
+ * resolves. Empty for a path that is not under the Italy segment or whose
+ * locale and fuel have no retired section.
+ */
+export function legacyItalianFuelPaths(currentPath: string): string[] {
+  const out: string[] = [];
+  for (const [legacySection, { locale, fuel }] of LEGACY_FUEL_SECTIONS as Map<string, { locale: FuelDailyLocale; fuel: FuelType }>) {
+    const prefix = locale === 'it' ? '' : `/${locale}`;
+    const head = `${prefix}/${FUEL_SECTION_SLUG[locale][fuel]}/${FUEL_ITALY_SLUG[locale]}/`;
+    if (currentPath.startsWith(head)) out.push(`${prefix}/${legacySection}/${currentPath.slice(`${prefix}/${FUEL_SECTION_SLUG[locale][fuel]}/`.length)}`);
+  }
+  return out;
+}
+
+/** Name kept from F8, where only the city pages used it. */
+export const legacyItalianCityFuelPaths = legacyItalianFuelPaths;
 
 export function renderFuelBelowFloorBridge(
   path: string,
@@ -3653,6 +3688,33 @@ function collectItalianCityStations(
   return out;
 }
 
+/**
+ * The single decision "is this Italian city page emitted for this fuel?":
+ * the city has at least one station with a real price for that fuel. The
+ * page generator and the sitemap both read it, so a city without diesel
+ * (MIMIT reports no Gasolio there) is never advertised under the diesel
+ * section.
+ */
+export function isItalianCityFuelPageEmitted(
+  dataset: FuelPricesDataset,
+  entry: ItalianCityEntry,
+  fuel: FuelType,
+): boolean {
+  return collectItalianCityStations(dataset, entry, fuel).length > 0;
+}
+
+/** Every Italian city page path the dataset emits, across locales and fuels. */
+export function listEmittedItalianCityFuelPaths(dataset: FuelPricesDataset): Set<string> {
+  const paths = new Set<string>();
+  for (const entry of buildItalianCityEntries(dataset)) {
+    for (const fuel of FUEL_TYPES) {
+      if (!isItalianCityFuelPageEmitted(dataset, entry, fuel)) continue;
+      for (const locale of FUEL_DAILY_LOCALES) paths.add(buildFuelItalianCityPath(locale, fuel, entry.slug));
+    }
+  }
+  return paths;
+}
+
 interface ItalianCityCopy {
   h1: (fuelLabel: string, city: string) => string;
   intro: (fuelLabel: string, city: string, minPrice: string) => string;
@@ -4536,8 +4598,8 @@ export function generateFuelItalianCityPages(opts: {
 
   for (const entry of buildItalianCityEntries(dataset)) {
     for (const fuel of FUEL_TYPES) {
+      if (!isItalianCityFuelPageEmitted(dataset, entry, fuel)) continue; // no station data for this fuel
       const stations = collectItalianCityStations(dataset, entry, fuel);
-      if (stations.length === 0) continue; // skip if no station data for this fuel
       const cityContexts = contextsByCityByFuel.get(fuel)?.get(entry.slug) ?? [];
       const itMin = stations.reduce<number | null>((min, s) => {
         const p = typeof s.priceEur === 'number' ? s.priceEur : null;
@@ -6132,6 +6194,7 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
       }
 
       const italianCitySitemapPaths: string[] = [];
+      const emittedItalianCityFuelPaths = listEmittedItalianCityFuelPaths(dataset);
       let italianCityPagesWritten = 0;
       for (const [path, html] of Object.entries(italianCityPages)) {
         const words = countHtmlBodyWords(html);
@@ -6146,7 +6209,9 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
         const outDir = np.join(distDir, path.replace(/^\/+/, ''));
         assertFuelSitemapCanonical(path, html, 'italian-city');
         collector.add(np.join(outDir, 'index.html'), html);
-        italianCitySitemapPaths.push(path);
+        // Same predicate as the generator: only a city with priced stations
+        // for this fuel is advertised.
+        if (emittedItalianCityFuelPaths.has(path)) italianCitySitemapPaths.push(path);
         italianCityPagesWritten++;
       }
 
@@ -6253,7 +6318,19 @@ export function fuelDailyPagesPlugin(rootDir: string): Plugin {
       // of `dist/sitemap.xml` is needed here.
       // The day of the data each page shows: never the build day, which would
       // relabel a carried-over MIMIT snapshot as fresh. No known day, no tag.
-      const writeSitemap = (paths: string[], filename: string, changefreq: string): void => {
+      const writeSitemap = (
+        pathsIn: string[],
+        filename: string,
+        changefreq: string,
+        // Low-yield family (F8, F8c): keep a URL in this sitemap only with a
+        // 90-day GSC impression or a first listing < 30 days ago. The page, its
+        // links and the index pages above are built from the UNFILTERED path
+        // list, and a station that lost its price is a noindex,follow bridge
+        // that never reaches this list (so it never reaches the rule).
+        lowYieldRule?: LowYieldSitemapRule,
+      ): void => {
+        const paths = lowYieldRule ? pathsIn.filter((p) => lowYieldRule.keeps([p, ...legacyItalianFuelPaths(p)])) : pathsIn;
+        if (lowYieldRule) console.log(`\x1b[36m[fuel-daily-pages]\x1b[0m ${lowYieldRule.summary()}`);
         if (paths.length === 0) return;
         try {
           const urlEntries = paths
@@ -6285,8 +6362,26 @@ ${urlEntries}
       ] = FUEL_SITEMAP_FILES;
       writeSitemap(sitemapPaths, fuelDailySitemapFile, 'daily');
       writeSitemap(stationSitemapPaths, fuelStationsSitemapFile, 'daily');
-      writeSitemap(italianCitySitemapPaths, fuelItalianCitiesSitemapFile, 'daily');
-      writeSitemap(italianStationSitemapPaths, fuelItalianStationsSitemapFile, 'daily');
+      const lowYieldFuelEvidence = lowYieldSitemapEvidenceFrom(
+        getTrafficEvidenceFilter(rootDir),
+        lowYieldSitemapNowMs(BUILD_DATE_STAMP),
+      );
+      writeSitemap(
+        italianCitySitemapPaths,
+        fuelItalianCitiesSitemapFile,
+        'daily',
+        createLowYieldSitemapRule('fuel-italian-cities', lowYieldFuelEvidence),
+      );
+      // F8c: Italian station pages. SITEMAP MEMBERSHIP ONLY: every station page
+      // is still written above (index, same links) and still listed in the
+      // browse indexes. A station without a price is a noindex,follow bridge
+      // (generateFuelItalianStationAvailabilityBridges), which is not in
+      // `italianStationSitemapPaths` and is covered by the bridge evidence.
+      const italianStationRule = createLowYieldSitemapRule('fuel-italian-stations', lowYieldFuelEvidence);
+      writeSitemap(italianStationSitemapPaths, fuelItalianStationsSitemapFile, 'daily', italianStationRule);
+      // Receipt of the rule's `left-out` decisions for the coverage ratchet
+      // (all four languages, written even when the rule left nothing out).
+      writeLowYieldLeftOutReceipts({ distDir, family: 'fuel-italian-stations', leftOutPaths: italianStationRule.leftOutPaths });
       writeSitemap(indexSitemapPaths, fuelIndexesSitemapFile, 'daily');
       resolveFuelDailyPagesFlushed();
 

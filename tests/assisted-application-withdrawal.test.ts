@@ -92,6 +92,7 @@ describe('candidate withdrawal and slot release', () => {
     })).resolves.toMatchObject({ state: 'withdrawn', slotReleased: false });
     expect(store.read(singlePath)).toMatchObject({
       submissionStatus: 'withdrawn', automationState: 'withdrawn', withdrawalReason: 'La posizione non mi interessa più',
+      withdrawnAt: now, candidateWithdrawalRequestedAt: now,
     });
     expect(store.read(singlePath).conciergeSlotReleasedAt).toBeUndefined();
     const eventPath = store.list(`${singlePath}/events/`)[0];

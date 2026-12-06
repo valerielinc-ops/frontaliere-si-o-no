@@ -12,6 +12,42 @@ import { GITHUB_WORKFLOW_DISPATCH_API_VERSION } from '../../functions/src/github
 
 export { canonicalJson, digestDocument, isCrawlerGenerationToken };
 
+function sourceProjection(slice) {
+  if (!slice || typeof slice !== 'object' || !Array.isArray(slice.jobs)) return null;
+  if (slice.jobs.some((job) => !job || typeof job !== 'object' || Array.isArray(job))) return null;
+  return {
+    ...slice,
+    jobs: slice.jobs.map(({
+      titleByLocale,
+      descriptionByLocale,
+      needsRetranslation,
+      previousSlugs,
+      previousSlugsByLocale,
+      ...job
+    }) => {
+      const sourceLang = String(job.sourceLang || 'it').trim().toLowerCase() || 'it';
+      const titleLang = String(job.titleSourceLang || sourceLang).trim().toLowerCase() || sourceLang;
+      return [job, titleByLocale?.[sourceLang] ?? null, titleByLocale?.[titleLang] ?? null,
+        descriptionByLocale?.[sourceLang] ?? null];
+    }),
+  };
+}
+
+export function crawlerSourceBlobMatches(readBlob, actualOid, slice) {
+  const expectedOid = slice.blobOid;
+  if (slice.state === 'absent') return actualOid === null && expectedOid === null;
+  if (!actualOid || !expectedOid) return false;
+  if (actualOid === expectedOid) return true;
+  try {
+    const expected = sourceProjection(JSON.parse(readBlob(expectedOid)));
+    const actual = sourceProjection(JSON.parse(readBlob(actualOid)));
+    return expected !== null && actual !== null && canonicalJson(expected) === canonicalJson(actual);
+  } catch (error) {
+    if (error instanceof SyntaxError) return false;
+    throw error;
+  }
+}
+
 // Runtime validation accepts the exact generated group set; keep this
 // compatibility bound aligned with the checked-in workflow roster.
 export const GROUP_IDS = createCrawlerGroupIds(25);
@@ -49,7 +85,7 @@ export const CRAWLER_GENERATION_NONTERMINAL_RUN_STATUSES = Object.freeze([
 
 export const SITE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
 export const SITE_MAIN_REF = 'refs/heads/main';
-export const CALLER_REPOSITORY = 'nanakokyobashi-rgb/frontaliere-articles';
+export const CALLER_REPOSITORY = 'consolatoliechtenstein-art/frontaliere-articles';
 export const CRAWLER_GENERATION_GITHUB_API_VERSION = GITHUB_WORKFLOW_DISPATCH_API_VERSION;
 export const CRAWLER_GENERATION_DISPATCH_REF_PREFIX = 'crawler-generation-shadow-';
 // Derive the per-group cap from the aggregate 1 MiB limit so adding a group

@@ -159,19 +159,18 @@ describe('SBB secondary-source degraded contract (#6970)', () => {
     ).sbbJobs;
     expect(jobs.find((job) => job.url === LOGIN_URL)).not.toHaveProperty('crawlerMissStreak');
 
-    for (const expectedMissStreak of [1, 2]) {
-      jobs = mergeSbbJobsWithDiscoveryState(
-        jobs,
-        [makeAemJob()],
-        { loginDegraded: false },
-      ).sbbJobs;
-      expect(jobs.find((job) => job.url === LOGIN_URL)?.crawlerMissStreak).toBe(expectedMissStreak);
-    }
+    const t0 = Date.parse('2026-12-10T21:00:00Z');
+    jobs = mergeSbbJobsWithDiscoveryState(
+      jobs,
+      [makeAemJob()],
+      { loginDegraded: false, nowMs: t0 },
+    ).sbbJobs;
+    expect(jobs.find((job) => job.url === LOGIN_URL)?.crawlerMissStreak).toBe(1);
 
     jobs = mergeSbbJobsWithDiscoveryState(
       jobs,
       [makeAemJob()],
-      { loginDegraded: false },
+      { loginDegraded: false, nowMs: t0 + 24 * 3_600_000 },
     ).sbbJobs;
     expect(jobs.some((job) => job.url === LOGIN_URL)).toBe(false);
   });
@@ -192,11 +191,13 @@ describe('SBB secondary-source degraded contract (#6970)', () => {
     });
 
     let healthyJobs = existing;
-    for (let run = 0; run < 3; run += 1) {
+    // One grace miss, then the second confirmed miss retires it.
+    const t0 = Date.parse('2026-12-10T21:00:00Z');
+    for (let run = 0; run < 2; run += 1) {
       healthyJobs = mergeSbbJobsWithDiscoveryState(
         healthyJobs,
         [makeAemJob()],
-        { loginDegraded: false },
+        { loginDegraded: false, nowMs: t0 + run * 24 * 3_600_000 },
       ).sbbJobs;
     }
     expect(healthyJobs.some((job) => job.url === LOGIN_URL)).toBe(false);

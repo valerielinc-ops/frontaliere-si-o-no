@@ -88,7 +88,7 @@ import { hardenJobsWithStructuredSalary } from './lib/structured-salary.mjs';
 import { normalizeDescriptionBullets, cleanCrawlerArtifacts, restoreExistingSlugIdentity } from './lib/crawler-template.mjs';
 import { reconcileDuplicateIdJobs } from './reconcile-duplicate-stable-id-jobs.mjs';
 import { repairJobMojibakeInPlace } from './lib/repair-mojibake.mjs';
-import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl } from './lib/dedicated-crawler-common.mjs';
+import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog } from './lib/dedicated-crawler-common.mjs';
 import { inferAnyCanton, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, swissCityFromLocationField, rescueSwissCityFromText, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
 import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
@@ -117,7 +117,7 @@ import {
 import { carryForwardFirstSeenAt } from './lib/first-seen-history.mjs';
 import { loadSourceHostOwnership, dropForeignOwnedVacancies } from './lib/crawler-source-hosts.mjs';
 import { compareExpiredAt } from './lib/compare-expired-at.mjs';
-import { createSinglePostingProof, holdsEveryRoute, mergeGhostRoutes } from './lib/ghost-route-transfer.mjs';
+import { createPostingProof, holdsEveryRoute, mergeGhostRoutes, postingMetadataKey } from './lib/ghost-route-transfer.mjs';
 import { detailDropSummaryFields } from './lib/crawler-detail-drop.mjs';
 import { stampCodeCommit } from './lib/checkout-code-commit.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
@@ -1769,6 +1769,11 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
   } = options;
   const hasRequestedHousekeepingProof = Array.isArray(requestedHousekeepingProof)
     && requestedHousekeepingProof.length > 0;
+  const definitiveProofJobs = hasRequestedHousekeepingProof
+    ? requestedHousekeepingProof
+      .filter((entry) => entry?.definitive === true && entry.job?.slug)
+      .map((entry) => entry.job)
+    : [];
   try {
     writeJobsCrawlerSlice(crawlerKey, jobs, {
       ...writeOptions,
@@ -1777,8 +1782,9 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
         : {}),
       // The verified wrapper archives the evidence itself. Keep the single
       // archive call at that decision boundary instead of archiving once
-      // before and once after the retry write.
-      skipRetiredArchive: hasRequestedHousekeepingProof,
+      // before and once after the retry write. The writer still archives every
+      // removal the proof does not name.
+      callerArchivedJobs: definitiveProofJobs,
       // This wrapper owns the evidence decision. Do not file a parser-health
       // issue until the deterministic housekeeping proof/source probe says
       // whether the shrink is real; a proven quarantine is an accepted write,
@@ -1786,12 +1792,7 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
       deferShrinkGuardIssue: true,
     });
     if (hasRequestedHousekeepingProof) {
-      const archived = archiveRemovedJobsToSlice(
-        requestedHousekeepingProof
-          .filter((entry) => entry?.definitive === true && entry.job?.slug)
-          .map((entry) => entry.job),
-        crawlerKey,
-      );
+      const archived = archiveRemovedJobsToSlice(definitiveProofJobs, crawlerKey);
       if (archived > 0) {
         console.warn(`  📦 Archived ${archived} housekeeping job(s) → data/jobs/expired/by-crawler/${crawlerKey}.json (soft-landing pages preserved).`);
       }
@@ -1915,7 +1916,8 @@ export async function writeJobsCrawlerSliceVerified(crawlerKey, jobs, options = 
     // moves a record's slug to a deterministic alias, so a by-slug merge would miss
     // it and mint a second record. This call passes no `activeJobs`, so a route a
     // still-active posting has taken over is judged from the slice itself: the
-    // record's own routes and aliases, or another record's.
+    // record's own routes or another record's. Otherwise the route is merged back
+    // and the assembly repair moves it to the alias the record already holds.
     const archived = archiveRemovedJobsToSlice(verdict.disappearedJobs, crawlerKey);
     if (archived > 0) {
       console.warn(`  📦 Archived ${archived} expired job(s) → data/jobs/expired/by-crawler/${crawlerKey}.json (soft-landing pages preserved).`);
@@ -2941,8 +2943,10 @@ export function isNearDuplicateLocalizedTitle(candidate, source) {
  *   a deliberate thin-source quarantine. Internal callers only; unproven
  *   removals remain blocked by the byte guard.
  * @param {boolean} [options.skipRetiredArchive] - Internal: the verified
- *   wrapper already archived the measured removals at its evidence boundary;
- *   prevents the retry write from duplicating that archive call.
+ *   wrapper already archived ALL the measured removals at its evidence
+ *   boundary; prevents the retry write from duplicating that archive call.
+ * @param {object[]} [options.callerArchivedJobs] - Internal: the removals the
+ *   caller archives itself right after this write; the writer archives the rest.
  */
 /**
  * The description as writeJobsCrawlerSlice stores it: artifact clean-up, then
@@ -2977,34 +2981,30 @@ function hasArchivedTitle(entry) {
   return nonblank(entry?.title) || Object.values(entry?.titleByLocale || {}).some(nonblank);
 }
 
-/** Every route slug a row answers on: current slugs, plus history when asked. */
-function sliceRowRouteSlugs(job, { withHistory = false } = {}) {
-  const routes = [];
-  const add = (value) => {
-    if (typeof value === 'string' && value.trim()) routes.push(value.trim());
-  };
-  add(job?.slug);
-  if (job?.slugByLocale && typeof job.slugByLocale === 'object') {
-    for (const value of Object.values(job.slugByLocale)) add(value);
-  }
-  if (withHistory) {
-    if (Array.isArray(job?.previousSlugs)) job.previousSlugs.forEach(add);
-    if (job?.previousSlugsByLocale && typeof job.previousSlugsByLocale === 'object') {
-      for (const values of Object.values(job.previousSlugsByLocale)) {
-        if (Array.isArray(values)) values.forEach(add);
-      }
-    }
+/** Every locale route (current and history) the rows answer on. */
+function routeKeysOf(rows) {
+  const routes = new Set();
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') continue;
+    for (const route of localeRouteKeys(row)) routes.add(route);
   }
   return routes;
 }
 
+/** Whether `job` answers on a locale route that is not in `heldRoutes`. */
+function hasUnheldRoute(job, heldRoutes) {
+  return [...localeRouteKeys(job)].some((route) => !heldRoutes.has(route));
+}
+
 /**
  * Rows of the previous run that a slice write retires: no written row carries
- * their identity (`resolveJobDiffKey`) and none answers on one of their routes
- * (current slugs of the retired row against current + previous slugs of the
- * written rows), and they were not handed to another crawler key. A renamed
- * posting keeps its id or its old slug in `previousSlugs`, so it is not
- * retired; a collapsed duplicate carries its slugs over, so it is not either.
+ * their identity (`resolveJobDiffKey`) and at least one of their locale routes
+ * (current + previous slugs) is answered neither by a written row nor by a row
+ * handed to another crawler key. A renamed posting keeps its id, and a
+ * collapsed duplicate carries all its routes over, so neither is retired.
+ * Sharing ONE slug with a live row is not enough: store chains reuse a generic
+ * slug across dozens of postings, and the other routes of the dropped one would
+ * be lost (Denner, wave 10df597a2d5 of 2026-11-28).
  *
  * @param {object[]|null} priorJobs  The slice of the previous run.
  * @param {object[]} writtenJobs      The rows this write persisted.
@@ -3013,19 +3013,16 @@ function sliceRowRouteSlugs(job, { withHistory = false } = {}) {
  */
 export function retiredSliceRows(priorJobs, writtenJobs, handedOverJobs = []) {
   if (!Array.isArray(priorJobs) || priorJobs.length === 0) return [];
-  const liveKeys = new Set();
-  const liveRoutes = new Set();
-  for (const job of [...(Array.isArray(writtenJobs) ? writtenJobs : []), ...(handedOverJobs || [])]) {
-    if (!job || typeof job !== 'object') continue;
-    const key = resolveJobDiffKey(job);
-    if (key) liveKeys.add(key);
-    for (const route of sliceRowRouteSlugs(job, { withHistory: true })) liveRoutes.add(route);
-  }
+  const liveRows = [...(Array.isArray(writtenJobs) ? writtenJobs : []), ...(handedOverJobs || [])];
+  const liveKeys = new Set(
+    liveRows.filter((job) => job && typeof job === 'object').map(resolveJobDiffKey).filter(Boolean),
+  );
+  const liveRoutes = routeKeysOf(liveRows);
   return priorJobs.filter((job) => {
     if (!job || typeof job !== 'object' || !job.slug) return false;
     const key = resolveJobDiffKey(job);
     if (key && liveKeys.has(key)) return false;
-    return !sliceRowRouteSlugs(job).some((route) => liveRoutes.has(route));
+    return hasUnheldRoute(job, liveRoutes);
   });
 }
 
@@ -3035,14 +3032,17 @@ export function retiredSliceRows(priorJobs, writtenJobs, handedOverJobs = []) {
  * whole run, and the slice itself is already written. A failure is logged
  * with its cause so the missing archive records stay visible.
  */
-function archiveRetiredSliceRows(crawlerKey, priorJobs, writtenJobs, handedOverJobs) {
-  const retired = retiredSliceRows(priorJobs, writtenJobs, handedOverJobs);
+function archiveRetiredSliceRows(crawlerKey, priorJobs, writtenJobs, handedOverJobs, callerArchivedKeys) {
+  const retired = retiredSliceRows(priorJobs, writtenJobs, handedOverJobs)
+    .filter((job) => !callerArchivedKeys.has(shrinkJobKey(job)));
   if (retired.length === 0) return 0;
   try {
-    // A slug the archive already holds with a title was archived by the
-    // caller's own step (template pipeline, housekeeping, corroborated shrink)
-    // or by a previous write of this run: rewriting it would only move its
-    // expiredAt forward (same rule as archiveFilteredJobsToSlices).
+    // A slug the archive already holds with a title, with every route of the
+    // row held by the archive or by a live row, was archived by the caller's own
+    // step (template pipeline, housekeeping, corroborated shrink) or by a
+    // previous write of this run: rewriting it would only move its expiredAt
+    // forward. The slug alone proves nothing: a posting revived and dropped
+    // again meets its older record, which lacks the routes gained since.
     // Read through readJsonFile (#18272) and fail closed: an archive that
     // exists but cannot be read must not reach archiveRemovedJobsToSlice,
     // whose own reader starts from `[]` on a parse error and would rewrite
@@ -3055,7 +3055,10 @@ function archiveRetiredSliceRows(crawlerKey, priorJobs, writtenJobs, handedOverJ
         .filter((entry) => entry?.slug && hasArchivedTitle(entry))
         .map((entry) => entry.slug),
     );
-    const missing = retired.filter((job) => !archivedWithTitle.has(job.slug));
+    const heldRoutes = routeKeysOf([...existingArchive, ...writtenJobs, ...(handedOverJobs || [])]);
+    const missing = retired.filter(
+      (job) => !archivedWithTitle.has(job.slug) || hasUnheldRoute(job, heldRoutes),
+    );
     if (missing.length === 0) return 0;
     const archived = archiveRemovedJobsToSlice(missing, crawlerKey, { activeJobs: writtenJobs });
     console.log(
@@ -3288,6 +3291,14 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     console.log(`  🔤 Encoding normalize: repaired ${writeTimeMojibakeRepairs} malformed job text field(s)`);
   }
 
+  // offensive_repair (K7): a translated title/slug that introduces an offensive
+  // term the employer's title lacks goes back to the source language before the
+  // slice is persisted; the old slug stays as a 301.
+  const sliceOffensive = repairOffensiveJobsInPlace(hardened.jobs);
+  if (sliceOffensive.records > 0) {
+    console.log(`  🛡️  offensive_repair: ${sliceOffensive.records} records, ${sliceOffensive.slugs} slugs (${crawlerKey})`);
+  }
+
   // ── Truncated "St" locality heal (issue #1158) ────────────────────────
   // A bare "St"/"St." addressLocality is a textContent artifact (e.g.
   // "St. Moritz" split on the period). It must never reach the committed
@@ -3453,6 +3464,20 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   }
   if (deadlineResolvedAfterFirstSeen > 0) {
     console.log(`  🗓️ JobPosting deadline resolved after firstSeenAt backfill: ${deadlineResolvedAfterFirstSeen}`);
+  }
+
+  // ── Final-state duplicate collapse (opt-in, #20424) ────────────────────
+  // A runner that collapses reposts before this writer sees records whose
+  // address, description and first-seen date are not final: this funnel then
+  // resolves the street, normalizes the body and carries firstSeenAt forward.
+  // Measured 2026-11-28: 22 Coop groups (same title, store and body under two
+  // UUIDs) stayed published because the runner-side pass ran first. The hook
+  // runs here, on the exact records that will be persisted; the dropped rows
+  // reach the retired-row archive below and their routes were already moved to
+  // the keeper by the hook, so no indexed URL answers 404.
+  if (typeof options.collapseRepublishedJobs === 'function') {
+    const collapsedKept = options.collapseRepublishedJobs(hardened.jobs);
+    if (Array.isArray(collapsedKept)) hardened.jobs = collapsedKept;
   }
 
   // ── prev-slug safety net (FRO-prev-slug-attribution, 2026-05-20) ───────
@@ -3651,9 +3676,18 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
     ? removedJobsForArchive(existingSlice.jobs, mergedJobs)
     : [];
   assertRemovedJobsArchivable(removedJobs, crawlerKey);
+  // Removals the caller archives itself (housekeeping proof). Only those: every
+  // other row this write retires is still archived here.
+  const callerArchivedKeys = new Set((options.callerArchivedJobs || []).map(shrinkJobKey));
+  // `finalJobs` is the payload written below, so a route carried onto an active
+  // twin of a removed row (same posting, new slug) is persisted with it.
   const archived = options.skipRetiredArchive
     ? 0
-    : archiveRemovedJobsToSlice(removedJobs, crawlerKey);
+    : archiveRemovedJobsToSlice(
+      removedJobs.filter((job) => !callerArchivedKeys.has(shrinkJobKey(job))),
+      crawlerKey,
+      { liveJobs: finalJobs, retainedLive: [] },
+    );
   if (archived > 0) {
     console.log(
       `  📦 Retired archive guard: archived ${archived} removed job(s) `
@@ -3734,7 +3768,9 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // reached data/jobs/expired/by-crawler. The archive merges by slug, so the
   // callers that already archived see an idempotent write.
   if (!options.skipRetiredArchive) {
-    archiveRetiredSliceRows(crawlerKey, priorJobs, currentEntry.slice.jobs, ownershipHandedOver);
+    archiveRetiredSliceRows(
+      crawlerKey, priorJobs, currentEntry.slice.jobs, ownershipHandedOver, callerArchivedKeys,
+    );
   }
   const hardeningSuffix = hardened.updated > 0 ? `, salary hardened ${hardened.updated}` : '';
   console.log(`📂 Wrote jobs slice: data/jobs/by-crawler/${crawlerKey}.json (${finalJobs.length} jobs${hardeningSuffix})`);
@@ -3918,6 +3954,16 @@ async function assembleJobs({ projectionOnly = false } = {}) {
   }
   if (assembledApplyUrlBackfilled > 0) {
     console.log(`  🔗 Assembly handoff normalize: applyUrl backfilled ${assembledApplyUrlBackfilled}`);
+  }
+
+  // offensive_repair (K7): repair the assembled copy as well, so a deploy fixes
+  // already-published records before the next crawl of their slice. Claims span
+  // every slice so a repaired slug never takes another posting's route.
+  {
+    const offensiveClaims = buildLocaleSlugClaims(slices.flatMap((slice) => slice.jobs));
+    for (const slice of slices) {
+      for (const job of slice.jobs) repairOffensiveJobLocales(job, { claims: offensiveClaims });
+    }
   }
 
   // Collect the set of crawlerKeys that have been migrated
@@ -4476,8 +4522,12 @@ function assembleSummaries() {
  * for an already-clean slice so callers can keep their existing flow unchanged.
  */
 export function normalizeAndPersistExpiredSlice(slicePath, entries, options = {}) {
+  // offensive_repair (K7) applies to archived records too: their soft-landing
+  // pages and `sitemap-jobs-expired-*` URLs come from these slugs.
+  const offensive = repairOffensiveJobsInPlace(entries);
   const normalized = normalizeExpiredAtEntries(entries, options)
-    + entries.reduce((count, job) => count + repairJobTranslationSemanticsInPlace(job), 0);
+    + entries.reduce((count, job) => count + repairJobTranslationSemanticsInPlace(job), 0)
+    + offensive.records;
   const routeResult = collapseDuplicateRouteEntries(entries, {
     source: `${options.source || 'assemble-expired-slice'}/route-repair`,
     // This is the publication boundary: keep an ambiguous record separate,
@@ -4494,6 +4544,44 @@ export function normalizeAndPersistExpiredSlice(slicePath, entries, options = {}
   // source slice if the process is interrupted during persistence.
   if (repaired > 0) writeJson(slicePath, entries);
   return repaired;
+}
+
+/**
+ * offensive_repair (K7) for the persisted expired slices, on their own.
+ *
+ * A cache HIT restores only the assembled aggregates; the repair that a full
+ * run persists into `data/jobs/expired/by-crawler/*.json` is NOT in the cache,
+ * and the deploy ships those slices (prepared snapshot) to the soft-landing
+ * pages and `sitemap-jobs-expired-*`. Without this pass an offensive slug of an
+ * archived record stays published for as long as the cache keeps hitting. Same
+ * pure repair, same per-slice claims as `normalizeAndPersistExpiredSlice`, so
+ * the result equals what the full run persisted. Idempotent; a clean slice is
+ * not rewritten.
+ *
+ * @returns {{ slices: number, records: number, slugs: number, titles: number }}
+ */
+export function repairOffensiveExpiredSlices({ sliceDir = EXPIRED_SLICES_DIR } = {}) {
+  const total = { slices: 0, records: 0, slugs: 0, titles: 0 };
+  for (const slicePath of listSliceFiles(sliceDir)) {
+    const entries = readJson(slicePath, null);
+    // The full run refuses a malformed expired slice; a skip here would hide
+    // an unrepaired one.
+    if (!Array.isArray(entries)) {
+      throw new Error(`offensive_repair: expired slice ${path.basename(slicePath)} is unreadable or not an array`);
+    }
+    const repaired = repairOffensiveJobsInPlace(entries);
+    if (repaired.records === 0) continue;
+    try {
+      writeJson(slicePath, entries);
+    } catch (err) {
+      throw new Error(`offensive_repair: cannot persist expired slice ${path.basename(slicePath)}: ${err?.message || err}`, { cause: err });
+    }
+    total.slices += 1;
+    total.records += repaired.records;
+    total.slugs += repaired.slugs;
+    total.titles += repaired.titles;
+  }
+  return total;
 }
 
 /**
@@ -4755,6 +4843,15 @@ export function persistExpiredArchive(entries, {
 
 /* ── Auto slug-history tracking ────────────────────────────────────── */
 
+/** Flat previous slugs of `job` that no supported locale bucket claims. */
+function flatOnlyPreviousSlugs(job) {
+  const bucketed = new Set(LOCALES.flatMap((locale) => (
+    job?.previousSlugsByLocale?.[locale] || []
+  )));
+  return new Set((job?.previousSlugs || [])
+    .filter((slug) => typeof slug === 'string' && slug && !bucketed.has(slug)));
+}
+
 /**
  * Compare the just-assembled active jobs against the PRIOR snapshot of
  * `data/jobs.json` (captured before assembly began). For each job whose
@@ -4833,9 +4930,11 @@ export function trackSlugHistoryDrift(priorJobs, activeJobs) {
     // Also carry forward any previousSlugs from the prior entry that aren't
     // already on the current entry (defensive: keeps the history monotonically
     // growing even if a crawler slice rewrites the record from scratch).
+    const priorFlatOnly = flatOnlyPreviousSlugs(prior);
     for (const s of (prior.previousSlugs || [])) {
       const sStr = String(s || '');
-      if (!sStr || knownNew.has(sStr)) continue;
+      // A flat-only entry is restored after both passes, in its own form.
+      if (!sStr || knownNew.has(sStr) || priorFlatOnly.has(sStr)) continue;
       addPreviousSlugForLocale(job, 'it', sStr, DEFAULT_PREV_SLUG_CAP, 'trackSlugHistoryDrift/carry-forward-flat');
       knownNew.add(sStr);
       mergedSlugs++;
@@ -4860,6 +4959,22 @@ export function trackSlugHistoryDrift(priorJobs, activeJobs) {
           driftedThisJob = true;
         }
       }
+    }
+
+    // The prior flat-only entries were served under all four locales. Bucketing
+    // one (here, or earlier in this run) narrows it to that locale: 42 EOC jobs
+    // had their flat history trimmed by the runner on 2026-11-28 and restored
+    // into the Italian bucket, and en/de URLs left the site.
+    for (const s of priorFlatOnly) {
+      const served = localeRouteKeys(job);
+      const narrowed = LOCALES.some((locale) => (
+        !served.has(`${locale}:${s}`) && !isSelfCanonicalPreviousSlug(job, locale, s)
+      ));
+      if (!narrowed) continue;
+      restoreFlatOnlyRoute(job, s, 'trackSlugHistoryDrift/carry-forward-flat');
+      if (!knownNew.has(s)) mergedSlugs++;
+      knownNew.add(s);
+      driftedThisJob = true;
     }
 
     if (driftedThisJob) driftCount++;
@@ -4905,7 +5020,6 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     return { cleanedExpired: expiredJobs || [], ghostCount: 0, mergedSlugs: 0, retainedGhostCount: 0 };
   }
 
-  const jobTclKey = (job) => `${(job.title || '').toLowerCase().trim()}||${(job.company || '').toLowerCase().trim()}||${(job.location || '').toLowerCase().trim()}`;
   const hasEqualNonEmptyLocaleSlug = (left, right) => {
     const leftSlugs = left?.slugByLocale;
     const rightSlugs = right?.slugByLocale;
@@ -4947,7 +5061,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
   // fields are a candidate set, never identity proof by themselves.
   const activeByTCL = new Map();
   for (const j of activeJobs) {
-    const key = jobTclKey(j);
+    const key = postingMetadataKey(j);
     const candidates = activeByTCL.get(key) || [];
     candidates.push(j);
     activeByTCL.set(key, candidates);
@@ -4977,7 +5091,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
   const ghostIds = new Set();
   const ghostEvidenceById = new Map();
   let mergedSlugs = 0;
-  const isSameSinglePosting = createSinglePostingProof(activeJobs, expiredJobs, jobTclKey);
+  const postingProof = createPostingProof(activeJobs, expiredJobs);
 
   for (const ej of expiredJobs) {
     const localeSlugs = ej.slugByLocale ? Object.values(ej.slugByLocale) : [];
@@ -4988,7 +5102,7 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
     const expSlugs = localeSlugs.some((slug) => typeof slug === 'string' && slug.trim())
       ? localeSlugs
       : [ej.slug];
-    const key = jobTclKey(ej);
+    const key = postingMetadataKey(ej);
     const candidates = activeByTCL.get(key) || [];
     if (candidates.length === 0) continue;
 
@@ -5066,9 +5180,16 @@ export function reconcileGhostExpired(activeJobs, expiredJobs, { sliceDir = EXPI
       overlapJob: proofOverlapSlug ? overlapJob : null,
     });
 
-    // Per-locale history moves only when both records declare, for themselves,
-    // the same single posting. Nothing is evicted to make room.
-    mergedSlugs += mergeGhostRoutes(match, ej, { proven: isSameSinglePosting(ej, match) });
+    // The match above may rest on merge history, a raw id or a URL key that
+    // drops the fragment: enough to find a candidate, not to give it routes.
+    // Routes move only on identities each record declares for itself (or when
+    // neither declares any); per-locale history also needs a single-posting
+    // token. Otherwise the record keeps its routes. Nothing is evicted.
+    const mayMoveRoutes = postingProof.sameDeclaredPosting(ej, match)
+      || (stablePostingIdentities(ej).size === 0 && stablePostingIdentities(match).size === 0);
+    if (mayMoveRoutes) {
+      mergedSlugs += mergeGhostRoutes(match, ej, { proven: postingProof.sameSinglePosting(ej, match) });
+    }
   }
 
   // Ghost reconciliation runs after the active assembly's normal ownership
@@ -5265,6 +5386,7 @@ async function persistQualityScoresToFirestore(summaries) {
 
 export async function assembleJobsDataset({ withStats = false, withSummaries = true, withExpired = true, projectionOnly = false } = {}) {
   const finishDatasetTiming = startPipelinePhase('jobs-dataset', 'dataset orchestration');
+  resetOffensiveRepairStats();
   // A projection is read-only with respect to both active and expired source
   // slices. Keep the API safe even when a programmatic caller omits the CLI's
   // implicit `withExpired: false` normalization.
@@ -5352,6 +5474,18 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       }
       const dt = ((Date.now() - t0) / 1000).toFixed(2);
       console.log(`✅ assemble-jobs cache HIT (key=${cacheKey.slice(0, 12)}..., restored ${restorePairs.length} files in ${dt}s)`);
+      // K7c: the aggregates are repaired, the expired slices of this checkout
+      // are not (the cache does not carry them): repair them before the deploy
+      // snapshot packs `data/`. Then the same line the full run prints.
+      // No try/catch on purpose: a slice that cannot be repaired or written
+      // must stop the deploy, not ship the offensive slug it still carries.
+      if (withExpired) {
+        const onHit = repairOffensiveExpiredSlices();
+        if (onHit.records > 0) {
+          console.log(`  🛡️  offensive_repair (cache hit, expired slices): ${onHit.records} records, ${onHit.slugs} slugs in ${onHit.slices} slices`);
+        }
+      }
+      console.log(`  🛡️  ${formatOffensiveRepairLog({ records: manifest.offensiveRepair?.records ?? 0, slugs: manifest.offensiveRepair?.slugs ?? 0 })} (from the cache manifest)`);
       finishRestoreTiming();
       finishDatasetTiming();
       return;
@@ -5751,6 +5885,8 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
       withExpired,
       projectionOnly,
       snapshotFiles,
+      // Totals of this run's offensive_repair, so a cache HIT can print them.
+      offensiveRepair: (({ records, slugs }) => ({ records, slugs }))(getOffensiveRepairStats()),
       snapshotAt: new Date().toISOString(),
       fileCount: snapshotFiles.length,
     }, null, 2));
@@ -5786,6 +5922,9 @@ export async function assembleJobsDataset({ withStats = false, withSummaries = t
     finishSnapshotTiming('failure');
   }
 
+  // K7: one line with the totals of every offensive_repair pass of this run
+  // (slice writes, aggregate, expired slices). 0 is the healthy value.
+  console.log(`  🛡️  ${formatOffensiveRepairLog(getOffensiveRepairStats())}`);
   console.log('✅ Assembly complete.');
   finishSnapshotTiming();
   finishDatasetTiming();

@@ -74,6 +74,17 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Check corpus account pause
+        id: corpus_pause
+        run: |
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          echo "CORPUS_REPOSITORY=$(node scripts/lib/corpus-identity.mjs fullName)" >> "$GITHUB_ENV"
+          echo "CORPUS_OWNER=$(node scripts/lib/corpus-identity.mjs owner)" >> "$GITHUB_ENV"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Corpus reads/routing/gates are skipped; site triage remains active.'
+          fi
+
       # Collect-batch (zero-Claude, deterministico). Produce la lista FINALE di PR da
       # triagiare:
       #  - schedule → finestra = lookback FISSO di MAX_WINDOW_HOURS (48h),
@@ -117,6 +128,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           # Dispatch input reaches the Node entrypoint as DATA, never as script text.
           INPUT_PR_NUMBER: ${{ github.event.inputs.pr_number }}
         run: |
@@ -171,7 +183,13 @@ jobs:
       - name: Load cross-repo follow-up credentials
         if: steps.collect.outputs.batch_count != '0' && steps.collect.outputs.batch_count != ''
         continue-on-error: true
-        run: node scripts/load-rc-env.mjs
+        run: |
+          node scripts/load-rc-env.mjs
+          node scripts/ci/export-corpus-github-pat.mjs --optional
+
+      - name: Clear corpus token while calls are paused
+        if: steps.collect.outputs.batch_count != '0' && steps.collect.outputs.batch_count != '' && steps.corpus_pause.outputs.paused == 'true'
+        run: echo 'CORPUS_GITHUB_PAT=' >> "$GITHUB_ENV"
 
       # Il bridge host-side scrive issue/commenti nel repo sito; il PAT RC resta
       # il fallback operativo, mentre il bridge corpus rimane separato sotto.
@@ -288,6 +306,7 @@ jobs:
           TRIAGE_DAILY_KEY: ${{ steps.collect.outputs.daily_key }}
           REPO: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
         with:
           codex_auth_json: ${{ secrets.CODEX_AUTH_JSON }}
           # Token effimero limitato ai permessi del job; non è un PAT statico.
@@ -295,10 +314,8 @@ jobs:
           # Il bridge site-side può creare/editare issue e commenti: App/PAT
           # soltanto, con guardia fail-closed prima del modello.
           codex_github_token: ${{ env.APP_TOKEN || env.GITHUB_PAT }}
-          # The corpus PAT is a separate host-side bridge scope. It is never
-          # included in the Codex child environment and is accepted only for
-          # nanakokyobashi-rgb/frontaliere-articles issue operations.
-          codex_corpus_github_token: ${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}
+          # Separate host-side corpus bridge token; never enters the Codex environment.
+          codex_corpus_github_token: ${{ steps.corpus_pause.outputs.paused != 'true' && (env.CORPUS_GITHUB_PAT || env.GITHUB_PAT) || '' }}
           # Il merge che alimenta questo workflow può arrivare da automation interna:
           # i token host-side restano limitati ai permessi del job e ai bridge espliciti.
           # max-turns DINAMICO = min(26 + 8*batch_count, 240), floor 26: il cap cresce
@@ -363,7 +380,7 @@ jobs:
             - **Risolvi il repository PRIMA di creare qualunque issue.** Il repo della PR
               sorgente NON decide il repo dell'issue: lo decide il primo file realmente
               modificabile indicato dall'item. Usa questa mappa fissa:
-              - `nanakokyobashi-rgb/frontaliere-articles`: `generator/**`,
+              - `${{ env.CORPUS_REPOSITORY }}`: `generator/**`,
                 `generator/tests/**`, `generator/scripts/**`, `content/**`,
                 `data/blog-articles/**`, `data/article-source-urls.json`,
                 `data/batch-faq-progress.json` e i workflow del corpus che generano/pubblicano articoli
@@ -381,8 +398,8 @@ jobs:
               `## Candidate bullets` (manifest di mirror): `repo` → `Target repository`, `targetPath` → `Target file`,
               anche se il path ha un altro nome o manca qui. `repo: unknown` → conia
               nel repository della PR con la nota `route-unverified`.
-              Per Nanako usa SEMPRE `gh` con il repository esplicito:
-              `gh issue create --repo nanakokyobashi-rgb/frontaliere-articles ...`.
+              Per il corpus usa SEMPRE `gh` con il repository esplicito:
+              `gh issue create --repo ${{ env.CORPUS_REPOSITORY }} ...`.
               Nel processo Codex non cercare né interpolare `GITHUB_PAT` o `GH_TOKEN`:
               il token resta nel bridge host-side della action e il wrapper `gh` lo
               seleziona per il repository corpus. Se il bridge risponde che il
@@ -450,9 +467,10 @@ jobs:
           # verifica deve poter leggere entrambi (bucketRepoToken sceglie il
           # token per repository).
           FOLLOWUP_SITE_REPO: valerielinc-ops/frontaliere-si-o-no
-          FOLLOWUP_CORPUS_REPO: nanakokyobashi-rgb/frontaliere-articles
-          GITHUB_PAT_NANAKO: ${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}
+          FOLLOWUP_CORPUS_REPO: ${{ env.CORPUS_REPOSITORY }}
+          CORPUS_GITHUB_PAT: ${{ steps.corpus_pause.outputs.paused != 'true' && (env.CORPUS_GITHUB_PAT || env.GITHUB_PAT) || '' }}
           GITHUB_PAT: ${{ env.GITHUB_PAT }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
         run: |
           set -uo pipefail
           complete=false
@@ -566,8 +584,9 @@ jobs:
           # (FOLLOWUP.md § Routing cross-repository) con `Sources: PR #N` di
           # frontaliere-articles: senza questo repository gemello il recovery
           # storico non li risolveva mai e i daily restavano `collecting`.
-          GATE_ALT_PR_REPO: nanakokyobashi-rgb/frontaliere-articles
-          GATE_ALT_PR_TOKEN: ${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}
+          GATE_ALT_PR_REPO: ${{ env.CORPUS_REPOSITORY }}
+          GATE_ALT_PR_TOKEN: ${{ steps.corpus_pause.outputs.paused != 'true' && (env.CORPUS_GITHUB_PAT || env.GITHUB_PAT) || '' }}
+          CORPUS_ACCOUNT_PAUSED: ${{ steps.corpus_pause.outputs.paused }}
           BATCH_PRS: ${{ steps.collect.outputs.batch_prs }}
           TRIAGE_DAILY_KEY: ${{ steps.collect.outputs.daily_key }}
           COLLECTION_OK: ${{ steps.collect.outputs.collection_ok }}
@@ -578,11 +597,11 @@ jobs:
       # sito. Il gate deve quindi leggere/scrivere le issue su Nanako ma commentare la
       # PR sorgente qui: `GATE_PR_REPO` separa i due repository nel gate.
       - name: Gate sul conio — corpus (zero-agent)
-        if: always()
+        if: always() && steps.corpus_pause.outputs.paused != 'true'
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ env.GITHUB_PAT_NANAKO || env.GITHUB_PAT }}
-          GH_REPO: nanakokyobashi-rgb/frontaliere-articles
+          GH_TOKEN: ${{ env.CORPUS_GITHUB_PAT }}
+          GH_REPO: ${{ env.CORPUS_REPOSITORY }}
           GATE_PR_REPO: ${{ github.repository }}
           BATCH_PRS: ${{ steps.collect.outputs.batch_prs }}
           TRIAGE_DAILY_KEY: ${{ steps.collect.outputs.daily_key }}
@@ -590,7 +609,7 @@ jobs:
           TRIAGE_COMPLETE: ${{ steps.triage_complete.outputs.triage_complete }}
         run: |
           if [ -z "${GH_TOKEN:-}" ]; then
-            echo "::warning::Gate sul conio corpus saltato: GITHUB_PAT_NANAKO/GITHUB_PAT assente; issue lasciate intatte."
+            echo "::warning::Corpus repository temporarily unavailable; corpus calls are paused. Corpus gate skipped because its token is empty; issues remain untouched."
             exit 0
           fi
           node scripts/ci/gate-minted-followups.mjs

@@ -11,9 +11,13 @@ on:
       FIREBASE_SERVICE_ACCOUNT_JSON:
         required: false
 
+# `id-token: write` lets a caller without the Firebase secret (the corpus account) log in to
+# Remote Config with workload identity; the caller must grant it too, a called workflow
+# cannot raise the permissions it is given.
 permissions:
   contents: read
   issues: write
+  id-token: write
 
 jobs:
   housekeeping:
@@ -34,6 +38,9 @@ jobs:
     env:
       HOUSEKEEPING_LANE: ${{ inputs.lane }}
       JOBS_SKIP_LOCALE_HARDENING: '1'
+      # A caller that passes FIREBASE_SERVICE_ACCOUNT_JSON keeps the service-account path;
+      # one that does not (the corpus account has no such secret) uses workload identity.
+      HAS_FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON != '' }}
     steps:
       # The corpus calls this workflow at a pinned SHA, but the code it runs is
       # the site's `main`. A sparse path list written in this YAML therefore
@@ -112,9 +119,23 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
+      - name: Authenticate to Firebase Remote Config (workload identity)
+        id: corpus_remote_config_auth
+        if: env.HAS_FIREBASE_SA != 'true'
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/corpus-github-actions/providers/github
+          service_account: corpus-actions-ci@frontaliere-ticino.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/firebase.remoteconfig
+          create_credentials_file: false
+          export_environment_variables: false
+
       - name: Load production environment
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          REMOTE_CONFIG_ACCESS_TOKEN: ${{ steps.corpus_remote_config_auth.outputs.access_token }}
+          REMOTE_CONFIG_PROJECT_ID: frontaliere-ticino
         run: |
           if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
             printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/frontaliere-sa.json"

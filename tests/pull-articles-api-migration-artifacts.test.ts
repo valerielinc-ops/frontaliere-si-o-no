@@ -448,6 +448,8 @@ function makeCheckout(opts: {
   currentBlogSitemap?: string;
   articleIndexExclusions?: Array<{ section: 'frontaliere' | 'svizzera'; id: string }>;
   localBlogSlugs?: Record<string, Record<string, string>>;
+  /** Body files present in the checkout: article id -> locales. */
+  localBlogBodies?: Record<string, string[]>;
   sharedGeneratedImageRegistry?: boolean;
 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pull-articles-'));
@@ -500,6 +502,13 @@ function makeCheckout(opts: {
       registry,
       'export const BLOG_SLUGS = ' + JSON.stringify(opts.localBlogSlugs, null, 2) + ' as const;\n',
     );
+  }
+  for (const [id, locales] of Object.entries(opts.localBlogBodies ?? {})) {
+    for (const locale of locales) {
+      const body = path.join(dir, 'services', 'locales', 'blog-body', locale, `${id}.ts`);
+      fs.mkdirSync(path.dirname(body), { recursive: true });
+      fs.writeFileSync(body, `export const body = ${JSON.stringify(`${locale} ${id}`)};\n`);
+    }
   }
   for (const s of SITEMAPS) {
     fs.writeFileSync(
@@ -634,6 +643,53 @@ describe('pull-articles-api: sitemap/slug-map source parity', () => {
     expect(readPub(dir, 'sitemap-news.xml')).not.toContain(excludedLoc);
     expect(readPub(dir, 'sitemap-news.xml')).toContain(includedLoc);
     expect(readPub(dir, 'sitemap-news.xml')).toContain('<news:news>');
+  });
+
+  describe('reinstated articles: hreflang follows the pages that are emitted', () => {
+    const localBlogSlugs = {
+      a: { it: 'a', en: 'a-en', de: 'a-de', fr: 'a-fr' },
+      'partial-article': { it: 'it-slug', fr: 'fr-slug' },
+    };
+    const reinstatedBlock = (xml: string) => {
+      const start = xml.indexOf('articoli-frontaliere/it-slug/</loc>');
+      expect(start).toBeGreaterThan(-1);
+      return xml.slice(start, xml.indexOf('</url>', start));
+    };
+
+    it('lists a locale that has a slug but no body neither as a hreflang nor as a page', async () => {
+      routes = baseRoutes();
+      const dir = makeCheckout({
+        localBlogSlugs,
+        // The Italian body exists, the French one was never written.
+        localBlogBodies: { 'partial-article': ['it'] },
+      });
+
+      const result = await run(dir);
+
+      expect(result.code).toBe(0);
+      const block = reinstatedBlock(readPub(dir, 'sitemap-blog.xml'));
+      expect(block).toContain('hreflang="it"');
+      expect(block).not.toContain('hreflang="fr"');
+      expect(block).not.toContain('fr-slug');
+      expect(block).not.toContain('hreflang="de"');
+      expect(block).toContain('hreflang="x-default"');
+    });
+
+    it('keeps the locale once its body exists', async () => {
+      routes = baseRoutes();
+      const dir = makeCheckout({
+        localBlogSlugs,
+        localBlogBodies: { 'partial-article': ['it', 'fr'] },
+      });
+
+      const result = await run(dir);
+
+      expect(result.code).toBe(0);
+      const block = reinstatedBlock(readPub(dir, 'sitemap-blog.xml'));
+      expect(block).toContain('hreflang="it"');
+      expect(block).toContain('hreflang="fr" href="https://frontaliereticino.ch/fr/articles-frontalier/fr-slug/"');
+      expect(block).not.toContain('hreflang="de"');
+    });
   });
 
   it('does not forgive a different missing publishable article when the ledger names one exclusion', async () => {

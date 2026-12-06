@@ -25,6 +25,13 @@ function response(url: string, body: string) {
 describe('Prospector PageExecutive detail boundary', () => {
   beforeEach(() => clearPoliteFetchStateForTests());
 
+  it('extracts vacancy fields after script text containing incomplete markup', () => {
+    const script = `<script>if (a < b) { const example = "<div title='unterminated>"; }</script>`;
+    const detail = extractPageExecutiveDetailFields(script + fixture, 'https://www.pageexecutive.com/job-detail/head-legal/ref/jn-072026-7069175');
+    expect(detail.description).toContain('About Our Client');
+    expect(detail.locationCandidates).toEqual([expect.objectContaining({ addressLocality: 'Zürich' })]);
+  });
+
   it('keeps all four authoritative sections and excludes page chrome', () => {
     const detail = extractPageExecutiveDetailFields(
       fixture,

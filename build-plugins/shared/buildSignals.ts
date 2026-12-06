@@ -33,6 +33,8 @@
  * underlying Promise resolves to the first value passed.
  */
 
+import type { ExpiredArchiveRow } from './expiredArchiveIndex';
+
 function makeSignal(): { promise: Promise<void>; resolve: () => void } {
   let resolveFn: () => void = () => {};
   const promise = new Promise<void>((resolve) => {
@@ -81,8 +83,12 @@ let jobsSeoPagesActiveManifestExpected = false;
 let localeJobsSplitSignal = makeValueSignal<BuildProducerOutcome>();
 let localeJobsSplitProducerRegistered = false;
 let activeJobSitemapLocs: ReadonlySet<string> | null = null;
+let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
+let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
+let homeNewJobsBlocks: Readonly<Record<string, string>> | null = null;
+let expiredArchiveRows: Readonly<Record<string, readonly ExpiredArchiveRow[]>> | null = null;
 const sectorPagesSignal = makeSignal();
 const professionCantonsSignal = makeValueSignal<readonly string[]>();
 const professionCitiesSignal = makeValueSignal<readonly string[]>();
@@ -287,6 +293,23 @@ export function getActiveJobSitemapLocs(): ReadonlySet<string> | null {
 }
 
 /**
+ * Section prefix (`/en/find-jobs-lucerne`) of every expired job page the jobs
+ * SEO pass publishes at the section of its ARCHIVE record, where the registry
+ * `all-known-job-slugs` still names another section for the same slug and
+ * locale. Keyed by `expiredRouteLedgerKey(locale, slug)`; decided before the
+ * BUILD_LOCALE ownership filter, so every shard agrees. Consumed by the
+ * job-canon map (`expired-route` source) after `jobsSeoPagesFlushed`.
+ * `null` = the producer did not reach the expired phase (fast lane, no jobs).
+ */
+export function setExpiredRoutePrefixes(prefixes: ReadonlyMap<string, string> | null): void {
+  expiredRoutePrefixes = prefixes;
+}
+
+export function getExpiredRoutePrefixes(): ReadonlyMap<string, string> | null {
+  return expiredRoutePrefixes;
+}
+
+/**
  * Every job-detail URL the jobs sitemap lists, in EVERY locale — unlike
  * {@link getActiveJobSitemapLocs}, which the per-locale build (BUILD_LOCALE)
  * narrows to the locales it renders because it also gates internal links
@@ -304,6 +327,21 @@ export function getJobSitemapAllowlist(): ReadonlySet<string> | null {
 }
 
 /**
+ * Absolute URLs of every job category hub (`categoria-*`, `category-*`,
+ * `kategorie-*`, `categorie-*`) the full build emits, in every locale. Hubs
+ * are not in {@link getJobSitemapAllowlist} (details only), so this is the
+ * positive set that lets the fast publisher prune a published hub whose
+ * category fell below the emit floor. `null` = producer has not decided.
+ */
+export function setEmittedJobCategoryHubLocs(locs: ReadonlySet<string> | null): void {
+  emittedJobCategoryHubLocs = locs;
+}
+
+export function getEmittedJobCategoryHubLocs(): ReadonlySet<string> | null {
+  return emittedJobCategoryHubLocs;
+}
+
+/**
  * Per-locale HTML of the Ticino job-board hub data area (stat tiles + latest
  * active job cards), rendered by jobsSeoPagesPlugin — the owner of the
  * active-detail registry — and consumed by tiHubLatestJobsPlugin after
@@ -316,6 +354,38 @@ export function setTiHubLatestJobsBlocks(blocks: Readonly<Record<string, string>
 
 export function getTiHubLatestJobsBlocks(): Readonly<Record<string, string>> | null {
   return tiHubLatestJobsBlocks;
+}
+
+/**
+ * Per-locale HTML of the homepage "just added" block (the jobs the site saw
+ * most recently), rendered by jobsSeoPagesPlugin — the owner of the
+ * active-detail registry — and consumed by homeNewJobsPlugin after
+ * `jobsSeoPagesFlushed`. `null` = the producer did not run (FAST_BUILD, fast
+ * lane, no jobs.json): the plugin then emits nothing. A locale mapped to ''
+ * = no linkable job in that locale.
+ */
+export function setHomeNewJobsBlocks(blocks: Readonly<Record<string, string>> | null): void {
+  homeNewJobsBlocks = blocks;
+}
+
+export function getHomeNewJobsBlocks(): Readonly<Record<string, string>> | null {
+  return homeNewJobsBlocks;
+}
+
+/**
+ * Rows of the expired-jobs archive (BFS-1), per language, collected by
+ * jobsSeoPagesPlugin at the exact point where it decides which `<loc>` the
+ * expired sitemap lists, and consumed by expiredArchiveIndexPlugin and
+ * homeNewJobsPlugin after `jobsSeoPagesFlushed`. `null` = the producer did not
+ * run (FAST_BUILD, fast lane, no expired sweep): nothing is emitted and the
+ * home page gets no archive link.
+ */
+export function setExpiredArchiveRows(rows: Readonly<Record<string, readonly ExpiredArchiveRow[]>> | null): void {
+  expiredArchiveRows = rows;
+}
+
+export function getExpiredArchiveRows(): Readonly<Record<string, readonly ExpiredArchiveRow[]>> | null {
+  return expiredArchiveRows;
 }
 
 /**

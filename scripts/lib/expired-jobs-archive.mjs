@@ -41,6 +41,7 @@ import {
   archiveRecordNamesPosting,
   archiveRecordSourceIdentities,
   buildStableJobIdentity,
+  declaredSourcePostingIdentities,
   stablePostingIdentities,
 } from './job-identity.mjs';
 import { isHeldFromPublication } from './translation-publication-hold.mjs';
@@ -519,7 +520,16 @@ function rawRouteFromLocaleKey(routeKey) {
  * alias, so only persisted `sourceIdentity` provenance can preempt that merge.
  * @returns {{entries: object[], changed: number, repairedRoutes: number, details: string[]}}
  */
-export function repairExpiredRoutesWithinArchive(
+export function repairExpiredRoutesWithinArchive(entries, options = {}) {
+  return repairExpiredRoutesWithinArchiveObserved(entries, options);
+}
+
+/**
+ * `repairExpiredRoutesWithinArchive` plus a hook for the collapse driver:
+ * `beforeFirstMutation` is called once, before the first record this call may
+ * mutate, so the caller can still observe the state it is about to change.
+ */
+function repairExpiredRoutesWithinArchiveObserved(
   entries,
   {
     source = 'expired-jobs-archive.repairExpiredRoutesWithinArchive',
@@ -528,6 +538,7 @@ export function repairExpiredRoutesWithinArchive(
     repairSharedIdentityCollisionScopes = undefined,
     sourceIdentityOnly = false,
   } = {},
+  beforeFirstMutation = null,
 ) {
   if (!Array.isArray(entries) || entries.length < 2) {
     return {
@@ -557,9 +568,15 @@ export function repairExpiredRoutesWithinArchive(
   for (const entry of ordered) {
     if (!entry || typeof entry !== 'object' || !entry.companyKey) continue;
 
+    // The keys only change when the record is mutated below, so they are
+    // recomputed after a mutation attempt and reused otherwise.
     const initialKeys = localeRouteKeys(entry);
+    let currentKeys = initialKeys;
+    let mutationAttempted = false;
     for (let round = 0; round < MAX_REPAIR_ROUNDS; round += 1) {
-      const ownKeys = localeRouteKeys(entry);
+      if (mutationAttempted) currentKeys = localeRouteKeys(entry);
+      mutationAttempted = false;
+      const ownKeys = currentKeys;
       const conflictingRouteKeys = [];
       for (const routeKey of ownKeys) {
         const ownerKey = `${entry.companyKey}::${routeKey}`;
@@ -591,6 +608,12 @@ export function repairExpiredRoutesWithinArchive(
           entry, route, locale, routeHolders, ownKeys,
         );
 
+        mutationAttempted = true;
+        if (beforeFirstMutation) {
+          const notify = beforeFirstMutation;
+          beforeFirstMutation = null;
+          notify();
+        }
         if (!replaceSlugRouteEverywhere(entry, route, replacement, {
           source,
           reason: 'route collides with a distinct expired posting',
@@ -606,9 +629,10 @@ export function repairExpiredRoutesWithinArchive(
       }
       if (!progressed) break;
     }
-    syncRouteHolders(routeHolders, initialKeys, localeRouteKeys(entry));
+    const finalKeys = mutationAttempted ? localeRouteKeys(entry) : currentKeys;
+    if (finalKeys !== initialKeys) syncRouteHolders(routeHolders, initialKeys, finalKeys);
 
-    for (const routeKey of localeRouteKeys(entry)) {
+    for (const routeKey of finalKeys) {
       const ownerKey = `${entry.companyKey}::${routeKey}`;
       const routeOwners = owners.get(ownerKey) || [];
       if (!routeOwners.includes(entry)) routeOwners.push(entry);
@@ -833,10 +857,14 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
    * existing record stays the owner of the posting; routes it no longer serves are
    * merged into its history, so no URL stops resolving. A route counts as served when
    *   - the record holds it, or
-   *   - the record holds one of its deterministic aliases (the repair already
-   *     moved it, and the idempotent repair will move it there again), or
    *   - an active posting (when the caller knows them) or ANOTHER record of the
    *     slice holds it.
+   * A collision alias is a DIFFERENT URL: holding `<route>-<hex8>` does not serve
+   * `<route>`. With no known holder the route comes back into the record. If an
+   * active posting the caller did not pass still owns it, the next repair moves
+   * it to the alias the record already holds (deterministic, so none is minted).
+   * The payload's master `slug` is one of its URLs too, also when
+   * `slugByLocale.it` differs and `localeRouteKeys` therefore leaves it out.
    *
    * @returns {null | {record: object, changed: boolean}} `null` when no record
    *   is proven to be this posting: the caller keeps `entry` as it did before.
@@ -850,10 +878,11 @@ export function createSameIdentityArchiveIndex(records, { activeJobs, isAmbiguou
       : owners[0];
     if (!record) return null;
     const held = localeRouteKeys(record);
-    const unserved = [...localeRouteKeys(entry)].filter((routeKey) => {
+    const incoming = localeRouteKeys(entry);
+    if (entry.slug) incoming.add(`it:${entry.slug}`); // even when it is also the record's master
+    const unserved = [...incoming].filter((routeKey) => {
       if (held.has(routeKey) || activeRouteKeys.has(routeKey)) return false;
-      if ((routeHolders.get(routeKey) || 0) > 0) return false; // held by another record (not this one: `held` is checked above)
-      return !holdsDeterministicAlias(record, routeKey, held);
+      return (routeHolders.get(routeKey) || 0) === 0; // else another record holds it (not this one: `held` is checked above)
     });
     if (unserved.length === 0) return { record, changed: false };
     // Merge on a copy first: a route the record cannot represent must not be
@@ -924,6 +953,14 @@ export function addExpiredRoutes(record, routeKeys, { cantons = {}, source = 'ad
  * @param {object[]} [opts.activeJobs] - Current active generation. When provided,
  *   expired routes that belong to a distinct source posting are disambiguated
  *   before the slice is persisted (including slice-only crawler runs).
+ * @param {object[]} [opts.liveJobs] - Active records to look for the twin in
+ *   (see `retainedLive`); defaults to `opts.activeJobs`. A writer that must not
+ *   trigger the active-route repair passes only this.
+ * @param {object[]} [opts.retainedLive] - Opt-in OUTPUT array. A removed job whose posting is still
+ *   active under another record (see `findLiveIdentityTwins`) is not archived as
+ *   expired: its routes are carried onto that active record, which is mutated
+ *   in place, and `{ removed, active }` is pushed here. The caller owns
+ *   persisting the mutated active records; a caller that cannot must not pass it.
  * @returns {number} added count
  */
 /**
@@ -967,20 +1004,6 @@ export function readExpiredSlice(crawlerKey, opts = {}) {
   }
 }
 
-/** How many deterministic aliases of a route are probed (the repair picks the lowest free attempt). */
-const MAX_ALIAS_PROBE = 256;
-
-/** Whether `record` already holds a deterministic collision alias of `routeKey`. */
-function holdsDeterministicAlias(record, routeKey, heldKeys = localeRouteKeys(record)) {
-  const locale = localeFromRouteKey(routeKey);
-  const route = rawRouteFromLocaleKey(routeKey);
-  for (let attempt = 0; attempt < MAX_ALIAS_PROBE; attempt += 1) {
-    const alias = appendSlugDisambiguator(route, collisionRouteSuffix(record, route, attempt));
-    if (heldKeys.has(`${locale}:${alias}`)) return true;
-  }
-  return false;
-}
-
 /**
  * Merge routes an existing record no longer serves into ITS history through the journal
  * primitive `addPreviousSlugRoutesKeepAll`, which never trims: `transferSlugHistory` goes
@@ -999,6 +1022,7 @@ function mergeUnservedRoutesIntoRecord(record, routeKeys, sourceRecord) {
   addPreviousSlugRoutesKeepAll(record, byLocale, {
     source: 'expired-jobs-archive.archiveRemovedJobsToSlice/same-identity',
     cap: DEFAULT_PREV_SLUG_CAP,
+    keepMasterSlug: true,
   });
   for (const routeKey of routeKeys) {
     const locale = localeFromRouteKey(routeKey);
@@ -1007,6 +1031,156 @@ function mergeUnservedRoutesIntoRecord(record, routeKeys, sourceRecord) {
     if (canton) setExpiredRouteCanton(record, locale, slug, canton);
   }
   return true;
+}
+
+const ROUTE_HISTORY_FIELDS = ['previousSlugs', 'previousSlugsByLocale', 'previousSlugCantonByLocale'];
+
+function trimmedId(record) {
+  return String(record?.id ?? record?.externalId ?? record?.jobId ?? '').trim();
+}
+
+function lowerSlug(record) {
+  return String(record?.slug ?? '').trim().toLowerCase();
+}
+
+/**
+ * Two records that BOTH declare source identities (`sourceIdentity` and every
+ * `sourceIdentityHistory` entry) whose sets share nothing name different
+ * postings. A record that declares none is not a conflict: the stable-identity
+ * match the caller already made stands.
+ */
+function declaredSourceIdentitiesDisjoint(left, right) {
+  const leftDeclared = declaredSourcePostingIdentities(left);
+  const rightDeclared = declaredSourcePostingIdentities(right);
+  if (leftDeclared.size === 0 || rightDeclared.size === 0) return false;
+  return ![...leftDeclared].some((identity) => rightDeclared.has(identity));
+}
+
+/**
+ * Removed jobs whose posting is still published under ANOTHER active record.
+ *
+ * A record can leave a crawler's slice while the source posting stays open: the
+ * match key or the slug changed (a translated title, a new id scheme), so the
+ * old record was "absent" for the grace rounds and the new one is "new". Archiving
+ * the old record turns a live posting into an expired soft landing and leaves
+ * two URLs for one vacancy. Such a record is paired with its active twin here,
+ * and the writer carries its routes over instead of archiving it.
+ *
+ * Deliberately conservative: a pair is accepted only when ALL hold,
+ *  - the posting identities (`stablePostingIdentities`: URL, id, declared
+ *    source identity and its history) of the two records intersect;
+ *  - exactly ONE active record of the same company (`companyKey`, when both
+ *    declare one) shares an identity with the removed job. An identity held by
+ *    several active postings names a page, not a posting (Galenica writes one
+ *    listing URL for every role), so such a job is archived as before;
+ *  - the two records do not declare disjoint source identities
+ *    (`declaredSourceIdentitiesDisjoint`) and do not carry different job ids;
+ *  - the pair is proven to be one posting by more than the shared URL: the same
+ *    job id, the same slug, or a route of the removed job the active one already
+ *    serves. The last two are weak evidence, so they are refused on an identity
+ *    that, anywhere in the removed and active sets, belongs to postings with
+ *    different ids (a listing page whose other roles have left).
+ *
+ * @param {object[]} removedJobs full job objects leaving the active slice
+ * @param {object[]} activeJobs current active generation
+ * @returns {Map<object, object>} removed job -> its single active twin
+ */
+export function findLiveIdentityTwins(removedJobs, activeJobs) {
+  const twins = new Map();
+  if (!Array.isArray(removedJobs) || !Array.isArray(activeJobs)) return twins;
+  if (removedJobs.length === 0 || activeJobs.length === 0) return twins;
+
+  const activesByIdentity = new Map(); // identity -> Set<active>
+  const idsByIdentity = new Map(); // identity -> Set<job id>
+  const noteIds = (identity, record) => {
+    const id = trimmedId(record);
+    if (!id) return;
+    let ids = idsByIdentity.get(identity);
+    if (!ids) idsByIdentity.set(identity, ids = new Set());
+    ids.add(id.toLowerCase());
+  };
+  const seenActive = new Set();
+  for (const active of activeJobs) {
+    if (!active || typeof active !== 'object' || seenActive.has(active)) continue;
+    seenActive.add(active);
+    for (const identity of stablePostingIdentities(active)) {
+      let owners = activesByIdentity.get(identity);
+      if (!owners) activesByIdentity.set(identity, owners = new Set());
+      owners.add(active);
+      noteIds(identity, active);
+    }
+  }
+  const removedIdentities = new Map();
+  for (const removed of removedJobs) {
+    if (!removed || typeof removed !== 'object') continue;
+    const identities = stablePostingIdentities(removed);
+    removedIdentities.set(removed, identities);
+    for (const identity of identities) noteIds(identity, removed);
+  }
+
+  const sameCompany = (left, right) => !left?.companyKey || !right?.companyKey
+    || left.companyKey === right.companyKey;
+  for (const [removed, identities] of removedIdentities) {
+    const matches = new Set();
+    for (const identity of identities) {
+      for (const active of activesByIdentity.get(identity) || []) {
+        if (active !== removed && sameCompany(removed, active)) matches.add(active);
+      }
+    }
+    if (matches.size !== 1) continue; // none, or an identity several active postings share
+    const [active] = matches;
+    // Explicit source identities (own and merge history) that do not intersect
+    // name two different postings, whatever the URL, id, slug or route say.
+    if (declaredSourceIdentitiesDisjoint(removed, active)) continue;
+    const removedId = trimmedId(removed);
+    const activeId = trimmedId(active);
+    if (removedId && activeId && removedId.toLowerCase() !== activeId.toLowerCase()) continue;
+    if (removedId && activeId) {
+      twins.set(removed, active); // the crawler's own id names the posting
+      continue;
+    }
+    const sharedIdentities = [...identities].filter((identity) => activesByIdentity.get(identity)?.has(active));
+    if (sharedIdentities.some((identity) => (idsByIdentity.get(identity)?.size || 0) > 1)) continue;
+    const activeRoutes = localeRouteKeys(active);
+    const sameSlug = lowerSlug(removed) !== '' && lowerSlug(removed) === lowerSlug(active);
+    const servesRoute = [...localeRouteKeys({ slug: removed.slug, slugByLocale: removed.slugByLocale })]
+      .some((routeKey) => activeRoutes.has(routeKey));
+    if (sameSlug || servesRoute) twins.set(removed, active);
+  }
+  return twins;
+}
+
+/**
+ * Carry every route of `removed` onto its active twin, in place. Works on a copy
+ * of the twin's route fields and adopts it only when the result serves the
+ * removed record's routes AND every route the twin served before; a route cap
+ * refusal or a malformed history leaves the twin untouched and returns `false`,
+ * and the caller archives the removed job as it always did.
+ *
+ * @returns {boolean} whether the twin now serves the removed job's routes
+ */
+function carryRemovedRoutesOntoLiveTwin(active, removed, source) {
+  try {
+    const candidate = { ...active };
+    for (const field of ROUTE_HISTORY_FIELDS) {
+      if (active[field]) candidate[field] = structuredClone(active[field]);
+    }
+    const before = localeRouteKeys(active);
+    transferSlugHistory(candidate, removed, source, { skipSelfCanonical: true });
+    const after = localeRouteKeys(candidate);
+    const required = [...localeRouteKeys(removed), ...before];
+    if (!required.every((routeKey) => after.has(routeKey))) {
+      console.warn(`  ⚠️ ${source}: ${removed.slug} not retained, the active twin would not serve all its routes → archived as expired.`);
+      return false;
+    }
+    for (const field of ROUTE_HISTORY_FIELDS) {
+      if (candidate[field]) active[field] = candidate[field];
+    }
+    return true;
+  } catch (error) {
+    console.warn(`  ⚠️ ${source}: ${removed?.slug} not retained (${error?.message || error}) → archived as expired.`);
+    return false;
+  }
 }
 
 export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
@@ -1045,6 +1219,10 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
   // up in one record (the second one's routes are merged into the first).
   const identityIndex = createSameIdentityArchiveIndex(existing, { activeJobs: opts.activeJobs });
 
+  const liveTwins = Array.isArray(opts.retainedLive)
+    ? findLiveIdentityTwins(removedJobs, opts.liveJobs ?? opts.activeJobs)
+    : null;
+
   let added = 0;
   let metadataChanged = false;
   const firstSeenMetadata = (entry) => JSON.stringify({
@@ -1058,6 +1236,17 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
     // threshold) never had a public URL: archiving it would mint an expired
     // soft-landing page for a route nobody was ever served.
     if (isHeldFromPublication(job)) continue;
+    // The posting is still published under another active record: it did not
+    // expire. Its routes move onto that record instead of a soft landing that
+    // contradicts a live page (findLiveIdentityTwins).
+    const liveTwin = liveTwins?.get(job);
+    if (
+      liveTwin
+      && carryRemovedRoutesOntoLiveTwin(liveTwin, job, `archive-removed-jobs-to-slice/${crawlerKey}/live-identity`)
+    ) {
+      opts.retainedLive.push({ removed: job, active: liveTwin });
+      continue;
+    }
     const entry = buildExpiredEntry(job);
     const prev = bySlug.get(entry.slug);
     if (!prev) {
@@ -1135,6 +1324,20 @@ export function archiveRemovedJobsToSlice(removedJobs, crawlerKey, opts = {}) {
 /** Every locale-qualified URL token served by an active or expired record. */
 export function localeRouteKeys(job = {}) {
   const routes = new Set();
+  const byLocale = job.previousSlugsByLocale;
+  // The flat entries no supported locale bucket claims are served under every
+  // locale (the `getPreviousSlugsForLocale` rule). They are the same for all
+  // four locales, so resolve them once per record instead of once per locale;
+  // the insertion order of `routes` is unchanged.
+  let unattributed = null;
+  if (Array.isArray(job.previousSlugs) && job.previousSlugs.length > 0) {
+    const attributed = new Set();
+    for (const supported of LOCALES) {
+      const arr = byLocale?.[supported];
+      if (Array.isArray(arr)) for (const s of arr) attributed.add(s);
+    }
+    unattributed = job.previousSlugs.filter((s) => !attributed.has(s));
+  }
   for (const locale of LOCALES) {
     const localeSlug = job.slugByLocale?.[locale];
     const current = localeSlug || (locale === 'it' ? job.slug : '');
@@ -1142,8 +1345,15 @@ export function localeRouteKeys(job = {}) {
     if (locale === 'it' && job.slug && (!localeSlug || localeSlug === job.slug)) {
       routes.add(`${locale}:${job.slug}`);
     }
-    for (const slug of getPreviousSlugsForLocale(job, locale)) {
-      if (slug) routes.add(`${locale}:${slug}`);
+    if (byLocale && Array.isArray(byLocale[locale])) {
+      for (const slug of byLocale[locale]) {
+        if (slug) routes.add(`${locale}:${slug}`);
+      }
+    }
+    if (unattributed) {
+      for (const slug of unattributed) {
+        if (slug) routes.add(`${locale}:${slug}`);
+      }
     }
   }
   return routes;
@@ -1511,10 +1721,12 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
     }
     return cls;
   };
-  const mergeRoutesOfClass = (entry, cls) => (entry?.companyKey
-    ? [...localeRouteKeys(entry)].map((route) => `${entry.companyKey}::${cls}::${route}`)
+  // `keys` lets the main loop compute an entry's locale routes once for all of
+  // its lookups; the entry is not mutated between them.
+  const mergeRoutesOfClass = (entry, cls, keys = null) => (entry?.companyKey
+    ? [...(keys ?? localeRouteKeys(entry))].map((route) => `${entry.companyKey}::${cls}::${route}`)
     : []);
-  const mergeRoutes = (entry) => mergeRoutesOfClass(entry, identityClass(entry));
+  const mergeRoutes = (entry, keys = null) => mergeRoutesOfClass(entry, identityClass(entry), keys);
   const otherClass = (entry) => (identityClass(entry) === 'named' ? 'unnamed' : 'named');
   let identityRefused = 0;
   // Entries are visited in a CANONICAL order, not the caller's. The collapse is
@@ -1568,21 +1780,23 @@ function collapseDuplicateRouteEntriesOnce(entries, { source = 'expired-archive-
   // ~30k-entry aggregate archive, where a full rebuild per entry would be
   // quadratic. An entry whose merge was refused is kept in `out` but claims no
   // route, so a later entry cannot try (and fail) to collapse onto it again.
-  const keep = (entry, { claimsRoutes = true, represents = [entry] } = {}) => {
+  const keep = (entry, { claimsRoutes = true, represents = [entry], routes = null } = {}) => {
     out.push(entry);
     origins.set(entry, new Set(represents));
-    if (claimsRoutes) for (const route of mergeRoutes(entry)) owners.set(route, entry);
+    if (claimsRoutes) for (const route of routes ?? mergeRoutes(entry)) owners.set(route, entry);
   };
 
   for (const entry of input) {
     // A shared route with an entry of the other identity class is left as it
     // is: counted here so the refusal is visible in the archive reports.
-    if (mergeRoutesOfClass(entry, otherClass(entry)).some((route) => owners.has(route))) {
+    const entryKeys = entry?.companyKey ? localeRouteKeys(entry) : null;
+    if (mergeRoutesOfClass(entry, otherClass(entry), entryKeys).some((route) => owners.has(route))) {
       identityRefused += 1;
     }
-    const claimed = new Set(mergeRoutes(entry).map((route) => owners.get(route)).filter(Boolean));
+    const entryRoutes = mergeRoutes(entry, entryKeys);
+    const claimed = new Set(entryRoutes.map((route) => owners.get(route)).filter(Boolean));
     if (claimed.size === 0) {
-      keep(entry);
+      keep(entry, { routes: entryRoutes });
       continue;
     }
     // One entry can bridge several previously separate records through
@@ -1712,8 +1926,17 @@ function archiveEntriesSignature(entries) {
 export function collapseDuplicateRouteEntries(entries, options = {}) {
   const routeRepair = repairExpiredRoutesWithinArchive(entries, options);
   let current = entries;
-  let currentSignature = archiveEntriesSignature(current);
-  const seenSignatures = new Set([currentSignature]);
+  // The initial state is hashed only when a pass needs it. Nothing mutates a
+  // record between here and the first mutation of the post-collapse repair
+  // (`collapseDuplicateRouteEntriesOnce` clones its survivors and never writes
+  // to its input), so the hash is taken just before that repair first writes.
+  let currentSignature = null;
+  const seenSignatures = new Set();
+  const hashInitialState = () => {
+    if (currentSignature !== null) return;
+    currentSignature = archiveEntriesSignature(current);
+    seenSignatures.add(currentSignature);
+  };
   let collapsed = 0;
   let slugsTransferred = 0;
   let firstPassCapRefused = 0;
@@ -1733,25 +1956,66 @@ export function collapseDuplicateRouteEntries(entries, options = {}) {
     // the survivor. Repair the post-collapse state before deciding that the
     // archive reached a fixed point; otherwise the first writer pass can
     // persist a slice that a second read immediately changes again.
-    const postCollapseRepair = repairExpiredRoutesWithinArchive(result.entries, {
-      ...options,
-      // A cap refusal is non-destructive only while the component remains
-      // route-unique. Shared source identity normally permits a merge, but
-      // when that merge is refused the residual duplicate needs the same
-      // deterministic alias fallback as every other proven collision.
-      repairSharedIdentityCollisions: options.repairSharedIdentityCollisions === true
-        || result.capRefused > 0,
-      repairSharedIdentityCollisionScopes: options.repairSharedIdentityCollisions === true
-        ? options.repairSharedIdentityCollisionScopes
-        : capRefusedScopes,
-    });
+    let repairMutated = false;
+    // On the first pass, a collapse that merged and refused nothing returns the
+    // very records the initial repair just left untouched, and the options below
+    // reduce to the initial ones: the repair is a deterministic function of its
+    // records and options, so repeating it can only repeat its no-op.
+    const repeatsInitialRepair = pass === 0
+      && routeRepair.changed === 0
+      && result.collapsed === 0
+      && result.capRefused === 0
+      && !options.repairSharedIdentityCollisions;
+    const postCollapseRepair = repeatsInitialRepair
+      ? { repairedRoutes: 0, details: [] }
+      : repairExpiredRoutesWithinArchiveObserved(result.entries, {
+        ...options,
+        // A cap refusal is non-destructive only while the component remains
+        // route-unique. Shared source identity normally permits a merge, but
+        // when that merge is refused the residual duplicate needs the same
+        // deterministic alias fallback as every other proven collision.
+        repairSharedIdentityCollisions: options.repairSharedIdentityCollisions === true
+          || result.capRefused > 0,
+        repairSharedIdentityCollisionScopes: options.repairSharedIdentityCollisions === true
+          ? options.repairSharedIdentityCollisionScopes
+          : capRefusedScopes,
+      }, () => {
+        repairMutated = true;
+        hashInitialState();
+      });
     repairedRoutes += postCollapseRepair.repairedRoutes;
     if (repairDetails.length < 20) {
       repairDetails.push(...postCollapseRepair.details.slice(0, 20 - repairDetails.length));
     }
 
-    const nextSignature = archiveEntriesSignature(result.entries);
-    if (nextSignature === currentSignature) {
+    // Two passes need no hash to be recognised as the fixed point.
+    //  - `settled`: nothing merged, nothing refused and nothing repaired, so the
+    //    pass handed back the same records, only in canonical order. The next
+    //    pass would sort that same sequence, repeat this very pass and return it.
+    //    A refused component is excluded: replaying it would record its
+    //    slug-journal events again.
+    //  - `unchanged`: nothing merged and nothing repaired, and the very same
+    //    records came back in the very same order, so the archive is
+    //    byte-for-byte what the last signature (or the initial state) described.
+    const noMerge = !repairMutated && result.collapsed === 0;
+    //    Never on the last pass: a pass that only reorders must still reach the
+    //    signature comparison there, because that is what raises the
+    //    non-convergence error. The guard keeps that exception identical.
+    //    Nor can `settled` hide a "cycle detected": a pass that merges, refuses
+    //    and repairs nothing leaves the sorted state T as a fixed point of the
+    //    deterministic pass, so if T had already been seen, the pass started
+    //    from T would have returned T and the cycle would have closed there.
+    const settled = noMerge && result.unmergeable === 0 && result.capRefused === 0
+      && pass < MAX_COLLAPSE_PASSES - 1;
+    const unchanged = noMerge
+      && result.entries.length === current.length
+      && result.entries.every((record, index) => record === current[index]);
+    let nextSignature = null;
+    if (!settled && !unchanged) {
+      hashInitialState();
+      nextSignature = archiveEntriesSignature(result.entries);
+    }
+    if (settled || unchanged || nextSignature === currentSignature) {
       return {
         ...resultSummary,
         collapsed,

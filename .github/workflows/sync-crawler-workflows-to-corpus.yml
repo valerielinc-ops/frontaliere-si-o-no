@@ -9,6 +9,9 @@ on:
       - 'scripts/ci/translate-watchdog-pin.mjs'
       - 'scripts/ci/sync-crawler-workflows-to-corpus.sh'
       - 'scripts/lib/crawler-generation-group-ids.mjs'
+      - 'scripts/lib/corpus-github-pat.mjs'
+      - 'scripts/lib/corpus-identity.mjs'
+      - 'scripts/lib/corpus-identity.json'
       - '.github/workflows/sync-crawler-workflows-to-corpus.yml'
   schedule:
     - cron: '37 */6 * * *'
@@ -34,6 +37,11 @@ jobs:
             /scripts/ci/prepare-crawler-workflow-corpus-sync.mjs
             /scripts/ci/translate-watchdog-pin.mjs
             /scripts/lib/canonical-json-digest.mjs
+            /scripts/lib/corpus-github-pat.mjs
+            /scripts/lib/corpus-identity.mjs
+            /scripts/lib/corpus-identity.json
+            /scripts/lib/google-service-account-token.mjs
+            /scripts/lib/remote-config-template-url.mjs
             /scripts/lib/crawler-generation-group-ids.mjs
             /scripts/ci/pr-body-check-gate.mjs
             /scripts/ci/lib/false-positive-declaration.mjs
@@ -44,22 +52,42 @@ jobs:
             /scripts/lib/pr-body-closes-check.mjs
             /scripts/lib/pr-body-sections-check.mjs
             /scripts/ci/sync-crawler-workflows-to-corpus.sh
+            /scripts/ci/lib/corpus-account-pause.mjs
           sparse-checkout-cone-mode: false
 
-      - name: Deliver generated crawler workflows through a corpus PR
-        env:
-          ARTICLES_REPO_PAT: ${{ secrets.ARTICLES_REPO_PAT }}
+      - name: Check corpus account pause
+        id: corpus_pause
         run: |
-          set -euo pipefail
-          for attempt in 1 2 3; do
-            if bash scripts/ci/sync-crawler-workflows-to-corpus.sh; then
-              exit 0
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo '::error::crawler workflow corpus transport exhausted 3 attempts'
-              exit 1
-            fi
-            delay=$((attempt * 30))
-            echo "::warning::crawler workflow transport attempt $attempt failed; retrying in ${delay}s"
-            sleep "$delay"
-          done
+          paused="$(node scripts/ci/lib/corpus-account-pause.mjs --consolato-sync)"
+          echo "paused=$paused" >> "$GITHUB_OUTPUT"
+          if [ "$paused" = 'true' ]; then
+            echo '::notice::Corpus repository temporarily unavailable; corpus calls are paused. Crawler workflow transport is skipped; checkout remains green.'
+          fi
+
+      - name: Deliver generated crawler workflows through a corpus PR
+        if: steps.corpus_pause.outputs.paused != 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { spawnSync } from 'node:child_process';
+          import { setTimeout } from 'node:timers/promises';
+          import { readCorpusGitHubPat } from './scripts/lib/corpus-github-pat.mjs';
+
+          const token = await readCorpusGitHubPat();
+          const childEnv = { ...process.env, CORPUS_GITHUB_PAT: token };
+          delete childEnv.FIREBASE_SERVICE_ACCOUNT_JSON;
+          for (const attempt of [1, 2, 3]) {
+            const result = spawnSync('bash', ['scripts/ci/sync-crawler-workflows-to-corpus.sh'], {
+              env: childEnv,
+              stdio: 'inherit',
+            });
+            if (result.status === 0) process.exit(0);
+            if (attempt === 3) break;
+            const delay = attempt * 30;
+            console.warn(`::warning::crawler workflow transport attempt ${attempt} failed; retrying in ${delay}s`);
+            await setTimeout(delay * 1000);
+          }
+          console.error('::error::crawler workflow corpus transport exhausted 3 attempts');
+          process.exitCode = 1;
+          NODE

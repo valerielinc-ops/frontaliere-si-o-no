@@ -83,6 +83,7 @@ function runSectionRehydrate(
   );
   writeFileSync(join(lib, 'section-shard-batches.json'), JSON.stringify({ [SECTION]: 1 }));
   writeFileSync(join(lib, 'section-shard-owners.json'), JSON.stringify({ [SECTION]: 'test-owner' }));
+  writeFileSync(join(lib, 'section-shard-site-owners.json'), JSON.stringify({}));
 
   const dist = join(root, 'dist');
   for (const [rel, body] of Object.entries(trunkExtras)) write(join(dist, rel), body);

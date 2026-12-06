@@ -407,8 +407,16 @@ describe('standard crawler authoritative-empty policy', () => {
     expect(mocks.archiveRemovedJobsToSlice).toHaveBeenCalledWith(
       [expect.objectContaining({ id: 'test-old-1', slug: 'old-job' })],
       COMPANY_KEY,
-      { activeJobs: expect.any(Array) },
+      { activeJobs: expect.any(Array), retainedLive: expect.any(Array) },
     );
+    // Verified zero: no active twin can exist, so nothing is retained and every
+    // prior identity goes to the archive exactly as before.
+    const [archivedPrior, , archiveOpts] = mocks.archiveRemovedJobsToSlice.mock.calls[0] as unknown as [
+      Array<{ id: string }>, string, { activeJobs: unknown[]; retainedLive: unknown[] },
+    ];
+    expect(archivedPrior.map((job) => job.id)).toEqual(['test-old-1']);
+    expect(archiveOpts.activeJobs).toEqual([]);
+    expect(archiveOpts.retainedLive).toEqual([]);
     expect(mocks.writeJobsCrawlerSliceVerified).toHaveBeenCalledWith(
       COMPANY_KEY,
       [],
@@ -777,7 +785,7 @@ describe('standard crawler authoritative-empty policy', () => {
     expect(mocks.archiveRemovedJobsToSlice).toHaveBeenCalledWith(
       [],
       COMPANY_KEY,
-      { activeJobs: expect.any(Array) },
+      { activeJobs: expect.any(Array), retainedLive: expect.any(Array) },
     );
     expect(mocks.writeJobsCrawlerSliceVerified).toHaveBeenCalledWith(
       COMPANY_KEY,
@@ -786,6 +794,36 @@ describe('standard crawler authoritative-empty policy', () => {
         expect.objectContaining({ id: 'test-old-1' }),
       ]),
       expect.any(Object),
+    );
+  });
+
+  it('hands a failure fetchOutcome to the merge so a partial batch charges no miss', async () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'partial-failure-outcome-root-'));
+    mocks.readExistingCrawlerJobs.mockReturnValueOnce([{
+      id: 'test-old-1',
+      slug: 'old-job',
+      companyKey: COMPANY_KEY,
+      description: SOURCE_BODY,
+    }]);
+    try {
+      await runStandardCrawlerPipeline({
+        companyKey: COMPANY_KEY,
+        companyLabel: 'Partial Failure Outcome Test',
+        root,
+        fetchJobs: async () => ({
+          jobs: [{ id: 'test-new-1', slug: 'new-job', url: 'https://example.com/new-job', description: SOURCE_BODY }],
+          fetchOutcome: 'connection_error',
+        }),
+        isCompanyJob: () => true,
+      });
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+
+    expect(mocks.mergePreserveLocaleData).toHaveBeenCalledWith(
+      expect.any(Array),
+      expect.any(Array),
+      expect.objectContaining({ fetchOutcome: 'connection_error' }),
     );
   });
 
@@ -852,7 +890,7 @@ describe('standard crawler authoritative-empty policy', () => {
     expect(mocks.archiveRemovedJobsToSlice).toHaveBeenCalledWith(
       [],
       COMPANY_KEY,
-      { activeJobs: expect.any(Array) },
+      { activeJobs: expect.any(Array), retainedLive: expect.any(Array) },
     );
     expect(mocks.writeJobsCrawlerSliceVerified).toHaveBeenCalledWith(
       COMPANY_KEY,

@@ -1,5 +1,6 @@
 import { detectLanguageWithConfidence } from './detect-language.mjs';
 import { titleLooksUntranslated } from './job-locale-utils.mjs';
+import { introducesOffensiveTerm } from './offensive-term-guard.mjs';
 import { hasConcatenatedWords, isAcceptableTranslation, isStructureFlattenedCopy } from './translation-quality.mjs';
 import {
   deepFreezeTranslationV2,
@@ -762,6 +763,10 @@ export function assessTranslationCandidateQualityV2(input) {
         targetLocale: value.targetLang,
       }).untranslated) blocking.push('title.untranslated');
       if (hasConcatenatedWords(candidate, value.targetLang)) blocking.push('title.concatenated_words');
+      // K7: a title translation must not introduce an offensive term the
+      // employer's title lacks ("Aiuto muratore" -> "Murder aid").
+      if (value.sourceLang !== value.targetLang
+        && introducesOffensiveTerm(candidate, value.targetLang, source)) blocking.push('title.offensive_term');
     }
 
     appliedGates += 1;

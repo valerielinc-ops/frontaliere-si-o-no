@@ -3,6 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker, { articleAliasTarget, __resetCorpusRegistryForTests, corpusSectionCdnKey, CDN_BASE } from '../infra/cloudflare-worker/locale-router.js';
 
 const APEX = 'https://frontaliereticino.ch';
+// An editorial section is rendered and probed from the corpus project pages:
+// https://<owner>.github.io/frontaliere-<section>-<locale>/<public path>.
+const publicPathOf = (url: URL) => url.pathname
+  .replace(/^\/frontaliere-articoli(?:frontaliere|svizzera)-(?:it|en|de|fr)(?=\/)/, '');
 const ctx = { waitUntil: () => {} } as unknown as ExecutionContext;
 const registry = {
   blog: { 'article-id': { it: 'articolo', en: 'article', de: 'artikel', fr: 'article-fr' } },
@@ -53,7 +57,7 @@ function mockOrigin({ current = 404, target = 200, api = 200, payload = JSON.str
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
     const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
     if (url.pathname.endsWith('/slugs.json')) return new Response(payload, { status: api });
-    return new Response('page', { status: verifiedTargets.has(url.pathname) ? target : current });
+    return new Response('page', { status: verifiedTargets.has(publicPathOf(url)) ? target : current });
   });
 }
 
@@ -159,7 +163,7 @@ describe('article aliases from the public corpus registry', () => {
         if (phase === 'registry') throw new TypeError('Network unavailable');
         return Response.json(registry);
       }
-      if (url.pathname === '/de/grenzgaenger-artikel/artikel/') throw new TypeError('Network unavailable');
+      if (publicPathOf(url) === '/de/grenzgaenger-artikel/artikel/') throw new TypeError('Network unavailable');
       return new Response('missing', { status: 404 });
     });
     const response = await worker.fetch(new Request(`${APEX}/de/grenzgaenger-artikel/articolo/`), {}, ctx);
@@ -173,7 +177,7 @@ describe('article aliases from the public corpus registry', () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
       if (url.pathname.endsWith('/slugs.json')) return Response.json(registry);
-      if (url.pathname === '/de/grenzgaenger-artikel/artikel/') {
+      if (publicPathOf(url) === '/de/grenzgaenger-artikel/artikel/') {
         return new Promise<Response>((_resolve, reject) => {
           init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
         });

@@ -60,9 +60,9 @@
 #     SHARD_ARTICOLIFRONTALIERE_IT_DEPLOY_KEY. SSH-only write deploy key for
 #     frontaliere-<section>-<locale>. Read via indirect expansion and preferred
 #     when present.
-#   SHARD_PUSH_PAT or the owner-specific PAT selected by shard-git-helpers.sh
-#     (GITHUB_PAT for valerielinc-ops, GITHUB_PAT_NANAKO for
-#     nanakokyobashi-rgb). Used over HTTPS when the deploy key is absent.
+#   SHARD_PUSH_PAT or the credential selected by shard-git-helpers.sh (the
+#     corpus PAT for the editorial shards, from the corpus identity). Used over
+#     HTTPS when the deploy key is absent.
 #     Missing both credentials → hard failure: the fast publisher must not
 #     report a push that published zero shard paths.
 # Optional env:
@@ -162,7 +162,10 @@ SHARD_PUSH_FAIL_REASON_FILE="${RUNNER_TEMP:-/tmp}/shard-fail-reason-$section-$lo
 keyfile="$RUNNER_TEMP/article-shard_${section}_${loc}_key"
 shard_remote="$SHARD_REPO"
 shard_transport='ssh'
-if [ -n "$key_val" ]; then
+if shard_uses_editorial_server_auth "$SHARD_REPO"; then
+  shard_remote="$(shard_https_push_url "$SHARD_REPO")"
+  shard_transport='editorial-https'
+elif [ -n "$key_val" ]; then
   printf '%s\n' "$key_val" > "$keyfile" && chmod 600 "$keyfile"
   export GIT_SSH_COMMAND="ssh -i $keyfile -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=6 -o TCPKeepAlive=yes"
 else
@@ -489,7 +492,9 @@ _attempt() {
   # same shape as shard_push_with_retry, which this direct push does not use.
   local push_err push_rc=0
   push_err="$(mktemp)"
-  if [ "$shard_transport" = 'https' ]; then
+  if [ "$shard_transport" = 'editorial-https' ]; then
+    shard_git_editorial_https -C "$stage" push "$shard_remote" "$commit":main 2>"$push_err" || push_rc=$?
+  elif [ "$shard_transport" = 'https' ]; then
     git -C "$stage" -c credential.helper= -c "credential.helper=$_SHARD_CRED_HELPER" \
       push "$shard_remote" "$commit":main 2>"$push_err" || push_rc=$?
   else

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stiftung-diaconis",
-  "assembledAt": "2026-11-28T09:18:56.234Z",
-  "runId": "46128989728",
+  "assembledAt": "2026-12-05T21:56:23.764Z",
+  "runId": "47570858554",
   "jobs": [
     {
       "id": "stiftung-diaconis-5df1a11d-6416-2f55-5201-fc2cd80bf0f2",
@@ -35,7 +35,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/5df1a11d-6416-2f55-5201-fc2cd80bf0f2",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.988Z",
+      "crawledAt": "2026-12-05T21:56:17.957Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:18:43.988Z",
+      "validThrough": "2027-01-26T21:56:17.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/99bcf736-66b9-39b4-93cf-97eb700871e7",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.987Z",
+      "crawledAt": "2026-12-05T21:56:17.956Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -160,7 +160,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:18:43.987Z",
+      "validThrough": "2027-01-25T21:56:17.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -195,7 +195,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/35465e64-b5bf-69f9-625e-bd98e9e83736",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.986Z",
+      "crawledAt": "2026-12-05T21:56:17.955Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -240,7 +240,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:18:43.986Z",
+      "validThrough": "2027-01-04T21:56:17.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +275,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/1af4080c-9269-2f38-98ff-d775a02775b2",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.985Z",
+      "crawledAt": "2026-12-05T21:56:17.954Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -320,7 +320,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:18:43.985Z",
+      "validThrough": "2027-01-04T21:56:17.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -354,7 +354,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/97a99c14-3bba-3aa8-8038-a8905699bc0e",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.984Z",
+      "crawledAt": "2026-12-05T21:56:17.953Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -397,90 +397,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:18:43.984Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stiftung-diaconis-a5b57d4f-9336-77c3-a47c-0fc269a09aee",
-      "slug": "cucina-60-100-stiftung-diaconis-bern-e4965795d2",
-      "slugByLocale": {
-        "it": "cucina-60-100-stiftung-diaconis-bern-e4965795d2",
-        "en": "cook-60-stiftung-diaconis-bern",
-        "de": "kochin-koch-60-stiftung-diaconis-bern",
-        "fr": "cuisiniere-60-100-stiftung-diaconis-bern"
-      },
-      "company": "Stiftung Diaconis",
-      "companyKey": "stiftung-diaconis",
-      "companyDomain": "diaconis.ch",
-      "title": "Köchin / Koch 60 %",
-      "titleByLocale": {
-        "it": "Cucina 60 - 100%",
-        "en": "Cook / Cook 60%",
-        "de": "Köchin / Koch 60 %",
-        "fr": "Cuisinière 60 - 100%"
-      },
-      "description": "Wir suchen per sofort oder nach Vereinbarung eine / einen\n\nKöchin / Koch 60 %\n\nUnsere Hotellerie, bestehend aus Service, Gastronomie, Reinigung und Dienstleistungen, sorgt mit ihren erfahrenen Mitarbeitenden dafür, dass sich die Bewohnerinnen und Bewohner bei uns zu Hause fühlen. Wir leben Dienstleistung und machen damit Menschen glücklich. Bei uns stehen die Bewohnerinnen und Bewohner sowie Patientinnen und Patienten im Mittelpunkt.\n\nDie Gastronomie Diaconis bereitet täglich ca. 500 Mahlzeiten nach individuellen Bedürfnissen zu. Ein Cateringservice, das öffentliche Restaurant und unsere Cafeteria ergänzen das gastronomische Angebot.\n\nDeine Aufgaben bei uns\n\n• Zubereitung einer ausgewogenen und abwechslungsreichen Verpflegung für verschiedene Personengruppen und Anlässe im Team\n\n• Produktion von Speisen im zeitversetzten Hot-Fill-Verfahren in der Produktionsküche sowie fachspezifische Regeneration und Spezialkost-Umsetzung in der Satellitenküche\n\n• Sicherstellung der Qualität und Veredelung der Speisen\n\n• Praktische Betreuung und Unterstützung unserer Lernenden in der Küche\n\nFolgendes bringst du mit\n\n• Abgeschlossene Ausbildung als Köchin / Koch EFZ oder gleichwertige Qualifikation\n\n• Freude an der Zubereitung frischer, gesunder und abwechslungsreicher Mahlzeiten\n\n• Interesse an modernen Produktionsverfahren (Hot-Fill, Cook & Chill)\n\n• Verantwortungsbewusste, teamorientierte und selbstständige Arbeitsweise\n\n• Offenheit für Neues und Freude am Kontakt mit unterschiedlichen Personengruppen\n\nDeine Vorteile bei uns\n\n• Eine abwechslungsreiche Tätigkeit in einem motivierten, eingespielten Team\n\n• Zeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n\n• Moderne Infrastruktur und ein professionelles Umfeld\n\n• Die Möglichkeit, eigene Ideen einzubringen und dich fachlich weiterzuentwickeln\n\nAuskünfte erteilen dir gerne Marcel Spring, Leiter Küche, Tel. 031 337 73 41 und Simon Schroeder, HR Business Partner, Tel. 031 337 77 07.\n\nLerne uns kennen: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
-      "descriptionByLocale": {
-        "it": "Il nostro business alberghiero, composto da servizi, gastronomia, pulizia e servizi, assicura con i suoi collaboratori esperti che i residenti si sentono a casa con noi. Viviamo il servizio e rendere le persone felici. Ci concentriamo sui residenti e pazienti. Diaconis gastronomy prepara circa 500 pasti al giorno in base alle esigenze individuali. Un servizio di ristorazione, il ristorante pubblico e il nostro cafeteria completano l'offerta gastronomica.\n\nCerchiamo un istante o un accordo uno/uno\n\nCucina 60 - 100%\n\nI tuoi compiti con noi\n\n• Preparazione di un cibo equilibrato e variegato per diversi gruppi ed eventi in team\n\n• Produzione di alimenti in cucina di produzione nel processo di riempimento a caldo a tempo modificato, nonché rigenerazione specializzata e implementazione di alimenti speciali in cucina satellitare\n\n• Assicurare la qualità e la raffinatezza degli alimenti\n\n• Supporto pratico e supporto per i nostri studenti in cucina\n\nI tuoi vantaggi con noi\n\n• Un'attività varia in un team motivato e ben addestrato\n\n• Condizioni di lavoro tempestive e prestazioni sociali attraenti\n\n• Infrastrutture moderne e ambiente professionale\n\n• La possibilità di portare le proprie idee e sviluppare le proprie competenze professionali\n\nIl seguente che porta con sé\n\n• Formazione completata come cuoco / cuoco EFZ o qualifica equivalente\n\n• Godetevi la preparazione di pasti freschi, sani e vari\n\n• Interesse per i processi produttivi moderni (calda, Cook & Chill)\n\n• Metodi di lavoro responsabili, orientati al team e indipendenti\n\n• Apertura a nuovi e allegria a contatto con diversi gruppi di persone\n\nPer informazioni, rivolgersi a Marcel Spring, responsabile della cucina, tel. 031 337 73 41 e Simon Schroeder, socio di affari HR, tel. 031 337 77 07.\n\nGet per conoscerci: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
-        "en": "Our hotel business, consisting of service, gastronomy, cleaning and services, ensures with its experienced employees that the residents feel at home with us. We live service and make people happy. We focus on the residents as well as patients. Diaconis gastronomy prepares about 500 meals daily according to individual needs. A catering service, the public restaurant and our cafeteria complement the gastronomic offer.\n\nWe search for an instant or agreement one/one\n\nCooker 60 - 100%\n\nYour tasks with us\n\n• Preparation of a balanced and varied food for different groups and events in the team\n\n• Production of food in the production kitchen in the time-shifted hot-fill process as well as specialized regeneration and special food implementation in the satellite kitchen\n\n• Ensure the quality and refinement of the food\n\n• Practical support and support for our students in the kitchen\n\nYour advantages with us\n\n• A varied activity in a motivated, well-trained team\n\n• Timely employment conditions and attractive social benefits\n\n• Modern infrastructure and a professional environment\n\n• The possibility to bring in your own ideas and develop your own professional skills\n\nThe following you bring with you\n\n• Completed training as a cook / cook EFZ or equivalent qualification\n\n• Enjoy the preparation of fresh, healthy and varied meals\n\n• Interest in modern production processes (hot-fill, Cook & Chill)\n\n• Responsible, team-oriented and independent working methods\n\n• Openness to new and joy in contact with different groups of people\n\nFor information, please contact Marcel Spring, Head of Kitchen, tel. 031 337 73 41 and Simon Schroeder, HR Business Partner, tel. 031 337 77 07.\n\nGet to know us: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
-        "de": "Wir suchen per sofort oder nach Vereinbarung eine / einen\n\nKöchin / Koch 60 %\n\nUnsere Hotellerie, bestehend aus Service, Gastronomie, Reinigung und Dienstleistungen, sorgt mit ihren erfahrenen Mitarbeitenden dafür, dass sich die Bewohnerinnen und Bewohner bei uns zu Hause fühlen. Wir leben Dienstleistung und machen damit Menschen glücklich. Bei uns stehen die Bewohnerinnen und Bewohner sowie Patientinnen und Patienten im Mittelpunkt.\n\nDie Gastronomie Diaconis bereitet täglich ca. 500 Mahlzeiten nach individuellen Bedürfnissen zu. Ein Cateringservice, das öffentliche Restaurant und unsere Cafeteria ergänzen das gastronomische Angebot.\n\nDeine Aufgaben bei uns\n\n• Zubereitung einer ausgewogenen und abwechslungsreichen Verpflegung für verschiedene Personengruppen und Anlässe im Team\n\n• Produktion von Speisen im zeitversetzten Hot-Fill-Verfahren in der Produktionsküche sowie fachspezifische Regeneration und Spezialkost-Umsetzung in der Satellitenküche\n\n• Sicherstellung der Qualität und Veredelung der Speisen\n\n• Praktische Betreuung und Unterstützung unserer Lernenden in der Küche\n\nFolgendes bringst du mit\n\n• Abgeschlossene Ausbildung als Köchin / Koch EFZ oder gleichwertige Qualifikation\n\n• Freude an der Zubereitung frischer, gesunder und abwechslungsreicher Mahlzeiten\n\n• Interesse an modernen Produktionsverfahren (Hot-Fill, Cook & Chill)\n\n• Verantwortungsbewusste, teamorientierte und selbstständige Arbeitsweise\n\n• Offenheit für Neues und Freude am Kontakt mit unterschiedlichen Personengruppen\n\nDeine Vorteile bei uns\n\n• Eine abwechslungsreiche Tätigkeit in einem motivierten, eingespielten Team\n\n• Zeitgemässe Anstellungsbedingungen und attraktive Sozialleistungen\n\n• Moderne Infrastruktur und ein professionelles Umfeld\n\n• Die Möglichkeit, eigene Ideen einzubringen und dich fachlich weiterzuentwickeln\n\nAuskünfte erteilen dir gerne Marcel Spring, Leiter Küche, Tel. 031 337 73 41 und Simon Schroeder, HR Business Partner, Tel. 031 337 77 07.\n\nLerne uns kennen: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
-        "fr": "Notre activité hôtelière, qui consiste en service, gastronomie, nettoyage et services, assure avec ses employés expérimentés que les résidents se sentent chez nous. Nous livons le service et rendons les gens heureux. Nous nous concentrons sur les résidents et les patients. La gastronomie Diaconis prépare environ 500 repas par jour selon les besoins individuels.\n\nNous recherchons un instant ou un accord un/un\n\nCuisinière 60 - 100%\n\nVos tâches avec nous\n\n• Préparation d'une nourriture équilibrée et variée pour différents groupes et événements de l'équipe\n\n• Production de produits alimentaires dans la cuisine de production dans le cadre du processus de remplissage à chaud décalé, ainsi que de régénération spécialisée et de mise en œuvre de produits alimentaires spéciaux dans la cuisine par satellite\n\n• Assurer la qualité et le raffinement de la nourriture\n\n• Soutien et soutien pratiques pour nos étudiants dans la cuisine\n\nVos avantages avec nous\n\n• Une activité variée dans une équipe motivée et bien formée\n\n• Conditions d'emploi en temps voulu et avantages sociaux attractifs\n\n• Infrastructure moderne et environnement professionnel\n\n• La possibilité de faire entrer vos propres idées et de développer vos propres compétences professionnelles\n\nLe suivant que vous apportez avec vous\n\n• Formation terminée en tant que cuisinier/cuisinier EFZ ou qualification équivalente\n\n• Profitez de la préparation de repas frais, sains et variés\n\n• Intérêt pour les procédés de production modernes (fill chaud, Cook & Chill)\n\n• Méthodes de travail responsables, orientées vers l'équipe et indépendantes\n\n• Ouverture aux nouvelles et joies en contact avec différents groupes de personnes\n\nPour de plus amples renseignements, veuillez contacter Marcel Spring, chef de cuisine, tél. 031 337 73 41 et Simon Schroeder, associé d'affaires RH, tél. 031 337 77 07.\n\nApprenez à nous connaître: @Instagram / @Facebook / @Linkedin / www.diaconis.ch"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://karriere.diaconis.ch/job-advertisement/a5b57d4f-9336-77c3-a47c-0fc269a09aee",
-      "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
-      "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.982Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-28",
-      "postedDate": "2026-10-28",
-      "postingDateSource": "reported",
-      "applyUrl": "https://karriere.diaconis.ch/application-process/a5b57d4f-9336-77c3-a47c-0fc269a09aee",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "kochin-koch-60-stiftung-diaconis-bern",
-        "cucina-60-100-stiftung-diaconis-bern",
-        "cook-cook-60-stiftung-diaconis-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kochin-koch-60-stiftung-diaconis-bern",
-          "cucina-60-100-stiftung-diaconis-bern"
-        ],
-        "en": [
-          "cook-cook-60-stiftung-diaconis-bern"
-        ]
-      },
-      "firstSeenAt": "2026-09-30T21:12:40.289Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:18:43.982Z",
+      "validThrough": "2027-01-04T21:56:17.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -515,7 +432,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/c825bf7d-ff72-3449-8620-323c21dcb535",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.981Z",
+      "crawledAt": "2026-12-05T21:56:17.952Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -558,7 +475,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:18:43.981Z",
+      "validThrough": "2027-01-04T21:56:17.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -593,7 +510,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/c59fe3c8-b92c-9b47-43e3-c0bf719e8356",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.979Z",
+      "crawledAt": "2026-12-05T21:56:17.951Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -638,7 +555,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:18:43.979Z",
+      "validThrough": "2027-01-04T21:56:17.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -672,7 +589,7 @@
       "url": "https://karriere.diaconis.ch/job-advertisement/88f1a745-1e9a-5f04-2641-d68ada70c361",
       "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
       "sourceLang": "de",
-      "crawledAt": "2026-11-28T09:18:43.976Z",
+      "crawledAt": "2026-12-05T21:56:17.949Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -715,7 +632,91 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-28T09:18:43.976Z",
+      "validThrough": "2027-01-04T21:56:17.949Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "stiftung-diaconis-9a8d846a-315e-39d7-faf3-a33ba76da13d",
+      "slug": "dipl-specialista-di-attivazione-hf-specialista-di-attivazione-hf-50-80-stiftung-diaconis-bern",
+      "slugByLocale": {
+        "it": "dipl-specialista-di-attivazione-hf-specialista-di-attivazione-hf-50-80-stiftung-diaconis-bern",
+        "en": "dipl-activation-specialist-hf-activation-specialist-hf-50-80-stiftung-diaconis-bern",
+        "de": "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern",
+        "fr": "dipl-specialiste-de-l-activation-hf-specialiste-de-l-activation-hf-50-80-stiftung-diaconis-bern"
+      },
+      "company": "Stiftung Diaconis",
+      "companyKey": "stiftung-diaconis",
+      "companyDomain": "diaconis.ch",
+      "title": "Dipl. Aktivierungsfachfrau HF / Aktivierungsfachmann HF 50 % - 80 %",
+      "titleByLocale": {
+        "it": "Dipl. Specialista di attivazione HF / specialista di attivazione HF 50% - 80%",
+        "en": "Dipl. Activation specialist HF / activation specialist HF 50% - 80%",
+        "de": "Dipl. Aktivierungsfachfrau HF / Aktivierungsfachmann HF 50 % - 80 %",
+        "fr": "Dipl. Spécialiste de l'activation HF / Spécialiste de l'activation HF 50% - 80%"
+      },
+      "description": "Wir suchen per 1. März 2027 oder nach Vereinbarung eine / einen\n\nDipl. Aktivierungsfachfrau HF / Aktivierungsfachmann HF 50 % - 80 %\n\nFürsorgliche und professionelle Pflege und Betreuung rund um die Uhr bieten wir in unseren drei Pflegeheimen Oranienburg, Belvoir und Altenberg sowie der Seniorenresidenz Villa Sarepta. Die Nähe zur Stadt und zum Salem-Spital wie auch das eigene Ärzteteam machen unsere Häuser zur ersten Wahl für ein angenehmes und sicheres Wohnen im Alter. Diaconis bietet Menschen mit unterschiedlichen Bedürfnissen ein Zuhause und heisst jederzeit Gäste für Ferien- und Übergangsaufenthalte willkommen.\n\nDeine Aufgaben bei uns\n\n• Du initiierst und setzt attraktive und individuelle Angebote z.B. innerhalb der Themenwochen um\n\n• Du wirkst in der Planung, Organisation und Durchführung von diversen Veranstaltungen mit\n\n• Du arbeitest integrativ wie auch interprofessionell mit verschiedenen Bereichen zusammen\n\n• Du bist Praxisverantwortliche/r für die Studierenden Dipl. Aktivierungsfachfrau / Aktivierungsfachmann HF\n\nFolgendes bringst du mit\n\n• Abgeschlossene Ausbildung als dipl. Aktivierungsfachfrau / Aktivierungsfachmann HF\n\n• Erfahrung in der Ausbildung von Aktivierungsfachfrau / Aktivierungsfachmann HF oder Freude daran Wissen zu vermitteln\n\n• Abgeschlossener Diplomlehrgang Berufsbildnerin / Berufsbildner Stufe HF oder Bereitschaft diesen zu absolvieren\n\n• Interesse sich im Team weiterzuentwickeln\n\n• Gute IT-Kenntnisse und Offenheit im Umgang mit technischen Hilfsmitteln\n\n• Gute Deutschkenntnisse in Wort und Schrift (mind. B2)\n\nDeine Vorteile bei uns\n\n• Mind. 6 Wochen Ferien plus 9 garantierte Feiertage\n\n• Flexible Jahresarbeitszeit\n\n• Zentral gelegener und moderner Arbeitsplatz an schöner Lage in der Stadt Bern\n\n• Diverse Rabatte und Angebote von Partnerunternehmen\n\n• 16 Wochen Mutterschaftsurlaub zu 100 % Lohn, 4 Wochen Vaterschaftsurlaub\n\n• Dienstaltersgeschenk alle 5 Jahre\n\nAuskünfte erteilt dir gerne Jennifer Röthlisberger, Leiterin Aktivierung Wohnen & Pflege, Tel. 031 337 71 11, Simone Fäh, HR Business Partner, Tel. 031 337 77 07.\nLerne uns kennen: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
+      "descriptionByLocale": {
+        "it": "Stiamo cercando 1. Marzo 2027 o con accordo uno / uno\n\nDipl. Specialista di attivazione HF / specialista di attivazione HF 50% - 80%\n\nOffriamo cura e cura professionale per tutto il tempo nelle nostre tre case di cura Oranienburg, Belvoir e Altenberg così come la residenza senior Villa Sarepta. La vicinanza alla città e all'ospedale Salem così come la nostra squadra medica rendono le nostre case la prima scelta per una vita piacevole e sicura nella vecchiaia. Diaconis offre a persone con diverse esigenze una casa e accoglie gli ospiti per vacanze e soggiorni di transizione in qualsiasi momento.\n\nI tuoi compiti con noi\n\n• Si avvia e implementare offerte attraenti e individuali, ad esempio nelle settimane a tema\n\n• Partecipate alla pianificazione, organizzazione e realizzazione di vari eventi\n\n• Lavori in modo inclusivo e interprofessionale con diverse aree\n\n• Lei è il direttore di pratica per gli studenti Dipl. Specialista di attivazione / specialista di attivazione HF\n\nEcco cosa porti con te\n\n• Allenamento completato come dipl. Specialista di attivazione / specialista di attivazione HF\n\n• Esperienza nella formazione dello specialista di attivazione HF o piacere nel impartire conoscenze\n\n• Corso di diploma completo Livello di formazione professionale HF o volontà di completarlo\n\n• Interessi nello sviluppo nel team\n\n• Buona conoscenza e apertura dell'IT nell'affrontare gli aiuti tecnici\n\n• Buona conoscenza del tedesco nelle parole e nella scrittura (min. B2)\n\nI tuoi vantaggi con noi\n\n• Mente. 6 settimane di vacanza plus 9 vacanze garantite\n\n• Ore lavorative annuali flessibili\n\n• Posto di lavoro centrale e moderno in una splendida posizione nella città di Berna\n\n• Vari sconti e offerte da aziende partner\n\n• 16 settimane di congedo di maternità al 100%, 4 settimane di congedo di paternità\n\n• Regalo di anzianità ogni 5 anni\n\nJennifer Röthlisberger, Responsabile Attività Living & Care, Tel. 031 337 71 11, Simone Fäh, HR Business Partner, Tel. 031 337 77 07.\nIncontriamoci: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
+        "en": "We are looking for 1. March 2027 or by agreement one / one\n\nDipl. Activation specialist HF / activation specialist HF 50% - 80%\n\nWe offer caring and professional care and care around the clock in our three nursing homes Oranienburg, Belvoir and Altenberg as well as the senior residence Villa Sarepta. The proximity to the city and the Salem Hospital as well as our own medical team make our houses the first choice for pleasant and safe living in old age. Diaconis offers people with different needs a home and welcomes guests for holidays and transitional stays at any time.\n\nYour tasks with us\n\n• You initiate and implement attractive and individual offers e.g. within the theme weeks\n\n• You participate in the planning, organization and implementation of various events\n\n• You work inclusively as well as interprofessionally with different areas\n\n• You are the practice manager for the students Dipl. Activation specialist / activation specialist HF\n\nHere's what you bring with you\n\n• Completed training as a dipl. Activation specialist / activation specialist HF\n\n• Experience in the training of activation specialist HF or pleasure in imparting knowledge\n\n• Completed diploma course Vocational trainer level HF or willingness to complete it\n\n• Interest in developing in the team\n\n• Good IT knowledge and openness in dealing with technical aids\n\n• Good knowledge of German in words and writing (min. B2)\n\nYour advantages with us\n\n• Mind. 6 weeks of holidays plus 9 guaranteed holidays\n\n• Flexible annual working hours\n\n• Centrally located and modern workplace in a beautiful location in the city of Bern\n\n• Various discounts and offers from partner companies\n\n• 16 weeks of 100% pay maternity leave, 4 weeks of paternity leave\n\n• Gift of seniority every 5 years\n\nJennifer Röthlisberger, Head of Activation Living & Care, Tel. 031 337 71 11, Simone Fäh, HR Business Partner, Tel. 031 337 77 07.\nMeet us: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
+        "de": "Wir suchen per 1. März 2027 oder nach Vereinbarung eine / einen\n\nDipl. Aktivierungsfachfrau HF / Aktivierungsfachmann HF 50 % - 80 %\n\nFürsorgliche und professionelle Pflege und Betreuung rund um die Uhr bieten wir in unseren drei Pflegeheimen Oranienburg, Belvoir und Altenberg sowie der Seniorenresidenz Villa Sarepta. Die Nähe zur Stadt und zum Salem-Spital wie auch das eigene Ärzteteam machen unsere Häuser zur ersten Wahl für ein angenehmes und sicheres Wohnen im Alter. Diaconis bietet Menschen mit unterschiedlichen Bedürfnissen ein Zuhause und heisst jederzeit Gäste für Ferien- und Übergangsaufenthalte willkommen.\n\nDeine Aufgaben bei uns\n\n• Du initiierst und setzt attraktive und individuelle Angebote z.B. innerhalb der Themenwochen um\n\n• Du wirkst in der Planung, Organisation und Durchführung von diversen Veranstaltungen mit\n\n• Du arbeitest integrativ wie auch interprofessionell mit verschiedenen Bereichen zusammen\n\n• Du bist Praxisverantwortliche/r für die Studierenden Dipl. Aktivierungsfachfrau / Aktivierungsfachmann HF\n\nFolgendes bringst du mit\n\n• Abgeschlossene Ausbildung als dipl. Aktivierungsfachfrau / Aktivierungsfachmann HF\n\n• Erfahrung in der Ausbildung von Aktivierungsfachfrau / Aktivierungsfachmann HF oder Freude daran Wissen zu vermitteln\n\n• Abgeschlossener Diplomlehrgang Berufsbildnerin / Berufsbildner Stufe HF oder Bereitschaft diesen zu absolvieren\n\n• Interesse sich im Team weiterzuentwickeln\n\n• Gute IT-Kenntnisse und Offenheit im Umgang mit technischen Hilfsmitteln\n\n• Gute Deutschkenntnisse in Wort und Schrift (mind. B2)\n\nDeine Vorteile bei uns\n\n• Mind. 6 Wochen Ferien plus 9 garantierte Feiertage\n\n• Flexible Jahresarbeitszeit\n\n• Zentral gelegener und moderner Arbeitsplatz an schöner Lage in der Stadt Bern\n\n• Diverse Rabatte und Angebote von Partnerunternehmen\n\n• 16 Wochen Mutterschaftsurlaub zu 100 % Lohn, 4 Wochen Vaterschaftsurlaub\n\n• Dienstaltersgeschenk alle 5 Jahre\n\nAuskünfte erteilt dir gerne Jennifer Röthlisberger, Leiterin Aktivierung Wohnen & Pflege, Tel. 031 337 71 11, Simone Fäh, HR Business Partner, Tel. 031 337 77 07.\nLerne uns kennen: @Instagram / @Facebook / @Linkedin / www.diaconis.ch",
+        "fr": "Nous cherchons 1. Mars 2027 ou par accord un / un\n\nDipl. Spécialiste de l'activation HF / Spécialiste de l'activation HF 50% - 80%\n\nNous offrons soins et soins professionnels et attention 24 heures sur 24 dans nos trois maisons de soins Oranienburg, Belvoir et Altenberg ainsi que la résidence principale Villa Sarepta. La proximité de la ville et de l'hôpital Salem ainsi que notre propre équipe médicale font de nos maisons le premier choix pour vivre agréablement et en toute sécurité dans la vieillesse. Diaconis offre aux personnes ayant des besoins différents une maison et accueille les clients pour des vacances et des séjours de transition à tout moment.\n\nVos tâches avec nous\n\n• Vous lancez et implémentez des offres attrayantes et individuelles, par exemple dans les semaines thématiques\n\n• Vous participez à la planification, à l'organisation et à la mise en oeuvre de divers événements\n\n• Vous travaillez de manière inclusive et interprofessionnelle dans différents domaines\n\n• Vous êtes le responsable de cabinet pour les étudiants Dipl. Spécialiste de l'activation / spécialiste de l'activation HF\n\nVoilà ce que vous apportez.\n\n• Achevé la formation comme dipl. Spécialiste de l'activation / spécialiste de l'activation HF\n\n• Expérience dans la formation du spécialiste de l'activation HF ou plaisir à transmettre des connaissances\n\n• Niveau HF du formateur professionnel ou volonté de le compléter\n\n• Intérêt pour le développement de l'équipe\n\n• Bonne connaissance de la TI et ouverture dans le traitement des aides techniques\n\n• Bonne connaissance de l'allemand en paroles et en écriture (min. B2)\n\nVos avantages avec nous\n\n• De rien. 6 semaines de vacances plus 9 jours fériés garantis\n\n• Heures de travail annuelles flexibles\n\n• Emplacement central et lieu de travail moderne dans un bel emplacement dans la ville de Berne\n\n• Diverses réductions et offres des entreprises partenaires\n\n• 16 semaines de congé de maternité à 100%, 4 semaines de congé de paternité\n\n• Don d'ancienneté tous les 5 ans\n\nJennifer Röthlisberger, Chef de l'Activation Living & Care, Tél. 031 337 71 11, Simone Fäh, HR Business Partner, Tél. 031 337 77 07.\nNous rencontrer: @Instagram / @Facebook / @Linkedin / www.diaconis.ch"
+      },
+      "needsRetranslation": false,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://karriere.diaconis.ch/job-advertisement/9a8d846a-315e-39d7-faf3-a33ba76da13d",
+      "source": "Stiftung Diaconis Dedicated Parser (Abacus JobPortal API)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-05T21:56:17.947Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-01",
+      "postedDate": "2026-12-01",
+      "postingDateSource": "reported",
+      "applyUrl": "https://karriere.diaconis.ch/application-process/9a8d846a-315e-39d7-faf3-a33ba76da13d",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+        ],
+        "en": [
+          "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+        ],
+        "fr": [
+          "dipl-aktivierungsfachfrau-hf-aktivierungsfachmann-hf-50-80-stiftung-diaconis-bern"
+        ]
+      },
+      "firstSeenAt": "2026-12-03T09:16:21.007Z",
+      "salaryMin": 68000,
+      "salaryMax": 95200,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68000,
+          "maxValue": 95200,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-01T21:56:17.947Z",
       "validThroughSource": "last-observed-window"
     }
   ]

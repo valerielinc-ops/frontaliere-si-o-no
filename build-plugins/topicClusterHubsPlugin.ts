@@ -67,6 +67,8 @@ import {
   readBlogUrlSlugs,
 } from './shared/articleReaders';
 import { SITE_RENDERED_ARTICLE_SECTIONS } from '../packages/articles/engine/shared/articleSectionCore.mjs';
+import { isArticleLocaleEmitted, type ArticleBodyIds } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { readArticleSectionBodyIds } from '../packages/articles/engine/shared/articleArchiveUnion';
 import { assignArticlesToTopics } from '../packages/articles/engine/topicClusters';
 import {
   TOPIC_CLUSTERS,
@@ -297,17 +299,26 @@ export function buildLocaleRows(args: {
   itExcerpts: ReadonlyMap<string, string>;
   localeTitles: ReadonlyMap<string, string>;
   localeExcerpts: ReadonlyMap<string, string>;
-  urlSlugs: Record<string, Record<string, string>>;
+  urlSlugs: Record<string, Partial<Record<string, string>>>;
+  /** Which locales own a body file (the page rule needs the slug AND the body). */
+  bodyIds: ArticleBodyIds;
   dates: ReadonlyMap<string, string>;
 }): Map<string, ArticleRow> {
-  const { locale, itTitles, itExcerpts, localeTitles, localeExcerpts, urlSlugs, dates } = args;
+  const { locale, itTitles, itExcerpts, localeTitles, localeExcerpts, urlSlugs, bodyIds, dates } = args;
   const rows = new Map<string, ArticleRow>();
   // Iterate the ITALIAN ids, never the locale's own: that is the invariant.
   for (const [id, itTitle] of itTitles) {
+    // The one exception to the Italian master set: a locale without a page
+    // (no slug, or a slug without its body) does not exist, so the locale's hub
+    // does not list it. The membership and eligibility decisions stay on the
+    // Italian corpus.
+    if (!isArticleLocaleEmitted(urlSlugs[id], locale, id, bodyIds)) continue;
     rows.set(id, {
       id,
       title: localeTitles.get(id) ?? itTitle,
       excerpt: localeExcerpts.get(id) ?? itExcerpts.get(id) ?? '',
+      // A row exists here, so the slug is the locale's own; the id stands in
+      // only for an article the registry does not describe at all.
       urlSlug: urlSlugs[id]?.[locale] ?? id,
       date: dates.get(id) ?? '',
     });
@@ -319,7 +330,8 @@ function readSectionRows(
   rootDir: string,
   section: TopicHubSection,
   locale: TopicHubLocale,
-  urlSlugs: Record<string, Record<string, string>>,
+  urlSlugs: Record<string, Partial<Record<string, string>>>,
+  bodyIds: ArticleBodyIds,
   dates: Map<string, string>,
   itTitles: ReadonlyMap<string, string>,
   itExcerpts: ReadonlyMap<string, string>,
@@ -344,6 +356,7 @@ function readSectionRows(
     localeTitles,
     localeExcerpts,
     urlSlugs,
+    bodyIds,
     dates,
   });
 }
@@ -870,6 +883,7 @@ export function computeSectionTopics(
   const cfg = sectionCfg(section);
   const urlSlugs = readBlogUrlSlugs(fs, np, rootDir, cfg.slugDataFile, cfg.slugConst);
   const dates = readArticleDates(fs, np, rootDir, cfg.registryFile);
+  const bodyIds = readArticleSectionBodyIds(fs, np, rootDir, section);
 
   // Italian is the master: it decides which ids exist, and every locale renders
   // that same id set (see readSectionRows for why this is load-bearing).
@@ -882,7 +896,7 @@ export function computeSectionTopics(
   for (const locale of TOPIC_HUB_LOCALES) {
     rowsByLocale.set(
       locale,
-      readSectionRows(rootDir, section, locale, urlSlugs, dates, itTitles, itExcerpts),
+      readSectionRows(rootDir, section, locale, urlSlugs, bodyIds, dates, itTitles, itExcerpts),
     );
   }
 
@@ -1056,7 +1070,7 @@ function renderTopicHubSectionCore(args: TopicHubSectionCoreArgs): TopicHubSecti
       section,
       eligible,
       countByTopic,
-      totalArticles: total,
+      totalArticles: rowsByLocale.get(locale)!.size,
       newest: newestInSection,
       dateStamp,
       distDir,

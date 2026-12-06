@@ -48,8 +48,12 @@
 
 import type fsT from 'node:fs';
 import type npT from 'node:path';
-import { getSiteShell } from '../siteShell';
+import { getSiteShell, type ArticleLocale } from '../siteShell';
 import { readArticleSlugs, readBlogUrlSlugs } from './articleReaders';
+// @ts-ignore The site symlink can make tsc resolve this shared source from
+// build-plugins/shared, where this engine-local sibling is not visible at the
+// link path; Node/Vite resolve the realpath correctly at runtime.
+import { isArticleLocaleEmitted, readArticleBodyIds, type ArticleBodyIds } from './articleReaderSource.mjs';
 import {
   activeArticleSection,
   type ArticleSection,
@@ -66,12 +70,19 @@ import {
  * `shared/articleReaders.ts`) — not a re-inlined copy of their regexes — so the
  * navigator and the emitter cannot drift on the registry parse (the #1486/#1497
  * class). The IT locale carries the canonical `BlogArticleId` key set for both.
+ *
+ * With `locale`, the set is the archive of THAT locale: an article whose slug
+ * row lacks the locale (translation not published yet) has no page there and
+ * is left out, so the emitter and the page-N navigator still agree on N for
+ * every locale. Without `locale`, or for an article without a slug row, the
+ * set is unchanged.
  */
 export function readArticleArchiveUnionSlugs(
   fs: typeof fsT,
   np: typeof npT,
   rootDir: string,
   section: ArticleSection,
+  locale?: ArticleLocale,
 ): Set<string> {
   const cfg = activeArticleSection(section);
   const slugs = new Set<string>();
@@ -82,11 +93,71 @@ export function readArticleArchiveUnionSlugs(
   }
 
   // 2. Slug-map keys (`{slugConst}` block in `{slugDataFile}`).
-  for (const slug of Object.keys(readBlogUrlSlugs(fs, np, rootDir, cfg.slugDataFile, cfg.slugConst))) {
+  const urlSlugs = readBlogUrlSlugs(fs, np, rootDir, cfg.slugDataFile, cfg.slugConst);
+  for (const slug of Object.keys(urlSlugs)) {
     slugs.add(slug);
   }
 
-  return slugs;
+  return locale
+    ? articleArchiveSlugsForLocale(slugs, urlSlugs, locale, readArticleSectionBodyIds(fs, np, rootDir, section))
+    : slugs;
+}
+
+/**
+ * Which locales own a body file, for the article ids of `section`
+ * (`services/locales/<bodyDir>/<locale>/<id>.ts`, directory listing only).
+ * Read it once per section render and hand it to
+ * {@link articleArchiveSlugsForLocale} / {@link articleArchivePageCount}.
+ */
+export function readArticleSectionBodyIds(
+  fs: typeof fsT,
+  np: typeof npT,
+  rootDir: string,
+  section: ArticleSection,
+): ArticleBodyIds {
+  const cfg = activeArticleSection(section);
+  return readArticleBodyIds(fs, np, np.resolve(rootDir, 'services', 'locales', cfg.bodyDir));
+}
+
+/**
+ * The part of an archive union that has a page in `locale`: the ids whose page
+ * is emitted there (slug AND, outside Italian, body: `isArticleLocaleEmitted`),
+ * plus the ids with no row at all (unchanged behaviour). Pure, so an emitter
+ * that already holds the slug map and the body availability can derive the same
+ * per-locale set the navigator counts.
+ */
+export function articleArchiveSlugsForLocale(
+  union: ReadonlySet<string>,
+  urlSlugs: Readonly<Record<string, Partial<Record<ArticleLocale, string>>>>,
+  locale: ArticleLocale,
+  bodyIds: ArticleBodyIds,
+): Set<string> {
+  const out = new Set<string>();
+  for (const slug of union) {
+    if (isArticleLocaleEmitted(urlSlugs[slug], locale, slug, bodyIds)) out.add(slug);
+  }
+  return out;
+}
+
+/**
+ * Number of archive pages (`/<section>/tutti/page-N/`) of one locale: the size
+ * of that locale's archive ({@link articleArchiveSlugsForLocale}) over the page
+ * size, never below 1 (an empty archive still emits page 1). This is THE count
+ * the archive emitter uses for `totalPages`, exported pure so any producer that
+ * counts those pages (the corpus sitemap, the navigator) derives the number
+ * from the same rule instead of counting the unfiltered union.
+ */
+export function articleArchivePageCount(
+  union: ReadonlySet<string>,
+  urlSlugs: Readonly<Record<string, Partial<Record<ArticleLocale, string>>>>,
+  locale: ArticleLocale,
+  bodyIds: ArticleBodyIds,
+  pageSize: number,
+): number {
+  return Math.max(
+    1,
+    Math.ceil(articleArchiveSlugsForLocale(union, urlSlugs, locale, bodyIds).size / pageSize),
+  );
 }
 
 /**
@@ -99,8 +170,9 @@ export function countArticleArchivePages(
   np: typeof npT,
   rootDir: string,
   section: ArticleSection,
+  locale?: ArticleLocale,
 ): number {
-  const total = readArticleArchiveUnionSlugs(fs, np, rootDir, section).size;
+  const total = readArticleArchiveUnionSlugs(fs, np, rootDir, section, locale).size;
   return Math.max(1, Math.ceil(total / getSiteShell().articlesPageSize));
 }
 
@@ -120,8 +192,9 @@ export function countSvizzeraArticleArchivePages(
   fs: typeof fsT,
   np: typeof npT,
   rootDir: string,
+  locale?: ArticleLocale,
 ): number {
-  return countArticleArchivePages(fs, np, rootDir, 'svizzera');
+  return countArticleArchivePages(fs, np, rootDir, 'svizzera', locale);
 }
 
 /** Frontaliere (master) union slugs (`blog-meta-it.ts` ∪ `BLOG_SLUGS`). */
@@ -138,6 +211,7 @@ export function countFrontaliereArticleArchivePages(
   fs: typeof fsT,
   np: typeof npT,
   rootDir: string,
+  locale?: ArticleLocale,
 ): number {
-  return countArticleArchivePages(fs, np, rootDir, 'frontaliere');
+  return countArticleArchivePages(fs, np, rootDir, 'frontaliere', locale);
 }

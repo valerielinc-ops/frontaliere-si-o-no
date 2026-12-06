@@ -100,6 +100,7 @@ export const EXTRA_CRON_PATHS = Object.freeze([
   'data/cascade-company-skip.json',
   'data/jobs-ai-cache.json',
   'data/previous-slug-winners.json',
+  'data/locale-slug-route-owners.json',
   'data/local-mt-negative-cache.json',
   'data/weekly-employers-top-pairs.json',
   'data/crawler-manifest.json',

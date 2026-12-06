@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-23T13:34:20.316Z",
-  "totalQueriesAnalyzed": 16173,
-  "qualifyingQueries": 1045,
-  "clustersFound": 477,
+  "generatedAt": "2026-11-30T14:16:35.514Z",
+  "totalQueriesAnalyzed": 16272,
+  "qualifyingQueries": 1050,
+  "clustersFound": 481,
   "pages": [
     {
       "slug": "offerte-di-lavoro-casa-di-riposo-svizzera",
@@ -11,8 +11,8 @@
         "casa",
         "riposo"
       ],
-      "totalClicks": 239,
-      "totalImpressions": 2890,
+      "totalClicks": 246,
+      "totalImpressions": 2950,
       "queryCount": 3,
       "allQueries": [
         "offerte di lavoro casa di riposo svizzera",
@@ -36,7 +36,7 @@
         "giorni"
       ],
       "totalClicks": 206,
-      "totalImpressions": 9155,
+      "totalImpressions": 9186,
       "queryCount": 20,
       "allQueries": [
         "lavoro ticino negli ultimi 3 giorni",
@@ -75,8 +75,8 @@
         "case",
         "anziani"
       ],
-      "totalClicks": 174,
-      "totalImpressions": 2596,
+      "totalClicks": 179,
+      "totalImpressions": 2664,
       "queryCount": 2,
       "allQueries": [
         "case anziani ticino offerte di lavoro",
@@ -97,8 +97,8 @@
         "educatore",
         "sociale"
       ],
-      "totalClicks": 173,
-      "totalImpressions": 1302,
+      "totalClicks": 174,
+      "totalImpressions": 1307,
       "queryCount": 10,
       "allQueries": [
         "educatore sociale offerte lavoro ticino",
@@ -127,8 +127,8 @@
         "casa",
         "anziani"
       ],
-      "totalClicks": 151,
-      "totalImpressions": 1774,
+      "totalClicks": 156,
+      "totalImpressions": 1834,
       "queryCount": 9,
       "allQueries": [
         "offerte di lavoro casa anziani ticino",
@@ -241,8 +241,8 @@
         "educatrice",
         "italiana"
       ],
-      "totalClicks": 63,
-      "totalImpressions": 539,
+      "totalClicks": 64,
+      "totalImpressions": 540,
       "queryCount": 6,
       "allQueries": [
         "offerte di lavoro educatrice svizzera italiana",
@@ -372,7 +372,7 @@
         "noi"
       ],
       "totalClicks": 40,
-      "totalImpressions": 558,
+      "totalImpressions": 563,
       "queryCount": 3,
       "allQueries": [
         "case di riposo ticino lavora con noi",
@@ -444,7 +444,7 @@
         "italiani"
       ],
       "totalClicks": 31,
-      "totalImpressions": 1636,
+      "totalImpressions": 1637,
       "queryCount": 11,
       "allQueries": [
         "offerte lavoro svizzera per italiani",
@@ -453,8 +453,8 @@
         "lavoro svizzera per italiani",
         "offerte lavoro canton ticino per italiani",
         "offerte lavoro zurigo per italiani",
-        "offerte lavoro chiasso per italiani",
         "offerte lavoro ristorazione svizzera per italiani",
+        "offerte lavoro chiasso per italiani",
         "lavoro per italiani in svizzera",
         "tirocinio in svizzera per italiani",
         "offerte lavoro basilea per italiani"
@@ -464,31 +464,6 @@
           "title": "Offerte Lavoro Svizzera per Italiani in Ticino | Frontaliere Ticino",
           "description": "Offerte di lavoro per \"offerte lavoro svizzera per italiani\" in Ticino. Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
           "heading": "Offerte Lavoro Svizzera per Italiani in Ticino"
-        }
-      }
-    },
-    {
-      "slug": "frontaliere-ticino-offerte-di-lavoro",
-      "query": "frontaliere ticino offerte di lavoro",
-      "filterKeywords": [
-        "frontaliere"
-      ],
-      "totalClicks": 29,
-      "totalImpressions": 1177,
-      "queryCount": 6,
-      "allQueries": [
-        "frontaliere ticino offerte di lavoro",
-        "offerte lavoro frontaliere svizzera",
-        "frontaliere ticino",
-        "lavoro frontaliere svizzera",
-        "frontaliere ticino.ch",
-        "frontaliere"
-      ],
-      "copy": {
-        "it": {
-          "title": "Frontaliere Ticino Offerte di Lavoro | Frontaliere Ticino",
-          "description": "Offerte di lavoro per \"frontaliere ticino offerte di lavoro\". Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
-          "heading": "Frontaliere Ticino Offerte di Lavoro"
         }
       }
     },
@@ -588,6 +563,31 @@
       }
     },
     {
+      "slug": "offerte-lavoro-frontaliere-svizzera",
+      "query": "offerte lavoro frontaliere svizzera",
+      "filterKeywords": [
+        "frontaliere"
+      ],
+      "totalClicks": 26,
+      "totalImpressions": 1111,
+      "queryCount": 6,
+      "allQueries": [
+        "offerte lavoro frontaliere svizzera",
+        "frontaliere ticino offerte di lavoro",
+        "frontaliere ticino",
+        "lavoro frontaliere svizzera",
+        "frontaliere ticino.ch",
+        "frontaliere"
+      ],
+      "copy": {
+        "it": {
+          "title": "Offerte Lavoro Frontaliere Svizzera in Ticino | Frontaliere Ticino",
+          "description": "Offerte di lavoro per \"offerte lavoro frontaliere svizzera\" in Ticino. Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
+          "heading": "Offerte Lavoro Frontaliere Svizzera in Ticino"
+        }
+      }
+    },
+    {
       "slug": "emploi-hopital-du-jura",
       "query": "emploi hopital du jura",
       "filterKeywords": [
@@ -623,7 +623,7 @@
         "frontalieri"
       ],
       "totalClicks": 25,
-      "totalImpressions": 850,
+      "totalImpressions": 836,
       "queryCount": 5,
       "allQueries": [
         "offerte di lavoro canton ticino per frontalieri",
@@ -697,15 +697,16 @@
         "informatico"
       ],
       "totalClicks": 23,
-      "totalImpressions": 248,
-      "queryCount": 6,
+      "totalImpressions": 285,
+      "queryCount": 7,
       "allQueries": [
         "cerco lavoro ingegnere informatico",
         "lavoro ingegnere",
         "lavoro informatico ticino",
         "cerco lavoro come ingegnere informatico",
         "informatico ticino lavoro",
-        "ingegnere svizzera lavoro"
+        "ingegnere svizzera lavoro",
+        "lavoro ingegnere svizzera"
       ],
       "copy": {
         "it": {
@@ -722,7 +723,7 @@
         "zurigo"
       ],
       "totalClicks": 21,
-      "totalImpressions": 781,
+      "totalImpressions": 784,
       "queryCount": 9,
       "allQueries": [
         "offerte lavoro zurigo",
@@ -744,17 +745,17 @@
       }
     },
     {
-      "slug": "offerte-lavoro-frontaliere-svizzera",
-      "query": "offerte lavoro frontaliere svizzera",
+      "slug": "frontaliere-ticino-offerte-di-lavoro",
+      "query": "frontaliere ticino offerte di lavoro",
       "filterKeywords": [
         "frontaliere"
       ],
-      "totalClicks": 26,
-      "totalImpressions": 1118,
+      "totalClicks": 29,
+      "totalImpressions": 1177,
       "queryCount": 6,
       "allQueries": [
-        "offerte lavoro frontaliere svizzera",
         "frontaliere ticino offerte di lavoro",
+        "offerte lavoro frontaliere svizzera",
         "frontaliere ticino",
         "lavoro frontaliere svizzera",
         "frontaliere ticino.ch",
@@ -762,9 +763,9 @@
       ],
       "copy": {
         "it": {
-          "title": "Offerte Lavoro Frontaliere Svizzera in Ticino | Frontaliere Ticino",
-          "description": "Offerte di lavoro per \"offerte lavoro frontaliere svizzera\" in Ticino. Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
-          "heading": "Offerte Lavoro Frontaliere Svizzera in Ticino"
+          "title": "Frontaliere Ticino Offerte di Lavoro | Frontaliere Ticino",
+          "description": "Offerte di lavoro per \"frontaliere ticino offerte di lavoro\". Annunci da aziende svizzere aggiornati quotidianamente con link diretto alla candidatura.",
+          "heading": "Frontaliere Ticino Offerte di Lavoro"
         }
       }
     },

@@ -327,6 +327,8 @@ export const SOURCE_RELAY_CRAWLER_SLUGS = Object.freeze(['stadt-chur', 'has-heal
 export const SOURCE_RELAY_URL = 'https://jobssourcerelay-cekssc5eoa-oa.a.run.app';
 export const SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER =
   'projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github';
+export const CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER =
+  'projects/957502085858/locations/global/workloadIdentityPools/corpus-github-actions/providers/github';
 export const SOURCE_RELAY_SERVICE_ACCOUNT = 'jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com';
 // google-github-actions/auth v2.1.13 (the commit the `v2` tag points to),
 // pinned by SHA because this third-party action handles a credential.
@@ -3808,7 +3810,39 @@ export function retrySparseCheckout({
  * corpus. Checkout e installazione possono essere ritentati prima di RC/crawl:
  * nessun retry puo' ripetere scritture parziali del crawler.
  */
-export function buildStandaloneCrossRepoWorkflow({
+export /**
+ * Replace the "Prepare Firebase credentials ..." step of a translate-pending job with the
+ * workload-identity login and hand the federated token to the Remote Config loader that
+ * follows it. Fails closed when the logic no longer has the expected pair of steps.
+ */
+function federateRemoteConfigSteps(name, steps, label) {
+  const prepareIndex = steps.findIndex((step) => typeof step?.name === 'string'
+    && step.name.startsWith('Prepare Firebase credentials'));
+  const loader = steps[prepareIndex + 1];
+  if (prepareIndex < 0 || loader?.run !== 'node scripts/load-rc-env.mjs') {
+    throw new Error(`${name}: ${label} has no Firebase credentials step followed by the Remote Config loader`);
+  }
+  steps.splice(prepareIndex, 1, {
+    name: 'Authenticate to Firebase Remote Config',
+    id: 'corpus_remote_config_auth',
+    uses: SOURCE_RELAY_AUTH_ACTION,
+    with: {
+      workload_identity_provider: CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
+      service_account: 'corpus-actions-ci@frontaliere-ticino.iam.gserviceaccount.com',
+      token_format: 'access_token',
+      access_token_scopes: 'https://www.googleapis.com/auth/firebase.remoteconfig',
+      create_credentials_file: false,
+      export_environment_variables: false,
+    },
+  });
+  loader.env = {
+    ...loader.env,
+    REMOTE_CONFIG_ACCESS_TOKEN: '${{ steps.corpus_remote_config_auth.outputs.access_token }}',
+    REMOTE_CONFIG_PROJECT_ID: 'frontaliere-ticino',
+  };
+}
+
+function buildStandaloneCrossRepoWorkflow({
   logicText,
   name,
   runName,
@@ -3842,11 +3876,56 @@ export function buildStandaloneCrossRepoWorkflow({
       ...(job.env ?? {}),
       CRAWLER_GENERATION_TOKEN: CRAWLER_GENERATION_TOKEN_EXPR,
     };
+    job.permissions = withSourceRelayJobPermissions(STANDALONE_PERMISSIONS);
+    const leaseIndex = job.steps.findIndex((step) => step?.name === 'Prepare Firebase credentials and global data lease');
+    const rcStep = job.steps.find((step) => step?.name === 'Load secrets from Remote Config');
+    if (leaseIndex < 0 || !rcStep) throw new Error(`${name}: portable crawler has no lease or Remote Config bootstrap`);
+    job.steps.splice(leaseIndex, 1, {
+      name: 'Prepare federated global data lease',
+      run: [
+        'if [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then',
+        '  echo "::error::GitHub OIDC is required for the global data pipeline lease."',
+        '  exit 1',
+        'fi',
+        'echo "DATA_PIPELINE_LEASE=1" >> "$GITHUB_ENV"',
+        'echo "DATA_PIPELINE_LEASE_AUTH=github-oidc" >> "$GITHUB_ENV"',
+      ].join('\n'),
+    }, {
+      name: 'Authenticate to Firebase Remote Config',
+      id: 'corpus_remote_config_auth',
+      uses: SOURCE_RELAY_AUTH_ACTION,
+      with: {
+        workload_identity_provider: CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER,
+        service_account: 'corpus-actions-ci@frontaliere-ticino.iam.gserviceaccount.com',
+        token_format: 'access_token',
+        access_token_scopes: 'https://www.googleapis.com/auth/firebase.remoteconfig',
+        create_credentials_file: false,
+        export_environment_variables: false,
+      },
+    });
+    rcStep.env = {
+      ...rcStep.env,
+      REMOTE_CONFIG_ACCESS_TOKEN: '${{ steps.corpus_remote_config_auth.outputs.access_token }}',
+      REMOTE_CONFIG_PROJECT_ID: 'frontaliere-ticino',
+    };
+
     for (const step of job.steps) {
+      if (step?.id === SOURCE_RELAY_AUTH_STEP_ID) {
+        step.with.workload_identity_provider = CORPUS_SOURCE_RELAY_WORKLOAD_IDENTITY_PROVIDER;
+      }
       if (step?.env?.CRAWLER_GENERATION_TOKEN === CRAWLER_GENERATION_TOKEN_EXPR) {
         step.env.CRAWLER_GENERATION_TOKEN = CRAWLER_GENERATION_TOKEN_EXPR;
       }
     }
+  }
+
+  if (isTranslatePendingArtifact) {
+    // The corpus account has no FIREBASE_SERVICE_ACCOUNT_JSON secret: its jobs read Remote
+    // Config with a federated token (same pool, service account and loader contract as the
+    // crawler-group artifacts above). The reusable logic keeps the secret path for a caller
+    // that has the secret; only this standalone artifact swaps it.
+    federateRemoteConfigSteps(name, job.steps, 'translate job');
+    if (timeoutRecoveryJob) federateRemoteConfigSteps(name, timeoutRecoveryJob.steps, 'timeout recovery job');
   }
 
   const checkoutIndex = job.steps.findIndex((step) =>
@@ -4081,7 +4160,7 @@ export function buildStandaloneCrossRepoWorkflow({
     ...(runName ? { 'run-name': runName } : {}),
     on: trigger,
     ...(isTranslatePendingArtifact ? {} : { concurrency }),
-    permissions: { ...STANDALONE_PERMISSIONS },
+    permissions: { ...STANDALONE_PERMISSIONS, ...(isTranslatePendingArtifact ? { 'id-token': 'write' } : {}) },
     env: workflow.env,
     jobs: isTranslatePendingArtifact
       ? {
@@ -4141,14 +4220,8 @@ function groupTrigger(logic) {
 }
 
 function translateTrigger(logic) {
-  return {
-    schedule: [
-      { cron: '0 7 * * *' },
-      { cron: '0 13 * * *' },
-      { cron: '0 1 * * *' },
-    ],
-    workflow_dispatch: { inputs: logic.on.workflow_call.inputs },
-  };
+  // Valerie's translate-pending-site.yml owns the translation schedule.
+  return { workflow_dispatch: { inputs: logic.on.workflow_call.inputs } };
 }
 
 function canonicalizePortableCrawlerIdentities(content, logic, sourceMembers) {

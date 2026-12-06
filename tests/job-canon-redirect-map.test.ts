@@ -32,6 +32,7 @@ import {
   type JobCanonEntryLike,
 } from '../build-plugins/shared/jobCanonBridgePaths';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { expiredRouteLedgerKey, expiredRoutePrefix } from '../build-plugins/shared/expiredArchiveRoute';
 import { getSafeDistPageTargets } from '../build-plugins/shared/distPathSafety';
 import { jobCanonTarget } from '../infra/cloudflare-worker/locale-router.js';
 import {
@@ -44,6 +45,7 @@ import { localeJobsSplitPlugin } from '../build-plugins/localeJobsSplitPlugin';
 import {
   _resetJobsSeoPagesSignalForTests,
   registerJobsSeoPagesProducer,
+  setExpiredRoutePrefixes,
   resolveJobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
 } from '../build-plugins/shared/buildSignals';
@@ -534,6 +536,17 @@ describe('active job aliases in the IT /job-canon publishing leg', () => {
         ],
       },
     }),
+    // Original-title slug shared by DE only; the registry still holds the old
+    // identity path in en/fr (the era when every locale used that slug). The
+    // identity path is the requested URL itself, so it is not Worker recovery.
+    job('identity-shadow', 'ZH', {
+      it: 'identity-shadow-it', en: 'identity-shadow-en',
+      de: 'identity-shadow-original', fr: 'identity-shadow-fr',
+    }),
+    job('translated-direct', 'ZH', {
+      it: 'translated-direct-it', en: 'translated-direct-en',
+      de: 'translated-direct-de', fr: 'translated-direct-fr',
+    }, { previousSlugsByLocale: { it: ['translated-direct-old'] } }),
     job('worker-reset-route', 'ZH', {
       it: 'worker-reset-route-it', en: 'worker-reset-route-en',
       de: 'worker-reset-candidate', fr: 'worker-reset-route-fr',
@@ -597,8 +610,20 @@ describe('active job aliases in the IT /job-canon publishing leg', () => {
       'shared-active-prefix-conflict': {
         de: '/de/jobs-in-zurich/shared-active-prefix-conflict',
       },
+      'unknown-canton-legacy-de': {
+        de: '/de/jobs-im-atlantis/unknown-canton-legacy-de',
+      },
       'worker-override-omitted-en': { de: '/de/jobs-im-tessin/worker-override-omitted-en' },
       'worker-effective-direct-en': { en: '/en/find-jobs-geneva/worker-effective-direct-en' },
+      'identity-shadow-original': {
+        it: '/cerca-lavoro-zurigo/identity-shadow-original',
+        en: '/en/find-jobs-zurich/identity-shadow-original',
+        de: '/de/jobs-in-zurich/identity-shadow-original',
+        fr: '/fr/trouver-emploi-zurich/identity-shadow-original',
+      },
+      'translated-direct-old': {
+        en: '/en/find-jobs-zurich/translated-direct-en',
+      },
       'worker-native-recovery-en': { de: '/de/jobs-im-tessin/worker-native-recovery-en' },
       'worker-override-claim-en': { en: '/en/find-jobs-zurich/worker-native-recovery-en' },
       'worker-duplicate-entry-en': { de: '/de/jobs-im-tessin/worker-duplicate-entry-en' },
@@ -750,18 +775,43 @@ ${duplicateShardEntries.join(',\n')}
       .toBe('/en/find-jobs-zurich/worker-override-claim-en');
     expect(readEntry('worker-duplicate-entry-en')?.alias?.en)
       .toBe('/en/find-jobs-zurich/worker-override-claim-en');
-    expect(readEntry('worker-effective-direct-en')?.alias?.en).toBeUndefined();
-    expect(readEntry('worker-native-recovery-en')?.alias?.en).toBeUndefined();
+    // The registry's "native" en path still carries the retired slug: it is
+    // stale, not a page, so the active alias replaces it.
+    expect(readEntry('worker-native-recovery-en')?.alias?.en)
+      .toBe('/en/find-jobs-zurich/worker-override-claim-en');
+  });
+
+  it('does not treat a registry identity path as Worker recovery: the active alias replaces the stale prefix', () => {
+    // The row's own en path ends in the requested slug, so the Worker's prefix
+    // lookup would land on the request itself and fall to the section hub.
+    expect(readEntry('worker-effective-direct-en')?.alias?.en)
+      .toBe('/en/find-jobs-zurich/worker-override-claim-en');
+    expect(readEntry('worker-effective-direct-en')?.en).toBeUndefined();
+    const shadow = readEntry('identity-shadow-original');
+    expect(shadow?.alias?.en).toBe('/en/find-jobs-zurich/identity-shadow-en');
+    expect(shadow?.alias?.fr).toBe('/fr/trouver-emploi-zurich/identity-shadow-fr');
+    expect(shadow?.en).toBeUndefined();
+    expect(shadow?.fr).toBeUndefined();
+    // DE is the real current slug of that job: the prefix stays, no alias.
+    expect(shadow?.de).toBe('/de/jobs-in-zurich');
+    expect(shadow?.alias?.de).toBeUndefined();
+  });
+
+  it('still resolves a registry path with a different last segment through the same-locale alias', () => {
+    const entry = readEntry('translated-direct-old');
+    expect(entry?.alias?.en).toBe('/en/find-jobs-zurich/translated-direct-en');
   });
 
   it('clears stale native recovery when a later store part replaces a candidate map', () => {
     expect(readEntry('worker-reset-candidate')?.alias?.en)
       .toBe('/en/find-jobs-zurich/worker-reset-route-en');
-    // The candidate and active-route identity bits survive both replacements:
-    // the final FR self-path remains direct recovery, and its DE target remains
-    // native recovery for the other active route.
-    expect(readEntry('worker-reset-candidate')?.alias?.fr).toBeUndefined();
-    expect(readEntry('worker-reset-native-target')?.alias?.de).toBeUndefined();
+    // The final FR row is the identity path of the requested slug, and the DE
+    // path of the other row ends in a slug that is current only in FR: neither
+    // is a page in its own locale, so both receive the active alias.
+    expect(readEntry('worker-reset-candidate')?.alias?.fr)
+      .toBe('/fr/trouver-emploi-zurich/worker-reset-route-fr');
+    expect(readEntry('worker-reset-native-target')?.alias?.de)
+      .toBe('/de/jobs-in-zurich/worker-reset-target-de');
   });
 
   it('uses the stable SEO job order when a cross-locale bridge path has multiple claimants', () => {
@@ -837,12 +887,21 @@ ${duplicateShardEntries.join(',\n')}
       nonRoutableGermanChanged: number;
       activeSlugPrefixConflict: number;
       conflictExamples: Array<{ locale: string; slug: string; prefixes: string[] }>;
+      nonRoutableGermanDropped: number;
+      nonRoutableGermanDroppedExamples: Array<{ slug: string; prefix: string }>;
     };
     expect(stats.changedByLocale).toEqual({ it: expect.any(Number), en: expect.any(Number), de: expect.any(Number), fr: expect.any(Number) });
     expect(stats.addedByLocale).toEqual({ it: expect.any(Number), en: expect.any(Number), de: expect.any(Number), fr: expect.any(Number) });
     expect(stats.changedByLocale.de).toBeGreaterThan(0);
     expect(stats.nonRoutableGermanChanged).toBeGreaterThan(0);
     expect(stats.activeSlugPrefixConflict).toBe(2);
+    // An unknown legacy canton is dropped (no 301 to a 404) and stays traceable.
+    expect(readEntry('unknown-canton-legacy-de')?.de).toBeUndefined();
+    expect(stats.nonRoutableGermanDropped).toBeGreaterThan(0);
+    expect(stats.nonRoutableGermanDroppedExamples).toContainEqual({
+      slug: 'unknown-canton-legacy-de',
+      prefix: '/de/jobs-im-atlantis',
+    });
     expect(stats.conflictExamples).toContainEqual({
       locale: 'de',
       slug: 'shared-active-prefix-conflict',
@@ -1077,6 +1136,72 @@ describe('staged job-canon ordering handoff', () => {
       }
     } finally {
       logSpy.mockRestore();
+    }
+  });
+
+  it('publishes the archive section of an expired page (expired-route) over the registry prefix, never over an active page', async () => {
+    delete process.env.BUILD_LOCALE;
+    process.env.BUILD_STAGE = 'single';
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-canon-expired-route-'));
+    const locales = ['en', 'de', 'fr'] as const;
+    // Registry written once under Basel; the archive (and the page) say Lucerne.
+    const archiveSlug = 'synthetic-archive-seller';
+    const archiveFixedSlug = 'synthetic-archive-untouched';
+    const sharedSlug = 'synthetic-shared-slug';
+    const registry: Record<string, Record<string, string>> = {};
+    for (const slug of [archiveSlug, archiveFixedSlug, sharedSlug]) {
+      registry[slug] = Object.fromEntries(
+        locales.map((locale) => [locale, buildCanonicalJobDetailPath(locale, 'BS', slug)]),
+      );
+    }
+    // A current job owns `sharedSlug` in EN under Zurich: its prefix always wins.
+    const activeJob = {
+      ...sourceJob('expired-route-active', 4),
+      slugByLocale: { it: 'expired-route-active-it', en: sharedSlug, de: 'expired-route-active-de', fr: 'expired-route-active-fr' },
+    };
+    const ledger = new Map<string, string>();
+    for (const locale of locales) {
+      ledger.set(expiredRouteLedgerKey(locale, archiveSlug), expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'LU', archiveSlug)));
+      ledger.set(expiredRouteLedgerKey(locale, sharedSlug), expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'LU', sharedSlug)));
+    }
+
+    fs.mkdirSync(path.join(root, 'data'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'data', 'jobs.json'), '[]');
+    fs.mkdirSync(path.join(root, 'dist', 'data'), { recursive: true });
+    const { datePosted: _datePosted, firstSeenAt: _firstSeenAt, ...publicJob } = activeJob;
+    fs.writeFileSync(path.join(root, 'dist', 'data', 'jobs-slug-map.json'), JSON.stringify([publicJob]));
+    writeAllKnownJobSlugs(registry, root);
+    setJobCanonOrderingFields([activeJob]);
+    setExpiredRoutePrefixes(ledger);
+
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    try {
+      const workerPlugin = jobCanonRedirectMapPlugin(root);
+      await (workerPlugin.closeBundle as () => Promise<void>).call(workerPlugin);
+
+      const readPrefix = (slug: string, locale: string): string | undefined => {
+        const v2Path = path.join(root, 'dist', 'job-canon', 'v2', `${jobCanonV2ShardKey(slug)}.json`);
+        const v2 = JSON.parse(fs.readFileSync(v2Path, 'utf8')) as Record<string, Record<string, string>>;
+        return v2[slug]?.[locale];
+      };
+      for (const locale of locales) {
+        const lucerne = expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'LU', archiveSlug));
+        const basel = expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'BS', archiveSlug));
+        expect(lucerne).not.toBe(basel);
+        // The archive section replaces the registry one: what the page and the Worker agree on.
+        expect(readPrefix(archiveSlug, locale)).toBe(lucerne);
+        // No ledger entry: the registry prefix is untouched.
+        expect(readPrefix(archiveFixedSlug, locale)).toBe(expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'BS', archiveFixedSlug)));
+      }
+      // The active page's section prevails over the archive's in the locale it owns.
+      const activeEn = expiredRoutePrefix(buildCanonicalJobDetailPath('en', activeJob, sharedSlug, 'ZH'));
+      expect(readPrefix(sharedSlug, 'en')).toBe(activeEn);
+      expect(readPrefix(sharedSlug, 'en')).not.toBe(expiredRoutePrefix(buildCanonicalJobDetailPath('en', 'LU', sharedSlug)));
+      // The other locales have no active owner: the archive section applies.
+      expect(readPrefix(sharedSlug, 'de')).toBe(expiredRoutePrefix(buildCanonicalJobDetailPath('de', 'LU', sharedSlug)));
+    } finally {
+      logSpy.mockRestore();
+      setExpiredRoutePrefixes(null);
     }
   });
 

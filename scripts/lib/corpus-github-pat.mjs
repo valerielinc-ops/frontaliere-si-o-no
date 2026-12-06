@@ -1,0 +1,53 @@
+import { readFile } from 'node:fs/promises';
+import { getServiceAccountAccessToken } from './google-service-account-token.mjs';
+import { CORPUS_PAT_REMOTE_CONFIG } from './corpus-identity.mjs';
+import { REMOTE_CONFIG_SCOPE, remoteConfigTemplateUrl } from './remote-config-template-url.mjs';
+
+// Namespace and key of the corpus PAT come from `corpus-identity.json`.
+const PARAMETER = CORPUS_PAT_REMOTE_CONFIG.key;
+
+/**
+ * Name of the environment variable that carries the corpus PAT inside a job once
+ * `scripts/ci/export-corpus-github-pat.mjs` (or a caller) has loaded it. It replaces
+ * the former per-account variable: the name no longer says whose token it is.
+ */
+export const CORPUS_PAT_ENV = 'CORPUS_GITHUB_PAT';
+
+/** The PAT already present in the environment, otherwise the one in server Remote Config. */
+export async function resolveCorpusGitHubPat(env = process.env, deps = {}) {
+  const present = env[CORPUS_PAT_ENV];
+  if (typeof present === 'string' && present.trim()) return present.trim();
+  return readCorpusGitHubPat(env, deps);
+}
+
+export async function readCorpusGitHubPat(env = process.env, {
+  fetchImpl = fetch,
+  getAccessToken = getServiceAccountAccessToken,
+} = {}) {
+  try {
+    const credentials = JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON
+      || await readFile(env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8'));
+    if (typeof credentials.project_id !== 'string' || !credentials.project_id) {
+      throw new Error('firebase_project_missing');
+    }
+
+    const accessToken = await getAccessToken(credentials, REMOTE_CONFIG_SCOPE);
+    const endpoint = new URL(remoteConfigTemplateUrl(credentials.project_id, CORPUS_PAT_REMOTE_CONFIG.namespace));
+    endpoint.searchParams.set('project', `projects/${credentials.project_id}`);
+    const response = await fetchImpl(endpoint, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (!response.ok) throw new Error('server_remote_config_unavailable');
+
+    const template = await response.json();
+    const containers = [template, ...Object.values(template.parameterGroups ?? {})];
+    const parameter = containers.find(({ parameters }) => Object.hasOwn(parameters ?? {}, PARAMETER));
+    const token = parameter?.parameters[PARAMETER]?.defaultValue?.value;
+    if (typeof token !== 'string' || !token.trim()) throw new Error('corpus_pat_missing');
+    return token.trim();
+  } catch {
+    // Neither the response body nor the service account may enter diagnostics.
+    throw new Error('corpus_server_remote_config_auth_unavailable');
+  }
+}

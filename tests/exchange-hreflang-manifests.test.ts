@@ -749,6 +749,8 @@ describe('deploy.yml hreflang manifest exchange', () => {
   });
 
   it('lets the leg read artifacts with the job token', () => {
-    expect(YAML.parse(raw).jobs['build-locale'].permissions.actions).toBe('read');
+    // `write` includes `read`: K3-2 raised it so the leg can delete the cache entries its
+    // own save supersedes (scripts/ci/prune-actions-cache.sh). Never below `read`.
+    expect(['read', 'write']).toContain(YAML.parse(raw).jobs['build-locale'].permissions.actions);
   });
 });

@@ -96,7 +96,10 @@ export const CONFLICT_LABEL = 'has-conflicts';
 export const CODEX_FALLBACK_MARKER = '<!-- CODEX_FALLBACK_REVIEW -->';
 
 const SHA_RE = /^[0-9a-f]{40}$/i;
-const TRUSTED_COMMENTER_RE = /^(github-actions\[bot\]|frontaliere-automation(\[bot\])?|claude(\[bot\])?|nanakokyobashi-rgb|valerielinc-ops)$/i;
+// `consolatoliechtenstein-art` is the corpus owner (scripts/lib/corpus-identity.json, pinned by
+// tests/corpus-identity.test.ts: this file is byte-identical with the corpus and cannot import it).
+// The former owner (suspended 2026-11-29) is not trusted: the restored corpus has no comments of it.
+const TRUSTED_COMMENTER_RE = /^(github-actions\[bot\]|frontaliere-automation(\[bot\])?|claude(\[bot\])?|consolatoliechtenstein-art|valerielinc-ops)$/i;
 
 /**
  * Marker di idempotenza. `key` restringe il marker a un sottostato della HEAD:

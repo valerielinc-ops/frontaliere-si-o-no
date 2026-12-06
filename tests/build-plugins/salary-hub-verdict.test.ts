@@ -57,7 +57,12 @@ describe('salary hub withholding FAQ', () => {
       .find((match) => match[1].toLowerCase().includes(rowLabel.toLowerCase()));
     expect(withholdingRow).toBeDefined();
     const rowAmounts = [withholdingRow![2], withholdingRow![3]].map((cell) => Number(cell.replace(/[^\d]/g, '')));
-    expect(rowAmounts[1]).toBe(Math.round(rowAmounts[0] * 0.8));
+    // The cross-border tariff (R, from the official AFC TI 2026 file) embeds the 80% cap of
+    // the 2020 agreement (art. 3): the amount is at most 80% of the ordinary one, not exactly
+    // 80% (R0N 8.90% vs A0N 11.20% at CHF 6'667/month: 7'120 vs 8'960 = 79.5%).
+    expect(rowAmounts[1]).toBeLessThanOrEqual(Math.round(rowAmounts[0] * 0.8));
+    expect(rowAmounts[1]).toBe(7120);
+    expect(rowAmounts[0]).toBe(8960);
     const faqAmounts = [...answer.matchAll(/CHF\s*([\d][\d.,’'\u202f ]*)\s*\((\d{1,2}[.,]\d{2})\s*%\)/g)];
     expect(faqAmounts).toHaveLength(2);
 

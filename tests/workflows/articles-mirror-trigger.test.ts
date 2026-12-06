@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import corpusIdentity from '../../scripts/lib/corpus-identity.json';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -69,7 +70,7 @@ const WF = (name: string) =>
   fs.readFileSync(path.join(ROOT, '.github', 'workflows', name), 'utf-8');
 
 /** Where article generation lives since the 2026-08-02 cutover (#4974 item 3). */
-const CORPUS_REPO = 'nanakokyobashi-rgb/frontaliere-articles';
+const CORPUS_REPO = corpusIdentity.fullName;
 
 /**
  * Join `\`-continued shell lines so one logical command is one string. Without this
@@ -89,7 +90,7 @@ function joinContinuations(text: string): string {
  * unattended writes to `packages/articles/content/`, five articles that existed
  * downstream and nowhere upstream, a blocked pull and a repo-wide merge block.
  *
- * A dispatch aimed at `nanakokyobashi-rgb/frontaliere-articles` is the opposite of that
+ * A dispatch aimed at the corpus repository is the opposite of that
  * incident: it asks the repo that OWNS generation to generate, which is what this very
  * test's failure message tells the reader to do instead. It writes nothing here, cannot
  * desynchronise the pull, and starts no local self-chain.
@@ -103,7 +104,8 @@ function dispatchesLocalProducer(logicalLine: string): boolean {
   const api = /workflows\/generate-article\.yml\/dispatches/.test(logicalLine);
   if (!cli && !api) return false;
   // Cross-repo dispatch to the corpus → post-cutover architecture, not the #5289 shape.
-  return !logicalLine.includes(CORPUS_REPO);
+  // The workflows name it through `${CORPUS_REPOSITORY}` (set from scripts/lib/corpus-identity.json).
+  return !(logicalLine.includes(CORPUS_REPO) || /\$\{?CORPUS_REPOSITORY\b/.test(logicalLine));
 }
 
 /** The `on:` block, up to the next top-level key. */

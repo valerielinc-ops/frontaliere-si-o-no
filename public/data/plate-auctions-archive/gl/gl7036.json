@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "gl-1647",
+      "sourceKey": "GL",
+      "sourceRecordId": "1647",
+      "canton": "Glarona",
+      "platePrefix": "GL",
+      "plateNumber": "7036",
+      "normalizedPlate": "GL7036",
+      "listingType": "fixed-price",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "startingPriceChf": 400,
+      "closedAt": "2026-12-02T17:47:06.207Z",
+      "officialAuctionUrl": "https://www.gl.ch/verwaltung/sicherheit-und-justiz/justiz/strassenverkehrsamt/strassenverkehr/kontrollschilder/wunschkontrollschilder.html/450",
+      "officialDetailUrl": "https://eschild.gl.ch/api/v1/plate",
+      "sourceFetchedAt": "2026-12-02T17:47:06.207Z",
+      "lastVerifiedAt": "2026-12-02T17:47:06.207Z",
+      "firstSeenAt": "2026-11-19T11:47:06.211Z",
+      "lastSeenAt": "2026-12-02T17:47:06.207Z",
+      "sourceCategory": "fixed-price-api",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "3c687a777a10"
+    }
+  ]
+}

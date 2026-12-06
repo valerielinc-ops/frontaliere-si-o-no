@@ -1,6 +1,7 @@
 import { test, expect, type APIRequestContext, type APIResponse } from 'playwright/test';
 import { resolveActiveJobDetailPath } from './lib/live-jobs';
 import { getLiveWithRetry, liveRequestTimeoutMs } from './lib/live-request';
+import { isPlannedOfflineResponse } from './lib/live-request';
 import { REDIRECT_STUB_MARKER } from '../../build-plugins/shared/redirectStubMarker.mjs';
 
 /**
@@ -96,7 +97,7 @@ function selfBouncingScript(path: string): string {
 async function fetchHtml(
   request: APIRequestContext,
   url: string,
-): Promise<{ status: number; body: string; finalUrl: string }> {
+): Promise<{ status: number; body: string; finalUrl: string; plannedOffline: boolean }> {
   // maxRedirects: 5 lets normal trailing-slash canonicalization through but
   // caps any pathological chain. An infinite client-side `location.replace`
   // loop is caught by the browser navigation test below (goto timeout); HTTP
@@ -109,6 +110,7 @@ async function fetchHtml(
     status: response.status(),
     body: await response.text(),
     finalUrl: response.url(),
+    plannedOffline: isPlannedOfflineResponse(response),
   };
 }
 
@@ -126,6 +128,12 @@ for (const target of TARGETS) {
 
       if (fetched.status === 404 && target.tolerate404) {
         test.skip(true, `${url} returned 404 (content may have rotated)`);
+        return;
+      }
+
+      // Same absence as the 404 above, while its section origin is offline.
+      if (fetched.plannedOffline && target.tolerate404) {
+        test.skip(true, `${url} is in a section with an offline origin (planned 503)`);
         return;
       }
 
@@ -174,6 +182,10 @@ for (const target of TARGETS) {
       });
       if (headResponse.status() === 404 && target.tolerate404) {
         test.skip(true, `${url} returned 404 (content may have rotated)`);
+        return;
+      }
+      if (isPlannedOfflineResponse(headResponse) && target.tolerate404) {
+        test.skip(true, `${url} is in a section with an offline origin (planned 503)`);
         return;
       }
 

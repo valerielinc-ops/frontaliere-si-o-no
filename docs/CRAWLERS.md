@@ -170,12 +170,22 @@ fail-fast su `AntiBotBlockError`. Tutto passa da Remote Config (ponte
   (`scripts/lib/ats-clients/playwright-runtime.mjs`) non manda piu'
   `FrontaliereTicino-Bot/1.0` ma lo user agent Chrome del browser, e un
   `AntiBotBlockError` in `fetchWithRateLimit` porta la stessa URL in CloakBrowser
-  (`scripts/lib/stealth-browser.mjs`, chiave `CLOAKBROWSER_LICENSE_KEY_CRAWLER`).
+  (`scripts/lib/stealth-browser.mjs`, chiave condivisa `CLOAKBROWSER_LICENSE_KEY_ASSISTED`).
   Li' `scripts/lib/challenge-pass.mjs` aspetta l'interstitial Cloudflare e clicca
   un Turnstile gestito; da quel momento il context resta su CloakBrowser. La
-  chiave ha **un posto solo**: se e' occupato (un'altra run, o una crashata da
-  meno di 4 minuti) si torna al comportamento di prima, cioe' l'errore originale.
-  `closeAll` chiude anche CloakBrowser e libera il posto.
+  chiave e' **una sola e ha un posto solo**, condivisa con la candidatura
+  assistita (decisione del proprietario 2026-12-05: la chiave `..._CRAWLER`,
+  rifiutata come invalida, non si legge piu'). La candidatura assistita ha la
+  PRECEDENZA (`scripts/lib/cloakbrowser-seat.mjs`): il crawler prende il posto
+  solo se nessuna run di `assisted-application-agent.yml` e' in coda o in corso
+  (stato non leggibile = non lo prende), lo rilascia dopo ogni pagina escalata
+  (alla chiusura della pagina; il prossimo `fetchWithRateLimit` riapre e
+  ripete il controllo) e, se una run assistita compare mentre lo tiene, chiude
+  il proprio CloakBrowser entro ~10 s. Posto occupato, licenza rifiutata o
+  precedenza all'assistita: si torna al comportamento di prima, cioe' l'errore
+  originale (o Chromium per i crawler dedicati). La candidatura riprova due
+  volte a 2 s un posto occupato e poi usa Chromium: non aspetta oltre ~12 s e
+  non fallisce per colpa di un crawler. `closeAll` chiude anche CloakBrowser.
 - `CRAWLER_RESPECT_ROBOTS=0` (default `1`): `robotsEnforced()`
   (`scripts/lib/robots-policy.mjs`) spegne la lettura di robots.txt nei due
   client che la applicano, `ticino-comuni-polite-client.mjs` e
@@ -530,6 +540,27 @@ job-room page.
   the channel.
 - **Log.** Every run prints `[seco-jobroom] letti=… pubblicabili=…
   deduplicati=… esclusi=…`, each with its reasons.
+
+The search API shows only the first 100 rows of any query: `(page+1)*size > 100`
+answers `412 Invalid Search Parameters ... narrow your search` (measured
+2026-11-28: page=0&size=100 and page=9&size=10 are 200, page=1&size=100 and
+page=10&size=10 are 412; TI+GR+VS declared 3161 ads), so paging deeper cannot
+work and the crawler narrows the query instead (`fetchSecoAdSnapshot`). Each
+canton is swept over `onlineSince` (nested sets: ads online for at most k days):
+with `sort=date_asc` the set S_k opens with exactly the ads S_k adds to S_j, so
+one request reads that difference whenever the declared totals say it fits the
+window. A day that still overflows splits on `permanent` (exact) and on the
+workload band (overlapping bands, absorbed by the merge by stable id; the
+full-time band is split off last). `communalCodes` and `professionCodes` were
+probed and cannot partition blindly (the first is ignored or inconsistent, the
+second needs `{type, value}` objects from a list we do not have). A cell that no
+refinement narrows under 100, or a run past the request budget (400, one request
+per ~1.1 s), makes the snapshot `partial`: it never reaches the merge, so a live
+ad is never retired on a short read. A 412 stays a 4xx that surfaces. Measured
+live 2026-11-28: 3161 of 3161 ads in 99 requests (~108 s). The prospector's
+`fetchSecoEmployers` shares the reader and no longer sends a page behind the
+window (`search_window_exceeded`, partial); it samples the newest 100 ads per
+canton per run.
 
 The read is a full snapshot checked against `x-total-count`: the removal cycle
 treats an absent ad as gone, so a partial read must not reach the merge.

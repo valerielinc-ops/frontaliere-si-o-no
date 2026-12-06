@@ -362,10 +362,18 @@ rehydrate_section() {
       continue
     fi
 
-    tmp="$RUNNER_TEMP/rehydrate-$section-$loc"
+    if ! owner="$(jq -ers --arg s "$section" '
+      if length == 2 and all(.[]; type == "object") then
+        add | (if has($s) then .[$s] else "valerielinc-ops" end)
+        | select(type == "string" and length > 0)
+      else empty end
+    ' scripts/lib/section-shard-owners.json scripts/lib/section-shard-site-owners.json)"; then
+      echo "::error::cannot resolve rehydrate owner for '$section' from the shared and site shard owner maps" >&2
+      return 1
+    fi
+    # Sul volume di dist/ quando c'e' (scripts/ci/mount-compressed-dist.sh).
+    tmp="${REHYDRATE_CLONE_ROOT:-$RUNNER_TEMP}/rehydrate-$section-$loc"
     rm -rf "$tmp"
-    owner="$(jq -r --arg s "$section" '.[$s] // "valerielinc-ops"' scripts/lib/section-shard-owners.json 2>/dev/null || echo valerielinc-ops)"
-    if [ -z "$owner" ] || [ "$owner" = "null" ]; then owner="valerielinc-ops"; fi
     # NOTE on partial-clone + sparse-checkout, tried and DELIBERATELY dropped
     # (issue #4881 defect C — documented instead of silently omitted, since
     # it's the first thing anyone re-reading this will reach for): git's cone

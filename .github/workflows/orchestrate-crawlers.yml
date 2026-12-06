@@ -5,7 +5,8 @@ name: Orchestrate Job Crawlers
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger_source == 'cloud-scheduler' && inputs.dry_run != 'true' && format('Orchestrate Job Crawlers [cloud-scheduler {0}]', inputs.scheduled_slot) || 'Orchestrate Job Crawlers' }}
 
 on:
-  # Twice daily at 09:00 and 21:00 UTC, dispatched by Cloud Scheduler through
+  # Once a day at 21:00 UTC (owner decision 2026-12-05; it used to run at 09:00
+  # and 21:00), dispatched by Cloud Scheduler through
   # dispatchCrawlerOrchestrator in functions/index.js
   # (functions/src/orchestratorCronDispatch.js). GitHub's native `schedule:`
   # was removed after it created these runs 306 min (09:00) and 148 min
@@ -61,7 +62,14 @@ env:
 jobs:
   dispatch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # 80 covers the worst valid input: 24 inter-group delays of the maximum
+    # delay_seconds (90) = 36 min, + up to 20 min waiting for the corpus PAT
+    # bucket to reset (CRAWLER_GENERATION_RATE_LIMIT_MAX_WAIT_SECONDS below),
+    # + ~10 min of checkout, preflight, ref work, sentinel and cleanup. With the
+    # default 60 s the wave is ~26 min. It was 40, which a 14 min wait (05 Dec
+    # 2026, 21:00Z wave) would have used up. Re-derive it if the group count or
+    # the delay range changes: gaps = groups - 1.
+    timeout-minutes: 80
     # Consolidation (2026-07): the crawler set collapsed from 581 individual
     # `update-jobs-*.yml` workflows to generated `crawler-group-*.yml`
     # workflows (each group bundles multiple crawlers as concurrent
@@ -178,44 +186,28 @@ jobs:
             done
           fi
 
-      # Cross-repo migration of every crawler-group-*.yml (started as the
-      # crawler-group-23 pilot: first attempt #6485, a composite action,
-      # reverted in #6517 — see crawler-group-23-logic.yml's header for why
-      # — second attempt #6520, a reusable workflow, dispatch-tested for
-      # real; then applied to the remaining 23 groups + translate-pending.yml
-      # in the same batch). Every crawler-group-*.yml AND translate-pending.yml
-      # now dispatch onto nanakokyobashi-rgb/frontaliere-articles instead of
-      # this repo, so their Actions minutes land on nanako's separate,
-      # less-saturated pool instead of this account's ~20-concurrent-job
-      # Free-plan pool. Needs GITHUB_PAT_NANAKO (write/workflow-scoped PAT on
-      # nanako's repos) — like every other secret this repo uses, it only
-      # exists in Firebase Remote Config, not as a GitHub Actions secret.
-      # These two steps follow the same "Prepare Firebase credentials" +
-      # "Load secrets from Remote Config" pattern every other workflow that
-      # needs an RC secret uses (see scripts/load-rc-env.mjs). Fail-soft by
-      # design if the Firebase creds are unset: GITHUB_PAT_NANAKO simply
-      # stays empty, and the dispatch loop below turns that into one failed
-      # target within DISPATCH_FAIL_TOLERANCE per group instead of failing
-      # the whole job (the translate-pending dispatch step further down is
-      # independently fail-soft too, via its own empty-token check).
-      - name: Prepare Firebase credentials (needed for the cross-repo dispatches below)
+      # The dispatch CLI reads the corpus PAT from the server Remote Config
+      # namespace in each process. The PAT is never a workflow environment file entry.
+      - name: Prepare Firebase credentials for the corpus dispatch
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
-        run: |-
-          if [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
-            printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > /tmp/firebase-sa.json
-            echo "GOOGLE_APPLICATION_CREDENTIALS=/tmp/firebase-sa.json" >> "$GITHUB_ENV"
-          else
-            echo "ℹ️ Firebase secrets not set — GITHUB_PAT_NANAKO won't load; the cross-repo dispatches below will fail-soft."
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Firebase credentials for corpus dispatch are unavailable."
+            exit 1
           fi
-
-      - name: Load secrets from Remote Config (GITHUB_PAT_NANAKO — needed for the cross-repo dispatches below)
-        run: node scripts/load-rc-env.mjs
+          umask 077
+          credentials="$RUNNER_TEMP/corpus-dispatch-sa.json"
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$credentials"
+          printf 'GOOGLE_APPLICATION_CREDENTIALS=%s\n' "$credentials" >> "$GITHUB_ENV"
 
       - name: Preflight crawler generation shadow transport
         id: generation_preflight
         env:
           GITHUB_API_URL: ${{ github.api_url }}
+          # Second quota for reads only, when corpus authentication is rate limited
+          # (public repositories; run 46128375214).
+          CRAWLER_GENERATION_READ_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GENERATION_PREFLIGHT_OUTPUT: ${{ runner.temp }}/crawler-generation-dispatch/preflight.json
         run: >-
           node scripts/crawler-generation-dispatch.mjs preflight
@@ -229,6 +221,7 @@ jobs:
         if: steps.generation_preflight.outputs.ready == 'true'
         env:
           GITHUB_API_URL: ${{ github.api_url }}
+          CRAWLER_GENERATION_READ_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GENERATION_TOKEN: ${{ github.run_id }}-${{ github.run_attempt }}
           SITE_CODE_COMMIT: ${{ steps.generation_preflight.outputs.site_code_commit || github.sha }}
           CORPUS_CODE_COMMIT: ${{ steps.generation_preflight.outputs.corpus_commit }}
@@ -236,6 +229,8 @@ jobs:
           DELAY_SECONDS: ${{ inputs.delay_seconds || '60' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
           CHECKPOINT: ${{ runner.temp }}/crawler-generation-dispatch/checkpoint.json
+          # Drained corpus PAT (remaining < 50): wait for the reset, at most this long.
+          CRAWLER_GENERATION_RATE_LIMIT_MAX_WAIT_SECONDS: '1200'
         run: >-
           node scripts/crawler-generation-dispatch.mjs dispatch-groups
           --generation-token "$GENERATION_TOKEN"
@@ -256,6 +251,7 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_API_URL: ${{ github.api_url }}
+          CRAWLER_GENERATION_READ_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GENERATION_TOKEN: ${{ github.run_id }}-${{ github.run_attempt }}
           SHADOW_READY: ${{ steps.generation_wave.outputs.shadow_ready || 'false' }}
           DRY_RUN: ${{ inputs.dry_run || 'false' }}
@@ -379,6 +375,7 @@ jobs:
           && steps.generation_sentinel.outputs.accepted == 'true'
         env:
           GITHUB_API_URL: ${{ github.api_url }}
+          CRAWLER_GENERATION_READ_FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GENERATION_TOKEN: ${{ github.run_id }}-${{ github.run_attempt }}
           CORPUS_CODE_COMMIT: ${{ steps.generation_preflight.outputs.corpus_commit }}
         run: |
@@ -387,26 +384,13 @@ jobs:
             --generation-token "$GENERATION_TOKEN" \
             --corpus-code-commit "$CORPUS_CODE_COMMIT"
 
-      # translate-pending.yml migrated to frontaliere-articles alongside the
-      # crawler groups (same batch as the crawler-group-01..23 migration on
-      # top of the crawler-group-23 pilot). Its old same-repo trigger —
-      # `workflow_run: workflows: ["Orchestrate Job Crawlers"], types:
-      # [completed]` — fired as soon as THIS job finished (it only dispatches
-      # the crawler groups above, it does not wait for them to actually
-      # crawl), and cannot be replicated on the frontaliere-articles side:
-      # workflow_run only observes workflows in the SAME repo, and this
-      # orchestrator stays here. Firing the cross-repo dispatch explicitly,
-      # right here (i.e. at the same point in the run this job used to
-      # finish), reproduces the same timing. `if: always()` so it still
-      # fires even if some crawler-group dispatches above failed or this job
-      # is about to fail — the old workflow_run trigger fired on completion
-      # regardless of this job's conclusion, success or failure. Never fails
-      # the job over this: translate-pending.yml's own three daily crons
-      # (unchanged) are the safety net if this dispatch is missed.
-      - name: Dispatch translate-pending (frontaliere-articles)
-        if: always()
+      # Keep the completion-time dispatch on Valerie. The translation queue
+      # guard deduplicates these runs against the three scheduled slots.
+      - name: Dispatch translate-pending (Valerie)
+        if: always() && !cancelled() && inputs.dry_run != 'true'
         continue-on-error: true
         env:
+          GH_TOKEN: ${{ github.token }}
           GENERATION_PREFLIGHT_READY: ${{ steps.generation_preflight.outputs.ready || 'false' }}
           GENERATION_PREFLIGHT_MODE: ${{ steps.generation_preflight.outputs.dispatch_mode || 'unknown' }}
           GENERATION_PREFLIGHT_REASONS: ${{ steps.generation_preflight.outputs.reasons || 'unknown' }}
@@ -414,20 +398,7 @@ jobs:
           if [ "$GENERATION_PREFLIGHT_READY" != "true" ]; then
             echo "::warning::crawler generation preflight is $GENERATION_PREFLIGHT_MODE (reasons=$GENERATION_PREFLIGHT_REASONS); translate-pending is only the safety-net dispatch and does not make the blocked crawler wave green."
           fi
-          if [ -z "${GITHUB_PAT_NANAKO:-}" ]; then
-            echo "ℹ️ GITHUB_PAT_NANAKO not loaded — skipping the translate-pending cross-repo dispatch (its three daily crons remain the safety net)."
-            exit 0
-          fi
-          for attempt in 1 2 3; do
-            if GH_TOKEN="$GITHUB_PAT_NANAKO" gh workflow run translate-pending.yml \
-                --repo nanakokyobashi-rgb/frontaliere-articles --ref main; then
-              echo "✅ translate-pending.yml dispatched onto nanakokyobashi-rgb/frontaliere-articles"
-              exit 0
-            fi
-            echo "⚠️  dispatch attempt $attempt failed, retrying in 5s..."
-            sleep 5
-          done
-          echo "::warning::translate-pending.yml cross-repo dispatch failed after 3 attempts — its three daily crons remain the safety net."
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/translate-pending-site.yml/dispatches" -f ref=main
 
       - name: Report failure to GitHub Issues
         if: failure()

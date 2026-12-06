@@ -360,4 +360,62 @@ describe('owned native question round trip', () => {
     expect(prior.portalQuestionsAnswered).toHaveLength(2);
     expect(candidateAnswerForField(prior, { ...questions[1], label: 'City', kind: 'text' })).toEqual({ value: 'Lugano', source: 'answers' });
   });
+
+  it('resolves combined street/number and split zip/city autocomplete fields when owned by the applicant form', () => {
+    const owner = { section: '', owners: ['Personal information'], unknown: false };
+    const fields = [
+      { id: 'f1', kind: 'text', inputType: 'text', label: 'Strasse / Nr. *', name: 'application_address', required: true, addressContext: owner },
+      { id: 'f2', kind: 'text', inputType: 'text', label: 'PLZ / Ort *', name: 'application_zipcity[zip]', autocomplete: 'postal-code', required: true, addressContext: owner },
+      { id: 'f3', kind: 'text', inputType: 'text', label: 'Ort *', name: 'application_zipcity[city]', autocomplete: 'address-level2', required: true, addressContext: owner },
+    ];
+    const addrCandidate = {
+      identity: { address: { street: 'Via Roma 42', postalCode: '22100', city: 'Como', country: 'Italia' } },
+      profile: {},
+      answers: {},
+    };
+    expect(candidateAnswerForField(addrCandidate, fields[0])).toEqual({ value: 'Via Roma 42', source: 'identity' });
+    expect(candidateAnswerForField(addrCandidate, fields[1])).toEqual({ value: '22100', source: 'identity' });
+    expect(candidateAnswerForField(addrCandidate, fields[2])).toEqual({ value: 'Como', source: 'identity' });
+    const guarded = guardPlan(
+      { actions: [{ fieldId: 'f2', action: 'fill', value: '22100 Como', source: 'identity' }], missingRequired: [] },
+      fields,
+      addrCandidate,
+    );
+    expect(guarded.missingRequired).toEqual([]);
+    expect(guarded.actions.find((a: any) => a.fieldId === 'f2')?.value).toBe('22100');
+    expect(guarded.actions.find((a: any) => a.fieldId === 'f3')?.value).toBe('Como');
+    expect(guarded.actions.find((a: any) => a.fieldId === 'f1')?.value).toBe('Via Roma 42');
+  });
+
+  it('resolves bare German "Name *" paired with "Vorname" (and French "Nom *" with "Prénom") to lastName', () => {
+    const idCandidate = {
+      identity: { firstName: 'Mario', lastName: 'Rossi', fullName: 'Mario Rossi' },
+      profile: {},
+      answers: {},
+    };
+    expect(candidateAnswerForField(idCandidate, {
+      id: 'f3',
+      kind: 'text',
+      inputType: 'text',
+      label: 'Name *',
+      context: 'Vorname * · Name * · Strasse / Nr. *',
+      required: true,
+    })).toEqual({ value: 'Rossi', source: 'identity' });
+    expect(candidateAnswerForField(idCandidate, {
+      id: 'f4',
+      kind: 'text',
+      inputType: 'text',
+      label: 'Nom *',
+      context: 'Prénom * · Nom * · Adresse',
+      required: true,
+    })).toEqual({ value: 'Rossi', source: 'identity' });
+    expect(candidateAnswerForField(idCandidate, {
+      id: 'f5',
+      kind: 'text',
+      inputType: 'text',
+      label: 'Name *',
+      context: 'E-Mail · Telefon',
+      required: true,
+    })).toBeNull();
+  });
 });
