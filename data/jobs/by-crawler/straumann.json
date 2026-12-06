@@ -1,7 +1,7 @@
 {
   "crawlerKey": "straumann",
-  "assembledAt": "2026-12-06T14:55:18.514Z",
-  "runId": "47570651277",
+  "assembledAt": "2026-12-06T21:10:09.609Z",
+  "runId": "47701682870",
   "jobs": [
     {
       "id": "straumann-e6f6b1f5ba27",
@@ -34,7 +34,7 @@
       "url": "https://careers.straumann.com/global/en/job/22795/mecanicien-de-maintenance-machines-speciales",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:31:00.731Z",
+      "crawledAt": "2026-12-06T21:10:03.336Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "postalCode": "2613",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:31:00.731Z",
+      "validThrough": "2027-03-02T21:10:03.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -93,7 +93,7 @@
         "it": "responsabile-di-produzione-straumann-villeret",
         "en": "leading-production-straumann-villeret",
         "de": "produktionsleiter-straumann-villeret",
-        "fr": "production-leader-straumann-villeret"
+        "fr": "production-leader-straumann-ch"
       },
       "company": "Straumann",
       "companyKey": "straumann",
@@ -117,7 +117,7 @@
       "url": "https://careers.straumann.com/global/en/job/22796/production-leader",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:31:00.469Z",
+      "crawledAt": "2026-12-06T21:10:03.064Z",
       "addressLocality": "Villeret",
       "addressRegion": "BE",
       "postalCode": "2613",
@@ -136,10 +136,10 @@
       "applyUrl": "https://careers.straumann.com/global/en/job/22796/production-leader",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "production-leader-straumann-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "production-leader-straumann-villeret"
+        ],
         "it": [
           "production-leader-straumann-ch"
         ],
@@ -148,11 +148,12 @@
         ],
         "de": [
           "production-leader-straumann-ch"
-        ],
-        "fr": [
-          "production-leader-straumann-ch"
         ]
       },
+      "previousSlugs": [
+        "production-leader-straumann-ch",
+        "production-leader-straumann-villeret"
+      ],
       "firstSeenAt": "2026-10-29T09:17:26.882Z",
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -169,84 +170,7 @@
       },
       "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:31:00.469Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "straumann-ede36e57fc6e",
-      "slug": "apprendistato-come-interactive-media-designer-cfc-m-w-d-ab-august-2027-straumann-basel",
-      "slugByLocale": {
-        "it": "apprendistato-come-interactive-media-designer-cfc-m-w-d-ab-august-2027-straumann-basel",
-        "en": "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch",
-        "de": "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch",
-        "fr": "apprentissage-en-design-de-medias-interactifs-efz-h-f-d-a-partir-d-aout-2027-straumann-basel"
-      },
-      "company": "Straumann",
-      "companyKey": "straumann",
-      "companyDomain": "straumann.com",
-      "title": "Lehrstelle als Interactive Media Designer EFZ (m/w/d) ab August 2027",
-      "titleByLocale": {
-        "it": "Apprendistato come Interactive Media Designer AFC (m/f/d) da agosto 2027",
-        "en": "Apprenticeship as Interactive Media Designer EFZ (m/f/d) from August 2027",
-        "de": "Lehrstelle als Interactive Media Designer EFZ (m/w/d) ab August 2027",
-        "fr": "Apprentissage d'Interactive Media Designer CFC (h/f/d) à partir d'août 2027"
-      },
-      "description": "Über uns Die Straumann Gruppe zählt seit mehr als 70 Jahren zu den innovativsten Unternehmen der Schweiz. Unsere Mitarbeitenden setzen sich täglich dafür ein, die Zahnmedizin weiterzuentwickeln. Wir entwickeln, fertigen und liefern Zahnimplantate, CAD/CAM-Prothetik und Biomaterialien, die weltweit Menschen zu einem besseren Lebensgefühl verhelfen. In über 100 Ländern arbeiten wir gemeinsam an neuen, zukunftsweisenden Lösungen und verbinden dabei Technologie, Innovation und Teamarbeit. An unserem Hauptsitz im Jacob-Burckhardt-Gebäude direkt beim Bahnhof SBB in Basel bilden wir aktuell 11 Lernende in 6 verschiedenen Berufen aus. Deine Lehre startest du an unserem Standort in Basel. Nach der Eröffnung unseres neuen Technologie- und Innovationszentrums in Arlesheim wirst du deine Ausbildung in einer hochmodernen Arbeitsumgebung fortsetzen. Der Standortwechsel bietet dir die Möglichkeit, Teil eines innovativen Umfelds zu werden und deine berufliche Entwicklung in einer modernen Infrastruktur weiterzuführen. Deine Lehre bei uns Während deiner vierjährigen Ausbildung erhältst du spannende Einblicke in die vielfältige Welt der visuellen Gestaltung und kannst deine Kreativität aktiv einbringen. Du lernst die gesamte Bandbreite der Gestaltung kennen und arbeitest an abwechslungsreichen Projekten – von Corporate Identity über Webdesign und Textgestaltung bis hin zu Audio- und Videoproduktionen sowie 2D- und 3D-Anwendungen. Bei uns übernimmst du früh Verantwortung und kannst eigene kleinere Projekte selbstständig umsetzen. Deine Ideen und deine Arbeiten werden nicht nur im Team geschätzt, sondern können auch innerhalb des Unternehmens oder extern präsentiert und ausgestellt werden. Dein Profil - Guter Schulabschluss (mindestens Sekundarschule Niveau E) - Vorkurs in Gestaltung erforderlich (bereits absolviert oder aktuell laufend) - Kreatives und lösungsorientiertes Denken - Interesse an Design, digitalen Medien und neuen Technologien - Exakte, strukturierte und sorgfältige Arbeitsweise - Selbstständigkeit und Bereitschaft, Verantwortung zu übernehmen - Gute Umgangsformen und Freude an der Zusammenarbeit im Team - Hohe Zuverlässigkeit und Motivation - Gute Englischkenntnisse \n• Das bieten wir dir - Eine praxisnahe, abwechslungsreiche und vielseitige Ausbildung - Persönliche und kompetente Betreuung durch erfahrene Berufs- und Praxisbildende - Austausch und gemeinsame Aktivitäten mit anderen Lernenden - Ein internationales Arbeitsumfeld mit Kolleginnen und Kollegen aus aller Welt - Möglichkeit zur Berufsmaturität - Eine offene und kollegiale Unternehmenskultur - Moderne und helle Arbeitsplätze mit aktueller Infrastruktur - 6 Wochen Ferien und weitere attraktive Benefits Interessiert? Dann freuen wir uns auf deine vollständige Bewerbung über unsere Karriereseite bis Frühjahr 2027. Deine Bewerbung sollte folgende Unterlagen enthalten: - Motivationsschreiben - Lebenslauf - Zeugniskopien - Portfolio sowie Nachweis über den Vorkurs in Gestaltung (bereits absolviert oder aktuell laufend). Bei Fragen steht dir Julia Hemmer, HR Shared Services Specialist und Ausbildungsverantwortliche, gerne als Ansprechperson zur Verfügung. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/de/startseite/offene-stellen-und-karriere/ausbildung-bei-straumann.html All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Full Time Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 21286",
-      "descriptionByLocale": {
-        "it": "Il Gruppo Straumann è una delle aziende più innovative della Svizzera da oltre 70 anni. I nostri dipendenti lavorano ogni giorno per sviluppare ulteriormente l'odontoiatria. Sviluppiamo, produciamo e forniamo impianti dentali, protesi CAD/CAM e biomateriali che aiutano le persone a vivere meglio in tutto il mondo. In più di 100 paesi, lavoriamo insieme su nuove soluzioni all'avanguardia, combinando tecnologia, innovazione e lavoro di squadra. Nella nostra sede nell'edificio Jacob-Burckhardt direttamente accanto alla stazione delle FFS di Basilea, attualmente formiamo 11 apprendisti in 6 diverse professioni. Iniziate il vostro apprendistato presso la nostra sede a Basilea. Dopo aver aperto il nostro nuovo Technology and Innovation Center ad Arlesheim, continuerai la tua formazione in un ambiente di lavoro all'avanguardia. Il cambiamento di posizione ti offre l'opportunità di entrare a far parte di un ambiente innovativo e di continuare il tuo sviluppo professionale in un'infrastruttura moderna. Durante la vostra formazione di quattro anni, si otterrà interessanti intuizioni nel diverso mondo del design visivo e può contribuire attivamente alla vostra creatività. Si arriva a conoscere l'intera gamma di design e di lavoro su progetti diversi – dall'identità aziendale al web design e al text design alle produzioni audio e video, nonché applicazioni 2D e 3D. Con noi, si assume la responsabilità presto e può implementare i propri progetti più piccoli indipendentemente. Le tue idee e il tuo lavoro non sono solo apprezzate nel team, ma possono anche essere presentate e esposte all'interno dell'azienda o all'esterno. Il tuo profilo - Buona scuola (almeno livello di scuola secondaria E) - Pre-corso nel design richiesto (già completato o attualmente in corso) - pensiero creativo e orientato alla soluzione - Interesse nel design, nei media digitali e nelle nuove tecnologie - Esatto, strutturato e attento metodo di lavoro - Auto-occupazione e disponibilità ad assumersi la responsabilità - Buone maniere e piacere di lavorare insieme in un team - Alta affidabilità e motivazione - Buone competenze in inglese\n• Questo è ciò che vi offriamo - Una formazione pratica, varia e versatile - Supporto personale e competente da professionisti esperti e tirocinanti pratici - Attività di scambio e congiunte con altri studenti - Un ambiente di lavoro internazionale con colleghi di tutto il mondo - Opportunità per la formazione professionale - Una cultura aziendale aperta e collegiale - Posti di lavoro moderni e luminosi con l'infrastruttura attuale - 6 settimane vacanze e altri benefici interessanti Interessi? Quindi non vediamo l'ora della vostra applicazione completa attraverso la nostra pagina di carriera fino alla primavera 2027. La domanda deve contenere i seguenti documenti: - Lettera di motivazione - CV - Copie di certificati - Portfolio e prova del corso preliminare di progettazione (già completato o attualmente in corso). Se hai domande, Julia Hemmer, HR Shared Services Specialist e Training Manager, sarai felice di contattarti. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/startpage/open-job-and-career/training-bei-straumann.html Tutti i candidati qualificati riceveranno considerazione per l'occupazione senza riguardo a razza, colore, religione, sesso, orientamento sessuale, identità di genere, origine nazionale, o disabilità. Tipo di occupazione: Tempo pieno Alternative Località: Svizzera: Percentuale di viaggio di Basilea: 0 - 10% ID requisiti: 21286",
-        "en": "The Straumann Group has been one of the most innovative companies in Switzerland for more than 70 years. Our employees work every day to further develop dentistry. We develop, manufacture and supply dental implants, CAD/CAM prosthetics and biomaterials that help people to live better around the world. In more than 100 countries, we work together on new, forward-looking solutions, combining technology, innovation and teamwork. At our headquarters in the Jacob-Burckhardt building directly next to the SBB station in Basel, we currently train 11 apprentices in 6 different professions. You start your apprenticeship at our location in Basel. After opening our new Technology and Innovation Center in Arlesheim, you will continue your education in a state-of-the-art work environment. The change of location offers you the opportunity to become part of an innovative environment and to continue your professional development in a modern infrastructure. During your four-year training, you will gain exciting insights into the diverse world of visual design and can actively contribute your creativity. You get to know the entire range of design and work on varied projects – from corporate identity to web design and text design to audio and video productions as well as 2D and 3D applications. With us, you take on responsibility early on and can implement your own smaller projects independently. Your ideas and your work are not only appreciated in the team, but can also be presented and exhibited within the company or externally. Your profile - Good school degree (at least secondary school level E) - Pre-course in design required (already completed or currently ongoing) - Creative and solution-oriented thinking - Interest in design, digital media and new technologies - Exact, structured and careful working methods - Self-employment and willingness to take responsibility - Good manners and pleasure in working together in a team - High reliability and motivation - Good English skills\n• This is what we offer you - A practical, varied and versatile training - Personal and competent support by experienced professionals and practical trainees - Exchange and joint activities with other learners - An international working environment with colleagues from all over the world - Opportunity for professional training - An open and collegial corporate culture - Modern and bright workplaces with current infrastructure - 6 weeks holidays and other attractive benefits Interested? Then we look forward to your full application via our career page until spring 2027. Your application should contain the following documents: - Letter of motivation - CV - Copies of certificates - Portfolio and proof of the preliminary course in design (already completed or currently ongoing). If you have any questions, Julia Hemmer, HR Shared Services Specialist and Training Manager, will be happy to contact you. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/en/startpage/open-job-and-career/training-bei-straumann.html All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Full Time Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 21286",
-        "de": "Über uns Die Straumann Gruppe zählt seit mehr als 70 Jahren zu den innovativsten Unternehmen der Schweiz. Unsere Mitarbeitenden setzen sich täglich dafür ein, die Zahnmedizin weiterzuentwickeln. Wir entwickeln, fertigen und liefern Zahnimplantate, CAD/CAM-Prothetik und Biomaterialien, die weltweit Menschen zu einem besseren Lebensgefühl verhelfen. In über 100 Ländern arbeiten wir gemeinsam an neuen, zukunftsweisenden Lösungen und verbinden dabei Technologie, Innovation und Teamarbeit. An unserem Hauptsitz im Jacob-Burckhardt-Gebäude direkt beim Bahnhof SBB in Basel bilden wir aktuell 11 Lernende in 6 verschiedenen Berufen aus. Deine Lehre startest du an unserem Standort in Basel. Nach der Eröffnung unseres neuen Technologie- und Innovationszentrums in Arlesheim wirst du deine Ausbildung in einer hochmodernen Arbeitsumgebung fortsetzen. Der Standortwechsel bietet dir die Möglichkeit, Teil eines innovativen Umfelds zu werden und deine berufliche Entwicklung in einer modernen Infrastruktur weiterzuführen. Deine Lehre bei uns Während deiner vierjährigen Ausbildung erhältst du spannende Einblicke in die vielfältige Welt der visuellen Gestaltung und kannst deine Kreativität aktiv einbringen. Du lernst die gesamte Bandbreite der Gestaltung kennen und arbeitest an abwechslungsreichen Projekten – von Corporate Identity über Webdesign und Textgestaltung bis hin zu Audio- und Videoproduktionen sowie 2D- und 3D-Anwendungen. Bei uns übernimmst du früh Verantwortung und kannst eigene kleinere Projekte selbstständig umsetzen. Deine Ideen und deine Arbeiten werden nicht nur im Team geschätzt, sondern können auch innerhalb des Unternehmens oder extern präsentiert und ausgestellt werden. Dein Profil - Guter Schulabschluss (mindestens Sekundarschule Niveau E) - Vorkurs in Gestaltung erforderlich (bereits absolviert oder aktuell laufend) - Kreatives und lösungsorientiertes Denken - Interesse an Design, digitalen Medien und neuen Technologien - Exakte, strukturierte und sorgfältige Arbeitsweise - Selbstständigkeit und Bereitschaft, Verantwortung zu übernehmen - Gute Umgangsformen und Freude an der Zusammenarbeit im Team - Hohe Zuverlässigkeit und Motivation - Gute Englischkenntnisse \n• Das bieten wir dir - Eine praxisnahe, abwechslungsreiche und vielseitige Ausbildung - Persönliche und kompetente Betreuung durch erfahrene Berufs- und Praxisbildende - Austausch und gemeinsame Aktivitäten mit anderen Lernenden - Ein internationales Arbeitsumfeld mit Kolleginnen und Kollegen aus aller Welt - Möglichkeit zur Berufsmaturität - Eine offene und kollegiale Unternehmenskultur - Moderne und helle Arbeitsplätze mit aktueller Infrastruktur - 6 Wochen Ferien und weitere attraktive Benefits Interessiert? Dann freuen wir uns auf deine vollständige Bewerbung über unsere Karriereseite bis Frühjahr 2027. Deine Bewerbung sollte folgende Unterlagen enthalten: - Motivationsschreiben - Lebenslauf - Zeugniskopien - Portfolio sowie Nachweis über den Vorkurs in Gestaltung (bereits absolviert oder aktuell laufend). Bei Fragen steht dir Julia Hemmer, HR Shared Services Specialist und Ausbildungsverantwortliche, gerne als Ansprechperson zur Verfügung. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/de/startseite/offene-stellen-und-karriere/ausbildung-bei-straumann.html All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Full Time Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 21286",
-        "fr": "Le groupe Straumann est l'une des entreprises les plus innovantes en Suisse depuis plus de 70 ans. Nos employés travaillent tous les jours pour développer la dentisterie. Nous développons, fabriquons et fournissons des implants dentaires, des prothèses CAO/CAM et des biomatériaux qui aident les gens à vivre mieux partout dans le monde. Dans plus de 100 pays, nous travaillons ensemble à de nouvelles solutions tournées vers l'avenir, combinant technologie, innovation et travail d'équipe. Au siège social du bâtiment Jacob-Burckhardt à côté de la station CFF de Bâle, nous formons actuellement 11 apprentis dans 6 professions différentes. Vous commencez votre apprentissage sur notre site à Bâle. Après avoir ouvert notre nouveau Centre de technologie et d'innovation à Arlesheim, vous poursuivrez votre formation dans un environnement de travail ultramoderne. Le changement de lieu vous offre la possibilité de faire partie d'un environnement innovant et de poursuivre votre perfectionnement professionnel dans une infrastructure moderne. Au cours de votre formation de quatre ans, vous obtiendrez des informations passionnantes sur le monde diversifié du design visuel et pourrez contribuer activement à votre créativité. Vous apprenez à connaître toute la gamme de conception et de travail sur des projets variés – de l'identité de l'entreprise à la conception de web et de texte, aux productions audio et vidéo ainsi qu'aux applications 2D et 3D. Avec nous, vous assumez la responsabilité tôt et pouvez mettre en œuvre vos propres petits projets indépendamment. Vos idées et votre travail ne sont pas seulement appréciés dans l'équipe, mais peuvent également être présentés et exposés au sein de l'entreprise ou à l'extérieur. Votre profil - Bon diplôme d'études (au moins le niveau secondaire E) - Pré-cours en conception requis (déjà terminé ou en cours) - Pensée créative et axée sur la solution - Intérêt pour le design, les médias numériques et les nouvelles technologies - Méthodes de travail exactes, structurées et prudentes - Travail indépendant et volonté de prendre des responsabilités - Bonnes manières et plaisir de travailler en équipe - Haute fiabilité et motivation - Bonnes compétences en anglais\n• C'est ce que nous vous offrons - Une formation pratique, variée et polyvalente - Un soutien personnel et compétent de professionnels expérimentés et de stagiaires pratiques - Échanges et activités conjointes avec d'autres apprenants - Un environnement de travail international avec des collègues du monde entier - Possibilité de formation professionnelle - Une culture d'entreprise ouverte et collégiale - Des lieux de travail modernes et lumineux avec une infrastructure actuelle - 6 semaines de vacances et autres avantages attrayants Intéressé? Ensuite, nous attendons avec impatience votre candidature complète via notre page carrière jusqu'au printemps 2027. Votre demande doit contenir les documents suivants : - Lettre de motivation - CV - Copies des certificats - Portefeuille et preuve du cours préliminaire de conception (déjà complété ou en cours). Si vous avez des questions, Julia Hemmer, spécialiste des services partagés en RH et gestionnaire de la formation, sera heureuse de vous contacter. Vidéo https://www.youtube.com/watch?v=8Xx5GeMWSfk Lien Site web Stroumann https://www.staumann.com/group/ch/fr/startpage/open-job-and-career/training-bei-straumann.html Tous les candidats qualifiés seront considérés pour un emploi sans considération de race, de couleur, de religion, de sexe, d'orientation sexuelle, d'identité de genre, d'origine nationale ou de handicap. Type d'emploi: Temps plein Emplacements alternatifs: Suisse: Bâle Voyage Pourcentage: 0 - 10% Numéro de demande: 21286"
-      },
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://careers.straumann.com/global/en/job/21286/lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027",
-      "source": "Straumann Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:31:00.155Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "postalCode": "4001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Marketing",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Dental / Medical Devices (MedTech)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.straumann.com/global/en/job/21286/lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-07T22:12:59.400Z",
-      "salaryMin": 52500,
-      "salaryMax": 92500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 92500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Basel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:31:00.155Z",
+      "validThrough": "2027-01-27T21:10:03.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +204,7 @@
       "url": "https://careers.straumann.com/global/en/job/22497/cdc-operations-manager-m-f-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:30:59.815Z",
+      "crawledAt": "2026-12-06T21:10:02.797Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -323,7 +247,84 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:30:59.815Z",
+      "validThrough": "2027-02-04T21:10:02.797Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "straumann-ede36e57fc6e",
+      "slug": "apprendistato-come-interactive-media-designer-cfc-m-w-d-ab-august-2027-straumann-basel",
+      "slugByLocale": {
+        "it": "apprendistato-come-interactive-media-designer-cfc-m-w-d-ab-august-2027-straumann-basel",
+        "en": "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch",
+        "de": "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch",
+        "fr": "apprentissage-en-design-de-medias-interactifs-efz-h-f-d-a-partir-d-aout-2027-straumann-basel"
+      },
+      "company": "Straumann",
+      "companyKey": "straumann",
+      "companyDomain": "straumann.com",
+      "title": "Lehrstelle als Interactive Media Designer EFZ (m/w/d) ab August 2027",
+      "titleByLocale": {
+        "it": "Apprendistato come Interactive Media Designer AFC (m/f/d) da agosto 2027",
+        "en": "Apprenticeship as Interactive Media Designer EFZ (m/f/d) from August 2027",
+        "de": "Lehrstelle als Interactive Media Designer EFZ (m/w/d) ab August 2027",
+        "fr": "Apprentissage d'Interactive Media Designer CFC (h/f/d) à partir d'août 2027"
+      },
+      "description": "Über uns Die Straumann Gruppe zählt seit mehr als 70 Jahren zu den innovativsten Unternehmen der Schweiz. Unsere Mitarbeitenden setzen sich täglich dafür ein, die Zahnmedizin weiterzuentwickeln. Wir entwickeln, fertigen und liefern Zahnimplantate, CAD/CAM-Prothetik und Biomaterialien, die weltweit Menschen zu einem besseren Lebensgefühl verhelfen. In über 100 Ländern arbeiten wir gemeinsam an neuen, zukunftsweisenden Lösungen und verbinden dabei Technologie, Innovation und Teamarbeit. An unserem Hauptsitz im Jacob-Burckhardt-Gebäude direkt beim Bahnhof SBB in Basel bilden wir aktuell 11 Lernende in 6 verschiedenen Berufen aus. Deine Lehre startest du an unserem Standort in Basel. Nach der Eröffnung unseres neuen Technologie- und Innovationszentrums in Arlesheim wirst du deine Ausbildung in einer hochmodernen Arbeitsumgebung fortsetzen. Der Standortwechsel bietet dir die Möglichkeit, Teil eines innovativen Umfelds zu werden und deine berufliche Entwicklung in einer modernen Infrastruktur weiterzuführen. Deine Lehre bei uns Während deiner vierjährigen Ausbildung erhältst du spannende Einblicke in die vielfältige Welt der visuellen Gestaltung und kannst deine Kreativität aktiv einbringen. Du lernst die gesamte Bandbreite der Gestaltung kennen und arbeitest an abwechslungsreichen Projekten – von Corporate Identity über Webdesign und Textgestaltung bis hin zu Audio- und Videoproduktionen sowie 2D- und 3D-Anwendungen. Bei uns übernimmst du früh Verantwortung und kannst eigene kleinere Projekte selbstständig umsetzen. Deine Ideen und deine Arbeiten werden nicht nur im Team geschätzt, sondern können auch innerhalb des Unternehmens oder extern präsentiert und ausgestellt werden. Dein Profil - Guter Schulabschluss (mindestens Sekundarschule Niveau E) - Vorkurs in Gestaltung erforderlich (bereits absolviert oder aktuell laufend) - Kreatives und lösungsorientiertes Denken - Interesse an Design, digitalen Medien und neuen Technologien - Exakte, strukturierte und sorgfältige Arbeitsweise - Selbstständigkeit und Bereitschaft, Verantwortung zu übernehmen - Gute Umgangsformen und Freude an der Zusammenarbeit im Team - Hohe Zuverlässigkeit und Motivation - Gute Englischkenntnisse \n• Das bieten wir dir - Eine praxisnahe, abwechslungsreiche und vielseitige Ausbildung - Persönliche und kompetente Betreuung durch erfahrene Berufs- und Praxisbildende - Austausch und gemeinsame Aktivitäten mit anderen Lernenden - Ein internationales Arbeitsumfeld mit Kolleginnen und Kollegen aus aller Welt - Möglichkeit zur Berufsmaturität - Eine offene und kollegiale Unternehmenskultur - Moderne und helle Arbeitsplätze mit aktueller Infrastruktur - 6 Wochen Ferien und weitere attraktive Benefits Interessiert? Dann freuen wir uns auf deine vollständige Bewerbung über unsere Karriereseite bis Frühjahr 2027. Deine Bewerbung sollte folgende Unterlagen enthalten: - Motivationsschreiben - Lebenslauf - Zeugniskopien - Portfolio sowie Nachweis über den Vorkurs in Gestaltung (bereits absolviert oder aktuell laufend). Bei Fragen steht dir Julia Hemmer, HR Shared Services Specialist und Ausbildungsverantwortliche, gerne als Ansprechperson zur Verfügung. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/de/startseite/offene-stellen-und-karriere/ausbildung-bei-straumann.html All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Full Time Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 21286",
+      "descriptionByLocale": {
+        "it": "Il Gruppo Straumann è una delle aziende più innovative della Svizzera da oltre 70 anni. I nostri dipendenti lavorano ogni giorno per sviluppare ulteriormente l'odontoiatria. Sviluppiamo, produciamo e forniamo impianti dentali, protesi CAD/CAM e biomateriali che aiutano le persone a vivere meglio in tutto il mondo. In più di 100 paesi, lavoriamo insieme su nuove soluzioni all'avanguardia, combinando tecnologia, innovazione e lavoro di squadra. Nella nostra sede nell'edificio Jacob-Burckhardt direttamente accanto alla stazione delle FFS di Basilea, attualmente formiamo 11 apprendisti in 6 diverse professioni. Iniziate il vostro apprendistato presso la nostra sede a Basilea. Dopo aver aperto il nostro nuovo Technology and Innovation Center ad Arlesheim, continuerai la tua formazione in un ambiente di lavoro all'avanguardia. Il cambiamento di posizione ti offre l'opportunità di entrare a far parte di un ambiente innovativo e di continuare il tuo sviluppo professionale in un'infrastruttura moderna. Durante la vostra formazione di quattro anni, si otterrà interessanti intuizioni nel diverso mondo del design visivo e può contribuire attivamente alla vostra creatività. Si arriva a conoscere l'intera gamma di design e di lavoro su progetti diversi – dall'identità aziendale al web design e al text design alle produzioni audio e video, nonché applicazioni 2D e 3D. Con noi, si assume la responsabilità presto e può implementare i propri progetti più piccoli indipendentemente. Le tue idee e il tuo lavoro non sono solo apprezzate nel team, ma possono anche essere presentate e esposte all'interno dell'azienda o all'esterno. Il tuo profilo - Buona scuola (almeno livello di scuola secondaria E) - Pre-corso nel design richiesto (già completato o attualmente in corso) - pensiero creativo e orientato alla soluzione - Interesse nel design, nei media digitali e nelle nuove tecnologie - Esatto, strutturato e attento metodo di lavoro - Auto-occupazione e disponibilità ad assumersi la responsabilità - Buone maniere e piacere di lavorare insieme in un team - Alta affidabilità e motivazione - Buone competenze in inglese\n• Questo è ciò che vi offriamo - Una formazione pratica, varia e versatile - Supporto personale e competente da professionisti esperti e tirocinanti pratici - Attività di scambio e congiunte con altri studenti - Un ambiente di lavoro internazionale con colleghi di tutto il mondo - Opportunità per la formazione professionale - Una cultura aziendale aperta e collegiale - Posti di lavoro moderni e luminosi con l'infrastruttura attuale - 6 settimane vacanze e altri benefici interessanti Interessi? Quindi non vediamo l'ora della vostra applicazione completa attraverso la nostra pagina di carriera fino alla primavera 2027. La domanda deve contenere i seguenti documenti: - Lettera di motivazione - CV - Copie di certificati - Portfolio e prova del corso preliminare di progettazione (già completato o attualmente in corso). Se hai domande, Julia Hemmer, HR Shared Services Specialist e Training Manager, sarai felice di contattarti. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/startpage/open-job-and-career/training-bei-straumann.html Tutti i candidati qualificati riceveranno considerazione per l'occupazione senza riguardo a razza, colore, religione, sesso, orientamento sessuale, identità di genere, origine nazionale, o disabilità. Tipo di occupazione: Tempo pieno Alternative Località: Svizzera: Percentuale di viaggio di Basilea: 0 - 10% ID requisiti: 21286",
+        "en": "The Straumann Group has been one of the most innovative companies in Switzerland for more than 70 years. Our employees work every day to further develop dentistry. We develop, manufacture and supply dental implants, CAD/CAM prosthetics and biomaterials that help people to live better around the world. In more than 100 countries, we work together on new, forward-looking solutions, combining technology, innovation and teamwork. At our headquarters in the Jacob-Burckhardt building directly next to the SBB station in Basel, we currently train 11 apprentices in 6 different professions. You start your apprenticeship at our location in Basel. After opening our new Technology and Innovation Center in Arlesheim, you will continue your education in a state-of-the-art work environment. The change of location offers you the opportunity to become part of an innovative environment and to continue your professional development in a modern infrastructure. During your four-year training, you will gain exciting insights into the diverse world of visual design and can actively contribute your creativity. You get to know the entire range of design and work on varied projects – from corporate identity to web design and text design to audio and video productions as well as 2D and 3D applications. With us, you take on responsibility early on and can implement your own smaller projects independently. Your ideas and your work are not only appreciated in the team, but can also be presented and exhibited within the company or externally. Your profile - Good school degree (at least secondary school level E) - Pre-course in design required (already completed or currently ongoing) - Creative and solution-oriented thinking - Interest in design, digital media and new technologies - Exact, structured and careful working methods - Self-employment and willingness to take responsibility - Good manners and pleasure in working together in a team - High reliability and motivation - Good English skills\n• This is what we offer you - A practical, varied and versatile training - Personal and competent support by experienced professionals and practical trainees - Exchange and joint activities with other learners - An international working environment with colleagues from all over the world - Opportunity for professional training - An open and collegial corporate culture - Modern and bright workplaces with current infrastructure - 6 weeks holidays and other attractive benefits Interested? Then we look forward to your full application via our career page until spring 2027. Your application should contain the following documents: - Letter of motivation - CV - Copies of certificates - Portfolio and proof of the preliminary course in design (already completed or currently ongoing). If you have any questions, Julia Hemmer, HR Shared Services Specialist and Training Manager, will be happy to contact you. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/en/startpage/open-job-and-career/training-bei-straumann.html All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Full Time Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 21286",
+        "de": "Über uns Die Straumann Gruppe zählt seit mehr als 70 Jahren zu den innovativsten Unternehmen der Schweiz. Unsere Mitarbeitenden setzen sich täglich dafür ein, die Zahnmedizin weiterzuentwickeln. Wir entwickeln, fertigen und liefern Zahnimplantate, CAD/CAM-Prothetik und Biomaterialien, die weltweit Menschen zu einem besseren Lebensgefühl verhelfen. In über 100 Ländern arbeiten wir gemeinsam an neuen, zukunftsweisenden Lösungen und verbinden dabei Technologie, Innovation und Teamarbeit. An unserem Hauptsitz im Jacob-Burckhardt-Gebäude direkt beim Bahnhof SBB in Basel bilden wir aktuell 11 Lernende in 6 verschiedenen Berufen aus. Deine Lehre startest du an unserem Standort in Basel. Nach der Eröffnung unseres neuen Technologie- und Innovationszentrums in Arlesheim wirst du deine Ausbildung in einer hochmodernen Arbeitsumgebung fortsetzen. Der Standortwechsel bietet dir die Möglichkeit, Teil eines innovativen Umfelds zu werden und deine berufliche Entwicklung in einer modernen Infrastruktur weiterzuführen. Deine Lehre bei uns Während deiner vierjährigen Ausbildung erhältst du spannende Einblicke in die vielfältige Welt der visuellen Gestaltung und kannst deine Kreativität aktiv einbringen. Du lernst die gesamte Bandbreite der Gestaltung kennen und arbeitest an abwechslungsreichen Projekten – von Corporate Identity über Webdesign und Textgestaltung bis hin zu Audio- und Videoproduktionen sowie 2D- und 3D-Anwendungen. Bei uns übernimmst du früh Verantwortung und kannst eigene kleinere Projekte selbstständig umsetzen. Deine Ideen und deine Arbeiten werden nicht nur im Team geschätzt, sondern können auch innerhalb des Unternehmens oder extern präsentiert und ausgestellt werden. Dein Profil - Guter Schulabschluss (mindestens Sekundarschule Niveau E) - Vorkurs in Gestaltung erforderlich (bereits absolviert oder aktuell laufend) - Kreatives und lösungsorientiertes Denken - Interesse an Design, digitalen Medien und neuen Technologien - Exakte, strukturierte und sorgfältige Arbeitsweise - Selbstständigkeit und Bereitschaft, Verantwortung zu übernehmen - Gute Umgangsformen und Freude an der Zusammenarbeit im Team - Hohe Zuverlässigkeit und Motivation - Gute Englischkenntnisse \n• Das bieten wir dir - Eine praxisnahe, abwechslungsreiche und vielseitige Ausbildung - Persönliche und kompetente Betreuung durch erfahrene Berufs- und Praxisbildende - Austausch und gemeinsame Aktivitäten mit anderen Lernenden - Ein internationales Arbeitsumfeld mit Kolleginnen und Kollegen aus aller Welt - Möglichkeit zur Berufsmaturität - Eine offene und kollegiale Unternehmenskultur - Moderne und helle Arbeitsplätze mit aktueller Infrastruktur - 6 Wochen Ferien und weitere attraktive Benefits Interessiert? Dann freuen wir uns auf deine vollständige Bewerbung über unsere Karriereseite bis Frühjahr 2027. Deine Bewerbung sollte folgende Unterlagen enthalten: - Motivationsschreiben - Lebenslauf - Zeugniskopien - Portfolio sowie Nachweis über den Vorkurs in Gestaltung (bereits absolviert oder aktuell laufend). Bei Fragen steht dir Julia Hemmer, HR Shared Services Specialist und Ausbildungsverantwortliche, gerne als Ansprechperson zur Verfügung. Video https://www.youtube.com/watch?v=8Xx5GeMWSfk Link Website Straumann https://www.straumann.com/group/ch/de/startseite/offene-stellen-und-karriere/ausbildung-bei-straumann.html All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Full Time Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 21286",
+        "fr": "Le groupe Straumann est l'une des entreprises les plus innovantes en Suisse depuis plus de 70 ans. Nos employés travaillent tous les jours pour développer la dentisterie. Nous développons, fabriquons et fournissons des implants dentaires, des prothèses CAO/CAM et des biomatériaux qui aident les gens à vivre mieux partout dans le monde. Dans plus de 100 pays, nous travaillons ensemble à de nouvelles solutions tournées vers l'avenir, combinant technologie, innovation et travail d'équipe. Au siège social du bâtiment Jacob-Burckhardt à côté de la station CFF de Bâle, nous formons actuellement 11 apprentis dans 6 professions différentes. Vous commencez votre apprentissage sur notre site à Bâle. Après avoir ouvert notre nouveau Centre de technologie et d'innovation à Arlesheim, vous poursuivrez votre formation dans un environnement de travail ultramoderne. Le changement de lieu vous offre la possibilité de faire partie d'un environnement innovant et de poursuivre votre perfectionnement professionnel dans une infrastructure moderne. Au cours de votre formation de quatre ans, vous obtiendrez des informations passionnantes sur le monde diversifié du design visuel et pourrez contribuer activement à votre créativité. Vous apprenez à connaître toute la gamme de conception et de travail sur des projets variés – de l'identité de l'entreprise à la conception de web et de texte, aux productions audio et vidéo ainsi qu'aux applications 2D et 3D. Avec nous, vous assumez la responsabilité tôt et pouvez mettre en œuvre vos propres petits projets indépendamment. Vos idées et votre travail ne sont pas seulement appréciés dans l'équipe, mais peuvent également être présentés et exposés au sein de l'entreprise ou à l'extérieur. Votre profil - Bon diplôme d'études (au moins le niveau secondaire E) - Pré-cours en conception requis (déjà terminé ou en cours) - Pensée créative et axée sur la solution - Intérêt pour le design, les médias numériques et les nouvelles technologies - Méthodes de travail exactes, structurées et prudentes - Travail indépendant et volonté de prendre des responsabilités - Bonnes manières et plaisir de travailler en équipe - Haute fiabilité et motivation - Bonnes compétences en anglais\n• C'est ce que nous vous offrons - Une formation pratique, variée et polyvalente - Un soutien personnel et compétent de professionnels expérimentés et de stagiaires pratiques - Échanges et activités conjointes avec d'autres apprenants - Un environnement de travail international avec des collègues du monde entier - Possibilité de formation professionnelle - Une culture d'entreprise ouverte et collégiale - Des lieux de travail modernes et lumineux avec une infrastructure actuelle - 6 semaines de vacances et autres avantages attrayants Intéressé? Ensuite, nous attendons avec impatience votre candidature complète via notre page carrière jusqu'au printemps 2027. Votre demande doit contenir les documents suivants : - Lettre de motivation - CV - Copies des certificats - Portefeuille et preuve du cours préliminaire de conception (déjà complété ou en cours). Si vous avez des questions, Julia Hemmer, spécialiste des services partagés en RH et gestionnaire de la formation, sera heureuse de vous contacter. Vidéo https://www.youtube.com/watch?v=8Xx5GeMWSfk Lien Site web Stroumann https://www.staumann.com/group/ch/fr/startpage/open-job-and-career/training-bei-straumann.html Tous les candidats qualifiés seront considérés pour un emploi sans considération de race, de couleur, de religion, de sexe, d'orientation sexuelle, d'identité de genre, d'origine nationale ou de handicap. Type d'emploi: Temps plein Emplacements alternatifs: Suisse: Bâle Voyage Pourcentage: 0 - 10% Numéro de demande: 21286"
+      },
+      "location": "Basel",
+      "canton": "BS",
+      "url": "https://careers.straumann.com/global/en/job/21286/lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027",
+      "source": "Straumann Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-06T21:10:02.510Z",
+      "addressLocality": "Basel",
+      "addressRegion": "BS",
+      "postalCode": "4001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Marketing",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Dental / Medical Devices (MedTech)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.straumann.com/global/en/job/21286/lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrstelle-als-interactive-media-designer-efz-m-w-d-ab-august-2027-straumann-ch"
+        ]
+      },
+      "firstSeenAt": "2026-07-07T22:12:59.400Z",
+      "salaryMin": 52500,
+      "salaryMax": 92500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 52500,
+          "maxValue": 92500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Basel",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-05T21:10:02.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -357,7 +358,7 @@
       "url": "https://careers.straumann.com/global/en/job/22479/zahntechniker-design-digital-cad-w-m-d",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:30:59.552Z",
+      "crawledAt": "2026-12-06T21:10:02.265Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -402,7 +403,7 @@
       "postalCode": "4310",
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:30:59.552Z",
+      "validThrough": "2027-03-06T21:10:02.265Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -436,7 +437,7 @@
       "url": "https://careers.straumann.com/global/en/job/22285/global-medical-education-workflow-application-manager",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:30:59.271Z",
+      "crawledAt": "2026-12-06T21:10:01.923Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -485,84 +486,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-18T21:30:59.271Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "straumann-91e06428baab",
-      "slug": "apprendistato-meccanico-di-produzione-e-polimeccanico-afc-straumann-villeret",
-      "slugByLocale": {
-        "it": "apprendistato-meccanico-di-produzione-e-polimeccanico-afc-straumann-villeret",
-        "en": "apprenticeship-production-mechanic-and-polymechanic-cfc-straumann-villeret",
-        "de": "lehre-produktionsmechaniker-und-polymechaniker-efz-straumann-villeret",
-        "fr": "apprentissage-mecanicien-de-production-et-polymecanicien-cfc-straumann-ch"
-      },
-      "company": "Straumann",
-      "companyKey": "straumann",
-      "companyDomain": "straumann.com",
-      "title": "Apprentissage Mécanicien de production et Polymécanicien CFC",
-      "titleByLocale": {
-        "it": "Apprendistato Meccanico di produzione e Polimeccanico AFC",
-        "en": "Apprenticeship Production Mechanic and Polymechanic CFC",
-        "de": "Berufslehre Produktionsmechaniker und Polymechaniker EFZ",
-        "fr": "Apprentissage Mécanicien de production et Polymécanicien CFC"
-      },
-      "description": "STRAUMANN GROUP Le Groupe Straumann allie portée mondiale, expérience et innovation avec passion et engagement envers une qualité irréprochable, rendant les soins dentaires améliorés disponibles et accessibles aux clients et aux patients du monde entier. Le groupe regroupe des marques mondiales et internationales synonymes d’excellence, d’innovation et de qualité, notamment Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings ainsi que d’autres entreprises et partenaires détenus totalement ou partiellement. Avec plus de 8 000 employés dans le monde, le Groupe développe, fabrique et fournit des implants dentaires, des instruments, des biomatériaux, des prothèses CADCAM, des équipements numériques, des logiciels et des aligneurs transparents pour des applications en dentisterie de remplacement, restauratrice, orthodontique et préventive. En tant que fournisseur de solutions globales, nous adoptons une approche holistique, offrant formation, assistance et une large gamme de services aux praticiens dentaires, cliniques et laboratoires à travers le monde. Principales tâches et responsabilités: - Usinage de séries de pièces techniques avec des machines modernes - Réparation d’éléments mécaniques - Entretien des installations et détection des pannes Compétences et connaissances professionnelles - Tu es curieux(se), motivé(e) et prêt(e) à apprendre - Tu aimes bricoler ou comprendre comment tout fonctionne - Tu veux un métier où tu bouges, fabriques, répares et apprends Ce que nous t’offrons : - Une formation complète avec des professionnels - Un métier passionnant dans un domaine porteur de sens - Une super ambiance et de vraies perspectives d’avenir Tous les candidats qualifiés seront considérés pour un emploi sans distinction de race, couleur, religion, sexe, orientation sexuelle, identité de genre, origine nationale ou handicap.",
-      "descriptionByLocale": {
-        "it": "GRUPPO STRAUMANN Il Gruppo Straumann unisce portata, esperienza e innovazione a livello globale con passione e impegno per la qualità irreprensibile, rendendo disponibili cure dentistiche migliorate e accessibili a clienti e pazienti in tutto il mondo. Il gruppo riunisce marchi globali e internazionali che sono sinonimo di eccellenza, innovazione e qualità, tra cui Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings e altre aziende e partner interamente o parzialmente di proprietà. Con oltre 8.000 dipendenti in tutto il mondo, il Gruppo sviluppa, produce e fornisce impianti dentali, strumenti, biomateriali, protesi CADCAM, apparecchiature digitali, software e rivestimenti trasparenti per applicazioni in odontoiatria sostitutiva, restauratore, odontoiatria ortodontica e preventiva. Come fornitore globale di soluzioni, prendiamo un approccio olistico, offrendo formazione, assistenza e una vasta gamma di servizi a professionisti dentali, cliniche e laboratori in tutto il mondo. Principali compiti e responsabilità: - Serie di parti tecniche di lavorazione con macchine moderne - Riparazione di componenti meccanici - Manutenzione e rilevamento di guasti Competenze e conoscenze professionali - Sei curioso, motivato e pronto ad imparare - Ti piace armeggiare o capire come funziona tutto. - No. Vuoi un lavoro dove ti muovi, produci, ripara e impara\n• Cosa offriamo: - Formazione completa con professionisti - Una professione emozionante in un campo significativo - Una grande atmosfera e prospettive reali per il futuro Tutti i candidati qualificati saranno considerati per l'occupazione indipendentemente da razza, colore, religione, sesso, orientamento sessuale, identità di genere, origine nazionale o disabilità.",
-        "en": "STRAUMANN GROUP The Straumann Group combines global reach, experience and innovation with passion and commitment to irreproachable quality, making improved dental care available and accessible to clients and patients worldwide. The group brings together global and international brands that are synonymous with excellence, innovation and quality, including Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings and other companies and partners that are wholly or partially owned. With more than 8,000 employees worldwide, the Group develops, manufactures and supplies dental implants, instruments, biomaterials, CADCAM prostheses, digital equipment, software and transparent lineers for applications in replacement dentistry, restorer, orthodontic and preventive dentistry. As a global solution provider, we take a holistic approach, offering training, assistance and a wide range of services to dental practitioners, clinics and laboratories around the world. Main tasks and responsibilities: - Machining technical parts series with modern machines - Repair of mechanical components - Facility maintenance and fault detection Skills and professional knowledge - You're curious, motivated and ready to learn - You like to tinker or understand how everything works. - You want a job where you move, manufacture, repair and learn\n• What we offer: - Comprehensive training with professionals - An exciting profession in a meaningful field - A great atmosphere and real prospects for the future All qualified candidates will be considered for employment regardless of race, colour, religion, sex, sexual orientation, gender identity, national origin or disability.",
-        "de": "STRAUMANN-GRUPPE Die Straumann-Gruppe verbindet globale Reichweite, Erfahrung und Innovation mit Leidenschaft und Engagement für einwandfreie Qualität und macht eine verbesserte zahnärztliche Versorgung für Kunden und Patienten weltweit zugänglich. Die Gruppe vereint globale und internationale Marken, die für Exzellenz, Innovation und Qualität stehen, darunter Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings und andere Unternehmen und Partner, die ganz oder teilweise im Besitz sind. Mit mehr als 8.000 Mitarbeitern weltweit entwickelt, produziert und liefert die Gruppe Zahnimplantate, Instrumente, Biomaterialien, CADCAM-Prothesen, digitale Geräte, Software und transparente Liner für Anwendungen in der Zahnersatz-, Restaurator-, Kieferorthopädie- und Präventivzahnheilkunde. Als globaler Lösungsanbieter verfolgen wir einen ganzheitlichen Ansatz und bieten Schulungen, Unterstützung und eine breite Palette von Dienstleistungen für Zahnärzte, Kliniken und Labore auf der ganzen Welt an. Hauptaufgaben und Verantwortlichkeiten: - Bearbeitung technischer Teileserien mit modernen Maschinen - Reparatur mechanischer Komponenten - Instandhaltung und Fehlererkennung Fähigkeiten und Fachwissen - Sie sind neugierig, motiviert und lernbereit - Sie basteln gerne oder verstehen, wie alles funktioniert. - Sie wollen einen Job, bei dem Sie sich bewegen, herstellen, reparieren und lernen Was wir anbieten: - Umfassende Ausbildung mit Fachleuten - Ein spannender Beruf in einem sinnvollen Bereich - Eine großartige Atmosphäre und echte Zukunftsperspektiven Alle qualifizierten Kandidaten werden unabhängig von Rasse, Hautfarbe, Religion, Geschlecht, sexueller Orientierung, Geschlechtsidentität, nationaler Herkunft oder Behinderung für eine Beschäftigung in Betracht gezogen.",
-        "fr": "STRAUMANN GROUP Le Groupe Straumann allie portée mondiale, expérience et innovation avec passion et engagement envers une qualité irréprochable, rendant les soins dentaires améliorés disponibles et accessibles aux clients et aux patients du monde entier. Le groupe regroupe des marques mondiales et internationales synonymes d’excellence, d’innovation et de qualité, notamment Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings ainsi que d’autres entreprises et partenaires détenus totalement ou partiellement. Avec plus de 8 000 employés dans le monde, le Groupe développe, fabrique et fournit des implants dentaires, des instruments, des biomatériaux, des prothèses CADCAM, des équipements numériques, des logiciels et des aligneurs transparents pour des applications en dentisterie de remplacement, restauratrice, orthodontique et préventive. En tant que fournisseur de solutions globales, nous adoptons une approche holistique, offrant formation, assistance et une large gamme de services aux praticiens dentaires, cliniques et laboratoires à travers le monde. Principales tâches et responsabilités: - Usinage de séries de pièces techniques avec des machines modernes - Réparation d’éléments mécaniques - Entretien des installations et détection des pannes Compétences et connaissances professionnelles - Tu es curieux(se), motivé(e) et prêt(e) à apprendre - Tu aimes bricoler ou comprendre comment tout fonctionne - Tu veux un métier où tu bouges, fabriques, répares et apprends Ce que nous t’offrons : - Une formation complète avec des professionnels - Un métier passionnant dans un domaine porteur de sens - Une super ambiance et de vraies perspectives d’avenir Tous les candidats qualifiés seront considérés pour un emploi sans distinction de race, couleur, religion, sexe, orientation sexuelle, identité de genre, origine nationale ou handicap."
-      },
-      "location": "Villeret",
-      "canton": "BE",
-      "url": "https://careers.straumann.com/global/en/job/19026/apprentissage-mecanicien-de-production-et-polymecanicien-cfc",
-      "source": "Straumann Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-05T21:30:58.951Z",
-      "addressLocality": "Villeret",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Corporate & Support Functions",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Dental / Medical Devices (MedTech)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.straumann.com/global/en/job/19026/apprentissage-mecanicien-de-production-et-polymecanicien-cfc",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprentissage-mecanicien-de-production-et-polymecanicien-cfc-straumann-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprentissage-mecanicien-de-production-et-polymecanicien-cfc-straumann-ch"
-        ]
-      },
-      "firstSeenAt": "2026-06-10T07:55:16.721Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "2613",
-      "streetAddress": "Villeret",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T21:30:58.951Z",
+      "validThrough": "2027-01-19T21:10:01.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -596,7 +520,7 @@
       "url": "https://careers.straumann.com/global/en/job/21681/global-medical-education-life-cycle-and-demo-materials-manager",
       "source": "Straumann Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:30:58.629Z",
+      "crawledAt": "2026-12-06T21:10:01.668Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -645,182 +569,85 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-07T21:30:58.629Z",
+      "validThrough": "2027-01-08T21:10:01.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "straumann-cf37fd5c8159",
-      "slug": "quality-ingegnere-m-f-d-straumann-basel",
+      "id": "straumann-91e06428baab",
+      "slug": "apprendistato-meccanico-di-produzione-e-polimeccanico-afc-straumann-villeret",
       "slugByLocale": {
-        "it": "quality-ingegnere-m-f-d-straumann-basel",
-        "en": "quality-engineer-m-f-d-straumann-basel",
-        "de": "qualitat-ingenieur-m-f-d-straumann-basel",
-        "fr": "qualite-ingenieur-m-f-d-straumann-basel"
+        "it": "apprendistato-meccanico-di-produzione-e-polimeccanico-afc-straumann-villeret",
+        "en": "apprenticeship-production-mechanic-and-polymechanic-cfc-straumann-villeret",
+        "de": "lehre-produktionsmechaniker-und-polymechaniker-efz-straumann-villeret",
+        "fr": "apprentissage-mecanicien-de-production-et-polymecanicien-cfc-straumann-ch"
       },
       "company": "Straumann",
       "companyKey": "straumann",
       "companyDomain": "straumann.com",
-      "title": "Quality Engineer (m/f/d)",
+      "title": "Apprentissage Mécanicien de production et Polymécanicien CFC",
       "titleByLocale": {
-        "it": "Quality Ingegnere (m/f/d)",
-        "en": "Quality Engineer (m/f/d)",
-        "de": "Qualität Ingenieur (m/f/d)",
-        "fr": "Qualité Ingénieur (m/f/d)"
+        "it": "Apprendistato Meccanico di produzione e Polimeccanico AFC",
+        "en": "Apprenticeship Production Mechanic and Polymechanic CFC",
+        "de": "Berufslehre Produktionsmechaniker und Polymechaniker EFZ",
+        "fr": "Apprentissage Mécanicien de production et Polymécanicien CFC"
       },
-      "description": "Are you ready to unlock your potential? At Straumann Group we’re on an exciting journey of growth, innovation, and impact - driven by our mission to improve oral health and transform millions of lives worldwide. United by purpose, we bring our best selves to work every day, embracing a high-performance, player-learner culture that inspires collaboration, curiosity, and ambition. Here, you’ll have the opportunity to take charge of your own career, harnessing your skills, passion, and enthusiasm for learning to continually grow and progress. Together, we’re not just shaping brighter smiles, we’re unlocking the potential of people everywhere, including our own. Are you passionate about combining engineering expertise with quality excellence to make a meaningful impact on medical devices? As a Quality Engineer (m/f/d) within our Global Quality Operations team, you will play an important role in ensuring the quality, compliance, and continuous improvement of our products and processes throughout their lifecycle. Working closely with international colleagues across R&D, Procurement, Manufacturing, and Quality, you will help identify and mitigate risks, support product innovation, and ensure that our solutions meet relevant technical and regulatory requirements. Based in Basel , you will contribute to global quality initiatives while collaborating with teams across different sites. Occasional travel to manufacturing locations or suppliers may be required.\n• Your responsibilities: - Shape product quality: Support quality engineering activities related to design changes, new product introductions, product lifecycle management, and manufacturing site transfers - Manage risks proactively: Collaborate with global teams to identify, assess, and mitigate product and process risks throughout product realization - Support industrialization: Contribute to the introduction of new products and processes using quality tools such as FMEA, SPC, control plans, and measurement system analysis (MSA) - Ensure technical compliance: Review engineering drawings, material specifications, and product documentation against applicable standards and regulatory requirements - Evaluate design changes: Coordinate technical assessments with subject matter experts, considering standards compliance and manufacturing feasibility - Contribute to validation: Support validation and risk management activities, including the maintenance of process FMEAs and validation master plans - Improve quality processes: Lead or support nonconformity investigations, CAPAs, deviations, and change control, including root-cause analysis and effectiveness checks - Drive standards and improvement: Maintain engineering and design standards within the quality management system and contribute to a culture of continuous improvement\n• Your profile: - A degree in Engineering, Life Sciences, Natural Sciences, or a related technical discipline, or equivalent relevant professional experience - Relevant experience in engineering or quality-related roles, ideally within the medical device industry - Knowledge of engineering drawings, geometric dimensioning and tolerancing, and relevant standards such as ISO 8015, GD&T, and GPS - A sound understanding of mechanics, manufacturing processes, materials, and tolerances - Experience with 3D CAD software and technical product documentation - Familiarity with medical device quality and regulatory requirements, including ISO 13485, EU MDR, and applicable FDA requirements - Experience with quality tools and structured problem-solving methodologies such as 8D, DMAIC, or PDCA - Additional training in quality management, auditing, statistics, or risk management What makes you a great fit: You bring an analytical and structured approach to complex technical challenges, balancing attention to detail with practical, risk-based decision-making. You communicate clearly, collaborate effectively across functions and locations, and value different perspectives when working toward shared goals. You take ownership of your work, approach challenges with curiosity, and look for opportunities to improve processes and outcomes. Most importantly, you bring a willingness to learn, share knowledge, and contribute to a collaborative, high-performance environment where quality and continuous improvement matter.",
+      "description": "STRAUMANN GROUP Le Groupe Straumann allie portée mondiale, expérience et innovation avec passion et engagement envers une qualité irréprochable, rendant les soins dentaires améliorés disponibles et accessibles aux clients et aux patients du monde entier. Le groupe regroupe des marques mondiales et internationales synonymes d’excellence, d’innovation et de qualité, notamment Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings ainsi que d’autres entreprises et partenaires détenus totalement ou partiellement. Avec plus de 8 000 employés dans le monde, le Groupe développe, fabrique et fournit des implants dentaires, des instruments, des biomatériaux, des prothèses CADCAM, des équipements numériques, des logiciels et des aligneurs transparents pour des applications en dentisterie de remplacement, restauratrice, orthodontique et préventive. En tant que fournisseur de solutions globales, nous adoptons une approche holistique, offrant formation, assistance et une large gamme de services aux praticiens dentaires, cliniques et laboratoires à travers le monde. Principales tâches et responsabilités: - Usinage de séries de pièces techniques avec des machines modernes - Réparation d’éléments mécaniques - Entretien des installations et détection des pannes Compétences et connaissances professionnelles - Tu es curieux(se), motivé(e) et prêt(e) à apprendre - Tu aimes bricoler ou comprendre comment tout fonctionne - Tu veux un métier où tu bouges, fabriques, répares et apprends Ce que nous t’offrons : - Une formation complète avec des professionnels - Un métier passionnant dans un domaine porteur de sens - Une super ambiance et de vraies perspectives d’avenir Tous les candidats qualifiés seront considérés pour un emploi sans distinction de race, couleur, religion, sexe, orientation sexuelle, identité de genre, origine nationale ou handicap.",
       "descriptionByLocale": {
-        "it": "Sei pronto a sbloccare il tuo potenziale? Presso Straumann Group stiamo intraprendendo un entusiasmante viaggio di crescita, innovazione e impatto, guidati dalla nostra missione di migliorare la salute orale e trasformare milioni di vite in tutto il mondo. Uniti dallo scopo, portiamo il meglio di noi stessi al lavoro ogni giorno, abbracciando una cultura ad alte prestazioni, giocatore-studente, che ispira collaborazione, curiosità e ambizione. Qui avrai l'opportunità di assumere la responsabilità della tua carriera, sfruttando le tue capacità, passione ed entusiasmo per imparare a crescere e progredire continuamente. Insieme, non stiamo solo dando forma a sorrisi più luminosi, ma stiamo liberando il potenziale delle persone ovunque, compreso il nostro. Ti appassiona combinare competenze ingegneristiche con eccellenza qualitativa per avere un impatto significativo sui dispositivi medici? In qualità di ingegnere della qualità (m/f/d) all'interno del nostro team Global Quality Operations, svolgerai un ruolo importante nel garantire la qualità, la conformità e il miglioramento continuo dei nostri prodotti e processi durante tutto il loro ciclo di vita. Lavorando a stretto contatto con colleghi internazionali dei settori ricerca e sviluppo, approvvigionamento, produzione e qualità, aiuterai a identificare e mitigare i rischi, supportare l'innovazione dei prodotti e garantire che le nostre soluzioni soddisfino i requisiti tecnici e normativi pertinenti. Con sede a Basilea, contribuirai a iniziative di qualità globale collaborando con team in diversi siti. Potrebbero essere necessari viaggi occasionali verso stabilimenti di produzione o fornitori.\n• Le tue responsabilità: - Modellare la qualità del prodotto: supportare le attività di ingegneria della qualità relative ai cambiamenti di progettazione, all'introduzione di nuovi prodotti, alla gestione del ciclo di vita del prodotto e ai trasferimenti del sito di produzione - Gestire i rischi in modo proattivo: collaborare con i team globali per identificare, valutare e mitigare i rischi di prodotto e di processo durante la realizzazione del prodotto - Supportare l'industrializzazione: Contribuire all'introduzione di nuovi prodotti e processi utilizzando strumenti di qualità come FMEA, SPC, piani di controllo e analisi dei sistemi di misurazione (MSA) - Garantire la conformità tecnica: Esaminare disegni tecnici, specifiche dei materiali e documentazione del prodotto rispetto agli standard e ai requisiti normativi applicabili - Valutare i cambiamenti progettuali: Coordinare valutazioni tecniche con esperti della materia, considerando la conformità agli standard e la fattibilità produttiva - Contribuire alla validazione: Supportare le attività di validazione e gestione del rischio, inclusa la manutenzione dei processi FMEA e dei piani regolatori di validazione - Migliorare i processi di qualità: guidare o supportare indagini di non conformità, CAPA, deviazioni e controllo dei cambiamenti, inclusa l'analisi delle cause radici e i controlli di efficacia - Promuovere standard e migliorare: mantenere standard ingegneristici e di progettazione all'interno del sistema di gestione della qualità e contribuire a una cultura di miglioramento continuo\n• Il tuo profilo: - Una laurea in Ingegneria, Scienze della Vita, Scienze Naturali o in una disciplina tecnica correlata, o un'esperienza professionale equivalente e rilevante - Esperienza rilevante in ruoli ingegneristici o relativi alla qualità, idealmente nell'industria dei dispositivi medici - Conoscenza di disegni ingegneristici, dimensionamento e tolleranza geometrica, e standard rilevanti come ISO 8015, GD&T e GPS - Una solida comprensione della meccanica, dei processi produttivi, dei materiali e delle tolleranze - Esperienza con software CAD 3D e documentazione tecnica di prodotti - Familiarità con la qualità dei dispositivi medici e i requisiti normativi, inclusi ISO 13485, MDR UE e requisiti applicabili della FDA - Esperienza con strumenti di qualità e metodologie strutturate di problem solving come 8D, DMAIC o PDCA - Formazione aggiuntiva in gestione della qualità, audit, statistica o gestione del rischio Cosa ti rende la persona giusta: porti un approccio analitico e strutturato alle sfide tecniche complesse, bilanciando l'attenzione ai dettagli con decisioni pratiche e basate sul rischio. Comunichi in modo chiaro, collabori efficacemente tra funzioni e sedi e valorizzi prospettive diverse quando lavori verso obiettivi comuni. Ti assumi la responsabilità del tuo lavoro, affronti le sfide con curiosità e cerchi opportunità per migliorare processi e risultati. Soprattutto, porti la volontà di imparare, condividere conoscenze e contribuire a un ambiente collaborativo ad alte prestazioni dove qualità e miglioramento continuo contano.",
-        "en": "Are you ready to unlock your potential? At Straumann Group we’re on an exciting journey of growth, innovation, and impact - driven by our mission to improve oral health and transform millions of lives worldwide. United by purpose, we bring our best selves to work every day, embracing a high-performance, player-learner culture that inspires collaboration, curiosity, and ambition. Here, you’ll have the opportunity to take charge of your own career, harnessing your skills, passion, and enthusiasm for learning to continually grow and progress. Together, we’re not just shaping brighter smiles, we’re unlocking the potential of people everywhere, including our own. Are you passionate about combining engineering expertise with quality excellence to make a meaningful impact on medical devices? As a Quality Engineer (m/f/d) within our Global Quality Operations team, you will play an important role in ensuring the quality, compliance, and continuous improvement of our products and processes throughout their lifecycle. Working closely with international colleagues across R&D, Procurement, Manufacturing, and Quality, you will help identify and mitigate risks, support product innovation, and ensure that our solutions meet relevant technical and regulatory requirements. Based in Basel , you will contribute to global quality initiatives while collaborating with teams across different sites. Occasional travel to manufacturing locations or suppliers may be required.\n• Your responsibilities: - Shape product quality: Support quality engineering activities related to design changes, new product introductions, product lifecycle management, and manufacturing site transfers - Manage risks proactively: Collaborate with global teams to identify, assess, and mitigate product and process risks throughout product realization - Support industrialization: Contribute to the introduction of new products and processes using quality tools such as FMEA, SPC, control plans, and measurement system analysis (MSA) - Ensure technical compliance: Review engineering drawings, material specifications, and product documentation against applicable standards and regulatory requirements - Evaluate design changes: Coordinate technical assessments with subject matter experts, considering standards compliance and manufacturing feasibility - Contribute to validation: Support validation and risk management activities, including the maintenance of process FMEAs and validation master plans - Improve quality processes: Lead or support nonconformity investigations, CAPAs, deviations, and change control, including root-cause analysis and effectiveness checks - Drive standards and improvement: Maintain engineering and design standards within the quality management system and contribute to a culture of continuous improvement\n• Your profile: - A degree in Engineering, Life Sciences, Natural Sciences, or a related technical discipline, or equivalent relevant professional experience - Relevant experience in engineering or quality-related roles, ideally within the medical device industry - Knowledge of engineering drawings, geometric dimensioning and tolerancing, and relevant standards such as ISO 8015, GD&T, and GPS - A sound understanding of mechanics, manufacturing processes, materials, and tolerances - Experience with 3D CAD software and technical product documentation - Familiarity with medical device quality and regulatory requirements, including ISO 13485, EU MDR, and applicable FDA requirements - Experience with quality tools and structured problem-solving methodologies such as 8D, DMAIC, or PDCA - Additional training in quality management, auditing, statistics, or risk management What makes you a great fit: You bring an analytical and structured approach to complex technical challenges, balancing attention to detail with practical, risk-based decision-making. You communicate clearly, collaborate effectively across functions and locations, and value different perspectives when working toward shared goals. You take ownership of your work, approach challenges with curiosity, and look for opportunities to improve processes and outcomes. Most importantly, you bring a willingness to learn, share knowledge, and contribute to a collaborative, high-performance environment where quality and continuous improvement matter.",
-        "de": "Bist du bereit, dein Potenzial freizusetzen? Bei der Straumann Group befinden wir uns auf einer aufregenden Reise von Wachstum, Innovation und Wirkung - angetrieben von unserer Mission, die Mundgesundheit zu verbessern und Millionen von Menschen weltweit zu verändern. Gemeinsam bringen wir unser bestes Selbst jeden Tag zur Arbeit und nutzen eine leistungsstarke Spieler-Lernkultur, die Zusammenarbeit, Neugier und Ehrgeiz inspiriert. Hier haben Sie die Möglichkeit, Ihre eigene Karriere zu übernehmen und Ihre Fähigkeiten, Leidenschaft und Begeisterung für das Lernen zu nutzen, um kontinuierlich zu wachsen und sich weiterzuentwickeln. Gemeinsam formen wir nicht nur ein helleres Lächeln, wir erschließen das Potenzial von Menschen überall, einschließlich unseres eigenen. Haben Sie eine Leidenschaft für die Kombination von Engineering-Know-how mit Qualität Exzellenz, um einen sinnvollen Einfluss auf Medizinprodukte zu machen? Als Qualitätsingenieur (m/w/d) in unserem Global Quality Operations Team spielen Sie eine wichtige Rolle bei der Sicherstellung der Qualität, Compliance und kontinuierlichen Verbesserung unserer Produkte und Prozesse während ihres gesamten Lebenszyklus. In enger Zusammenarbeit mit internationalen Kollegen aus den Bereichen Forschung und Entwicklung, Beschaffung, Fertigung und Qualität helfen Sie dabei, Risiken zu identifizieren und zu mindern, Produktinnovationen zu unterstützen und sicherzustellen, dass unsere Lösungen die relevanten technischen und regulatorischen Anforderungen erfüllen. Mit Sitz in Basel tragen Sie zu globalen Qualitätsinitiativen bei und arbeiten mit Teams an verschiedenen Standorten zusammen. Gelegentliche Reisen zu Produktionsstandorten oder Lieferanten können erforderlich sein.\n• Ihre Aufgaben: - Produktqualität gestalten: Unterstützung von Qualitäts-Engineering-Aktivitäten im Zusammenhang mit Designänderungen, Einführung neuer Produkte, Produktlebenszyklusmanagement und Standorttransfers - Risiken proaktiv managen: Zusammenarbeit mit globalen Teams zur Identifizierung, Bewertung und Minderung von Produkt- und Prozessrisiken während der Produktrealisierung - Unterstützung der Industrialisierung: Beitrag zur Einführung neuer Produkte und Prozesse unter Verwendung von Qualitätswerkzeugen wie FMEA, SPC, Kontrollplänen und Messsystemanalyse (MSA) - Gewährleistung der technischen Konformität: Überprüfung technischer Zeichnungen, Materialspezifikationen und Produktdokumentation anhand geltender Normen und regulatorischer Anforderungen - Bewertung von Designänderungen: Koordinierung technischer Bewertungen mit Fachexperten unter Berücksichtigung der Einhaltung von Standards und der Machbarkeit der Fertigung - Beitrag zur Validierung: Unterstützung von Validierungs- und Risikomanagementaktivitäten, einschließlich der Wartung von Prozess-FMEAs und Validierungs-Masterplänen - Verbesserung von Qualitätsprozessen: Durchführung oder Unterstützung von Nichtkonformitätsuntersuchungen, CAPAs, Abweichungen und Änderungskontrolle, einschließlich Ursachenanalyse und Wirksamkeitsprüfungen - Drive Standards und Verbesserung: Beibehaltung von Engineering- und Designstandards innerhalb des Qualitätsmanagementsystems und Beitrag zu einer Kultur der kontinuierlichen Verbesserung\n• Ihr Profil: - Ein Abschluss in Ingenieurwissenschaften, Biowissenschaften, Naturwissenschaften oder einer verwandten technischen Disziplin oder gleichwertige einschlägige Berufserfahrung - Relevante Erfahrung in technischen oder qualitätsbezogenen Rollen, idealerweise in der Medizinprodukteindustrie - Kenntnisse in technischen Zeichnungen, geometrischer Dimensionierung und Tolerierung und relevanten Normen wie ISO 8015, GD & T und GPS - Ein fundiertes Verständnis von Mechanik, Herstellungsprozessen, Materialien und Toleranzen - Erfahrung mit 3D CAD-Software und technischer Produktdokumentation - Vertrautheit mit Qualitäts- und Regulierungsanforderungen für Medizinprodukte, einschließlich ISO 13485, EU MDR und geltenden FDA-Anforderungen - Erfahrung mit Qualitätswerkzeugen und strukturierten Problemlösungsmethoden wie 8D, DMAIC oder PDCA - Zusätzliche Ausbildung in Qualitätsmanagement, Auditing, Statistik oder Risikomanagement Was Sie hervorragend passt: Sie bringen einen analytischen und strukturierten Ansatz für komplexe technische Herausforderungen mit, der die Detailgenauigkeit mit praktischen, risikobasierten Entscheidungen in Einklang bringt. Sie kommunizieren klar, arbeiten effektiv über Funktionen und Standorte hinweg zusammen und schätzen unterschiedliche Perspektiven, wenn Sie auf gemeinsame Ziele hinarbeiten. Sie übernehmen die Verantwortung für Ihre Arbeit, gehen Herausforderungen mit Neugier an und suchen nach Möglichkeiten, um Prozesse und Ergebnisse zu verbessern. Am wichtigsten ist, dass Sie die Bereitschaft zum Lernen, zum Wissensaustausch und zu einer kollaborativen, leistungsstarken Umgebung beitragen, in der Qualität und kontinuierliche Verbesserung wichtig sind.",
-        "fr": "Êtes-vous prêt à libérer votre potentiel? Au groupe Straumann, nous sommes engagés dans un voyage passionnant de croissance, d'innovation et d'impact, motivé par notre mission d'améliorer la santé bucco-dentaire et de transformer des millions de vies dans le monde. Unis par un objectif, nous mettons le meilleur de nous-mêmes au travail chaque jour, en adoptant une culture de haute performance et d'apprentissage par le joueur qui inspire la collaboration, la curiosité et l'ambition. Ici, vous aurez l'opportunité de prendre en charge votre propre carrière, en exploitant vos compétences, votre passion et votre enthousiasme pour apprendre pour grandir et progresser continuellement. Ensemble, nous ne façonnons pas seulement des sourires plus éclatants, nous libérons le potentiel des gens partout dans le monde, y compris le nôtre. Êtes-vous passionné par l’idée de combiner l’expertise en ingénierie avec l’excellence de la qualité pour avoir un impact significatif sur les dispositifs médicaux? En tant qu'ingénieur qualité (h/f/d) au sein de notre équipe mondiale des opérations qualité, vous jouerez un rôle important pour assurer la qualité, la conformité et l'amélioration continue de nos produits et processus tout au long de leur cycle de vie. En travaillant en étroite collaboration avec des collègues internationaux des domaines de la R&D, des achats, de la fabrication et de la qualité, vous contribuerez à identifier et à atténuer les risques, à soutenir l'innovation de produits et à garantir que nos solutions répondent aux exigences techniques et réglementaires pertinentes. Basé à Bâle, vous contribuerez aux initiatives mondiales en matière de qualité tout en collaborant avec des équipes sur différents sites. Des déplacements occasionnels vers des sites de fabrication ou des fournisseurs peuvent être nécessaires.\n• Vos responsabilités : - Façonner la qualité du produit : Soutenir les activités d'ingénierie qualité liées aux changements de conception, aux lancements de nouveaux produits, à la gestion du cycle de vie du produit et aux transferts de sites de fabrication - Gérer les risques de manière proactive : collaborer avec des équipes mondiales pour identifier, évaluer et atténuer les risques liés aux produits et aux procédés tout au long de la réalisation du produit - Soutenir l'industrialisation : Contribuer à l'introduction de nouveaux produits et procédés en utilisant des outils de qualité tels que le FMEA, le SPC, les plans de contrôle et l'analyse des systèmes de mesure (MSA) - Assurer la conformité technique : Examiner les plans techniques, les spécifications des matériaux et la documentation produit par rapport aux normes et exigences réglementaires applicables - Évaluer les modifications de conception : coordonner les évaluations techniques avec des experts du domaine, en tenant compte de la conformité aux normes et de la faisabilité de fabrication - Contribuer à la validation : Soutenir les activités de validation et de gestion des risques, y compris la maintenance des FMEAs de processus et des plans directeurs de validation - Améliorer les processus de qualité : diriger ou soutenir les enquêtes sur la non-conformité, les CAPA, les écarts et le contrôle des changements, y compris l'analyse des causes profondes et les vérifications d'efficacité - Promouvoir les normes et l'amélioration : Maintenir les normes d'ingénierie et de conception au sein du système de gestion de la qualité et contribuer à une culture d'amélioration continue\n• Votre profil : - Un diplôme en ingénierie, sciences de la vie, sciences naturelles, ou une discipline technique connexe, ou une expérience professionnelle équivalente pertinente - Expérience pertinente dans des postes d'ingénierie ou liés à la qualité, idéalement dans l'industrie des dispositifs médicaux - Connaissance des dessins d'ingénierie, des dimensionnements et tolérances géométriques, ainsi que des normes pertinentes telles que ISO 8015, GD&T et GPS - Une bonne compréhension de la mécanique, des procédés de fabrication, des matériaux et des tolérances - Expérience avec les logiciels de CAO 3D et la documentation technique des produits - Connaissance de la qualité des dispositifs médicaux et des exigences réglementaires, y compris ISO 13485, la MDR de l'UE et les exigences applicables de la FDA - Expérience avec des outils de qualité et des méthodologies structurées de résolution de problèmes telles que la 8D, le DMAIC ou le PDCA - Formation supplémentaire en gestion de la qualité, audit, statistiques ou gestion des risques Ce qui fait de vous un excellent choix : Vous apportez une approche analytique et structurée aux défis techniques complexes, en équilibrant l'attention aux détails avec une prise de décision pratique basée sur le risque. Vous communiquez clairement, collaborez efficacement entre fonctions et lieux, et valorisez différentes perspectives lorsque vous travaillez vers des objectifs communs. Vous prenez en main votre travail, abordez les défis avec curiosité et recherchez des opportunités pour améliorer les processus et les résultats. Le plus important, c'est que vous apportez la volonté d'apprendre, de partager vos connaissances et de contribuer à un environnement collaboratif et performant où la qualité et l'amélioration continue comptent."
+        "it": "GRUPPO STRAUMANN Il Gruppo Straumann unisce portata, esperienza e innovazione a livello globale con passione e impegno per la qualità irreprensibile, rendendo disponibili cure dentistiche migliorate e accessibili a clienti e pazienti in tutto il mondo. Il gruppo riunisce marchi globali e internazionali che sono sinonimo di eccellenza, innovazione e qualità, tra cui Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings e altre aziende e partner interamente o parzialmente di proprietà. Con oltre 8.000 dipendenti in tutto il mondo, il Gruppo sviluppa, produce e fornisce impianti dentali, strumenti, biomateriali, protesi CADCAM, apparecchiature digitali, software e rivestimenti trasparenti per applicazioni in odontoiatria sostitutiva, restauratore, odontoiatria ortodontica e preventiva. Come fornitore globale di soluzioni, prendiamo un approccio olistico, offrendo formazione, assistenza e una vasta gamma di servizi a professionisti dentali, cliniche e laboratori in tutto il mondo. Principali compiti e responsabilità: - Serie di parti tecniche di lavorazione con macchine moderne - Riparazione di componenti meccanici - Manutenzione e rilevamento di guasti Competenze e conoscenze professionali - Sei curioso, motivato e pronto ad imparare - Ti piace armeggiare o capire come funziona tutto. - No. Vuoi un lavoro dove ti muovi, produci, ripara e impara\n• Cosa offriamo: - Formazione completa con professionisti - Una professione emozionante in un campo significativo - Una grande atmosfera e prospettive reali per il futuro Tutti i candidati qualificati saranno considerati per l'occupazione indipendentemente da razza, colore, religione, sesso, orientamento sessuale, identità di genere, origine nazionale o disabilità.",
+        "en": "STRAUMANN GROUP The Straumann Group combines global reach, experience and innovation with passion and commitment to irreproachable quality, making improved dental care available and accessible to clients and patients worldwide. The group brings together global and international brands that are synonymous with excellence, innovation and quality, including Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings and other companies and partners that are wholly or partially owned. With more than 8,000 employees worldwide, the Group develops, manufactures and supplies dental implants, instruments, biomaterials, CADCAM prostheses, digital equipment, software and transparent lineers for applications in replacement dentistry, restorer, orthodontic and preventive dentistry. As a global solution provider, we take a holistic approach, offering training, assistance and a wide range of services to dental practitioners, clinics and laboratories around the world. Main tasks and responsibilities: - Machining technical parts series with modern machines - Repair of mechanical components - Facility maintenance and fault detection Skills and professional knowledge - You're curious, motivated and ready to learn - You like to tinker or understand how everything works. - You want a job where you move, manufacture, repair and learn\n• What we offer: - Comprehensive training with professionals - An exciting profession in a meaningful field - A great atmosphere and real prospects for the future All qualified candidates will be considered for employment regardless of race, colour, religion, sex, sexual orientation, gender identity, national origin or disability.",
+        "de": "STRAUMANN-GRUPPE Die Straumann-Gruppe verbindet globale Reichweite, Erfahrung und Innovation mit Leidenschaft und Engagement für einwandfreie Qualität und macht eine verbesserte zahnärztliche Versorgung für Kunden und Patienten weltweit zugänglich. Die Gruppe vereint globale und internationale Marken, die für Exzellenz, Innovation und Qualität stehen, darunter Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings und andere Unternehmen und Partner, die ganz oder teilweise im Besitz sind. Mit mehr als 8.000 Mitarbeitern weltweit entwickelt, produziert und liefert die Gruppe Zahnimplantate, Instrumente, Biomaterialien, CADCAM-Prothesen, digitale Geräte, Software und transparente Liner für Anwendungen in der Zahnersatz-, Restaurator-, Kieferorthopädie- und Präventivzahnheilkunde. Als globaler Lösungsanbieter verfolgen wir einen ganzheitlichen Ansatz und bieten Schulungen, Unterstützung und eine breite Palette von Dienstleistungen für Zahnärzte, Kliniken und Labore auf der ganzen Welt an. Hauptaufgaben und Verantwortlichkeiten: - Bearbeitung technischer Teileserien mit modernen Maschinen - Reparatur mechanischer Komponenten - Instandhaltung und Fehlererkennung Fähigkeiten und Fachwissen - Sie sind neugierig, motiviert und lernbereit - Sie basteln gerne oder verstehen, wie alles funktioniert. - Sie wollen einen Job, bei dem Sie sich bewegen, herstellen, reparieren und lernen Was wir anbieten: - Umfassende Ausbildung mit Fachleuten - Ein spannender Beruf in einem sinnvollen Bereich - Eine großartige Atmosphäre und echte Zukunftsperspektiven Alle qualifizierten Kandidaten werden unabhängig von Rasse, Hautfarbe, Religion, Geschlecht, sexueller Orientierung, Geschlechtsidentität, nationaler Herkunft oder Behinderung für eine Beschäftigung in Betracht gezogen.",
+        "fr": "STRAUMANN GROUP Le Groupe Straumann allie portée mondiale, expérience et innovation avec passion et engagement envers une qualité irréprochable, rendant les soins dentaires améliorés disponibles et accessibles aux clients et aux patients du monde entier. Le groupe regroupe des marques mondiales et internationales synonymes d’excellence, d’innovation et de qualité, notamment Straumann, Neodent, Anthogyr, Medentika, ClearCorrect, Dental Wings ainsi que d’autres entreprises et partenaires détenus totalement ou partiellement. Avec plus de 8 000 employés dans le monde, le Groupe développe, fabrique et fournit des implants dentaires, des instruments, des biomatériaux, des prothèses CADCAM, des équipements numériques, des logiciels et des aligneurs transparents pour des applications en dentisterie de remplacement, restauratrice, orthodontique et préventive. En tant que fournisseur de solutions globales, nous adoptons une approche holistique, offrant formation, assistance et une large gamme de services aux praticiens dentaires, cliniques et laboratoires à travers le monde. Principales tâches et responsabilités: - Usinage de séries de pièces techniques avec des machines modernes - Réparation d’éléments mécaniques - Entretien des installations et détection des pannes Compétences et connaissances professionnelles - Tu es curieux(se), motivé(e) et prêt(e) à apprendre - Tu aimes bricoler ou comprendre comment tout fonctionne - Tu veux un métier où tu bouges, fabriques, répares et apprends Ce que nous t’offrons : - Une formation complète avec des professionnels - Un métier passionnant dans un domaine porteur de sens - Une super ambiance et de vraies perspectives d’avenir Tous les candidats qualifiés seront considérés pour un emploi sans distinction de race, couleur, religion, sexe, orientation sexuelle, identité de genre, origine nationale ou handicap."
       },
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://careers.straumann.com/global/en/job/22395/quality-engineer-m-f-d",
+      "location": "Villeret",
+      "canton": "BE",
+      "url": "https://careers.straumann.com/global/en/job/19026/apprentissage-mecanicien-de-production-et-polymecanicien-cfc",
       "source": "Straumann Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-05T09:19:13.390Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "postalCode": "4001",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-06T21:10:01.408Z",
+      "addressLocality": "Villeret",
+      "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Other",
+      "category": "Corporate & Support Functions",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "mid",
+      "experienceLevel": "intern",
       "sector": "Dental / Medical Devices (MedTech)",
       "currency": "CHF",
       "featured": false,
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://careers.straumann.com/global/en/job/22395/quality-engineer-m-f-d",
+      "applyUrl": "https://careers.straumann.com/global/en/job/19026/apprentissage-mecanicien-de-production-et-polymecanicien-cfc",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "quality-engineer-m-f-d-straumann-ch"
+        "apprentissage-mecanicien-de-production-et-polymecanicien-cfc-straumann-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "quality-engineer-m-f-d-straumann-ch"
-        ],
-        "de": [
-          "quality-engineer-m-f-d-straumann-ch"
-        ],
-        "fr": [
-          "quality-engineer-m-f-d-straumann-ch"
-        ],
-        "en": [
-          "quality-engineer-m-f-d-straumann-ch"
+          "apprentissage-mecanicien-de-production-et-polymecanicien-cfc-straumann-ch"
         ]
       },
-      "firstSeenAt": "2026-11-04T09:15:28.116Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "firstSeenAt": "2026-06-10T07:55:16.721Z",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 57500,
+          "maxValue": 87000,
           "unitText": "YEAR"
         }
       },
-      "streetAddress": "Basel",
+      "postalCode": "2613",
+      "streetAddress": "Villeret",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:19:13.390Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T21:31:00.737Z"
-    },
-    {
-      "id": "straumann-22e83a7ad27e",
-      "slug": "apprendista-post-market-straumann-basel",
-      "slugByLocale": {
-        "it": "apprendista-post-market-straumann-basel",
-        "en": "trainee-post-market-straumann-ch",
-        "de": "auszubildender-post-market-straumann-basel",
-        "fr": "apprenti-post-market-straumann-basel"
-      },
-      "company": "Straumann",
-      "companyKey": "straumann",
-      "companyDomain": "straumann.com",
-      "title": "Trainee Post Market",
-      "titleByLocale": {
-        "it": "Apprendista Post Market",
-        "en": "Trainee Post Market",
-        "de": "Auszubildender Post Market",
-        "fr": "Apprenti Post Market"
-      },
-      "description": "Job Purpose This internship is a great opportunity to get exposure and first hands on experience in post-market surveillance as well as product safety and vigilance which is one of the most audited topics of medical device quality management (in accordance with ISO 13485; 21 cfr 820; Regulation (EU) 2017/745 (EU MDR); ISO 14971). Main Tasks and\n• Responsibilities - Data Analysis and reporting - Support the Post Market Surveillance (PMS) department by performing complaints trend reporting including statistical analysis - Perform customized and on-demand PMS data reports for internal customers such as regulatory or clinical - Be involved in the Post Market Evaluation Board as a support for the PMS team and perform PMS investigations when required - Product Safety Communication and Escalation - Support Product Safety team with block of product notifications and associated disposition decisions - Supports product recalls and field safety corrective actions as necessary - Support the timely response and assessment of product safety issue from customer complaints, CAPAs, NCRs and other feedback mechanism - Project Support - Provide support for interdisciplinary projects involving risk management, product safety and complaint handling - Support with digitalization of PMS and PSO processes, more specifically with Power BI dashboards. - Regulatory Compliance and Documentation: - Be involved in the elaboration of Periodic Safety Update Reports - Support the PMS team with regulatory submissions requiring PMS Data analysis\n• Requirements Needed Fluent in English. Knowledge of German and/or French is advantageous but not a must. Familiarity with medical device regulation, most specifically in post-market, is advantageous Education / Experience - Recent graduate with a Bachelor, Master or PhD’s degree in Life Science/Engineering or equivalent - First experience in data analysis and/or statistics is a plus - (Theoretical) knowledge or first experience in quality management is a plus Personal Attributes - Quality conscious - Precise and detailed oriented with the needed balance to move tasks forward in an agile and decisive way where appropriate - Curious to learn and grow - Distinct persuasiveness, communicative and professional, team-oriented work behavior All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Contract Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 22812",
-      "descriptionByLocale": {
-        "it": "Job Purpose This internship is a great opportunity to get exposure and first hands on experience in post-market surveillance as well as product safety and vigilance which is one of the most audited topics of medical device quality management (in accordance with ISO 13485; 21 cfr 820; Regulation (EU) 2017/745 (EU MDR); ISO 14971). Main Tasks and\n• Responsibilities - Data Analysis and reporting - Support the Post Market Surveillance (PMS) department by performing complaints trend reporting including statistical analysis - Perform customized and on-demand PMS data reports for internal customers such as regulatory or clinical - Be involved in the Post Market Evaluation Board as a support for the PMS team and perform PMS investigations when required - Product Safety Communication and Escalation - Support Product Safety team with block of product notifications and associated disposition decisions - Supports product recalls and field safety corrective actions as necessary - Support the timely response and assessment of product safety issue from customer complaints, CAPAs, NCRs and other feedback mechanism - Project Support - Provide support for interdisciplinary projects involving risk management, product safety and complaint handling - Support with digitalization of PMS and PSO processes, more specifically with Power BI dashboards. - Regulatory Compliance and Documentation: - Be involved in the elaboration of Periodic Safety Update Reports - Support the PMS team with regulatory submissions requiring PMS Data analysis\n• Requirements Needed Fluent in English. Knowledge of German and/or French is advantageous but not a must. Familiarity with medical device regulation, most specifically in post-market, is advantageous Education / Experience - Recent graduate with a Bachelor, Master or PhD’s degree in Life Science/Engineering or equivalent - First experience in data analysis and/or statistics is a plus - (Theoretical) knowledge or first experience in quality management is a plus Personal Attributes - Quality conscious - Precise and detailed oriented with the needed balance to move tasks forward in an agile and decisive way where appropriate - Curious to learn and grow - Distinct persuasiveness, communicative and professional, team-oriented work behavior All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Contract Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 22812",
-        "en": "Job Purpose This internship is a great opportunity to get exposure and first hands on experience in post-market surveillance as well as product safety and vigilance which is one of the most audited topics of medical device quality management (in accordance with ISO 13485; 21 cfr 820; Regulation (EU) 2017/745 (EU MDR); ISO 14971). Main Tasks and\n• Responsibilities - Data Analysis and reporting - Support the Post Market Surveillance (PMS) department by performing complaints trend reporting including statistical analysis - Perform customized and on-demand PMS data reports for internal customers such as regulatory or clinical - Be involved in the Post Market Evaluation Board as a support for the PMS team and perform PMS investigations when required - Product Safety Communication and Escalation - Support Product Safety team with block of product notifications and associated disposition decisions - Supports product recalls and field safety corrective actions as necessary - Support the timely response and assessment of product safety issue from customer complaints, CAPAs, NCRs and other feedback mechanism - Project Support - Provide support for interdisciplinary projects involving risk management, product safety and complaint handling - Support with digitalization of PMS and PSO processes, more specifically with Power BI dashboards. - Regulatory Compliance and Documentation: - Be involved in the elaboration of Periodic Safety Update Reports - Support the PMS team with regulatory submissions requiring PMS Data analysis\n• Requirements Needed Fluent in English. Knowledge of German and/or French is advantageous but not a must. Familiarity with medical device regulation, most specifically in post-market, is advantageous Education / Experience - Recent graduate with a Bachelor, Master or PhD’s degree in Life Science/Engineering or equivalent - First experience in data analysis and/or statistics is a plus - (Theoretical) knowledge or first experience in quality management is a plus Personal Attributes - Quality conscious - Precise and detailed oriented with the needed balance to move tasks forward in an agile and decisive way where appropriate - Curious to learn and grow - Distinct persuasiveness, communicative and professional, team-oriented work behavior All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Contract Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 22812",
-        "de": "Zweck der Tätigkeit Dieses Praktikum ist eine großartige Gelegenheit, um Erfahrungen in der Überwachung nach dem Inverkehrbringen sowie in der Produktsicherheit und -wachsamkeit zu sammeln, die eines der am häufigsten geprüften Themen des Qualitätsmanagements für Medizinprodukte ist (gemäß ISO 13485; 21 cfr 820; Verordnung (EU) 2017/745 (EU MDR); ISO 14971). Hauptaufgaben und\n• Verantwortlichkeiten - Datenanalyse und -berichterstattung - Unterstützung der Abteilung Post Market Surveillance (PMS) durch Durchführung von Beschwerden Trendreporting einschließlich statistischer Analysen - Durchführung maßgeschneiderter und On-Demand-PMS-Datenberichte für interne Kunden wie regulatorische oder klinische - Beteiligen Sie sich am Post Market Evaluation Board als Unterstützung für das PMS-Team und führen Sie bei Bedarf PMS-Untersuchungen durch - Produktsicherheitskommunikation und - Eskalation - Support Produktsicherheitsteam mit Block von Produktbenachrichtigungen und damit verbundenen Dispositionsentscheidungen - Unterstützt Produktrückrufe und Sicherheitskorrekturmaßnahmen vor Ort bei Bedarf - Unterstützung der rechtzeitigen Reaktion und Bewertung von Produktsicherheitsproblemen aus Kundenbeschwerden, CAPAs, NCRs und anderen Feedback-Mechanismen - Projektunterstützung - Unterstützung für interdisziplinäre Projekte mit Risikomanagement, Produktsicherheit und Beschwerdebehandlung - Unterstützung bei der Digitalisierung von PMS- und PSO-Prozessen, genauer gesagt mit Power BI-Dashboards. - Einhaltung der Vorschriften und Dokumentation: - Beteiligen Sie sich an der Ausarbeitung regelmäßiger Sicherheitsaktualisierungsberichte - Unterstützen Sie das PMS-Team bei regulatorischen Einreichungen, die eine PMS-Datenanalyse erfordern\n• Requirements Needed fließend auf Englisch. Deutsch- und/oder Französischkenntnisse sind vorteilhaft, aber kein Muss. Vertrautheit mit der Regulierung von Medizinprodukten, insbesondere in der Post-Market, ist vorteilhaft Bildung / Erfahrung - Neuere Absolvent mit einem Bachelor-, Master- oder PhD-Abschluss in Life Science / Engineering oder gleichwertig - Erste Erfahrung in der Datenanalyse und / oder Statistik ist ein Plus - (theoretisches) Wissen oder erste Erfahrung im Qualitätsmanagement ist ein Plus Persönliche Attribute - Qualitätsbewusst - Präzise und detailliert orientiert mit der notwendigen Balance, um Aufgaben in einer agilen und entscheidenden Weise nach vorne zu bewegen, wo angemessen - Neugierig zu lernen und zu wachsen - Deutliche Überzeugungskraft, kommunikative und professionelle, teamorientiertes Arbeitsverhalten Alle qualifizierten Bewerber erhalten eine Berücksichtigung für eine Beschäftigung ohne Rücksicht auf Rasse, Hautfarbe, Religion, Geschlecht, sexuelle Orientierung, Geschlechtsidentität, nationale Herkunft oder Behinderung. Beschäftigungsart: Vertragsalternative Standorte: Schweiz: Basler Reiseanteil: 0 - 10% Anforderungs-ID: 22812",
-        "fr": "Job Purpose This internship is a great opportunity to get exposure and first hands on experience in post-market surveillance as well as product safety and vigilance which is one of the most audited topics of medical device quality management (in accordance with ISO 13485; 21 cfr 820; Regulation (EU) 2017/745 (EU MDR); ISO 14971). Main Tasks and\n• Responsibilities - Data Analysis and reporting - Support the Post Market Surveillance (PMS) department by performing complaints trend reporting including statistical analysis - Perform customized and on-demand PMS data reports for internal customers such as regulatory or clinical - Be involved in the Post Market Evaluation Board as a support for the PMS team and perform PMS investigations when required - Product Safety Communication and Escalation - Support Product Safety team with block of product notifications and associated disposition decisions - Supports product recalls and field safety corrective actions as necessary - Support the timely response and assessment of product safety issue from customer complaints, CAPAs, NCRs and other feedback mechanism - Project Support - Provide support for interdisciplinary projects involving risk management, product safety and complaint handling - Support with digitalization of PMS and PSO processes, more specifically with Power BI dashboards. - Regulatory Compliance and Documentation: - Be involved in the elaboration of Periodic Safety Update Reports - Support the PMS team with regulatory submissions requiring PMS Data analysis\n• Requirements Needed Fluent in English. Knowledge of German and/or French is advantageous but not a must. Familiarity with medical device regulation, most specifically in post-market, is advantageous Education / Experience - Recent graduate with a Bachelor, Master or PhD’s degree in Life Science/Engineering or equivalent - First experience in data analysis and/or statistics is a plus - (Theoretical) knowledge or first experience in quality management is a plus Personal Attributes - Quality conscious - Precise and detailed oriented with the needed balance to move tasks forward in an agile and decisive way where appropriate - Curious to learn and grow - Distinct persuasiveness, communicative and professional, team-oriented work behavior All qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, or disability. Employment Type: Contract Alternative Locations: Switzerland : Basel Travel Percentage: 0 - 10% Requisition ID: 22812"
-      },
-      "location": "Basel",
-      "canton": "BS",
-      "url": "https://careers.straumann.com/global/en/job/22812/trainee-post-market",
-      "source": "Straumann Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-04T09:17:25.083Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "postalCode": "4001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Other",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Dental / Medical Devices (MedTech)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.straumann.com/global/en/job/22812/trainee-post-market",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "trainee-post-market-straumann-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "trainee-post-market-straumann-ch"
-        ],
-        "de": [
-          "trainee-post-market-straumann-ch"
-        ],
-        "fr": [
-          "trainee-post-market-straumann-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-02T14:55:47.548Z",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Basel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:17:25.083Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:31:00.737Z"
+      "validThrough": "2027-01-05T21:10:01.408Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

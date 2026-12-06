@@ -1,13 +1,13 @@
 {
   "crawlerKey": "faulhaber",
-  "assembledAt": "2026-12-05T21:31:02.012Z",
-  "runId": "47570651277",
+  "assembledAt": "2026-12-06T21:11:19.363Z",
+  "runId": "47701682870",
   "jobs": [
     {
       "id": "faulhaber-028f09a2a95b",
-      "slug": "stage-faulhaber-croglio",
+      "slug": "stage-croglio-faulhaber",
       "slugByLocale": {
-        "it": "stage-faulhaber-croglio",
+        "it": "stage-croglio-faulhaber",
         "en": "stage-croglio-faulhaber",
         "de": "stage-croglio-faulhaber",
         "fr": "stage-croglio-faulhaber"
@@ -50,15 +50,10 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59216/Stage",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T21:30:07.350Z",
-      "previousSlugs": [
-        "internship-faulhaber-croglio",
-        "phase-faulhaber-croglio",
-        "etape-faulhaber-croglio"
-      ],
+      "crawledAt": "2026-12-06T21:10:34.555Z",
       "previousSlugsByLocale": {
         "it": [
-          "stage-croglio-faulhaber"
+          "stage-faulhaber-croglio"
         ],
         "en": [
           "internship-faulhaber-croglio"
@@ -70,6 +65,12 @@
           "etape-faulhaber-croglio"
         ]
       },
+      "previousSlugs": [
+        "internship-faulhaber-croglio",
+        "phase-faulhaber-croglio",
+        "etape-faulhaber-croglio",
+        "stage-faulhaber-croglio"
+      ],
       "firstSeenAt": "2026-11-25T09:19:38.566Z",
       "salaryMin": 41600,
       "salaryMax": 63000,
@@ -86,7 +87,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:30:07.350Z",
+      "validThrough": "2027-02-22T21:10:34.555Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "eraneos",
   "label": "Eraneos Switzerland AG",
-  "generatedAt": "2026-12-05T21:27:18.127Z",
+  "generatedAt": "2026-12-06T21:11:28.728Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0",
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110",
   "workdayRateLimit": {
     "tenant": "https://eraneos.wd3.myworkdayjobs.com/wday/cxs/eraneos/Eraneos_External_Career_Site",
     "firstRateLimitedAt": "2026-11-27T21:17:50.982Z",
-    "lastRateLimitedAt": "2026-12-05T09:20:24.448Z",
-    "consecutiveRuns": 6,
-    "nextAttemptAfter": "2026-12-06T09:20:24.448Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-06T21:11:28.735Z",
+    "consecutiveRuns": 7,
+    "nextAttemptAfter": "2026-12-07T21:11:28.735Z",
+    "outcome": "rate-limited"
   }
 }

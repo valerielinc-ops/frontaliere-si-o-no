@@ -1,7 +1,7 @@
 {
   "key": "faulhaber",
   "label": "Faulhaber",
-  "generatedAt": "2026-12-05T21:31:22.144Z",
+  "generatedAt": "2026-12-06T21:11:35.090Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 82837,
-  "avgDurationMs": 82837,
+  "unchangedCount": 0,
+  "durationMs": 73689,
+  "avgDurationMs": 73689,
   "durationHistory": [
-    82837
+    73689
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "faulhaber-028f09a2a95b",
       "slug": "stage-croglio-faulhaber",
@@ -54,14 +52,14 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59216/Stage",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-05T21:30:07.350Z",
+      "crawledAt": "2026-12-06T21:10:34.555Z",
       "firstSeenAt": "2026-11-25T09:19:38.566Z",
       "salaryMin": 41600,
       "salaryMax": 63000,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:30:07.350Z",
+      "validThrough": "2027-02-22T21:10:34.555Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -72,5 +70,7 @@
       }
     }
   ],
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
