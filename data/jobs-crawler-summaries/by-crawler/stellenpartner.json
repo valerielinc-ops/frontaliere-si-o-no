@@ -1,7 +1,7 @@
 {
   "key": "stellenpartner",
   "label": "Stellenpartner AG",
-  "generatedAt": "2026-12-05T22:07:02.032Z",
+  "generatedAt": "2026-12-06T21:19:37.929Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -12,22 +12,18 @@
       "https://www.stellenpartner.ch/stellen/?sort=title-asc"
     ],
     "phase": "listing",
-    "pages": 2,
+    "pages": 1,
     "httpStatuses": [
       {
-        "status": 200,
-        "url": "https://www.stellenpartner.ch/stellen/?sort=title-asc"
-      },
-      {
         "status": 403,
-        "url": "https://www.stellenpartner.ch/stellen/page/2/?sort=title-asc"
+        "url": "https://www.stellenpartner.ch/stellen/?sort=title-asc"
       }
     ],
     "listingTerminalStatus": 403,
     "listingCompletion": null,
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://www.stellenpartner.ch/stellen/page/2/?sort=title-asc: HTTP 403"
+    "fetchDetail": "Prospector fetch failed for https://www.stellenpartner.ch/stellen/?sort=title-asc: HTTP 403"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
@@ -43,5 +39,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "21ba4687cd078ed32b65bf570b51ccece13f3cf0"
+  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
 }
