@@ -253,6 +253,29 @@ const CORPUS = [
 ];
 
 describe('topic clustering', () => {
+  it.each([
+    [{ mutualK: 0 }, 'mutualK'],
+    [{ mutualK: -1 }, 'mutualK'],
+    [{ mutualK: 1.5 }, 'mutualK'],
+    [{ threshold: NaN }, 'threshold'],
+    [{ threshold: Infinity }, 'threshold'],
+  ] as const)('rejects invalid component options %j', (opts, field) => {
+    expect(() => buildTopicComponents(CORPUS, opts)).toThrow(field);
+    expect(() => assignArticlesToTopics([], SEEDS, opts)).toThrow(field);
+  });
+
+  it('accepts a threshold above the score range to disable propagation', () => {
+    expect(buildTopicComponents(CORPUS, { threshold: 2 })).toEqual(CORPUS.map(({ articleId }) => [articleId]));
+  });
+
+  it.each(['title', 'excerpt'] as const)('rejects a stale model after the article %s changes', (field) => {
+    const corpus = CORPUS.map((doc) => ({ ...doc }));
+    const model = buildCorpusModel(corpus);
+    expect(buildTopicComponents([...corpus].reverse(), { model })).toEqual(buildTopicComponents(corpus));
+    corpus[0][field] = 'Traffico e code nel fine settimana';
+    expect(() => buildTopicComponents(corpus, { model })).toThrow('same article corpus');
+  });
+
   it('does not fuse two disjoint vocabulary islands into one component', () => {
     const comps = buildTopicComponents(CORPUS);
     const withA = comps.find((c) => c.includes('a1'))!;

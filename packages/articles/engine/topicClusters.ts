@@ -121,6 +121,25 @@ export interface TopicAssignment {
   readonly unassignedCount: number;
 }
 
+function validateTopicComponentOptions(threshold: number, mutualK: number): void {
+  if (!Number.isFinite(threshold)) throw new RangeError('threshold must be finite');
+  if (!Number.isInteger(mutualK) || mutualK < 1) throw new RangeError('mutualK must be a positive integer');
+}
+
+function assertModelCorpus(articles: readonly RelatedArticleInput[], model: CorpusModel): void {
+  const byId = new Map(articles.map((article) => [article.articleId, article]));
+  for (const doc of model.docs) {
+    const article = byId.get(doc.articleId);
+    if (!article || article.title !== doc.title || (article.excerpt ?? '') !== (doc.excerpt ?? '')) {
+      throw new Error('model must describe the same article corpus');
+    }
+    byId.delete(doc.articleId);
+  }
+  if (byId.size !== 0 || articles.length !== model.docs.length) {
+    throw new Error('model must describe the same article corpus');
+  }
+}
+
 /**
  * Connected components over corroborated mutual-kNN edges.
  *
@@ -130,15 +149,20 @@ export interface TopicAssignment {
  */
 export function buildTopicComponents(
   articles: readonly RelatedArticleInput[],
-  opts: { threshold?: number; mutualK?: number; model?: CorpusModel } = {},
+  { threshold = TOPIC_EDGE_THRESHOLD, mutualK = TOPIC_MUTUAL_K, model }: {
+    threshold?: number; mutualK?: number; model?: CorpusModel;
+  } = {},
 ): string[][] {
-  const threshold = opts.threshold ?? TOPIC_EDGE_THRESHOLD;
-  const mutualK = opts.mutualK ?? TOPIC_MUTUAL_K;
+  validateTopicComponentOptions(threshold, mutualK);
   // `model` is an optimisation, not a variant: building it is the expensive
   // part, and `assignArticlesToTopics` already has one for the same corpus.
   // Without this the model is rebuilt twice per call — four times per build
   // across the two article sections.
-  const model = opts.model ?? buildCorpusModel(articles);
+  if (model) assertModelCorpus(articles, model);
+  return componentsFromModel(model ?? buildCorpusModel(articles), threshold, mutualK);
+}
+
+function componentsFromModel(model: CorpusModel, threshold: number, mutualK: number): string[][] {
   const ids = model.docs.map((d) => d.articleId);
 
   // Each unordered pair scored once (`id < other` skips the mirror).
@@ -245,6 +269,8 @@ export function assignArticlesToTopics(
   topics: readonly TopicSeedInput[],
   opts: { threshold?: number; mutualK?: number; directFloor?: number } = {},
 ): TopicAssignment {
+  const { threshold = TOPIC_EDGE_THRESHOLD, mutualK = TOPIC_MUTUAL_K } = opts;
+  validateTopicComponentOptions(threshold, mutualK);
   const directFloor = opts.directFloor ?? TOPIC_DIRECT_FLOOR;
   const model = buildCorpusModel(articles);
   const ids = model.docs.map((d) => d.articleId);
@@ -292,7 +318,7 @@ export function assignArticlesToTopics(
   // then inherit the winner. Components with no assigned member stay
   // unassigned: propagation spreads a decision, it never invents one.
   let propagatedCount = 0;
-  for (const members of buildTopicComponents(articles, { ...opts, model })) {
+  for (const members of componentsFromModel(model, threshold, mutualK)) {
     if (members.length < 2) continue;
     const votes = new Map<string, number>();
     for (const m of members) {
