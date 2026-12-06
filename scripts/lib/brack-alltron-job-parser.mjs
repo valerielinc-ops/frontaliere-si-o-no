@@ -100,7 +100,17 @@ async function fetchBoard(limit) {
   return { total, paths };
 }
 
-function buildJob(offer, path) {
+function hasHistoricalSourcePostingDate(existingJobs, id) {
+  return existingJobs.some((job) => {
+    if (job?.id !== id || job?.companyKey !== BRACK_ALLTRON_KEY || job?.postingDateSource !== 'reported') {
+      return false;
+    }
+    return [job.datePosted, job.postedDate]
+      .some((storedDate) => sourcePostingDateFields(storedDate).postingDateSource === 'reported');
+  });
+}
+
+function buildJob(offer, path, existingJobs) {
   const id = offer?.id;
   const applyUrl = httpsUrl(offer?.careers_apply_url);
   if (!Number.isSafeInteger(id) || id < 1 || offer.company_name !== BRACK_ALLTRON_COMPANY_NAME
@@ -127,8 +137,13 @@ function buildJob(offer, path) {
   const publishedAt = typeof offer.published_at === 'string'
     ? offer.published_at.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) UTC$/, '$1T$2Z')
     : '';
+  const postingDates = sourcePostingDateFields(publishedAt);
+  const jobId = `${BRACK_ALLTRON_KEY}-recruitee-${id}`;
+  if (postingDates.postingDateSource !== 'reported' && !hasHistoricalSourcePostingDate(existingJobs, jobId)) {
+    throw new Error(`Brack.Alltron source snapshot has no valid published_at for ${path}`);
+  }
   return {
-    id: `${BRACK_ALLTRON_KEY}-recruitee-${id}`,
+    id: jobId,
     slug,
     slugByLocale: { de: slug },
     company: BRACK_ALLTRON_COMPANY_NAME,
@@ -158,11 +173,11 @@ function buildJob(offer, path) {
     currency: 'CHF',
     featured: false,
     crawledAt: new Date().toISOString(),
-    ...sourcePostingDateFields(publishedAt),
+    ...postingDates,
   };
 }
 
-export async function fetchAllBrackAlltronJobs() {
+export async function fetchAllBrackAlltronJobs({ existingJobs = [] } = {}) {
   const first = await fetchBoard(10);
   // Like the official "load more" button, request the complete prefix with
   // a larger limit. Offset pagination repeats the same prefix on this board.
@@ -183,7 +198,7 @@ export async function fetchAllBrackAlltronJobs() {
   for (const offer of data.offers) {
     const path = detailPath(offer?.careers_url);
     if (!boardPaths.has(path)) continue;
-    const job = buildJob(offer, path);
+    const job = buildJob(offer, path, existingJobs);
     if (jobs.has(path) || ids.has(job.id)) throw new Error('Brack.Alltron duplicate Recruitee offer identity');
     jobs.set(path, job);
     ids.add(job.id);

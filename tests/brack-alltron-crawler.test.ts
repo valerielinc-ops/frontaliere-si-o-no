@@ -177,7 +177,7 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
   });
 
   it.each(['valid', 'missing', 'invalid', 'future'] as const)(
-    'takes publication only from the board-matched offer when published_at is %s', async (kind) => {
+    'uses only a valid board-matched published_at for a new offer (%s)', async (kind) => {
       const row = offer(1);
       const reportedTimestamp = row.published_at.replace(' ', 'T').replace(' UTC', 'Z');
       const publishedValues = {
@@ -197,30 +197,58 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
       const other = { ...offer(2), title: row.title };
       const transport = serve(board(1, [row]), { offers: [other, candidate] });
 
+      if (kind !== 'valid') {
+        await expect(fetchAllBrackAlltronJobs()).rejects.toThrow('no valid published_at');
+        expect(transport).toHaveBeenCalledTimes(2);
+        return;
+      }
+
       const jobs = await fetchAllBrackAlltronJobs();
-      expect(jobs).toHaveLength(1);
       expect(transport).toHaveBeenCalledTimes(2);
+      expect(jobs).toHaveLength(1);
       expect(jobs[0]).toMatchObject({
         id: 'brack-alltron-recruitee-1',
         company: 'Brack.Alltron AG',
         url: row.careers_url,
-      });
-      const expected = kind === 'valid'
-        ? { datePosted: reportedTimestamp, postedDate: reportedTimestamp, postingDateSource: 'reported' }
-        : { datePosted: '', postedDate: '', postingDateSource: 'unknown' };
-      expect(jobs[0]).toMatchObject(expected);
-      expect(Number.isFinite(Date.parse(jobs[0].crawledAt))).toBe(true);
-      const previous = {
-        ...jobs[0],
         datePosted: reportedTimestamp,
         postedDate: reportedTimestamp,
-        postingDateSource: 'unknown',
-      };
-      const merged = mergePreserveLocaleData([previous], jobs, { matchKey: brackAlltronMatchKey });
-      expect(merged).toHaveLength(1);
-      expect(merged[0]).toMatchObject(expected);
+        postingDateSource: 'reported',
+      });
+      expect(Number.isFinite(Date.parse(jobs[0].crawledAt))).toBe(true);
     },
   );
+
+  it('keeps a known offer when published_at is missing only if its exact stored source date is valid', async () => {
+    const row = offer(1);
+    const reportedTimestamp = row.published_at.replace(' ', 'T').replace(' UTC', 'Z');
+    const previous = {
+      id: 'brack-alltron-recruitee-1',
+      companyKey: BRACK_ALLTRON_KEY,
+      company: 'Brack.Alltron AG',
+      url: row.careers_url,
+      datePosted: reportedTimestamp,
+      postedDate: reportedTimestamp,
+      postingDateSource: 'reported',
+    };
+    const candidate = {
+      ...row,
+      published_at: undefined,
+      created_at: row.published_at,
+      updated_at: row.published_at,
+    };
+    serve(board(1, [row]), { offers: [candidate] });
+
+    const [fresh] = await fetchAllBrackAlltronJobs({ existingJobs: [previous] });
+    expect(fresh).toMatchObject({ datePosted: '', postedDate: '', postingDateSource: 'unknown' });
+
+    const merged = mergePreserveLocaleData([previous], [fresh], { matchKey: brackAlltronMatchKey });
+    expect(merged).toHaveLength(1);
+    expect(merged[0]).toMatchObject({
+      datePosted: reportedTimestamp,
+      postedDate: reportedTimestamp,
+      postingDateSource: 'reported',
+    });
+  });
 
   it('uses the offer identity for a renamed link and keeps the existing localized slug', async () => {
     const first = offer(1, 'original');
