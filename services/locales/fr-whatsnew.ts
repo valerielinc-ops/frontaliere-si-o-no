@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31023.title': 'Le calculateur suit les règles fiscales 2026',
+  'whatsNew.v31023.fiscal2026.title': 'Impôt à la source, allocations et déductions mis à jour',
+  'whatsNew.v31023.fiscal2026.desc': 'Le calculateur utilise le barème officiel de l’impôt à la source du Tessin 2026, des allocations familiales de 2 580 CHF, les déductions italiennes pour enfants et conjoint et la LPP sur le minimum légal. Les pages de simulation montrent huit exemples du brut au net.',
   'whatsNew.v31022.title': 'Mieux contrôler les e-mails de candidature',
   'whatsNew.v31022.inbound-forward.title': 'Transférer les messages qui demandent une action',
   'whatsNew.v31022.inbound-forward.desc': 'Les accusés de réception et notifications automatiques restent dans Application Concierge. Les messages qui appellent une action du candidat sont transférés ; les notifications automatiques incertaines sont vérifiées avant tout transfert.',
