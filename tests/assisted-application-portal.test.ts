@@ -11,6 +11,9 @@ import { addressQuestionAnswer, residenceCountryCode, resolveResidenceAddress } 
 import { personalValuesOf } from '../scripts/assisted-application/lib/secure-run.mjs';
 import { markOptionalAutofillDeclineInPage } from '../scripts/assisted-application/lib/portal/optional-autofill.mjs';
 
+const fileControlRead = (files: () => string[] = () => []) => vi.fn(async (read: Function) =>
+  read({ type: 'file', closest: () => null, files: files().map(name => ({ name })) }));
+
 const fields = [
   { id: 'f1', kind: 'text', label: 'First name', required: true },
   { id: 'f2', kind: 'select', label: 'Work permit *', required: true, options: [{ label: 'G' }, { label: 'B' }] },
@@ -507,7 +510,7 @@ describe('assisted application profile history and file replacement', () => {
   });
 
   it('does not mistake a selected Workday filename for a successful upload receipt', async () => {
-    const locator = { evaluate: vi.fn(async () => ['CV.pdf']) };
+    const locator = { evaluate: fileControlRead(() => ['CV.pdf']) };
     const page = {
       url: () => 'https://acme.wd1.myworkdayjobs.com/apply',
       locator: () => ({ allInnerTexts: async () => [] }),
@@ -523,7 +526,7 @@ describe('assisted application profile history and file replacement', () => {
   });
 
   it('accepts a confirmed generic upload after the portal replaces the file input', async () => {
-    const locator = { evaluate: vi.fn(async () => []) };
+    const locator = { evaluate: fileControlRead() };
     const page = {
       url: () => 'https://jobs.example/apply',
       locator: () => ({ allInnerTexts: async () => [] }),
@@ -536,7 +539,7 @@ describe('assisted application profile history and file replacement', () => {
       timeoutMs: 0,
     })).toBe(true);
 
-    const partialLocator = { evaluate: vi.fn(async () => ['CV-a.pdf']) };
+    const partialLocator = { evaluate: fileControlRead(() => ['CV-a.pdf']) };
     expect(await uploadReceipt(page as any, partialLocator as any, ['/tmp/CV-a.pdf', '/tmp/CV-b.pdf'], {
       acceptedResponse: true,
       timeoutMs: 0,
@@ -993,7 +996,7 @@ describe('legacy portal sections', () => {
     };
     const trigger = { click: vi.fn(async () => {}), isVisible: vi.fn(async () => true) };
     let selected = false;
-    const input = { evaluate: vi.fn(async () => (selected ? ['candidate-cv.pdf'] : [])) };
+    const input = { evaluate: fileControlRead(() => selected ? ['candidate-cv.pdf'] : []) };
     const chooser = {
       isMultiple: vi.fn(() => false),
       setFiles: vi.fn(async () => { selected = true; }),
@@ -1113,7 +1116,7 @@ describe('legacy portal sections', () => {
         eventListeners.get('response')?.({ request: () => request, status: () => 200 });
         eventListeners.get('requestfinished')?.(request);
       }),
-      element: vi.fn(() => null),
+      element: vi.fn(() => ({ evaluate: fileControlRead() })),
     };
     const snapshot = {
       url: 'https://career5.successfactors.eu/careers',
@@ -1215,10 +1218,10 @@ describe('legacy portal sections', () => {
     let activeTrigger = '';
     const clicked: string[] = [];
     const uploadedInput = {
-      evaluate: vi.fn(async () => ['candidate-cv.pdf']),
+      evaluate: fileControlRead(() => ['candidate-cv.pdf']),
     };
     const chooser = {
-      element: vi.fn(() => activeTrigger === 'cv-b-live' ? uploadedInput : null),
+      element: vi.fn(() => activeTrigger === 'cv-b-live' ? uploadedInput : { evaluate: fileControlRead() }),
       setFiles: vi.fn(async () => {
         if (activeTrigger === 'cv-a-old') {
           snapshotIndex = 1;
@@ -1515,7 +1518,7 @@ describe('Workday anonymous file picker', () => {
       postData: () => JSON.stringify({ name: 'candidate-cv.pdf' }),
     };
     const fileInput = {
-      evaluate: vi.fn(async () => (selected ? ['candidate-cv.pdf'] : [])),
+      evaluate: fileControlRead(() => selected ? ['candidate-cv.pdf'] : []),
       setInputFiles: vi.fn(async () => {
         selected = true;
         listeners.get('request')?.(request);
@@ -3037,7 +3040,7 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
       };
       const chosen: any[] = [];
       let inputTimeout = 0;
-      const receipt = await chooseFiles(page as any, { setInputFiles: async (paths: any, options: any) => { chosen.push(paths); inputTimeout = options.timeout; } } as any, '/tmp/cv.pdf', { now: () => clock });
+      const receipt = await chooseFiles(page as any, { evaluate: fileControlRead(), setInputFiles: async (paths: any, options: any) => { chosen.push(paths); inputTimeout = options.timeout; } } as any, '/tmp/cv.pdf', { now: () => clock });
       return { clock, chosen, inputTimeout, accepted: receipt.accepted, listeners: Object.values(handlers).reduce((sum, set) => sum + set.size, 0) };
     };
     // Nothing leaves on the choice (the file goes with the submit): the quiet moment only, and no listener left.
@@ -3091,7 +3094,7 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
     const page = (multiple: boolean) => {
       const input = {
         first: () => input,
-        evaluate: async (read: (element: { multiple: boolean }) => boolean) => read({ multiple }),
+        evaluate: async (read: (element: { multiple: boolean; type: string; closest: () => null }) => boolean) => read({ multiple, type: 'file', closest: () => null }),
         setInputFiles: async (paths: unknown) => { chosen.push(paths); },
       };
       const frame = { locator: () => input };
@@ -3107,7 +3110,7 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
     expect(await applyActions(page(false) as any, fields, upload('extra_1'), files, { pause, onUploadSelection: (fieldId, paths) => selectedByField.set(fieldId, paths) })).toEqual([{ fieldId: 'f9', ok: true, files: 1 }]);
     expect(chosen.at(-1)).toBe('/tmp/zeugnis-1.pdf');
     expect(selectedByField.get('f9')).toEqual(['/tmp/zeugnis-1.pdf']);
-    const inputWithOneAcceptedFile = { evaluate: async () => ['zeugnis-1.pdf'] };
+    const inputWithOneAcceptedFile = { evaluate: fileControlRead(() => ['zeugnis-1.pdf']) };
     const workday = {
       url: () => 'https://acme.wd1.myworkdayjobs.com/apply',
       locator: () => ({ allInnerTexts: async () => [] }),

@@ -94,6 +94,8 @@ const SUGGESTIONS_TIMEOUT_MS = 5000;
 // A file sent as soon as it is chosen: how long it may travel, and how long nothing must be in flight.
 const UPLOAD_SETTLE_MS = 45_000;
 const UPLOAD_QUIET_MS = 700;
+// Keep the widget's reference private and bound to the result of its selection.
+const lbwpSelectionReceipts = new WeakMap();
 
 /** A custom choice can expose a checked DOM property while its visible label is the event boundary. */
 async function visibleChoiceLabelRequired(locator) {
@@ -964,11 +966,15 @@ async function dateRegistered(locator, value) {
  * none has been in flight for UPLOAD_QUIET_MS — bounded, and a short pause on
  * a form that sends its files with the submit.
  */
-async function observeFileUpload(page, setFiles, { settleMs = UPLOAD_SETTLE_MS, quietMs = UPLOAD_QUIET_MS, now = Date.now, onSelection = () => {}, expectedNames = [] } = {}) {
+async function observeFileUpload(page, setFiles, {
+  settleMs = UPLOAD_SETTLE_MS, quietMs = UPLOAD_QUIET_MS, now = Date.now,
+  onSelection = () => {}, expectedNames = [], checkWidgetReceipt,
+} = {}) {
   const inFlight = new Set();
   const uploads = new Set();
   const failed = new Set();
   const accepted = new Set();
+  let widgetOutcome = 'pending';
   const workdayPage = (() => {
     try {
       const url = new URL(page.url());
@@ -1034,7 +1040,11 @@ async function observeFileUpload(page, setFiles, { settleMs = UPLOAD_SETTLE_MS, 
     while (now() < deadline) {
       await dismissOptionalAutofill(page);
       if (inFlight.size) quietSince = now();
-      else if (now() - quietSince >= quietMs) break;
+      else if (now() - quietSince >= quietMs) {
+        if (failed.size || !checkWidgetReceipt) break;
+        widgetOutcome = await checkWidgetReceipt();
+        if (widgetOutcome !== 'pending') break;
+      }
       await page.waitForTimeout(150);
     }
   } finally {
@@ -1044,21 +1054,80 @@ async function observeFileUpload(page, setFiles, { settleMs = UPLOAD_SETTLE_MS, 
     page.off('response', received);
   }
   if (failed.size) throw new Error('upload_http_failed');
+  if (checkWidgetReceipt) {
+    const outcome = widgetOutcome === 'pending' ? await checkWidgetReceipt() : widgetOutcome;
+    if (outcome === 'rejected') throw new Error('upload_widget_rejected');
+    if (outcome === 'unreadable') throw new Error('upload_widget_unreadable');
+    if (outcome !== 'accepted') throw new Error('upload_not_confirmed');
+    return { accepted: true };
+  }
   return { accepted: accepted.size > 0 };
 }
 
-export function chooseFiles(page, locator, paths, options = {}) {
-  return observeFileUpload(page, () => locator.setInputFiles(paths, { timeout: UPLOAD_INPUT_TIMEOUT_MS }), {
-    ...options,
-    expectedNames: (Array.isArray(paths) ? paths : [paths]).map((file) => path.basename(file)),
-  });
+/** Only a completed DOM read can identify a control as non-LBWP. */
+async function readLbwpUpload(locator) {
+  if (typeof locator?.evaluate !== 'function') return 'unreadable';
+  const state = await locator.evaluate(function readLbwpState(element) {
+    const widget = element.closest('.lbwp-form .upload-field');
+    if (!widget || element.type !== 'file' || element.multiple) return null;
+    const container = element.closest('.default-container');
+    const fileInputs = widget.querySelectorAll('input[type="file"]');
+    const references = container?.querySelectorAll('input[type="hidden"][data-cfg-key]');
+    const states = container?.querySelectorAll('.upload-state-container');
+    if (fileInputs.length !== 1 || references?.length !== 1 || states?.length !== 1) {
+      return 'unreadable';
+    }
+    const finished = !states[0].classList.contains('in-progress');
+    const uploaded = finished && widget.classList.contains('file-uploaded');
+    // LBWP writes the reset link when its response handler finishes, even for
+    // an application error. Only status=success adds .file-uploaded.
+    return {
+      slot: references[0].getAttribute('data-cfg-key') || '',
+      reference: references[0].value.trim(),
+      uploaded,
+      rejected: finished && !uploaded && Boolean(states[0].querySelector('.resetUpload')),
+    };
+  }, undefined, { timeout: ACTION_TIMEOUT_MS }).catch(() => 'unreadable');
+  if (state === null) return null;
+  return state?.slot && typeof state.reference === 'string' && typeof state.uploaded === 'boolean' ? state : 'unreadable';
 }
 
-export function chooseChooserFiles(page, chooser, paths, options = {}) {
-  return observeFileUpload(page, () => chooser.setFiles(paths), {
+async function chooseUploadControl(page, locator, setFiles, paths, options) {
+  const before = await readLbwpUpload(locator);
+  if (before === 'unreadable') throw new Error('upload_widget_unreadable');
+  let widgetReceipt;
+  const receipt = await observeFileUpload(page, async () => {
+    try {
+      await setFiles();
+    } catch (error) {
+      if (before) throw new Error('upload_selection_failed');
+      throw error;
+    }
+  }, {
     ...options,
     expectedNames: (Array.isArray(paths) ? paths : [paths]).map((file) => path.basename(file)),
+    ...(before ? { checkWidgetReceipt: async () => {
+      const current = await readLbwpUpload(locator);
+      if (!current || current === 'unreadable' || !current.slot || current.slot !== before.slot) return 'unreadable';
+      if (current.uploaded && current.reference && current.reference !== before.reference) {
+        widgetReceipt = { slot: current.slot, reference: current.reference };
+        return 'accepted';
+      }
+      if (current.rejected && (!before.rejected || current.reference !== before.reference)) return 'rejected';
+      return 'pending';
+    } } : {}),
   });
+  if (widgetReceipt) lbwpSelectionReceipts.set(receipt, widgetReceipt);
+  return receipt;
+}
+
+export function chooseFiles(page, locator, paths, options = {}) {
+  return chooseUploadControl(page, locator, () => locator.setInputFiles(paths, { timeout: UPLOAD_INPUT_TIMEOUT_MS }), paths, options);
+}
+
+export async function chooseChooserFiles(page, chooser, paths, options = {}) {
+  const input = await Promise.resolve().then(() => chooser.element()).catch(() => null);
+  return chooseUploadControl(page, input, () => chooser.setFiles(paths), paths, options);
 }
 
 /** The files a file input can actually accept from this document. */
@@ -1066,10 +1135,27 @@ function selectedUploadPaths(paths, multiple) {
   return paths.length > 1 && multiple ? paths : paths.slice(0, 1);
 }
 
-/** A successful upload response is a receipt even when a portal replaces the file input after upload. */
-export async function uploadReceipt(page, locator, paths, { acceptedResponse = false, timeoutMs = 60_000 } = {}) {
+/**
+ * Check the receipt for the selected control before proceeding with the form.
+ * @param {import('playwright').Page} page
+ * @param {import('playwright').Locator | import('playwright').ElementHandle} locator
+ * @param {string[]} paths
+ * @param {{selection?: {accepted?: boolean, uploadAccepted?: boolean}, acceptedResponse?: boolean, timeoutMs?: number}} options
+ */
+export async function uploadReceipt(page, locator, paths, {
+  selection, acceptedResponse = selection?.accepted === true || selection?.uploadAccepted === true, timeoutMs = 60_000,
+} = {}) {
   const names = paths.map((file) => path.basename(file));
   if (!names.length) return false;
+  const widget = await readLbwpUpload(locator);
+  if (widget === 'unreadable') return false;
+  const widgetReceipt = lbwpSelectionReceipts.get(selection);
+  // An HTTP receipt is never an LBWP receipt. A confirmed LBWP upload also
+  // has to retain the same slot and reference when the runner rechecks it.
+  if (widget || widgetReceipt) {
+    return names.length === 1 && widget?.uploaded === true
+      && widget.slot === widgetReceipt?.slot && widget.reference === widgetReceipt?.reference;
+  }
   const requiresPortalReceipt = /workday/i.test(page.url());
   const deadline = Date.now() + timeoutMs;
   do {
@@ -1150,7 +1236,10 @@ export async function applyActions(page, fields, actions, files, {
           onSelection: () => onUploadSelection(field.id, selectedPaths),
         });
         uploaded = selectedPaths.length;
-        results.push({ fieldId: field.id, ok: true, files: uploaded, ...(receipt.accepted ? { uploadAccepted: true } : {}) });
+        const result = { fieldId: field.id, ok: true, files: uploaded, ...(receipt.accepted ? { uploadAccepted: true } : {}) };
+        const widgetReceipt = lbwpSelectionReceipts.get(receipt);
+        if (widgetReceipt) lbwpSelectionReceipts.set(result, widgetReceipt);
+        results.push(result);
         await pause();
         continue;
       } else if (action.action === 'check' || action.action === 'uncheck') {

@@ -792,7 +792,7 @@ async function upload(page, locator, info, paths) {
     const multiple = paths.length > 1 && await inputLocator.evaluate((element) => Boolean(element.multiple)).catch(() => false);
     const selected = multiple ? paths : [paths[0]];
     const receipt = await chooseFiles(page, inputLocator, multiple ? selected : selected[0]);
-    if (!await uploadReceipt(page, inputLocator, selected, { acceptedResponse: receipt.accepted })) throw new Error('upload_not_confirmed');
+    if (!await uploadReceipt(page, inputLocator, selected, { selection: receipt })) throw new Error('upload_not_confirmed');
     return selected.length;
   };
   if (info.tag === 'input' && info.inputType === 'file') {
@@ -820,7 +820,7 @@ async function upload(page, locator, info, paths) {
   }
   const selected = opened.isMultiple() ? paths : [paths[0]];
   const receipt = await chooseChooserFiles(page, opened, selected.length > 1 ? selected : selected[0]);
-  if (!await uploadReceipt(page, await opened.element(), selected, { acceptedResponse: receipt.accepted })) throw new Error('upload_not_confirmed');
+  if (!await uploadReceipt(page, await opened.element(), selected, { selection: receipt })) throw new Error('upload_not_confirmed');
   return selected.length;
 }
 
