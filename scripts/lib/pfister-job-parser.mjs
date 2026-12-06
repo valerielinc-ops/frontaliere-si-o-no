@@ -50,6 +50,10 @@
  */
 import { createReflineParser } from './refline-common.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
+import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
+import { stripScriptsAndStyles } from './strip-scripts-styles.mjs';
+import { htmlToText } from './hospital-custom-html-helpers.mjs';
+import { readBalancedElement } from './html-balanced-element.mjs';
 
 // "Pfister" is a common Swiss surname/brand — the plain substring check
 // createReflineParser() uses by default for every other tenant would also
@@ -65,6 +69,84 @@ function isPfisterCompanyName(normalizedCompany = '') {
 export const PFISTER_KEY = 'pfister';
 export const PFISTER_COMPANY_NAME = 'Möbel Pfister AG';
 export const PFISTER_COMPANY_DOMAIN = 'pfister.ch';
+const REFLINE_TENANT = '424626';
+const REFLINE_ORIGIN = 'https://apply.refline.ch';
+const JOBS_CH_PROFILE_SEARCH = 'https://job-search-api.jobs.ch/search?companyIds=102113&page=1&rows=100&publishedOn=SEARCH&publishedOn=SEARCH_COMPANY_PROFILE';
+const REFLINE_DETAIL_PATH = new RegExp(`^/${REFLINE_TENANT}/([a-z0-9]+)/pub/\\d+(?:/index\\.html)?$`, 'i');
+const BOARD_FORM_ACTION = String.raw`action=["']https://apply\.refline\.ch/${REFLINE_TENANT}/search\.html\?target=search["']`;
+const TERMINAL_DETAIL_STATES = new Set([
+  'Sorry, das Inserat ist nicht verfügbar Das Inserat ist nicht mehr publiziert',
+  'Die Stelle ist nicht verfügbar. Entweder ist der Link falsch, oder die Stelle wurde entfernt.',
+]);
+
+function visibleSnapshotHtml(html) {
+  if (!/<\/body>\s*<\/html>\s*$/i.test(html)) return '';
+  return stripScriptsAndStyles(html).replace(/<!--[\s\S]*?-->/g, '');
+}
+
+function completeElement(html, selector) {
+  const element = readBalancedElement(html, `(?<![\\w:-])${selector}`);
+  return element?.complete ? element.inner : null;
+}
+
+function isEmptyPfisterBoard(html) {
+  const body = visibleSnapshotHtml(html);
+  const form = completeElement(body, BOARD_FORM_ACTION);
+  if (!form || !/<option\s+value=["']pfister["']/i.test(form)
+    || !/<option\s+value=["']service["']/i.test(form)
+    || /(?:href\s*=\s*["']?[^"'\s>]*\/pub\/|<td\b[^>]*\bclass=["']position["'])/i.test(body)) return false;
+  return completeElement(form, 'id=["\']resultLenght["\']')?.trim() === '';
+}
+
+async function fetchSnapshotEvidence(url, accept, timeoutMs) {
+  const response = await fetch(url, {
+    redirect: 'error',
+    headers: { Accept: accept, 'Cache-Control': 'no-cache' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (response.status !== 200 || response.url !== url) {
+    throw new Error(`Unexpected Pfister snapshot proof response (${response.status})`);
+  }
+  return response;
+}
+
+async function verifyEmptyPfisterListing({ listingHtml, listingUrl, existingJobs, timeoutMs }) {
+  if (!Array.isArray(existingJobs) || !isEmptyPfisterBoard(listingHtml)) return null;
+
+  const detailUrls = [];
+  const identities = new Set();
+  for (const { url, externalId, companyKey } of existingJobs) {
+    const detailUrl = URL.canParse(url) ? new URL(url) : null;
+    const identity = detailUrl?.pathname.match(REFLINE_DETAIL_PATH)?.[1];
+    if (!identity || companyKey !== PFISTER_KEY || String(externalId) !== identity
+      || detailUrl.origin !== REFLINE_ORIGIN || detailUrl.username || detailUrl.password
+      || detailUrl.search || detailUrl.hash || identities.has(identity)) return null;
+    identities.add(identity);
+    detailUrls.push(detailUrl.href);
+  }
+
+  // Use native responses for retirement proof, including a fresh, exact board
+  // read. Normal listing fetches can be served through the shared proxy.
+  const board = await fetchSnapshotEvidence(listingUrl, 'text/html', timeoutMs);
+  if (!isEmptyPfisterBoard(await board.text())) return null;
+  const profile = await fetchSnapshotEvidence(JOBS_CH_PROFILE_SEARCH, 'application/json', timeoutMs);
+  const result = await profile.json();
+  if (result?.totalHits !== 0 || result.numPages !== 0 || result.currentPage !== 1
+    || !Array.isArray(result.documents) || result.documents.length !== 0) return null;
+
+  for (let offset = 0; offset < detailUrls.length; offset += 4) {
+    const states = await Promise.all(detailUrls.slice(offset, offset + 4).map(async (url) => {
+      const response = await fetchSnapshotEvidence(url, 'text/html', timeoutMs);
+      const html = await response.text();
+      const content = completeElement(visibleSnapshotHtml(html), 'id=["\']content["\']');
+      return content !== null && completeElement(content, 'id=["\']missing["\']') !== null
+        && !extractJobPostingNodes(html).length
+        && TERMINAL_DETAIL_STATES.has(htmlToText(content).replace(/\s+/g, ' ').trim());
+    }));
+    if (!states.every(Boolean)) return null;
+  }
+  return `Pfister Refline board empty, jobs.ch profile 102113 reports zero, ${detailUrls.length} stored detail(s) terminal`;
+}
 
 // Workplace strings (as they appear verbatim in the Refline `workplace`
 // column) that the shared BFS-municipality canton lookup cannot resolve.
@@ -93,7 +175,7 @@ function pfisterLocationHints(workplace = '') {
 }
 
 const parser = createReflineParser({
-  reflineTenant: '424626',
+  reflineTenant: REFLINE_TENANT,
   companyKey: PFISTER_KEY,
   companyName: PFISTER_COMPANY_NAME,
   companyDomain: PFISTER_COMPANY_DOMAIN,
@@ -108,6 +190,7 @@ const parser = createReflineParser({
   sourceLabel: 'Möbel Pfister AG Dedicated Parser (Refline 424626)',
   locationHintsFor: pfisterLocationHints,
   companyNameMatch: isPfisterCompanyName,
+  verifyEmptyListing: verifyEmptyPfisterListing,
 });
 
 export const fetchAllPfisterJobs = parser.fetchAllJobs;
