@@ -463,12 +463,6 @@ const JOB_CANON_ALIAS_MAX_CONCURRENCY = 4;
 const JOB_CANON_ALIAS_FETCH_TIMEOUT_MS = 5_000;
 const JOB_DETAIL_RE =
   /^(?:\/(?:en|de|fr))?\/(?:cerca-lavoro|find-jobs|jobs-im|jobs-in|trouver-emploi|job-search|jobsuche|recherche-emploi)-[a-z-]+\/([^/]+)(?:\/(\d+))?\/?$/;
-const JOB_DETAIL_PREFIXES_BY_LOCALE = {
-  it: [`/${SECTION_BY_LOCALE.it.replace(/ticino$/, '')}`],
-  en: [`/en/${SECTION_BY_LOCALE.en.replace(/ticino$/, '')}`],
-  de: ['/de/jobs-in-', `${LOCALE_PREFIX.de}/${SECTION_BY_LOCALE.de}/`],
-  fr: [`/fr/${SECTION_BY_LOCALE.fr.replace(/tessin$/, '')}`],
-};
 
 function isValidJobCanonBuildId(value) {
   return typeof value === 'string' && value.length > 0 && value.length <= 20
@@ -498,8 +492,10 @@ function jobCanonV2MapUrl(buildId, bucket) {
 }
 
 function isLocaleCanonicalJobDetail(path, locale) {
-  return JOB_DETAIL_RE.test(path)
-    && (JOB_DETAIL_PREFIXES_BY_LOCALE[locale] || []).some((prefix) => path.startsWith(prefix));
+  if (!JOB_DETAIL_RE.test(path)) return false;
+  // Use the same registered section routes as the served-inventory check.
+  const owner = shardOwnerOf(path);
+  return owner.kind === 'section' && owner.loc === locale;
 }
 
 function jobCanonAliasTarget(aliasPath, locale) {
