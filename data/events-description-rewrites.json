@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-06T19:24:34.521Z",
+  "generatedAt": "2026-12-06T21:34:21.437Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -75662,6 +75662,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-06T16:29:45.395Z"
     },
+    "guidle:AV85FwM::4716a842c4d615f1cb557eb81c002b54e1ec0b5fd8281ab2d7b746ee4dcdcd1d": {
+      "id": "guidle:AV85FwM",
+      "sourceDescriptionHash": "4716a842c4d615f1cb557eb81c002b54e1ec0b5fd8281ab2d7b746ee4dcdcd1d",
+      "description": "L’attività si svolge alla biblioteca mediatica comunale di Vevey e riguarda giochi creativi e di logica. È pensata per bambini e ragazzi, che possono scoprire giochi da provare da soli o con gli amici.",
+      "descriptionByLocale": {
+        "it": "L’attività si svolge alla biblioteca mediatica comunale di Vevey e riguarda giochi creativi e di logica. È pensata per bambini e ragazzi, che possono scoprire giochi da provare da soli o con gli amici.",
+        "en": "This activity at the municipal media library in Vevey focuses on creative and puzzle games. It is intended for children, who can explore games to play on their own or with friends.",
+        "de": "In der kommunalen Mediathek von Vevey dreht sich die Veranstaltung um kreative Spiele und Knobelspiele. Sie richtet sich an Kinder, die Spiele allein oder gemeinsam mit Freunden kennenlernen und ausprobieren können.",
+        "fr": "À la bibliothèque-médiathèque municipale de Vevey, cette activité invite les enfants à découvrir des jeux faisant appel à la créativité et à la réflexion. Certains peuvent se pratiquer seul ou avec des amis."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T21:18:51.587Z"
+    },
     "guidle:Av8k7K6::267963d8a144dc4ed28ea0382dde4de9a594ae5fc47c32071d2bd7d6b18c2950": {
       "id": "guidle:Av8k7K6",
       "sourceDescriptionHash": "267963d8a144dc4ed28ea0382dde4de9a594ae5fc47c32071d2bd7d6b18c2950",
@@ -82661,6 +82675,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T08:16:57.377Z"
+    },
+    "guidle:AYmXdB6::d8cbb369dd0af8043dcc7a6d32b04af9832e6eeaf4a0f97e66da47e9f9c08ad2": {
+      "id": "guidle:AYmXdB6",
+      "sourceDescriptionHash": "d8cbb369dd0af8043dcc7a6d32b04af9832e6eeaf4a0f97e66da47e9f9c08ad2",
+      "description": "A Vevey, questo incontro per persone anziane offre un’occasione di conversazione con una bevanda e biscotti. Il personale della biblioteca presenta inoltre una selezione di libri e DVD.",
+      "descriptionByLocale": {
+        "it": "A Vevey, questo incontro per persone anziane offre un’occasione di conversazione con una bevanda e biscotti. Il personale della biblioteca presenta inoltre una selezione di libri e DVD.",
+        "en": "This gathering for older adults in Vevey combines conversation with a drink and biscuits. Library staff also introduce a selection of books and DVDs.",
+        "de": "Das Treffen für ältere Menschen in Vevey verbindet Gespräche mit einem Getränk und Keksen. Das Bibliotheksteam stellt zudem ausgewählte Bücher und DVDs vor.",
+        "fr": "À Vevey, cette rencontre pour les personnes âgées associe les échanges à une boisson et à des biscuits. L’équipe de la bibliothèque présente également un choix de livres et de DVD."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-06T21:18:00.027Z"
     },
     "guidle:AynWwgx::1bc4d925b60801c80432c1e3ec871d40e161d552e6295feacc853476afd75fd2": {
       "id": "guidle:AynWwgx",
@@ -221976,8 +222004,8 @@
       "id": "guidle:AABLJ7a",
       "sourceDescriptionHash": "ddbf1ec8980ab5494460223f9056e3649c0b66104a2ad2d17feab6ca448c8834",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:26:24.893Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:20:43.670Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222120,8 +222148,8 @@
       "id": "guidle:ACB7s98",
       "sourceDescriptionHash": "ca968d0f5617fd26aa91ebda158e5beaaa374137ea9ab5d6e2a2925e6c595ecb",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:20:33.482Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:18:51.553Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -222731,9 +222759,9 @@
     "guidle:Aia4jJa::e1fef9fb9da00449f2f3f158513ae8bc0cc27b84ebc1b622928928b607221c93": {
       "id": "guidle:Aia4jJa",
       "sourceDescriptionHash": "e1fef9fb9da00449f2f3f158513ae8bc0cc27b84ebc1b622928928b607221c93",
-      "code": "promotional-language",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:35:19.618Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:23:34.501Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223109,9 +223137,9 @@
     "guidle:AmcMutP::291516f9645740a2c601caed63e927ef14314fa1af4c9510f71856143670bfea": {
       "id": "guidle:AmcMutP",
       "sourceDescriptionHash": "291516f9645740a2c601caed63e927ef14314fa1af4c9510f71856143670bfea",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:34:09.699Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:29:34.330Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223254,8 +223282,8 @@
       "id": "guidle:AMy2Xae",
       "sourceDescriptionHash": "34a8f15412b3a39a0d9c10cff65ed6aa2a7aaca09b8559b586c78146daf4b0fa",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:37:00.919Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:22:56.303Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224114,15 +224142,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "guidle:AV85FwM::4716a842c4d615f1cb557eb81c002b54e1ec0b5fd8281ab2d7b746ee4dcdcd1d": {
-      "id": "guidle:AV85FwM",
-      "sourceDescriptionHash": "4716a842c4d615f1cb557eb81c002b54e1ec0b5fd8281ab2d7b746ee4dcdcd1d",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:20:19.152Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "guidle:Ava1c5f::9dc9c88f4cc7d179ba039b42fb321e0459acd32ce0dd2e5c72d1110be145fcc3": {
       "id": "guidle:Ava1c5f",
       "sourceDescriptionHash": "9dc9c88f4cc7d179ba039b42fb321e0459acd32ce0dd2e5c72d1110be145fcc3",
@@ -224136,8 +224155,8 @@
       "id": "guidle:AVbLwNs",
       "sourceDescriptionHash": "af4b7adedfbfc28ab93581ef6efe8dd7b5877874001f9261d811d32da58bbaf2",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:24:29.767Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:20:02.396Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224171,9 +224190,9 @@
     "guidle:Avg1J95::7fa3040c4acba4096622e0e64a9bc76ee459a6ae3af5b84da03d4c18605d8498": {
       "id": "guidle:Avg1J95",
       "sourceDescriptionHash": "7fa3040c4acba4096622e0e64a9bc76ee459a6ae3af5b84da03d4c18605d8498",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:19:22.367Z",
+      "code": "new-number",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:17:48.681Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224316,8 +224335,8 @@
       "id": "guidle:AWMSMMA",
       "sourceDescriptionHash": "498bae2ca7a66b0e60e195ce05ef28d7ece2e64f0d4ce5b56bab4de10d17be75",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:20:12.178Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:21:37.743Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224343,8 +224362,8 @@
       "id": "guidle:AWsRaNP",
       "sourceDescriptionHash": "41378c1fd32df68e3ff8e8ff7d8976367031c254af8fcba5729976f741e6d55f",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:21:01.988Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:22:36.619Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224550,8 +224569,8 @@
       "id": "guidle:AxrRj16",
       "sourceDescriptionHash": "8b555382eaa877540537708ab5786d25166fd2b9b0918c12c9461aa675fbf51a",
       "code": "new-date-or-price",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:31:09.833Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:28:10.002Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224624,15 +224643,6 @@
       "code": "new-number",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-14T11:32:14.693Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AYmXdB6::d8cbb369dd0af8043dcc7a6d32b04af9832e6eeaf4a0f97e66da47e9f9c08ad2": {
-      "id": "guidle:AYmXdB6",
-      "sourceDescriptionHash": "d8cbb369dd0af8043dcc7a6d32b04af9832e6eeaf4a0f97e66da47e9f9c08ad2",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:19:39.566Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226899,8 +226909,8 @@
       "id": "myswitzerland:8501e638f6ae404f8e43e9ec75f8ead5",
       "sourceDescriptionHash": "da2e617243e8c0b8d5863fffe009155ed0a84288803fe9171af9858112862aa1",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:22:47.190Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:20:48.778Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229265,9 +229275,9 @@
     "tio-agenda:63676::cbcfaa126e418f2f4d016a16bbab0897e18db9c2e84e9ef45cd88b3e0193fada": {
       "id": "tio-agenda:63676",
       "sourceDescriptionHash": "cbcfaa126e418f2f4d016a16bbab0897e18db9c2e84e9ef45cd88b3e0193fada",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-06T18:21:34.683Z",
+      "code": "sentence-count",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-06T21:19:43.333Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
