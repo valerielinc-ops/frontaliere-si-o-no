@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { calculateSimulation, calculateProgressiveWorkDeduction, calculateProportionalTaxCredit, calculateNaspi, calculateSeasonalScenario, PENSION_FUND_DEDUCTION_CAP_EUR, type SeasonalScenarioInput } from '@/services/calculationService';
+import { calculateSimulation, calculateProgressiveWorkDeduction, calculateProportionalTaxCredit, calculateNaspi, calculateSeasonalScenario, calculateItalianFrontierTax, calculateSpouseDeduction, calculateEmployeeDeduction, PENSION_FUND_DEDUCTION_CAP_EUR, type SeasonalScenarioInput } from '@/services/calculationService';
 import { DEFAULT_INPUTS } from '@/constants';
 import { SimulationInputs } from '@/types';
 
@@ -512,16 +512,60 @@ describe('calculateSeasonalScenario', () => {
     expect(impliedRate8).toBeCloseTo(impliedRate12, 6);
   });
 
-  it('applies the 80% WITHIN_20KM chTaxShare to the displayed Swiss source tax, not just the IT credit basis', () => {
+  it('uses the official R tariff within 20 km and the ordinary A tariff beyond, with no further 80% factor', () => {
     // Regression for a reviewer-caught bug: swissSourceTaxCHF (net CH salary + the
-    // "Imposta alla fonte svizzera" UI card) was computed at the FULL 100% rate while
-    // only paidSourceTaxEUR (the IT tax-credit basis) applied chTaxShare — overstating
-    // the displayed Swiss withholding by 25% (100/80) for new frontalieri within 20km.
+    // "Imposta alla fonte svizzera" UI card) must follow the same tariff as the IT credit
+    // basis. Since F12 the 80% cap of the Accordo 2020 is NOT applied as a factor: tariffs
+    // R/S/T/U of the AFC already embed it. Values read from the official AFC TI 2026 file
+    // (tar26ti) at monthly CHF 4300: R0N row = 5.60%, A0N row = 7.10%.
     const within20km = calculateSeasonalScenario({ ...base, distanceZone: 'WITHIN_20KM' });
     const over20km = calculateSeasonalScenario({ ...base, distanceZone: 'OVER_20KM' });
-    expect(within20km.swissSourceTaxCHF / over20km.swissSourceTaxCHF).toBeCloseTo(0.8, 6);
-    // Concrete figures from the reviewer's default scenario (Sumirago, CHF 4300/month, 12 months).
-    expect(within20km.swissSourceTaxCHF).toBeCloseTo(2642, 0);
+    expect(within20km.swissSourceTaxCHF).toBeCloseTo(51600 * 0.056, 2);
+    expect(over20km.swissSourceTaxCHF).toBeCloseTo(51600 * 0.071, 2);
     expect(within20km.netSwissSalaryCHF).toBeGreaterThan(over20km.netSwissSalaryCHF);
+  });
+});
+
+describe('calculateItalianFrontierTax: coniuge a carico (art. 12 c. 2 TUIR) e soglia delle addizionali', () => {
+  const base = { taxableBaseEUR: 30000, paidSourceTaxEUR: 0, grossForeignIncomeEUR: 30000, addizionaleEUR: 100, maritalStatus: 'MARRIED', spouseWorks: false };
+
+  it('coniuge con 2.840,52 EUR di reddito: nessuna detrazione; con 2.840,51 EUR (limite incluso) si applica', () => {
+    expect(calculateItalianFrontierTax({ ...base, spouseAnnualIncomeEUR: 2840.52 }).spouseDeductionEUR).toBe(0);
+    const atLimit = calculateItalianFrontierTax({ ...base, spouseAnnualIncomeEUR: 2840.51 }).spouseDeductionEUR;
+    expect(atLimit).toBeGreaterThan(0);
+    expect(atLimit).toBe(calculateSpouseDeduction(30000));
+  });
+
+  it('reddito del coniuge assente e spouseWorks false: si assume 0 e la detrazione si applica', () => {
+    expect(calculateItalianFrontierTax(base).spouseDeductionEUR).toBe(calculateSpouseDeduction(30000));
+  });
+
+  it('reddito del coniuge assente e spouseWorks true: nessuna detrazione per il coniuge', () => {
+    expect(calculateItalianFrontierTax({ ...base, spouseWorks: true }).spouseDeductionEUR).toBe(0);
+  });
+
+  // IRPEF residua dopo detrazioni e crediti, ottenuta con una detrazione "extra" di calibrazione:
+  // base 20.000 -> IRPEF lorda 4.600 (23%), meno la detrazione di lavoro dipendente, meno `residual`.
+  const withResidual = (residual: number) => {
+    const extra = 20000 * 0.23 - calculateEmployeeDeduction(20000) - residual;
+    return calculateItalianFrontierTax({ taxableBaseEUR: 20000, paidSourceTaxEUR: 0, grossForeignIncomeEUR: 20000, addizionaleEUR: 100, maritalStatus: 'SINGLE', spouseWorks: false, extraDeductionsEUR: extra });
+  };
+
+  it('IRPEF dopo crediti 10,00 EUR (non oltre 10,33): addizionali 0', () => {
+    const r = withResidual(10);
+    expect(r.irpefDueEUR).toBeCloseTo(10, 6);
+    expect(r.addizionaleDueEUR).toBe(0);
+  });
+
+  it('IRPEF dopo crediti 10,33 EUR (non supera la soglia): addizionali 0', () => {
+    const r = withResidual(10.33);
+    expect(r.irpefDueEUR).toBeCloseTo(10.33, 6);
+    expect(r.addizionaleDueEUR).toBe(0);
+  });
+
+  it('IRPEF dopo crediti 10,34 EUR: addizionali dovute per intero', () => {
+    const r = withResidual(10.34);
+    expect(r.irpefDueEUR).toBeCloseTo(10.34, 6);
+    expect(r.addizionaleDueEUR).toBe(100);
   });
 });

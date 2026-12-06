@@ -163,21 +163,21 @@ function taxTableFaqAnswer(s: SalaryHubScenario, r: SimulationResult, locale: Lo
 
   if (locale === 'en') {
     return isNewFrontierWithin20
-      ? `Table ${table} is the ordinary Ticino withholding tax for a Swiss resident: ${ordinary} of gross pay. In this qualifying new cross-border worker scenario within 20 km, Swiss withholding is 80% of that ordinary amount: ${actual} of gross pay.`
+      ? `Table ${table} is the ordinary Ticino withholding tax for a Swiss resident: ${ordinary} of gross pay. In this qualifying new cross-border worker scenario within 20 km, Swiss withholding follows the official cross-border tariff, which already includes the 80% cap of the agreement and is therefore lower than the ordinary amount: ${actual} of gross pay.`
       : `Table ${table} is the ordinary Ticino withholding tax for a Swiss resident: ${ordinary} of gross pay. Swiss source withholding in this ${s.frontierType === 'OLD' ? 'old cross-border worker' : 'over-20-km'} scenario is ${actual} of gross pay.`;
   }
   if (locale === 'de') {
     return isNewFrontierWithin20
-      ? `Tabelle ${table} bezeichnet die ordentliche Tessiner Quellensteuer für Einwohner der Schweiz: ${ordinary} des Bruttolohns. In diesem qualifizierten Szenario für neue Grenzgänger innerhalb von 20 km beträgt die Schweizer Quellensteuer 80 % dieses ordentlichen Betrags: ${actual} des Bruttolohns.`
+      ? `Tabelle ${table} bezeichnet die ordentliche Tessiner Quellensteuer für Einwohner der Schweiz: ${ordinary} des Bruttolohns. In diesem qualifizierten Szenario für neue Grenzgänger innerhalb von 20 km richtet sich die Schweizer Quellensteuer nach dem offiziellen Grenzgängertarif, der die 80 %-Obergrenze des Abkommens bereits enthält und daher unter dem ordentlichen Betrag liegt: ${actual} des Bruttolohns.`
       : `Tabelle ${table} bezeichnet die ordentliche Tessiner Quellensteuer für Einwohner der Schweiz: ${ordinary} des Bruttolohns. Die Schweizer Quellensteuer in diesem Szenario (${s.frontierType === 'OLD' ? 'alter Grenzgänger' : 'über 20 km'}) beträgt ${actual} des Bruttolohns.`;
   }
   if (locale === 'fr') {
     return isNewFrontierWithin20
-      ? `Le barème ${table} désigne l'impôt ordinaire à la source tessinois pour un résident suisse : ${ordinary} du salaire brut. Dans ce scénario admissible de nouveau frontalier à moins de 20 km, le prélèvement suisse représente 80 % de ce montant ordinaire : ${actual} du salaire brut.`
+      ? `Le barème ${table} désigne l'impôt ordinaire à la source tessinois pour un résident suisse : ${ordinary} du salaire brut. Dans ce scénario admissible de nouveau frontalier à moins de 20 km, le prélèvement suisse suit le barème officiel des frontaliers, qui intègre déjà le plafond de 80 % de l'accord et reste donc inférieur au montant ordinaire : ${actual} du salaire brut.`
       : `Le barème ${table} désigne l'impôt ordinaire à la source tessinois pour un résident suisse : ${ordinary} du salaire brut. Le prélèvement suisse dans ce scénario (${s.frontierType === 'OLD' ? 'ancien frontalier' : 'au-delà de 20 km'}) est de ${actual} du salaire brut.`;
   }
   return isNewFrontierWithin20
-    ? `La tabella ${table} indica l'imposta ordinaria alla fonte ticinese per un residente in Svizzera: ${ordinary} del lordo. In questo scenario qualificato di nuovo frontaliere entro 20 km, il prelievo svizzero è l'80% dell'importo ordinario: ${actual} del lordo.`
+    ? `La tabella ${table} indica l'imposta ordinaria alla fonte ticinese per un residente in Svizzera: ${ordinary} del lordo. In questo scenario qualificato di nuovo frontaliere entro 20 km, il prelievo svizzero segue la tariffa ufficiale dei frontalieri, che include già il tetto dell'80% dell'Accordo ed è quindi inferiore all'importo ordinario: ${actual} del lordo.`
     : `La tabella ${table} indica l'imposta ordinaria alla fonte ticinese per un residente in Svizzera: ${ordinary} del lordo. Il prelievo svizzero in questo scenario (${s.frontierType === 'OLD' ? 'vecchio frontaliere' : 'oltre 20 km'}) è ${actual} del lordo.`;
 }
 
@@ -227,12 +227,17 @@ const IT: Labels = {
     return `${ch} L'Italia tassa il reddito con una franchigia di €10.000, se ne ricorrono i requisiti, e riconosce un credito per l'imposta svizzera entro la quota di IRPEF proporzionale al reddito estero. Il saldo IRPEF netto è di circa EUR ${fmtEUR(r.itResident.details.irpefDetails?.finalNetTaxEUR ?? 0)}.`;
   },
   familyExplain: (s, r) => {
+    // Cifre dal motore: l'imposta alla fonte usa la tariffa ufficiale AFC (il numero
+    // di figli e' nel codice tariffa, nessuna riduzione fissa per figlio); l'assegno
+    // familiare e' quello ticinese; la detrazione IRPEF per figli spetta solo da 21 a
+    // 29 anni, quella per il coniuge a carico dipende dal reddito (fino a 690 EUR).
+    const perChild = s.children > 0 ? fmtCHF(r.chResident.familyAllowance / s.children) : '0';
     if (s.maritalStatus === 'MARRIED' && s.children > 0)
-      return `Essendo sposato/a con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, si applica la tabella fiscale ${r.chResident.details.source?.includes('B') ? 'B' : 'C'} con una riduzione dell'aliquota di ${(0.025 * s.children * 100).toFixed(1)} punti percentuali per i figli. Gli assegni familiari svizzeri ammontano a CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${fmtCHF(3000)} per figlio). In Italia, le detrazioni per figli a carico sono di EUR ${fmtEUR(950 * s.children)} più EUR 690 per coniuge a carico.`;
+      return `Essendo sposato/a con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, l'imposta alla fonte si legge nella tariffa ufficiale ${r.chResident.details.source?.includes('B') ? 'B' : 'C'} per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}, che include già l'effetto dei figli. Gli assegni familiari svizzeri ammontano a CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni; per il coniuge a carico la detrazione è fino a EUR 690, in base al reddito.`;
     if (s.children > 0)
-      return `Con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'} a carico, si applica la tabella H (genitore solo con figli) con aliquota ridotta. Gli assegni familiari svizzeri sono di CHF ${fmtCHF(r.chResident.familyAllowance)}/anno. In Italia sono previste detrazioni di EUR ${fmtEUR(950 * s.children)} per figli a carico.`;
+      return `Con ${s.children} ${s.children === 1 ? 'figlio' : 'figli'} a carico, l'imposta alla fonte si legge nella tariffa ufficiale H (genitore solo con figli) per ${s.children} ${s.children === 1 ? 'figlio' : 'figli'}. Gli assegni familiari svizzeri sono di CHF ${fmtCHF(r.chResident.familyAllowance)}/anno (CHF ${perChild} per figlio): sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF. In Italia la detrazione per figli di EUR 950 spetta solo per i figli da 21 a 29 anni, quindi non per i minorenni.`;
     if (s.maritalStatus === 'MARRIED')
-      return `Come persona sposata senza figli, si applica la tabella B (coniuge non lavoratore) che offre un'aliquota più bassa rispetto alla tabella A dei single. In Italia, la detrazione per coniuge a carico è di EUR 690.`;
+      return `Come persona sposata senza figli, si applica la tabella B (coniuge non lavoratore) che offre un'aliquota più bassa rispetto alla tabella A dei single. In Italia, la detrazione per coniuge a carico è fino a EUR 690, in base al reddito.`;
     return `Come persona single senza figli, si applica la tabella A dell'imposta alla fonte, la più standard. Non sono previsti assegni familiari né detrazioni per carichi di famiglia.`;
   },
   distanceExplain: (s, _r) => {

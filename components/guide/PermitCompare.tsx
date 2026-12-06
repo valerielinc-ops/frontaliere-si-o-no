@@ -11,7 +11,8 @@ import { Analytics } from '@/services/analytics';
 import { MUNICIPALITIES, type Municipality } from '@/data/municipalities';
 import { Users, TrendingUp, TrendingDown, Minus, AlertTriangle, Download, Info, Sparkles, CheckSquare, ExternalLink, FileText } from 'lucide-react';
 import { useExchangeRate } from '@/services/exchangeRateService';
-import { calculateProgressiveWorkDeduction, calculateProportionalTaxCredit, calculateIrpefGross, getTicinoTaxRate, NEW_FRONTIER_WITHIN_20KM_CH_SHARE } from '@/services/calculationService';
+import { calculateEmployeeDeduction, calculateProportionalTaxCredit, calculateIrpefGross, getTicinoTaxRate } from '@/services/calculationService';
+import { lppCoordinatedSalaryCHF } from '@/services/pensionParameters';
 import { DEFAULT_EXCHANGE_RATE, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 
@@ -40,8 +41,10 @@ const AVS = 0.053;
 const AD = 0.011;
 const AINF = 0.007;
 const IJM = 0.008;
-const LPP_AVG = 0.06; // average across ages for simplified comparison
-const SOCIAL_TOTAL = AVS + AD + AINF + IJM + LPP_AVG;
+const LPP_AVG = 0.06; // average employee rate across ages (3,5-9%), for simplified comparison
+// LPP sul salario coordinato (minimo legale), come il motore principale; AVS/AD/LAINF/IGM sul lordo.
+const socialContributionsCHF = (grossCHF: number): number =>
+ grossCHF * (AVS + AD + AINF + IJM) + lppCoordinatedSalaryCHF(grossCHF) * LPP_AVG;
 
 // Ticino withholding tax — single source of truth: `getTicinoTaxRate` in
 // `@/services/calculationService`.
@@ -61,8 +64,10 @@ const SOCIAL_TOTAL = AVS + AD + AINF + IJM + LPP_AVG;
 // The G/B comparison is deliberately simplified: barème A for permit G (single),
 // barème B for permit B (married, spouse not working), no children. Those are the
 // arguments below — they are the simplification, not a duplicated table.
-export const getPermitGSwissTaxRate = (grossCHF: number): number =>
- getTicinoTaxRate(grossCHF, 'SINGLE', 0, false).rate;
+// `newFrontierWithin20km`: tariffa R (gia' all'80% dell'ordinaria, Accordo 2020
+// art. 3) al posto di A; nessun fattore 0,8 da applicare in piu'.
+export const getPermitGSwissTaxRate = (grossCHF: number, newFrontierWithin20km: boolean = false): number =>
+ getTicinoTaxRate(grossCHF, 'SINGLE', 0, false, newFrontierWithin20km).rate;
 export const getPermitBSwissTaxRate = (grossCHF: number): number =>
  getTicinoTaxRate(grossCHF, 'MARRIED', 0, false).rate;
 
@@ -122,11 +127,10 @@ function buildTemplateContent(
 
 function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_CITIES[0], EXCHANGE_RATE: number = DEFAULT_EXCHANGE_RATE, gType: GPermitType = 'new_beyond_20km'): ComparisonResult {
  // ── Permit G (frontaliere) ──
- const socialG = grossCHF * SOCIAL_TOTAL;
- const swissTaxRateG = getPermitGSwissTaxRate(grossCHF); // single barème A for simplicity
- // NEW within 20km: CH retains only 80% of withholding; others: 100%
- const chTaxShare = gType === 'new_within_20km' ? NEW_FRONTIER_WITHIN_20KM_CH_SHARE : 1.0;
- const swissTaxG = grossCHF * swissTaxRateG * chTaxShare;
+ const socialG = socialContributionsCHF(grossCHF);
+ // single barème A for simplicity; NEW within 20km: tariffa R (80% incorporato), others: A al 100%
+ const swissTaxRateG = getPermitGSwissTaxRate(grossCHF, gType === 'new_within_20km');
+ const swissTaxG = grossCHF * swissTaxRateG;
  
  // Italian taxes depend on permit type
  const grossEUR = grossCHF * EXCHANGE_RATE;
@@ -141,7 +145,7 @@ function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_C
  const franchigia = FRANCHIGIA_NUOVI_FRONTALIERI;
  const taxableIT = Math.max(0, grossEUR - socialEUR - franchigia);
  const irpefGross = calculateIrpefGross(taxableIT);
- const detrazioni = calculateProgressiveWorkDeduction(taxableIT);
+ const detrazioni = calculateEmployeeDeduction(taxableIT);
  const addRegionale = taxableIT * 0.0173; // Lombardia
  const addComunale = taxableIT * (muni.irpefAddizionale / 100);
  const irpefLiability = Math.max(0, irpefGross + addRegionale + addComunale - detrazioni);
@@ -160,7 +164,7 @@ function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_C
  const netG = grossEUR - totalCostsG;
 
  // ── Permit B (resident in CH) ──
- const socialB = grossCHF * SOCIAL_TOTAL;
+ const socialB = socialContributionsCHF(grossCHF);
  const swissTaxRateB = getPermitBSwissTaxRate(grossCHF); // married barème B for more favorable comparison
  const swissTaxB = grossCHF * swissTaxRateB;
  // No Italian taxes for Permit B residents
@@ -215,9 +219,8 @@ function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_C
 // Simplified net calculation for breakeven search
 function compare_simple_net(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_CITIES[0], EXCHANGE_RATE: number = DEFAULT_EXCHANGE_RATE, gType: GPermitType = 'new_beyond_20km') {
  const grossEUR = grossCHF * EXCHANGE_RATE;
- const socialG = grossCHF * SOCIAL_TOTAL;
- const chTaxShare = gType === 'new_within_20km' ? NEW_FRONTIER_WITHIN_20KM_CH_SHARE : 1.0;
- const swissTaxG = grossCHF * getPermitGSwissTaxRate(grossCHF) * chTaxShare;
+ const socialG = socialContributionsCHF(grossCHF);
+ const swissTaxG = grossCHF * getPermitGSwissTaxRate(grossCHF, gType === 'new_within_20km');
 
  let italianTax = 0;
  if (gType !== 'old') {
@@ -231,7 +234,7 @@ function compare_simple_net(grossCHF: number, muni: Municipality, swissCity: typ
  const totalCostsG = socialG * EXCHANGE_RATE + swissTaxG * EXCHANGE_RATE + italianTax + muni.avgRentMonthly * 12 + 350 * 12 + muni.distanceKm * 2 * 220 * 0.15 + 200 * 12;
  const netG = grossEUR - totalCostsG;
 
- const socialB = grossCHF * SOCIAL_TOTAL;
+ const socialB = socialContributionsCHF(grossCHF);
  const swissTaxB = grossCHF * getPermitBSwissTaxRate(grossCHF);
  const totalCostsBCHF = socialB + swissTaxB + swissCity.rentCHF * 12 + 600 * 12 + 100 * 12 + swissCity.healthCHF * 12;
  const netB = (grossCHF - totalCostsBCHF) * EXCHANGE_RATE;

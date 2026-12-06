@@ -931,6 +931,10 @@ export default defineConfig(({ mode, command }) => {
  // public URL. Still a standalone chunk either way — it is dynamic-only, imported
  // by seoService just for `blog-*` keys.
  if (id === RESOLVED_SEO_BLOG_SHARD_INDEX_ID) return 'seo-blog-shard-index';
+ // Official AFC withholding tariff (~136 KB raw, ~37 KB gzip): only reached from
+ // calculationService and the calculators, never from the entry graph. A named
+ // lazy chunk keeps it out of every chunk that merely shares the engine.
+ if (id.includes('/data/withholding-tax/')) return 'withholding-tariff-ti';
  // Vendor chunks for node_modules
  if (id.includes('node_modules')) {
  // Keep React core separate so it's not pulled into vendor-charts by recharts
