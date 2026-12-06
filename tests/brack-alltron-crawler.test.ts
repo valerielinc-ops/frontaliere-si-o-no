@@ -197,6 +197,8 @@ describe('Brack.Alltron official board and Recruitee snapshot', () => {
     const invalid = { ...fresh, id: 'brack-alltron-recruitee-0' };
     expect(brackAlltronMatchKey(legacy)).toBe(mergeJobIdentity(legacy));
     expect(brackAlltronMatchKey(invalid)).toBe(mergeJobIdentity(invalid));
+    const unsafe = { ...fresh, id: 'brack-alltron-recruitee-9007199254740993' };
+    expect(brackAlltronMatchKey(unsafe)).toBe(mergeJobIdentity(unsafe));
     expect(brackAlltronMatchKey(legacy)).not.toBe(brackAlltronMatchKey(fresh));
   });
 

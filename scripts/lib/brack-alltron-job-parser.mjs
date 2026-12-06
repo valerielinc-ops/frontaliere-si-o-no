@@ -57,7 +57,8 @@ export function isBrackAlltronJob(job) {
 export function brackAlltronMatchKey(job) {
   // The numeric offer ID survives a Recruitee URL slug change. Its namespace
   // is distinct from old Prospective IDs (no source-provided crosswalk).
-  return detailPath(job?.url) && /^brack-alltron-recruitee-[1-9]\d*$/.test(job?.id)
+  const nativeId = /^brack-alltron-recruitee-([1-9]\d*)$/.exec(job?.id || '');
+  return detailPath(job?.url) && nativeId && Number.isSafeInteger(Number(nativeId[1]))
     ? job.id
     : mergeJobIdentity(job);
 }
