@@ -1,6 +1,6 @@
 {
   "crawlerKey": "postfinance",
-  "assembledAt": "2026-12-05T22:20:33.421Z",
+  "assembledAt": "2026-12-06T14:46:39.684Z",
   "runId": "47572469125",
   "jobs": [
     {
@@ -376,9 +376,9 @@
         "de": "Senior Finanzplaner:in - Region Mittelland & Nordwestschweiz",
         "fr": "Planificateur financier senior - Région du Plateau central et du nord-ouest de la Suisse"
       },
-      "slug": "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-mittelland",
+      "slug": "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-bern",
       "slugByLocale": {
-        "it": "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-mittelland",
+        "it": "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-bern",
         "en": "senior-financial-planner-central-plateau-northwestern-switzerland-region-postfinance-mittelland",
         "de": "senior-finanzplaner-in-region-mittelland-nordwestschweiz-postfinance",
         "fr": "planificateur-financier-senior-region-du-plateau-central-et-du-nord-ouest-de-la-suisse-postfinance-mittelland"
@@ -406,11 +406,13 @@
       },
       "id": "postfinance-8139152079f3",
       "previousSlugs": [
-        "senior-finanzplaner-in-region-mittelland-nordwestschweiz-postfinance"
+        "senior-finanzplaner-in-region-mittelland-nordwestschweiz-postfinance",
+        "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-mittelland"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "senior-finanzplaner-in-region-mittelland-nordwestschweiz-postfinance"
+          "senior-finanzplaner-in-region-mittelland-nordwestschweiz-postfinance",
+          "pianificatore-finanziario-senior-regione-dell-altopiano-centrale-e-della-svizzera-nordoccidentale-postfinance-mittelland"
         ],
         "en": [
           "senior-finanzplaner-in-region-mittelland-nordwestschweiz-postfinance"
@@ -463,9 +465,9 @@
         "de": "Senior Finanzplaner:in - Region Romandie",
         "fr": "Planificateur financier senior - Région Romandie"
       },
-      "slug": "pianificatore-finanziario-senior-regione-romandie-postfinance-westschweiz",
+      "slug": "pianificatore-finanziario-senior-regione-romandie-postfinance-lausanne",
       "slugByLocale": {
-        "it": "pianificatore-finanziario-senior-regione-romandie-postfinance-westschweiz",
+        "it": "pianificatore-finanziario-senior-regione-romandie-postfinance-lausanne",
         "en": "senior-financial-planner-romandie-region-postfinance-westschweiz",
         "de": "senior-finanzplaner-in-region-romandie-postfinance",
         "fr": "planificateur-financier-senior-region-romandie-postfinance-westschweiz"
@@ -495,11 +497,13 @@
       "previousSlugs": [
         "senior-finanzplaner-in-region-romandie-postfinance",
         "senior-financial-planner-romandie-region-postfinance-lausanne",
-        "planificateur-financier-senior-region-romandie-postfinance-lausanne"
+        "planificateur-financier-senior-region-romandie-postfinance-lausanne",
+        "pianificatore-finanziario-senior-regione-romandie-postfinance-westschweiz"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "senior-finanzplaner-in-region-romandie-postfinance"
+          "senior-finanzplaner-in-region-romandie-postfinance",
+          "pianificatore-finanziario-senior-regione-romandie-postfinance-westschweiz"
         ],
         "en": [
           "senior-finanzplaner-in-region-romandie-postfinance",
@@ -558,7 +562,7 @@
       "slugByLocale": {
         "it": "proprietario-dell-architettura-m-f-d-postfinance-bern",
         "en": "architecture-owner-m-f-d-postfinance-bern",
-        "de": "architecture-owner-w-m-d-postfinance",
+        "de": "architecture-owner-w-m-d-postfinance-bern",
         "fr": "proprietaire-de-l-architecture-h-f-d-postfinance-bern"
       },
       "sourceLang": "de",
@@ -594,6 +598,9 @@
           "architecture-owner-w-m-d-postfinance"
         ],
         "fr": [
+          "architecture-owner-w-m-d-postfinance"
+        ],
+        "de": [
           "architecture-owner-w-m-d-postfinance"
         ]
       },
@@ -698,7 +705,8 @@
       "addressRegion": "GL",
       "streetAddress": "Niederurnen",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.postfinance.ch/job/Software-Engineer-Digital-Assets-%28wmd%29/75024-de_DE",
@@ -1396,7 +1404,8 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.postfinance.ch/job/AI-Engineer-Chat-und-Voicebot/74762-de_DE",
@@ -2193,7 +2202,7 @@
       "slugByLocale": {
         "it": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
         "en": "corporate-account-manager-postfinance-zurich-oerlikon",
-        "de": "accountmanager-in-firmenkunden-postfinance",
+        "de": "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon",
         "fr": "gestionnaire-de-comptes-clients-entreprises-postfinance-zurich-oerlikon"
       },
       "sourceLang": "de",
@@ -2230,6 +2239,9 @@
         ],
         "fr": [
           "accountmanager-in-firmenkunden-postfinance"
+        ],
+        "de": [
+          "accountmanager-in-firmenkunden-postfinance"
         ]
       },
       "firstSeenAt": "2026-12-03T21:40:53.772Z",
@@ -2252,7 +2264,8 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich-Oerlikon",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.postfinance.ch/job/Kundenberaterin-PostFinance-Corner/75011-de_DE",

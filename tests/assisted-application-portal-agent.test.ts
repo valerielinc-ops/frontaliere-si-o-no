@@ -133,13 +133,25 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
     ]);
   });
 
-  it('follows a popup page, preserves its tab index, and returns the strict account outcome', async () => {
+  it.each([true, false])('waits for the popup to leave about:blank#resume (navigates: %s)', async (navigates) => {
     const listeners = new Map<string, Set<(value: any) => void>>();
+    let popupUrl = 'about:blank#resume';
+    const blankReads: string[] = [];
+    const readPopup = (value: string) => {
+      if (popupUrl === 'about:blank#resume') blankReads.push(value);
+      return value;
+    };
     const popup = {
-      url: () => 'https://careers.example.test/login',
-      title: async () => 'Sign in',
+      url: () => popupUrl,
+      waitForURL: vi.fn(async (predicate: (url: URL) => boolean) => {
+        expect(predicate(new URL(popupUrl))).toBe(false);
+        const destination = new URL('https://careers.example.test/login');
+        expect(predicate(destination)).toBe(true);
+        if (navigates) popupUrl = destination.href;
+      }),
+      title: async () => readPopup('Sign in'),
       content: async () => '<h1>Sign in</h1>',
-      ariaSnapshot: async () => '- heading "Sign in" [level=1] [ref=e2]',
+      ariaSnapshot: async () => readPopup('- heading "Sign in" [level=1] [ref=e2]'),
       waitForTimeout: async () => {},
       isClosed: () => false,
       evaluate: async () => false,
@@ -178,7 +190,11 @@ describe('portal agentic fallback (career-ops: snapshot with refs)', () => {
         ? turn('ACCOUNT_STEP')
         : turn('ACT', [act({ ref: 'e1', action: 'click', value: 'Apply' })]),
     });
-    expect(result).toMatchObject({ status: 'ACCOUNT_STEP', calls: 2 });
+    expect(result).toMatchObject(navigates
+      ? { status: 'ACCOUNT_STEP', calls: 2, enteredApplicationEntryUrl: 'https://careers.example.test/login' }
+      : { status: 'PARKED', reason: 'PARKED: snapshot_unavailable', calls: 1, enteredApplicationEntryUrl: '' });
+    expect(popup.waitForURL).toHaveBeenCalledOnce();
+    expect(blankReads).toEqual([]);
     expect(result.page).toBe(popup);
     expect(result.evidence.rounds[0].actions[0]).toMatchObject({ action: 'click', ok: true });
   });

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "medimeo",
-  "assembledAt": "2026-12-05T21:36:58.877Z",
+  "assembledAt": "2026-12-06T14:41:18.753Z",
   "runId": "47570539682",
   "jobs": [
     {
@@ -337,7 +337,7 @@
       "slugByLocale": {
         "it": "medico-senior-anestesia-medico-senior-50-100-ampia-area-di-responsabilita-direttamente-sul-lago-di-zurigo-medimeo-ag",
         "en": "senior-physician-senior-physician-anesthesia-50-100-broad-area-of-responsibility-directly-on-lake-zurich-medimeo-ag",
-        "de": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region",
+        "de": "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-medimeo-ag-zurich",
         "fr": "anesthesie-medecin-senior-medecin-senior-50-100-vaste-zone-de-responsabilite-directement-sur-le-lac-zurich-medimeo-ag"
       },
       "company": "Medimeo AG",
@@ -391,6 +391,9 @@
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
         ],
         "fr": [
+          "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
+        ],
+        "de": [
           "oberarztin-oberarzt-anasthesie-50-100-breites-aufgabengebiet-direkt-am-zurichsee-region"
         ]
       },
@@ -586,7 +589,7 @@
       "slugByLocale": {
         "it": "medico-capoclinica-medica-capoclinica-del-pronto-soccorso-interdisciplinare-medimeo-ag-region-bern-berner-oberland",
         "en": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
-        "de": "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
+        "de": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern",
         "fr": "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
       },
       "company": "Medimeo AG",
@@ -637,6 +640,9 @@
         "it": [
           "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental",
           "oberarzt-oberarztin-interdisziplinarer-notfall-medimeo-ag-bern"
+        ],
+        "de": [
+          "oberarzt-oberarztin-interdisziplinarer-notfall-region-bern-berner-oberland-emmental"
         ]
       },
       "firstSeenAt": "2026-11-02T21:30:50.722Z",
@@ -920,7 +926,8 @@
       "validThrough": "2027-03-02T09:19:24.362Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:36:21.272Z"
+      "crawlerMissAt": "2026-12-05T21:36:21.272Z",
+      "needsRetranslation": true
     },
     {
       "id": "medimeo-e7e348b03365",

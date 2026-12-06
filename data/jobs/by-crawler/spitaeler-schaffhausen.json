@@ -1,6 +1,6 @@
 {
   "crawlerKey": "spitaeler-schaffhausen",
-  "assembledAt": "2026-12-05T22:13:09.128Z",
+  "assembledAt": "2026-12-06T14:51:27.250Z",
   "runId": "47572078650",
   "jobs": [
     {
@@ -663,7 +663,7 @@
       "slugByLocale": {
         "it": "pneumologia-del-medico-senior-spitaler-schaffhausen-schaffhausen",
         "en": "senior-physician-pneumology-spitaler-schaffhausen-schaffhausen",
-        "de": "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen",
+        "de": "oberarzt-oberarztin-pneumologie-spitaler-schaffhausen-schaffhausen",
         "fr": "pneumologie-chez-le-medecin-principal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -721,6 +721,9 @@
         ],
         "fr": [
           "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "oberarzt-oberarztin-pneumologie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:55.323Z",
@@ -747,7 +750,7 @@
       "slugByLocale": {
         "it": "medico-senior-pediatrico-spitaler-schaffhausen-schaffhausen-4f724909da",
         "en": "senior-physician-pediatrics-spitaler-schaffhausen-schaffhausen",
-        "de": "oberarzt-oberarztin-padiatrie-spitaeler-schaffhausen-schaffhausen",
+        "de": "oberarzt-oberarztin-padiatrie-spitaler-schaffhausen-schaffhausen",
         "fr": "medecin-principal-pediatre-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -834,6 +837,9 @@
           "medico-senior-medico-senior-psichiatria-dell-eta-vecchia-spitaler-schaffhausen-schaffhausen",
           "senior-physician-senior-physician-old-age-psychiatry-spitaler-schaffhausen-schaffhausen",
           "medecin-superieur-medecin-superieur-psychiatrie-de-la-vieillesse-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "oberarzt-oberarztin-padiatrie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-10T23:22:10.655Z",
@@ -852,7 +858,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T22:12:38.663Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-6a3db6f06050",
@@ -944,7 +951,7 @@
       "slugByLocale": {
         "it": "tirocinante-tirocinante-ospedale-cantonale-spitaler-schaffhausen-schaffhausen-9ded39954b",
         "en": "intern-intern-at-cantonal-hospital-spitaler-schaffhausen-schaffhausen",
-        "de": "praktikantin-praktikant-kantonsspital-spitaeler-schaffhausen-schaffhausen",
+        "de": "praktikantin-praktikant-kantonsspital-spitaler-schaffhausen-schaffhausen",
         "fr": "stagiaire-stagiaire-hopital-cantonal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1002,7 +1009,7 @@
           "praktikantin-praktikant-kantonsspital-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "praktikantin-praktikant-kantonsspital-spitaler-schaffhausen-schaffhausen"
+          "praktikantin-praktikant-kantonsspital-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.643Z",
@@ -1029,7 +1036,7 @@
       "slugByLocale": {
         "it": "assistente-volontario-in-medicina-spitaler-schaffhausen-schaffhausen-60851e006d",
         "en": "civil-service-medical-assistant-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-assistenzarzt-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-assistenzarzt-spitaler-schaffhausen-schaffhausen",
         "fr": "assistant-civil-de-sante-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1108,7 +1115,7 @@
           "zivildienstleistender-assistenzarzt-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "zivildienstleistender-assistenzarzt-spitaler-schaffhausen-schaffhausen"
+          "zivildienstleistender-assistenzarzt-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.651Z",
@@ -1135,7 +1142,7 @@
       "slugByLocale": {
         "it": "guardia-di-sicurezza-oraria-spitaler-schaffhausen-schaffhausen-4a5f2d635e",
         "en": "hourly-security-guard-spitaler-schaffhausen-schaffhausen",
-        "de": "sitzwache-im-stundenlohn-spitaeler-schaffhausen-schaffhausen",
+        "de": "sitzwache-im-stundenlohn-spitaler-schaffhausen-schaffhausen",
         "fr": "agent-de-securite-a-l-heure-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1193,7 +1200,7 @@
           "sitzwache-im-stundenlohn-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "sitzwache-im-stundenlohn-spitaler-schaffhausen-schaffhausen"
+          "sitzwache-im-stundenlohn-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.644Z",
@@ -1220,7 +1227,7 @@
       "slugByLocale": {
         "it": "volontario-di-servizio-civile-magazzino-centrale-e-trasporto-pazienti-spitaler-schaffhausen-schaffhausen-7db9b258c9",
         "en": "civil-service-volunteer-central-warehouse-and-patient-transport-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-zentrallager-und-patiententransport-spitaeler-schaffhausen",
+        "de": "zivildienstleistender-zentrallager-und-patiententransport-spitaler-schaffhausen-schaffhausen",
         "fr": "benevole-service-civil-entrepot-central-et-transport-patient-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1296,7 +1303,7 @@
           "zivildienstleistender-zentrallager-und-patiententransport-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "zivildienstleistender-zentrallager-und-patiententransport-spitaler-schaffhausen-schaffhausen"
+          "zivildienstleistender-zentrallager-und-patiententransport-spitaeler-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.650Z",
@@ -1427,7 +1434,7 @@
       "slugByLocale": {
         "it": "fornitore-di-servizi-civili-di-servizio-tecnico-spitaler-schaffhausen-schaffhausen-8ac1adb822",
         "en": "civil-service-provider-of-technical-service-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-technischer-dienst-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-technischer-dienst-spitaler-schaffhausen-schaffhausen",
         "fr": "fournisseur-de-services-techniques-de-la-fonction-publique-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1483,6 +1490,9 @@
           "zivildienstleistender-technischer-dienst-spitaeler-schaffhausen-schaffhausen",
           "fornitore-di-servizi-civili-di-servizio-tecnico-spitaler-schaffhausen-schaffhausen",
           "zivildienstleistender-technischer-dienst-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "zivildienstleistender-technischer-dienst-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-21T13:18:10.840Z",
@@ -1509,7 +1519,7 @@
       "slugByLocale": {
         "it": "addetto-al-servizio-civile-cucina-ospedale-cantonale-spitaler-schaffhausen-schaffhausen-f7e59e2266",
         "en": "civilian-service-worker-kitchen-canton-hospital-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-kuche-kantonsspital-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-kuche-kantonsspital-spitaler-schaffhausen-schaffhausen",
         "fr": "employe-du-service-civil-cuisine-hopital-cantonal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1588,7 +1598,7 @@
           "zivildienstleistender-kuche-kantonsspital-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "zivildienstleistender-kuche-kantonsspital-spitaler-schaffhausen-schaffhausen"
+          "zivildienstleistender-kuche-kantonsspital-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.646Z",
@@ -1615,7 +1625,7 @@
       "slugByLocale": {
         "it": "assistente-sociale-bsc-fh-spitaler-schaffhausen-schaffhausen",
         "en": "social-worker-bsc-fh-spitaler-schaffhausen-schaffhausen",
-        "de": "sozialarbeiter-in-bsc-fh-spitaeler-schaffhausen-schaffhausen",
+        "de": "sozialarbeiter-in-bsc-fh-spitaler-schaffhausen-schaffhausen",
         "fr": "travailleur-euse-social-e-bsc-fh-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1673,6 +1683,9 @@
         ],
         "fr": [
           "sozialarbeiter-in-bsc-fh-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "sozialarbeiter-in-bsc-fh-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-11-12T09:56:02.562Z",
@@ -1699,7 +1712,7 @@
       "slugByLocale": {
         "it": "addetto-al-servizio-civile-in-gastronomia-ospedale-cantonale-spitaler-schaffhausen-schaffhausen-83c7dba7bd",
         "en": "civilian-service-worker-in-catering-cantonal-hospital-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-gastronomie-kantonsspital-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-gastronomie-kantonsspital-spitaler-schaffhausen-schaffhausen",
         "fr": "employe-du-service-civil-en-restauration-hopital-cantonal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1778,7 +1791,7 @@
           "zivildienstleistender-gastronomie-kantonsspital-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "zivildienstleistender-gastronomie-kantonsspital-spitaler-schaffhausen-schaffhausen"
+          "zivildienstleistender-gastronomie-kantonsspital-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.647Z",
@@ -1805,7 +1818,7 @@
       "slugByLocale": {
         "it": "prestatore-di-servizio-civile-casa-spitaler-schaffhausen-schaffhausen-65c89f2eba",
         "en": "civil-service-worker-household-spitaler-schaffhausen-schaffhausen",
-        "de": "zivildienstleistender-hauswirtschaft-spitaeler-schaffhausen-schaffhausen",
+        "de": "zivildienstleistender-hauswirtschaft-spitaler-schaffhausen-schaffhausen",
         "fr": "travailleur-civil-du-service-domestique-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -1890,7 +1903,7 @@
           "zivildienstleistender-hauswirtschaft-spitaler-schaffhausen-schaffhausen"
         ],
         "de": [
-          "zivildienstleistender-hauswirtschaft-spitaler-schaffhausen-schaffhausen"
+          "zivildienstleistender-hauswirtschaft-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-05-19T12:21:35.645Z",
@@ -1966,20 +1979,50 @@
         "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
         "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
         "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-e2d45a92f3",
-        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen"
+        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen",
+        "specialista-sanitario-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
+        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
+        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-4dbe29575a",
+        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2",
+        "health-specialist-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
+        "specialiste-de-la-sante-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
+        "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen",
+        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-f387115caf",
+        "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-d83256",
+        "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-d83256",
+        "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen-80bf38",
+        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-b63c15967f",
+        "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-80bf38",
+        "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-80bf38"
       ],
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
           "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
           "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-e2d45a92f3",
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen"
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen",
+          "specialista-sanitario-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-4dbe29575a",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2",
+          "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-f387115caf",
+          "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen-80bf38",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-b63c15967f"
         ],
         "en": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3"
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
+          "health-specialist-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
+          "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-d83256",
+          "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-80bf38"
         ],
         "fr": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3"
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
+          "specialiste-de-la-sante-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
+          "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-d83256",
+          "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-80bf38"
         ]
       },
       "firstSeenAt": "2026-09-17T07:28:05.113Z",
@@ -1998,7 +2041,36 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-12T22:12:38.639Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "specialista-sanitario-efz-spitaler-schaffhausen-schaffhausen-74d8c7": "SH",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4": "SH",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen": "SH",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-4dbe29575a": "SH",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2": "SH",
+          "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen": "SH",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3": "SH",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-f387115caf": "SH",
+          "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen-80bf38": "SH",
+          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-b63c15967f": "SH"
+        },
+        "en": {
+          "health-specialist-efz-spitaler-schaffhausen-schaffhausen-74d8c7": "SH",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4": "SH",
+          "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-d83256": "SH",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3": "SH",
+          "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-80bf38": "SH"
+        },
+        "fr": {
+          "specialiste-de-la-sante-efz-spitaler-schaffhausen-schaffhausen-74d8c7": "SH",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4": "SH",
+          "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-d83256": "SH",
+          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3": "SH",
+          "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-80bf38": "SH"
+        }
+      }
     },
     {
       "id": "spitaeler-schaffhausen-256fddf6dd00",
@@ -2079,7 +2151,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-12T22:12:38.637Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-7245937acc6d",
@@ -2238,7 +2311,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T22:12:38.631Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-d7e16a883acd",
@@ -2326,7 +2400,7 @@
       "slugByLocale": {
         "it": "collaboratore-trice-room-service-spitaler-schaffhausen",
         "en": "mitarbeiter-in-room-service-spitaler-schaffhausen-schaffhausen",
-        "de": "mitarbeiter-in-room-service-spitaeler-schaffhausen-schaffhausen",
+        "de": "mitarbeiter-in-room-service-spitaler-schaffhausen-schaffhausen",
         "fr": "mitarbeiter-in-room-service-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2387,7 +2461,8 @@
           "mitarbeiter-in-room-service-spitaler-schaffhausen-schaffhausen-37688314"
         ],
         "de": [
-          "mitarbeiter-in-room-service-spitaeler-schaffhausen-schaffhausen-d8370733"
+          "mitarbeiter-in-room-service-spitaeler-schaffhausen-schaffhausen-d8370733",
+          "mitarbeiter-in-room-service-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
           "employe-e-du-service-en-chambre-spitaler-schaffhausen-schaffhausen"
@@ -2409,7 +2484,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T22:12:38.626Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-ba5bca1445cc",
@@ -2417,7 +2493,7 @@
       "slugByLocale": {
         "it": "dipl-infermiera-infermiera-specialista-hf-spitaler-schaffhausen-schaffhausen",
         "en": "dipl-nurse-nurse-specialist-hf-spitaler-schaffhausen-schaffhausen",
-        "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
+        "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen",
         "fr": "dipl-infirmiere-infirmiere-specialiste-hf-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2464,7 +2540,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-7c7597d3",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen-77a6bda7",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-09f7aeca",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen-badca4f1",
@@ -2544,7 +2619,8 @@
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-42ff7742",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen-9d055652",
         "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-6882033a",
-        "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen-8b6fb305"
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaler-schaffhausen-schaffhausen-8b6fb305",
+        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-7c7597d3"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2575,7 +2651,8 @@
           "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-ecfb917d"
+          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-ecfb917d",
+          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
@@ -2607,7 +2684,7 @@
       "slugByLocale": {
         "it": "responsabile-diatkuche-spitaler-schaffhausen",
         "en": "head-of-the-dietary-kitchen-spitaler-schaffhausen-schaffhausen",
-        "de": "leiter-in-diatkuche-spitaeler-schaffhausen-schaffhausen",
+        "de": "leiter-in-diatkuche-spitaler-schaffhausen-schaffhausen",
         "fr": "responsable-de-la-cuisine-dietetique-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -2664,6 +2741,9 @@
           "leiter-in-diatkuche-spitaeler-schaffhausen-schaffhausen"
         ],
         "fr": [
+          "leiter-in-diatkuche-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
           "leiter-in-diatkuche-spitaeler-schaffhausen-schaffhausen"
         ]
       },
@@ -2772,95 +2852,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "spitaeler-schaffhausen-d683b541da01",
-      "slug": "specialista-sanitario-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
-      "slugByLocale": {
-        "it": "specialista-sanitario-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
-        "en": "health-specialist-efz-spitaler-schaffhausen-schaffhausen-74d8c7",
-        "de": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen",
-        "fr": "specialiste-de-la-sante-efz-spitaler-schaffhausen-schaffhausen-74d8c7"
-      },
-      "company": "Spitäler Schaffhausen",
-      "companyKey": "spitaeler-schaffhausen",
-      "companyDomain": "spitaeler-sh.ch",
-      "title": "Fachmann/-frau Gesundheit EFZ",
-      "titleByLocale": {
-        "it": "Specialista sanitario EFZ",
-        "en": "Health Specialist EFZ",
-        "de": "Fachmann/-frau Gesundheit EFZ",
-        "fr": "Spécialiste de la santé EFZ"
-      },
-      "description": "## Das erwartet Dich\n• Ein motiviertes Team auf Augenhöhe, das sich in allen Schichten gegenseitig unterstützt und flexibel füreinander einsteht\n• Professionelle Pflege und Betreuung von Patienten in Zusammenarbeit mit dem diplomierten Pflegepersonal\n• teamorientierte und interdisziplinäre Zusammenarbeit\n• Medizinaltechnische und administrative Aufgaben\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als Fachmann/-frau Gesundheit EFZ\n• Offene und respektvolle Kommunikation mit allen Anspruchsgruppen\n• Flexibilität, Belastbarkeit und Verantwortungsbewusstsein\n• Engagement für teamorientiert und interdisziplinäre Zusammenarbeit\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n\n## 60–100% Kantonsspital Schaffhausen\nFür unsere Grossstation mit den Fachbereichen geriatrische Rehabilitation und geriatrische Akutrehabilitation mit 30 Betten suchen wir per 1. Januar 2027 oder nach Vereinbarung eine Fachperson Gesundheit EFZ.\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-      "descriptionByLocale": {
-        "it": "## Questo è ciò che vi aspetta\n• Un team motivato a livello degli occhi che si sostiene a vicenda in tutti gli strati e si alza in modo flessibile l'uno per l'altro\n• Assistenza professionale e cura dei pazienti in collaborazione con il personale di cura qualificato\n• Cooperazione coordinata e interdisciplinare\n• Attività mediche e amministrative\n\n## Questo ci porterà oltre.\n• Formazione completa come una salute professionale / femminile EFZ\n• Comunicazione aperta e rispettosa con tutti gli stakeholder\n• Flessibilità, resilienza e responsabilità\n• Impegno alla cooperazione di gruppo e interdisciplinare\nPrecauzione\nVuoi conciliare famiglia e lavoro bene? Con il nostro interno crèche direttamente sul sito dell'Ospedale cantonale, vi sosteniamo per un sano equilibrio di vita lavorativa che non solo funziona, ma anche bene.\n\n## 60–100% Ospedale cantonale Schaffhausen\nPer la nostra unità su larga scala con aree specialistiche di riabilitazione geriatrica e riabilitazione geriatrica acuta con 30 letti, stiamo cercando 1. Gennaio 2027 o su appuntamento un professionista sanitario EFZ.\nQuesto è ciò che vi aspetta\nQuesto ci porterà oltre.\nVantaggi\nAmicizia familiare\n\n## Bilancia della vita lavorativa\nLa tua vita è sfaccettata e lo capiamo. Se part-time, la condivisione di lavoro (anche in posizioni di gestione), il congedo di maternità prolungato, il congedo non retribuito o ferie aggiuntive al posto di 13. Scommessa mensile: progettiamo soluzioni flessibili con voi.\n\n## Precauzione\nPensiamo a te. Con una quota del datore di lavoro del 60% dei contributi del fondo pensione, forniamo già per il vostro futuro in modo che siete ben protetti in pensione e la vostra qualità di vita è mantenuta.\n\n## Alloggio\nSei nuovo a Schaffhausen o hai bisogno di una casa temporanea? Nessun problema. Vi forniamo camere arredate, semplici, vicino al posto di lavoro e perfetto per il vostro inizio.\n\n## Parcheggio per i dipendenti e controlli REKA\nPotete raggiungerci bene in autobus, treno o auto. Nelle immediate vicinanze dell'ospedale, numerosi parcheggi per i dipendenti sono disponibili in condizioni interessanti. Trasporto pubblico invece delle auto? Pensiamo grande e ti premiamo con i controlli Reka con fino al 20% di sconto.\n\n## Formazione\nVuoi saperne di più, essere in grado di fare di più, spostare di più? Vi offriamo una vasta gamma di opportunità di formazione interna per il vostro prossimo passo, la vostra sete di conoscenza e il vostro sviluppo personale.\n\n## Ospedali Schaffhausen come datore di lavoro\nGli ospedali di Schaffhausen includono l'Ospedale di Canton, i servizi psichiatrici, le pratiche di radiologia e cardiologia Posthof Neuhausen e la pratica Neurology Schaffhausen Center. Con oltre 1.700 dipendenti, garantiamo l'assistenza medica e infermieristica di base estesa nella regione di Schaffhausen. Ogni anno, ci occupiamo di circa 11.000 pazienti malati e 90.000 pazienti ambulanti. Siamo anche un importante centro di formazione nel Cantone.\nPagina della Carriera\nApplicare ora:",
-        "en": "## This is what awaits you\n• A motivated team at eye level that supports each other in all layers and flexibly stands up for each other\n• Professional care and care of patients in cooperation with the qualified nursing staff\n• Team-oriented and interdisciplinary cooperation\n• Medical and administrative tasks\n\n## This will take us further.\n• Completed training as a professional/female health EFZ\n• Open and respectful communication with all stakeholders\n• Flexibility, resilience and responsibility\n• Commitment to team-oriented and interdisciplinary cooperation\nPrecautionary benefit\nDo you want to reconcile family and work well? With our in-house crèche directly on the site of the Cantonal Hospital, we support you for a healthy work-life balance that not only works, but also does well.\n\n## 60–100% Cantonal Hospital Schaffhausen\nFor our large-scale unit with the specialist areas of geriatric rehabilitation and geriatric acute rehabilitation with 30 beds, we are looking for 1. January 2027 or by appointment a health professional EFZ.\nThis is what awaits you\nThis will take us further.\nBenefits\nFamily friendliness\n\n## Work-life balance\nYour life is multifaceted and we understand that. Whether part-time, job sharing (also in management positions), extended maternity leave, unpaid leave or additional holidays instead of 13. Monthly wage: We design flexible solutions with you.\n\n## Precautionary benefit\nWe think ahead with you. With an employer share of 60% of the pension fund contributions, we already provide for your future so that you are well protected in retirement and your quality of life is maintained.\n\n## Accommodation\nAre you new to Schaffhausen or need a temporary home? No problem. We provide you with furnished rooms, uncomplicated, close to the workplace and perfect for your start.\n\n## Employee parking and REKA checks\nYou can reach us well by bus, train or car. In the immediate vicinity of the hospital, numerous employee parking spaces are available at attractive conditions. Public transport instead of cars? We think great and reward you with Reka checks with up to 20% discount.\n\n## Training\nYou want to know more, be able to do more, move more? We offer you a wide range of internal training opportunities for your next step, your thirst for knowledge and your personal development.\n\n## Hospitals Schaffhausen as an employer\nThe hospitals in Schaffhausen include the Canton Hospital, the psychiatric services, the radiology and cardiology practices Posthof Neuhausen and the practice Neurology Schaffhausen Center. With more than 1,700 employees, we ensure the extended basic medical and nursing care in the Schaffhausen region. Every year, we look after approximately 11,000 inpatient and 90,000 outpatient patients. We are also an important training centre in the canton.\nThe Career Page\nApply now:",
-        "de": "## Das erwartet Dich\n• Ein motiviertes Team auf Augenhöhe, das sich in allen Schichten gegenseitig unterstützt und flexibel füreinander einsteht\n• Professionelle Pflege und Betreuung von Patienten in Zusammenarbeit mit dem diplomierten Pflegepersonal\n• teamorientierte und interdisziplinäre Zusammenarbeit\n• Medizinaltechnische und administrative Aufgaben\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als Fachmann/-frau Gesundheit EFZ\n• Offene und respektvolle Kommunikation mit allen Anspruchsgruppen\n• Flexibilität, Belastbarkeit und Verantwortungsbewusstsein\n• Engagement für teamorientiert und interdisziplinäre Zusammenarbeit\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n\n## 60–100% Kantonsspital Schaffhausen\nFür unsere Grossstation mit den Fachbereichen geriatrische Rehabilitation und geriatrische Akutrehabilitation mit 30 Betten suchen wir per 1. Januar 2027 oder nach Vereinbarung eine Fachperson Gesundheit EFZ.\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-        "fr": "## C'est ce qui vous attend\n• Une équipe motivée au niveau des yeux qui se soutient l'un l'autre dans toutes les couches et se défend avec souplesse\n• Soins professionnels et soins aux patients en coopération avec le personnel infirmier qualifié\n• Coopération axée sur les équipes et interdisciplinaire\n• Tâches médicales et administratives\n\n## Cela nous mènera plus loin.\n• Formation professionnelle/santé féminine\n• Communication ouverte et respectueuse avec toutes les parties prenantes\n• Flexibilité, résilience et responsabilité\n• Engagement en faveur de la coopération en équipe et interdisciplinaire\nPrestations de précaution\nVoulez-vous bien concilier la famille et le travail? Avec notre crèche en interne directement sur le site de l'Hôpital cantonal, nous vous soutenons pour un équilibre sain entre le travail et la vie personnelle qui fonctionne non seulement, mais aussi bien.\n\n## 60–100% Hôpital cantonal Schaffhausen\nPour notre grande unité avec les domaines spécialisés de la réhabilitation gériatrique et de la réhabilitation gériatrique aiguë avec 30 lits, nous recherchons 1. Janvier 2027 ou sur rendez-vous un professionnel de la santé EFZ.\nC'est ce qui vous attend\nCela nous mènera plus loin.\nAvantages\nAmabilité de la famille\n\n## Équilibre travail-vie privée\nVotre vie est multiforme et nous le comprenons. Qu'il s'agisse de temps partiel, de partage de l'emploi (également à des postes de direction), de congé de maternité prolongé, de congé non rémunéré ou de congés supplémentaires au lieu de 13. Salaire mensuel: Nous concevons des solutions flexibles avec vous.\n\n## Prestations de précaution\nNous pensons en avant avec vous. Avec une part patronale de 60% des cotisations de la caisse de retraite, nous fournissons déjà votre avenir afin que vous soyez bien protégé à la retraite et que votre qualité de vie soit maintenue.\n\n## Hébergement\nÊtes-vous nouveau à Schaffhausen ou besoin d'une maison temporaire? Pas de problème. Nous vous fournissons des chambres meublées, simples, à proximité du lieu de travail et parfaites pour votre départ.\n\n## Stationnement des employés et contrôles REKA\nVous pouvez bien nous rejoindre en bus, en train ou en voiture. Dans les environs immédiats de l'hôpital, de nombreuses places de stationnement sont disponibles dans des conditions attrayantes. Les transports publics au lieu des voitures ? Nous pensons grand et vous récompenser avec des chèques Reka avec jusqu'à 20% de réduction.\n\n## Formation\nTu veux en savoir plus, être capable de faire plus, bouger plus ? Nous vous offrons un large éventail de possibilités de formation interne pour votre prochaine étape, votre soif de connaissances et votre développement personnel.\n\n## Hospitals Schaffhausen en tant qu'employeur\nLes hôpitaux de Schaffhausen comprennent l'hôpital cantonal, les services psychiatriques, la radiologie et les pratiques de cardiologie Posthof Neuhausen et le centre de neurologie Schaffhausen. Avec plus de 1 700 employés, nous assurons les soins médicaux et infirmiers de base dans la région de Schaffhausen. Chaque année, nous prenons en charge environ 11 000 patients hospitalisés et 90 000 patients externes. Nous sommes également un important centre de formation dans le canton.\nPage de carrière\nAppliquer maintenant:"
-      },
-      "location": "Schaffhausen",
-      "canton": "SH",
-      "url": "https://stellen.spitaeler-sh.ch/offene-stellen/fachmann-frau-gesundheit-efz/6b38ee3b-0155-47c0-bc81-fabba6eee310",
-      "source": "Spitäler Schaffhausen Dedicated Parser (Prospective medium 1008352)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:12:38.614Z",
-      "addressLocality": "Schaffhausen",
-      "addressRegion": "SH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8200",
-      "streetAddress": "Geissbergstrasse 81",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-19",
-      "postedDate": "2026-11-19",
-      "postingDateSource": "reported",
-      "applyUrl": "https://stellen.spitaeler-sh.ch/offene-stellen/fachmann-frau-gesundheit-efz/6b38ee3b-0155-47c0-bc81-fabba6eee310",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
-        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
-        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-4dbe29575a",
-        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
-          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
-          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-4dbe29575a",
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-2"
-        ],
-        "en": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4"
-        ],
-        "fr": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4"
-        ]
-      },
-      "firstSeenAt": "2026-09-17T07:28:05.113Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:12:38.614Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "spitaeler-schaffhausen-8449227afb5d",
       "slug": "medico-a-dirigente-in-psichiatria-infantile-e-dell-adolescenza-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
@@ -2949,89 +2940,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "spitaeler-schaffhausen-c7af12ee8a68",
-      "slug": "infermiera-diplomata-infermiere-diplomato-sss-spitaler-schaffhausen-schaffhausen",
-      "slugByLocale": {
-        "it": "infermiera-diplomata-infermiere-diplomato-sss-spitaler-schaffhausen-schaffhausen",
-        "en": "diploma-nursing-professional-hf-spitaler-schaffhausen-schaffhausen",
-        "de": "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen",
-        "fr": "infirmiere-diplomee-es-infirmier-diplome-es-spitaler-schaffhausen-schaffhausen"
-      },
-      "company": "Spitäler Schaffhausen",
-      "companyKey": "spitaeler-schaffhausen",
-      "companyDomain": "spitaeler-sh.ch",
-      "title": "Dipl. Pflegefachfrau / Pflegefachmann HF",
-      "titleByLocale": {
-        "it": "Infermiera diplomata / Infermiere diplomato SSS",
-        "en": "Diploma Nursing Professional HF",
-        "de": "Dipl. Pflegefachfrau / Pflegefachmann HF",
-        "fr": "Infirmière diplômée ES / infirmier diplômé ES"
-      },
-      "description": "## Das erwartet Dich\n• Pflege und Betreuung unserer Patienten und deren Umfeld nach festgelegten Qualitätskriterien / Richtlinien / Standards\n• Planung, Steuerung und Evaluation sämtlicher Teilschritte im Pflegeprozess von Eintritt bis Austritt\n• Verantwortung für eine professionelle Kommunikation mit den Patienten und den interprofessionellen Diensten\n• Mitverantwortung für die auszubildenden \"Fachmann/-frau Gesundheit EFZ\" und \"Pflegefachmann/-frau HF\"\n• Führen eines Sektors mit einer zugeteilten Patientengruppe\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als dipl. Pflegefachperson HF/FH oder ein ausländisches Diplom mit SRK Anerkennung\n• Du hast Erfahrung in der Rehabilitation? Perfekt – diese Kompetenz ist bei uns von grossem Wert\n• Einige Jahre Berufserfahrung in der Schweiz, bezüglich Pflegeprozess, sind von Vorteil\n• Ein ausgeprägtes Verantwortungsbewusstsein\n• Flexibilität und Belastbarkeit\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n\n## 80–100% Kantonsspital Schaffhausen\nFür die Station der geriatrischen Rehabilitation und Übergangspflege mit 27 Betten suchen wir per sofort eine Diplomierte Pflegefachperson HF.\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-      "descriptionByLocale": {
-        "it": "## Questo è ciò che vi aspetta\n• Cura e cura dei nostri pazienti e del loro ambiente secondo criteri di qualità definiti / linee guida / standard\n• Pianificazione, controllo e valutazione di tutte le fasi parziali del processo di cura dall'ingresso all'uscita\n• Responsabilità per la comunicazione professionale con pazienti e servizi interprofessionali\n• Co-responsabilità per la formazione \"Fachmann /-frau Gesundheit EFZ\" e \"Farmer /-frau HF\"\n• Leader di un settore con un gruppo paziente assegnato\n\n## Questo ci porterà oltre.\n• Allenamento completato come dipl. Infermiera HF/FH o diploma straniero con riconoscimento SRK\n• Hai esperienza nella riabilitazione? Perfetto – questa competenza è di grande valore per noi\n• Alcuni anni di esperienza professionale in Svizzera, per quanto riguarda il processo di cura, sono vantaggiosi\n• Un forte senso di responsabilità\n• Flessibilità e resilienza\nPrecauzione\nVuoi conciliare famiglia e lavoro bene? Con il nostro interno crèche direttamente sul sito dell'Ospedale cantonale, vi sosteniamo per un sano equilibrio di vita lavorativa che non solo funziona, ma anche bene.\n\n## 80–100% Ospedale cantonale Schaffhausen\nPer la stazione di riabilitazione geriatrica e cura di transizione con 27 posti letto, stiamo cercando un'infermiera qualificata HF.\nQuesto è ciò che vi aspetta\nQuesto ci porterà oltre.\nVantaggi\nAmicizia familiare\n\n## Bilancia della vita lavorativa\nLa tua vita è sfaccettata e lo capiamo. Se part-time, la condivisione di lavoro (anche in posizioni di gestione), il congedo di maternità prolungato, il congedo non retribuito o ferie aggiuntive al posto di 13. Scommessa mensile: progettiamo soluzioni flessibili con voi.\n\n## Precauzione\nPensiamo a te. Con una quota del datore di lavoro del 60% dei contributi del fondo pensione, forniamo già per il vostro futuro in modo che siete ben protetti in pensione e la vostra qualità di vita è mantenuta.\n\n## Alloggio\nSei nuovo a Schaffhausen o hai bisogno di una casa temporanea? Nessun problema. Vi forniamo camere arredate, semplici, vicino al posto di lavoro e perfetto per il vostro inizio.\n\n## Parcheggio per i dipendenti e controlli REKA\nPotete raggiungerci bene in autobus, treno o auto. Nelle immediate vicinanze dell'ospedale, numerosi parcheggi per i dipendenti sono disponibili in condizioni interessanti. Trasporto pubblico invece delle auto? Pensiamo grande e ti premiamo con i controlli Reka con fino al 20% di sconto.\n\n## Formazione\nVuoi saperne di più, essere in grado di fare di più, spostare di più? Vi offriamo una vasta gamma di opportunità di formazione interna per il vostro prossimo passo, la vostra sete di conoscenza e il vostro sviluppo personale.\n\n## Ospedali Schaffhausen come datore di lavoro\nGli ospedali di Schaffhausen includono l'Ospedale di Canton, i servizi psichiatrici, le pratiche di radiologia e cardiologia Posthof Neuhausen e la pratica Neurology Schaffhausen Center. Con oltre 1.700 dipendenti, garantiamo l'assistenza medica e infermieristica di base estesa nella regione di Schaffhausen. Ogni anno, ci occupiamo di circa 11.000 pazienti malati e 90.000 pazienti ambulanti. Siamo anche un importante centro di formazione nel Cantone.\nPagina della Carriera\nApplicare ora:",
-        "en": "## This is what awaits you\n• Care and care of our patients and their environment according to defined quality criteria / guidelines / standards\n• Planning, control and evaluation of all partial steps in the care process from entry to exit\n• Responsibility for professional communication with patients and interprofessional services\n• Co-responsibility for the training \"Fachmann /-frau Gesundheit EFZ\" and \"Farmer /-frau HF\"\n• Leading a sector with an assigned patient group\n\n## This will take us further.\n• Completed training as a dipl. Nurse HF/FH or a foreign diploma with SRK recognition\n• Do you have experience in rehabilitation? Perfect – this competence is of great value to us\n• A few years of professional experience in Switzerland, regarding the care process, are beneficial\n• A strong sense of responsibility\n• Flexibility and resilience\nPrecautionary benefit\nDo you want to reconcile family and work well? With our in-house crèche directly on the site of the Cantonal Hospital, we support you for a healthy work-life balance that not only works, but also does well.\n\n## 80–100% Cantonal Hospital Schaffhausen\nFor the station of geriatric rehabilitation and transitional care with 27 beds, we are looking for a qualified nurse HF.\nThis is what awaits you\nThis will take us further.\nBenefits\nFamily friendliness\n\n## Work-life balance\nYour life is multifaceted and we understand that. Whether part-time, job sharing (also in management positions), extended maternity leave, unpaid leave or additional holidays instead of 13. Monthly wage: We design flexible solutions with you.\n\n## Precautionary benefit\nWe think ahead with you. With an employer share of 60% of the pension fund contributions, we already provide for your future so that you are well protected in retirement and your quality of life is maintained.\n\n## Accommodation\nAre you new to Schaffhausen or need a temporary home? No problem. We provide you with furnished rooms, uncomplicated, close to the workplace and perfect for your start.\n\n## Employee parking and REKA checks\nYou can reach us well by bus, train or car. In the immediate vicinity of the hospital, numerous employee parking spaces are available at attractive conditions. Public transport instead of cars? We think great and reward you with Reka checks with up to 20% discount.\n\n## Training\nYou want to know more, be able to do more, move more? We offer you a wide range of internal training opportunities for your next step, your thirst for knowledge and your personal development.\n\n## Hospitals Schaffhausen as an employer\nThe hospitals in Schaffhausen include the Canton Hospital, the psychiatric services, the radiology and cardiology practices Posthof Neuhausen and the practice Neurology Schaffhausen Center. With more than 1,700 employees, we ensure the extended basic medical and nursing care in the Schaffhausen region. Every year, we look after approximately 11,000 inpatient and 90,000 outpatient patients. We are also an important training centre in the canton.\nThe Career Page\nApply now:",
-        "de": "## Das erwartet Dich\n• Pflege und Betreuung unserer Patienten und deren Umfeld nach festgelegten Qualitätskriterien / Richtlinien / Standards\n• Planung, Steuerung und Evaluation sämtlicher Teilschritte im Pflegeprozess von Eintritt bis Austritt\n• Verantwortung für eine professionelle Kommunikation mit den Patienten und den interprofessionellen Diensten\n• Mitverantwortung für die auszubildenden \"Fachmann/-frau Gesundheit EFZ\" und \"Pflegefachmann/-frau HF\"\n• Führen eines Sektors mit einer zugeteilten Patientengruppe\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als dipl. Pflegefachperson HF/FH oder ein ausländisches Diplom mit SRK Anerkennung\n• Du hast Erfahrung in der Rehabilitation? Perfekt – diese Kompetenz ist bei uns von grossem Wert\n• Einige Jahre Berufserfahrung in der Schweiz, bezüglich Pflegeprozess, sind von Vorteil\n• Ein ausgeprägtes Verantwortungsbewusstsein\n• Flexibilität und Belastbarkeit\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n\n## 80–100% Kantonsspital Schaffhausen\nFür die Station der geriatrischen Rehabilitation und Übergangspflege mit 27 Betten suchen wir per sofort eine Diplomierte Pflegefachperson HF.\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-        "fr": "## C'est ce qui vous attend\n• Soins et soins de nos patients et de leur environnement selon des critères de qualité / lignes directrices / normes\n• Planification, contrôle et évaluation de toutes les étapes partielles du processus de soins de l'entrée à la sortie\n• Responsabilité de la communication professionnelle avec les patients et les services interprofessionnels\n• Coresponsabilité pour la formation \"Fachmann /-frau Gesundheit EFZ\" et \"Farmer /-frau HF\"\n• Diriger un secteur avec un groupe de patients assigné\n\n## Cela nous mènera plus loin.\n• Achevé la formation comme dipl. Infirmière HF/FH ou un diplôme étranger reconnu SRK\n• Avez-vous de l'expérience en réadaptation? Parfait – cette compétence est de grande valeur pour nous\n• Quelques années d'expérience professionnelle en Suisse, concernant le processus de soins, sont bénéfiques\n• Un fort sens des responsabilités\n• Flexibilité et résilience\nPrestations de précaution\nVoulez-vous bien concilier la famille et le travail? Avec notre crèche en interne directement sur le site de l'Hôpital cantonal, nous vous soutenons pour un équilibre sain entre le travail et la vie personnelle qui fonctionne non seulement, mais aussi bien.\n\n## 80–100% Hôpital cantonal Schaffhausen\nPour la station de réhabilitation gériatrique et de soins de transition avec 27 lits, nous recherchons une infirmière qualifiée HF.\nC'est ce qui vous attend\nCela nous mènera plus loin.\nAvantages\nAmabilité de la famille\n\n## Équilibre travail-vie privée\nVotre vie est multiforme et nous le comprenons. Qu'il s'agisse de temps partiel, de partage de l'emploi (également à des postes de direction), de congé de maternité prolongé, de congé non rémunéré ou de congés supplémentaires au lieu de 13. Salaire mensuel: Nous concevons des solutions flexibles avec vous.\n\n## Prestations de précaution\nNous pensons en avant avec vous. Avec une part patronale de 60% des cotisations de la caisse de retraite, nous fournissons déjà votre avenir afin que vous soyez bien protégé à la retraite et que votre qualité de vie soit maintenue.\n\n## Hébergement\nÊtes-vous nouveau à Schaffhausen ou besoin d'une maison temporaire? Pas de problème. Nous vous fournissons des chambres meublées, simples, à proximité du lieu de travail et parfaites pour votre départ.\n\n## Stationnement des employés et contrôles REKA\nVous pouvez bien nous rejoindre en bus, en train ou en voiture. Dans les environs immédiats de l'hôpital, de nombreuses places de stationnement sont disponibles dans des conditions attrayantes. Les transports publics au lieu des voitures ? Nous pensons grand et vous récompenser avec des chèques Reka avec jusqu'à 20% de réduction.\n\n## Formation\nTu veux en savoir plus, être capable de faire plus, bouger plus ? Nous vous offrons un large éventail de possibilités de formation interne pour votre prochaine étape, votre soif de connaissances et votre développement personnel.\n\n## Hospitals Schaffhausen en tant qu'employeur\nLes hôpitaux de Schaffhausen comprennent l'hôpital cantonal, les services psychiatriques, la radiologie et les pratiques de cardiologie Posthof Neuhausen et le centre de neurologie Schaffhausen. Avec plus de 1 700 employés, nous assurons les soins médicaux et infirmiers de base dans la région de Schaffhausen. Chaque année, nous prenons en charge environ 11 000 patients hospitalisés et 90 000 patients externes. Nous sommes également un important centre de formation dans le canton.\nPage de carrière\nAppliquer maintenant:"
-      },
-      "location": "Schaffhausen",
-      "canton": "SH",
-      "url": "https://stellen.spitaeler-sh.ch/offene-stellen/dipl-pflegefachfrau-pflegefachmann-hf/3ef6efd5-9c44-4f51-bd53-fedb56706856",
-      "source": "Spitäler Schaffhausen Dedicated Parser (Prospective medium 1008352)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:12:38.609Z",
-      "addressLocality": "Schaffhausen",
-      "addressRegion": "SH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8200",
-      "streetAddress": "Geissbergstrasse 81",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-20",
-      "postedDate": "2026-11-20",
-      "postingDateSource": "reported",
-      "applyUrl": "https://stellen.spitaeler-sh.ch/offene-stellen/dipl-pflegefachfrau-pflegefachmann-hf/3ef6efd5-9c44-4f51-bd53-fedb56706856",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
-        ],
-        "en": [
-          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
-        ],
-        "fr": [
-          "dipl-pflegefachfrau-pflegefachmann-hf-spitaeler-schaffhausen-schaffhausen-2"
-        ]
-      },
-      "firstSeenAt": "2026-09-17T07:28:05.116Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:12:38.609Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "spitaeler-schaffhausen-a5f5e2cf943c",
       "slug": "specialista-sanitario-efz-educazione-degli-adulti-art-32-riabilitazione-geriatrica-e-cura-transitoria-spitaler",
       "slugByLocale": {
@@ -3106,7 +3014,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:12:38.607Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-d6b2d54d43f7",
@@ -3198,7 +3107,7 @@
       "slugByLocale": {
         "it": "aiuto-primario-di-ortopedia-spitaler-schaffhausen-schaffhausen",
         "en": "senior-physician-orthopaedics-spitaler-schaffhausen-schaffhausen",
-        "de": "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen",
+        "de": "oberarzt-oberarztin-orthopadie-spitaler-schaffhausen-schaffhausen",
         "fr": "orthopedie-du-medecin-principal-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3255,6 +3164,9 @@
         ],
         "fr": [
           "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "oberarzt-oberarztin-orthopadie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-11-24T21:40:26.348Z",
@@ -3273,7 +3185,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T22:12:38.604Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-3ab7c9ece92c",
@@ -3281,7 +3194,7 @@
       "slugByLocale": {
         "it": "mpa-ambulatorium-centrale-spitaler-schaffhausen-schaffhausen",
         "en": "mpa-central-ambulatorium-spitaler-schaffhausen-schaffhausen",
-        "de": "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen",
+        "de": "mpa-zentrales-ambulatorium-spitaler-schaffhausen-schaffhausen",
         "fr": "mpa-ambulateur-central-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3339,6 +3252,9 @@
         ],
         "fr": [
           "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "mpa-zentrales-ambulatorium-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-17T07:28:05.122Z",
@@ -3365,7 +3281,7 @@
       "slugByLocale": {
         "it": "responsabilita-educativa-nds-intensive-care-spitaler-schaffhausen-schaffhausen",
         "en": "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen",
-        "de": "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen",
+        "de": "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen",
         "fr": "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3413,12 +3329,23 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen",
-        "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen"
+        "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen",
+        "educational-responsibility-nds-intensive-care-spitaler-schaffhausen-schaffhausen",
+        "responsabilite-educative-snd-soins-intensifs-spitaler-schaffhausen-schaffhausen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen",
           "bildungsverantwortung-nds-intensivpflege-spitaler-schaffhausen-schaffhausen"
+        ],
+        "en": [
+          "educational-responsibility-nds-intensive-care-spitaler-schaffhausen-schaffhausen"
+        ],
+        "fr": [
+          "responsabilite-educative-snd-soins-intensifs-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "bildungsverantwortung-nds-intensivpflege-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-10-16T09:33:58.513Z",
@@ -3762,7 +3689,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.594Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-603f06dfdc62",
@@ -3841,7 +3769,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.593Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-8f6abcc1ce11",
@@ -3849,7 +3778,7 @@
       "slugByLocale": {
         "it": "anestesia-subassista-spitaler-schaffhausen-schaffhausen-30b3d49238",
         "en": "sub-assistant-anesthesia-spitaler-schaffhausen-schaffhausen",
-        "de": "unterassistentin-unterassistent-anasthesie-spitaeler-schaffhausen-schaffhausen",
+        "de": "unterassistentin-unterassistent-anasthesie-spitaler-schaffhausen-schaffhausen",
         "fr": "anesthesie-sous-assistante-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -3902,6 +3831,9 @@
         "it": [
           "unterassistentin-unterassistent-anasthesie-spitaeler-schaffhausen-schaffhausen",
           "anestesia-subassista-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "unterassistentin-unterassistent-anasthesie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.958Z",
@@ -3920,7 +3852,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.591Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-2d45eed21ee8",
@@ -3999,7 +3932,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.589Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-301a05de8425",
@@ -4007,7 +3941,7 @@
       "slugByLocale": {
         "it": "assistente-assistente-medicina-di-emergenza-spitaler-schaffhausen-schaffhausen-1d607c0929",
         "en": "assistant-assistant-emergency-medicine-spitaler-schaffhausen-schaffhausen",
-        "de": "unterassistentin-unterassistent-notfallmedizin-spitaeler-schaffhausen-schaffhausen",
+        "de": "unterassistentin-unterassistent-notfallmedizin-spitaler-schaffhausen-schaffhausen",
         "fr": "assistant-assistant-en-medecine-d-urgence-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -4060,6 +3994,9 @@
         "it": [
           "unterassistentin-unterassistent-notfallmedizin-spitaeler-schaffhausen-schaffhausen",
           "assistente-assistente-medicina-di-emergenza-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "unterassistentin-unterassistent-notfallmedizin-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.977Z",
@@ -4078,7 +4015,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.585Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-125363e79fce",
@@ -4157,7 +4095,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.583Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-63abac429365",
@@ -4165,7 +4104,7 @@
       "slugByLocale": {
         "it": "geriatria-subassista-spitaler-schaffhausen-schaffhausen-40723174ca",
         "en": "sub-assistant-geriatrics-spitaler-schaffhausen-schaffhausen",
-        "de": "unterassistentin-unterassistent-geriatrie-spitaeler-schaffhausen-schaffhausen",
+        "de": "unterassistentin-unterassistent-geriatrie-spitaler-schaffhausen-schaffhausen",
         "fr": "geriatriques-secondaires-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -4218,6 +4157,9 @@
         "it": [
           "unterassistentin-unterassistent-geriatrie-spitaeler-schaffhausen-schaffhausen",
           "geriatria-subassista-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "unterassistentin-unterassistent-geriatrie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.980Z",
@@ -4236,7 +4178,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.581Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-e750bebc45df",
@@ -4315,7 +4258,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.580Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-dc84455aa17a",
@@ -4323,7 +4267,7 @@
       "slugByLocale": {
         "it": "assistente-medico-assistente-medico-chirurgia-spitaler-schaffhausen-schaffhausen-2611f26d46",
         "en": "assistant-doctor-assistant-doctor-surgery-spitaler-schaffhausen-schaffhausen",
-        "de": "assistenzarztin-assistenzarzt-chirurgie-spitaeler-schaffhausen-schaffhausen",
+        "de": "assistenzarztin-assistenzarzt-chirurgie-spitaler-schaffhausen-schaffhausen",
         "fr": "assistant-medecin-assistant-medecin-chirurgie-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
@@ -4376,6 +4320,9 @@
         "it": [
           "assistenzarztin-assistenzarzt-chirurgie-spitaeler-schaffhausen-schaffhausen",
           "assistente-medico-assistente-medico-chirurgia-spitaler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "assistenzarztin-assistenzarzt-chirurgie-spitaeler-schaffhausen-schaffhausen"
         ]
       },
       "firstSeenAt": "2026-09-03T23:29:38.967Z",
@@ -4394,7 +4341,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.578Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-07d08e523e78",
@@ -4473,7 +4421,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:12:38.576Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-e0a6157e63d3",
@@ -4632,181 +4581,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:12:38.573Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spitaeler-schaffhausen-c40d3d9d913a",
-      "slug": "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen",
-      "slugByLocale": {
-        "it": "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen",
-        "en": "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-d83256",
-        "de": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen",
-        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-d83256"
-      },
-      "company": "Spitäler Schaffhausen",
-      "companyKey": "spitaeler-schaffhausen",
-      "companyDomain": "spitaeler-sh.ch",
-      "title": "Fachmann/-frau Gesundheit EFZ",
-      "titleByLocale": {
-        "it": "Operatore/trice sociosanitario/a AFC",
-        "en": "Healthcare Specialist EFZ",
-        "de": "Fachmann/-frau Gesundheit EFZ",
-        "fr": "Assistant·e en soins et santé communautaire CFC"
-      },
-      "description": "Für die Station der geriatrischen Rehabilitation und Übergangspflege mit 27 Betten suchen wir per 1. März 2027 eine Fachperson Gesundheit EFZ.\n\n## Das erwartet Dich\n• Pflege und Betreuung von Patienten in Zusammenarbeit mit dem diplomierten Pflegepersonal\n• Mitverantwortung für die Ausbildung von Lernenden\n• Vielseitige Aufgaben aus der Administration und Logistik\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als Fachmann/-frau Gesundheit EFZ\n• Rehabilitative Erfahrung erwünscht\n• Ausgeprägtes Verantwortungsbewusstsein\n• Hohe Flexibilität und Belastbarkeit\n• Gute EDV-Anwenderkenntnisse\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n40–70% Kantonsspital Schaffhausen\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-      "descriptionByLocale": {
-        "it": "Per la stazione di riabilitazione geriatrica e cura di transizione con 27 letti stiamo cercando 1. Marzo 2027 un professionista sanitario EFZ.\n\n## Questo è ciò che vi aspetta\n• Cura e cura dei pazienti in collaborazione con il personale di cura qualificato\n• Co-responsabilità per la formazione degli studenti\n• Vari compiti da amministrazione e logistica\n\n## Questo ci porterà oltre.\n• Formazione completa come una salute professionale / femminile EFZ\n• Esperienza riabilitativa desiderata\n• Forte senso di responsabilità\n• Alta flessibilità e capacità di carico\n• Buona conoscenza dell'utente del computer\nPrecauzione\nVuoi conciliare famiglia e lavoro bene? Con il nostro interno crèche direttamente sul sito dell'Ospedale cantonale, vi sosteniamo per un sano equilibrio di vita lavorativa che non solo funziona, ma anche bene.\n40–70% Ospedale cantonale Schaffhausen\nQuesto è ciò che vi aspetta\nQuesto ci porterà oltre.\nVantaggi\nAmicizia familiare\n\n## Bilancia della vita lavorativa\nLa tua vita è sfaccettata e lo capiamo. Se part-time, la condivisione di lavoro (anche in posizioni di gestione), il congedo di maternità prolungato, il congedo non retribuito o ferie aggiuntive al posto di 13. Scommessa mensile: progettiamo soluzioni flessibili con voi.\n\n## Precauzione\nPensiamo a te. Con una quota del datore di lavoro del 60% dei contributi del fondo pensione, forniamo già per il vostro futuro in modo che siete ben protetti in pensione e la vostra qualità di vita è mantenuta.\n\n## Alloggio\nSei nuovo a Schaffhausen o hai bisogno di una casa temporanea? Nessun problema. Vi forniamo camere arredate, semplici, vicino al posto di lavoro e perfetto per il vostro inizio.\n\n## Parcheggio per i dipendenti e controlli REKA\nPotete raggiungerci bene in autobus, treno o auto. Nelle immediate vicinanze dell'ospedale, numerosi parcheggi per i dipendenti sono disponibili in condizioni interessanti. Trasporto pubblico invece delle auto? Pensiamo grande e ti premiamo con i controlli Reka con fino al 20% di sconto.\n\n## Formazione\nVuoi saperne di più, essere in grado di fare di più, spostare di più? Vi offriamo una vasta gamma di opportunità di formazione interna per il vostro prossimo passo, la vostra sete di conoscenza e il vostro sviluppo personale.\n\n## Ospedali Schaffhausen come datore di lavoro\nGli ospedali di Schaffhausen includono l'Ospedale di Canton, i servizi psichiatrici, le pratiche di radiologia e cardiologia Posthof Neuhausen e la pratica Neurology Schaffhausen Center. Con oltre 1.700 dipendenti, garantiamo l'assistenza medica e infermieristica di base estesa nella regione di Schaffhausen. Ogni anno, ci occupiamo di circa 11.000 pazienti malati e 90.000 pazienti ambulanti. Siamo anche un importante centro di formazione nel Cantone.\nPagina della Carriera\nApplicare ora:",
-        "en": "For the station of geriatric rehabilitation and transitional care with 27 beds we are looking for 1. March 2027 a health professional EFZ.\n\n## This is what awaits you\n• Care and care of patients in cooperation with the qualified nursing staff\n• Co-responsibility for the training of learners\n• Various tasks from administration and logistics\n\n## This will take us further.\n• Completed training as a professional/female health EFZ\n• Rehabilitative experience desired\n• Strong sense of responsibility\n• High flexibility and load capacity\n• Good computer user knowledge\nPrecautionary benefit\nDo you want to reconcile family and work well? With our in-house crèche directly on the site of the Cantonal Hospital, we support you for a healthy work-life balance that not only works, but also does well.\n40–70% Cantonal Hospital Schaffhausen\nThis is what awaits you\nThis will take us further.\nBenefits\nFamily friendliness\n\n## Work-life balance\nYour life is multifaceted and we understand that. Whether part-time, job sharing (also in management positions), extended maternity leave, unpaid leave or additional holidays instead of 13. Monthly wage: We design flexible solutions with you.\n\n## Precautionary benefit\nWe think ahead with you. With an employer share of 60% of the pension fund contributions, we already provide for your future so that you are well protected in retirement and your quality of life is maintained.\n\n## Accommodation\nAre you new to Schaffhausen or need a temporary home? No problem. We provide you with furnished rooms, uncomplicated, close to the workplace and perfect for your start.\n\n## Employee parking and REKA checks\nYou can reach us well by bus, train or car. In the immediate vicinity of the hospital, numerous employee parking spaces are available at attractive conditions. Public transport instead of cars? We think great and reward you with Reka checks with up to 20% discount.\n\n## Training\nYou want to know more, be able to do more, move more? We offer you a wide range of internal training opportunities for your next step, your thirst for knowledge and your personal development.\n\n## Hospitals Schaffhausen as an employer\nThe hospitals in Schaffhausen include the Canton Hospital, the psychiatric services, the radiology and cardiology practices Posthof Neuhausen and the practice Neurology Schaffhausen Center. With more than 1,700 employees, we ensure the extended basic medical and nursing care in the Schaffhausen region. Every year, we look after approximately 11,000 inpatient and 90,000 outpatient patients. We are also an important training centre in the canton.\nThe Career Page\nApply now:",
-        "de": "Für die Station der geriatrischen Rehabilitation und Übergangspflege mit 27 Betten suchen wir per 1. März 2027 eine Fachperson Gesundheit EFZ.\n\n## Das erwartet Dich\n• Pflege und Betreuung von Patienten in Zusammenarbeit mit dem diplomierten Pflegepersonal\n• Mitverantwortung für die Ausbildung von Lernenden\n• Vielseitige Aufgaben aus der Administration und Logistik\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als Fachmann/-frau Gesundheit EFZ\n• Rehabilitative Erfahrung erwünscht\n• Ausgeprägtes Verantwortungsbewusstsein\n• Hohe Flexibilität und Belastbarkeit\n• Gute EDV-Anwenderkenntnisse\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n40–70% Kantonsspital Schaffhausen\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-        "fr": "Pour la station de réhabilitation gériatrique et de soins de transition avec 27 lits que nous recherchons 1. Mars 2027 un professionnel de la santé EFZ.\n\n## C'est ce qui vous attend\n• Soins et soins des patients en collaboration avec le personnel infirmier qualifié\n• Coresponsabilité pour la formation des apprenants\n• Diverses tâches de l'administration et de la logistique\n\n## Cela nous mènera plus loin.\n• Formation professionnelle/santé féminine\n• Expérience de réadaptation souhaitée\n• Fort sens des responsabilités\n• Haute flexibilité et capacité de charge\n• Bonne connaissance de l'utilisateur d'ordinateur\nPrestations de précaution\nVoulez-vous bien concilier la famille et le travail? Avec notre crèche en interne directement sur le site de l'Hôpital cantonal, nous vous soutenons pour un équilibre sain entre le travail et la vie personnelle qui fonctionne non seulement, mais aussi bien.\nHôpital cantonal de Schaffhausen\nC'est ce qui vous attend\nCela nous mènera plus loin.\nAvantages\nAmabilité de la famille\n\n## Équilibre travail-vie privée\nVotre vie est multiforme et nous le comprenons. Qu'il s'agisse de temps partiel, de partage de l'emploi (également à des postes de direction), de congé de maternité prolongé, de congé non rémunéré ou de congés supplémentaires au lieu de 13. Salaire mensuel: Nous concevons des solutions flexibles avec vous.\n\n## Prestations de précaution\nNous pensons en avant avec vous. Avec une part patronale de 60% des cotisations de la caisse de retraite, nous fournissons déjà votre avenir afin que vous soyez bien protégé à la retraite et que votre qualité de vie soit maintenue.\n\n## Hébergement\nÊtes-vous nouveau à Schaffhausen ou besoin d'une maison temporaire? Pas de problème. Nous vous fournissons des chambres meublées, simples, à proximité du lieu de travail et parfaites pour votre départ.\n\n## Stationnement des employés et contrôles REKA\nVous pouvez bien nous rejoindre en bus, en train ou en voiture. Dans les environs immédiats de l'hôpital, de nombreuses places de stationnement sont disponibles dans des conditions attrayantes. Les transports publics au lieu des voitures ? Nous pensons grand et vous récompenser avec des chèques Reka avec jusqu'à 20% de réduction.\n\n## Formation\nTu veux en savoir plus, être capable de faire plus, bouger plus ? Nous vous offrons un large éventail de possibilités de formation interne pour votre prochaine étape, votre soif de connaissances et votre développement personnel.\n\n## Hospitals Schaffhausen en tant qu'employeur\nLes hôpitaux de Schaffhausen comprennent l'hôpital cantonal, les services psychiatriques, la radiologie et les pratiques de cardiologie Posthof Neuhausen et le centre de neurologie Schaffhausen. Avec plus de 1 700 employés, nous assurons les soins médicaux et infirmiers de base dans la région de Schaffhausen. Chaque année, nous prenons en charge environ 11 000 patients hospitalisés et 90 000 patients externes. Nous sommes également un important centre de formation dans le canton.\nPage de carrière\nAppliquer maintenant:"
-      },
-      "location": "Schaffhausen",
-      "canton": "SH",
-      "url": "https://stellen.spitaeler-sh.ch/offene-stellen/fachmann-frau-gesundheit-efz/30a3071e-a096-4686-8c65-07f85d014f8f",
-      "source": "Spitäler Schaffhausen Dedicated Parser (Prospective medium 1008352)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:12:38.570Z",
-      "addressLocality": "Schaffhausen",
-      "addressRegion": "SH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8200",
-      "streetAddress": "Geissbergstrasse 81",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://stellen.spitaeler-sh.ch/offene-stellen/fachmann-frau-gesundheit-efz/30a3071e-a096-4686-8c65-07f85d014f8f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
-        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
-        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-f387115caf"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3",
-          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
-          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-f387115caf"
-        ],
-        "en": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3"
-        ],
-        "fr": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-3"
-        ]
-      },
-      "firstSeenAt": "2026-09-17T07:28:05.113Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:12:38.570Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spitaeler-schaffhausen-c4e2116509fc",
-      "slug": "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen-80bf38",
-      "slugByLocale": {
-        "it": "operatore-trice-sociosanitario-a-afc-spitaler-schaffhausen-schaffhausen-80bf38",
-        "en": "healthcare-specialist-efz-spitaler-schaffhausen-schaffhausen-80bf38",
-        "de": "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen",
-        "fr": "assistant-e-en-soins-et-sante-communautaire-cfc-spitaler-schaffhausen-schaffhausen-80bf38"
-      },
-      "company": "Spitäler Schaffhausen",
-      "companyKey": "spitaeler-schaffhausen",
-      "companyDomain": "spitaeler-sh.ch",
-      "title": "Fachmann/-frau Gesundheit EFZ",
-      "titleByLocale": {
-        "it": "Operatore/trice sociosanitario/a AFC",
-        "en": "Healthcare Specialist EFZ",
-        "de": "Fachmann/-frau Gesundheit EFZ",
-        "fr": "Assistant·e en soins et santé communautaire CFC"
-      },
-      "description": "Für die Station der geriatrischen Rehabilitation und Übergangspflege mit 27 Betten suchen wir per 1. März 2027 eine Fachperson Gesundheit EFZ.\n\n## Das erwartet Dich\n• Pflege und Betreuung von Patienten in Zusammenarbeit mit dem diplomierten Pflegepersonal\n• Mitverantwortung für die Ausbildung von Lernenden\n• Vielseitige Aufgaben aus der Administration und Logistik\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als Fachmann/-frau Gesundheit EFZ\n• Rehabilitative Erfahrung erwünscht\n• Ausgeprägtes Verantwortungsbewusstsein\n• Hohe Flexibilität und Belastbarkeit\n• Gute EDV-Anwenderkenntnisse\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n70–100% Kantonsspital Schaffhausen\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-      "descriptionByLocale": {
-        "it": "Per la stazione di riabilitazione geriatrica e cura di transizione con 27 letti stiamo cercando 1. Marzo 2027 un professionista sanitario EFZ.\n\n## Questo è ciò che vi aspetta\n• Cura e cura dei pazienti in collaborazione con il personale di cura qualificato\n• Co-responsabilità per la formazione degli studenti\n• Vari compiti da amministrazione e logistica\n\n## Questo ci porterà oltre.\n• Formazione completa come una salute professionale / femminile EFZ\n• Esperienza riabilitativa desiderata\n• Forte senso di responsabilità\n• Alta flessibilità e capacità di carico\n• Buona conoscenza dell'utente del computer\nPrecauzione\nVuoi conciliare famiglia e lavoro bene? Con il nostro interno crèche direttamente sul sito dell'Ospedale cantonale, vi sosteniamo per un sano equilibrio di vita lavorativa che non solo funziona, ma anche bene.\n70–100% Ospedale cantonale Schaffhausen\nQuesto è ciò che vi aspetta\nQuesto ci porterà oltre.\nVantaggi\nAmicizia familiare\n\n## Bilancia della vita lavorativa\nLa tua vita è sfaccettata e lo capiamo. Se part-time, la condivisione di lavoro (anche in posizioni di gestione), il congedo di maternità prolungato, il congedo non retribuito o ferie aggiuntive al posto di 13. Scommessa mensile: progettiamo soluzioni flessibili con voi.\n\n## Precauzione\nPensiamo a te. Con una quota del datore di lavoro del 60% dei contributi del fondo pensione, forniamo già per il vostro futuro in modo che siete ben protetti in pensione e la vostra qualità di vita è mantenuta.\n\n## Alloggio\nSei nuovo a Schaffhausen o hai bisogno di una casa temporanea? Nessun problema. Vi forniamo camere arredate, semplici, vicino al posto di lavoro e perfetto per il vostro inizio.\n\n## Parcheggio per i dipendenti e controlli REKA\nPotete raggiungerci bene in autobus, treno o auto. Nelle immediate vicinanze dell'ospedale, numerosi parcheggi per i dipendenti sono disponibili in condizioni interessanti. Trasporto pubblico invece delle auto? Pensiamo grande e ti premiamo con i controlli Reka con fino al 20% di sconto.\n\n## Formazione\nVuoi saperne di più, essere in grado di fare di più, spostare di più? Vi offriamo una vasta gamma di opportunità di formazione interna per il vostro prossimo passo, la vostra sete di conoscenza e il vostro sviluppo personale.\n\n## Ospedali Schaffhausen come datore di lavoro\nGli ospedali di Schaffhausen includono l'Ospedale di Canton, i servizi psichiatrici, le pratiche di radiologia e cardiologia Posthof Neuhausen e la pratica Neurology Schaffhausen Center. Con oltre 1.700 dipendenti, garantiamo l'assistenza medica e infermieristica di base estesa nella regione di Schaffhausen. Ogni anno, ci occupiamo di circa 11.000 pazienti malati e 90.000 pazienti ambulanti. Siamo anche un importante centro di formazione nel Cantone.\nPagina della Carriera\nApplicare ora:",
-        "en": "For the station of geriatric rehabilitation and transitional care with 27 beds we are looking for 1. March 2027 a health professional EFZ.\n\n## This is what awaits you\n• Care and care of patients in cooperation with the qualified nursing staff\n• Co-responsibility for the training of learners\n• Various tasks from administration and logistics\n\n## This will take us further.\n• Completed training as a professional/female health EFZ\n• Rehabilitative experience desired\n• Strong sense of responsibility\n• High flexibility and load capacity\n• Good computer user knowledge\nPrecautionary benefit\nDo you want to reconcile family and work well? With our in-house crèche directly on the site of the Cantonal Hospital, we support you for a healthy work-life balance that not only works, but also does well.\n70–100% Cantonal Hospital Schaffhausen\nThis is what awaits you\nThis will take us further.\nBenefits\nFamily friendliness\n\n## Work-life balance\nYour life is multifaceted and we understand that. Whether part-time, job sharing (also in management positions), extended maternity leave, unpaid leave or additional holidays instead of 13. Monthly wage: We design flexible solutions with you.\n\n## Precautionary benefit\nWe think ahead with you. With an employer share of 60% of the pension fund contributions, we already provide for your future so that you are well protected in retirement and your quality of life is maintained.\n\n## Accommodation\nAre you new to Schaffhausen or need a temporary home? No problem. We provide you with furnished rooms, uncomplicated, close to the workplace and perfect for your start.\n\n## Employee parking and REKA checks\nYou can reach us well by bus, train or car. In the immediate vicinity of the hospital, numerous employee parking spaces are available at attractive conditions. Public transport instead of cars? We think great and reward you with Reka checks with up to 20% discount.\n\n## Training\nYou want to know more, be able to do more, move more? We offer you a wide range of internal training opportunities for your next step, your thirst for knowledge and your personal development.\n\n## Hospitals Schaffhausen as an employer\nThe hospitals in Schaffhausen include the Canton Hospital, the psychiatric services, the radiology and cardiology practices Posthof Neuhausen and the practice Neurology Schaffhausen Center. With more than 1,700 employees, we ensure the extended basic medical and nursing care in the Schaffhausen region. Every year, we look after approximately 11,000 inpatient and 90,000 outpatient patients. We are also an important training centre in the canton.\nThe Career Page\nApply now:",
-        "de": "Für die Station der geriatrischen Rehabilitation und Übergangspflege mit 27 Betten suchen wir per 1. März 2027 eine Fachperson Gesundheit EFZ.\n\n## Das erwartet Dich\n• Pflege und Betreuung von Patienten in Zusammenarbeit mit dem diplomierten Pflegepersonal\n• Mitverantwortung für die Ausbildung von Lernenden\n• Vielseitige Aufgaben aus der Administration und Logistik\n\n## Damit bringst Du uns weiter\n• Abgeschlossene Ausbildung als Fachmann/-frau Gesundheit EFZ\n• Rehabilitative Erfahrung erwünscht\n• Ausgeprägtes Verantwortungsbewusstsein\n• Hohe Flexibilität und Belastbarkeit\n• Gute EDV-Anwenderkenntnisse\nVorsorgeleistung\nDu willst Familie und Beruf gut unter einen Hut bringen? Mit unserer hauseigenen Kinderkrippe direkt auf dem Areal des Kantonsspitals unterstützen wir Dich dabei, für eine gesunde Work-Life-Balance, die nicht nur funktioniert, sondern gut tut.\n70–100% Kantonsspital Schaffhausen\nDas erwartet Dich\nDamit bringst Du uns weiter\nBenefits\nFamilienfreundlichkeit\n\n## Work-Life-Balance\nDein Leben ist vielseitig und das verstehen wir. Ob Teilzeit, Jobsharing (auch in Führungspositionen), verlängerter Mutterschaftsurlaub, unbezahlter Urlaub oder zusätzliche Ferientage statt 13. Monatslohn: Wir gestalten mit Dir flexible Lösungen.\n\n## Vorsorgeleistung\nWir denken mit Dir voraus. Mit einem Arbeitgeberanteil von 60 % an den Pensionskassenbeiträgen sorgen wir heute schon für Deine Zukunft, damit Du im Ruhestand gut abgesichert bist und Deine Lebensqualität erhalten bleibt.\n\n## Unterkunft\nDu bist neu in Schaffhausen oder brauchst vorübergehend ein Zuhause? Kein Problem. Wir stellen Dir bei Bedarf möblierte Zimmer zur Verfügung, unkompliziert, nah am Arbeitsplatz und perfekt für Deinen Start.\n\n## Mitarbeiterparkplätze & REKA-Schecks\nDu erreichst uns gut mit Bus, Zug oder Auto. In direkter Nähe zum Spital stehen Dir zahlreiche Mitarbeitendenparkplätze zu attraktiven Konditionen zur Verfügung. ÖV statt Auto? Finden wir super und belohnen dich mit Reka-Checks mit bis zu 20%-Rabatt.\n\n## Weiterbildung\nDu willst mehr wissen, mehr können, mehr bewegen? Wir bieten Dir vielfältige interne Weiterbildungsmöglichkeiten, für Deinen nächsten Schritt, Deinen Wissensdurst und Deine persönliche Entwicklung.\n\n## Die Spitäler Schaffhausen als Arbeitgeber\nDie Spitäler Schaffhausen umfassen das Kantonsspital, die Psychiatrischen Dienste, die Praxen Radiologie und Kardiologie Posthof Neuhausen sowie die Praxis Neurologie Schaffhausen Zentrum. Mit über 1'700 Mitarbeitenden sichern wir die erweiterte medizinische und pflegerische Grundversorgung der Region Schaffhausen. Jährlich betreuen wir etwa 11'000 stationäre und 90'000 ambulante Patientinnen und Patienten. Zudem sind wir eine wichtige Ausbildungsstätte im Kanton.\nZur Karriereseite\nJetzt bewerben:",
-        "fr": "Pour la station de réhabilitation gériatrique et de soins de transition avec 27 lits que nous recherchons 1. Mars 2027 un professionnel de la santé EFZ.\n\n## C'est ce qui vous attend\n• Soins et soins des patients en collaboration avec le personnel infirmier qualifié\n• Coresponsabilité pour la formation des apprenants\n• Diverses tâches de l'administration et de la logistique\n\n## Cela nous mènera plus loin.\n• Formation professionnelle/santé féminine\n• Expérience de réadaptation souhaitée\n• Fort sens des responsabilités\n• Haute flexibilité et capacité de charge\n• Bonne connaissance de l'utilisateur d'ordinateur\nPrestations de précaution\nVoulez-vous bien concilier la famille et le travail? Avec notre crèche en interne directement sur le site de l'Hôpital cantonal, nous vous soutenons pour un équilibre sain entre le travail et la vie personnelle qui fonctionne non seulement, mais aussi bien.\n70–100% Hôpital cantonal Schaffhausen\nC'est ce qui vous attend\nCela nous mènera plus loin.\nAvantages\nAmabilité de la famille\n\n## Équilibre travail-vie privée\nVotre vie est multiforme et nous le comprenons. Qu'il s'agisse de temps partiel, de partage de l'emploi (également à des postes de direction), de congé de maternité prolongé, de congé non rémunéré ou de congés supplémentaires au lieu de 13. Salaire mensuel: Nous concevons des solutions flexibles avec vous.\n\n## Prestations de précaution\nNous pensons en avant avec vous. Avec une part patronale de 60% des cotisations de la caisse de retraite, nous fournissons déjà votre avenir afin que vous soyez bien protégé à la retraite et que votre qualité de vie soit maintenue.\n\n## Hébergement\nÊtes-vous nouveau à Schaffhausen ou besoin d'une maison temporaire? Pas de problème. Nous vous fournissons des chambres meublées, simples, à proximité du lieu de travail et parfaites pour votre départ.\n\n## Stationnement des employés et contrôles REKA\nVous pouvez bien nous rejoindre en bus, en train ou en voiture. Dans les environs immédiats de l'hôpital, de nombreuses places de stationnement sont disponibles dans des conditions attrayantes. Les transports publics au lieu des voitures ? Nous pensons grand et vous récompenser avec des chèques Reka avec jusqu'à 20% de réduction.\n\n## Formation\nTu veux en savoir plus, être capable de faire plus, bouger plus ? Nous vous offrons un large éventail de possibilités de formation interne pour votre prochaine étape, votre soif de connaissances et votre développement personnel.\n\n## Hospitals Schaffhausen en tant qu'employeur\nLes hôpitaux de Schaffhausen comprennent l'hôpital cantonal, les services psychiatriques, la radiologie et les pratiques de cardiologie Posthof Neuhausen et le centre de neurologie Schaffhausen. Avec plus de 1 700 employés, nous assurons les soins médicaux et infirmiers de base dans la région de Schaffhausen. Chaque année, nous prenons en charge environ 11 000 patients hospitalisés et 90 000 patients externes. Nous sommes également un important centre de formation dans le canton.\nPage de carrière\nAppliquer maintenant:"
-      },
-      "location": "Schaffhausen",
-      "canton": "SH",
-      "url": "https://stellen.spitaeler-sh.ch/offene-stellen/fachmann-frau-gesundheit-efz/345c87ac-5c55-4f4b-9b24-aab206f91c07",
-      "source": "Spitäler Schaffhausen Dedicated Parser (Prospective medium 1008352)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:12:38.554Z",
-      "addressLocality": "Schaffhausen",
-      "addressRegion": "SH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8200",
-      "streetAddress": "Geissbergstrasse 81",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-04",
-      "postedDate": "2026-12-04",
-      "postingDateSource": "reported",
-      "applyUrl": "https://stellen.spitaeler-sh.ch/offene-stellen/fachmann-frau-gesundheit-efz/345c87ac-5c55-4f4b-9b24-aab206f91c07",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
-        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
-        "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-b63c15967f"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4",
-          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen",
-          "fachmann-frau-gesundheit-cfc-spitaler-schaffhausen-schaffhausen-b63c15967f"
-        ],
-        "en": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4"
-        ],
-        "fr": [
-          "fachmann-frau-gesundheit-efz-spitaeler-schaffhausen-schaffhausen-4"
-        ]
-      },
-      "firstSeenAt": "2026-09-17T07:28:05.113Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:12:38.554Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spitaeler-schaffhausen-f66eb0d420c8",

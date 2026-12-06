@@ -4,27 +4,27 @@
   "generatorSha256": "3bc83b18d8f5fb92836e30449f3a57fefd0c588b77eda029452894714f3528b9",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "cd647a34a63e0c1f0f2b5ea42dfdb363e4a609fa",
+  "sourceCommit": "e5752558101ec2af38a3f63a681a52e7652c4931",
   "sourceCommitVerified": true,
   "artifactObservation": {
     "generatorSha256": "3bc83b18d8f5fb92836e30449f3a57fefd0c588b77eda029452894714f3528b9",
     "sourceRef": "main",
-    "sourceCommit": "cd647a34a63e0c1f0f2b5ea42dfdb363e4a609fa"
+    "sourceCommit": "e5752558101ec2af38a3f63a681a52e7652c4931"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 713,
+  "crawlerCount": 715,
   "crawlerRosterCardinality": {
-    "sourceCommit": "cd647a34a63e0c1f0f2b5ea42dfdb363e4a609fa",
+    "sourceCommit": "e5752558101ec2af38a3f63a681a52e7652c4931",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 713
+    "crawlerCount": 715
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:b463c1753db4d3570860bfe8aa101fed18a926f7fe5cb90f9e2e4eb21e6c807d",
+    "rosterDigest": "sha256:812d81140e077a6b616159ec00e207d456854437bab6812ea049988b807a9830",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -228,6 +228,7 @@
     "scripts/update-deloitte-jobs.mjs",
     "scripts/update-dic-sa-jobs.mjs",
     "scripts/update-dormakaba-jobs.mjs",
+    "scripts/update-ducksch-anliker-ag-jobs.mjs",
     "scripts/update-duferco-jobs.mjs",
     "scripts/update-ecam-jobs.mjs",
     "scripts/update-edmond-de-rothschild-jobs.mjs",
@@ -346,6 +347,7 @@
     "scripts/update-invias-swiss-jobs.mjs",
     "scripts/update-ipersonal-jobs.mjs",
     "scripts/update-ipw-jobs.mjs",
+    "scripts/update-jensen-ag-jobs.mjs",
     "scripts/update-jobdoor-ch-jobs.mjs",
     "scripts/update-josef-mueller-jobs.mjs",
     "scripts/update-jsafrasarasin-jobs.mjs",
@@ -836,8 +838,8 @@
     {
       "file": "crawler-group-04.yml",
       "sourceLogic": "crawler-group-04-logic.yml",
-      "sourceSha256": "2767796a7b296478cd320c066306f865ee3dea411f7c7ba0390688636e884661",
-      "artifactSha256": "02402d86b0216314e4877cf21448ffac6ad2dc3083965c1396c29bce8517b34e",
+      "sourceSha256": "4b32160b619a88f48e127072c423af00bc01ef2e161e208799f1789975e74cb2",
+      "artifactSha256": "fbc3bd6438585e3c67281efd11cc83f3df5f6295640619b68485ad2032b2a566",
       "generatorSha256": "3bc83b18d8f5fb92836e30449f3a57fefd0c588b77eda029452894714f3528b9",
       "members": [
         "spital-limmattal",
@@ -870,7 +872,8 @@
         "hospice-general",
         "pole-sante-pays-enhaut",
         "medimeo",
-        "opacc-software-ag"
+        "opacc-software-ag",
+        "jensen-ag"
       ]
     },
     {
@@ -1634,8 +1637,8 @@
     {
       "file": "crawler-group-24.yml",
       "sourceLogic": "crawler-group-24-logic.yml",
-      "sourceSha256": "8039da77f410c273330e3a7c03600b30bd874f83257cd557e7cf46c32e88162a",
-      "artifactSha256": "7073db3ef89c29e1ad23f58bb5254ebad139e0e4dbd1def2ab3a6a15a4e5f5b2",
+      "sourceSha256": "5e35e08dbb86d04779d2ec427e8bb5492c4d69e1edbce0e812df095ac85d9a14",
+      "artifactSha256": "e9d9000b52f340cd53340bfae8cf2762c2758676ebbea86ef05659adbafec52a",
       "generatorSha256": "3bc83b18d8f5fb92836e30449f3a57fefd0c588b77eda029452894714f3528b9",
       "members": [
         "seco-jobroom",
@@ -1668,7 +1671,8 @@
         "data-unit-ag",
         "prodyna-com",
         "benisasa-ch",
-        "barockjob"
+        "barockjob",
+        "ducksch-anliker-ag"
       ]
     },
     {

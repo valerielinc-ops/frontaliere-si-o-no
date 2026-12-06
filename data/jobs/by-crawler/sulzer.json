@@ -1,6 +1,6 @@
 {
   "crawlerKey": "sulzer",
-  "assembledAt": "2026-12-05T22:12:20.005Z",
+  "assembledAt": "2026-12-06T14:55:23.206Z",
   "runId": "47572078650",
   "jobs": [
     {
@@ -173,7 +173,8 @@
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-15T22:12:11.839Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "sulzer-4e522629e0c6",
@@ -427,7 +428,7 @@
       "slugByLocale": {
         "it": "gestione-account-sulzer-winterthur",
         "en": "accounting-manager-sulzer-winterthur",
-        "de": "accounting-manager-sulzer-ch",
+        "de": "accounting-manager-sulzer-winterthur",
         "fr": "directeur-comptable-sulzer-winterthur"
       },
       "company": "Sulzer",
@@ -474,7 +475,6 @@
       "jobReqId": "JR104998",
       "previousSlugs": [
         "accounting-manager-sulzer-ch",
-        "accounting-manager-sulzer-winterthur",
         "rechnungsfuhrer-sulzer-winterthur"
       ],
       "previousSlugsByLocale": {
@@ -486,7 +486,7 @@
         ],
         "de": [
           "rechnungsfuhrer-sulzer-winterthur",
-          "accounting-manager-sulzer-winterthur"
+          "accounting-manager-sulzer-ch"
         ],
         "fr": [
           "accounting-manager-sulzer-ch"
@@ -597,7 +597,8 @@
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://sulzer.wd502.myworkdayjobs.com/en-us/sulzerjobs/job/winterthur/digital-internal-communications-working-student--trainee-_jr105047",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:12:12.685Z"
+      "crawlerMissAt": "2026-12-05T22:12:12.685Z",
+      "needsRetranslation": true
     }
   ]
 }

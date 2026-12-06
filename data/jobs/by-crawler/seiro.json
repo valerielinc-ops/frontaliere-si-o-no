@@ -1,6 +1,6 @@
 {
   "crawlerKey": "seiro",
-  "assembledAt": "2026-12-05T21:51:01.535Z",
+  "assembledAt": "2026-12-06T14:50:27.441Z",
   "runId": "47571554004",
   "jobs": [
     {
@@ -66,6 +66,9 @@
           "facharztin-facharzt-hausarztmedizin-olten-seiro-seiro-gmbh-olten"
         ],
         "fr": [
+          "facharztin-facharzt-hausarztmedizin-olten-seiro-seiro-gmbh-olten"
+        ],
+        "de": [
           "facharztin-facharzt-hausarztmedizin-olten-seiro-seiro-gmbh-olten"
         ]
       },
@@ -152,6 +155,9 @@
         ],
         "fr": [
           "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
+        ],
+        "de": [
+          "leitende-arztin-leitender-arzt-hausarztmedizin-reichenburg-seiro-seiro-gmbh-reichenburg"
         ]
       },
       "firstSeenAt": "2026-10-23T21:27:38.322Z",
@@ -171,7 +177,8 @@
       "streetAddress": "Reichenburg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-16T21:50:20.798Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-dc31644c6383",
@@ -248,7 +255,8 @@
       "streetAddress": "Rorschach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-22T21:50:20.792Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-b9244b90579b",
@@ -384,11 +392,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
       ],
       "previousSlugsByLocale": {
         "it": [
           "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
+        ],
+        "de": [
+          "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
         ]
       },
       "firstSeenAt": "2026-10-22T21:24:10.484Z",
@@ -491,7 +503,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:50:20.790Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-fbf69bb28a62",
@@ -645,7 +658,8 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T21:50:20.784Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-4633a43a5fef",
@@ -653,7 +667,7 @@
       "slugByLocale": {
         "it": "medico-senior-psichiatria-infantile-senior-winterthur-seiro-seiro-gmbh-winterthur-zurich",
         "en": "senior-physician-senior-physician-child-psychiatry-winterthur-seiro-seiro-gmbh-winterthur-zurich",
-        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch",
+        "de": "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur",
         "fr": "medecin-superieur-medecin-superieur-pedopsychiatrie-winterthur-seiro-seiro-gmbh-winterthur-zurich"
       },
       "company": "SEIRO GmbH",
@@ -711,6 +725,9 @@
         ],
         "fr": [
           "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-seiro-gmbh-winterthur"
+        ],
+        "de": [
+          "oberarztin-oberarzt-kinderpsychiatrie-winterthur-seiro-winterthur-zurich-seiro-ch"
         ]
       },
       "firstSeenAt": "2026-12-02T14:58:50.004Z",
@@ -892,7 +909,8 @@
       "validThrough": "2027-02-22T09:59:52.734Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T21:50:20.817Z"
+      "crawlerMissAt": "2026-12-05T21:50:20.817Z",
+      "needsRetranslation": true
     },
     {
       "id": "seiro-f06c76fe6cd4",

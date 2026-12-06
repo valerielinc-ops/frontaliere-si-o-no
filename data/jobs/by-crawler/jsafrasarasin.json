@@ -1,6 +1,6 @@
 {
   "crawlerKey": "jsafrasarasin",
-  "assembledAt": "2026-12-05T21:32:30.920Z",
+  "assembledAt": "2026-12-06T14:35:02.448Z",
   "runId": "47570539682",
   "jobs": [
     {
@@ -515,7 +515,7 @@
       "slug": "fund-ricerca-analista-j-safra-sarasin-zurich-ch",
       "slugByLocale": {
         "it": "fund-ricerca-analista-j-safra-sarasin-zurich-ch",
-        "en": "fund-research-analyst-jsafrasarasin-ch",
+        "en": "fund-research-analyst-j-safra-sarasin-zurich",
         "de": "fund-forschung-analyst-j-safra-sarasin-zurich-ch",
         "fr": "fund-recherche-analyste-j-safra-sarasin-zurich-ch"
       },
@@ -571,6 +571,9 @@
         ],
         "fr": [
           "fund-research-analyst-jsafrasarasin-ch"
+        ],
+        "en": [
+          "fund-research-analyst-jsafrasarasin-ch"
         ]
       },
       "firstSeenAt": "2026-09-19T22:50:25.419Z",
@@ -591,14 +594,15 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:32:21.832Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jsafrasarasin-d4b84cafec3a",
       "slug": "specialista-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
       "slugByLocale": {
         "it": "specialista-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
-        "en": "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch",
+        "en": "specialist-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
         "de": "spezialist-fund-operations-fixed-term-6-months-j-safra-sarasin-basel",
         "fr": "specialiste-fund-operations-fixed-term-6-months-j-safra-sarasin-basel"
       },
@@ -654,6 +658,9 @@
         ],
         "fr": [
           "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch"
+        ],
+        "en": [
+          "specialist-fund-operations-fixed-term-6-months-jsafrasarasin-ch"
         ]
       },
       "firstSeenAt": "2026-11-13T21:17:42.318Z",
@@ -674,14 +681,15 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-11T21:32:21.530Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jsafrasarasin-64623ab251fd",
       "slug": "controlling-data-analista-j-safra-sarasin-basel-ch",
       "slugByLocale": {
         "it": "controlling-data-analista-j-safra-sarasin-basel-ch",
-        "en": "controlling-data-analyst-jsafrasarasin-ch",
+        "en": "controlling-data-analyst-j-safra-sarasin-basel",
         "de": "data-analyst-im-controlling-j-safra-sarasin-basel",
         "fr": "controlling-data-analyste-j-safra-sarasin-basel-ch"
       },
@@ -737,6 +745,9 @@
         ],
         "fr": [
           "controlling-data-analyst-jsafrasarasin-ch"
+        ],
+        "en": [
+          "controlling-data-analyst-jsafrasarasin-ch"
         ]
       },
       "firstSeenAt": "2026-11-23T21:14:54.739Z",
@@ -757,7 +768,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:32:21.229Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jsafrasarasin-f1786027f753",
@@ -850,7 +862,7 @@
       "slug": "treasury-operations-specialista-j-safra-sarasin-basel-ch",
       "slugByLocale": {
         "it": "treasury-operations-specialista-j-safra-sarasin-basel-ch",
-        "en": "treasury-operations-specialist-jsafrasarasin-ch",
+        "en": "treasury-operations-specialist-j-safra-sarasin-basel",
         "de": "treasury-operations-spezialist-j-safra-sarasin-basel-ch",
         "fr": "treasury-operations-specialiste-j-safra-sarasin-basel-ch"
       },
@@ -906,6 +918,9 @@
         ],
         "fr": [
           "treasury-operations-specialist-jsafrasarasin-ch"
+        ],
+        "en": [
+          "treasury-operations-specialist-jsafrasarasin-ch"
         ]
       },
       "salaryMin": 69500,
@@ -925,7 +940,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-05T21:32:20.625Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jsafrasarasin-cd3c5c2dce34",

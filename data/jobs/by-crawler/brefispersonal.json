@@ -1,6 +1,6 @@
 {
   "crawlerKey": "brefispersonal",
-  "assembledAt": "2026-10-20T09:36:30.036Z",
+  "assembledAt": "2026-12-06T14:20:12.710Z",
   "jobs": [
     {
       "id": "brefispersonal-c97c198a6dcd",
@@ -8,7 +8,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-sanitari-afc-brefis-personal-ag-zurich",
         "en": "plumbing-installer-efz-brefis-personal-ag-zurich",
-        "de": "sanitarinstallateur-in-efz-zurich-brefispersonal-ch",
+        "de": "sanitarinstallateur-in-efz-brefis-personal-ag-zurich",
         "fr": "installateur-trice-sanitaire-cfc-brefis-personal-ag-zurich"
       },
       "company": "brefis personal ag",
@@ -74,6 +74,9 @@
         "fr": [
           "edc-installateur-sanitaire-brefis-personal-ag-zurich",
           "sanitarinstallateur-in-efz-brefis-personal-ag-zurich"
+        ],
+        "de": [
+          "sanitarinstallateur-in-efz-zurich-brefispersonal-ch"
         ]
       },
       "firstSeenAt": "2026-09-27T05:22:20.051Z",
@@ -90,7 +93,8 @@
           "unitText": "YEAR"
         }
       },
-      "sourceIdentity": "url:https://brefis.ch/vacancyboard/detail/46132"
+      "sourceIdentity": "url:https://brefis.ch/vacancyboard/detail/46132",
+      "needsRetranslation": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "jumbo",
-  "assembledAt": "2026-12-05T22:10:44.640Z",
+  "assembledAt": "2026-12-06T14:35:09.597Z",
   "runId": "47571162231",
   "jobs": [
     {
@@ -255,7 +255,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.442Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-4492f2d8-ead",
@@ -350,7 +351,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.441Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-6df596c9-288",
@@ -445,7 +447,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.440Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-374aa2c9-13f",
@@ -550,7 +553,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.439Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-60a15e21-1dd",
@@ -645,7 +649,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.438Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-71eed98b-cfe",
@@ -842,7 +847,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.436Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-19b93b64-6eb",
@@ -949,7 +955,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.435Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a4cbd970-11c",
@@ -1160,7 +1167,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.434Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-1a3964e8-e1a",
@@ -1360,7 +1368,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.432Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-6994ae32-e59",
@@ -1467,7 +1476,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.431Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a44f0219-919",
@@ -1574,7 +1584,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.430Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-ded8e789-815",
@@ -1669,7 +1680,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.430Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-919050c5-9a5",
@@ -1764,7 +1776,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.428Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-c77b3492-f59",
@@ -1859,7 +1872,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.427Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-5c7fc256-677",
@@ -1954,7 +1968,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.426Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-9ba02818-244",
@@ -2155,7 +2170,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.424Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3204876c-9a7",
@@ -2260,7 +2276,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.424Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-45ed21ca-68d",
@@ -2567,7 +2584,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.422Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-7645aea6-376",
@@ -2674,7 +2692,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.422Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-ff1869b2-216",
@@ -2781,7 +2800,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.422Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-0807c8af-8e7",
@@ -2886,7 +2906,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.421Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-664e8aca-ac6",
@@ -3089,7 +3110,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.419Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-b4ecdb81-e54",
@@ -3194,7 +3216,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.418Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-faf1cd35-f02",
@@ -3397,7 +3420,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.416Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-f5e0efff-2b9",
@@ -3504,7 +3528,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.415Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-f0a8d70e-05d",
@@ -3599,7 +3624,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-81fc3726-0a4",
@@ -3694,7 +3720,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.413Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-b19a282a-b79",
@@ -3895,7 +3922,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.411Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3a898bf0-f77",
@@ -4000,7 +4028,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.410Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d9d4dab8-8d3",
@@ -4105,7 +4134,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.409Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a623d1c1-266",
@@ -4212,7 +4242,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.408Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a349559f-305",
@@ -4307,7 +4338,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.407Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-fc6a5eac-f92",
@@ -4412,7 +4444,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.406Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-7c42cc81-99f",
@@ -4517,7 +4550,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.405Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-cb4aeabf-154",
@@ -4624,7 +4658,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.405Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-84174720-3a6",
@@ -4719,7 +4754,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.404Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-f5c77ff0-bfd",
@@ -4814,7 +4850,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3d8f4709-488",
@@ -4919,7 +4956,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.402Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-fb68b2bb-e4b",
@@ -5026,7 +5064,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.401Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-90e12a46-c5c",
@@ -5131,7 +5170,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.400Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-080009f6-119",
@@ -5238,7 +5278,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.400Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-08e805cc-b27",
@@ -5345,7 +5386,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.399Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-86d4d7f3-deb",
@@ -5452,7 +5494,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.398Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-061f0ebc-fc2",
@@ -5553,7 +5596,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.397Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-e5875170-87e",
@@ -5654,7 +5698,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.396Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-1b4edb99-2a3",
@@ -5755,7 +5800,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.395Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-3398adc7-eef",
@@ -5852,7 +5898,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.394Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-0d2b7f77-a5c",
@@ -5949,7 +5996,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-820a9823-e12",
@@ -6050,7 +6098,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.393Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-47716ced-297",
@@ -6157,7 +6206,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.392Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-01680762-ba1",
@@ -6264,7 +6314,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-42ad968b-c86",
@@ -6359,7 +6410,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.390Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-63bbf821-d4e",
@@ -6550,7 +6602,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.389Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-caa689d7-3ff",
@@ -6645,7 +6698,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.389Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-79f16e5f-d11",
@@ -6752,7 +6806,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.388Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-4f345c46-5ca",
@@ -6847,7 +6902,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.388Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-47eb3e66-55e",
@@ -6942,7 +6998,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.387Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a3af9a6b-700",
@@ -7047,7 +7104,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.387Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d24b7e61-477",
@@ -7154,7 +7212,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-5add268c-410",
@@ -7261,7 +7320,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.386Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-1ec796c5-549",
@@ -7366,7 +7426,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.385Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a4aef5e9-5a2",
@@ -7475,7 +7536,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.385Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-40802fde-f12",
@@ -7582,7 +7644,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.384Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-cd092220-db6",
@@ -7687,7 +7750,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.384Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-9a0b8766-52c",
@@ -7892,7 +7956,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.383Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-cfc3a0fb-994",
@@ -8072,7 +8137,7 @@
       "id": "jumbo-b9c1f865-7b5",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
         "en": "afc-retail-business-employee-creation-of-purchase-experiences-jumbo-mendrisio",
         "de": "afc-retail-business-mitarbeiter-erstellung-von-kauferfahrungen-jumbo-mendrisio",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-mendrisio"
@@ -8153,13 +8218,23 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.381Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        ]
+      },
+      "previousSlugs": [
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-mendrisio-2050c0c82c",
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+      ]
     },
     {
       "id": "jumbo-a0f1e72e-340",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
         "en": "afc-retail-business-employee-creation-of-purchase-experiences-jumbo-tenero",
         "de": "afc-retail-business-mitarbeiter-erstellung-von-kauferfahrungen-jumbo-tenero",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-tenero"
@@ -8240,7 +8315,17 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.381Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        ]
+      },
+      "previousSlugs": [
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-tenero-2ce2a81233",
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+      ]
     },
     {
       "id": "jumbo-c180e01d-7a1",
@@ -8434,7 +8519,7 @@
       "id": "jumbo-f63eb305-ef6",
       "slug": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
       "slugByLocale": {
-        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "it": "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
         "en": "retail-employee-afc-creating-shopping-experiences-jumbo-castione",
         "de": "detailhandelsfachfrau-detailhandelsfachmann-efz-gestaltung-von-einkaufserlebnissen-jumbo-castione",
         "fr": "afc-commerce-de-detail-employe-creation-d-experiences-d-achat-jumbo-castione"
@@ -8500,7 +8585,8 @@
       "streetAddress": "Castione",
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto",
+        "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e"
       ],
       "previousSlugsByLocale": {
         "en": [
@@ -8510,6 +8596,10 @@
           "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
         ],
         "fr": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
+        ],
+        "it": [
+          "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-acquisto-jumbo-castione-ecba4e715e",
           "impiegata-impiegato-del-commercio-al-dettaglio-afc-creazione-di-esperienze-d-39-acquisto"
         ]
       },
@@ -9337,7 +9427,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.372Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-c88e2513-a64",
@@ -9443,7 +9534,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-a60c390e-f65",
@@ -9711,7 +9803,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T22:07:49.368Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-df3e4e78-f73",
@@ -10143,7 +10236,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T22:07:49.363Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-d7945baf-503",
@@ -10236,7 +10330,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T22:07:49.362Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-00d8154d-e60",
@@ -10578,100 +10673,19 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.359Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jumbo-d9f34990-1a6",
-      "slug": "consulente-di-vendita-per-il-giardinaggio-jumbo-laupen",
-      "slugByLocale": {
-        "de": "verkaufsberater-in-garten-jumbo-laupen",
-        "it": "consulente-di-vendita-per-il-giardinaggio-jumbo-laupen",
-        "en": "garden-sales-consultant-jumbo-laupen-146621",
-        "fr": "conseiller-de-vente-dans-le-jardin-jumbo-laupen-146621"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkaufsberater:in Garten",
-      "titleByLocale": {
-        "it": "Consulente alle vendite, giardinaggio",
-        "en": "Garden Sales Consultant",
-        "de": "Verkaufsberater:in Garten",
-        "fr": "Conseiller·ère de vente en jardinage"
-      },
-      "description": "- Stellenantritt: per sofort oder nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Bahnweg 2d, 3177 Laupen\n- Pensum: 60-80%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Garten, Freizeit und Wohnen kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Vergünstigung bei Mobility CarSharing, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement, Vergünstigungen bei Kulturanlässen, Vergünstigungen für Freizeitaktivitäten\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Attraktive Anstellungsbedingungen und zertifizierte Lohngleichheit, Treueprämien, Sparplan bei der Pensionskasse,Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und drei Wochen bezahlter Vaterschaftsurlaub\n- Arbeitszeit: 5 Wochen Ferien, flexible Arbeitszeitmodelle\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten, Aus- und Weiterbildungsangeboten des L-GAV und Coop\n- Nachhaltigkeit: Engagement für Mensch, Tier und Natur mit über 400 Taten\n- Kommunikation: interne App für Mitarbeitende\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement, Gratis Teilnahme an verschiedenen Firmenläufen, Firmeninterne Sportangebote\n\n## Deine Ansprechperson\nViviane Natsch-Artmann\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Apertura del lavoro: immediatamente o per accordo\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, ferrovia 2d, 3177 Laupen\n- Penso: 60-80 %\n\n## Compiti\n- Con il vostro consiglio amichevole e competente ispirate i nostri clienti.\n- Aderisci alle linee guida interne e quindi assicurati che le merci siano presentate in modo attraente.\n- Con le merci sulla nostra zona di vendita e nel magazzino siete coscientious.\n- Se necessario, è anche possibile aiutare in altri rayons.\n- I processi di inventario, vendita e inventario-rilevanti sono parte della gestione del processo che si assume.\n\n## Requisiti\n- Vendere e consultare sono la vostra passione, soddisfazione del cliente la vostra motivazione? Perfetto.\n- Parli fluente tedesco, hai esperienza di vendita e idealmente una formazione completa di vendita: Allora sei proprio qui.\n- Naturalmente, sei flessibile durante i tempi di distribuzione (Mo. to Sa.). Ti appartiene alle vendite.\n- Conosci il giardinaggio, il tempo libero e la vita? Così si può segnare particolarmente bene a questo punto.\n- Sempre un sorriso amichevole – questo è il tuo segreto per il successo.\n- Sconti: Sconto sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti più economici mobile e prepagati su Coop Mobile, Reka Card: Sconto sull'acquisto, sconto su Mobility CarSharing, sconto personale anche per i partner:in (vivere nella stessa famiglia), sconto sull'abbonamento GA, sconti sugli eventi culturali, sconti sugli eventi, sconti sugli eventi culturali, sconti sugli eventi, sconti sugli eventi, sconti sugli eventi culturali, sconti\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, Condizioni interessanti di occupazione e parità di retribuzione certificata, premi fedeltà, piano di risparmio del Fondo pensione, contratto di lavoro totale (GAV), 18 settimane di congedo di maternità retribuito e tre settimane di congedo di paternità retribuito\n- Orario di lavoro: 5 settimane vacanze, modelli di tempo di lavoro flessibili\n- Ulteriore istruzione: Più di 600 corsi di formazione interna, gestione del talento con diverse opportunità di sviluppo, formazione e ulteriori offerte di istruzione della L-GAV e Coop\n- Sostenibilità: Impegno a persone, animali e natura con oltre 400 azioni\n- Comunicazione: applicazione interna per i dipendenti\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto su abbonamento annuale, partecipazione gratuita a varie piste aziendali, offerte sportive interne\n\n## La persona di contatto\nViviane Natsch-Artmann\nHR Marketing",
-        "en": "- Job opening: immediately or by agreement\n- Specialization: Sales of specialist formats\n- Location: Jumbo, railway 2d, 3177 Laupen\n- Pensum: 60-80 %\n\n## Tasks\n- With your friendly and competent advice you inspire our customers.\n- You adhere to the internal guidelines and so you make sure that the goods are presented attractively.\n- With the goods on our sales area and in the warehouse you are conscientious.\n- If necessary, you can also help in other rayons.\n- Inventory, sales and inventory-relevant processes are parts of the process management that you take over.\n\n## Requirements\n- Selling and consulting are your passion, customer satisfaction your motivation? Perfect.\n- You speak fluent German, you have sales experience and ideally a completed sales training: Then you are right here.\n- Of course, you are flexible during the deployment times (Mo. to Sa.). Belongs to you in sales.\n- Are you familiar with gardening, leisure and living? So you can score particularly well at this point.\n- Always a friendly smile – this is your secret to success.\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, Reka Card: Discount on purchase, discount on Mobility CarSharing, personal discount also for partners:in (living in the same household), discount on GA subscription, discounts on cultural events, discounts for leisure activities\n- Conditions of Employment: Pension Fund: 2/3 is paid by Coop, Attractive Conditions of Employment and Certified Equal Pay, Loyalty Premiums, Pension Fund Savings Plan, Total Employment Contract (GAV), 18 weeks of paid maternity leave and three weeks of paid paternity leave\n- Working time: 5 weeks holidays, flexible working time models\n- Further education: More than 600 internal training courses, talent management with diverse development opportunities, training and further education offers of the L-GAV and Coop\n- Sustainability: Commitment to people, animals and nature with over 400 actions\n- Communication: internal app for employees\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription, free participation in various company runs, in-house sports offers\n\n## Your contact person\nViviane Natsch-Artmann\nHR Marketing",
-        "de": "- Stellenantritt: per sofort oder nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Bahnweg 2d, 3177 Laupen\n- Pensum: 60-80%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Garten, Freizeit und Wohnen kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Vergünstigung bei Mobility CarSharing, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement, Vergünstigungen bei Kulturanlässen, Vergünstigungen für Freizeitaktivitäten\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Attraktive Anstellungsbedingungen und zertifizierte Lohngleichheit, Treueprämien, Sparplan bei der Pensionskasse,Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und drei Wochen bezahlter Vaterschaftsurlaub\n- Arbeitszeit: 5 Wochen Ferien, flexible Arbeitszeitmodelle\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten, Aus- und Weiterbildungsangeboten des L-GAV und Coop\n- Nachhaltigkeit: Engagement für Mensch, Tier und Natur mit über 400 Taten\n- Kommunikation: interne App für Mitarbeitende\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement, Gratis Teilnahme an verschiedenen Firmenläufen, Firmeninterne Sportangebote\n\n## Deine Ansprechperson\nViviane Natsch-Artmann\nHR Marketing",
-        "fr": "- Ouverture d'emploi: immédiatement ou par accord\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, chemin de fer 2d, 3177 Laupen\n- Pensum: 60-80 %\n\n## Tâche\n- Avec votre conseil amical et compétent, vous inspirez nos clients.\n- Vous respectez les directives internes et vous assurez donc que les marchandises sont présentées de manière attrayante.\n- Avec les marchandises sur notre zone de vente et dans l'entrepôt, vous êtes consciencieux.\n- Si nécessaire, vous pouvez également aider dans d'autres rayons.\n- Les processus d'inventaire, de vente et d'inventaire font partie de la gestion des processus que vous prenez en charge.\n\n## Exigences\n- La vente et le conseil sont votre passion, la satisfaction des clients votre motivation? Parfait.\n- Vous parlez couramment allemand, vous avez une expérience de vente et idéalement une formation de vente terminée: Alors vous êtes là.\n- Bien sûr, vous êtes flexible pendant les temps de déploiement (Mo. à Sa.). Vous appartenez à la vente.\n- Connaissez-vous le jardinage, les loisirs et la vie? Donc vous pouvez marquer particulièrement bien à ce stade.\n- Toujours un sourire amical – c'est votre secret pour le succès.\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Reka Card: Remise sur l'achat, réduction sur Mobility CarSharing, réduction personnelle également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA, réductions sur les événements culturels, réductions sur les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par la Coop, les conditions d'emploi attractives et l'égalité de rémunération certifiée, les primes de fidélité, le régime d'épargne de la Caisse de retraite, le contrat d'emploi total, 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les employés\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais sur l'abonnement annuel, participation gratuite à diverses activités de l'entreprise, offres de sports maison\n\n## Votre personne à contacter\nViviane Natsch-Artmann\nMarketing des ressources humaines"
-      },
-      "location": "Laupen",
-      "canton": "BE",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-garten/d9f34990-1a67-4357-a418-30f56677465d",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:07:49.357Z",
-      "addressLocality": "Laupen",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3177",
-      "streetAddress": "Bahnweg 2d",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "60-80%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=166057",
-      "requirements": [
-        "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-        "• Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.",
-        "• Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.",
-        "• Im Bereich Garten, Freizeit und Wohnen kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-        "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-          "• Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.",
-          "• Im Bereich Garten, Freizeit und Wohnen kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-          "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-        ]
-      },
-      "needsRetranslation": false,
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufsberater-in-garten-jumbo-laupen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsberater-in-garten-jumbo-laupen"
-        ]
-      },
-      "firstSeenAt": "2026-09-11T13:41:14.078Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "consulente-di-vendita-per-il-giardinaggio-jumbo-laupen": "BE",
+          "verkaufsberater-in-garten-jumbo-laupen": "BE"
+        },
+        "en": {
+          "garden-sales-consultant-jumbo-laupen-146621": "BE"
+        },
+        "fr": {
+          "conseiller-de-vente-dans-le-jardin-jumbo-laupen-146621": "BE"
         }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:07:49.357Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "jumbo-4d9e4d03-f7d",
@@ -10766,7 +10780,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.356Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-42d5e41d-d57",
@@ -10836,14 +10851,43 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "verkaufsberater-in-garden-jumbo-kusnacht"
+        "verkaufsberater-in-garden-jumbo-kusnacht",
+        "consulente-alla-vendita-garden-jumbo-kusnacht",
+        "verkaufsberater-in-garden-jumbo-kusnacht-2",
+        "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5",
+        "sales-advisor-garden-jumbo-kusnacht-345a1385",
+        "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90",
+        "consulente-alla-vendita-garden-jumbo-kusnacht-c3949bda",
+        "vendite-advisor-garden-jumbo-kusnacht",
+        "verkaufsberater-in-garden-jumbo-kusnacht-5ilynz",
+        "conseiller-en-ventes-jardin-jumbo-kusnacht",
+        "garden-sales-consultant-jumbo-kusnacht",
+        "conseiller-de-vente-a-garden-jumbo-kusnacht"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-garden-jumbo-kusnacht"
+          "verkaufsberater-in-garden-jumbo-kusnacht",
+          "consulente-alla-vendita-garden-jumbo-kusnacht",
+          "verkaufsberater-in-garden-jumbo-kusnacht-2",
+          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5",
+          "sales-advisor-garden-jumbo-kusnacht-345a1385",
+          "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90",
+          "consulente-alla-vendita-garden-jumbo-kusnacht-c3949bda",
+          "vendite-advisor-garden-jumbo-kusnacht",
+          "verkaufsberater-in-garden-jumbo-kusnacht-5ilynz",
+          "conseiller-en-ventes-jardin-jumbo-kusnacht"
         ],
         "de": [
-          "verkaufsberater-in-garden-jumbo-kusnacht"
+          "verkaufsberater-in-garden-jumbo-kusnacht",
+          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5"
+        ],
+        "en": [
+          "garden-sales-consultant-jumbo-kusnacht",
+          "sales-advisor-garden-jumbo-kusnacht-345a1385"
+        ],
+        "fr": [
+          "conseiller-de-vente-a-garden-jumbo-kusnacht",
+          "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90"
         ]
       },
       "firstSeenAt": "2026-09-08T23:25:12.107Z",
@@ -10862,7 +10906,33 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.355Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "consulente-alla-vendita-garden-jumbo-kusnacht": "ZH",
+          "verkaufsberater-in-garden-jumbo-kusnacht": "ZH",
+          "verkaufsberater-in-garden-jumbo-kusnacht-2": "ZH",
+          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5": "ZH",
+          "sales-advisor-garden-jumbo-kusnacht-345a1385": "ZH",
+          "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90": "ZH",
+          "consulente-alla-vendita-garden-jumbo-kusnacht-c3949bda": "ZH",
+          "vendite-advisor-garden-jumbo-kusnacht": "ZH",
+          "verkaufsberater-in-garden-jumbo-kusnacht-5ilynz": "ZH",
+          "conseiller-en-ventes-jardin-jumbo-kusnacht": "ZH"
+        },
+        "en": {
+          "garden-sales-consultant-jumbo-kusnacht": "ZH",
+          "sales-advisor-garden-jumbo-kusnacht-345a1385": "ZH"
+        },
+        "de": {
+          "verkaufsberater-in-garden-jumbo-kusnacht": "ZH",
+          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5": "ZH"
+        },
+        "fr": {
+          "conseiller-de-vente-a-garden-jumbo-kusnacht": "ZH",
+          "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90": "ZH"
+        }
+      }
     },
     {
       "id": "jumbo-6f34a71a-979",
@@ -11007,7 +11077,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.354Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-f812d732-b06",
@@ -12656,7 +12727,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.341Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-99a4e13c-c4d",
@@ -13299,12 +13371,15 @@
       "previousSlugs": [
         "verkaufsberater-in-deco-jumbo-chur",
         "verkaufsberater-in-deco-jumbo-chur-2",
-        "verkaufsberater-in-deco-jumbo-chur-9wn2vr"
+        "verkaufsberater-in-deco-jumbo-chur-9wn2vr",
+        "verkaufsberater-in-deco-jumbo-chur-35a0b42d88",
+        "verkaufsberater-in-deco-jumbo-chur-cn57u7"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-deco-jumbo-chur",
-          "verkaufsberater-in-deco-jumbo-chur-2"
+          "verkaufsberater-in-deco-jumbo-chur-2",
+          "verkaufsberater-in-deco-jumbo-chur-35a0b42d88"
         ],
         "en": [
           "verkaufsberater-in-deco-jumbo-chur",
@@ -13315,7 +13390,8 @@
           "verkaufsberater-in-deco-jumbo-chur-2"
         ],
         "de": [
-          "verkaufsberater-in-deco-jumbo-chur-9wn2vr"
+          "verkaufsberater-in-deco-jumbo-chur-9wn2vr",
+          "verkaufsberater-in-deco-jumbo-chur-cn57u7"
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:44.350Z",
@@ -13334,7 +13410,22 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.334Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "verkaufsberater-in-deco-jumbo-chur-35a0b42d88": "GR",
+          "verkaufsberater-in-deco-jumbo-chur": "GR"
+        },
+        "en": {
+          "verkaufsberater-in-deco-jumbo-chur": "GR"
+        },
+        "de": {
+          "verkaufsberater-in-deco-jumbo-chur-cn57u7": "GR"
+        },
+        "fr": {
+          "verkaufsberater-in-deco-jumbo-chur": "GR"
+        }
+      }
     },
     {
       "id": "jumbo-0f33dc6c-05d",
@@ -13765,7 +13856,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T22:07:49.331Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-1e2805b1-edd",
@@ -13836,17 +13928,23 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "verkaufsberater-in-garten-jumbo-emmen",
-        "verkaufsberater-in-garten-jumbo-emmen-5pbk5x"
+        "verkaufsberater-in-garten-jumbo-emmen-5pbk5x",
+        "consulente-alle-vendite-giardinaggio-jumbo-emmen",
+        "garden-sales-consultant-jumbo-emmen",
+        "conseiller-ere-de-vente-en-jardinage-jumbo-emmen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsberater-in-garten-jumbo-emmen"
+          "verkaufsberater-in-garten-jumbo-emmen",
+          "consulente-alle-vendite-giardinaggio-jumbo-emmen"
         ],
         "en": [
-          "verkaufsberater-in-garten-jumbo-emmen"
+          "verkaufsberater-in-garten-jumbo-emmen",
+          "garden-sales-consultant-jumbo-emmen"
         ],
         "fr": [
-          "verkaufsberater-in-garten-jumbo-emmen"
+          "verkaufsberater-in-garten-jumbo-emmen",
+          "conseiller-ere-de-vente-en-jardinage-jumbo-emmen"
         ],
         "de": [
           "verkaufsberater-in-garten-jumbo-emmen-5pbk5x"
@@ -13868,7 +13966,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-16T22:07:49.330Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "consulente-alle-vendite-giardinaggio-jumbo-emmen": "LU",
+          "verkaufsberater-in-garten-jumbo-emmen": "LU"
+        },
+        "en": {
+          "garden-sales-consultant-jumbo-emmen": "LU",
+          "verkaufsberater-in-garten-jumbo-emmen": "LU"
+        },
+        "fr": {
+          "conseiller-ere-de-vente-en-jardinage-jumbo-emmen": "LU",
+          "verkaufsberater-in-garten-jumbo-emmen": "LU"
+        }
+      }
     },
     {
       "id": "jumbo-504c7ecd-51d",
@@ -14062,7 +14174,16 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-20T22:07:49.328Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "consulente-di-vendita-deco-jumbo-schenkon": "LU",
+          "verkaufsberater-in-deco-jumbo-schenkon": "LU"
+        },
+        "en": {
+          "sales-advisor-deco-jumbo-schenkon": "LU"
+        }
+      }
     },
     {
       "id": "jumbo-0cd35c41-6ae",
@@ -14455,7 +14576,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-17T22:07:49.324Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-378caca2-399",
@@ -14547,7 +14669,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.323Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-33328122-af8",
@@ -14638,7 +14761,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.322Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-de710e5c-6cf",
@@ -15193,7 +15317,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.318Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-fb70d48b-f60",
@@ -15266,15 +15391,27 @@
       "previousSlugs": [
         "verkaufer-in-kassen-services-jumbo-emmen",
         "vendita-cassa-servizi-jumbo-emmen",
-        "verkaufer-in-kassen-services-jumbo-emmen-682rpu"
+        "verkaufer-in-kassen-services-jumbo-emmen-682rpu",
+        "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
+        "sales-associate-checkout-services-jumbo-emmen",
+        "vendeur-euse-caisses-services-jumbo-emmen"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-kassen-services-jumbo-emmen",
-          "vendita-cassa-servizi-jumbo-emmen"
+          "vendita-cassa-servizi-jumbo-emmen",
+          "addetto-a-alle-vendite-casse-servizi-jumbo-emmen"
         ],
         "de": [
           "verkaufer-in-kassen-services-jumbo-emmen-682rpu"
+        ],
+        "en": [
+          "sales-associate-checkout-services-jumbo-emmen",
+          "verkaufer-in-kassen-services-jumbo-emmen"
+        ],
+        "fr": [
+          "vendeur-euse-caisses-services-jumbo-emmen",
+          "verkaufer-in-kassen-services-jumbo-emmen"
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:44.348Z",
@@ -15293,7 +15430,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.318Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "addetto-a-alle-vendite-casse-servizi-jumbo-emmen": "LU",
+          "verkaufer-in-kassen-services-jumbo-emmen": "LU"
+        },
+        "en": {
+          "sales-associate-checkout-services-jumbo-emmen": "LU",
+          "verkaufer-in-kassen-services-jumbo-emmen": "LU"
+        },
+        "fr": {
+          "vendeur-euse-caisses-services-jumbo-emmen": "LU",
+          "verkaufer-in-kassen-services-jumbo-emmen": "LU"
+        }
+      }
     },
     {
       "id": "jumbo-f852be85-514",
@@ -15391,7 +15542,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-21T22:07:49.317Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-23b23071-a84",
@@ -15593,8 +15745,8 @@
       "slugByLocale": {
         "de": "verkaufsberater-in-deco-jumbo-chur",
         "it": "consulente-di-vendita-deco-jumbo-chur-8caea2ffb5",
-        "en": "verkaufsberater-in-deco-jumbo-chur",
-        "fr": "verkaufsberater-in-deco-jumbo-chur"
+        "en": "sales-consultant-deco-jumbo-chur",
+        "fr": "conseiller-conseillere-de-vente-deco-jumbo-chur"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -15656,8 +15808,6 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "consulente-di-vendita-deco-jumbo-chur",
-        "sales-consultant-deco-jumbo-chur",
-        "conseiller-conseillere-de-vente-deco-jumbo-chur",
         "verkaufsberater-in-deco-jumbo-chur"
       ],
       "previousSlugsByLocale": {
@@ -15666,10 +15816,10 @@
           "verkaufsberater-in-deco-jumbo-chur"
         ],
         "en": [
-          "sales-consultant-deco-jumbo-chur"
+          "verkaufsberater-in-deco-jumbo-chur"
         ],
         "fr": [
-          "conseiller-conseillere-de-vente-deco-jumbo-chur"
+          "verkaufsberater-in-deco-jumbo-chur"
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:44.350Z",
@@ -16264,7 +16414,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-24T22:07:49.312Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-26d99af6-03c",
@@ -16648,101 +16799,6 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T22:07:49.309Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jumbo-25baaa91-2d9",
-      "slug": "verkaufsberater-in-deco-jumbo-chur-35a0b42d88",
-      "slugByLocale": {
-        "de": "verkaufsberater-in-deco-jumbo-chur-cn57u7",
-        "it": "verkaufsberater-in-deco-jumbo-chur-35a0b42d88",
-        "en": "verkaufsberater-in-deco-jumbo-chur",
-        "fr": "verkaufsberater-in-deco-jumbo-chur"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkaufsberater:in Deco",
-      "titleByLocale": {
-        "it": "Consulente di vendita in Deco",
-        "en": "Sales Consultant in Deco",
-        "de": "Verkaufsberater:in Deco",
-        "fr": "Consultant commercial chez Deco"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Wiesentalstrasse 98, 7000 Chur\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n\n## Was wir bieten\n- Vergünstigungen: 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe\n- Anstellungsbedingungen: attraktive Anstellungsbedingungen\n\n## Deine Ansprechperson\nSuzana Jovanovic\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Apertura del lavoro: d'accordo\n- Specializzazione: vendite di formati specializzati\n- Luogo di lavoro: Jumbo, Wiesentalstrasse 98, 7000 Chur\n- Pensum: 80 - 100%\n\n## Compiti\n- Con il vostro consiglio amichevole e competente ispirate i nostri clienti.\n- Aderisci alle linee guida interne e quindi assicurati che le merci siano presentate in modo attraente.\n- Con le merci sulla nostra zona di vendita e nel magazzino siete coscientious.\n- Se necessario, è anche possibile aiutare in altri rayons.\n- I processi di inventario, vendita e inventario-rilevanti sono parte della gestione del processo che si assume.\n\n## Requisiti\n- Vendere e consultare sono la vostra passione, soddisfazione del cliente la vostra motivazione? Perfetto.\n- Parli fluente tedesco, hai esperienza di vendita e idealmente una formazione completa di vendita: Allora sei proprio qui.\n- Naturalmente, sei flessibile durante i tempi di distribuzione (Mo. to Sa.). Ti appartiene alle vendite.\n- Conosci Deco? Così si può segnare particolarmente bene a questo punto.\n- Sempre un sorriso amichevole – questo è il tuo segreto per il successo.\n\n## Cosa offriamo\n- Sconti: 5 volte il numero di punti super nel supermercato, fino al 20% di sconto su vari servizi assicurativi, fino al 20% di sconto in tutti i formati del Gruppo Coop\n- Condizioni di lavoro: condizioni di lavoro attraenti\n\n## La persona di contatto\nSuzana Jovanovic\nHR Marketing",
-        "en": "- Job opening: by agreement\n- Specialization: Sales of specialist formats\n- Place of work: Jumbo, Wiesentalstrasse 98, 7000 Chur\n- Pensum: 80 - 100%\n\n## Tasks\n- With your friendly and competent advice you inspire our customers.\n- You adhere to the internal guidelines and so you make sure that the goods are presented attractively.\n- With the goods on our sales area and in the warehouse you are conscientious.\n- If necessary, you can also help in other rayons.\n- Inventory, sales and inventory-relevant processes are parts of the process management that you take over.\n\n## Requirements\n- Selling and consulting are your passion, customer satisfaction your motivation? Perfect.\n- You speak fluent German, you have sales experience and ideally a completed sales training: Then you are right here.\n- Of course, you are flexible during the deployment times (Mo. to Sa.). Belongs to you in sales.\n- Are you familiar with Deco? So you can score particularly well at this point.\n- Always a friendly smile – this is your secret to success.\n\n## What we offer\n- Discounts: 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group\n- Employment conditions: attractive employment conditions\n\n## Your contact person\nSuzana Jovanovic\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Wiesentalstrasse 98, 7000 Chur\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n\n## Was wir bieten\n- Vergünstigungen: 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe\n- Anstellungsbedingungen: attraktive Anstellungsbedingungen\n\n## Deine Ansprechperson\nSuzana Jovanovic\nHR Marketing",
-        "fr": "- Ouverture d'emploi: par accord\n- Spécialisation: Vente de formats spécialisés\n- Lieu de travail: Jumbo, Wiesentalstrasse 98, 7000 Chur\n- Pensum: 80 - 100%\n\n## Tâche\n- Avec votre conseil amical et compétent, vous inspirez nos clients.\n- Vous respectez les directives internes et vous assurez donc que les marchandises sont présentées de manière attrayante.\n- Avec les marchandises sur notre zone de vente et dans l'entrepôt, vous êtes consciencieux.\n- Si nécessaire, vous pouvez également aider dans d'autres rayons.\n- Les processus d'inventaire, de vente et d'inventaire font partie de la gestion des processus que vous prenez en charge.\n\n## Exigences\n- La vente et le conseil sont votre passion, la satisfaction des clients votre motivation? Parfait.\n- Vous parlez couramment allemand, vous avez une expérience de vente et idéalement une formation de vente terminée: Alors vous êtes là.\n- Bien sûr, vous êtes flexible pendant les temps de déploiement (Mo. à Sa.). Vous appartenez à la vente.\n- Vous connaissez Deco ? Donc vous pouvez marquer particulièrement bien à ce stade.\n- Toujours un sourire amical – c'est votre secret pour le succès.\n\n## Ce que nous offrons\n- Réductions: 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop\n- Conditions d'emploi: conditions d'emploi attrayantes\n\n## Votre personne à contacter\nSuzana Jovanovic\nMarketing des ressources humaines"
-      },
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-deco/25baaa91-2d93-4e43-940d-f58370e24416",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:07:49.308Z",
-      "addressLocality": "Chur",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7000",
-      "streetAddress": "Wiesentalstrasse 98",
-      "category": "Commerciale",
-      "contract": "fixed-term",
-      "employmentType": "CONTRACTOR",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171404",
-      "requirements": [
-        "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-        "• Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.",
-        "• Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.",
-        "• Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-        "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-          "• Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.",
-          "• Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-          "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-        ]
-      },
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufsberater-in-deco-jumbo-chur"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "verkaufsberater-in-deco-jumbo-chur"
-        ],
-        "it": [
-          "verkaufsberater-in-deco-jumbo-chur"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:42:44.350Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:07:49.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17134,99 +17190,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "jumbo-a7a37842-54c",
-      "slug": "consulente-di-vendita-deco-jumbo-schenkon",
-      "slugByLocale": {
-        "de": "verkaufsberater-in-deco-jumbo-schenkon",
-        "it": "consulente-di-vendita-deco-jumbo-schenkon",
-        "en": "sales-advisor-deco-jumbo-schenkon",
-        "fr": "conseiller-ere-de-vente-deco-jumbo-schenkon"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkaufsberater:in Deco",
-      "titleByLocale": {
-        "it": "Consulente di vendita Deco",
-        "en": "Sales advisor, Deco",
-        "de": "Verkaufsberater:in Deco",
-        "fr": "Conseiller·ère de vente Deco"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Zellgut 1, 6214 Schenkon\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Apertura del lavoro: d'accordo\n- Specializzazione: vendite di formati specializzati\n- Luogo di lavoro: Jumbo, Zellgut 1, 6214 Schenkon\n- Pensum: 80 - 100%\n\n## Compiti\n- Con il vostro consiglio amichevole e competente ispirate i nostri clienti.\n- Aderisci alle linee guida interne e quindi assicurati che le merci siano presentate in modo attraente.\n- Con le merci sulla nostra zona di vendita e nel magazzino siete coscientious.\n- Se necessario, è anche possibile aiutare in altri rayons.\n- I processi di inventario, vendita e inventario-rilevanti sono parte della gestione del processo che si assume.\n\n## Requisiti\n- Vendere e consultare sono la vostra passione, soddisfazione del cliente la vostra motivazione? Perfetto.\n- Parli fluente tedesco, hai esperienza di vendita e idealmente una formazione completa di vendita: Allora sei proprio qui.\n- Naturalmente, sei flessibile durante i tempi di distribuzione. Ti appartiene alle vendite.\n- Conosci Deco? Così si può segnare particolarmente bene a questo punto.\n- Sempre un sorriso amichevole – questo è il tuo segreto per il successo.\n- Sconti: sconto sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti mobili e prepagati su Coop Mobile, sconto personale anche per i partner:in (vivere nella stessa famiglia), sconto su abbonamento GA\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità retribuito, bonus di lealtà, piano di risparmio presso il fondo pensionistico, regime flessibile e attraente per la pensione anticipata dal 58 completato. Età anno\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto abbonamento annuale\n\n## La persona di contatto\nYves Sanarica\nHR Marketing",
-        "en": "- Job opening: by agreement\n- Specialization: Sales of specialist formats\n- Place of work: Jumbo, Zellgut 1, 6214 Schenkon\n- Pensum: 80 - 100%\n\n## Tasks\n- With your friendly and competent advice you inspire our customers.\n- You adhere to the internal guidelines and so you make sure that the goods are presented attractively.\n- With the goods on our sales area and in the warehouse you are conscientious.\n- If necessary, you can also help in other rayons.\n- Inventory, sales and inventory-relevant processes are parts of the process management that you take over.\n\n## Requirements\n- Selling and consulting are your passion, customer satisfaction your motivation? Perfect.\n- You speak fluent German, you have sales experience and ideally a completed sales training: Then you are right here.\n- Of course, you are flexible during the deployment times. Belongs to you in sales.\n- Are you familiar with Deco? So you can score particularly well at this point.\n- Always a friendly smile – this is your secret to success.\n- Discounts: discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, personal discount also for partners:in (living in the same household), discount on GA subscription\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund, flexible and attractive scheme for early retirement pension from the completed 58. Age year\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Annual subscription discount\n\n## Your contact person\nYves Sanarica\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Zellgut 1, 6214 Schenkon\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-        "fr": "- Ouverture d'emploi: par accord\n- Spécialisation: Vente de formats spécialisés\n- Lieu de travail: Jumbo, Zellgut 1, 6214 Schenkon\n- Pensum: 80 - 100%\n\n## Tâche\n- Avec votre conseil amical et compétent, vous inspirez nos clients.\n- Vous respectez les directives internes et vous assurez donc que les marchandises sont présentées de manière attrayante.\n- Avec les marchandises sur notre zone de vente et dans l'entrepôt, vous êtes consciencieux.\n- Si nécessaire, vous pouvez également aider dans d'autres rayons.\n- Les processus d'inventaire, de vente et d'inventaire font partie de la gestion des processus que vous prenez en charge.\n\n## Exigences\n- La vente et le conseil sont votre passion, la satisfaction des clients votre motivation? Parfait.\n- Vous parlez couramment allemand, vous avez une expérience de vente et idéalement une formation de vente terminée: Alors vous êtes là.\n- Bien sûr, vous êtes flexible pendant les temps de déploiement. Vous appartenez à la vente.\n- Vous connaissez Deco ? Donc vous pouvez marquer particulièrement bien à ce stade.\n- Toujours un sourire amical – c'est votre secret pour le succès.\n- Réductions: réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, réduction personnelle également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA\n- Conditions d'emploi: fonds de pension: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de pension, régime souple et attrayant de retraite anticipée à partir de 58. Année\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais d'abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines"
-      },
-      "location": "Schenkon",
-      "canton": "LU",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-deco/a7a37842-54c8-4fb1-8646-994d5e40f6a4",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:07:49.305Z",
-      "addressLocality": "Schenkon",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6214",
-      "streetAddress": "Zellgut 1",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=170858",
-      "requirements": [
-        "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-        "• Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.",
-        "• Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.",
-        "• Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-        "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-          "• Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.",
-          "• Im Bereich Deco kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-          "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-        ]
-      },
-      "needsRetranslation": false,
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufsberater-in-deco-jumbo-schenkon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsberater-in-deco-jumbo-schenkon"
-        ]
-      },
-      "firstSeenAt": "2026-10-22T09:19:28.312Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T22:07:49.305Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "jumbo-293ad986-817",
       "slug": "consulente-di-vendita-do-it-inclusa-la-sostituzione-della-direzione-aziendale-jumbo-winterthur-881a44c994",
       "slugByLocale": {
@@ -17420,7 +17383,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-26T22:07:49.300Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-23da9178-54c",
@@ -17799,7 +17763,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.296Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-85ebf305-d43",
@@ -17992,7 +17957,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-01b509a6-3b8",
@@ -18090,10 +18056,10 @@
     },
     {
       "id": "jumbo-0da72690-74c",
-      "slug": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel",
+      "slug": "conseillere-conseiller-de-vente-do-it-f-m-d-jumbo-vallese",
       "slugByLocale": {
         "fr": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel",
-        "it": "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel",
+        "it": "conseillere-conseiller-de-vente-do-it-f-m-d-jumbo-vallese",
         "en": "sales-advisor-sales-associate-do-it-m-f-d-jumbo-vallese",
         "de": "verkaufsberaterin-verkaufsberater-do-it-m-w-d-jumbo-vallese"
       },
@@ -18156,6 +18122,9 @@
           "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel"
         ],
         "de": [
+          "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel"
+        ],
+        "it": [
           "conseillere-conseiller-de-vente-do-it-f-h-d-jumbo-biel"
         ]
       },
@@ -18363,105 +18332,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.286Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jumbo-68cd1d45-1bd",
-      "slug": "consulente-alle-vendite-giardinaggio-jumbo-emmen",
-      "slugByLocale": {
-        "de": "verkaufsberater-in-garten-jumbo-emmen",
-        "it": "consulente-alle-vendite-giardinaggio-jumbo-emmen",
-        "en": "garden-sales-consultant-jumbo-emmen",
-        "fr": "conseiller-ere-de-vente-en-jardinage-jumbo-emmen"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkaufsberater:in Garten",
-      "titleByLocale": {
-        "it": "Consulente alle vendite, giardinaggio",
-        "en": "Garden Sales Consultant",
-        "de": "Verkaufsberater:in Garten",
-        "fr": "Conseiller·ère de vente en jardinage"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Apertura del lavoro: d'accordo\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 80 - 100%\n\n## Compiti\n- Con il vostro consiglio amichevole e competente ispirate i nostri clienti.\n- Aderisci alle linee guida interne e quindi assicurati che le merci siano presentate in modo attraente.\n- Con le merci sulla nostra zona di vendita e nel magazzino siete coscientious.\n- Se necessario, è anche possibile aiutare in altri rayons.\n- I processi di inventario, vendita e inventario-rilevanti sono parte della gestione del processo che si assume.\n\n## Requisiti\n- Vendere e consultare sono la vostra passione, soddisfazione del cliente la vostra motivazione? Perfetto.\n- Parli fluente tedesco, hai esperienza di vendita e idealmente una formazione completa di vendita: Allora sei proprio qui.\n- Naturalmente, sei flessibile durante i tempi di distribuzione. Ti appartiene alle vendite.\n- Conosci il giardino? Così si può segnare particolarmente bene a questo punto.\n- Sempre un sorriso amichevole – questo è il tuo segreto per il successo.\n- Sconti: sconto sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti mobili e prepagati su Coop Mobile, sconto personale anche per i partner:in (vivere nella stessa famiglia), sconto su abbonamento GA\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità pagato, bonus di lealtà, piano di risparmio presso il fondo pensione\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto abbonamento annuale\n\n## La persona di contatto\nYves Sanarica\nHR Marketing",
-        "en": "- Job opening: by agreement\n- Specialization: Sales of specialist formats\n- Location: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 80 - 100%\n\n## Tasks\n- With your friendly and competent advice you inspire our customers.\n- You adhere to the internal guidelines and so you make sure that the goods are presented attractively.\n- With the goods on our sales area and in the warehouse you are conscientious.\n- If necessary, you can also help in other rayons.\n- Inventory, sales and inventory-relevant processes are parts of the process management that you take over.\n\n## Requirements\n- Selling and consulting are your passion, customer satisfaction your motivation? Perfect.\n- You speak fluent German, you have sales experience and ideally a completed sales training: Then you are right here.\n- Of course, you are flexible during the deployment times. Belongs to you in sales.\n- Are you familiar with the garden? So you can score particularly well at this point.\n- Always a friendly smile – this is your secret to success.\n- Discounts: discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, personal discount also for partners:in (living in the same household), discount on GA subscription\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Annual subscription discount\n\n## Your contact person\nYves Sanarica\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-        "fr": "- Ouverture d'emploi: par accord\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 80 - 100%\n\n## Tâche\n- Avec votre conseil amical et compétent, vous inspirez nos clients.\n- Vous respectez les directives internes et vous assurez donc que les marchandises sont présentées de manière attrayante.\n- Avec les marchandises sur notre zone de vente et dans l'entrepôt, vous êtes consciencieux.\n- Si nécessaire, vous pouvez également aider dans d'autres rayons.\n- Les processus d'inventaire, de vente et d'inventaire font partie de la gestion des processus que vous prenez en charge.\n\n## Exigences\n- La vente et le conseil sont votre passion, la satisfaction des clients votre motivation? Parfait.\n- Vous parlez couramment allemand, vous avez une expérience de vente et idéalement une formation de vente terminée: Alors vous êtes là.\n- Bien sûr, vous êtes flexible pendant les temps de déploiement. Vous appartenez à la vente.\n- Connaissez-vous le jardin ? Donc vous pouvez marquer particulièrement bien à ce stade.\n- Toujours un sourire amical – c'est votre secret pour le succès.\n- Réductions: réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, réduction personnelle également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais d'abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines"
-      },
-      "location": "Emmen",
-      "canton": "LU",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-garten/68cd1d45-1bde-4102-b0dc-91fe2fa2e5e4",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:07:49.285Z",
-      "addressLocality": "Emmen",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6032",
-      "streetAddress": "Oberhofstrasse 28",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171483",
-      "requirements": [
-        "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-        "• Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.",
-        "• Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.",
-        "• Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-        "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-          "• Selbstverständlich bist du bei den Einsatzzeiten flexibel. Gehört für dich im Verkauf dazu.",
-          "• Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-          "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-        ]
-      },
-      "needsRetranslation": false,
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufsberater-in-garten-jumbo-emmen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsberater-in-garten-jumbo-emmen"
-        ],
-        "en": [
-          "verkaufsberater-in-garten-jumbo-emmen"
-        ],
-        "fr": [
-          "verkaufsberater-in-garten-jumbo-emmen"
-        ]
-      },
-      "firstSeenAt": "2026-11-18T21:15:28.087Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:07:49.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19239,104 +19109,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "jumbo-05ab5d26-54b",
-      "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
-      "slugByLocale": {
-        "de": "verkaufer-in-kassen-services-jumbo-emmen",
-        "it": "addetto-a-alle-vendite-casse-servizi-jumbo-emmen",
-        "en": "sales-associate-checkout-services-jumbo-emmen",
-        "fr": "vendeur-euse-caisses-services-jumbo-emmen"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkäufer:in Kassen/Services",
-      "titleByLocale": {
-        "it": "Addetto/a alle vendite, casse/servizi",
-        "en": "Sales associate, checkout/services",
-        "de": "Verkäufer:in Kassen/Services",
-        "fr": "Vendeur·euse caisses/services"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 8 - 20 Std./Woche\n\n## Aufgaben\n- Immer freundlich, immer mit vollem Einsatz: So bedienst du unsere anspruchsvolle Kundschaft an der Kasse.\n- Wenn du im Einsatz bist, dann stimmt die Kasse.\n- Du stehst mit unserer Kundschaft direkt im Kontakt und gibst bei Fragen gerne Auskunft.\n- Du hilfst bei Bedarf im Verkauf mit.\n\n## Anforderungen\n- Du weisst, wie die Arbeit an der Kasse funktioniert.\n- Deutsch kannst du gut – mündlich und schriftlich.\n- Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.\n- Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Apertura del lavoro: d'accordo\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 8 - 20 ore/settimana\n\n## Compiti\n- Sempre cordiale, sempre con pieno impegno: È così che servite i nostri clienti esigenti al checkout.\n- Quando sei in azione, il cassiere ha ragione.\n- Siete in contatto diretto con i nostri clienti e siete lieti di fornire informazioni con le domande.\n- Aiuta con le vendite quando necessario.\n\n## Requisiti\n- Sai come funziona il lavoro al checkout.\n- Si può parlare bene tedesco – verbalmente e per iscritto.\n- C'è un tempo (Mo a Sa)? Sei flessibile, ovviamente.\n- Si preferisce lavorare con le persone – con i clienti e in una squadra.\n\n## Cosa offriamo\n- Sconti: Sconti sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti mobili e prepagati a Coop Mobile, Reka Card: sconto su abbonamento, sconto personale anche per i partner:in (vivere nella stessa famiglia), sconto su abbonamento GA\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità retribuito, bonus di lealtà, piano di risparmio presso il fondo pensionistico, regime flessibile e attraente per la pensione anticipata dal 58 completato. Anno di età, condizioni di lavoro attraenti\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto abbonamento annuale\n\n## La persona di contatto\nYves Sanarica\nHR Marketing",
-        "en": "- Job opening: by agreement\n- Specialization: Sales of specialist formats\n- Location: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 8 - 20 hours/week\n\n## Tasks\n- Always friendly, always with full commitment: This is how you serve our demanding customers at the checkout.\n- When you are in action, the cashier is right.\n- You are in direct contact with our customers and are happy to provide information with questions.\n- You help with sales when needed.\n\n## Requirements\n- You know how the work at the checkout works.\n- You can speak German well – verbally and in writing.\n- Is there a time (Mo to Sa)? You are flexible, of course.\n- You prefer to work with people – with customers and in a team.\n\n## What we offer\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions at Coop Mobile, Reka Card: discount on subscription, staff discount also for partners:in (living in the same household), discount on GA subscription\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund, flexible and attractive scheme for early retirement pension from the completed 58. Year of age, attractive employment conditions\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Annual subscription discount\n\n## Your contact person\nYves Sanarica\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 8 - 20 Std./Woche\n\n## Aufgaben\n- Immer freundlich, immer mit vollem Einsatz: So bedienst du unsere anspruchsvolle Kundschaft an der Kasse.\n- Wenn du im Einsatz bist, dann stimmt die Kasse.\n- Du stehst mit unserer Kundschaft direkt im Kontakt und gibst bei Fragen gerne Auskunft.\n- Du hilfst bei Bedarf im Verkauf mit.\n\n## Anforderungen\n- Du weisst, wie die Arbeit an der Kasse funktioniert.\n- Deutsch kannst du gut – mündlich und schriftlich.\n- Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.\n- Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-        "fr": "- Ouverture d'emploi: par accord\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, Oberhofstrasse 28, 6020 Emmen\n- Pensum: 8 à 20 heures/semaine\n\n## Tâche\n- Toujours amical, toujours avec un engagement total: C'est ainsi que vous servez nos clients exigeants à la caisse.\n- Quand vous êtes en action, la caisse a raison.\n- Vous êtes en contact direct avec nos clients et êtes heureux de fournir des informations avec des questions.\n- Vous aidez avec les ventes lorsque nécessaire.\n\n## Exigences\n- Tu sais comment fonctionne le travail à la caisse.\n- Vous pouvez bien parler allemand – verbalement et par écrit.\n- Y a-t-il un temps (de Mo à Sa) ? Vous êtes flexible, bien sûr.\n- Vous préférez travailler avec les gens – avec les clients et en équipe.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers chez Coop Mobile, Reka Card: réduction sur l'abonnement, rabais personnel également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite, régime flexible et attrayant de retraite anticipée à partir de 58. Année d'âge, conditions d'emploi attrayantes\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais d'abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines"
-      },
-      "location": "Emmen",
-      "canton": "LU",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-kassen-services/05ab5d26-54b5-46f2-86ac-f92987b824bf",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T22:07:49.274Z",
-      "addressLocality": "Emmen",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6032",
-      "streetAddress": "Oberhofstrasse 28",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "20-50%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=171530",
-      "requirements": [
-        "• Du weisst, wie die Arbeit an der Kasse funktioniert.",
-        "• Deutsch kannst du gut – mündlich und schriftlich.",
-        "• Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.",
-        "• Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Du weisst, wie die Arbeit an der Kasse funktioniert.",
-          "• Deutsch kannst du gut – mündlich und schriftlich.",
-          "• Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.",
-          "• Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team."
-        ]
-      },
-      "needsRetranslation": false,
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufer-in-kassen-services-jumbo-emmen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufer-in-kassen-services-jumbo-emmen"
-        ],
-        "en": [
-          "verkaufer-in-kassen-services-jumbo-emmen"
-        ],
-        "fr": [
-          "verkaufer-in-kassen-services-jumbo-emmen"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:42:44.348Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T22:07:49.274Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "jumbo-e549c035-f41",
       "slug": "consulente-di-vendita-falegname-jumbo-allmendingen-bei-bern",
       "slugByLocale": {
@@ -19721,7 +19493,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T22:07:49.270Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-51fb351b-e53",
@@ -19913,7 +19686,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.267Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-2be416d9-d95",
@@ -20651,11 +20425,13 @@
       "needsRetranslation": false,
       "_enrichedFromDetail": true,
       "previousSlugs": [
-        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach"
+        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
+        "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-8424fd84b4"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach"
+          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
+          "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-8424fd84b4"
         ]
       },
       "firstSeenAt": "2026-10-06T09:18:16.315Z",
@@ -20674,7 +20450,13 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.258Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-8424fd84b4": "SZ",
+          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach": "SZ"
+        }
+      }
     },
     {
       "id": "jumbo-57927f74-e0c",
@@ -20746,12 +20528,14 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "verkaufer-in-food-jumbo-thalwil",
-        "vendita-prodotti-alimentari-jumbo-thalwil"
+        "vendita-prodotti-alimentari-jumbo-thalwil",
+        "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea"
       ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-food-jumbo-thalwil",
-          "vendita-prodotti-alimentari-jumbo-thalwil"
+          "vendita-prodotti-alimentari-jumbo-thalwil",
+          "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea"
         ]
       },
       "firstSeenAt": "2026-10-06T21:17:46.449Z",
@@ -20770,7 +20554,14 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.257Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "vendita-prodotti-alimentari-jumbo-thalwil": "ZH",
+          "verkaufer-in-food-jumbo-thalwil": "ZH",
+          "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea": "ZH"
+        }
+      }
     },
     {
       "id": "jumbo-7507c6b8-fb1",
@@ -20841,12 +20632,14 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-        "addetto-a-alle-vendite-admin-kudi-jumbo-stans"
+        "addetto-a-alle-vendite-admin-kudi-jumbo-stans",
+        "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-          "addetto-a-alle-vendite-admin-kudi-jumbo-stans"
+          "addetto-a-alle-vendite-admin-kudi-jumbo-stans",
+          "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425"
         ]
       },
       "firstSeenAt": "2026-10-06T09:18:16.313Z",
@@ -20865,7 +20658,15 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.255Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
+      "previousSlugCantonByLocale": {
+        "it": {
+          "addetto-a-alle-vendite-admin-kudi-jumbo-stans": "NW",
+          "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans": "NW",
+          "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425": "NW"
+        }
+      }
     },
     {
       "id": "jumbo-e0fabc9f-561",
@@ -20935,13 +20736,20 @@
       "_enrichedFromDetail": true,
       "previousSlugsByLocale": {
         "it": [
-          "verkaufer-in-kassen-services-jumbo-stans"
+          "verkaufer-in-kassen-services-jumbo-stans",
+          "vendita-cassetti-servizi-jumbo-stans-55dc4f306e",
+          "vendita-cassetti-servizi-jumbo-stans"
         ],
         "en": [
-          "verkaufer-in-kassen-services-jumbo-stans"
+          "verkaufer-in-kassen-services-jumbo-stans",
+          "sales-associate-cash-registers-services-jumbo-stans"
         ],
         "fr": [
-          "verkaufer-in-kassen-services-jumbo-stans"
+          "verkaufer-in-kassen-services-jumbo-stans",
+          "caisses-enregistreuses-services-du-vendeur-jumbo-stans"
+        ],
+        "de": [
+          "verkaufer-in-kassen-services-jumbo-stans-iwdkbb"
         ]
       },
       "firstSeenAt": "2026-10-06T09:18:16.310Z",
@@ -20960,7 +20768,31 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-04T22:07:49.254Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "verkaufer-in-kassen-services-jumbo-stans",
+        "vendita-cassetti-servizi-jumbo-stans-55dc4f306e",
+        "vendita-cassetti-servizi-jumbo-stans",
+        "sales-associate-cash-registers-services-jumbo-stans",
+        "verkaufer-in-kassen-services-jumbo-stans-iwdkbb",
+        "caisses-enregistreuses-services-du-vendeur-jumbo-stans"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "vendita-cassetti-servizi-jumbo-stans-55dc4f306e": "NW",
+          "verkaufer-in-kassen-services-jumbo-stans": "NW",
+          "vendita-cassetti-servizi-jumbo-stans": "NW"
+        },
+        "en": {
+          "sales-associate-cash-registers-services-jumbo-stans": "NW"
+        },
+        "de": {
+          "verkaufer-in-kassen-services-jumbo-stans-iwdkbb": "NW"
+        },
+        "fr": {
+          "caisses-enregistreuses-services-du-vendeur-jumbo-stans": "NW"
+        }
+      }
     },
     {
       "id": "jumbo-5b3954c6-ebe",
@@ -21122,6 +20954,9 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-garden-jumbo-baden"
+        ],
+        "fr": [
+          "conseiller-ere-de-vente-garden-jumbo-baden"
         ]
       },
       "firstSeenAt": "2026-11-03T09:14:55.502Z",
@@ -21140,7 +20975,11 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T22:07:49.248Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "verkaufsberater-in-garden-jumbo-baden",
+        "conseiller-ere-de-vente-garden-jumbo-baden"
+      ]
     },
     {
       "id": "jumbo-9e92e50b-678",
@@ -21247,7 +21086,8 @@
       "validThrough": "2027-01-04T09:31:15.485Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:09:44.215Z"
+      "crawlerMissAt": "2026-12-05T22:09:44.215Z",
+      "needsRetranslation": true
     },
     {
       "id": "jumbo-ec900799-c31",
@@ -21448,132 +21288,6 @@
       "crawlerMissAt": "2026-12-05T22:09:44.215Z"
     },
     {
-      "id": "jumbo-044071c5-95a",
-      "slug": "consulente-alla-vendita-garden-jumbo-kusnacht",
-      "slugByLocale": {
-        "de": "verkaufsberater-in-garden-jumbo-kusnacht",
-        "it": "consulente-alla-vendita-garden-jumbo-kusnacht",
-        "en": "garden-sales-consultant-jumbo-kusnacht",
-        "fr": "conseiller-de-vente-a-garden-jumbo-kusnacht"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkaufsberater:in Garden",
-      "titleByLocale": {
-        "it": "Consulente alla vendita Garden",
-        "en": "Garden Sales Consultant",
-        "de": "Verkaufsberater:in Garden",
-        "fr": "Conseiller de vente :à Garden"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Seestrasse 39, 8700 Küsnacht\n- Pensum: bis 8 Std./Woche\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend)\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nSinduja Kugasothy\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Apertura del lavoro: d'accordo\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, Seestrasse 39, 8700 Küsnacht\n- Pensum: fino a 8 ore / settimana\n\n## Compiti\n- Con il vostro consiglio amichevole e competente ispirate i nostri clienti.\n- Aderisci alle linee guida interne e quindi assicurati che le merci siano presentate in modo attraente.\n- Con le merci sulla nostra zona di vendita e nel magazzino siete coscientious.\n- Se necessario, è anche possibile aiutare in altri rayons.\n- I processi di inventario, vendita e inventario-rilevanti sono parte della gestione del processo che si assume.\n\n## Requisiti\n- Vendere e consultare sono la vostra passione, soddisfazione del cliente la vostra motivazione? Perfetto.\n- Parli fluente tedesco, hai esperienza di vendita e idealmente una formazione completa di vendita: Allora sei proprio qui.\n- Naturalmente, sei flessibile durante i tempi di distribuzione (Mo. to Sa.). Ti appartiene alle vendite.\n- Conosci il giardino? Così si può segnare particolarmente bene a questo punto.\n- Sempre un sorriso amichevole – questo è il tuo segreto per il successo.\n\n## Cosa offriamo\n- Sconti: Sconto sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti più economici mobili e prepagati a Coop Mobile, Reka Card: sconto su abbonamento, sconto personale anche per i partner:in (vivere nella stessa famiglia)\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità retribuito, bonus di lealtà, piano di risparmio presso il fondo pensionistico, regime flessibile e attraente per la pensione anticipata dal 58 completato. Anno di età, condizioni di lavoro attraenti\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto abbonamento annuale\n\n## La persona di contatto\nSinduja Kugaso\nHR Marketing",
-        "en": "- Job opening: by agreement\n- Specialization: Sales of specialist formats\n- Location: Jumbo, Seestrasse 39, 8700 Küsnacht\n- Pensum: up to 8 hours/week\n\n## Tasks\n- With your friendly and competent advice you inspire our customers.\n- You adhere to the internal guidelines and so you make sure that the goods are presented attractively.\n- With the goods on our sales area and in the warehouse you are conscientious.\n- If necessary, you can also help in other rayons.\n- Inventory, sales and inventory-relevant processes are parts of the process management that you take over.\n\n## Requirements\n- Selling and consulting are your passion, customer satisfaction your motivation? Perfect.\n- You speak fluent German, you have sales experience and ideally a completed sales training: Then you are right here.\n- Of course, you are flexible during the deployment times (Mo. to Sa.). Belongs to you in sales.\n- Are you familiar with the garden? So you can score particularly well at this point.\n- Always a friendly smile – this is your secret to success.\n\n## What we offer\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions at Coop Mobile, Reka Card: discount on subscription, personnel discount also for partners:in (living in the same household)\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund, flexible and attractive scheme for early retirement pension from the completed 58. Year of age, attractive employment conditions\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Annual subscription discount\n\n## Your contact person\nSinduja Kugasothy\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Seestrasse 39, 8700 Küsnacht\n- Pensum: bis 8 Std./Woche\n\n## Aufgaben\n- Mit deiner freundlichen und fachkompetenten Beratung begeisterst du unsere Kundschaft.\n- Du hältst dich an die internen Vorgaben und so stellst du sicher, dass die Waren attraktiv präsentiert sind.\n- Mit der Ware auf unserer Verkaufsfläche und im Lager gehst du gewissenhaft um.\n- Wenn nötig, hilfst du gerne auch in anderen Rayons mit.\n- Bestandes-, Verkaufs- sowie inventurrelevante Prozesse sind Teile des Prozessmanagements, das du übernimmst.\n\n## Anforderungen\n- Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.\n- Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.\n- Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.\n- Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.\n- Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend)\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nSinduja Kugasothy\nHR Marketing",
-        "fr": "- Ouverture d'emploi: par accord\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, Seestrasse 39, 8700 Küsnacht\n- Pensum: jusqu'à 8 heures/semaine\n\n## Tâche\n- Avec votre conseil amical et compétent, vous inspirez nos clients.\n- Vous respectez les directives internes et vous assurez donc que les marchandises sont présentées de manière attrayante.\n- Avec les marchandises sur notre zone de vente et dans l'entrepôt, vous êtes consciencieux.\n- Si nécessaire, vous pouvez également aider dans d'autres rayons.\n- Les processus d'inventaire, de vente et d'inventaire font partie de la gestion des processus que vous prenez en charge.\n\n## Exigences\n- La vente et le conseil sont votre passion, la satisfaction des clients votre motivation? Parfait.\n- Vous parlez couramment allemand, vous avez une expérience de vente et idéalement une formation de vente terminée: Alors vous êtes là.\n- Bien sûr, vous êtes flexible pendant les temps de déploiement (Mo. à Sa.). Vous appartenez à la vente.\n- Connaissez-vous le jardin ? Donc vous pouvez marquer particulièrement bien à ce stade.\n- Toujours un sourire amical – c'est votre secret pour le succès.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur divers services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers chez Coop Mobile, Reka Card: réduction sur l'abonnement, rabais personnel également pour les partenaires:in (habitant dans le même ménage)\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite, régime flexible et attrayant de retraite anticipée à partir de 58. Année d'âge, conditions d'emploi attrayantes\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais d'abonnement annuel\n\n## Votre personne à contacter\nSinduja Kugasothy\nMarketing des ressources humaines"
-      },
-      "location": "Küsnacht",
-      "canton": "ZH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaufsberater-in-garden/044071c5-95a6-4d76-b7ca-35c9b84061e9",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T21:21:04.444Z",
-      "addressLocality": "Küsnacht",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8700",
-      "streetAddress": "Seestrasse 39",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "0-20%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=170369",
-      "requirements": [
-        "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-        "• Du sprichst fliessend Deutsch, du hast Verkaufserfahrung und idealerweise eine abgeschlossene Verkaufsausbildung: Dann bist du hier richtig.",
-        "• Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.",
-        "• Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-        "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Verkaufen und Beraten sind deine Leidenschaft, die Kundenzufriedenheit deine Motivation? Perfekt.",
-          "• Selbstverständlich bist du bei den Einsatzzeiten (Mo. bis Sa.) flexibel. Gehört für dich im Verkauf dazu.",
-          "• Im Bereich Garten kennst du dich aus? Damit kannst du bei dieser Stelle besonders punkten.",
-          "• Immer ein freundliches Lächeln – das ist dein Geheimnis zum Erfolg."
-        ]
-      },
-      "needsRetranslation": false,
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufsberater-in-garden-jumbo-kusnacht",
-        "consulente-di-vendita-garden-jumbo-kusnacht",
-        "verkaufsberater-in-garden-jumbo-kusnacht-2",
-        "sales-advisor-garden-jumbo-kusnacht",
-        "conseiller-ere-de-vente-garden-jumbo-kusnacht",
-        "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5",
-        "sales-advisor-garden-jumbo-kusnacht-345a1385",
-        "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90",
-        "consulente-alla-vendita-garden-jumbo-kusnacht-c3949bda",
-        "vendite-advisor-garden-jumbo-kusnacht",
-        "verkaufsberater-in-garden-jumbo-kusnacht-5ilynz",
-        "conseiller-en-ventes-jardin-jumbo-kusnacht"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufsberater-in-garden-jumbo-kusnacht",
-          "consulente-di-vendita-garden-jumbo-kusnacht",
-          "verkaufsberater-in-garden-jumbo-kusnacht-2",
-          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5",
-          "sales-advisor-garden-jumbo-kusnacht-345a1385",
-          "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90",
-          "consulente-alla-vendita-garden-jumbo-kusnacht-c3949bda",
-          "vendite-advisor-garden-jumbo-kusnacht",
-          "verkaufsberater-in-garden-jumbo-kusnacht-5ilynz",
-          "conseiller-en-ventes-jardin-jumbo-kusnacht"
-        ],
-        "en": [
-          "sales-advisor-garden-jumbo-kusnacht",
-          "sales-advisor-garden-jumbo-kusnacht-345a1385"
-        ],
-        "fr": [
-          "conseiller-ere-de-vente-garden-jumbo-kusnacht",
-          "conseiller-ere-de-vente-garden-jumbo-kusnacht-6a315c90"
-        ],
-        "de": [
-          "verkaufsberater-in-garden-jumbo-kusnacht-1a2bfba5"
-        ]
-      },
-      "firstSeenAt": "2026-09-08T23:25:12.107Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-03T21:21:04.444Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:09:44.215Z"
-    },
-    {
       "id": "jumbo-684867ee-743",
       "slug": "addetto-a-alle-vendite-casse-servizi-jumbo-schattdorf-849b836525",
       "slugByLocale": {
@@ -21667,400 +21381,6 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-01T09:15:21.831Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:09:44.215Z"
-    },
-    {
-      "id": "jumbo-1f7dbb3c-775",
-      "slug": "vendita-prodotti-alimentari-jumbo-thalwil",
-      "slugByLocale": {
-        "de": "verkaufer-in-food-jumbo-thalwil",
-        "it": "vendita-prodotti-alimentari-jumbo-thalwil",
-        "en": "seller-food-jumbo-thalwil",
-        "fr": "vendeur-e-dans-l-alimentation-jumbo-thalwil"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkäufer:in Food",
-      "titleByLocale": {
-        "it": "Vendita prodotti alimentari",
-        "en": "Seller Food",
-        "de": "Verkäufer:in Food",
-        "fr": "Vendeur (e)dans l'alimentation"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Bönirainstrasse 4, 8800 Thalwil\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Beratung und Bedienung: Im täglichen Arbeitsablauf bist du für unsere anspruchsvolle Kundschaft da.\n- Gewissenhaft kümmerst du sich um das vielfältige Warensortiment.\n- Diese Rechnung geht auf: Das Kassawesen liegt in deiner Verantwortung.\n- Wenn du im Einsatz bist, ist das Rayon sauber und gepflegt.\n\n## Anforderungen\n- Abgeschlossene Verkaufsausbildung? Das ist die Voraussetzung.\n- Du hast Kenntnisse im Bereich Food? Umso besser.\n- Dein Deutsch ist sehr gut – mündlich und schriftlich.\n- Einsatzzeiten? Da bist du flexibel.\n- Am liebsten arbeitest du mit Menschen. In deinem Team – und genauso gern mit der Kundschaft.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Apertura del lavoro: d'accordo\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, Bönirainstrasse 4, 8800 Thalwil\n- Pensum: 80 - 100%\n\n## Compiti\n- Consulenza e funzionamento: Nel flusso di lavoro quotidiano siete lì per i nostri clienti esigenti.\n- Consciamente si prende cura della gamma di prodotti diversi.\n- Questo calcolo si basa su: Il sistema di cassa è la vostra responsabilità.\n- Quando siete in azione, il rayon è pulito e ben mantenuto.\n\n## Requisiti\n- Formazione completa delle vendite? Questo è il prerequisito.\n- Hai conoscenza del cibo? Molto meglio.\n- Il vostro tedesco è molto buono – verbalmente e per iscritto.\n- Tempo di distribuzione? Sei flessibile.\n- Preferisci lavorare con le persone. Nel vostro team – e altrettanto volentieri con il cliente.\n\n## Cosa offriamo\n- Sconti: Sconto sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti più economici mobili e prepagati a Coop Mobile, Reka Card: sconto su abbonamento, sconto personale anche per i partner:in (vivere nella stessa famiglia), sconto su abbonamento GA\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità retribuito, bonus di lealtà, piano di risparmio presso il fondo pensionistico, regime flessibile e attraente per la pensione anticipata dal 58 completato. Anno di età, condizioni di lavoro attraenti\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto abbonamento annuale\n\n## La persona di contatto\nYves Sanarica\nHR Marketing",
-        "en": "- Job opening: by agreement\n- Specialization: Sales of specialist formats\n- Location: Jumbo, Bönirainstrasse 4, 8800 Thalwil\n- Pensum: 80 - 100%\n\n## Tasks\n- Advice and operation: In the daily workflow you are there for our demanding customers.\n- You conscientiously take care of the diverse product range.\n- This calculation is based on: The cash system is your responsibility.\n- When you are in action, the rayon is clean and well maintained.\n\n## Requirements\n- Completed sales training? That is the prerequisite.\n- Do you have knowledge of food? All the better.\n- Your German is very good – verbally and in writing.\n- Time of deployment? You are flexible.\n- You prefer to work with people. In your team – and just as gladly with the customer.\n\n## What we offer\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions at Coop Mobile, Reka Card: discount on subscription, staff discount also for partners:in (living in the same household), discount on GA subscription\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund, flexible and attractive scheme for early retirement pension from the completed 58. Year of age, attractive employment conditions\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Annual subscription discount\n\n## Your contact person\nYves Sanarica\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Bönirainstrasse 4, 8800 Thalwil\n- Pensum: 80 - 100%\n\n## Aufgaben\n- Beratung und Bedienung: Im täglichen Arbeitsablauf bist du für unsere anspruchsvolle Kundschaft da.\n- Gewissenhaft kümmerst du sich um das vielfältige Warensortiment.\n- Diese Rechnung geht auf: Das Kassawesen liegt in deiner Verantwortung.\n- Wenn du im Einsatz bist, ist das Rayon sauber und gepflegt.\n\n## Anforderungen\n- Abgeschlossene Verkaufsausbildung? Das ist die Voraussetzung.\n- Du hast Kenntnisse im Bereich Food? Umso besser.\n- Dein Deutsch ist sehr gut – mündlich und schriftlich.\n- Einsatzzeiten? Da bist du flexibel.\n- Am liebsten arbeitest du mit Menschen. In deinem Team – und genauso gern mit der Kundschaft.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-        "fr": "- Ouverture d'emploi: par accord\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, Bönirainstrasse 4, 8800 Thalwil\n- Pensum: 80 - 100%\n\n## Tâche\n- Conseils et fonctionnement: Dans le workflow quotidien, vous êtes là pour nos clients exigeants.\n- Vous prenez consciencieusement soin de la gamme de produits divers.\n- Ce calcul est basé sur : Le système de trésorerie est votre responsabilité.\n- Lorsque vous êtes en action, la rayonne est propre et bien entretenue.\n\n## Exigences\n- Formation sur les ventes terminée? C'est la condition préalable.\n- Vous connaissez la nourriture ? Tant mieux.\n- Votre allemand est très bon – verbalement et par écrit.\n- Heure de déploiement ? Vous êtes flexible.\n- Tu préfères travailler avec les gens. Dans votre équipe – et tout aussi heureux avec le client.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers chez Coop Mobile, Reka Card: remise sur l'abonnement, rabais personnel également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite, régime flexible et attrayant de retraite anticipée à partir de 58. Année d'âge, conditions d'emploi attrayantes\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais d'abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines"
-      },
-      "location": "Thalwil",
-      "canton": "ZH",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food/1f7dbb3c-775f-4833-a45e-6f84af7299c5",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:15:21.821Z",
-      "addressLocality": "Thalwil",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8800",
-      "streetAddress": "Bönirainstrasse 4",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "80-100%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=170379",
-      "requirements": [
-        "• Abgeschlossene Verkaufsausbildung? Das ist die Voraussetzung.",
-        "• Du hast Kenntnisse im Bereich Food? Umso besser.",
-        "• Dein Deutsch ist sehr gut – mündlich und schriftlich.",
-        "• Einsatzzeiten? Da bist du flexibel.",
-        "• Am liebsten arbeitest du mit Menschen. In deinem Team – und genauso gern mit der Kundschaft."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Abgeschlossene Verkaufsausbildung? Das ist die Voraussetzung.",
-          "• Du hast Kenntnisse im Bereich Food? Umso besser.",
-          "• Dein Deutsch ist sehr gut – mündlich und schriftlich.",
-          "• Einsatzzeiten? Da bist du flexibel.",
-          "• Am liebsten arbeitest du mit Menschen. In deinem Team – und genauso gern mit der Kundschaft."
-        ]
-      },
-      "needsRetranslation": false,
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "verkaufer-in-food-jumbo-thalwil",
-        "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufer-in-food-jumbo-thalwil",
-          "vendita-prodotti-alimentari-jumbo-thalwil-18b23f36ea"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T21:17:46.449Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T09:15:21.821Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:09:44.215Z"
-    },
-    {
-      "id": "jumbo-eb72ad2e-bc8",
-      "slug": "vendita-cassetti-servizi-jumbo-stans-55dc4f306e",
-      "slugByLocale": {
-        "de": "verkaufer-in-kassen-services-jumbo-stans",
-        "it": "vendita-cassetti-servizi-jumbo-stans-55dc4f306e",
-        "en": "sales-associate-cash-registers-services-jumbo-stans",
-        "fr": "caisses-enregistreuses-services-du-vendeur-jumbo-stans"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Verkäufer:in Kassen/Services",
-      "titleByLocale": {
-        "it": "Vendita cassetti/servizi",
-        "en": "Sales Associate Cash Registers/Services",
-        "de": "Verkäufer:in Kassen/Services",
-        "fr": "Caisses enregistreuses/services du vendeur"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 8 - 20 Std./Woche\n\n## Aufgaben\n- Immer freundlich, immer mit vollem Einsatz: So bedienst du unsere anspruchsvolle Kundschaft an der Kasse.\n- Wenn du im Einsatz bist, dann stimmt die Kasse.\n- Du stehst mit unserer Kundschaft direkt im Kontakt und gibst bei Fragen gerne Auskunft.\n- Du hilfst bei Bedarf im Verkauf mit.\n\n## Anforderungen\n- Du weisst, wie die Arbeit an der Kasse funktioniert.\n- Deutsch kannst du gut – mündlich und schriftlich.\n- Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.\n- Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Lavoro: su appuntamento\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 8 - 20 ore/settimana\n\n## Compiti\n- Sempre cordiale, sempre con pieno impegno: È così che servite i nostri clienti esigenti presso la cassa.\n- Quando sei in azione, il cassiere ha ragione.\n- Siete in contatto diretto con i nostri clienti e siete lieti di fornire informazioni con le domande.\n- Aiuta con le vendite quando necessario.\n\n## Requisiti\n- Sai come funziona il lavoro al checkout.\n- Si può parlare bene tedesco – verbalmente e per iscritto.\n- C'è un tempo (Mo a Sa)? Sei flessibile, ovviamente.\n- Si preferisce lavorare con le persone – con i clienti e in una squadra.\n\n## Cosa offriamo\n- Sconti: Sconti sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti mobili e prepagati a Coop Mobile, Reka Card: sconto su abbonamento, sconto personale anche per i partner:in (vivere nella stessa famiglia), sconto su abbonamento GA\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità retribuito, bonus di lealtà, piano di risparmio presso il fondo pensionistico, regime flessibile e attraente per la pensione anticipata dal 58 completato. Anno di età, condizioni di lavoro attraenti\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto su abbonamento annuale\n\n## La persona di contatto\nYves Sanarica\nHR Marketing",
-        "en": "- Job: by appointment\n- Specialization: Sales of specialist formats\n- Location: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 8 - 20 hours/week\n\n## Tasks\n- Always friendly, always with full commitment: This is how you serve our demanding customers at the cash desk.\n- When you are in action, the cashier is right.\n- You are in direct contact with our customers and are happy to provide information with questions.\n- You help with sales when needed.\n\n## Requirements\n- You know how the work at the checkout works.\n- You can speak German well – verbally and in writing.\n- Is there a time (Mo to Sa)? You are flexible, of course.\n- You prefer to work with people – with customers and in a team.\n\n## What we offer\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions at Coop Mobile, Reka Card: discount on subscription, staff discount also for partners:in (living in the same household), discount on GA subscription\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund, flexible and attractive scheme for early retirement pension from the completed 58. Year of age, attractive employment conditions\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription\n\n## Your contact person\nYves Sanarica\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 8 - 20 Std./Woche\n\n## Aufgaben\n- Immer freundlich, immer mit vollem Einsatz: So bedienst du unsere anspruchsvolle Kundschaft an der Kasse.\n- Wenn du im Einsatz bist, dann stimmt die Kasse.\n- Du stehst mit unserer Kundschaft direkt im Kontakt und gibst bei Fragen gerne Auskunft.\n- Du hilfst bei Bedarf im Verkauf mit.\n\n## Anforderungen\n- Du weisst, wie die Arbeit an der Kasse funktioniert.\n- Deutsch kannst du gut – mündlich und schriftlich.\n- Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.\n- Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-        "fr": "- Emploi: sur rendez-vous\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 8 à 20 heures/semaine\n\n## Tâche\n- Toujours amical, toujours avec un engagement total: C'est ainsi que vous servez nos clients exigeants à la caisse.\n- Quand vous êtes en action, la caisse a raison.\n- Vous êtes en contact direct avec nos clients et êtes heureux de fournir des informations avec des questions.\n- Vous aidez avec les ventes lorsque nécessaire.\n\n## Exigences\n- Tu sais comment fonctionne le travail à la caisse.\n- Vous pouvez bien parler allemand – verbalement et par écrit.\n- Y a-t-il un temps (de Mo à Sa) ? Vous êtes flexible, bien sûr.\n- Vous préférez travailler avec les gens – avec les clients et en équipe.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers chez Coop Mobile, Reka Card: réduction sur l'abonnement, rabais personnel également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite, régime flexible et attrayant de retraite anticipée à partir de 58. Année d'âge, conditions d'emploi attrayantes\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Réduction sur abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines"
-      },
-      "location": "Stans",
-      "canton": "NW",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-kassen-services/eb72ad2e-bc83-4df3-ada4-60297122911a",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:15:21.820Z",
-      "addressLocality": "Stans",
-      "addressRegion": "NW",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6370",
-      "streetAddress": "Rieden 5",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "20-50%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=170367",
-      "requirements": [
-        "• Du weisst, wie die Arbeit an der Kasse funktioniert.",
-        "• Deutsch kannst du gut – mündlich und schriftlich.",
-        "• Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.",
-        "• Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Du weisst, wie die Arbeit an der Kasse funktioniert.",
-          "• Deutsch kannst du gut – mündlich und schriftlich.",
-          "• Einsatzzeiten (Mo bis Sa)? Da bist du flexibel, ist ja klar.",
-          "• Am liebsten arbeitet du mit Menschen – mit der Kundschaft und im Team."
-        ]
-      },
-      "_enrichedFromDetail": true,
-      "previousSlugsByLocale": {
-        "it": [
-          "verkaufer-in-kassen-services-jumbo-stans",
-          "vendita-cassetti-servizi-jumbo-stans"
-        ],
-        "de": [
-          "verkaufer-in-kassen-services-jumbo-stans-iwdkbb"
-        ]
-      },
-      "previousSlugs": [
-        "verkaufer-in-kassen-services-jumbo-stans",
-        "vendita-cassetti-servizi-jumbo-stans",
-        "verkaufer-in-kassen-services-jumbo-stans-iwdkbb"
-      ],
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T09:15:21.820Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-06T09:18:16.310Z",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:09:44.215Z"
-    },
-    {
-      "id": "jumbo-d7ab1704-239",
-      "slug": "addetto-a-alle-vendite-admin-kudi-jumbo-stans",
-      "slugByLocale": {
-        "de": "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-        "it": "addetto-a-alle-vendite-admin-kudi-jumbo-stans",
-        "en": "associate-sales-admin-kudi-jumbo-stans",
-        "fr": "collaborateur-trice-vente-admin-kudi-jumbo-stans"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Mitarbeiter:in Verkauf/Admin./KuDi.",
-      "titleByLocale": {
-        "it": "Addetto/a alle vendite/Admin./KuDi.",
-        "en": "Associate Sales/Admin./KuDi.",
-        "de": "Mitarbeiter:in Verkauf/Admin./KuDi.",
-        "fr": "Collaborateur/trice Vente/Admin./KuDi."
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 50%\n\n## Aufgaben\n- Der Kundendienst und die Informationszentrale liegen in deiner Verantwortung.\n- Mit Geduld und Engagement bedienst und berätst du unsere anspruchsvolle Kundschaft.\n- Die Verantwortung für das Kassawesen liegt ebenfalls bei dir.\n- Du bist zuständig für die Entgegennahme und Bearbeitung von Kundenbestellungen sowie Kundenreklamationen.\n- Dank deinem Überblick sind Geld-, Post- und Lieferscheinkreislauf sichergestellt.\n\n## Anforderungen\n- Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.\n- Mit Office-Programmen bist du routiniert.\n- Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.\n- Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.\n- Die Kundenkontakt und die Teamarbeit bereiten dir Freude.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Lavoro: su appuntamento\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 50%\n\n## Compiti\n- Il servizio clienti e il centro informazioni sono la vostra responsabilità.\n- Con pazienza e impegno servite e consigliate i nostri clienti esigenti.\n- La responsabilità per la gestione dei contanti è anche con voi.\n- Sei responsabile della ricezione e dell'elaborazione degli ordini dei clienti e dei reclami dei clienti.\n- Grazie alla vostra panoramica, la circolazione dei soldi, le note postali e di consegna è garantita.\n\n## Requisiti\n- L'esperienza nelle aree amministrative e la gestione dei contanti ti distingue.\n- Con i programmi di Office sei di routine.\n- La vostra conoscenza del tedesco è molto buona - nella parola e nella scrittura. Inglese e francese sono un plus.\n- I tempi di utilizzo flessibili (Mo-Sa) sono una questione naturalmente per voi nelle vendite.\n- Il contatto con il cliente e il lavoro di squadra vi portano gioia.\n\n## Cosa offriamo\n- Sconti: Sconti sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti mobili e prepagati a Coop Mobile, Reka Card: sconto su abbonamento, sconto personale anche per i partner:in (vivere nella stessa famiglia), sconto su abbonamento GA\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità retribuito, bonus di lealtà, piano di risparmio presso il fondo pensionistico, regime flessibile e attraente per la pensione anticipata dal 58 completato. Anno di età, condizioni di lavoro attraenti\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto su abbonamento annuale\n\n## La persona di contatto\nYves Sanarica\nHR Marketing",
-        "en": "- Job: by appointment\n- Specialization: Sales of specialist formats\n- Location: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 50%\n\n## Tasks\n- Customer service and information center are your responsibility.\n- With patience and commitment you serve and advise our demanding customers.\n- The responsibility for cash management also lies with you.\n- You are responsible for receiving and processing customer orders and customer complaints.\n- Thanks to your overview, circulation of money, postal and delivery notes is ensured.\n\n## Requirements\n- Experience in administrative areas and cash management sets you apart.\n- With Office programs you are routine.\n- Your knowledge of German is very good - in word and writing. English and French are a plus.\n- Flexible use times (Mo-Sa) are a matter of course for you in sales.\n- Customer contact and teamwork bring you joy.\n\n## What we offer\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions at Coop Mobile, Reka Card: discount on subscription, staff discount also for partners:in (living in the same household), discount on GA subscription\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund, flexible and attractive scheme for early retirement pension from the completed 58. Year of age, attractive employment conditions\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription\n\n## Your contact person\nYves Sanarica\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 50%\n\n## Aufgaben\n- Der Kundendienst und die Informationszentrale liegen in deiner Verantwortung.\n- Mit Geduld und Engagement bedienst und berätst du unsere anspruchsvolle Kundschaft.\n- Die Verantwortung für das Kassawesen liegt ebenfalls bei dir.\n- Du bist zuständig für die Entgegennahme und Bearbeitung von Kundenbestellungen sowie Kundenreklamationen.\n- Dank deinem Überblick sind Geld-, Post- und Lieferscheinkreislauf sichergestellt.\n\n## Anforderungen\n- Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.\n- Mit Office-Programmen bist du routiniert.\n- Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.\n- Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.\n- Die Kundenkontakt und die Teamarbeit bereiten dir Freude.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-        "fr": "- Emploi: sur rendez-vous\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, Rieden 5, 6370 Stans\n- Pensum: 50%\n\n## Tâche\n- Service à la clientèle et centre d'information sont votre responsabilité.\n- Avec patience et engagement, vous servez et conseillez nos clients exigeants.\n- La responsabilité de la gestion de la trésorerie vous incombe également.\n- Vous êtes responsable de la réception et du traitement des commandes et des plaintes des clients.\n- Grâce à votre vue d'ensemble, la circulation de l'argent, de la poste et des notes de livraison est assurée.\n\n## Exigences\n- L'expérience dans les domaines administratifs et la gestion de la trésorerie vous distingue.\n- Avec les programmes Office vous êtes de routine.\n- Votre connaissance de l'allemand est très bonne - en paroles et en écriture. Anglais et français sont un plus.\n- Les temps d'utilisation flexibles (Mo-Sa) sont une question bien sûr pour vous dans les ventes.\n- Le contact client et le travail d'équipe vous apportent de la joie.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers chez Coop Mobile, Reka Card: réduction sur l'abonnement, rabais personnel également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite, régime flexible et attrayant de retraite anticipée à partir de 58. Année d'âge, conditions d'emploi attrayantes\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Réduction sur abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines"
-      },
-      "location": "Stans",
-      "canton": "NW",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/mitarbeiter-in-verkauf-admin-kudi/d7ab1704-239a-4b33-a747-0dd1f5004c7b",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:15:21.819Z",
-      "addressLocality": "Stans",
-      "addressRegion": "NW",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6370",
-      "streetAddress": "Rieden 5",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "50%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=170364",
-      "requirements": [
-        "• Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.",
-        "• Mit Office-Programmen bist du routiniert.",
-        "• Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.",
-        "• Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.",
-        "• Die Kundenkontakt und die Teamarbeit bereiten dir Freude."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.",
-          "• Mit Office-Programmen bist du routiniert.",
-          "• Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.",
-          "• Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.",
-          "• Die Kundenkontakt und die Teamarbeit bereiten dir Freude."
-        ]
-      },
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-        "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-verkauf-admin-kudi-jumbo-stans",
-          "addetto-a-alle-vendite-admin-kudi-jumbo-stans-9b02b2a425"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T09:18:16.313Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T09:15:21.819Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T22:09:44.215Z"
-    },
-    {
-      "id": "jumbo-14920298-106",
-      "slug": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-8424fd84b4",
-      "slugByLocale": {
-        "de": "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
-        "it": "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach-8424fd84b4",
-        "en": "sales-administration-and-customer-service-associate-jumbo-freienbach",
-        "fr": "collaborateur-rice-dans-la-vente-l-administration-et-le-service-clientele-jumbo-freienbach"
-      },
-      "company": "JUMBO",
-      "companyKey": "jumbo",
-      "companyDomain": "jumbo.ch",
-      "title": "Mitarbeiter:in Verkauf, Administration und Kundendienst",
-      "titleByLocale": {
-        "it": "Addetto/a alle vendite, all'amministrazione e al servizio clienti",
-        "en": "Sales, Administration and Customer Service Associate",
-        "de": "Mitarbeiter:in Verkauf, Administration und Kundendienst",
-        "fr": "Collaborateur·rice dans la vente, l’administration et le service clientèle"
-      },
-      "description": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Churerstrasse 133, 8808 Freienbach\n- Pensum: 8 - 20 Std./Woche\n\n## Aufgaben\n- Der Kundendienst und die Informationszentrale liegen in deiner Verantwortung.\n- Mit Geduld und Engagement bedienst und berätst du unsere anspruchsvolle Kundschaft.\n- Die Verantwortung für das Kassawesen liegt ebenfalls bei dir.\n- Du bist zuständig für die Entgegennahme und Bearbeitung von Kundenbestellungen sowie Kundenreklamationen.\n- Dank deinem Überblick sind Geld-, Post- und Lieferscheinkreislauf sichergestellt.\n\n## Anforderungen\n- Du bringst eine Berufsausbildung im Detailhandel oder als Kaufmann:frau mit.\n- Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.\n- Mit Office-Programmen bist du routiniert.\n- Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.\n- Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.\n- Die Kundenkontakt und die Teamarbeit bereiten dir Freude.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend)\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-      "descriptionByLocale": {
-        "it": "- Lavoro: su appuntamento\n- Specializzazione: vendite di formati specializzati\n- Ubicazione: Jumbo, Churerstrasse 133, 8808 Freienbach\n- Pensum: 8 - 20 ore/settimana\n\n## Compiti\n- Il servizio clienti e il centro informazioni sono la vostra responsabilità.\n- Con pazienza e impegno servite e consigliate i nostri clienti esigenti.\n- La responsabilità per la gestione dei contanti è anche con voi.\n- Sei responsabile della ricezione e dell'elaborazione degli ordini dei clienti e dei reclami dei clienti.\n- Grazie alla vostra panoramica, la circolazione dei soldi, le note postali e di consegna è garantita.\n\n## Requisiti\n- Si porta una formazione professionale nel commercio al dettaglio o come commerciante:frau.\n- L'esperienza nelle aree amministrative e la gestione dei contanti ti distingue.\n- Con i programmi di Office sei di routine.\n- La vostra conoscenza del tedesco è molto buona - nella parola e nella scrittura. Inglese e francese sono un plus.\n- I tempi di utilizzo flessibili (Mo-Sa) sono una questione naturalmente per voi nelle vendite.\n- Il contatto con il cliente e il lavoro di squadra vi portano gioia.\n\n## Cosa offriamo\n- Sconti: Sconto sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti più economici mobili e prepagati a Coop Mobile, Reka Card: sconto su abbonamento, sconto personale anche per i partner:in (vivere nella stessa famiglia)\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, contratto collettivo di lavoro (GAV), 18 settimane di congedo di maternità retribuito e 4 settimane di congedo di paternità retribuito, bonus di lealtà, piano di risparmio presso il fondo pensionistico, regime flessibile e attraente per la pensione anticipata dal 58 completato. Anno di età, condizioni di lavoro attraenti\n- Ore lavorative: 5 week-end\n- Formazione: oltre 600 corsi di formazione interna, supporto per l'istruzione esterna e formazione, gestione del talento con una vasta gamma di opportunità di sviluppo\n- Salute: aggiornamento Fitness: Fr. 200.– Sconto su abbonamento annuale\n\n## La persona di contatto\nYves Sanarica\nHR Marketing",
-        "en": "- Job: by appointment\n- Specialization: Sales of specialist formats\n- Location: Jumbo, Churerstrasse 133, 8808 Freienbach\n- Pensum: 8 - 20 hours/week\n\n## Tasks\n- Customer service and information center are your responsibility.\n- With patience and commitment you serve and advise our demanding customers.\n- The responsibility for cash management also lies with you.\n- You are responsible for receiving and processing customer orders and customer complaints.\n- Thanks to your overview, circulation of money, postal and delivery notes is ensured.\n\n## Requirements\n- You bring a vocational training in the retail trade or as a merchant:frau.\n- Experience in administrative areas and cash management sets you apart.\n- With Office programs you are routine.\n- Your knowledge of German is very good - in word and writing. English and French are a plus.\n- Flexible use times (Mo-Sa) are a matter of course for you in sales.\n- Customer contact and teamwork bring you joy.\n\n## What we offer\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions at Coop Mobile, Reka Card: discount on subscription, personnel discount also for partners:in (living in the same household)\n- Conditions of employment: Pension fund: 2/3 is paid by Coop, collective employment contract (GAV), 18 weeks paid maternity leave and 4 weeks paid paternity leave, loyalty bonuses, savings plan at the pension fund, flexible and attractive scheme for early retirement pension from the completed 58. Year of age, attractive employment conditions\n- Working hours: 5 weeks holidays\n- Training: Over 600 internal training courses, support for external education and training, talent management with a wide range of development opportunities\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription\n\n## Your contact person\nYves Sanarica\nHR Marketing",
-        "de": "- Stellenantritt: nach Vereinbarung\n- Fachrichtung: Verkauf Fachformate\n- Arbeitsort: Jumbo, Churerstrasse 133, 8808 Freienbach\n- Pensum: 8 - 20 Std./Woche\n\n## Aufgaben\n- Der Kundendienst und die Informationszentrale liegen in deiner Verantwortung.\n- Mit Geduld und Engagement bedienst und berätst du unsere anspruchsvolle Kundschaft.\n- Die Verantwortung für das Kassawesen liegt ebenfalls bei dir.\n- Du bist zuständig für die Entgegennahme und Bearbeitung von Kundenbestellungen sowie Kundenreklamationen.\n- Dank deinem Überblick sind Geld-, Post- und Lieferscheinkreislauf sichergestellt.\n\n## Anforderungen\n- Du bringst eine Berufsausbildung im Detailhandel oder als Kaufmann:frau mit.\n- Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.\n- Mit Office-Programmen bist du routiniert.\n- Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.\n- Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.\n- Die Kundenkontakt und die Teamarbeit bereiten dir Freude.\n\n## Was wir bieten\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend)\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und 4 Wochen bezahlter Vaterschaftsurlaub, Treueprämien, Sparplan bei der Pensionskasse, Flexible und attraktive Regelung für eine vorzeitige Alterspension ab dem vollendeten 58. Altersjahr, attraktive Anstellungsbedingungen\n- Arbeitszeit: 5 Wochen Ferien\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Unterstützung für externe Aus- und Weiterbildungen, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement\n\n## Deine Ansprechperson\nYves Sanarica\nHR Marketing",
-        "fr": "- Emploi: sur rendez-vous\n- Spécialisation: Vente de formats spécialisés\n- Lieu: Jumbo, Churerstrasse 133, 8808 Freienbach\n- Pensum: 8 à 20 heures/semaine\n\n## Tâche\n- Service à la clientèle et centre d'information sont votre responsabilité.\n- Avec patience et engagement, vous servez et conseillez nos clients exigeants.\n- La responsabilité de la gestion de la trésorerie vous incombe également.\n- Vous êtes responsable de la réception et du traitement des commandes et des plaintes des clients.\n- Grâce à votre vue d'ensemble, la circulation de l'argent, de la poste et des notes de livraison est assurée.\n\n## Exigences\n- Vous apportez une formation professionnelle dans le commerce de détail ou en tant que marchand:frau.\n- L'expérience dans les domaines administratifs et la gestion de la trésorerie vous distingue.\n- Avec les programmes Office vous êtes de routine.\n- Votre connaissance de l'allemand est très bonne - en paroles et en écriture. Anglais et français sont un plus.\n- Les temps d'utilisation flexibles (Mo-Sa) sont une question bien sûr pour vous dans les ventes.\n- Le contact client et le travail d'équipe vous apportent de la joie.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur divers services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers chez Coop Mobile, Reka Card: réduction sur l'abonnement, rabais personnel également pour les partenaires:in (habitant dans le même ménage)\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite, régime flexible et attrayant de retraite anticipée à partir de 58. Année d'âge, conditions d'emploi attrayantes\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Réduction sur abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines"
-      },
-      "location": "Freienbach",
-      "canton": "SZ",
-      "url": "https://jobs.coopjobs.ch/offene-stellen/mitarbeiter-in-verkauf-administration-und-kundendienst/14920298-1061-48c5-9b38-60f2fefdc9f4",
-      "source": "JUMBO Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-04T09:15:21.816Z",
-      "addressLocality": "Freienbach",
-      "addressRegion": "SZ",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8807",
-      "streetAddress": "Churerstrasse 133",
-      "category": "Commerciale",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "pensum": "20-50%",
-      "applyUrl": "https://career2.successfactors.eu/career?company=Coop&career_ns=job_application&career_job_req_id=166741",
-      "requirements": [
-        "• Du bringst eine Berufsausbildung im Detailhandel oder als Kaufmann:frau mit.",
-        "• Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.",
-        "• Mit Office-Programmen bist du routiniert.",
-        "• Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.",
-        "• Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.",
-        "• Die Kundenkontakt und die Teamarbeit bereiten dir Freude."
-      ],
-      "requirementsByLocale": {
-        "de": [
-          "• Du bringst eine Berufsausbildung im Detailhandel oder als Kaufmann:frau mit.",
-          "• Erfahrung in administrativen Bereichen und im Kassawesen zeichnen dich aus.",
-          "• Mit Office-Programmen bist du routiniert.",
-          "• Deine Deutschkenntnisse sind sehr gut - in Wort und Schrift. Englisch und Französisch sind ein Plus.",
-          "• Flexible Einsatzzeiten (Mo-Sa) sind für dich im Verkauf selbstverständlich.",
-          "• Die Kundenkontakt und die Teamarbeit bereiten dir Freude."
-        ]
-      },
-      "needsRetranslation": false,
-      "_enrichedFromDetail": true,
-      "previousSlugs": [
-        "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
-        "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-in-verkauf-administration-und-kundendienst-jumbo-freienbach",
-          "addetto-a-alle-vendite-all-amministrazione-e-al-servizio-clienti-jumbo-freienbach"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T09:18:16.315Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T09:15:21.816Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
       "crawlerMissAt": "2026-12-05T22:09:44.215Z"

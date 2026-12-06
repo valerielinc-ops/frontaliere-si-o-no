@@ -1,6 +1,6 @@
 {
   "crawlerKey": "ubs",
-  "assembledAt": "2026-12-05T21:29:24.425Z",
+  "assembledAt": "2026-12-06T14:57:49.283Z",
   "runId": "47570439390",
   "jobs": [
     {
@@ -199,7 +199,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:55.945Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-0e38120b369e",
@@ -669,7 +670,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-28T21:28:53.070Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-146646ce3fea",
@@ -864,7 +866,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:51.929Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-bdf5d837982e",
@@ -1062,7 +1065,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:28:50.788Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-cc12714e46b5",
@@ -1268,7 +1272,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:28:49.641Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-404986746c03",
@@ -1371,7 +1376,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-10T21:28:49.025Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-27532b50fb0e",
@@ -1571,7 +1577,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-14T21:28:47.865Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-26a6406710d3",
@@ -1777,7 +1784,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-17T21:28:46.668Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-c60a20df2864",
@@ -1880,7 +1888,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-19T21:28:45.850Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7c7e7b8ad698",
@@ -1980,7 +1989,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-21T21:28:45.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-28c7015cb0cd",
@@ -2172,7 +2182,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:44.150Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-e214c7573cca",
@@ -2464,7 +2475,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:42.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7a92a8a4e5b6",
@@ -2636,7 +2648,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:41.272Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-765279d890b4",
@@ -2722,7 +2735,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:40.703Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-5b83eb7b7d32",
@@ -2808,7 +2822,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:40.086Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-a0e45cbd3d53",
@@ -2900,7 +2915,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:39.488Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-1c76ac72df05",
@@ -3098,7 +3114,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:38.357Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7915b630ef09",
@@ -3176,7 +3193,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:37.791Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-0248c9fe1939",
@@ -3262,7 +3280,8 @@
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:37.231Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-efca9faecf62",
@@ -3354,7 +3373,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:36.648Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-daf8e0dd67bd",
@@ -3440,7 +3460,8 @@
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:36.087Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-9e5ee8add4b1",
@@ -3634,7 +3655,8 @@
       "streetAddress": "Valais",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:34.972Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-27b0855c47ba",
@@ -3712,7 +3734,8 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:34.294Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-28959776b135",
@@ -3798,7 +3821,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:33.740Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-44c5e6970bc2",
@@ -3970,7 +3994,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:32.582Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-df4de6e34052",
@@ -4056,7 +4081,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:31.976Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-d71f276b5789",
@@ -4142,7 +4168,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:31.414Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-b58f060bb79a",
@@ -4228,7 +4255,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:30.570Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-f843d2afdb17",
@@ -4480,7 +4508,8 @@
       "streetAddress": "Aargau / Solothurn, Switzerland - Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:28:28.584Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-55a5ac1ce745",
@@ -4787,7 +4816,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:26.738Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-fe3309b53f02",
@@ -4980,7 +5010,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:25.529Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-bbbd240e9a67",
@@ -5080,7 +5111,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:24.942Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-c583acc69531",
@@ -5144,7 +5176,8 @@
         "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich",
         "ubs-card-center-senior-sales-client-consulente-cards-100-w-m-d-ubs-zurich-701a4d31cb",
         "ubs-card-center-consulente-senior-alla-clientela-per-le-vendite-di-carte-100-m-f-d-ubs-zurich-c1f9b2",
-        "centre-de-cartes-ubs-cartes-de-conseillers-clients-de-ventes-seniors-100-h-f-d-ubs-zurich-0ce846"
+        "centre-de-cartes-ubs-cartes-de-conseillers-clients-de-ventes-seniors-100-h-f-d-ubs-zurich-0ce846",
+        "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich-uh98pz"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5154,6 +5187,9 @@
         ],
         "fr": [
           "centre-de-cartes-ubs-cartes-de-conseillers-clients-de-ventes-seniors-100-h-f-d-ubs-zurich-0ce846"
+        ],
+        "de": [
+          "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich-uh98pz"
         ]
       },
       "firstSeenAt": "2026-08-25T21:31:54.093Z",
@@ -5188,7 +5224,19 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T21:28:24.325Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "ubs-card-center-consulente-senior-alla-clientela-per-le-vendite-di-carte-100-m-f-d-ubs-zurich-c1f9b2": "ZH",
+          "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich": "ZH"
+        },
+        "de": {
+          "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich-uh98pz": "ZH"
+        },
+        "fr": {
+          "centre-de-cartes-ubs-cartes-de-conseillers-clients-de-ventes-seniors-100-h-f-d-ubs-zurich-0ce846": "ZH"
+        }
+      }
     },
     {
       "id": "ubs-60fa1f617d7e",
@@ -6052,7 +6100,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-21T21:28:18.657Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-883895d4e598",
@@ -6614,110 +6663,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ubs-c4fc62f7ed99",
-      "slug": "ubs-card-center-consulente-senior-alla-clientela-per-le-vendite-di-carte-100-m-f-d-ubs-zurich-c1f9b2",
-      "slugByLocale": {
-        "it": "ubs-card-center-consulente-senior-alla-clientela-per-le-vendite-di-carte-100-m-f-d-ubs-zurich-c1f9b2",
-        "en": "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich",
-        "de": "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich-uh98pz",
-        "fr": "centre-de-cartes-ubs-cartes-de-conseillers-clients-de-ventes-seniors-100-h-f-d-ubs-zurich-0ce846"
-      },
-      "company": "UBS",
-      "companyKey": "ubs",
-      "companyDomain": "ubs.com",
-      "title": "UBS Card Center - Senior Sales Client Advisor Cards 100% (w/m/d)",
-      "titleByLocale": {
-        "it": "UBS Card Center - Consulente senior vendite clienti, carte 100% (m/f/d)",
-        "en": "UBS Card Center - Senior Sales Client Advisor Cards 100% (m/f/d)",
-        "de": "UBS Card Center - Senior Sales Client Advisor Cards 100% (w/m/d)",
-        "fr": "UBS Card Center - Senior Sales Client Conseiller Cards 100% (w/m/d)"
-      },
-      "description": "Key responsibilities\n• aktive Betreuung und Weiterentwicklung eines definierten Firmenkundenportfolios im Bereich Karten‑ und T&E‑Lösunge\n• Planung und Durchführung von Kundenbesuchen, Beratungsgesprächen und Reviews (on‑/off‑site und remote)\n• Analyse von Kundenbedürfnissen, Spesen‑ und Reiseprozessen sowie Karten‑Nutzungsdaten zur Identifikation von Potenzialen\n• Beratung zu Firmenkarten‑, T&E‑ und Zusatzlösungen (z.B. virtuelle Karten, zentrale Abrechnung, Reporting)\n• Nutzung von CRM‑, Reporting‑ und Analytics‑Tools, um Sales‑Opportunitäten zu erkennen und gezielt zu bearbeiten\n• Koordination von Implementierungen, Programm‑Setups, Limit‑Anpassungen und Servicefällen mit internen Stellen\n• aktive Förderung der Nutzung von digitalen Karten‑ und T&E‑Tools (Portale, Apps, Self‑Service)\n• Sicherstellung der Einhaltung von KYC‑, Risiko‑, Compliance‑ und kartenspezifischen Richtlinien\n• Dokumentation von Kundeninteraktionen, Opportunities und Abschlüssen in den relevanten Systemen\n• einbringen von Markt‑ und Kundenfeedback zur Weiterentwicklung unseres Karten‑ und T&E‑Angebots\n• Zusatzverantwortung: Zeitnahe Übernahme der Stellvertretung der Gruppenleitung\n\nThe team\nZur Verstärkung unseres Teams im Bereich Sales Commercial Cards & Travel & Expense (T&E) suchen wir eine vertriebsstarke, pragmatische und kundenorientierte Persönlichkeit mit fundierter Erfahrung im Banking oder Bankenumfeld. In dieser Rolle betreust du ein definiertes Firmenkundenportfolio im Raum Zürich, entwickelst Karten‑ und T&E‑Programme weiter und leistest einen direkten Beitrag zu Wachstum, Effizienz und Kundenzufriedenheit. Wenn du Freude an B2B‑Vertrieb, datenbasierter Beratung und modernen Karten‑/T&E‑Lösungen hast, bist du bei uns genau richtig.\n\nYour skills and experience\n• 3–5 Jahre relevante Erfahrung im Karten‑, T&E‑ oder Corporate‑Banking‑Vertrieb mit nachweisbarer Sales‑ und Beratungserfahrung\n• bevorzugt Berufserfahrung im Banking oder Bankenumfeld\n• ausgeprägte Verkaufs‑ und Beratungskompetenz im B2B‑Umfeld sowie Freude an der Entwicklung langfristiger Kundenbeziehungen\n• fundiertes Verständnis von Firmenkarten‑, T&E‑ und Abrechnungslösungen oder die Bereitschaft, sich rasch und vertieft einzuarbeiten\n• starke analytische Fähigkeiten und sicherer Umgang mit Kennzahlen (Volumen, Nutzung, Ertrag, Reisespendaten)\n• strukturierte, eigenverantwortliche und lösungsorientierte Arbeitsweise mit hohem Qualitätsanspruch\n• hohe Integrität, Risikobewusstsein und Compliance‑Orientierung\n• hohe Belastbarkeit und Leistungsbereitschaft mit einem guten Prozessverständnis\n• sehr gute Kommunikations‑ und Präsentationsfähigkeiten in Deutsch (C2) und Englisch (mind. C1); weitere Sprachen von Vorteil\n• hohe Affinität zu digitalen Tools (MS Office, insbesondere PowerPoint und Excel; idealerweise CRM‑ und Fachsysteme)\n\nAbout us\nDie UBS Card Center AG, eine Tochtergesellschaft der UBS Switzerland AG, ist der führende Kreditkartenprozessor der Schweiz. Weit über 3 Millionen Kreditkarten von Visa und Mastercard werden zuverlässig über unsere Systeme abgewickelt. Mit mehr als 750 engagierten Mitarbeitenden an den Standorten Glattbrugg und Manno verbinden wir langjährige Expertise mit Innovationskraft und arbeiten täglich daran, den Zahlungsverkehr von morgen einfacher, sicherer und smarter zu machen.\n\nJoin us\nBei UBS wissen wir, dass unsere Mitarbeitenden mit ihren unterschiedlichen Fähigkeiten, Erfahrungen und Hintergründen unseren Erfolg ausmachen. Wir setzen uns leidenschaftlich dafür ein, unsere Mitarbeitenden an die erste Stelle zu setzen, indem wir ihnen neue Herausforderungen, ein unterstützendes Team, Entwicklungsmöglichkeiten und, wenn möglich, flexible Arbeitsbedingungen bieten. Unsere integrative Kultur bringt das Beste aus unseren Mitarbeitenden heraus, egal wo sie sich auf ihrem Karriereweg befinden. Und wir nutzen künstliche Intelligenz (KI), um intelligenter und effizienter zu arbeiten. Wir wissen auch, dass grossartige Arbeit nie allein geleistet wird. Deshalb steht die Zusammenarbeit im Mittelpunkt unseres Handelns. Denn zusammen sind wir stärker.",
-      "descriptionByLocale": {
-        "it": "Responsabilità chiave\n• Supporto attivo e ulteriore sviluppo di un portafoglio clienti aziendale definito nel campo delle soluzioni card e T&E\n• Pianificare e condurre visite ai clienti, consultazioni e recensioni (on-/off-site e remote)\n• Analisi delle esigenze del cliente, dei processi di spesa e di viaggio, nonché dei dati di utilizzo della mappa per identificare il potenziale\n• Consulenza su scheda aziendale, T&E e soluzioni aggiuntive (ad esempio carte virtuali, fatturazione centrale, reporting)\n• Utilizzo di strumenti CRM, reporting e analytics per identificare e individuare le opportunità di vendita\n• Coordinamento delle implementazioni, delle configurazioni dei programmi, delle regolazioni dei limiti e dei casi di servizio con entità interne\n• promozione attiva dell'uso della mappa digitale e degli strumenti T&E (portali, app, self-service)\n• Garantire la conformità a KYC, criteri di rischio, conformità e specifiche schede\n• Documentazione delle interazioni dei clienti, delle opportunità e dei rendiconti finanziari nei sistemi pertinenti\n• contribuire al mercato e al feedback dei clienti per sviluppare ulteriormente la nostra mappa e l'offerta T&E\n• Responsabilità aggiuntiva: Assunzione tempestiva della gestione del gruppo aggiunto\n\nLa squadra\nPer rafforzare il nostro team Sales Commercial Cards & Travel & Expense (T&E), stiamo cercando una personalità forte, pragmatica e orientata al cliente con una profonda esperienza nell'ambiente bancario o bancario. In questo ruolo, si gestisce un portafoglio clienti aziendale definito nell'area di Zurigo, sviluppare programmi di carte e T&E e dare un contributo diretto alla crescita, all'efficienza e alla soddisfazione del cliente. Se ti piacciono le vendite di B2B, la consulenza basata sui dati e le soluzioni di mappe/T&E moderne, sei nel posto giusto.\n\nLe tue competenze ed esperienza\n• 3-5 anni di esperienza rilevante nelle vendite di carte, T&E o corporate banking con comprovata esperienza di vendita e consulenza\n• preferisce l'esperienza professionale in ambiente bancario o bancario\n• Forte esperienza di vendita e consulenza nell'ambiente B2B e il godimento dello sviluppo di relazioni con i clienti a lungo termine\n• comprensione approfondita delle soluzioni di corporate card, T&E e fatturazione o la volontà di familiarizzare rapidamente e in profondità\n• Forte capacità analitiche e gestione sicura delle metriche (volume, uso, rendimento, dati di viaggio)\n• Metodo di lavoro strutturato, autoresponsabile e orientato alla soluzione con elevati standard di qualità\n• Alta integrità, consapevolezza del rischio e orientamento di conformità\n• elevata capacità di carico e volontà di eseguire con una buona comprensione del processo\n• ottime capacità di comunicazione e presentazione in tedesco (C2) e inglese (minimo C1); Altre lingue sono benefiche\n• alta affinità per strumenti digitali (MS Office, in particolare PowerPoint ed Excel; idealmente CRM e sistemi specializzati)\n\nInformazioni su di noi\nUBS Card Center AG, filiale di UBS Svizzera AG, è il principale responsabile della carta di credito in Svizzera. Più di 3 milioni di carte di credito Visa e Mastercard vengono elaborate in modo affidabile tramite i nostri sistemi. Con oltre 750 dipendenti dedicati ai siti Glattbrugg e Manno, combiniamo molti anni di esperienza con forza innovativa e lavoriamo ogni giorno per rendere il traffico di pagamento di domani più facile, più sicuro e più intelligente.\n\nUnisciti a noi\nA UBS, sappiamo che i nostri dipendenti, con le loro diverse competenze, esperienze e background, fanno il nostro successo. Siamo appassionati di mettere i nostri dipendenti prima offrendo loro nuove sfide, un team di supporto, opportunità di sviluppo e, se possibile, condizioni di lavoro flessibili. La nostra cultura inclusiva porta il meglio dai nostri dipendenti, non importa dove sono sul loro percorso di carriera. E usiamo l'intelligenza artificiale (AI) per lavorare più intelligente ed efficiente. Sappiamo anche che il grande lavoro non è mai fatto da solo. Ecco perché la cooperazione è al centro della nostra azione. Insieme siamo più forti.",
-        "en": "Key responsibilities\n• Active support and further development of a defined corporate customer portfolio in the field of card and T&E solutions\n• Planning and conducting customer visits, consultations and reviews (on-/off-site and remote)\n• Analysis of customer needs, expense and travel processes as well as map usage data to identify potential\n• Advice on corporate card, T&E and additional solutions (e.g. virtual cards, central billing, reporting)\n• Use of CRM, reporting and analytics tools to identify and target sales opportunities\n• Coordination of implementations, program setups, limit adjustments and service cases with internal entities\n• active promotion of the use of digital map and T&E tools (portals, apps, self-service)\n• Ensuring compliance with KYC, risk, compliance and card-specific policies\n• Documentation of customer interactions, opportunities and financial statements in the relevant systems\n• contribute market and customer feedback to further develop our map and T&E offering\n• Additional responsibility: Timely assumption of the deputy group management\n\nThe team\nTo strengthen our Sales Commercial Cards & Travel & Expense (T&E) team, we are looking for a strong, pragmatic and customer-oriented personality with deep experience in the banking or banking environment. In this role, you manage a defined corporate customer portfolio in the Zurich area, develop card and T&E programs and make a direct contribution to growth, efficiency and customer satisfaction. If you enjoy B2B sales, data-based consulting and modern map/T&E solutions, you are at the right place.\n\nYour skills and experience\n• 3–5 years of relevant experience in card, T&E or corporate banking sales with proven sales and consulting experience\n• prefers professional experience in banking or banking environment\n• Strong sales and consulting expertise in the B2B environment as well as enjoyment of developing long-term customer relationships\n• In-depth understanding of corporate card, T&E and billing solutions or the willingness to familiarize yourself quickly and in-depth\n• Strong analytical skills and safe handling of metrics (volume, use, yield, travel data)\n• Structured, self-responsible and solution-oriented working method with high quality standards\n• High integrity, risk awareness and compliance orientation\n• high load capacity and willingness to perform with a good process understanding\n• very good communication and presentation skills in German (C2) and English (minimum C1); Other languages are beneficial\n• high affinity for digital tools (MS Office, especially PowerPoint and Excel; ideally CRM and specialist systems)\n\nAbout us\nUBS Card Center AG, a subsidiary of UBS Switzerland AG, is the leading credit card processor in Switzerland. More than 3 million Visa and Mastercard credit cards are reliably processed via our systems. With more than 750 dedicated employees at the Glattbrugg and Manno sites, we combine many years of expertise with innovative strength and work every day to make the payment traffic of tomorrow easier, safer and smarter.\n\nJoin us\nAt UBS, we know that our employees, with their different skills, experiences and backgrounds, make our success. We are passionate about putting our employees first by offering them new challenges, a supportive team, development opportunities and, where possible, flexible working conditions. Our inclusive culture brings the best out of our employees, no matter where they are on their career path. And we use artificial intelligence (AI) to work smarter and more efficiently. We also know that great work is never done alone. That is why cooperation is at the heart of our action. Together we are stronger.",
-        "de": "Key responsibilities\n• aktive Betreuung und Weiterentwicklung eines definierten Firmenkundenportfolios im Bereich Karten‑ und T&E‑Lösunge\n• Planung und Durchführung von Kundenbesuchen, Beratungsgesprächen und Reviews (on‑/off‑site und remote)\n• Analyse von Kundenbedürfnissen, Spesen‑ und Reiseprozessen sowie Karten‑Nutzungsdaten zur Identifikation von Potenzialen\n• Beratung zu Firmenkarten‑, T&E‑ und Zusatzlösungen (z.B. virtuelle Karten, zentrale Abrechnung, Reporting)\n• Nutzung von CRM‑, Reporting‑ und Analytics‑Tools, um Sales‑Opportunitäten zu erkennen und gezielt zu bearbeiten\n• Koordination von Implementierungen, Programm‑Setups, Limit‑Anpassungen und Servicefällen mit internen Stellen\n• aktive Förderung der Nutzung von digitalen Karten‑ und T&E‑Tools (Portale, Apps, Self‑Service)\n• Sicherstellung der Einhaltung von KYC‑, Risiko‑, Compliance‑ und kartenspezifischen Richtlinien\n• Dokumentation von Kundeninteraktionen, Opportunities und Abschlüssen in den relevanten Systemen\n• einbringen von Markt‑ und Kundenfeedback zur Weiterentwicklung unseres Karten‑ und T&E‑Angebots\n• Zusatzverantwortung: Zeitnahe Übernahme der Stellvertretung der Gruppenleitung\n\nThe team\nZur Verstärkung unseres Teams im Bereich Sales Commercial Cards & Travel & Expense (T&E) suchen wir eine vertriebsstarke, pragmatische und kundenorientierte Persönlichkeit mit fundierter Erfahrung im Banking oder Bankenumfeld. In dieser Rolle betreust du ein definiertes Firmenkundenportfolio im Raum Zürich, entwickelst Karten‑ und T&E‑Programme weiter und leistest einen direkten Beitrag zu Wachstum, Effizienz und Kundenzufriedenheit. Wenn du Freude an B2B‑Vertrieb, datenbasierter Beratung und modernen Karten‑/T&E‑Lösungen hast, bist du bei uns genau richtig.\n\nYour skills and experience\n• 3–5 Jahre relevante Erfahrung im Karten‑, T&E‑ oder Corporate‑Banking‑Vertrieb mit nachweisbarer Sales‑ und Beratungserfahrung\n• bevorzugt Berufserfahrung im Banking oder Bankenumfeld\n• ausgeprägte Verkaufs‑ und Beratungskompetenz im B2B‑Umfeld sowie Freude an der Entwicklung langfristiger Kundenbeziehungen\n• fundiertes Verständnis von Firmenkarten‑, T&E‑ und Abrechnungslösungen oder die Bereitschaft, sich rasch und vertieft einzuarbeiten\n• starke analytische Fähigkeiten und sicherer Umgang mit Kennzahlen (Volumen, Nutzung, Ertrag, Reisespendaten)\n• strukturierte, eigenverantwortliche und lösungsorientierte Arbeitsweise mit hohem Qualitätsanspruch\n• hohe Integrität, Risikobewusstsein und Compliance‑Orientierung\n• hohe Belastbarkeit und Leistungsbereitschaft mit einem guten Prozessverständnis\n• sehr gute Kommunikations‑ und Präsentationsfähigkeiten in Deutsch (C2) und Englisch (mind. C1); weitere Sprachen von Vorteil\n• hohe Affinität zu digitalen Tools (MS Office, insbesondere PowerPoint und Excel; idealerweise CRM‑ und Fachsysteme)\n\nAbout us\nDie UBS Card Center AG, eine Tochtergesellschaft der UBS Switzerland AG, ist der führende Kreditkartenprozessor der Schweiz. Weit über 3 Millionen Kreditkarten von Visa und Mastercard werden zuverlässig über unsere Systeme abgewickelt. Mit mehr als 750 engagierten Mitarbeitenden an den Standorten Glattbrugg und Manno verbinden wir langjährige Expertise mit Innovationskraft und arbeiten täglich daran, den Zahlungsverkehr von morgen einfacher, sicherer und smarter zu machen.\n\nJoin us\nBei UBS wissen wir, dass unsere Mitarbeitenden mit ihren unterschiedlichen Fähigkeiten, Erfahrungen und Hintergründen unseren Erfolg ausmachen. Wir setzen uns leidenschaftlich dafür ein, unsere Mitarbeitenden an die erste Stelle zu setzen, indem wir ihnen neue Herausforderungen, ein unterstützendes Team, Entwicklungsmöglichkeiten und, wenn möglich, flexible Arbeitsbedingungen bieten. Unsere integrative Kultur bringt das Beste aus unseren Mitarbeitenden heraus, egal wo sie sich auf ihrem Karriereweg befinden. Und wir nutzen künstliche Intelligenz (KI), um intelligenter und effizienter zu arbeiten. Wir wissen auch, dass grossartige Arbeit nie allein geleistet wird. Deshalb steht die Zusammenarbeit im Mittelpunkt unseres Handelns. Denn zusammen sind wir stärker.",
-        "fr": "Principales responsabilités\n• Soutien actif et développement d'un portefeuille de clients d'entreprise défini dans le domaine des solutions de cartes et de T&E\n• Planification et organisation de visites, de consultations et d'examens des clients (sur place/hors site et à distance)\n• Analyse des besoins des clients, des dépenses et des déplacements ainsi que des données sur l'utilisation des cartes pour déterminer les possibilités\n• Conseils sur les cartes d'entreprise, les T&E et les solutions supplémentaires (p. ex. cartes virtuelles, facturation centrale, rapports)\n• Utilisation des outils de CRM, de rapport et d'analyse pour identifier et cibler les possibilités de vente\n• Coordination des mises en œuvre, des configurations de programmes, des ajustements des limites et des cas de service avec les entités internes\n• promotion active de l'utilisation de la carte numérique et des outils de T & E (portaux, applications, libre-service)\n• Assurer la conformité avec la KYC, le risque, la conformité et les politiques propres aux cartes\n• Documentation des interactions avec les clients, des possibilités et des états financiers dans les systèmes pertinents\n• contribuer à l'élaboration de notre carte et de notre offre de T&E\n• Responsabilité supplémentaire : Prise en charge en temps opportun de la direction du groupe adjoint\n\nL'équipe\nPour renforcer notre équipe de cartes commerciales et de voyages et dépenses (T&E), nous recherchons une personnalité forte, pragmatique et orientée vers le client avec une expérience profonde dans l'environnement bancaire. Dans ce rôle, vous gérez un portefeuille de clients d'entreprise défini dans la région de Zurich, développez des programmes de cartes et de T & E et contribuez directement à la croissance, à l'efficacité et à la satisfaction des clients. Si vous aimez les ventes de B2B, les services de consultation basés sur les données et les solutions de cartes/T&E modernes, vous êtes au bon endroit.\n\nVos compétences et votre expérience\n• 3 à 5 ans d'expérience pertinente dans les ventes de cartes, de T&E ou de banque d'entreprise avec une expérience éprouvée de vente et de conseil\n• préfère une expérience professionnelle dans l'environnement bancaire ou bancaire\n• Forte expertise en matière de ventes et de conseil dans l'environnement B2B ainsi que le plaisir de développer des relations client à long terme\n• Connaissance approfondie des solutions de cartes d'entreprise, d'E&T et de facturation ou de la volonté de se familiariser rapidement et en profondeur\n• Fortes compétences analytiques et manipulation sécuritaire des mesures (volume, utilisation, rendement, données sur les voyages)\n• Méthode de travail structurée, auto-responsable et orientée vers la solution avec des normes de qualité élevées\n• Haute intégrité, sensibilisation aux risques et orientation en matière de conformité\n• capacité de charge élevée et volonté de fonctionner avec une bonne compréhension du processus\n• très bonnes compétences en communication et présentation en allemand (C2) et en anglais (minimum C1); D'autres langues sont bénéfiques\n• haute affinité pour les outils numériques (MS Office, en particulier PowerPoint et Excel; idéalement CRM et systèmes spécialisés)\n\nSur nous\nUBS Card Center AG, filiale de UBS Switzerland AG, est le premier processeur de cartes de crédit en Suisse. Plus de 3 millions de cartes de crédit Visa et Mastercard sont traitées de manière fiable via nos systèmes. Avec plus de 750 employés dédiés sur les sites Glattbrugg et Manno, nous combinons de nombreuses années d'expertise avec une force innovante et travaillons tous les jours pour rendre le trafic de paiement de demain plus facile, plus sûr et plus intelligent.\n\nRejoignez-nous\nChez UBS, nous savons que nos employés, avec leurs compétences, leurs expériences et leurs antécédents différents, réussissent. Nous sommes passionnés de mettre nos employés en premier en leur offrant de nouveaux défis, une équipe de soutien, des possibilités de développement et, si possible, des conditions de travail flexibles. Notre culture inclusive apporte le meilleur de nos employés, peu importe où ils sont sur leur cheminement de carrière. Et nous utilisons l'intelligence artificielle (IA) pour travailler plus intelligemment et plus efficacement. Nous savons aussi que le grand travail ne se fait jamais seul. C'est pourquoi la coopération est au cœur de notre action. Ensemble, nous sommes plus forts."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5050&jobid=350067&PageType=jobdetails",
-      "source": "UBS Dedicated Parser (Taleo API)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-05T21:28:14.355Z",
-      "addressLocality": "Zürich",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Commerciale",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Finanza / Banca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5050&jobid=350067&PageType=jobdetails",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "_ubsMeta": {
-        "reqId": "350067",
-        "detailSiteId": "5050",
-        "department": "Personal & Corporate Banking",
-        "region": "Schweiz - Zürich",
-        "cities": "",
-        "categoryRaw": "Sales",
-        "jobType": ""
-      },
-      "previousSlugs": [
-        "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich"
-        ],
-        "de": [
-          "ubs-card-center-senior-sales-client-advisor-cards-100-w-m-d-ubs-zurich"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-08-25T21:31:54.093Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "UBS",
-        "streetAddress": "Bahnhofstrasse 45",
-        "postalCode": "8001",
-        "registeredName": "UBS AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "8001",
-        "addressLocality": "Zürich",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-11-09T15:42:55.456Z"
-      },
-      "streetAddress": "Bahnhofstrasse 45",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-04T21:28:14.355Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "ubs-4e85c1bd1be9",
       "slug": "client-advisor-retail-geneva-ubs-suisse-romande",
       "slugByLocale": {
@@ -6972,7 +6917,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:28:12.371Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-511b13d5bb35",
@@ -7141,7 +7087,8 @@
       "streetAddress": "Ostschweiz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:28:11.137Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-be8b63baeed2",
@@ -7414,7 +7361,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-14T21:28:09.299Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-155051abb855",
@@ -8604,7 +8552,8 @@
       "streetAddress": "Western Switzerland, Switzerland - Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:28:01.153Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-2c7a7db5903a",
@@ -8907,7 +8856,8 @@
       "streetAddress": "Suisse romande",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-09T21:27:59.262Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-c6a05d71f724",
@@ -9337,7 +9287,8 @@
       "streetAddress": "Western Switzerland, Switzerland - Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-19T21:27:56.174Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-fbe92312c3e9",
@@ -9914,7 +9865,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:27:52.472Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-179461871986",
@@ -10565,7 +10517,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-02T21:27:47.990Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-ceae9bcf81d6",
@@ -10671,7 +10624,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-03T21:27:47.364Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-7bd3f3aa7b57",
@@ -10763,107 +10717,59 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-01T21:27:46.722Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ubs-ecae4fbe6456",
-      "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
-      "slugByLocale": {
-        "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
-        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw",
-        "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
-        "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-2"
-      },
-      "company": "UBS",
-      "companyKey": "ubs",
-      "companyDomain": "ubs.com",
-      "title": "Proxy Voting - Securities Specialist (temporary)",
-      "titleByLocale": {
-        "it": "Proxy Voting - Securities Specialista (temporary)",
-        "en": "Proxy Voting - Securities Specialist (temporary)",
-        "de": "Proxy Voting - Securities Spezialist (temporary)",
-        "fr": "Proxy Voting - Securities Spécialiste (temporary)"
-      },
-      "description": "Key responsibilities\nAre you someone who is keen on working in a challenging and diverse environment? Do you want to support clients and stakeholders by meeting regulatory requirements, whilst engaging in problem management and driving process improvements?\n\nWe are looking for someone who wants to:\n• work in a team that maintains a diverse portfolio and interacts with functions across regions\n• support the SRD II shareholder reporting and proxy voting process\n• facilitate shareholder voting instructions and order admission tickets worldwide\n• support client advisors on annual general assemblies\n• carry out monitoring, control and process improvement control tasks\n\nThe team\nYou'll be working in the GO CAIP Proxy Voting team located in Zurich-Opfikon.\n\nYour skills and experience\n• experience in banking operations, preferably corporate actions\n• business and administration degree, advanced academic studies is an advantage\n• adaptable to working in an international environment and responding to short-notice requests\n• able to work under pressure, particularly during the busy AGM (Annual General Assembly) season\n• fluent in English, German is a plus\n• able to identify and drive process improvements\n\nAbout us\nUBS is a leading and truly global wealth manager and the leading universal bank in Switzerland. We also provide diversified asset management solutions and focused investment banking capabilities. Headquartered in Zurich, Switzerland, UBS is present in more than 50 markets around the globe.\nWe know that great work is never done alone. That’s why we place collaboration at the heart of everything we do. Because together, we’re more than ourselves. Want to find out more? Visit ubs.com/careers .\n\nJoin us\nAt UBS, we know that it's our people, with their diverse skills, experiences and backgrounds, who drive our ongoing success. We’re dedicated to our craft and passionate about putting our people first, with new challenges, a supportive team, opportunities to grow and flexible working options when possible. Our inclusive culture brings out the best in our employees, wherever they are on their career journey. And we use artificial intelligence (AI) to work smarter and more efficiently. We also recognize that great work is never done alone. That’s why collaboration is at the heart of everything we do. Because together, we’re more than ourselves.\nWe’re committed to disability inclusion and if you need reasonable accommodation/adjustments throughout our recruitment process, you can always contact us.\n\nDisclaimer / Policy statements\nUBS is an Equal Opportunity Employer. We respect and seek to empower each individual and support the diverse cultures, perspectives, skills and experiences within our workforce.",
-      "descriptionByLocale": {
-        "it": "Responsabilità chiave\nSei qualcuno che vuole lavorare in un ambiente stimolante e diversificato? Vuoi supportare i clienti e le parti interessate rispettando i requisiti normativi, mentre si impegna a gestire i problemi e migliorare i processi di guida?\n\nStiamo cercando qualcuno che vuole:\n• lavorare in un team che mantiene un portafoglio diverso e interagisce con funzioni in tutte le regioni\n• sostenere il processo di reporting e di voto degli azionisti SRD II\n• facilitare le istruzioni di voto degli azionisti e i biglietti di ammissione ordini in tutto il mondo\n• supporto ai consulenti dei clienti sulle assemblee generali annuali\n• svolgere attività di monitoraggio, controllo e controllo del processo\n\nLa squadra\nPotrai lavorare nel team GO CAIP Proxy Voting situato a Zurigo-Opfikon.\n\nLe tue abilità ed esperienza\n• esperienza nelle operazioni bancarie, azioni preferibilmente aziendali\n• laurea in economia e amministrazione, studi accademici avanzati è un vantaggio\n• adattabile al lavoro in un ambiente internazionale e rispondendo alle richieste di short-notice\n• in grado di lavorare sotto pressione, in particolare durante la impegnativa stagione AGM (Assemblea Generale Annuale)\n• fluente in inglese, tedesco è un plus\n• in grado di identificare e guidare i miglioramenti del processo\n\nInformazioni su di noi\nUBS è un leader e veramente globale gestore di ricchezza e la principale banca universale in Svizzera. Forniamo anche soluzioni di asset management diversificate e capacità di investment banking focalizzate. Con sede a Zurigo, Svizzera, UBS è presente in oltre 50 mercati in tutto il mondo.\nSappiamo che il grande lavoro non è mai fatto da solo. Ecco perché mettiamo la collaborazione al centro di tutto ciò che facciamo. Perché insieme, siamo più di noi stessi. Vuoi saperne di più? Visitate ubs.com/careers .\n\nIscriviti a noi\nA UBS, sappiamo che è la nostra gente, con le loro diverse competenze, esperienze e sfondi, che guidano il nostro continuo successo. Siamo dedicati al nostro mestiere e appassionati di mettere al primo posto la nostra gente, con nuove sfide, un team di supporto, opportunità di crescere e opzioni di lavoro flessibili quando possibile. La nostra cultura inclusiva fa emergere il meglio dei nostri dipendenti, ovunque si trovino nel loro viaggio di carriera. E usiamo l'intelligenza artificiale (AI) per lavorare più intelligente ed efficiente. Riconosciamo anche che il grande lavoro non è mai fatto da solo. Ecco perché la collaborazione è al centro di tutto ciò che facciamo. Perché insieme, siamo più di noi stessi.\nCi impegniamo per l'inclusione in disabilità e se avete bisogno di un alloggio ragionevole / adattamenti durante il nostro processo di reclutamento, potete sempre contattarci.\n\nDisclaimer / Norme\nUBS è un dipendente di pari opportunità. Rispettiamo e cerchiamo di potenziare ogni individuo e di sostenere le diverse culture, prospettive, competenze ed esperienze all'interno della nostra forza lavoro.",
-        "en": "Key responsibilities\nAre you someone who is keen on working in a challenging and diverse environment? Do you want to support clients and stakeholders by meeting regulatory requirements, whilst engaging in problem management and driving process improvements?\n\nWe are looking for someone who wants to:\n• work in a team that maintains a diverse portfolio and interacts with functions across regions\n• support the SRD II shareholder reporting and proxy voting process\n• facilitate shareholder voting instructions and order admission tickets worldwide\n• support client advisors on annual general assemblies\n• carry out monitoring, control and process improvement control tasks\n\nThe team\nYou'll be working in the GO CAIP Proxy Voting team located in Zurich-Opfikon.\n\nYour skills and experience\n• experience in banking operations, preferably corporate actions\n• business and administration degree, advanced academic studies is an advantage\n• adaptable to working in an international environment and responding to short-notice requests\n• able to work under pressure, particularly during the busy AGM (Annual General Assembly) season\n• fluent in English, German is a plus\n• able to identify and drive process improvements\n\nAbout us\nUBS is a leading and truly global wealth manager and the leading universal bank in Switzerland. We also provide diversified asset management solutions and focused investment banking capabilities. Headquartered in Zurich, Switzerland, UBS is present in more than 50 markets around the globe.\nWe know that great work is never done alone. That’s why we place collaboration at the heart of everything we do. Because together, we’re more than ourselves. Want to find out more? Visit ubs.com/careers .\n\nJoin us\nAt UBS, we know that it's our people, with their diverse skills, experiences and backgrounds, who drive our ongoing success. We’re dedicated to our craft and passionate about putting our people first, with new challenges, a supportive team, opportunities to grow and flexible working options when possible. Our inclusive culture brings out the best in our employees, wherever they are on their career journey. And we use artificial intelligence (AI) to work smarter and more efficiently. We also recognize that great work is never done alone. That’s why collaboration is at the heart of everything we do. Because together, we’re more than ourselves.\nWe’re committed to disability inclusion and if you need reasonable accommodation/adjustments throughout our recruitment process, you can always contact us.\n\nDisclaimer / Policy statements\nUBS is an Equal Opportunity Employer. We respect and seek to empower each individual and support the diverse cultures, perspectives, skills and experiences within our workforce.",
-        "de": "Hauptzuständigkeiten\nSind Sie jemand, der daran interessiert ist, in einem herausfordernden und vielfältigen Umfeld zu arbeiten? Möchten Sie Kunden und Stakeholder unterstützen, indem Sie regulatorische Anforderungen erfüllen und gleichzeitig Problemmanagement betreiben und Prozessverbesserungen vorantreiben?\n\nWir suchen jemanden, der möchte:\n• Arbeite in einem Team, das ein vielfältiges Portfolio unterhält und mit Funktionen über Regionen hinweg interagiert\n• Unterstützung des SRD II Shareholder Reporting und des Proxy Voting Prozesses\n• Erleichterung der Abstimmungsanweisungen für Aktionäre und Bestellung von Eintrittskarten weltweit\n• Unterstützung von Kundenberatern bei jährlichen Hauptversammlungen\n• Durchführung von Überwachungs-, Kontroll- und Prozessverbesserungskontrollaufgaben\n\nDas Team\nSie arbeiten im GO CAIP Proxy Voting Team in Zürich-Opfikon.\n\nIhre Fähigkeiten und Erfahrungen\n• Erfahrung im Bankgeschäft, vorzugsweise Corporate Actions\n• Business und Administration Grad, fortgeschrittene akademische Studien ist ein Vorteil\n• anpassungsfähig für die Arbeit in einem internationalen Umfeld und die Beantwortung von kurzfristigen Anfragen\n• in der Lage, unter Druck zu arbeiten, insbesondere während der geschäftigen Hauptversammlung (Annual General Assembly) Saison\n• fließend Englisch, Deutsch ist ein Plus\n• In der Lage, Prozessverbesserungen zu identifizieren und voranzutreiben\n\nÜber uns\nUBS ist ein weltweit führender Vermögensverwalter und die führende Universalbank der Schweiz. Wir bieten auch diversifizierte Asset-Management-Lösungen und fokussierte Investment-Banking-Funktionen. Mit Hauptsitz in Zürich, Schweiz, ist UBS in mehr als 50 Märkten auf der ganzen Welt präsent.\nWir wissen, dass großartige Arbeit niemals allein geleistet wird. Deshalb stellen wir die Zusammenarbeit in den Mittelpunkt von allem, was wir tun. Denn zusammen sind wir mehr als wir selbst. Möchten Sie mehr erfahren? Besuchen Sie ubs.com/careers.\n\nBegleiten Sie uns\nBei UBS wissen wir, dass unsere Mitarbeiter mit ihren vielfältigen Fähigkeiten, Erfahrungen und Hintergründen unseren anhaltenden Erfolg vorantreiben. Wir widmen uns unserem Handwerk und setzen unsere Mitarbeiter leidenschaftlich an die erste Stelle, mit neuen Herausforderungen, einem unterstützenden Team, Wachstumsmöglichkeiten und flexiblen Arbeitsmöglichkeiten, wenn möglich. Unsere integrative Kultur bringt das Beste aus unseren Mitarbeitern heraus, egal wo sie sich auf ihrer Karriere befinden. Und wir nutzen künstliche Intelligenz (KI), um intelligenter und effizienter zu arbeiten. Wir erkennen auch an, dass großartige Arbeit niemals alleine getan wird. Deshalb steht die Zusammenarbeit im Mittelpunkt von allem, was wir tun. Denn zusammen sind wir mehr als wir selbst.\nWir setzen uns für die Inklusion von Behinderungen ein und wenn Sie während unseres gesamten Rekrutierungsprozesses angemessene Unterkünfte / Anpassungen benötigen, können Sie sich jederzeit an uns wenden.\n\nDisclaimer / Policy Statements\nUBS ist ein Equal Opportunity Arbeitgeber. Wir respektieren und bemühen uns, jeden Einzelnen zu stärken und die verschiedenen Kulturen, Perspektiven, Fähigkeiten und Erfahrungen unserer Mitarbeiter zu unterstützen.",
-        "fr": "Principales responsabilités\nÊtes-vous quelqu'un qui souhaite travailler dans un environnement difficile et diversifié? Voulez-vous soutenir les clients et les parties prenantes en respectant les exigences réglementaires, tout en vous engageant dans la gestion des problèmes et l'amélioration des processus?\n\nNous cherchons quelqu'un qui veut :\n• travailler dans une équipe qui maintient un portefeuille diversifié et interagit avec les fonctions d'une région à l'autre\n• soutenir le processus de déclaration et de vote par procuration des actionnaires de SRD II\n• faciliter les instructions de vote des actionnaires et commander des billets d'entrée dans le monde entier\n• soutenir les conseillers clients lors des assemblées générales annuelles\n• effectuer des tâches de contrôle, de contrôle et d'amélioration des processus\n\nL'équipe\nVous travaillerez dans l'équipe GO CAIP Proxy Voting située à Zurich-Opfikon.\n\nVos compétences et votre expérience\n• expérience dans les opérations bancaires, de préférence les actions des entreprises\n• diplôme d'entreprise et d'administration, études universitaires avancées est un avantage\n• adaptable au travail dans un environnement international et répondant aux demandes à court préavis\n• capables de travailler sous pression, en particulier pendant la saison animée de l'AGA (Assemblée générale annuelle)\n• Anglais couramment, l'allemand est un plus\n• capables d'identifier et de piloter les améliorations des processus\n\nÀ propos de nous\nUBS est un chef de file en matière de gestion de patrimoine mondial et la première banque universelle en Suisse. Nous fournissons également des solutions diversifiées de gestion d'actifs et des capacités de banque d'investissement ciblées. Basé à Zurich, UBS est présent sur plus de 50 marchés à travers le monde.\nNous savons que le grand travail n'est jamais fait seul. C'est pourquoi nous plaçons la collaboration au cœur de tout ce que nous faisons. Parce qu'ensemble, nous sommes plus que nous. Tu veux en savoir plus ? Visitez ubs.com/careers .\n\nRejoignez-nous\nChez UBS, nous savons que ce sont nos employés, avec leurs compétences, leurs expériences et leurs antécédents divers, qui sont à l'origine de notre succès continu. Nous sommes dévoués à notre métier et passionnés de mettre nos gens en premier, avec de nouveaux défis, une équipe de soutien, des opportunités de croissance et des options de travail flexibles si possible. Notre culture inclusive fait ressortir le meilleur de nos employés, où qu'ils soient sur leur parcours de carrière. Et nous utilisons l'intelligence artificielle (IA) pour travailler plus intelligemment et plus efficacement. Nous reconnaissons également que le grand travail ne se fait jamais seul. C'est pourquoi la collaboration est au cœur de tout ce que nous faisons. Parce qu'ensemble, nous sommes plus que nous.\nNous nous engageons à l'inclusion des personnes handicapées et si vous avez besoin d'adaptations et d'ajustements raisonnables tout au long de notre processus de recrutement, vous pouvez toujours nous contacter.\n\nAvertissement / Énoncés de politique\nUBS est un employeur de l'égalité des chances. Nous respectons et cherchons à responsabiliser chaque individu et à soutenir les diverses cultures, perspectives, compétences et expériences au sein de notre personnel."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5012&jobid=354534&PageType=jobdetails",
-      "source": "UBS Dedicated Parser (Taleo API)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:27:46.111Z",
-      "addressLocality": "Zürich",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "CONTRACTOR",
-      "experienceLevel": "mid",
-      "sector": "Finanza / Banca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5012&jobid=354534&PageType=jobdetails",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "_ubsMeta": {
-        "reqId": "354534",
-        "detailSiteId": "5012",
-        "department": "Group Functions",
-        "region": "Switzerland - Zürich",
-        "cities": "",
-        "categoryRaw": "Operations",
-        "jobType": ""
-      },
-      "previousSlugs": [
-        "proxy-voting-securities-specialist-temporary-ubs-zurich"
-      ],
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true,
       "previousSlugsByLocale": {
+        "it": [
+          "proxy-voting-securities-specialista-temporary-ubs-zurich-92c5a533ed",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+          "proxy-voting-securities-specialista-temporary-ubs-zurich",
+          "proxy-voting-securities-specialista-temporary-ubs-zurich-5945392197",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
+        ],
         "en": [
-          "proxy-voting-securities-specialist-temporary-ubs-zurich"
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
+        ],
+        "de": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
+        ],
+        "fr": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
         ]
       },
-      "firstSeenAt": "2026-12-03T21:19:03.301Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
-          "unitText": "YEAR"
+      "previousSlugs": [
+        "proxy-voting-securities-specialista-temporary-ubs-zurich-92c5a533ed",
+        "proxy-voting-securities-specialist-temporary-ubs-zurich-2",
+        "proxy-voting-securities-specialista-temporary-ubs-zurich",
+        "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw",
+        "proxy-voting-securities-specialista-temporary-ubs-zurich-5945392197",
+        "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
+        "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
+      ],
+      "previousSlugCantonByLocale": {
+        "it": {
+          "proxy-voting-securities-specialista-temporary-ubs-zurich-92c5a533ed": "ZH",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2": "ZH",
+          "proxy-voting-securities-specialista-temporary-ubs-zurich": "ZH",
+          "proxy-voting-securities-specialista-temporary-ubs-zurich-5945392197": "ZH",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3": "ZH"
+        },
+        "en": {
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwaw": "ZH",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav": "ZH"
+        },
+        "de": {
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2": "ZH",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3": "ZH"
+        },
+        "fr": {
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-2": "ZH",
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-3": "ZH"
         }
-      },
-      "addressRegion": "ZH",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "UBS",
-        "streetAddress": "Bahnhofstrasse 45",
-        "postalCode": "8001",
-        "registeredName": "UBS AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "8001",
-        "addressLocality": "Zürich",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-11-09T15:42:55.456Z"
-      },
-      "streetAddress": "Bahnhofstrasse 45",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T21:27:46.111Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "ubs-4c22b7066c98",
@@ -10871,7 +10777,7 @@
       "slugByLocale": {
         "it": "customer-service-manager-portafoglio-clienti-aziendale-temporaneo-ubs-soletta",
         "en": "client-service-manager-business-customer-portfolio-temporary-ubs-soletta",
-        "de": "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland",
+        "de": "client-service-manager-geschaftskundenportfolio-befristet-ubs-soletta",
         "fr": "gestionnaire-de-services-clients-portefeuille-client-d-affaires-temporaire-ubs-soletta"
       },
       "company": "UBS",
@@ -10937,6 +10843,9 @@
         ],
         "fr": [
           "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
+        ],
+        "de": [
+          "client-service-manager-geschaftskundenportfolio-befristet-ubs-zurich-schweiz-mittelland"
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:02.099Z",
@@ -10957,7 +10866,8 @@
       "streetAddress": "Soletta",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T21:27:45.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-9f7393850d23",
@@ -11296,12 +11206,14 @@
       "previousSlugs": [
         "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
         "anwalt-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland-zurich",
-        "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino"
+        "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
+        "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1"
       ],
       "previousSlugsByLocale": {
         "it": [
           "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
-          "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino"
+          "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
+          "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1"
         ],
         "de": [
           "anwalt-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland-zurich"
@@ -11328,107 +11240,17 @@
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:27:43.096Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ubs-7f9d6969ca5f",
-      "slug": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
-      "slugByLocale": {
-        "it": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
-        "en": "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav",
-        "de": "proxy-voting-securities-specialist-temporary-ubs-zurich-3",
-        "fr": "proxy-voting-securities-specialist-temporary-ubs-zurich-3"
-      },
-      "company": "UBS",
-      "companyKey": "ubs",
-      "companyDomain": "ubs.com",
-      "title": "Proxy Voting - Securities Specialist (temporary)",
-      "titleByLocale": {
-        "it": "Proxy Voting - Securities Specialista (temporary)",
-        "en": "Proxy Voting - Securities Specialist (temporary)",
-        "de": "Proxy Voting - Securities Spezialist (temporary)",
-        "fr": "Proxy Voting - Securities Spécialiste (temporary)"
-      },
-      "description": "Key responsibilities\nAre you someone who is keen on working in a challenging and diverse environment? Do you want to support clients and stakeholders by meeting regulatory requirements, whilst engaging in problem management and driving process improvements?\n\nWe are looking for someone who wants to:\n• work in a team that maintains a diverse portfolio and interacts with functions across regions\n• support the SRD II shareholder reporting and proxy voting process\n• facilitate shareholder voting instructions and order admission tickets worldwide\n• support client advisors on annual general assemblies\n• carry out monitoring, control and process improvement control tasks\n\nThe team\nYou'll be working in the GO CAIP Proxy Voting team located in Zurich-Opfikon.\n\nYour skills and experience\n• experience in banking operations, preferably corporate actions\n• business and administration degree, advanced academic studies is an advantage\n• adaptable to working in an international environment and responding to short-notice requests\n• able to work under pressure, particularly during the busy AGM (Annual General Assembly) season\n• fluent in English and German (both speaking and writing skills)\n• able to identify and drive process improvements\n\nAbout us\nUBS is a leading and truly global wealth manager and the leading universal bank in Switzerland. We also provide diversified asset management solutions and focused investment banking capabilities. Headquartered in Zurich, Switzerland, UBS is present in more than 50 markets around the globe.\nWe know that great work is never done alone. That’s why we place collaboration at the heart of everything we do. Because together, we’re more than ourselves. Want to find out more? Visit ubs.com/careers .\n\nJoin us\nAt UBS, we know that it's our people, with their diverse skills, experiences and backgrounds, who drive our ongoing success. We’re dedicated to our craft and passionate about putting our people first, with new challenges, a supportive team, opportunities to grow and flexible working options when possible. Our inclusive culture brings out the best in our employees, wherever they are on their career journey. And we use artificial intelligence (AI) to work smarter and more efficiently. We also recognize that great work is never done alone. That’s why collaboration is at the heart of everything we do. Because together, we’re more than ourselves.\nWe’re committed to disability inclusion and if you need reasonable accommodation/adjustments throughout our recruitment process, you can always contact us.\n\nContact Details\nUBS Business Solutions SA\nUBS Recruiting\n\nDisclaimer / Policy statements\nUBS is an Equal Opportunity Employer. We respect and seek to empower each individual and support the diverse cultures, perspectives, skills and experiences within our workforce.",
-      "descriptionByLocale": {
-        "it": "Responsabilità chiave\nSei qualcuno che ama lavorare in un ambiente stimolante e diversificato? Vuoi supportare i clienti e le parti interessate rispettando i requisiti normativi, mentre si impegna a gestire i problemi e migliorare i processi di guida?\n\nStiamo cercando qualcuno che vuole:\n• lavorare in un team che mantiene un portafoglio diverso e interagisce con funzioni in tutte le regioni\n• sostenere il processo di reporting e di voto degli azionisti SRD II\n• facilitare le istruzioni di voto degli azionisti e i biglietti di ammissione ordini in tutto il mondo\n• supporto ai consulenti dei clienti sulle assemblee generali annuali\n• svolgere attività di monitoraggio, controllo e controllo del processo\n\nLa squadra\nPotrai lavorare nel team GO CAIP Proxy Voting situato a Zurigo-Opfikon.\n\nLe tue abilità ed esperienza\n• esperienza nelle operazioni bancarie, azioni preferibilmente aziendali\n• laurea in economia e amministrazione, studi accademici avanzati è un vantaggio\n• adattabile al lavoro in un ambiente internazionale e rispondendo alle richieste di short-notice\n• in grado di lavorare sotto pressione, in particolare durante la impegnativa stagione AGM (Assemblea Generale Annuale)\n• fluente in inglese e tedesco (entrambi parlando e scrittura competenze)\n• in grado di identificare e guidare i miglioramenti del processo\n\nInformazioni su di noi\nUBS è un leader e veramente globale gestore di ricchezza e la principale banca universale in Svizzera. Forniamo anche soluzioni di asset management diversificate e capacità di investment banking focalizzate. Con sede a Zurigo, Svizzera, UBS è presente in oltre 50 mercati in tutto il mondo.\nSappiamo che il grande lavoro non è mai fatto da solo. Ecco perché mettiamo la collaborazione al centro di tutto ciò che facciamo. Perché insieme, siamo più di noi stessi. Vuoi saperne di più? Visitate ubs.com/careers .\n\nIscriviti a noi\nA UBS, sappiamo che è la nostra gente, con le loro diverse competenze, esperienze e sfondi, che guidano il nostro continuo successo. Siamo dedicati al nostro mestiere e appassionati di mettere la nostra gente prima, con nuove sfide, un team di supporto, opportunità di crescere e opzioni di lavoro flessibili quando possibile. La nostra cultura inclusiva fa emergere il meglio dei nostri dipendenti, ovunque si trovino nel loro viaggio di carriera. E usiamo l'intelligenza artificiale (AI) per lavorare più intelligente ed efficiente. Riconosciamo anche che il grande lavoro non è mai fatto da solo. Ecco perché la collaborazione è al centro di tutto ciò che facciamo. Perché insieme, siamo più di noi stessi.\nCi impegniamo per l’inclusione in disabilità e se avete bisogno di un alloggio ragionevole / adattamenti durante il nostro processo di reclutamento, potete sempre contattarci.\n\nDettagli di contatto\nUBS Business Solutions SA\nUBS Reclutamento\n\nDisclaimer / Norme\nUBS è un dipendente di pari opportunità. Rispettiamo e cerchiamo di potenziare ogni individuo e di sostenere le diverse culture, prospettive, competenze ed esperienze all'interno della nostra forza lavoro.",
-        "en": "Key responsibilities\nAre you someone who is keen on working in a challenging and diverse environment? Do you want to support clients and stakeholders by meeting regulatory requirements, whilst engaging in problem management and driving process improvements?\n\nWe are looking for someone who wants to:\n• work in a team that maintains a diverse portfolio and interacts with functions across regions\n• support the SRD II shareholder reporting and proxy voting process\n• facilitate shareholder voting instructions and order admission tickets worldwide\n• support client advisors on annual general assemblies\n• carry out monitoring, control and process improvement control tasks\n\nThe team\nYou'll be working in the GO CAIP Proxy Voting team located in Zurich-Opfikon.\n\nYour skills and experience\n• experience in banking operations, preferably corporate actions\n• business and administration degree, advanced academic studies is an advantage\n• adaptable to working in an international environment and responding to short-notice requests\n• able to work under pressure, particularly during the busy AGM (Annual General Assembly) season\n• fluent in English and German (both speaking and writing skills)\n• able to identify and drive process improvements\n\nAbout us\nUBS is a leading and truly global wealth manager and the leading universal bank in Switzerland. We also provide diversified asset management solutions and focused investment banking capabilities. Headquartered in Zurich, Switzerland, UBS is present in more than 50 markets around the globe.\nWe know that great work is never done alone. That’s why we place collaboration at the heart of everything we do. Because together, we’re more than ourselves. Want to find out more? Visit ubs.com/careers .\n\nJoin us\nAt UBS, we know that it's our people, with their diverse skills, experiences and backgrounds, who drive our ongoing success. We’re dedicated to our craft and passionate about putting our people first, with new challenges, a supportive team, opportunities to grow and flexible working options when possible. Our inclusive culture brings out the best in our employees, wherever they are on their career journey. And we use artificial intelligence (AI) to work smarter and more efficiently. We also recognize that great work is never done alone. That’s why collaboration is at the heart of everything we do. Because together, we’re more than ourselves.\nWe’re committed to disability inclusion and if you need reasonable accommodation/adjustments throughout our recruitment process, you can always contact us.\n\nContact Details\nUBS Business Solutions SA\nUBS Recruiting\n\nDisclaimer / Policy statements\nUBS is an Equal Opportunity Employer. We respect and seek to empower each individual and support the diverse cultures, perspectives, skills and experiences within our workforce.",
-        "de": "Hauptzuständigkeiten\nSind Sie jemand, der daran interessiert ist, in einem herausfordernden und vielfältigen Umfeld zu arbeiten? Möchten Sie Kunden und Stakeholder unterstützen, indem Sie regulatorische Anforderungen erfüllen und gleichzeitig Problemmanagement betreiben und Prozessverbesserungen vorantreiben?\n\nWir suchen jemanden, der möchte:\n• Arbeite in einem Team, das ein vielfältiges Portfolio unterhält und mit Funktionen über Regionen hinweg interagiert\n• Unterstützung des SRD II Shareholder Reporting und des Proxy Voting Prozesses\n• Erleichterung der Abstimmungsanweisungen für Aktionäre und Bestellung von Eintrittskarten weltweit\n• Unterstützung von Kundenberatern bei jährlichen Hauptversammlungen\n• Durchführung von Überwachungs-, Kontroll- und Prozessverbesserungskontrollaufgaben\n\nDas Team\nSie arbeiten im GO CAIP Proxy Voting Team in Zürich-Opfikon.\n\nIhre Fähigkeiten und Erfahrungen\n• Erfahrung im Bankgeschäft, vorzugsweise Corporate Actions\n• Business und Administration Grad, fortgeschrittene akademische Studien ist ein Vorteil\n• anpassungsfähig für die Arbeit in einem internationalen Umfeld und die Beantwortung von kurzfristigen Anfragen\n• in der Lage, unter Druck zu arbeiten, insbesondere während der geschäftigen Hauptversammlung (Annual General Assembly) Saison\n• fließend Englisch und Deutsch (sowohl Sprechen als auch Schreiben)\n• In der Lage, Prozessverbesserungen zu identifizieren und voranzutreiben\n\nÜber uns\nUBS ist ein weltweit führender Vermögensverwalter und die führende Universalbank der Schweiz. Wir bieten auch diversifizierte Asset-Management-Lösungen und fokussierte Investment-Banking-Funktionen. Mit Hauptsitz in Zürich, Schweiz, ist UBS in mehr als 50 Märkten auf der ganzen Welt präsent.\nWir wissen, dass großartige Arbeit niemals allein geleistet wird. Deshalb stellen wir die Zusammenarbeit in den Mittelpunkt von allem, was wir tun. Denn zusammen sind wir mehr als wir selbst. Möchten Sie mehr erfahren? Besuchen Sie ubs.com/careers.\n\nBegleiten Sie uns\nBei UBS wissen wir, dass unsere Mitarbeiter mit ihren vielfältigen Fähigkeiten, Erfahrungen und Hintergründen unseren anhaltenden Erfolg vorantreiben. Wir widmen uns unserem Handwerk und setzen unsere Mitarbeiter leidenschaftlich an die erste Stelle, mit neuen Herausforderungen, einem unterstützenden Team, Wachstumsmöglichkeiten und flexiblen Arbeitsmöglichkeiten, wenn möglich. Unsere integrative Kultur bringt das Beste aus unseren Mitarbeitern heraus, egal wo sie sich auf ihrer Karriere befinden. Und wir nutzen künstliche Intelligenz (KI), um intelligenter und effizienter zu arbeiten. Wir erkennen auch an, dass großartige Arbeit niemals alleine getan wird. Deshalb steht die Zusammenarbeit im Mittelpunkt von allem, was wir tun. Denn zusammen sind wir mehr als wir selbst.\nWir verpflichten uns zur Inklusion von Behinderungen und wenn Sie während unseres gesamten Rekrutierungsprozesses angemessene Unterkünfte / Anpassungen benötigen, können Sie sich jederzeit an uns wenden.\n\nKontaktdaten\nUBS Business Solutions SA\nUBS Recruiting\n\nDisclaimer / Policy Statements\nUBS ist ein Equal Opportunity Arbeitgeber. Wir respektieren und bemühen uns, jeden Einzelnen zu stärken und die verschiedenen Kulturen, Perspektiven, Fähigkeiten und Erfahrungen unserer Mitarbeiter zu unterstützen.",
-        "fr": "Principales responsabilités\nÊtes-vous quelqu'un qui souhaite travailler dans un environnement difficile et diversifié? Voulez-vous soutenir les clients et les parties prenantes en respectant les exigences réglementaires, tout en vous engageant dans la gestion des problèmes et l'amélioration des processus?\n\nNous cherchons quelqu'un qui veut :\n• travailler dans une équipe qui maintient un portefeuille diversifié et interagit avec les fonctions d'une région à l'autre\n• soutenir le processus de déclaration et de vote par procuration des actionnaires de SRD II\n• faciliter les instructions de vote des actionnaires et commander des billets d'entrée dans le monde entier\n• soutenir les conseillers clients lors des assemblées générales annuelles\n• effectuer des tâches de contrôle, de contrôle et d'amélioration des processus\n\nL'équipe\nVous travaillerez dans l'équipe GO CAIP Proxy Voting située à Zurich-Opfikon.\n\nVos compétences et votre expérience\n• expérience dans les opérations bancaires, de préférence les actions des entreprises\n• diplôme d'entreprise et d'administration, études universitaires avancées est un avantage\n• adaptable au travail dans un environnement international et répondant aux demandes à court préavis\n• capables de travailler sous pression, en particulier pendant la saison animée de l'AGA (Assemblée générale annuelle)\n• Connaissance de l'anglais et de l'allemand (parler et écrire)\n• capables d'identifier et de piloter les améliorations des processus\n\nÀ propos de nous\nUBS est un chef de file en matière de gestion de patrimoine mondial et la première banque universelle en Suisse. Nous fournissons également des solutions diversifiées de gestion d'actifs et des capacités de banque d'investissement ciblées. Basé à Zurich, UBS est présent sur plus de 50 marchés à travers le monde.\nNous savons que le grand travail n'est jamais fait seul. C'est pourquoi nous plaçons la collaboration au cœur de tout ce que nous faisons. Parce qu'ensemble, nous sommes plus que nous. Tu veux en savoir plus ? Visitez ubs.com/careers .\n\nRejoignez-nous\nChez UBS, nous savons que ce sont nos employés, avec leurs compétences, leurs expériences et leurs antécédents variés, qui sont à l'origine de notre succès continu. Nous sommes dévoués à notre métier et passionnés de mettre nos gens en premier, avec de nouveaux défis, une équipe de soutien, des opportunités de croissance et des options de travail flexibles lorsque possible. Notre culture inclusive fait ressortir le meilleur de nos employés, où qu'ils soient sur leur parcours de carrière. Et nous utilisons l'intelligence artificielle (IA) pour travailler plus intelligemment et plus efficacement. Nous reconnaissons également que le grand travail ne se fait jamais seul. C'est pourquoi la collaboration est au cœur de tout ce que nous faisons. Parce qu'ensemble, nous sommes plus que nous.\nNous nous engageons à l'inclusion des personnes handicapées et si vous avez besoin d'adaptations et d'ajustements raisonnables tout au long de notre processus de recrutement, vous pouvez toujours nous contacter.\n\nCoordonnées\nUBS Business Solutions SA\nRecrutement UBS\n\nAvertissement / Énoncés de politique\nUBS est un employeur de l'égalité des chances. Nous respectons et cherchons à responsabiliser chaque individu et à soutenir les diverses cultures, perspectives, compétences et expériences au sein de notre personnel."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5012&jobid=354533&PageType=jobdetails",
-      "source": "UBS Dedicated Parser (Taleo API)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:27:42.469Z",
-      "addressLocality": "Zürich",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "CONTRACTOR",
-      "experienceLevel": "mid",
-      "sector": "Finanza / Banca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5012&jobid=354533&PageType=jobdetails",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "_ubsMeta": {
-        "reqId": "354533",
-        "detailSiteId": "5012",
-        "department": "Group Functions",
-        "region": "Switzerland - Zürich",
-        "cities": "",
-        "categoryRaw": "Operations",
-        "jobType": ""
-      },
-      "previousSlugs": [
-        "proxy-voting-securities-specialist-temporary-ubs-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "en": [
-          "proxy-voting-securities-specialist-temporary-ubs-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-12-03T21:19:03.882Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
-          "unitText": "YEAR"
+      "validThroughSource": "last-observed-window",
+      "previousSlugCantonByLocale": {
+        "it": {
+          "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino": "TI",
+          "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland": "TI",
+          "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1": "TI"
+        },
+        "de": {
+          "anwalt-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland-zurich": "TI"
         }
-      },
-      "addressRegion": "ZH",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "UBS",
-        "streetAddress": "Bahnhofstrasse 45",
-        "postalCode": "8001",
-        "registeredName": "UBS AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "8001",
-        "addressLocality": "Zürich",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-11-09T15:42:55.456Z"
-      },
-      "streetAddress": "Bahnhofstrasse 45",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T21:27:42.469Z",
-      "validThroughSource": "last-observed-window"
+      }
     },
     {
       "id": "ubs-b10ec935d699",
@@ -11520,7 +11342,8 @@
       "streetAddress": "Bahnhofstrasse 45",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-04T21:27:41.840Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-701442546e18",
@@ -11810,94 +11633,6 @@
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "ubs-d2205f86af1b",
-      "slug": "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
-      "slugByLocale": {
-        "it": "avvocato-unita-di-rilevamento-fatti-di-litigation-ubs-ticino",
-        "en": "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
-        "de": "anwalt-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland-zurich",
-        "fr": "avocat-unite-d-enquete-sur-les-litiges-ubs-ticino"
-      },
-      "company": "UBS",
-      "companyKey": "ubs",
-      "companyDomain": "ubs.com",
-      "title": "Lawyer - Litigation Fact Finding Unit",
-      "titleByLocale": {
-        "it": "Avvocato - Unità di rilevamento fatti di Litigation",
-        "en": "Lawyer - Litigation Fact Finding Unit",
-        "de": "Anwalt - Litigation Fact Finding Unit",
-        "fr": "Avocat - Unité de recherche des faits du contentieux"
-      },
-      "description": "Key responsibilities\nThis role offers an opportunity to develop comprehensive factual records and narratives, and support the handling of regulatory, government, and civil litigation matters across a global financial institution.\nWe are looking for an Associate Director to join UBS's Fact Finding Unit within Global Litigation, based in Switzerland. You will develop factual records and narratives across regulatory inquiries, criminal matters, and civil litigation, and conduct cross-border discovery and document productions involving foreign jurisdictions. Discovery tools, document review, and AI-assisted analysis will support that work. You will:\n• Conduct and lead thorough factual investigations, developing comprehensive factual records and narratives to support litigation strategy and regulatory response.\n• Support lead counsel on civil litigations and other civil matters with fact-finding as required during the lifecycle of the matter.\n• Conduct factual development for regulatory inquiries, enforcement investigations, criminal matters and other similar matters involving Switzerland and other relevant jurisdictions, using discovery tools and document review as needed.\n• Use generative AI tools—such as Harvey, Co-Pilot, and Relativity aiR—to support factual investigations and document review, enhance consistency, and apply Technology-Assisted Review (TAR)/Continuous Active Learning (CAL) workflows where appropriate\n\n• Participate in large-scale document reviews and productions involving foreign jurisdictions, ensuring compliance with Swiss legal requirements (including blocking statutes), data-protection and secrecy obligations, and applicable cross-border protocols\n• Conduct document review, redaction and production for smaller scale cross-border discovery matters.\n\nThe team\nThe Fact Finding Unit sits within Global Litigation, part of UBS's Group Legal function, and supports matters across all regions and business divisions.\nThe unit supports litigation, regulatory, enforcement, and other high-risk matters by developing factual records, managing discovery and document review processes, organizing evidence, and leveraging legal technology and AI tools to support fact development.\n\nYour skills and experience\n• Law degree from a recognized Swiss or European university; admitted to practice or qualified to advise on Swiss legal matters\n• 2-3+ years of experience in litigation, regulatory investigations, factual development, or cross-border discovery, with significant exposure to Swiss proceedings\n• Knowledge of Swiss review processes, foreign discovery protocols, and cross-border legal assistance frameworks\n• Hands-on experience with eDiscovery platforms (Relativity strongly preferred)\n• Demonstrated proficiency or strong interest in practical legal technology tools, including generative AI (e.g., Harvey, Co-Pilot, Relativity aiR), used to support factual analysis and review\n• Experience in participating in factual development and review teams and ensuring quality, defensibility, and consistency\n• Fluency in English and German or French and/or Italian\n• Strong understanding of Swiss banking regulations, secrecy obligations, and data protection requirements (FADP/nFADP)\n• Excellent analytical and communication skills, with the ability to distill complex cross-border factual scenarios into clear factual records and narratives\n• Financial services industry experience preferred\n• Excellent communication and stakeholder management skills, with the ability to work across time zones and cultures\n• Self-starter mentality with the ability to operate independently while remaining closely integrated with a global team\n\nAbout us\nUBS is a leading and truly global wealth manager and the leading universal bank in Switzerland. We also provide diversified asset management solutions and focused investment banking capabilities. Headquartered in Zurich, Switzerland, UBS is present in more than 50 markets around the globe.\nWe know that great work is never done alone. That’s why we place collaboration at the heart of everything we do. Because together, we’re more than ourselves. Want to find out more? Visit ubs.com/careers .\n\nJoin us\nAt UBS, we know that it's our people, with their diverse skills, experiences and backgrounds, who drive our ongoing success. We’re dedicated to our craft and passionate about putting our people first, with new challenges, a supportive team, opportunities to grow and flexible working options when possible. Our inclusive culture brings out the best in our employees, wherever they are on their career journey. And we use artificial intelligence (AI) to work smarter and more efficiently. We also recognize that great work is never done alone. That’s why collaboration is at the heart of everything we do. Because together, we’re more than ourselves.\nWe’re committed to disability inclusion and if you need reasonable accommodation/adjustments throughout our recruitment process, you can always contact us.\n\nContact Details\nUBS Business Solutions SA\nUBS Recruiting\n\nDisclaimer / Policy statements\nUBS is an Equal Opportunity Employer. We respect and seek to empower each individual and support the diverse cultures, perspectives, skills and experiences within our workforce.",
-      "descriptionByLocale": {
-        "it": "Responsabilità principali\nQuesto ruolo offre l’opportunità di sviluppare ricostruzioni e resoconti fattuali completi e di supportare la gestione di questioni normative, governative e di contenzioso civile all’interno di un istituto finanziario globale.\nCerchiamo un Associate Director da inserire nella Fact Finding Unit di UBS, nell’ambito del contenzioso globale, con sede in Svizzera. Svilupperai ricostruzioni e resoconti fattuali nell’ambito di indagini normative, procedimenti penali e contenziosi civili, e svolgerai attività di discovery transfrontaliera e produzione di documenti che coinvolgono giurisdizioni estere. Gli strumenti di discovery, la revisione documentale e l’analisi assistita dall’IA supporteranno questo lavoro. Ti occuperai di:\n• Svolgere e dirigere indagini fattuali approfondite, sviluppando ricostruzioni e resoconti fattuali completi a supporto della strategia contenziosa e delle risposte alle autorità di regolamentazione.\n• Supportare i legali responsabili nei contenziosi civili e in altre questioni civili, svolgendo le attività di accertamento dei fatti necessarie durante l’intero ciclo di vita della questione.\n• Svolgere attività di ricostruzione dei fatti per indagini normative, indagini di vigilanza, procedimenti penali e altre questioni analoghe che coinvolgono la Svizzera e altre giurisdizioni pertinenti, utilizzando strumenti di discovery e di revisione documentale quando necessario.\n• Utilizzare strumenti di IA generativa, come Harvey, Co-Pilot e Relativity aiR, per supportare le indagini fattuali e la revisione documentale, migliorare la coerenza e applicare, ove opportuno, flussi di lavoro di revisione assistita dalla tecnologia (TAR)/apprendimento attivo continuo (CAL)\n\n• Partecipare a revisioni documentali e produzioni su larga scala che coinvolgono giurisdizioni estere, garantendo il rispetto dei requisiti legali svizzeri (incluse le norme di blocco), degli obblighi in materia di protezione dei dati e segreto e dei protocolli transfrontalieri applicabili\n• Svolgere attività di revisione, oscuramento e produzione di documenti per questioni di discovery transfrontaliera su scala ridotta.\n\nIl team\nLa Fact Finding Unit fa parte del contenzioso globale, all’interno della funzione Group Legal di UBS, e supporta questioni in tutte le regioni e divisioni aziendali.\nL’unità supporta questioni di contenzioso, normative, di vigilanza e altre questioni ad alto rischio sviluppando ricostruzioni fattuali, gestendo i processi di discovery e revisione documentale, organizzando le prove e sfruttando la tecnologia legale e gli strumenti di IA per supportare la ricostruzione dei fatti.\n\nCompetenze ed esperienza\n• Laurea in giurisprudenza conseguita presso un’università svizzera o europea riconosciuta; abilitazione all’esercizio della professione o qualifica per fornire consulenza su questioni di diritto svizzero\n• 2-3+ anni di esperienza in contenzioso, indagini normative, ricostruzione dei fatti o discovery transfrontaliera, con significativa esperienza nei procedimenti svizzeri\n• Conoscenza dei processi svizzeri di revisione documentale, dei protocolli di discovery estera e dei quadri di assistenza legale transfrontaliera\n• Esperienza pratica con piattaforme di eDiscovery (Relativity è fortemente preferita)\n• Comprovata competenza o forte interesse per l’uso pratico di strumenti di tecnologia legale, inclusa l’IA generativa (ad es. Harvey, Co-Pilot, Relativity aiR), a supporto dell’analisi fattuale e della revisione\n• Esperienza nella partecipazione a team di ricostruzione dei fatti e revisione e nel garantire qualità, solidità e coerenza\n• Ottima conoscenza dell’inglese e del tedesco o del francese e/o dell’italiano\n• Solida conoscenza della normativa bancaria svizzera, degli obblighi di segreto e dei requisiti in materia di protezione dei dati (FADP/nFADP)\n• Eccellenti capacità analitiche e comunicative, con la capacità di sintetizzare scenari fattuali transfrontalieri complessi in ricostruzioni e resoconti fattuali chiari\n• È preferibile un’esperienza nel settore dei servizi finanziari\n• Eccellenti capacità comunicative e di gestione degli interlocutori, con la capacità di lavorare tra fusi orari e culture diverse\n• Spirito d’iniziativa e capacità di lavorare in autonomia, restando al contempo strettamente integrati in un team globale\n\nChi siamo\nUBS è un gestore patrimoniale leader e realmente globale, nonché la principale banca universale in Svizzera. Offriamo inoltre soluzioni diversificate di gestione patrimoniale e competenze mirate nell’investment banking. Con sede a Zurigo, in Svizzera, UBS è presente in oltre 50 mercati in tutto il mondo.\nSappiamo che il grande lavoro non si svolge mai da soli. Per questo mettiamo la collaborazione al centro di tutto ciò che facciamo. Perché insieme siamo più della somma delle nostre parti. Vuoi saperne di più? Visita ubs.com/careers .\n\nUnisciti a noi\nIn UBS sappiamo che sono le nostre persone, con le loro competenze, esperienze e provenienze diverse, a guidare il nostro successo costante. Siamo dediti al nostro lavoro e appassionati nel mettere le persone al primo posto, offrendo nuove sfide, un team di supporto, opportunità di crescita e modalità di lavoro flessibili quando possibile. La nostra cultura inclusiva valorizza al meglio i nostri dipendenti, qualunque sia la fase del loro percorso professionale. Inoltre, usiamo l’intelligenza artificiale (IA) per lavorare in modo più intelligente ed efficiente. Riconosciamo anche che il grande lavoro non si svolge mai da soli. Per questo la collaborazione è al centro di tutto ciò che facciamo. Perché insieme siamo più della somma delle nostre parti.\nCi impegniamo a promuovere l’inclusione delle persone con disabilità e, se hai bisogno di ragionevoli accomodamenti o adeguamenti durante il processo di selezione, puoi sempre contattarci.\n\nDettagli di contatto\nUBS Business Solutions SA\nUBS Recruiting\n\nDichiarazione di esclusione di responsabilità / dichiarazioni sulle politiche\nUBS è un datore di lavoro che garantisce pari opportunità. Rispettiamo e miriamo a valorizzare ogni persona e sosteniamo la diversità di culture, prospettive, competenze ed esperienze all’interno della nostra forza lavoro.",
-        "en": "Key responsibilities\nThis role offers an opportunity to develop comprehensive factual records and narratives, and support the handling of regulatory, government, and civil litigation matters across a global financial institution.\nWe are looking for an Associate Director to join UBS's Fact Finding Unit within Global Litigation, based in Switzerland. You will develop factual records and narratives across regulatory inquiries, criminal matters, and civil litigation, and conduct cross-border discovery and document productions involving foreign jurisdictions. Discovery tools, document review, and AI-assisted analysis will support that work. You will:\n• Conduct and lead thorough factual investigations, developing comprehensive factual records and narratives to support litigation strategy and regulatory response.\n• Support lead counsel on civil litigations and other civil matters with fact-finding as required during the lifecycle of the matter.\n• Conduct factual development for regulatory inquiries, enforcement investigations, criminal matters and other similar matters involving Switzerland and other relevant jurisdictions, using discovery tools and document review as needed.\n• Use generative AI tools—such as Harvey, Co-Pilot, and Relativity aiR—to support factual investigations and document review, enhance consistency, and apply Technology-Assisted Review (TAR)/Continuous Active Learning (CAL) workflows where appropriate\n\n• Participate in large-scale document reviews and productions involving foreign jurisdictions, ensuring compliance with Swiss legal requirements (including blocking statutes), data-protection and secrecy obligations, and applicable cross-border protocols\n• Conduct document review, redaction and production for smaller scale cross-border discovery matters.\n\nThe team\nThe Fact Finding Unit sits within Global Litigation, part of UBS's Group Legal function, and supports matters across all regions and business divisions.\nThe unit supports litigation, regulatory, enforcement, and other high-risk matters by developing factual records, managing discovery and document review processes, organizing evidence, and leveraging legal technology and AI tools to support fact development.\n\nYour skills and experience\n• Law degree from a recognized Swiss or European university; admitted to practice or qualified to advise on Swiss legal matters\n• 2-3+ years of experience in litigation, regulatory investigations, factual development, or cross-border discovery, with significant exposure to Swiss proceedings\n• Knowledge of Swiss review processes, foreign discovery protocols, and cross-border legal assistance frameworks\n• Hands-on experience with eDiscovery platforms (Relativity strongly preferred)\n• Demonstrated proficiency or strong interest in practical legal technology tools, including generative AI (e.g., Harvey, Co-Pilot, Relativity aiR), used to support factual analysis and review\n• Experience in participating in factual development and review teams and ensuring quality, defensibility, and consistency\n• Fluency in English and German or French and/or Italian\n• Strong understanding of Swiss banking regulations, secrecy obligations, and data protection requirements (FADP/nFADP)\n• Excellent analytical and communication skills, with the ability to distill complex cross-border factual scenarios into clear factual records and narratives\n• Financial services industry experience preferred\n• Excellent communication and stakeholder management skills, with the ability to work across time zones and cultures\n• Self-starter mentality with the ability to operate independently while remaining closely integrated with a global team\n\nAbout us\nUBS is a leading and truly global wealth manager and the leading universal bank in Switzerland. We also provide diversified asset management solutions and focused investment banking capabilities. Headquartered in Zurich, Switzerland, UBS is present in more than 50 markets around the globe.\nWe know that great work is never done alone. That’s why we place collaboration at the heart of everything we do. Because together, we’re more than ourselves. Want to find out more? Visit ubs.com/careers .\n\nJoin us\nAt UBS, we know that it's our people, with their diverse skills, experiences and backgrounds, who drive our ongoing success. We’re dedicated to our craft and passionate about putting our people first, with new challenges, a supportive team, opportunities to grow and flexible working options when possible. Our inclusive culture brings out the best in our employees, wherever they are on their career journey. And we use artificial intelligence (AI) to work smarter and more efficiently. We also recognize that great work is never done alone. That’s why collaboration is at the heart of everything we do. Because together, we’re more than ourselves.\nWe’re committed to disability inclusion and if you need reasonable accommodation/adjustments throughout our recruitment process, you can always contact us.\n\nContact Details\nUBS Business Solutions SA\nUBS Recruiting\n\nDisclaimer / Policy statements\nUBS is an Equal Opportunity Employer. We respect and seek to empower each individual and support the diverse cultures, perspectives, skills and experiences within our workforce.",
-        "de": "Kernaufgaben\nDiese Position bietet die Möglichkeit, umfassende Sachverhaltsdarstellungen und Berichte zu erstellen und die Bearbeitung von regulatorischen, behördlichen und zivilrechtlichen Streitigkeiten in einem globalen Finanzinstitut zu unterstützen.\nWir suchen einen Associate Director für die Fact Finding Unit von UBS im Bereich Global Litigation mit Sitz in der Schweiz. Sie erstellen Sachverhaltsaufzeichnungen und Darstellungen im Zusammenhang mit behördlichen Untersuchungen, Strafsachen und Zivilprozessen und führen grenzüberschreitende Beweisaufnahmen sowie Dokumentenvorlagen unter Einbeziehung ausländischer Rechtsordnungen durch. Dabei werden Sie durch Tools zur Beweisaufnahme, Dokumentenprüfung und KI-gestützte Analysen unterstützt. Zu Ihren Aufgaben gehören:\n• Durchführung und Leitung gründlicher Sachverhaltsermittlungen sowie Erstellung umfassender Sachverhaltsaufzeichnungen und Darstellungen zur Unterstützung der Prozessstrategie und der Reaktion auf behördliche Anfragen.\n• Unterstützung der leitenden Anwälte bei Zivilprozessen und anderen zivilrechtlichen Angelegenheiten durch Faktenermittlung, je nach Bedarf während des gesamten Verfahrensverlaufs.\n• Durchführung von Faktenermittlungen für behördliche Untersuchungen, Durchsetzungsermittlungen, Strafsachen und andere ähnliche Angelegenheiten, die die Schweiz und andere relevante Rechtsordnungen betreffen, unter Einsatz von Discovery-Tools und Dokumentenprüfung nach Bedarf.\n• generative KI-Tools – wie Harvey, Co-Pilot und Relativity aiR – einsetzen, um Sachverhaltsermittlungen und die Dokumentenprüfung zu unterstützen, die Konsistenz zu verbessern und gegebenenfalls Workflows für technologiegestützte Prüfung (TAR) bzw. kontinuierliches aktives Lernen (CAL) anzuwenden\n\n• Mitwirkung an groß angelegten Dokumentenprüfungen und -vorlagen unter Einbeziehung ausländischer Rechtsordnungen unter Gewährleistung der Einhaltung schweizerischer rechtlicher Anforderungen (einschließlich Sperrfristen), Datenschutz- und Geheimhaltungspflichten sowie geltender grenzüberschreitender Protokolle\n• Durchführung von Dokumentenprüfung, Schwärzung und Vorlage bei kleineren grenzüberschreitenden Discovery-Verfahren.\n\nDas Team\nDie Fact Finding Unit ist im Bereich „Global Litigation“ angesiedelt, der zur Konzernrechtsabteilung (Group Legal) der UBS gehört, und unterstützt Fälle in allen Regionen und Geschäftsbereichen.\nDie Einheit unterstützt Rechtsstreitigkeiten, regulatorische Angelegenheiten, Vollstreckungsverfahren und andere risikoreiche Fälle durch die Erstellung von Sachverhaltsaufzeichnungen, die Steuerung von Discovery- und Dokumentenprüfungsverfahren, die Organisation von Beweismitteln sowie den Einsatz von Rechtstechnologie und KI-Tools zur Unterstützung der Sachverhaltsermittlung.\n\nIhre Fähigkeiten und Erfahrungen\n• Juristischer Abschluss an einer anerkannten Schweizer oder europäischen Universität; Zulassung als Rechtsanwalt oder Qualifikation zur Beratung in schweizerischen Rechtsangelegenheiten\n• 2–3+ Jahre Erfahrung in den Bereichen Prozessführung, aufsichtsrechtliche Untersuchungen, Sachverhaltsermittlung oder grenzüberschreitende Beweisaufnahme, mit umfangreicher Erfahrung in schweizerischen Verfahren\n• Kenntnisse über schweizerische Prüfungsverfahren, ausländische Discovery-Protokolle und Rahmenbedingungen für grenzüberschreitende Rechtshilfe\n• Praktische Erfahrung mit eDiscovery-Plattformen (Relativity wird ausdrücklich bevorzugt)\n• Nachgewiesene Kenntnisse oder starkes Interesse an praktischen Legal-Tech-Tools, einschließlich generativer KI (z. B. Harvey, Co-Pilot, Relativity aiR), die zur Unterstützung der Sachverhaltsanalyse und -prüfung eingesetzt werden\n• Erfahrung in der Mitarbeit in Teams zur Sachverhaltsermittlung und -prüfung sowie in der Sicherstellung von Qualität, Verteidigungsfähigkeit und Konsistenz\n• Fließende Beherrschung von Englisch und Deutsch oder Französisch und/oder Italienisch\n• Fundierte Kenntnisse der Schweizer Bankvorschriften, Geheimhaltungspflichten und Datenschutzanforderungen (DSG/nDSG)\n• Hervorragende analytische und kommunikative Fähigkeiten sowie die Fähigkeit, komplexe grenzüberschreitende Sachverhalte in klare Sachverhaltsdarstellungen und Berichte zu übersetzen\n• Erfahrung in der Finanzdienstleistungsbranche von Vorteil\n• Hervorragende Kommunikations- und Stakeholder-Management-Fähigkeiten sowie die Fähigkeit, über Zeitzonen und Kulturen hinweg zu arbeiten\n• Eigeninitiative und die Fähigkeit, selbstständig zu arbeiten und gleichzeitig eng in ein globales Team eingebunden zu sein\n\nÜber uns\nUBS ist ein führender und wahrhaft globaler Vermögensverwalter sowie die führende Universalbank in der Schweiz. Darüber hinaus bieten wir diversifizierte Vermögensverwaltungslösungen und spezialisierte Investmentbanking-Dienstleistungen an. UBS hat ihren Hauptsitz in Zürich, Schweiz, und ist in mehr als 50 Märkten weltweit vertreten.\nWir wissen, dass großartige Arbeit niemals allein geleistet wird. Deshalb steht die Zusammenarbeit im Mittelpunkt unseres Handelns. Denn gemeinsam sind wir mehr als die Summe unserer Einzelteile. Möchten Sie mehr erfahren? Besuchen Sie ubs.com/careers.\n\nKommen Sie zu uns\nBei UBS wissen wir, dass es unsere Mitarbeiter mit ihren vielfältigen Fähigkeiten, Erfahrungen und Hintergründen sind, die unseren anhaltenden Erfolg vorantreiben. Wir sind unserem Handwerk verpflichtet und legen großen Wert darauf, unsere Mitarbeiter in den Mittelpunkt zu stellen – mit neuen Herausforderungen, einem unterstützenden Team, Entwicklungsmöglichkeiten und, wo möglich, flexiblen Arbeitsmodellen. Unsere inklusive Kultur holt das Beste aus unseren Mitarbeitern heraus, ganz gleich, wo sie sich auf ihrem Karriereweg befinden. Und wir nutzen künstliche Intelligenz (KI), um intelligenter und effizienter zu arbeiten. Wir wissen auch, dass großartige Arbeit niemals allein geleistet wird. Deshalb steht Zusammenarbeit im Mittelpunkt unseres Handelns. Denn gemeinsam sind wir mehr als wir allein.\nWir setzen uns für die Inklusion von Menschen mit Behinderung ein. Sollten Sie während unseres gesamten Einstellungsprozesses angemessene Vorkehrungen oder Anpassungen benötigen, können Sie sich jederzeit an uns wenden.\n\nKontaktdaten\nUBS Business Solutions SA\nUBS Recruiting\n\nHaftungsausschluss / Grundsatzerklärungen\nUBS ist ein Arbeitgeber, der Chancengleichheit fördert. Wir respektieren jeden Einzelnen, fördern seine Entfaltung und unterstützen die Vielfalt an Kulturen, Perspektiven, Fähigkeiten und Erfahrungen innerhalb unserer Belegschaft.",
-        "fr": "Principales responsabilités\nCe rôle offre l'occasion d'élaborer des documents factuels complets et des récits, et d'appuyer le traitement des affaires réglementaires, gouvernementales et civiles dans une institution financière mondiale.\nNous sommes à la recherche d'un directeur associé pour rejoindre UBS's Fact Finding Unit dans Global Litigation, basé en Suisse. Vous élaborerez des documents factuels et des récits dans le cadre d'enquêtes réglementaires, d'affaires criminelles et de litiges civils, et réaliserez des découvertes et des productions de documents transfrontières impliquant des juridictions étrangères. Les outils de découverte, l'examen des documents et l'analyse assistée par l'IA appuieront ce travail. Vous:\n• Mener et diriger des enquêtes factuelles approfondies, établir des dossiers factuels complets et des récits à l'appui de la stratégie de litige et de l'intervention réglementaire.\n• Accompagner les avocats responsables des litiges civils et d'autres questions civiles en les aidant à établir les faits au besoin pendant le cycle de vie de l'affaire.\n• Procéder à l'élaboration de faits pour les enquêtes réglementaires, les enquêtes d'application de la loi, les affaires pénales et d'autres questions similaires impliquant la Suisse et d'autres juridictions pertinentes, en utilisant les outils de découverte et l'examen des documents au besoin.\n• Utiliser des outils génériques d'IA – tels que Harvey, Co-Pilot et Relativité aiR – pour appuyer les enquêtes factuelles et l'examen des documents, améliorer l'uniformité et appliquer les flux de travail de l'examen assisté par la technologie (TAR)/apprentissage actif continu (CAL), le cas échéant\n\n• Participer à des examens de documents à grande échelle et à des productions impliquant des juridictions étrangères, en veillant au respect des exigences légales suisses (y compris les statuts de blocage), des obligations en matière de protection des données et de confidentialité et des protocoles transfrontaliers applicables\n• Procéder à l'examen, à la rédaction et à la production de documents pour les questions de découverte transfrontalière à plus petite échelle.\n\nL'équipe\nL'Unité d'établissement des faits fait partie de Global Litigation, une partie de la fonction juridique du groupe UBS, et soutient les questions dans toutes les régions et les divisions commerciales.\nL'unité appuie les litiges, la réglementation, l'application de la loi et d'autres questions à risque élevé en élaborant des dossiers factuels, en gérant les processus de découverte et d'examen des documents, en organisant des preuves et en tirant parti des technologies juridiques et des outils d'IA pour appuyer le développement des faits.\n\nVos compétences et votre expérience\n• Diplôme de droit d'une université suisse ou européenne reconnue; admis à exercer ou qualifié pour donner des conseils en matière juridique suisse\n• 2-3 ans d'expérience dans les litiges, les enquêtes réglementaires, le développement factuel ou la découverte transfrontalière, avec une exposition significative aux procédures suisses\n• Connaissance des processus suisses d'examen, des protocoles de découverte à l'étranger et des cadres d'assistance juridique transfrontalière\n• Expérience pratique avec les plateformes eDiscovery (Relativité fortement préférée)\n• Compétence démontrée ou grand intérêt pour les outils de technologie juridique pratique, y compris l'IA générative (p. ex. Harvey, Co-Pilot, Relativité aiR), utilisés pour appuyer l'analyse et l'examen factuels\n• Expérience dans la participation à des équipes de développement et d'examen factuels et la garantie de la qualité, de la défendabilité et de l'uniformité\n• Connaissance de l'anglais et de l'allemand ou du français et/ou de l'italien\n• Une bonne compréhension des règles bancaires suisses, des obligations de confidentialité et des exigences en matière de protection des données (FADP/nFADP)\n• Excellente capacité d'analyse et de communication, avec la capacité de distiller des scénarios factuels transfrontaliers complexes en documents factuels et narratifs clairs\n• Expérience privilégiée du secteur des services financiers\n• Excellentes compétences en communication et gestion des intervenants, avec la capacité de travailler dans les fuseaux horaires et les cultures\n• La mentalité auto-démarrante avec la capacité de fonctionner indépendamment tout en restant étroitement intégrée avec une équipe mondiale\n\nSur nous\nUBS est un chef de file en matière de gestion de patrimoine et la première banque universelle en Suisse. Nous fournissons également des solutions diversifiées de gestion d'actifs et des capacités de banque d'investissement ciblées. Basé à Zurich, en Suisse, UBS est présent sur plus de 50 marchés à travers le monde.\nNous savons que le grand travail n'est jamais fait seul. C'est pourquoi nous plaçons la collaboration au cœur de tout ce que nous faisons. Parce qu'ensemble, nous sommes plus que nous. Tu veux en savoir plus ? Visitez ubs.com/careers .\n\nRejoignez-nous\nChez UBS, nous savons que ce sont nos employés, avec leurs compétences, leurs expériences et leurs antécédents variés, qui sont à l'origine de notre succès continu. Nous sommes dédiés à notre métier et passionnés de mettre nos gens en premier, avec de nouveaux défis, une équipe de soutien, des opportunités de croissance et des options de travail flexibles lorsque possible. Notre culture inclusive fait ressortir le meilleur de nos employés, où qu'ils soient dans leur parcours professionnel. Et nous utilisons l'intelligence artificielle (IA) pour travailler plus intelligemment et plus efficacement. Nous reconnaissons également que le grand travail ne se fait jamais seul. C'est pourquoi la collaboration est au cœur de tout ce que nous faisons. Parce qu'ensemble, nous sommes plus que nous.\nNous nous engageons à l'inclusion des personnes handicapées et si vous avez besoin d'adaptations et d'ajustements raisonnables tout au long de notre processus de recrutement, vous pouvez toujours nous contacter.\n\nCoordonnées\nUBS Business Solutions SA\nRecrutement UBS\n\nAvertissement / Énoncés de politique\nUBS est un employeur de l'égalité des chances. Nous respectons et cherchons à responsabiliser chaque individu et à soutenir les diverses cultures, perspectives, compétences et expériences au sein de notre personnel."
-      },
-      "location": "Ticino",
-      "canton": "TI",
-      "url": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5012&jobid=352965&PageType=jobdetails",
-      "source": "UBS Dedicated Parser (Taleo API)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-05T21:27:39.409Z",
-      "addressLocality": "Ticino",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "",
-      "category": "Legale",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Finanza / Banca",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.ubs.com/TGnewUI/Search/Home/HomeWithPreLoad?partnerid=25008&siteid=5012&jobid=352965&PageType=jobdetails",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "_ubsMeta": {
-        "reqId": "352965",
-        "detailSiteId": "5012",
-        "department": "Group Functions",
-        "region": "Switzerland - Ticino, Switzerland - Western Switzerland, Switzerland - Zürich",
-        "cities": "",
-        "categoryRaw": "Legal",
-        "jobType": ""
-      },
-      "previousSlugs": [
-        "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
-        "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lawyer-litigation-fact-finding-unit-ubs-ticino-switzerland-western-switzerland-switzerland",
-          "lawyer-litigation-fact-finding-unit-ubs-ticino-fe41cc6dc1"
-        ]
-      },
-      "firstSeenAt": "2026-11-23T21:19:06.801Z",
-      "salaryMin": 56000,
-      "salaryMax": 96000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 56000,
-          "maxValue": 96000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "TI",
-      "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:27:39.409Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
       "id": "ubs-e20cc3583627",
       "slug": "product-manager-piattaforma-di-finanziamento-x-asset-ubs-zurich-united-kingdom",
       "slugByLocale": {
@@ -11989,7 +11724,8 @@
       "streetAddress": "Zürich, United Kingdom",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:27:38.819Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-e368ad421556",
@@ -12374,7 +12110,8 @@
       "validThrough": "2027-01-26T09:22:13.297Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 2,
-      "crawlerMissAt": "2026-12-05T21:28:57.128Z"
+      "crawlerMissAt": "2026-12-05T21:28:57.128Z",
+      "needsRetranslation": true
     },
     {
       "id": "ubs-e2880e858b86",

@@ -72,6 +72,8 @@ const EMPTY_LISTING = `
   <p>Al momento non sono presenti concorsi attivi.</p>
 </main></body></html>`;
 
+const ONLINE_DESK_NAVIGATION = '<li><a href="https://egov.lugano.ch/">Sportello online</a></li>';
+
 // Current CMS markup (the title is no longer guaranteed to be in <strong>).
 const CURRENT_MARKUP_LISTING_HTML = `
 <main>
@@ -131,6 +133,36 @@ describe('parseListingPage', () => {
         </li>
       </ul>`;
     expect(parseListingPage(html)).toHaveLength(0);
+  });
+
+  it('distinguishes navigation-only HTML from an explicitly empty competition board', () => {
+    const navigationOnly = parseListingPage(`<main><ul>${ONLINE_DESK_NAVIGATION}</ul></main>`);
+    expect(navigationOnly).toMatchObject({ length: 0, discoveredCount: 0, fetchOutcome: 'selector_miss' });
+    expect(parseListingPage(EMPTY_LISTING)).toMatchObject({ length: 0, fetchOutcome: 'ok' });
+  });
+
+  it('keeps eight official documents when generic eGov links appear next to the competitions', () => {
+    const documentIds = Array.from({ length: 8 }, (_, index) => `BANDO${index + 1}`);
+    const items = documentIds.map((id) => `
+      <li><strong>Concorso ${id}</strong>
+        <a href="/downloadConcorsi?name=Allegato1.pdf&amp;unid=${id}">Capitolato</a>
+        <a href="https://egov.lugano.ch/it/services/3/candidatura-online">Partecipa</a>
+      </li>`).join('');
+    const jobs = parseListingPage(`<main><ul>${ONLINE_DESK_NAVIGATION}${items}</ul></main>`);
+
+    expect(jobs).toMatchObject({ length: 8, discoveredCount: 8, fetchOutcome: 'ok' });
+    expect(jobs.map((job) => new URL(job.url).searchParams.get('unid'))).toEqual(documentIds);
+    expect(jobs.every((job) => job.applyUrl === job.url)).toBe(true);
+  });
+
+  it('rejects document lookalikes without official competition identity', () => {
+    const jobs = parseListingPage(`<ul>
+      <li><strong>Concorso uno</strong><a href="https://example.test/downloadConcorsi/bando.pdf">PDF</a></li>
+      <li><strong>Concorso due</strong><a href="/downloadConcorsi?name=Allegato1.pdf">PDF</a></li>
+      <li><strong>Concorso tre</strong><a href="/documenti/regolamento.pdf">PDF</a></li>
+      <li><strong>Concorso quattro</strong><a href="https://egov.lugano.ch/it/services/3/candidatura-online">Partecipa</a></li>
+    </ul>`);
+    expect(jobs).toMatchObject({ length: 0, discoveredCount: 0, fetchOutcome: 'selector_miss' });
   });
 
   it('sets location to Lugano for all jobs', () => {

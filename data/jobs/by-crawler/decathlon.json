@@ -1,6 +1,6 @@
 {
   "crawlerKey": "decathlon",
-  "assembledAt": "2026-12-05T21:52:58.170Z",
+  "assembledAt": "2026-12-06T14:24:40.688Z",
   "runId": "47571770954",
   "jobs": [
     {
@@ -352,7 +352,8 @@
       "streetAddress": "Matran",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:52:25.452Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-a84a488d48b4",
@@ -750,7 +751,8 @@
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:52:22.896Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-1920f7d46968",
@@ -828,7 +830,8 @@
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:52:22.195Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-3d67a5e79381",
@@ -1245,7 +1248,8 @@
       "streetAddress": "Brig-Glis",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-18T21:52:18.978Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-976437f94195",
@@ -1324,7 +1328,8 @@
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:52:18.390Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-b48233960e25",
@@ -1408,7 +1413,8 @@
       "streetAddress": "Heimberg",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-27T21:52:17.719Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-3bd1249a1bf0",
@@ -1741,7 +1747,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:52:15.110Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-a0fbe3acdbc8",
@@ -1832,7 +1839,8 @@
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-10T21:52:14.391Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-f8a991674571",
@@ -2084,7 +2092,8 @@
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-14T21:52:12.475Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-e1eee7a0b27d",
@@ -2341,7 +2350,8 @@
       "streetAddress": "Spreitenbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T21:52:10.438Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "decathlon-358b109fad4e",
@@ -3246,10 +3256,10 @@
     },
     {
       "id": "decathlon-29f7f9e727b6",
-      "slug": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2",
+      "slug": "team-leader-responsabile-di-reparto-m-f-d-100-decathlon-suhr",
       "slugByLocale": {
-        "it": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2",
-        "en": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2",
+        "it": "team-leader-responsabile-di-reparto-m-f-d-100-decathlon-suhr",
+        "en": "team-leader-head-of-department-m-f-d-100-decathlon-suhr",
         "de": "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch",
         "fr": "chef-d-equipe-chef-de-departement-h-f-d-100-decathlon-suhr"
       },
@@ -3298,6 +3308,12 @@
       ],
       "previousSlugsByLocale": {
         "fr": [
+          "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2"
+        ],
+        "it": [
+          "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2"
+        ],
+        "en": [
           "team-leader-abteilungsleiter-m-w-d-100-decathlon-ch-2"
         ]
       },

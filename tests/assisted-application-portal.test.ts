@@ -5,11 +5,15 @@ import { isIdentityEmailConfirmation } from '../functions/src/lib/identityEmail.
 import { CONFIRM_RE, NEXT_RE, SUBMIT_RE, VALIDATION_RE, applyActions, chooseFiles, findButton, nationalityOptionLabel, phoneCountryOptionLabel, residenceCountryOptionLabel, searchHolds, separatePhonePrefixMetadata, uniqueNormalizedOptionIndex, uploadReceipt } from '../scripts/assisted-application/lib/portal/fill.mjs';
 import { verificationIsPending, verificationOutcome } from '../scripts/assisted-application/lib/portal/account.mjs';
 import { applicationStage } from '../scripts/assisted-application/lib/portal/stages.mjs';
+import { navigationHandoffFor } from '../scripts/assisted-application/lib/submit.mjs';
 import { navigationInfrastructureFailure } from '../functions/src/assistedApplicationTransportRetryPolicy.js';
-import { autoAnswersForPortalQuestions, candidateForForm, clickPortalLink, COVER_LETTER_UPLOAD_RE, CV_UPLOAD_RE, dedupePortalQuestions, dialogFileInput, failedConsentRequiresHandoff, formPostingMatch, handleAuth, hasApplicationSurface, hasNewValidationText, isOtpVerificationPage, isWorkdayBareLocaleSearchShell, needsPortalOptionRead, openFormSections, portalQuestionId, portalQuestionKey, portalRequirementsFromMissingRequired, postingMatch, PREREAD_CHANNELS, profileDateQuestionsCanUseProfile, profileEntriesForSection, profileEntryAnswer, removalsOf, shouldReopenAfterAuth, slugId, uploadButtonCandidatesFor, uploadButtonFor, uploadTriggerKey, waitForFileRemoval, waitForNonBlankPage, WAVE1_CHANNELS, workdayProfileControl } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { autoAnswersForPortalQuestions, candidateForForm, clickPortalLink, COVER_LETTER_UPLOAD_RE, CV_UPLOAD_RE, dedupePortalQuestions, dialogFileInput, failedConsentRequiresHandoff, formPostingMatch, handleAuth, hasApplicationSurface, hasNewValidationText, isOtpVerificationPage, isWorkdayBareLocaleSearchShell, needsPortalOptionRead, openFormSections, portalQuestionId, portalQuestionKey, portalRequirementsFromMissingRequired, postingMatch, PREREAD_CHANNELS, profileDateQuestionsCanUseProfile, profileEntriesForSection, profileEntryAnswer, removalsOf, shouldReopenAfterAuth, slugId, submitViaPortal, uploadButtonCandidatesFor, uploadButtonFor, uploadTriggerKey, waitForFileRemoval, waitForNonBlankPage, WAVE1_CHANNELS, workdayProfileControl } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { addressQuestionAnswer, residenceCountryCode, resolveResidenceAddress } from '../scripts/assisted-application/lib/portal/residence-address.mjs';
 import { personalValuesOf } from '../scripts/assisted-application/lib/secure-run.mjs';
 import { markOptionalAutofillDeclineInPage } from '../scripts/assisted-application/lib/portal/optional-autofill.mjs';
+
+const fileControlRead = (files: () => string[] = () => []) => vi.fn(async (read: Function) =>
+  read({ type: 'file', closest: () => null, files: files().map(name => ({ name })) }));
 
 const fields = [
   { id: 'f1', kind: 'text', label: 'First name', required: true },
@@ -507,7 +511,7 @@ describe('assisted application profile history and file replacement', () => {
   });
 
   it('does not mistake a selected Workday filename for a successful upload receipt', async () => {
-    const locator = { evaluate: vi.fn(async () => ['CV.pdf']) };
+    const locator = { evaluate: fileControlRead(() => ['CV.pdf']) };
     const page = {
       url: () => 'https://acme.wd1.myworkdayjobs.com/apply',
       locator: () => ({ allInnerTexts: async () => [] }),
@@ -523,7 +527,7 @@ describe('assisted application profile history and file replacement', () => {
   });
 
   it('accepts a confirmed generic upload after the portal replaces the file input', async () => {
-    const locator = { evaluate: vi.fn(async () => []) };
+    const locator = { evaluate: fileControlRead() };
     const page = {
       url: () => 'https://jobs.example/apply',
       locator: () => ({ allInnerTexts: async () => [] }),
@@ -536,7 +540,7 @@ describe('assisted application profile history and file replacement', () => {
       timeoutMs: 0,
     })).toBe(true);
 
-    const partialLocator = { evaluate: vi.fn(async () => ['CV-a.pdf']) };
+    const partialLocator = { evaluate: fileControlRead(() => ['CV-a.pdf']) };
     expect(await uploadReceipt(page as any, partialLocator as any, ['/tmp/CV-a.pdf', '/tmp/CV-b.pdf'], {
       acceptedResponse: true,
       timeoutMs: 0,
@@ -819,6 +823,7 @@ describe('portal popup navigation', () => {
       url: () => current,
       waitForURL: vi.fn(async (predicate: (url: URL) => boolean, options: any) => {
         expect(options).toEqual({ waitUntil: 'domcontentloaded', timeout: 60_000 });
+        expect(predicate(new URL('about:blank#resume'))).toBe(false);
         const destination = new URL('https://ats.example/apply/');
         expect(predicate(destination)).toBe(true);
         current = destination.href;
@@ -835,6 +840,78 @@ describe('portal popup navigation', () => {
 
     await expect(waitForNonBlankPage(page as any)).resolves.toBe(true);
     expect(page.waitForURL).not.toHaveBeenCalled();
+  });
+});
+
+describe('portal entry navigation', () => {
+  const applyUrl = 'https://careers.example.test/apply/42';
+
+  function runEntry({ navigateOnWait = false, initialUrl = 'about:blank' } = {}) {
+    let currentUrl = initialUrl;
+    const onBeforeSubmit = vi.fn();
+    const inspectedUrls: string[] = [];
+    const goto = vi.fn(async () => ({ status: () => 410 }));
+    const waitForURL = vi.fn(async (predicate: (url: URL) => boolean) => {
+      if (!navigateOnWait) throw new Error('URL wait timed out');
+      if (predicate(new URL(applyUrl))) currentUrl = applyUrl;
+    });
+    const page = {
+      url: () => currentUrl,
+      goto,
+      waitForURL,
+      waitForLoadState: vi.fn(async () => {}),
+      evaluate: vi.fn(async () => 'Chrome'),
+      frames: () => {
+        inspectedUrls.push(currentUrl);
+        return [];
+      },
+      on: () => {},
+      off: () => {},
+    };
+    const closeContext = vi.fn(async () => {});
+    const context = {
+      newPage: async () => page,
+      pages: () => [page],
+      close: closeContext,
+      on: () => {},
+      off: () => {},
+    };
+    const browser = { newContext: async () => context, close: async () => {}, version: () => '151' };
+    const run = () => submitViaPortal({
+      applyUrl,
+      language: 'en',
+      job: { title: 'Synthetic role' },
+      candidate: { identity: {}, profile: {} },
+      files: {},
+      launch: async () => browser,
+      onBeforeSubmit,
+    });
+
+    return { run, goto, waitForURL, inspectedUrls, onBeforeSubmit, closeContext };
+  }
+
+  it.each(['about:blank', 'about:blank#resume'])('routes a main page stuck on %s to the pre-submit navigation retry', async (initialUrl) => {
+    const { run, goto, waitForURL, inspectedUrls, onBeforeSubmit, closeContext } = runEntry({ initialUrl });
+    const error = await run().catch(caught => caught);
+
+    expect(error).toMatchObject({ code: 'popup_never_navigated' });
+    expect(navigationHandoffFor(error)).toEqual({ type: 'submit_handoff', reason: 'navigation_unavailable' });
+    expect(goto).toHaveBeenCalledWith(applyUrl, expect.objectContaining({ waitUntil: 'domcontentloaded' }));
+    expect(waitForURL).toHaveBeenCalledOnce();
+    expect(inspectedUrls).toEqual([]);
+    expect(onBeforeSubmit).not.toHaveBeenCalled();
+    expect(closeContext).toHaveBeenCalledOnce();
+  });
+
+  it('classifies the destination once a late main page navigation resolves', async () => {
+    const { run, waitForURL, inspectedUrls, onBeforeSubmit } = runEntry({ navigateOnWait: true });
+    const result = await run();
+
+    expect(result.event).toMatchObject({ type: 'posting_closed' });
+    expect(waitForURL).toHaveBeenCalledOnce();
+    expect(inspectedUrls.length).toBeGreaterThan(0);
+    expect(new Set(inspectedUrls)).toEqual(new Set([applyUrl]));
+    expect(onBeforeSubmit).not.toHaveBeenCalled();
   });
 });
 
@@ -993,7 +1070,7 @@ describe('legacy portal sections', () => {
     };
     const trigger = { click: vi.fn(async () => {}), isVisible: vi.fn(async () => true) };
     let selected = false;
-    const input = { evaluate: vi.fn(async () => (selected ? ['candidate-cv.pdf'] : [])) };
+    const input = { evaluate: fileControlRead(() => selected ? ['candidate-cv.pdf'] : []) };
     const chooser = {
       isMultiple: vi.fn(() => false),
       setFiles: vi.fn(async () => { selected = true; }),
@@ -1113,7 +1190,7 @@ describe('legacy portal sections', () => {
         eventListeners.get('response')?.({ request: () => request, status: () => 200 });
         eventListeners.get('requestfinished')?.(request);
       }),
-      element: vi.fn(() => null),
+      element: vi.fn(() => ({ evaluate: fileControlRead() })),
     };
     const snapshot = {
       url: 'https://career5.successfactors.eu/careers',
@@ -1215,10 +1292,10 @@ describe('legacy portal sections', () => {
     let activeTrigger = '';
     const clicked: string[] = [];
     const uploadedInput = {
-      evaluate: vi.fn(async () => ['candidate-cv.pdf']),
+      evaluate: fileControlRead(() => ['candidate-cv.pdf']),
     };
     const chooser = {
-      element: vi.fn(() => activeTrigger === 'cv-b-live' ? uploadedInput : null),
+      element: vi.fn(() => activeTrigger === 'cv-b-live' ? uploadedInput : { evaluate: fileControlRead() }),
       setFiles: vi.fn(async () => {
         if (activeTrigger === 'cv-a-old') {
           snapshotIndex = 1;
@@ -1515,7 +1592,7 @@ describe('Workday anonymous file picker', () => {
       postData: () => JSON.stringify({ name: 'candidate-cv.pdf' }),
     };
     const fileInput = {
-      evaluate: vi.fn(async () => (selected ? ['candidate-cv.pdf'] : [])),
+      evaluate: fileControlRead(() => selected ? ['candidate-cv.pdf'] : []),
       setInputFiles: vi.fn(async () => {
         selected = true;
         listeners.get('request')?.(request);
@@ -3037,7 +3114,7 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
       };
       const chosen: any[] = [];
       let inputTimeout = 0;
-      const receipt = await chooseFiles(page as any, { setInputFiles: async (paths: any, options: any) => { chosen.push(paths); inputTimeout = options.timeout; } } as any, '/tmp/cv.pdf', { now: () => clock });
+      const receipt = await chooseFiles(page as any, { evaluate: fileControlRead(), setInputFiles: async (paths: any, options: any) => { chosen.push(paths); inputTimeout = options.timeout; } } as any, '/tmp/cv.pdf', { now: () => clock });
       return { clock, chosen, inputTimeout, accepted: receipt.accepted, listeners: Object.values(handlers).reduce((sum, set) => sum + set.size, 0) };
     };
     // Nothing leaves on the choice (the file goes with the submit): the quiet moment only, and no listener left.
@@ -3091,7 +3168,7 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
     const page = (multiple: boolean) => {
       const input = {
         first: () => input,
-        evaluate: async (read: (element: { multiple: boolean }) => boolean) => read({ multiple }),
+        evaluate: async (read: (element: { multiple: boolean; type: string; closest: () => null }) => boolean) => read({ multiple, type: 'file', closest: () => null }),
         setInputFiles: async (paths: unknown) => { chosen.push(paths); },
       };
       const frame = { locator: () => input };
@@ -3107,7 +3184,7 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
     expect(await applyActions(page(false) as any, fields, upload('extra_1'), files, { pause, onUploadSelection: (fieldId, paths) => selectedByField.set(fieldId, paths) })).toEqual([{ fieldId: 'f9', ok: true, files: 1 }]);
     expect(chosen.at(-1)).toBe('/tmp/zeugnis-1.pdf');
     expect(selectedByField.get('f9')).toEqual(['/tmp/zeugnis-1.pdf']);
-    const inputWithOneAcceptedFile = { evaluate: async () => ['zeugnis-1.pdf'] };
+    const inputWithOneAcceptedFile = { evaluate: fileControlRead(() => ['zeugnis-1.pdf']) };
     const workday = {
       url: () => 'https://acme.wd1.myworkdayjobs.com/apply',
       locator: () => ({ allInnerTexts: async () => [] }),

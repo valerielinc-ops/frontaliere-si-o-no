@@ -1,6 +1,6 @@
 {
   "crawlerKey": "salina-reha",
-  "assembledAt": "2026-12-05T21:32:59.494Z",
+  "assembledAt": "2026-12-06T14:49:27.742Z",
   "runId": "47570962363",
   "jobs": [
     {
@@ -80,7 +80,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T21:32:49.309Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-cc6535b31b6f",
@@ -331,7 +332,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-24T21:32:42.416Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-5e2671b526bb",
@@ -533,7 +535,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-04T21:32:36.743Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-c6d07cb028f8",
@@ -618,7 +621,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:32:34.226Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "salina-reha-135e8fb34536",
@@ -712,7 +716,7 @@
       "slugByLocale": {
         "it": "terapista-occupazionale-salina-rehaklinik-rheinfelden-rheinfelden",
         "en": "occupational-therapist-salina-rehaklinik-rheinfelden-rheinfelden",
-        "de": "ergotherapeut-in-salina-rheinfelden",
+        "de": "ergotherapeut-in-salina-rehaklinik-rheinfelden-rheinfelden",
         "fr": "ergotherapeute-salina-rehaklinik-rheinfelden-rheinfelden"
       },
       "company": "Salina Rehaklinik Rheinfelden",
@@ -768,6 +772,9 @@
         ],
         "fr": [
           "ergotherapeut-in-salina-rheinfelden"
+        ],
+        "de": [
+          "ergotherapeut-in-salina-rheinfelden"
         ]
       },
       "firstSeenAt": "2026-12-03T09:17:47.353Z",
@@ -787,7 +794,8 @@
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T21:32:30.006Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     }
   ]
 }

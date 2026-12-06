@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T14:01:18.521Z",
+  "updatedAt": "2026-12-06T14:15:33.706Z",
   "entries": [
     {
       "date": "2026-08-30",
@@ -224,6 +224,23 @@
     },
     {
       "date": "2026-11-29",
+      "sections": [
+        {
+          "section": "frontaliere",
+          "poolTotal": 763,
+          "poolRemaining": 541,
+          "poolConsumedPct": 29.1
+        },
+        {
+          "section": "svizzera",
+          "poolTotal": 110,
+          "poolRemaining": 60,
+          "poolConsumedPct": 45.5
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
       "sections": [
         {
           "section": "frontaliere",

@@ -13789,6 +13789,9 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.ticino-deduzioni-figli-gennaio.title': 'Ticino cancella le deduzioni per i figli da gennaio',
     'blog.article.ticino-deduzioni-figli-gennaio.excerpt': 'Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.',
     'blog.article.ticino-deduzioni-figli-gennaio.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.visibilita-stipendi-fisco-2027.title': 'Stipendi dei frontalieri visibili al Fisco dal 2027',
+    'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno titola sulla visibilità al Fisco degli stipendi dei frontalieri dal 2027, ma il titolo non precisa autorità, modalità o platea coinvolta.',
+    'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaIt;

@@ -1,6 +1,6 @@
 {
   "crawlerKey": "buergenstock-hotels",
-  "assembledAt": "2026-12-05T22:32:40.457Z",
+  "assembledAt": "2026-12-06T14:20:24.180Z",
   "runId": "47572181935",
   "jobs": [
     {
@@ -172,7 +172,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:32:05.213Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-1fbeb32f2253",
@@ -265,7 +266,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:32:04.693Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-9fa7bd06003e",
@@ -723,7 +725,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-10T22:32:01.037Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-f69be9beee44",
@@ -731,7 +734,7 @@
       "slugByLocale": {
         "it": "gestore-del-pavimento-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "en": "floor-fair-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "de": "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "de": "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "fr": "floor-superviseur-100-w-m-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
@@ -778,7 +781,7 @@
       "previousSlugsByLocale": {
         "de": [
           "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
-          "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen"
+          "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
         ],
         "it": [
           "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
@@ -792,7 +795,7 @@
         "bodenbetreuer-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen",
         "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen-f8c37c5b",
-        "floor-vorgesetzter-100-w-m-i-burgenstock-hotels-ag-obburgen"
+        "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "firstSeenAt": "2026-05-20T06:08:58.059Z",
       "salaryMin": 86500,
@@ -822,7 +825,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:32:00.220Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-76a46c9e402a",
@@ -1007,7 +1011,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:58.977Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-291183976812",
@@ -1179,7 +1184,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-02T22:31:57.490Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-69a1aa8aef57",
@@ -1259,7 +1265,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-05T22:31:56.776Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-768152af70b0",
@@ -1361,7 +1368,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:56.163Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-301ab3684018",
@@ -1449,7 +1457,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:55.553Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-46dbee1b63e1",
@@ -1549,7 +1558,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-19T22:31:55.153Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-d9671f408386",
@@ -1881,7 +1891,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:53.666Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-42c4ee638562",
@@ -2086,7 +2097,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:52.195Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-bd2e07629f07",
@@ -2288,7 +2300,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:50.788Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-b48586d31005",
@@ -2470,7 +2483,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:49.467Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-59894edb5999",
@@ -2558,7 +2572,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-02-25T22:31:48.824Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-f4e7d0978ac6",
@@ -2744,7 +2759,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:47.329Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-6d20e3771c03",
@@ -2832,7 +2848,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:46.722Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-2586fede9290",
@@ -2912,7 +2929,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-13T22:31:46.166Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-e9af9facbcbf",
@@ -3000,7 +3018,8 @@
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-01-04T22:31:45.403Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "buergenstock-hotels-208208847d75",
@@ -3477,7 +3496,8 @@
       "validThrough": "2027-02-03T10:08:37.265Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:32:05.745Z"
+      "crawlerMissAt": "2026-12-05T22:32:05.745Z",
+      "needsRetranslation": true
     }
   ]
 }
