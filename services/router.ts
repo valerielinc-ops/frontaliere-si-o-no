@@ -1647,6 +1647,16 @@ function articleSlugInLocale(
  return hasRow ? null : id;
 }
 
+/** Positive evidence that the article has a page in `lang` (Italian always has one). */
+function articleHasSlugInLocale(
+ bundled: Record<string, Partial<Record<Locale, string>>> | null,
+ runtime: Record<string, Partial<Record<Locale, string>>>,
+ id: string,
+ lang: Locale,
+): boolean {
+ return lang === 'it' || Boolean(bundled?.[id]?.[lang] ?? runtime[id]?.[lang]);
+}
+
 function isReverseSlugMap(value: unknown): boolean {
  if (!isRecord(value)) return false;
  return ROUTER_LOCALES.every((locale) => {
@@ -1752,20 +1762,45 @@ export function learnRuntimeCantonSlugs(
 }
 
 /**
- * Whether the article of `route` has a page in `lang`. False only for an
- * article whose slug row lacks that locale (translation not published yet);
- * every other route, and an article whose data is not loaded yet, is available.
- * The language selector uses it to hide the locales that would have no page.
+ * Whether the article of `route` has a page in `lang`, so a language option, an
+ * article card or an hreflang alternate may point at it.
+ *
+ * Positive evidence only: Italian (the source language, always published), or a
+ * slug for `lang` in the slug map that owns the route (bundled map, else the
+ * runtime pairs learned from the corpus; for a canton section, that section's
+ * runtime map). A translation that is not published yet has no slug; and while
+ * the map is not loaded, or does not know the article yet, nothing proves the
+ * article is complete, so the other languages are NOT declared available.
+ * Callers that know the language of the page on screen keep it themselves.
+ * Every route that is not an article is available in every language.
  */
 export function isArticleRouteAvailableInLocale(route: AppRoute, lang: Locale): boolean {
  if (route.blogSection === 'svizzera') {
   return !route.swissArticle
-   || articleSlugInLocale(_swissSlugs, _runtimeSwissSlugs, route.swissArticle, lang) !== null;
+   || articleHasSlugInLocale(_swissSlugs, _runtimeSwissSlugs, route.swissArticle, lang);
  }
- if (!route.blogSection && route.blogArticle) {
-  return articleSlugInLocale(_blogSlugs, _runtimeBlogSlugs, route.blogArticle, lang) !== null;
+ if (route.blogSection && isCantonArticleSection(route.blogSection)) {
+  return !route.cantonArticle
+   || articleHasSlugInLocale(null, _runtimeCantonSlugs[route.blogSection] ?? {}, route.cantonArticle, lang);
+ }
+ if (route.blogArticle) {
+  return articleHasSlugInLocale(_blogSlugs, _runtimeBlogSlugs, route.blogArticle, lang);
  }
  return true;
+}
+
+/**
+ * Load the bundled slug map that answers {@link isArticleRouteAvailableInLocale}
+ * for `route`, so a caller can wait for it instead of reading an unloaded map.
+ * Never rejects: a map that fails to load leaves the other languages undeclared.
+ */
+export function ensureArticleSlugData(route: AppRoute): Promise<void> {
+ const load = route.blogSection === 'svizzera' && route.swissArticle
+  ? preloadSwissData()
+  : (!route.blogSection || route.blogSection === 'frontaliere') && route.blogArticle
+   ? preloadBlogData()
+   : Promise.resolve();
+ return load.catch(() => undefined);
 }
 
 /** Resolve a blog slug to an article ID (returns undefined if data not loaded or slug unknown). */
@@ -4173,7 +4208,9 @@ export function buildPath(route: AppRoute, locale?: Locale): string {
     if (topicSlug) return finish(`${cantonBase}/${topicSlug}${hashSuffix}`);
    }
    if (route.cantonArticle) {
-    const slug = _runtimeCantonSlugs[route.blogSection]?.[route.cantonArticle]?.[lang] ?? route.cantonArticle;
+    const slug = articleSlugInLocale(null, _runtimeCantonSlugs[route.blogSection] ?? {}, route.cantonArticle, lang);
+    // No page in this locale yet: the section hub, not the id or another language.
+    if (slug === null) return finish(`${cantonBase}${hashSuffix}`);
     return finish(`${cantonBase}/${slug}${hashSuffix}`);
    }
    if (route.cantonSlug) return finish(`${cantonBase}/${route.cantonSlug}${hashSuffix}`);

@@ -34,6 +34,7 @@ vi.mock('@/services/router', () => ({
   // page is not an article, so every locale stays available.
   parsePath: () => ({ route: { activeTab: 'jobs' } }),
   isArticleRouteAvailableInLocale: () => true,
+  ensureArticleSlugData: async () => {},
 }));
 
 vi.mock('@/services/analytics', () => ({

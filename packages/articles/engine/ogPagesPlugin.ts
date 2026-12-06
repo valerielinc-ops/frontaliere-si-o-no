@@ -45,7 +45,7 @@ import {
   staticPropertyState,
 } from './shared/seo-entry.mjs';
 export { parseStaticBlogBodySource };
-import { isArticleLocalePublished, parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
+import { isArticleLocalePageEmitted, isArticleLocalePublished, parseArticleUrlSlugs } from './shared/articleReaderSource.mjs';
 import {
  ARTICLE_DETAIL_ATF_AD_TEST_VARIANT_RC_KEY,
  ARTICLE_DETAIL_ATF_EXPERIMENT_ID,
@@ -1423,8 +1423,12 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // A locale whose body is missing while the Italian one exists is not
  // published: the page would carry the Italian text under another language's
  // URL (and an hreflang that claims otherwise), so it is not emitted at all.
- const italianTextOnly = Boolean(blogBodyByLocale.it[en.articleId]) && !blogBodyByLocale[l][en.articleId];
- if (as && bs && !italianTextOnly) lp[l] = `${localizedArticleSectionPath(bs, l)}/${as}`;
+ const pageEmitted = isArticleLocalePageEmitted(
+  as,
+  Boolean(blogBodyByLocale.it[en.articleId]),
+  Boolean(blogBodyByLocale[l][en.articleId]),
+ );
+ if (bs && pageEmitted) lp[l] = `${localizedArticleSectionPath(bs, l)}/${as}`;
  }
  }
 

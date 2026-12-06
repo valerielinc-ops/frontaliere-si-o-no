@@ -69,6 +69,7 @@ import {
   articleRegistryObjectFields,
 } from '../packages/articles/engine/shared/articleRegistryObjectBodies.mjs';
 import { ARTICLE_SECTION_CORE } from '../build-plugins/shared/articleSectionCore.mjs';
+import { isArticleLocalePageEmitted } from '../packages/articles/engine/shared/articleReaderSource.mjs';
 import { isReservedPublishedSlug } from './lib/published-slug-guard.mjs';
 import { validatePublishedBlogImageEvidence } from './lib/published-blog-image-evidence.mjs';
 import { validateGeneratedImageRegistry } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
@@ -800,6 +801,23 @@ function readOverrideKeys(file) {
   return new Set(Object.keys(raw?.overrides ?? raw ?? {}));
 }
 
+/**
+ * The locales of an article whose page is emitted: the very rule og-pages uses
+ * (`isArticleLocalePageEmitted`: the locale's slug AND its body). A slug without
+ * a body is not a page, so it must not be advertised as an hreflang alternate.
+ * Italian is the canonical URL of the entry and is always listed.
+ */
+function emittedAlternateLocales(sectionName, id, slugs) {
+  const bodyDir = ARTICLE_SECTION_CORE[ARTICLE_INDEX_SECTIONS_BY_SLUG_SECTION[sectionName]].bodyDir;
+  const hasBody = (locale) => fs.existsSync(
+    path.join(ROOT, 'services', 'locales', bodyDir, locale, `${id}.ts`),
+  );
+  const hasItalianBody = hasBody('it');
+  return ['it', 'en', 'de', 'fr'].filter(
+    (locale) => locale === 'it' || isArticleLocalePageEmitted(slugs[locale], hasItalianBody, hasBody(locale)),
+  );
+}
+
 /** The upstream document plus a <url> for each registry article it lacks. */
 function reinstateLocalArticles(name, xml) {
   const cfg = SECTION_SITEMAPS[name];
@@ -825,10 +843,9 @@ function reinstateLocalArticles(name, xml) {
     if (shadowed.has(slugs.it)) continue;
     const canonical = `${cfg.bases.it}${slugs.it}/`;
     if (present.has(canonical)) continue;
-    // Only the locales that have a page: a translation not published yet gets
-    // no alternate (the URL would be `undefined`).
-    const alts = ['it', 'en', 'de', 'fr']
-      .filter((l) => slugs[l])
+    // Only the locales that have a page: a translation not published yet, or
+    // with a slug but no body, gets no alternate.
+    const alts = emittedAlternateLocales(sectionName, id, slugs)
       .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${cfg.bases[l]}${slugs[l]}/" />`)
       .join('\n');
     blocks.push(

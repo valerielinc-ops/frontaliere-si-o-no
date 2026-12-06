@@ -13,7 +13,7 @@ import { fuelPriceVariantForArticle, shouldShowFuelTableAfterSingleSegment } fro
 import { runtimeArticleRecords, recoverArticleBodyParts, publishRuntimeArticleBody, publishedSlugsForIds } from '@/services/runtimeArticleResolution';
 import { needsArticleBodyRecovery } from '@/services/articleBodyRecovery';
 import type { Locale } from '@/services/i18n';
-import { buildPath, isArticleRouteAvailableInLocale, preloadBlogData, learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs } from '@/services/router';
+import { buildPath, isArticleRouteAvailableInLocale, preloadBlogData, preloadSwissData, learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs } from '@/services/router';
 import { resolveJobCanton } from '@/build-plugins/shared/cantonSection';
 import {
  normalizeArticleExcerptPlain,
@@ -1435,7 +1435,14 @@ function BlogArticlesContent({
  metadataPromise,
  // Swallow slug-map failure: degrade to id-fallback hrefs (pre-#3532
  // failure behavior) instead of blocking the whole blog render.
- isCanton ? Promise.resolve() : preloadBlogData().catch(() => {}),
+ // The slug maps also decide which articles have a page in this language
+ // (isArticleRouteAvailableInLocale): a map that is not loaded proves
+ // nothing, so every section waits for the map its cards are built from. The
+ // historical frontaliere articles shown in a canton list use the blog map.
+ Promise.all([
+  preloadBlogData(),
+  section === 'svizzera' ? preloadSwissData() : Promise.resolve(),
+ ]).catch(() => {}),
  articlesPromise,
  ]).then(async ([, , payload]) => {
  if (cancelled) return;
@@ -1987,7 +1994,9 @@ function BlogArticlesContent({
   ? articles.filter(article => cantonRuntimeIds.has(article.id))
   : articles;
  // An article whose translation is not published yet has no page in this
- // language: leave it out of the list instead of linking a missing page.
+ // language: leave it out of the list instead of linking a missing page. A
+ // slug map that is not loaded or does not know the article proves nothing
+ // for a non-Italian list, so it is left out too until the map says so.
  const listSource = sectionArticles.filter(article =>
   isArticleRouteAvailableInLocale(buildArticleLinkRoute(article.id), locale));
  const filtered = selectedCategory === 'all'

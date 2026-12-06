@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { type Locale, getLocale, setLocale, onLocaleChange, LOCALE_LABELS } from '@/services/i18n';
-import { ensureJobSlugMapForPath, isArticleRouteAvailableInLocale, parsePath, updatePathForLocale } from '@/services/router';
+import { ensureArticleSlugData, ensureJobSlugMapForPath, isArticleRouteAvailableInLocale, parsePath, updatePathForLocale } from '@/services/router';
 import { Analytics } from '@/services/analytics';
 
 const allLocales = Object.keys(LOCALE_LABELS) as Locale[];
@@ -13,13 +13,32 @@ const allLocales = Object.keys(LOCALE_LABELS) as Locale[];
 function localesForCurrentPage(): Locale[] {
  if (typeof window === 'undefined') return allLocales;
  const { route } = parsePath(window.location.pathname);
- return allLocales.filter((locale) => isArticleRouteAvailableInLocale(route, locale));
+ const pageLocale = getLocale();
+ return allLocales.filter((locale) => locale === pageLocale || isArticleRouteAvailableInLocale(route, locale));
 }
 
 const LanguageSelector: React.FC = () => {
  const [isOpen, setIsOpen] = useState(false);
+ // Bumped once the slug map of the page on screen is loaded: until then an
+ // article is not proven to exist in the other languages (see
+ // isArticleRouteAvailableInLocale), so the list is recomputed when it lands.
+ const [slugDataVersion, setSlugDataVersion] = useState(0);
  // Recomputed each time the menu opens, so it follows the page on screen.
- const locales = React.useMemo(() => (isOpen ? localesForCurrentPage() : allLocales), [isOpen]);
+ const locales = React.useMemo(
+  () => (isOpen ? localesForCurrentPage() : allLocales),
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [isOpen, slugDataVersion],
+ );
+
+ useEffect(() => {
+ if (!isOpen || typeof window === 'undefined') return;
+ let cancelled = false;
+ const { route } = parsePath(window.location.pathname);
+ ensureArticleSlugData(route).then(() => {
+ if (!cancelled) setSlugDataVersion((version) => version + 1);
+ });
+ return () => { cancelled = true; };
+ }, [isOpen]);
  const [current, setCurrent] = useState<Locale>(getLocale());
  const [focusIdx, setFocusIdx] = useState(-1);
  const dropdownRef = useRef<HTMLDivElement>(null);

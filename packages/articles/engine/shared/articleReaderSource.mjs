@@ -154,3 +154,23 @@ export function isArticleLocalePublished(row, locale) {
   const slug = row[locale];
   return typeof slug === 'string' && slug.trim().length > 0;
 }
+
+/**
+ * Whether the page of an article in a non-Italian locale is emitted, so it may
+ * be advertised (hreflang) and linked: the locale needs its slug AND its body.
+ * A locale whose body is missing while the Italian one exists is not published:
+ * the page would carry the Italian text under another language's URL, so it is
+ * not emitted at all. An article without any body in the tree (a partial
+ * checkout) cannot be judged and keeps the slug-only answer.
+ *
+ * This is the one rule behind the og-pages emission and the sitemap alternates.
+ *
+ * @param {string | undefined} slug the locale's slug from the article's row
+ * @param {boolean} hasItalianBody
+ * @param {boolean} hasLocaleBody
+ * @returns {boolean}
+ */
+export function isArticleLocalePageEmitted(slug, hasItalianBody, hasLocaleBody) {
+  if (typeof slug !== 'string' || slug.trim().length === 0) return false;
+  return !(hasItalianBody && !hasLocaleBody);
+}
