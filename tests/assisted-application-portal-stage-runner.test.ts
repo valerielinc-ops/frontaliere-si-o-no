@@ -14,7 +14,7 @@ vi.mock('../scripts/assisted-application/lib/portal/diagnostics.mjs', async impo
     beginAttempt: async () => {}, beforeClick: () => {}, afterClick: () => {}, beforeSubmit: async () => {},
     finalClick: () => {}, challengeAfterClick: () => false, afterSubmit: async () => {}, finish: async () => {} }),
 }));
-import { advancedToFinalReview, embeddedEngelvoelkersApplyUrlFromHtml, submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { advancedToFinalReview, embeddedEngelvoelkersApplyUrlFromHtml, readPortalRequirements, submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { portalProtocolFromHtml } from '../scripts/assisted-application/lib/portal/protocol.mjs';
 
 const title = 'Infrastructure Strategy Manager';
@@ -909,6 +909,38 @@ describe('runner final guard across three application stages', () => {
         expect(f.click).not.toHaveBeenCalled();
       },
     );
+
+    it.each([
+      { kind: 'portalcareer requisition', applyUrl: 'https://career5.successfactors.eu/portalcareer?career_job_req_id=4723' },
+      { kind: 'careers without requisition', applyUrl: 'https://career5.successfactors.eu/careers?company=OERLIKON' },
+      { kind: 'duplicate requisition', applyUrl: `${moduleUrl}&CAREER_JOB_REQ_ID=4724` },
+    ])('treats a supplied $kind URL as an unproven entry', async ({ applyUrl }) => {
+      for (const [source, proof] of [[postingUrl, undefined], [postingUrl, postingRouteProof], ['', undefined]] as const) {
+        const f = fixture(posting, null, review, null, {
+          applyUrl,
+          postingUrl: source,
+          postingRouteProof: proof,
+          channelType: 'successfactors',
+          job,
+          applySnapshot: registration,
+        });
+
+        const result = await f.run();
+
+        expect(result.event).toMatchObject({ type: 'submit_handoff', reason: 'posting_unbound' });
+        expect(f.page.goto.mock.calls.map(([url]: [string]) => url)).toEqual(source ? [source] : []);
+        expect(f.openClick).not.toHaveBeenCalled();
+        expect(f.guard).not.toHaveBeenCalled();
+        expect(f.click).not.toHaveBeenCalled();
+      }
+
+      const launch = vi.fn();
+      const preread = await readPortalRequirements({
+        applyUrl, postingUrl, postingRouteProof, job, channelType: 'successfactors', launch,
+      });
+      expect(preread).toMatchObject({ handoff: 'posting_unbound' });
+      expect(launch).not.toHaveBeenCalled();
+    });
 
     it('opens the module only after the posting redirects to the proven requisition', async () => {
       const f = replay(postingRouteProof);

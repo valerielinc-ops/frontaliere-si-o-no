@@ -998,10 +998,13 @@ describe('portal runner hardening (career-ops apply.md)', () => {
     })).toBe(false);
   });
 
-  it('keeps the original entry for a direct non-SuccessFactors application without a posting URL', () => {
-    const applyUrl = 'https://jobs.fictional-employer.test/opening/42/application';
-    expect(portalEntryUrl({ applyUrl })).toBe(applyUrl);
-  });
+  it.each(['/career', '/portalcareer?career_job_req_id=42', '/careers?company=Fixture'])(
+    'keeps the direct %s entry for a non-SuccessFactors host without a posting URL',
+    (route) => {
+      const applyUrl = `https://jobs.fictional-employer.test${route}`;
+      expect(portalEntryUrl({ applyUrl })).toBe(applyUrl);
+    },
+  );
 
   it('binds a legacy SuccessFactors module when career_ns is omitted', () => {
     const postingUrl = 'https://jobs.admin.example/job/Example-Role/123456/';

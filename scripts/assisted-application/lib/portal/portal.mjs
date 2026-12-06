@@ -945,6 +945,18 @@ function isSuccessFactorsModuleRoute(url) {
 const SUCCESS_FACTORS_CAREER_PATHS = new Set(['/career', '/portalcareer', '/careers']);
 const SUCCESS_FACTORS_CONTINUATION_PATHS = new Set(['/portalcareer', '/careers']);
 
+// Classification at entry is broader than proof: malformed application URLs
+// and continuations must not fall through to ordinary direct navigation.
+function isSuccessFactorsCareerEntryAddress(url) {
+  if (!SUCCESS_FACTORS_HOST_RE.test(url.hostname)) return false;
+  try {
+    const pathname = decodeURIComponent(url.pathname).toLowerCase().replace(/\/+$/, '');
+    return SUCCESS_FACTORS_CAREER_PATHS.has(pathname);
+  } catch {
+    return false;
+  }
+}
+
 function isSuccessFactorsCareerPath(value) {
   try {
     const url = new URL(String(value || ''));
@@ -1593,7 +1605,7 @@ export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {})
   return umantisApplicationEntryUrl({ applyUrl: directUrl, postingUrl }) || directUrl;
 }
 
-/** Return the selected posting for an unproven module, or an empty entry if no safe posting exists. */
+/** Return the selected posting for an unproven career entry, or an empty entry if no safe posting exists. */
 function unprovenSuccessFactorsPostingEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {}) {
   let apply;
   try {
@@ -1601,13 +1613,12 @@ function unprovenSuccessFactorsPostingEntryUrl({ applyUrl, postingUrl, postingRo
   } catch {
     return null;
   }
-  if (!isSuccessFactorsModuleRoute(apply)) return null;
+  if (!isSuccessFactorsCareerEntryAddress(apply)) return null;
   try {
     const posting = new URL(String(postingUrl || ''));
     if (!isSecureOrLocalhostUrl(posting) || posting.username || posting.password) return '';
     if (successFactorsPostingRouteBound({ targetUrl: apply.href, applyUrl: apply.href, postingUrl: posting.href, postingRouteProof })) return null;
-    if (isSuccessFactorsPortalUrl(posting)
-      && SUCCESS_FACTORS_CAREER_PATHS.has(posting.pathname.replace(/\/+$/, ''))) return '';
+    if (isSuccessFactorsCareerEntryAddress(posting)) return '';
     return posting.href;
   } catch {
     return '';
@@ -13110,11 +13121,20 @@ export async function readPortalRequirements(ctx) {
   const umantisApplyUrl = umantisApplicationEntryUrl(ctx);
   const stageApplyUrl = umantisApplyUrl || ctx.applyUrl;
   const channelType = portalChannelType(ctx);
+  if (unprovenSuccessFactorsPostingEntryUrl(ctx) !== null) {
+    return {
+      questions: [],
+      documents: [],
+      handoff: 'posting_unbound',
+      portalContract: applicationContractFromPreflight({
+        channelType, applyUrl: ctx.applyUrl, sourceUrl: entryUrl, status: 'handoff', handoff: 'posting_unbound',
+      }),
+    };
+  }
   // Some employer sites expose a Jobs2Web application URL without using a
   // SuccessFactors hostname. Only pre-read those when the validated same-ID
   // posting route above proves that this is the matching application flow.
   const verifiedJobs2WebEntry = ctx.channelType === 'employer_site'
-    && unprovenSuccessFactorsPostingEntryUrl(ctx) === null
     && entryUrl !== String(ctx.applyUrl || '')
     && !fachkraftApplicationUrl(ctx.applyUrl);
   const jobRoomSourceProven = jobRoomApiEntryProven(ctx);
