@@ -1,7 +1,7 @@
 {
   "key": "skan",
   "label": "Skan AG",
-  "generatedAt": "2026-12-06T21:38:43.501Z",
+  "generatedAt": "2026-12-07T21:41:58.019Z",
   "total": 3,
   "discovered": 11,
   "parsed": 11,
@@ -28,11 +28,11 @@
       },
       {
         "status": 200,
-        "url": "https://jobs.skan.com/job/Allschwil-Head-Process-Validation-Microbiology-%28mwd%29/1378841257/"
+        "url": "https://jobs.skan.com/job/Allschwil-Financial-Accountant-100/1378782457/"
       },
       {
         "status": 200,
-        "url": "https://jobs.skan.com/job/Allschwil-Financial-Accountant-100/1378782457/"
+        "url": "https://jobs.skan.com/job/Allschwil-Head-Process-Validation-Microbiology-%28mwd%29/1378841257/"
       },
       {
         "status": 200,
@@ -82,10 +82,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 20252,
-  "avgDurationMs": 20252,
+  "durationMs": 20658,
+  "avgDurationMs": 20658,
   "durationHistory": [
-    20252
+    20658
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -103,7 +103,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Process-Validation-Engineer/1348986457/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:37:58.901Z",
+      "crawledAt": "2026-12-07T21:41:19.948Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -140,7 +140,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T21:37:58.901Z",
+      "validThrough": "2027-02-14T21:41:19.948Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -162,7 +162,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Commissioning-&-Qualification-Engineer-%28inhouse-&-onsite%29/1369906157/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:37:58.898Z",
+      "crawledAt": "2026-12-07T21:41:19.944Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -199,7 +199,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T21:37:58.898Z",
+      "validThrough": "2027-02-22T21:41:19.944Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -221,7 +221,7 @@
       "url": "https://jobs.skan.com/job/Allschwil-Biology-Laboratory-Specialist-for-BI-Production/1379294957/",
       "source": "Skan AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:37:58.877Z",
+      "crawledAt": "2026-12-07T21:41:19.931Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -258,7 +258,7 @@
       },
       "streetAddress": "Kreuzstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T21:37:58.877Z",
+      "validThrough": "2027-03-05T21:41:19.931Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -269,5 +269,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

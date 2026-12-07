@@ -1,10 +1,10 @@
 {
   "key": "csl-immobilien-ag",
   "label": "CSL Immobilien AG",
-  "generatedAt": "2026-12-06T21:36:35.599Z",
+  "generatedAt": "2026-12-07T21:41:47.031Z",
   "total": 2,
-  "discovered": 2,
-  "parsed": 2,
+  "discovered": 1,
+  "parsed": 1,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "csl-immobilien-ag",
@@ -12,15 +12,11 @@
       "https://csl-immobilien.ch/karriere/"
     ],
     "phase": "detail",
-    "pages": 3,
+    "pages": 2,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://csl-immobilien.ch/karriere/"
-      },
-      {
-        "status": 200,
-        "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/60f30749-e92e-f98c-fab8-ecf4fbf29579?jp=ABACUS"
       },
       {
         "status": 200,
@@ -36,7 +32,7 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 2,
-  "detailCandidates": 2,
+  "detailCandidates": 1,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
@@ -46,10 +42,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 7392,
-  "avgDurationMs": 7392,
+  "durationMs": 6684,
+  "avgDurationMs": 6684,
   "durationHistory": [
-    7392
+    6684
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -67,7 +63,7 @@
       "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/90894baf-5ec6-cf55-6b6d-d1ff32afbbe3?jp=ABACUS",
       "source": "CSL Immobilien AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:52.103Z",
+      "crawledAt": "2026-12-07T21:41:06.508Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -90,7 +86,7 @@
       "salaryMax": 94000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:35:52.103Z",
+      "validThrough": "2027-02-18T21:41:06.508Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -137,6 +133,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T21:35:52.096Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-07T21:41:06.513Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -146,5 +144,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

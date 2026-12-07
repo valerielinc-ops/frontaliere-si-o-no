@@ -1,7 +1,7 @@
 {
   "key": "data-unit-ag",
   "label": "DATA UNIT AG",
-  "generatedAt": "2026-12-06T21:39:11.907Z",
+  "generatedAt": "2026-12-07T21:44:57.530Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -59,16 +59,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 14935,
-  "avgDurationMs": 14935,
+  "unchangedCount": 3,
+  "durationMs": 13850,
+  "avgDurationMs": 13850,
   "durationHistory": [
-    14935
+    13850
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "data-unit-ag-ef1949b9ab6f",
       "slug": "stage-di-orientamento-come-sviluppatore-sviluppatrice-di-business-digitale-informatico-a-per-lo-sviluppo-di-applicazioni",
@@ -81,7 +83,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2422130?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:38:36.219Z",
+      "crawledAt": "2026-12-07T21:44:32.998Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -118,7 +120,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T21:38:36.219Z",
+      "validThrough": "2027-02-09T21:44:32.998Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -127,10 +129,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "data-unit-ag-16969b58c18b",
       "slug": "sviluppo-del-prodotto-di-stage-estivi-data-unit-ag-baden",
@@ -143,7 +142,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2550441?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:38:36.217Z",
+      "crawledAt": "2026-12-07T21:44:32.997Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -166,7 +165,7 @@
       "salaryMax": 76000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:38:36.217Z",
+      "validThrough": "2027-02-09T21:44:32.997Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -188,7 +187,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2319938?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:38:36.215Z",
+      "crawledAt": "2026-12-07T21:44:32.995Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -225,7 +224,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T21:38:36.215Z",
+      "validThrough": "2027-02-09T21:44:32.995Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -236,5 +235,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

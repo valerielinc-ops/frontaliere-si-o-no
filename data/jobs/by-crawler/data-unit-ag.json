@@ -1,7 +1,7 @@
 {
   "crawlerKey": "data-unit-ag",
-  "assembledAt": "2026-12-06T21:38:48.388Z",
-  "runId": "47703830325",
+  "assembledAt": "2026-12-07T21:44:42.641Z",
+  "runId": "47922897061",
   "jobs": [
     {
       "id": "data-unit-ag-ef1949b9ab6f",
@@ -34,7 +34,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2422130?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:38:36.219Z",
+      "crawledAt": "2026-12-07T21:44:32.998Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -54,10 +54,12 @@
       "applyUrl": "https://dataunit.jobs.personio.de/job/2422130?language=de",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun",
+        "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee",
+        "schnupperlehre-come-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
-        ],
         "it": [
           "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun",
           "schnupperlehre-come-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
@@ -65,15 +67,13 @@
         "en": [
           "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
         ],
+        "de": [
+          "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
+        ],
         "fr": [
           "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
         ]
       },
-      "previousSlugs": [
-        "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklun",
-        "schnupperlehre-als-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee",
-        "schnupperlehre-come-entwickler-in-digitales-business-informatiker-in-applikationsentwicklung-data-unit-ag-sursee"
-      ],
       "firstSeenAt": "2026-11-10T22:04:48.256Z",
       "salaryMin": 54000,
       "salaryMax": 82000,
@@ -103,7 +103,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T21:38:36.219Z",
+      "validThrough": "2027-02-09T21:44:32.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -137,7 +137,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2550441?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:38:36.217Z",
+      "crawledAt": "2026-12-07T21:44:32.997Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T21:38:36.217Z",
+      "validThrough": "2027-02-09T21:44:32.997Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://dataunit.jobs.personio.de/job/2319938?language=de",
       "source": "DATA UNIT AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:38:36.215Z",
+      "crawledAt": "2026-12-07T21:44:32.995Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -277,7 +277,7 @@
         "checkedAt": "2026-11-16T15:22:34.121Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T21:38:36.215Z",
+      "validThrough": "2027-02-09T21:44:32.995Z",
       "validThroughSource": "last-observed-window"
     }
   ]
