@@ -14,9 +14,10 @@
  *
  * Env: R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_S3_ENDPOINT, R2_BUCKET — read
  *   by scripts/lib/upload-cdn-file.sh, for missing content-addressed assets
- *   and a stable alias that is absent from both the CDN and R2.
- *   Stable aliases are never overwritten here: a stored or stale alias makes
- *   this gate fail closed until the full deploy repairs it.
+ *   and a stable alias that is absent from both the CDN and R2. When
+ *   FAST_PUBLISH_VERSIONED_SHELL_ASSETS=true, mutable aliases with
+ *   content-addressed twins are omitted because fast-rendered HTML points at
+ *   those immutable twins instead.
  * Exit: 0 when every file is available, 1 otherwise (nothing may be pushed).
  */
 import { listStaticScriptFiles } from '../../build-plugins/staticScriptsPlugin.ts';
@@ -37,7 +38,11 @@ export async function main({
   const finishTiming = startTiming('fast-publish', 'ensure-cdn-shell-assets');
   let outcome = 'success';
   try {
-    return await ensure({ assets: shellAssetsFromStaticScripts(listFiles()) });
+    return await ensure({
+      assets: shellAssetsFromStaticScripts(listFiles(), {
+        excludeMutableAliases: process.env.FAST_PUBLISH_VERSIONED_SHELL_ASSETS === 'true',
+      }),
+    });
   } catch (error) {
     if (process.env.DEFER_STALE_STABLE_ALIAS === 'true' && error instanceof StaleStableAliasError) {
       outcome = 'skipped';

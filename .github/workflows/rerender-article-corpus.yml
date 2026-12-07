@@ -311,6 +311,10 @@ jobs:
     # per batch + shard-push clone/push round trips, not render compute
     # (see driver script's header comment — reasoned, not fully measured).
     timeout-minutes: 180
+    # New corpus HTML uses immutable URLs for mutable global shell scripts;
+    # the ensure step uploads those exact files before publication.
+    env:
+      FAST_PUBLISH_VERSIONED_SHELL_ASSETS: 'true'
     # Serialize per SECTION: two runs targeting the SAME section could push
     # overlapping article-id batches to the same 4 shard repos concurrently
     # (unlike fast-publish-article.yml's per-ARTICLE concurrency, where
@@ -385,10 +389,10 @@ jobs:
       # publishes within minutes. A file the last deploy did not upload would be
       # referenced by every page pushed below: on 2026-10-07 that was
       # gtag-init-<hash>.js, a 404 on every re-rendered article (#12270). This
-      # uploads missing content-addressed files and bootstraps a stable alias
-      # only when it is absent from both the CDN and R2. Stored aliases are
-      # never overwritten; stale or indeterminate aliases fail closed until a
-      # full deploy repairs them —
+      # uploads missing content-addressed files and checks the other stable
+      # shell files before any HTML that references them is pushed. Global
+      # shell scripts with hashed twins are referenced by their immutable names
+      # on this fast path; the full deploy continues to own their stable aliases —
       # scripts/lib/cdn-shell-assets.mjs.
       - name: Ensure the static shell scripts are on the CDN
         if: inputs.dry_run != true && inputs.dry_run != 'true'

@@ -223,8 +223,13 @@ export class StaleStableAliasError extends Error {
   }
 }
 
-/** CDN keys of the files `listStaticScriptFiles()` returns. */
-export function shellAssetsFromStaticScripts(files) {
+/**
+ * CDN keys of the files `listStaticScriptFiles()` returns. A fast renderer
+ * whose HTML uses the immutable twins may omit the matching mutable aliases;
+ * all other shell files and the versioned twins still pass the same CDN/R2
+ * availability gate.
+ */
+export function shellAssetsFromStaticScripts(files, { excludeMutableAliases = false } = {}) {
   const assets = [];
   const seen = new Set();
   for (const [name, content] of files) {
@@ -236,7 +241,9 @@ export function shellAssetsFromStaticScripts(files) {
     }
     if (seen.has(name)) throw new Error(`static shell script ${name} is listed twice`);
     seen.add(name);
-    assets.push({ key: `assets/${name}`, content });
+    const key = `assets/${name}`;
+    if (excludeMutableAliases && stableGlobalShellStem(key)) continue;
+    assets.push({ key, content });
   }
   if (assets.length === 0) throw new Error('no static shell script to check');
   return assets;

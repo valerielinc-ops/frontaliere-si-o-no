@@ -95,6 +95,11 @@ jobs:
     outputs:
       notify_search_engines: ${{ steps.stage_indexing_summary.outputs.notify }}
     timeout-minutes: 20
+    # The fast renderer binds new HTML to immutable shell-script URLs. The
+    # ensure step below uploads those exact files before any shard is pushed;
+    # mutable stable aliases remain owned by the full deploy.
+    env:
+      FAST_PUBLISH_VERSIONED_SHELL_ASSETS: 'true'
     # shard-secrets-overflow: same environment deploy.yml's build-locale job
     # declares — repo-level Actions secrets already hit GitHub's 100/repo cap
     # (89 section-shard deploy keys), so the SHARD_ARTICOLIFRONTALIERE_*/
@@ -207,10 +212,10 @@ jobs:
       # publishes within minutes. A file the last deploy did not upload would be
       # referenced by every page pushed below: on 2026-10-07 that was
       # gtag-init-<hash>.js, a 404 on every re-rendered article (#12270). This
-      # uploads missing content-addressed files and bootstraps a stable alias
-      # only when it is absent from both the CDN and R2. Stored aliases are
-      # never overwritten; stale or indeterminate aliases fail closed until a
-      # full deploy repairs them —
+      # uploads missing content-addressed files and checks the other stable
+      # shell files before any HTML that references them is pushed. Global
+      # shell scripts with hashed twins are referenced by their immutable names
+      # on this fast path; the full deploy continues to own their stable aliases —
       # scripts/lib/cdn-shell-assets.mjs.
       #
       # `inputs.sha` can name a commit older than this workflow file (a dispatch

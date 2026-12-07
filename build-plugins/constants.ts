@@ -56,6 +56,15 @@ import {
   SQUARE_SCREEN_FLEET_LANGUAGE,
   SQUARE_SCREEN_FLEET_WIDTH,
 } from '../services/botPatterns';
+import { selectStaticShellAssetFilename } from './shared/staticShellAssetFilename';
+
+// Fast emitters publish before the next full deploy may refresh mutable shell
+// aliases. Their new HTML binds to the immutable content-addressed twins,
+// which the pre-publish gate verifies and uploads. Full builds keep the stable
+// URLs so existing pages do not churn when a shell producer changes.
+const useVersionedShellAssetUrls = process.env.FAST_PUBLISH_VERSIONED_SHELL_ASSETS === 'true';
+const shellAssetFilename = (stable: string, versioned: string): string =>
+  selectStaticShellAssetFilename(stable, versioned, useVersionedShellAssetUrls);
 // Single source of truth for the ads-consent storage contract (#5842). Imported
 // rather than re-typed so the inline static loader below and the SPA gate in
 // AdSenseBanner/GptAdSlot cannot drift apart: the emitted loader string is
@@ -720,7 +729,7 @@ export const META_PIXEL_LOADER_VERSIONED_FILENAME = `meta-pixel-base-code-${crea
   .slice(0, 12)}.js`;
 export const META_PIXEL_MARKER = '<!-- Meta Pixel Code -->';
 export const META_PIXEL_BASE_CODE = `${META_PIXEL_MARKER}
-<script defer src="/assets/${META_PIXEL_LOADER_FILENAME}"></script>
+<script defer src="/assets/${shellAssetFilename(META_PIXEL_LOADER_FILENAME, META_PIXEL_LOADER_VERSIONED_FILENAME)}"></script>
 <!-- End Meta Pixel Code -->`;
 export const META_PIXEL_MANIFEST_FINGERPRINT = createHash('sha256')
   .update(META_PIXEL_BASE_CODE)
@@ -736,7 +745,7 @@ export const GTAG_INIT_CONTENT_HASH = createHash('sha256')
   .digest('hex')
   .slice(0, 12);
 export const GTAG_INIT_VERSIONED_FILENAME = `gtag-init-${GTAG_INIT_CONTENT_HASH}.js`;
-export const GTAG_INIT_URL = `/assets/${GTAG_INIT_FILENAME}`;
+export const GTAG_INIT_URL = `/assets/${shellAssetFilename(GTAG_INIT_FILENAME, GTAG_INIT_VERSIONED_FILENAME)}`;
 // gtag-init.js only pushes the GA4 page_view onto window.dataLayer; it does
 // NOT need to run before paint. `defer` takes it off the render-blocking path
 // (it ran synchronously in <head> before) so first paint no longer waits on a
@@ -1179,12 +1188,12 @@ const ADSENSE_LOADER_TEMPLATE = `(function initializeStaticAds(){${thirdPartyDoc
 export const AD_RECOVERY_CONTENT = `(function initializeSiteSupport(){var sensitive=(${THIRD_PARTY_DOCUMENT_GUARD_JS}),sanitize=(${TELEMETRY_SANITIZER_JS});if(sensitive(sanitize,window,document,false,initializeSiteSupport))return;${FC_CONSENT_BRIDGE_JS}${FC_ADBLOCK_BRIDGE_JS}${FC_JOBBOARD_OFFERWALL_GATE_JS}if(location.hostname!=='frontaliereticino.ch'||(${BOT_GATE_FN})()||(${SEARCH_CRAWLER_GATE_FN})())return;var emit=${serializeStaticFunction(new NodeURL('../services/adDiagnostics.ts', import.meta.url), 'emitAdDiagnostic')};var createLoader=${serializeStaticFunction(new NodeURL('../services/adScriptLoader.ts', import.meta.url), 'createAdScriptLoader')};var probe=${serializeStaticFunction(new NodeURL('../services/iabAdBlockProbe.ts', import.meta.url), 'probeIabAdBlock')};var permitted=function(){try{if(window.localStorage.getItem('reader_noads_active')==='true')return false;}catch(e){}return !sensitive(sanitize,window,document,false);};(${serializeStaticFunction(new NodeURL('../services/houseAdRuntime.ts', import.meta.url), 'installHouseAds')})(${serializeStaticFunction(new NodeURL('../services/houseAdCreative.ts', import.meta.url), 'createHouseAdCreative')},${JSON.stringify(HOUSE_AD_CREATIVE_CSS)},emit,permitted,{assignmentUrl:'https://europe-west6-frontaliere-ticino.cloudfunctions.net/getHouseAdCreativeAssignment',consentKey:'${ADS_CONSENT_STORAGE_KEY}',consentEvent:'${ADS_CONSENT_CHANGE_EVENT}',variants:${JSON.stringify(HOUSE_AD_VARIANTS)},readerSubscriptionPaths:${JSON.stringify(READER_SUBSCRIPTION_PATHS)},readerSubscriptionExperimentEnabled:true,deferReaderSubscriptionUntilInteraction:window.innerWidth<${JOB_BOARD_LCP_WAIT_MAX_WIDTH}&&!!document.querySelector(${JSON.stringify(JOB_BOARD_STATIC_CONTENT_SELECTOR)})});(${serializeStaticFunction(new NodeURL('../services/adRecovery.ts', import.meta.url), 'installAdRecovery')})(probe,createLoader,emit,permitted,{consentKey:'${ADS_CONSENT_STORAGE_KEY}',consentEvent:'${ADS_CONSENT_CHANGE_EVENT}',publisherId:'${FC_PUBLISHER_ID}',inlineHouseAds:true,readerSubscriptionPaths:${JSON.stringify(Object.values(READER_SUBSCRIPTION_PATHS))}});})();`;
 export const AD_RECOVERY_FILENAME = 'site-support.js';
 export const AD_RECOVERY_VERSIONED_FILENAME = `site-support-${createHash('sha256').update(AD_RECOVERY_CONTENT).digest('hex').slice(0, 12)}.js`;
-export const AD_RECOVERY_SNIPPET = `<script defer data-cfasync="false" src="/assets/${AD_RECOVERY_FILENAME}"></script>`;
+export const AD_RECOVERY_SNIPPET = `<script defer data-cfasync="false" src="/assets/${shellAssetFilename(AD_RECOVERY_FILENAME, AD_RECOVERY_VERSIONED_FILENAME)}"></script>`;
 
 export const ADSENSE_LOADER_CONTENT = ADSENSE_LOADER_TEMPLATE;
 export const ADSENSE_LOADER_FILENAME = 'adsense-loader.js';
 export const ADSENSE_LOADER_VERSIONED_FILENAME = `adsense-loader-${createHash('sha256').update(ADSENSE_LOADER_CONTENT).digest('hex').slice(0, 12)}.js`;
-export const ADSENSE_LAZY_LOADER = `<script defer src="/assets/${ADSENSE_LOADER_FILENAME}"></script>`;
+export const ADSENSE_LAZY_LOADER = `<script defer src="/assets/${shellAssetFilename(ADSENSE_LOADER_FILENAME, ADSENSE_LOADER_VERSIONED_FILENAME)}"></script>`;
 
 /**
  * Funding Choices MESSAGING loader, injected into the <head> of in-scope
@@ -1396,7 +1405,7 @@ export const PARTNERIZE_TAG_VERSIONED_FILENAME = `partnerize-tag-${createHash('s
 // No auth classification or raw context is retained here: the deferred producer
 // uses the canonical sanitizer and semantic DOM checks before starting an SDK.
 export const THIRD_PARTY_DOCUMENT_INITIAL_GUARD = `try{window.__FT_SENSITIVE_DOCUMENT__=!!(window.__FT_SENSITIVE_DOCUMENT__||/[?#@]/.test(window.location.href+(document.referrer||'')));}catch(e){window.__FT_SENSITIVE_DOCUMENT__=true;}`;
-export const PARTNERIZE_TAG_SNIPPET = `<script>${THIRD_PARTY_DOCUMENT_INITIAL_GUARD}</script><script defer src="/assets/${PARTNERIZE_TAG_FILENAME}"></script>`;
+export const PARTNERIZE_TAG_SNIPPET = `<script>${THIRD_PARTY_DOCUMENT_INITIAL_GUARD}</script><script defer src="/assets/${shellAssetFilename(PARTNERIZE_TAG_FILENAME, PARTNERIZE_TAG_VERSIONED_FILENAME)}"></script>`;
 
 /** Combined analytics snippet (GA4 + Meta + PostHog + AdSense + Partnerize) for static pages without the SPA bundle. */
 export const ANALYTICS_SNIPPET = `${GTAG_SNIPPET}

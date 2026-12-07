@@ -304,6 +304,10 @@ jobs:
     # the 2,400s entrypoint and its 15s kill-after; 60m leaves a 10m reserve
     # for setup and post-render cleanup without turning this into a corpus job.
     timeout-minutes: 60
+    # New hub HTML uses immutable URLs for mutable global shell scripts; the
+    # ensure step uploads those exact files before publication.
+    env:
+      FAST_PUBLISH_VERSIONED_SHELL_ASSETS: 'true'
     # Serialised per SECTION, never cancelled. Two runs on the same section
     # would push overlapping relpath sets to the same four shard repos, and a
     # CANCELLED run is worse than a queued one: it leaves some locales pushed
@@ -408,10 +412,10 @@ jobs:
       # publishes within minutes. A file the last deploy did not upload would be
       # referenced by every page pushed below: on 2026-10-07 that was
       # gtag-init-<hash>.js, a 404 on every re-rendered article (#12270). This
-      # uploads missing content-addressed files and bootstraps a stable alias
-      # only when it is absent from both the CDN and R2. Stored aliases are
-      # never overwritten; stale or indeterminate aliases fail closed until a
-      # full deploy repairs them —
+      # uploads missing content-addressed files and checks the other stable
+      # shell files before any HTML that references them is pushed. Global
+      # shell scripts with hashed twins are referenced by their immutable names
+      # on this fast path; the full deploy continues to own their stable aliases —
       # scripts/lib/cdn-shell-assets.mjs.
       # Before the section lock on purpose: a failure here leaves nothing held.
       - name: Ensure the static shell scripts are on the CDN
