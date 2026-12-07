@@ -258,7 +258,7 @@ describe('stato persistito e report', () => {
     expect(md).toContain('servono `--apply --approve-promotion`');
     expect(md).toContain('via `workflow_dispatch`');
     expect(md).toContain('**Robot esclusi:** 9 persone');
-    expect(md).toContain('**Data prevista della decisione:** finestra fino al **2026-10-26**');
+    expect(md).toContain('**Data prevista della decisione:** finestra fino al **2026-10-05**');
 
     const invalidConfig = renderMonitorReport({
       plan: PLAN,
