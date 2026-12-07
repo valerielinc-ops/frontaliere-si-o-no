@@ -1,7 +1,7 @@
 {
   "key": "siegfried",
   "label": "Siegfried",
-  "generatedAt": "2026-12-06T21:12:20.625Z",
+  "generatedAt": "2026-12-07T21:17:56.192Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110",
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
   "workdayRateLimit": {
     "tenant": "https://siegfried.wd103.myworkdayjobs.com/wday/cxs/siegfried/external",
     "firstRateLimitedAt": "2026-11-27T21:23:02.685Z",
-    "lastRateLimitedAt": "2026-12-06T21:12:20.645Z",
-    "consecutiveRuns": 7,
-    "nextAttemptAfter": "2026-12-07T21:12:20.645Z",
+    "lastRateLimitedAt": "2026-12-07T21:17:56.198Z",
+    "consecutiveRuns": 8,
+    "nextAttemptAfter": "2026-12-08T21:17:56.198Z",
     "outcome": "rate-limited"
   }
 }
