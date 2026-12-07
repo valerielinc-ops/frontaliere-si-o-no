@@ -85,7 +85,7 @@ const CHANNEL_PILOT_CONTRACTS = Object.freeze({
   }),
   reddit: Object.freeze({
     deliveryState: 'draft-only',
-    deliveryPath: 'held pending Devvit review and domain access',
+    deliveryPath: 'no approved publishing route is configured',
     cadenceCap: 'no-publishing-route-while-review-blocked',
     audienceKey: 'reddit',
     nativeChannel: 'reddit',
@@ -889,12 +889,14 @@ function buildChannelPilotObservability({ audienceGrowth, sources, publicationLe
         overrunDays: null,
         lastOverrunDay: null,
       };
+    const externalReviewRequired = typeof sourceStatus === 'string'
+      && sourceStatus.startsWith('external-')
+      && sourceStatus.endsWith('-review-required');
     const deliveryBlocked = sourceStatus === 'policy-review-required'
-      || sourceStatus === 'external-devvit-review-required'
       || sourceStatus === 'account-and-oauth-not-configured'
       || sourceStatus === 'account-not-configured'
       || sourceStatus === 'organization-social-permission-missing'
-      || sourceStatus === 'external-review-required';
+      || externalReviewRequired;
     const readinessStatus = deliveryBlocked ? 'delivery-held-or-unconfigured'
       : audience.status !== 'available' ? 'audience-baseline-building'
         : ['available', 'awaiting-measurement-window', 'no-published-posts'].includes(postIdCoverage.status)
