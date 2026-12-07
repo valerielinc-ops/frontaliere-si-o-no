@@ -56,6 +56,31 @@ function response(url: string, body: string, status = 200) {
 describe('Global Sana Talent.com detail identity', () => {
   beforeEach(() => clearPoliteFetchStateForTests());
 
+  it('does not follow related-job recommendations from the seed vacancy', async () => {
+    const recommendedIds = Array.from({ length: 20 }, (_, index) => String(9901 + index));
+    const listingHtml = `${structuredHtml(posting(seedId, 'Global Sana AG'))}
+      <section><h2>Ähnliche Stellen</h2>
+        ${recommendedIds.map((id) => `<a href="${relatedUrl(id)}">Recommended vacancy</a>`).join('')}
+      </section>`;
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url === `${origin}/robots.txt`) return response(url, 'User-agent: *\nAllow: /');
+      if (url === seedUrl) return response(url, listingHtml);
+      throw new Error(`unexpected recommendation fetch: ${url}`);
+    });
+
+    const jobs = await fetchAllChJobs({
+      fetchImpl,
+      lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+      sleepImpl: async () => {},
+      retries: 0,
+    });
+
+    expect(jobs).toEqual([expect.objectContaining({ url: seedUrl, company: 'Global Sana' })]);
+    for (const id of recommendedIds) {
+      expect(fetchImpl).not.toHaveBeenCalledWith(relatedUrl(id), expect.anything());
+    }
+  });
+
   it('publishes the matching JobPosting and excludes foreign and unproven employers', async () => {
     const seedPosting = posting(seedId, ' Global Sana AG ');
     const badIds = ['8801', '8802', '8803', '8804', '8805'];
