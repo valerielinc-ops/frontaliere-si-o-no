@@ -20,7 +20,7 @@ import { loadUserCvProfile, loadUserProfile as loadPrivateUserProfile, loadUserP
 import { hasLegacyStoredUserProfile, loadLegacyStoredUserProfileForImport, loadStoredUserProfile, removeLegacyStoredUserProfileAfterImport, saveStoredUserProfile, userLocationCacheKey, userProfileStorageKey, userWeatherCacheKey } from '@/services/userProfileStorage';
 import UserProfileCvSection from '@/components/pages/UserProfileCvSection';
 import {
- User, LogIn, LogOut, Camera, Briefcase, Users, Calendar,
+ User, LogIn, LogOut, Camera, Briefcase, Users, Calendar, FileCheck,
  Shield, Save, CheckCircle2, MapPin, Heart, Baby, Loader2, Edit3, Sparkles,
  Plus, Trash2, Calculator, BookOpen, ArrowRightLeft, Award,
  AlertCircle, Building2, Navigation, Globe, Banknote,
