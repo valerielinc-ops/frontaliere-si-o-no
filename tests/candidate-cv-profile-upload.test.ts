@@ -56,13 +56,27 @@ function createDb(seed: Record<string, StoredDocument>, failFinalProfileSave = f
   const documents = new Map(Object.entries(seed).map(([path, value]) => [path, structuredClone(value)]));
   let profileSetCount = 0;
   let shouldFail = failFinalProfileSave;
+  type Ref = { get: () => Promise<unknown>; set: (value: StoredDocument, options?: { merge?: boolean; mergeFields?: string[] }) => Promise<void>; delete: () => Promise<void> };
   const db = {
+    runTransaction: async (run: (transaction: unknown) => Promise<unknown>) => {
+      const writes: (() => Promise<void>)[] = [];
+      const result = await run({
+        get: (ref: Ref) => ref.get(),
+        set: (ref: Ref, value: StoredDocument, options?: { merge?: boolean; mergeFields?: string[] }) => {
+          writes.push(() => ref.set(value, options));
+        },
+        update: (ref: Ref, value: StoredDocument) => { writes.push(() => ref.set(value, { merge: true })); },
+        delete: (ref: Ref) => { writes.push(() => ref.delete()); },
+      });
+      for (const write of writes) await write();
+      return result;
+    },
     collection: (collectionName: string) => ({
       doc: (id: string) => {
         const path = `${collectionName}/${id}`;
         return {
           get: async () => ({ exists: documents.has(path), data: () => documents.get(path) }),
-          set: async (value: StoredDocument, options?: { merge?: boolean }) => {
+          set: async (value: StoredDocument, options?: { merge?: boolean; mergeFields?: string[] }) => {
             if (path === `user_cv_profiles/${USER_ID}`) {
               profileSetCount += 1;
               if (shouldFail && profileSetCount === 2) {
@@ -70,7 +84,7 @@ function createDb(seed: Record<string, StoredDocument>, failFinalProfileSave = f
                 throw new Error('firestore_profile_save_failed');
               }
             }
-            documents.set(path, options?.merge ? { ...(documents.get(path) || {}), ...structuredClone(value) } : structuredClone(value));
+            documents.set(path, (options?.merge || options?.mergeFields) ? { ...(documents.get(path) || {}), ...structuredClone(value) } : structuredClone(value));
           },
           delete: async () => { documents.delete(path); },
         };
