@@ -148,7 +148,7 @@ remain fail-closed.
 | LinkedIn member | `live` | member-profile article/job posts | member token and Posts API share an atomic 2/day member cap |
 | LinkedIn Company Page | `blocked` | article copy reuses the member pack | organization-social permission is currently denied |
 | Telegram | `live` | daily jobs and weekly border digest | Bot API sends share an atomic 2-message/day channel cap |
-| Reddit | `draft-only` | article and job hooks/CTAs in the shared pack and existing template builders | classic Data API is `path-refused`; Devvit code is not present in this repository, and its review/CDN feed remain external |
+| Reddit | `draft-only` | article and job hooks/CTAs in the shared pack and existing template builders | classic Data API is `path-refused` (request denied on 2026-08-24); no approved automated publishing route is configured |
 | YouTube Shorts, Threads, X, WhatsApp Channels | `not-inventoried` | none | no verified account, OAuth grant, or publishing integration is configured |
 
 The weekly scorecard repeats these four delivery states next to analytics
@@ -399,17 +399,17 @@ attribute growth to individual posts.
 Reddit now has article and job copy slots, used by the existing template
 builders for previews and ledger attribution. The classic Data API publisher
 is fail-closed even if stale credentials exist: only explicit written Reddit
-approval plus `REDDIT_DATA_API_APPROVED=true` can enable it. The Devvit
-application is not tracked in this repository, so Reddit still has no live
-automated delivery path here. Devvit submission and the job-index integration
-remain external follow-up work.
+approval plus `REDDIT_DATA_API_APPROVED=true` can enable it. Reddit denied the
+Data API request on 2026-08-24. The channel is draft-only, with no approved
+automated publishing route configured.
 
 The generator does not enable new posting routes. The LinkedIn Company Page
 path consumes the shared LinkedIn article copy when its existing publisher is
-invoked, but its permission is currently denied. Reddit copy coverage is in
-place; live delivery still requires the Devvit app, its review, and the CDN
-feed integration. The first Devvit release should cover articles; job delivery
-needs a small per-locale index instead of polling the large build dataset.
+invoked, but its permission is currently denied. Reddit copy coverage supports
+drafts only. The Data API requires fresh written Reddit approval, its approval
+marker, and valid credentials; an owner decision alone does not enable it. A
+different publishing mechanism may be evaluated only with its own review and
+the permissions required by that platform.
 
 Telegram's Bot API member-count history is not the ceiling of available
 measurement. Telegram's official MTProto API exposes channel-level audience
@@ -677,7 +677,7 @@ credited to a particular post by timing or similarity.
 | Threads | Candidate only; verify real account, publish/read grants, and supported metrics. | Candidate only; require exact post IDs and a documented observation window. | No experiment until the same account, scope, attribution, and data-quality gates pass. |
 | X | Candidate only; no X account, API access tier, or publisher connector is verified in this repository. | Candidate only; require exact post IDs and supported post metrics under confirmed API access. | No experiment until account, API access and cost, attribution, rate limits, retention, and policy checks pass a read-only probe. |
 | WhatsApp Channels | Candidate only; no channel publisher or analytics connector is configured in this repository. | Candidate only; confirm a supported official publishing and measurement path plus exact message identity. | No experiment until account, official API capability, permissions, privacy, attribution, cost, and policy checks pass a read-only probe. |
-| Reddit | No live delivery or native analytics path in this repository. | Devvit delivery identity and the supported analytics contract remain external. | No experiment or automated publishing until review, domain access, an explicit app-owned posting identity, and measured post IDs are available. |
+| Reddit | Draft-only; no approved automated publishing route or native analytics path is configured. | Unavailable; no supported analytics contract is configured. | No experiment or automated publishing. The Data API requires fresh written Reddit approval, its marker, and valid credentials; an owner decision alone does not enable it. A different mechanism needs its own review and platform permissions, plus exact post IDs before measurement. |
 
 Keep a visible `not-probed`, `permission-missing`, `policy-review-required`,
 `partial`, or `available` status per source. A channel can continue its
@@ -889,9 +889,10 @@ collection intervals, or the production cap is exceeded. A pilot that cannot
 reach the required sample is descriptive and cannot justify scale. For Shorts,
 freeze the exact YouTube Analytics metric definition used in the pilot rather
 than mixing `views` and `engagedViews` ([YouTube Analytics metrics](https://developers.google.com/youtube/analytics/metrics)).
-For Reddit, the Devvit plan must name the app-owned posting identity and prove
-that it does not automate posting on behalf of an end user before submission;
-review and domain access remain external ([Devvit rules](https://developers.reddit.com/docs/devvit_rules)).
+Reddit stays draft-only and outside these pilots. The Data API requires fresh
+written Reddit approval, its marker, and valid credentials; an owner decision
+alone does not enable it. A different publishing mechanism requires its own
+review and platform permissions.
 The current distribution plan still focuses on owned accounts. Partner or
 creator referrals need a named partner, an agreed offer and destination, and a
 measured referral goal; prepare tracking materials only when those inputs exist,
@@ -935,7 +936,7 @@ same guardrails.
 | 7 | Implement and then qualify randomized-block experiments and automatic promotion/rollback. | **blocked: live scheduled qualification and external metric grants. Motivo:** the matched-block statistical protocol v3 estimates article/job carousel baseline variance from exact same-slot metric rows across rotating objectives, while preserving 25 observations over 25 distinct days, the 45-day recency span, power/MDE, 5% family error, A/A calibration, and exact metric coverage. The Remote Config promotion policy is v4: it requires a fresh qualified 30-day audience trend with positive net follower change; flat, negative, or unqualified series hold the engagement winner. Weekly border content stays descriptive because its current cadence cannot meet the fixed sample within 365 days. Pack-refresh crossing is supported by the stable angle fingerprint and tests; winner selection is angle-level, not a frozen hook/CTA test. Remote Config v4 carries registration deadlines, stops new assignments after 365 days, closes a fixed sample with no winner, and keeps a qualified winner only while guardrails remain healthy. The account-level signal is not attributed to an individual post. No merged live run has qualified a baseline or fixed sample; Reels and LinkedIn also need exact metrics, grants, and policy clearance. **Prossimo passo:** after merge, verify scheduled registration/deadline reconciliation, then qualify each cohort from private exact-ID reports; do not increase cadence or promote a winner until its fixed sample and audience growth gate pass.** |
 | 8 | Add a branded social landing hub with stable redirect keys and UTMs for actual clickable destinations. | **in questa PR. Motivo:** `/social/`, the stable `/social/r/<hash>/` redirect registry, and sitemap discovery are implemented; Instagram's supported publishing API does not expose a bio-edit operation, so profile URL changes cannot be completed through this Graph integration. **Prossimo passo:** set the hub URL once in each account's profile editor, then preserve channel/placement UTMs; do not claim per-post attribution unless a clickable destination carries a post-specific tag. |
 | 9 | Compare X, WhatsApp Channels, YouTube Shorts, and Threads as next channels after a real account, audience, analytics, and posting-grant probe. | **blocked: account and platform grants unavailable. Motivo:** the repository has no verified account, audience history, publisher/analytics connector, or confirmed API scopes for these networks; the weekly scorecard now shows X and WhatsApp explicitly as unconfigured, alongside Shorts and Threads. **Prossimo passo:** verify accounts and official API use cases, access and cost, exact post/message IDs, supported metrics, freshness, attribution, and production caps before any four-week organic pilot with preregistered stop criteria and no paid spend.** |
-| 10 | Connect Reddit copy to a Devvit app and published CDN feeds after supported domain access and review. | **blocked: external Reddit review and domain access. Motivo:** the repository has no approved Devvit app or supported domain grant for the proposed app-owned publishing identity. **Prossimo passo:** create the app, document its app-owned identity and non-user-acting flow, request domain access, and submit it for review before implementing delivery.** |
+| 10 | Keep Reddit draft-only. | **blocked: no approved automated publishing route. Motivo:** Reddit denied the Data API request on 2026-08-24 and no other route is configured. **Prossimo passo:** keep delivery disabled; the Data API requires fresh written Reddit approval, its approval marker, and valid credentials; an owner decision alone does not grant platform access. Evaluate a different publishing mechanism only with its own review and platform permissions.** |
 | 11 | Build the weekly freshness/coverage loop and connect its evidence to the weekly Codex refresh. | **in questa PR. Motivo:** Monday's collector emits a deterministic scorecard, measures freshness after two source-specific intervals, and persists one private deduplicated health snapshot per UTC week; the following bounded Codex batch receives only sanitized aggregate briefs. **Prossimo passo:** keep the weekly schedule as the normal refresh, recognize that eligible source pushes and manual dispatches can trigger additional pack generations, and never add a call per collector run or post.** |
 | 12 | Add channel-pilot observability without increasing Codex quota. | **in questa PR. Motivo:** the weekly scorecard now reports each channel's delivery path, configured cadence cap, ledger-based cap overruns by Europe/Zurich day, 30-day publication count, exact-ID coverage, eligible measurement-window count, metric joins, held/unconfigured state, and stop criteria; it includes separate held rows for the LinkedIn Company Page, X, and WhatsApp Channels identities. It reports aggregates only and makes no Codex call. Telegram counts one Bot API message per jobs digest, not one post per included job; legacy rows are grouped by near-identical send times. Instagram cadence includes the Monday/Friday reserved Reel slots, while Story-ledger overrun coverage remains unavailable. **Prossimo passo:** after merge, verify the first weekly scorecard against live ledgers and keep cadence increases disabled until each channel's experiment is independently qualified. |
 | 13 | Track unattended Instagram robot delivery and queue freshness separately from prepared content. | **in questa PR. Motivo:** each completed Mac-host run now writes a private aggregate heartbeat; the weekly scorecard distinguishes live, dry-run, policy-held, queued, expired, overdue, partial-channel coverage, and confirmation-pending states without storing post identifiers or content. Retry failures for prior UI-confirmed posts are included in the aggregate and fail the host run, while their queue rows are not misreported as awaiting publication; missing or invalid expiries match the publisher's expired-row behavior. **Prossimo passo:** after merge, confirm the first heartbeat and weekly summary; a stale or missing report must remain visible as a host/telemetry failure, never as a successful publish. |

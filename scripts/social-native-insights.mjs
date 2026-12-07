@@ -511,7 +511,7 @@ export async function collectSocialNativeInsights({
         : String(existing?.sources?.linkedinMember?.status || 'not-collected-yet'),
     facebook: String(facebookPostResult.status || 'unavailable'),
     telegram: 'member-count-only-no-post-metrics-in-bot-api',
-    reddit: 'external-devvit-review-required',
+    reddit: 'external-review-required',
     youtubeShorts: 'account-and-oauth-not-configured',
     instagramAudience: instagramAudienceDue
       ? instagramAudienceResult.status
@@ -764,7 +764,7 @@ function renderSummary(result) {
     `| Telegram audience | ${result.results.telegramAudience.status} | ${result.results.telegramAudience.snapshots} | member-count history imported; values stored privately only |`,
     `| Facebook post insights | ${result.sources.facebook} | 0 | Fan count is checked without being stored; exact post metrics remain uncollected until an exact-ID probe succeeds |`,
     `| Telegram | ${result.sources.telegram} | 0 | member-count history only |`,
-    `| Reddit | ${result.sources.reddit} | 0 | live delivery is external |`,
+    `| Reddit | ${result.sources.reddit} | 0 | no approved publishing route is configured |`,
     `| YouTube Shorts | ${result.sources.youtubeShorts} | 0 | account and OAuth are not configured |`,
     '',
     'Missing permissions, post IDs, or metric fields are recorded as unavailable; they are never converted to zero.',

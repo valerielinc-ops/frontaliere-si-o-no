@@ -90,11 +90,14 @@ intact.
   never cold-message, scrape, follow, like, or comment on unrelated accounts.
 - Do not simulate interactive Story stickers where the current publishing API
   cannot create them.
-- Keep Reddit's refused classic Data API publisher disabled; the copy pack may
-  prepare Reddit copy for the in-repository templates, but Devvit remains the
-  supported publishing path until its app and CDN domain pass review. Keep the
-  LinkedIn Company Page out of automated delivery while its current access
-  check reports that the required platform permission is unavailable.
+- Reddit is draft-only: no approved automated publishing route is configured.
+  Reddit denied the Data API request, so keep the classic publisher disabled;
+  the copy pack may prepare Reddit copy for the in-repository templates. Any
+  The Data API requires fresh written Reddit approval, its approval marker, and
+  valid credentials; an owner decision alone does not grant platform access.
+  A different publishing mechanism needs its own review and platform permissions.
+- Keep the LinkedIn Company Page out of automated delivery while its current
+  access check reports that the required platform permission is unavailable.
 - Treat the upstream numeric limits and trend claims as unverified. Confirm
   current platform behavior from official documentation before changing a
   publisher contract.
