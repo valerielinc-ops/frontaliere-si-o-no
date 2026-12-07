@@ -1,4 +1,5 @@
 import { formatCandidateProposalReasons } from '../../functions/src/candidateProposalReasons.js';
+import { CANDIDATE_PROPOSAL_ANCHOR } from '../../functions/src/candidateProposalLink.js';
 import { lazy, Suspense, useState } from 'react';
 import { Analytics } from '@/services/analytics';
 import { useTranslation } from '@/services/i18n';
@@ -9,9 +10,10 @@ import type { UserCvProfileRecord } from '@/services/profileFirestore';
 
 const SumUpPaymentWidget = lazy(() => import('@/components/community/SumUpPaymentWidget'));
 
-export default function CandidateApplicationProposal({ proposal, user }: {
+export default function CandidateApplicationProposal({ proposal, user, onListing = false }: {
   proposal: NonNullable<UserCvProfileRecord['currentApplicationProposal']>;
   user: { uid: string; getIdToken: () => Promise<string> };
+  onListing?: boolean;
 }) {
   const { t, locale } = useTranslation();
   const [busy, setBusy] = useState(false);
@@ -60,10 +62,12 @@ export default function CandidateApplicationProposal({ proposal, user }: {
   const reasons: string[] = proposal.reasonDetails?.length ? formatCandidateProposalReasons(proposal.reasonDetails, locale) : proposal.reasons;
 
   return (
-    <section className="space-y-3 border-b border-edge p-4 sm:p-6" id="candidate-application-proposal">
+    <section className="space-y-3 border-b border-edge p-4 sm:p-6" id={onListing ? undefined : CANDIDATE_PROPOSAL_ANCHOR}>
       <h3 className="text-sm font-bold text-heading">{t('profile.cv.proposal.title')}</h3>
-      <p className="font-semibold text-heading">{proposal.title}</p>
-      <p className="text-sm text-body">{[proposal.company, proposal.location].filter(Boolean).join(' · ')}</p>
+      {!onListing && <>
+        <p className="font-semibold text-heading">{proposal.title}</p>
+        <p className="text-sm text-body">{[proposal.company, proposal.location].filter(Boolean).join(' · ')}</p>
+      </>}
       <p className="text-xs text-subtle">{t('profile.cv.proposal.verified')} {new Date(proposal.verifiedAt).toLocaleDateString(locale)}</p>
       <ul className="list-disc space-y-1 pl-5 text-sm text-body">
         {reasons.map(reason => <li key={reason}>{reason}</li>)}
@@ -75,8 +79,8 @@ export default function CandidateApplicationProposal({ proposal, user }: {
         </div>
       )}
       <button type="button" disabled={busy || Boolean(payment)} onClick={() => void checkout()}
-        className="min-h-[44px] rounded-md border border-edge px-3 text-sm font-semibold">
-        {t('profile.cv.proposal.apply')}
+        className="min-h-[44px] rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-60">
+        {t(onListing ? 'profile.cv.proposal.assistedApply' : 'profile.cv.proposal.apply')}
       </button>
       <button type="button" disabled={busy || Boolean(payment)} onClick={() => void decline()}
         className="min-h-[44px] rounded-md px-3 text-sm text-body">

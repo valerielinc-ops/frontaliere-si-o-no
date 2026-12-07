@@ -32,7 +32,8 @@ export function buildConciergeNewJobsEmail(service, serviceId, proposals, { auto
     baseSalary: p.baseSalary || null,
     firstSeenAt: p.firstSeenAt || p.postedDate || '',
     locale,
-    url: p.jobUrl || '',
+    url: href,
+    linkLabel: `${cta} · ${p.jobTitle}`,
   })).join('');
   return { subject, text: `${body}\n\n${proposals.map(p => `${p.jobTitle} — ${p.companyName}`).join('\n')}\n\n${cta}: ${href}`,
     html: renderBrandedEmail({ locale, heroTitle: title, preheader: subject, bodyHtml: brandParagraph(esc(body)) + cards + brandButton(href, cta) }) };

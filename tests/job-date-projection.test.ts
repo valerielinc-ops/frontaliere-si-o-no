@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { localeJobsSplitPlugin } from '../build-plugins/localeJobsSplitPlugin';
 import { buildLocaleJob } from '../build-plugins/shared/slimJobIndex';
+import { buildCanonicalJobDetailPath, type CanonicalJobDetailLocale } from '../build-plugins/shared/jobDetailPath';
 
 const date = '2026-01-01';
 const atsApplicationForm = {
@@ -45,6 +46,12 @@ describe('localized and per-job detail data projection', () => {
       expect(detail.datePosted).toBe(date);
       expect(detail.description).toBe('Assistenza ai pazienti.');
       expect(detail.atsApplicationForm).toEqual(atsApplicationForm);
+      expect(detail.publicListing).toEqual({
+        jobId: sourceJob.id,
+        paths: Object.fromEntries(Object.entries(sourceJob.slugByLocale).map(([locale, slug]) => [
+          locale, buildCanonicalJobDetailPath(locale as CanonicalJobDetailLocale, sourceJob, slug),
+        ])),
+      });
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

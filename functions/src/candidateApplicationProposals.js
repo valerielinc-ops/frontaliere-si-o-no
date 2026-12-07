@@ -6,20 +6,9 @@ import { readCandidateProposalCvEvidence } from './candidateCvProfile.js';
 import { loadCandidateAnswerEvidence } from './assistedApplicationAnswerEvidence.js';
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
 import { hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION } from './candidateProfileApplicationImport.js';
+import { candidateJobIdentityUrl as jobIdentityUrl, isCandidateProposalId } from './candidateProposalLink.js';
 
 const MAX_ELIGIBILITY_CHECKS_PER_PASS = 12;
-
-function jobIdentityUrl(value) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password) return '';
-    url.hash = '';
-    url.pathname = url.pathname.replace(/\/+$/, '') || '/';
-    return url.href;
-  } catch {
-    return '';
-  }
-}
 
 export function candidateApplicationFeedback(orders, previousFeedback) {
   const chosen = orders.filter(order => order.paymentStatus === 'paid'
@@ -82,6 +71,7 @@ export async function selectCandidateApplicationProposal({
     checked.add(identity);
     checkedIds.add(job.id);
     const result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile });
+    if (result.status === 'unverified' && result.reason === 'profile_not_ready') return null;
     if (result.status !== 'compatible') continue;
     return {
       jobId: job.id,
@@ -156,17 +146,13 @@ export async function refreshCandidateApplicationProposals({ db, nowMs = Date.no
 }
 
 
-function validProposalId(id) {
-  return typeof id === 'string' && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id);
-}
-
 function profileProposal(profile, id) {
   return profile?.currentApplicationProposal?.proposalId === id
     ? profile.currentApplicationProposal : profile?.emailedApplicationProposals?.[id];
 }
 
 export async function declineCandidateApplicationProposal({ db, userId, proposalId, nowMs = Date.now() }) {
-  if (!userId || !validProposalId(proposalId)) return { declined: false };
+  if (!userId || !isCandidateProposalId(proposalId)) return { declined: false };
   const ref = db.collection('user_cv_profiles').doc(userId);
   return db.runTransaction(async tx => {
     const profile = (await tx.get(ref)).data();
@@ -187,7 +173,7 @@ export async function declineCandidateApplicationProposal({ db, userId, proposal
 
 export async function resolveCandidateProposalCheckout({ db, userId, proposalId, nowMs = Date.now(),
   fetchIndex = fetchConciergeJobIndex }) {
-  if (!validProposalId(proposalId)) return null;
+  if (!isCandidateProposalId(proposalId)) return null;
   const profile = (await db.collection('user_cv_profiles').doc(userId).get()).data();
   const proposal = profileProposal(profile, proposalId);
   if (profile?.userId !== userId || !hasProfileImportAuthorization(profile) || proposal?.proposalId !== proposalId

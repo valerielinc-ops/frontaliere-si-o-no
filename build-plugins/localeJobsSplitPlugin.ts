@@ -15,6 +15,8 @@ import {
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { ACTIVE_JOB_IDS_FILE_NAME, buildActiveJobIdIndex } from '../functions/src/assistedApplicationActiveJobIndex.js';
 import { isListingInventoryJob, normalizeListingIdentity } from '../services/jobBoardInventory';
+import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
+import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { serializeJobCanonOrderingFields, setJobCanonOrderingFields } from './shared/jobCanonInputs';
 import {
  registerLocaleJobsSplitProducer,
@@ -381,6 +383,16 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  if (key in job && (job as Record<string, unknown>)[key] !== undefined) {
  detail[key] = (job as Record<string, unknown>)[key];
  }
+ }
+ if (job.id) {
+   const target = { canton: String(job.canton || ''), location: String(job.location || '') };
+   detail.publicListing = {
+     jobId: job.id,
+     paths: Object.fromEntries(LOCALES.flatMap(locale => {
+       const slug = localizedActiveJobSlug(job, locale);
+       return slug ? [[locale, buildCanonicalJobDetailPath(locale, target, slug)]] : [];
+     })),
+   };
  }
  if (Object.keys(detail).length > 0) {
  fs.writeFileSync(
