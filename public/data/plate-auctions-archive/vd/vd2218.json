@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "vd-120615",
+      "id": "vd-120952",
       "sourceKey": "VD",
-      "sourceRecordId": "120615",
+      "sourceRecordId": "120952",
       "canton": "Vaud",
       "platePrefix": "VD",
       "plateNumber": "2218",
@@ -14,15 +14,16 @@
       "auctionStatus": "closed",
       "currentBidChf": 2000,
       "bidCount": 0,
-      "closedAt": "2026-11-01T13:21:40.889Z",
+      "endsAt": "2026-12-06T21:00:00.000Z",
+      "closedAt": "2026-12-06T21:00:00.000Z",
       "officialAuctionUrl": "https://www.encheres-vd.ch/fr/",
-      "officialDetailUrl": "https://www.encheres-vd.ch/fr/auction/120615",
-      "sourceFetchedAt": "2026-11-01T13:21:40.889Z",
-      "lastVerifiedAt": "2026-11-01T13:21:40.889Z",
-      "firstSeenAt": "2026-10-26T04:48:10.910Z",
-      "lastSeenAt": "2026-11-01T13:21:40.889Z",
+      "officialDetailUrl": "https://www.encheres-vd.ch/fr/auction/120952",
+      "sourceFetchedAt": "2026-12-06T20:36:55.319Z",
+      "lastVerifiedAt": "2026-12-06T20:36:55.319Z",
+      "firstSeenAt": "2026-11-30T08:20:39.398Z",
+      "lastSeenAt": "2026-12-06T20:36:55.319Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "368d310c2467"
+      "rawSnapshotHash": "c7908b65958a"
     }
   ]
 }

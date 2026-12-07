@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "gr-2272",
+      "sourceKey": "GR",
+      "sourceRecordId": "2272",
+      "canton": "Grigioni",
+      "platePrefix": "GR",
+      "plateNumber": "168000",
+      "normalizedPlate": "GR168000",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 750,
+      "startingPriceChf": 500,
+      "bidCount": 6,
+      "minimumIncrementChf": 50,
+      "endsAt": "2026-12-06T19:00:00.000Z",
+      "closedAt": "2026-12-06T19:00:00.000Z",
+      "officialAuctionUrl": "https://eauktion.gr.ch/ecari-auction/ui/app/init?locale=de_CH",
+      "officialDetailUrl": "https://eauktion.gr.ch/ecari-auction/ui/app/details/app?id=2272&locale=de_CH",
+      "sourceFetchedAt": "2026-12-06T07:30:17.811Z",
+      "lastVerifiedAt": "2026-12-06T07:30:17.811Z",
+      "firstSeenAt": "2026-11-23T07:35:16.660Z",
+      "lastSeenAt": "2026-12-06T07:30:17.811Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "cec91579c60a"
+    }
+  ]
+}

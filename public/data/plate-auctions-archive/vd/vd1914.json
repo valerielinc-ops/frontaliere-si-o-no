@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "vd-120946",
+      "sourceKey": "VD",
+      "sourceRecordId": "120946",
+      "canton": "Vaud",
+      "platePrefix": "VD",
+      "plateNumber": "1914",
+      "normalizedPlate": "VD1914",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 2000,
+      "bidCount": 0,
+      "endsAt": "2026-12-06T21:00:00.000Z",
+      "closedAt": "2026-12-06T21:00:00.000Z",
+      "officialAuctionUrl": "https://www.encheres-vd.ch/fr/",
+      "officialDetailUrl": "https://www.encheres-vd.ch/fr/auction/120946",
+      "sourceFetchedAt": "2026-12-06T20:36:55.319Z",
+      "lastVerifiedAt": "2026-12-06T20:36:55.319Z",
+      "firstSeenAt": "2026-11-30T08:20:39.398Z",
+      "lastSeenAt": "2026-12-06T20:36:55.319Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "511eec91e473"
+    }
+  ]
+}
