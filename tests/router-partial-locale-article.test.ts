@@ -174,7 +174,9 @@ describe('hreflang written by the SPA for an article', () => {
     const i18n = await import('@/services/i18n');
     const router = await import('@/services/router');
     const { updateMetaTags } = await vi.importActual<typeof import('@/services/seoService')>('@/services/seoService');
-    await i18n.loadAllLocaleChunks(locale);
+    // seoService's locale-ready guard uses the core `nav.simulator` key; the
+    // hreflang contract does not depend on every page's translation bundle.
+    await i18n.loadLocalePageChunk(locale, 'core');
     i18n.setLocale(locale);
     // As in the app: the slug module is resolved before the URL is parsed.
     await router.preloadBlogData();
