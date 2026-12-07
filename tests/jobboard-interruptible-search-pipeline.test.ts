@@ -2,9 +2,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  addFeaturedFirstResult,
   collectJobSearchLocationTokens,
+  createFeaturedFirstResultAccumulator,
   deriveJobBoardOccupationTerms,
   deriveJobBoardAutocompleteSuggestions,
+  finishFeaturedFirstResults,
+  orderUniqueFeaturedFirstResults,
   offerBoundedRankedCandidate,
   rankedCandidateValues,
   scheduleFrameBudgetedScan,
@@ -143,6 +147,33 @@ describe('JobBoard fallback ordering fixture', () => {
   });
 });
 
+describe('JobBoard featured-first result ordering', () => {
+  it('keeps first-seen IDs and source order within featured and regular groups', () => {
+    const regularFirst = { id: 'regular-first', title: 'Regular first' };
+    const featuredFirst = { id: 'featured-first', title: 'Featured first', featured: true };
+    const regularSecond = { id: 'regular-second', title: 'Regular second' };
+    const duplicateRegularAsFeatured = { id: 'regular-first', title: 'Duplicate', featured: true };
+
+    const accumulator = createFeaturedFirstResultAccumulator<typeof regularFirst | typeof featuredFirst>();
+    addFeaturedFirstResult(accumulator, regularFirst);
+    addFeaturedFirstResult(accumulator, featuredFirst);
+    addFeaturedFirstResult(accumulator, regularSecond);
+    addFeaturedFirstResult(accumulator, duplicateRegularAsFeatured);
+
+    expect(finishFeaturedFirstResults(accumulator)).toEqual([
+      featuredFirst,
+      regularFirst,
+      regularSecond,
+    ]);
+    expect(orderUniqueFeaturedFirstResults([
+      regularFirst,
+      featuredFirst,
+      regularSecond,
+      duplicateRegularAsFeatured,
+    ])).toEqual([featuredFirst, regularFirst, regularSecond]);
+  });
+});
+
 describe('JobBoard wiring preserves public surfaces while derivation is pending', () => {
   const source = readFileSync(resolve(__dirname, '../components/community/JobBoard.tsx'), 'utf8');
 
@@ -162,6 +193,20 @@ describe('JobBoard wiring preserves public surfaces while derivation is pending'
     expect(source).toContain('aria-live="polite"');
     expect(source).toContain('shouldPlaceInfeedAd(pos, {');
     expect(source).toContain('renderInfeedAd(`main-${idx}`');
+  });
+
+  it('orders the full in-canton result during the interruptible scan', () => {
+    expect(source).toContain('addFeaturedFirstResult(accumulator.resultOrder, job)');
+    expect(source).toContain('ordered: finishFeaturedFirstResults(accumulator.resultOrder)');
+
+    const assemblyStart = source.indexOf('const preReturnVisitFilteredJobs = useMemo');
+    const assemblyEnd = source.indexOf('// INP: this corpus can contain the full loaded board.', assemblyStart);
+    const assembly = source.slice(assemblyStart, assemblyEnd);
+
+    expect(assembly).toContain('inCantonDerivation.value.ordered');
+    expect(assembly).toContain('if (crossCantonFallbackJobs.length === 0) return inCantonJobs;');
+    expect(assembly).not.toContain('for (const j of strictFilteredJobs)');
+    expect(assembly).not.toContain('list.filter((j) => j.featured)');
   });
 
   it('keeps return-visit new-job filtering off the interaction render task', () => {

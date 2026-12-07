@@ -92,6 +92,43 @@ export interface RankedCandidate<T> {
   sourceIndex: number;
 }
 
+export interface FeaturedFirstResultItem {
+  readonly id: string;
+  readonly featured?: boolean;
+}
+
+export interface FeaturedFirstResultAccumulator<T extends FeaturedFirstResultItem> {
+  readonly seenIds: Set<string>;
+  readonly featured: T[];
+  readonly remaining: T[];
+}
+
+export function createFeaturedFirstResultAccumulator<T extends FeaturedFirstResultItem>(): FeaturedFirstResultAccumulator<T> {
+  return { seenIds: new Set(), featured: [], remaining: [] };
+}
+
+/** Preserve first-seen ID and source order while collecting featured jobs first. */
+export function addFeaturedFirstResult<T extends FeaturedFirstResultItem>(
+  accumulator: FeaturedFirstResultAccumulator<T>,
+  item: T,
+): void {
+  if (accumulator.seenIds.has(item.id)) return;
+  accumulator.seenIds.add(item.id);
+  (item.featured ? accumulator.featured : accumulator.remaining).push(item);
+}
+
+export function finishFeaturedFirstResults<T extends FeaturedFirstResultItem>(
+  accumulator: FeaturedFirstResultAccumulator<T>,
+): T[] {
+  return accumulator.featured.concat(accumulator.remaining);
+}
+
+export function orderUniqueFeaturedFirstResults<T extends FeaturedFirstResultItem>(items: ReadonlyArray<T>): T[] {
+  const accumulator = createFeaturedFirstResultAccumulator<T>();
+  for (const item of items) addFeaturedFirstResult(accumulator, item);
+  return finishFeaturedFirstResults(accumulator);
+}
+
 /**
  * Keep only the best ordered candidates while a scan is running.
  *
