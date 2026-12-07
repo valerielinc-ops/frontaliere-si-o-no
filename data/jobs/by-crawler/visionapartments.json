@@ -1,7 +1,7 @@
 {
   "crawlerKey": "visionapartments",
-  "assembledAt": "2026-12-06T21:37:56.185Z",
-  "runId": "47703377082",
+  "assembledAt": "2026-12-07T21:46:15.879Z",
+  "runId": "47922062333",
   "jobs": [
     {
       "id": "visionapartments-0f19e6b85eb7",
@@ -35,7 +35,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "source": "VISIONAPARTMENTS Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:37:49.078Z",
+      "crawledAt": "2026-12-07T21:46:07.221Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -55,22 +55,22 @@
       "applyUrl": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
+        "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
-        ],
         "it": [
           "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
+          "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
+        ],
+        "de": [
           "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
         ],
         "fr": [
           "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
         ]
       },
-      "previousSlugs": [
-        "hr-payroll-specialist-schweiz-100-visionapartments-zurich",
-        "hr-payroll-specialist-schweiz-100-vision-management-services-gmbh-zurich"
-      ],
       "firstSeenAt": "2026-11-27T09:56:37.788Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:37:49.078Z",
+      "validThrough": "2027-02-25T21:46:07.221Z",
       "validThroughSource": "last-observed-window"
     }
   ]

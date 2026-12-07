@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hrc",
-  "assembledAt": "2026-12-06T21:39:21.734Z",
-  "runId": "47703377082",
+  "assembledAt": "2026-12-07T21:45:58.080Z",
+  "runId": "47922062333",
   "jobs": [
     {
       "id": "hrc-bbe1caa48e4e",
@@ -35,7 +35,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/medecin-adjoint-hf-en-urologie-a-80-100-679",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:38:29.545Z",
+      "crawledAt": "2026-12-07T21:45:05.195Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:38:29.545Z",
+      "validThrough": "2027-02-10T21:45:05.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/ergotherapeute-hf-a-80-683",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:38:29.543Z",
+      "crawledAt": "2026-12-07T21:45:05.192Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -140,10 +140,11 @@
       "applyUrl": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/ergotherapeute-hf-a-80-683",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ergotherapeute-h-f-a-80-hrc-rennaz",
+        "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
-        ],
         "it": [
           "ergotherapeute-h-f-a-80-hrc-rennaz"
         ],
@@ -152,12 +153,11 @@
         ],
         "de": [
           "ergotherapeute-h-f-a-80-hrc-rennaz"
+        ],
+        "fr": [
+          "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
         ]
       },
-      "previousSlugs": [
-        "ergotherapeute-h-f-a-80-hrc-rennaz",
-        "ergotherapeute-h-f-a-80-hopital-riviera-chablais-hrc-rennaz"
-      ],
       "firstSeenAt": "2026-11-16T21:30:41.783Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -174,7 +174,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:38:29.543Z",
+      "validThrough": "2027-02-14T21:45:05.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/infirmier-referent-hf-en-oncologie-dans-le-service-de-medecine-interne-a-60-100-681",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:38:29.541Z",
+      "crawledAt": "2026-12-07T21:45:05.188Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -258,7 +258,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T21:38:29.541Z",
+      "validThrough": "2027-02-14T21:45:05.188Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -293,7 +293,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/responsable-dequipe-administrative-secretaire-medical-hf-80-100-687",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:38:29.537Z",
+      "crawledAt": "2026-12-07T21:45:05.184Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -342,7 +342,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:38:29.537Z",
+      "validThrough": "2027-03-02T21:45:05.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -377,7 +377,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/specialiste-de-facturation-hf-a-80-100-689",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:38:29.532Z",
+      "crawledAt": "2026-12-07T21:45:05.177Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -428,7 +428,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:38:29.532Z",
+      "validThrough": "2027-01-06T21:45:05.177Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -463,7 +463,7 @@
       "url": "https://emploi.hopitalrivierachablais.ch/fr/nos-offres/apprenti-cuisinier-hf-cfc-691",
       "source": "HRC Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:38:29.501Z",
+      "crawledAt": "2026-12-07T21:45:05.146Z",
       "addressLocality": "Rennaz",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -512,7 +512,7 @@
       },
       "streetAddress": "Rennaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:38:29.501Z",
+      "validThrough": "2027-03-04T21:45:05.146Z",
       "validThroughSource": "last-observed-window"
     }
   ]
