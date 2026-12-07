@@ -76,12 +76,13 @@ const envKeys = String(process.env.CRAWLER_KEYS || '')
   .filter(Boolean);
 const onlyKeys = new Set([...argv, ...envKeys]);
 
-function git(args, { quiet = false, cwd = ROOT } = {}) {
+function git(args, { quiet = false, cwd = ROOT, input } = {}) {
   return execFileSync('git', args, {
     cwd,
     encoding: 'utf-8',
-    maxBuffer: 256 * 1024 * 1024,
-    ...(quiet ? { stdio: ['ignore', 'pipe', 'ignore'] } : {}),
+    maxBuffer: 512 * 1024 * 1024,
+    ...(input === undefined ? {} : { input }),
+    ...(quiet ? { stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'ignore'] } : {}),
   });
 }
 
@@ -180,21 +181,110 @@ function listSliceFiles() {
     .filter((f) => (onlyKeys.size === 0 ? true : onlyKeys.has(path.basename(f, '.json'))));
 }
 
-function listHistoryCommits(relPath, cwd) {
-  try {
-    return git(['log', '--all', '--follow', ...historySinceArgs(), '--format=%ct %H', '--', relPath], { cwd })
-      .trim()
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => {
-        const [timestamp, sha] = line.split(/\s+/);
-        return { sha, timestamp: Number(timestamp) || 0 };
-      })
-      .filter(({ sha }) => sha);
-  } catch (err) {
-    console.error(`⚠️  git log failed for ${relPath}: ${err.message}`);
-    return [];
+const GIT_OID_RE = /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/u;
+const GIT_DIFF_STATUS_RE = /^(?:A|C|D|M|R|T|U|X|B)\d*$/u;
+const HISTORY_RENAME_PATHS = [
+  'data/jobs/by-crawler',
+  'data/jobs/expired/by-crawler',
+];
+
+function parseHistoryDiffTree(output) {
+  const tokens = String(output).split('\0');
+  const changes = [];
+  let sha = null;
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    if (GIT_OID_RE.test(token)) {
+      sha = token;
+      continue;
+    }
+    if (!GIT_DIFF_STATUS_RE.test(token)) continue;
+    const status = token[0];
+    const pathCount = status === 'R' || status === 'C' ? 2 : 1;
+    const paths = tokens.slice(index + 1, index + 1 + pathCount);
+    if (sha && paths.length === pathCount && paths.every(Boolean)) changes.push({ sha, status, paths });
+    index += pathCount;
   }
+  return changes;
+}
+
+export function discoverHistoryCommits(relPaths, cwd = ROOT, { historySince = process.env.HISTORY_SINCE } = {}) {
+  const initialPaths = [...new Set(relPaths)];
+  const commitRows = git(
+    ['rev-list', '--all', '--timestamp', ...historySinceArgs(historySince)],
+    { cwd, quiet: true },
+  ).trim().split('\n').filter(Boolean).map((line) => {
+    const [timestamp, sha] = line.split(/\s+/);
+    return { sha, timestamp: Number(timestamp) || 0 };
+  }).filter(({ sha }) => GIT_OID_RE.test(sha));
+  if (commitRows.length === 0) return { commits: [], commitsByTarget: {}, pathsByTarget: {} };
+
+  const commitBySha = new Map(commitRows.map((commit) => [commit.sha, commit]));
+  const commitInput = `${commitRows.map(({ sha }) => sha).join('\n')}\n`;
+  const pathOwners = new Map();
+  const pathsByTarget = new Map(initialPaths.map((relPath) => [relPath, new Set([relPath])]));
+  const commitsByTarget = new Map(initialPaths.map((relPath) => [relPath, new Set()]));
+  for (const relPath of initialPaths) pathOwners.set(relPath, new Set([relPath]));
+
+  const collectPathChanges = (paths) => parseHistoryDiffTree(git([
+    'diff-tree', '--stdin', '-r', '--root', '-m', '--name-status', '-z', '--no-renames', '--', ...paths,
+  ], { cwd, quiet: true, input: commitInput }));
+
+  const inspectedRenameCommits = new Set();
+  while (true) {
+    const changes = collectPathChanges([...pathOwners.keys()]);
+    const renameCandidates = new Set();
+    for (const change of changes) {
+      const owners = new Set(change.paths.flatMap((changedPath) => [...(pathOwners.get(changedPath) || [])]));
+      for (const owner of owners) commitsByTarget.get(owner)?.add(change.sha);
+      if (owners.size > 0 && (change.status === 'A' || change.status === 'D')) {
+        renameCandidates.add(change.sha);
+      }
+    }
+
+    const pendingRenameCommits = [...renameCandidates]
+      .filter((sha) => !inspectedRenameCommits.has(sha));
+    if (pendingRenameCommits.length === 0) break;
+    for (const sha of pendingRenameCommits) inspectedRenameCommits.add(sha);
+
+    const renameOutput = git([
+      'diff-tree', '--stdin', '-r', '--root', '-m', '--name-status', '-z', '--find-renames', '--',
+      ...HISTORY_RENAME_PATHS,
+    ], {
+      cwd,
+      quiet: true,
+      input: `${pendingRenameCommits.join('\n')}\n`,
+    });
+    let addedAncestor = false;
+    for (const change of parseHistoryDiffTree(renameOutput)) {
+      if (change.status !== 'R') continue;
+      const [oldPath, newPath] = change.paths;
+      const owners = pathOwners.get(newPath);
+      if (!owners) continue;
+      for (const owner of owners) {
+        const ownerPaths = pathsByTarget.get(owner);
+        if (!ownerPaths || ownerPaths.has(oldPath)) continue;
+        ownerPaths.add(oldPath);
+        const oldOwners = pathOwners.get(oldPath) || new Set();
+        oldOwners.add(owner);
+        pathOwners.set(oldPath, oldOwners);
+        addedAncestor = true;
+      }
+    }
+    if (!addedAncestor) break;
+  }
+
+  const orderCommits = (a, b) => b.timestamp - a.timestamp || (a.sha < b.sha ? -1 : a.sha > b.sha ? 1 : 0);
+  const commitRecords = (shas) => [...shas]
+    .map((sha) => commitBySha.get(sha))
+    .filter(Boolean)
+    .sort(orderCommits);
+  const allShas = new Set([...commitsByTarget.values()].flatMap((shas) => [...shas]));
+  return {
+    commits: commitRecords(allShas),
+    commitsByTarget: Object.fromEntries([...commitsByTarget].map(([relPath, shas]) => [relPath, commitRecords(shas)])),
+    pathsByTarget: Object.fromEntries([...pathsByTarget].map(([relPath, paths]) => [relPath, [...paths].sort()])),
+  };
 }
 
 /**
@@ -317,27 +407,15 @@ export function processSlice(sliceFile, {
   const currentIds = new Set(currentJobs.map((j) => j.id).filter(Boolean));
   const currentSlugs = new Set(currentJobs.map((j) => j.slug).filter(Boolean));
 
-  // Walk commits that touched this file. --follow handles renames; the
-  // tradeoff is git ignores merge commits' textual diff, which is fine —
-  // squash-merged commits still show, and we cover them via the per-commit
-  // blob read below.
-  // --all is required here: the 2026-05-27 history rewrite (PR #645)
-  // stranded the pre-rewrite branch tips. Those reachable-only-via-reflog
-  // commits hold the very job data we're trying to recover — without
-  // --all the walk only sees the ~5 post-rewrite commits. The expired path is
-  // included as well: later housekeeping can collapse or remove an archive
-  // entry even though its source posting remains recoverable in Git.
-  const commitBySha = new Map();
-  for (const commit of [
-    ...listHistoryCommits(currentRel, rootDir),
-    ...expiredRels.flatMap((expiredRel) => listHistoryCommits(expiredRel, rootDir)),
-  ]) {
-    const prior = commitBySha.get(commit.sha);
-    if (!prior || commit.timestamp > prior.timestamp) commitBySha.set(commit.sha, commit);
-  }
-  const commits = [...commitBySha.values()]
-    .sort((a, b) => b.timestamp - a.timestamp || (a.sha < b.sha ? -1 : a.sha > b.sha ? 1 : 0))
-    .map(({ sha }) => sha);
+  // Enumerate the commit graph once, then diff the active slice and its archive
+  // paths together. Rename ancestors are discovered in batches so the commit
+  // and blob walk retains the coverage of per-path `--follow` without repeating
+  // Git's history traversal for every shard. `--all` is required: the
+  // 2026-05-27 history rewrite (PR #645) stranded pre-rewrite tips. The expired
+  // paths are included because housekeeping can remove an archive entry while
+  // its source posting remains recoverable in Git.
+  const { commits: discoveredCommits } = discoverHistoryCommits([currentRel, ...expiredRels], rootDir);
+  const commits = discoveredCommits.map(({ sha }) => sha);
   if (commits.length === 0) return null;
   const sliceCommits = MAX_COMMITS > 0 ? commits.slice(0, MAX_COMMITS) : commits;
 

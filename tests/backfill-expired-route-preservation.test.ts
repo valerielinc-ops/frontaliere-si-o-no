@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { processSlice } from '../scripts/backfill-expired-from-history.mjs';
+import { discoverHistoryCommits, processSlice } from '../scripts/backfill-expired-from-history.mjs';
 import { carryReplacedExpiredEntry, localeRouteKeys } from '../scripts/lib/expired-jobs-archive.mjs';
 
 type Row = Record<string, any>;
@@ -319,6 +319,78 @@ describe('history backfill: served expired routes', () => {
     expect(missing(before, first)).toEqual([]);
     expect(routesOf(first).has('de:mitarbeiter-umschlag-dintikon')).toBe(true);
     expect(missing(before, readArchive())).toEqual([]);
+  });
+});
+
+describe('history backfill: batched history discovery', () => {
+  it('matches per-path commit and blob OID coverage across active and archive renames', () => {
+    const activeOld = 'data/jobs/by-crawler/acme-prior.json';
+    const active = `data/jobs/by-crawler/${FILE}`;
+    const archiveOld = 'data/jobs/expired/by-crawler/acme-archive-prior.json';
+    const expired = `data/jobs/expired/by-crawler/${FILE}`;
+    const archive = 'data/jobs/expired/by-crawler/acme.shard-001.json';
+    const targets = [active, expired, archive];
+    const write = (relativePath: string, rows: Row[]) => {
+      const absolutePath = path.join(root, relativePath);
+      mkdirSync(path.dirname(absolutePath), { recursive: true });
+      writeFileSync(absolutePath, `${JSON.stringify(rows, null, 2)}\n`);
+    };
+    const history = (relativePath: string) => git([
+      'log', '--all', '--follow', '--format=%ct %H', '--', relativePath,
+    ]).trim().split('\n').filter(Boolean).map((line) => {
+      const [timestamp, sha] = line.split(/\s+/);
+      return { sha, timestamp: Number(timestamp) || 0 };
+    });
+    const ordered = (rows: { sha: string; timestamp: number }[]) => [...rows]
+      .sort((a, b) => b.timestamp - a.timestamp || (a.sha < b.sha ? -1 : a.sha > b.sha ? 1 : 0));
+    const blobRefs = (commits: { sha: string }[], paths: string[]) => {
+      const refs = commits.flatMap(({ sha }) => paths.map((file) => `${sha}:${file}`));
+      if (refs.length === 0) return [];
+      const output = execFileSync('git', ['cat-file', '--batch-check'], {
+        cwd: root,
+        encoding: 'utf8',
+        input: `${refs.join('\n')}\n`,
+        env: {
+          PATH: process.env.PATH || '/usr/bin:/bin',
+          HOME: root,
+          GIT_CONFIG_NOSYSTEM: '1',
+          GIT_AUTHOR_NAME: 'test',
+          GIT_AUTHOR_EMAIL: 'test@example.invalid',
+          GIT_COMMITTER_NAME: 'test',
+          GIT_COMMITTER_EMAIL: 'test@example.invalid',
+        },
+      });
+      return output.trim().split('\n').flatMap((line, index) => {
+        const [oid, type] = line.split(/\s+/);
+        return type === 'blob' ? [`${refs[index]} ${oid}`] : [];
+      }).sort();
+    };
+
+    write(activeOld, [activeJob('acme-old', 'old-active', 1)]);
+    write(archiveOld, [record('old-archive', 2)]);
+    commit({});
+    write(activeOld, [activeJob('acme-old', 'older-active', 1)]);
+    write(archiveOld, [record('older-archive', 2)]);
+    commit({});
+    git(['mv', activeOld, active]);
+    git(['mv', archiveOld, archive]);
+    commit({});
+    write(active, [activeJob('acme-new', 'current-active', 3)]);
+    write(archive, [record('current-archive', 4)]);
+    commit({});
+
+    const actual = discoverHistoryCommits(targets, root, { historySince: 'all' });
+    const expectedByTarget = Object.fromEntries(targets.map((target) => [target, ordered(history(target))]));
+    for (const target of targets) {
+      expect(actual.commitsByTarget[target]).toEqual(expectedByTarget[target]);
+    }
+    expect(actual.pathsByTarget[active]).toEqual(expect.arrayContaining([active, activeOld]));
+    expect(actual.pathsByTarget[archive]).toEqual(expect.arrayContaining([archive, archiveOld]));
+
+    const expectedUnion = ordered(targets.flatMap((target) => expectedByTarget[target]))
+      .filter((commit, index, rows) => rows.findIndex((row) => row.sha === commit.sha) === index);
+    expect(actual.commits).toEqual(expectedUnion);
+    expect(blobRefs(actual.commits, targets)).toEqual(blobRefs(expectedUnion, targets));
   });
 });
 
