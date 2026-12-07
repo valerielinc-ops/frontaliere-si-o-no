@@ -28,6 +28,8 @@ export const ASSISTED_APPLICATION_EXPERIMENT_RC_KEY = 'ASSISTED_APPLICATION_EXPE
  * description use one of these four message angles.
  */
 export const ASSISTED_APPLICATION_COPY_VARIANT_RC_KEY = 'ASSISTED_APPLICATION_COPY_VARIANT';
+export const ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_RC_KEY = 'ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE';
+export const ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT = 'Simulazione locale · il prezzo reale non scade';
 export const ASSISTED_APPLICATION_COPY_VARIANTS = COPY_VARIANTS as readonly [
   'control',
   'time_saved',
@@ -44,6 +46,13 @@ export const ASSISTED_APPLICATION_LAYOUT_VARIANTS = LAYOUT_VARIANTS as readonly 
   'proposal_b',
 ];
 export type AssistedApplicationLayoutVariant = (typeof ASSISTED_APPLICATION_LAYOUT_VARIANTS)[number];
+
+/** Read the public, owner-editable countdown disclosure with a truthful fallback. */
+export async function getAssistedApplicationCountdownDisclosure(): Promise<string> {
+  const remoteValue = await getPublicConfigValue(ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_RC_KEY).catch(() => null);
+  const normalized = String(remoteValue ?? '').trim().slice(0, 180);
+  return normalized || ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT;
+}
 export interface AssistedApplicationJobDetails {
   location: string | null;
   salary: string | null;

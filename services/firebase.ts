@@ -50,6 +50,9 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  // Keep the approved "Delega completa" message fixed while the layout test
  // runs. The copy is also pinned in Remote Config for already-open clients.
  ASSISTED_APPLICATION_COPY_VARIANT: 'handled_for_you',
+ // Truthful disclosure shown with the local countdown treatment. Keep a
+ // non-empty fallback so a missing or blank Remote Config value cannot hide it.
+ ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE: 'Simulazione locale · il prezzo reale non scade',
  // Layout test defaults to the current card until Remote Config explicitly
  // enables the four-arm deterministic assignment.
  ASSISTED_APPLICATION_LAYOUT_VARIANT: 'control',

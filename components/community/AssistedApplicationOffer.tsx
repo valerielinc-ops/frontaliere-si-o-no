@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, Check, FileText, Loader2, Shield, X } from 'lucide-react';
 import { useLocale, useTranslation } from '@/services/i18n';
@@ -8,11 +8,13 @@ import { useApplicationOfferAdClearance } from '@/components/community/useApplic
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
 import {
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT,
   trackAssistedApplicationEvent,
   type AssistedApplicationJobDetails,
   type AssistedApplicationCopyVariant,
   type AssistedApplicationLayoutVariant,
   type AssistedApplicationVariant,
+  getAssistedApplicationCountdownDisclosure,
 } from '@/services/assistedApplicationExperiment';
 
 export interface AssistedApplicationOfferProps {
@@ -28,6 +30,8 @@ export interface AssistedApplicationOfferProps {
   layoutVariant?: AssistedApplicationLayoutVariant;
   /** False until the public Remote Config allowlist assigns the layout test. */
   layoutExperimentActive?: boolean;
+  /** Show the owner-configurable notice when a countdown pricing treatment is active. */
+  countdownDisclosureEnabled?: boolean;
   /** Real, localized job facts from the selected listing. */
   jobDetails?: AssistedApplicationJobDetails;
   onChooseExternal: () => void;
@@ -57,6 +61,7 @@ export default function AssistedApplicationOffer({
   copyVariant = 'handled_for_you',
   layoutVariant = 'control',
   layoutExperimentActive = false,
+  countdownDisclosureEnabled = false,
   jobDetails,
   onChooseExternal,
   onChoosePaid,
@@ -69,6 +74,7 @@ export default function AssistedApplicationOffer({
 }: AssistedApplicationOfferProps) {
   const { t } = useTranslation();
   const [locale] = useLocale();
+  const [countdownDisclosure, setCountdownDisclosure] = useState(ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT);
   const handleBackdropClick = useApplicationOfferBackdropDismiss(onClose);
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
@@ -87,6 +93,17 @@ export default function AssistedApplicationOffer({
   // The canonical landing is a public page; authentication is only needed
   // when the visitor starts checkout or opens a paid service.
   const conciergeHref = getApplicationConciergePath(locale);
+
+  useEffect(() => {
+    if (!countdownDisclosureEnabled) {
+      return undefined;
+    }
+    let cancelled = false;
+    void getAssistedApplicationCountdownDisclosure().then((value) => {
+      if (!cancelled) setCountdownDisclosure(value);
+    });
+    return () => { cancelled = true; };
+  }, [countdownDisclosureEnabled]);
 
   useEffect(() => {
     trackAssistedApplicationEvent('assisted_application_offer_viewed', {
@@ -185,23 +202,16 @@ export default function AssistedApplicationOffer({
             </header>
 
             {isProposalB && (
-              <section className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-2 rounded-xl border border-accent/15 bg-accent-subtle/60 p-2">
+              <section className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-2 rounded-xl border border-accent/15 bg-accent-subtle/60 p-2">
                 <div
                   className="relative mx-auto h-12 w-10"
                   role="img"
                   aria-label={t('jobBoard.assisted.benefit.tailoredCv')}
                 >
                   <div className="absolute inset-1 rotate-6 rounded-lg border border-accent/15 bg-surface" aria-hidden="true" />
-                  <div className="absolute inset-1 rounded-lg border border-edge bg-surface p-2 shadow-stripe-sm">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-accent-subtle text-accent">
-                      <FileText className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <p className="mt-1.5 text-xs font-bold text-heading">CV</p>
-                    <div className="mt-1.5 space-y-1" aria-hidden="true">
-                      <span className="block h-1 w-full rounded-full bg-surface-raised" />
-                      <span className="block h-1 w-4/5 rounded-full bg-surface-raised" />
-                      <span className="block h-1 w-3/5 rounded-full bg-surface-raised" />
-                    </div>
+                  <div className="absolute inset-1 flex flex-col items-center justify-center gap-1 rounded-lg border border-edge bg-surface shadow-stripe-sm">
+                    <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+                    <span className="rounded bg-accent-subtle px-1 text-[9px] font-bold leading-4 text-accent">CV</span>
                     <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-edge bg-surface text-success shadow-stripe-sm">
                       <Check className="h-3 w-3" aria-hidden="true" />
                     </span>
@@ -238,6 +248,11 @@ export default function AssistedApplicationOffer({
                 {paidLoading ? t('jobBoard.assisted.paidLoading') : t('jobBoard.assisted.paidCta')}
               </button>
               <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
+              {countdownDisclosureEnabled && countdownDisclosure && (
+                <p className="text-center text-xs leading-snug text-subtle" data-testid="assisted-application-countdown-disclosure">
+                  {countdownDisclosure}
+                </p>
+              )}
               <a
                 href={conciergeHref}
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-stripe border border-accent/20 bg-accent-subtle/35 px-3 py-1.5 text-center text-xs font-semibold leading-snug text-accent transition-colors hover:bg-accent-subtle/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
