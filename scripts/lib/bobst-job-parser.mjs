@@ -360,9 +360,9 @@ async function fetchJobListings(options = {}) {
     runtime = await runtimeFactory();
   } catch (err) {
     console.warn(
-      `   ⚠️ Bobst: could not load Playwright runtime (${err?.message || err}). Returning [].`,
+      `   ⚠️ Bobst: could not load Playwright runtime (${err?.message || err}).`,
     );
-    return [];
+    throw err;
   }
 
   const {
@@ -395,10 +395,10 @@ async function fetchJobListings(options = {}) {
       } catch {
         if (pageIdx === 1) {
           console.warn(
-            '   ⚠️ Bobst: Umantis rows never appeared — selectors may have changed. Returning [].',
+            '   ⚠️ Bobst: Umantis rows never appeared — selectors may have changed.',
           );
           await page.close().catch(() => undefined);
-          return [];
+          throw new Error('Bobst Umantis listing rows did not render on page 1; source snapshot is incomplete.');
         }
         // Rows never appeared — could be genuine end of pagination, or a
         // transient render/anti-bot hiccup indistinguishable from EOF here.
@@ -458,26 +458,26 @@ async function fetchJobListings(options = {}) {
     // fetch-failure-empty-ok: typed Playwright branches (anti-bot, navigation timeout, browser launch) are runner transients the pipeline does not soft-exit
     if (AntiBotBlockError && err instanceof AntiBotBlockError) {
       console.warn(
-        `   ⚠️ Bobst: anti-bot block (status=${err.status}, title=${JSON.stringify(err.title || '')}). Returning [].`,
+        `   ⚠️ Bobst: anti-bot block (status=${err.status}, title=${JSON.stringify(err.title || '')}).`,
       );
-      return [];
+      throw err;
     }
     if (NavigationTimeout && err instanceof NavigationTimeout) {
       console.warn(
-        `   ⚠️ Bobst: navigation timeout for ${err.url || UMANTIS_LISTING_URL}. Returning [].`,
+        `   ⚠️ Bobst: navigation timeout for ${err.url || UMANTIS_LISTING_URL}.`,
       );
-      return [];
+      throw err;
     }
     if (BrowserLaunchError && err instanceof BrowserLaunchError) {
       console.warn(
-        `   ⚠️ Bobst: browser launch failed (${err.message}). Returning [].`,
+        `   ⚠️ Bobst: browser launch failed (${err.message}).`,
       );
-      return [];
+      throw err;
     }
     console.warn(
-      `   ⚠️ Bobst: unexpected scraper error (${err?.message || err}). Returning [].`,
+      `   ⚠️ Bobst: unexpected scraper error (${err?.message || err}).`,
     );
-    return [];
+    throw err;
   } finally {
     if (browser) {
       await closeAll(browser);

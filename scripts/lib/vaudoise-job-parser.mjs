@@ -235,7 +235,8 @@ async function extractRows(page) {
 
 /**
  * Drive the Softgarden listing with Playwright and return raw rows.
- * Errors are degraded to `[]` so the larger crawler keeps moving.
+ * Transport, browser and selector failures propagate so an unread listing
+ * cannot masquerade as a successful empty source.
  *
  * @param {object} [options]
  * @param {() => Promise<unknown>} [options._runtime] Test seam.
@@ -249,9 +250,9 @@ async function fetchJobListings(options = {}) {
     runtime = await runtimeFactory();
   } catch (err) {
     console.warn(
-      `   ⚠️ Vaudoise: could not load Playwright runtime (${err?.message || err}). Returning [].`,
+      `   ⚠️ Vaudoise: could not load Playwright runtime (${err?.message || err}).`,
     );
-    return [];
+    throw err;
   }
 
   const {
@@ -276,9 +277,9 @@ async function fetchJobListings(options = {}) {
       await page.waitForSelector(ROW_SELECTOR, { timeout: 15_000 });
     } catch {
       console.warn(
-        '   ⚠️ Vaudoise: Softgarden rows never appeared — selectors may have changed. Returning [].',
+        '   ⚠️ Vaudoise: Softgarden rows never appeared — selectors may have changed.',
       );
-      return [];
+      throw new Error('Vaudoise Softgarden listing rows did not render; source snapshot is incomplete.');
     }
 
     const rows = await extractRows(page);
@@ -308,29 +309,28 @@ async function fetchJobListings(options = {}) {
     );
     return swissOnly;
   } catch (err) {
-    // fetch-failure-empty-ok: typed Playwright branches (anti-bot, navigation timeout, browser launch) are runner transients the pipeline does not soft-exit
     if (AntiBotBlockError && err instanceof AntiBotBlockError) {
       console.warn(
-        `   ⚠️ Vaudoise: anti-bot block (status=${err.status}, title=${JSON.stringify(err.title || '')}). Returning [].`,
+        `   ⚠️ Vaudoise: anti-bot block (status=${err.status}, title=${JSON.stringify(err.title || '')}).`,
       );
-      return [];
+      throw err;
     }
     if (NavigationTimeout && err instanceof NavigationTimeout) {
       console.warn(
-        `   ⚠️ Vaudoise: navigation timeout for ${err.url || SOFTGARDEN_LISTING_URL}. Returning [].`,
+        `   ⚠️ Vaudoise: navigation timeout for ${err.url || SOFTGARDEN_LISTING_URL}.`,
       );
-      return [];
+      throw err;
     }
     if (BrowserLaunchError && err instanceof BrowserLaunchError) {
       console.warn(
-        `   ⚠️ Vaudoise: browser launch failed (${err.message}). Returning [].`,
+        `   ⚠️ Vaudoise: browser launch failed (${err.message}).`,
       );
-      return [];
+      throw err;
     }
     console.warn(
-      `   ⚠️ Vaudoise: unexpected scraper error (${err?.message || err}). Returning [].`,
+      `   ⚠️ Vaudoise: unexpected scraper error (${err?.message || err}).`,
     );
-    return [];
+    throw err;
   } finally {
     if (browser) {
       await closeAll(browser);

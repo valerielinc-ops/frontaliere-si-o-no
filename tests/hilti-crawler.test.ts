@@ -1,15 +1,36 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+
+const runtimeMocks = vi.hoisted(() => ({
+  createBrowser: vi.fn(),
+  createPoliteContext: vi.fn(),
+  fetchWithRateLimit: vi.fn(),
+  closeAll: vi.fn(),
+}));
+
+vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => ({
+  ...runtimeMocks,
+  AntiBotBlockError: class AntiBotBlockError extends Error {},
+  NavigationTimeout: class NavigationTimeout extends Error {},
+}));
+
 import {
   HILTI_KEY,
   HILTI_COMPANY_NAME,
   isHiltiJob,
   isTrustedDomain,
+  fetchAllHiltiJobs,
   resolveHiltiListingGeography,
 } from '../scripts/lib/hilti-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 import { schemaJobLocationCandidates } from '../scripts/lib/prospector/location-evidence.mjs';
 
 describe('Hilti crawler parser', () => {
+  it('propagates browser setup failures instead of returning an empty feed', async () => {
+    runtimeMocks.createBrowser.mockRejectedValueOnce(new Error('Chromium unavailable'));
+
+    await expect(fetchAllHiltiJobs()).rejects.toThrow(/Chromium unavailable/);
+  });
+
   // ── Constants ──
   it('exports valid company key and name', () => {
     expect(HILTI_KEY).toBe('hilti');

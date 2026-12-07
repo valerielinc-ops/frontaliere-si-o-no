@@ -323,16 +323,15 @@ describe('Bobst crawler parser', () => {
       );
     });
 
-    it('returns [] when the row selector never appears on page 1 (selector drift)', async () => {
+    it('fails closed when the row selector never appears on page 1', async () => {
       const { runtime } = makeRuntime({ pages: [[]], rowsAppear: false });
-      const out = await __testables.fetchJobListings({
+      await expect(__testables.fetchJobListings({
         _runtime: async () => runtime,
         _sleepMs: 0,
-      });
-      expect(out).toEqual([]);
+      })).rejects.toThrow(/rows did not render on page 1/i);
     });
 
-    it('returns [] gracefully on AntiBotBlockError', async () => {
+    it('propagates AntiBotBlockError instead of turning it into an empty feed', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => ({})),
         createPoliteContext: vi.fn(async () => ({})),
@@ -344,15 +343,14 @@ describe('Bobst crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({
+      await expect(__testables.fetchJobListings({
         _runtime: async () => runtime,
         _sleepMs: 0,
-      });
-      expect(out).toEqual([]);
+      })).rejects.toBeInstanceOf(StubAntiBotBlockError);
       expect(runtime.closeAll).toHaveBeenCalled();
     });
 
-    it('returns [] gracefully on NavigationTimeout', async () => {
+    it('propagates NavigationTimeout instead of turning it into an empty feed', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => ({})),
         createPoliteContext: vi.fn(async () => ({})),
@@ -364,14 +362,13 @@ describe('Bobst crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({
+      await expect(__testables.fetchJobListings({
         _runtime: async () => runtime,
         _sleepMs: 0,
-      });
-      expect(out).toEqual([]);
+      })).rejects.toBeInstanceOf(StubNavigationTimeout);
     });
 
-    it('returns [] gracefully on BrowserLaunchError', async () => {
+    it('propagates BrowserLaunchError instead of turning it into an empty feed', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => {
           throw new StubBrowserLaunchError('chromium not installed');
@@ -383,11 +380,10 @@ describe('Bobst crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({
+      await expect(__testables.fetchJobListings({
         _runtime: async () => runtime,
         _sleepMs: 0,
-      });
-      expect(out).toEqual([]);
+      })).rejects.toBeInstanceOf(StubBrowserLaunchError);
     });
   });
 
@@ -469,13 +465,12 @@ describe('Bobst crawler parser', () => {
       expect(job.description.split(/\s+/)).toHaveLength(50);
     });
 
-    it('returns [] when the listing is empty', async () => {
+    it('fails closed when listing rows never render', async () => {
       const { runtime } = makeRuntime({ pages: [[]], rowsAppear: false });
-      const jobs = await fetchAllBobstJobs({
+      await expect(fetchAllBobstJobs({
         _runtime: async () => runtime,
         _sleepMs: 0,
-      });
-      expect(jobs).toEqual([]);
+      })).rejects.toThrow(/rows did not render on page 1/i);
     });
   });
 });

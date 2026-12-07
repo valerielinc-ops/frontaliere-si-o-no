@@ -210,11 +210,11 @@ async function fetchListingRows(context) {
   } catch (err) {
     if (err instanceof AntiBotBlockError) {
       console.warn(`⚠️ Hilti listing anti-bot block: ${err.message}`);
-      return [];
+      throw err;
     }
     if (err instanceof NavigationTimeout) {
       console.warn(`⚠️ Hilti listing navigation timeout: ${err.message}`);
-      return [];
+      throw err;
     }
     throw err;
   }
@@ -227,7 +227,7 @@ async function fetchListingRows(context) {
   } catch {
     console.warn('   Listing: no Hilti job cards rendered within timeout');
     await safeClose(page);
-    return [];
+    throw new Error('Hilti job cards did not render; source snapshot is incomplete.');
   }
 
   const rows = await page.evaluate(() => {
@@ -357,9 +357,8 @@ async function fetchJobListings() {
     }
     return listings;
   } catch (err) {
-    // fetch-failure-empty-ok: Playwright session catch that also covers browser launch, a runner transient the pipeline does not soft-exit
     console.warn(`⚠️ Hilti fetch failed: ${err?.message || err}`);
-    return [];
+    throw err;
   } finally {
     if (browser) await closeAll(browser);
   }

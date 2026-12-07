@@ -296,15 +296,14 @@ describe('Vaudoise Assurances crawler parser', () => {
       expect(out).toHaveLength(2);
     });
 
-    it('returns [] when row selector never appears (selector drift)', async () => {
+    it('fails closed when row selector never appears', async () => {
       const { runtime } = makeRuntime([], { rowsAppear: false });
-      const out = await __testables.fetchJobListings({
+      await expect(__testables.fetchJobListings({
         _runtime: async () => runtime,
-      });
-      expect(out).toEqual([]);
+      })).rejects.toThrow(/rows did not render/i);
     });
 
-    it('returns [] gracefully on AntiBotBlockError', async () => {
+    it('propagates AntiBotBlockError instead of turning it into an empty feed', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => ({})),
         createPoliteContext: vi.fn(async () => ({})),
@@ -316,12 +315,12 @@ describe('Vaudoise Assurances crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({ _runtime: async () => runtime });
-      expect(out).toEqual([]);
+      await expect(__testables.fetchJobListings({ _runtime: async () => runtime }))
+        .rejects.toBeInstanceOf(StubAntiBotBlockError);
       expect(runtime.closeAll).toHaveBeenCalled();
     });
 
-    it('returns [] gracefully on NavigationTimeout', async () => {
+    it('propagates NavigationTimeout instead of turning it into an empty feed', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => ({})),
         createPoliteContext: vi.fn(async () => ({})),
@@ -333,11 +332,11 @@ describe('Vaudoise Assurances crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({ _runtime: async () => runtime });
-      expect(out).toEqual([]);
+      await expect(__testables.fetchJobListings({ _runtime: async () => runtime }))
+        .rejects.toBeInstanceOf(StubNavigationTimeout);
     });
 
-    it('returns [] gracefully on BrowserLaunchError', async () => {
+    it('propagates BrowserLaunchError instead of turning it into an empty feed', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => {
           throw new StubBrowserLaunchError('chromium not installed');
@@ -349,8 +348,8 @@ describe('Vaudoise Assurances crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({ _runtime: async () => runtime });
-      expect(out).toEqual([]);
+      await expect(__testables.fetchJobListings({ _runtime: async () => runtime }))
+        .rejects.toBeInstanceOf(StubBrowserLaunchError);
     });
   });
 

@@ -31,7 +31,16 @@
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
-import { fetchHtml, slugify, stripHtml, normalizeSpace, stripScriptsAndStyles } from './crawler-template.mjs';
+import {
+  createCrawlerDetailSnapshotFailure,
+  fetchHtml,
+  isConnectionLevelFetchError,
+  slugify,
+  stripHtml,
+  normalizeSpace,
+  stripScriptsAndStyles,
+  WAF_IP_BLOCK_STATUS,
+} from './crawler-template.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
 import {
@@ -40,6 +49,7 @@ import {
   fetchWithRateLimit,
   closeAll,
   AntiBotBlockError,
+  BrowserLaunchError,
   NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
 import { isSuccessFactorsWidgetText, sanitizeSuccessFactorsField } from './successfactors-jobs2web-widget-guard.mjs';
@@ -72,6 +82,16 @@ const PER_DETAIL_DELAY_MS = 8000;
 const LISTING_WAIT_SELECTOR_MS = 20_000;
 const DETAIL_WAIT_SELECTOR_MS = 15_000;
 const MIN_DETAIL_DESCRIPTION_LEN = 200;
+
+function fetchOutcomeForError(err) {
+  if (err instanceof AntiBotBlockError || WAF_IP_BLOCK_STATUS.has(Number(err?.status))) {
+    return 'anti_bot_block';
+  }
+  if (err instanceof NavigationTimeout || isConnectionLevelFetchError(err)) {
+    return 'connection_error';
+  }
+  return null;
+}
 
 /* ── Date helper ──────────────────────────────────────────── */
 
@@ -482,11 +502,11 @@ async function fetchListingRows(context) {
   } catch (err) {
     if (err instanceof AntiBotBlockError) {
       console.warn(`⚠️ Heineken listing anti-bot block: ${err.message}`);
-      return [];
+      throw err;
     }
     if (err instanceof NavigationTimeout) {
       console.warn(`⚠️ Heineken listing navigation timeout: ${err.message}`);
-      return [];
+      throw err;
     }
     throw err;
   }
@@ -547,9 +567,8 @@ async function fetchListingRowsHttp() {
       },
     });
   } catch (err) {
-    // fetch-failure-empty-ok: HTTP fallback runs inside the Playwright session catch of fetchAllHeinekenChJobs, which would swallow a throw anyway
     console.warn(`⚠️ Heineken HTTP listing fallback failed: ${err?.message || err}`);
-    return [];
+    throw err;
   }
 
   const rows = [];
@@ -692,8 +711,11 @@ async function fetchDetailPage(context, url) {
 /**
  * Fetch all Heineken Switzerland jobs from the public careers portal.
  *
- * Returns an array of ParsedJob objects with source-locale (de) fields only.
- * Other locales are filled by the AI localization step.
+ * Returns source-locale (de) jobs, or an empty result with a classified fetch
+ * outcome when the source could not be observed. Other locales are filled by
+ * the AI localization step.
+ *
+ * @returns {Promise<Array<object>|{jobs: object[], fetchOutcome: string}>}
  */
 export async function fetchAllHeinekenChJobs() {
   console.log('🍺 Fetching Heineken Switzerland jobs via Playwright');
@@ -701,10 +723,24 @@ export async function fetchAllHeinekenChJobs() {
 
   let browser;
   try {
-    browser = await createBrowser({ userAgent: BROWSER_UA });
-    const context = await createPoliteContext(browser, { userAgent: BROWSER_UA });
+    let context;
+    try {
+      browser = await createBrowser({ userAgent: BROWSER_UA });
+      context = await createPoliteContext(browser, { userAgent: BROWSER_UA });
+    } catch (err) {
+      const fetchOutcome = fetchOutcomeForError(err)
+        || (err instanceof BrowserLaunchError ? 'connection_error' : null);
+      if (!fetchOutcome) throw err;
+      console.error(`❌ Heineken Switzerland browser setup failed before observing the source: ${err?.message || err}`);
+      return { jobs: [], fetchOutcome };
+    }
 
-    let rows = await fetchListingRows(context);
+    let rows = [];
+    try {
+      rows = await fetchListingRows(context);
+    } catch (err) {
+      console.warn(`⚠️ Heineken Playwright listing failed; trying HTTP fallback: ${err?.message || err}`);
+    }
     console.log(`  📋 Discovered ${rows.length} job links (Playwright)`);
 
     if (rows.length === 0) {
@@ -713,10 +749,18 @@ export async function fetchAllHeinekenChJobs() {
       // empty (see issue #655). The listing page is server-rendered HTML
       // and bypasses the challenge under a bare GET with a realistic Safari
       // UA — retry once via plain HTTP before giving up.
-      const httpRows = await fetchListingRowsHttp();
+      let httpRows;
+      try {
+        httpRows = await fetchListingRowsHttp();
+      } catch (err) {
+        const fetchOutcome = fetchOutcomeForError(err);
+        if (!fetchOutcome) throw err;
+        console.warn(`⚠️ Heineken listing was not observed after both fetch paths: ${err?.message || err}`);
+        return { jobs: [], fetchOutcome };
+      }
       if (httpRows.length === 0) {
         console.warn('⚠️ No Heineken Switzerland job links found on listing page (Playwright + HTTP fallback both empty).');
-        return [];
+        return { jobs: [], fetchOutcome: 'selector_miss' };
       }
       console.log(`  📋 Discovered ${httpRows.length} job links (HTTP fallback)`);
       rows = httpRows;
@@ -756,11 +800,17 @@ export async function fetchAllHeinekenChJobs() {
     }
 
     console.log(`\n📋 Total unique Heineken Switzerland jobs discovered: ${deduped.length}`);
+    if (skipped > 0) {
+      throw createCrawlerDetailSnapshotFailure(
+        `Heineken listing exposed ${rows.length} jobs but ${skipped} detail page(s) did not produce a publishable vacancy body.`,
+        rows.length,
+        skipped,
+      );
+    }
     return deduped;
   } catch (err) {
-    // fetch-failure-empty-ok: Playwright session catch that also covers browser launch, a runner transient the pipeline does not soft-exit
     console.error(`❌ Heineken Switzerland Playwright discovery failed: ${err?.message || err}`);
-    return [];
+    throw err;
   } finally {
     await closeAll(browser);
   }
