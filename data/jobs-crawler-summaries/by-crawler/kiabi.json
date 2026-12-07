@@ -1,7 +1,7 @@
 {
   "key": "kiabi",
   "label": "Kiabi Suisse",
-  "generatedAt": "2026-12-06T21:16:33.269Z",
+  "generatedAt": "2026-12-07T21:20:51.957Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,65 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 5892,
-  "avgDurationMs": 5892,
+  "durationMs": 4645,
+  "avgDurationMs": 4645,
   "durationHistory": [
-    5892
+    4645
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "kiabi-8372070d20fb",
-      "slug": "team-support-sales-advisor-call-contract-cdi-studente-part-time-h-f-nb-kiabi-suisse-fribourg",
-      "company": "Kiabi Suisse",
-      "companyKey": "kiabi",
-      "companyDomain": "kiabi.com",
-      "title": "Conseiller de Vente en Renfort d'Équipe – Contrat sur appel (CDI) (Étudiant(e) / Temps partiel) (H/F/NB) | KIABI Fribourg",
-      "location": "Fribourg",
-      "canton": "FR",
-      "url": "https://jobs.smartrecruiters.com/KIABI/744000153728909-conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f-nb-kiabi-fribourg?oga=true",
-      "source": "Kiabi Suisse Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-05T09:31:15.549Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "sales",
-      "contract": "temporary",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Retail / Abbigliamento",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06T11:00:48.528Z",
-      "postedDate": "2026-10-06T11:00:48.528Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/KIABI/744000153728909-conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f-nb-kiabi-fribourg?oga=true",
-      "jobReqId": "744000153728909",
-      "firstSeenAt": "2026-07-04T11:15:41.488Z",
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-04T09:31:15.549Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T22:07:49.310Z",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "kiabi-a8709a01c782",
@@ -87,7 +38,7 @@
       "url": "https://jobs.smartrecruiters.com/KIABI/744000162350620-directeur-magasin-h-f-nb-kiabi-aigle?oga=true",
       "source": "Kiabi Suisse Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:16:16.531Z",
+      "crawledAt": "2026-12-07T21:20:41.100Z",
       "addressLocality": "AIGLE",
       "addressRegion": "VD",
       "streetAddress": "AIGLE",
@@ -111,7 +62,7 @@
       "salaryMax": 306000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:16:16.531Z",
+      "validThrough": "2027-02-16T21:20:41.100Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -122,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kiabi",
-  "assembledAt": "2026-12-06T21:16:23.848Z",
-  "runId": "47702244392",
+  "assembledAt": "2026-12-07T21:20:45.294Z",
+  "runId": "47919988944",
   "jobs": [
     {
       "id": "kiabi-a8709a01c782",
@@ -34,7 +34,7 @@
       "url": "https://jobs.smartrecruiters.com/KIABI/744000162350620-directeur-magasin-h-f-nb-kiabi-aigle?oga=true",
       "source": "Kiabi Suisse Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:16:16.531Z",
+      "crawledAt": "2026-12-07T21:20:41.100Z",
       "addressLocality": "AIGLE",
       "addressRegion": "VD",
       "streetAddress": "AIGLE",
@@ -80,7 +80,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:16:16.531Z",
+      "validThrough": "2027-02-16T21:20:41.100Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1934,16 +1934,23 @@
     "slugByLocale": {
       "it": "lavoratore-sociale-lavoratore-sociale-integrierte-psychiatrie-winterthur-ipw-winterthur",
       "en": "social-worker-social-worker-integrierte-psychiatrie-winterthur-ipw-winterthur",
-      "de": "sozialarbeiterin-sozialarbeiter-ipw-winterthur",
+      "de": "sozialarbeiterin-sozialarbeiter-ipw-winterthur-73c319e3",
       "fr": "travailleurs-sociaux-integrierte-psychiatrie-winterthur-ipw-winterthur"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-06T09:15:43.726Z",
-    "previousSlugs": [
-      "sozialarbeiterin-sozialarbeiter-ipw-winterthur"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "sozialarbeiterin-sozialarbeiter-ipw-winterthur-73c319e3",
+        "sozialarbeiterin-sozialarbeiter-ipw-winterthur"
+      ],
+      "en": [
+        "sozialarbeiterin-sozialarbeiter-ipw-winterthur"
+      ],
+      "de": [
+        "sozialarbeiterin-sozialarbeiter-ipw-winterthur-73c319e3"
+      ],
+      "fr": [
         "sozialarbeiterin-sozialarbeiter-ipw-winterthur"
       ]
     },
@@ -1958,9 +1965,15 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "sozialarbeiterin-sozialarbeiter-ipw-winterthur": "ZH"
+        "sozialarbeiterin-sozialarbeiter-ipw-winterthur-73c319e3": "ZH"
+      },
+      "de": {
+        "sozialarbeiterin-sozialarbeiter-ipw-winterthur-73c319e3": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "sozialarbeiterin-sozialarbeiter-ipw-winterthur"
+    ]
   },
   {
     "slug": "medico-senior-medico-senior-integrierte-psychiatrie-winterthur-ipw-glattbrugg-6b477dd6b8",
@@ -1992,14 +2005,14 @@
     "previousSlugs": [
       "oberarztin-oberarzt-ipw-glattbrugg-637ccc37",
       "medico-senior-medico-senior-integrierte-psychiatrie-winterthur-ipw-glattbrugg-be19ffff",
-      "oberarztin-oberarzt-ipw-glattbrugg",
-      "medico-senior-medico-senior-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
-      "senior-physician-senior-physician-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
-      "medecin-superieur-medecin-superieur-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
       "oberarztin-oberarzt-ipw-glattbrugg-fbaf7270",
       "medico-senior-medico-senior-integrierte-psychiatrie-winterthur-ipw-glattbrugg-002151c2",
       "senior-physician-senior-physician-integrierte-psychiatrie-winterthur-ipw-glattbrugg-695da4f5",
-      "medecin-superieur-medecin-superieur-integrierte-psychiatrie-winterthur-ipw-glattbrugg-95ef7f08"
+      "medecin-superieur-medecin-superieur-integrierte-psychiatrie-winterthur-ipw-glattbrugg-95ef7f08",
+      "oberarztin-oberarzt-ipw-glattbrugg",
+      "medico-senior-medico-senior-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
+      "senior-physician-senior-physician-integrierte-psychiatrie-winterthur-ipw-glattbrugg",
+      "medecin-superieur-medecin-superieur-integrierte-psychiatrie-winterthur-ipw-glattbrugg"
     ],
     "previousSlugsByLocale": {
       "it": [

@@ -1,7 +1,7 @@
 {
   "key": "medbase",
   "label": "Medbase",
-  "generatedAt": "2026-12-06T21:18:36.849Z",
+  "generatedAt": "2026-12-07T21:34:01.114Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110",
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
   "workdayRateLimit": {
     "tenant": "https://medbase.wd502.myworkdayjobs.com/wday/cxs/medbase/Medbase_jobs",
     "firstRateLimitedAt": "2026-11-27T21:19:10.146Z",
-    "lastRateLimitedAt": "2026-12-06T21:18:36.864Z",
-    "consecutiveRuns": 7,
-    "nextAttemptAfter": "2026-12-07T21:18:36.864Z",
+    "lastRateLimitedAt": "2026-12-07T21:34:01.119Z",
+    "consecutiveRuns": 8,
+    "nextAttemptAfter": "2026-12-08T21:34:01.119Z",
     "outcome": "rate-limited"
   }
 }

@@ -8,9 +8,9 @@
     "html"
   ],
   "seedUrls": [
+    "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-industrie-consumer-m-w-d/53db7e13-9ae3-48b2-a224-a1fa2f79f526",
     "https://jobs.ems-group.com/offene-stellen/leiter-technik-m-w-d/d6aee723-c684-4b01-8f0b-9cb81160e2e8",
     "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-automobil-m-w-d/3e7b3b79-a587-4c14-8d86-8cc60ee541dc",
-    "https://jobs.ems-group.com/offene-stellen/event-kommunikationsmanager-m-w-d/902d7442-7823-495a-8548-7aa322777000",
     "https://jobs.ems-group.com/offene-stellen/leiter-produktionscontrolling-m-w-d/ae3f9c25-1a84-4b64-bc3a-56d5fa7cb5e9",
     "https://jobs.ems-group.com/offene-stellen/produktionscontroller-m-w-d/96401527-53ac-44e5-ad05-96e24faaad59",
     "https://jobs.ems-group.com/offene-stellen/sachbearbeiter-berufsbildung-mit-berufsbildnerfunktion-kv-m-w-d/548330ce-6362-43ee-a3d1-37b0c0888506",
@@ -20,15 +20,15 @@
     "https://jobs.ems-group.com/offene-stellen/produktentwickler-entwicklungschemiker-m-w-d-fuer-polyurethane-elastomere-oder-epoxy/91aef04e-b9ff-43ac-8c18-e1d595d959bb"
   ],
   "seedMetaByUrl": {
+    "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-industrie-consumer-m-w-d/53db7e13-9ae3-48b2-a224-a1fa2f79f526": {
+      "company": "EMS-Chemie AG",
+      "companyDomain": "ems-group.com"
+    },
     "https://jobs.ems-group.com/offene-stellen/leiter-technik-m-w-d/d6aee723-c684-4b01-8f0b-9cb81160e2e8": {
       "company": "EMS-Chemie AG",
       "companyDomain": "ems-group.com"
     },
     "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-automobil-m-w-d/3e7b3b79-a587-4c14-8d86-8cc60ee541dc": {
-      "company": "EMS-Chemie AG",
-      "companyDomain": "ems-group.com"
-    },
-    "https://jobs.ems-group.com/offene-stellen/event-kommunikationsmanager-m-w-d/902d7442-7823-495a-8548-7aa322777000": {
       "company": "EMS-Chemie AG",
       "companyDomain": "ems-group.com"
     },
@@ -62,5 +62,5 @@
     }
   },
   "notes": "Career-portal HTML crawler tied to EMS-Chemie/EFTEC Swiss sites, centered on the Domat/Ems (GR) company seat; not a national employer search.",
-  "updatedAt": "2026-12-06T21:23:07.557Z"
+  "updatedAt": "2026-12-07T21:22:39.230Z"
 }
