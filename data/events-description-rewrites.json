@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-07T20:28:35.931Z",
+  "generatedAt": "2026-12-07T21:37:13.454Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -22307,6 +22307,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T23:17:29.871Z"
+    },
+    "ge-agenda:residence-itentaschen-avenir-creatrice-melanie-iten-sera-presente-presenter-creations-realiser-direct::5519a8877f1ef863d010ceb24c1cbb653b220d1ca0a95416faa499e8d1077249": {
+      "id": "ge-agenda:residence-itentaschen-avenir-creatrice-melanie-iten-sera-presente-presenter-creations-realiser-direct",
+      "sourceDescriptionHash": "5519a8877f1ef863d010ceb24c1cbb653b220d1ca0a95416faa499e8d1077249",
+      "description": "Il Lab de l’Avenir a Ginevra ospita una residenza ITENTASCHEN. Mélanie Iten vi mostrerà le sue creazioni e ne curerà la realizzazione sul posto.",
+      "descriptionByLocale": {
+        "it": "Il Lab de l’Avenir a Ginevra ospita una residenza ITENTASCHEN. Mélanie Iten vi mostrerà le sue creazioni e ne curerà la realizzazione sul posto.",
+        "en": "The ITENTASCHEN residency is hosted at Lab de l’Avenir in Geneva. Mélanie Iten will show her creations there and make them on site.",
+        "de": "Im Lab de l’Avenir in Genf findet eine ITENTASCHEN-Residenz statt. Mélanie Iten zeigt dort ihre Kreationen und fertigt sie vor Ort an.",
+        "fr": "Une résidence ITENTASCHEN se tient au Lab de l’Avenir, à Genève. Mélanie Iten y exposera ses créations et en réalisera sur place."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T21:21:40.520Z"
     },
     "ge-agenda:rest::b33f5e16529baf6eb9ab5ba30713790b1dc1e329c4514430d5f3927aea8170ef": {
       "id": "ge-agenda:rest",
@@ -50448,6 +50462,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-16T07:44:42.929Z"
     },
+    "guidle:Aggpueg::f8b0745cfeb134cab17f1d6cb3e4f3053b9eeda9b8e4f8984c228d5b9a76ddd7": {
+      "id": "guidle:Aggpueg",
+      "sourceDescriptionHash": "f8b0745cfeb134cab17f1d6cb3e4f3053b9eeda9b8e4f8984c228d5b9a76ddd7",
+      "description": "Al centro c’è un concerto per bambini con musica e momenti di magia. Il programma comprende anche danza, canto e contributi teatrali con flauto e narrazione.",
+      "descriptionByLocale": {
+        "it": "Al centro c’è un concerto per bambini con musica e momenti di magia. Il programma comprende anche danza, canto e contributi teatrali con flauto e narrazione.",
+        "en": "The event centres on a children’s concert featuring music and magic. The programme also includes dance, singing, and theatrical contributions involving flute and storytelling.",
+        "de": "Im Mittelpunkt steht ein Kinderkonzert mit Musik und Zauberei. Zum Programm gehören außerdem Tanz, Gesang und theatralische Beiträge mit Flöte und Erzählung.",
+        "fr": "Cette rencontre propose un concert pour enfants autour de la musique et de la magie. La danse, le chant et des interventions théâtrales avec flûte et narration font également partie du programme."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T21:25:05.223Z"
+    },
     "guidle:AGGR7tq::a7646f09ff558880887ecf8e495f4562e53e12674c35545fc3786bf750e4a6fb": {
       "id": "guidle:AGGR7tq",
       "sourceDescriptionHash": "a7646f09ff558880887ecf8e495f4562e53e12674c35545fc3786bf750e4a6fb",
@@ -59282,6 +59310,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-29T14:18:18.391Z"
     },
+    "guidle:AL7m26Y::467d04d49a23afbe53354509f65c0c609fa6b794a61741c719ed91058f497d54": {
+      "id": "guidle:AL7m26Y",
+      "sourceDescriptionHash": "467d04d49a23afbe53354509f65c0c609fa6b794a61741c719ed91058f497d54",
+      "description": "La parabola mette il Minotauro al centro e affronta i temi dell’identità e del doppio. La narrazione evoca sogni legati al linguaggio, alla fraternità, all’amicizia, al benessere e all’amore.",
+      "descriptionByLocale": {
+        "it": "La parabola mette il Minotauro al centro e affronta i temi dell’identità e del doppio. La narrazione evoca sogni legati al linguaggio, alla fraternità, all’amicizia, al benessere e all’amore.",
+        "en": "A parable places the Minotaur at its center and considers identity and the idea of a double. It also evokes dreams connected with language, brotherhood, friendship, well-being and love.",
+        "de": "Die Parabel rückt den Minotaurus ins Zentrum und befasst sich mit Identität sowie dem Verhältnis zum eigenen Doppel. Sie greift zudem Traumvorstellungen zu Sprache, Brüderlichkeit, Freundschaft, Wohlbefinden und Liebe auf.",
+        "fr": "La parabole place le Minotaure au cœur du récit et aborde les thèmes de l’identité et du double. Elle évoque aussi des rêves liés au langage, à la fraternité, à l’amitié, au bien-être et à l’amour."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T21:28:25.431Z"
+    },
     "guidle:AL7MZkQ::b6d1a318a60cd73471cb43fea67355144c390a561ef39223eb264c3caab3f088": {
       "id": "guidle:AL7MZkQ",
       "sourceDescriptionHash": "b6d1a318a60cd73471cb43fea67355144c390a561ef39223eb264c3caab3f088",
@@ -66141,6 +66183,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T06:37:22.901Z"
+    },
+    "guidle:APyNh2J::4f84620838825dc6aaa9b978721bfd0c6c2d9b904728f992a13ddddd1af866ac": {
+      "id": "guidle:APyNh2J",
+      "sourceDescriptionHash": "4f84620838825dc6aaa9b978721bfd0c6c2d9b904728f992a13ddddd1af866ac",
+      "description": "Il laboratorio teatrale è rivolto ai bambini della scuola primaria e sviluppa una storia illustrata attraverso brevi scene. Il percorso include recitazione, improvvisazione e piccole coreografie, con una presentazione finale per le famiglie.",
+      "descriptionByLocale": {
+        "it": "Il laboratorio teatrale è rivolto ai bambini della scuola primaria e sviluppa una storia illustrata attraverso brevi scene. Il percorso include recitazione, improvvisazione e piccole coreografie, con una presentazione finale per le famiglie.",
+        "en": "This theatre workshop for primary-school children develops a picture-book story into a short stage piece through brief scenes. Participants explore acting, improvisation and simple choreography, and the workshop concludes with a performance for families.",
+        "de": "Der Theaterworkshop richtet sich an Grundschulkinder und entwickelt eine Bilderbuchgeschichte in kurzen Spielszenen zu einem kleinen Bühnenstück. Die Teilnehmenden üben Schauspiel, Improvisation und einfache Choreografien; zum Abschluss zeigen sie das Ergebnis ihren Familien.",
+        "fr": "Cet atelier de théâtre s’adresse aux enfants de l’école primaire et transforme une histoire illustrée en une courte pièce composée de petites scènes. Le programme associe jeu théâtral, improvisation et chorégraphies simples, puis se termine par une présentation aux familles."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T21:22:10.374Z"
     },
     "guidle:ApysSQn::33eec160d7e65d93e0e45c3bfb98e120fcc9f42abdecd90d16486a32e6901306": {
       "id": "guidle:ApysSQn",
@@ -168174,6 +168230,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T11:25:37.348Z"
     },
+    "myswitzerland:b25f7556666c4289b5370c845277e5b6::f683706f3e03e5e2618bfbcaad3aa568a93c34b33445fb0bcb310b1e5c283017": {
+      "id": "myswitzerland:b25f7556666c4289b5370c845277e5b6",
+      "sourceDescriptionHash": "f683706f3e03e5e2618bfbcaad3aa568a93c34b33445fb0bcb310b1e5c283017",
+      "description": "L’appuntamento riguarda le miniere di La Presta e il giacimento d’asfalto del Val-de-Travers. Il giacimento è stato sfruttato per un lungo periodo.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento riguarda le miniere di La Presta e il giacimento d’asfalto del Val-de-Travers. Il giacimento è stato sfruttato per un lungo periodo.",
+        "en": "The event concerns the La Presta mines and the asphalt deposit in Val-de-Travers. The deposit was worked over an extended period.",
+        "de": "Die Veranstaltung behandelt die Minen von La Presta und das Asphaltvorkommen im Val-de-Travers. Das Vorkommen wurde über einen langen Zeitraum abgebaut.",
+        "fr": "Le rendez-vous porte sur les mines de La Presta et le gisement d’asphalte du Val-de-Travers. Ce gisement a été exploité pendant une longue période."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T21:26:34.043Z"
+    },
     "myswitzerland:b26b0b58d10145358f9ba64f88e675d6::2e921c0b6acff685fb45c3026b2068ab899b75a23e81bfa7abff48de7d400d46": {
       "id": "myswitzerland:b26b0b58d10145358f9ba64f88e675d6",
       "sourceDescriptionHash": "2e921c0b6acff685fb45c3026b2068ab899b75a23e81bfa7abff48de7d400d46",
@@ -222944,15 +223014,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "ge-agenda:residence-itentaschen-avenir-creatrice-melanie-iten-sera-presente-presenter-creations-realiser-direct::5519a8877f1ef863d010ceb24c1cbb653b220d1ca0a95416faa499e8d1077249": {
-      "id": "ge-agenda:residence-itentaschen-avenir-creatrice-melanie-iten-sera-presente-presenter-creations-realiser-direct",
-      "sourceDescriptionHash": "5519a8877f1ef863d010ceb24c1cbb653b220d1ca0a95416faa499e8d1077249",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:21:00.722Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "ge-agenda:respirations-leman-chansons-1::4a7fc580660befa38a26a940d0af459cbe306921e0885cdfb74ba84c0c7bc206": {
       "id": "ge-agenda:respirations-leman-chansons-1",
       "sourceDescriptionHash": "4a7fc580660befa38a26a940d0af459cbe306921e0885cdfb74ba84c0c7bc206",
@@ -223226,9 +223287,9 @@
     "guidle:A31B3Bt::c6592b8365f00f1263b2a118c9405c08f82fca4273b7f54855a7ba93fbef0b57": {
       "id": "guidle:A31B3Bt",
       "sourceDescriptionHash": "c6592b8365f00f1263b2a118c9405c08f82fca4273b7f54855a7ba93fbef0b57",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:27:00.878Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:21:11.034Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223271,9 +223332,9 @@
     "guidle:A3NF3nL::63369ac6c3027b38ce53f3daa19437f27e8beac1795a3418c75a7ea891702111": {
       "id": "guidle:A3NF3nL",
       "sourceDescriptionHash": "63369ac6c3027b38ce53f3daa19437f27e8beac1795a3418c75a7ea891702111",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:38:29.245Z",
+      "code": "new-number",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:19:00.392Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223452,8 +223513,8 @@
       "id": "guidle:A6SvdVk",
       "sourceDescriptionHash": "9a0ee4e3412ba1dab87ad345f00b7dc13b8c94aa45b05b8b887b7e277ab81731",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:36:43.764Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:30:22.879Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223515,8 +223576,8 @@
       "id": "guidle:A7hTUjQ",
       "sourceDescriptionHash": "ddcdbe844b6bf4dc9b856cfdbe0e6584af8692f86882ab913a9145d33a3815b9",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:31:51.161Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:26:02.509Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -223731,8 +223792,8 @@
       "id": "guidle:ABa5egE",
       "sourceDescriptionHash": "784e95b1277fdbb4d3576f3df65cf9a096cbfff374f232956b182b48ef10f302",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:28:49.035Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:25:19.570Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224028,8 +224089,8 @@
       "id": "guidle:AE963nR",
       "sourceDescriptionHash": "ca0f040b00c4442b23a0dc3d305e092a07fdfcd53faabda8c7fe4d852696bb23",
       "code": "new-date-or-price",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:40:06.324Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:24:15.200Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224226,8 +224287,8 @@
       "id": "guidle:AG9bstX",
       "sourceDescriptionHash": "396dd7ecbd31fb98ad73447aa44ea60bec5947da5ca9f17b5dcce1dba81362ae",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:38:56.960Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:23:33.540Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224255,15 +224316,6 @@
       "code": "new-date-or-price",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-13T18:22:27.742Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:Aggpueg::f8b0745cfeb134cab17f1d6cb3e4f3053b9eeda9b8e4f8984c228d5b9a76ddd7": {
-      "id": "guidle:Aggpueg",
-      "sourceDescriptionHash": "f8b0745cfeb134cab17f1d6cb3e4f3053b9eeda9b8e4f8984c228d5b9a76ddd7",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:30:58.134Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224424,8 +224476,8 @@
       "id": "guidle:AHwGQcr",
       "sourceDescriptionHash": "22dedc18de1ce91661b938bc50980179cb5caa9680e29f1aa6cfa31b29583478",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:26:06.308Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:20:19.324Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224460,8 +224512,8 @@
       "id": "guidle:AihZefx",
       "sourceDescriptionHash": "9e69f68f1fbfcc3c52deaa07e14445a7f4777c3cd2ea220a5419dc175425ebfa",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:32:56.032Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:21:14.171Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -224714,15 +224766,6 @@
       "code": "new-name",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-15T21:20:39.138Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AL7m26Y::467d04d49a23afbe53354509f65c0c609fa6b794a61741c719ed91058f497d54": {
-      "id": "guidle:AL7m26Y",
-      "sourceDescriptionHash": "467d04d49a23afbe53354509f65c0c609fa6b794a61741c719ed91058f497d54",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:32:06.464Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225036,8 +225079,8 @@
       "id": "guidle:AnJ4Wgn",
       "sourceDescriptionHash": "2918935740cd9401f0ff5de102162901ec4f9ef99a617fd6cbe7e6aa08774c65",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:35:39.971Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:29:26.615Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225063,8 +225106,8 @@
       "id": "guidle:ANpWhkD",
       "sourceDescriptionHash": "6b50c81d4d881bfef06294a099e95dcf04085377b9ac186ec1a5635e4f4d65ee",
       "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:31:15.064Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:31:12.387Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225227,15 +225270,6 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-10-10T14:29:18.717Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:APyNh2J::4f84620838825dc6aaa9b978721bfd0c6c2d9b904728f992a13ddddd1af866ac": {
-      "id": "guidle:APyNh2J",
-      "sourceDescriptionHash": "4f84620838825dc6aaa9b978721bfd0c6c2d9b904728f992a13ddddd1af866ac",
-      "code": "new-number",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:27:10.970Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225720,8 +225754,8 @@
       "id": "guidle:AU2grhb",
       "sourceDescriptionHash": "e4661ccb76dc5ec79a66ae1954deab814ca06dd887162ac1581032f75a2ed249",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:42:19.199Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:27:14.190Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225738,8 +225772,8 @@
       "id": "guidle:Audf39S",
       "sourceDescriptionHash": "bbb6ceba0744777773d2efb1f0d779ea170f4ddd06ae6d3ad8c9a54efd0cc065",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:33:13.792Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:19:40.239Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226404,8 +226438,8 @@
       "id": "guidle:AZKhVwS",
       "sourceDescriptionHash": "aefe00b374d0d9590afcbaa65716ee9d7298711b700dbfb0098c7677e8787eb6",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:34:34.474Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:19:42.502Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -229217,15 +229251,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "myswitzerland:b25f7556666c4289b5370c845277e5b6::f683706f3e03e5e2618bfbcaad3aa568a93c34b33445fb0bcb310b1e5c283017": {
-      "id": "myswitzerland:b25f7556666c4289b5370c845277e5b6",
-      "sourceDescriptionHash": "f683706f3e03e5e2618bfbcaad3aa568a93c34b33445fb0bcb310b1e5c283017",
-      "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:21:03.920Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "myswitzerland:b2689b7df4ac46758e6ee9b4727abb5b::c88fb58574ff6ccf985bbbbb6d10ce4277d43a2ef12a8202d52cd74654a6e916": {
       "id": "myswitzerland:b2689b7df4ac46758e6ee9b4727abb5b",
       "sourceDescriptionHash": "c88fb58574ff6ccf985bbbbb6d10ce4277d43a2ef12a8202d52cd74654a6e916",
@@ -229239,8 +229264,8 @@
       "id": "myswitzerland:b27b54c208c041339aaa4c7b7734acd7",
       "sourceDescriptionHash": "4fb16a4ef60faef835404bd54d00a2508d71b741f2bf2ce7b439abe30717cbf8",
       "code": "new-name",
-      "rejectedRuns": 1,
-      "lastAttemptAt": "2026-12-07T19:38:40.525Z",
+      "rejectedRuns": 2,
+      "lastAttemptAt": "2026-12-07T21:32:18.062Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
