@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-07T17:11:19.428Z",
+  "updatedAt": "2026-12-07T17:12:20.306Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -4723,12 +4723,12 @@
     },
     "4b": {
       "key": "4b",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-23T04:06:00.229Z",
-      "updatedAt": "2026-12-07T13:45:30.713Z",
+      "updatedAt": "2026-12-07T17:12:20.206Z",
       "name": "4B AG",
       "city": "",
       "zip": "",
@@ -5022,7 +5022,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "21205",
-      "promotionBranch": "prospector/promote-2026-12-06"
+      "promotionBranch": "prospector/promote-2026-12-06",
+      "promotedAt": "2026-12-06T23:11:21Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "4b@hochdorf": {
       "key": "4b@hochdorf",
@@ -358062,12 +358068,12 @@
     },
     "climeco@bern": {
       "key": "climeco@bern",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-22T08:45:15.483Z",
-      "updatedAt": "2026-12-06T15:27:07.973Z",
+      "updatedAt": "2026-12-07T17:12:20.206Z",
       "name": "Climeco AG",
       "city": "Bern",
       "zip": "3006",
@@ -358458,7 +358464,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "21205",
-      "promotionBranch": "prospector/promote-2026-12-06"
+      "promotionBranch": "prospector/promote-2026-12-06",
+      "promotedAt": "2026-12-06T23:11:21Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "clindailes.ch": {
       "key": "clindailes.ch",
@@ -391136,12 +391148,12 @@
     },
     "corealis-consulting@zurich": {
       "key": "corealis-consulting@zurich",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:31:50.699Z",
-      "updatedAt": "2026-12-06T15:27:07.973Z",
+      "updatedAt": "2026-12-07T17:12:20.207Z",
       "name": "Corealis Consulting AG",
       "city": "Zürich",
       "zip": "8005",
@@ -391523,7 +391535,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "21205",
-      "promotionBranch": "prospector/promote-2026-12-06"
+      "promotionBranch": "prospector/promote-2026-12-06",
+      "promotedAt": "2026-12-06T23:11:21Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "coredump.ch": {
       "key": "coredump.ch",
@@ -459588,12 +459606,12 @@
     },
     "ducksch-anliker@zurich": {
       "key": "ducksch-anliker@zurich",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-15T05:23:35.064Z",
-      "updatedAt": "2026-12-06T15:26:37.182Z",
+      "updatedAt": "2026-12-07T17:12:20.207Z",
       "name": "Ducksch Anliker AG",
       "city": "Zürich",
       "zip": "8048",
@@ -459893,11 +459911,11 @@
       "promotionPr": "20571",
       "promotionBranch": "prospector/promote-2026-11-28",
       "promotedAt": "2026-12-06T14:18:46Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-06T21:38:28.926Z",
+      "firstCrawlerJobCount": 1
     },
     "ducommerce.ch": {
       "key": "ducommerce.ch",
@@ -838188,12 +838206,12 @@
     },
     "jensen@rumlang": {
       "key": "jensen@rumlang",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-07T08:32:27.081Z",
-      "updatedAt": "2026-12-06T15:26:37.183Z",
+      "updatedAt": "2026-12-07T17:12:20.207Z",
       "name": "Jensen AG",
       "city": "Rümlang",
       "zip": "8153",
@@ -838491,11 +838509,11 @@
       "promotionPr": "20571",
       "promotionBranch": "prospector/promote-2026-11-28",
       "promotedAt": "2026-12-06T14:18:46Z",
-      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputStatus": "published",
       "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0
+      "firstCrawlerOutputAt": "2026-12-06T21:16:11.572Z",
+      "firstCrawlerJobCount": 1
     },
     "jenzer-partner.ch": {
       "key": "jenzer-partner.ch",
@@ -844064,12 +844082,12 @@
     },
     "jobmatch-pro@blonay": {
       "key": "jobmatch-pro@blonay",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:30:49.600Z",
-      "updatedAt": "2026-12-06T15:27:07.973Z",
+      "updatedAt": "2026-12-07T17:12:20.207Z",
       "name": "JobMatch Pro Sàrl",
       "city": "Blonay",
       "zip": "1807",
@@ -845487,7 +845505,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "21205",
-      "promotionBranch": "prospector/promote-2026-12-06"
+      "promotionBranch": "prospector/promote-2026-12-06",
+      "promotedAt": "2026-12-06T23:11:21Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "jobpoint@zurich": {
       "key": "jobpoint@zurich",
@@ -2151375,12 +2151399,12 @@
     },
     "verein-berner-tagesschulen": {
       "key": "verein-berner-tagesschulen",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-11-04T11:05:55.894Z",
-      "updatedAt": "2026-12-06T15:27:07.973Z",
+      "updatedAt": "2026-12-07T17:12:20.207Z",
       "name": "Verein Berner Tagesschulen",
       "secoEmployerName": "Verein Berner Tagesschulen",
       "secoEmployerClassification": "direct",
@@ -2151756,7 +2151780,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "21205",
-      "promotionBranch": "prospector/promote-2026-12-06"
+      "promotionBranch": "prospector/promote-2026-12-06",
+      "promotedAt": "2026-12-06T23:11:21Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "montessori-kinderhaus-lorraine": {
       "key": "montessori-kinderhaus-lorraine",
