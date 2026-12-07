@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-adelheid",
-  "assembledAt": "2026-12-06T21:32:32.875Z",
-  "runId": "47702805767",
+  "assembledAt": "2026-12-07T21:33:36.738Z",
+  "runId": "47921040233",
   "jobs": [
     {
       "id": "klinik-adelheid-0a2f0e21b5e4",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "psicologo-60-80-klinik-adelheid-unterageri",
         "en": "psychologist-60-80-klinik-adelheid-unterageri",
-        "de": "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri",
+        "de": "psychologin-psychologe-60-80-klinik-adelheid-unterageri",
         "fr": "psychologue-60-80-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/psychologin-psychologe/3qeph7itpvzn4tvfnjtppqymb4hx2tegof7nnf2nbrssrzh3gwr6etxt6p1yt8pc",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:27.717Z",
+      "crawledAt": "2026-12-07T21:33:06.068Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -54,24 +54,23 @@
       "applyUrl": "https://link.ostendis.com/publication/psychologin-psychologe/3qeph7itpvzn4tvfnjtppqymb4hx2tegof7nnf2nbrssrzh3gwr6etxt6p1yt8pc",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "psychologin-psychologe-60-80-klinik-adelheid-unterageri"
-        ],
         "it": [
           "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
         ],
         "en": [
           "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
         ],
+        "de": [
+          "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
+        ],
         "fr": [
           "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
         ]
       },
-      "previousSlugs": [
-        "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri",
-        "psychologin-psychologe-60-80-klinik-adelheid-unterageri"
-      ],
       "firstSeenAt": "2026-11-06T21:43:54.847Z",
       "salaryMin": 69200,
       "salaryMax": 96400,
@@ -87,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T21:32:27.717Z",
+      "validThrough": "2027-02-04T21:33:06.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -96,7 +95,7 @@
       "slugByLocale": {
         "it": "civilista-nel-settore-delle-cure-e-della-terapia-klinik-adelheid-unterageri",
         "en": "civil-service-providers-in-the-field-of-care-and-therapy-klinik-adelheid-unterageri",
-        "de": "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
+        "de": "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri",
         "fr": "fournisseurs-de-services-publics-dans-le-domaine-des-soins-et-de-la-therapie-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -122,7 +121,7 @@
       "url": "https://link.ostendis.com/publication/zivildienstleistende-im-pflege-und-therapiebereich/jm63m0vcmwbitrcjb33ytlskdqycc5ufynqoslx4ap63xdecec4yllgjosqbpcg4",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:26.684Z",
+      "crawledAt": "2026-12-07T21:33:05.675Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -142,10 +141,12 @@
       "applyUrl": "https://link.ostendis.com/publication/zivildienstleistende-im-pflege-und-therapiebereich/jm63m0vcmwbitrcjb33ytlskdqycc5ufynqoslx4ap63xdecec4yllgjosqbpcg4",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
+        "zivildienstleistende-im-pflege-e-therapiebereich-klinik-adelheid-unterageri",
+        "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
-        ],
         "it": [
           "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
           "zivildienstleistende-im-pflege-e-therapiebereich-klinik-adelheid-unterageri"
@@ -153,15 +154,13 @@
         "en": [
           "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
         ],
+        "de": [
+          "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri"
+        ],
         "fr": [
           "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
         ]
       },
-      "previousSlugs": [
-        "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
-        "zivildienstleistende-im-pflege-e-therapiebereich-klinik-adelheid-unterageri",
-        "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
-      ],
       "firstSeenAt": "2026-05-19T13:03:35.349Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -177,7 +176,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:32:26.684Z",
+      "validThrough": "2027-01-06T21:33:05.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -186,7 +185,7 @@
       "slugByLocale": {
         "it": "studiare-per-dipl-professionista-hf-klinik-adelheid-unterageri",
         "en": "studying-for-dipl-care-professional-hf-klinik-adelheid-unterageri",
-        "de": "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri",
+        "de": "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri",
         "fr": "etudier-pour-dipl-soins-professionnels-hf-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -212,7 +211,7 @@
       "url": "https://link.ostendis.com/publication/studium-zur-dipl-pflegefachperson-hf/poughkmwxvwzwqyhtvp22jfs7llu3emjn9qmdiw2ybz78ydv667fohq4jmmfzchh",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:25.746Z",
+      "crawledAt": "2026-12-07T21:33:05.251Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -232,10 +231,11 @@
       "applyUrl": "https://link.ostendis.com/publication/studium-zur-dipl-pflegefachperson-hf/poughkmwxvwzwqyhtvp22jfs7llu3emjn9qmdiw2ybz78ydv667fohq4jmmfzchh",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri",
+        "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri"
-        ],
         "it": [
           "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri",
           "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri"
@@ -243,14 +243,13 @@
         "en": [
           "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri"
         ],
+        "de": [
+          "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri"
+        ],
         "fr": [
           "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri"
         ]
       },
-      "previousSlugs": [
-        "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unteraegeri",
-        "studium-zur-dipl-pflegefachperson-hf-klinik-adelheid-unterageri"
-      ],
       "firstSeenAt": "2026-05-19T13:03:34.916Z",
       "salaryMin": 86500,
       "salaryMax": 120500,
@@ -266,7 +265,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:32:25.746Z",
+      "validThrough": "2027-01-06T21:33:05.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +274,7 @@
       "slugByLocale": {
         "it": "segretario-medico-capo-80-100-klinik-adelheid-unterageri",
         "en": "chief-medical-secretary-80-100-klinik-adelheid-unterageri",
-        "de": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
+        "de": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri",
         "fr": "secretaire-medical-principal-80-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -300,7 +299,7 @@
       "url": "https://link.ostendis.com/publication/chefarztsekretaerin-chefarztsekretaer/r3dfzwc08fityixtj0prdyzkqusll64qx12zlp7sr0lvdqqo3bdqeddr6psx2672",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:24.622Z",
+      "crawledAt": "2026-12-07T21:33:04.858Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -320,10 +319,11 @@
       "applyUrl": "https://link.ostendis.com/publication/chefarztsekretaerin-chefarztsekretaer/r3dfzwc08fityixtj0prdyzkqusll64qx12zlp7sr0lvdqqo3bdqeddr6psx2672",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
+        "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
-        ],
         "it": [
           "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
           "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
@@ -331,14 +331,13 @@
         "en": [
           "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
         ],
+        "de": [
+          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri"
+        ],
         "fr": [
           "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
         ]
       },
-      "previousSlugs": [
-        "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
-        "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
-      ],
       "firstSeenAt": "2026-12-02T15:00:54.895Z",
       "salaryMin": 117000,
       "salaryMax": 163000,
@@ -354,7 +353,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:32:24.622Z",
+      "validThrough": "2027-01-06T21:33:04.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -363,7 +362,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-100-con-specializzazione-in-pmr-klinik-adelheid-unterageri",
         "en": "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri",
-        "de": "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
+        "de": "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri",
         "fr": "medecin-en-chef-medecin-en-chef-100-avec-specialiste-pmr-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -389,7 +388,7 @@
       "url": "https://link.ostendis.com/publication/leitende-aerztin-leitender-arzt-mit-facharzt-pmr/yw4oorzoto351bbx3ik0tjo643cp3bv620nw5bdeny5asre2y7skprxbybue8kld",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:23.635Z",
+      "crawledAt": "2026-12-07T21:33:04.466Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -409,11 +408,16 @@
       "applyUrl": "https://link.ostendis.com/publication/leitende-aerztin-leitender-arzt-mit-facharzt-pmr/yw4oorzoto351bbx3ik0tjo643cp3bv620nw5bdeny5asre2y7skprxbybue8kld",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
+        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-315faf14",
+        "medecin-en-chef-medecin-en-chef-100-avec-pmr-specialiste-klinik-adelheid-unterageri",
+        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-f73ede90",
+        "medica-dirigente-medico-dirigente-100-con-specializzazione-in-pmr-klinik-adelheid-unterageri-47b9f458",
+        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-52e3498c",
+        "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri-7c5e42c8"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-315faf14",
-          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri"
-        ],
         "it": [
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-315faf14",
@@ -426,21 +430,15 @@
         "en": [
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri"
         ],
+        "de": [
+          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-315faf14",
+          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri"
+        ],
         "fr": [
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
           "medecin-en-chef-medecin-en-chef-100-avec-pmr-specialiste-klinik-adelheid-unterageri"
         ]
       },
-      "previousSlugs": [
-        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
-        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-315faf14",
-        "medecin-en-chef-medecin-en-chef-100-avec-pmr-specialiste-klinik-adelheid-unterageri",
-        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-f73ede90",
-        "medica-dirigente-medico-dirigente-100-con-specializzazione-in-pmr-klinik-adelheid-unterageri-47b9f458",
-        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-52e3498c",
-        "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri-7c5e42c8",
-        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri"
-      ],
       "firstSeenAt": "2026-11-06T09:37:06.834Z",
       "salaryMin": 117000,
       "salaryMax": 163000,
@@ -456,7 +454,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:32:23.635Z",
+      "validThrough": "2027-01-26T21:33:04.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +463,7 @@
       "slugByLocale": {
         "it": "sous-chef-100-klinik-adelheid-unterageri",
         "en": "sous-chef-100-klinik-adelheid-unterageri",
-        "de": "sous-chef-in-100-klinik-adelheid-unteraegeri",
+        "de": "sous-chef-in-100-klinik-adelheid-unterageri",
         "fr": "sous-chef-cheffe-a-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -491,7 +489,7 @@
       "url": "https://link.ostendis.com/publication/sous-chef-in/vsy1chyvd2lm0iwm35y4zisux53spisc40g3x2v0dwz7dqw0toz4mwofcvzt0jb3",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:22.591Z",
+      "crawledAt": "2026-12-07T21:33:04.065Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -511,11 +509,18 @@
       "applyUrl": "https://link.ostendis.com/publication/sous-chef-in/vsy1chyvd2lm0iwm35y4zisux53spisc40g3x2v0dwz7dqw0toz4mwofcvzt0jb3",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sous-chef-in-100-klinik-adelheid-unteraegeri",
+        "sous-chef-in-100-klinik-adelheid-unteraegeri-1c68b85e",
+        "sous-chef-ne-100-klinik-adelheid-unterageri",
+        "sous-chef-in-100-klinik-adelheid-unteraegeri-2c5d905a",
+        "sous-chef-in-100-klinik-adelheid-unteraegeri-9f463fd2",
+        "sous-chef-in-100-klinik-adelheid-unteraegeri-6cb6597f",
+        "sous-chef-in-100-klinik-adelheid-unteraegeri-f8cc3579",
+        "sous-chef-in-100-klinik-adelheid-unteraegeri-8de2759f",
+        "sous-chef-100-klinik-adelheid-unterageri-c0286d75"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "sous-chef-in-100-klinik-adelheid-unteraegeri-1c68b85e",
-          "sous-chef-in-100-klinik-adelheid-unterageri"
-        ],
         "it": [
           "sous-chef-in-100-klinik-adelheid-unteraegeri",
           "sous-chef-in-100-klinik-adelheid-unteraegeri-1c68b85e",
@@ -530,23 +535,15 @@
         "en": [
           "sous-chef-in-100-klinik-adelheid-unteraegeri"
         ],
+        "de": [
+          "sous-chef-in-100-klinik-adelheid-unteraegeri-1c68b85e",
+          "sous-chef-in-100-klinik-adelheid-unteraegeri"
+        ],
         "fr": [
           "sous-chef-in-100-klinik-adelheid-unteraegeri",
           "sous-chef-ne-100-klinik-adelheid-unterageri"
         ]
       },
-      "previousSlugs": [
-        "sous-chef-in-100-klinik-adelheid-unteraegeri",
-        "sous-chef-in-100-klinik-adelheid-unteraegeri-1c68b85e",
-        "sous-chef-ne-100-klinik-adelheid-unterageri",
-        "sous-chef-in-100-klinik-adelheid-unteraegeri-2c5d905a",
-        "sous-chef-in-100-klinik-adelheid-unteraegeri-9f463fd2",
-        "sous-chef-in-100-klinik-adelheid-unteraegeri-6cb6597f",
-        "sous-chef-in-100-klinik-adelheid-unteraegeri-f8cc3579",
-        "sous-chef-in-100-klinik-adelheid-unteraegeri-8de2759f",
-        "sous-chef-100-klinik-adelheid-unterageri-c0286d75",
-        "sous-chef-in-100-klinik-adelheid-unterageri"
-      ],
       "firstSeenAt": "2026-11-06T09:37:06.437Z",
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -562,7 +559,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:32:22.591Z",
+      "validThrough": "2027-01-25T21:33:04.065Z",
       "validThroughSource": "last-observed-window"
     }
   ]
