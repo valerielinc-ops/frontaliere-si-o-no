@@ -2,12 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "adeguati-assetti-imprese-ticino-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/adeguati-assetti-imprese-ticino-2026/",
-      "ts": "2026-05-07T19:43:27.470Z",
-      "seed": true
-    },
-    {
       "id": "accuse-svizzera-italia-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/accuse-svizzera-italia-2026/",
       "ts": "2026-05-07T19:55:24.617Z",
@@ -6671,6 +6665,23 @@
       "copyAngleIntent": "both",
       "copyHook": "Redditi esteri e doppia tassazione: un passaggio da verificare nella guida.",
       "copyCta": "Leggi l’approfondimento."
+    },
+    {
+      "id": "voto-glarona-democrazia-diretta",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/voto-glarona-democrazia-diretta/",
+      "ts": "2026-12-07T00:24:50.811Z",
+      "fbPostId": "951226518080080_122133381345272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "4ebae0a661472ede",
+      "copyTemplateId": "fb-article-context",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di trarre conclusioni.",
+      "copyCta": "Approfondisci il tema."
     }
   ]
 }
