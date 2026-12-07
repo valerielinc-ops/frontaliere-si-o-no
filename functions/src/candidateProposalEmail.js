@@ -75,8 +75,9 @@ export async function sendCandidateProposalEmail({
   };
   const locale = await db.runTransaction(async tx => {
     const profile = await readEligible(tx);
+    const lastClaim = profile?.proposalEmailLastClaim;
     if (!profile || profile.currentApplicationProposal?.proposalId !== proposal.proposalId
-      || profile.proposalEmailLastClaim?.dayKey >= dayKey
+      || lastClaim?.dayKey > dayKey || (lastClaim?.dayKey === dayKey && lastClaim.status !== 'failed')
       || profile.emailedApplicationProposals?.[proposal.proposalId]) return null;
     const saved = Object.values(profile.emailedApplicationProposals || {})
       .filter(entry => entry.verifiedAt > now() - 30 * 86_400_000)
@@ -84,7 +85,7 @@ export async function sendCandidateProposalEmail({
     tx.update(profileRef, {
       'proposalEmail.unsubscribeHash': unsubscribeHash,
       'proposalEmail.unsubscribeHashes': [...(profile.proposalEmail.unsubscribeHashes || []).slice(-89), unsubscribeHash],
-      proposalEmailLastClaim: { dayKey, status: 'claimed', proposalId: proposal.proposalId },
+      proposalEmailLastClaim: { dayKey, status: 'claimed', proposalId: proposal.proposalId, attempt: unsubscribeHash },
       emailedApplicationProposals: { ...Object.fromEntries(saved.map(entry => [entry.proposalId, entry])),
         [proposal.proposalId]: proposal },
     });
@@ -104,6 +105,8 @@ export async function sendCandidateProposalEmail({
   let status = 'failed';
   try {
     await configure();
+    // An exception after calling the cascade is an unknown delivery outcome.
+    status = 'ambiguous';
     const result = await send([{
       recipient: { email },
       payload: {
@@ -124,14 +127,21 @@ export async function sendCandidateProposalEmail({
         });
       },
     });
-    status = result.sent.length || result.accepted?.length ? 'sent' : result.ambiguous?.length ? 'ambiguous' : 'failed';
+    if (result.sent.length || result.accepted?.length) status = 'sent';
+    else if (!result.ambiguous?.length && Array.isArray(result.failed)
+      && result.failed.length && !result.failed.some(failure => failure.ambiguousDelivery)) status = 'failed';
   } finally {
     await db.runTransaction(async tx => {
       const snapshot = await tx.get(profileRef);
       const claim = snapshot.data()?.proposalEmailLastClaim;
-      if (claim?.dayKey === dayKey && claim.proposalId === proposal.proposalId) {
-        tx.update(profileRef, { 'proposalEmailLastClaim.status': status });
+      if (claim?.attempt !== unsubscribeHash || claim.status !== 'claimed') return;
+      const patch = { 'proposalEmailLastClaim.status': status };
+      if (status === 'failed') {
+        const saved = { ...snapshot.data().emailedApplicationProposals };
+        delete saved[proposal.proposalId];
+        patch.emailedApplicationProposals = saved;
       }
+      tx.update(profileRef, patch);
     });
   }
   return status === 'sent';

@@ -53,9 +53,15 @@ it('reserves one send per local day, honors global suppression and supports one-
   expect(await sendCandidateProposalEmail(input)).toBe(false);
   delete records['newsletter_subscribers/' + email];
 
-  expect(await Promise.all([sendCandidateProposalEmail(input), sendCandidateProposalEmail(input)])).toEqual([true, false]);
-  expect(send).toHaveBeenCalledTimes(1);
-  const [items] = send.mock.calls[0];
+  send.mockImplementationOnce(async () => ({ sent: [], failed: [{}] }));
+  expect(await sendCandidateProposalEmail(input)).toBe(false);
+  expect(profile.proposalEmailLastClaim.status).toBe('failed');
+  expect(profile.emailedApplicationProposals[proposal.proposalId]).toBeUndefined();
+  const retryAt = scheduledAt + 86_400_000;
+  const retry = { ...input, scheduledAt: retryAt, now: () => retryAt };
+  expect(await Promise.all([sendCandidateProposalEmail(retry), sendCandidateProposalEmail(retry)])).toEqual([true, false]);
+  expect(send).toHaveBeenCalledTimes(2);
+  const [items] = send.mock.calls[1];
   const headers = items[0].payload.headers;
   const link = new URL(headers['List-Unsubscribe'].slice(1, -1));
   expect(link.href).not.toContain(email);
