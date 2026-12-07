@@ -1060,6 +1060,21 @@
       },
       "subscribedWithoutCreatedAt": 0,
       "findings": []
+    },
+    {
+      "date": "2026-12-07",
+      "windowHours": 24,
+      "subscribersCreated": 113,
+      "authSubscribers": 83,
+      "accountsTotal": 115,
+      "accountsExcluded": 0,
+      "accountClasses": {
+        "subscribed": 113,
+        "stub": 0,
+        "missing": 2
+      },
+      "subscribedWithoutCreatedAt": 0,
+      "findings": []
     }
   ]
 }
