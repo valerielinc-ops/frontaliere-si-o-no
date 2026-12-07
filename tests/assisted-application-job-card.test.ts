@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enrichAssistedApplicationOrder } from '../functions/src/assistedApplicationJobCard.js';
+import { enrichAssistedApplicationOrder, readAssistedJobListingPath } from '../functions/src/assistedApplicationJobCard.js';
 import { buildConciergeNewJobsEmail } from '../functions/src/applicationConciergeLifecycleEmails.js';
 import { buildCustomerEmail } from '../functions/src/assistedApplicationNotifications.js';
 import { buildAlertEmail } from '../scripts/send-job-alerts.mjs';
@@ -9,6 +9,18 @@ function cardMarkup(html: string) {
 }
 
 describe('assisted application email card metadata', () => {
+  it('reads the localized path only from public detail that identifies the requested job', async () => {
+    const path = '/cerca-lavoro-vaud/application-manager/';
+    const url = 'https://jobs.example.test/application-manager/';
+    const detail = (jobId: string) => async () => ({
+      ok: true, json: async () => ({ url, publicListing: { jobId, paths: { it: path } } }),
+    }) as Response;
+    await expect(readAssistedJobListingPath('job-1', 'it', url, detail('job-1'))).resolves.toBe(path);
+    await expect(readAssistedJobListingPath('job-1', 'it', url, detail('job-2'))).resolves.toBeNull();
+    await expect(readAssistedJobListingPath('job-1', 'it', 'https://jobs.example.test/another/', detail('job-1'))).resolves.toBeNull();
+    await expect(readAssistedJobListingPath('job-1', 'fr', url, detail('job-1'))).resolves.toBeNull();
+  });
+
   it('fills legacy pending orders from the public job detail and CDN logo', async () => {
     const calls: Array<{ url: string; method: string }> = [];
     const fetchImpl = async (url: string, init: RequestInit = {}) => {

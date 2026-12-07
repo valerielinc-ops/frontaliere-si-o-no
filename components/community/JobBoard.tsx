@@ -3,6 +3,7 @@ import { renderJobDescriptionContent } from '@/build-plugins/shared/jobDescripti
 import { buildJobPostingEditorialFields } from '@/services/jobs/jobPostingEditorial';
 import { useConciergeProposalAction } from '@/hooks/useConciergeProposalAction';
 import { conciergeServiceHref } from '@/services/applicationConciergeNavigation';
+import { candidateProposalIdFromSearch } from '../../functions/src/candidateProposalLink.js';
 import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.mjs';
 import { jobDisplayTitle, jobSearchTitleText, localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
@@ -58,6 +59,7 @@ const JobMatchAlertCta = lazyRetry(() => import('@/components/community/JobMatch
 const JobBoardFilterAlertCta = lazyRetry(() => import('@/components/community/JobBoardFilterAlertCta'));
 import type { JobBoardFilterAlertHandoff } from '@/components/community/JobBoardFilterAlertCta';
 const AssistedApplicationOffer = lazyRetry(() => import('@/components/community/AssistedApplicationOffer'));
+const CandidateProposalJobPanel = lazyRetry(() => import('@/components/community/CandidateProposalJobPanel'));
 const SumUpPaymentWidget = lazyRetry(() => import('@/components/community/SumUpPaymentWidget'));
 const RewardedApplicationOffer = lazyRetry(() => import('@/components/community/RewardedApplicationOffer'));
 import type { RewardedOfferUnavailableInfo } from '@/components/community/RewardedApplicationOffer';
@@ -4524,6 +4526,13 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // Trigger: single-job-detail view, logged-in user with email, feature flag on,
  // localStorage gating allows it, AND no existing alert covers this category.
  const isJobDetailView = selectedJob !== null;
+ const candidateProposalId = selectedJob ? candidateProposalIdFromSearch(locationSearch || '') : null;
+ const candidateProposalJobPanel = selectedJob && candidateProposalId && (
+  <Suspense fallback={null}>
+   <CandidateProposalJobPanel jobId={String(selectedJob.id)} jobUrl={selectedJob.applyUrl || selectedJob.url || ''} proposalId={candidateProposalId}
+    user={authUser} authLoading={authLoading} onSignIn={onGoogleAuthRequired} />
+  </Suspense>
+ );
  const conciergeAction = useConciergeProposalAction({ user: authUser, authLoading, onRequireAuth, locale, search: locationSearch });
  // Facebook can expose the account address only through providerData. The
  // alert prompt and every CTA below use this value to decide whether the user
@@ -8607,6 +8616,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }, [rewardedApplicationJob, authResolved, isJobDetailView]);
 
  const handleApply = (job: JobListing, surface = 'job_board_apply') => {
+  if (candidateProposalId && job.id === selectedJob?.id) {
+   const panel = document.getElementById('candidate-application-proposal');
+   panel?.focus({ preventScroll: true });
+   panel?.scrollIntoView({ block: 'start' });
+   return;
+  }
   if (conciergeAction.apply(job)) return;
   // An application offer for this click is already open (double click, or a
   // click that reached the page behind the dialog): one gesture, one offer.
@@ -10709,6 +10724,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
      unless the build proved a hub exists for this employer. */}
  <EmployerHubCta company={selectedJob.company} companyKey={selectedJob.companyKey} locale={locale as Locale} />
  {/* The anonymous preview has one text budget; requirements remain behind access. */}
+ {candidateProposalJobPanel}
  <section className="mt-4 space-y-3" aria-label={t('jobBoard.descriptionHeading')} data-testid="job-public-description" data-job-description-preview>
   {descriptionPreview ? <p className={gateSkin.previewFade ? 'text-sm leading-relaxed text-body mask-b-from-30%' : 'text-sm leading-relaxed text-body'}>{descriptionPreview}</p> : (
    // Keep the empty-description slot stable when enrichment settles without a
@@ -11419,6 +11435,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </header>
 
+ {candidateProposalJobPanel}
  {renderHybridSection({
  heading: canonicalCopy.summary,
  paragraphs: canonicalSummary.length > 0 ? canonicalSummary : detailParagraphs.slice(0, 2),
@@ -11724,6 +11741,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {companyFollowCta(selectedJob, 'company_follow_button')}
  </JobDetailHeaderCard>
 
+ {candidateProposalJobPanel}
  {isCrawlerVisitor ? (
  <div data-testid="job-crawler-description" dangerouslySetInnerHTML={{ __html: renderJobDescriptionContent(descriptionCandidate || '', locale, Array.isArray(requirements) ? requirements : []) }} />
  ) : <>

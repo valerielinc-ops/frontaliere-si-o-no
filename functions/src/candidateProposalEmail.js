@@ -6,6 +6,8 @@ import { isAddressSuppressed, isCrossChannelStop, isGlobalEmailOptOut } from './
 import { formatCandidateProposalReasons } from './candidateProposalReasons.js';
 import { candidateProposalDeliveryWindow } from './candidateProposalDeliveryWindow.js';
 import { hasProfileImportAuthorization } from './candidateProfileApplicationImport.js';
+import { readAssistedJobListingPath } from './assistedApplicationJobCard.js';
+import { isCandidateProposalId } from './candidateProposalLink.js';
 import {
   BRAND_SITE_URL, brandButton, brandFinePrint, brandInfoCard, brandJobCard, brandLink, renderBrandedEmail,
 } from './assistedApplicationEmailLayout.js';
@@ -13,10 +15,10 @@ import {
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const tokenPattern = /^[a-f0-9]{64}$/;
 const copy = {
-  it: ['profilo', 'Un’offerta di lavoro per te', 'Apri la proposta', 'Disiscriviti dai promemoria di proposte', 'Disiscrizione confermata'],
-  en: ['en/profile', 'A job match for you', 'Open the proposal', 'Unsubscribe from job proposal reminders', 'You have unsubscribed'],
-  de: ['de/profil', 'Eine passende Stelle für dich', 'Vorschlag öffnen', 'Stellenvorschlags-Erinnerungen abbestellen', 'Abmeldung bestätigt'],
-  fr: ['fr/profil', 'Une offre adaptée à votre profil', 'Ouvrir la proposition', 'Se désabonner des rappels de propositions', 'Désinscription confirmée'],
+  it: ['Un’offerta di lavoro per te', 'Apri la proposta', 'Disiscriviti dai promemoria di proposte', 'Disiscrizione confermata'],
+  en: ['A job match for you', 'Open the proposal', 'Unsubscribe from job proposal reminders', 'You have unsubscribed'],
+  de: ['Eine passende Stelle für dich', 'Vorschlag öffnen', 'Stellenvorschlags-Erinnerungen abbestellen', 'Abmeldung bestätigt'],
+  fr: ['Une offre adaptée à votre profil', 'Ouvrir la proposition', 'Se désabonner des rappels de propositions', 'Désinscription confirmée'],
 };
 const localized = locale => Object.hasOwn(copy, locale) ? copy[locale] : copy.it;
 const reasonTitles = {
@@ -31,10 +33,14 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({
 const emailFor = user => !user?.disabled && user?.emailVerified && /^[^\s/@]+@[^\s/@]+\.[^\s/@]+$/.test(user.email || '')
   ? user.email.trim().toLowerCase() : '';
 
-export function buildCandidateProposalEmail({ locale, proposal, unsubscribeUrl }) {
+export function buildCandidateProposalEmail({ locale, proposal, listingPath, unsubscribeUrl }) {
   const language = Object.hasOwn(copy, locale) ? locale : 'it';
-  const [path, subject, open, stop] = localized(language);
-  const href = new URL(`/${path}/`, BRAND_SITE_URL);
+  const [subject, open, stop] = localized(language);
+  if (!isCandidateProposalId(proposal.proposalId) || typeof listingPath !== 'string'
+    || !/^\/(?:[a-z]{2}\/)?[a-z0-9-]+\/[a-z0-9-]+\/$/.test(listingPath)) return null;
+  const segments = listingPath.split('/').filter(Boolean);
+  if (language === 'it' ? segments.length !== 2 : segments.length !== 3 || segments[0] !== language) return null;
+  const href = new URL(listingPath, BRAND_SITE_URL);
   href.searchParams.set('candidate_proposal', proposal.proposalId);
   href.hash = 'candidate-application-proposal';
   const reasons = proposal.reasonDetails?.length
@@ -99,7 +105,7 @@ function proposalEmailRef(db, userId, email) {
 export async function sendCandidateProposalEmail({
   db, userId, proposal, scheduledAt, unsubscribeBase,
   getUser = uid => getAuth().getUser(uid), send = sendEmailCascade, configure = bridgeEmailCascadeCredentialsToEnv,
-  now = Date.now,
+  now = Date.now, readJobPath = readAssistedJobListingPath,
 }) {
   const { dayKey, shouldSend } = candidateProposalDeliveryWindow(proposal, scheduledAt, now());
   if (!shouldSend) return false;
@@ -143,7 +149,9 @@ export async function sendCandidateProposalEmail({
     const unsubscribe = new URL(unsubscribeBase);
     unsubscribe.searchParams.set('token', token);
     unsubscribe.searchParams.set('lang', locale);
-    const message = buildCandidateProposalEmail({ locale, proposal, unsubscribeUrl: unsubscribe.href });
+    const listingPath = await readJobPath(proposal.jobId, locale, proposal.jobUrl);
+    const message = buildCandidateProposalEmail({ locale, proposal, listingPath, unsubscribeUrl: unsubscribe.href });
+    if (!message) return false;
     await configure();
     // An exception after calling the cascade is an unknown delivery outcome.
     status = 'ambiguous';
@@ -186,7 +194,7 @@ export async function sendCandidateProposalEmail({
 }
 
 export async function unsubscribeCandidateProposalEmail({ db, method, token, locale }) {
-  const [, , , stop, confirmed] = localized(locale);
+  const [, , stop, confirmed] = localized(locale);
   if (typeof token !== 'string' || !tokenPattern.test(token)) return { status: 400, html: '' };
   if (method === 'GET') return { status: 200, html: `<form method="post"><button>${escape(stop)}</button></form>` };
   if (method !== 'POST') return { status: 405, html: '' };

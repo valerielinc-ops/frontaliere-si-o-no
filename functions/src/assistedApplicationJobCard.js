@@ -6,6 +6,8 @@
  * stable CDN logo paths without writing presentation data back to Firestore.
  */
 
+import { candidateJobIdentityUrl } from './candidateProposalLink.js';
+
 const JOB_DETAIL_BASE = 'https://cdn.frontaliereticino.ch/data/job-detail';
 const LOGO_BASE = 'https://cdn.frontaliereticino.ch';
 const JOB_ID_RE = /^[A-Za-z0-9._-]{1,200}$/;
@@ -104,6 +106,15 @@ async function fetchJobDetail(order, fetchImpl) {
   } catch {
     return null;
   }
+}
+
+export async function readAssistedJobListingPath(jobId, locale, jobUrl, fetchImpl = fetch) {
+  const detail = await fetchJobDetail({ jobId }, fetchImpl);
+  const listing = detail?.publicListing;
+  const identity = candidateJobIdentityUrl(jobUrl);
+  if (!identity || String(listing?.jobId || '') !== String(jobId || '')
+    || candidateJobIdentityUrl(detail?.applyUrl || detail?.url) !== identity) return null;
+  return Object.hasOwn(listing?.paths || {}, locale) ? listing.paths[locale] : null;
 }
 
 async function resolveCompanyLogo(order, fetchImpl) {
