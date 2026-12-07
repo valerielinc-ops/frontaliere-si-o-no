@@ -179,6 +179,30 @@ describe('post-deploy SEO verification', () => {
     });
   });
 
+  it('does not promote retired analytics URLs when the live jobs sitemap is populated', () => {
+    const activeUrl = 'https://frontaliereticino.ch/cerca-lavoro-ticino/consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-zug-r3505/';
+    const retiredUrls = [
+      'https://frontaliereticino.ch/cerca-lavoro-ticino/consulente-di-vendita-m-f-d-rituals-cosmetics-ch/',
+      'https://frontaliereticino.ch/cerca-lavoro-ticino/consulenti-di-vendita-m-f-d-rituals-cosmetics-switzerland-grancia/',
+    ];
+    const signals = new Map([[activeUrl, true]]);
+
+    for (const pageUrl of retiredUrls) {
+      expect(isLikelyJobDetailUrl(pageUrl, signals)).toBe(false);
+      expect(classifyLiveJobCandidate(pageUrl, {
+        isJobPage: false,
+        isListingPage: false,
+        noindex: true,
+        errors: [],
+      }, signals)).toMatchObject({
+        detailPageSignal: false,
+        shouldInspect: false,
+        issue: null,
+        skipped: true,
+      });
+    }
+  });
+
   it('does not let an authoritative sitemap signal promote known landing routes', () => {
     const landingUrls = [
       'https://frontaliereticino.ch/cerca-lavoro-ticino/foglio-ufficiale-offerte-di-lavoro-ticino/',

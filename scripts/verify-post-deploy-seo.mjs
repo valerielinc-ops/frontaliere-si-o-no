@@ -101,8 +101,17 @@ export function isLikelyJobDetailUrl(pageUrl, sitemapSignals = null) {
   // added a truthful <lastmod> to the landing's sitemap entry.
   const routeDetailSignal = isJobDetailPath(normalized, SITE_URL);
   if (!routeDetailSignal) return false;
-  if (sitemapSignals instanceof Map && sitemapSignals.has(normalized)) {
-    return sitemapSignals.get(normalized) === true;
+  if (sitemapSignals instanceof Map) {
+    if (sitemapSignals.has(normalized)) {
+      return sitemapSignals.get(normalized) === true;
+    }
+    // A populated live jobs sitemap is the current ownership inventory. An
+    // analytics URL that still has a detail-shaped route but is absent from
+    // that inventory may be a retired job or historical alias; route shape
+    // alone must not turn its intentional archive/bridge JSON-LD into a
+    // missing-active-JobPosting regression. Keep the conservative path signal
+    // only when the sitemap could not be read at all.
+    if (sitemapSignals.size > 0) return false;
   }
 
   // Keep the conservative fallback aligned with the closed-loop sampler.
