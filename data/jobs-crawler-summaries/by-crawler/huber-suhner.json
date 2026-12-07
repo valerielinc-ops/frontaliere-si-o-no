@@ -1,9 +1,9 @@
 {
   "key": "huber-suhner",
   "label": "Huber+Suhner AG",
-  "generatedAt": "2026-12-06T21:33:44.654Z",
+  "generatedAt": "2026-12-07T21:49:26.072Z",
   "total": 5,
-  "discovered": 45,
+  "discovered": 43,
   "parsed": 5,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 38294,
-  "avgDurationMs": 38294,
+  "durationMs": 36219,
+  "avgDurationMs": 36219,
   "durationHistory": [
-    38294
+    36219
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7312/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:33:02.009Z",
+      "crawledAt": "2026-12-07T21:48:43.189Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -66,7 +66,7 @@
       "salaryMax": 74500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:33:02.009Z",
+      "validThrough": "2027-01-06T21:48:43.189Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -89,7 +89,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7265/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:33:01.007Z",
+      "crawledAt": "2026-12-07T21:48:42.040Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -116,7 +116,7 @@
       "salaryMax": 65500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:33:01.007Z",
+      "validThrough": "2027-01-06T21:48:42.040Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -139,7 +139,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7256/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:59.990Z",
+      "crawledAt": "2026-12-07T21:48:40.837Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       "salaryMax": 65500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:32:59.990Z",
+      "validThrough": "2027-01-06T21:48:40.837Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -189,7 +189,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7251/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:59.004Z",
+      "crawledAt": "2026-12-07T21:48:39.679Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -216,7 +216,7 @@
       "salaryMax": 65500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:32:59.004Z",
+      "validThrough": "2027-01-06T21:48:39.679Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -239,7 +239,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/6478/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:32:57.989Z",
+      "crawledAt": "2026-12-07T21:48:38.488Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -266,7 +266,7 @@
       "salaryMax": 65500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:32:57.989Z",
+      "validThrough": "2027-01-06T21:48:38.488Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -277,5 +277,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }
