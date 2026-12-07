@@ -4937,7 +4937,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const effectiveCanonicalUrl = resolveCanonicalUrl(perLocaleSlug[locale], canonicalUrl);
  const recentArticlesHtml = recentArticlesHtmlFor(locale, {
   canton: jobCanton,
-  title: String(job?.titleByLocale?.[locale] || job.title || ''),
+  title: localizedJobDisplayTitle(job, locale),
   category: String(job.category || ''),
  });
  // `relatedArticlesHtml` is the SAME string the template below interpolates:
