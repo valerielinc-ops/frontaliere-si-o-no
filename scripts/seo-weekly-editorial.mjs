@@ -1,5 +1,6 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { PAGES } from './seo-weekly-gsc.mjs';
 import { selectWeeklySeoPage } from './lib/seo-weekly-selection.mjs';
@@ -129,6 +130,59 @@ function apply(corpus, decision, proposal) {
   if (JSON.stringify(actual) !== JSON.stringify([...changes.keys()].sort())) throw new Error('Unexpected corpus diff');
 }
 
+function prBody(corpus, sources, runUrl) {
+  const filenames = execFileSync('git', ['diff', '--name-only', '-z'], { cwd: corpus, encoding: 'utf8' })
+    .split('\0').filter(Boolean);
+  if (filenames.length !== LOCALES.length) throw new Error('Expected one edited file in each locale');
+  return [
+    '## Implementato',
+    '',
+    ...filenames.map(path => `- Aggiornato ${path} per la pagina selezionata.`),
+    '',
+    `Evidenza GSC Italia Web e proposta nel [run del workflow](${runUrl}).`,
+    ...sources.map(({ url }) => `- [Fonte istituzionale](${url})`),
+    '',
+    '## Non implementato (ancora)',
+    '',
+    'Nessuno',
+    '',
+    '## Test plan',
+    '',
+    '- [x] Diff limitato alla pagina selezionata nei quattro locali.',
+    '',
+  ].join('\n');
+}
+
+async function smoke(runUrl) {
+  const corpus = mkdtempSync(join(tmpdir(), 'seo-weekly-smoke-'));
+  const page = PAGES[0];
+  const git = (...args) => execFileSync('git', args, { cwd: corpus, encoding: 'utf8' });
+  git('init', '--quiet');
+  for (const locale of LOCALES) {
+    const { meta, body } = paths(page, locale);
+    for (const filename of [meta, body]) mkdirSync(dirname(join(corpus, filename)), { recursive: true });
+    const key = `blog.article.${page.id}`;
+    writeFileSync(join(corpus, meta), `export default {\n    '${key}.title': 'Fixture title',\n    '${key}.excerpt': 'Fixture excerpt',\n};\n`);
+    writeFileSync(join(corpus, body), `export default {\n    '${key}.body1': 'Fixture body',\n};\n`);
+  }
+  git('add', 'content');
+  git('-c', 'user.name=Editorial fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'Fixture');
+  const snapshot = {
+    pages: [{
+      id: page.id,
+      current: { impressions: 200, clicks: 0, position: 4 },
+      previous: { impressions: 190, clicks: 30, position: 4 },
+      matchingIntentImpressions: 160,
+    }],
+  };
+  const { decision, brief } = await prepare(snapshot, corpus);
+  if (decision.candidate?.id !== page.id) throw new Error('Smoke fixture did not select its page');
+  const copy = { title: 'Grocery shopping across the border', excerpt: 'How to compare grocery shopping in Switzerland and Italy.', anchor: '' };
+  const proposal = { status: 'propose', locales: Object.fromEntries(LOCALES.map(locale => [locale, copy])) };
+  apply(corpus, decision, proposal);
+  return { body: prBody(corpus, brief.sources, runUrl), patch: git('diff', '--binary') };
+}
+
 const [command, corpus, reportFile, outputFile, proposalFile] = process.argv.slice(2);
 if (command === 'prepare') {
   const { snapshot } = JSON.parse(readFileSync(reportFile, 'utf8'));
@@ -136,6 +190,13 @@ if (command === 'prepare') {
 } else if (command === 'apply') {
   const selection = JSON.parse(readFileSync(outputFile, 'utf8'));
   apply(corpus, selection.decision, JSON.parse(readFileSync(proposalFile, 'utf8')));
+} else if (command === 'body') {
+  const selection = JSON.parse(readFileSync(reportFile, 'utf8'));
+  process.stdout.write(prBody(corpus, selection.brief.sources, outputFile));
+} else if (command === 'smoke') {
+  const { body, patch } = await smoke(reportFile);
+  writeFileSync(join(corpus, 'smoke-pr-body.md'), body);
+  writeFileSync(join(corpus, 'smoke-editorial.patch'), patch);
 } else if (command === 'paths') {
   for (const page of PAGES) for (const locale of LOCALES) {
     for (const path of Object.values(paths(page, locale))) console.log(`/${path}`);

@@ -1,5 +1,6 @@
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
-import { getServiceAccountToken } from './lib/ga4-service-account.mjs';
+import { readFile } from 'node:fs/promises';
+import { getServiceAccountAccessToken } from './lib/google-service-account-token.mjs';
 import { fetchGsc } from './lib/gsc-fetch.mjs';
 import { selectWeeklySeoPage } from './lib/seo-weekly-selection.mjs';
 import {
@@ -85,8 +86,9 @@ function matchingIntent(rows, intent) {
 }
 
 export async function collectWeeklyGsc(now = new Date()) {
-  const token = await getServiceAccountToken([SCOPE], { logInfo: () => {} });
-  if (!token) throw new Error('Search Console service account is unavailable');
+  const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_JSON
+    || await readFile(process.env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8');
+  const token = await getServiceAccountAccessToken(JSON.parse(serviceAccount), SCOPE);
 
   const today = gscCalendarDay(now);
   const lookbackDays = 2 * DAYS + 14;
