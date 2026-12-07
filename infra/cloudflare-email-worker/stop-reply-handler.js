@@ -452,16 +452,29 @@ async function handleOutreachReply({ from, to = '', subject, message, env, ctx }
   }
 
   let prefix = null;
-  // Never an order alias: its one-shot raw stream belongs to the inbound handoff.
-  if (env.ASSISTED_CV_FN_URL && env.STOP_SECRET && !isAssistedAlias(to) && mayCarryCandidateReply(message)) {
+  const ownerReply = to === (env.OUTREACH_ADDRESS || '').trim().toLowerCase()
+    && env.ASSISTED_INBOUND_FN_URL && ['in-reply-to', 'references'].some(name =>
+      /@(?:candidature\.)?frontaliereticino\.ch>/i.test(message.headers?.get(name) || ''));
+  const candidateReply = env.ASSISTED_CV_FN_URL && mayCarryCandidateReply(message);
+  // Read the one-shot stream once and reuse it for both authenticated handoffs.
+  if (env.STOP_SECRET && !isAssistedAlias(to) && (ownerReply || candidateReply)) {
     const { bytes, head } = await readAllBytes(message.raw, ASSISTED_CV_MAX_BYTES).catch(() => ({ bytes: null, head: null }));
     if (head) prefix = new TextDecoder('utf-8', { fatal: false }).decode(head);
-    if (bytes) {
+    if (bytes && candidateReply) {
       const handoff = fetch(env.ASSISTED_CV_FN_URL, {
         method: 'POST',
         headers: { 'content-type': 'message/rfc822', 'x-stop-secret': env.STOP_SECRET },
         body: bytes,
       }).catch(() => { /* best-effort: the reply still reaches the human inbox */ });
+      ctx.waitUntil(handoff);
+    }
+    if (bytes && ownerReply) {
+      const handoff = fetch(env.ASSISTED_INBOUND_FN_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'message/rfc822', 'x-stop-secret': env.STOP_SECRET, 'x-envelope-to': to },
+        body: bytes,
+        signal: AbortSignal.timeout(ASSISTED_INBOUND_TIMEOUT_MS),
+      }).catch(() => { /* unmatched and failed handoffs still reach the human inbox */ });
       ctx.waitUntil(handoff);
     }
   }

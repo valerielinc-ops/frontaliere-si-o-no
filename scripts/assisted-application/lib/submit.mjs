@@ -31,7 +31,7 @@ import { candidateAnswersForQuestions, candidateQuestionAnswerKey, candidateWith
 import { classifyApplicationChannel, isPlausibleEmail, refreshApplicationChannel, resolveApplyUrl } from '../../../functions/src/assistedApplicationAiJob.js';
 import { extraDocumentFileName, extraDocumentsToSend, openRequiredDocuments } from '../../../functions/src/assistedApplicationExtraDocuments.js';
 import { prepareCvPortraitDocument } from '../../../functions/src/assistedApplicationPhoto.js';
-import { ASSISTED_EMAIL_PROVIDERS, EMPLOYER_MAIL_FROM, replyThreadMessageId, senderName, textToHtml } from '../../../functions/src/assistedApplicationEmployerMail.js';
+import { employerMailIdentity, EMPLOYER_MAIL_FROM, replyThreadMessageId, textToHtml } from '../../../functions/src/assistedApplicationEmployerMail.js';
 import { operationalEmailBody, withOperationalQuestionAnswers } from '../../../functions/src/assistedApplicationOperationalAnswers.js';
 import { factCheckAcknowledged } from '../../../functions/src/assistedApplicationFlow.js';
 import { chromeErrorPageFailure, emailInfrastructureFailure, navigationInfrastructureFailure } from '../../../functions/src/assistedApplicationTransportRetryPolicy.js';
@@ -518,13 +518,14 @@ export async function submitApplication(ctx) {
     // Our own Message-ID, so the follow-ups can refer to this e-mail
     // (best effort: a provider may replace it; the "Re:" subject threads anyway).
     const messageId = `<aa-${String(orderId).replace(/[^A-Za-z0-9_-]/g, '')}-${nowMs}@candidature.frontaliereticino.ch>`;
+    const { from, replyTo, providers, ...providerOptions } = employerMailIdentity(order, identity);
     const payload = {
-      from: `${senderName(identity.name)} <${OWNER_MAILBOX}>`,
+      from,
       to: [to],
       subject: draft.applicationEmail.subject,
       text: emailBody,
       html: textToHtml(emailBody),
-      ...(identity.email ? { replyTo: identity.email } : {}),
+      replyTo,
       headers: { 'Message-ID': messageId },
       attachments,
       // Sent in the candidate's name: no link rewriting and no open pixel.
@@ -567,7 +568,7 @@ export async function submitApplication(ctx) {
     }
     const { failed = [], sent = [], ambiguous: unidentifiable = [] } = await sendCascade(
       [{ payload, recipient: { email: to }, meta: { orderId: String(orderId), key: 'employer_application' } }],
-      { delayMs: 0, forceProvider: ASSISTED_EMAIL_PROVIDERS },
+      { delayMs: 0, forceProvider: providers, ...providerOptions },
     );
     const provider = String(sent[0]?.provider || '').trim();
     const providerMessageId = String(sent[0]?.messageId || '').trim();

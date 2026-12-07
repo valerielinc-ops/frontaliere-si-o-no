@@ -243,7 +243,7 @@ describe('which content is forwarded to the candidate', () => {
     ['a question for the candidate', 'Your application', 'Your application is incomplete. Are you available for a call next week?', {}, true],
     ['a request to call back', 'Ihre Bewerbung', 'Ihre Bewerbung ist noch unvollständig. Bitte rufen Sie mich zurück.\n\nErika Beispiel', {}, true],
     ['a redirect to the employer’s portal', 'Your application', 'Thank you for your interest. Please submit your application through our online portal.', {}, 'employer_platform_redirect'],
-    ['a general rule about incomplete applications', 'Hinweis', 'Unvollständige Bewerbungen werden nicht berücksichtigt.', { needsReply: false }, false],
+    ['a general rule about incomplete applications', 'Hinweis', 'Unvollständige Bewerbungen werden nicht berücksichtigt.', { needsReply: false }, 'owner_review'],
     ['a human receipt without a candidate action', 'Ihre Bewerbung', 'Vielen Dank für Ihre Bewerbung. Wir haben Ihre Bewerbung erhalten.', { category: 'auto_acknowledgement', needsReply: false }, false],
   ])('%s', async (_name, subject, text, model, expected) => {
     expect(remindsOf(mail({ subject, text }), answer(model))).toBe(false);
@@ -256,9 +256,10 @@ describe('which content is forwarded to the candidate', () => {
     } else {
       expect(inbox.forwarded).toMatchObject({
         status: 'skipped',
-        reason: expected === 'employer_platform_redirect' ? expected : 'not_candidate_action',
+        reason: typeof expected === 'string' ? expected : 'not_candidate_action',
       });
       expect(sendCascade).not.toHaveBeenCalled();
+      if (expected === 'owner_review') expect(inbox.ownerReviewStatus).toBe('pending');
     }
     expect(events(store)).toEqual([]);
   });

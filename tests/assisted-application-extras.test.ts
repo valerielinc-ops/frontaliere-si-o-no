@@ -408,6 +408,25 @@ describe('follow-ups (career-ops modes/followup.md)', () => {
     expect(employerReplied([{ receivedAt: 5, status: 'received' }], 0, 6 + DAY_MS)).toBe(true);
   });
 
+  it('holds a candidate-approved follow-up if an employer reply is waiting for classification', async () => {
+    const store = followupStore();
+    const order = store.db.collection('assisted_applications').doc(ORDER);
+    const followup = order.collection('automation').doc('followup');
+    await followup.set({
+      state: 'awaiting_candidate', to: 'hr@ospedale.ch', submittedAt: T0,
+      pending: { n: 1, body: GOOD_FOLLOWUP, subject: 'Re: S', deadlineAt: T0, attempts: 0 },
+    });
+    const reply = order.collection('inbox').doc('reply');
+    await reply.set({ status: 'received', receivedAt: T0 + 1 });
+    const sendCascade = vi.fn();
+    const deps = { db: store.db, orderId: ORDER, sendCascade, by: 'candidate' };
+    expect(await sendFollowup({ ...deps, nowMs: T0 + 2 })).toMatchObject({ ok: false, error: 'inbox_unclassified' });
+    expect(store.read(`${ORDER_PATH}/automation/followup`)).toMatchObject({ state: 'awaiting_candidate' });
+    await reply.set({ status: 'processed', category: 'other' }, { merge: true });
+    expect(await sendFollowup({ ...deps, nowMs: T0 + 3 })).toMatchObject({ stopped: 'employer_replied' });
+    expect(sendCascade).not.toHaveBeenCalled();
+  });
+
   it('sends a follow-up once even when the click and the sweep race, and never re-sends an ambiguous one', async () => {
     const store = followupStore();
     const pendingDoc = {

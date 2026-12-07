@@ -509,6 +509,27 @@ describe('worker email() — assisted-application CV replies', () => {
     expect(message.forward).toHaveBeenCalledWith('inbox@example.com');
   });
 
+  it('offers a threaded employer reply to order matching and still forwards it to the owner', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response('{}'));
+    vi.stubGlobal('fetch', fetchMock);
+    const endpoint = 'https://fn.example/inbound';
+    const raw = 'References: <followup@frontaliereticino.ch>\r\n\r\nThank you for applying.';
+    const message = fakeMessage({
+      from: 'hr@employer.example',
+      to: env.OUTREACH_ADDRESS,
+      subject: 'Re: application',
+      rawText: raw,
+      headers: { references: '<followup@frontaliereticino.ch>' },
+    });
+    const ctx = fakeCtx();
+    await worker.email(message, { ...env, ASSISTED_INBOUND_FN_URL: endpoint }, ctx);
+    await Promise.all(ctx.waited);
+    const handoff = fetchMock.mock.calls.find(([url]) => url === endpoint);
+    expect(handoff?.[1].headers).toMatchObject({ 'x-envelope-to': env.OUTREACH_ADDRESS });
+    expect(new TextDecoder().decode(handoff?.[1].body)).toBe(raw);
+    expect(message.forward).toHaveBeenCalledWith(env.FORWARD_TO);
+  });
+
   it('still reads a STOP in a reply too large for the CV endpoint (size unknown until read)', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('{}'));
     vi.stubGlobal('fetch', fetchMock);
