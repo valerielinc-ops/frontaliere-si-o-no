@@ -43,10 +43,14 @@ export const PUBLIC_CONFIG_KEYS = [
   'JOBGATE_V5_EXPERIMENT_ARMS',
   'JOBGATE_V5_EXPERIMENT_ENABLED',
   'JOBGATE_V5_EXPERIMENT_FORCE',
-  // New isolated jobgate-v6 controls. STARTED_AT is server-only metadata.
+  // v6 controls remain available for cached clients.
   'JOBGATE_V6_EXPERIMENT_ARMS',
   'JOBGATE_V6_EXPERIMENT_ENABLED',
   'JOBGATE_V6_EXPERIMENT_FORCE',
+  // V7 toggles only the viewers activity popup on the otherwise identical gate.
+  'JOBGATE_V7_EXPERIMENT_ARMS',
+  'JOBGATE_V7_EXPERIMENT_ENABLED',
+  'JOBGATE_V7_EXPERIMENT_FORCE',
   'KILL_ASSISTED_APPLICATION_REWARDED_AD',
   'KILL_FUEL_DAILY_LINKS',
   'KILL_HEALTH_PREMIUMS_LINKS',

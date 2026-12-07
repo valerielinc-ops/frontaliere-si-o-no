@@ -2,30 +2,30 @@
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 /**
  * jobgate-rc.mjs — prepare (and, with --apply, publish) the Remote Config
- * values of the jobgate-v6 tinted-control experiment.
+ * values of the jobgate-v7 viewers-popup experiment.
  *
- * Stages the three v6 experiment keys, a server-only start-date marker,
- * JOBGATE_V5_EXPERIMENT_FORCE=spotlight_tinted for cached v5 clients and the
- * existing v4 pin. It reads the live
+ * Stages the three v7 experiment keys, a server-only start-date marker,
+ * control pins for cached v6 clients, the promoted tinted pin for v5 clients,
+ * and the existing v4 pin. It reads the live
  * template, validates the exact diff, and publishes with the template etag
  * only when `--apply` is passed.
  *
  * Default = dry-run. The weights are validated with the same parser the
  * browser uses (services/jobGateExperimentCore.mjs), so a value this script
  * accepts is a value the site splits on; an invalid one would silently put
- * every visitor in Spotlight, so it is refused here.
+ * every visitor in the control arm, so it is refused here.
  *
  * Usage (credentials: Application Default Credentials, e.g.
  * GOOGLE_APPLICATION_CREDENTIALS=~/.config/frontaliere/sa-frontaliere-ticino.json):
  *
  *   node scripts/experiments/jobgate-rc.mjs                      # dry-run launch config
  *   node scripts/experiments/jobgate-rc.mjs --apply              # publish after owner review
- *   node scripts/experiments/jobgate-rc.mjs --kill --apply       # v6 kill switch; tinted stays default
- *   node scripts/experiments/jobgate-rc.mjs --force-arm navy_companion --apply
- *   node scripts/experiments/jobgate-rc.mjs --arms '{"control":25,"navy_companion":25,"tinted_frame":25,"dossier":25}'
+ *   node scripts/experiments/jobgate-rc.mjs --kill --apply       # popup-on control stays default
+ *   node scripts/experiments/jobgate-rc.mjs --force-arm popup_off --apply
+ *   node scripts/experiments/jobgate-rc.mjs --arms '{"control":50,"popup_off":50}'
  *
  * Remote Config changes reach the browser only through getPublicConfig
- * (functions/src/publicConfigKeys.js): the three v6 keys must be deployed in
+ * (functions/src/publicConfigKeys.js): the three v7 keys must be deployed in
  * that allowlist before a publish here has any effect. STARTED_AT is server-only.
  */
 
@@ -34,14 +34,15 @@ import {
   JOBGATE_EXPERIMENT_ID,
   JOBGATE_LEGACY_FORCE_KEY,
   JOBGATE_PREVIOUS_FORCE_KEY,
+  JOBGATE_PREVIOUS_LEGACY_FORCE_KEY,
   JOBGATE_RC_KEYS,
   JOBGATE_STARTED_AT_KEY,
   normalizeJobGateArm,
   validateJobGateWeights,
 } from '../../services/jobGateExperimentCore.mjs';
 
-/** Launch configuration: tinted control plus the selected V6-13, V6-02, V6-07 styles. */
-export const JOBGATE_LAUNCH_ARMS = '{"control":25,"navy_companion":25,"tinted_frame":25,"dossier":25}';
+/** Popup-on control vs the identical gate with the viewers popup disabled. */
+export const JOBGATE_LAUNCH_ARMS = '{"control":50,"popup_off":50}';
 
 export function todayInZurich(now = new Date()) {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
@@ -57,11 +58,12 @@ function isDateOnly(value) {
 }
 
 const DESCRIPTIONS = {
-  [JOBGATE_RC_KEYS.enabled]: `${JOBGATE_EXPERIMENT_ID} kill switch: "true" enrols visitors, anything else = promoted tinted default.`,
-  [JOBGATE_RC_KEYS.arms]: `${JOBGATE_EXPERIMENT_ID} integer weights per arm (${JOBGATE_ARMS.join(', ')}). Invalid JSON = tinted control default.`,
+  [JOBGATE_RC_KEYS.enabled]: `${JOBGATE_EXPERIMENT_ID} kill switch: "true" enrols visitors; disabled = popup-on control.`,
+  [JOBGATE_RC_KEYS.arms]: `${JOBGATE_EXPERIMENT_ID} integer weights per arm (${JOBGATE_ARMS.join(', ')}). Invalid JSON = popup-on control.`,
   [JOBGATE_RC_KEYS.force]: `${JOBGATE_EXPERIMENT_ID} QA/promotion: a valid arm name forces it for every visitor while ENABLED=true; empty = weighted split.`,
-  [JOBGATE_STARTED_AT_KEY]: 'Server-only Europe/Zurich launch date of jobgate-v6; analysis starts the next day.',
-  [JOBGATE_PREVIOUS_FORCE_KEY]: 'Cached jobgate-v5 clients are pinned to the promoted tinted treatment.',
+  [JOBGATE_STARTED_AT_KEY]: 'Server-only Europe/Zurich launch date of jobgate-v7; analysis starts the next day.',
+  [JOBGATE_PREVIOUS_FORCE_KEY]: 'Cached jobgate-v6 clients are pinned to the tinted control.',
+  [JOBGATE_PREVIOUS_LEGACY_FORCE_KEY]: 'Cached jobgate-v5 clients are pinned to the promoted tinted treatment.',
   [JOBGATE_LEGACY_FORCE_KEY]: 'Legacy jobgate-v4 clients keep their existing promoted default.',
 };
 
@@ -110,7 +112,8 @@ export function buildJobGateValues(opts, { existingStartedAt = '', now = new Dat
     [JOBGATE_RC_KEYS.arms]: JSON.stringify(weights.weights),
     [JOBGATE_RC_KEYS.force]: force,
     [JOBGATE_STARTED_AT_KEY]: startedAt,
-    [JOBGATE_PREVIOUS_FORCE_KEY]: 'spotlight_tinted',
+    [JOBGATE_PREVIOUS_FORCE_KEY]: 'control',
+    [JOBGATE_PREVIOUS_LEGACY_FORCE_KEY]: 'spotlight_tinted',
     [JOBGATE_LEGACY_FORCE_KEY]: 'spotlight',
   };
 }

@@ -405,3 +405,42 @@ Il readout manuale usa lo stesso marker per il default e rifiuta date precedenti
 le finestre diagnostiche manuali (`--since`/`--until`) non possono accompagnare
 un comando di promozione.
 
+## Round 7 — `jobgate-v7` — popup “X utenti stanno visualizzando”
+
+Test causale del popup di attività sulla pagina dell’offerta. Il control
+mantiene il popup attivo; `popup_off` mostra lo stesso gate senza il popup.
+Testi, colori, pulsanti Google e LinkedIn, ordine, consenso e resto della
+pagina sono identici. Il numero mostrato dal popup resta quello sintetico già
+usato dal prodotto; non è una misura degli utenti effettivamente presenti.
+
+| Braccio | Esperienza |
+| --- | --- |
+| `control` (50%) | Gate tinted promosso e popup attivo |
+| `popup_off` (50%) | Stesso gate e popup disattivato |
+
+Entrano nell’esperimento i visitatori con ID stabile; crawler e bot restano
+esclusi. L’assegnazione è persistente per browser e round. La metrica primaria
+è nuovi iscritti attribuiti al job gate in Firestore / persone `gate_view` in
+GA4, con i robot esclusi; `experiment_assigned` controlla anche lo split
+50/50. L’evento GA4 `job_viewers_activity_prompt_impression` conta le persone
+che hanno visto il popup, come controllo di erogazione, senza inviare il numero
+sintetico visualizzato.
+
+**Baseline e piano:** il riferimento di prodotto da superare resta V4,
+16,73% (165/986; segnale operativo con campione insufficiente). La baseline
+attesa del control popup-on è V6, 14,87% (454/3.054, finestra assestata
+2026-11-15..2026-12-05). Il piano mira a rilevare un +20% relativo, cioè circa
+17,84%, con potenza 80% e α 0,05 per l’unico confronto. Il campione pianificato
+è di 2.428 persone per braccio. La baseline V6 ha raccolto 3.054 persone
+`gate_view` in 21 giorni, circa 145 al giorno: al ritmo osservato, il volume
+richiede circa 34 giorni e il primo checkpoint settimanale utile cade al
+giorno 35. La durata minima assoluta resta 28 giorni; il massimo è 70 giorni.
+L’analisi comincia il giorno dopo il marker server-only di lancio Remote
+Config. Un vantaggio iniziale non basta a dichiarare un vincitore.
+
+Il bundle con il controllo popup-on resta il fallback se Remote Config è
+disattivato, lento o non disponibile. Le chiavi V7 si pubblicano solo dopo il
+deploy del client e della allowlist `getPublicConfig`; il publisher
+`scripts/experiments/jobgate-rc.mjs` prepara il 50/50 e conserva i pin per i
+client v6, v5 e v4 ancora in cache.
+

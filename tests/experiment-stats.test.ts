@@ -293,6 +293,28 @@ describe('buildExperimentReadout', () => {
     expect(r.srmWeightsAssumed).toBe(false);
   });
 
+  it('riporta le persone a cui è stato effettivamente mostrato il popup, solo nel readout V7', () => {
+    const r = buildExperimentReadout({
+      arms: ['control', 'popup_off'],
+      ga: {
+        control: { assigned: 50, gateView: 48, authSuccess: 8, popupViewers: 42 },
+        popup_off: { assigned: 50, gateView: 49, authSuccess: 7, popupViewers: 0 },
+      },
+      subs: {},
+      weights: { control: 50, popup_off: 50 },
+    });
+    expect(r.perArm.control.popupViewers).toBe(42);
+    expect(r.perArm.popup_off.popupViewers).toBe(0);
+    const markdown = renderExperimentMarkdown(r, {
+      experimentId: 'jobgate-v7',
+      since: '2026-12-08',
+      until: '2026-12-14',
+      includePopupViewers: true,
+    });
+    expect(markdown).toContain('Persone con popup visto');
+    expect(markdown).toMatch(/\| `control` \| 50 \| 48 \| 8 \| 0 \|[^\n]*\| 42 \|/);
+  });
+
   it('potenza: numerosità per +20% su CR control con α Bonferroni e stima dei giorni mancanti', () => {
     const r = buildExperimentReadout({ arms: ['control', 'a', 'b'], ga, subs, windowDays: 14 });
     expect(r.power.baselineRate).toBeCloseTo(0.02, 12);
@@ -528,7 +550,7 @@ describe('attributionCoverage', () => {
   });
 });
 
-describe('readout: finestra vincolata alla data effettiva di jobgate-v5', () => {
+describe('readout: finestra vincolata alla data effettiva di jobgate-v7', () => {
   const script = path.resolve(__dirname, '../scripts/analytics/job-gate-experiment-readout.mjs');
   const env = { ...process.env, GOOGLE_APPLICATION_CREDENTIALS: '', FIREBASE_SERVICE_ACCOUNT_JSON: '' };
 

@@ -7,20 +7,20 @@
  * sovrascrivibile dalla CLI del monitor; cambiarlo QUI è una decisione di
  * piano, non un'ottimizzazione a risultati visti.
  *
- * Round 6 — `jobgate-v6`, control tinted e tre stili selezionati: V6-13 Navy
- * Companion, V6-02 Tinted Frame e V6-07 Dossier.
+ * Round 7 — `jobgate-v7`: control = popup viewers attivo, challenger = lo
+ * stesso gate con il popup disattivato. Copy e stile del gate restano identici.
  *
- * Baseline attesa: Spotlight in `jobgate-v4`, finestra 2026-10-07..2026-10-16
- * (stesso readout, robot esclusi): 165 nuovi iscritti su 986 persone gate_view
- * → CR primaria 16,73%. Il precedente round è stato fermato prima del campione
- * pianificato; questa stima è quindi un riferimento operativo, non una
- * conclusione statistica.
+ * Riferimento storico da superare: jobgate-v4 = 165/986, 16,73% (stima
+ * operativa con campione limitato). Baseline attesa per il control popup-on:
+ * jobgate-v6, finestra assestata 2026-11-15..2026-12-05 = 454/3054, 14,87%.
  *
- * Effetto minimo +20% relativo: +20% su 16,73% (→ 20,08%) è il minimo
- * risultato rilevante. Potenza 80%, α 0,05 divisa sui 3 confronti (limite di
- * Holm), 700 persone uniche al giorno. La funzione condivisa ricalcola il
- * campione per questa baseline; durata minima 28 giorni e decisioni solo su
- * settimane intere. La finestra parte dal giorno successivo al marker di
+ * Effetto minimo +20% relativo sulla baseline corrente (→ 17,84%), che supera
+ * il riferimento v4 del 16,73%. Potenza 80%, α 0,05 per l'unico confronto.
+ * Il volume osservato nella baseline V6 è 3.054 gate view in 21 giorni,
+ * circa 145 persone al giorno. La funzione condivisa ricalcola il campione;
+ * il target è circa 34 giorni di raccolta (35 al checkpoint settimanale), con
+ * durata minima assoluta di 28 giorni. La finestra
+ * parte dal giorno successivo al marker di
  * lancio server-only in Remote Config, così un ritardo fra merge e attivazione
  * non anticipa l'analisi.
  *
@@ -30,16 +30,16 @@
  */
 
 export const JOBGATE_PLAN = Object.freeze({
-  experimentId: 'jobgate-v6',
+  experimentId: 'jobgate-v7',
   control: 'control',
   /** Remote Config supplies the exact launch date; this is a pre-launch fallback. */
   launchedAt: null,
-  analysisStart: '2026-11-14',
+  analysisStart: '2026-12-08',
   /** CR primaria del control attesa (iscritti job gate / persone gate_view, senza robot). */
-  baselineRate: 0.1673,
-  baselineWindow: 'jobgate-v4 spotlight 2026-10-07..2026-10-16 (owner early-stop readout)',
+  baselineRate: 0.1487,
+  baselineWindow: 'jobgate-v6 control (popup on), 2026-11-15..2026-12-05 settled; 454/3054',
   /** Persone gate_view uniche al giorno (senza robot), tutte le braccia insieme. */
-  dailyGatePersons: 700,
+  dailyGatePersons: 145,
   /** Effetto minimo rilevabile relativo sulla CR primaria. */
   relativeMde: 0.2,
   alpha: 0.05,
@@ -62,7 +62,7 @@ export const JOBGATE_PLAN = Object.freeze({
   }),
   /**
    * Copertura minima dell'attribuzione: quota degli iscritti partiti dal job
-   * gate che portano il tag `jobgate-v6:<braccio>`. Sotto soglia il
+   * gate che portano il tag `jobgate-v7:<braccio>`. Sotto soglia il
    * numeratore della CR primaria è parziale (e non in modo uguale fra i
    * bracci), quindi niente promozione automatica.
    */

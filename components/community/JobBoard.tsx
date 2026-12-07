@@ -2615,7 +2615,7 @@ function useInterruptibleDerivation<TItem, TAccumulator, TResult>({
 
 /**
  * The gate's unified subscriber write. An enrolled jobgate visitor also gets
- * `variant: 'jobgate-v6:<arm>'` on the document (the readout's join key); the
+ * `variant: 'jobgate-v7:<arm>'` on the document (the readout's join key); the
  * consent fields still come from `unifiedEmailConsentInput`, unchanged. Not
  * enrolled (kill switch, timeout, bot bypass) → exactly `upsertUnifiedEmailSubscriber`.
  */
@@ -9010,7 +9010,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   && !isLikelyBotVisitor
  ) ? (
   <Suspense fallback={null}>
-   <JobViewersActivityPrompt key={String(selectedJob.id)} jobId={String(selectedJob.id)} />
+   <JobViewersActivityPrompt
+    key={String(selectedJob.id)}
+    jobId={String(selectedJob.id)}
+    enabled={jobGate.ready && jobGate.arm !== 'popup_off'}
+   />
   </Suspense>
  ) : null;
 
@@ -10520,8 +10524,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const descriptionPreview = selectedJob.descriptionPreview || jobDescriptionPreview(publicDescription);
  const descriptionPending = !publicDescription
  && (enrichmentLoading || (!resolvedJobDetail.has(selectedJob.id) && !jobDetailCache.has(selectedJob.id)));
- // jobgate-v6: visual treatment per arm; tinted control is also the fail-safe
- // product default. Copy, order, disclosure and methods stay fixed in every arm.
+ // jobgate-v7: the only arm difference is whether the separate viewers popup
+ // is enabled. The gate itself keeps the promoted tinted treatment.
  const gateSkin = jobGateSkin(jobGate.arm);
  const inlineEmailForm = (
  <form
@@ -10555,7 +10559,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  placeholder={t('jobBoard.authGateEmailPlaceholder')}
  className={gateSkin.emailInput}
  />
- {/* The v6 skins keep the CTA enabled on an empty field: the input is
+ {/* The promoted tinted skin keeps the CTA enabled on an empty field: the input is
      `required`, so the browser stops the submit and focuses it. */}
  <button
  type="submit"
@@ -10719,7 +10723,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </section>
 
  {/* Auth gate — embedded inline for all viewports (no extra click needed).
-     jobgate-v6 arms change only presentation through `gateSkin`
+     jobgate-v7 arms keep the same presentation through `gateSkin`
      (components/community/jobGateSkin.ts). */}
  {(() => {
  const gateHeading = (

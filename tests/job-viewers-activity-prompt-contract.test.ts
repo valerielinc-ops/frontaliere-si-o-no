@@ -21,6 +21,10 @@ describe('job viewers activity prompt contract', () => {
     );
     expect(SOURCE).toMatch(/Math\.floor\(Math\.random\(\) \* 4\) \+ 2/u);
     expect(SOURCE).toMatch(/stored >= 2 && stored <= 5/u);
+    expect(SOURCE).toMatch(/Analytics\.trackExperimentEvent\('job_viewers_activity_prompt_impression', experiment\)/u);
+    expect(SOURCE).toMatch(/if \(!visible\) return;[\s\S]*?getJobGateTelemetryParams\(\)/u);
+    expect(SOURCE).toMatch(/if \(!enabled\) return undefined/u);
+    expect(JOB_BOARD_SOURCE).toMatch(/enabled=\{jobGate\.ready && jobGate\.arm !== 'popup_off'\}/u);
   });
 
   it('keeps storage failures fail-open with an in-memory per-job fallback', () => {

@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { Users, X } from 'lucide-react';
 
 import { ABOVE_MOBILE_NAV_BOTTOM } from '@/components/shared/mobileNavClearance';
+import { Analytics } from '@/services/analytics';
+import { getJobGateTelemetryParams } from '@/services/jobGateExperiment';
 import {
   getAutoAdOverlayClearance,
   subscribeToAutoAdOverlay,
@@ -96,9 +98,10 @@ function getSessionViewerCount(jobId: string): number {
 
 interface JobViewersActivityPromptProps {
   jobId: string;
+  enabled?: boolean;
 }
 
-export default function JobViewersActivityPrompt({ jobId }: JobViewersActivityPromptProps) {
+export default function JobViewersActivityPrompt({ jobId, enabled = true }: JobViewersActivityPromptProps) {
   const { t } = useTranslation();
   const [count, setCount] = useState<number | null>(null);
   const [visible, setVisible] = useState(false);
@@ -112,6 +115,15 @@ export default function JobViewersActivityPrompt({ jobId }: JobViewersActivityPr
   }, [visible]);
 
   useEffect(() => {
+    if (!visible) return;
+    const experiment = getJobGateTelemetryParams();
+    if (experiment) {
+      Analytics.trackExperimentEvent('job_viewers_activity_prompt_impression', experiment);
+    }
+  }, [visible]);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
     let timer: number | null = null;
     let gateObserver: MutationObserver | null = null;
     const showPrompt = () => {
@@ -164,7 +176,7 @@ export default function JobViewersActivityPrompt({ jobId }: JobViewersActivityPr
       gateObserver?.disconnect();
       if (timer !== null) window.clearTimeout(timer);
     };
-  }, [jobId]);
+  }, [enabled, jobId]);
 
   const close = useCallback(() => {
     if (dismissTimer.current !== null) {
