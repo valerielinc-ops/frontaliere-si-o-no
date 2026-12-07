@@ -286,6 +286,56 @@
       ],
       "createdAt": "2026-12-06T17:22:23.967Z",
       "expiresAt": "2026-12-08T05:22:23.967Z"
+    },
+    {
+      "id": "border-2026-11-30",
+      "channel": "tiktok",
+      "kind": "border",
+      "day": "2026-11-30",
+      "caption": "Lavoro da remoto: quale contesto va verificato?\n\nLa classifica delle dogane più veloci del Ticino nella settimana 2026-11-30 – 2026-12-06.\n\n1) Biegno Indemini — 0 min\n2) Camedo (Re-Centovalli) — 0 min\n3) Dumenza Cassinone — 0 min\n4) Piaggio Valmara (Cannobio-Brissago) — 0 min\n5) Drezzo Pedrinate — 0 min\n\nApprofondisci il tema dal link in bio.\n\n#frontalieri #ticino #dogane #confine #svizzera #traffico",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-30-0.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-30-1.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-30-2.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-30-3.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-30-4.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-30-5.jpg"
+      ],
+      "video": {
+        "url": "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-30.mp4",
+        "bytes": 331627,
+        "sha256": "5e79cffd7a384ac2ef1a3357f006ac231b17f34a36c8804aeb853890e186bf86",
+        "durationMs": 22767,
+        "width": 1080,
+        "height": 1920,
+        "creativeVariant": "carousel-crossfade-v1"
+      },
+      "ledgerEntries": [
+        {
+          "id": "2026-11-30",
+          "kind": "border",
+          "url": "/traffico-dogane/biegno-indemini/oggi/",
+          "day": "2026-11-30",
+          "copyMode": "codex",
+          "copySlot": "video",
+          "copyPromptVersion": "frontaliere-social-copy-v5",
+          "copyPackId": "a3266db42c2ee9d0",
+          "copyTemplateId": "tt-video-context",
+          "copyAssignmentMode": "deterministic",
+          "copyAngleId": "contesto-chiaro",
+          "copyPillarId": "vita-oltreconfine",
+          "copyAngleIntent": "searchable",
+          "copyHook": "Lavoro da remoto: quale contesto va verificato?",
+          "copyCta": "Approfondisci il tema dal link in bio.",
+          "creativeBaseId": "tiktok-video",
+          "creativeVariant": "carousel-crossfade-v1",
+          "creativeLabel": "Slide con dissolvenza",
+          "creativeFormat": "video",
+          "creativeObjective": "attention-retention"
+        }
+      ],
+      "createdAt": "2026-12-07T20:47:50.416Z",
+      "expiresAt": "2026-12-14T20:47:50.416Z"
     }
   ]
 }
