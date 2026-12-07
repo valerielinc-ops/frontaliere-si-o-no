@@ -119,6 +119,10 @@ describe('assisted application email card metadata', () => {
     expect(alertCard).not.toBe('');
     expect(cardMarkup(proposals.html)).toBe(alertCard);
     expect(cardMarkup(submitted.html)).toBe(alertCard);
+    const conciergeUrl = 'https://frontaliereticino.ch/automatizza-ricerca-lavoro-svizzera/?application_concierge_service_id=service-card-parity';
+    expect(proposals.html.split(`href="${conciergeUrl}"`).length - 1).toBe(2);
+    expect(proposals.text).toContain(conciergeUrl);
+    expect(proposals.html).not.toContain('https://jobs.example.test/application-manager');
   });
 
   it('derives a safe CDN-logo key from a matching company display name', async () => {

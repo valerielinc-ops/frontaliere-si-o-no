@@ -6,8 +6,10 @@ import { isAddressSuppressed, isCrossChannelStop, isGlobalEmailOptOut } from './
 import { formatCandidateProposalReasons } from './candidateProposalReasons.js';
 import { candidateProposalDeliveryWindow } from './candidateProposalDeliveryWindow.js';
 import { hasProfileImportAuthorization } from './candidateProfileApplicationImport.js';
+import {
+  BRAND_SITE_URL, brandButton, brandFinePrint, brandInfoCard, brandJobCard, brandLink, renderBrandedEmail,
+} from './assistedApplicationEmailLayout.js';
 
-const SITE = 'https://frontaliereticino.ch';
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const tokenPattern = /^[a-f0-9]{64}$/;
 const copy = {
@@ -17,11 +19,54 @@ const copy = {
   fr: ['fr/profil', 'Une offre adaptée à votre profil', 'Ouvrir la proposition', 'Se désabonner des rappels de propositions', 'Désinscription confirmée'],
 };
 const localized = locale => Object.hasOwn(copy, locale) ? copy[locale] : copy.it;
+const reasonTitles = {
+  it: 'Perché corrisponde al tuo profilo',
+  en: 'Why it matches your profile',
+  de: 'Warum die Stelle zu deinem Profil passt',
+  fr: 'Pourquoi cette offre correspond à votre profil',
+};
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
 const emailFor = user => !user?.disabled && user?.emailVerified && /^[^\s/@]+@[^\s/@]+\.[^\s/@]+$/.test(user.email || '')
   ? user.email.trim().toLowerCase() : '';
+
+export function buildCandidateProposalEmail({ locale, proposal, unsubscribeUrl }) {
+  const language = Object.hasOwn(copy, locale) ? locale : 'it';
+  const [path, subject, open, stop] = localized(language);
+  const href = new URL(`/${path}/`, BRAND_SITE_URL);
+  href.searchParams.set('candidate_proposal', proposal.proposalId);
+  href.hash = 'candidate-application-proposal';
+  const reasons = proposal.reasonDetails?.length
+    ? formatCandidateProposalReasons(proposal.reasonDetails, language)
+    : (proposal.reasons || []);
+  const reasonTitle = reasonTitles[language];
+  const card = brandJobCard({
+    title: proposal.title,
+    company: proposal.company,
+    location: proposal.location,
+    locale: language,
+    url: href.href,
+    linkLabel: `${open} · ${proposal.title}`,
+  });
+  const explanation = reasons.length ? brandInfoCard(reasonTitle, reasons.map(escape).join('<br>')) : '';
+  return {
+    subject,
+    text: [
+      proposal.title,
+      [proposal.company, proposal.location].filter(Boolean).join(' · '),
+      ...(reasons.length ? ['', reasonTitle, ...reasons] : []),
+      '', `${open}: ${href.href}`, `${stop}: ${unsubscribeUrl}`,
+    ].join('\n'),
+    html: renderBrandedEmail({
+      locale: language,
+      heroTitle: subject,
+      preheader: `${proposal.title} · ${proposal.company}`,
+      bodyHtml: card + explanation + brandButton(href.href, open) + brandFinePrint(brandLink(unsubscribeUrl, stop)),
+    }),
+    headers: { 'List-Unsubscribe': `<${unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+  };
+}
 
 export async function setCandidateProposalEmail({ db, userId, enabled, locale, getUser = uid => getAuth().getUser(uid) }) {
   const email = enabled ? emailFor(await getUser(userId)) : '';
@@ -93,27 +138,20 @@ export async function sendCandidateProposalEmail({
   });
   if (!locale) return false;
 
-  const [path, subject, open, stop] = localized(locale);
-  const url = new URL(`/${path}/`, SITE);
-  url.searchParams.set('candidate_proposal', proposal.proposalId);
-  url.hash = 'candidate-application-proposal';
-  const unsubscribe = new URL(unsubscribeBase);
-  unsubscribe.searchParams.set('token', token);
-  unsubscribe.searchParams.set('lang', locale);
-  const reasons = proposal.reasonDetails?.length ? formatCandidateProposalReasons(proposal.reasonDetails, locale) : proposal.reasons;
-  const lines = [proposal.title, [proposal.company, proposal.location].filter(Boolean).join(' · '), ...reasons];
   let status = 'failed';
   try {
+    const unsubscribe = new URL(unsubscribeBase);
+    unsubscribe.searchParams.set('token', token);
+    unsubscribe.searchParams.set('lang', locale);
+    const message = buildCandidateProposalEmail({ locale, proposal, unsubscribeUrl: unsubscribe.href });
     await configure();
     // An exception after calling the cascade is an unknown delivery outcome.
     status = 'ambiguous';
     const result = await send([{
       recipient: { email },
       payload: {
-        from: 'Frontaliere Ticino <confirmation@frontaliereticino.ch>', to: [email], subject, tracking: false,
-        text: [...lines, `${open}: ${url.href}`, `${stop}: ${unsubscribe.href}`].join('\n'),
-        html: `<article><h1>${escape(lines[0])}</h1><p>${escape(lines[1])}</p><ul>${reasons.map(reason => `<li>${escape(reason)}</li>`).join('')}</ul><p><a href="${escape(url.href)}">${escape(open)}</a></p></article><p><a href="${escape(unsubscribe.href)}">${escape(stop)}</a></p>`,
-        headers: { 'List-Unsubscribe': `<${unsubscribe.href}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+        from: 'Frontaliere Ticino <confirmation@frontaliereticino.ch>', to: [email], tracking: false,
+        ...message,
       },
     }], {
       quiet: true, delayMs: 0, signal: AbortSignal.timeout(30_000),

@@ -1,6 +1,35 @@
 import { expect, it, vi } from 'vitest';
-import { sendCandidateProposalEmail, setCandidateProposalEmail, unsubscribeCandidateProposalEmail } from '../functions/src/candidateProposalEmail.js';
+import { buildCandidateProposalEmail, sendCandidateProposalEmail, setCandidateProposalEmail, unsubscribeCandidateProposalEmail } from '../functions/src/candidateProposalEmail.js';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
+
+it.each([
+  ['it', '/profilo/', 'Apri la proposta'],
+  ['en', '/en/profile/', 'Open the proposal'],
+  ['de', '/de/profil/', 'Vorschlag öffnen'],
+  ['fr', '/fr/profil/', 'Ouvrir la proposition'],
+])('renders the branded card and the private profile link in %s', (locale, path, action) => {
+  const proposalId = 'ae68b6c7-51db-44cf-8467-b83ba63e0d25';
+  const jobUrl = 'https://example.test/employer/';
+  const unsubscribeUrl = 'https://example.test/candidate-unsubscribe/?token=test';
+  const email = buildCandidateProposalEmail({
+    locale, unsubscribeUrl,
+    proposal: {
+      proposalId, jobUrl, title: 'Developer <Senior>', company: 'R&D', location: 'Lugano',
+      reasonDetails: [{ key: 'cvSkills', terms: ['TypeScript <advanced>'] }],
+    },
+  });
+  const href = `https://frontaliereticino.ch${path}?candidate_proposal=${proposalId}#candidate-application-proposal`;
+
+  expect(email.html).toContain(`<!DOCTYPE html><html lang="${locale}">`);
+  expect(email.html).toContain('Frontaliere Ticino');
+  expect(email.html).toContain('Developer &lt;Senior&gt;');
+  expect(email.html).toContain('TypeScript &lt;advanced&gt;');
+  expect(email.html.split(`href="${href}"`).length - 1).toBe(2);
+  expect(email.html).not.toContain(jobUrl);
+  expect(email.text).toContain(`${action}: ${href}`);
+  expect(email.text).not.toContain(jobUrl);
+  expect(email.headers['List-Unsubscribe']).toBe(`<${unsubscribeUrl}>`);
+});
 
 it('reserves one send per local day, honors global suppression and supports one-click opt-out', async () => {
   const userId = 'test-user';
