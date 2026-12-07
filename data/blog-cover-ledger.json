@@ -15,10 +15,10 @@
       "2": 197,
       "3": 0,
       "4": 0,
-      "5": 1282,
+      "5": 1283,
       "6": 5062
     },
-    "publishedCovers": 8025,
+    "publishedCovers": 8026,
     "publishedWithExistingOrInheritedRecord": 1769,
     "publishedReplacements": 1,
     "inheritedRecordsMaterialized": 197,
@@ -222443,6 +222443,39 @@
         "provider": "openai-codex",
         "assetId": "article-voto-glarona-democrazia-diretta",
         "imageUrl": "/images/blog/article-voto-glarona-democrazia-diretta.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-cisl-ricerca-lavoratori-ritiene": {
+      "cover": "/images/blog/article-cisl-ricerca-lavoratori-ritiene.webp",
+      "hash": "5ffed756f870b97f529be6da4b18ffe8301274cb2caa4302f2f0765cda491541",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "cisl-ricerca-lavoratori-ritiene",
+          "category": "fiscale",
+          "date": "2026-10-24T19:06:53.140Z",
+          "updatedAt": "2026-10-31",
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-cisl-ricerca-lavoratori-ritiene.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1793,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-cisl-ricerca-lavoratori-ritiene",
+        "imageUrl": "/images/blog/article-cisl-ricerca-lavoratori-ritiene.webp",
         "evidence": "generated-engine-record"
       }
     }
