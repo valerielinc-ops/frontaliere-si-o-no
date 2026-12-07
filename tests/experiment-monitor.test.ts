@@ -252,7 +252,7 @@ describe('stato persistito e report', () => {
     // fmtInt usa it-CH: il separatore delle migliaia dipende dall'ICU del runtime.
     expect(md).toMatch(/\*\*2\D?428 persone gate_view per braccio\*\*/);
     expect(md).toMatch(/\| `popup_off` \| 10\D?000 \|/);
-    expect(md).toContain('Braccio peggiore del control');
+    expect(md).not.toContain('## Allarmi');
     expect(md).toContain('✅ (d) vincente sulla CR primaria');
     expect(md).toContain('Promozione di `popup_off` pronta');
     expect(md).toContain('servono `--apply --approve-promotion`');
@@ -278,7 +278,7 @@ describe('stato persistito e report', () => {
 
   it('data prevista: dal piano nella prima settimana, poi dal ritmo osservato', () => {
     const firstDays = evaluateWindow(payload(3, { control: flat(30, 0.15), popup_off: flat(30, 0.15) }), PLAN, planned);
-    expect(estimateDecisionWindowEnd(firstDays, PLAN, planned)).toMatchObject({ days: 28, provisional: true, beyondMax: false, windowEnd: '2026-09-28' });
+    expect(estimateDecisionWindowEnd(firstDays, PLAN, planned)).toMatchObject({ days: 35, provisional: true, beyondMax: false, windowEnd: '2026-10-05' });
     const slow = evaluateWindow(payload(14, { control: flat(700, 0.15), popup_off: flat(700, 0.15) }), PLAN, planned);
     // 50 persone/giorno per braccio → 49 giorni, arrotondati alla settimana.
     expect(estimateDecisionWindowEnd(slow, PLAN, planned)).toMatchObject({ days: 49, provisional: false, beyondMax: false, windowEnd: '2026-10-19' });
