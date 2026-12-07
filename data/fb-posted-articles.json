@@ -2,12 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "accuse-svizzera-italia-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/accuse-svizzera-italia-2026/",
-      "ts": "2026-05-07T19:55:24.617Z",
-      "seed": true
-    },
-    {
       "id": "elcom-preoccupata-inverno-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/elcom-preoccupata-inverno-2026/",
       "ts": "2026-05-07T20:04:24.679Z",
@@ -6682,6 +6676,23 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Lavoro da remoto oltreconfine: il contesto da leggere prima di trarre conclusioni.",
       "copyCta": "Approfondisci il tema."
+    },
+    {
+      "id": "voto-cantonale-soletta-guida",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/voto-cantonale-soletta-guida/",
+      "ts": "2026-12-07T08:41:32.408Z",
+      "fbPostId": "951226518080080_122133409737272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "4ebae0a661472ede",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità tra Italia e Svizzera: quale domanda porta alla fonte giusta?",
+      "copyCta": "Consulta la guida."
     }
   ]
 }
