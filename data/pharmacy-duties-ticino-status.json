@@ -7,26 +7,29 @@
     "https://www.ofct.ch/biasca-e-valli/",
     "https://www.farmacielocarnese.ch/"
   ],
-  "_fetchedAt": "2026-12-07T02:22:57.574Z",
-  "_attemptedAt": "2026-12-07T02:22:57.574Z",
-  "_lastSuccessfulFetchAt": "2026-12-07T02:22:57.574Z",
-  "_lastStaticRefreshAt": "2026-12-07T02:22:57.574Z",
+  "_fetchedAt": "2026-12-07T12:00:49.166Z",
+  "_attemptedAt": "2026-12-07T12:00:49.166Z",
+  "_lastSuccessfulFetchAt": "2026-12-07T12:00:49.166Z",
+  "_lastStaticRefreshAt": "2026-12-07T12:00:49.166Z",
   "_successfulRegions": [
     "mendrisiotto",
     "luganese",
     "bellinzonese",
-    "biasca-e-valli",
+    "biasca-e-valli"
+  ],
+  "_preservedRegions": [
     "locarnese"
   ],
-  "_preservedRegions": [],
   "_allRegionsFailed": false,
-  "_errors": [],
+  "_errors": [
+    "locarnese: 1 Locarnese row(s) have no unique Ticino catalogue identity"
+  ],
   "_warnings": [
     "mendrisiotto: last source row retained as boundary-only and not published",
     "luganese: last source row retained as boundary-only and not published",
     "bellinzonese: last source row retained as boundary-only and not published",
     "biasca-e-valli: last source row retained as boundary-only and not published",
-    "locarnese: last source row retained as boundary-only and not published"
+    "locarnese: preserved 9 previous interval(s); fetchedAt not renewed"
   ],
   "_release": {
     "version": 1,
@@ -42,17 +45,17 @@
       ]
     },
     "timezone": "Europe/Zurich",
-    "state": "fresh",
+    "state": "partial",
     "snapshots": {
       "catalogue": {
         "path": "data/pharmacies-ticino-complete.json",
-        "sha256": "a342be919e681c353cf66c9cc81696e2bc2c6ae9e8c76c1a31e9fb682c2dc57a",
-        "fetchedAt": "2026-12-07T02:24:03.158Z"
+        "sha256": "8b67783fbb5c6207848a633b76805f33e5b8590a8ae267b95f4b62ceebdaf56a",
+        "fetchedAt": "2026-12-07T12:01:47.076Z"
       },
       "duties": {
         "path": "data/pharmacy-duties-ticino.json",
-        "sha256": "98b0b2287bc339e0f5c3e6ffeafd0d131edf0876d62ddc589ea953c524e7ad9d",
-        "fetchedAt": "2026-12-07T02:22:57.574Z"
+        "sha256": "92fc484a52bd90091667948e3a31234ce2082d06d0dd8d2d9cbf67224291ca68",
+        "fetchedAt": "2026-12-07T12:00:49.166Z"
       }
     },
     "regions": {
@@ -60,7 +63,7 @@
         "name": "Mendrisiotto",
         "sourceUrl": "https://www.ofct.ch/mendrisiotto/",
         "dutyCount": 14,
-        "fetchedAt": "2026-12-07T02:22:57.574Z",
+        "fetchedAt": "2026-12-07T12:00:49.166Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -70,7 +73,7 @@
         "name": "Luganese",
         "sourceUrl": "https://www.ofct.ch/luganese/",
         "dutyCount": 6,
-        "fetchedAt": "2026-12-07T02:22:57.574Z",
+        "fetchedAt": "2026-12-07T12:00:49.166Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -80,7 +83,7 @@
         "name": "Bellinzonese",
         "sourceUrl": "https://www.ofct.ch/bellinzonese/",
         "dutyCount": 6,
-        "fetchedAt": "2026-12-07T02:22:57.574Z",
+        "fetchedAt": "2026-12-07T12:00:49.166Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -90,7 +93,7 @@
         "name": "Biasca e Valli",
         "sourceUrl": "https://www.ofct.ch/biasca-e-valli/",
         "dutyCount": 6,
-        "fetchedAt": "2026-12-07T02:22:57.574Z",
+        "fetchedAt": "2026-12-07T12:00:49.166Z",
         "freshness": "fresh",
         "coverage": "covered",
         "state": "fresh",
@@ -102,11 +105,11 @@
         "dutyCount": 9,
         "fetchedAt": "2026-12-07T02:22:57.574Z",
         "freshness": "fresh",
-        "coverage": "covered",
-        "state": "fresh",
-        "preserved": false
+        "coverage": "partial",
+        "state": "partial",
+        "preserved": true
       }
     },
-    "releaseId": "pharmacy-v1-f64191df6fd4d82264a3d293cbec660799dd56de7d3a8bca9a15586761e12883"
+    "releaseId": "pharmacy-v1-cda1ab24b15be71ba76d82702887202de813ec99e7dfd8fd11bfa4a3b05930ee"
   }
 }
