@@ -1,3 +1,4 @@
+import { resolveCandidateProposalCheckout } from './candidateApplicationProposals.js';
 /**
  * One-off payment checkout for the assisted-application funnel (#6405).
  *
@@ -336,11 +337,36 @@ export async function handleCreateAssistedApplicationCheckout(req) {
   const decoded = await verifyCaller(req);
   if (!decoded) return { status: 401, body: { ok: false, error: 'unauthenticated' } };
 
-  const body = req.body || {};
+  let body = req.body || {};
   const userId = String(decoded.uid || '');
-  const requestKey = validRequestKey(body.requestKey);
+  const proposalCheckout = Object.hasOwn(body, 'proposalId');
+  const requestKey = validRequestKey(proposalCheckout ? body.proposalId : body.requestKey);
   if (!userId || !requestKey) {
     return { status: 400, body: { ok: false, error: 'invalid_request_key' } };
+  }
+  if (proposalCheckout) {
+    const siteOrigin = 'https://frontaliereticino.ch';
+    const siteRedirect = value => {
+      try {
+        const url = new URL(value);
+        return url.origin === siteOrigin && url.pathname.endsWith('/') && !url.username && !url.password;
+      } catch { return false; }
+    };
+    if (!siteRedirect(body.successUrl) || !siteRedirect(body.cancelUrl)) {
+      return { status: 400, body: { ok: false, error: 'invalid_redirect_urls' } };
+    }
+    let job;
+    try {
+      job = await resolveCandidateProposalCheckout({ db: db(), userId, proposalId: body.proposalId });
+    } catch {
+      return { status: 503, body: { ok: false, error: 'candidate_proposal_unavailable' } };
+    }
+    if (!job) return { status: 409, body: { ok: false, error: 'candidate_proposal_unavailable' } };
+    body = {
+      jobId: job.id, jobUrl: job.url, jobTitle: job.title, companyId: job.companyKey || job.company,
+      companyName: job.company, location: job.location, locale: body.locale,
+      successUrl: body.successUrl, cancelUrl: body.cancelUrl,
+    };
   }
   const order = {
     jobId: boundedString(body.jobId, 200),
@@ -539,6 +565,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       preflight = await preflightExistingCvEligibility({
         db: firestore,
         userId,
+        usePrivateCv: proposalCheckout,
         job: {
           id: order.jobId,
           url: order.jobUrl,
@@ -552,6 +579,9 @@ export async function handleCreateAssistedApplicationCheckout(req) {
       // transient preflight failure.
       console.warn('[assistedApplicationCheckout] CV preflight unavailable', error instanceof Error ? error.message : String(error));
       preflight = { status: 'unverified', reason: 'analysis_unavailable' };
+    }
+    if (proposalCheckout && preflight?.status !== 'compatible') {
+      return { status: 409, body: { ok: false, error: 'candidate_proposal_unavailable' } };
     }
     if (preflight?.status === 'incompatible') {
       const gaps = publicFitGaps(preflight.gaps);

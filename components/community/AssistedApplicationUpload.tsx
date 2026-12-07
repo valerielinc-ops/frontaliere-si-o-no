@@ -343,7 +343,12 @@ export default function AssistedApplicationUpload({
     setProfileCvLoading(true);
     void loadUserCvProfile(uid)
       .then((profile) => {
-        if (cancelled || profile?.userId !== uid
+        if (cancelled || profile?.userId !== uid) return;
+        if (profile.savedCv) {
+          if (!profile.savedCv.deleting) setProfileCvFileName(profile.savedCv.fileName);
+          return;
+        }
+        if ((profile.savedCv === null && profile.cvDocument?.sourceType !== 'candidate_profile')
           || !['ready', 'needs_review'].includes(profile.status)
           || !['candidate_profile', 'assisted_application', 'application_concierge'].includes(String(profile.cvDocument?.sourceType || ''))
           || !profile.cvDocument?.fileName) return;

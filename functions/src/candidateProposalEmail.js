@@ -1,0 +1,166 @@
+import { createHash, randomBytes } from 'node:crypto';
+import { getAuth } from 'firebase-admin/auth';
+import { sendEmailCascade } from './emailCascade.js';
+import { bridgeEmailCascadeCredentialsToEnv } from './remoteConfigSecrets.js';
+import { isAddressSuppressed, isCrossChannelStop, isGlobalEmailOptOut } from './lib/emailSuppression.js';
+import { formatCandidateProposalReasons } from './candidateProposalReasons.js';
+import { candidateProposalDeliveryWindow } from './candidateProposalDeliveryWindow.js';
+import { hasProfileImportAuthorization } from './candidateProfileApplicationImport.js';
+
+const SITE = 'https://frontaliereticino.ch';
+const sha256 = value => createHash('sha256').update(value).digest('hex');
+const tokenPattern = /^[a-f0-9]{64}$/;
+const copy = {
+  it: ['profilo', 'Un’offerta di lavoro per te', 'Apri la proposta', 'Disiscriviti dai promemoria di proposte', 'Disiscrizione confermata'],
+  en: ['en/profile', 'A job match for you', 'Open the proposal', 'Unsubscribe from job proposal reminders', 'You have unsubscribed'],
+  de: ['de/profil', 'Eine passende Stelle für dich', 'Vorschlag öffnen', 'Stellenvorschlags-Erinnerungen abbestellen', 'Abmeldung bestätigt'],
+  fr: ['fr/profil', 'Une offre adaptée à votre profil', 'Ouvrir la proposition', 'Se désabonner des rappels de propositions', 'Désinscription confirmée'],
+};
+const localized = locale => Object.hasOwn(copy, locale) ? copy[locale] : copy.it;
+const escape = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
+const emailFor = user => !user?.disabled && user?.emailVerified && /^[^\s/@]+@[^\s/@]+\.[^\s/@]+$/.test(user.email || '')
+  ? user.email.trim().toLowerCase() : '';
+
+export async function setCandidateProposalEmail({ db, userId, enabled, locale, getUser = uid => getAuth().getUser(uid) }) {
+  const email = enabled ? emailFor(await getUser(userId)) : '';
+  if (enabled && !email) return { enabled: false };
+  const ref = db.collection('user_cv_profiles').doc(userId);
+  return db.runTransaction(async tx => {
+    const snapshot = await tx.get(ref);
+    const profile = snapshot.data();
+    if (profile?.userId !== userId || !hasProfileImportAuthorization(profile)) return { enabled: false };
+    tx.update(ref, {
+      proposalEmail: {
+        enabled, locale: Object.hasOwn(copy, locale) ? locale : 'it',
+        addressHash: email ? sha256(email) : null,
+        updatedAt: Date.now(), unsubscribeHash: null,
+        unsubscribeHashes: profile.proposalEmail?.unsubscribeHashes || [],
+      },
+    });
+    return { enabled };
+  });
+}
+
+function proposalEmailRef(db, userId, email) {
+  return {
+    profileRef: db.collection('user_cv_profiles').doc(userId),
+    newsletter: db.collection('newsletter_subscribers').doc(email),
+    alerts: db.collection('job_alert_subscribers').doc(email),
+  };
+}
+
+export async function sendCandidateProposalEmail({
+  db, userId, proposal, scheduledAt, unsubscribeBase,
+  getUser = uid => getAuth().getUser(uid), send = sendEmailCascade, configure = bridgeEmailCascadeCredentialsToEnv,
+  now = Date.now,
+}) {
+  const { dayKey, shouldSend } = candidateProposalDeliveryWindow(proposal, scheduledAt, now());
+  if (!shouldSend) return false;
+  const email = emailFor(await getUser(userId));
+  if (!email) return false;
+  const { profileRef, newsletter, alerts } = proposalEmailRef(db, userId, email);
+  const token = randomBytes(32).toString('hex');
+  const unsubscribeHash = sha256(token);
+  const addressHash = sha256(email);
+  const readEligible = async tx => {
+    const [profile, subscriber, jobAlert] = await Promise.all([tx.get(profileRef), tx.get(newsletter), tx.get(alerts)]);
+    const data = profile.data();
+    const alert = jobAlert.data();
+    if (data?.userId !== userId || !hasProfileImportAuthorization(data) || data.proposalEmail?.enabled !== true
+      || data.proposalEmail.addressHash !== addressHash || isCrossChannelStop(subscriber.data())
+      || isAddressSuppressed(alert?.status) || isGlobalEmailOptOut(alert)) return null;
+    return data;
+  };
+  const locale = await db.runTransaction(async tx => {
+    const profile = await readEligible(tx);
+    const lastClaim = profile?.proposalEmailLastClaim;
+    if (!profile || profile.currentApplicationProposal?.proposalId !== proposal.proposalId
+      || lastClaim?.dayKey > dayKey || (lastClaim?.dayKey === dayKey && lastClaim.status !== 'failed')
+      || profile.emailedApplicationProposals?.[proposal.proposalId]) return null;
+    const saved = Object.values(profile.emailedApplicationProposals || {})
+      .filter(entry => entry.verifiedAt > now() - 30 * 86_400_000)
+      .sort((a, b) => b.verifiedAt - a.verifiedAt).slice(0, 29);
+    tx.update(profileRef, {
+      'proposalEmail.unsubscribeHash': unsubscribeHash,
+      'proposalEmail.unsubscribeHashes': [...(profile.proposalEmail.unsubscribeHashes || []).slice(-89), unsubscribeHash],
+      proposalEmailLastClaim: { dayKey, status: 'claimed', proposalId: proposal.proposalId, attempt: unsubscribeHash },
+      emailedApplicationProposals: { ...Object.fromEntries(saved.map(entry => [entry.proposalId, entry])),
+        [proposal.proposalId]: proposal },
+    });
+    return profile.proposalEmail.locale;
+  });
+  if (!locale) return false;
+
+  const [path, subject, open, stop] = localized(locale);
+  const url = new URL(`/${path}/`, SITE);
+  url.searchParams.set('candidate_proposal', proposal.proposalId);
+  url.hash = 'candidate-application-proposal';
+  const unsubscribe = new URL(unsubscribeBase);
+  unsubscribe.searchParams.set('token', token);
+  unsubscribe.searchParams.set('lang', locale);
+  const reasons = proposal.reasonDetails?.length ? formatCandidateProposalReasons(proposal.reasonDetails, locale) : proposal.reasons;
+  const lines = [proposal.title, [proposal.company, proposal.location].filter(Boolean).join(' · '), ...reasons];
+  let status = 'failed';
+  try {
+    await configure();
+    // An exception after calling the cascade is an unknown delivery outcome.
+    status = 'ambiguous';
+    const result = await send([{
+      recipient: { email },
+      payload: {
+        from: 'Frontaliere Ticino <confirmation@frontaliereticino.ch>', to: [email], subject, tracking: false,
+        text: [...lines, `${open}: ${url.href}`, `${stop}: ${unsubscribe.href}`].join('\n'),
+        html: `<article><h1>${escape(lines[0])}</h1><p>${escape(lines[1])}</p><ul>${reasons.map(reason => `<li>${escape(reason)}</li>`).join('')}</ul><p><a href="${escape(url.href)}">${escape(open)}</a></p></article><p><a href="${escape(unsubscribe.href)}">${escape(stop)}</a></p>`,
+        headers: { 'List-Unsubscribe': `<${unsubscribe.href}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+      },
+    }], {
+      quiet: true, delayMs: 0, signal: AbortSignal.timeout(30_000),
+      beforeProviderAttempt: async () => {
+        if (!candidateProposalDeliveryWindow(proposal, scheduledAt, now()).shouldSend
+          || emailFor(await getUser(userId)) !== email) return false;
+        return db.runTransaction(async tx => {
+          const current = await readEligible(tx);
+          return current?.proposalEmail?.unsubscribeHash === unsubscribeHash
+            && !current.declinedApplicationProposals?.[proposal.proposalId];
+        });
+      },
+    });
+    if (result.sent.length || result.accepted?.length) status = 'sent';
+    else if (!result.ambiguous?.length && Array.isArray(result.failed)
+      && result.failed.length && !result.failed.some(failure => failure.ambiguousDelivery)) status = 'failed';
+  } finally {
+    await db.runTransaction(async tx => {
+      const snapshot = await tx.get(profileRef);
+      const claim = snapshot.data()?.proposalEmailLastClaim;
+      if (claim?.attempt !== unsubscribeHash || claim.status !== 'claimed') return;
+      const patch = { 'proposalEmailLastClaim.status': status };
+      if (status === 'failed') {
+        const saved = { ...snapshot.data().emailedApplicationProposals };
+        delete saved[proposal.proposalId];
+        patch.emailedApplicationProposals = saved;
+      }
+      tx.update(profileRef, patch);
+    });
+  }
+  return status === 'sent';
+}
+
+export async function unsubscribeCandidateProposalEmail({ db, method, token, locale }) {
+  const [, , , stop, confirmed] = localized(locale);
+  if (typeof token !== 'string' || !tokenPattern.test(token)) return { status: 400, html: '' };
+  if (method === 'GET') return { status: 200, html: `<form method="post"><button>${escape(stop)}</button></form>` };
+  if (method !== 'POST') return { status: 405, html: '' };
+  const hash = sha256(token);
+  const { docs } = await db.collection('user_cv_profiles').where('proposalEmail.unsubscribeHashes', 'array-contains', hash).limit(2).get();
+  if (docs.length === 1) {
+    await db.runTransaction(async tx => {
+      const snapshot = await tx.get(docs[0].ref);
+      if (snapshot.data()?.proposalEmail?.unsubscribeHashes?.includes(hash)) {
+        tx.update(docs[0].ref, { 'proposalEmail.enabled': false, 'proposalEmail.updatedAt': Date.now() });
+      }
+    });
+  }
+  return { status: 200, html: `<p>${escape(confirmed)}</p>` };
+}

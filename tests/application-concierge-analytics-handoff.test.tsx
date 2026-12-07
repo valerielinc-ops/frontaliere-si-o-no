@@ -63,7 +63,7 @@ beforeEach(() => {
   window.history.replaceState(null, '', '/automatizza-ricerca-lavoro-svizzera/?application_concierge_service_id=service-test&ne=candidate%40example.test&ac=private-test-code&utm_source=email&utm_medium=payment_reminder');
   mocks.auth.currentUser = owner;
   mocks.fetchService.mockResolvedValue(service);
-  mocks.checkout.mockResolvedValue(stripeResult);
+  mocks.checkout.mockReset().mockResolvedValue(stripeResult);
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
@@ -221,6 +221,9 @@ describe('real concierge analytics acknowledgement before Stripe navigation', ()
     mocks.checkout.mockReturnValueOnce(new Promise((resolve) => { finishCheckout = resolve; }));
     render(<ApplicationConciergePortal serviceId="service-test" authUser={owner} />);
     await vi.waitFor(() => expect(mocks.checkout).toHaveBeenCalledOnce());
+    // Checkout and SDK initialization are independent async paths. Advance the
+    // clock only after Firebase has invoked the acknowledgement in this test.
+    await vi.waitFor(() => expect(eventCalls('application_concierge_checkout_resume')).toHaveLength(1));
     await act(async () => { await vi.advanceTimersByTimeAsync(6500); });
     expect(assign).not.toHaveBeenCalled();
     await act(async () => { finishCheckout(stripeResult); });

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { candidateAnswersForQuestions, candidateQuestionAnswerKey } from '../functions/src/assistedApplicationCandidateEdits.js';
 import { answerConfirmationSnapshotsFor, answerOriginsForQuestions, answerQuestionCompatibilityHash, answerQuestionSnapshotHash, answerQuestionSnapshotsFor, orderQuestionAnswerContext,
-  rememberCandidateAnswerEvidence, rememberOrderQuestionAnswerSnapshots, loadCandidateAnswerEvidence, resolveAnswerCommunicationLocale } from '../functions/src/assistedApplicationAnswerEvidence.js';
+  importVerifiedProfileAnswers, updateConfirmedProfileAnswer, rememberCandidateAnswerEvidence, rememberOrderQuestionAnswerSnapshots, loadCandidateAnswerEvidence, resolveAnswerCommunicationLocale } from '../functions/src/assistedApplicationAnswerEvidence.js';
 import { createAnswerSourceGuard } from '../functions/src/assistedApplicationAnswerSourceGuard.js';
 import { submissionGuard } from '../functions/src/assistedApplicationSubmissionGuard.js';
 import { answerConfirmationHash, answerConfirmationId, answerCvFingerprint, answerEvidenceFingerprint } from '../functions/src/assistedApplicationAnswerConfirmation.js';
@@ -352,4 +352,60 @@ describe('typed facts use the attested answer source contract', () => {
     expect(records[candidateQuestionAnswerKey(question)]).toMatchObject({ cleared: true });
     expect(records[candidateQuestionAnswerKey(question)]).not.toHaveProperty('fact');
   });
+});
+
+
+it('imports verified portable answers once and keeps variable facts pending reconfirmation after order purge', async () => {
+  for (const [testCase, status] of [[cases[0], 'confirmed'], [cases[3], 'reconfirmation_required']] as const) {
+    const f = fixture(testCase);
+    const userId = order.userId;
+    const profile = f.store.db.collection('user_cv_profiles').doc(userId);
+    await expect(importVerifiedProfileAnswers({ db: f.store.db, userId, nowMs: now })).resolves.toEqual({ imported: 0 });
+    await profile.set({ applicationImportAuthorization: {
+      version: 'candidate-profile-application-import-v1', confirmedAt: now,
+    } }, { merge: true });
+    await expect(importVerifiedProfileAnswers({ db: f.store.db, userId, nowMs: now })).resolves.toEqual({ imported: 1 });
+    await expect(importVerifiedProfileAnswers({ db: f.store.db, userId, nowMs: now })).resolves.toEqual({ imported: 0 });
+    const persisted = (await profile.get()).data()!;
+    const saved = persisted.confirmedProfileAnswers[f.key];
+    expect(saved.updateStatus).toBe(status);
+    expect(saved.provenance).toMatchObject({ orderId: 'source', confirmedAt: now });
+    expect(saved.provenance).not.toHaveProperty('jobUrl');
+    expect(saved.provenance).not.toHaveProperty('retentionAt');
+    if (status === 'reconfirmation_required') {
+      const live = await loadCandidateAnswerEvidence({ db: f.store.db, profileRecord: persisted, userId, nowMs: now });
+      expect(live(target).answerEvidence).toEqual([]);
+      expect(live(sourceJobView(order)).answerEvidence).toHaveLength(1);
+    }
+    await f.store.db.collection('assisted_applications').doc('source').delete();
+    const context = await loadCandidateAnswerEvidence({ db: f.store.db, profileRecord: persisted, userId, nowMs: now });
+    expect(context(target).answerEvidence).toEqual(status === 'confirmed' ? [saved] : []);
+    expect(context({ ...target, communicationLocale: 'de' }).answerEvidence).toEqual([]);
+  }
+});
+
+
+it('respects candidate corrections and never reimports an explicitly removed old answer', async () => {
+  const f = fixture();
+  const userId = order.userId;
+  const ref = f.store.db.collection('user_cv_profiles').doc(userId);
+  await ref.set({ userId, applicationImportAuthorization: {
+    version: 'candidate-profile-application-import-v1', confirmedAt: now,
+  } }, { merge: true });
+  const input = { db: f.store.db, userId, key: f.key, nowMs: now + 100 };
+  await expect(importVerifiedProfileAnswers(input)).resolves.toEqual({ imported: 1 });
+  await expect(updateConfirmedProfileAnswer({ ...input, action: 'edit', answer: { arbitrary: 'payload' } }))
+    .resolves.toEqual({ updated: false });
+  const changed = `${new Date(now).getUTCFullYear() - 29}-02-20`;
+  await expect(updateConfirmedProfileAnswer({ ...input, action: 'edit', answer: changed })).resolves.toEqual({ updated: true });
+  let profileRecord = (await ref.get()).data()!;
+  const read = await loadCandidateAnswerEvidence({ ...input, profileRecord });
+  expect(read(target).answerEvidence[0]).toMatchObject({
+    answer: changed, provenance: { confirmedInProfile: true, importedConfirmedAt: now, confirmedAt: input.nowMs },
+  });
+  await expect(updateConfirmedProfileAnswer({ ...input, action: 'delete', nowMs: now + 200 })).resolves.toEqual({ updated: true });
+  await expect(importVerifiedProfileAnswers({ ...input, nowMs: now + 300 })).resolves.toEqual({ imported: 0 });
+  profileRecord = (await ref.get()).data()!;
+  expect(profileRecord.confirmedProfileAnswers).toEqual({});
+  expect((await loadCandidateAnswerEvidence({ ...input, profileRecord }))(target).answerEvidence).toEqual([]);
 });

@@ -307,7 +307,8 @@ export async function cleanupCandidateCvFilesForDeletedUser(uid, injectedDb, inj
   const db = injectedDb || getFirestore();
   const sourceRef = db.collection('candidate_cv_sources').doc(userId);
   const sourceSnapshot = await sourceRef.get();
-  if (!sourceSnapshot.exists) return { deletedCandidateCvSource: false, deletedCandidateCvFile: false };
+  const profileSnapshot = await db.collection('user_cv_profiles').doc(userId).get();
+  const profile = profileSnapshot.data() || {};
   const source = sourceSnapshot.data() || {};
   const prefix = `candidate-cv-profiles/${userId}/`;
   const key = typeof source.cvStorageKey === 'string' ? source.cvStorageKey : '';
@@ -318,8 +319,20 @@ export async function cleanupCandidateCvFilesForDeletedUser(uid, injectedDb, inj
     await bucket.file(key).delete({ ignoreNotFound: true });
     deletedCandidateCvFile = true;
   }
-  await sourceRef.delete();
-  return { deletedCandidateCvSource: true, deletedCandidateCvFile };
+  if (profile.userId === userId) {
+    for (const key of new Set([profile.savedCv?.storageKey, ...(profile.retiredProfileCvKeys || [])])) {
+      if (typeof key !== 'string' || !key.startsWith(prefix) || !/^[A-Za-z0-9_-]{16,80}$/.test(key.slice(prefix.length))) continue;
+      const bucket = injectedBucket || getStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET);
+      await bucket.file(key).delete({ ignoreNotFound: true });
+      deletedCandidateCvFile = true;
+    }
+  }
+  const storage = injectedBucket || getStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET);
+  if (typeof storage.deleteFiles === 'function') {
+    await storage.deleteFiles({ prefix });
+  }
+  if (sourceSnapshot.exists) await sourceRef.delete();
+  return { deletedCandidateCvSource: sourceSnapshot.exists, deletedCandidateCvFile };
 }
 
 /**

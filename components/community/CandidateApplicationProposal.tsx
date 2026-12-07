@@ -1,0 +1,103 @@
+import { formatCandidateProposalReasons } from '../../functions/src/candidateProposalReasons.js';
+import { lazy, Suspense, useState } from 'react';
+import { Analytics } from '@/services/analytics';
+import { useTranslation } from '@/services/i18n';
+import { buildPath } from '@/services/router';
+import { declineCandidateProposal } from '@/services/candidateJobProfile';
+import { createAssistedApplicationCheckout } from '@/services/assistedApplicationCheckout';
+import type { UserCvProfileRecord } from '@/services/profileFirestore';
+
+const SumUpPaymentWidget = lazy(() => import('@/components/community/SumUpPaymentWidget'));
+
+export default function CandidateApplicationProposal({ proposal, user }: {
+  proposal: NonNullable<UserCvProfileRecord['currentApplicationProposal']>;
+  user: { uid: string; getIdToken: () => Promise<string> };
+}) {
+  const { t, locale } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const [declined, setDeclined] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [payment, setPayment] = useState<{ checkoutId: string; orderId: string } | null>(null);
+  const successUrl = () => new URL(buildPath({ activeTab: 'job-board' }, locale), window.location.origin);
+
+  const checkout = async () => {
+    setBusy(true);
+    setFailed(false);
+    Analytics.trackEvent('candidate_proposal_checkout_started');
+    try {
+      const result = await createAssistedApplicationCheckout({
+        proposalId: proposal.proposalId, requestKey: proposal.proposalId,
+        jobId: proposal.jobId, jobUrl: proposal.jobUrl, jobTitle: proposal.title,
+        companyId: proposal.company, companyName: proposal.company, experimentVariant: 'control',
+        successUrl: successUrl().href, cancelUrl: window.location.href,
+      }, user);
+      if (result.paymentProvider === 'sumup') setPayment(result);
+      else window.location.assign(result.url);
+    } catch {
+      Analytics.trackEvent('candidate_proposal_checkout_failed');
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const decline = async () => {
+    setBusy(true);
+    setFailed(false);
+    try {
+      await declineCandidateProposal(user.uid, proposal.proposalId);
+      setDeclined(true);
+      Analytics.trackEvent('candidate_proposal_declined');
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (declined) return <p role="status" className="p-4 text-sm text-body">{t('profile.cv.proposal.declined')}</p>;
+
+  const reasons: string[] = proposal.reasonDetails?.length ? formatCandidateProposalReasons(proposal.reasonDetails, locale) : proposal.reasons;
+
+  return (
+    <section className="space-y-3 border-b border-edge p-4 sm:p-6" id="candidate-application-proposal">
+      <h3 className="text-sm font-bold text-heading">{t('profile.cv.proposal.title')}</h3>
+      <p className="font-semibold text-heading">{proposal.title}</p>
+      <p className="text-sm text-body">{[proposal.company, proposal.location].filter(Boolean).join(' · ')}</p>
+      <p className="text-xs text-subtle">{t('profile.cv.proposal.verified')} {new Date(proposal.verifiedAt).toLocaleDateString(locale)}</p>
+      <ul className="list-disc space-y-1 pl-5 text-sm text-body">
+        {reasons.map(reason => <li key={reason}>{reason}</li>)}
+      </ul>
+      {proposal.gaps.length > 0 && (
+        <div className="text-sm text-body">
+          <p>{t('profile.cv.import.reconfirm')}</p>
+          <ul className="list-disc pl-5">{proposal.gaps.map((gap, index) => <li key={index}>{gap.requirement}</li>)}</ul>
+        </div>
+      )}
+      <button type="button" disabled={busy || Boolean(payment)} onClick={() => void checkout()}
+        className="min-h-[44px] rounded-md border border-edge px-3 text-sm font-semibold">
+        {t('profile.cv.proposal.apply')}
+      </button>
+      <button type="button" disabled={busy || Boolean(payment)} onClick={() => void decline()}
+        className="min-h-[44px] rounded-md px-3 text-sm text-body">
+        {t('profile.cv.proposal.decline')}
+      </button>
+      {failed && <p role="alert" className="text-sm">{t('jobBoard.assisted.checkoutError')}</p>}
+      {payment && (
+        <Suspense fallback={null}>
+          <SumUpPaymentWidget checkoutId={payment.checkoutId} locale={locale} busy={busy}
+            error={failed ? t('jobBoard.assisted.checkoutError') : null}
+            onClose={() => setPayment(null)} onError={() => setFailed(true)}
+            onResponse={type => {
+              if (type === 'success') {
+                setBusy(true);
+                const url = successUrl();
+                url.searchParams.set('assisted_application_order_id', payment.orderId);
+                window.location.assign(url.href);
+              } else if (type === 'fail' || type === 'error') setFailed(true);
+            }} />
+        </Suspense>
+      )}
+    </section>
+  );
+}

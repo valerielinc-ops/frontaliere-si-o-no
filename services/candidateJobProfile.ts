@@ -58,7 +58,7 @@ export async function saveCandidateJobSkills(uid: string, skills: string[]): Pro
   await next;
 }
 
-export async function uploadCandidateProfileCv(uid: string, file: File): Promise<{ status: string }> {
+export async function uploadCandidateProfileCv(uid: string, file: File, fileOnly = false): Promise<{ status: string }> {
   const extension = file.name.split('.').pop()?.trim().toLowerCase() || '';
   const contentType = CV_CONTENT_TYPES[extension];
   if (!contentType) throw new Error('candidate_cv_unsupported_type');
@@ -77,6 +77,11 @@ export async function uploadCandidateProfileCv(uid: string, file: File): Promise
     { status: string }
   >(getFunctions(app, 'europe-west6'), 'processCandidateCvProfileUpload');
   try {
+    if (fileOnly) {
+      const result = await callProfileFunction<{ status: string }>(uid, 'saveCandidateCvFile', { fileId: sourceId, fileName: file.name });
+      if (result.status !== 'saved') throw new Error('candidate_cv_upload_unavailable');
+      return result;
+    }
     const response = await callable({ storageKey, sourceId, fileName: file.name });
     return response.data;
   } catch (error) {
@@ -118,4 +123,56 @@ export function cvSkillsFromProfile(profile: UserCvProfileRecord | null): string
     .map((skill) => skill.trim())
     .filter((skill, index, list) => list.findIndex((candidate) => candidate.toLocaleLowerCase() === skill.toLocaleLowerCase()) === index)
     .slice(0, 40);
+}
+
+export function authorizeApplicationProfileImport(uid: string) {
+  return callProfileFunction<{ status: string; importedAnswers: number }>(uid, 'importAssistedApplicationCv', {
+    consentVersion: 'candidate-profile-application-import-v1',
+  });
+}
+
+export async function downloadImportedCandidateCv(uid: string): Promise<void> {
+  const result = await callProfileFunction<{ status: string; base64?: string; contentType?: string; fileName?: string }>(
+    uid, 'downloadCandidateImportedCv', {},
+  );
+  if (result.status !== 'ready' || !result.base64 || !result.fileName) throw new Error('candidate_cv_unavailable');
+  const data = Uint8Array.from(atob(result.base64), character => character.charCodeAt(0));
+  const url = URL.createObjectURL(new Blob([data], { type: result.contentType }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = result.fileName;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function deleteImportedCandidateCv(uid: string) {
+  return callProfileFunction<{ deleted: boolean }>(uid, 'deleteCandidateImportedCv', {});
+}
+
+export function updateCandidateProposalEmail(uid: string, enabled: boolean, locale: string) {
+  return callProfileFunction<{ enabled: boolean }>(uid, 'updateCandidateProposalEmail', { enabled, locale });
+}
+
+export async function declineCandidateProposal(uid: string, proposalId: string): Promise<void> {
+  const result = await callProfileFunction<{ declined: boolean }>(uid, 'declineCandidateProposal', { proposalId });
+  if (!result.declined) throw new Error('candidate_proposal_unavailable');
+}
+
+export async function editCandidateProfileAnswer(uid: string, key: string, action: 'edit' | 'confirm' | 'delete', answer?: unknown) {
+  const result = await callProfileFunction<{ updated: boolean }>(uid, 'editCandidateProfileAnswer', {
+    key, action, ...(action === 'edit' ? { answer } : {}),
+  });
+  if (!result.updated) throw new Error('candidate_answer_update_failed');
+}
+
+export async function editCandidateCvData(uid: string, action: 'edit' | 'delete' | 'delete_all', field?: string, value?: unknown, memberId?: string) {
+  const result = await callProfileFunction<{ updated: boolean }>(uid, 'editCandidateCvData', {
+    action, ...(field ? { field } : {}), ...(memberId ? { memberId } : {}), ...(value !== undefined ? { value } : {}),
+  });
+  if (!result.updated) throw new Error('candidate_cv_data_update_failed');
+}
+
+export async function deleteCandidateApplicationProfileData(uid: string) {
+  const result = await callProfileFunction<{ deleted: boolean }>(uid, 'deleteCandidateApplicationProfileData', {});
+  if (!result.deleted) throw new Error('candidate_application_profile_delete_failed');
 }

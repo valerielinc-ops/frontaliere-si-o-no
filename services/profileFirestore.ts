@@ -185,7 +185,34 @@ export function resolveEnrichmentProfileFields(
 export interface UserCvProfileRecord {
   userId: string;
   status: 'processing' | 'ready' | 'needs_review' | string;
+  profileDeletedAt?: number;
+  profileDeletionPending?: boolean;
   parserVersion?: number;
+  currentApplicationProposal?: {
+    proposalId: string;
+    jobId: string;
+    jobUrl: string;
+    title: string;
+    company: string;
+    location: string;
+    reasons: string[];
+    reasonDetails?: { key: string; terms: string[] }[];
+    gaps: { requirement: string; status: string }[];
+    verifiedAt: number;
+  } | null;
+  declinedApplicationProposals?: Record<string, { status: string }>;
+  emailedApplicationProposals?: Record<string, NonNullable<UserCvProfileRecord['currentApplicationProposal']>>;
+  proposalEmail?: { enabled: boolean };
+  applicationImportAuthorization?: { version: string; confirmedAt: unknown };
+  confirmedProfileAnswers?: Record<string, {
+    question: { question: string; type?: string; options?: string[] };
+    answer: string | number | boolean | string[];
+    updateStatus: 'confirmed' | 'reconfirmation_required';
+    provenance: { confirmedAt: number; confirmedInProfile?: boolean };
+  }>;
+  savedCv?: { fileName: string; sourceType: string; deleting?: boolean } | null;
+  cvFamilyMemberDecisions?: Record<string, { confirmedAt: number; deleted: boolean }>;
+  cvFieldDecisions?: Record<string, { confirmedAt: number; deleted: boolean }>;
   cvDocument?: {
     fileName?: string;
     sourceType?: string;
@@ -241,7 +268,7 @@ export async function loadUserCvProfile(uid: string): Promise<UserCvProfileRecor
     // extraction was added. Refresh them once on the server, then read back only
     // the safe projection; no CV bytes or extracted text enter the browser.
     const parserVersion = Number(record.parserVersion);
-    if ((!Number.isFinite(parserVersion) || parserVersion < CV_PROFILE_PARSER_VERSION) && record.status !== 'processing') {
+    if (record.cvDocument && (!Number.isFinite(parserVersion) || parserVersion < CV_PROFILE_PARSER_VERSION) && record.status !== 'processing') {
       try {
         const [{ getAuth }, { getFunctions, httpsCallable }, { getApp }] = await Promise.all([
           import('firebase/auth'),

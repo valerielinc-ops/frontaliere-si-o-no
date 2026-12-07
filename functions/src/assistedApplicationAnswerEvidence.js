@@ -1,5 +1,8 @@
 import { addressContextContract } from './lib/addressContextContract.js';
 /** Shared answers keep their question and attested source. Opaque legacy values are never promoted. */
+import { hasProfileImportAuthorization } from './candidateProfileApplicationImport.js';
+import { FieldValue } from 'firebase-admin/firestore';
+import { APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION } from './applicationIntentPrivacy.js';
 import { createHash, randomBytes } from 'node:crypto';
 import { candidateAnswerFact } from './lib/candidateAnswerFacts.js';
 import { candidateAnswerHistoryState, candidateAnswersForQuestions, candidateQuestionAnswerKey, isGeneralCandidateLanguageQuestion, ORDER_QUESTION_ANSWER_EVIDENCE_VERSION, rememberCandidateQuestionAnswers } from './assistedApplicationCandidateEdits.js';
@@ -543,6 +546,91 @@ const samePosting = (source, target) => {
   return Boolean(source.jobUrl && url && source.jobUrl === url && (!source.jobId || !id || source.jobId === id));
 };
 
+function requiresProfileReconfirmation(record) {
+  return !['language', 'personal'].includes(record.category);
+}
+
+export async function updateConfirmedProfileAnswer({ db, userId, key, action, answer, nowMs = Date.now() }) {
+  if (!userId || typeof key !== 'string' || !/^[a-z0-9_]{1,160}$/.test(key)
+    || !['edit', 'confirm', 'delete'].includes(action)) return { updated: false };
+  const ref = db.collection('user_cv_profiles').doc(userId);
+  return db.runTransaction(async tx => {
+    const snapshot = await tx.get(ref);
+    const profile = snapshot.data();
+    const records = { ...object(profile?.confirmedProfileAnswers) };
+    const record = Object.hasOwn(records, key) ? records[key] : null;
+    if (!hasProfileImportAuthorization(profile) || profile.userId !== userId || !record
+      || !validRecord(key, record, userId, { [key]: record.answer }, nowMs)) return { updated: false };
+    if (action === 'delete') {
+      delete records[key];
+      const tombstones = { ...object(profile.profileAnswerDeletionClocks), [key]: nowMs };
+      const evidence = { ...object(profile.applicationQuestionAnswerEvidence) };
+      const answers = { ...object(profile.applicationQuestionAnswers) };
+      delete evidence[key];
+      delete answers[key];
+      tx.set(ref, { confirmedProfileAnswers: records, profileAnswerDeletionClocks: tombstones,
+        applicationQuestionAnswerEvidence: evidence, applicationQuestionAnswers: answers,
+      }, { mergeFields: ['confirmedProfileAnswers', 'profileAnswerDeletionClocks',
+        'applicationQuestionAnswerEvidence', 'applicationQuestionAnswers'] });
+    } else {
+      const value = action === 'confirm' ? record.answer : answer;
+      const bounded = typeof value === 'string' ? value.length <= 1000
+        : typeof value === 'boolean' || typeof value === 'number' && Number.isFinite(value)
+        || Array.isArray(value) && value.length <= 20 && value.every(item => typeof item === 'string' && item.length <= 100);
+      if (!bounded || !hasAnswer(value)
+        || !validateAnswer(value, record.question, { todayIso: new Date(nowMs).toISOString().slice(0, 10) }).ok) return { updated: false };
+      const policy = semantics(record.question, value, nowMs);
+      if (!policy || policy.scope !== 'candidate' || policy.category !== record.category || policy.unit !== record.unit) return { updated: false };
+      const confirmationHash = createHash('sha256').update(serialized({
+        scope: 'candidate_profile', userId, key, compatibility: record.questionCompatibilityHash, confirmedAt: nowMs,
+      })).digest('hex');
+      const confirmationId = answerConfirmationId({ confirmationHash, answer: value, actor: 'candidate', confirmedAt: nowMs });
+      if (!confirmationId) return { updated: false };
+      records[key] = {
+        ...record, ...policy, id: `answer-${randomBytes(12).toString('hex')}`, answer: value, confirmationHash, confirmationId,
+        provenance: { ...record.provenance, confirmedAt: nowMs, confirmedInProfile: true,
+          importedConfirmedAt: record.provenance.importedConfirmedAt ?? record.provenance.confirmedAt },
+        updateStatus: requiresProfileReconfirmation(record) ? 'reconfirmation_required' : 'confirmed',
+      };
+      tx.set(ref, { confirmedProfileAnswers: records }, { mergeFields: ['confirmedProfileAnswers'] });
+    }
+    return { updated: true };
+  });
+}
+
+/** Copy portable evidence while its order and confirmation can still be checked. */
+export async function importVerifiedProfileAnswers({ db, userId, nowMs = Date.now() }) {
+  const profileRef = db.collection('user_cv_profiles').doc(userId);
+  const deletedAccountRef = db.collection(APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION).doc(userId);
+  return db.runTransaction(async transaction => {
+    const [snapshot, deletion] = await Promise.all([transaction.get(profileRef), transaction.get(deletedAccountRef)]);
+    if (!snapshot.exists || deletion.exists) return { imported: 0 };
+    const profileRecord = snapshot.data();
+    if (!hasProfileImportAuthorization(profileRecord)) return { imported: 0 };
+    const evidenceFor = await loadCandidateAnswerEvidence({
+      db, profileRecord, userId, nowMs, getDocument: ref => transaction.get(ref),
+    });
+    const imported = { ...object(profileRecord.confirmedProfileAnswers) };
+    const { answerEvidence } = evidenceFor({}, { purpose: 'profile_import' });
+    let count = 0;
+    for (const record of answerEvidence) {
+      if (imported[record.key]?.provenance?.confirmedAt >= record.provenance.confirmedAt
+        || profileRecord.profileAnswerDeletionClocks?.[record.key] >= record.provenance.confirmedAt) continue;
+      const { jobId, jobUrl, retentionAt, ...provenance } = record.provenance;
+      imported[record.key] = {
+        ...record,
+        provenance,
+        updateStatus: requiresProfileReconfirmation(record) ? 'reconfirmation_required' : 'confirmed',
+      };
+      count += 1;
+    }
+    if (count) transaction.set(profileRef, {
+      confirmedProfileAnswers: imported, updatedAt: FieldValue.serverTimestamp(),
+    }, { mergeFields: ['confirmedProfileAnswers', 'updatedAt'] });
+    return { imported: count };
+  });
+}
+
 /** The optional getter participates in the orchestrator's existing Firestore transaction. */
 export async function loadCandidateAnswerEvidence({ db, profileRecord = {}, userId, nowMs = Date.now(), getDocument = ref => ref.get(), questionKeys = null }) {
   const startedAt = Date.now();
@@ -550,6 +638,7 @@ export async function loadCandidateAnswerEvidence({ db, profileRecord = {}, user
   const allowedKeys = Array.isArray(questionKeys) ? new Set(questionKeys.filter(Boolean)) : null;
   const candidates = Object.entries(object(profileRecord.applicationQuestionAnswerEvidence)).slice(-80)
     .filter(([key, record]) => (!allowedKeys || allowedKeys.has(key))
+      && !(profileRecord.profileAnswerDeletionClocks?.[key] >= record?.provenance?.confirmedAt)
       && validRecord(key, record, userId, legacy, nowMs) && record.provenance.confirmedAt <= nowMs).map(([, record]) => record);
   const sources = new Map();
   await Promise.all([...new Set(candidates.map(record => record.provenance.orderId))].map(async orderId => {
@@ -597,19 +686,39 @@ export async function loadCandidateAnswerEvidence({ db, profileRecord = {}, user
   });
   return (job, { purpose = 'eligibility', communicationLocale = job?.communicationLocale } = {}) => {
     const targetLocale = normalizeCommunicationLocale(communicationLocale);
+    const importing = purpose === 'profile_import';
+    const portable = purpose === 'matching' || importing;
     const evidence = verified.filter(record => retained(sources.get(record.provenance.orderId)?.order, nowMs + Math.max(0, Date.now() - startedAt))
-      && (purpose === 'matching'
+      && (importing || profileRecord.confirmedProfileAnswers?.[record.key]?.updateStatus !== 'reconfirmation_required'
+        || samePosting(record.provenance, job))
+      && (portable
         ? record.scope === 'candidate' && record.sourceKind === 'direct_user'
         : targetLocale && (record.version === LEGACY_ANSWER_EVIDENCE_VERSION
           ? sources.get(record.provenance.orderId)?.orderLocaleSnapshot === targetLocale
           : record.communicationLocale === targetLocale))
-      && (purpose === 'matching' || record.scope === 'candidate' || samePosting(record.provenance, job))
-      && (purpose === 'form' || record.category !== 'form_preference'))
+      && (portable || record.scope === 'candidate' || samePosting(record.provenance, job))
+      && (purpose === 'form' || importing || record.category !== 'form_preference'))
       .map(record => record.version === LEGACY_ANSWER_EVIDENCE_VERSION
         ? { ...record, communicationLocale: sources.get(record.provenance.orderId).orderLocaleSnapshot,
           provenance: { ...record.provenance, communicationLocale: sources.get(record.provenance.orderId).orderLocaleSnapshot } }
         : record)
       .sort((a, b) => a.key.localeCompare(b.key));
+    if (!importing) {
+      const profileEvidence = Object.entries(object(profileRecord.confirmedProfileAnswers))
+        .filter(([key, record]) => (!allowedKeys || allowedKeys.has(key))
+          && validRecord(key, record, userId, { [key]: record?.answer }, nowMs)
+          && record.scope === 'candidate' && record.sourceKind === 'direct_user'
+          && record.updateStatus === 'confirmed' && !requiresProfileReconfirmation(record)
+          && !(profileRecord.applicationQuestionAnswerEvidence?.[key]?.cleared
+            && profileRecord.applicationQuestionAnswerEvidence[key].provenance?.confirmedAt >= record.provenance.confirmedAt)
+          && record.provenance.confirmedAt <= nowMs && (purpose === 'matching' || record.communicationLocale === targetLocale));
+      for (const [key, record] of profileEvidence) {
+        const index = evidence.findIndex(current => current.key === key);
+        if (index < 0) evidence.push(record);
+        else if (evidence[index].provenance.confirmedAt < record.provenance.confirmedAt) evidence[index] = record;
+      }
+      evidence.sort((a, b) => a.key.localeCompare(b.key));
+    }
     return { answers: Object.fromEntries(evidence.map(record => [record.key, record.answer])), answerEvidence: evidence,
       fingerprint: createHash('sha256').update(serialized({ version: ANSWER_EVIDENCE_VERSION,
         evidence: evidence.map(record => ({ id: record.id, communicationLocale: record.communicationLocale })) })).digest('hex') };
@@ -651,6 +760,7 @@ export async function purgeCandidateAnswerEvidence({ db, userId, orderId, nowMs 
   await db.runTransaction(async tx => {
     const snapshot = await tx.get(ref);
     if (!snapshot.exists) return;
+    if (snapshot.data()?.profileDeletedAt != null) return;
     const records = { ...object(snapshot.data().applicationQuestionAnswerEvidence) };
     const answers = { ...object(snapshot.data().applicationQuestionAnswers) };
     for (const [key, record] of Object.entries(records)) {

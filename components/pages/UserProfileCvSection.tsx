@@ -7,6 +7,8 @@ import { uploadCandidateProfileCv } from '@/services/candidateJobProfile';
 interface UserProfileCvSectionProps {
   userId: string;
   profile: UserCvProfileRecord;
+  fileOnly?: boolean;
+  children?: React.ReactNode;
   onProfileChange: (profile: UserCvProfileRecord) => void;
 }
 
@@ -20,7 +22,7 @@ function uploadErrorKey(error: unknown): string {
   return 'profile.cv.upload.failed';
 }
 
-const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, profile, onProfileChange }) => {
+const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, profile, onProfileChange, fileOnly = false, children }) => {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
   const activeUserId = useRef(userId);
@@ -45,11 +47,17 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
     setFeedback('');
     setUploading(true);
     try {
-      const result = await uploadCandidateProfileCv(userId, file);
+      const result = fileOnly ? await uploadCandidateProfileCv(userId, file, true) : await uploadCandidateProfileCv(userId, file);
       if (activeUserId.current !== userId) return;
 
       const refreshed = await loadUserCvProfile(userId);
       if (activeUserId.current !== userId) return;
+      if (fileOnly) {
+        if (refreshed?.userId !== userId || !refreshed.savedCv) throw new Error('candidate_cv_profile_unavailable');
+        onProfileChange(refreshed);
+        setFeedback(t('profile.cv.upload.success'));
+        return;
+      }
       const nextProfile = refreshed?.userId === userId
         && refreshed.cvDocument?.fileName === file.name
         && refreshed.cvDocument?.sourceType === 'candidate_profile'
@@ -83,7 +91,7 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
         <div className="min-w-0 flex-1">
           <h3 id="profile-cv-title" className="text-sm font-bold text-heading">{t('profile.cv.title')}</h3>
           <p className="mt-1 text-xs leading-5 text-subtle">{t('profile.cv.subtitle')}</p>
-          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-body"><FileCheck size={15} className="text-success" aria-hidden="true" /><span>{t('profile.cv.file')}:</span><span className="min-w-0 break-all">{profile.cvDocument?.fileName || t('profile.cv.fileUnavailable')}</span></p>
+          <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-body"><FileCheck size={15} className="text-success" aria-hidden="true" /><span>{t('profile.cv.file')}:</span><span className="min-w-0 break-all">{profile.savedCv?.fileName || (profile.savedCv !== null ? profile.cvDocument?.fileName : '') || t('profile.cv.fileUnavailable')}</span></p>
           <p className="mt-2 text-xs leading-5 text-subtle">
             {profile.status === 'processing'
               ? t('profile.cv.status.processing')
@@ -91,10 +99,13 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
                 ? t('profile.cv.status.review')
                 : t('profile.cv.status.ready')}
           </p>
+          {fileOnly ? children : <>
           {profile.profile?.workPosition && <p className="mt-2 text-xs text-body"><span className="font-semibold">{t('profile.workPosition')}:</span> {profile.profile.workPosition}</p>}
           {profile.profile?.skills?.length ? <p className="mt-1 text-xs leading-5 text-body"><span className="font-semibold">{t('profile.cv.skills')}:</span> {profile.profile.skills.slice(0, 8).join(', ')}</p> : null}
           {profile.profile?.experienceSummary?.length ? <p className="mt-1 text-xs leading-5 text-body"><span className="font-semibold">{t('profile.cv.experience')}:</span> {profile.profile.experienceSummary.slice(0, 2).join(' · ')}</p> : null}
           {profile.status !== 'processing' && !profile.profile?.workPosition && !profile.profile?.skills?.length && !profile.profile?.experienceSummary?.length && <p className="mt-2 text-xs leading-5 text-subtle">{t('profile.cv.noData')}</p>}
+          </>}
+
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <input

@@ -114,10 +114,16 @@ import {
   handleManageApplicationConcierge,
   expireApplicationConciergeServices,
 } from './src/applicationConciergeCore.js';
+import { sendCandidateProposalEmail, setCandidateProposalEmail, unsubscribeCandidateProposalEmail } from './src/candidateProposalEmail.js';
+import { declineCandidateApplicationProposal, refreshCandidateApplicationProposals } from './src/candidateApplicationProposals.js';
+import { CANDIDATE_PROPOSAL_SCHEDULE, CANDIDATE_PROPOSAL_TIME_ZONE } from './src/candidateProposalDeliveryWindow.js';
+import { importVerifiedProfileAnswers, updateConfirmedProfileAnswer } from './src/assistedApplicationAnswerEvidence.js';
+import { authorizeProfileApplicationImport, backfillAuthorizedApplicationCv, deleteCandidateApplicationProfile, deleteImportedProfileCv, downloadImportedProfileCv, hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION, saveCandidateProfileFile } from './src/candidateProfileApplicationImport.js';
 import {
   deleteCandidateProfileCv,
   discardCandidateProfileCvUpload,
   enrichCandidateProfileFromCv,
+  editCandidateCvFields,
   processCandidateProfileCvUpload,
   reuseCandidateProfileCvForAssistedApplication as copyProfileCvToAssistedApplication,
   refreshCandidateCvProfile as refreshCandidateCvProfileRecord,
@@ -3327,6 +3333,7 @@ export const enrichAssistedApplicationProfile = onDocumentWritten(
         applicantEmail: data.applicantEmail || data.customerEmail || '',
         uploadedAt: data.cvUploadedAt || null,
       });
+      if (data.userId) await backfillAuthorizedApplicationCv({ db: getAdminDb(), userId: data.userId });
       console.log('[enrichAssistedApplicationProfile]', event.params.orderId, result.status);
     } catch (error) {
       console.error('[enrichAssistedApplicationProfile]', event.params.orderId, error instanceof Error ? error.message : String(error));
@@ -3470,6 +3477,94 @@ export const saveCandidateJobProfileSkills = onCall(
   },
 );
 
+export const importAssistedApplicationCv = onCall(
+  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  async (request) => {
+    const userId = request.auth?.uid;
+    if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    try {
+      const db = getAdminDb();
+      if (request.data?.consentVersion !== PROFILE_APPLICATION_IMPORT_VERSION
+        || !await authorizeProfileApplicationImport({ db, userId })) return { status: 'unavailable', importedAnswers: 0 };
+      const result = await backfillAuthorizedApplicationCv({ db, userId });
+      const answers = await importVerifiedProfileAnswers({ db, userId });
+      return { ...result, importedAnswers: answers.imported };
+    } catch (error) {
+      console.error('[importAssistedApplicationCv]', error instanceof Error ? error.name : 'unknown_error');
+      throw new HttpsError('internal', 'candidate_cv_import_failed');
+    }
+  },
+);
+
+export const deleteCandidateApplicationProfileData = onCall(
+  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  async request => {
+    if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    return deleteCandidateApplicationProfile({ db: getAdminDb(), userId: request.auth.uid });
+  },
+);
+
+export const editCandidateCvData = onCall(
+  { region: 'europe-west6', memory: '256MiB' },
+  async request => {
+    if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    return editCandidateCvFields({
+      db: getAdminDb(), userId: request.auth.uid, action: request.data?.action,
+      field: request.data?.field, value: request.data?.value, memberId: request.data?.memberId,
+    });
+  },
+);
+
+export const editCandidateProfileAnswer = onCall(
+  { region: 'europe-west6', memory: '256MiB' },
+  async request => {
+    if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    return updateConfirmedProfileAnswer({
+      db: getAdminDb(), userId: request.auth.uid,
+      key: request.data?.key, action: request.data?.action, answer: request.data?.answer,
+    });
+  },
+);
+
+export const saveCandidateCvFile = onCall(
+  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  async request => {
+    if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    return saveCandidateProfileFile({
+      db: getAdminDb(), userId: request.auth.uid,
+      fileId: request.data?.fileId, fileName: request.data?.fileName,
+    });
+  },
+);
+
+export const downloadCandidateImportedCv = onCall(
+  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  async (request) => {
+    const userId = request.auth?.uid;
+    if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    try {
+      return await downloadImportedProfileCv({ db: getAdminDb(), userId });
+    } catch (error) {
+      console.error('[downloadCandidateImportedCv]', error instanceof Error ? error.name : 'unknown_error');
+      throw new HttpsError('internal', 'candidate_cv_download_failed');
+    }
+  },
+);
+
+export const deleteCandidateImportedCv = onCall(
+  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  async (request) => {
+    const userId = request.auth?.uid;
+    if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    try {
+      return await deleteImportedProfileCv({ db: getAdminDb(), userId });
+    } catch (error) {
+      console.error('[deleteCandidateImportedCv]', error instanceof Error ? error.name : 'unknown_error');
+      throw new HttpsError('internal', 'candidate_cv_delete_failed');
+    }
+  },
+);
+
 export const deleteCandidateCvProfile = onCall(
   { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
   async (request) => {
@@ -3492,6 +3587,59 @@ export const deleteCandidateCvProfile = onCall(
 // Uploading a CV starts the candidate-specific workflow: enrich the private
 // profile, then scan the published Swiss job index and create explainable
 // proposals. Every proposal remains pending until the candidate accepts it.
+export const declineCandidateProposal = onCall(
+  { region: 'europe-west6', memory: '256MiB' },
+  async request => {
+    if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    return declineCandidateApplicationProposal({
+      db: getAdminDb(), userId: request.auth.uid, proposalId: request.data?.proposalId,
+    });
+  },
+);
+
+export const updateCandidateProposalEmail = onCall(
+  { region: 'europe-west6', memory: '256MiB' },
+  async request => {
+    if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
+    if (typeof request.data?.enabled !== 'boolean') throw new HttpsError('invalid-argument', 'Invalid preference.');
+    return setCandidateProposalEmail({
+      db: getAdminDb(), userId: request.auth.uid, enabled: request.data.enabled, locale: request.data.locale,
+    });
+  },
+);
+
+export const candidateProposalUnsubscribe = onRequest(
+  { region: 'europe-west6', memory: '256MiB' },
+  async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.set('Referrer-Policy', 'no-referrer');
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    const result = await unsubscribeCandidateProposalEmail({
+      db: getAdminDb(), method: req.method, token: req.query.token, locale: req.query.lang,
+    });
+    res.status(result.status).type('html').send(`<!doctype html><html><head><meta charset="utf-8"></head><body>${result.html}</body></html>`);
+  },
+);
+
+export const refreshCandidateProposals = onSchedule(
+  { region: 'europe-west6', schedule: CANDIDATE_PROPOSAL_SCHEDULE, timeZone: CANDIDATE_PROPOSAL_TIME_ZONE,
+    memory: '512MiB', timeoutSeconds: 540 },
+  async event => {
+    const db = getAdminDb();
+    const scheduledAt = Date.parse(event.scheduleTime);
+    if (!Number.isFinite(scheduledAt)) throw new Error('candidate_proposal_invalid_schedule');
+    const stats = await refreshCandidateApplicationProposals({
+      db,
+      deliver: args => sendCandidateProposalEmail({
+        ...args, db, scheduledAt,
+        unsubscribeBase: 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/candidateProposalUnsubscribe/',
+      }),
+    });
+    console.log('[refreshCandidateProposals]', stats);
+    if (stats.failed) throw new Error('candidate_proposal_refresh_incomplete');
+  },
+);
+
 export const sweepApplicationConciergeEligibility = onSchedule(
   { region: 'europe-west6', schedule: 'every 24 hours', memory: '256MiB', timeoutSeconds: 300 },
   async () => { await purgeConciergeEligibility({ db: getAdminDb() }); },
@@ -3552,6 +3700,10 @@ export const refreshConciergeMatchesAfterCandidateAnswers = onDocumentWritten(
     const before = event.data?.before?.exists ? event.data.before.data() || {} : null;
     const after = event.data?.after?.exists ? event.data.after.data() || {} : null;
     try {
+      if (hasProfileImportAuthorization(after)
+        && after.applicationQuestionAnswersUpdatedAt !== before?.applicationQuestionAnswersUpdatedAt) {
+        await importVerifiedProfileAnswers({ db: getAdminDb(), userId: event.params.userId });
+      }
       await queueConciergeMatchesForCandidateAnswerUpdate({
         db: getAdminDb(), userId: event.params.userId, before, after, eventTime: event.time,
       });

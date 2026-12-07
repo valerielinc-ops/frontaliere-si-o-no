@@ -10,6 +10,7 @@
 import { CONCIERGE_CANDIDATE_LANGUAGE_FACTS_DOC_ID, CONCIERGE_ELIGIBILITY_VERSION,
   CONCIERGE_ELIGIBILITY_UNRESOLVED_REASON, CONCIERGE_ELIGIBILITY_UNRESOLVED_STATUS,
   normalizeConciergeJobRecord, prepareConciergeEligibility } from './applicationConciergeEligibility.js';
+import { expiryTimestamp, verifiedJobDeadline } from './verifiedJobDeadline.js';
 import { locationMatchPoints } from './applicationConciergeGeography.js';
 import { MAX_ELIGIBILITY_RETRIES_PER_RUN, eligibilityRetryIsDue, eligibilityRetryRef, eligibilityRetryRows, eligibilityRetrySummary, recordEligibilityRetry } from './applicationConciergeEligibilityRetry.js';
 import {
@@ -514,28 +515,41 @@ export function scoreJobForProfile(job, profile, candidateLocation = '', matchSi
   const score = Math.min(99, relevanceScore + locationPoints);
 
   const reasons = [];
-  if (roleMatches.length) reasons.push('Ruolo compatibile: ' + roleMatches.map((role) => ROLE_SIGNAL_LABELS[role]).join(', '));
-  if (confirmedSkillMatches.length || confirmedExperienceMatches.length) {
-    reasons.push('Competenze o qualifiche confermate nelle risposte');
+  const reasonDetails = [];
+  const addReason = (key, text, terms = []) => {
+    reasons.push(terms.length ? text + ': ' + terms.join(', ') : text);
+    reasonDetails.push({ key, terms });
+  };
+  if (roleMatches.length) {
+    reasons.push('Ruolo compatibile: ' + roleMatches.map((role) => ROLE_SIGNAL_LABELS[role]).join(', '));
+    reasonDetails.push({ key: 'role', terms: [] });
   }
-  if (letterEvidenceMatches.length) reasons.push('Competenze emerse dalle lettere inviate e controllate');
-  if (confirmedLanguageMatches.length) reasons.push('Lingue confermate: ' + confirmedLanguageMatches.map((language) => LANGUAGE_LABELS[language]).join(', '));
-  if (letterPreferenceMatches.length) reasons.push('Interessi professionali ricorrenti nelle lettere inviate');
-  if (locationPoints) reasons.push('Località vicina alla zona di residenza');
-  if (skillMatches.length) reasons.push('Competenze nel CV: ' + skillMatches.slice(0, 4).join(', '));
+  if (confirmedSkillMatches.length || confirmedExperienceMatches.length) {
+    addReason('confirmedSkills', 'Competenze o qualifiche confermate nelle risposte');
+  }
+  if (letterEvidenceMatches.length) addReason('verifiedLetters', 'Competenze emerse dalle lettere inviate e controllate');
+  if (confirmedLanguageMatches.length) {
+    reasons.push('Lingue confermate: ' + confirmedLanguageMatches.map((language) => LANGUAGE_LABELS[language]).join(', '));
+    reasonDetails.push({ key: 'confirmedLanguages', terms: [] });
+  }
+  if (letterPreferenceMatches.length) addReason('letterInterests', 'Interessi professionali ricorrenti nelle lettere inviate');
+  if (locationPoints) addReason('nearResidence', 'Località vicina alla zona di residenza');
+  if (skillMatches.length) addReason('cvSkills', 'Competenze nel CV', skillMatches.slice(0, 4));
   if (!confirmedLanguageMatches.length && profileLanguageMatches.length) {
     reasons.push('Lingue richieste: ' + profileLanguageMatches.map((language) => LANGUAGE_LABELS[language]).join(', '));
+    reasonDetails.push({ key: 'cvLanguages', terms: [] });
   }
   const titleEvidence = [...titleMatches, ...titleInBody]
     .filter((token) => token !== 'it' && !(token === 'application' && roleMatches.includes('enterprise_applications')));
-  if (titleEvidence.length) reasons.push('Ambiti presenti nel CV: ' + titleEvidence.slice(0, 4).join(', '));
-  if (!titleEvidence.length && experienceMatches.length) reasons.push('Esperienza pertinente: ' + experienceMatches.slice(0, 4).join(', '));
+  if (titleEvidence.length) addReason('cvFields', 'Ambiti presenti nel CV', titleEvidence.slice(0, 4));
+  if (!titleEvidence.length && experienceMatches.length) addReason('experience', 'Esperienza pertinente', experienceMatches.slice(0, 4));
   return {
     score,
     // Keep the uncapped composite for sorting so proximity still matters when
     // the user-facing percentage reaches 99.
     rankScore,
     reasons: reasons.slice(0, 3),
+    reasonDetails: reasonDetails.slice(0, 3),
     evidenceStrength: skillMatches.length * 3 + confirmedSkillMatches.length * 3 + roleMatches.length * 2
       + titleMatches.length + experienceMatches.length + confirmedExperienceMatches.length + letterEvidenceMatches.length * 2 + languageMatches.length,
   };
@@ -549,7 +563,7 @@ function jobUrl(job) {
   return job?.applyUrl || job?.url || job?.jobUrl || job?.canonicalUrl || '';
 }
 
-async function fetchJobs(url = process.env.APPLICATION_CONCIERGE_JOB_INDEX_URL || DEFAULT_JOB_INDEX_URL, signal = null) {
+export async function fetchConciergeJobIndex(url = process.env.APPLICATION_CONCIERGE_JOB_INDEX_URL || DEFAULT_JOB_INDEX_URL, signal = null) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
@@ -784,7 +798,7 @@ async function loadSubmittedAcceptedLetters({ db, proposals, serviceId, userId, 
 }
 
 async function loadConciergeMatchSignals({ db, serviceRef, service, serviceId, userId, profileRecord, proposals, nowMs }) {
-  const answerEvidenceMap = profileRecord.applicationQuestionAnswerEvidence || {};
+  const answerEvidenceMap = { ...profileRecord.applicationQuestionAnswerEvidence, ...profileRecord.confirmedProfileAnswers };
   const questionKeys = Object.entries(answerEvidenceMap)
     .filter(([, record]) => record?.scope === 'candidate' && record?.sourceKind === 'direct_user')
     .map(([key]) => key);
@@ -844,7 +858,10 @@ async function loadConciergeMatchSignals({ db, serviceRef, service, serviceId, u
 }
 
 function candidateAnswerProfileFingerprint(profileRecord) {
-  const records = Object.entries(profileRecord?.applicationQuestionAnswerEvidence || {})
+  const records = [
+    ...Object.entries(profileRecord?.applicationQuestionAnswerEvidence || {}),
+    ...Object.entries(profileRecord?.confirmedProfileAnswers || {}),
+  ]
     .filter(([, record]) => record?.scope === 'candidate' && record?.sourceKind === 'direct_user')
     .map(([key, record]) => [key, String(record?.version || ''), String(record?.provenance?.orderId || ''),
       String(record?.category || ''), String(record?.question?.question || ''),
@@ -1086,23 +1103,7 @@ async function updateLegacyRecoveryProposal(db, serviceRef, ref, update, expecte
   return changed ? appliedUpdate : null;
 }
 
-function expiryTimestamp(value, { calendarDateInclusive = false } = {}) {
-  if (value instanceof Date) return value.getTime();
-  if (typeof value !== 'string') return Number(value?.toMillis?.());
-  const normalized = value.trim();
-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.000)?Z)?$/.exec(normalized);
-  if (dateOnly && calendarDateInclusive) {
-    const [, year, month, day] = dateOnly;
-    const startOfDate = Date.UTC(Number(year), Number(month) - 1, Number(day));
-    const datePrefix = normalized.slice(0, 10);
-    return new Date(startOfDate).toISOString().slice(0, 10) === datePrefix
-      ? startOfDate + 86_400_000 - 1
-      : Number.NaN;
-  }
-  return Date.parse(normalized);
-}
-
-function explicitlyClosedJob(job, nowMs = Date.now()) {
+export function explicitlyClosedJob(job, nowMs = Date.now()) {
   const status = String(job?.status || '').trim().toLowerCase();
   if (['closed', 'expired', 'inactive', 'withdrawn', 'filled', 'retracted'].includes(status)) return true;
   if (job?.isActive === false || job?.active === false) return true;
@@ -1110,11 +1111,23 @@ function explicitlyClosedJob(job, nowMs = Date.now()) {
   if (Number.isFinite(archivedAt) && archivedAt > 0 && archivedAt <= nowMs) return true;
   // Only an employer-supplied validThrough is proof of closure. The build's
   // observation/type-cap deadlines are JobPosting metadata, not ATS evidence.
-  if (job?.validThroughSource === 'source') {
-    const validThrough = expiryTimestamp(job.validThrough, { calendarDateInclusive: true });
-    if (Number.isFinite(validThrough) && validThrough > 0 && validThrough <= nowMs) return true;
-  }
-  return false;
+  const validThrough = verifiedJobDeadline(job);
+  return validThrough !== null && validThrough <= nowMs;
+}
+
+export function rankConciergeJobs({ jobs, profile, candidateLocation, matchSignals, feedback, nowMs = Date.now(), include = () => true }) {
+  return jobs.map((job) => {
+    const url = jobUrl(job);
+    const scored = scoreJobForProfile(job, profile, candidateLocation, matchSignals);
+    const preference = scored.score > 0 ? rankingFeedbackPreference(job, feedback) : 0;
+    return { job, url, ...scored, rankScore: (scored.rankScore || 0) + preference };
+  }).filter((entry) => entry.score > 0 && validJobUrl(entry.url) && include(entry.job, entry.url)
+    && !explicitlyClosedJob(entry.job, nowMs))
+    .sort((left, right) => right.rankScore - left.rankScore
+      || right.score - left.score
+      || right.evidenceStrength - left.evidenceStrength
+      || String(right.job.datePosted || '').localeCompare(String(left.job.datePosted || ''))
+      || left.url.localeCompare(right.url));
 }
 
 function decisiveIncompatibility(result) {
@@ -1184,7 +1197,7 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
     matchingRunStatus: 'running',
   } });
   try {
-    const jobs = (await fetchJobs(jobIndexUrl, eligibilitySignal)).map(normalizeConciergeJobRecord);
+    const jobs = (await fetchConciergeJobIndex(jobIndexUrl, eligibilitySignal)).map(normalizeConciergeJobRecord);
     const existingSnapshot = await serviceRef.collection('proposals').get();
     const existing = existingSnapshot.docs || [];
     const known = new Set(existing.map((doc) => {
@@ -1202,18 +1215,8 @@ export async function runApplicationConciergeMatching({ db = getAdminDb(), servi
     const fallbackVerificationCount = openCapacity.verificationPending;
     const existingUrls = new Set(existingData.map(data => data.jobUrl).filter(Boolean));
     const excludedUrls = new Set(existingData.filter(data => !['proposed', 'retracted'].includes(data.status)).map(data => data.jobUrl));
-    const rankedWork = jobs.map((job) => {
-      const url = jobUrl(job);
-      const scored = scoreJobForProfile(job, profile, candidateLocation, matchSignals);
-      const preference = scored.score > 0 ? rankingFeedbackPreference(job, existingData) : 0;
-      return { job, url, ...scored, rankScore: (scored.rankScore || 0) + preference };
-    }).filter((entry) => entry.score > 0 && validJobUrl(entry.url) && !excludedUrls.has(entry.url)
-      && !explicitlyClosedJob(entry.job, matchingNowMs))
-      .sort((left, right) => right.rankScore - left.rankScore
-        || right.score - left.score
-        || right.evidenceStrength - left.evidenceStrength
-        || String(right.job.datePosted || '').localeCompare(String(left.job.datePosted || ''))
-        || left.url.localeCompare(right.url));
+    const rankedWork = rankConciergeJobs({ jobs, profile, candidateLocation, matchSignals, feedback: existingData,
+      nowMs: matchingNowMs, include: (_, url) => !excludedUrls.has(url) });
     const jobsByUrl = new Map(jobs.map((job) => [jobUrl(job), job]).filter(([url]) => Boolean(url)));
     const evaluate = eligibility || await prepareConciergeEligibility({ db, serviceRef, service, profileRecord, background: true, signal: eligibilitySignal });
     const checks = new Map();

@@ -6,7 +6,10 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
-  'whatsNew.v31024.title': 'Aggiorna il CV dal profilo',
+  'whatsNew.v31025.title': "CV e proposte nel profilo",
+ 'whatsNew.v31025.candidateProfile.title': "Il profilo per le tue candidature",
+ 'whatsNew.v31025.candidateProfile.desc': "Salva il CV e le risposte verificate nel profilo. Consulta le offerte pertinenti e scegli se ricevere proposte via email.",
+ 'whatsNew.v31024.title': 'Aggiorna il CV dal profilo',
   'whatsNew.v31024.profileCv.title': 'Sostituisci il CV con la versione aggiornata',
   'whatsNew.v31024.profileCv.desc': 'Dal profilo puoi caricare un nuovo CV. Le candidature già inviate mantengono il documento che avevi allegato.',
   'whatsNew.v31023.title': 'Il calcolatore segue le regole fiscali 2026',
