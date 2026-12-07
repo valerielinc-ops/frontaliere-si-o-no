@@ -190,6 +190,59 @@
       ],
       "createdAt": "2026-12-06T17:14:29.574Z",
       "expiresAt": "2026-12-08T05:14:29.574Z"
+    },
+    {
+      "id": "border-2026-11-30",
+      "channel": "instagram",
+      "kind": "border",
+      "day": "2026-11-30",
+      "caption": "Mobilità oltreconfine: quale passaggio portare nella conversazione?\n\n1. Biegno Indemini — 0 min\n2. Camedo (Re-Centovalli) — 0 min\n3. Dumenza Cassinone — 0 min\n4. Piaggio Valmara (Cannobio-Brissago) — 0 min\n5. Drezzo Pedrinate — 0 min\n\nCondividi il riferimento con chi attraversa il confine.\n\n🔎 Per dettagli e fonti: link in bio.\n\n#frontalieri #ticino #svizzera #italia #lavoro",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-11-30-0.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-11-30-1.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-11-30-2.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-11-30-3.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-11-30-4.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-11-30-5.jpg",
+        "https://cdn.frontaliereticino.ch/images/social/instagram/border-2026-11-30-6.jpg"
+      ],
+      "ledgerEntries": [
+        {
+          "id": "2026-11-30",
+          "kind": "border",
+          "url": "/traffico-dogane/biegno-indemini/oggi/",
+          "day": "2026-11-30",
+          "creativeId": "proof-surprise",
+          "creativeBaseId": "proof",
+          "creativeVariant": "surprise",
+          "creativeLabel": "Dato sorprendente",
+          "creativeObjective": "share",
+          "primaryMetric": "shares",
+          "engagementMechanic": "direct-share",
+          "hookType": "counterintuitive-data",
+          "attentionMechanic": "surprise-gap",
+          "engagementLoop": "share-and-predict",
+          "followUpFormat": "story-poll",
+          "backgroundExperimentId": "instagram-carousel-background-v1",
+          "backgroundVariant": "navy-gradient",
+          "backgroundLabel": "Blu notte · controllo",
+          "safeAreaVersion": "safe-area-v2",
+          "copyMode": "codex",
+          "copySlot": "border",
+          "copyPromptVersion": "frontaliere-social-copy-v5",
+          "copyPackId": "a3266db42c2ee9d0",
+          "copyTemplateId": "ig-border-share-question",
+          "copyAssignmentMode": "deterministic",
+          "copyObjective": "share",
+          "copyAngleId": "domanda-comune",
+          "copyPillarId": "strumenti-utili",
+          "copyAngleIntent": "both",
+          "copyHook": "Mobilità oltreconfine: quale passaggio portare nella conversazione?",
+          "copyCta": "Condividi il riferimento con chi attraversa il confine."
+        }
+      ],
+      "createdAt": "2026-12-07T20:42:24.975Z",
+      "expiresAt": "2026-12-14T20:42:24.975Z"
     }
   ]
 }
