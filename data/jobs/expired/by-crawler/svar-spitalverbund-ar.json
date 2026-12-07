@@ -31,7 +31,8 @@
     "previousSlugs": [
       "senior-physician-superior-physician-subacute-station-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "medecin-superieur-medecin-superieur-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "oberarztin-oberarzt-subakutstation-svar-spitalverbund-ar-herisau"
+      "oberarztin-oberarzt-subakutstation-svar-spitalverbund-ar-herisau",
+      "oberarztin-oberarzt-subakutstation-svar-spitalverbund-ar-herisau-e379a6d7"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2138,7 +2139,9 @@
       "medicament-assistant-pratique-pulmonologie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-6ee88f24",
       "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-a030bbe8",
-      "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-2fcc30c4"
+      "med-praxisassistenz-pneumologie-m-w-d-svar-spitalverbund-ar-herisau-2fcc30c4",
+      "med-practical-assistance-pneumology-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "medicament-assistance-pratique-pneumologie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3855,7 +3858,6 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-27T21:20:47.855Z",
     "previousSlugs": [
-      "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau",
       "hilfskochin-hilfskoch-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "koch-kochin-efz-m-w-d-svar-spitalverbund-ar-herisau",
       "cuoco-ausiliario-spitalverbund-appenzell-ausserrhoden-svar-herisau",
@@ -3867,11 +3869,13 @@
       "assistant-cook-chef-temporary-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "hilfskochin-hilfskoch-befristet-svar-spitalverbund-ar-herisau",
       "chef-adjoint-cuisinier-temporaire-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "hilfskochin-hilfskoch-befristet-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+      "hilfskochin-hilfskoch-befristet-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau",
+      "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau-ea5ca081"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau",
+        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau-ea5ca081",
         "koch-kochin-efz-m-w-d-svar-spitalverbund-ar-herisau",
         "cuoco-ausiliario-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "koch-kochin-cfc-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
@@ -3879,7 +3883,8 @@
         "assistant-cook-chef-temporary-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "hilfskochin-hilfskoch-befristet-svar-spitalverbund-ar-herisau",
         "chef-adjoint-cuisinier-temporaire-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-        "hilfskochin-hilfskoch-befristet-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        "hilfskochin-hilfskoch-befristet-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau"
       ],
       "en": [
         "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau",
@@ -3890,8 +3895,9 @@
         "hilfskochin-hilfskoch-befristet-svar-spitalverbund-ar-herisau"
       ],
       "de": [
-        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau",
-        "hilfskochin-hilfskoch-befristet-svar-spitalverbund-ar-herisau"
+        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau-ea5ca081",
+        "hilfskochin-hilfskoch-befristet-svar-spitalverbund-ar-herisau",
+        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau"
       ],
       "fr": [
         "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau",
@@ -3911,10 +3917,10 @@
     "canton": "AR",
     "previousSlugCantonByLocale": {
       "it": {
-        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau": "AR",
         "koch-kochin-efz-m-w-d-svar-spitalverbund-ar-herisau": "AR",
         "cuoco-ausiliario-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
-        "koch-kochin-cfc-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR"
+        "koch-kochin-cfc-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
+        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau-ea5ca081": "AR"
       },
       "en": {
         "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau": "AR",
@@ -3923,7 +3929,7 @@
         "koch-kochin-efz-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR"
       },
       "de": {
-        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau": "AR"
+        "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau-ea5ca081": "AR"
       },
       "fr": {
         "hilfskochin-hilfskoch-svar-spitalverbund-ar-herisau": "AR",
@@ -4077,7 +4083,8 @@
       "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-ff5cdb35",
       "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-46da9d4f",
       "gestionnaire-d-applications-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "gestionnaire-d-applications-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-4d95140f"
+      "gestionnaire-d-applications-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau-4d95140f",
+      "application-manager-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9672,7 +9679,6 @@
       "dipl-occupational-therapist-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "dipl-ergotherapeut-in-fh-bsc-per-akutgeriatrie-e-gerontotraumatologie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "dipl-occupational-therapist-in-fh-bsc-for-acute-geriatrics-and-gerontotraumatology-m-f-d-spitalverbund-appenzell",
-      "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar",
       "dipl-ergotherapeute-en-bsc-fh-pour-la-geriatrie-aigue-et-la-gerontotraumatologie-m-f-d-spitalverbund-appenzell",
       "dipl-occupational-therapist-in-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "dipl-terapeuta-professionale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
@@ -9682,7 +9688,9 @@
       "dipl-care-professional-hf-med-diagnostics-endoscopy-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "dipl-pflegefachperson-hf-med-diagnostik-endoskopie-m-w-d-svar-spitalverbund-ar-herisau",
       "dipl-soins-professionnels-hf-med-diagnostic-endoscopie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca"
+      "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca",
+      "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar",
+      "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar-3e83f173"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9693,7 +9701,7 @@
         "dipl-occupational-therapist-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-ergotherapeut-in-fh-bsc-per-akutgeriatrie-e-gerontotraumatologie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-occupational-therapist-in-fh-bsc-for-acute-geriatrics-and-gerontotraumatology-m-f-d-spitalverbund-appenzell",
-        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar",
+        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar-3e83f173",
         "dipl-ergotherapeute-en-bsc-fh-pour-la-geriatrie-aigue-et-la-gerontotraumatologie-m-f-d-spitalverbund-appenzell",
         "dipl-occupational-therapist-in-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-terapeuta-professionale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
@@ -9703,22 +9711,26 @@
         "dipl-cura-professionale-hf-med-diagnostica-endoscopia-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-care-professional-hf-med-diagnostics-endoscopy-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-pflegefachperson-hf-med-diagnostik-endoskopie-m-w-d-svar-spitalverbund-ar-herisau",
-        "dipl-soins-professionnels-hf-med-diagnostic-endoscopie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        "dipl-soins-professionnels-hf-med-diagnostic-endoscopie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar"
       ],
       "en": [
         "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-pflegefachperson-hf-svar-spitalverbund-ar-herisau",
-        "dipl-care-professional-hf-med-diagnostics-endoscopy-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        "dipl-care-professional-hf-med-diagnostics-endoscopy-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar"
       ],
       "de": [
         "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau",
         "dipl-pflegefachperson-hf-med-diagnostik-endoskopie-m-w-d-svar-spitalverbund-ar-herisau",
-        "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca"
+        "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca",
+        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar-3e83f173"
       ],
       "fr": [
         "dipl-ergotherapie-en-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "dipl-pflegefachperson-hf-svar-spitalverbund-ar-herisau",
-        "dipl-soins-professionnels-hf-med-diagnostic-endoscopie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        "dipl-soins-professionnels-hf-med-diagnostic-endoscopie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar"
       ]
     },
     "postalCode": "9100",
@@ -9738,7 +9750,6 @@
         "dipl-occupational-therapist-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "dipl-ergotherapeut-in-fh-bsc-per-akutgeriatrie-e-gerontotraumatologie-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "dipl-occupational-therapist-in-fh-bsc-for-acute-geriatrics-and-gerontotraumatology-m-f-d-spitalverbund-appenzell": "AR",
-        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar": "AR",
         "dipl-ergotherapeute-en-bsc-fh-pour-la-geriatrie-aigue-et-la-gerontotraumatologie-m-f-d-spitalverbund-appenzell": "AR",
         "dipl-occupational-therapist-in-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "dipl-terapeuta-professionale-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
@@ -9748,7 +9759,8 @@
         "dipl-care-professional-hf-med-diagnostics-endoscopy-m-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
         "dipl-pflegefachperson-hf-med-diagnostik-endoskopie-m-w-d-svar-spitalverbund-ar-herisau": "AR",
         "dipl-soins-professionnels-hf-med-diagnostic-endoscopie-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
-        "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca": "AR"
+        "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca": "AR",
+        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar-3e83f173": "AR"
       },
       "en": {
         "dipl-ergotherapeut-in-m-w-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
@@ -9759,7 +9771,8 @@
       "de": {
         "dipl-ergotherapeut-in-m-w-d-svar-spitalverbund-ar-herisau": "AR",
         "dipl-pflegefachperson-hf-med-diagnostik-endoskopie-m-w-d-svar-spitalverbund-ar-herisau": "AR",
-        "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca": "AR"
+        "dipl-pflegefachperson-hf-nachtwache-gerontopsychiatrie-svar-spitalverbund-ar-herisau-4d5277ca": "AR",
+        "dipl-ergotherapeut-in-fh-bsc-fur-akutgeriatrie-und-gerontotraumatologie-m-w-d-svar-3e83f173": "AR"
       },
       "fr": {
         "dipl-ergotherapie-en-h-f-d-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",

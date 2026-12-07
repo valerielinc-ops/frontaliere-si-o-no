@@ -1,7 +1,7 @@
 {
   "key": "fnz",
   "label": "FNZ",
-  "generatedAt": "2026-12-06T21:11:15.390Z",
+  "generatedAt": "2026-12-07T21:31:32.289Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110",
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
   "workdayRateLimit": {
     "tenant": "https://fnz.wd3.myworkdayjobs.com/wday/cxs/fnz/fnz_careers",
     "firstRateLimitedAt": "2026-11-27T21:27:00.324Z",
-    "lastRateLimitedAt": "2026-12-05T22:06:24.751Z",
-    "consecutiveRuns": 6,
-    "nextAttemptAfter": "2026-12-06T22:06:24.751Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-07T21:31:32.294Z",
+    "consecutiveRuns": 7,
+    "nextAttemptAfter": "2026-12-08T21:31:32.294Z",
+    "outcome": "rate-limited"
   }
 }
