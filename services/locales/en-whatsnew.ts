@@ -6,7 +6,10 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
-  'whatsNew.v31024.title': 'Update your CV from Profile',
+  'whatsNew.v31025.title': "CV and job matches in your profile",
+ 'whatsNew.v31025.candidateProfile.title': "Your application profile",
+ 'whatsNew.v31025.candidateProfile.desc': "Save your CV and verified answers in your profile. See relevant jobs and choose whether to receive proposal emails.",
+ 'whatsNew.v31024.title': 'Update your CV from Profile',
   'whatsNew.v31024.profileCv.title': 'Replace your CV with an updated version',
   'whatsNew.v31024.profileCv.desc': 'Upload a new CV from your profile. Applications you already sent keep the document you attached.',
   'whatsNew.v31023.title': 'The calculator follows the 2026 tax rules',
