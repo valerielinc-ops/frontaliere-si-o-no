@@ -1,5 +1,6 @@
 import { isVerifiedPostingEntry } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { deflateRawSync } from 'node:zlib';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
 import { describe, expect, it, vi } from 'vitest';
 import {
   buildCoverLetterPdf,
@@ -641,6 +642,39 @@ describe('Jobs2Web application route (ORIOR: employer page → SAP SuccessFactor
 });
 
 describe('job posting fetch', () => {
+  it('reads a direct application PDF before classifying its published email channel', async () => {
+    const pdf = await PDFDocument.create();
+    const page = pdf.addPage([612, 792]);
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const lines = [
+      'Unitas seeks one social care assistant for the day centre at Casa Andreina in Lugano.',
+      'The role includes welcoming users, planning activities, and supporting people with disabilities.',
+      'Applicants need a relevant vocational diploma and professional experience.',
+      'Applications must be sent by email to applications@example.ch by 13 December 2026.',
+      'Include a CV, a motivation letter, education and employment certificates, and the completed application form.',
+      'The employer will review complete application materials for this open position.',
+    ];
+    lines.forEach((line, index) => page.drawText(line, { x: 48, y: 740 - index * 40, size: 12, font }));
+    const bytes = await pdf.save();
+    const url = 'https://www.unitas.ch/wp-content/uploads/2026/11/posting.pdf';
+    const posting = await fetchJobPosting({ jobId: '', jobUrl: url }, {
+      resolve: async () => [{ address: '93.184.216.34', family: 4 }],
+      fetchImpl: async (requestedUrl: string, init: any = {}) => {
+        expect(requestedUrl).toBe(url);
+        expect(init.headers?.Accept).toContain('application/pdf');
+        return new Response(bytes, { status: 200, headers: { 'content-type': 'application/pdf' } });
+      },
+    });
+
+    expect(posting).toMatchObject({ source: 'job_page', postingUrl: url, applyUrl: url });
+    expect(posting.text).toContain('Applications must be sent by email to applications@example.ch');
+    expect(classifyApplicationChannel({
+      applyUrl: posting.applyUrl,
+      postingText: posting.text,
+      applicationEmail: 'applications@example.ch',
+    })).toMatchObject({ type: 'email', email: 'applications@example.ch' });
+  });
+
   it('rejects non-public targets before any request', async () => {
     expect(isFetchablePublicUrl('http://example.ch/job')).toBe(false);
     expect(isFetchablePublicUrl('https://169.254.169.254/computeMetadata')).toBe(false);

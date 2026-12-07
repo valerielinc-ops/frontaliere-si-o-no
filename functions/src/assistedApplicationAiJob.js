@@ -137,6 +137,35 @@ export async function fetchPublicPage(fetchImpl, startUrl, resolve = lookup, { a
   return null;
 }
 
+async function pdfPostingText(bytes) {
+  const { extractText, getDocumentProxy } = await import('unpdf');
+  const pdf = await getDocumentProxy(new Uint8Array(bytes));
+  try {
+    const merged = await extractText(pdf, { mergePages: true });
+    let text = Array.isArray(merged?.text) ? merged.text.join('\n\n') : String(merged?.text || '');
+    const pages = Number(merged?.totalPages || merged?.total || 0);
+    if (text.trim().length < 100 && pages > 0) {
+      const perPage = await extractText(pdf, { mergePages: false });
+      const pageText = Array.isArray(perPage?.text) ? perPage.text.filter(Boolean).join('\n\n') : '';
+      if (pageText.trim().length > text.trim().length) text = pageText;
+    }
+    return text
+      .replace(/\r/g, '\n')
+      .replace(/\u00a0/g, ' ')
+      .split('\n')
+      .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+      .filter(Boolean)
+      .join('\n')
+      .trim();
+  } finally {
+    try {
+      await pdf.destroy?.();
+    } catch {
+      // PDF.js cleanup cannot change whether the posting text was read.
+    }
+  }
+}
+
 // ── Workday ────────────────────────────────────────────────────────────────
 
 // The tenant as the first label of the host, on either of Workday's two domains (the channel's own pattern,
@@ -775,8 +804,33 @@ export async function fetchJobPosting(order, { fetchImpl = fetch, resolve = look
           postingGuardVerdict: guarded.verdict, postingGuardClean: guarded.isClean, postingGuardFindings: guarded.findings,
         };
       }
-      const response = await fetchPublicPage(fetchImpl, order.jobUrl, resolve);
+      let directPdf = false;
+      try {
+        directPdf = new URL(String(order.jobUrl)).pathname.toLowerCase().endsWith('.pdf');
+      } catch {
+        directPdf = false;
+      }
+      const response = await fetchPublicPage(fetchImpl, order.jobUrl, resolve, {
+        accept: directPdf ? 'application/pdf,*/*;q=0.8' : 'text/html',
+      });
       const contentType = String(response?.headers?.get?.('content-type') || '');
+      if (response?.ok && contentType.toLowerCase().includes('application/pdf')) {
+        const rawText = await pdfPostingText(await response.arrayBuffer());
+        const guarded = guardPosting(rawText, 'text');
+        const fullText = String(guarded.cleanText || '');
+        const text = fullText.slice(0, maxPostingChars);
+        if (text.length > 200) {
+          return {
+            ...empty,
+            text,
+            textTruncated: fullText.length > maxPostingChars,
+            source: 'job_page',
+            postingGuardVerdict: guarded.verdict,
+            postingGuardClean: guarded.isClean,
+            postingGuardFindings: guarded.findings,
+          };
+        }
+      }
       if (response?.ok && contentType.includes('html')) {
         const pageHtml = await response.text();
         const pageTruncated = pageHtml.length > MAX_PAGE_BYTES;

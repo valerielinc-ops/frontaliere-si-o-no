@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { applicationDestinationDiversionHint, applicationDiversionHint, applicationReceipt, applicationStage, isApplicationRegionUnsupported, isDesignatedGenericApplicationForm, isApplicationRouteBound, portalJobKey } from '../scripts/assisted-application/lib/portal/stages.mjs';
-import { applicationEntryControls, hasApplicationSurface, isVerifiedPostingEntry, openVerifiedPasswordResetNavigation, pageControls, urlConfirms, workdayRestoreNeedsManualNavigation } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { applicationEntryControls, hasApplicationSurface, isVerifiedPostingEntry, openVerifiedPasswordResetNavigation, pageControls, portalEntryUrl, postingDocumentHostBound, urlConfirms, workdayRestoreNeedsManualNavigation } from '../scripts/assisted-application/lib/portal/portal.mjs';
 
 const origin = 'https://careers.example';
 const applyUrl = `${origin}/Careers/ApplicationMethods?jobId=42`;
@@ -19,6 +19,23 @@ const receipt = { url: receiptUrl, fields: [], text: `Thank you for your applica
 const controls = (snapshot: any) => pageControls(snapshot.buttons, known, snapshot.url, { snapshot, applyUrl, job });
 
 describe('application stage ownership', () => {
+  it('opens the same-site posting page for a selected WordPress PDF with no portal controls', () => {
+    const documentUrl = 'https://www.unitas.ch/wp-content/uploads/2026/11/posting.pdf';
+    const postingUrl = 'https://www.unitas.ch/jobs/selected-posting/';
+    const documentPage = { url: documentUrl, text: '', fields: [], buttons: [] };
+    const hostPage = { links: [{ href: documentUrl }] };
+
+    expect(applicationStage(documentPage, { applyUrl: documentUrl })).toEqual({ kind: 'unknown_apply' });
+    expect(portalEntryUrl({ applyUrl: documentUrl, postingUrl })).toBe(postingUrl);
+    expect(postingDocumentHostBound(hostPage, { pageUrl: postingUrl, applyUrl: documentUrl, postingUrl }))
+      .toBe(true);
+    expect(postingDocumentHostBound({ links: [...hostPage.links, { href: `${documentUrl}-other.pdf` }] }, {
+      pageUrl: postingUrl, applyUrl: documentUrl, postingUrl,
+    })).toBe(false);
+    expect(portalEntryUrl({ applyUrl: documentUrl, postingUrl: 'https://careers.example/jobs/selected-posting/' }))
+      .toBe(documentUrl);
+  });
+
   it('recognizes the Italian SuccessFactors form with its sections collapsed', () => {
     const url = 'https://career2.successfactors.eu/portalcareer';
     const expand = { text: 'Esplodi tutte le sezioni' };
