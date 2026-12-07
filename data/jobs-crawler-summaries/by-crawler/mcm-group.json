@@ -1,7 +1,7 @@
 {
   "key": "mcm-group",
   "label": "Medizinisches Center Bonaduz",
-  "generatedAt": "2026-12-06T21:12:53.641Z",
+  "generatedAt": "2026-12-07T21:14:31.569Z",
   "total": 5,
   "discovered": 5,
   "parsed": 5,
@@ -55,16 +55,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 4,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 8851,
-  "avgDurationMs": 8851,
+  "unchangedCount": 5,
+  "durationMs": 8622,
+  "avgDurationMs": 8622,
   "durationHistory": [
-    8851
+    8622
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "mcm-group-f97b21c3a139",
       "slug": "team-leader-mpa-80-100-chur-medizinisches-center-bonaduz-chur",
@@ -77,7 +79,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-2",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:12:39.386Z",
+      "crawledAt": "2026-12-07T21:14:14.533Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -100,7 +102,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:12:39.386Z",
+      "validThrough": "2027-02-08T21:14:14.533Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -122,7 +124,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:12:39.379Z",
+      "crawledAt": "2026-12-07T21:14:14.532Z",
       "addressLocality": "Malans",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -145,7 +147,7 @@
       "postalCode": "7208",
       "streetAddress": "Malans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:12:39.379Z",
+      "validThrough": "2027-02-08T21:14:14.532Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -167,7 +169,7 @@
       "url": "https://mcm-group.ch/jobs/med-praxisassistent-in-mpa-80-100-allg-medizin-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:12:39.378Z",
+      "crawledAt": "2026-12-07T21:14:14.531Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -190,7 +192,7 @@
       "postalCode": "7000",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:12:39.378Z",
+      "validThrough": "2027-01-06T21:14:14.531Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -212,7 +214,7 @@
       "url": "https://mcm-group.ch/jobs/hausaerztin-hausarzt-50-100-1",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:12:39.377Z",
+      "crawledAt": "2026-12-07T21:14:14.530Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -235,7 +237,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:12:39.377Z",
+      "validThrough": "2027-01-06T21:14:14.530Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -244,10 +246,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "mcm-group-b8d76fe67ca5",
       "slug": "specialista-specialista-medicina-interna-generale-o-medico-pratico-medico-pratico-medizinisches-center-bonaduz-bonaduz",
@@ -260,7 +259,7 @@
       "url": "https://mcm-group.ch/jobs/hausarzt-hausaerztin",
       "source": "Medizinisches Center Bonaduz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:12:39.373Z",
+      "crawledAt": "2026-12-07T21:14:14.527Z",
       "addressLocality": "Bonaduz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -283,7 +282,7 @@
       "postalCode": "7402",
       "streetAddress": "Bonaduz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:12:39.373Z",
+      "validThrough": "2027-01-06T21:14:14.527Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -294,5 +293,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }
