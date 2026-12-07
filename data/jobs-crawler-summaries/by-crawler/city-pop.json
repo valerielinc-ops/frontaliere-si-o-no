@@ -1,7 +1,7 @@
 {
   "key": "city-pop",
   "label": "City Pop",
-  "generatedAt": "2026-12-06T21:24:52.276Z",
+  "generatedAt": "2026-12-07T21:37:47.452Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 34669,
-  "avgDurationMs": 34669,
+  "durationMs": 54162,
+  "avgDurationMs": 54162,
   "durationHistory": [
-    34669
+    54162
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/5e424093-b70a-4bfc-9797-db08aee48ab8/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:24:06.819Z",
+      "crawledAt": "2026-12-07T21:36:36.202Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "City Pop, Militärstrasse 106, 8004 Zürich",
@@ -62,7 +62,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:24:06.819Z",
+      "validThrough": "2027-02-11T21:36:36.202Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/f005cb73-dad5-4cfb-b13f-f828ea5a2d9d/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:24:06.541Z",
+      "crawledAt": "2026-12-07T21:36:35.862Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
@@ -108,7 +108,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:24:06.541Z",
+      "validThrough": "2027-02-07T21:36:35.862Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://www.jobs.ch/en/vacancies/detail/21e69afe-9b32-4875-b679-5278ef8d2e9b/",
       "source": "City Pop Dedicated Parser (jobs.ch)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:24:06.262Z",
+      "crawledAt": "2026-12-07T21:36:35.415Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bernerstrasse Süd 169",
@@ -154,7 +154,7 @@
       "salaryMax": 134500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:24:06.262Z",
+      "validThrough": "2027-02-25T21:36:35.415Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -165,5 +165,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

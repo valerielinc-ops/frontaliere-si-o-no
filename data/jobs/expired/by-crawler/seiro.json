@@ -3310,12 +3310,15 @@
     "previousSlugs": [
       "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
       "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri-aargau",
-      "medecin-superieur-medecin-superieur-psychiatrie-groupe-pratique-muri-seiro-gmbh-muri-aargau"
+      "medecin-superieur-medecin-superieur-psychiatrie-groupe-pratique-muri-seiro-gmbh-muri-aargau",
+      "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri",
+      "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
     ],
     "previousSlugsByLocale": {
       "it": [
         "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
-        "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri-aargau"
+        "medico-senior-studi-clinici-per-la-psichiatria-clinica-muri-seiro-seiro-gmbh-muri-aargau",
+        "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri"
       ],
       "en": [
         "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch"
@@ -3323,6 +3326,9 @@
       "fr": [
         "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-muri-aargau-seiro-ch",
         "medecin-superieur-medecin-superieur-psychiatrie-groupe-pratique-muri-seiro-gmbh-muri-aargau"
+      ],
+      "de": [
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri"
       ]
     },
     "postalCode": "5630",
@@ -3332,7 +3338,15 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://seiro.ch/jobs/oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-3550-c",
-    "firstSeenAt": "2026-10-22T21:24:10.484Z"
+    "firstSeenAt": "2026-10-22T21:24:10.484Z",
+    "previousSlugCantonByLocale": {
+      "it": {
+        "medico-senior-senior-psychiatry-group-practice-muri-seiro-seiro-gmbh-muri": "AG"
+      },
+      "de": {
+        "oberarztin-oberarzt-psychiatrie-gruppenpraxis-muri-seiro-seiro-gmbh-muri": "AG"
+      }
+    }
   },
   {
     "slug": "medica-specialista-medico-specialista-in-psichiatria-rorschach-seiro-seiro-gmbh-rorschach-sankt-gallen",

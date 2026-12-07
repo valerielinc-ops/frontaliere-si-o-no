@@ -1,7 +1,7 @@
 {
   "crawlerKey": "clinique-de-genolier",
-  "assembledAt": "2026-12-06T21:22:53.761Z",
-  "runId": "47702688657",
+  "assembledAt": "2026-12-07T21:37:41.788Z",
+  "runId": "47920824061",
   "jobs": [
     {
       "id": "clinique-de-genolier-03e0841d3542",
@@ -35,7 +35,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000161758639-secretaire-medical-e-en-radiologie",
       "source": "Clinique de Genolier Dedicated Parser (SMN clinic=CDG)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:22:04.344Z",
+      "crawledAt": "2026-12-07T21:36:42.194Z",
       "addressLocality": "Genolier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -136,7 +136,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistant-e-medical-e-swiss-medical-network-02ae4227",
           "assistant-e-medical-e-swiss-medical-network-d7f8c922",
           "assistant-e-medical-e-swiss-medical-network-ccaacbc9",
           "assistant-e-medical-e-swiss-medical-network-faa670cc",
@@ -155,7 +154,8 @@
           "assistant-e-medical-e-swiss-medical-network-9b0e4f93",
           "assistant-e-medical-e-swiss-medical-network-122275ed",
           "assistant-e-medical-e-swiss-medical-network-eec48652",
-          "assistant-e-medical-e-swiss-medical-network-f8e638dd"
+          "assistant-e-medical-e-swiss-medical-network-f8e638dd",
+          "assistant-e-medical-e-swiss-medical-network-02ae4227"
         ],
         "en": [
           "medical-secretary-in-radiology-clinique-de-genolier-genolier",
@@ -184,7 +184,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T21:22:04.344Z",
+      "validThrough": "2027-02-14T21:36:42.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165042160-infirmier-ere-pool",
       "source": "Clinique de Genolier Dedicated Parser (SMN clinic=CDG)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:22:04.343Z",
+      "crawledAt": "2026-12-07T21:36:42.192Z",
       "addressLocality": "Genolier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -267,7 +267,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:22:04.343Z",
+      "validThrough": "2027-03-03T21:36:42.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +302,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162071643-secretaire-medical-e-a-100-",
       "source": "Clinique de Genolier Dedicated Parser (SMN clinic=CDG)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:22:04.341Z",
+      "crawledAt": "2026-12-07T21:36:42.190Z",
       "addressLocality": "Genolier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -349,7 +349,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:22:04.341Z",
+      "validThrough": "2027-02-15T21:36:42.190Z",
       "validThroughSource": "last-observed-window"
     }
   ]
