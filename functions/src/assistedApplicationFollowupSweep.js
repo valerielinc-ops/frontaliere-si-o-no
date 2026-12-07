@@ -186,7 +186,14 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
     claimed = current;
   });
   if (!claimed) return { ok: false, error: 'not_pending' };
-  const { order, draft, flow } = await loadContext(db, orderId);
+  const { order, draft, flow, inbox } = await loadContext(db, orderId);
+  if (order.submissionStatus !== 'submitted') return stop(db, orderId, claimed, 'order_not_submitted', nowMs);
+  if (employerReplied(inbox, claimed.submittedAt, nowMs)) return stop(db, orderId, claimed, 'employer_replied', nowMs);
+  if (inboxUnclassified(inbox, claimed.submittedAt)) {
+    await ref.set({ state: 'awaiting_candidate', sendingSince: null }, { merge: true });
+    await orderRefFor(db, orderId).set({ followupDueAt: nowMs + UNCLASSIFIED_WAIT_MS }, { merge: true });
+    return { ok: false, error: 'inbox_unclassified' };
+  }
   const pending = claimed.pending;
   const { identity } = candidateWithEdits({ order, draft, flow });
   const { from, replyTo, providers } = employerMailIdentity(order, identity);
