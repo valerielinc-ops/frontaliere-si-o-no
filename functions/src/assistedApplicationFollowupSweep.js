@@ -17,7 +17,7 @@ import { draftRefFor, flowRefFor, isAutomationEnabled, orderRefFor } from './ass
 import { candidateWithEdits, factSourcesNow } from './assistedApplicationCandidateEdits.js';
 import { buildCandidateAutomationEmail } from './assistedApplicationAutomationEmails.js';
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
-import { ASSISTED_EMAIL_PROVIDERS, EMPLOYER_MAIL_FROM, senderName, textToHtml, replySubject } from './assistedApplicationEmployerMail.js';
+import { ASSISTED_EMAIL_PROVIDERS, employerMailIdentity, textToHtml, replySubject } from './assistedApplicationEmployerMail.js';
 import { assistedEmailTracking, assistedMailerooRefOnSent } from './assistedApplicationEmailEvents.js';
 import {
   DAY_MS,
@@ -189,17 +189,18 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
   const { order, draft, flow } = await loadContext(db, orderId);
   const pending = claimed.pending;
   const { identity } = candidateWithEdits({ order, draft, flow });
+  const { from, replyTo, providers } = employerMailIdentity(order, identity);
   // career-ops: never a phone number in a generated message.
-  const text = `${pending.body}\n\n${[identity.name, identity.email].filter(Boolean).join('\n')}`;
+  const text = `${pending.body}\n\n${[identity.name, replyTo].filter(Boolean).join('\n')}`;
   const messageId = claimed.messageId;
   const { failed, sent } = await sendCascade([{
     payload: {
-      from: `${senderName(identity.name)} <${EMPLOYER_MAIL_FROM}>`,
+      from,
       to: [claimed.to],
       subject: pending.subject,
       text,
       html: textToHtml(text),
-      ...(identity.email ? { replyTo: identity.email } : {}),
+      replyTo,
       ...(messageId ? { headers: { 'In-Reply-To': messageId, References: messageId } } : {}),
       // Sent in the candidate's name: no link rewriting and no open pixel.
       tracking: false,
@@ -207,7 +208,7 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
     },
     recipient: { email: claimed.to },
     meta: { orderId, key: `employer_followup_${pending.n}` },
-  }], { delayMs: 0, forceProvider: ASSISTED_EMAIL_PROVIDERS });
+  }], { delayMs: 0, forceProvider: providers });
 
   if (failed.length) {
     if (failed[0].ambiguousDelivery || pending.attempts + 1 >= MAX_SEND_ATTEMPTS) {

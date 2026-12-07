@@ -874,7 +874,7 @@ describe('account verification and receipts stay in the concierge', () => {
           headers: ['Authentication-Results: mx.cloudflare.net; dkim=pass header.d=employer.example'],
         }),
       });
-      expect(inbox).toMatchObject({ category: 'other', verificationUrl: '', portalVerificationHost: '', forwarded: { status: 'skipped', reason: 'not_candidate_action' } });
+      expect(inbox).toMatchObject({ category: 'other', verificationUrl: '', portalVerificationHost: '', ownerReviewStatus: 'pending', forwarded: { status: 'skipped', reason: 'owner_review' } });
       expect(sendCascade).not.toHaveBeenCalled();
     });
   }

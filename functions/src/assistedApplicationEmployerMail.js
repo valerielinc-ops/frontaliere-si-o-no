@@ -1,8 +1,7 @@
 /**
  * What every e-mail we send to an employer in the candidate's name shares:
  * the application (scripts/assisted-application/lib/submit.mjs) and its
- * follow-ups (assistedApplicationFollowupSweep.js). From the owner's mailbox,
- * with the candidate's name, replies going to the order's alias.
+ * follow-ups (assistedApplicationFollowupSweep.js).
  */
 
 export const EMPLOYER_MAIL_FROM = 'valerie@frontaliereticino.ch';
@@ -10,6 +9,23 @@ export const EMPLOYER_MAIL_FROM = 'valerie@frontaliereticino.ch';
 // remains first; a definite rejection can fall back without losing CV files.
 // The shared cascade stops on an ambiguous outcome, rather than sending twice.
 export const ASSISTED_EMAIL_PROVIDERS = Object.freeze(['maileroo', 'resend']);
+
+/** Use the persisted routing address for both headers when alias sending is configured. */
+export function employerMailIdentity(order, identity) {
+  const alias = order?.candidateAlias?.active === true
+    ? order.candidateAlias.address
+    : null;
+  const routedAlias = typeof alias === 'string'
+    && /^[a-z0-9.-]+@candidature\.frontaliereticino\.ch$/.test(alias)
+    ? alias
+    : null;
+  const aliasSending = Boolean(routedAlias && process.env.MAILEROO_ASSISTED_ALIAS_API_KEY);
+  return {
+    from: `${senderName(identity.name)} <${aliasSending ? routedAlias : EMPLOYER_MAIL_FROM}>`,
+    replyTo: routedAlias || EMPLOYER_MAIL_FROM,
+    providers: aliasSending ? ['maileroo'] : ASSISTED_EMAIL_PROVIDERS,
+  };
+}
 
 /** Provider tracking references are not RFC Message-IDs used for reply threading. */
 export function replyThreadMessageId(send, requestedMessageId) {

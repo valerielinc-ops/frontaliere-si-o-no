@@ -103,6 +103,39 @@ const request = (raw: Buffer, to: string) => ({
   get: (name: string) => ({ 'x-stop-secret': SECRET, 'x-envelope-to': to } as Record<string, string>)[name],
 });
 
+describe('employer reply delivered to the owner mailbox', () => {
+  const owner = 'valerie@frontaliereticino.ch';
+  const id = '<followup.123@frontaliereticino.ch>';
+
+  it('associates a forwarded reply using the original sent headers and the authenticated employer domain', async () => {
+    const { store, alias } = await setup();
+    const raw = mail({
+      from: 'Recruiter <recruiter@stelle.example.test>',
+      headers: ['In-Reply-To: <forward@stelle.example.test>', `References: ${id} <forward@stelle.example.test>`],
+    });
+    const readOutbound = vi.fn(async () => Buffer.from([
+      `Message-ID: ${id}`, `From: ${owner}`, `Reply-To: ${alias.address}`, 'To: info@stelle.example.test', '', '',
+    ].join('\r\n')));
+    const deps = { db: store.db, bucket: fakeBucket(), secret: SECRET, runKey: RUN_KEY, readOutbound };
+    const received = await handleAssistedApplicationInbound(request(raw, owner), deps);
+    expect(readOutbound).toHaveBeenCalledExactlyOnceWith(id.slice(1, -1));
+    expect(received.body).toMatchObject({ matched: true, accepted: expect.any(String) });
+    expect(store.read(`${ORDER_PATH}/inbox/${received.body.accepted}`)).toMatchObject({ status: 'received' });
+  });
+
+  it('leaves a reference to an original for another domain with the owner', async () => {
+    const { store, alias } = await setup();
+    const readOutbound = vi.fn(async () => Buffer.from([
+      `Message-ID: ${id}`, `From: ${owner}`, `Reply-To: ${alias.address}`, 'To: info@other.example.test', '', '',
+    ].join('\r\n')));
+    const raw = mail({ headers: [`References: ${id}`] });
+    const result = await handleAssistedApplicationInbound(request(raw, owner), {
+      db: store.db, bucket: fakeBucket(), secret: SECRET, runKey: RUN_KEY, readOutbound,
+    });
+    expect(result.body).toMatchObject({ matched: false });
+  });
+});
+
 async function deliver({ store, alias, raw, model = answer() as any, runEffect = null as any, at = 1000 }: any) {
   const bucket = fakeBucket();
   const sendCascade = vi.fn(async () => ({ failed: [], sent: [{ provider: 'maileroo' }] }));

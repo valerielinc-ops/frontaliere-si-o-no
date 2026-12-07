@@ -164,6 +164,7 @@ import {
   handleAssistedApplicationInbound,
   processAssistedApplicationInbound,
   runAssistedApplicationInboundForwardSweep,
+  readMailerooOutboundMessage,
 } from './src/assistedApplicationInbound.js';
 import { ensureOrderAlias } from './src/assistedApplicationAlias.js';
 import { codexStructured } from './src/lib/codexStructured.js';
@@ -3705,6 +3706,7 @@ export const assistedApplicationInbound = onRequest(
         bucket: getAssistedApplicationStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET),
         secret: newsletterSecret,
         runKey: await getRemoteConfigValue('ASSISTED_APPLICATION_RUN_KEY'),
+        readOutbound: async id => readMailerooOutboundMessage(id, await getRemoteConfigValue('MAILEROO_ACCOUNT_API_KEY')),
       });
       if (body.matched) console.log('[assistedApplicationInbound] employer message accepted');
       res.status(status).json(body);

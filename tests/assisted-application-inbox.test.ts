@@ -460,7 +460,9 @@ describe('employer messages on the alias', () => {
   it('drops unknown aliases and unauthenticated calls', async () => {
     const { store } = await setupInbound();
     const deps = { db: store.db, bucket: fakeBucket(), secret: SECRET, runKey: RUN_KEY, sendCascade: vi.fn(), classify: vi.fn() };
-    expect((await handleAssistedApplicationInbound(request(employerMail(), `c-abcdefghjk@${ALIAS_DOMAIN}`), deps)).body).toMatchObject({ matched: false, reason: 'unknown_alias' });
+    expect(await handleAssistedApplicationInbound(request(employerMail(), `c-abcdefghjk@${ALIAS_DOMAIN}`), deps)).toMatchObject({
+      status: 422, body: { matched: false, reason: 'unknown_alias' },
+    });
     expect((await handleAssistedApplicationInbound(request(employerMail(), 'x', 'wrong'), deps)).status).toBe(403);
   });
 

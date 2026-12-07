@@ -870,6 +870,7 @@ function isProviderConfigured(providerId) {
     case 'maileroo':   return !!(
       process.env.MAILEROO_TRANSACTIONAL_API_KEY
       || process.env.MAILEROO_NEWSLETTER_API_KEY
+      || process.env.MAILEROO_ASSISTED_ALIAS_API_KEY
       || process.env.MAILEROO_API_KEY
     );
     case 'resend':     return !!process.env.RESEND_API_KEY;
@@ -1206,9 +1207,11 @@ async function sendViaMailtrap(email, _scheduledAt, signal) {
 
 async function sendViaMaileroo(email, scheduledAt, signal) {
   const stream = resolveMailerooStream(email);
-  const apiKey = mailerooApiKeyForEmail(email);
-  if (!apiKey) throw new Error(`Maileroo ${stream} Application key is not configured`);
   const fromParsed = parseEmailAddress(email.from);
+  const apiKey = fromParsed.email?.endsWith('@candidature.frontaliereticino.ch')
+    ? process.env.MAILEROO_ASSISTED_ALIAS_API_KEY
+    : mailerooApiKeyForEmail(email);
+  if (!apiKey) throw new Error(`Maileroo ${stream} Application key is not configured`);
 
   const body = {
     from: { address: fromParsed.email, display_name: fromParsed.name || undefined },

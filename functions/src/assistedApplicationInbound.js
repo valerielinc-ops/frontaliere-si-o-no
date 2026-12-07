@@ -1081,6 +1081,55 @@ function secretsMatch(expected, provided) {
   return left.length > 0 && left.length === right.length && timingSafeEqual(left, right);
 }
 
+function transportHeaders(raw) {
+  const head = Buffer.from(raw).toString('latin1');
+  return parseHeaders(head.split(/\r?\n\r?\n/, 1)[0]);
+}
+
+function uniqueHeader(headers, name) {
+  const values = headers.filter(([key]) => key === name);
+  return values.length === 1 ? values[0][1].trim() : '';
+}
+
+/** A reply at Valerie's mailbox needs independent evidence from the original send. */
+async function orderForOwnerMailboxReply(raw, { db, readOutbound }) {
+  if (!readOutbound) return null;
+  const headers = transportHeaders(raw);
+  const sender = singleMailboxAddress(uniqueHeader(headers, 'from'));
+  if (!sender || !senderAuthenticated(headers, sender)) return null;
+  const ids = [...new Set(['in-reply-to', 'references'].flatMap(name =>
+    uniqueHeader(headers, name).match(/<[a-zA-Z0-9._-]+@(?:candidature\.)?frontaliereticino\.ch>/g) || [],
+  ))];
+  // Bound lookup cost and leave long or conflicting threads with the owner.
+  if (!ids.length || ids.length > 3) return null;
+  const matches = await Promise.all(ids.map(async id => {
+    const original = await readOutbound(id.slice(1, -1));
+    if (!original) return null;
+    const originalHeaders = transportHeaders(original);
+    const originalFrom = singleMailboxAddress(uniqueHeader(originalHeaders, 'from'));
+    const recipient = singleMailboxAddress(uniqueHeader(originalHeaders, 'to'));
+    const alias = singleMailboxAddress(uniqueHeader(originalHeaders, 'reply-to'));
+    if (uniqueHeader(originalHeaders, 'message-id') !== id || !alias || !recipient
+      || (originalFrom !== OWNER_MAILBOX && originalFrom !== alias)
+      || sender.split('@')[1] !== recipient.split('@')[1]) return null;
+    return orderIdForAlias(db, alias);
+  }));
+  const orders = [...new Set(matches.filter(Boolean))];
+  return orders.length === 1 ? orders[0] : null;
+}
+
+export async function readMailerooOutboundMessage(id, apiKey) {
+  if (!apiKey) return null;
+  const response = await fetch(`https://api.maileroo.com/v1/logs/email/${encodeURIComponent(id)}`, {
+    headers: { Authorization: `Bearer ${apiKey}` },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`maileroo_outbound_lookup_${response.status}`);
+  const raw = (await response.json()).data?.raw_email;
+  return typeof raw === 'string' ? Buffer.from(raw) : null;
+}
+
 /**
  * Step 1, HTTP from the Email Worker: accept the message durably and answer at
  * once — the raw message stored encrypted, an inbox document `received`. The
@@ -1099,8 +1148,12 @@ export async function handleAssistedApplicationInbound(req, deps) {
   if (!raw.length || raw.length > MAX_RAW_BYTES) return { status: 413, body: { ok: false, error: 'size' } };
 
   const envelopeTo = String(req.get?.('x-envelope-to') || '');
-  const orderId = await orderIdForAlias(deps.db, envelopeTo);
-  if (!orderId) return { status: 200, body: { ok: true, matched: false, reason: 'unknown_alias' } };
+  const orderId = envelopeTo === OWNER_MAILBOX
+    ? await orderForOwnerMailboxReply(raw, deps)
+    : await orderIdForAlias(deps.db, envelopeTo);
+  if (!orderId) return envelopeTo === OWNER_MAILBOX
+    ? { status: 200, body: { ok: true, matched: false, reason: 'unmatched_owner_reply' } }
+    : { status: 422, body: { ok: false, matched: false, reason: 'unknown_alias' } };
   const orderRef = deps.db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
 
   const nowMs = deps.nowMs || Date.now();
@@ -1792,7 +1845,7 @@ export async function processAssistedApplicationInbound({ db, bucket, orderId, m
       const ownerReviewRequired = preSubmissionHold
         ? recorded.category !== 'verification'
         : (!knownSystemHold && recorded.category === 'other'
-          && correlationStatus === 'unknown' && automatedSender && !mayForwardToCandidate);
+          && correlationStatus === 'unknown' && (automatedSender || authenticated) && !mayForwardToCandidate);
       const initialDelivery = buildInitialDelivery({ mayForwardToCandidate, ownerReviewRequired });
       const employerResponseEvent = {
         ...recorded, receivedAt: claimed.receivedAt, messageId,
