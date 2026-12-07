@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T14:46:28.695Z",
+  "updatedAt": "2026-12-07T17:38:42.280Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -3639,170 +3639,6 @@
             "required": true,
             "kind": "question",
             "section": "Details"
-          }
-        ]
-      }
-    },
-    "greenhouse:on-running-81f3e3792822:ff6b2dd0cb79": {
-      "provider": "greenhouse",
-      "jobId": "on-running-81f3e3792822",
-      "jobSlug": "senior-direttore-of-brand-apparel-marketing-on-running-zurich",
-      "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/7402412",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://boards.greenhouse.io/onrunning/jobs/7402412",
-        "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/7402412",
-        "checkedAt": "2026-11-17T14:58:56.495Z",
-        "stage": "Global Senior Director of Brand Apparel Marketing",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "LinkedIn Profile or Website",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "How did you hear about this job?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Facebook",
-              "LinkedIn",
-              "Stack Overflow",
-              "On Career Site",
-              "Events",
-              "Jobboards (University)",
-              "Other"
-            ]
-          },
-          {
-            "label": "Your Nationality",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Afghan",
-              "Albanian",
-              "Algerian",
-              "American",
-              "Andorran",
-              "Angolan",
-              "Antiguans",
-              "Argentinean",
-              "Armenian",
-              "Australian",
-              "Austrian",
-              "Azerbaijani",
-              "Bahamian",
-              "Bahraini",
-              "Bangladeshi",
-              "Barbadian",
-              "Barbudans",
-              "Batswana",
-              "Belarusian",
-              "Belgian",
-              "Belizean",
-              "Beninese",
-              "Bhutanese",
-              "Bolivian",
-              "Bosnian",
-              "Brazilian",
-              "British",
-              "Bruneian",
-              "Bulgarian",
-              "Burkinabe",
-              "Burmese",
-              "Burundian",
-              "Cambodian",
-              "Cameroonian",
-              "Canadian",
-              "Cape Verdean",
-              "Central African",
-              "Chadian",
-              "Chilean",
-              "Chinese"
-            ]
-          },
-          {
-            "label": "Would On need to apply for a working permit or visa on your behalf?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Yes",
-              "No"
-            ]
-          },
-          {
-            "label": "Your Pronouns",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Prefer not to answer",
-              "She/Her/Hers",
-              "He/Him/His",
-              "They/Them/Their",
-              "Another option not listed"
-            ]
-          },
-          {
-            "label": "Data Transfer",
-            "type": "multiselect",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "By continuing, you acknowledge that you have read our Privacy Policy above."
-            ]
           }
         ]
       }
@@ -32616,130 +32452,6 @@
         ]
       }
     },
-    "recruitee:climeworks-4fc99a0029c6:fbd67374ef3e": {
-      "provider": "recruitee",
-      "jobId": "climeworks-4fc99a0029c6",
-      "jobSlug": "research-assistant-80-100-climeworks-zurich",
-      "jobUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
-      "snapshot": {
-        "provider": "recruitee",
-        "sourceUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
-        "jobUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
-        "checkedAt": "2026-12-03T05:39:51.110Z",
-        "stage": "",
-        "fields": [
-          {
-            "label": "Full name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "email",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "CV",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Cover letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "tel",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "We’re very keen to learn more about your motivation. Why would you like to join Climeworks and what sparked your interest to apply for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Why do you think you are a good fit for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "As of when are you available / What is your notice period?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What would be your salary expectations for this position?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "In which time zone is your place of residence located? (UTC+-?) In case we are looking for an interview date, this information will make our planning process easier.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Degrees and Certificates",
-            "type": "file",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Further documents (cover letter, work certificates, etc.)",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Citizens of EU and EFTA states are granted easier access to a Swiss work permit. Are you a) citizen of an EU / EFTA country or b) do you already have a Swiss work permit?",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "If you answered the previous question with \"b\" and already have a Swiss work permit, we kindly ask you to attach a copy.",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Through which channel did you first learn about our job opportunity?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Company website (climeworks.com)",
-              "LinkedIn",
-              "Google",
-              "Indeed",
-              "Jobs.ch",
-              "Jobscout",
-              "Stepstone",
-              "Job fair or similar",
-              "Referral",
-              "Your network",
-              "Other"
-            ]
-          },
-          {
-            "label": "I confirm to have read the Privacy Notice.",
-            "type": "checkbox",
-            "required": true,
-            "kind": "consent"
-          }
-        ]
-      }
-    },
     "lever:sonarsource-4edbeba0959e:38c5f531b1e7": {
       "provider": "lever",
       "jobId": "sonarsource-4edbeba0959e",
@@ -35924,6 +35636,2558 @@
           }
         ]
       }
+    },
+    "recruitee:brack-alltron-recruitee-2828586:20673a92d4d6": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2828586",
+      "jobSlug": "responsabile-di-progetto-del-marketing-di-categoria-ia-e-automazione-brack-alltron-ag-magenwil-afee881389",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/projektmanagerin-category-marketing-ai-automation/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/projektmanagerin-category-marketing-ai-automation/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/projektmanagerin-category-marketing-ai-automation/c/new",
+        "checkedAt": "2026-12-07T17:38:41.716Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Welche Lohnvorstellung hast du bei einem Pensum von 100% pro Jahr?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wann könntest du frühestens bei uns starten bzw. welche Kündigungsfrist gilt aktuell für dich?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Pensum wünschst du dir?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "80%",
+              "90%",
+              "100%"
+            ]
+          },
+          {
+            "label": "Hast du bereits eigenständig KI-Use-Cases oder Automatisierungen entwickelt und erfolgreich umgesetzt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, eigenständig entwickelt und produktiv umgesetzt.",
+              "Erste praktische Erfahrungen oder Prototypen umgesetzt.",
+              "Nein, bisher keine praktische Erfahrung."
+            ]
+          },
+          {
+            "label": "Hast du Erfahrung in der Optimierung und Automatisierung von Geschäftsprozessen, idealerweise im E-Commerce, Handel oder Marketing?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, mehrjährige Erfahrung in der Prozessoptimierung und Automatisierung.",
+              "Erste Erfahrungen in der Prozessoptimierung oder Automatisierung.",
+              "Nein, bisher keine Erfahrung."
+            ]
+          },
+          {
+            "label": "Hast du bereits Projekte an der Schnittstelle zwischen Business und IT begleitet und dabei Anforderungen definiert sowie die Umsetzung koordiniert?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, eigenständig Projekte mit IT-Teams umgesetzt.",
+              "Teilweise Erfahrung in der Zusammenarbeit mit IT-Teams.",
+              "Nein, bisher keine Erfahrung."
+            ]
+          },
+          {
+            "label": "Verfügst du über mindestens 2 Jahre Berufserfahrung in der Unternehmensberatung, im Inhouse Consulting, Projektmanagement oder Category- bzw. Trade Marketing?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich verfüge über mindestens 2 Jahre Berufserfahrung in einem der genannten Bereiche mit Bezug zu E-Commerce oder Handel.",
+              "Ja, ich verfüge über mindestens 2 Jahre Berufserfahrung in einem der genannten Bereiche, jedoch ohne Bezug zu E-Commerce oder Handel.",
+              "Nein, ich verfüge über weniger als 2 Jahre Berufserfahrung in diesen Bereichen."
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2828607:89bf842a3485": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2828607",
+      "jobSlug": "product-manager-cavi-batterie-e-accessori-computing-brack-alltron-ag-magenwil-010db7e504",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-ict-accessories/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/product-managerin-ict-accessories/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-ict-accessories/c/new",
+        "checkedAt": "2026-12-07T17:38:41.716Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Welche Lohnvorstellung hast du bei einem Pensum von 100% pro Jahr?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wann könntest du frühestens bei uns starten bzw. welche Kündigungsfrist gilt aktuell für dich?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie viel praktische Berufserfahrung bringst du im Product Management oder Category Management mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Weniger als 1 Jahr / keine praktische Erfahrung",
+              "1 bis unter 2 Jahre",
+              "2 bis unter 3 Jahre",
+              "3 bis unter 5 Jahre",
+              "5 Jahre oder mehr"
+            ]
+          },
+          {
+            "label": "Wie schätzt du deine Excel-Kenntnisse im beruflichen Kontext ein?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Kaum oder keine praktische Erfahrung mit Excel",
+              "Grundkenntnisse: einfache Tabellen, Filter und Basisformeln",
+              "Gut: selbstständige Erstellung und Bearbeitung üblicher Auswertungen",
+              "Fortgeschritten: sicherer Umgang mit Formeln, Pivot-Tabellen und Auswertungen",
+              "Sehr fortgeschritten: regelmässige Arbeit mit komplexen Formeln, Pivot-Tabellen, Datenanalysen und grösseren Datenmengen"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2833213:fc77856eafe4": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2833213",
+      "jobSlug": "content-marketing-manager-in-ict-business-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/content-marketing-managerin-ict-business/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/content-marketing-managerin-ict-business/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/content-marketing-managerin-ict-business/c/new",
+        "checkedAt": "2026-12-07T17:38:42.158Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Welche Lohnvorstellung hast du bei einem Pensum von 100% pro Jahr?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wann könntest du frühestens bei uns starten bzw. welche Kündigungsfrist gilt aktuell für dich?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Die Stelle ist auf ein Pensum von 60 % ausgelegt. Entspricht dies deinem gewünschten Arbeitspensum?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, 60 % entsprechen meinem gewünschten Pensum.",
+              "Nein, ich suche ein höheres Arbeitspensum"
+            ]
+          },
+          {
+            "label": "Wie viel Berufserfahrung bringst du in der Erstellung journalistischer oder redaktioneller Inhalte mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ich habe bisher keine praktische Erfahrung in der Erstellung redaktioneller Inhalte.",
+              "Ich bringe 1–2 Jahre Erfahrung in der Erstellung redaktioneller Inhalte mit.",
+              "Ich bringe mindestens 3 Jahre Erfahrung in der Erstellung journalistischer oder redaktioneller Inhalte mit"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der redaktionellen Aufbereitung von ICT- und Technologiethemen mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ich habe bisher keine Erfahrung oder Berührungspunkte mit ICT- und Technologiethemen.",
+              "Ich interessiere mich für ICT- und Technologiethemen und habe bereits erste Inhalte dazu erstellt.",
+              "Ich habe fundierte Erfahrung in der Recherche und Erstellung von ICT- und Technologieinhalten, beispielsweise Reviews, Produktvergleichen oder Fachartikeln."
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du im Umgang mit Content-Management-Systemen (CMS) und digitalen Publishing-Prozessen mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ich habe bisher keine Erfahrung mit CMS oder digitalen Publishing-Prozessen.",
+              "Ich verfüge über grundlegende CMS-Kenntnisse und habe bereits Inhalte digital veröffentlicht.",
+              "Ich arbeite sicher mit CMS und habe Erfahrung in der eigenständigen Erstellung, Aufbereitung und Veröffentlichung digitaler Inhalte."
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2834132:ef5f36c56b71": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2834132",
+      "jobSlug": "responsabile-di-prodotto-cuffie-professionali-brack-alltron-ag-magenwil-2a3246c88e",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-professional-headset/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/product-managerin-professional-headset/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-professional-headset/c/new",
+        "checkedAt": "2026-12-07T17:38:42.158Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Welche Lohnvorstellung hast du bei einem Pensum von 100% pro Jahr?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wann könntest du frühestens bei uns starten bzw. welche Kündigungsfrist gilt aktuell für dich?",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du bereit, in einem Arbeitspensum von 90 % zu arbeiten?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie viele Jahre Berufserfahrung bringst du im Product Management, Category Management oder in einer vergleichbaren Funktion mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Weniger als 1 Jahr Berufserfahrung",
+              "1 bis unter 3 Jahre Berufserfahrung",
+              "Mindestens 3 Jahre Berufserfahrung"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der eigenständigen Betreuung und Weiterentwicklung eines Produktsortiments mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Erfahrung in der Sortimentsverantwortung",
+              "Erfahrung in der operativen Sortimentsbetreuung und -optimierung",
+              "Eigenständige operative und strategische Sortimentsverantwortung"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der Zusammenarbeit und Verhandlung mit Herstellern oder Lieferanten mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Erfahrung in der Zusammenarbeit mit Herstellern oder Lieferanten",
+              "Erfahrung in der Hersteller- und Lieferantenbetreuung, jedoch ohne eigenständige Verhandlungen",
+              "Eigenständige Verhandlung von Preisen, Konditionen und Vereinbarungen mit Herstellern oder Lieferanten"
+            ]
+          },
+          {
+            "label": "Welche Berufserfahrung bringst du im ICT-, Handels-, Distributions- oder E-Commerce-Umfeld mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine Erfahrung in einem dieser Bereiche",
+              "Erste Berufserfahrung im ICT-, Handels-, Distributions- oder E-Commerce-Umfeld",
+              "Mehrjährige Berufserfahrung in einem dieser Bereiche, idealerweise im Bereich ICT-Produkte oder Professional Headsets"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2845095:d7a1d2166a8f": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2845095",
+      "jobSlug": "social-content-producer-in-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/social-content-producerin/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/social-content-producerin/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/social-content-producerin/c/new",
+        "checkedAt": "2026-12-07T17:38:42.159Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "80%",
+              "90%",
+              "100%"
+            ]
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der eigenständigen Videoproduktion und Postproduktion mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine oder weniger als 1 Jahr praktische Berufserfahrung.",
+              "1–2 Jahre praktische Erfahrung in der Videoproduktion und Postproduktion.",
+              "2–3 Jahre nachweisbare Berufserfahrung in der eigenständigen Videoproduktion und Postproduktion, inklusive Dreh, Schnitt und Vertonung."
+            ]
+          },
+          {
+            "label": "Welche Erfahrung hast du im Umgang mit der Adobe Creative Suite, insbesondere Premiere Pro und After Effects?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine praktischen Kenntnisse in Premiere Pro oder vergleichbaren Videobearbeitungsprogrammen.",
+              "Grundkenntnisse in Premiere Pro und erste Erfahrungen mit After Effects.",
+              "Fundierte praktische Kenntnisse in Premiere Pro und After Effects sowie Erfahrung mit Photoshop und InDesign."
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du in der Erstellung von Video-Content für Social-Media-Plattformen mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Keine praktische Erfahrung mit der Erstellung von Social-Media-Videos.",
+              "Erste Erfahrungen mit der ErstellunKg von Videos für Instagram, TikTok oder YouTube.",
+              "Mehrjährige Erfahrung in der eigenständigen Erstellung und plattformgerechten Aufbereitung von Social-Media-Videos inklusive Schnitt, Storytelling und Formatoptimierung."
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847536:06f03d3e5f6a": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847536",
+      "jobSlug": "logisticista-brack-alltron-ag-willisau-54444b5fb3",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/logistician/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/logistician/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/logistician/c/new",
+        "checkedAt": "2026-12-07T17:38:42.159Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100% inklusive 13. Monatslohn?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie stellst du die Anreise zu unseren Schichtzeiten sicher?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Eigenes Auto / Motorrad / Roller",
+              "Öffentliche Verkehrsmittel",
+              "Sonstiges z.B. Fahrgemeinschaft",
+              "Ich kann die Anreise zu den gewünschten Schichtzeiten nicht sicherstellen."
+            ]
+          },
+          {
+            "label": "Wie schätzt du deine Deutschkenntnisse ein?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Grundkenntnisse (A1)",
+              "Gut (A2/B1)",
+              "Sehr gut (B2)",
+              "Muttersprache (C1)"
+            ]
+          },
+          {
+            "label": "Die Tätigkeit beinhaltet viel Stehen sowie das Bewegen von Waren. Kannst du diese Anforderungen uneingeschränkt erfüllen?",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Unsere Schichten finden zwischen 05:00 und 23:00 Uhr statt. Dabei wird im Zweischichtbetrieb gearbeitet, und es können gelegentlich Samstagseinsätze (ca. 1x pro Monat) anfallen. Bist du damit einverstanden?",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847542:d146760a205b": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847542",
+      "jobSlug": "industrial-mechanic-brack-alltron-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/industrial-mechanic/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/industrial-mechanic/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/industrial-mechanic/c/new",
+        "checkedAt": "2026-12-07T17:38:42.185Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell direkt bei BRACK.ALLTRON angestellt",
+              "Ja, ich war früher direkt bei BRACK.ALLTRON angestellt",
+              "Ja, ich bin aktuell über Randstad bei BRACK.ALLTRON tätig",
+              "Ja, ich war früher über Randstad bei BRACK.ALLTRON tätig",
+              "Nein, ich war bisher weder direkt bei BRACK.ALLTRON noch über Randstad für BRACK.ALLTRON tätig"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie schätzt du deine Deutschkenntnisse ein?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Grundkenntnisse (A1)",
+              "Gut (A2/B1)",
+              "Sehr gut (B2)",
+              "Muttersprache (C1)"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847547:11b0a55b9fbc": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847547",
+      "jobSlug": "machine-specialista-brack-alltron-ag-willisau-7a59e87728",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/machine-specialist/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/machine-specialist/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/machine-specialist/c/new",
+        "checkedAt": "2026-12-07T17:38:42.185Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100% inklusive 13. Monatslohn?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Wie stellst du die Anreise zu unseren Schichtzeiten sicher?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Eigenes Auto / Motorrad / Roller",
+              "Öffentliche Verkehrsmittel",
+              "Sonstiges z.B. Fahrgemeinschaft",
+              "Ich kann die Anreise zu den gewünschten Schichtzeiten nicht sicherstellen."
+            ]
+          },
+          {
+            "label": "Wie schätzt du deine Deutschkenntnisse ein?",
+            "type": "multiselect",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Grundkenntnisse (A1)",
+              "Gut (A2/B1)",
+              "Sehr gut (B2)",
+              "Muttersprache (C1)"
+            ]
+          },
+          {
+            "label": "Unsere Schichten finden zwischen 05:00 und 23:00 Uhr statt. Dabei wird im Zweischichtbetrieb gearbeitet, und es können gelegentlich Samstagseinsätze (ca. 1x pro Monat) anfallen. Bist du damit einverstanden?",
+            "type": "checkbox",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847556:996492426cd5": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847556",
+      "jobSlug": "specialista-dell-ambiente-di-lavoro-con-specializzazione-in-logistica-brack-alltron-ag-willisau-e990fe4f76",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/ict-support-workplace-specialist/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/ict-support-workplace-specialist/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/ict-support-workplace-specialist/c/new",
+        "checkedAt": "2026-12-07T17:38:42.185Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100% inklusive 13. Monatslohn?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie schätzt du deine Deutschkenntnisse ein?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Grundkenntnisse (A1)",
+              "Gut (A2/B1)",
+              "Sehr gut (B2)",
+              "Muttersprache (C1)"
+            ]
+          },
+          {
+            "label": "Befindest du dich aktuell noch in der Lehre oder hast du deine Ausbildung erst vor Kurzem abgeschlossen?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du nach deiner Ausbildung mindestens 3 Jahre praktische Erfahrung im IT-Support gesammelt?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847637:2a1b30393118": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847637",
+      "jobSlug": "legal-counsel-mit-fokus-datenschutz-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/legal-counsel-mit-fokus-datenschutz/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/legal-counsel-mit-fokus-datenschutz/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/legal-counsel-mit-fokus-datenschutz/c/new",
+        "checkedAt": "2026-12-07T17:38:42.185Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847638:1053b15d9db3": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847638",
+      "jobSlug": "product-lead-pricing-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-lead-pricing-1/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/product-lead-pricing-1/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/product-lead-pricing-1/c/new",
+        "checkedAt": "2026-12-07T17:38:42.214Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847641:2a3c913aa922": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847641",
+      "jobSlug": "apprendistato-impiegata-impiegato-in-logistica-cfc-magazzino-brack-alltron-ag-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-logistikerin-efz-lager/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-logistikerin-efz-lager/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-logistikerin-efz-lager/c/new",
+        "checkedAt": "2026-12-07T17:38:42.214Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Schulzeugnisse",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Multicheck / Stellwerk",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Weitere Bewerbungsunterlagen",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Wie bist du auf diese freie Brack.Alltron \"Lehr- und Praktikumsstelle\" gestossen?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Auf welche deiner \"Eigenschaften oder Fähigkeiten\" bist du besonders stolz und warum?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "In welchem \"Bereich\" möchtest du während deiner Lehre bei uns\" viel oder am meisten\" dazulernen?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Kennst Du unsere \"Bewerbungsanforderungen\" an das beworbene Berufsbild bei Brack.Alltron (Dossier, Schulstufe, Eignungstests, …)?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847644:2ada468afcd6": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847644",
+      "jobSlug": "senior-digital-analytics-engineer-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/senior-digital-analytics-engineer/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/senior-digital-analytics-engineer/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/senior-digital-analytics-engineer/c/new",
+        "checkedAt": "2026-12-07T17:38:42.214Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847646:7eb0b9336560": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847646",
+      "jobSlug": "capo-team-software-engineering-marketlens-brack-alltron-ag-magenwil-f48fa7e5b4",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/team-lead-software-engineering-marketlens/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/team-lead-software-engineering-marketlens/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/team-lead-software-engineering-marketlens/c/new",
+        "checkedAt": "2026-12-07T17:38:42.224Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847649:065416f5f1bf": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847649",
+      "jobSlug": "senior-software-engineer-java-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-java/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-java/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-java/c/new",
+        "checkedAt": "2026-12-07T17:38:42.224Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847650:5bb104a1893a": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847650",
+      "jobSlug": "head-of-engineering-market-intelligence-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-market-intelligence/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-market-intelligence/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-market-intelligence/c/new",
+        "checkedAt": "2026-12-07T17:38:42.224Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847651:e8b3a2738b6a": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847651",
+      "jobSlug": "posto-di-apprendistato-come-polimeccanico-a-afc-brack-alltron-ag-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-polymechanikerin-efz/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-polymechanikerin-efz/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-polymechanikerin-efz/c/new",
+        "checkedAt": "2026-12-07T17:38:42.224Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Schulzeugnisse",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Multicheck / Stellwerk",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Weitere Bewerbungsunterlagen",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Wie bist du auf diese freie Brack.Alltron \"Lehr- und Praktikumsstelle\" gestossen?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Auf welche deiner \"Eigenschaften oder Fähigkeiten\" bist du besonders stolz und warum?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "In welchem \"Bereich\" möchtest du während deiner Lehre bei uns\" viel oder am meisten\" dazulernen?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Kennst Du unsere \"Bewerbungsanforderungen\" an das beworbene Berufsbild bei Brack.Alltron (Dossier, Schulstufe, Eignungstests, …)?",
+            "type": "text",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847653:720bc24efd0c": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847653",
+      "jobSlug": "lead-frontend-engineer-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+        "checkedAt": "2026-12-07T17:38:42.243Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847656:f9216267cdd8": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847656",
+      "jobSlug": "account-manager-b2b-sales-region-mitte-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/account-manager-b2b-sales-region-mitte/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/account-manager-b2b-sales-region-mitte/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/account-manager-b2b-sales-region-mitte/c/new",
+        "checkedAt": "2026-12-07T17:38:42.243Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du bereit, regelmässig Kunden im Verkaufsgebiet Region Mitte persönlich zu besuchen und eine Aussendiensttätigkeit von ca. 30 % wahrzunehmen?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welche Berufserfahrung bringst du im B2B-Vertrieb mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Mehr als 3 Jahre B2B-Vertriebserfahrung im Bereich IT oder Geschäftsbedarf",
+              "2–3 Jahre B2B-Vertriebserfahrung im Bereich IT oder Geschäftsbedarf",
+              "Mehrjährige B2B-Vertriebserfahrung in einer anderen Branche",
+              "Erste praktische Berufserfahrung im B2B-Vertrieb",
+              "Keine Berufserfahrung im B2B-Vertrieb"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847657:772926132a26": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847657",
+      "jobSlug": "teamleiter-in-rma-wareneingang-retouren-versand-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-rma-wareneingang-retouren-versand/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-rma-wareneingang-retouren-versand/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-rma-wareneingang-retouren-versand/c/new",
+        "checkedAt": "2026-12-07T17:38:42.243Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welche Führungserfahrung bringst du mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Mehrjährige personelle Führungserfahrung inklusive Mitarbeiterentwicklung, Zielvereinbarungen und Leistungsbeurteilungen",
+              "Mehrjährige fachliche und personelle Führungserfahrung in einem operativen Umfeld",
+              "Erste personelle Führungserfahrung, beispielsweise als Teamleiter:in oder Stellvertretung",
+              "Erfahrung in der fachlichen Koordination oder Anleitung von Mitarbeitenden ohne personelle Führungsverantwortung",
+              "Keine bisherige Führungs- oder Koordinationserfahrung"
+            ]
+          },
+          {
+            "label": "In welchem operativen Umfeld hast du bisher Berufserfahrung gesammelt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Mehrjährige Erfahrung in Logistik, Wareneingang, Versand oder Retourenmanagement mit Verantwortung für operative Abläufe",
+              "Mehrjährige Erfahrung in einem dieser Bereiche mit regelmässiger Koordination von Warenflüssen oder Prozessen",
+              "Erfahrung in einem verwandten operativen Umfeld, beispielsweise Lager, Produktion oder After Sales",
+              "Erste Berührungspunkte mit logistischen oder vergleichbaren operativen Prozessen",
+              "Keine entsprechende praktische Erfahrung"
+            ]
+          },
+          {
+            "label": "Welche praktische Erfahrung bringst du mit ERP-Systemen und der Optimierung operativer Prozesse mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Sehr gute ERP-Kenntnisse und umfangreiche Erfahrung mit Prozessoptimierungen, Standardisierung und Qualitätssicherung",
+              "Gute ERP-Kenntnisse und praktische Erfahrung in der Verbesserung operativer Abläufe",
+              "Regelmässige Anwendung von ERP-Systemen und gutes Verständnis für strukturierte Prozesse",
+              "Erste praktische Erfahrung mit ERP-Systemen und operativen Prozessen",
+              "Keine praktische ERP-Erfahrung"
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847660:c7242a7ecb12": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847660",
+      "jobSlug": "apprendistato-come-specialista-delle-tic-ms-efz-brack-alltron-ag-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-ict-fachmannfrau-efz/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-ict-fachmannfrau-efz/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-ict-fachmannfrau-efz/c/new",
+        "checkedAt": "2026-12-07T17:38:42.243Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Schulzeugnisse",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Multicheck / Stellwerk",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Weitere Bewerbungsunterlagen",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847662:b50b755c49a6": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847662",
+      "jobSlug": "kv-langzeitpraktikant-in-sog-d-a-handel-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/kv-langzeitpraktikantin-sog-da-handel/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/kv-langzeitpraktikantin-sog-da-handel/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/kv-langzeitpraktikantin-sog-da-handel/c/new",
+        "checkedAt": "2026-12-07T17:38:42.256Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Weitere Bewerbungsunterlagen",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Bewirbst du dich für das 12-monatige SOG KV-Praktikum ab dem Sommer (1.8.xxxx)?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2847916:f4d98c481218": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2847916",
+      "jobSlug": "technical-sales-datacenter-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/technical-sales-datacenter/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/technical-sales-datacenter/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/technical-sales-datacenter/c/new",
+        "checkedAt": "2026-12-07T17:38:42.256Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie viel praktische Berufserfahrung bringst du im ICT-, Datacenter- oder Infrastrukturumfeld mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Mehr als 5 Jahre relevante Praxiserfahrung",
+              "3 bis 5 Jahre relevante Praxiserfahrung",
+              "1 bis unter 3 Jahre relevante Praxiserfahrung"
+            ]
+          },
+          {
+            "label": "Welche Erfahrung bringst du im Datacenter-Umfeld mit Herstellern, Distributoren oder entsprechenden Technologien und Lösungen mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Umfassende praktische Erfahrung mit mehreren relevanten Herstellern und sehr gute Kenntnisse des Distributionsumfelds",
+              "Gute praktische Herstellerkenntnisse sowie Erfahrung im Distributionsumfeld",
+              "Erste Berührungspunkte mit Herstellern oder dem Distributionsumfeld"
+            ]
+          },
+          {
+            "label": "Welche praktischen Erfahrungen bringst du in der Konfiguration von Server-, Storage- und Netzwerklösungen mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ich habe praktische Erfahrung in der eigenständigen Konfiguration von Server-, Storage- und Netzwerklösungen und kann technische Anforderungen selbstständig umsetzen.",
+              "Ich verfüge über technische Grundkenntnisse und habe bereits bei der Einrichtung oder Konfiguration einzelner Infrastrukturkomponenten mitgewirkt.",
+              "Ich habe bisher keine praktische Erfahrung mit der Konfiguration von Server-, Storage- oder Netzwerklösungen."
+            ]
+          },
+          {
+            "label": "Welche Erfahrungen bringst du in der Planung und technischen Umsetzung von Datacenter- und IT-Infrastrukturlösungen mit?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ich habe bereits eigenständig technische Infrastrukturkonzepte entwickelt, passende Komponenten ausgewählt und Lösungen im Server-, Storage- oder Netzwerkumfeld umgesetzt.",
+              "Ich verfüge über Grundkenntnisse im Infrastrukturumfeld und habe bei technischen Projekten oder der Umsetzung von IT-Lösungen mitgewirkt.",
+              "Ich habe bisher keine Erfahrung in der Planung oder technischen Umsetzung von Datacenter- und IT-Infrastrukturlösungen."
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2850367:a5b0c48fb208": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2850367",
+      "jobSlug": "deputy-teamlead-receiving-unloading-brack-alltron-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-receiving-unloading/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-receiving-unloading/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-receiving-unloading/c/new",
+        "checkedAt": "2026-12-07T17:38:42.256Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100% inklusive 13. Monatslohn?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie schätzt du deine Deutschkenntnisse ein?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Grundkenntnisse (A1)",
+              "Gut (A2/B1)",
+              "Sehr gut (B2)",
+              "Muttersprache (C1)"
+            ]
+          },
+          {
+            "label": "Die Tätigkeit beinhaltet viel Gehen, Stehen sowie das Bewegen von Waren. Kannst du diese Anforderungen uneingeschränkt erfüllen?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Unsere Schichten finden zwischen 06:00 und 20:00 Uhr statt. Dabei wird im Zweischichtbetrieb gearbeitet, und es können gelegentlich Samstagseinsätze (ca. 1x pro Monat) anfallen. Bist du damit einverstanden?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie planst du die Anreise nach Willisau, damit du unsere Arbeitszeiten im Schichtbetrieb zuverlässig einhalten kannst?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Eigenes Auto / Motorrad / Roller",
+              "Öffentliche Verkehrsmittel",
+              "Sonstiges z.B. Fahrgemeinschaft",
+              "Ich kann die Anreise zu den gewünschten Schichtzeiten nicht sicherstellen."
+            ]
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2857450:9a9201173aac": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2857450",
+      "jobSlug": "head-of-engineering-business-applications-brack-alltron-magenwil",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-business-applications/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-business-applications/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-business-applications/c/new",
+        "checkedAt": "2026-12-07T17:38:42.256Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell bei Brack.Alltron angestellt",
+              "Ja, ich war früher bei Brack.Alltron angestellt",
+              "Nein, ich war bisher nicht bei Brack.Alltron angestellt"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          }
+        ]
+      }
+    },
+    "recruitee:brack-alltron-recruitee-2857822:070e0bb5d1a8": {
+      "provider": "recruitee",
+      "jobId": "brack-alltron-recruitee-2857822",
+      "jobSlug": "fachperson-logistik-verbrauchsmaterialien-brack-alltron-willisau",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/fachperson-logistik-verbrauchsmaterialien/c/new",
+      "snapshot": {
+        "provider": "recruitee",
+        "sourceUrl": "https://brackalltronag.recruitee.com/o/fachperson-logistik-verbrauchsmaterialien/c/new",
+        "jobUrl": "https://brackalltronag.recruitee.com/o/fachperson-logistik-verbrauchsmaterialien/c/new",
+        "checkedAt": "2026-12-07T17:38:42.273Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "CV",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Cover letter",
+            "type": "file",
+            "required": false,
+            "kind": "question"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Arbeitszeugnisse & Diplome",
+            "type": "file",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Bist du aktuell oder warst du bereits bei Brack.Alltron angestellt?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Ja, ich bin aktuell direkt bei BRACK.ALLTRON angestellt",
+              "Ja, ich war früher direkt bei BRACK.ALLTRON angestellt",
+              "Ja, ich bin aktuell über Randstad bei BRACK.ALLTRON tätig",
+              "Ja, ich war früher über Randstad bei BRACK.ALLTRON tätig",
+              "Nein, ich war bisher weder direkt bei BRACK.ALLTRON noch über Randstad für BRACK.ALLTRON tätig"
+            ]
+          },
+          {
+            "label": "Ab wann könntest du frühestens bei uns starten?",
+            "type": "date",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Welches Arbeitspensum wünschst du dir (in %)?",
+            "type": "number",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie hoch ist deine jährliche Bruttolohnvorstellung bei einem Pensum von 100%?",
+            "type": "salary",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Hast du Einträge im Strafregister?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie schätzt du deine Deutschkenntnisse ein?",
+            "type": "multiselect",
+            "required": true,
+            "kind": "question",
+            "options": [
+              "Grundkenntnisse (A1)",
+              "Gut (A2/B1)",
+              "Sehr gut (B2)",
+              "Muttersprache (C1)"
+            ]
+          },
+          {
+            "label": "Unsere Schichten finden zwischen 06:00 und 20:00 Uhr statt. Dabei wird im Zweischichtbetrieb gearbeitet, und es können gelegentlich Samstagseinsätze (ca. 1x pro Monat) anfallen. Bist du damit einverstanden?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question"
+          },
+          {
+            "label": "Wie planst du die Anreise nach Willisau, damit du unsere Arbeitszeiten im Schichtbetrieb zuverlässig einhalten kannst?",
+            "type": "select",
+            "required": false,
+            "kind": "question",
+            "options": [
+              "Eigenes Auto / Motorrad / Roller",
+              "Öffentliche Verkehrsmittel",
+              "Sonstiges z.B. Fahrgemeinschaft",
+              "Ich kann die Anreise zu den gewünschten Schichtzeiten nicht sicherstellen."
+            ]
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -36242,14 +38506,6 @@
       "nextAttemptAt": "2026-12-17T14:58:56.495Z",
       "attemptCount": 1,
       "outcome": "empty"
-    },
-    "greenhouse:on-running-81f3e3792822:ff6b2dd0cb79": {
-      "provider": "greenhouse",
-      "jobUrl": "https://boards.greenhouse.io/onrunning/jobs/7402412",
-      "attemptedAt": "2026-11-17T14:58:56.495Z",
-      "nextAttemptAt": "2026-12-17T14:58:56.623Z",
-      "attemptCount": 1,
-      "outcome": "captured"
     },
     "lever:anybotics-9d7ea3991613:759438bc80d3": {
       "provider": "lever",
@@ -38211,14 +40467,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "recruitee:climeworks-4fc99a0029c6:fbd67374ef3e": {
-      "provider": "recruitee",
-      "jobUrl": "https://climeworks.recruitee.com/o/research-assistant-80-100",
-      "attemptedAt": "2026-12-03T05:39:51.110Z",
-      "nextAttemptAt": "2027-01-02T05:39:51.531Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "lever:sonarsource-4edbeba0959e:38c5f531b1e7": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/2b4785f0-9fea-4a0a-952b-30f030904b20",
@@ -38472,6 +40720,241 @@
       "jobUrl": "https://careers.mkspamp.com/jobs/8841754-precious-metal-control-director",
       "attemptedAt": "2026-12-05T14:46:26.627Z",
       "nextAttemptAt": "2027-01-04T14:46:28.692Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2822904:f3441c23a8ea": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-beauty/c/new",
+      "attemptedAt": "2026-12-07T17:38:41.700Z",
+      "nextAttemptAt": "2026-12-14T17:38:42.157Z",
+      "attemptCount": 1,
+      "outcome": "gone",
+      "status": 404
+    },
+    "recruitee:brack-alltron-recruitee-2827916:3599846e504a": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-household-living/c/new",
+      "attemptedAt": "2026-12-07T17:38:41.716Z",
+      "nextAttemptAt": "2026-12-14T17:38:42.157Z",
+      "attemptCount": 1,
+      "outcome": "gone",
+      "status": 404
+    },
+    "recruitee:brack-alltron-recruitee-2828586:20673a92d4d6": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/projektmanagerin-category-marketing-ai-automation/c/new",
+      "attemptedAt": "2026-12-07T17:38:41.716Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.158Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2828607:89bf842a3485": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-ict-accessories/c/new",
+      "attemptedAt": "2026-12-07T17:38:41.716Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.158Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2833213:fc77856eafe4": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/content-marketing-managerin-ict-business/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.158Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.184Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2834132:ef5f36c56b71": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-managerin-professional-headset/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.158Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.184Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2845095:d7a1d2166a8f": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/social-content-producerin/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.159Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.184Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847536:06f03d3e5f6a": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/logistician/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.159Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.185Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847542:d146760a205b": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/industrial-mechanic/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.185Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.214Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847547:11b0a55b9fbc": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/machine-specialist/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.185Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.214Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847556:996492426cd5": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/ict-support-workplace-specialist/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.185Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.214Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847637:2a1b30393118": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/legal-counsel-mit-fokus-datenschutz/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.185Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.214Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847638:1053b15d9db3": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/product-lead-pricing-1/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.214Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.224Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847640:b9e79efc1160": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lead-engineering-explore-on-site/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.214Z",
+      "nextAttemptAt": "2026-12-14T17:38:42.224Z",
+      "attemptCount": 1,
+      "outcome": "gone",
+      "status": 404
+    },
+    "recruitee:brack-alltron-recruitee-2847641:2a3c913aa922": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-logistikerin-efz-lager/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.214Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.224Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847644:2ada468afcd6": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/senior-digital-analytics-engineer/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.214Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.224Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847646:7eb0b9336560": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/team-lead-software-engineering-marketlens/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.224Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.243Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847649:065416f5f1bf": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/senior-software-engineer-java/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.224Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.243Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847650:5bb104a1893a": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-market-intelligence/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.224Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.243Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847651:e8b3a2738b6a": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-polymechanikerin-efz/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.224Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.243Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847653:720bc24efd0c": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lead-frontend-engineer/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.243Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.256Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847656:f9216267cdd8": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/account-manager-b2b-sales-region-mitte/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.243Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.256Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847657:772926132a26": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/teamleiterin-rma-wareneingang-retouren-versand/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.243Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.256Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847660:c7242a7ecb12": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/lehrstelle-als-ict-fachmannfrau-efz/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.243Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.256Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847662:b50b755c49a6": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/kv-langzeitpraktikantin-sog-da-handel/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.256Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.273Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2847916:f4d98c481218": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/technical-sales-datacenter/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.256Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.273Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2850367:a5b0c48fb208": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/deputy-teamlead-receiving-unloading/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.256Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.273Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2857450:9a9201173aac": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/head-of-engineering-business-applications/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.256Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.273Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "recruitee:brack-alltron-recruitee-2857822:070e0bb5d1a8": {
+      "provider": "recruitee",
+      "jobUrl": "https://brackalltronag.recruitee.com/o/fachperson-logistik-verbrauchsmaterialien/c/new",
+      "attemptedAt": "2026-12-07T17:38:42.273Z",
+      "nextAttemptAt": "2027-01-06T17:38:42.277Z",
       "attemptCount": 1,
       "outcome": "captured"
     }
