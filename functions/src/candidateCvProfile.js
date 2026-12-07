@@ -623,11 +623,9 @@ export async function processCandidateProfileCvUpload({
   const [oldProfileSnapshot, oldSourceSnapshot] = await Promise.all([profileRef.get(), sourceRef.get()]);
   const oldProfile = oldProfileSnapshot.exists ? oldProfileSnapshot.data() || {} : null;
   const oldSource = oldSourceSnapshot.exists ? oldSourceSnapshot.data() || {} : null;
-  if (oldProfile && safeSourceType(oldProfile.cvDocument?.sourceType || oldProfile.sourceType) !== 'candidate_profile') {
-    await file.delete({ ignoreNotFound: true });
-    throw new Error('candidate_cv_managed_by_another_service');
-  }
-  const oldStorageKey = oldSource?.userId === uid && isProfileCvKey(uid, oldSource.cvStorageKey)
+  const oldProfileSourceType = safeSourceType(oldProfile?.cvDocument?.sourceType || oldProfile?.sourceType);
+  const oldStorageKey = oldProfileSourceType === 'candidate_profile'
+    && oldSource?.userId === uid && isProfileCvKey(uid, oldSource.cvStorageKey)
     ? oldSource.cvStorageKey
     : '';
   const stampedAt = uploadedAt || Timestamp.now();
@@ -652,6 +650,13 @@ export async function processCandidateProfileCvUpload({
       fileNameOverride: name,
       uploadedAt: stampedAt,
     });
+    // A scanned document with no text layer is a valid upload and returns
+    // needs_review without an error. Extraction or Firestore failures also
+    // return needs_review, but include `error`; those must roll back to the
+    // previous profile and keep its file available.
+    if (result.error || !['ready', 'needs_review'].includes(String(result.status || ''))) {
+      throw new Error('candidate_cv_profile_save_failed');
+    }
     if (oldStorageKey && oldStorageKey !== storageKey) {
       await storageBucket.file(oldStorageKey).delete({ ignoreNotFound: true });
     }

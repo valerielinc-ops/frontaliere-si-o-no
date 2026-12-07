@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const translations: Record<string, string> = {
+  'whatsNew.v31024.title': 'Aggiorna il CV dal profilo',
+  'whatsNew.v31024.profileCv.title': 'Sostituisci il CV con la versione aggiornata',
+  'whatsNew.v31024.profileCv.desc': 'Dal profilo puoi caricare un nuovo CV. Le candidature già inviate mantengono il documento che avevi allegato.',
   'whatsNew.v31023.title': 'Il calcolatore segue le regole fiscali 2026',
   'whatsNew.v31023.fiscal2026.title': 'Imposta alla fonte, assegni e detrazioni aggiornati',
   'whatsNew.v31023.fiscal2026.desc': 'Il calcolatore usa la tariffa ufficiale di imposta alla fonte del Ticino 2026, gli assegni familiari a 2.580 CHF, le detrazioni italiane per figli e coniuge e la LPP sul minimo legale. Le pagine di simulazione mostrano otto esempi dal lordo al netto.',

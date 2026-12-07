@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const enWhatsnew: Record<string, string> = {
+  'whatsNew.v31024.title': 'Update your CV from Profile',
+  'whatsNew.v31024.profileCv.title': 'Replace your CV with an updated version',
+  'whatsNew.v31024.profileCv.desc': 'Upload a new CV from your profile. Applications you already sent keep the document you attached.',
   'whatsNew.v31023.title': 'The calculator follows the 2026 tax rules',
   'whatsNew.v31023.fiscal2026.title': 'Withholding tax, allowances and deductions updated',
   'whatsNew.v31023.fiscal2026.desc': 'The calculator uses the official Ticino 2026 withholding tax tariff, family allowances of CHF 2,580, the Italian deductions for children and spouse, and LPP on the legal minimum. The simulation pages show eight examples from gross to net.',
