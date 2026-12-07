@@ -1,8 +1,8 @@
 {
   "model": "Xenova/multilingual-e5-small",
   "dim": 384,
-  "count": 4543,
-  "builtAt": "2026-12-06T12:46:36.463Z",
+  "count": 4544,
+  "builtAt": "2026-12-07T14:27:31.620Z",
   "perArticle": {
     "stipendio-netto-2026": {
       "hash": "9f3e452c34a29f5c537c86044e02087d105881913dde1c08e84d5bb430acba37",
@@ -670,7 +670,7 @@
     },
     "voto-corrispondenza-ticino-2026": {
       "hash": "4e1e98981b22e58917fbdfd263571ce2d836d6a3f76e296d21c1b7addc2cb406",
-      "byteOffset": 7087392
+      "byteOffset": 7088960
     },
     "cantiere-viale-geno-como": {
       "hash": "e9ecf0e01a074a36307d68f8aab5d7ba0068462d963a1c8974fc0db2622de7f5",
@@ -1138,7 +1138,7 @@
     },
     "votazioni-8-marzo-iniziativa-ssr-aperto": {
       "hash": "410f2de0132f5a2a581d8cadba52745985818def7e251f68349c4e17709e254b",
-      "byteOffset": 7074848
+      "byteOffset": 7076416
     },
     "ticino-spitex-contributo-pressione": {
       "hash": "131e918cbb16aca3804f60934ce06b03a9665cc4c0efac37fe1a481615dacee9",
@@ -1194,7 +1194,7 @@
     },
     "votazioni-imposizione-ticino-2026": {
       "hash": "9ba60c8c6bdd1804aad8d474c4ea6a4a3267bc7ad6a8c396b98d3710515246b4",
-      "byteOffset": 7081120
+      "byteOffset": 7082688
     },
     "imposizione-individuale-ticino-2026": {
       "hash": "c14dde9f5bd14d78dfe2b39d2c68fae4c287aeff99c864eeceda9d8934e71b57",
@@ -1226,7 +1226,7 @@
     },
     "votazioni-federali-tassazione-individuale": {
       "hash": "b0774b0006a6a784b017efa532074ffc129f49c70c891fcc61cdb7419df3a8bc",
-      "byteOffset": 7079552
+      "byteOffset": 7081120
     },
     "universita-ticino-frontalieri": {
       "hash": "2d1f28155358c98757683f60ca531461320a2228e2347cd520d4c2dfd9e63db4",
@@ -1522,7 +1522,7 @@
     },
     "vivere-svizzera-vs-italia-frontaliere": {
       "hash": "15dc0b1b9577ee7e68324d50fea72ffa887749a7a00fdbf2fea34bacecaf7dc8",
-      "byteOffset": 7013696
+      "byteOffset": 7015264
     },
     "dumping-salariale-diritti-lavoratore-ticino": {
       "hash": "97eda4e9d63aba974bbbde469928a23f7f102108a13d623dbf4effd13c4e28bf",
@@ -1610,7 +1610,7 @@
     },
     "walter-bonatti-in-capo-al-mondo": {
       "hash": "af004cce06b37675b79c79310bb4ceefb7939d01c37a4a5d592efc1de8568cae",
-      "byteOffset": 7096800
+      "byteOffset": 7098368
     },
     "sargans-teenage-robbery-catch": {
       "hash": "fac33678f406c062688c85b84c4cc4ae507e8dd3e3a8d0a3b88fa0dcaba3a0cb",
@@ -1650,7 +1650,7 @@
     },
     "visita-ticinese-coira-criminalita-organizzata": {
       "hash": "4d53f23d25af28fd363c30892b913822e456c706084680b985b877fdd881ed15",
-      "byteOffset": 6656192
+      "byteOffset": 6657760
     },
     "annunci-lavoro-dumping-ticino-governo": {
       "hash": "1733cca89ecf809f395526a154444887ed5368f9822e7d6c604ddfbe47414dfc",
@@ -1698,7 +1698,7 @@
     },
     "vivere-piu-lungo-ticino": {
       "hash": "eee9ef1eee485f92a3065d36ce7b3ee81ab57ddf1761f746080044bf50359282",
-      "byteOffset": 6950976
+      "byteOffset": 6952544
     },
     "giustizia-in-bilico-2026": {
       "hash": "d41b6acd328a5cd68836f3f3d059a8819485ef7e1916925d85b7ac3bf3ec17d8",
@@ -2750,7 +2750,7 @@
     },
     "visione-politica-fuga-giovani-ticino": {
       "hash": "d406ded35dc12799511212ace4e2ea160fd9ec6c7a7d40874e5a710ac6acbcfd",
-      "byteOffset": 6654624
+      "byteOffset": 6656192
     },
     "cure-a-domicilio-atlas-protesta-18-aprile": {
       "hash": "df846e51019ccc269004bff38e026c1b289ce03144b18a5a11843bd1fee6abb8",
@@ -2874,7 +2874,7 @@
     },
     "wirt-sorpreso-einbrecher-marokkaner-ticino": {
       "hash": "029e8cd4a2202c0078873e6d54f9a2c9112efa05c049bf31b1ed3397401b9dd2",
-      "byteOffset": 7107776
+      "byteOffset": 7109344
     },
     "irania-nazionale-italia-riqualifica-2026": {
       "hash": "a1a91a626a692511e6e0151bd43f3505f2bddc92681fef130c71239d85330961",
@@ -3238,7 +3238,7 @@
     },
     "whp-premia-aziende-ticino-2026": {
       "hash": "2ee87e4fdedc2217fd29df0283ff04eefe9e8b7ac3e79a81e602980b2db85bd1",
-      "byteOffset": 7106208
+      "byteOffset": 7107776
     },
     "rapina-milano-frontaliere-ticino-2026": {
       "hash": "85ffbaa5baa90e1eee4b6cbc65610e814289c76066d1a55379b424275de6da41",
@@ -3778,7 +3778,7 @@
     },
     "zecche-ticino-2026-18000-punture": {
       "hash": "007bcf5f432bd7f0a070262eb95f18135e9d4be7c6db5465cba5380717c8a634",
-      "byteOffset": 7115616
+      "byteOffset": 7117184
     },
     "lavoratori-pensionati-ticino-2026": {
       "hash": "b503637a31c5c6fa1e30904a4f5e911e817878fd86b1a01510541daa1b5ec3b5",
@@ -3814,7 +3814,7 @@
     },
     "zurigo-economia-svizzera-crescita-media-2026": {
       "hash": "6a012d3bb3058d0cf00749fd00220f14ad90175bd299e932f9a3a5a67a7d7c03",
-      "byteOffset": 7121888
+      "byteOffset": 7123456
     },
     "swisscom-minacce-cyber-2026": {
       "hash": "96d397efbe218df88e2072c00e866679dc7003d55f4f821918d7ce284885a44f",
@@ -3894,7 +3894,7 @@
     },
     "visite-gratuite-prevenzione-tumore-seno-gallarate-lilt": {
       "hash": "dad64275609673f00620a3480eeeebc2f207873bfeb4a7c74a46c6d67dbcfc1a",
-      "byteOffset": 6657760
+      "byteOffset": 6659328
     },
     "frontalieri-mozione-sirica-ticino-2024": {
       "hash": "eb98f7e6d6dc0acfc8c01be3c76781c748938cf46727f8849eef1db93c26c1fc",
@@ -4102,7 +4102,7 @@
     },
     "zurigo-economia-svizzera-crescita": {
       "hash": "b72c22c5d22d0d77d18c020e7fa6f66fe40a1f0eb75f380cc9d9303af72c47a5",
-      "byteOffset": 7120320
+      "byteOffset": 7121888
     },
     "frontalieri-trottinetti-velocita-polizia": {
       "hash": "8ad70cdedf6a7bf532637889bdfb239fa618eec18df06eae85b1ba070edfbecc",
@@ -4554,7 +4554,7 @@
     },
     "vuoto-ginevra-olympic-basket": {
       "hash": "6cdcc47ed9cd283417ba649962e1ea20a4097acb5476297c58cb8b088bb07132",
-      "byteOffset": 7095232
+      "byteOffset": 7096800
     },
     "nuova-pista-ciclopedonale-bodio-giornico-2026": {
       "hash": "5b2dd2940883cb4cacf7b1061586b9de23b20931e1535eaa77ccdb235d551e8b",
@@ -4714,7 +4714,7 @@
     },
     "volo-swiss-evacuato-passeggeri-bagaglio": {
       "hash": "92765bd8fd7862329a2a19f1f13575a8e6d0bf0e006f653512e8279a17279ba2",
-      "byteOffset": 7068576
+      "byteOffset": 7070144
     },
     "banche-golfo-frontalieri-ticino-2026": {
       "hash": "9985e544f977780c986d4af3fcd1ed0079f7e147ab90794f18e5624c605e48f6",
@@ -4998,7 +4998,7 @@
     },
     "von-der-leyen-ue-energia-500-milioni-giorno": {
       "hash": "e1861e03fdada333a0b03ec8a8e19d5998729b8998adb709823a01e534a8e18d",
-      "byteOffset": 7070144
+      "byteOffset": 7071712
     },
     "svizzera-cashless-bns-sistema-equo": {
       "hash": "91d65d832810acb08529b136340d7d82584f40cd962ecd8a0033cfcba7c8196a",
@@ -5146,7 +5146,7 @@
     },
     "webinar-ai-azienda-strategia-casi-concreti": {
       "hash": "9a6c4d2c0973d34fb97bf5d86e00261f27044f1ac32dd64ea2a42f6ae10a3eb9",
-      "byteOffset": 7098368
+      "byteOffset": 7099936
     },
     "comunita-montana-valli-verbano-incontri-natura-cambia": {
       "hash": "1abe8d45259d7e4336d821a41e4bae0ad617de9919bc6cb8b5dd0e89c4853ea2",
@@ -5902,7 +5902,7 @@
     },
     "webuild-csc-rinnovo-sede-onu-ginevra": {
       "hash": "3124c67a5f140f0f89e5e996d364361127fed5740db12a7494359c8fe077d8cf",
-      "byteOffset": 7099936
+      "byteOffset": 7101504
     },
     "migranti-pasture-progetto-congelato": {
       "hash": "9593805fc2ea749e5488627c7bbf859cb16aa47699f376f334bfe666467473e3",
@@ -6066,7 +6066,7 @@
     },
     "whisky-scozzese-dazi-trump-carlo-camilla": {
       "hash": "21220fa8f172ae17e42892b431c54334b0c6049487689d478e9fc815320c838a",
-      "byteOffset": 7101504
+      "byteOffset": 7103072
     },
     "incidente-fino-mornasco-30-aprile-2026": {
       "hash": "355780260e10c166a60f2a75395479d32bafb832be65cae94b2a78d5e374641b",
@@ -6102,7 +6102,7 @@
     },
     "zonaprotetta-40-anni-sessualita-consapevole": {
       "hash": "504d6e018d11b62b1b1c9a45837d574c40e47bf5121b5d2d22b01678ebed9f52",
-      "byteOffset": 7118752
+      "byteOffset": 7120320
     },
     "cina-turismo-interno-2026": {
       "hash": "7250f23834f69d4a972c4d4503d687adfb6f9fe81350f58a43854953ea545de8",
@@ -6226,7 +6226,7 @@
     },
     "zanzara-tigre-losone-2026": {
       "hash": "19f7525381e867ef95999bd60a3b228bc1fd79cd626d7b3aaa6f7bd9ceb8c048",
-      "byteOffset": 7114048
+      "byteOffset": 7115616
     },
     "rive-libere-minusio-tenero-2026": {
       "hash": "cc68215117c213a44c35d2e296956f7aaf30fb3385783cac785d5c22c923f53f",
@@ -6766,7 +6766,7 @@
     },
     "volandia-battesimo-volo-elicottero-2026": {
       "hash": "55468d1804684643cf7faf42087c6c697fef41c62bd43129f5faf9fa9be5610c",
-      "byteOffset": 7065440
+      "byteOffset": 7067008
     },
     "banche-golfo-preparano-frontalieri": {
       "hash": "8eb8f328e203c99b19d72b238b9762106da241a4266649a641653281fc3d9d2f",
@@ -6834,7 +6834,7 @@
     },
     "vittoria-bagatin-tappa-turchia": {
       "hash": "b587bf222e1b10279eea98636fa221c1c45404021385e03a0bfcefccacedca75",
-      "byteOffset": 6662464
+      "byteOffset": 6664032
     },
     "taglio-accise-carburanti-22-maggio": {
       "hash": "5207a1caab4533f48fb53ceff899159f4cadcf35e11e0684fcf42ac17911b906",
@@ -6882,7 +6882,7 @@
     },
     "yoga-meditazione-villa-lago-como": {
       "hash": "71fc3a9e5814369ce3e2e924709e6a89d009809b15dbaa1cb5215a1bb09c183d",
-      "byteOffset": 7110912
+      "byteOffset": 7112480
     },
     "como-cantu-creativity-week-2026": {
       "hash": "f7b180222275ef9e76ef86eee2a9fb3fd8357c5b0652c90f1f3911dbba92f7d2",
@@ -8394,7 +8394,7 @@
     },
     "votazioni-cure-dentarie-ticino-2024": {
       "hash": "62190e80de813da9dc49684954e399362392be17a38f4956dc613864d77478b4",
-      "byteOffset": 7076416
+      "byteOffset": 7077984
     },
     "casa-artigianato-dongio-sostegno": {
       "hash": "b6029b870bf5ff410da55fb3be0781a5130e87be1e53c67ee8603ce300bbc361",
@@ -8494,7 +8494,7 @@
     },
     "volandia-record-presenze-maggio-2026": {
       "hash": "e4ef8ca39c5f3e20cdea0bb8c3da54931a315ee59debfa4568ef0a222d5391ca",
-      "byteOffset": 7067008
+      "byteOffset": 7068576
     },
     "swissquote-trading-day-lugano-2026": {
       "hash": "82ebb323f3766668a58d5cb6d1d02b566e5662407871b88d3f1a1bce544459b9",
@@ -8526,7 +8526,7 @@
     },
     "vittima-folgorata-bellinzona-2026": {
       "hash": "82e33364dcd2c6ac4bf4d042e79e306db4687232913d79d495741ab772f743fb",
-      "byteOffset": 6660896
+      "byteOffset": 6662464
     },
     "bilaterali-iii-doppia-maggioranza": {
       "hash": "630c04e42bf35bfe1bc0159164c815b66b855063fa5776762aa14cd059ef5eec",
@@ -8554,7 +8554,7 @@
     },
     "votazioni-ticino-14-giugno-2024": {
       "hash": "3ef5dd8101ba1bed2dc0f6941266c564b8f5c58f10e49b7d7ae8652f0de1da5e",
-      "byteOffset": 7084256
+      "byteOffset": 7085824
     },
     "borse-ticino-londra-verde": {
       "hash": "faa20056be08ec72fd26934aebebc576e838ca5a3c49580e724bfd7b96c87d0c",
@@ -9266,7 +9266,7 @@
     },
     "votazione-popolare-lamal-frontalieri": {
       "hash": "fbb4c63df14ad1d30d6e7bc9a6a468a4455224797f5a027a360314f5cc1f7674",
-      "byteOffset": 7071712
+      "byteOffset": 7073280
     },
     "maxi-blitz-cocaina-atlantico-30-tonnellate": {
       "hash": "6a8ba38699c05c56afbbe2671ae99d7b58d79c997c40f2334b0bba39a0f934d1",
@@ -9602,7 +9602,7 @@
     },
     "votazioni-svizzera-10-milioni-frontalieri": {
       "hash": "6719392bfbe2ecb58d8045a817f8f0b12ad0ee4f9e73950b157ef0f07bde1ff4",
-      "byteOffset": 7082688
+      "byteOffset": 7084256
     },
     "modifiche-regolamento-antincendio-ticino-2026": {
       "hash": "0c5e2f463ff5b671e5e5cef91bd1d72caf5f466a14d1fbf5065967dc661d6944",
@@ -9794,7 +9794,7 @@
     },
     "whistleblower-zurigo-frontalieri-2026": {
       "hash": "445f5556635b9efe4fa0d9329e78c2ac7d4526a958684293bf5b45eaf9d50b1b",
-      "byteOffset": 7103072
+      "byteOffset": 7104640
     },
     "abbonamento-newsletter-ticino-2026": {
       "hash": "2502ad29f75e4d88f909f55891ca69e1104c30a557065d60451bfea7ccdc29a6",
@@ -9814,7 +9814,7 @@
     },
     "votazioni-federali-14-giugno-2026": {
       "hash": "52fdcdafe84bf0f13fc6d49e4a91c35b9174057cf3a2ec18703b8bed98fc0812",
-      "byteOffset": 7077984
+      "byteOffset": 7079552
     },
     "locarno-lugano-mendrisio-alleanza-2026": {
       "hash": "11f3731d80d557016c05b1a04d54ffb37753ea1e8d0c7461c5ba300b91bbfaf4",
@@ -11090,7 +11090,7 @@
     },
     "vivere-valtellina-lavorare-grigioni-frontaliere": {
       "hash": "5bdaa3255e8b84d1f249ec37ebb21a71f7ae19bf78804dac012f3b9d1c0c3703",
-      "byteOffset": 7037216
+      "byteOffset": 7038784
     },
     "frontaliere-fisioterapista-ticino-stipendio-requisiti": {
       "hash": "7f579ec70b527ab51a5ee9c0912fbe300ace78349aeaf215bfc6198196229036",
@@ -11278,7 +11278,7 @@
     },
     "vivere-luino-lavorare-ticino": {
       "hash": "e66409eeefb826fc2cedd4bc3417c2b9d959180f7e6306bad797edd9eb950601",
-      "byteOffset": 6896096
+      "byteOffset": 6897664
     },
     "ticino-rincari-caro-vita-commercianti-2025": {
       "hash": "73b6a87fec23dfc68f091a0b626aae55c5e0f2fa99401e7730bfbb8c2ab2408b",
@@ -11414,7 +11414,7 @@
     },
     "vivere-como-lavorare-ticino-frontaliere": {
       "hash": "8fcc3f06343dc2ec4f41fb0435665e6368d2807ee15b9fd96907cb3610cf9db0",
-      "byteOffset": 6800448
+      "byteOffset": 6802016
     },
     "frontalieri-e-indennita": {
       "hash": "02d4ab4a2b25bd088054fdeed483454fe6345c8d4fc8036015fecc684c0883f8",
@@ -11898,7 +11898,7 @@
     },
     "vivere-lavena-ponte-tresa-frontaliere": {
       "hash": "e29c8e56ea8c1b52f25d405dc59f98145322cf9681bab3dc394c5495854fc454",
-      "byteOffset": 6875712
+      "byteOffset": 6877280
     },
     "sequestrati-7200-euro": {
       "hash": "1c2d40dbf50adb0b87d29e85e509ea8e1b68f77916cf4604471fafce4cced030",
@@ -11938,11 +11938,11 @@
     },
     "vivere-a-trasquera-e-lavorare-in-ticino-da-frontaliere": {
       "hash": "3532c892c79682d0f9ca0563cbd40d52bcd18b58c8209acb012d79c46bc18666",
-      "byteOffset": 6673440
+      "byteOffset": 6675008
     },
     "vivere-bizzarone-lavorare-ticino": {
       "hash": "243703ec104be790688efc912c3eca6da282bb4c519f4967257814b8914bdbcd",
-      "byteOffset": 6722048
+      "byteOffset": 6723616
     },
     "trasferirsi-a-trasquera-da-frontaliere-pro-e-contro": {
       "hash": "e4d3454470d8a2846aa99e3119fab8312dec83f10db5887c83952c496ed4b3d1",
@@ -11982,11 +11982,11 @@
     },
     "vivere-claino-osteno-lavorare-ticino": {
       "hash": "8c490ec18684a9d4b747431fa75adacae488d82a4910cdcbfa398f12bb3d647f",
-      "byteOffset": 6792608
+      "byteOffset": 6794176
     },
     "vivere-valsolda-lavorare-ticino": {
       "hash": "638ca805d2e70945064073ce8e36e5b58cea8c018e22bf74cfad0718ea1ae58b",
-      "byteOffset": 7035648
+      "byteOffset": 7037216
     },
     "lavoro-frontaliero-subordinazione-e-credito-dimposta-nei-rapporti-italiasvizzera": {
       "hash": "e9548de5dc9dba5f29a542f0e08692809d8a7076013747262550374893ba5dba",
@@ -12026,7 +12026,7 @@
     },
     "vivere-a-clivio-lavorare-ticino": {
       "hash": "95487685395b7eb58aacc26d38723c363aff28895bef0e92d2bfd9e8aa0c780b",
-      "byteOffset": 6667168
+      "byteOffset": 6668736
     },
     "clivio-frontaliere-pro-contro": {
       "hash": "3ca1876933d3b45d1284760f8ae4e85bb5a34aca7e881bb3a54eb6f595e8d61f",
@@ -12058,7 +12058,7 @@
     },
     "vivere-maccagno-lavorare-ticino": {
       "hash": "95a3c5ee3472138551f8e7f52a98a89d62bde5b7e1fbbc47d9a4401933ad1d7f",
-      "byteOffset": 6900800
+      "byteOffset": 6902368
     },
     "residenza-fiscale-accertata-in-italia-e-caducazione-delle-sanzioni-rw-il-presupp": {
       "hash": "9930571979c02cdc5e2c92340a762e6bc1eb6a38ddf3602a88079d635f908564",
@@ -12154,7 +12154,7 @@
     },
     "vivere-porto-ceresio-lavoro-ticino": {
       "hash": "2e2e304c27a7d99a7d4084984d766f649a20b4ecbf1cbcfa7695e6b5609cae66",
-      "byteOffset": 6960384
+      "byteOffset": 6961952
     },
     "caro-carburanti-svizzera-indagine-comco": {
       "hash": "7e58d3ceb6d5331239d5998b74f73cb8585019a819cb154a2cb40a306c331a79",
@@ -12194,7 +12194,7 @@
     },
     "vivere-varzo-lavorare-ticino": {
       "hash": "0ee01a4be0067e13e3684e668b2f40481a1d9307108a723571a59d9116b0c90a",
-      "byteOffset": 7040352
+      "byteOffset": 7041920
     },
     "lavoro-temporaneo-aumento": {
       "hash": "b3ab0b1e1ec1d615827036853e2bb59e835473b2823e06c79bb7efd5b9d7c072",
@@ -12342,7 +12342,7 @@
     },
     "vivere-nel-cuore-di-bellinzona": {
       "hash": "9395427e21a9aa408cff37508d55ef94003847ba11850c023851b024a1f24676",
-      "byteOffset": 6930592
+      "byteOffset": 6932160
     },
     "indicatore-affari-aziende-luglio": {
       "hash": "68bbf65fe46bf2c117788730b96bf90ed8b67ece9aa72964d07eb41a3c74f452",
@@ -12430,7 +12430,7 @@
     },
     "vpod-direttiva-canicola-scuole": {
       "hash": "470487571a6f1306dd8d9212bd6a17c3399fa71ffd80877f12b47f693230c252",
-      "byteOffset": 7093664
+      "byteOffset": 7095232
     },
     "los-vencedores-falkland-pablo-aparo": {
       "hash": "3b1f81b04ebe2e53a6175f44b5b1e51d7481e79afc59d2311777c16d1f8e99ac",
@@ -12590,7 +12590,7 @@
     },
     "vivere-trasquera-lavorare-ticino": {
       "hash": "40ab876babc8700f845f66a70a0e84cca82ca34f8dde0b372703ee1acfc6e354",
-      "byteOffset": 7019968
+      "byteOffset": 7021536
     },
     "trasferirsi-a-maccagno-con-pino-e-veddasca-da-frontaliere-pro-e-contro": {
       "hash": "65942523c05610d04c6b3cb8153ef79986d57d3de698f9700496c6a0672f1c1b",
@@ -12598,11 +12598,11 @@
     },
     "vivere-brusimpiano-lavorare-ticino-frontaliere": {
       "hash": "27361cc231e2fd93d26f0474486c6f8bf081738e88c3b47a60a786b391e15b64",
-      "byteOffset": 6736160
+      "byteOffset": 6737728
     },
     "vivere-saltrio-lavorare-ticino-frontalieri": {
       "hash": "95c0a2282a2d31c0efaa0da1dee5cd8eadd625219b61b65d5b1b33794072ba76",
-      "byteOffset": 6988608
+      "byteOffset": 6990176
     },
     "trasferirsi-a-saltrio-da-frontaliere-pro-e-contro": {
       "hash": "5da1bf2bca54b2ee9a6ff836d430aba12f8903370047a4f348e8bc97fba43593",
@@ -12618,7 +12618,7 @@
     },
     "vivere-maslianico-lavoro-ticino": {
       "hash": "6daff00bd7c43aee2c07accb6f9a4c6b3ca4f87741bba173d327c2f182e07b2d",
-      "byteOffset": 6913344
+      "byteOffset": 6914912
     },
     "trasferirsi-a-maslianico-da-frontaliere-pro-e-contro": {
       "hash": "ffd7b5030dc0724e4144d71e07c9b2fadb5764e36ba1e17bef36115694b32770",
@@ -12630,15 +12630,15 @@
     },
     "vivere-ronago-lavorare-ticino": {
       "hash": "bb213b28c69a7e9f30e0f09e2ec91f4ebdb4d8f89351ba8e7a08364182ba1a7e",
-      "byteOffset": 6977632
+      "byteOffset": 6979200
     },
     "vivere-a-porlezza-e-lavorare-in-ticino-da-frontaliere": {
       "hash": "afbc6f1bd40245aa798db0af9e13a3af58fcb47bb0552e5e74df955645c88027",
-      "byteOffset": 6670304
+      "byteOffset": 6671872
     },
     "vivere-porlezza-lavorare-ticino-guida": {
       "hash": "bfba22913e171b10da03e9a8cb7153aa34f7954c22030978dc9beef8e56c3753",
-      "byteOffset": 6958816
+      "byteOffset": 6960384
     },
     "trasferirsi-a-ronago-da-frontaliere-pro-e-contro": {
       "hash": "2cf8401c340ca5f82a97de1ef6c71afbcae2b871e622aeeef83e12715881a816",
@@ -12646,7 +12646,7 @@
     },
     "vivere-besano-frontaliere-ticino": {
       "hash": "fada342940158cbf3c0a3cc9185bfb0ebe3d7c9458ff95ccc1c2fb01aefa9ea9",
-      "byteOffset": 6712640
+      "byteOffset": 6714208
     },
     "trasferirsi-a-valmorea-da-frontaliere-pro-e-contro": {
       "hash": "7cea59bdef5b2bcd5810d10fc3931067bfce29f0f8bb9d7a40403ba39067d0d4",
@@ -12654,7 +12654,7 @@
     },
     "vivere-besano-lavorare-ticino": {
       "hash": "7eefc0fd86b9bfa10b12da9b2546a0410733d36ba514e0b7592b9972b844d367",
-      "byteOffset": 6714208
+      "byteOffset": 6715776
     },
     "bollettino-frontaliere-2026-08-10": {
       "hash": "10eb3f9ff60b6c7234395a8c25f526da036428270310671d3cf5f24730336d1a",
@@ -12670,7 +12670,7 @@
     },
     "vivere-cadegliano-viconago-frontaliere": {
       "hash": "22af1f70de32e0f87fd57f3589b6b319ea6f3f4276b23e4c4ecc0eea9fe882e4",
-      "byteOffset": 6739296
+      "byteOffset": 6740864
     },
     "germignaga-lavoro-ticino-frontaliere": {
       "hash": "d2d9cdc130211201d73c2d1715e512c2d96b6e03bc69366b746eb662edd7011e",
@@ -12694,7 +12694,7 @@
     },
     "vivere-tronzano-lago-maggiore-lavorare-ticino-da-frontaliere": {
       "hash": "22d4b7b21607c8e89e2957a48ed864b2dbce9f9619a35ca29e2848003f40f08e",
-      "byteOffset": 7021536
+      "byteOffset": 7023104
     },
     "trasferirsi-a-viggiu-da-frontaliere-pro-e-contro": {
       "hash": "985382685b621ca31e9ee0b1180b58a59431b4bfc1296c65ced70355f96a4a4a",
@@ -12702,15 +12702,15 @@
     },
     "vivere-crevoladossola-lavorare-ticino-frontalieri": {
       "hash": "c212e8d3d939f50f6fc5fc3db77609e05fec7aa5628abd8c2173ee9d4f57f7d3",
-      "byteOffset": 6809856
+      "byteOffset": 6811424
     },
     "vivere-rodero-lavorare-ticino-frontaliere": {
       "hash": "20ac5662831b7781fc7a0632df81c810c333398c466ffbd29490690999f8191e",
-      "byteOffset": 6972928
+      "byteOffset": 6974496
     },
     "vivere-agra-lavorare-ticino-frontalieri": {
       "hash": "af9f20c6352d6e966cdd5744d5043fd214c80e1c8d101ae984e9ba866058196e",
-      "byteOffset": 6676576
+      "byteOffset": 6678144
     },
     "trasferirsi-uggiatetrevano-da-frontaliere-pro-e-contro": {
       "hash": "d676089f0aece474b86478370e6d69141bf02dc86bac62759ac011769c257ab6",
@@ -12718,11 +12718,11 @@
     },
     "vivere-a-cugliate-fabiasco-e-lavorare-in-ticino-da-frontaliere": {
       "hash": "f70d3d75847712c5b08d1dac2711a2001a563f6ea79e5a94be522d674b180240",
-      "byteOffset": 6668736
+      "byteOffset": 6670304
     },
     "vivere-dumenza-lavorare-ticino": {
       "hash": "885fb410a4fe1e9a5c05dc9745a81bdf20fb9c2707741df3f919b757200f691c",
-      "byteOffset": 6823968
+      "byteOffset": 6825536
     },
     "trasferirsi-a-marzio-da-frontaliere-pro-e-contro": {
       "hash": "bcdc16e1e5d573f3f8148c5adc81c1d171358d6780790791c6f4482e35d73057",
@@ -12730,7 +12730,7 @@
     },
     "vivere-a-cannero-riviera-e-lavorare-in-ticino-da-frontaliere": {
       "hash": "5fa4bd14fb1c177ea22ef582cd4b94590effa57b5a0567e013a02940a54fa3ad",
-      "byteOffset": 6665600
+      "byteOffset": 6667168
     },
     "trasferirsi-a-domodossola-da-frontaliere-pro-e-contro": {
       "hash": "2556bae434d5e1f2fbabe60f75c5f9bc81cdf70e8b72b81fd50b74f755436e07",
@@ -12738,7 +12738,7 @@
     },
     "vivere-altavalleintelvi-lavorare-ticino-da-frontaliere": {
       "hash": "da5245e775a286d32abbe5eddebf8eb5934cdceba9eb7c8e072b732771798e18",
-      "byteOffset": 6687552
+      "byteOffset": 6689120
     },
     "trasferirsi-a-cernobbio-da-frontaliere-pro-e-contro": {
       "hash": "37f85a7ebf6f20d62e007e576fab8062a8002faa1b8c6eeb9118fa2fad386ef6",
@@ -12754,15 +12754,15 @@
     },
     "vivere-bisuschio-lavorare-ticino": {
       "hash": "a2c068c847d9dbdf58863d938269e1d91913bb845ec7ae4c10bc8dd57d26687e",
-      "byteOffset": 6720480
+      "byteOffset": 6722048
     },
     "vivere-livigno-lavorare-grigioni-frontalieri": {
       "hash": "ec3d5511d26ef9a6ab4169bda69b8e46bcebb8ebfada1b4cafa33e712c0eced7",
-      "byteOffset": 6886688
+      "byteOffset": 6888256
     },
     "vivere-piuro-lavorare-grigioni-front": {
       "hash": "cd75cb85c88857383494c67396ec2a33adb43303578f9650738e2f9e8595c0f8",
-      "byteOffset": 6952544
+      "byteOffset": 6954112
     },
     "trasferirsi-a-madesimo-da-frontaliere-pro-e-contro": {
       "hash": "231fdac51d27511e21d13c85b8d2b4680a3a8fa9304a902c6bac5efa50eda3df",
@@ -12770,7 +12770,7 @@
     },
     "vivere-a-tirano-e-lavorare-in-grigioni-da-frontaliere": {
       "hash": "1ff9e08ddcad745c724c66df05653e1d4f0e56f4b10d5e42e2926303c8c6faf2",
-      "byteOffset": 6671872
+      "byteOffset": 6673440
     },
     "trasferirsi-villa-chiavenna-frontaliere": {
       "hash": "7a41a9a4987b4c2bed7f85bf34ef5b374910ba14cd0b591adc37b674f9ef88f3",
@@ -12778,11 +12778,11 @@
     },
     "vivere-campodolcino-lavorare-grigioni-da-frontaliere": {
       "hash": "e8c3944529e6832b93c048d6d511f854f8fec3806f296dba485d1463dd953f43",
-      "byteOffset": 6747136
+      "byteOffset": 6748704
     },
     "vivere-chiavenna-lavorare-grigioni": {
       "hash": "a2f636b095139e15e866ad966b337dd0dd69f824635a946ae0d52849b8785a22",
-      "byteOffset": 6786336
+      "byteOffset": 6787904
     },
     "trasferirsi-valdidentro-frontaliere": {
       "hash": "1f9f3c749ac800c299a7d6d686e45171492c581348a398e577a1a82606e6f8d2",
@@ -12790,7 +12790,7 @@
     },
     "vivere-valfurva-e-lavorare-grigioni-da-frontaliere": {
       "hash": "e96959a3aef30788ca7a0aab1f3c5d16fb750b285a3cd08b9600b9252555a4ac",
-      "byteOffset": 7029376
+      "byteOffset": 7030944
     },
     "trasferirsi-a-bormio-da-frontaliere-pro-e-contro": {
       "hash": "e367cebbbeb09c068edfcc0124649bcb913cc201edb31aa9db901aae3eec0510",
@@ -12822,7 +12822,7 @@
     },
     "vivere-chiuro-lavorare-grigioni-frontaliere": {
       "hash": "99158831947b144b6580437a006d9635aeaadbce0f531b478d872ec179724330",
-      "byteOffset": 6787904
+      "byteOffset": 6789472
     },
     "bollettino-frontaliere-2026-08-11": {
       "hash": "45758ba26114026aa2f28e5c07e16c122b8e755e096990b9c413db23225ec860",
@@ -12834,7 +12834,7 @@
     },
     "vivere-lovero-lavorare-grigioni-frontaliere": {
       "hash": "a1c593d07ba0072593e7a727c188ea6bd20283f03c12c1343e1b6147048a53b8",
-      "byteOffset": 6892960
+      "byteOffset": 6894528
     },
     "tredicesima-avs-frontalieri-dettagli": {
       "hash": "8ad5df801d2339f70966f83bd46c9996b95574f590832c78463a4312208f6bf5",
@@ -12854,7 +12854,7 @@
     },
     "vivere-tovo-di-sant-agata-e-lavorare-in-grigioni-da-frontaliere": {
       "hash": "75092447a35a302f84621aede7d328eb4fbaf669d034cbdc50caf4e2857200a3",
-      "byteOffset": 7018400
+      "byteOffset": 7019968
     },
     "allacasadicomunitalavenosegnala": {
       "hash": "f09c95ecd8f501f429b941e3e665cec25b148b0d478a9b2469e3555c4302f900",
@@ -12862,11 +12862,11 @@
     },
     "vivere-saint-rhemy-en-bosses-lavorare-vallese-da-frontaliere": {
       "hash": "36421d3712cdd56aca781e289d37b642baa25686a651940d733ae6258dbc2e26",
-      "byteOffset": 6985472
+      "byteOffset": 6987040
     },
     "vivere-saint-oyen-lavorare-vallese": {
       "hash": "c09ccab4a2ffd8d12ccc2b07145f87948046270817221d0f1471c139eb5e3ec4",
-      "byteOffset": 6982336
+      "byteOffset": 6983904
     },
     "evoluzione-logistica-varese-malpensa": {
       "hash": "2a68971d79ad45b0f3ba0cc5f0f9e90df9489c90a14f405c0aac41c0279ae92d",
@@ -12874,35 +12874,35 @@
     },
     "vivere-etroubles-lavorare-vallese": {
       "hash": "1ccb0eba0d0a1e11bbde7ebbeb07d86fcd3b6680b906ce36d225b17543d0f21f",
-      "byteOffset": 6828672
+      "byteOffset": 6830240
     },
     "vivere-la-thuile-lavorare-vallese": {
       "hash": "06c9c240efcbb9c47aa0ff07af45c2bb1625ed35e23f1592abb3fdebd402ddaf",
-      "byteOffset": 6869440
+      "byteOffset": 6871008
     },
     "vivere-allein-lavorare-vallese": {
       "hash": "f34a9c429007beae750075b6799de8b8329e0a3faa9e62ef9da5a231ffc1d779",
-      "byteOffset": 6684416
+      "byteOffset": 6685984
     },
     "vivere-ollomont-lavorare-vallese": {
       "hash": "12be0dfe832cddd6362ee994ae6aa4f3376ae60a8080ccae39ae516b79c710ea",
-      "byteOffset": 6938432
+      "byteOffset": 6940000
     },
     "vivere-doues-lavorare-vallese": {
       "hash": "dabbeb83e90fe645b0115350d6186317fe0023818bb2e6d34e93f26a15e897a7",
-      "byteOffset": 6820832
+      "byteOffset": 6822400
     },
     "vivere-courmayeur-e-lavorare-vallese-da-frontaliere": {
       "hash": "83d9bc78733c921bd278c85a12fbd0a7d64b6200abdd7b241491cdd6a33f599f",
-      "byteOffset": 6805152
+      "byteOffset": 6806720
     },
     "vivere-valpelline-lavorare-vallese": {
       "hash": "7389115673e57c4a8aede9199c7bbc9eca0f2fa124829540b0065c0567281162",
-      "byteOffset": 7034080
+      "byteOffset": 7035648
     },
     "vivere-gignod-lavorare-vallese-frontaliere": {
       "hash": "2dab135fe9fa6a9cbd95c7e49934a74d64336fe94c0bd204baabbcccd4e643eb",
-      "byteOffset": 6842784
+      "byteOffset": 6844352
     },
     "frontalieri-regime-fiscale-nuovo-accordo": {
       "hash": "1c6f9c6fcd0a32468545bd5416cd205df2f4f0a41d127428f452fbdac008912a",
@@ -12914,7 +12914,7 @@
     },
     "vivere-roisan-lavorare-vallese-da-frontalieri": {
       "hash": "a77c5ee6705a6b5f814812e31fc26dfa0902e7bd6ea8e3faaaa5b3e6723160c4",
-      "byteOffset": 6976064
+      "byteOffset": 6977632
     },
     "frontalieri-m5s-vco-tassa-salute": {
       "hash": "cc047a87544b10a0dd84e60b1ae6260e97e44f033ccdc468937dcfd426bc55f9",
@@ -12930,11 +12930,11 @@
     },
     "vivere-oyace-lavorare-vallese-frontaliere": {
       "hash": "7e0d721917250bf1683ea4ea13c6e68242419820c119278ed9600f5e84ade958",
-      "byteOffset": 6943136
+      "byteOffset": 6944704
     },
     "vivere-saint-pierre-e-lavorare-in-vallese-da-frontaliere": {
       "hash": "d0b11700dd32c129809ba65e32e0ee30ec76ae67dbcc538d32891b65e4215b68",
-      "byteOffset": 6983904
+      "byteOffset": 6985472
     },
     "trasferirsi-a-sarre-da-frontaliere-pro-e-contro": {
       "hash": "1830b4fdda8a2470378edf07ef9bdc908582f0a263dd61458a08d178b9038932",
@@ -12942,7 +12942,7 @@
     },
     "vivere-aosta-lavorare-vallese": {
       "hash": "ac2ccad3ad6d1a6310d5b5cc7b22bde58fbf957c7058a1a9a86f4908fa9680b2",
-      "byteOffset": 6693824
+      "byteOffset": 6695392
     },
     "frontaliere-pensione-complementare-terzo-pilastro": {
       "hash": "d8e0d76385f52c194a302cd2dda8c3b2399c3d520303834eb6629a44fd1636d1",
@@ -13090,7 +13090,7 @@
     },
     "votazione-sulla-fortezza-2024": {
       "hash": "8c0c375ebb9bc3984f8fd72467ade1a6e54998242021a30c3c13b7218dd2e38e",
-      "byteOffset": 7073280
+      "byteOffset": 7074848
     },
     "frontaliereticino-chiasso-2026": {
       "hash": "e6337560ced48937e10152741bbf5c019bf4dcd5e53a6c0adeeb8f2c73aaca25",
@@ -13354,27 +13354,27 @@
     },
     "vivere-oggebbio-lavorare-ticino": {
       "hash": "da7b144fc8d4bae821cf84121635f7e4e2c40f16673aaf368b7e08156bbc70d5",
-      "byteOffset": 6935296
+      "byteOffset": 6936864
     },
     "vivere-faloppio-lavorare-ticino-da-frontaliere": {
       "hash": "8f614234ab6b2326dbbd837b43d523586736c645f8abe6d2706ae4039842818c",
-      "byteOffset": 6831808
+      "byteOffset": 6833376
     },
     "vivere-moltrasio-lavorare-ticino": {
       "hash": "de2d18685052e40eb4481ca18e2170f33228a82b6bd0514b2c50b59f3b6062bd",
-      "byteOffset": 6916480
+      "byteOffset": 6918048
     },
     "vivere-brezzo-bedero-lavorare-ticino": {
       "hash": "bb86487e7ed0b3b962052423009201fd2bd62c1e3229bddae893164c47d1e918",
-      "byteOffset": 6731456
+      "byteOffset": 6733024
     },
     "vivere-malnate-lavorare-ticino-frontaliere": {
       "hash": "e14253330da38e2bbdd16cec0eec7240b1e5fab5c5c05ad4b7bf64a97f87b3d3",
-      "byteOffset": 6905504
+      "byteOffset": 6907072
     },
     "vivere-dongo-lavorare-ticino-frontaliere": {
       "hash": "9e88795ab4b983534a9d19fce1211974779a696b2cad0c594a2b0e29bf25badf",
-      "byteOffset": 6819264
+      "byteOffset": 6820832
     },
     "bollettino-frontaliere-2026-08-19": {
       "hash": "43119adfe6ef4c5b0ac1d1f7a3086b8015ad9b234de8bdf1c34d6ed7b1b0ae9d",
@@ -13394,11 +13394,11 @@
     },
     "vivere-villa-guardia-lavorare-ticino": {
       "hash": "745ac20a04ccfe9124be73d5e9238762479e97cc5649ec1e700adb262df8b680",
-      "byteOffset": 7056032
+      "byteOffset": 7057600
     },
     "vivere-brissago-valtravaglia-ticino": {
       "hash": "cd21b0aa28c6769d8b5ce291409065b4da535c1186b1e4d8d36b67dae86d4f5c",
-      "byteOffset": 6733024
+      "byteOffset": 6734592
     },
     "ferrera-varese-frontaliere-ticino": {
       "hash": "c2a8ee1672a24de36a5252da5cab6b69ef5e8f3ee804a0c43804068abb7e511d",
@@ -13406,15 +13406,15 @@
     },
     "vivere-centro-valle-intelvi-lavorare-ticino-frontaliere": {
       "hash": "b77fd07da17178a168fcf16b128028dd72966da521980f2e991dbc4783819869",
-      "byteOffset": 6780064
+      "byteOffset": 6781632
     },
     "vivere-laglio-lavorare-ticino-frontaliere": {
       "hash": "4c929705bca6fa14de5e88314a7b6b55831799ee8df2f2a190a1d2367be94c44",
-      "byteOffset": 6871008
+      "byteOffset": 6872576
     },
     "vivere-masciago-primo-lavorare-ticino": {
       "hash": "3c1e546f8259553b4cae0e269511d212e2ba3f9d70e5489bacff9ccacb31eb26",
-      "byteOffset": 6911776
+      "byteOffset": 6913344
     },
     "posta-riduce-tagli-informatica": {
       "hash": "3ce13e181e1222cab46f51110b1f0a26029bb525914e8787059e8092d5651446",
@@ -13422,11 +13422,11 @@
     },
     "vivere-porto-valtravaglia-lavorare-ticino-frontaliere": {
       "hash": "eb335b48100fe111d37602bde759ef94c91a2a0628ec200a7d5215a43d00618f",
-      "byteOffset": 6961952
+      "byteOffset": 6963520
     },
     "vivere-ponna-lavorare-ticino": {
       "hash": "027fd8f4e053491ddc8dd92cb83406da400e46d6455b31eacbd82e6700446da7",
-      "byteOffset": 6955680
+      "byteOffset": 6957248
     },
     "cerano-intelvi-pendolare-ticino": {
       "hash": "a016a10f8443b45c20c17ed1068fa1175a988b8e687bca92f2d7e609c9fab9a9",
@@ -13434,19 +13434,19 @@
     },
     "vivere-lurate-caccivio-lavorare-ticino": {
       "hash": "f99f6445f4ea3941f5f396254c858ec09b08e820de9d1d1f57c0ca801cf0f9ea",
-      "byteOffset": 6899232
+      "byteOffset": 6900800
     },
     "vivere-oltiona-di-san-mamette-e-lavorare-in-ticino-da-frontaliere": {
       "hash": "fca7c685ff353fe1cba16dbf0ae8f6f99e024d3f79791fcfc73dc867bc3154f7",
-      "byteOffset": 6940000
+      "byteOffset": 6941568
     },
     "vivere-a-brinzio-e-lavorare-in-ticino": {
       "hash": "37cbcb0e6a6c35d4d73a6090275d6053f7c34e20069e388c43ce25e1e8bc4e38",
-      "byteOffset": 6664032
+      "byteOffset": 6665600
     },
     "vivere-albese-cassano-lavorare-ticino": {
       "hash": "18a1dbc220080b0d40c0ad980160e48737c8e0977e0a6f1d7a71b399e55c4109",
-      "byteOffset": 6679712
+      "byteOffset": 6681280
     },
     "capiago-intimiano-vivere-ticino": {
       "hash": "b855e9ca4afb3b00061ae8d4a8a98547f08fb0e1c130dadbd0127d45725372e2",
@@ -13466,7 +13466,7 @@
     },
     "vivere-colonno-lavorare-ticino": {
       "hash": "b656326d1802890b0255da4656f851c0670e8c149bdfa416207e769abbc48bb0",
-      "byteOffset": 6794176
+      "byteOffset": 6795744
     },
     "nesso-frontaliere-ticino-guida": {
       "hash": "a5feb9e54a235ae7be6eeb8750e0caabe8165d215dcd0be22097a12b0010cfd7",
@@ -13474,7 +13474,7 @@
     },
     "vivere-orsenigo-lavorare-ticino-frontaliere": {
       "hash": "59fe40b3b6db5bfa503f0287b3a39d1d439dc70c003724d630f77e9bb6ad5312",
-      "byteOffset": 6941568
+      "byteOffset": 6943136
     },
     "vedano-olona-frontaliere-ticino": {
       "hash": "c8199bc58ea2edc374eba0c9cf5f09cefcc8a9e193cebb0804ce05e6adc53b93",
@@ -13482,7 +13482,7 @@
     },
     "vivere-venegono-superiore-lavorare-ticino-frontaliere": {
       "hash": "6fb1e2cb0a6e5987b2802fbee3769d420a222d088e97c615b5c8842d06f204e0",
-      "byteOffset": 7046624
+      "byteOffset": 7048192
     },
     "san-bartolomeo-val-cavargna-frontaliere-ticino": {
       "hash": "1fce85412958658354e2f828caaf6883cd7664a95a5a3f396bf7e083b82d719a",
@@ -13502,19 +13502,19 @@
     },
     "vivere-intragna-lavorare-ticino-frontaliere": {
       "hash": "18d045b3d4fb3ebc7cb2cbe72d8e86e56d0a206c8a25310ab8f655af9be4a789",
-      "byteOffset": 6861600
+      "byteOffset": 6863168
     },
     "vivere-re-lavorare-ticino-frontaliere": {
       "hash": "f7473fc797f41eed70620ba49512f845d4ad6d8672271533c8ac565b110160c3",
-      "byteOffset": 6969792
+      "byteOffset": 6971360
     },
     "vivere-alserio-lavorare-ticino-frontaliere": {
       "hash": "7d7b4c10a129b2c355fcdcaae2c1a64f687ea1219c39634ebc52c4e4601342e0",
-      "byteOffset": 6685984
+      "byteOffset": 6687552
     },
     "vivere-anzano-parco-lavorare-ticino-frontaliere": {
       "hash": "fc99eb4e53895cd24ece4573e11473af5d2eedd717f36a34b7777b77c98ba4ed",
-      "byteOffset": 6692256
+      "byteOffset": 6693824
     },
     "bene-telelavoro-ticino": {
       "hash": "607194256e04bd4e8851b10b436dbd298bbe5ee53c1e2a982606b400b510ad23",
@@ -13586,11 +13586,11 @@
     },
     "vivere-cermenate-lavorare-ticino-frontaliere": {
       "hash": "1013adc811e4df7327c95bbd1d1381e28c4ef2cfab502a203aabbeb0518b8f9e",
-      "byteOffset": 6781632
+      "byteOffset": 6783200
     },
     "vivere-lurago-marinone-lavorare-ticino-frontaliere": {
       "hash": "165bc2870bb004736fe0f0909a88aa3faaffce32f0b644f273df905b98ba2e2c",
-      "byteOffset": 6897664
+      "byteOffset": 6899232
     },
     "lainf-2026-frontaliere-simulazione-pratica": {
       "hash": "1bbaaf2a33afba01364d04ddd66ba7366147e458911a4c117888567ce56ffbfd",
@@ -13610,7 +13610,7 @@
     },
     "vivere-gavirate-lavorare-ticino": {
       "hash": "3a671ea53e146d292f5eee889614727db39d64e59fd335ac00ba1271034793f9",
-      "byteOffset": 6838080
+      "byteOffset": 6839648
     },
     "vignone-trasferimento-frontaliere": {
       "hash": "96266deb59d528ccc24eae809469b2d2f774a0be5da18268eb8b772d51cf26b2",
@@ -13618,7 +13618,7 @@
     },
     "vivere-carimate-lavorare-ticino-frontaliere": {
       "hash": "2a1a487250aa4cb24a5653afb5216aa25b5529c276e7dbb8dea570ec2991180f",
-      "byteOffset": 6758112
+      "byteOffset": 6759680
     },
     "castelmarte-lavorare-ticino-frontaliere": {
       "hash": "cb5a41a780292245ec37f38cb5e2c01540dc1a26cd85ef2482c09399747a23f1",
@@ -13634,15 +13634,15 @@
     },
     "vivere-barasso-lavorare-ticino-frontaliere": {
       "hash": "3abed09d57dca8aba0a9d3d3543bc399f5c8cc63d9ec3465e7bc0819617b083e",
-      "byteOffset": 6701664
+      "byteOffset": 6703232
     },
     "vivere-caglio-lavorare-ticino-frontaliere": {
       "hash": "bb0c6be9a3fb8b46e3261c76055983acd53733a06c822af7ee1d59f8e2f4d358",
-      "byteOffset": 6740864
+      "byteOffset": 6742432
     },
     "vivere-limido-comasco-frontaliere": {
       "hash": "2ab418856730e461e154959c7ea4083fb3d8be4f5b18929a86c71cf7ebfb4c58",
-      "byteOffset": 6885120
+      "byteOffset": 6886688
     },
     "formazione-oltre-20km-riqualifica": {
       "hash": "a924d1bd11f6be32f9e4f49c5ffa66e44f7ab12bd6eee3e089bf65a930013e98",
@@ -13654,15 +13654,15 @@
     },
     "vivere-morazzone-lavorare-ticino-frontaliere": {
       "hash": "d98aea23bc087a4f930b795b66fbde712ed3b7ab727f62a4e7a86393e8d70df2",
-      "byteOffset": 6925888
+      "byteOffset": 6927456
     },
     "vivere-carbonate-lavorare-ticino-frontaliere": {
       "hash": "127567b7eae3539f6d4af1c5166e3348cac19d132695665060207ee4ac720992",
-      "byteOffset": 6756544
+      "byteOffset": 6758112
     },
     "vivere-erba-lavorare-ticino-frontaliere": {
       "hash": "eb244a9e96df7dcd2b32725486785da47232e8f981f9c098345a007bbdb1d25f",
-      "byteOffset": 6827104
+      "byteOffset": 6828672
     },
     "eupilio-ticino-frontaliere-guida": {
       "hash": "f9754cda1b5fc6837982aa0f37beba9449e0d8cb2954b70dfbca5a9025893796",
@@ -13670,27 +13670,27 @@
     },
     "vivere-mariano-comense-lavorare-ticino": {
       "hash": "f855e53505ebf8908d10294c486a2754252cc2b40373fc2b953a5913c4bd8b19",
-      "byteOffset": 6908640
+      "byteOffset": 6910208
     },
     "vivere-sormano-lavorare-ticino-frontaliere": {
       "hash": "2e39704804a2d2fe71bafbd34135e7c0b6d586cd9fdd4a70b66c1a022b1d5752",
-      "byteOffset": 7007424
+      "byteOffset": 7008992
     },
     "vivere-besozzo-lavorare-ticino-frontaliere": {
       "hash": "3095f44d6875eb30c3b22c3a463e17ad899bdc6f4de27ca32c750b23eb53806f",
-      "byteOffset": 6715776
+      "byteOffset": 6717344
     },
     "vivere-buguggiate-lavorare-ticino-frontaliere": {
       "hash": "537a7708f9833a4db946dbf89ae3d33153f60911dc12af895dafb545997b301d",
-      "byteOffset": 6737728
+      "byteOffset": 6739296
     },
     "vivere-lasnigo-lavorare-ticino-frontaliere": {
       "hash": "0c28fcdbf70b341680342eb525ba80b290b2f0a93933c5938d6fc99b4a38ee39",
-      "byteOffset": 6874144
+      "byteOffset": 6875712
     },
     "vivere-mozzate-lavorare-ticino-frontaliere": {
       "hash": "0c53a923c6b9e59616e901b4b65f6159c283fd0386e3c06dbed9c280a6e1df44",
-      "byteOffset": 6927456
+      "byteOffset": 6929024
     },
     "caronno-varesino-frontaliere-ticino": {
       "hash": "dd6f3639863f6183bd59bf9f4416c516162c342f04283d7ba92235f1c094e60a",
@@ -13698,7 +13698,7 @@
     },
     "vivere-castronno-lavorare-ticino": {
       "hash": "02cc2d4098fbef9144aa4774787cffb19197ac2168f0bac8bf99938106da3df5",
-      "byteOffset": 6775360
+      "byteOffset": 6776928
     },
     "lonate-ceppino-frontaliere-ticino": {
       "hash": "777b074fc3a65101f5916209f34155b8cded56cb0ec436edab6c4f52576070b8",
@@ -13706,19 +13706,19 @@
     },
     "vivere-monvalle-lavorare-ticino-frontaliere": {
       "hash": "1a51670bb659fbd7db27f2feb03c1b2e588075b5624f0fa12c8ca927b41970a3",
-      "byteOffset": 6924320
+      "byteOffset": 6925888
     },
     "vivere-barni-lavorare-ticino-frontaliere": {
       "hash": "95825fd5b64798476de051e13dadca69ac51e6cfefdf941f7740cc3b6ccb45a9",
-      "byteOffset": 6706368
+      "byteOffset": 6707936
     },
     "vivere-pusiano-lavorare-ticino-frontaliere": {
       "hash": "35f47981edb259ba86473fd51ea59f4fda58c5c47ef54ea9302e0ee82a1f3323",
-      "byteOffset": 6966656
+      "byteOffset": 6968224
     },
     "vivere-biandronno-lavorare-ticino-da-frontaliere": {
       "hash": "ab8a062afcfff7b0f76ebce3c800fbb089df1a9bca5d27bb915aacfb378c2f4c",
-      "byteOffset": 6717344
+      "byteOffset": 6718912
     },
     "carnago-frontaliere-ticino-guida": {
       "hash": "336416398a6b96c961e96f1525a096f74acd3a39f7ac7410427d1c65acbf05e6",
@@ -13726,15 +13726,15 @@
     },
     "vivere-santa-maria-maggiore-frontaliere": {
       "hash": "cbd4c7d4decff4d4730cb1af29ddfc2e0db7cd821627b2a3adcf31cd97fa20ae",
-      "byteOffset": 6993312
+      "byteOffset": 6994880
     },
     "vivere-rogeno-lavorare-ticino": {
       "hash": "bddc1af37b73dc05aa5a708912992decc5fac1e392bf713addcd223656a8d4a9",
-      "byteOffset": 6974496
+      "byteOffset": 6976064
     },
     "vivere-bardello-lavorare-ticino-frontaliere": {
       "hash": "fe041073a7a4f37642e6d488a66fd9ed8fa5f6d50a1aa2991ddbad1c0fbf445f",
-      "byteOffset": 6703232
+      "byteOffset": 6704800
     },
     "bollettino-frontaliere-2026-08-21": {
       "hash": "f159d563948d2782745f14537d37b8b0a7fa191cf489188579541d26ce3fff9a",
@@ -13742,43 +13742,43 @@
     },
     "vivere-cantello-lavorare-ticino-da-frontaliere": {
       "hash": "35bff99d59789f0d5cd1605234efeabeb745e965abad2967562246a9b2e4eb29",
-      "byteOffset": 6750272
+      "byteOffset": 6751840
     },
     "vivere-cazzago-brabbia-frontaliere": {
       "hash": "3e655b81a0ecaabb491f390c5ba829cb5943998c4e0ac5520e6a9e47a54fc010",
-      "byteOffset": 6778496
+      "byteOffset": 6780064
     },
     "vivere-galliate-lavorare-ticino-frontaliere": {
       "hash": "5a9a29bfcadf60942958bb88f84d702b6825e0078c7565077a9c71864bbee49d",
-      "byteOffset": 6836512
+      "byteOffset": 6838080
     },
     "vivere-solbiate-arno-lavorare-ticino": {
       "hash": "479d302e4501be9d938ba62cc13252e918b2d3ae627a9e24295e3d1f27826c97",
-      "byteOffset": 6999584
+      "byteOffset": 7001152
     },
     "vivere-colverde-lavorare-ticino-frontaliere": {
       "hash": "bc25e41b2cb6aae11a6160654f391d9282e8be8b130b4bef83678909e6d07e49",
-      "byteOffset": 6797312
+      "byteOffset": 6798880
     },
     "vivere-fagnano-olona-lavorare-ticino": {
       "hash": "6600197710401428185e1f896733e7532c49c5e35f13ad704ec9a3405a93b398",
-      "byteOffset": 6830240
+      "byteOffset": 6831808
     },
     "vivere-cremia-lavorare-ticino-frontaliere": {
       "hash": "7ba7957b1563c538760fa0e436aec295eb0690ea241a6243e5c30165140b4c9c",
-      "byteOffset": 6808288
+      "byteOffset": 6809856
     },
     "vivere-antrona-schieranco-lavorare-ticino-da-frontaliere": {
       "hash": "9d5acb218f488e7bbe25bce5da4dc7f074d55b9b49e41e5ffab93ad520ae1864",
-      "byteOffset": 6690688
+      "byteOffset": 6692256
     },
     "vivere-jerago-orago-lavorare-ticino-da-frontaliere": {
       "hash": "34f09a098bbca23e0dd83b489f7abafa151a9bf942a1373d91ab506454ff3aa2",
-      "byteOffset": 6866304
+      "byteOffset": 6867872
     },
     "vivere-casale-litta-ticino-frontaliere": {
       "hash": "0c4721644fa9a99a26b84b5ba47e29299345ed5aa5443d0d527c97164337bdd5",
-      "byteOffset": 6761248
+      "byteOffset": 6762816
     },
     "carenza-infermieri-varese": {
       "hash": "3e1d3f73f323190867b275ee712fe91b6b97450d9e4535d5e03455e78913f835",
@@ -13786,7 +13786,7 @@
     },
     "vivere-cavaria-lavorare-ticino-frontaliere": {
       "hash": "eae68fffec036565148b0ffc5e93e057d71b72dedfcaa87413d9f05ef7376269",
-      "byteOffset": 6776928
+      "byteOffset": 6778496
     },
     "civate-frontaliere-ticino-lavoro": {
       "hash": "42acf9ed0feccc7be675f6d1664509370be7d9b92a4bbe5fa5e35e159b9a9fce",
@@ -13794,7 +13794,7 @@
     },
     "vivere-lierna-lavorare-ticino": {
       "hash": "b1675438e585e7b75195f060911fb184d289c6d5fd293d79d08d4f80f077559a",
-      "byteOffset": 6883552
+      "byteOffset": 6885120
     },
     "baceno-ticino-frontaliere": {
       "hash": "cb66d8abe4c9aee77ed5897b7bec162f721c5f8b2b3ba8af60673486f75bbd23",
@@ -13802,15 +13802,15 @@
     },
     "vivere-musso-lavorare-ticino-da-frontaliere": {
       "hash": "17b266ea6e41bec46d5f4922e2e8af0912594edf21a45c1662755db2a098182d",
-      "byteOffset": 6929024
+      "byteOffset": 6930592
     },
     "vivere-comabbio-lavorare-ticino-frontaliere": {
       "hash": "fa3fd8ffb040032663b3ad2f6c072d6bc8dc41c4f4da4908c30d6b8cb8f31877",
-      "byteOffset": 6798880
+      "byteOffset": 6800448
     },
     "vivere-peglione-lavorare-ticino-frontaliere": {
       "hash": "6325b445897b65534c58b56f4d6bc14725e94e77df058f03a627d6199891649c",
-      "byteOffset": 6946272
+      "byteOffset": 6947840
     },
     "frontalieri-calo-secondo-trimestre-2026": {
       "hash": "679f6c1f6d1ca9b415291ae468c1f453ff2c498646f90e286cb0fd939dbf2380",
@@ -13822,7 +13822,7 @@
     },
     "vivere-sernio-lavorare-grigioni-frontaliere": {
       "hash": "7899c00020a240329164b79611e594b8fecc54b9e7c2bb9ca39175dd873e7078",
-      "byteOffset": 6998016
+      "byteOffset": 6999584
     },
     "frontaliere-tubre-grigioni-guida": {
       "hash": "cb416af1716beb05a791c02d3970c3ff0deee501987c051276b615c2b1ece029",
@@ -13838,47 +13838,47 @@
     },
     "vivere-spriana-grigioni-frontaliere": {
       "hash": "afa3d0e97b1db1aa7407fe5ef8d57d5f6a66b13275fc66e71d8d6bb0bc98d047",
-      "byteOffset": 7008992
+      "byteOffset": 7010560
     },
     "vivere-monno-lavorare-grigioni": {
       "hash": "e40a2db062c669f25922faa13ee50dc2b5f283e2b552ca63819c1bf8693648f0",
-      "byteOffset": 6919616
+      "byteOffset": 6921184
     },
     "vivere-martello-lavorare-grigioni-frontaliere": {
       "hash": "9d539b2416ca2280485961972841e7bf591ec76f9136447379667e0b60b57111",
-      "byteOffset": 6910208
+      "byteOffset": 6911776
     },
     "vivere-castione-andevenno-lavorare-grigioni": {
       "hash": "ada15e9f4b708403701eb119077b55bdb4f52445a76a9a6560b4aa733ef31e86",
-      "byteOffset": 6773792
+      "byteOffset": 6775360
     },
     "vivere-caiolo-lavorare-grigioni-frontaliere": {
       "hash": "a54f0e94d61c0b6fe9adac366d62c839462802408a1bc0e5f1181fa9e5d0a6a5",
-      "byteOffset": 6742432
+      "byteOffset": 6744000
     },
     "vivere-malonno-lavorare-grigioni-frontaliere": {
       "hash": "a608e63ff6aec52f7357bf7cdb9547a096c22f7c03276eb95eaa2abf4d1c675b",
-      "byteOffset": 6907072
+      "byteOffset": 6908640
     },
     "vivere-sonico-lavorare-grigioni": {
       "hash": "1d94bfca583d1791faf674a545d181823327cdc727a75c794be952dc088f5eb1",
-      "byteOffset": 7005856
+      "byteOffset": 7007424
     },
     "vivere-valbondione-lavorare-grigioni-frontaliere": {
       "hash": "68b7bf85cb41320c5d485a4aa7544ecd26fb75dc6cea18d674cdf8742090829a",
-      "byteOffset": 7026240
+      "byteOffset": 7027808
     },
     "vivere-vezza-d-oglio-lavorare-grigioni-frontaliere": {
       "hash": "818618de68e2eea1afcdc9c11d77c9fb8e60f7cf73c917e8223e3131e29e3b38",
-      "byteOffset": 7054464
+      "byteOffset": 7056032
     },
     "vivere-berzo-demo-lavorare-grigioni": {
       "hash": "011e137be11d91cd5a9982b07cb561ab40265cbfb5a136ee6a63c4ac7ab82204",
-      "byteOffset": 6711072
+      "byteOffset": 6712640
     },
     "vivere-samolaco-lavorare-grigioni-da-frontaliere": {
       "hash": "c029a3aca3ba151b2fac69645532a5ee3bf5fd76de042064b5f3c5e067597838",
-      "byteOffset": 6990176
+      "byteOffset": 6991744
     },
     "silandro-grigioni-tassazione-permesso-g": {
       "hash": "4ed75846c2bb8d19d961b47b9a85cc0050cf6f23773f5a0a6eff813d0385ce44",
@@ -13886,11 +13886,11 @@
     },
     "vivere-gressan-lavorare-vallese-frontaliere": {
       "hash": "e1125c9584cf20c563656c44978f3265c04008f2b8be24d0252b49aa9aa1e9ae",
-      "byteOffset": 6850624
+      "byteOffset": 6852192
     },
     "vivere-charvensod-lavorare-vallese-da-frontaliere": {
       "hash": "e5f7d621b07e5e2f4618866ba8c51c7a83aaddea2842c418b36c64437c212930",
-      "byteOffset": 6784768
+      "byteOffset": 6786336
     },
     "doppio-sistema-pensione-frontaliere": {
       "hash": "8dfd18875a13afa2978a05c0e9f8dd69462dd277480d583588a08f76a38ead59",
@@ -13986,15 +13986,15 @@
     },
     "vivere-cunardo-lavorare-ticino-frontaliere": {
       "hash": "41389a0cc976fc6a30ea0d698346e0b84a7d35111b27a7f94f09455dc8729f2d",
-      "byteOffset": 6814560
+      "byteOffset": 6816128
     },
     "vivere-valganna-lavorare-ticino-da-frontaliere": {
       "hash": "59c9d77addd3b2b7e836f1e5cf235e502091c59b73403344bc8d5d4db2701445",
-      "byteOffset": 7030944
+      "byteOffset": 7032512
     },
     "vivere-villadossola-lavorare-ticino": {
       "hash": "9f7c6d73e9d1f6c61e219b5b1c44e27f3ddde6a238062d4ebb826b54b2378748",
-      "byteOffset": 7057600
+      "byteOffset": 7059168
     },
     "carate-urio-frontaliere-ticino": {
       "hash": "0de168814a4a3b1195b8cc0c8124a37be3f005460f126e4109c402d4ba05f393",
@@ -14002,15 +14002,15 @@
     },
     "vivere-torno-lavorare-ticino": {
       "hash": "7b3b5339d045d5bd5c5b1440743240941c72e876973c5b8de438b02135440151",
-      "byteOffset": 7016832
+      "byteOffset": 7018400
     },
     "vivere-grantola-lavorare-ticino": {
       "hash": "4f58b485d202d4fca5f37989081cad6f40c1642ab88ff8e6d7216bd0236da34f",
-      "byteOffset": 6847488
+      "byteOffset": 6849056
     },
     "vivere-beregazzo-lavorare-ticino-frontalieri": {
       "hash": "1cf7348d94d53a4503a301f419ee262dd64f35566caf7e7a36f159bee595bb26",
-      "byteOffset": 6709504
+      "byteOffset": 6711072
     },
     "brienno-frontaliere-checklist": {
       "hash": "390cb7c1437202d3ec0a508f9fe983201a13b0f26171b65f9c4057bbd8d8ce46",
@@ -14018,7 +14018,7 @@
     },
     "vivere-casnate-bernate-frontaliere-ticino": {
       "hash": "295d30f2a007090b0c37a37339833d57eb3e109624114475f08e9730e77fa7ee",
-      "byteOffset": 6764384
+      "byteOffset": 6765952
     },
     "bollettino-frontaliere-2026-08-23": {
       "hash": "57148717e20cf80abc9007149377e7f2b41a1824e197f40ffa0cee110424ed3e",
@@ -14026,11 +14026,11 @@
     },
     "vivere-castelveccana-lavorare-ticino-da-frontaliere": {
       "hash": "d77484c09db533fd2fe3ba44e23f7509e9151bf682f0f28cb5778c5bd9380403",
-      "byteOffset": 6770656
+      "byteOffset": 6772224
     },
     "vivere-cannobina-lavorare-ticino-frontaliere": {
       "hash": "39262114fa28eb9854ec248d8705a54fc3daaa3f565814150169bf9a2a19e13a",
-      "byteOffset": 6748704
+      "byteOffset": 6750272
     },
     "tavernerio-como-frontaliere-ticino": {
       "hash": "be1380aecde4afacbc23920602afef29e73a6774ebbb510a2f77abb4be9a0365",
@@ -14038,11 +14038,11 @@
     },
     "vivere-montorfano-lavorare-ticino": {
       "hash": "dc2015a700b3adb5b41f57e72874b8f2777570080b14cdbcc7ebde666aac7142",
-      "byteOffset": 6922752
+      "byteOffset": 6924320
     },
     "vivere-appiano-gentile-lavorare-ticino": {
       "hash": "44d9d678f6d5c69f67046885348fe47a71a29cbf7948d14272ae5100c65bd2fe",
-      "byteOffset": 6695392
+      "byteOffset": 6696960
     },
     "cadorago-frontaliere-pendolare-guida": {
       "hash": "13eef0ec93da9fd611d8e5005d940d701fd3c9d803961acd2685a559923099b3",
@@ -14050,23 +14050,23 @@
     },
     "vivere-carlazzo-lavorare-ticino-frontaliere": {
       "hash": "72321594882183f177202a0b32c3587cdea8609547a81c8951edcdfff17f6754",
-      "byteOffset": 6759680
+      "byteOffset": 6761248
     },
     "vivere-guanzate-lavorare-ticino": {
       "hash": "e93479b49b633045973ae705c6635190740d165eff0f77e1aa8e177c97bf23c4",
-      "byteOffset": 6855328
+      "byteOffset": 6856896
     },
     "vivere-aurano-lavorare-ticino": {
       "hash": "0adcae60c3e4f1e29adb0f0b44e020d59cf24a65218dc67ad4b37411427110ef",
-      "byteOffset": 6698528
+      "byteOffset": 6700096
     },
     "vivere-alzate-brianza-lavorare-ticino": {
       "hash": "5575d243ce70fc9d2647595d1b1fd6c4ecd86f603a664204cbc3aabb09728d5f",
-      "byteOffset": 6689120
+      "byteOffset": 6690688
     },
     "zelbio-frontaliere-ticino-residenza": {
       "hash": "a7467ade5dccfb4150f2dc58aa7f3c9d059569a03d21a247fe96ce39b40fc298",
-      "byteOffset": 7117184
+      "byteOffset": 7118752
     },
     "comprare-affittare-ticino-frontalieri": {
       "hash": "81228f7e9ee9a5daa2861c2f852ae18ea2dc2c4ea5eb39389b97414d5d87fda4",
@@ -14110,11 +14110,11 @@
     },
     "vivere-lozza-lavorare-ticino": {
       "hash": "ce09bafd26771ece7f2b346780f80169aad5e27bfeb75e0ea9e9d5e3662b207e",
-      "byteOffset": 6894528
+      "byteOffset": 6896096
     },
     "vivere-caprezzo-lavorare-ticino": {
       "hash": "3b86b46d4f4b75918e8f23092df7775bd3280797e9348a67e532da2bcd917352",
-      "byteOffset": 6753408
+      "byteOffset": 6754976
     },
     "formazione-riqualifica-frontaliere-figli": {
       "hash": "0fdac959c63c76e84cf6a775b3859e9823bfa808db7a04ee3ca49f5d9672760f",
@@ -14126,31 +14126,31 @@
     },
     "vivere-caslino-erba-frontaliere": {
       "hash": "45df60b1777cf8005187acc38467bd92ef702bb9dca2ea7894ad995e6a64b4d7",
-      "byteOffset": 6762816
+      "byteOffset": 6764384
     },
     "vivere-grandola-uniti-lavorare-ticino": {
       "hash": "d7dcfcfb0c7e7221d98bd821fc40d5ad96ac59c6f25b61fa0e9081de89409d92",
-      "byteOffset": 6845920
+      "byteOffset": 6847488
     },
     "vivere-lezzeno-lavorare-ticino-frontaliere": {
       "hash": "a819e27f7d7e54c441b49b8b34876fdf169de6fda45674f1019ed985c4bcdfd8",
-      "byteOffset": 6881984
+      "byteOffset": 6883552
     },
     "vivere-longone-segrino-lavorare-ticino-frontaliere": {
       "hash": "b7ff42edbeb93bd3fe5c6f70873ddb16405d32f9185f2da6c2784dc5b8ce6db1",
-      "byteOffset": 6891392
+      "byteOffset": 6892960
     },
     "vivere-monguzzo-lavorare-ticino-da-frontaliere": {
       "hash": "b456885fb23d1855a4f824d8a2530c61f098871fabfb5ccd7348384224ae4100",
-      "byteOffset": 6918048
+      "byteOffset": 6919616
     },
     "vivere-novedrate-lavorare-ticino-frontaliere": {
       "hash": "40c5a1c1a5d80b4128dbd5ca18a90e63349c112e0abd7c05be4ea29e02de7358",
-      "byteOffset": 6932160
+      "byteOffset": 6933728
     },
     "vivere-rezzago-lavorare-ticino": {
       "hash": "1f4150dddefeb0bd4b5ae0f792e2efc5831706918be203367ef2de2ff96fbe0d",
-      "byteOffset": 6971360
+      "byteOffset": 6972928
     },
     "bollettino-frontaliere-2026-08-24": {
       "hash": "620d0d5d3c3b890f4d7a1109acfc62c5083d1fbaf7048240b5ba169547687a88",
@@ -14166,15 +14166,15 @@
     },
     "vivere-locate-varesino-lavorare-ticino-da-frontaliere": {
       "hash": "6df142c762e7a216f11d2039a83a5b41ad420180a6552ed51a12fe4957c8abf0",
-      "byteOffset": 6888256
+      "byteOffset": 6889824
     },
     "vivere-leggiuno-lavorare-ticino-frontaliere": {
       "hash": "c9d24e9caea874e3bbc0b8eed191d4d2ce246e2262c5204506750db760ce1742",
-      "byteOffset": 6878848
+      "byteOffset": 6880416
     },
     "vivere-asso-lavorare-ticino-da-frontaliere": {
       "hash": "895383f3480bf8e287104a7ba9ab1ef2a5331a6894c7e992650d3ec15e1fcea8",
-      "byteOffset": 6696960
+      "byteOffset": 6698528
     },
     "toceno-lavoro-frontaliere-ticino": {
       "hash": "82e43664a7a3a937680ce419a7ed88ef81b9e1d05961031f13419b94ee3aca1c",
@@ -14190,31 +14190,31 @@
     },
     "vivere-albizzate-lavorare-ticino-frontaliere": {
       "hash": "f34c9b61c14719ca66f6d5a2ac190168b6b6444157d848dd495a5be0ac22742a",
-      "byteOffset": 6681280
+      "byteOffset": 6682848
     },
     "vivere-bosisio-parini-lavorare-ticino-da-frontaliere": {
       "hash": "d5c5c6dbeea5c2f87cb54d718203e9622d650cca1181b3ba9e2f49d5fee8eede",
-      "byteOffset": 6725184
+      "byteOffset": 6726752
     },
     "vivere-cesana-brianza-lavorare-ticino-frontaliere": {
       "hash": "ca6180804cce273dcc0f4725f8ee89f7cf5ef0739d644e2a4de80fce81257fed",
-      "byteOffset": 6783200
+      "byteOffset": 6784768
     },
     "vivere-veduggio-frontaliere-ticino": {
       "hash": "fbcd3aeefd022f33164a02478feae1cd2968b85c2254eb1416fe2495dc6a6b97",
-      "byteOffset": 7041920
+      "byteOffset": 7043488
     },
     "vivere-valbrona-lavorare-ticino-frontaliere": {
       "hash": "e8da96a3896538d445a59214ed64d5e80f398e139e4e7c19f05d5d58936bb929",
-      "byteOffset": 7027808
+      "byteOffset": 7029376
     },
     "vivere-druogno-lavorare-ticino": {
       "hash": "744b7adbe501781271c16f6cea94dc7c2bb688cc925ebf8eab3c1a1d51cd48b0",
-      "byteOffset": 6822400
+      "byteOffset": 6823968
     },
     "vivere-oliveto-lario-lavorare-ticino-da-frontaliere": {
       "hash": "2dd0a64d0f6641274e84205691948ae4591c86530a4d8a96d223c6b2ea4b3791",
-      "byteOffset": 6936864
+      "byteOffset": 6938432
     },
     "inarzo-lavoro-ticino-frontaliere": {
       "hash": "fd9578b0200accf5d6ac494f6323bf7f07f9ac1fce09d35d25b3fc6a4d308103",
@@ -14230,27 +14230,27 @@
     },
     "vivere-gallarate-lavorare-ticino-frontaliere": {
       "hash": "80d8c6f7bafc30fd0e194d7f039fff561bde23e235dbdb500fd91071831f4471",
-      "byteOffset": 6834944
+      "byteOffset": 6836512
     },
     "vivere-stazzona-lavorare-ticino-frontaliere": {
       "hash": "dd3ebe6a737e5b54a7f119400d0a00bb163e206783d60a66aea014906bcad11e",
-      "byteOffset": 7010560
+      "byteOffset": 7012128
     },
     "vivere-abbadia-lariana-lavorare-ticino-da-frontaliere": {
       "hash": "92d0a2c46576c1e939d58caa0810cfcede427272d4f915fa774aa05a6ebd9d7e",
-      "byteOffset": 6675008
+      "byteOffset": 6676576
     },
     "vivere-borgomezzavalle-lavorare-ticino": {
       "hash": "38b1bc0e7cdc28a1e599bd0178b553413f4c67b2c4e2c9c4cd9a25db2da72f89",
-      "byteOffset": 6723616
+      "byteOffset": 6725184
     },
     "vivere-prato-allo-lavorare-grigioni": {
       "hash": "ce5207d915e3ff6119677ed82f422f218665ac8e62a482b5b1bb12acef0e46b1",
-      "byteOffset": 6965088
+      "byteOffset": 6966656
     },
     "vivere-tubre-lavorare-grigioni-frontaliere": {
       "hash": "d29e09606c5449c7e362359c2b0f9dcaa631f12722292aa5095656905b508130",
-      "byteOffset": 7023104
+      "byteOffset": 7024672
     },
     "bollettino-frontaliere-2026-08-25": {
       "hash": "c6431eb7d4a7ae9ebfeba4deb123b28a75981662e9e8545e2ff5b6d2a901d316",
@@ -14258,7 +14258,7 @@
     },
     "vivere-sondrio-lavorare-grigioni": {
       "hash": "8ad4e437ea02e5e012f2397e7f370fcd40cd82dbe801d7c829fa3ace1abd1ba8",
-      "byteOffset": 7004288
+      "byteOffset": 7005856
     },
     "mazzo-valtellina-frontaliere-pratica": {
       "hash": "9187587e5aff7c90031c55aee63008d126564ee824d52f8d8b611336418a2bb4",
@@ -14266,7 +14266,7 @@
     },
     "vivere-grosio-lavorare-grigioni-frontaliere": {
       "hash": "8e9344f5b91f737f126baa543951f111aa5a79cc21c093b9b122eab40c0e61d9",
-      "byteOffset": 6853760
+      "byteOffset": 6855328
     },
     "lanzada-grigioni-frontaliere-guida": {
       "hash": "54e30bca5db611f49445611a1b9cd5b272659b39da55f41e96323eba746879ec",
@@ -14286,15 +14286,15 @@
     },
     "vivere-prata-camportaccio-lavorare-grigioni": {
       "hash": "2752fea333b4060072c8efd4ea08fa17a27937f9666a735d974d7db64c16cbff",
-      "byteOffset": 6963520
+      "byteOffset": 6965088
     },
     "vivere-incudine-lavorare-grigioni-frontaliere": {
       "hash": "8f81ab99caa164a3ca617e53dc8cf2482913f49177af5e9f317eaccacd302a8b",
-      "byteOffset": 6858464
+      "byteOffset": 6860032
     },
     "vivere-paisco-loveno-lavorare-grigioni-frontaliere": {
       "hash": "e6a0013dec448cc7e802f1bcdaf97a31e0b3da2cecdfc1455360b1e479476385",
-      "byteOffset": 6944704
+      "byteOffset": 6946272
     },
     "fusine-guida-frontaliere": {
       "hash": "9282176bf33bcf4c208dd5187ce38b99d52180e730dbd934a1929c0d21fa8447",
@@ -14306,11 +14306,11 @@
     },
     "vivere-pollein-lavorare-vallese-frontaliere": {
       "hash": "432fb04a9464f72abf3a3df9b098c3e2745620174be51597f99a87ecf456ecfb",
-      "byteOffset": 6954112
+      "byteOffset": 6955680
     },
     "vivere-quart-lavorare-vallese-frontaliere": {
       "hash": "7a138c6c315ffa8512fb71d15f0e3193c5437c5b134a869a103edf8f10fcac08",
-      "byteOffset": 6968224
+      "byteOffset": 6969792
     },
     "bionaz-lavorare-vallese-frontaliere": {
       "hash": "d26474176340d026a2cddafef4d8d397de38099bd540bbebf0e55283136f03cf",
@@ -14326,7 +14326,7 @@
     },
     "vivere-verrayes-lavorare-vallese-frontaliere": {
       "hash": "48c9fec2a834ef00da9d3b4aff7ccd9374d9489a42f0a2db9e1257e647de2721",
-      "byteOffset": 7052896
+      "byteOffset": 7054464
     },
     "imposte-frontalieri-20km-distanza": {
       "hash": "bad42ffd5298e80e3103d41e3fa92bf22fb1b68936923174130a744be28778bd",
@@ -14438,7 +14438,7 @@
     },
     "vivere-campione-italia-frontaliere-ticino": {
       "hash": "55d09c20f17b64d59b8306837e688e1e73bc5f3f17ea7d78cb89de504a7ec508",
-      "byteOffset": 6745568
+      "byteOffset": 6747136
     },
     "lainf-infortunio-confine-frontaliere": {
       "hash": "3a05ab00b1c1ed8b1f1225a35bc4d217531282b1c5981280494f8c74ada53596",
@@ -14450,7 +14450,7 @@
     },
     "vivere-cremenaga-lavorare-ticino-frontaliere": {
       "hash": "c19707e5241e5d125d86925bec1357df5ce4687b15ddb78d8f2796a3936643f9",
-      "byteOffset": 6806720
+      "byteOffset": 6808288
     },
     "bancastato-semestrale-2026": {
       "hash": "f1d9a3e76829b807d001354bc03fcbc139ea6d516f505309ea6fe4f804e1b603",
@@ -14458,7 +14458,7 @@
     },
     "vivere-ghiffa-lavorare-ticino-frontaliere": {
       "hash": "1bd677e2eadf9574bb69007390e14f5f38337ba20e8440b3c974e0d7c4e08255",
-      "byteOffset": 6841216
+      "byteOffset": 6842784
     },
     "bollettino-frontaliere-2026-08-28": {
       "hash": "f51bb0722e015f433cb6de7d8cd1968c4ad133489fe6897ab2a9a4944ca8dea7",
@@ -14470,11 +14470,11 @@
     },
     "vivere-verbania-lavorare-ticino-frontaliere": {
       "hash": "c7cb37248dde9fdd98497457b7e79a6aecf640f2ebef8d96e77bc0f6fcdf35dc",
-      "byteOffset": 7049760
+      "byteOffset": 7051328
     },
     "vivere-carate-urio-lavorare-ticino-frontaliere": {
       "hash": "0dd6366ce6bbb5aeaaf2974ed3e6da6cecacd31c76ef0d1e3da62cdbca4ddbd5",
-      "byteOffset": 6754976
+      "byteOffset": 6756544
     },
     "guida-frontaliere-menaggio-ticino": {
       "hash": "52f9a7fad7d1f39fc0fdaf8478a4f3ec0f441b4f9dbe4ddd3e412323834629c7",
@@ -14482,7 +14482,7 @@
     },
     "vivere-cassano-valcuvia-lavorare-ticino": {
       "hash": "f427e5f90f8d2f7d0cbd504547405ecbd0046b0d51c88316a1d4c960ef809700",
-      "byteOffset": 6765952
+      "byteOffset": 6767520
     },
     "brienno-ticino-frontaliere-guida": {
       "hash": "539b6bd994fd2500687464ce7fd3f5d35fe9d9aee03c89478920295587a38a6c",
@@ -14490,31 +14490,31 @@
     },
     "vivere-binago-lavorare-ticino-frontaliere": {
       "hash": "219f14b289ba8f1aa81096170c5ab9199deb4c1bf1c624a76bcec1a48259c0eb",
-      "byteOffset": 6718912
+      "byteOffset": 6720480
     },
     "vivere-senna-comasco-lavorare-ticino-frontaliere": {
       "hash": "37269bb4b2f74ba4ab1305adb3dcc0ee193fb5adf4ed980250df413a8760b271",
-      "byteOffset": 6996448
+      "byteOffset": 6998016
     },
     "vivere-solbiate-cagno-frontaliere-ticino": {
       "hash": "a0b37df369a9d93607722dfd3a75d11e705f31f42b0e5b1d1ec6d109f63f0eb3",
-      "byteOffset": 7001152
+      "byteOffset": 7002720
     },
     "vivere-schignano-lavorare-ticino": {
       "hash": "a1646c54a6ff54f3737ac4db8d4a7225aca2d95743a6409b9abf325c47a904f4",
-      "byteOffset": 6994880
+      "byteOffset": 6996448
     },
     "vivere-gurro-lavorare-ticino-frontaliere": {
       "hash": "5e56e942ccf9e80b8179f721d43ce141785abcce441743836071d6124a8c11cc",
-      "byteOffset": 6856896
+      "byteOffset": 6858464
     },
     "vivere-corrido-frontaliere-ticino": {
       "hash": "3e985ad3d623c7bf461b7b051748cdcf5be15245023ce6cade722b1f0b2c9fb0",
-      "byteOffset": 6802016
+      "byteOffset": 6803584
     },
     "vivere-lomazzo-lavorare-ticino-frontaliere": {
       "hash": "3121c6318c6d7663bc2e716c0ecb7fedf838183df853cc71f25bf1c3a03efee4",
-      "byteOffset": 6889824
+      "byteOffset": 6891392
     },
     "azzio-confine-guida-frontaliere": {
       "hash": "71df2433d09fa24a2153501bed92c8aba18692489396f132c1d3c7c238f5810f",
@@ -14610,7 +14610,7 @@
     },
     "vivere-villette-frontaliere": {
       "hash": "484785f55780927d35509512df7bb7b1f8bf5a921537b432cb3021e89994077f",
-      "byteOffset": 7060736
+      "byteOffset": 7062304
     },
     "bollettino-frontaliere-2026-09-01": {
       "hash": "7b8e417284bcc734a86dd23b69c0b30f257f42597061e12b3dea156df7909f88",
@@ -14654,19 +14654,19 @@
     },
     "vivere-cambiasca-lavorare-ticino-frontaliere": {
       "hash": "d61ffc51dfbd4f149a10e4293ae95b637f14e27be43e66c26f1c9f6ab5bd3694",
-      "byteOffset": 6744000
+      "byteOffset": 6745568
     },
     "vivere-inverigo-lavorare-ticino-frontaliere": {
       "hash": "3ebf28fcd5952be5f10c0ee9303a2a6d574093307d2db52b29ff8aca572f5fdf",
-      "byteOffset": 6864736
+      "byteOffset": 6866304
     },
     "vivere-lambrugo-lavorare-ticino-frontaliere": {
       "hash": "72d027451fdb391bd6a7ab964d3be59be484f16a0d839fce61199e0987d23629",
-      "byteOffset": 6872576
+      "byteOffset": 6874144
     },
     "vivere-turate-lavorare-ticino-frontaliere": {
       "hash": "7294a8f21053d13b38bfbaf55d59a9169f4f10154af5245393329c206d069c4f",
-      "byteOffset": 7024672
+      "byteOffset": 7026240
     },
     "bennet-cerca-personale-varese": {
       "hash": "41d5cca4e080b19a74cba1d0c67b8aceb08c0f16816d2e1fa14f547e0936d0cc",
@@ -14682,23 +14682,23 @@
     },
     "vivere-cossogno-lavorare-ticino-frontaliere": {
       "hash": "781168e0cbeafc437f05235f6e361ad253107f0860735371d34da81582d676ab",
-      "byteOffset": 6803584
+      "byteOffset": 6805152
     },
     "vivere-lazzate-ticino-frontaliere": {
       "hash": "a0e92aa47d1398f77304202ad33f815c60a6936da12c33d016b46d3eb96a9863",
-      "byteOffset": 6877280
+      "byteOffset": 6878848
     },
     "vivere-lentate-lavorare-ticino-frontaliere": {
       "hash": "f5a4c7c0df6754dca0807184c96f70fb24e2a4e329473b2880a7cf944bfe5f10",
-      "byteOffset": 6880416
+      "byteOffset": 6881984
     },
     "vivere-cislago-lavorare-ticino": {
       "hash": "119b49f1a0a33239fd2a6e76f17eaa335b3a6a11f4a3d15fc3f4335d7749e22f",
-      "byteOffset": 6789472
+      "byteOffset": 6791040
     },
     "vivere-misinto-lavorare-ticino-frontaliere": {
       "hash": "85a053fad56569426d44a32ed48de4bab9b2b5ee58af9937032db2ebd6d6a107",
-      "byteOffset": 6914912
+      "byteOffset": 6916480
     },
     "san-siro-frontaliere-permesso-g": {
       "hash": "02343255341a66d6f86b2c3678634011e17d54ad5d236e7d0e64c7695d631644",
@@ -14710,7 +14710,7 @@
     },
     "vivere-bardello-malegesso-bregano-lavorare-ticino": {
       "hash": "e3942112e1194d74388daaf36eb9b35838a5d14cf60903e6be35a2f126bfae14",
-      "byteOffset": 6704800
+      "byteOffset": 6706368
     },
     "riverlhab-progetto-transfrontaliero-ticino": {
       "hash": "808ee542826ccee7ee80284f8b44cbb1e21885d4cb6f155beb942dd814194e51",
@@ -14722,7 +14722,7 @@
     },
     "vivere-gerenzano-lavorare-ticino-frontaliere": {
       "hash": "ecabf820aa073a63473a4cf71e823cd06cdffd4137b02db6ecfda5276974b3c5",
-      "byteOffset": 6839648
+      "byteOffset": 6841216
     },
     "svizzera-perde-attrattiva-aziende": {
       "hash": "5c180821493246d6a9ce9493ea30681bd6381732a03e1cac5c140450ce19054b",
@@ -14738,7 +14738,7 @@
     },
     "vivere-ternate-lavorare-ticino-frontaliere": {
       "hash": "1f4508b591ed0f93a2fa8bad1d288d62e7294e84796afe8de6bc5b8f90f5f27f",
-      "byteOffset": 7015264
+      "byteOffset": 7016832
     },
     "besnate-lavorare-ticino-frontaliere": {
       "hash": "ef4e9727df4b83cf45fe8a9d624bb5c826e13890a3f0f7ed1cda5f31a794993b",
@@ -14746,7 +14746,7 @@
     },
     "vivere-varano-borghi-lavorare-ticino": {
       "hash": "8caa4354b307648e143777281874b28c4d0a68c5e6f0688b43a8d707e3e3a5f7",
-      "byteOffset": 7038784
+      "byteOffset": 7040352
     },
     "crodo-frontaliere-guida-pratica": {
       "hash": "f1c728fc6f41afae617af3e490d51eccd21f3374aa8e1d4c56c34ba56d67b5c3",
@@ -14754,7 +14754,7 @@
     },
     "vivere-vergiate-lavorare-ticino-frontaliere": {
       "hash": "f8cc55754da0c4d9490f695cb4773b1285f1764b6491f9fedde324bc4fe7b782",
-      "byteOffset": 7051328
+      "byteOffset": 7052896
     },
     "grosotto-frontaliere-grigioni-guida": {
       "hash": "bc844fd2ce6ea012c139ad53c0c87cee0dbba427d1132591bcbb07816c0de946",
@@ -14774,7 +14774,7 @@
     },
     "vivere-malles-venosta-lavorare-grigioni": {
       "hash": "08969586c627eaff158cceaf77a8e814060662d3fc9ae16915c1f98b9b2f7847",
-      "byteOffset": 6903936
+      "byteOffset": 6905504
     },
     "guida-vivere-mese-grigioni": {
       "hash": "7b196251d24c2ebd6ba9a3ab59e29277e9372d02d011229bb1728fb212948931",
@@ -14782,11 +14782,11 @@
     },
     "vivere-albosaggia-lavorare-grigioni-frontaliere": {
       "hash": "af76708e244686052cf29b689452b117d49aae23b378253c3839481eba7aa192",
-      "byteOffset": 6682848
+      "byteOffset": 6684416
     },
     "vivere-edolo-lavorare-grigioni-frontaliere": {
       "hash": "2948d1f50c4b1073eacc445330574975aa010c08dee736602a67a29aa306cb80",
-      "byteOffset": 6825536
+      "byteOffset": 6827104
     },
     "trasferirsi-berbenno-grigioni-frontaliere": {
       "hash": "142e519e13a14b24b1ae16a9d5e897fe18fba7fadf4dce47b1914c2e873d2f65",
@@ -14794,11 +14794,11 @@
     },
     "vivere-vione-lavorare-grigioni": {
       "hash": "7bc7dcdfd718a62e64d3983790d9c832f53fb973bd38717ae3693e8209fb2745",
-      "byteOffset": 7063872
+      "byteOffset": 7065440
     },
     "vivere-vilminore-scalve-lavorare-grigioni-frontaliere": {
       "hash": "53d4a121e18ebc9a86c52dfb58d23d5550022035dbc135abc40c0a96a4399978",
-      "byteOffset": 7062304
+      "byteOffset": 7063872
     },
     "avise-vallese-trasferimento-frontaliere": {
       "hash": "4ec212fe361bc48ed456b3d779a09b6be24ea1b3619fd7cf5aed3e4672fe93d4",
@@ -14806,7 +14806,7 @@
     },
     "vivere-saint-marcel-vallese-frontaliere": {
       "hash": "3185e0933445c9105deb8d94307a9ffedad7dd494138a56fc1c429a5f9f5361f",
-      "byteOffset": 6980768
+      "byteOffset": 6982336
     },
     "cambio-euro-franco-conviene": {
       "hash": "81e25f5f6b4f213990885bcbb7d7c8da9427ed16ae81c6855331f3fabf3bb28d",
@@ -14910,7 +14910,7 @@
     },
     "vivere-gravedona-uniti-lavorare-ticino": {
       "hash": "24e1f6fe51b21dcf89997958185632208051c5a05f51547f85b5da4203b8992b",
-      "byteOffset": 6849056
+      "byteOffset": 6850624
     },
     "cambio-cantone-tasse-frontaliere": {
       "hash": "11c5f8ebeb4e97b29af53ab4296d1adcf4984cdce62e9abd579d92b1e54d484c",
@@ -14922,39 +14922,39 @@
     },
     "vivere-cuasso-al-monte-lavorare-ticino-frontaliere": {
       "hash": "d46bc5543bb961d677ae7836c32c1a223600195b368daf558f3f856846923ddf",
-      "byteOffset": 6811424
+      "byteOffset": 6812992
     },
     "vivere-grandate-lavorare-ticino-frontaliere": {
       "hash": "60202e304143a4c472fb24a7fda9dcbb3566bc07013ad0e09ff2a6bae41cac4c",
-      "byteOffset": 6844352
+      "byteOffset": 6845920
     },
     "vivere-montano-lucino-lavorare-ticino-frontaliere": {
       "hash": "ad9abf3819b9a8c0330e361b6b0564f73cd163848113749b119ab1ec4b8c460f",
-      "byteOffset": 6921184
+      "byteOffset": 6922752
     },
     "vivere-induno-olona-lavorare-ticino-frontaliere": {
       "hash": "6a08e284da2ed7f50a042ee00f4b8ac8a60673cf98cb7544960ecf0d4ffc7040",
-      "byteOffset": 6860032
+      "byteOffset": 6861600
     },
     "vivere-cassina-rizzardi-lavorare-ticino": {
       "hash": "4a7b6518a8085701b0432bfcf9cb31d3cc6da5e16aad9ae83bc936f3e9ec7e00",
-      "byteOffset": 6767520
+      "byteOffset": 6769088
     },
     "vivere-castelnuovo-bozzente-lavorare-ticino-frontaliere": {
       "hash": "4655ca7c5679ed429505ac1e325b2223d49c4aec7490cf90a5ed6b97cc632c08",
-      "byteOffset": 6769088
+      "byteOffset": 6770656
     },
     "vivere-dizzasco-lavorare-ticino-frontaliere": {
       "hash": "ec640050149293ad15da6288a5fbb289215bc8a5e1217c8a985ca7df9ec0595f",
-      "byteOffset": 6817696
+      "byteOffset": 6819264
     },
     "vivere-solbiate-frontaliere-pratica": {
       "hash": "1a007b8f3d1149c28cba2e84d549218d879bcd519d07fabadf4901eddbe1a74e",
-      "byteOffset": 7002720
+      "byteOffset": 7004288
     },
     "vivere-albavilla-lavorare-ticino": {
       "hash": "ee281ceec745ca1e937efb4b616a9e1c4d09c9d261aa5919da7de7a4bc3262e4",
-      "byteOffset": 6678144
+      "byteOffset": 6679712
     },
     "formazione-continua-ticino-campagna": {
       "hash": "ec8912bf96a8197a00ed9e8a7e9d7d6cd9521d88f7d5cd1a13b35ba7cee366de",
@@ -14962,7 +14962,7 @@
     },
     "vivere-sala-comacina-lavorare-ticino-frontaliere": {
       "hash": "9ce36210320d94e45ea9202938d9c733a083c365efbb14a0b491ea52cd330557",
-      "byteOffset": 6987040
+      "byteOffset": 6988608
     },
     "accordo-edilizia-ticino-nuovo": {
       "hash": "47a871ad8cc1e3639fc697822edd5c667116217fe7a100bc87b1b8a19a9ba634",
@@ -14970,7 +14970,7 @@
     },
     "vivere-cittiglio-lavorare-ticino": {
       "hash": "0d4c3b588382d9a223532f1f1447b98fa6f631e1a41fa96b6e6510bb3ef07d3b",
-      "byteOffset": 6791040
+      "byteOffset": 6792608
     },
     "trasferirsi-orino-lavorare-ticino": {
       "hash": "2ad981b2c6ee6102e7f3f29c75203e9283fd3c130b151ae4c9490eb0ce94ce81",
@@ -15090,7 +15090,7 @@
     },
     "vivere-ponte-lambro-lavorare-ticino-frontaliere": {
       "hash": "8a5a86b3c00a7fef40f991faaba0cd63c53a0ffb4041a32c4bfe45f52e48f956",
-      "byteOffset": 6957248
+      "byteOffset": 6958816
     },
     "export-varese-record-2026": {
       "hash": "68bfcb15fe2fba2219aaa3aefd5f1321a92af137cbfa0280d6905c904521414c",
@@ -15130,7 +15130,7 @@
     },
     "vivere-venegono-inferiore-lavorare-ticino": {
       "hash": "f675375cf866cf6d6403bcb4ca4f1b1e249dea4c2395b52681cd6bcd4529bb9e",
-      "byteOffset": 7045056
+      "byteOffset": 7046624
     },
     "figino-serenza-frontaliere-ticino": {
       "hash": "e1b13b1373c319cb03bb314122b9c872cac0c321965182cead89d36ff5b3f6ba",
@@ -15138,11 +15138,11 @@
     },
     "vivere-bellagio-lavorare-ticino-frontaliere": {
       "hash": "43a6e316b1b2cfdce88ce16be7fdb7ea3d263968736f3311bd86db0306c76080",
-      "byteOffset": 6707936
+      "byteOffset": 6709504
     },
     "vivere-griante-lavorare-ticino-frontaliere": {
       "hash": "02c3accd540a89b678b62844b0ceada7339e52bd6216bacd75e552d61d5d203f",
-      "byteOffset": 6852192
+      "byteOffset": 6853760
     },
     "ospedale-niguarda-istituto-tumori-emergenze-oncologici": {
       "hash": "abc2a4183450f2561ea851dfe4d57007e73a1e8e42a69f44f33a86b6445884c6",
@@ -15158,7 +15158,7 @@
     },
     "vivere-daverio-lavorare-ticino-frontaliere": {
       "hash": "6f364995f4555c8d18f5e6b782d5b89f0c2f2672b983a62335fc80f43842266b",
-      "byteOffset": 6816128
+      "byteOffset": 6817696
     },
     "bollettino-frontaliere-2026-09-06": {
       "hash": "ccabbf08fd5bb2bc7625fb821585b08624b2068ca17211b5271a8d1d19fc69b2",
@@ -15198,7 +15198,7 @@
     },
     "vivere-sumirago-frontaliere": {
       "hash": "3bda8f91c32a5d7f7005a06af60aa8a3425a847c72d182c676be4b2b90bdce4d",
-      "byteOffset": 7012128
+      "byteOffset": 7013696
     },
     "garzeno-ticino-trasferimento-frontaliere": {
       "hash": "34172027e30346ca6e64ce02933aa0606a89c471a01aa29f24fbdc119cb63462",
@@ -15206,7 +15206,7 @@
     },
     "vivere-pianello-del-lario-lavorare-ticino-frontaliere": {
       "hash": "58560f071e342a243e7ddc2ea8abed6ce09176a445213941c16bd2a76d991e7c",
-      "byteOffset": 6947840
+      "byteOffset": 6949408
     },
     "incendio-galleria-monte-ceneri-esercitazione": {
       "hash": "bc62fe71edc3f13246dbf072e9f0f48bd2e60c9cb644b8b4c14ec0c39fb19ba2",
@@ -15214,7 +15214,7 @@
     },
     "vivere-valmadrera-lavorare-ticino-frontaliere": {
       "hash": "3b056938c7649e8fc824c5a0b8547999a1086ee5610504a792da288a3fb7fc3c",
-      "byteOffset": 7032512
+      "byteOffset": 7034080
     },
     "montescheno-frontaliere-ticino-guida": {
       "hash": "c837a270796b3d90133ca429d100454e4bc44af45ad36fa9e95fc12048546224",
@@ -15242,15 +15242,15 @@
     },
     "vivere-colorina-lavorare-grigioni-da-frontaliere": {
       "hash": "4f512306c5164161f183529919e7f35e5a6ce603618743ff4ab712658d68a865",
-      "byteOffset": 6795744
+      "byteOffset": 6797312
     },
     "vivere-jovencan-lavorare-vallese-frontaliere": {
       "hash": "e26a9751b3302cba5d13bda15373ea93fb9929c39e1fa7dd23fd6d0228205843",
-      "byteOffset": 6867872
+      "byteOffset": 6869440
     },
     "vivere-villeneuve-lavorare-vallese-frontaliere": {
       "hash": "7af36813e9f8f4413f5da91e44bae200b14425bd6ac9f9e6d4296bc6327db269",
-      "byteOffset": 7059168
+      "byteOffset": 7060736
     },
     "empatia-lavoro-immobiliare-ticino": {
       "hash": "ac9e27125d15b65f38398166e2b858e957bc8dd2872f432f648fa020cb9d215a",
@@ -15262,7 +15262,7 @@
     },
     "vivere-aymavilles-lavorare-vallese-frontaliere": {
       "hash": "e1366ccb1147476750624d1742f47195a862ff763bd445129934a2b1271a7aed",
-      "byteOffset": 6700096
+      "byteOffset": 6701664
     },
     "arredamento-uffici-ticino-ai": {
       "hash": "0bd755d0f69448c77148f49f8095cc1e1640d477d0946da9d89d92fd84659604",
@@ -15270,11 +15270,11 @@
     },
     "vivere-introd-lavorare-vallese-frontaliere": {
       "hash": "f7dc66e2eaf95d52b656f4e3b5f5cfe90a8c40ee75e654dda36257cc9c8512d5",
-      "byteOffset": 6863168
+      "byteOffset": 6864736
     },
     "vivere-saint-christophe-lavorare-vallese-frontaliere": {
       "hash": "7b988e9764d82b9ecdada6153f007b32978a4b6aa5712094eaed0d2d50184804",
-      "byteOffset": 6979200
+      "byteOffset": 6980768
     },
     "disoccupazione-stabile-ticino-agosto-2024": {
       "hash": "d25b20dda4fa07bdc04f3625bdc022ba3f13baf65adbc509448e1aa23aa788b5",
@@ -15322,7 +15322,7 @@
     },
     "vivere-nus-lavorare-vallese-frontaliere": {
       "hash": "3ac34e1448e30f9f0ea3fdd74b18348440f025d2e1b9f1360cbba9507106ca4b",
-      "byteOffset": 6933728
+      "byteOffset": 6935296
     },
     "sergio-savoia-politica-avanti-ticino-lavoro": {
       "hash": "035b761a6f9cd35bc72c595f073d0c6a26fb0d3a7afdc249048fa4a56fd3a1d6",
@@ -15434,7 +15434,7 @@
     },
     "vivere-pigra-lavorare-ticino-frontaliere": {
       "hash": "1e60121495db1df0b6a0c9786957f2aca4277d80991189de22a7e84c416dfd57",
-      "byteOffset": 6949408
+      "byteOffset": 6950976
     },
     "frontaliere-laveno-mombello-ticino": {
       "hash": "c18f62c036a53dcf8abe07f565006e1c98eb3f5044605c08a1a3788657a1a5f4",
@@ -15454,11 +15454,11 @@
     },
     "voto-pecc-gran-consiglio-ticino": {
       "hash": "09c715cf690daffd83c91af5c8c3857f99bbb38dff65ae60e8f6b216b2b9f8e0",
-      "byteOffset": 7090528
+      "byteOffset": 7092096
     },
     "vivere-cucciago-lavorare-ticino-frontaliere": {
       "hash": "8ee76014a11de132e9e9cabfb4e7251b91c59b308aace76c9e4fb46bc0c5d6a1",
-      "byteOffset": 6812992
+      "byteOffset": 6814560
     },
     "assunzioni-alto-piemonte-settembre-2026": {
       "hash": "08975ef711a7eca3a740342bacad792e6423c0646cc79b407d062943abf58c4d",
@@ -15534,11 +15534,11 @@
     },
     "vivere-veleso-lavorare-ticino": {
       "hash": "c27b7f1bb13f2abcb1de4aba81ac888c8f3f369358fbefc86a50226e49ec5216",
-      "byteOffset": 7043488
+      "byteOffset": 7045056
     },
     "vivere-veniano-lavorare-ticino": {
       "hash": "748b83e0a423b05ceedb3101ce540013f84c4cb8b5eba6bb65e3f6ac5465cb26",
-      "byteOffset": 7048192
+      "byteOffset": 7049760
     },
     "crisi-bally-caslano-licenziamenti": {
       "hash": "5705ecf78bf92986ea852c49958ac968408f774959feef7b7cd124142912c0d2",
@@ -15546,7 +15546,7 @@
     },
     "vivere-brenta-lavorare-ticino": {
       "hash": "f4322ce0612c1360c14ad2c3697c0044454a86b36bca3701250ed23e1002ad9e",
-      "byteOffset": 6729888
+      "byteOffset": 6731456
     },
     "cannabis-terapeutica-ticino-proposta": {
       "hash": "344fdd83d26b90f85181a74e5baa4da71f3d587b9af5ce1a4ed3b154110794f2",
@@ -15718,19 +15718,19 @@
     },
     "vivere-cantu-lavorare-ticino": {
       "hash": "5481bcd8b6e008ed0705d7a944c9102309082e0a627126cc66f7f90540858489",
-      "byteOffset": 6751840
+      "byteOffset": 6753408
     },
     "vivere-fenegro-lavorare-ticino": {
       "hash": "1e38c3714274d6f82f2f3dff83fe32de214e233d3cd107f2c3675f3fed4cc996",
-      "byteOffset": 6833376
+      "byteOffset": 6834944
     },
     "vivere-castiglione-olona-lavorare-ticino-frontaliere": {
       "hash": "db644892c35750b68eb64d92c29d88495328fb58ed189be38b113f8c3c0f80fc",
-      "byteOffset": 6772224
+      "byteOffset": 6773792
     },
     "vivere-bregnano-lavorare-ticino-frontaliere": {
       "hash": "210cfc6f600c1cc145007a70bfdebe5d4d4cba72eb49f62a3064d57e492dcf16",
-      "byteOffset": 6726752
+      "byteOffset": 6728320
     },
     "bollettino-frontaliere-2026-09-22": {
       "hash": "3aa8420b309179c9921a9f02b7933e46545b924ffebc0e0f5f21a6501751e74b",
@@ -15754,7 +15754,7 @@
     },
     "vivere-brenna-lavorare-ticino": {
       "hash": "45dfc3358c89c0f2fed797ab87aea76ba0f47e662b429ca503695d7661ecd008",
-      "byteOffset": 6728320
+      "byteOffset": 6729888
     },
     "bollettino-frontaliere-2026-09-23": {
       "hash": "451fa093db067a862e61137f7916686b3f8af28ce980319d58f122ac29716f84",
@@ -15958,7 +15958,7 @@
     },
     "vpdd-ssp-contro-iva-avs": {
       "hash": "ebae61c66c2c4875c2e862ab0a917157f30fc915f1a5f94e062b09ff7b5a3653",
-      "byteOffset": 7092096
+      "byteOffset": 7093664
     },
     "m5s-vco-tavolo-frontalieri": {
       "hash": "5c15d19786de6b6313d9537cd9843f0215b2de4bc54296fdb3060fab4fba9683",
@@ -16070,7 +16070,7 @@
     },
     "vitalizio-claudio-zali-quesiti": {
       "hash": "c148c6603dbe9d5d215f9bb27a22756b2dbd7a3b73c82dcbdb19c94bd095b87f",
-      "byteOffset": 6659328
+      "byteOffset": 6660896
     },
     "como-rapina-gioielleria-arresti": {
       "hash": "e88aad7146d662b3c8637822c1d36888a2fc6bfc8d8cf5844638f9447620785f",
@@ -16198,7 +16198,7 @@
     },
     "vivere-sangiano-lavorare-ticino": {
       "hash": "803a61815cf3db9def50caa6ce7c612165b7d6fd7ccf2da89306c57c90eccb58",
-      "byteOffset": 6991744
+      "byteOffset": 6993312
     },
     "ticino-costi-mobilita-abitazione": {
       "hash": "f7b035787ccf5e503b304f67eaedd232441b45ee1267b355800c5871aedd3ccb",
@@ -16494,7 +16494,7 @@
     },
     "workshop-difesa-bullismo": {
       "hash": "c1fcdc315c766c733f929b8bc3db8a29c0f564387937e5e838b96d386ec73e0b",
-      "byteOffset": 7109344
+      "byteOffset": 7110912
     },
     "nuovo-teatro-mutuo-2026": {
       "hash": "797ba9e273fc441325513759e4f46dabff8a874ab3434d2852ba3e4f0cf2db6e",
@@ -16762,7 +16762,7 @@
     },
     "white-hash-sequestro-varese": {
       "hash": "5b0cfda34d65607e73b233434347f4714cc416103a59d35dedb9ec08750c0fea",
-      "byteOffset": 7104640
+      "byteOffset": 7106208
     },
     "varese-whp-programma-lombardia-2026": {
       "hash": "6fc70c8bb4313c1420827a99b292013c47093d0e31227ab33b63c663e39ce892",
@@ -17342,7 +17342,7 @@
     },
     "zaino-sospetto-chiasso": {
       "hash": "f69ce1f97933ba750ed60e6e4f9ada979e8cdc87da12a361fb45873a408454cf",
-      "byteOffset": 7112480
+      "byteOffset": 7114048
     },
     "aumento-iva-tredicesima-avs": {
       "hash": "c64f9470ad833478aa818f0dd6b6a43eeb4c3eb1aa797197342ce7ef58731bae",
@@ -17918,7 +17918,7 @@
     },
     "voto-iva-2028-pensione": {
       "hash": "b3a9bc7a2db339141e528065d69aba2d653ad1ce97311cb73ddc9949436125b3",
-      "byteOffset": 7088960
+      "byteOffset": 7090528
     },
     "questionario-frontalieri-ticino-condizioni-lavoro": {
       "hash": "8e88bb34f6d7a497289724dd7611f8060665b3bd5ccdf7421ea03d36b594e3e4",
@@ -17982,7 +17982,7 @@
     },
     "vivere-brunate-lavorare-ticino": {
       "hash": "14996d5f1d4b14beb224407bcf3d5f11c8210ee49ba0b10e17a75f02d77785cb",
-      "byteOffset": 6734592
+      "byteOffset": 6736160
     },
     "sindacati-aumenti-infermieri-ticino": {
       "hash": "0d0f00784ce6d52a8b8376341cc848cc20d170c2559d38fb20d0cef030afcda1",
@@ -18018,7 +18018,7 @@
     },
     "voto-cinque-temi-28-febbraio": {
       "hash": "6d35a9f7adfc28bccfee96e43fb404083f7b8e388ab021f3a255b9f62564a40a",
-      "byteOffset": 7085824
+      "byteOffset": 7087392
     },
     "castel-san-pietro-preventivo-2027": {
       "hash": "3316c580f68c6041244b9a7d3f7c09dbbca7e27f7536b156bdd55b0b87c42893",
@@ -18058,7 +18058,7 @@
     },
     "vivere-magreglio-lavorare-ticino": {
       "hash": "ba91d533ad03ec5e3ab9f612941b369c773cf7476a8c9f2eaca621079c133ffa",
-      "byteOffset": 6902368
+      "byteOffset": 6903936
     },
     "finanziamento-tredicesima-avs": {
       "hash": "300d33f5db82aec3734296376b85e3760da29110d94dc40f3cd78664e1f097f0",
@@ -18175,6 +18175,10 @@
     "ticino-deduzioni-figli-gennaio": {
       "hash": "8f9d0b9c05d889eafe9a9b84c50503b1d1ff8b6a00f7df4289d1ed1704a64e48",
       "byteOffset": 6050944
+    },
+    "visibilita-stipendi-fisco-2027": {
+      "hash": "94057a971099585d8b2f00b8f8bddf21bc33d7b191e59afa40de6a80da9babe3",
+      "byteOffset": 6654624
     }
   }
 }
