@@ -48280,7 +48280,7 @@ const RAW_ARTICLES_CHUNK_18: Article[] = [
  category: 'fiscale',
  date: '2026-10-24T19:06:53.140Z',
  updatedAt: '2026-10-31',
- image: '/images/blog/article-ricerca-cisl-frontalieri-2026.webp',
+ image: '/images/blog/article-cisl-ricerca-lavoratori-ritiene.webp',
  hasCalculator: true,
  articleType: 'news',
  authorSlug: 'marco-ferrari',
