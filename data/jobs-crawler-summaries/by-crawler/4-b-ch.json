@@ -1,0 +1,98 @@
+{
+  "key": "4-b-ch",
+  "label": "4B AG",
+  "generatedAt": "2026-12-07T21:38:55.213Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "4-b-ch",
+    "seedUrls": [
+      "https://jobs.4-b.ch/Fachspezialist-Payroll-mwd-40-im-Job-Sharing-de-j736.html"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://jobs.4-b.ch/Fachspezialist-Payroll-mwd-40-im-Job-Sharing-de-j736.html"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 3660,
+  "avgDurationMs": 3660,
+  "durationHistory": [
+    3660
+  ],
+  "newJobs": [
+    {
+      "id": "4-b-ch-888158835ed4",
+      "slug": "fachspezialist-payroll-m-w-d-40-im-job-sharing-hochdorf-luzern-4-b-ch-ch",
+      "company": "4B AG",
+      "companyKey": "4-b-ch",
+      "companyDomain": "jobs.4-b.ch",
+      "title": "Fachspezialist Payroll (m/w/d) 40% im Job Sharing",
+      "location": "Hochdorf, Luzern",
+      "canton": "LU",
+      "url": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
+      "source": "4B AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-07T21:38:38.272Z",
+      "addressLocality": "Hochdorf",
+      "addressRegion": "LU",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6280",
+      "streetAddress": "An der Ron 7",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-13",
+      "postedDate": "2026-11-13",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
+      "needsRetranslation": true,
+      "salaryMin": 27800,
+      "salaryMax": 42400,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-11T21:38:38.272Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-07T21:38:38.272Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+}
