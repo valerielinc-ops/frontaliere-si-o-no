@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kellerhals-carrard",
-  "assembledAt": "2026-12-06T21:42:11.466Z",
-  "runId": "47703493258",
+  "assembledAt": "2026-12-07T21:48:58.524Z",
+  "runId": "47922268792",
   "jobs": [
     {
       "id": "kellerhals-carrard-5bf9f9d50697",
@@ -34,7 +34,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2915925",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:42:05.304Z",
+      "crawledAt": "2026-12-07T21:48:53.772Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:42:05.304Z",
+      "validThrough": "2027-03-01T21:48:53.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2907511",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:42:04.549Z",
+      "crawledAt": "2026-12-07T21:48:53.257Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -160,7 +160,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:42:04.549Z",
+      "validThrough": "2027-02-24T21:48:53.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2868809",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:42:03.810Z",
+      "crawledAt": "2026-12-07T21:48:52.928Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -243,8 +243,80 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:42:03.810Z",
+      "validThrough": "2027-01-28T21:48:52.928Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kellerhals-carrard-f573d17283df",
+      "slug": "tax-compliance-officer-kellerhals-carrard-geneve",
+      "slugByLocale": {
+        "fr": "tax-compliance-officer-kellerhals-carrard-geneve",
+        "it": "tax-compliance-officer-kellerhals-carrard-geneve",
+        "en": "tax-compliance-officer-kellerhals-carrard-geneve",
+        "de": "tax-compliance-officer-kellerhals-carrard-geneve"
+      },
+      "company": "Kellerhals Carrard",
+      "companyKey": "kellerhals-carrard",
+      "companyDomain": "kellerhals-carrard.ch",
+      "title": "Tax compliance officer",
+      "titleByLocale": {
+        "fr": "Tax compliance officer",
+        "it": "Tax compliance officer",
+        "en": "Tax compliance officer",
+        "de": "Tax compliance officer"
+      },
+      "description": "## Ce que nous proposons\n\nOutre une ambiance de travail agréable dans un environnement dynamique et axé sur l'esprit d'équipe, nous offrons des conditions de travail attrayantes, des horaires de travail flexibles et des possibilités de formation continue, ainsi qu'une activité variée et indépendante pour des clients suisses et internationaux.\n\n## Vos tâches\n\n• Etablissement de déclarations fiscales ;\n\n• Etablissement de simulations fiscales\n\n• Calcul de provisions pour impôts ;\n\n• Préparation des recours ;\n\n• Suivi personnel des clients ;\n\n• Contacts avec les autorités fiscales.\n\n## Votre profil\n\n• Titulaire d'un diplôme d'une haute école spécialisée dans les domaines de la comptabilité, des finances, de la fiscalité ou du droit, d'un brevet d'agent(e) fiduciaire ou expert(e) fiduciaire diplômé(e) ;\n\n• Au moins un à trois ans d'expérience dans le domaine fiscal ;\n\n• Parfaite maîtrise de la langue française ;\n\n• Très bonne maîtrise de l’anglais ;\n\n• Bon esprit de synthèse, sens des responsabilités ;\n\n• Bonne gestion du stress inhérent à l’activité d’une Etude d’avocats et flexibilité ;\n\n• Gestion des priorités et des échéances ;\n\n• Capacité à travailler en équipe mais aussi de manière autonome dans la gestion des dossiers ;\n\n• Maîtrise des outils informatiques usuels, en particulier Excel (Suite Office, outils de conférence, messagerie, lecteur PDF, etc.)\n\n• Suisse ou permis de travail valable.\n\n## À propos de nous\n\nKellerhals Carrard est l’une des études d’avocats d’affaires les plus importantes de Suisse avec des bureaux à Bâle, Berne, Genève, Lausanne, Lugano, Sion et Zurich. Notre clientèle est constituée de personnes privées, d’entreprises et d’institutions, présents tant en Suisse qu’à l’étranger. Par son dynamisme et son esprit entrepreneurial, Kellerhals Carrard a connu une évolution sans comparaison au cours des dernières années.",
+      "descriptionByLocale": {
+        "fr": "## Ce que nous proposons\n\nOutre une ambiance de travail agréable dans un environnement dynamique et axé sur l'esprit d'équipe, nous offrons des conditions de travail attrayantes, des horaires de travail flexibles et des possibilités de formation continue, ainsi qu'une activité variée et indépendante pour des clients suisses et internationaux.\n\n## Vos tâches\n\n• Etablissement de déclarations fiscales ;\n\n• Etablissement de simulations fiscales\n\n• Calcul de provisions pour impôts ;\n\n• Préparation des recours ;\n\n• Suivi personnel des clients ;\n\n• Contacts avec les autorités fiscales.\n\n## Votre profil\n\n• Titulaire d'un diplôme d'une haute école spécialisée dans les domaines de la comptabilité, des finances, de la fiscalité ou du droit, d'un brevet d'agent(e) fiduciaire ou expert(e) fiduciaire diplômé(e) ;\n\n• Au moins un à trois ans d'expérience dans le domaine fiscal ;\n\n• Parfaite maîtrise de la langue française ;\n\n• Très bonne maîtrise de l’anglais ;\n\n• Bon esprit de synthèse, sens des responsabilités ;\n\n• Bonne gestion du stress inhérent à l’activité d’une Etude d’avocats et flexibilité ;\n\n• Gestion des priorités et des échéances ;\n\n• Capacité à travailler en équipe mais aussi de manière autonome dans la gestion des dossiers ;\n\n• Maîtrise des outils informatiques usuels, en particulier Excel (Suite Office, outils de conférence, messagerie, lecteur PDF, etc.)\n\n• Suisse ou permis de travail valable.\n\n## À propos de nous\n\nKellerhals Carrard est l’une des études d’avocats d’affaires les plus importantes de Suisse avec des bureaux à Bâle, Berne, Genève, Lausanne, Lugano, Sion et Zurich. Notre clientèle est constituée de personnes privées, d’entreprises et d’institutions, présents tant en Suisse qu’à l’étranger. Par son dynamisme et son esprit entrepreneurial, Kellerhals Carrard a connu une évolution sans comparaison au cours des dernières années.",
+        "it": "## Ce que nous proposons\n\nOutre une ambiance de travail agréable dans un environnement dynamique et axé sur l'esprit d'équipe, nous offrons des conditions de travail attrayantes, des horaires de travail flexibles et des possibilités de formation continue, ainsi qu'une activité variée et indépendante pour des clients suisses et internationaux.\n\n## Vos tâches\n\n• Etablissement de déclarations fiscales ;\n\n• Etablissement de simulations fiscales\n\n• Calcul de provisions pour impôts ;\n\n• Préparation des recours ;\n\n• Suivi personnel des clients ;\n\n• Contacts avec les autorités fiscales.\n\n## Votre profil\n\n• Titulaire d'un diplôme d'une haute école spécialisée dans les domaines de la comptabilité, des finances, de la fiscalité ou du droit, d'un brevet d'agent(e) fiduciaire ou expert(e) fiduciaire diplômé(e) ;\n\n• Au moins un à trois ans d'expérience dans le domaine fiscal ;\n\n• Parfaite maîtrise de la langue française ;\n\n• Très bonne maîtrise de l’anglais ;\n\n• Bon esprit de synthèse, sens des responsabilités ;\n\n• Bonne gestion du stress inhérent à l’activité d’une Etude d’avocats et flexibilité ;\n\n• Gestion des priorités et des échéances ;\n\n• Capacité à travailler en équipe mais aussi de manière autonome dans la gestion des dossiers ;\n\n• Maîtrise des outils informatiques usuels, en particulier Excel (Suite Office, outils de conférence, messagerie, lecteur PDF, etc.)\n\n• Suisse ou permis de travail valable.\n\n## À propos de nous\n\nKellerhals Carrard est l’une des études d’avocats d’affaires les plus importantes de Suisse avec des bureaux à Bâle, Berne, Genève, Lausanne, Lugano, Sion et Zurich. Notre clientèle est constituée de personnes privées, d’entreprises et d’institutions, présents tant en Suisse qu’à l’étranger. Par son dynamisme et son esprit entrepreneurial, Kellerhals Carrard a connu une évolution sans comparaison au cours des dernières années.",
+        "en": "## Ce que nous proposons\n\nOutre une ambiance de travail agréable dans un environnement dynamique et axé sur l'esprit d'équipe, nous offrons des conditions de travail attrayantes, des horaires de travail flexibles et des possibilités de formation continue, ainsi qu'une activité variée et indépendante pour des clients suisses et internationaux.\n\n## Vos tâches\n\n• Etablissement de déclarations fiscales ;\n\n• Etablissement de simulations fiscales\n\n• Calcul de provisions pour impôts ;\n\n• Préparation des recours ;\n\n• Suivi personnel des clients ;\n\n• Contacts avec les autorités fiscales.\n\n## Votre profil\n\n• Titulaire d'un diplôme d'une haute école spécialisée dans les domaines de la comptabilité, des finances, de la fiscalité ou du droit, d'un brevet d'agent(e) fiduciaire ou expert(e) fiduciaire diplômé(e) ;\n\n• Au moins un à trois ans d'expérience dans le domaine fiscal ;\n\n• Parfaite maîtrise de la langue française ;\n\n• Très bonne maîtrise de l’anglais ;\n\n• Bon esprit de synthèse, sens des responsabilités ;\n\n• Bonne gestion du stress inhérent à l’activité d’une Etude d’avocats et flexibilité ;\n\n• Gestion des priorités et des échéances ;\n\n• Capacité à travailler en équipe mais aussi de manière autonome dans la gestion des dossiers ;\n\n• Maîtrise des outils informatiques usuels, en particulier Excel (Suite Office, outils de conférence, messagerie, lecteur PDF, etc.)\n\n• Suisse ou permis de travail valable.\n\n## À propos de nous\n\nKellerhals Carrard est l’une des études d’avocats d’affaires les plus importantes de Suisse avec des bureaux à Bâle, Berne, Genève, Lausanne, Lugano, Sion et Zurich. Notre clientèle est constituée de personnes privées, d’entreprises et d’institutions, présents tant en Suisse qu’à l’étranger. Par son dynamisme et son esprit entrepreneurial, Kellerhals Carrard a connu une évolution sans comparaison au cours des dernières années.",
+        "de": "## Ce que nous proposons\n\nOutre une ambiance de travail agréable dans un environnement dynamique et axé sur l'esprit d'équipe, nous offrons des conditions de travail attrayantes, des horaires de travail flexibles et des possibilités de formation continue, ainsi qu'une activité variée et indépendante pour des clients suisses et internationaux.\n\n## Vos tâches\n\n• Etablissement de déclarations fiscales ;\n\n• Etablissement de simulations fiscales\n\n• Calcul de provisions pour impôts ;\n\n• Préparation des recours ;\n\n• Suivi personnel des clients ;\n\n• Contacts avec les autorités fiscales.\n\n## Votre profil\n\n• Titulaire d'un diplôme d'une haute école spécialisée dans les domaines de la comptabilité, des finances, de la fiscalité ou du droit, d'un brevet d'agent(e) fiduciaire ou expert(e) fiduciaire diplômé(e) ;\n\n• Au moins un à trois ans d'expérience dans le domaine fiscal ;\n\n• Parfaite maîtrise de la langue française ;\n\n• Très bonne maîtrise de l’anglais ;\n\n• Bon esprit de synthèse, sens des responsabilités ;\n\n• Bonne gestion du stress inhérent à l’activité d’une Etude d’avocats et flexibilité ;\n\n• Gestion des priorités et des échéances ;\n\n• Capacité à travailler en équipe mais aussi de manière autonome dans la gestion des dossiers ;\n\n• Maîtrise des outils informatiques usuels, en particulier Excel (Suite Office, outils de conférence, messagerie, lecteur PDF, etc.)\n\n• Suisse ou permis de travail valable.\n\n## À propos de nous\n\nKellerhals Carrard est l’une des études d’avocats d’affaires les plus importantes de Suisse avec des bureaux à Bâle, Berne, Genève, Lausanne, Lugano, Sion et Zurich. Notre clientèle est constituée de personnes privées, d’entreprises et d’institutions, présents tant en Suisse qu’à l’étranger. Par son dynamisme et son esprit entrepreneurial, Kellerhals Carrard a connu une évolution sans comparaison au cours des dernières années."
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://kellerhals-carrard.jobs.personio.com/job/2867737",
+      "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-07T21:48:52.719Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "category": "Legale",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Legale",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07",
+      "postedDate": "2026-12-07",
+      "postingDateSource": "reported",
+      "applyUrl": "https://kellerhals-carrard.jobs.personio.com/job/2867737",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 69000,
+      "salaryMax": 118000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 118000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Genève",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-07T21:48:52.719Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-29T21:54:24.236Z"
     },
     {
       "id": "kellerhals-carrard-75df663941cf",
@@ -277,7 +349,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2807915",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:42:03.414Z",
+      "crawledAt": "2026-12-07T21:48:52.440Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -296,6 +368,7 @@
       "applyUrl": "https://kellerhals-carrard.jobs.personio.com/job/2807915",
       "requirements": [],
       "requirementsByLocale": {},
+      "needsRetranslation": true,
       "previousSlugs": [
         "research-assistant-research-assistant-50-kellerhals-carrard-basel",
         "assistant-de-recherche-assistant-de-recherche-50-kellerhals-carrard-basel",
@@ -326,7 +399,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:03.414Z",
+      "validThrough": "2027-01-06T21:48:52.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -360,7 +433,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2626236",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:42:02.973Z",
+      "crawledAt": "2026-12-07T21:48:52.210Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -395,7 +468,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:02.973Z",
+      "validThrough": "2027-01-06T21:48:52.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -429,7 +502,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2437629",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:42:02.566Z",
+      "crawledAt": "2026-12-07T21:48:51.930Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -494,7 +567,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:02.566Z",
+      "validThrough": "2027-01-06T21:48:51.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +601,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2397991",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:42:02.183Z",
+      "crawledAt": "2026-12-07T21:48:51.405Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -571,7 +644,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:02.183Z",
+      "validThrough": "2027-01-06T21:48:51.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -605,7 +678,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2331466",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:42:01.491Z",
+      "crawledAt": "2026-12-07T21:48:50.898Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -648,7 +721,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:01.491Z",
+      "validThrough": "2027-01-06T21:48:50.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -682,7 +755,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2303862",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:42:01.077Z",
+      "crawledAt": "2026-12-07T21:48:50.421Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -725,7 +798,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:01.077Z",
+      "validThrough": "2027-01-06T21:48:50.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -759,7 +832,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2303637",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:42:00.855Z",
+      "crawledAt": "2026-12-07T21:48:49.898Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -809,7 +882,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:00.855Z",
+      "validThrough": "2027-01-06T21:48:49.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -843,7 +916,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2301974",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:42:00.584Z",
+      "crawledAt": "2026-12-07T21:48:49.581Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -897,7 +970,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:42:00.584Z",
+      "validThrough": "2027-01-06T21:48:49.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -931,7 +1004,7 @@
       "url": "https://kellerhals-carrard.jobs.personio.com/job/2293818",
       "source": "Kellerhals Carrard Dedicated Parser (Personio JSON)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:41:59.825Z",
+      "crawledAt": "2026-12-07T21:48:49.351Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -974,7 +1047,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:41:59.825Z",
+      "validThrough": "2027-01-06T21:48:49.351Z",
       "validThroughSource": "last-observed-window"
     }
   ]
