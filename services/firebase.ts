@@ -73,7 +73,7 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  JOBGATE_EXPERIMENT_ENABLED: 'false',
  JOBGATE_EXPERIMENT_ARMS: '{"control":100}',
  JOBGATE_EXPERIMENT_FORCE: '',
- // The promoted tinted treatment is the safe visual default even when v6 is
+ // The promoted tinted treatment is the safe visual default even when v7 is
  // disabled or public config fails. Enrollment stays off until explicitly enabled.
  JOBGATE_V5_EXPERIMENT_ENABLED: 'false',
  JOBGATE_V5_EXPERIMENT_ARMS: '{"spotlight":100}',
@@ -82,6 +82,10 @@ const REMOTE_CONFIG_DEFAULTS: Record<string, string> = {
  JOBGATE_V6_EXPERIMENT_ENABLED: 'false',
  JOBGATE_V6_EXPERIMENT_ARMS: '{"control":100}',
  JOBGATE_V6_EXPERIMENT_FORCE: '',
+ // v7 varies only the viewers activity popup; control keeps it visible.
+ JOBGATE_V7_EXPERIMENT_ENABLED: 'false',
+ JOBGATE_V7_EXPERIMENT_ARMS: '{"control":100}',
+ JOBGATE_V7_EXPERIMENT_FORCE: '',
  // The custom promotional overlay is retired. Retain its legacy Remote Config
  // key as a disabled compatibility default; inline house ads and Google's
  // native Funding Choices recovery remain active.
@@ -178,6 +182,7 @@ const OPTIONAL_EMPTY_CONFIG_KEYS = new Set([
  'JOBGATE_EXPERIMENT_FORCE',
  'JOBGATE_V5_EXPERIMENT_FORCE',
  'JOBGATE_V6_EXPERIMENT_FORCE',
+ 'JOBGATE_V7_EXPERIMENT_FORCE',
 ]);
 
 const FIREBASE_RUNTIME_LOGS = import.meta.env.MODE !== 'test';

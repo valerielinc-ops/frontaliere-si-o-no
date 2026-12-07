@@ -330,7 +330,14 @@ describe('E oracle: public company identity and hydrated CTA', () => {
       await act(async () => {
         fireEvent.click(accept);
       });
-      await waitFor(() => expect(document.querySelector('#signup-prompt-email-follow')).not.toBeNull());
+      // SignupPromptModal is intentionally lazy and imports the registration
+      // boundary. Under the full parallel suite, its first chunk can exceed
+      // Testing Library's 1s default; the separate positive-chain oracle uses
+      // the same 2.5s allowance for this public interaction.
+      await waitFor(
+        () => expect(document.querySelector('#signup-prompt-email-follow')).not.toBeNull(),
+        { timeout: 2_500 },
+      );
       check('E-POS-03-popup-accept-does-not-write-alert', subscribe.mock.calls.length, 0, errors);
       check('E-POS-03-popup-accept-opens-capture',
         document.querySelector('#signup-prompt-email-follow') !== null,

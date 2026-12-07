@@ -643,7 +643,7 @@ export function metricBlock(x, n) {
  * @param {object} input
  * @param {string[]} input.arms bracci noti (control incluso)
  * @param {string} [input.control='control']
- * @param {Record<string,{gateView:number, authSuccess:number, assigned?:number, gaSubscribe?:number}>} input.ga
+ * @param {Record<string,{gateView:number, authSuccess:number, assigned?:number, gaSubscribe?:number, popupViewers?:number}>} input.ga
  * @param {Record<string,{newSubscribers:number, confirmed:number, matured:number, confirmedWithin72hMatured:number, active:number}>} input.subs
  * @param {Record<string,number>|null} [input.weights]
  * @param {number} [input.relativeMde=0.2] effetto minimo rilevabile relativo
@@ -673,6 +673,7 @@ export function buildExperimentReadout({
       gateView,
       authSuccess: g.authSuccess || 0,
       gaSubscribe: g.gaSubscribe || 0,
+      popupViewers: g.popupViewers || 0,
       newSubscribers,
       confirmed: s.confirmed || 0,
       matured: s.matured || 0,
@@ -851,7 +852,14 @@ export function renderExcludedTraffic(excluded, { arms = null } = {}) {
 }
 
 /** Markdown in italiano del readout di un esperimento. */
-export function renderExperimentMarkdown(readout, { experimentId, since, until, notes = [], excluded = null }) {
+export function renderExperimentMarkdown(readout, {
+  experimentId,
+  since,
+  until,
+  notes = [],
+  excluded = null,
+  includePopupViewers = false,
+}) {
   const L = [];
   L.push(`# Readout esperimento \`${experimentId}\``);
   L.push('');
@@ -863,11 +871,12 @@ export function renderExperimentMarkdown(readout, { experimentId, since, until, 
   }
   L.push('## Metriche per braccio');
   L.push('');
-  L.push('| Braccio | Assegnati | Gate view (persone) | Auth success | Nuovi iscritti | CR primaria [IC95 Wilson] | Auth/gate [IC95] | Confermati | Conferma entro 72h (maturi) | Attivi |');
-  L.push('|---|---:|---:|---:|---:|---|---|---:|---|---:|');
+  const popupHeader = includePopupViewers ? ' Persone con popup visto |' : '';
+  L.push(`| Braccio | Assegnati | Gate view (persone) | Auth success | Nuovi iscritti | CR primaria [IC95 Wilson] | Auth/gate [IC95] | Confermati | Conferma entro 72h (maturi) | Attivi |${popupHeader}`);
+  L.push(`|---|---:|---:|---:|---:|---|---|---:|---|---:|${includePopupViewers ? '---:|' : ''}`);
   for (const arm of readout.arms) {
     const a = readout.perArm[arm];
-    L.push(`| \`${arm}\` | ${fmtInt(a.assigned)} | ${fmtInt(a.gateView)} | ${fmtInt(a.authSuccess)} | ${fmtInt(a.newSubscribers)} | ${fmtRateCi(a.primary)} | ${fmtRateCi(a.authRate)} | ${fmtInt(a.confirmed)} (${fmtPct(a.confirmRate.rate, 1)}) | ${fmtInt(a.confirmedWithin72hMatured)}/${fmtInt(a.matured)} (${fmtPct(a.confirm72hRate.rate, 1)}) | ${fmtInt(a.active)} |`);
+    L.push(`| \`${arm}\` | ${fmtInt(a.assigned)} | ${fmtInt(a.gateView)} | ${fmtInt(a.authSuccess)} | ${fmtInt(a.newSubscribers)} | ${fmtRateCi(a.primary)} | ${fmtRateCi(a.authRate)} | ${fmtInt(a.confirmed)} (${fmtPct(a.confirmRate.rate, 1)}) | ${fmtInt(a.confirmedWithin72hMatured)}/${fmtInt(a.matured)} (${fmtPct(a.confirm72hRate.rate, 1)}) | ${fmtInt(a.active)} |${includePopupViewers ? ` ${fmtInt(a.popupViewers)} |` : ''}`);
   }
   const overflow = readout.arms.filter((arm) => readout.perArm[arm].primary.overflow);
   if (overflow.length) {

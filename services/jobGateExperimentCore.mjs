@@ -1,6 +1,6 @@
 /**
- * jobgate — multi-arm A/B test on the job-detail auth gate (round 6,
- * `jobgate-v6`: tinted control plus three visual challengers; round history in
+ * jobgate — A/B test on the job-detail auth gate (round 7,
+ * `jobgate-v7`: current popup-on control vs the same gate without the viewers popup; round history in
  * docs/AUTHGATE-HEADLINE-EXPERIMENT.md).
  *
  * Pure, dependency-free core shared by the SPA (services/jobGateExperiment.ts,
@@ -9,10 +9,10 @@
  * are parsed by exactly the code the browser runs.
  *
  * Contract (shared with the readout, scripts/analytics/job-gate-experiment-readout.mjs):
- *   - experiment_id `jobgate-v6`;
- *   - Remote Config strings JOBGATE_V6_EXPERIMENT_ENABLED / _ARMS / _FORCE;
- *   - ENABLED other than `true` → nobody is enrolled; promoted tinted control stays
- *     the visual default;
+ *   - experiment_id `jobgate-v7`;
+ *   - Remote Config strings JOBGATE_V7_EXPERIMENT_ENABLED / _ARMS / _FORCE;
+ *   - ENABLED other than `true` → nobody is enrolled; the current popup-on
+ *     control stays the product default;
  *   - ARMS = JSON object of non-negative integer weights over the known arms;
  *     anything invalid falls back to `{"control":100}`;
  *   - FORCE = a known arm forces it for every visitor (QA/promotion), only
@@ -25,27 +25,28 @@
  * The id salts the visitor hash, so a new round reshuffles every visitor
  * instead of inheriting the previous round's buckets.
  */
-export const JOBGATE_EXPERIMENT_ID = 'jobgate-v6';
+export const JOBGATE_EXPERIMENT_ID = 'jobgate-v7';
 
 export const JOBGATE_RC_KEYS = Object.freeze({
-  enabled: 'JOBGATE_V6_EXPERIMENT_ENABLED',
-  arms: 'JOBGATE_V6_EXPERIMENT_ARMS',
-  force: 'JOBGATE_V6_EXPERIMENT_FORCE',
+  enabled: 'JOBGATE_V7_EXPERIMENT_ENABLED',
+  arms: 'JOBGATE_V7_EXPERIMENT_ARMS',
+  force: 'JOBGATE_V7_EXPERIMENT_FORCE',
 });
 
 /** v4 clients can remain cached after deploy; keep their existing pin. */
 export const JOBGATE_LEGACY_FORCE_KEY = 'JOBGATE_EXPERIMENT_FORCE';
+/** v6 clients can remain cached after deploy; pin them to the tinted control. */
+export const JOBGATE_PREVIOUS_FORCE_KEY = 'JOBGATE_V6_EXPERIMENT_FORCE';
 /** v5 clients can remain cached after deploy; pin them to the promoted tinted arm. */
-export const JOBGATE_PREVIOUS_FORCE_KEY = 'JOBGATE_V5_EXPERIMENT_FORCE';
+export const JOBGATE_PREVIOUS_LEGACY_FORCE_KEY = 'JOBGATE_V5_EXPERIMENT_FORCE';
 /** Server-only launch metadata; intentionally not exposed by getPublicConfig. */
-export const JOBGATE_STARTED_AT_KEY = 'JOBGATE_V6_EXPERIMENT_STARTED_AT';
+export const JOBGATE_STARTED_AT_KEY = 'JOBGATE_V7_EXPERIMENT_STARTED_AT';
 
 /**
- * Canonical arm order. Bucketing walks the weights in THIS order, never in the
- * JSON key order, so re-ordering keys in Remote Config cannot reshuffle
- * visitors between arms.
+ * Control keeps the current viewers popup. The only challenger removes that
+ * popup; both arms render the same tinted gate.
  */
-export const JOBGATE_ARMS = Object.freeze(['control', 'navy_companion', 'tinted_frame', 'dossier']);
+export const JOBGATE_ARMS = Object.freeze(['control', 'popup_off']);
 
 export const JOBGATE_DEFAULT_WEIGHTS = Object.freeze({ control: 100 });
 export const JOBGATE_DEFAULT_ARMS_JSON = '{"control":100}';
@@ -53,7 +54,7 @@ export const JOBGATE_DEFAULT_ARMS_JSON = '{"control":100}';
 /** Upper bound per weight: large enough for basis points, small enough to catch typos. */
 const MAX_WEIGHT = 10000;
 
-/** @param {unknown} value @returns {value is 'control'|'navy_companion'|'tinted_frame'|'dossier'} */
+/** @param {unknown} value @returns {value is 'control'|'popup_off'} */
 export function isJobGateArm(value) {
   return typeof value === 'string' && JOBGATE_ARMS.includes(value);
 }

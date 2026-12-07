@@ -2349,7 +2349,7 @@ function getOgLocale(): string {
  * Now uses locale-specific paths from the i18n router
  * instead of ?lang= query parameters.
  */
-function updateHreflangTags(
+export function updateHreflangTags(
  route: import('./router').AppRoute,
  querySuffix = '',
  pathResolver?: (locale: Locale) => string,

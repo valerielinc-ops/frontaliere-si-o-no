@@ -8,10 +8,10 @@
  * and React hook live in hooks/useJobGateExperiment.ts; the per-arm classes
  * JobBoard renders live in components/community/jobGateSkin.ts.
  *
- * Round 6 (`jobgate-v6`) compares the promoted tinted gate with three visual
- * treatments; copy, order, controls, consent and dimensions stay fixed.
- * When the experiment is off or cannot assign a visitor, `control` remains
- * the safe product default (round history:
+ * Round 7 (`jobgate-v7`) compares the current gate with its viewers popup
+ * against the identical gate without that popup. When the experiment is off
+ * or cannot assign a visitor, `control` keeps the current popup-on experience
+ * (round history:
  * docs/AUTHGATE-HEADLINE-EXPERIMENT.md).
  */
 
@@ -21,6 +21,7 @@ import {
   JOBGATE_EXPERIMENT_ID,
   JOBGATE_LEGACY_FORCE_KEY,
   JOBGATE_PREVIOUS_FORCE_KEY,
+  JOBGATE_PREVIOUS_LEGACY_FORCE_KEY,
   JOBGATE_RC_KEYS,
   JOBGATE_STARTED_AT_KEY,
   isJobGateNewsletterCta,
@@ -38,6 +39,7 @@ export {
   JOBGATE_EXPERIMENT_ID,
   JOBGATE_LEGACY_FORCE_KEY,
   JOBGATE_PREVIOUS_FORCE_KEY,
+  JOBGATE_PREVIOUS_LEGACY_FORCE_KEY,
   JOBGATE_RC_KEYS,
   JOBGATE_STARTED_AT_KEY,
   isJobGateNewsletterCta,
@@ -47,14 +49,14 @@ export {
   validateJobGateWeights,
 };
 
-export type JobGateArm = 'control' | 'navy_companion' | 'tinted_frame' | 'dossier';
+export type JobGateArm = 'control' | 'popup_off';
 
 export interface JobGateAssignment {
   /** False until Remote Config answered (or the load timed out). */
   ready: boolean;
   /** True only when the visitor counts for the experiment and events carry its tags. */
   enrolled: boolean;
-  /** Always `control` when not enrolled, the promoted tinted product default. */
+  /** Always `control` when not enrolled; this keeps the existing popup visible. */
   arm: JobGateArm;
 }
 
@@ -87,7 +89,7 @@ export function getJobGateTelemetryParams(): { experiment_id: string; variant: J
     : null;
 }
 
-/** `newsletter_subscribers.variant` for the enrolled visitor (`jobgate-v6:<arm>`), else null. */
+/** `newsletter_subscribers.variant` for the enrolled visitor (`jobgate-v7:<arm>`), else null. */
 export function getJobGateSubscriberVariant(assignment: JobGateAssignment | null = activeAssignment): string | null {
   return assignment && assignment.enrolled ? jobGateSubscriberVariant(assignment.arm) : null;
 }

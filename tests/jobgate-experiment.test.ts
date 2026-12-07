@@ -8,6 +8,7 @@ import {
   JOBGATE_EXPERIMENT_ID,
   JOBGATE_LEGACY_FORCE_KEY,
   JOBGATE_PREVIOUS_FORCE_KEY,
+  JOBGATE_PREVIOUS_LEGACY_FORCE_KEY,
   JOBGATE_RC_KEYS,
   JOBGATE_STARTED_AT_KEY,
   getJobGateSubscriberVariant,
@@ -39,15 +40,16 @@ function shareByArm(ids: string[], weights: Record<string, number>): Record<stri
 
 describe('jobgate contract constants', () => {
   it('uses the experiment id and the three Remote Config keys agreed with the readout', () => {
-    expect(JOBGATE_EXPERIMENT_ID).toBe('jobgate-v6');
+    expect(JOBGATE_EXPERIMENT_ID).toBe('jobgate-v7');
     expect(JOBGATE_RC_KEYS).toEqual({
-      enabled: 'JOBGATE_V6_EXPERIMENT_ENABLED',
-      arms: 'JOBGATE_V6_EXPERIMENT_ARMS',
-      force: 'JOBGATE_V6_EXPERIMENT_FORCE',
+      enabled: 'JOBGATE_V7_EXPERIMENT_ENABLED',
+      arms: 'JOBGATE_V7_EXPERIMENT_ARMS',
+      force: 'JOBGATE_V7_EXPERIMENT_FORCE',
     });
     expect(JOBGATE_LEGACY_FORCE_KEY).toBe('JOBGATE_EXPERIMENT_FORCE');
-    expect(JOBGATE_PREVIOUS_FORCE_KEY).toBe('JOBGATE_V5_EXPERIMENT_FORCE');
-    expect(JOBGATE_STARTED_AT_KEY).toBe('JOBGATE_V6_EXPERIMENT_STARTED_AT');
+    expect(JOBGATE_PREVIOUS_FORCE_KEY).toBe('JOBGATE_V6_EXPERIMENT_FORCE');
+    expect(JOBGATE_PREVIOUS_LEGACY_FORCE_KEY).toBe('JOBGATE_V5_EXPERIMENT_FORCE');
+    expect(JOBGATE_STARTED_AT_KEY).toBe('JOBGATE_V7_EXPERIMENT_STARTED_AT');
     expect(JOBGATE_ARMS[0]).toBe('control');
     expect(JOBGATE_DEFAULT_ARMS_JSON).toBe('{"control":100}');
   });
@@ -59,9 +61,9 @@ describe('jobgate contract constants', () => {
   it('ships safe browser defaults: disabled, all control, nothing forced', () => {
     const src = read('services/firebase.ts');
     const defaults = src.slice(src.indexOf('const REMOTE_CONFIG_DEFAULTS'), src.indexOf('};', src.indexOf('const REMOTE_CONFIG_DEFAULTS')));
-    expect(defaults).toContain("JOBGATE_V6_EXPERIMENT_ENABLED: 'false',");
-    expect(defaults).toContain(`JOBGATE_V6_EXPERIMENT_ARMS: '{"control":100}',`);
-    expect(defaults).toContain("JOBGATE_V6_EXPERIMENT_FORCE: '',");
+    expect(defaults).toContain("JOBGATE_V7_EXPERIMENT_ENABLED: 'false',");
+    expect(defaults).toContain(`JOBGATE_V7_EXPERIMENT_ARMS: '{"control":100}',`);
+    expect(defaults).toContain("JOBGATE_V7_EXPERIMENT_FORCE: '',");
     expect(defaults).toContain("JOBGATE_EXPERIMENT_FORCE: '',");
     expect(PUBLIC_CONFIG_KEYS).not.toContain(JOBGATE_STARTED_AT_KEY);
   });
@@ -69,13 +71,13 @@ describe('jobgate contract constants', () => {
   it('treats an omitted empty force key as the intentional no-override state', () => {
     const src = read('services/firebase.ts');
     expect(src).toContain("const OPTIONAL_EMPTY_CONFIG_KEYS = new Set([");
-    expect(src).toContain("'JOBGATE_V6_EXPERIMENT_FORCE',");
+    expect(src).toContain("'JOBGATE_V7_EXPERIMENT_FORCE',");
     expect(src).toContain('if (OPTIONAL_EMPTY_CONFIG_KEYS.has(key)) return \'\';');
   });
 });
 
 describe('deterministic assignment', () => {
-  const weights = { control: 25, navy_companion: 25, tinted_frame: 25, dossier: 25 };
+  const weights = { control: 50, popup_off: 50 };
 
   it('gives the same visitor the same arm every time', () => {
     for (const id of syntheticIds(200)) {
@@ -84,29 +86,27 @@ describe('deterministic assignment', () => {
   });
 
   it('does not depend on the key order of the weights JSON', () => {
-    const reordered = { dossier: 25, tinted_frame: 25, navy_companion: 25, control: 25 };
+    const reordered = { popup_off: 50, control: 50 };
     for (const id of syntheticIds(500)) expect(pickJobGateArm(id, reordered)).toBe(pickJobGateArm(id, weights));
   });
 
   it('salts the hash with the experiment id (independent of other splits)', () => {
     const ids = syntheticIds(2000);
-    const same = ids.filter((id) => pickJobGateArm(id, weights, 'jobgate-v6') === pickJobGateArm(id, weights, 'other-exp')).length;
-    // Independent 4-way splits agree ~25% of the time, not ~100%.
-    expect(same / ids.length).toBeGreaterThan(0.2);
-    expect(same / ids.length).toBeLessThan(0.3);
+    const same = ids.filter((id) => pickJobGateArm(id, weights, 'jobgate-v7') === pickJobGateArm(id, weights, 'other-exp')).length;
+    // Independent 2-way splits agree ~50% of the time, not ~100%.
+    expect(same / ids.length).toBeGreaterThan(0.45);
+    expect(same / ids.length).toBeLessThan(0.55);
   });
 
-  it('splits 10k synthetic visitors within ±2pp of 25/25/25/25', () => {
+  it('splits 10k synthetic visitors within ±2pp of 50/50', () => {
     const share = shareByArm(syntheticIds(10000), weights);
-    for (const arm of JOBGATE_ARMS) expect(Math.abs((share[arm] ?? 0) - 0.25)).toBeLessThan(0.02);
+    for (const arm of JOBGATE_ARMS) expect(Math.abs((share[arm] ?? 0) - 0.5)).toBeLessThan(0.02);
   });
 
-  it('splits 10k synthetic visitors within ±2pp of uneven weights 50/30/20/0', () => {
-    const share = shareByArm(syntheticIds(10000), { control: 50, navy_companion: 30, tinted_frame: 20, dossier: 0 });
-    expect(Math.abs(share.control - 0.5)).toBeLessThan(0.02);
-    expect(Math.abs(share.navy_companion - 0.3)).toBeLessThan(0.02);
-    expect(Math.abs(share.tinted_frame - 0.2)).toBeLessThan(0.02);
-    expect(share.dossier ?? 0).toBe(0);
+  it('splits 10k synthetic visitors within ±2pp of uneven weights 70/30', () => {
+    const share = shareByArm(syntheticIds(10000), { control: 70, popup_off: 30 });
+    expect(Math.abs(share.control - 0.7)).toBeLessThan(0.02);
+    expect(Math.abs(share.popup_off - 0.3)).toBeLessThan(0.02);
   });
 
   it('also stays within ±2pp on uuid-shaped ids (the production id format)', () => {
@@ -115,7 +115,7 @@ describe('deterministic assignment', () => {
       return `anon-${hex}-${hex.slice(0, 4)}-4${hex.slice(1, 4)}-a${hex.slice(2, 5)}-${hex}${hex.slice(0, 4)}`;
     });
     const share = shareByArm(ids, weights);
-    for (const arm of JOBGATE_ARMS) expect(Math.abs((share[arm] ?? 0) - 0.25)).toBeLessThan(0.02);
+    for (const arm of JOBGATE_ARMS) expect(Math.abs((share[arm] ?? 0) - 0.5)).toBeLessThan(0.02);
   });
 });
 
@@ -126,11 +126,11 @@ describe('weights parsing', () => {
     ['an array', '[25,25]'],
     ['null', 'null'],
     ['a number', '100'],
-    ['a negative weight', '{"control":50,"navy_companion":-5}'],
-    ['a fractional weight', '{"control":50.5,"navy_companion":49.5}'],
-    ['a string weight', '{"control":"50","navy_companion":50}'],
+    ['a negative weight', '{"control":50,"popup_off":-5}'],
+    ['a fractional weight', '{"control":50.5,"popup_off":49.5}'],
+    ['a string weight', '{"control":"50","popup_off":50}'],
     ['an unknown arm', '{"control":50,"apply_now":50}'],
-    ['all zero', '{"control":0,"navy_companion":0}'],
+    ['all zero', '{"control":0,"popup_off":0}'],
     ['an absurd weight', '{"control":1000000}'],
   ])('falls back to the promoted tinted control on %s', (_label, raw) => {
     const result = validateJobGateWeights(raw);
@@ -140,14 +140,14 @@ describe('weights parsing', () => {
   });
 
   it('accepts a valid weights object', () => {
-    expect(validateJobGateWeights('{"control":25,"navy_companion":25,"tinted_frame":25,"dossier":25}')).toEqual({
+    expect(validateJobGateWeights('{"control":50,"popup_off":50}')).toEqual({
       valid: true,
       problems: [],
-      weights: { control: 25, navy_companion: 25, tinted_frame: 25, dossier: 25 },
+      weights: { control: 50, popup_off: 50 },
     });
   });
 
-  it('puts every visitor in the promoted tinted control when weights are invalid but v6 is on', () => {
+  it('puts every visitor in the promoted tinted control when weights are invalid but v7 is on', () => {
     for (const id of syntheticIds(300)) {
       expect(resolveJobGateAssignment({ enabled: 'true', arms: '{"nope":1}', force: '', visitorId: id })).toEqual({
         ready: true,
@@ -159,7 +159,7 @@ describe('weights parsing', () => {
 });
 
 describe('kill switch, force and fallbacks', () => {
-  const arms = '{"control":25,"navy_companion":25,"tinted_frame":25,"dossier":25}';
+  const arms = '{"control":50,"popup_off":50}';
 
   it.each(['false', '', 'FALSE', '0', 'yes', undefined])('keeps everybody out when ENABLED=%s', (enabled) => {
     for (const id of syntheticIds(100)) {
@@ -177,18 +177,18 @@ describe('kill switch, force and fallbacks', () => {
 
   it('forces a valid arm for every visitor, even without a visitor id', () => {
     for (const id of [...syntheticIds(100), null, '']) {
-      expect(resolveJobGateAssignment({ enabled: 'true', arms, force: ' Navy_Companion ', visitorId: id })).toEqual({
+      expect(resolveJobGateAssignment({ enabled: 'true', arms, force: ' Popup_Off ', visitorId: id })).toEqual({
         ready: true,
         enrolled: true,
-        arm: 'navy_companion',
+        arm: 'popup_off',
       });
     }
   });
 
   it('ignores an invalid force and falls back to the weighted split', () => {
     const ids = syntheticIds(400);
-    const arms4 = new Set(ids.map((id) => resolveJobGateAssignment({ enabled: 'true', arms, force: 'apply_now', visitorId: id }).arm));
-    expect(arms4).toEqual(new Set<string>(JOBGATE_ARMS));
+    const arms2 = new Set(ids.map((id) => resolveJobGateAssignment({ enabled: 'true', arms, force: 'apply_now', visitorId: id }).arm));
+    expect(arms2).toEqual(new Set<string>(JOBGATE_ARMS));
   });
 
   it('leaves a visitor without a stable id out of the experiment', () => {
@@ -215,14 +215,14 @@ describe('telemetry and subscriber tags', () => {
   });
 
   it('tags the gate subscribe event and the subscriber document for an enrolled visitor', () => {
-    setActiveJobGateAssignment({ ready: true, enrolled: true, arm: 'navy_companion' });
-    expect(getJobGateTelemetryParams()).toEqual({ experiment_id: 'jobgate-v6', variant: 'navy_companion' });
-    expect(getJobGateSubscriberVariant()).toBe('jobgate-v6:navy_companion');
-    expect(jobGateNewsletterTags('job_board_email_unlock')).toEqual({ experiment_id: 'jobgate-v6', variant: 'navy_companion' });
+    setActiveJobGateAssignment({ ready: true, enrolled: true, arm: 'popup_off' });
+    expect(getJobGateTelemetryParams()).toEqual({ experiment_id: 'jobgate-v7', variant: 'popup_off' });
+    expect(getJobGateSubscriberVariant()).toBe('jobgate-v7:popup_off');
+    expect(jobGateNewsletterTags('job_board_email_unlock')).toEqual({ experiment_id: 'jobgate-v7', variant: 'popup_off' });
     // Every auth-gate surface shares the experiment; non-gate job_gate
     // emitters such as the saved-jobs nudge remain excluded.
     for (const cta of ['job_expired_email_unlock', 'job_orphan_email_unlock', 'job_bridge_email_unlock']) {
-      expect(jobGateNewsletterTags(cta)).toEqual({ experiment_id: 'jobgate-v6', variant: 'navy_companion' });
+      expect(jobGateNewsletterTags(cta)).toEqual({ experiment_id: 'jobgate-v7', variant: 'popup_off' });
     }
     expect(jobGateNewsletterTags('saved_jobs_alert_nudge')).toEqual({});
   });
@@ -295,9 +295,9 @@ describe('telemetry and subscriber tags', () => {
   });
 });
 
-describe('jobgate-v6 arms: tinted control plus selected visual styles', () => {
-  it('runs the promoted tinted control and the three selected challengers', () => {
-    expect(JOBGATE_ARMS).toEqual(['control', 'navy_companion', 'tinted_frame', 'dossier']);
+describe('jobgate-v7 arms: popup presence only', () => {
+  it('compares the current popup-on control with the same gate and popup off', () => {
+    expect(JOBGATE_ARMS).toEqual(['control', 'popup_off']);
   });
 
   it('keeps the promoted tinted control and retains its action hierarchy', () => {
@@ -311,18 +311,14 @@ describe('jobgate-v6 arms: tinted control plus selected visual styles', () => {
     expect(control.actionsFirst).toBe(false);
   });
 
-  it('gives every challenger its own container and keeps the gate a single region', () => {
+  it('keeps both arms on the same gate skin and in one region', () => {
+    expect(jobGateSkin('popup_off')).toEqual(jobGateSkin('control'));
     const containers = JOBGATE_ARMS.map((arm) => jobGateSkin(arm).container);
-    expect(new Set(containers).size).toBe(JOBGATE_ARMS.length);
+    expect(new Set(containers).size).toBe(1);
     for (const c of containers) expect(c).toContain('scroll-mt-20');
   });
 
-  it('gives each challenger a distinct frame/surface treatment without changing the hierarchy', () => {
-    const containers = JOBGATE_ARMS.map((arm) => jobGateSkin(arm).container);
-    expect(new Set(containers).size).toBe(JOBGATE_ARMS.length);
-    expect(jobGateSkin('navy_companion').container).toContain('bg-admin-rail');
-    expect(jobGateSkin('tinted_frame').container).toContain('ring-1');
-    expect(jobGateSkin('dossier').container).toContain('bg-surface-alt');
+  it('does not change gate hierarchy or content between arms', () => {
     for (const arm of JOBGATE_ARMS) {
       expect(jobGateSkin(arm).headerBand, arm).toBeNull();
       expect(jobGateSkin(arm).actionsFirst, arm).toBe(false);
@@ -360,7 +356,7 @@ describe('jobgate-v6 arms: tinted control plus selected visual styles', () => {
     }
   });
 
-  it('JobBoard renders every v6 skin through the same gate markup', () => {
+  it('JobBoard renders the same gate markup and toggles only the viewers popup', () => {
     const src = read('components/community/JobBoard.tsx');
     expect(src).toContain('const gateSkin = jobGateSkin(jobGate.arm);');
     expect(src).toMatch(/className=\{gateSkin\.container\}/);
@@ -368,6 +364,7 @@ describe('jobgate-v6 arms: tinted control plus selected visual styles', () => {
     expect(regular.length).toBeGreaterThan(0);
     expect(src).toContain('{gateActions}');
     expect(src).toContain('{gateConsent}');
+    expect(src).toMatch(/<JobViewersActivityPrompt[\s\S]*?enabled=\{jobGate\.ready && jobGate\.arm !== 'popup_off'\}/u);
   });
 
   it('does not re-test the longer teaser already dropped as authgate-model-v1', () => {
@@ -375,7 +372,7 @@ describe('jobgate-v6 arms: tinted control plus selected visual styles', () => {
     expect(JOBGATE_ARMS).not.toContain('value_first');
   });
 
-  it('drops the round-3 copy keys from all four locales (v6 changes no copy)', () => {
+  it('keeps gate copy unchanged in all four locales', () => {
     for (const locale of ['it', 'en', 'de', 'fr']) {
       expect(read(`services/locales/${locale}-core.ts`), locale).not.toContain("'jobBoard.gate.v3.");
     }
@@ -387,11 +384,12 @@ describe('scripts/experiments/jobgate-rc.mjs (pure parts, no network)', () => {
     const { parseArgs, buildJobGateValues, JOBGATE_LAUNCH_ARMS } = await import('../scripts/experiments/jobgate-rc.mjs');
     const opts = parseArgs([]);
     expect(opts.apply).toBe(false);
-    expect(buildJobGateValues(opts, { now: new Date('2026-10-19T12:00:00Z') })).toEqual({
-      JOBGATE_V6_EXPERIMENT_ENABLED: 'true',
-      JOBGATE_V6_EXPERIMENT_ARMS: JSON.stringify(JSON.parse(JOBGATE_LAUNCH_ARMS)),
-      JOBGATE_V6_EXPERIMENT_FORCE: '',
-      JOBGATE_V6_EXPERIMENT_STARTED_AT: '2026-10-19',
+    expect(buildJobGateValues(opts, { now: new Date('2026-12-07T12:00:00Z') })).toEqual({
+      JOBGATE_V7_EXPERIMENT_ENABLED: 'true',
+      JOBGATE_V7_EXPERIMENT_ARMS: JSON.stringify(JSON.parse(JOBGATE_LAUNCH_ARMS)),
+      JOBGATE_V7_EXPERIMENT_FORCE: '',
+      JOBGATE_V7_EXPERIMENT_STARTED_AT: '2026-12-07',
+      JOBGATE_V6_EXPERIMENT_FORCE: 'control',
       JOBGATE_V5_EXPERIMENT_FORCE: 'spotlight_tinted',
       JOBGATE_EXPERIMENT_FORCE: 'spotlight',
     });
@@ -403,47 +401,50 @@ describe('scripts/experiments/jobgate-rc.mjs (pure parts, no network)', () => {
     expect(() => buildJobGateValues(parseArgs(['--force-arm', 'apply_now']))).toThrow(/not a known arm/);
     expect(() => buildJobGateValues(parseArgs(['--enabled', 'maybe']))).toThrow(/true\|false/);
     expect(() => buildJobGateValues(parseArgs(['--started-at', '2026-02-30']))).toThrow(/real YYYY-MM-DD/);
-    expect(buildJobGateValues(parseArgs(['--kill']), { existingStartedAt: '2026-10-21' }).JOBGATE_V6_EXPERIMENT_STARTED_AT).toBe('2026-10-21');
-    expect(buildJobGateValues(parseArgs(['--kill'])).JOBGATE_V6_EXPERIMENT_ENABLED).toBe('false');
+    expect(buildJobGateValues(parseArgs(['--kill']), { existingStartedAt: '2026-12-08' }).JOBGATE_V7_EXPERIMENT_STARTED_AT).toBe('2026-12-08');
+    expect(buildJobGateValues(parseArgs(['--kill'])).JOBGATE_V7_EXPERIMENT_ENABLED).toBe('false');
   });
 
-  it('stages v6, its server-only date marker and the legacy pins', async () => {
+  it('stages v7, its server-only date marker and legacy client pins', async () => {
     const { buildJobGateValues, parseArgs, stageJobGateValues } = await import('../scripts/experiments/jobgate-rc.mjs');
     const template = {
       parameters: {
         OTHER_KEY: { defaultValue: { value: 'untouched' } },
-        JOBGATE_V6_EXPERIMENT_ENABLED: { defaultValue: { value: 'false' }, conditionalValues: { qa: { value: 'true' } } },
-        JOBGATE_V6_EXPERIMENT_ARMS: { defaultValue: { value: '{"control":100}' } },
+        JOBGATE_V7_EXPERIMENT_ENABLED: { defaultValue: { value: 'false' }, conditionalValues: { qa: { value: 'true' } } },
+        JOBGATE_V7_EXPERIMENT_ARMS: { defaultValue: { value: '{"control":100}' } },
+        JOBGATE_V7_EXPERIMENT_FORCE: { defaultValue: { value: '' } },
+        JOBGATE_V7_EXPERIMENT_STARTED_AT: { defaultValue: { value: '' } },
         JOBGATE_V6_EXPERIMENT_FORCE: { defaultValue: { value: '' } },
-        JOBGATE_V6_EXPERIMENT_STARTED_AT: { defaultValue: { value: '' } },
         JOBGATE_V5_EXPERIMENT_FORCE: { defaultValue: { value: '' } },
         JOBGATE_EXPERIMENT_FORCE: { defaultValue: { value: '' } },
       },
     };
-    const diff = stageJobGateValues(template, buildJobGateValues(parseArgs([]), { now: new Date('2026-10-19T12:00:00Z') }));
+    const diff = stageJobGateValues(template, buildJobGateValues(parseArgs([]), { now: new Date('2026-12-07T12:00:00Z') }));
     expect(diff.map((d: { key: string; changed: boolean }) => [d.key, d.changed])).toEqual([
-      ['JOBGATE_V6_EXPERIMENT_ENABLED', true],
-      ['JOBGATE_V6_EXPERIMENT_ARMS', true],
-      ['JOBGATE_V6_EXPERIMENT_FORCE', false],
-      ['JOBGATE_V6_EXPERIMENT_STARTED_AT', true],
+      ['JOBGATE_V7_EXPERIMENT_ENABLED', true],
+      ['JOBGATE_V7_EXPERIMENT_ARMS', true],
+      ['JOBGATE_V7_EXPERIMENT_FORCE', false],
+      ['JOBGATE_V7_EXPERIMENT_STARTED_AT', true],
+      ['JOBGATE_V6_EXPERIMENT_FORCE', true],
       ['JOBGATE_V5_EXPERIMENT_FORCE', true],
       ['JOBGATE_EXPERIMENT_FORCE', true],
     ]);
     expect(template.parameters.OTHER_KEY).toEqual({ defaultValue: { value: 'untouched' } });
-    expect(template.parameters.JOBGATE_V6_EXPERIMENT_ENABLED).toMatchObject({
+    expect(template.parameters.JOBGATE_V7_EXPERIMENT_ENABLED).toMatchObject({
       defaultValue: { value: 'true' },
       conditionalValues: { qa: { value: 'true' } },
       valueType: 'STRING',
     });
-    expect(template.parameters[JOBGATE_STARTED_AT_KEY]).toMatchObject({ defaultValue: { value: '2026-10-19' }, valueType: 'STRING' });
-    expect(template.parameters[JOBGATE_PREVIOUS_FORCE_KEY].defaultValue.value).toBe('spotlight_tinted');
+    expect(template.parameters[JOBGATE_STARTED_AT_KEY]).toMatchObject({ defaultValue: { value: '2026-12-07' }, valueType: 'STRING' });
+    expect(template.parameters[JOBGATE_PREVIOUS_FORCE_KEY].defaultValue.value).toBe('control');
+    expect(template.parameters[JOBGATE_PREVIOUS_LEGACY_FORCE_KEY].defaultValue.value).toBe('spotlight_tinted');
     expect(template.parameters[JOBGATE_LEGACY_FORCE_KEY].defaultValue.value).toBe('spotlight');
 
     const repeatedValues = buildJobGateValues(parseArgs([]), {
       existingStartedAt: template.parameters[JOBGATE_STARTED_AT_KEY].defaultValue.value,
-      now: new Date('2026-10-20T12:00:00Z'),
+      now: new Date('2026-12-08T12:00:00Z'),
     });
-    expect(repeatedValues[JOBGATE_STARTED_AT_KEY]).toBe('2026-10-19');
+    expect(repeatedValues[JOBGATE_STARTED_AT_KEY]).toBe('2026-12-07');
     expect(stageJobGateValues(template, repeatedValues).every((entry: { changed: boolean }) => !entry.changed)).toBe(true);
   });
 
