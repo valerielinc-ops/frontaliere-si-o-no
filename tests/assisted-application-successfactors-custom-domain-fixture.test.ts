@@ -11,8 +11,8 @@ describe('SuccessFactors custom-domain portal fixture', () => {
     const { server, successFactorsCustom } = fakePortal();
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
     const port = (server.address() as AddressInfo).port;
-    const request = (path: string, method = 'GET', body = '', requestHost = host) => new Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }>((resolve, reject) => {
-      const req = http.request({ hostname: '127.0.0.1', port, path, method, headers: { host: requestHost } }, (res) => {
+    const request = (path: string, method = 'GET', body = '', requestHost = host, cookie = '') => new Promise<{ status: number; headers: http.IncomingHttpHeaders; body: string }>((resolve, reject) => {
+      const req = http.request({ hostname: '127.0.0.1', port, path, method, headers: { host: requestHost, ...(cookie ? { cookie } : {}) } }, (res) => {
         let text = '';
         res.setEncoding('utf8');
         res.on('data', (chunk) => { text += chunk; });
@@ -37,9 +37,11 @@ describe('SuccessFactors custom-domain portal fixture', () => {
       const login = await request('/sf/custom-domain-login', 'POST', 'email=synthetic%40applicant.invalid&password=Synthetic-Password-123%21');
       expect(login.status).toBe(303);
       expect(login.headers.location).toBe(canonical);
-      // Disable the login page for the form request while retaining the same CTA route.
-      successFactorsCustom.loginAfterClick = false;
-      const applicationForm = await request(`${target.pathname}${target.search}`);
+      const cookie = login.headers['set-cookie']?.[0]?.split(';')[0];
+      expect(cookie).toBe('sfCustomSid=fixture-session');
+      const withoutSession = await request(`${target.pathname}${target.search}`);
+      expect(withoutSession.body).toContain('/sf/custom-domain-login');
+      const applicationForm = await request(login.headers.location!, 'GET', '', host, cookie);
       expect(applicationForm.status).toBe(200);
       expect(applicationForm.body).toContain(`action="${canonical}"`);
       const cv = 'Content-Disposition: form-data; name="cv"; filename="candidate-cv.pdf"\r\n\r\n%PDF';
