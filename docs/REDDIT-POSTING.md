@@ -1,15 +1,17 @@
 # Reddit Posting
 
-Automazione della pubblicazione su Reddit di **offerte di lavoro** e **articoli del blog**, in parallelo all'esistente automazione Facebook e LinkedIn.
+Codice per la pubblicazione su Reddit di **offerte di lavoro** e **articoli del blog**, in parallelo all'esistente automazione Facebook e LinkedIn.
+
+> **Stato: solo bozze.** Non è configurata alcuna strada approvata di pubblicazione automatica su Reddit. La richiesta di accesso alla Data API è stata negata il 2026-08-24 e il publisher classico resta fail-closed. Il publisher via Data API può essere riattivato solo dopo una nuova approvazione scritta di Reddit, con il marker previsto e credenziali valide; una decisione del proprietario da sola non concede accesso alla piattaforma. Un meccanismo diverso richiederebbe una valutazione separata e le autorizzazioni specifiche previste dalla piattaforma. Le sezioni seguenti documentano il codice presente in repo, non un servizio attivo.
 
 ## Panoramica
 
-Il sistema pubblica automaticamente due tipi di contenuto su community Reddit:
+Il codice è predisposto per due tipi di contenuto su community Reddit (senza accesso approvato nessuno dei due viene pubblicato):
 
-- **Offerte di lavoro** — un workflow giornaliero (`reddit-jobs-daily-schedule.yml`) seleziona alcune offerte non ancora pubblicate e le posta su Reddit a basso volume.
-- **Articoli del blog** — al termine di un deploy `workflow_dispatch` che ha generato un nuovo articolo, lo step "Post to Reddit Communities" in `post-deploy-publish.yml` pubblica l'articolo, esattamente come fanno gli step Facebook e LinkedIn (stessa condizione `if:`, stessi argomenti posizionali).
+- **Offerte di lavoro** — un workflow giornaliero (`reddit-jobs-daily-schedule.yml`) seleziona alcune offerte non ancora pubblicate e, solo con accesso approvato, le posta su Reddit a basso volume.
+- **Articoli del blog** — al termine di un deploy `workflow_dispatch` che ha generato un nuovo articolo, lo step "Post to Reddit Communities" in `post-deploy-publish.yml` invoca il publisher dell'articolo (bloccato senza approvazione), agganciato come gli step Facebook e LinkedIn (stessa condizione `if:`, stessi argomenti posizionali).
 
-Si rapporta al workflow Facebook così: condivide lo stesso punto di ancoraggio (post-deploy per gli articoli, schedule giornaliero per i job), lo stesso meccanismo di caricamento segreti (`load-rc-env.mjs` da Firebase Remote Config) e lo stesso pattern di ledger committato su `main` con resolver dei conflitti. La differenza fondamentale è che **Reddit non ha scheduling lato server**: il cron Facebook accoda 24 post al giorno; il dispatch manuale può configurare fino a 144. Reddit pubblica subito e quindi il volume è deliberatamente basso (default 2/run) per rispettare le regole anti-spam delle community.
+Si rapporta al workflow Facebook così: condivide lo stesso punto di ancoraggio (post-deploy per gli articoli, schedule giornaliero per i job), lo stesso meccanismo di caricamento segreti (`load-rc-env.mjs` da Firebase Remote Config) e lo stesso pattern di ledger committato su `main` con resolver dei conflitti. La differenza fondamentale è che **Reddit non ha scheduling lato server**: se un publisher con accesso approvato viene abilitato, invia subito; il volume è deliberatamente basso (default 2/run) per rispettare le regole anti-spam delle community. Oggi la pubblicazione resta disabilitata.
 
 ## Architettura / file coinvolti
 
@@ -27,6 +29,8 @@ Si rapporta al workflow Facebook così: condivide lo stesso punto di ancoraggio 
 | `data/reddit-posted-articles.json` | Ricevute articolo per subreddit, con ID/URL del post e attribuzione del copy Codex; deduplica i rerun per coppia articolo/subreddit e il workflow post-deploy lo committa con resolver dei conflitti. |
 
 ## Setup OAuth Reddit (passi manuali)
+
+Da eseguire soltanto dopo una nuova approvazione esplicita e scritta di Reddit.
 
 1. Vai su <https://www.reddit.com/prefs/apps> ed esegui il login con l'account che pubblicherà.
 2. Crea una nuova app:
@@ -70,8 +74,8 @@ Imposta questi parametri in Firebase Remote Config (i secret con prefisso `SERVE
 ## Regole delle community & anti-spam
 
 - **Regola 9:1 di Reddit.** L'autopromozione deve restare minoritaria: per ogni post promozionale dovresti avere ~9 contributi non promozionali (commenti, risposte, contenuti utili). Spammare offerte/link viola questa regola e porta a shadowban o ban.
-- **La maggior parte dei subreddit vieta lo spam di offerte.** Community come r/Ticino, r/Svizzera, r/italiansinswitzerland proibiscono il posting automatico di annunci e richiedono l'**approvazione dei moderatori**. Per questo `allowsAutomation` è `false` di default su tutti i subreddit tranne la nostra community **r/frontaliere** (safe-by-default: si auto-pubblica solo sulla nostra community finché un umano non ottiene il permesso dei mod altrove). Anche **r/FrontaliereTicino** è di nostra proprietà ed è già presente nel routing come secondo canale, ma lasciato `allowsAutomation: false` finché non si decide di usarlo.
-- **Nessuno scheduling lato server.** Reddit non offre code di pubblicazione programmata: lo script pubblica **subito**, a basso volume (default 2/run) e con un `REDDIT_POST_DELAY_MS` (default 5000 ms) tra un post e l'altro.
+- **La maggior parte dei subreddit vieta lo spam di offerte.** Community come r/Ticino, r/Svizzera, r/italiansinswitzerland proibiscono il posting automatico di annunci e richiedono l'**approvazione dei moderatori**. Per questo `allowsAutomation` è `false` di default su tutti i subreddit tranne la nostra community **r/frontaliere** (safe-by-default: il routing abilita solo la nostra community finché un umano non ottiene il permesso dei mod altrove). Anche **r/FrontaliereTicino** è di nostra proprietà ed è già presente nel routing come secondo canale, ma lasciato `allowsAutomation: false` finché non si decide di usarlo.
+- **Nessuno scheduling lato server.** Reddit non offre code di pubblicazione programmata: con accesso approvato lo script pubblica **subito**, a basso volume (default 2/run) e con un `REDDIT_POST_DELAY_MS` (default 5000 ms) tra un post e l'altro.
 
 ### Abilitare un subreddit di terze parti (passi manuali)
 
@@ -87,7 +91,7 @@ Il canale sicuro e controllato è un subreddit di nostra proprietà:
 
 1. Il subreddit **r/frontaliere** è già stato creato dal nostro account, che ne è moderatore (esiste anche **r/FrontaliereTicino**, secondo canale).
 2. Definisci regole e flair coerenti con i contenuti (offerte + articoli).
-3. Poiché ne sei mod, l'automazione è consentita senza dipendere dall'approvazione di terzi: è l'unico subreddit con `allowsAutomation: true` di default.
+3. È l'unico subreddit con `allowsAutomation: true` di default. Il ruolo di moderatore e questo flag non autorizzano l'accesso alla Data API: senza approvazione di Reddit non si pubblica in automatico.
 4. Mantieni un rapporto sano contenuti utili / promozioni anche qui, per far crescere la community e non scoraggiare gli iscritti.
 
 ## Logging / tracking
@@ -152,13 +156,13 @@ https://frontaliereticino.ch/blog/richiesta-permesso-g-step-by-step-2026
 
 - **Access token a vita breve (~1 h).** Il client deve rinnovarlo a ogni run; con il password-grant questo richiede credenziali valide, con il refresh-token grant richiede un `REDDIT_REFRESH_TOKEN` non revocato.
 - **Rischio anti-spam / ban.** Volume alto, mancato rispetto della regola 9:1 o posting in subreddit non consenzienti possono portare a shadowban o ban dell'account.
-- **Nessuno scheduling nativo.** A differenza di Facebook, Reddit pubblica subito: il throttling è solo client-side (volume basso + delay).
+- **Nessuno scheduling nativo.** Quando un publisher approvato è abilitato, Reddit non accoda i post: il throttling è solo client-side (volume basso + delay). Oggi la pubblicazione resta disabilitata.
 - **Dipendenza dall'approvazione dei mod.** L'espansione oltre r/frontaliere richiede il permesso esplicito dei moderatori di ogni subreddit.
 - **Approvazione Data API: richiesta negata il 2026-08-24.** Le credenziali da sole non autorizzano l'accesso. `getAccessToken()` e `submitPost()` restano fail-closed finché `REDDIT_DATA_API_APPROVED=true` non viene impostato dopo una nuova approvazione esplicita e scritta di Reddit. Non impostare il marker sulla base della sola disponibilità di token o credenziali.
 
   Questa riga è la ragione per cui il verdetto del canale Reddit in `scripts/lib/social-readiness.mjs` è `path-refused` e non `awaiting-external-approval`: le due cose si gestiscono in modo opposto — su una si aspetta, sull'altra si cambia strada.
 
-  **Strada alternativa in corso: app Devvit.** Un'app Devvit agisce solo dentro i subreddit in cui è installata (qui `r/frontaliere`, moderato dall'account) e per questo **non passa dalla Data Access Request**: passa dalla coda di review di Devvit, separata e più leggera (~1-2 giorni lavorativi secondo la documentazione Reddit), più una review dell'allowlist HTTP Fetch per il dominio `cdn.frontaliereticino.ch`. Quella review sì è un'attesa esterna reale e in corso. Scope della prima versione: solo articoli — il posting delle offerte di lavoro non è ancora portato, perché la sorgente che lo scheduler classico legge (`data/jobs.json`) è un artefatto di build da ~88 MB che una HTTP Fetch di Devvit non può ragionevolmente pollare; l'indice per-locale pubblicato sul CDN è il candidato per portarlo.
+  **Nessuna strada alternativa è configurata.** Il canale resta in sola preparazione di bozze. Il publisher via Data API richiede nuova approvazione scritta di Reddit, marker e credenziali valide; una decisione del proprietario da sola non abilita la Data API. Un meccanismo diverso può essere valutato solo separatamente, con le autorizzazioni specifiche previste dalla piattaforma.
 
-  Gli script OAuth classici (`scripts/post-to-reddit.mjs`, `scripts/schedule-reddit-jobs-daily.mjs`, `scripts/lib/reddit-client.mjs`) **restano in repo e restano corretti**: se Reddit un giorno riaprisse l'accesso, popolare i due parametri in Remote Config li riaccende senza altre modifiche, e il prober lo rileva da solo (verdetto `ready`).
+  Gli script OAuth classici (`scripts/post-to-reddit.mjs`, `scripts/schedule-reddit-jobs-daily.mjs`, `scripts/lib/reddit-client.mjs`) **restano in repo**: per riattivarli servono l'approvazione scritta di Reddit, il marker `REDDIT_DATA_API_APPROVED=true` e credenziali valide in Remote Config. Le sole credenziali non bastano.
 - **Flair id da scoprire manualmente.** I `flairId`/`flairText` richiesti da molte community vanno recuperati a mano e inseriti in `data/reddit-subreddits.json`.

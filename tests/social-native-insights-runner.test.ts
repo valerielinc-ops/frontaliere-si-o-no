@@ -49,6 +49,7 @@ describe('social native insights workflow runner', () => {
 
     expect(collectInstagramPosts).toHaveBeenCalledOnce();
     expect(result.sources.instagramPostInsights).toBe('available');
+    expect(result.sources.reddit).toBe('external-review-required');
     expect(result.document.posts[0]).toMatchObject({
       channel: 'instagram',
       postId: 'instagram-reel-exact-id',
