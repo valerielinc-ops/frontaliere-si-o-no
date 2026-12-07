@@ -8792,6 +8792,9 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.voto-cantonale-soletta-guida.title': 'Kantonale Abstimmung in Solothurn: Leitfaden zu Initiativen und Referenden',
     'blog.article.voto-cantonale-soletta-guida.excerpt': 'Im Laufe des Jahres finden vier eidgenössische Abstimmungstage statt.',
     'blog.article.voto-cantonale-soletta-guida.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.basilea-voto-dati-cantone.title': 'Abstimmung in Basel-Stadt: Der Stimmzettel nennt keine lokalen Termine',
+    'blog.article.basilea-voto-dati-cantone.excerpt': 'Die Übersicht nennt vier jährliche Termine für die Bundesabstimmung.',
+    'blog.article.basilea-voto-dati-cantone.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaChDe;

@@ -8792,6 +8792,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.voto-cantonale-soletta-guida.title': 'Cantonal vote in Solothurn: a guide to initiatives and referendums',
     'blog.article.voto-cantonale-soletta-guida.excerpt': 'There are four federal voting days over the course of the year.',
     'blog.article.voto-cantonale-soletta-guida.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.basilea-voto-dati-cantone.title': 'Vote in Basel-Stadt: the ballot does not indicate local dates',
+    'blog.article.basilea-voto-dati-cantone.excerpt': 'The overview lists four annual dates for federal votes.',
+    'blog.article.basilea-voto-dati-cantone.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;
