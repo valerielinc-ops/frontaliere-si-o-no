@@ -29,8 +29,9 @@ export const CH_KEY = 'ch';
 export const CH_COMPANY_NAME = 'Global Sana';
 export const CH_COMPANY_DOMAIN = 'ch.talent.com';
 
-const CAREER_URL = 'https://ch.talent.com/view?id=554547064889945322';
-const CH_SOURCE_JOB_ID = new URL(CAREER_URL).searchParams.get('id');
+const CAREER_URL = 'https://globalsana.ch/karriere/';
+const CH_SOURCE_JOB_URL = 'https://ch.talent.com/view?id=554547064889945322';
+const CH_SOURCE_JOB_ID = new URL(CH_SOURCE_JOB_URL).searchParams.get('id');
 
 /* ── Helpers ───────────────────────────────────────────────── */
 

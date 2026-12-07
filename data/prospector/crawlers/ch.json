@@ -5,7 +5,10 @@
   "platform": "talent.com",
   "mode": "jsonld",
   "seedUrls": [
-    "https://ch.talent.com/view?id=554547064889945322"
+    "https://globalsana.ch/karriere/"
+  ],
+  "allowedDetailOrigins": [
+    "https://ch.talent.com"
   ],
   "detailTemplate": "/view",
   "detailEnrichment": true,

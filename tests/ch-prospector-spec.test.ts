@@ -7,9 +7,11 @@ import { assembleExpiredJobs, normalizeParsedJobsForSlice } from '../scripts/ass
 import { carryReplacedExpiredEntry, localeRouteKeys, writeSliceWithArchiveProjection } from '../scripts/lib/expired-jobs-archive.mjs';
 import { isHeldFromPublication, publishedOnNextDeploy } from '../scripts/lib/translation-publication-hold.mjs';
 import { fetchAllChJobs, reconcileTalentEmployerEvidence } from '../scripts/lib/ch-job-parser.mjs';
+import { collectSpecListingRows, createSpecUrlPolicy, loadSpec } from '../scripts/lib/prospector/spec-crawler.mjs';
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
 
 const origin = 'https://ch.talent.com';
+const careerUrl = 'https://globalsana.ch/karriere/';
 const seedId = '554547064889945322';
 const seedUrl = `${origin}/view?id=${seedId}`;
 const relatedUrl = (id: string) => `${origin}/view?id=${id}&trigger_from=related_jobs`;
@@ -56,6 +58,36 @@ function response(url: string, body: string, status = 200) {
 describe('Global Sana Talent.com detail identity', () => {
   beforeEach(() => clearPoliteFetchStateForTests());
 
+  it('discovers vacancies from the official career page and follows its Talent.com detail link', async () => {
+    const spec = loadSpec('ch');
+    expect(spec.seedUrls).toEqual([careerUrl]);
+    expect(spec.allowedDetailOrigins).toEqual([origin]);
+
+    const html = `<main><h2>Aktuell offene Stellen</h2><a href="${seedUrl}">Kundenberater/in mit VBV / IAF-Abschluss</a></main>`;
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url === `${new URL(careerUrl).origin}/robots.txt`) {
+        return response(url, 'User-agent: *\nAllow: /');
+      }
+      if (url === careerUrl) return response(url, html);
+      throw new Error(`unexpected URL ${url}`);
+    });
+    const lookupImpl = async () => [{ address: '93.184.216.34', family: 4 }];
+    const policy = createSpecUrlPolicy(spec, { lookupImpl });
+
+    try {
+      const rows = await collectSpecListingRows(spec, {
+        fetchImpl, lookupImpl, sleepImpl: async () => {}, retries: 0, disableWafProxy: true,
+      }, policy);
+      expect(rows).toEqual([expect.objectContaining({
+        url: seedUrl,
+        title: 'Kundenberater/in mit VBV / IAF-Abschluss',
+        company: 'Global Sana',
+      })]);
+    } finally {
+      await policy.dispatcher.close();
+    }
+  });
+
   it('publishes the matching JobPosting and excludes foreign and unproven employers', async () => {
     const seedPosting = posting(seedId, ' Global Sana AG ');
     const badIds = ['8801', '8802', '8803', '8804', '8805'];
@@ -73,6 +105,8 @@ describe('Global Sana Talent.com detail identity', () => {
 
     const fetchImpl = vi.fn(async (url: string) => {
       if (url === `${origin}/robots.txt`) return response(url, 'User-agent: *\nAllow: /');
+      if (url === `${new URL(careerUrl).origin}/robots.txt`) return response(url, 'User-agent: *\nAllow: /');
+      if (url === careerUrl) return response(url, listingHtml);
       if (url === seedUrl) return response(url, listingHtml);
       const body = detailHtml.get(url);
       if (body) return response(url, body);
@@ -117,7 +151,8 @@ describe('Talent.com employer reconciliation', () => {
     writeFileSync(join(dir, 'ch.json'), JSON.stringify([archive(legacy)]));
     const fetchImpl = vi.fn(async (url: string) => {
       if (url === `${origin}/robots.txt`) return response(url, 'User-agent: *\nAllow: /');
-      if (url === seedUrl) return response(url, '<main>No vacancy cards</main>');
+      if (url === `${new URL(careerUrl).origin}/robots.txt`) return response(url, 'User-agent: *\nAllow: /');
+      if (url === careerUrl) return response(url, '<main>No vacancy cards</main>');
       if (url === foreign.url) return response(url, structuredHtml(posting('9002', 'Other AG', foreign.url)));
       if (url === legacy.url) return response(url, structuredHtml(posting('9005', 'Other AG', legacy.url)));
       if (url === gone.url) return response(url, 'Gone', 410);
