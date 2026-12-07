@@ -1,41 +1,37 @@
 {
-  "updatedAt": "2026-12-07T07:09:56.018Z",
+  "updatedAt": "2026-12-07T11:10:17.457Z",
   "perCrossing": {
     "anieres": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
-      "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "au-lustenau": {
       "waitTimeMinutes": 1,
       "approachMinutes": 0,
       "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "au-lustenau": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "bad-sackingen-stein-ag": {
       "waitTimeMinutes": 1,
       "approachMinutes": 1,
       "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "bardonnex": {
-      "waitTimeMinutes": 17,
-      "approachMinutes": 13,
-      "totalCrossingMinutes": 30,
-      "status": "red",
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
+      "status": "green",
       "source": "here",
-      "officialSources": "fr-atmb-bulletin",
-      "officialLastUpdate": "2026-12-07T07:05:46.900Z",
-      "officialQueueKm": 25,
-      "dataQuality": "live+official",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "bargen-sh-tengen": {
       "waitTimeMinutes": 0,
@@ -43,31 +39,31 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "basel-weil-am-rhein-autostrada-a2-a5": {
       "waitTimeMinutes": 1,
       "approachMinutes": 0,
       "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "basel-weil-am-rhein-freiburgerstrasse": {
       "waitTimeMinutes": 1,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "basel-weil-am-rhein-hiltalingerstrasse": {
       "waitTimeMinutes": 1,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "biaufond": {
       "waitTimeMinutes": 0,
@@ -75,23 +71,23 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "biegno-indemini": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "bizzarone-novazzano": {
-      "waitTimeMinutes": 2,
-      "approachMinutes": 1,
-      "totalCrossingMinutes": 3,
+      "waitTimeMinutes": 0,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "blumberg-bargen-sh-alte-bargener-strasse": {
       "waitTimeMinutes": 0,
@@ -99,23 +95,23 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "blumberg-bargen-sh-autostrasse-h4": {
-      "waitTimeMinutes": 1,
+      "waitTimeMinutes": 0,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
+      "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "blumberg-beggingen": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "boncourt-delle": {
       "waitTimeMinutes": 0,
@@ -123,15 +119,15 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "buchs-schaan": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "busingen-am-hochrhein-dorflingen-busingerstrasse": {
       "waitTimeMinutes": 0,
@@ -139,7 +135,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "busingen-am-hochrhein-dorflingen-l202": {
       "waitTimeMinutes": 0,
@@ -147,23 +143,23 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "busingen-am-hochrhein-dorflingen-siedlerstrasse": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
-      "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "busingen-am-hochrhein-schaffhausen-felsgasse": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 1,
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "busingen-am-hochrhein-schaffhausen-felsgasse": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "busingen-am-hochrhein-schaffhausen-gennersbrunnerstrasse": {
       "waitTimeMinutes": 1,
@@ -171,63 +167,63 @@
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "busingen-am-hochrhein-schaffhausen-rheinhaldenstrasse": {
+      "waitTimeMinutes": 0,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "busingen-am-hochrhein-schaffhausen-stemmer": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "busingen-am-hochrhein-schaffhausen-vogelingasschen": {
       "waitTimeMinutes": 1,
       "approachMinutes": 1,
       "totalCrossingMinutes": 2,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "busingen-am-hochrhein-schaffhausen-stemmer": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
-      "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "busingen-am-hochrhein-schaffhausen-vogelingasschen": {
-      "waitTimeMinutes": 1,
-      "approachMinutes": 2,
-      "totalCrossingMinutes": 3,
-      "status": "green",
-      "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "camedo": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "campione-d-italia-bissone": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "campocologno-tirano": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "campocologno-tirano": {
-      "waitTimeMinutes": 1,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
-      "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "castasegna-villa-di-chiavenna": {
-      "waitTimeMinutes": 1,
+      "waitTimeMinutes": 2,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "chavannes-de-bogis-divonne": {
       "waitTimeMinutes": 0,
@@ -235,41 +231,42 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "chiasso-brogeda": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 2,
+      "totalCrossingMinutes": 3,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "chiasso-centro": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "officialSources": "it-autostrade-a9",
+      "source": "here",
+      "officialSources": "it-autostrade-a9,it-cciss",
+      "officialLastUpdate": "2026-12-07T11:05:54.247Z",
       "dataQuality": "live+official",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "chiasso-strada": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 5,
+      "waitTimeMinutes": 3,
+      "approachMinutes": 2,
       "totalCrossingMinutes": 5,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "clivio-ligornetto": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "col-des-roches": {
       "waitTimeMinutes": 1,
@@ -277,7 +274,7 @@
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "crassier-divonne": {
       "waitTimeMinutes": 0,
@@ -285,47 +282,47 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "cremenaga-ponte-cremenaga": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "crociale-dei-mulini": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "dettighofen-rafz": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "dettighofen-wil-zh": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "diepoldsau-hohenems": {
       "waitTimeMinutes": 0,
       "approachMinutes": 1,
       "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "diessenhofen-gailingen-am-hochrhein": {
       "waitTimeMinutes": 0,
@@ -333,7 +330,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "dorflingen-gailingen-am-hochrhein-hinterdorf": {
       "waitTimeMinutes": 0,
@@ -341,7 +338,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "dorflingen-gottmadingen-randegg": {
       "waitTimeMinutes": 0,
@@ -349,23 +346,23 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "drezzo-pedrinate": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "dumenza-cassinone": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "eggingen-hallau": {
       "waitTimeMinutes": 1,
@@ -373,7 +370,7 @@
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "fahy-abbevillers": {
       "waitTimeMinutes": 0,
@@ -381,63 +378,66 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "ferney-voltaire-grand-saconnex": {
-      "waitTimeMinutes": 1,
+      "waitTimeMinutes": 8,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
-      "status": "green",
+      "totalCrossingMinutes": 8,
+      "status": "yellow",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "forcola-di-livigno": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "gaggiolo": {
+      "waitTimeMinutes": 0,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "officialSources": "it-cciss",
+      "officialLastUpdate": "2026-12-07T11:05:54.252Z",
+      "dataQuality": "live+official",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "gailingen-am-hochrhein-dorflingen": {
+      "waitTimeMinutes": 0,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "gailingen-am-hochrhein-ramsen-sh": {
       "waitTimeMinutes": 1,
       "approachMinutes": 1,
       "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "gailingen-am-hochrhein-dorflingen": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 2,
-      "totalCrossingMinutes": 2,
-      "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "gailingen-am-hochrhein-ramsen-sh": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
-      "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "giogo-di-santa-maria": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "gottmadingen-buch-blindenhausen-sh": {
-      "waitTimeMinutes": 1,
+      "waitTimeMinutes": 2,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "gottmadingen-buch-sh": {
       "waitTimeMinutes": 1,
@@ -445,7 +445,7 @@
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "gottmadingen-ramsen-hofenacker": {
       "waitTimeMinutes": 0,
@@ -453,47 +453,47 @@
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "gottmadingen-thayngen-autostrada-a81-a4": {
       "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "gottmadingen-thayngen-ebringerstrasse": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "traffic-mesh",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "goumois": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "grenzach-wyhlen-riehen": {
       "waitTimeMinutes": 1,
-      "approachMinutes": 2,
-      "totalCrossingMinutes": 3,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "haag-bendern": {
       "waitTimeMinutes": 1,
       "approachMinutes": 0,
       "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "hermance": {
       "waitTimeMinutes": 0,
@@ -501,7 +501,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "hilzingen-thayngen-barzheimer-strasse": {
       "waitTimeMinutes": 0,
@@ -509,7 +509,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "hilzingen-thayngen-schlattergasse": {
       "waitTimeMinutes": 0,
@@ -517,95 +517,95 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "hohentengen-am-hochrhein-kaiserstuhl-ag": {
       "waitTimeMinutes": 1,
       "approachMinutes": 0,
       "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "hohentengen-am-hochrhein-wasterkingen": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "inzlingen-riehen": {
       "waitTimeMinutes": 2,
       "approachMinutes": 0,
       "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "jestetten-laufen-uhwiesen-dorfstrasse": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "jestetten-laufen-uhwiesen-grenzstrasse": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "jestetten-neuhausen-am-rheinfall-buchweg": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "jestetten-neuhausen-am-rheinfall-buchweg": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "jestetten-neuhausen-am-rheinfall-zollstrasse": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "jestetten-rheinau": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "jestetten-wilchingen": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "klettgau-trasadingen": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "klettgau-trasadingen": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 2,
-      "totalCrossingMinutes": 2,
-      "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "klettgau-wil-zh": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "klettgau-wilchingen": {
       "waitTimeMinutes": 0,
@@ -613,15 +613,15 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "konstanz-kreuzlingen": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "konstanz-tagerwilen-autostrada-b33n-a7": {
       "waitTimeMinutes": 1,
@@ -629,7 +629,7 @@
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "konstanz-tagerwilen-gottlieber-strasse": {
       "waitTimeMinutes": 1,
@@ -637,31 +637,31 @@
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "kriessern-mader": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "kussaberg-bad-zurzach-ag": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "l-auberson-les-fourgs": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "la-cure-les-rousses": {
       "waitTimeMinutes": 0,
@@ -669,31 +669,31 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "landecy": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 1,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "lanzo-d-intelvi-arogno": {
       "waitTimeMinutes": 0,
       "approachMinutes": 1,
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "lanzo-d-intelvi-arogno": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "laufenburg-laufenburg-ag": {
-      "waitTimeMinutes": 2,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 2,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "le-brassus-bois-d-amont": {
       "waitTimeMinutes": 0,
@@ -701,7 +701,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "le-chatelard-vallorcine": {
       "waitTimeMinutes": 0,
@@ -709,39 +709,39 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "les-verrieres": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 1,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 0,
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "lottstetten-nack": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "lottstetten-rafz-landstrasse": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "lottstetten-rafz-schaffhausener-strasse": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "lottstetten-rudlingen": {
       "waitTimeMinutes": 0,
@@ -749,31 +749,31 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "luino-fornasette": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "martina-nauders": {
       "waitTimeMinutes": 0,
-      "approachMinutes": 1,
-      "totalCrossingMinutes": 1,
-      "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "maslianico-pizzamiglio": {
-      "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "maslianico-pizzamiglio": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "merishausen-tengen": {
       "waitTimeMinutes": 0,
@@ -781,7 +781,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "meyrin-cern": {
       "waitTimeMinutes": 0,
@@ -789,7 +789,7 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "moillesulaz": {
       "waitTimeMinutes": 3,
@@ -797,31 +797,31 @@
       "totalCrossingMinutes": 4,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "montlingen-koblach": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "morgins-chatel": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "ohningen-stein-am-rhein": {
       "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "opfertshofen-tengen": {
       "waitTimeMinutes": 0,
@@ -829,55 +829,55 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "oria-gandria": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "passo-dello-spluga": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "perly": {
-      "waitTimeMinutes": 1,
-      "approachMinutes": 5,
-      "totalCrossingMinutes": 6,
-      "status": "green",
+      "waitTimeMinutes": 8,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 8,
+      "status": "yellow",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "piaggio-valmara": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "ponte-tresa": {
       "waitTimeMinutes": 1,
       "approachMinutes": 1,
       "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "porto-ceresio-brusino": {
-      "waitTimeMinutes": 2,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 2,
-      "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "waitTimeMinutes": 5,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 6,
+      "status": "yellow",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "ramsen-moskau-rielasingen-worblingen": {
       "waitTimeMinutes": 0,
@@ -885,71 +885,71 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "rheineck-gai-au": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "rheinfelden-rheinfelden-ag-alte-rheinbrucke": {
-      "waitTimeMinutes": 1,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
+      "waitTimeMinutes": 2,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 3,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "rheinfelden-rheinfelden-ag-autostrada-a861-a3": {
       "waitTimeMinutes": 1,
       "approachMinutes": 1,
       "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "riehen-lorrach-stetten": {
       "waitTimeMinutes": 1,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "riehen-weil-am-rhein": {
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "rielasingen-worblingen-ramsen-hofenacker": {
       "waitTimeMinutes": 1,
       "approachMinutes": 0,
       "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "rielasingen-worblingen-ramsen-hofenacker": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "ronago-novazzano": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "ruthi-meiningen": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "saint-gingolph": {
       "waitTimeMinutes": 0,
@@ -957,39 +957,39 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "salez-ruggell": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "saltrio-arzo": {
       "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "samnaun-spiss": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "waitTimeMinutes": 1,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 2,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "san-pietro": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "sauverny": {
       "waitTimeMinutes": 0,
@@ -997,63 +997,63 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "sempione": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "sevelen-vaduz": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "st-luzisteig": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "st-margrethen-hochst": {
       "waitTimeMinutes": 1,
       "approachMinutes": 2,
       "totalCrossingMinutes": 3,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "stuhlingen-hallau": {
+      "waitTimeMinutes": 2,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 2,
+      "status": "green",
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
+    },
+    "stuhlingen-schleitheim": {
       "waitTimeMinutes": 1,
       "approachMinutes": 0,
       "totalCrossingMinutes": 1,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
-    },
-    "stuhlingen-schleitheim": {
-      "waitTimeMinutes": 0,
-      "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
-      "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "tengen-thayngen-l188": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "tengen-thayngen-wiechserstrasse": {
       "waitTimeMinutes": 0,
@@ -1061,39 +1061,39 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "thonex-vallard": {
-      "waitTimeMinutes": 5,
-      "approachMinutes": 3,
-      "totalCrossingMinutes": 8,
-      "status": "yellow",
+      "waitTimeMinutes": 2,
+      "approachMinutes": 1,
+      "totalCrossingMinutes": 3,
+      "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "traforo-del-gran-san-bernardo": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "traffic-mesh",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "trubbach-balzers": {
       "waitTimeMinutes": 1,
-      "approachMinutes": 1,
-      "totalCrossingMinutes": 2,
+      "approachMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "tunnel-munt-la-schera": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "vallorbe-jougne": {
       "waitTimeMinutes": 0,
@@ -1101,39 +1101,39 @@
       "totalCrossingMinutes": 0,
       "status": "green",
       "source": "here",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "waldshut-tiengen-koblenz-ag": {
-      "waitTimeMinutes": 3,
-      "approachMinutes": 0,
+      "waitTimeMinutes": 2,
+      "approachMinutes": 1,
       "totalCrossingMinutes": 3,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "widnau-lustenau": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "widnau-lustenau-schmitterbrucke": {
-      "waitTimeMinutes": 0,
+      "waitTimeMinutes": 1,
       "approachMinutes": 0,
-      "totalCrossingMinutes": 0,
+      "totalCrossingMinutes": 1,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     },
     "zenna-dirinella": {
       "waitTimeMinutes": 0,
       "approachMinutes": 0,
       "totalCrossingMinutes": 0,
       "status": "green",
-      "source": "tomtom",
-      "lastUpdate": "2026-12-07T07:09:56.018Z"
+      "source": "here",
+      "lastUpdate": "2026-12-07T11:10:17.457Z"
     }
   }
 }

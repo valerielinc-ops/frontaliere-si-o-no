@@ -22,12 +22,13 @@ import { reportCaughtError } from '@/services/errorReporter';
 import { authorizeApplicationProfileImport, deleteCandidateApplicationProfileData, deleteImportedCandidateCv, downloadImportedCandidateCv, editCandidateProfileAnswer, updateCandidateProposalEmail, uploadCandidateProfileCv } from '@/services/candidateJobProfile';
 import { loadUserCvProfile, loadUserProfile as loadPrivateUserProfile, loadUserProfileWithStatus, saveUserProfile, type UserCvProfileRecord } from '@/services/profileFirestore';
 import { hasLegacyStoredUserProfile, loadLegacyStoredUserProfileForImport, loadStoredUserProfile, removeLegacyStoredUserProfileAfterImport, saveStoredUserProfile, userLocationCacheKey, userProfileStorageKey, userWeatherCacheKey } from '@/services/userProfileStorage';
+import UserProfileCvSection from '@/components/pages/UserProfileCvSection';
 import {
- User, LogIn, LogOut, Camera, Briefcase, Users, Calendar,
+ User, LogIn, LogOut, Camera, Briefcase, Users, Calendar, FileCheck,
  Shield, Save, CheckCircle2, MapPin, Heart, Baby, Loader2, Edit3, Sparkles,
  Plus, Trash2, Calculator, BookOpen, ArrowRightLeft, Award,
  AlertCircle, Building2, Navigation, Globe, Banknote,
- Clock, FileCheck, Mail, ExternalLink, Newspaper, Bookmark, ChevronRight,
+ Clock, Mail, ExternalLink, Newspaper, Bookmark, ChevronRight,
 } from 'lucide-react';
 import { useTranslation, type Locale, setLocale as setGlobalLocale, getLocale, LOCALE_LABELS } from '@/services/i18n';
 import { buildPath, ensureJobSlugMapLoaded, getApplicationConciergePath } from '@/services/router';
@@ -513,6 +514,7 @@ const UserProfile: React.FC = () => {
    }
  };
  const requestedProposalId = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('candidate_proposal');
+ const confirmedAnswers: NonNullable<UserCvProfileRecord['confirmedProfileAnswers']> = cvProfile?.confirmedProfileAnswers || {};
  const currentProposal = cvProfile?.currentApplicationProposal;
  const selectedProposal = !requestedProposalId || currentProposal?.proposalId === requestedProposalId
    ? currentProposal
@@ -526,6 +528,9 @@ const UserProfile: React.FC = () => {
  }, [requestedProposalId, selectedProposal?.proposalId, user?.uid, cvProfileLoadedFor]);
  const currentUidRef = useRef<string | null>(null);
  useEffect(() => { currentUidRef.current = user?.uid ?? null; }, [user?.uid]);
+ const updateCvProfile = useCallback((record: UserCvProfileRecord) => {
+  if (user?.uid === record.userId) setCvProfile(record);
+ }, [user?.uid]);
  // Profile page needs auth immediately — skip the interaction-deferred loading
  useEffect(() => { eagerAuth(); }, []);
  // Show a "I miei annunci" shortcut only when the user has created publisher ads.
@@ -1842,7 +1847,7 @@ const UserProfile: React.FC = () => {
        </div>
      </>
    )}
-   <label className="block space-y-1 text-sm text-body">
+   {!cvProfile?.cvDocument && <label className="block space-y-1 text-sm text-body">
      <span>{t(cvProfile?.savedCv ? 'profile.cv.import.replaceFile' : 'profile.cv.import.addFile')}</span>
      <input type="file" disabled={profileImportBusy || cvProfile?.profileDeletionPending} accept=".pdf,.doc,.docx"
        className="block max-w-full rounded-md border border-edge p-2"
@@ -1851,8 +1856,8 @@ const UserProfile: React.FC = () => {
          event.currentTarget.value = '';
          if (file) void runProfileImportAction('replace', file);
        }} />
-   </label>
-   {Object.entries(cvProfile?.confirmedProfileAnswers || {}).map(([key, record]) => (
+   </label>}
+   {Object.entries(confirmedAnswers).map(([key, record]) => (
      <div key={key} className="text-sm text-body">
        <p className="font-semibold">{record.question.question}</p>
        <p>{Array.isArray(record.answer) ? record.answer.join(', ') : typeof record.answer === 'boolean'
@@ -1916,28 +1921,13 @@ const UserProfile: React.FC = () => {
  </section>
  )}
 
- {cvProfile?.cvDocument && (
- <section className="border-b border-edge bg-info-subtle/40 p-4 sm:p-6" aria-labelledby="profile-cv-title">
-   <div className="flex items-start gap-3">
-     <div className="rounded-xl bg-surface p-2 text-info"><FileCheck size={18} aria-hidden="true" /></div>
-     <div className="min-w-0 flex-1">
-       <h3 id="profile-cv-title" className="text-sm font-bold text-heading">{t('profile.cv.title')}</h3>
-       <p className="mt-1 text-xs leading-5 text-subtle">{t('profile.cv.subtitle')}</p>
-       <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-body"><FileCheck size={15} className="text-success" aria-hidden="true" /><span>{t('profile.cv.file')}:</span><span className="min-w-0 break-all">{cvProfile.cvDocument?.fileName || t('profile.cv.fileUnavailable')}</span></p>
-       <p className="mt-2 text-xs leading-5 text-subtle">
-         {cvProfile.status === 'processing'
-           ? t('profile.cv.status.processing')
-           : cvProfile.status === 'needs_review' || cvProfile.cvDocument?.extractedTextAvailable === false
-             ? t('profile.cv.status.review')
-             : t('profile.cv.status.ready')}
-       </p>
-       {user && cvProfile.userId === user.uid && cvProfile.profile && (
-         <CandidateCvDataEditor record={cvProfile}
-           onChange={async () => { setCvProfile(await loadUserCvProfile(user.uid)); }} />
-       )}
-     </div>
-   </div>
- </section>
+ {cvProfile?.cvDocument && user?.uid === cvProfile.userId && (
+   <UserProfileCvSection userId={cvProfile.userId} profile={cvProfile} onProfileChange={updateCvProfile} fileOnly>
+     {cvProfile.profile && <CandidateCvDataEditor record={cvProfile} onChange={async () => {
+       const updated = await loadUserCvProfile(cvProfile.userId);
+       if (updated) updateCvProfile(updated);
+     }} />}
+   </UserProfileCvSection>
  )}
 
  {/* Profile data form */}

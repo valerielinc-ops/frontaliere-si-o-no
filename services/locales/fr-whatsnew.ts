@@ -6,6 +6,9 @@
 // the What's New modal reads them. scripts/generate-whats-new.mjs appends new
 // releases here; tests/whats-new-namespace.test.ts keeps them out of core.
 const frWhatsnew: Record<string, string> = {
+  'whatsNew.v31024.title': 'Mettre à jour votre CV depuis le profil',
+  'whatsNew.v31024.profileCv.title': 'Remplacer votre CV par une version à jour',
+  'whatsNew.v31024.profileCv.desc': 'Téléchargez un nouveau CV depuis votre profil. Les candidatures déjà envoyées conservent le document joint.',
   'whatsNew.v31023.title': 'Le calculateur suit les règles fiscales 2026',
   'whatsNew.v31023.fiscal2026.title': 'Impôt à la source, allocations et déductions mis à jour',
   'whatsNew.v31023.fiscal2026.desc': 'Le calculateur utilise le barème officiel de l’impôt à la source du Tessin 2026, des allocations familiales de 2 580 CHF, les déductions italiennes pour enfants et conjoint et la LPP sur le minimum légal. Les pages de simulation montrent huit exemples du brut au net.',
