@@ -2601,16 +2601,14 @@
     "slugByLocale": {
       "it": "sachbearbeiter-in-per-la-patientenaufnahme-e-telefonzentrale-in-der-klinik-per-ohren-nasen-hals-e-gesichtschirurgie-80-100-universitatsspital-zurich-usz-campus",
       "en": "personnel-in-for-patient-accommodation-and-telephone-center-in-the-clinic-for-ear-nose-neck-and-face-surgery-80-100",
-      "de": "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren",
+      "de": "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren-328d7ef0",
       "fr": "personnel-pour-l-hebergement-des-patients-et-le-centre-telephonique-dans-la-clinique-pour-la-chirurgie-de-l-oreille-du"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-24T21:29:03.235Z",
-    "previousSlugs": [
-      "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren-328d7ef0",
         "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren"
       ],
       "en": [
@@ -2618,6 +2616,9 @@
       ],
       "fr": [
         "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren"
+      ],
+      "de": [
+        "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren-328d7ef0"
       ]
     },
     "postalCode": "8001",
@@ -2631,15 +2632,21 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren": "ZH"
+        "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren-328d7ef0": "ZH"
       },
       "en": {
         "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren": "ZH"
       },
       "fr": {
         "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren": "ZH"
+      },
+      "de": {
+        "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren-328d7ef0": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "sachbearbeiter-in-fur-die-patientenaufnahme-und-telefonzentrale-in-der-klinik-fur-ohren"
+    ]
   },
   {
     "id": "usz-10c5cd444452",
@@ -40585,10 +40592,12 @@
       "fr": [
         "pflegefachperson-fur-die-imc-neonatologie-40-100-usz-ch",
         "infirmiere-en-neonatologie-imc-40-100-universitatsspital-zurich-usz-campus",
+        "infirmiere-en-neonatologie-imc-40-100-universitatsspital-zurich-usz-zurich-7ba6af01",
         "infirmiere-en-neonatologie-imc-40-100-universitatsspital-zurich-usz-zurich"
       ],
       "de": [
-        "infirmiere-en-neonatologie-imc-40-100-universitatsspital-zurich-usz-zurich"
+        "infirmiere-en-neonatologie-imc-40-100-universitatsspital-zurich-usz-zurich",
+        "pflegefachperson-fur-die-imc-neonatologie-40-100-usz-ch-46d9e2f6"
       ]
     },
     "postalCode": "8091",

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-schoenberg",
-  "assembledAt": "2026-12-06T21:21:18.748Z",
-  "runId": "47702020946",
+  "assembledAt": "2026-12-07T21:20:25.449Z",
+  "runId": "47919577234",
   "jobs": [
     {
       "id": "klinik-schoenberg-ce0c4d120a1f",
@@ -35,7 +35,7 @@
       "url": "https://my.jobalino.ch/job/a16ce66f550cacf4f12a8e90df158121/berufswahl-schnupperpraktikant-in-w-m-d",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:21:14.270Z",
+      "crawledAt": "2026-12-07T21:20:19.392Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -113,7 +113,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-05T21:21:14.270Z",
+      "validThrough": "2027-01-06T21:20:19.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -148,7 +148,7 @@
       "url": "https://my.jobalino.ch/job/ad9827b92dcdcf1fdd96bf6bb8cc6c02/lehrstelle-2027-praktiker-in-hotellerie-hauswirtschaft-eba",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:21:13.810Z",
+      "crawledAt": "2026-12-07T21:20:18.984Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -212,7 +212,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-05T21:21:13.810Z",
+      "validThrough": "2027-01-06T21:20:18.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -246,7 +246,7 @@
       "url": "https://my.jobalino.ch/job/73659d11d66726d34baa1203b951e13a/lehrstelle-2027-fachfrau-mann-hotellerie-hauswirtschaft-efz",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:21:13.180Z",
+      "crawledAt": "2026-12-07T21:20:18.458Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -310,7 +310,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-05T21:21:13.180Z",
+      "validThrough": "2027-01-06T21:20:18.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -345,7 +345,7 @@
       "url": "https://my.jobalino.ch/job/66044f221fc8f7b68add93ac30e24eb1/sachbearbeiter-in-hr-administration-w-m-d_7074",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:21:12.549Z",
+      "crawledAt": "2026-12-07T21:20:17.925Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -366,10 +366,12 @@
       "requirementsByLocale": {},
       "externalId": "66044f221fc8f7b68add93ac30e24eb1",
       "contractDuration": "permanent",
+      "previousSlugs": [
+        "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schoenberg-gunten",
+        "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schonberg-ag-gunten",
+        "sachbearbeiter-in-hr-administration-w-m-d-klinik-schoenberg-gunten"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schonberg-ag-gunten"
-        ],
         "it": [
           "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schoenberg-gunten",
           "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schonberg-ag-gunten",
@@ -378,15 +380,13 @@
         "en": [
           "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schonberg-ag-gunten"
         ],
+        "de": [
+          "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schonberg-ag-gunten"
+        ],
         "fr": [
           "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schonberg-ag-gunten"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schoenberg-gunten",
-        "sachbearbeiter-in-hr-administration-w-m-d-60-klinik-schonberg-ag-gunten",
-        "sachbearbeiter-in-hr-administration-w-m-d-klinik-schoenberg-gunten"
-      ],
       "firstSeenAt": "2026-11-03T21:36:17.379Z",
       "salaryMin": 41100,
       "salaryMax": 62400,
@@ -414,7 +414,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T21:21:12.549Z",
+      "validThrough": "2027-02-01T21:20:17.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -448,7 +448,7 @@
       "url": "https://my.jobalino.ch/job/d377ec5e3dcd50e041dee7135160a127/medizinische-r-masseur-in-w-m-d_316",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:21:11.919Z",
+      "crawledAt": "2026-12-07T21:20:17.394Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -469,10 +469,12 @@
       "requirementsByLocale": {},
       "externalId": "d377ec5e3dcd50e041dee7135160a127",
       "contractDuration": "permanent",
+      "previousSlugs": [
+        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
+        "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten",
+        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
-        ],
         "it": [
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
           "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten"
@@ -480,15 +482,13 @@
         "en": [
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten"
         ],
+        "de": [
+          "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
+        ],
         "fr": [
           "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten"
         ]
       },
-      "previousSlugs": [
-        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schoenberg-gunten",
-        "medizinische-r-masseur-in-w-m-d-klinik-schoenberg-gunten",
-        "medizinische-r-masseur-in-w-m-d-60-80-klinik-schonberg-ag-gunten"
-      ],
       "firstSeenAt": "2026-09-28T21:17:21.023Z",
       "salaryMin": 68000,
       "salaryMax": 95200,
@@ -516,7 +516,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-05T21:21:11.919Z",
+      "validThrough": "2027-01-06T21:20:17.394Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -550,7 +550,7 @@
       "url": "https://my.jobalino.ch/job/80e424e55beb9566fa7b9d166549929e/dipl-pflegefachperson-hf-fh-w-m-d",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:21:11.284Z",
+      "crawledAt": "2026-12-07T21:20:16.867Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -639,7 +639,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-05T21:21:11.284Z",
+      "validThrough": "2027-01-06T21:20:16.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +674,7 @@
       "url": "https://my.jobalino.ch/job/e7485250903f75718f577817aa1a483a/fachperson-gesundheit-fage-w-m-d_227",
       "source": "Klinik Schönberg Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:21:10.642Z",
+      "crawledAt": "2026-12-07T21:20:16.312Z",
       "addressLocality": "Gunten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -738,7 +738,7 @@
       },
       "streetAddress": "Schönbergstrasse 40",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-05T21:21:10.642Z",
+      "validThrough": "2027-01-06T21:20:16.312Z",
       "validThroughSource": "last-observed-window"
     }
   ]
