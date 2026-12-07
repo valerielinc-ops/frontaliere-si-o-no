@@ -8,7 +8,6 @@ import { useApplicationOfferAdClearance } from '@/components/community/useApplic
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
 import {
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
-  ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT,
   trackAssistedApplicationEvent,
   type AssistedApplicationJobDetails,
   type AssistedApplicationCopyVariant,
@@ -74,7 +73,7 @@ export default function AssistedApplicationOffer({
 }: AssistedApplicationOfferProps) {
   const { t } = useTranslation();
   const [locale] = useLocale();
-  const [countdownDisclosure, setCountdownDisclosure] = useState(ASSISTED_APPLICATION_COUNTDOWN_DISCLOSURE_DEFAULT);
+  const [countdownDisclosure, setCountdownDisclosure] = useState('');
   const handleBackdropClick = useApplicationOfferBackdropDismiss(onClose);
   const copyKey = (part: 'title' | 'body') => `jobBoard.assisted.copy.handled_for_you.${part}`;
   const hiringText = t('jobBoard.assisted.benefit.hiringText');
