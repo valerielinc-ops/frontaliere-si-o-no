@@ -454,6 +454,10 @@ export const RC_TO_ENV = {
   // LLM providers (AI model chain for articles + crawlers)
   GROQ_API_KEY:                   ['GROQ_API_KEY'],
   OPENROUTER_API_KEY:             ['OPENROUTER_API_KEY'],
+  // Provider kill switches for the AI visibility monitor. Keeping both in
+  // this bridge makes the bounded provider controls available to scheduled CI.
+  AI_VISIBILITY_GROQ_DISABLED:       ['AI_VISIBILITY_GROQ_DISABLED'],
+  AI_VISIBILITY_OPENROUTER_DISABLED: ['AI_VISIBILITY_OPENROUTER_DISABLED'],
   // Read by scripts/check-ai-visibility.mjs, which documents it as the
   // primary citation platform. Unmapped until now, so the key could never
   // reach CI no matter what Remote Config held; with the bridge in place the

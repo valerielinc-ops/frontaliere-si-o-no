@@ -18,4 +18,9 @@ describe('load-rc-env target precedence', () => {
   it('maps the optional Tankerkönig key without exposing it to the client', () => {
     expect(RC_TO_ENV.TANKERKOENIG_API_KEY).toEqual(['TANKERKOENIG_API_KEY']);
   });
+
+  it('maps both AI visibility provider kill switches from Remote Config', () => {
+    expect(RC_TO_ENV.AI_VISIBILITY_GROQ_DISABLED).toEqual(['AI_VISIBILITY_GROQ_DISABLED']);
+    expect(RC_TO_ENV.AI_VISIBILITY_OPENROUTER_DISABLED).toEqual(['AI_VISIBILITY_OPENROUTER_DISABLED']);
+  });
 });
