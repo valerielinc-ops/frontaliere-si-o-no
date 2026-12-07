@@ -336,7 +336,7 @@ describe('job-alert sender base-relationship and suppression boundary', () => {
         rankingJobs: [job],
         consentProof: checkedAt && { allowed: true, basis: 'subscription', checkedAt },
       },
-    }, { provider: 'maileroo', messageId: 'ref-delayed', ack: 'identified' });
+    }, { provider: 'maileroo', messageId: 'ref-delayed', ack: 'identified' }, new Date(acceptedAt));
 
     expect(finalizeDiscovery).toHaveBeenCalledOnce();
     expect(sets).toHaveLength(1);

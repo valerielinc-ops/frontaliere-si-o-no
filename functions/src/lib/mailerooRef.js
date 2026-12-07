@@ -24,9 +24,9 @@
  * functions/src/emailCascade.js has no Firestore access on purpose: it is
  * imported both by Cloud Functions and by scripts/, which initialise the admin
  * SDK differently, and keeping it persistence-free is what makes it testable.
- * It exposes `onSent(item, result)` instead. So the invariant "every Maileroo
- * send has a ref" is enforced one level up, in scripts/lib/email-cascade.mjs's
- * wrapper — the same seam that already audits every sent body (#5682) — and,
+ * It exposes an `onSent(item, result, providerAcceptedAt)` callback instead.
+ * So the invariant "every Maileroo send has a ref" is enforced one level up,
+ * in scripts/lib/email-cascade.mjs's wrapper — the same seam that already audits every sent body (#5682) — and,
  * for the two Cloud-Functions senders that bypass that wrapper by design, by an
  * explicit call. tests/maileroo-ref-coverage.test.ts fails when a new sender
  * appears without one of the two.
@@ -116,8 +116,10 @@ export async function recordMailerooRef(db, { provider, messageId, email, campai
 }
 
 /**
- * Build an `onSent(item, sendResult)` callback that records the ref, then
- * delegates to whatever callback the caller already had.
+ * Build an `onSent(item, sendResult, providerAcceptedAt)` callback that
+ * records the ref, then delegates to whatever callback the caller already had.
+ * The timestamp is forwarded unchanged after the ref write so bookkeeping
+ * latency cannot move the provider acceptance boundary.
  *
  * `getDb` is a thunk rather than a handle so that a sender which never reaches
  * Maileroo (or runs without credentials, like the preview scripts) never pays
@@ -130,7 +132,7 @@ export async function recordMailerooRef(db, { provider, messageId, email, campai
  * @param {Function|null} [opts.next] the caller's original onSent
  */
 export function makeMailerooRefOnSent(getDb, { defaultCampaignId = '', isJobAlert = false, next = null } = {}) {
-  return async function mailerooRefOnSent(item, sendResult) {
+  return async function mailerooRefOnSent(item, sendResult, providerAcceptedAt) {
     if (sendResult?.provider === 'maileroo' && sendResult?.messageId) {
       try {
         const db = await getDb();
@@ -145,6 +147,6 @@ export function makeMailerooRefOnSent(getDb, { defaultCampaignId = '', isJobAler
         console.warn('[mailerooRef] onSent failed:', e?.message || e);
       }
     }
-    if (next) await next(item, sendResult);
+    if (next) await next(item, sendResult, providerAcceptedAt);
   };
 }

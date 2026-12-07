@@ -1748,9 +1748,12 @@ export async function persistJobAlertDelivery(item, sendResult, acceptedAt = new
 // sendEmailCascade accepts a single onSent callback — compose both post-send
 // side effects here so both call sites (sendBatch, processRetryQueue) wire the
 // same behavior via one named reference.
-async function onSentComposed(item, sendResult) {
-  // Capture provider acceptance before discovery or alert writes can delay persistence.
-  const acceptedAt = new Date();
+async function onSentComposed(item, sendResult, providerAcceptedAt) {
+  // The cascade captures this before any post-send bookkeeping (including the
+  // Maileroo ref write). Direct callers without that context retain a safe fallback.
+  const acceptedAt = providerAcceptedAt instanceof Date && Number.isFinite(providerAcceptedAt.getTime())
+    ? providerAcceptedAt
+    : new Date();
   if (item.meta?.discoveryClaim) {
     try {
       const db = await getFirestoreAdmin();

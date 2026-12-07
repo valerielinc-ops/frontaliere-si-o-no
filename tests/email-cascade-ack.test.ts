@@ -286,6 +286,34 @@ describe('email cascade provider ack contract', () => {
     });
   });
 
+  it('passes provider acceptance time before waiting for onSent bookkeeping', async () => {
+    Object.assign(process.env, {
+      MAILGUN_API_KEY: 'key',
+      MAILGUN_DOMAIN: 'example.com',
+    });
+    globalThis.fetch = async () => response({ id: 'mailgun-provider-id' });
+    let providerAcceptedAt: Date | undefined;
+    let callbackResumedAt: Date | undefined;
+
+    await sendEmailCascade([{
+      payload,
+      recipient: { email: 'recipient@example.com' },
+      meta: {},
+    }], {
+      forceProvider: 'mailgun',
+      delayMs: 0,
+      onSent: async (_item, _result, acceptedAt) => {
+        providerAcceptedAt = acceptedAt;
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        callbackResumedAt = new Date();
+      },
+    });
+
+    expect(providerAcceptedAt).toBeInstanceOf(Date);
+    expect(callbackResumedAt).toBeInstanceOf(Date);
+    expect(providerAcceptedAt!.getTime()).toBeLessThan(callbackResumedAt!.getTime());
+  });
+
   it('exposes identified and ambiguous sends separately in providerBreakdown', async () => {
     Object.assign(process.env, {
       MAILGUN_API_KEY: 'key',

@@ -129,6 +129,42 @@ describe('makeMailerooRefOnSent — composes with the sender own callback', () =
     expect(sets[0].data.campaign_id).toBe('daily-brief-2026-08-20');
   });
 
+  it('forwards the provider acceptance time after a delayed ref write', async () => {
+    const calls: string[] = [];
+    const acceptedAt = new Date('2026-12-07T10:00:00.000Z');
+    const db = {
+      collection: () => ({
+        doc: () => ({
+          collection: () => ({
+            doc: () => ({
+              set: async () => {
+                calls.push('ref-start');
+                await new Promise((resolve) => setTimeout(resolve, 20));
+                calls.push('ref-finish');
+              },
+            }),
+          }),
+        }),
+      }),
+    };
+    let nextAcceptedAt: Date | undefined;
+    const onSent = makeMailerooRefOnSent(async () => db, {
+      next: async (_item, _result, providerAcceptedAt) => {
+        calls.push('next');
+        nextAcceptedAt = providerAcceptedAt;
+      },
+    });
+
+    await onSent(
+      { recipient: { email: 'a@b.com' }, payload: {} },
+      { provider: 'maileroo', messageId: 'm-delayed' },
+      acceptedAt,
+    );
+
+    expect(calls).toEqual(['ref-start', 'ref-finish', 'next']);
+    expect(nextAcceptedAt).toBe(acceptedAt);
+  });
+
   it('falls back to the channel id when the payload carries no campaign tag', async () => {
     const { db, sets } = fakeDb();
     const onSent = makeMailerooRefOnSent(async () => db, { defaultCampaignId: 'job-alert', isJobAlert: true });
