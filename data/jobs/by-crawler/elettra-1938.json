@@ -1,7 +1,7 @@
 {
   "crawlerKey": "elettra-1938",
-  "assembledAt": "2026-12-06T21:32:28.748Z",
-  "runId": "47703029625",
+  "assembledAt": "2026-12-07T21:34:50.578Z",
+  "runId": "47921445628",
   "jobs": [
     {
       "id": "elettra-1938-b734b498aa38",
@@ -34,7 +34,7 @@
       "url": "https://inrecruiting.intervieweb.it/fiammcomponents/jobs/hw-engineer-740162/it/",
       "source": "Elettra 1938 Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-06T21:32:21.110Z",
+      "crawledAt": "2026-12-07T21:34:41.029Z",
       "addressLocality": "Sede Stabio Svizzera",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -53,6 +53,10 @@
       "applyUrl": "https://inrecruiting.intervieweb.it/fiammcomponents/jobs/hw-engineer-740162/it/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "hw-engineer-elettra-1938-ch",
+        "hw-engineer-elettra-1938-sede-stabio-svizzera"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "hw-engineer-elettra-1938-sede-stabio-svizzera"
@@ -67,10 +71,6 @@
           "hw-engineer-elettra-1938-ch"
         ]
       },
-      "previousSlugs": [
-        "hw-engineer-elettra-1938-ch",
-        "hw-engineer-elettra-1938-sede-stabio-svizzera"
-      ],
       "firstSeenAt": "2026-11-17T09:19:51.821Z",
       "salaryMin": 58000,
       "salaryMax": 88000,
@@ -87,7 +87,7 @@
       },
       "streetAddress": "Sede Stabio Svizzera",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:32:21.110Z",
+      "validThrough": "2027-02-15T21:34:41.029Z",
       "validThroughSource": "last-observed-window"
     }
   ]
