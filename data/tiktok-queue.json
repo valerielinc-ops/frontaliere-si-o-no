@@ -2,56 +2,6 @@
   "schemaVersion": 1,
   "pending": [
     {
-      "id": "border-2026-11-23",
-      "channel": "tiktok",
-      "kind": "border",
-      "day": "2026-11-23",
-      "caption": "Lavoro da remoto oltreconfine: il contesto in una domanda\n\nLa classifica delle dogane più veloci del Ticino nella settimana 2026-11-23 – 2026-11-29.\n\n1) Biegno Indemini — 0 min\n2) Bizzarone Novazzano — 0 min\n3) Camedo (Re-Centovalli) — 0 min\n4) Campione d'Italia Bissone — 0 min\n5) Clivio Ligornetto — 0 min\n\nApprofondisci il tema dal link in bio.\n\n#frontalieri #ticino #dogane #confine #svizzera #traffico",
-      "imageUrls": [
-        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-23-0.jpg",
-        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-23-1.jpg",
-        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-23-2.jpg",
-        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-23-3.jpg",
-        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-23-4.jpg",
-        "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-23-5.jpg"
-      ],
-      "video": {
-        "url": "https://cdn.frontaliereticino.ch/images/social/tiktok/border-2026-11-23.mp4",
-        "bytes": 296176,
-        "sha256": "9d5fc394786f516a7ab42f24311003346c08cc3907c8ee2fb6cb0698f0d3079a",
-        "durationMs": 22767,
-        "width": 1080,
-        "height": 1920,
-        "creativeVariant": "carousel-crossfade-v1"
-      },
-      "ledgerEntries": [
-        {
-          "id": "2026-11-23",
-          "kind": "border",
-          "url": "/traffico-dogane/biegno-indemini/oggi/",
-          "day": "2026-11-23",
-          "copyMode": "codex",
-          "copySlot": "video",
-          "copyPromptVersion": "frontaliere-social-copy-v5",
-          "copyPackId": "4ebae0a661472ede",
-          "copyTemplateId": "tt-video-context",
-          "copyAssignmentMode": "deterministic",
-          "copyAngleId": "contesto-chiaro",
-          "copyPillarId": "vita-oltreconfine",
-          "copyAngleIntent": "searchable",
-          "copyHook": "Lavoro da remoto oltreconfine: il contesto in una domanda",
-          "copyCta": "Approfondisci il tema dal link in bio.",
-          "creativeBaseId": "tiktok-video",
-          "creativeVariant": "carousel-crossfade-v1",
-          "creativeLabel": "Slide con dissolvenza",
-          "creativeFormat": "video",
-          "creativeObjective": "attention-retention"
-        }
-      ],
-      "createdAt": "2026-11-30T20:15:07.287Z",
-      "expiresAt": "2026-12-07T20:15:07.287Z"
-    },
-    {
       "id": "article-2026-12-05",
       "channel": "tiktok",
       "kind": "article",
