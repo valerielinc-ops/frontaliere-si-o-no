@@ -6389,16 +6389,14 @@
     "slugByLocale": {
       "it": "specialista-generale-medicina-interna-80-100-lavorare-insieme-a-beneficio-dei-vostri-sforzi-medimeo-ag-olten-aargau",
       "en": "specialist-general-internal-medicine-80-100-working-together-benefiting-from-your-own-efforts-medimeo-ag-olten-aargau",
-      "de": "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen",
+      "de": "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen-92474a04",
       "fr": "specialiste-general-en-medecine-interne-80-100-travailler-ensemble-beneficier-de-vos-propres-efforts-medimeo-ag-olten"
     },
     "sector": "Altro",
     "expiredAt": "2026-11-11T21:17:36.057Z",
-    "previousSlugs": [
-      "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen-92474a04",
         "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen"
       ],
       "en": [
@@ -6406,6 +6404,9 @@
       ],
       "fr": [
         "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen"
+      ],
+      "de": [
+        "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen-92474a04"
       ]
     },
     "postalCode": "4600",
@@ -6419,15 +6420,21 @@
     "canton": "SO",
     "previousSlugCantonByLocale": {
       "it": {
-        "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen": "SO"
+        "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen-92474a04": "SO"
       },
       "en": {
         "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen": "SO"
       },
       "fr": {
         "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen": "SO"
+      },
+      "de": {
+        "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen-92474a04": "SO"
       }
-    }
+    },
+    "previousSlugs": [
+      "facharztin-facharzt-allgemeine-innere-medizin-80-100-gemeinsam-arbeiten-vom-eigenen"
+    ]
   },
   {
     "slug": "medica-medico-capoclinica-in-radiologia-90-100-pronta-o-per-il-primo-incarico-come-medico-a-capoclinica-medimeo-ag-biel",

@@ -1,7 +1,7 @@
 {
   "key": "jensen-ag",
   "label": "Jensen AG",
-  "generatedAt": "2026-12-06T21:16:18.693Z",
+  "generatedAt": "2026-12-07T21:22:22.675Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -34,16 +34,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 3320,
-  "avgDurationMs": 3320,
+  "durationMs": 2744,
+  "avgDurationMs": 2744,
   "durationHistory": [
-    3320
+    2744
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "jensen-ag-53ceb2b99456",
       "slug": "automobil-mechatroniker-in-o-automobil-fachmann-frau-jensen-ag-rumlang",
@@ -56,7 +57,7 @@
       "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
       "source": "Jensen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:16:07.466Z",
+      "crawledAt": "2026-12-07T21:22:09.881Z",
       "addressLocality": "Rümlang",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -74,25 +75,23 @@
       "postedDate": "2026-07-01",
       "postingDateSource": "reported",
       "applyUrl": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-06T21:16:07.466Z",
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:16:07.466Z",
+      "validThrough": "2027-01-06T21:22:09.881Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-06T21:16:07.466Z",
-      "_qualityScore": 87,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 19,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

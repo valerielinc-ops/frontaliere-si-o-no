@@ -8,6 +8,7 @@
     "html"
   ],
   "seedUrls": [
+    "https://www.rhb.ch/it/job/chef-coach-junior-station-thusis_2026-2301/",
     "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2025-2052/",
     "https://www.rhb.ch/it/job/praktikant-in-mobility-science-praxisintegriertes-studium-zhaw-100_2026-2306/",
     "https://www.rhb.ch/it/job/geomatiktechniker-in-80-100_2026-2261/",
@@ -16,10 +17,13 @@
     "https://www.rhb.ch/it/job/mechaniker-in-ventilaufarbeitung-80-100_2026-2297/",
     "https://www.rhb.ch/it/job/logistiker-in-baulager-50-100_2026-2295/",
     "https://www.rhb.ch/it/job/projekt-und-arealentwickler-in-immobilien-50-100_2026-2294/",
-    "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2026-2249/",
-    "https://www.rhb.ch/it/job/leiter-in-lager-and-logistik-80-100_2026-2293/"
+    "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2026-2249/"
   ],
   "seedMetaByUrl": {
+    "https://www.rhb.ch/it/job/chef-coach-junior-station-thusis_2026-2301/": {
+      "company": "Ferrovia Retica (RhB)",
+      "companyDomain": "rhb.ch"
+    },
     "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2025-2052/": {
       "company": "Ferrovia Retica (RhB)",
       "companyDomain": "rhb.ch"
@@ -55,12 +59,8 @@
     "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2026-2249/": {
       "company": "Ferrovia Retica (RhB)",
       "companyDomain": "rhb.ch"
-    },
-    "https://www.rhb.ch/it/job/leiter-in-lager-and-logistik-80-100_2026-2293/": {
-      "company": "Ferrovia Retica (RhB)",
-      "companyDomain": "rhb.ch"
     }
   },
   "notes": "Rhaetian Railway, largest employer in Graubünden. Career page HTML crawler.",
-  "updatedAt": "2026-12-06T21:15:40.584Z"
+  "updatedAt": "2026-12-07T21:21:46.661Z"
 }
