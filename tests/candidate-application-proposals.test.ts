@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { candidateApplicationFeedback, declineCandidateApplicationProposal, selectCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
 import { formatCandidateProposalReasons } from '../functions/src/candidateProposalReasons.js';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
+import { preflightExistingCvEligibility } from '../functions/src/applicationConciergeEligibility.js';
 
 const userId = 'test-owner';
 const nowMs = Date.now();
@@ -16,6 +17,28 @@ const profileRecord = {
     experienceSummary: ['Software engineering with React and JavaScript'],
   },
 };
+
+it.each([
+  null,
+  { ...profileRecord, userId: 'other-owner' },
+  { ...profileRecord, profileDeletionPending: true },
+  { ...profileRecord, profileDeletedAt: nowMs },
+  { ...profileRecord, cvDataDeletedAt: nowMs },
+])('stops private eligibility when the profile snapshot is no longer usable', async current => {
+  const db = {
+    collection: () => ({ doc: () => ({ get: async () => ({ exists: current !== null, data: () => current }) }) }),
+  };
+  const readPosting = vi.fn();
+  const evaluate = vi.fn(input => preflightExistingCvEligibility({ ...input, readPosting }));
+
+  await expect(selectCandidateApplicationProposal({
+    db, userId, profileRecord, nowMs,
+    orders: [], jobs: [listing('first'), listing('second')],
+    readCv: async () => profileRecord.profile, evaluate,
+  })).resolves.toBeNull();
+  expect(evaluate).toHaveBeenCalledOnce();
+  expect(readPosting).not.toHaveBeenCalled();
+});
 const listing = (id: string, patch = {}) => ({
   id,
   url: `https://jobs.example/${id}/`,

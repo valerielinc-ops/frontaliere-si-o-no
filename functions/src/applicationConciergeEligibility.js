@@ -602,6 +602,10 @@ export async function preflightExistingCvEligibility({ db, userId, job, generate
   if (!db || !userId) return { status: 'unverified', reason: 'profile_unavailable' };
   const snapshot = await db.collection('user_cv_profiles').doc(String(userId)).get();
   const record = snapshot.exists ? snapshot.data() || {} : null;
+  if (usePrivateCv && verifiedProfile && (record?.userId !== userId || record.profileDeletionPending === true
+    || record.profileDeletedAt != null || record.cvDataDeletedAt != null)) {
+    return { status: 'unverified', reason: 'profile_not_ready' };
+  }
   const profile = usePrivateCv
     ? verifiedProfile ?? await readCandidateProposalCvEvidence({ profileRecord: record, userId })
     : record?.status === 'ready' && record.profile?.extractedTextAvailable !== false ? record.profile : null;

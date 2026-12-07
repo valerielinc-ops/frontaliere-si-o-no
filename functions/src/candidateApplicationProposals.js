@@ -71,6 +71,7 @@ export async function selectCandidateApplicationProposal({
     checked.add(identity);
     checkedIds.add(job.id);
     const result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile });
+    if (result.status === 'unverified' && result.reason === 'profile_not_ready') return null;
     if (result.status !== 'compatible') continue;
     return {
       jobId: job.id,
