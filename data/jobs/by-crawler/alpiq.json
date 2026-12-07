@@ -1,7 +1,7 @@
 {
   "crawlerKey": "alpiq",
-  "assembledAt": "2026-12-06T21:34:20.880Z",
-  "runId": "47703258548",
+  "assembledAt": "2026-12-07T21:45:09.722Z",
+  "runId": "47921863022",
   "jobs": [
     {
       "id": "alpiq-f05066085344",
@@ -50,7 +50,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=281&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:34:13.931Z",
+      "crawledAt": "2026-12-07T21:45:03.214Z",
       "firstSeenAt": "2026-10-30T09:47:47.856Z",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -64,7 +64,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:34:13.931Z",
+      "validThrough": "2027-01-28T21:45:03.214Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 130000,
       "salaryMax": 198000,
@@ -127,13 +127,14 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=311&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:34:13.935Z",
+      "crawledAt": "2026-12-07T21:45:03.218Z",
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3103,
       "retranslationAttempts": 62,
       "firstSeenAt": "2026-09-25T15:00:06.553Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-05T21:34:13.935Z",
+      "validThrough": "2027-01-06T21:45:03.218Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 92000,
       "salaryMax": 140000,
@@ -147,8 +148,7 @@
           "maxValue": 140000,
           "unitText": "YEAR"
         }
-      },
-      "needsRetranslation": true
+      }
     },
     {
       "id": "alpiq-f196c2eca833",
@@ -197,7 +197,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=360&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:34:13.938Z",
+      "crawledAt": "2026-12-07T21:45:03.220Z",
       "previousSlugs": [
         "senior-application-operation-manager-alpiq-switzerland"
       ],
@@ -208,7 +208,7 @@
       },
       "firstSeenAt": "2026-12-02T15:06:33.616Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:34:13.938Z",
+      "validThrough": "2027-03-02T21:45:03.220Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -271,7 +271,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=379&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:34:13.941Z",
+      "crawledAt": "2026-12-07T21:45:03.224Z",
       "previousSlugs": [
         "senior-option-trader-alpiq-lausanne",
         "commercio-di-opzione-senior-alpiq-lausanne"
@@ -287,7 +287,7 @@
       },
       "firstSeenAt": "2026-11-24T09:38:16.296Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:34:13.941Z",
+      "validThrough": "2027-02-22T21:45:03.224Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -350,10 +350,10 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=399&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:34:13.943Z",
+      "crawledAt": "2026-12-07T21:45:03.225Z",
       "firstSeenAt": "2026-11-23T09:47:46.733Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:34:13.943Z",
+      "validThrough": "2027-02-21T21:45:03.225Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 117500,
       "salaryMax": 179500,
@@ -416,7 +416,7 @@
       "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=417&lang=en_GB",
       "source": "Alpiq Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:34:13.944Z",
+      "crawledAt": "2026-12-07T21:45:03.226Z",
       "previousSlugs": [
         "asset-trader-alpiq-lausanne"
       ],
@@ -430,7 +430,7 @@
       },
       "firstSeenAt": "2026-11-25T21:49:30.032Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:34:13.944Z",
+      "validThrough": "2027-02-24T21:45:03.226Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 83000,
       "salaryMax": 127000,
@@ -445,6 +445,203 @@
           "unitText": "YEAR"
         }
       }
+    },
+    {
+      "id": "alpiq-4973c3125be5",
+      "slug": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten",
+      "slugByLocale": {
+        "en": "lead-cross-commodity-trading-strategist-alpiq-lausanne-or-olten"
+      },
+      "company": "Alpiq",
+      "companyKey": "alpiq",
+      "companyDomain": "alpiq.com",
+      "title": "Lead Cross-Commodity Trading Strategist",
+      "titleByLocale": {
+        "en": "Lead Cross-Commodity Trading Strategist"
+      },
+      "description": "Mission\n\nPart of our Market Analysis team, you help build Alpiq's cross-commodity view on European power: how gas, carbon, coal, weather, hydro and renewables combine to drive prices, spreads and volatility. You turn that view into concrete, risk-aware trading strategies and hold them to account.\n\nWe are looking for a senior strategist to connect these views into one coherent, cross-commodity picture – and to lead the strategists who build it. Traders and originators should leave a conversation with you knowing what you think, why, how confident you are, and what would change your mind.\n\nYour main responsibilities\n\n• Own the cross-commodity house view. Build and defend short- and medium-term views across European power, gas (TTF and hubs), EUAs, coal, oil and LNG/Henry Hub, combining fundamentals, weather, flows, outages, interconnection and positioning.\n\n• Find the trades between markets. Generate, structure and stress-test ideas on spreads and relative value – clean spark and dark spreads, fuel switching, location and time spreads, gas–power–carbon correlations – with clear catalysts, scenarios, timing, sizing logic and exit triggers.\n\n• Challenge the desk. Sit alongside traders and originators, contribute to and actively challenge the collective market view, and translate model deviations into decision-ready calls.\n\n• Make the models talk to each other. Work with model owners (fundamental stack, price forward curve, gas balance, weather) so assumptions are consistent across commodities, and drive improvements where they are not.\n\n• Prove it. Back-test signals, track live performance of views and ideas, and run a disciplined feedback loop so the framework gets sharper with every call – right or wrong.\n\n• Lead and develop strategists. Coach and set standards for a group of commodity strategists; build a culture of rigorous, opinionated, well-communicated analysis.\n\n• Industrialise. Partner with IT and data engineering to automate workflows, build scalable data pipelines and dashboards, and apply pragmatic AI and agentic tools to market intelligence and model monitoring.\n\n• Communicate. Present market views and risks to trading leadership in clear, concise language.\nYour impact\n\n• A single, documented cross-commodity house view, updated on a fixed rhythm and used by the desks.\n\n• A tracked book of trading ideas with a measurable hit rate and P&L attribution.\n\n• Consistent assumptions across the power, gas, carbon and weather models.\n\n• Strategists who are visibly stronger, more autonomous and more trusted by traders.\n\nYour profile\n\n• Master's degree or higher in a quantitative field (economics, engineering, physics, mathematics, finance or similar).\n\n• 8+ years in European energy markets, with deep expertise in at least two of power, gas, carbon or fuels and a working command of the rest – ideally on or alongside a trading floor.\n\n• A track record of trading ideas or market views that traders acted on, and evidence of how they performed.\n\n• Strong grasp of price formation, merit order, fuel switching, cross-border flows and the drivers of spread and correlation behaviour.\n\n• Advanced Python and data skills; experience with cloud platforms and familiarity with machine learning or AI tools.\n\n• Experience leading, mentoring or coordinating analysts or strategists, formally or in a matrix.\n\n• Fluent English; German and/or French is a strong plus.\nWho you are\n\n• Commercially minded: you think in risk, reward and timing, not just accuracy.\n\n• Opinionated but evidence-led: you take a clear position and change it when the data does.\n\n• Calm and responsive under pressure, able to balance urgent desk requests with longer-term development.\n\n• A clear communicator who can explain uncertainty without hiding behind it.\n\n• A pragmatic builder who picks the right tool for the business problem.\n\n• A leader who builds trust across teams, not only within your own.",
+      "descriptionByLocale": {
+        "en": "Mission\n\nPart of our Market Analysis team, you help build Alpiq's cross-commodity view on European power: how gas, carbon, coal, weather, hydro and renewables combine to drive prices, spreads and volatility. You turn that view into concrete, risk-aware trading strategies and hold them to account.\n\nWe are looking for a senior strategist to connect these views into one coherent, cross-commodity picture – and to lead the strategists who build it. Traders and originators should leave a conversation with you knowing what you think, why, how confident you are, and what would change your mind.\n\nYour main responsibilities\n\n• Own the cross-commodity house view. Build and defend short- and medium-term views across European power, gas (TTF and hubs), EUAs, coal, oil and LNG/Henry Hub, combining fundamentals, weather, flows, outages, interconnection and positioning.\n\n• Find the trades between markets. Generate, structure and stress-test ideas on spreads and relative value – clean spark and dark spreads, fuel switching, location and time spreads, gas–power–carbon correlations – with clear catalysts, scenarios, timing, sizing logic and exit triggers.\n\n• Challenge the desk. Sit alongside traders and originators, contribute to and actively challenge the collective market view, and translate model deviations into decision-ready calls.\n\n• Make the models talk to each other. Work with model owners (fundamental stack, price forward curve, gas balance, weather) so assumptions are consistent across commodities, and drive improvements where they are not.\n\n• Prove it. Back-test signals, track live performance of views and ideas, and run a disciplined feedback loop so the framework gets sharper with every call – right or wrong.\n\n• Lead and develop strategists. Coach and set standards for a group of commodity strategists; build a culture of rigorous, opinionated, well-communicated analysis.\n\n• Industrialise. Partner with IT and data engineering to automate workflows, build scalable data pipelines and dashboards, and apply pragmatic AI and agentic tools to market intelligence and model monitoring.\n\n• Communicate. Present market views and risks to trading leadership in clear, concise language.\nYour impact\n\n• A single, documented cross-commodity house view, updated on a fixed rhythm and used by the desks.\n\n• A tracked book of trading ideas with a measurable hit rate and P&L attribution.\n\n• Consistent assumptions across the power, gas, carbon and weather models.\n\n• Strategists who are visibly stronger, more autonomous and more trusted by traders.\n\nYour profile\n\n• Master's degree or higher in a quantitative field (economics, engineering, physics, mathematics, finance or similar).\n\n• 8+ years in European energy markets, with deep expertise in at least two of power, gas, carbon or fuels and a working command of the rest – ideally on or alongside a trading floor.\n\n• A track record of trading ideas or market views that traders acted on, and evidence of how they performed.\n\n• Strong grasp of price formation, merit order, fuel switching, cross-border flows and the drivers of spread and correlation behaviour.\n\n• Advanced Python and data skills; experience with cloud platforms and familiarity with machine learning or AI tools.\n\n• Experience leading, mentoring or coordinating analysts or strategists, formally or in a matrix.\n\n• Fluent English; German and/or French is a strong plus.\nWho you are\n\n• Commercially minded: you think in risk, reward and timing, not just accuracy.\n\n• Opinionated but evidence-led: you take a clear position and change it when the data does.\n\n• Calm and responsive under pressure, able to balance urgent desk requests with longer-term development.\n\n• A clear communicator who can explain uncertainty without hiding behind it.\n\n• A pragmatic builder who picks the right tool for the business problem.\n\n• A leader who builds trust across teams, not only within your own."
+      },
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "location": "Lausanne or Olten",
+      "canton": "VD",
+      "postalCode": "1000",
+      "streetAddress": "Lausanne or Olten",
+      "addressLocality": "Lausanne or Olten",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "employmentType": "FULL_TIME",
+      "category": "energy",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.alpiq.com/career/open-jobs/your-application/419",
+      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=419&lang=en_GB",
+      "source": "Alpiq Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-07T21:45:03.228Z",
+      "needsRetranslation": true,
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-07T21:45:03.228Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 117500,
+      "salaryMax": 179500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 117500,
+          "maxValue": 179500,
+          "unitText": "YEAR"
+        }
+      },
+      "firstSeenAt": "2026-12-07T21:45:03.228Z"
+    },
+    {
+      "id": "alpiq-7bbd67c3dfa0",
+      "slug": "social-media-content-creator-alpiq-switzerland",
+      "slugByLocale": {
+        "it": "creatore-di-contenuti-social-media-alpiq-lausanne",
+        "en": "social-media-content-creator-alpiq-switzerland",
+        "de": "inhaltlicher-schopfer-sozialer-medien-alpiq-lausanne",
+        "fr": "creation-de-contenu-sur-les-medias-sociaux-alpiq-lausanne"
+      },
+      "company": "Alpiq",
+      "companyKey": "alpiq",
+      "companyDomain": "alpiq.com",
+      "title": "Social Media Content Creator",
+      "titleByLocale": {
+        "it": "Creatore di contenuti social media",
+        "en": "Social Media Content Creator",
+        "de": "Inhaltlicher Schöpfer sozialer Medien",
+        "fr": "Création de contenu sur les médias sociaux"
+      },
+      "description": "Mission\n\nAs a Social Media Content Creator (m/f/d), you will actively shape Alpiq’s digital presence. Your mission is to identify compelling stories, bring them to life visually across all channels, and create content that delivers real impact, not just output.\n\nYou combine creative storytelling with efficient execution and a clear understanding of target audiences, platform dynamics and performance.\n\nYour main responsibilities\n\n• Develop and produce digital content with a strong focus on social media across all digital channels, including videos, animations and new formats\n\n• Take ownership of productions from A to Z, from developing the initial idea through filming and editing to publication\n\n• Act as a superuser for our digital channels, including social media, website and intranet\n\n• Bring your own story ideas and implement them independently, creatively and with the target audience in mind\n\n• Monitor social media and video trends and translate them into new formats and approaches\n\n• Analyse the performance of your content and use the insights to continuously optimise it\n\n• Support and mentor a Mediamatics apprentice, actively sharing your knowledge and expertise\n\n• Play an active role in the Alpiq Corporate Newsroom\n\n• Work with a cross-functional team to continuously develop and improve our digital presence\n\n• Bring “a different kind of energy”\nYour impact\n\nThrough your work, you bring Alpiq’s brand promise to life. You ensure high-quality, consistent and audience-focused content across all relevant channels.\n\nThrough data-driven optimisation, a strong instinct for trends and creative execution, you make an important contribution to the continuous development of our digital communications and content strategy, strengthening Alpiq’s positioning.\n\nYour profile\n\n• Completed apprenticeship as a Mediamatics Specialist EFZ or a degree in Multimedia Production\n\n• Initial professional experience in content or media production\n\n• Very good knowledge of Adobe Creative Suite and openness to working with new AI tools\n\n• Experience with social media, CMS platforms, ideally TYPO3, and SharePoint-based solutions\n\n• Structured and independent working style with a high level of initiative\n\n• Reliable in project execution, with strong time and deadline management skills\n\n• Team player with a positive attitude and hands-on mentality\n\n• Full professional proficiency in German and English; French is an advantage",
+      "descriptionByLocale": {
+        "it": "Missione\n\nCome creatore di contenuti per social media (m/f/d), formerai attivamente la presenza digitale di Alpiq. La tua missione è identificare storie avvincenti, metterle in vita visivamente in tutti i canali e creare contenuti che offrono un impatto reale, non solo l'output.\n\nCombinate storyte creativo shling con un'esecuzione efficiente e una chiara comprensione del pubblico target, delle dinamiche della piattaforma e delle prestazioni.\n\nResponsabilità\n\n- Sviluppare e produrre contenuti digitali con una forte attenzione ai social media in tutti i canali digitali, inclusi video, animazioni e nuovi formati\n- Prendere la proprietà delle produzioni da A a Z, dallo sviluppo dell'idea iniziale attraverso la ripresa e l'editing alla pubblicazione\n- Come superutente dei nostri canali digitali, inclusi i social media, il sito web e l'intranet\n- Porta le tue idee storie e implementare in modo indipendente, creativo e con il pubblico target in mente\n- Monitorare i social media e le tendenze video e tradurli in nuovi formati e approcci\n- Analizzare le prestazioni dei contenuti e utilizzare le intuizioni per ottimizzarli continuamente\n- Supporto e mentore di un apprendista Mediamatics, condividendo attivamente le tue conoscenze e competenze\n- Svolge un ruolo attivo nella redazione aziendale Alpiq\n- Lavorare con un team cross-funzionale per sviluppare e migliorare continuamente la nostra presenza digitale\n- Portare un tipo diverso di energia.\n\nIl tuo impatto\n\nAttraverso il vostro lavoro, si porta Alpiq.s marchio promessa di vita. Si garantisce di alta qualità, coerente e di pubblico-focused contenuti in tutti i canali pertinenti.\n\nGrazie all'ottimizzazione basata sui dati, un forte istinto per le tendenze e l'esecuzione creativa, Lei dà un importante contributo allo sviluppo continuo della nostra strategia di comunicazione e contenuti digitali, rafforzando il posizionamento di Alpiq.s.\n\nRequisiti\n\n- Formazione completa come Mediamatics Specialist EFZ o laurea in Produzione Multimediale\n- Esperienza professionale iniziale nella produzione di contenuti o media\n- Ottima conoscenza di Adobe Creative Suite e apertura al lavoro con nuovi strumenti AI\n- Esperienza con i social media, le piattaforme CMS, idealmente TYPO3, e soluzioni basate su SharePoint\n- Stile di lavoro strutturato e indipendente con un alto livello di iniziativa\n- Affidabile nell'esecuzione del progetto, con tempi e scadenze di gestione delle competenze\n- Giocatore di squadra con un atteggiamento positivo e una mentalità pratica\n- Completa competenza professionale in tedesco e inglese; il francese è un vantaggio",
+        "en": "Mission\n\nAs a Social Media Content Creator (m/f/d), you will actively shape Alpiq’s digital presence. Your mission is to identify compelling stories, bring them to life visually across all channels, and create content that delivers real impact, not just output.\n\nYou combine creative storytelling with efficient execution and a clear understanding of target audiences, platform dynamics and performance.\n\nYour main responsibilities\n\n• Develop and produce digital content with a strong focus on social media across all digital channels, including videos, animations and new formats\n\n• Take ownership of productions from A to Z, from developing the initial idea through filming and editing to publication\n\n• Act as a superuser for our digital channels, including social media, website and intranet\n\n• Bring your own story ideas and implement them independently, creatively and with the target audience in mind\n\n• Monitor social media and video trends and translate them into new formats and approaches\n\n• Analyse the performance of your content and use the insights to continuously optimise it\n\n• Support and mentor a Mediamatics apprentice, actively sharing your knowledge and expertise\n\n• Play an active role in the Alpiq Corporate Newsroom\n\n• Work with a cross-functional team to continuously develop and improve our digital presence\n\n• Bring “a different kind of energy”\nYour impact\n\nThrough your work, you bring Alpiq’s brand promise to life. You ensure high-quality, consistent and audience-focused content across all relevant channels.\n\nThrough data-driven optimisation, a strong instinct for trends and creative execution, you make an important contribution to the continuous development of our digital communications and content strategy, strengthening Alpiq’s positioning.\n\nYour profile\n\n• Completed apprenticeship as a Mediamatics Specialist EFZ or a degree in Multimedia Production\n\n• Initial professional experience in content or media production\n\n• Very good knowledge of Adobe Creative Suite and openness to working with new AI tools\n\n• Experience with social media, CMS platforms, ideally TYPO3, and SharePoint-based solutions\n\n• Structured and independent working style with a high level of initiative\n\n• Reliable in project execution, with strong time and deadline management skills\n\n• Team player with a positive attitude and hands-on mentality\n\n• Full professional proficiency in German and English; French is an advantage",
+        "de": "Auftrag\n\nAls Social Media Content Creator (m/w/d) gestalten Sie aktiv die digitale Präsenz von Alpiq. Ihre Aufgabe ist es, überzeugende Geschichten zu identifizieren, visuell über alle Kanäle hinweg zum Leben zu erwecken und Inhalte zu erstellen, die nicht nur die Ausgabe, sondern auch die tatsächliche Wirkung entfalten.\n\nSie verbinden kreatives Storytelling mit effizienter Ausführung und einem klaren Verständnis von Zielgruppen, Plattformdynamik und Performance.\n\nZuständigkeiten\n\n- Entwicklung und Produktion digitaler Inhalte mit einem starken Fokus auf Social Media auf allen digitalen Kanälen, einschließlich Videos, Animationen und neuen Formaten\n- Besitzen Sie Produktionen von A bis Z, von der Entwicklung der ursprünglichen Idee über Drehen und Bearbeiten bis zur Publikation\n- Handeln Sie als Superuser für unsere digitalen Kanäle, einschließlich Social Media, Website und Intranet\n- Bringen Sie Ihre eigenen Story-Ideen mit und implementieren Sie sie selbstständig, kreativ und mit dem Zielpublikum im Auge\n- Social Media und Videotrends überwachen und in neue Formate und Ansätze übersetzen\n- Analyse der Leistung Ihrer Inhalte und Nutzung der Erkenntnisse, um sie kontinuierlich zu optimieren\n- Unterstützung und Mentor eines Mediamatics-Lehrlings, aktiv mit Ihrem Wissen und Ihrer Expertise\n- Aktive Rolle im Alpiq Corporate Newsroom\n- Arbeiten Sie mit einem funktionsübergreifenden Team an der kontinuierlichen Weiterentwicklung und Verbesserung unserer digitalen Präsenz\n- Bringen Sie, eine andere Art von Energie,\n\nIhre Wirkung\n\nDurch Ihre Arbeit bringen Sie Alpiq, das Markenversprechen, zum Leben. Sie sichern hochwertige, konsistente und publikumsorientierte Inhalte über alle relevanten Kanäle hinweg.\n\nDurch datengetriebene Optimierung, einen starken Trendinstinkt und kreative Umsetzung leisten Sie einen wichtigen Beitrag zur kontinuierlichen Weiterentwicklung unserer digitalen Kommunikations- und Content-Strategie, indem Sie die Positionierung von Alpiq stärken.\n\nAnforderungen\n\n- Ausbildung zum Mediamatics-Spezialisten EFZ oder Diplom in Multimedia Produktion\n- Erste Berufserfahrung in der Inhalts- oder Medienproduktion\n- Sehr gute Kenntnisse der Adobe Creative Suite und Offenheit für die Arbeit mit neuen KI-Tools\n- Erfahrungen mit Social Media, CMS-Plattformen, idealerweise TYPO3 und SharePoint-basierten Lösungen\n- Strukturierter und unabhängiger Arbeitsstil mit hohem Initiativniveau\n- Zuverlässig in der Projektausführung, mit starken Zeit- und Terminmanagement-Fähigkeiten\n- Teamspieler mit positiver Einstellung und praktischer Mentalität\n- Volle fachliche Kenntnisse in Deutsch und Englisch; Französisch ist ein Vorteil",
+        "fr": "Mission\n\nEn tant que créateur de contenu de médias sociaux (h/f/d), vous allez façonner activement la présence numérique d'Alpiq. Votre mission est d'identifier des histoires convaincantes, de les mettre en vie visuellement sur tous les canaux, et de créer des contenus qui produisent un impact réel, et non pas seulement une sortie.\n\nVous combinez la narration créative avec une exécution efficace et une compréhension claire des publics cibles, de la dynamique de la plateforme et des performances.\n\nResponsabilités\n\n- Développer et produire du contenu numérique avec une forte focalisation sur les médias sociaux dans tous les canaux numériques, y compris les vidéos, les animations et les nouveaux formats - Prendre en charge la production de A à Z, du développement de l'idée initiale au cinéma et à la publication - Agir comme superutilisateur pour nos canaux numériques, y compris les médias sociaux, le site Web et l'intranet - Apportez vos propres idées d'histoire et les mettre en œuvre de façon indépendante, créative et avec le public cible - Surveiller les médias sociaux et les tendances vidéo et les traduire en nouveaux formats et approches - Analyser les performances de votre\n\n• Soutenir et encadrer un apprenti en Mediamatics, partager activement vos connaissances et votre expertise.\n• Jouer un rôle actif dans la salle de presse d'Alpiq.\n• Travailler avec une équipe interfonctionnelle pour développer et améliorer en permanence notre présence numérique.\n• Apporter une énergie différente.\n\nVotre impact\n\nGrâce à votre travail, vous apportez la promesse de la marque Alpiq. Vous assurez un contenu de haute qualité, cohérent et axé sur le public sur tous les canaux pertinents.\n\nGrâce à l'option basée sur les données, un fort instinct pour les tendances et l'exécution créative, vous contribuez de façon importante au développement continu de notre stratégie de communication et de contenu numériques, renforçant ainsi le positionnement d'Alpiq.\n\nBesoins\n\n- Apprentissage complété en tant que spécialiste en médias ou diplôme en production multimédia - Expérience professionnelle initiale en production de contenus ou de médias - Très bonne connaissance d'Adobe Creative Suite et ouverture au travail avec de nouveaux outils d'IA - Expérience avec les médias sociaux, les plateformes CMS, idéalement TYPO3, et les solutions SharePoint - Style de travail structuré et indépendant avec un haut niveau d'initiative - Fiable dans l'exécution de projets, avec des compétences en gestion de temps et de délais - Joueur d'équipe avec une attitude positive et une mentalité pratique - Compétence professionnelle complète dans l'apprentissage\n\nAllemand et anglais; le français est un avantage"
+      },
+      "requirements": [],
+      "requirementsByLocale": {},
+      "location": "Lausanne",
+      "canton": "VD",
+      "postalCode": "1003",
+      "streetAddress": "Chemin de Mornex 10",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "employmentType": "FULL_TIME",
+      "category": "energy",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.alpiq.com/career/open-jobs/your-application/482",
+      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=482&lang=en_GB",
+      "source": "Alpiq Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-07T21:45:03.229Z",
+      "previousSlugs": [
+        "social-media-content-creator-alpiq-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "social-media-content-creator-alpiq-switzerland"
+        ],
+        "fr": [
+          "social-media-content-creator-alpiq-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-11-23T21:46:17.450Z",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-22T21:45:03.229Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 83000,
+      "salaryMax": 127000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 127000,
+          "unitText": "YEAR"
+        }
+      }
+    },
+    {
+      "id": "alpiq-87ea11228d7f",
+      "slug": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne",
+      "slugByLocale": {
+        "en": "quantitative-engineer-quantitative-systems-engineer-alpiq-lausanne"
+      },
+      "company": "Alpiq",
+      "companyKey": "alpiq",
+      "companyDomain": "alpiq.com",
+      "title": "Quantitative Engineer — Quantitative Systems Engineer",
+      "titleByLocale": {
+        "en": "Quantitative Engineer — Quantitative Systems Engineer"
+      },
+      "description": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland",
+      "descriptionByLocale": {
+        "en": "Mission\n\nWe are very excited to be recruiting for this vacancy, which is part of our transformation journey in trading. This newly created role will report directly to our Head of Quantitative Engineering and play a key role in developing high-performance systems and platforms for quantitative finance, optimization and energy trading. It offers a unique opportunity for an experienced professional to integrate quantitative modeling, computational science, and software engineering into practical, high-impact solutions. This position is based in Lausanne, Switzerland, with relocation support provided.\n\nYour main responsibilities\n\n• Design, develop, and maintain robust, high-performance systems supporting quantitative analytics and optimization, trading workflows, and risk management\n\n• Implement and optimize models for pricing, asset optimization, and risk calculations, with emphasis on performance and reliability\n\n• Handle real-time market and operational data streams to feed analytics and decision-making systems\n\n• Collaborate closely with Trading, Structuring, Risk, IT and Quant teams to deliver production-ready, practical solutions\n\n• Follow up on projects from conception through implementation and continuous improvement\n\n• Ensure operational reliability, monitoring, CI/CD, and maintainability of critical systems and infrastructure, collaborating closely with IT\n\n• Contribute to engineering best practices, share knowledge with team members, and support continuous improvement\n\nYour profile\n\n• University degree, ideally Master’s or PhD, in Engineering, Computer Science, Mathematics, Physics, or a related discipline\n\n• Solid software engineering experience across backend, frontend, databases, APIs, and infrastructure\n\n• Experience in computationally intensive workflows, real-time data processing, and performance-critical systems\n\n• Experience with quantitative finance, energy markets, market data, asset modeling\n\n• Proficiency in Python and modern compiled languages with low-level optimization experience, including experience with numerical computing frameworks\n\n• Strong system design skills with focus on reliability, maintainability, and performance\n\n• Good communication skills and ability to collaborate across front-office and cross-functional teams\n\n• Fluent English, additional languages a plus\n\n• Ability/willingness to relocate to Lausanne, Switzerland"
+      },
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "location": "Lausanne",
+      "canton": "VD",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "employmentType": "FULL_TIME",
+      "category": "energy",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.alpiq.com/career/open-jobs/your-application/499",
+      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=499&lang=en_GB",
+      "source": "Alpiq Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-07T21:45:03.230Z",
+      "needsRetranslation": true,
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-07T21:45:03.230Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 83000,
+      "salaryMax": 127000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 127000,
+          "unitText": "YEAR"
+        }
+      },
+      "firstSeenAt": "2026-12-07T21:45:03.230Z"
     },
     {
       "id": "alpiq-dc5e43985fb9",
@@ -523,84 +720,9 @@
           "maxValue": 127000,
           "unitText": "YEAR"
         }
-      }
-    },
-    {
-      "id": "alpiq-7bbd67c3dfa0",
-      "slug": "social-media-content-creator-alpiq-switzerland",
-      "slugByLocale": {
-        "it": "creatore-di-contenuti-social-media-alpiq-lausanne",
-        "en": "social-media-content-creator-alpiq-switzerland",
-        "de": "inhaltlicher-schopfer-sozialer-medien-alpiq-lausanne",
-        "fr": "creation-de-contenu-sur-les-medias-sociaux-alpiq-lausanne"
       },
-      "company": "Alpiq",
-      "companyKey": "alpiq",
-      "companyDomain": "alpiq.com",
-      "title": "Social Media Content Creator",
-      "titleByLocale": {
-        "it": "Creatore di contenuti social media",
-        "en": "Social Media Content Creator",
-        "de": "Inhaltlicher Schöpfer sozialer Medien",
-        "fr": "Création de contenu sur les médias sociaux"
-      },
-      "description": "Mission\n\nAs a Social Media Content Creator (m/f/d), you will actively shape Alpiq’s digital presence. Your mission is to identify compelling stories, bring them to life visually across all channels, and create content that delivers real impact, not just output.\n\nYou combine creative storytelling with efficient execution and a clear understanding of target audiences, platform dynamics and performance.\n\nYour main responsibilities\n\n• Develop and produce digital content with a strong focus on social media across all digital channels, including videos, animations and new formats\n\n• Take ownership of productions from A to Z, from developing the initial idea through filming and editing to publication\n\n• Act as a superuser for our digital channels, including social media, website and intranet\n\n• Bring your own story ideas and implement them independently, creatively and with the target audience in mind\n\n• Monitor social media and video trends and translate them into new formats and approaches\n\n• Analyse the performance of your content and use the insights to continuously optimise it\n\n• Support and mentor a Mediamatics apprentice, actively sharing your knowledge and expertise\n\n• Play an active role in the Alpiq Corporate Newsroom\n\n• Work with a cross-functional team to continuously develop and improve our digital presence\n\n• Bring “a different kind of energy”\nYour impact\n\nThrough your work, you bring Alpiq’s brand promise to life. You ensure high-quality, consistent and audience-focused content across all relevant channels.\n\nThrough data-driven optimisation, a strong instinct for trends and creative execution, you make an important contribution to the continuous development of our digital communications and content strategy, strengthening Alpiq’s positioning.\n\nYour profile\n\n• Completed apprenticeship as a Mediamatics Specialist EFZ or a degree in Multimedia Production\n\n• Initial professional experience in content or media production\n\n• Very good knowledge of Adobe Creative Suite and openness to working with new AI tools\n\n• Experience with social media, CMS platforms, ideally TYPO3, and SharePoint-based solutions\n\n• Structured and independent working style with a high level of initiative\n\n• Reliable in project execution, with strong time and deadline management skills\n\n• Team player with a positive attitude and hands-on mentality\n\n• Full professional proficiency in German and English; French is an advantage",
-      "descriptionByLocale": {
-        "it": "Missione\n\nCome creatore di contenuti per social media (m/f/d), formerai attivamente la presenza digitale di Alpiq. La tua missione è identificare storie avvincenti, metterle in vita visivamente in tutti i canali e creare contenuti che offrono un impatto reale, non solo l'output.\n\nCombinate storyte creativo shling con un'esecuzione efficiente e una chiara comprensione del pubblico target, delle dinamiche della piattaforma e delle prestazioni.\n\nResponsabilità\n\n- Sviluppare e produrre contenuti digitali con una forte attenzione ai social media in tutti i canali digitali, inclusi video, animazioni e nuovi formati\n- Prendere la proprietà delle produzioni da A a Z, dallo sviluppo dell'idea iniziale attraverso la ripresa e l'editing alla pubblicazione\n- Come superutente dei nostri canali digitali, inclusi i social media, il sito web e l'intranet\n- Porta le tue idee storie e implementare in modo indipendente, creativo e con il pubblico target in mente\n- Monitorare i social media e le tendenze video e tradurli in nuovi formati e approcci\n- Analizzare le prestazioni dei contenuti e utilizzare le intuizioni per ottimizzarli continuamente\n- Supporto e mentore di un apprendista Mediamatics, condividendo attivamente le tue conoscenze e competenze\n- Svolge un ruolo attivo nella redazione aziendale Alpiq\n- Lavorare con un team cross-funzionale per sviluppare e migliorare continuamente la nostra presenza digitale\n- Portare un tipo diverso di energia.\n\nIl tuo impatto\n\nAttraverso il vostro lavoro, si porta Alpiq.s marchio promessa di vita. Si garantisce di alta qualità, coerente e di pubblico-focused contenuti in tutti i canali pertinenti.\n\nGrazie all'ottimizzazione basata sui dati, un forte istinto per le tendenze e l'esecuzione creativa, Lei dà un importante contributo allo sviluppo continuo della nostra strategia di comunicazione e contenuti digitali, rafforzando il posizionamento di Alpiq.s.\n\nRequisiti\n\n- Formazione completa come Mediamatics Specialist EFZ o laurea in Produzione Multimediale\n- Esperienza professionale iniziale nella produzione di contenuti o media\n- Ottima conoscenza di Adobe Creative Suite e apertura al lavoro con nuovi strumenti AI\n- Esperienza con i social media, le piattaforme CMS, idealmente TYPO3, e soluzioni basate su SharePoint\n- Stile di lavoro strutturato e indipendente con un alto livello di iniziativa\n- Affidabile nell'esecuzione del progetto, con tempi e scadenze di gestione delle competenze\n- Giocatore di squadra con un atteggiamento positivo e una mentalità pratica\n- Completa competenza professionale in tedesco e inglese; il francese è un vantaggio",
-        "en": "Mission\n\nAs a Social Media Content Creator (m/f/d), you will actively shape Alpiq’s digital presence. Your mission is to identify compelling stories, bring them to life visually across all channels, and create content that delivers real impact, not just output.\n\nYou combine creative storytelling with efficient execution and a clear understanding of target audiences, platform dynamics and performance.\n\nYour main responsibilities\n\n• Develop and produce digital content with a strong focus on social media across all digital channels, including videos, animations and new formats\n\n• Take ownership of productions from A to Z, from developing the initial idea through filming and editing to publication\n\n• Act as a superuser for our digital channels, including social media, website and intranet\n\n• Bring your own story ideas and implement them independently, creatively and with the target audience in mind\n\n• Monitor social media and video trends and translate them into new formats and approaches\n\n• Analyse the performance of your content and use the insights to continuously optimise it\n\n• Support and mentor a Mediamatics apprentice, actively sharing your knowledge and expertise\n\n• Play an active role in the Alpiq Corporate Newsroom\n\n• Work with a cross-functional team to continuously develop and improve our digital presence\n\n• Bring “a different kind of energy”\nYour impact\n\nThrough your work, you bring Alpiq’s brand promise to life. You ensure high-quality, consistent and audience-focused content across all relevant channels.\n\nThrough data-driven optimisation, a strong instinct for trends and creative execution, you make an important contribution to the continuous development of our digital communications and content strategy, strengthening Alpiq’s positioning.\n\nYour profile\n\n• Completed apprenticeship as a Mediamatics Specialist EFZ or a degree in Multimedia Production\n\n• Initial professional experience in content or media production\n\n• Very good knowledge of Adobe Creative Suite and openness to working with new AI tools\n\n• Experience with social media, CMS platforms, ideally TYPO3, and SharePoint-based solutions\n\n• Structured and independent working style with a high level of initiative\n\n• Reliable in project execution, with strong time and deadline management skills\n\n• Team player with a positive attitude and hands-on mentality\n\n• Full professional proficiency in German and English; French is an advantage",
-        "de": "Auftrag\n\nAls Social Media Content Creator (m/w/d) gestalten Sie aktiv die digitale Präsenz von Alpiq. Ihre Aufgabe ist es, überzeugende Geschichten zu identifizieren, visuell über alle Kanäle hinweg zum Leben zu erwecken und Inhalte zu erstellen, die nicht nur die Ausgabe, sondern auch die tatsächliche Wirkung entfalten.\n\nSie verbinden kreatives Storytelling mit effizienter Ausführung und einem klaren Verständnis von Zielgruppen, Plattformdynamik und Performance.\n\nZuständigkeiten\n\n- Entwicklung und Produktion digitaler Inhalte mit einem starken Fokus auf Social Media auf allen digitalen Kanälen, einschließlich Videos, Animationen und neuen Formaten\n- Besitzen Sie Produktionen von A bis Z, von der Entwicklung der ursprünglichen Idee über Drehen und Bearbeiten bis zur Publikation\n- Handeln Sie als Superuser für unsere digitalen Kanäle, einschließlich Social Media, Website und Intranet\n- Bringen Sie Ihre eigenen Story-Ideen mit und implementieren Sie sie selbstständig, kreativ und mit dem Zielpublikum im Auge\n- Social Media und Videotrends überwachen und in neue Formate und Ansätze übersetzen\n- Analyse der Leistung Ihrer Inhalte und Nutzung der Erkenntnisse, um sie kontinuierlich zu optimieren\n- Unterstützung und Mentor eines Mediamatics-Lehrlings, aktiv mit Ihrem Wissen und Ihrer Expertise\n- Aktive Rolle im Alpiq Corporate Newsroom\n- Arbeiten Sie mit einem funktionsübergreifenden Team an der kontinuierlichen Weiterentwicklung und Verbesserung unserer digitalen Präsenz\n- Bringen Sie, eine andere Art von Energie,\n\nIhre Wirkung\n\nDurch Ihre Arbeit bringen Sie Alpiq, das Markenversprechen, zum Leben. Sie sichern hochwertige, konsistente und publikumsorientierte Inhalte über alle relevanten Kanäle hinweg.\n\nDurch datengetriebene Optimierung, einen starken Trendinstinkt und kreative Umsetzung leisten Sie einen wichtigen Beitrag zur kontinuierlichen Weiterentwicklung unserer digitalen Kommunikations- und Content-Strategie, indem Sie die Positionierung von Alpiq stärken.\n\nAnforderungen\n\n- Ausbildung zum Mediamatics-Spezialisten EFZ oder Diplom in Multimedia Produktion\n- Erste Berufserfahrung in der Inhalts- oder Medienproduktion\n- Sehr gute Kenntnisse der Adobe Creative Suite und Offenheit für die Arbeit mit neuen KI-Tools\n- Erfahrungen mit Social Media, CMS-Plattformen, idealerweise TYPO3 und SharePoint-basierten Lösungen\n- Strukturierter und unabhängiger Arbeitsstil mit hohem Initiativniveau\n- Zuverlässig in der Projektausführung, mit starken Zeit- und Terminmanagement-Fähigkeiten\n- Teamspieler mit positiver Einstellung und praktischer Mentalität\n- Volle fachliche Kenntnisse in Deutsch und Englisch; Französisch ist ein Vorteil",
-        "fr": "Mission\n\nEn tant que créateur de contenu de médias sociaux (h/f/d), vous allez façonner activement la présence numérique d'Alpiq. Votre mission est d'identifier des histoires convaincantes, de les mettre en vie visuellement sur tous les canaux, et de créer des contenus qui produisent un impact réel, et non pas seulement une sortie.\n\nVous combinez la narration créative avec une exécution efficace et une compréhension claire des publics cibles, de la dynamique de la plateforme et des performances.\n\nResponsabilités\n\n- Développer et produire du contenu numérique avec une forte focalisation sur les médias sociaux dans tous les canaux numériques, y compris les vidéos, les animations et les nouveaux formats - Prendre en charge la production de A à Z, du développement de l'idée initiale au cinéma et à la publication - Agir comme superutilisateur pour nos canaux numériques, y compris les médias sociaux, le site Web et l'intranet - Apportez vos propres idées d'histoire et les mettre en œuvre de façon indépendante, créative et avec le public cible - Surveiller les médias sociaux et les tendances vidéo et les traduire en nouveaux formats et approches - Analyser les performances de votre\n\n• Soutenir et encadrer un apprenti en Mediamatics, partager activement vos connaissances et votre expertise.\n• Jouer un rôle actif dans la salle de presse d'Alpiq.\n• Travailler avec une équipe interfonctionnelle pour développer et améliorer en permanence notre présence numérique.\n• Apporter une énergie différente.\n\nVotre impact\n\nGrâce à votre travail, vous apportez la promesse de la marque Alpiq. Vous assurez un contenu de haute qualité, cohérent et axé sur le public sur tous les canaux pertinents.\n\nGrâce à l'option basée sur les données, un fort instinct pour les tendances et l'exécution créative, vous contribuez de façon importante au développement continu de notre stratégie de communication et de contenu numériques, renforçant ainsi le positionnement d'Alpiq.\n\nBesoins\n\n- Apprentissage complété en tant que spécialiste en médias ou diplôme en production multimédia - Expérience professionnelle initiale en production de contenus ou de médias - Très bonne connaissance d'Adobe Creative Suite et ouverture au travail avec de nouveaux outils d'IA - Expérience avec les médias sociaux, les plateformes CMS, idéalement TYPO3, et les solutions SharePoint - Style de travail structuré et indépendant avec un haut niveau d'initiative - Fiable dans l'exécution de projets, avec des compétences en gestion de temps et de délais - Joueur d'équipe avec une attitude positive et une mentalité pratique - Compétence professionnelle complète dans l'apprentissage\n\nAllemand et anglais; le français est un avantage"
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "location": "Lausanne",
-      "canton": "VD",
-      "postalCode": "1003",
-      "streetAddress": "Chemin de Mornex 10",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "employmentType": "FULL_TIME",
-      "category": "energy",
-      "contract": "full-time",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.alpiq.com/career/open-jobs/your-application/482",
-      "applyUrl": "https://career5.successfactors.eu/careers?career_ns=job_application&company=Alpiq&career_job_req_id=482&lang=en_GB",
-      "source": "Alpiq Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-06T21:34:13.946Z",
-      "previousSlugs": [
-        "social-media-content-creator-alpiq-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "de": [
-          "social-media-content-creator-alpiq-switzerland"
-        ],
-        "fr": [
-          "social-media-content-creator-alpiq-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-11-23T21:46:17.450Z",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:34:13.946Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 83000,
-      "salaryMax": 127000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127000,
-          "unitText": "YEAR"
-        }
-      }
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-07T21:45:03.238Z"
     }
   ]
 }

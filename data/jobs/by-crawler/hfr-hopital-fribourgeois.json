@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-06T21:32:42.956Z",
-  "runId": "47703258548",
+  "assembledAt": "2026-12-07T21:44:06.689Z",
+  "runId": "47921863022",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:34.221Z",
+      "crawledAt": "2026-12-07T21:43:58.183Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:32:34.221Z",
+      "validThrough": "2027-01-27T21:43:58.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:33.508Z",
+      "crawledAt": "2026-12-07T21:43:57.396Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:32:33.508Z",
+      "validThrough": "2027-01-27T21:43:57.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:32.961Z",
+      "crawledAt": "2026-12-07T21:43:56.775Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -270,7 +270,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:32:32.961Z",
+      "validThrough": "2027-01-27T21:43:56.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -305,7 +305,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:32.104Z",
+      "crawledAt": "2026-12-07T21:43:56.263Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -360,41 +360,42 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:32:32.104Z",
+      "validThrough": "2027-01-27T21:43:56.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-392144471367",
       "slug": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
       "slugByLocale": {
-        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg",
         "it": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
         "en": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
-        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2"
+        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg-2",
+        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
       "companyDomain": "h-fr.ch",
       "title": "Chef-fe de clinique",
       "titleByLocale": {
-        "fr": "Chef-fe de clinique",
         "it": "Capo della clinica",
         "en": "Head of clinic",
-        "de": "Leiter der Klinik"
+        "de": "Leiter der Klinik",
+        "fr": "Chef-fe de clinique"
       },
       "description": "Dans le but d’assurer la qualité des soins ambulatoires et hospitaliers et d’assurer la participation à la formation pré- et post-grade en neurologie (clinique C), la direction médicale de l’hôpital fribourgeois recherche pour le service de neurologie de l’HFR Fribourg – Hôpital cantonal, un-e\n\n• participer à une prise en charge de qualité des patient-e-s dans la stroke unit et les unités d’hospitalisation\n\n• participer aux consultations ambulatoires\n\n• soutenir dans la mesure du possible l’activité neurophysiologique (en particulier Doppler et/ou ENMG) de la consultation hospitalière et ambulatoire\n\n• participer au service de piquet\n\n• superviser les médecins-assistant-e-s et participer à leur formation\n\n• participer aux études cliniques multicentriques ou développées localement\n\n• participer à l’enseignement des étudiants de l’Université de Fribourg\n\n• titulaire FMH de spécialiste en neurologie (ou équivalent) ou en dernière année de formation en tant que neurologue\n\n• au moins 3 années d’expérience en neurologie dans une clinique A\n\n• idéalement certificat SSNC ou équivalent pour Doppler, ENMG, et/ou EEG\n\n• maîtrise de la langue française (écrite et orale) et allemande (orale)\n\n• personnalité dynamique, ouverte et collégiale\n\n• intérêt pour la neurologie générale, l’enseignement et la recherche clinique",
       "descriptionByLocale": {
-        "fr": "Dans le but d’assurer la qualité des soins ambulatoires et hospitaliers et d’assurer la participation à la formation pré- et post-grade en neurologie (clinique C), la direction médicale de l’hôpital fribourgeois recherche pour le service de neurologie de l’HFR Fribourg – Hôpital cantonal, un-e\n\n• participer à une prise en charge de qualité des patient-e-s dans la stroke unit et les unités d’hospitalisation\n\n• participer aux consultations ambulatoires\n\n• soutenir dans la mesure du possible l’activité neurophysiologique (en particulier Doppler et/ou ENMG) de la consultation hospitalière et ambulatoire\n\n• participer au service de piquet\n\n• superviser les médecins-assistant-e-s et participer à leur formation\n\n• participer aux études cliniques multicentriques ou développées localement\n\n• participer à l’enseignement des étudiants de l’Université de Fribourg\n\n• titulaire FMH de spécialiste en neurologie (ou équivalent) ou en dernière année de formation en tant que neurologue\n\n• au moins 3 années d’expérience en neurologie dans une clinique A\n\n• idéalement certificat SSNC ou équivalent pour Doppler, ENMG, et/ou EEG\n\n• maîtrise de la langue française (écrite et orale) et allemande (orale)\n\n• personnalité dynamique, ouverte et collégiale\n\n• intérêt pour la neurologie générale, l’enseignement et la recherche clinique",
         "it": "Al fine di garantire la qualità delle cure ospedaliere e ospedaliere e garantire la partecipazione alla formazione pre- e post-grado in neurologia (Clinical C), la gestione medica della ricerca ospedaliera di Friburgo per il servizio neurologico dell'Ospedale cantonale di HFR Freiburg,\n\n• partecipare alla gestione della qualità dei pazienti nell'unità di ictus e unità ospedaliere\n\n• partecipare a consultazioni ambulatoriale\n\n• supporto per quanto possibile attività neurofisiologica (in particolare Doppler e/o ENMG) di consultazione ospedaliera e ambulatorio\n\n• partecipare al servizio picket\n\n• supervisionare e partecipare alla formazione del medico\n\n• partecipare a studi clinici multicentri o localmente sviluppati\n\n• partecipare all'insegnamento degli studenti dell'Università di Friburgo\n\n• titolare FMH di neurologia specialista (o equivalente) o anno finale di formazione come neurologo\n\n• almeno 3 anni di esperienza in neurologia in una clinica A\n\n• certificato SSNC o equivalente per Doppler, ENMG e/o EEG\n\n• padronanza della lingua francese (scritta e orale) e tedesca (orale)\n\n• personalità dinamica, aperta e collegiale\n\n• interesse per la neurologia generale, l'insegnamento e la ricerca clinica",
         "en": "In order to ensure the quality of outpatient and hospital care and to ensure participation in the pre- and post-grade training in neurology (Clinical C), the medical management of the Freiburg hospital research for the neurology service of the HFR Freiburg – Cantonal Hospital, a\n\n• participate in quality management of patients in the stroke unit and hospital units\n\n• participate in outpatient consultations\n\n• support as much as possible neurophysiological activity (in particular Doppler and/or ENMG) of hospital and outpatient consultation\n\n• participating in the picket service\n\n• supervise and participate in physician training\n\n• participate in multicentre or locally developed clinical studies\n\n• participating in the teaching of students of the University of Fribourg\n\n• FMH holder of neurology specialist (or equivalent) or final year of training as a neurologist\n\n• at least 3 years of experience in neurology in a clinic A\n\n• ideally SSNC certificate or equivalent for Doppler, ENMG, and/or EEG\n\n• mastery of the French language (written and oral) and German (oral)\n\n• dynamic, open and collegial personality\n\n• interest in general neurology, teaching and clinical research",
-        "de": "Um die Qualität der ambulanten und Krankenhausversorgung zu gewährleisten und die Teilnahme an der Vor- und Nachschulung in Neurologie (Clinical C) sicherzustellen, wird die medizinische Leitung der Freiburger Krankenhausforschung für den Neurologiedienst des HFR Freiburg – Kantonalspitals, ein\n\n• Beteiligung am Qualitätsmanagement von Patienten in der Schlaganfall- und Krankenhauseinheit\n\n• Teilnahme an ambulanten Konsultationen\n\n• Unterstützung möglichst neurophysiologischer Aktivitäten (insbesondere Doppler und/oder ENMG) im Krankenhaus und ambulanter Beratung\n\n• Teilnahme am Streikpostendienst\n\n• Beaufsichtigung und Teilnahme an der Ausbildung von Ärzten\n\n• Teilnahme an multizentrischen oder lokal entwickelten klinischen Studien\n\n• Teilnahme an der Lehre von Studierenden der Universität Freiburg\n\n• FMH Inhaber von Neurologie-Spezialist (oder gleichwertig) oder letztes Jahr der Ausbildung zum Neurologen\n\n• mindestens 3 Jahre Erfahrung in Neurologie in einer Klinik A\n\n• Idealerweise SSNC-Zertifikat oder gleichwertig für Doppler, ENMG und / oder EEG\n\n• Beherrschung der französischen Sprache (schriftlich und mündlich) und Deutsch (mündlich)\n\n• dynamische, offene und kollegiale Persönlichkeit\n\n• Interesse an allgemeiner Neurologie, Lehre und klinischer Forschung"
+        "de": "Um die Qualität der ambulanten und Krankenhausversorgung zu gewährleisten und die Teilnahme an der Vor- und Nachschulung in Neurologie (Clinical C) sicherzustellen, wird die medizinische Leitung der Freiburger Krankenhausforschung für den Neurologiedienst des HFR Freiburg – Kantonalspitals, ein\n\n• Beteiligung am Qualitätsmanagement von Patienten in der Schlaganfall- und Krankenhauseinheit\n\n• Teilnahme an ambulanten Konsultationen\n\n• Unterstützung möglichst neurophysiologischer Aktivitäten (insbesondere Doppler und/oder ENMG) im Krankenhaus und ambulanter Beratung\n\n• Teilnahme am Streikpostendienst\n\n• Beaufsichtigung und Teilnahme an der Ausbildung von Ärzten\n\n• Teilnahme an multizentrischen oder lokal entwickelten klinischen Studien\n\n• Teilnahme an der Lehre von Studierenden der Universität Freiburg\n\n• FMH Inhaber von Neurologie-Spezialist (oder gleichwertig) oder letztes Jahr der Ausbildung zum Neurologen\n\n• mindestens 3 Jahre Erfahrung in Neurologie in einer Klinik A\n\n• Idealerweise SSNC-Zertifikat oder gleichwertig für Doppler, ENMG und / oder EEG\n\n• Beherrschung der französischen Sprache (schriftlich und mündlich) und Deutsch (mündlich)\n\n• dynamische, offene und kollegiale Persönlichkeit\n\n• Interesse an allgemeiner Neurologie, Lehre und klinischer Forschung",
+        "fr": "Dans le but d’assurer la qualité des soins ambulatoires et hospitaliers et d’assurer la participation à la formation pré- et post-grade en neurologie (clinique C), la direction médicale de l’hôpital fribourgeois recherche pour le service de neurologie de l’HFR Fribourg – Hôpital cantonal, un-e\n\n• participer à une prise en charge de qualité des patient-e-s dans la stroke unit et les unités d’hospitalisation\n\n• participer aux consultations ambulatoires\n\n• soutenir dans la mesure du possible l’activité neurophysiologique (en particulier Doppler et/ou ENMG) de la consultation hospitalière et ambulatoire\n\n• participer au service de piquet\n\n• superviser les médecins-assistant-e-s et participer à leur formation\n\n• participer aux études cliniques multicentriques ou développées localement\n\n• participer à l’enseignement des étudiants de l’Université de Fribourg\n\n• titulaire FMH de spécialiste en neurologie (ou équivalent) ou en dernière année de formation en tant que neurologue\n\n• au moins 3 années d’expérience en neurologie dans une clinique A\n\n• idéalement certificat SSNC ou équivalent pour Doppler, ENMG, et/ou EEG\n\n• maîtrise de la langue française (écrite et orale) et allemande (orale)\n\n• personnalité dynamique, ouverte et collégiale\n\n• intérêt pour la neurologie générale, l’enseignement et la recherche clinique"
       },
+      "needsRetranslation": false,
       "location": "Fribourg, Switzerland",
       "canton": "FR",
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:31.251Z",
+      "crawledAt": "2026-12-07T21:43:55.721Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -415,26 +416,24 @@
       "jobReqId": "1397",
       "externalId": "1397",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "salaryMin": 85000,
-      "salaryMax": 119000,
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-11-06T22:04:58.243Z",
+      "salaryMin": 115000,
+      "salaryMax": 160000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
+          "minValue": 115000,
+          "maxValue": 160000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:32:31.251Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T22:04:58.243Z"
+      "validThrough": "2027-01-27T21:43:55.721Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-0fc4713bc8fd",
@@ -467,7 +466,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:30.527Z",
+      "crawledAt": "2026-12-07T21:43:54.978Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -515,7 +514,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:32:30.527Z",
+      "validThrough": "2027-02-02T21:43:54.978Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -549,7 +548,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:29.554Z",
+      "crawledAt": "2026-12-07T21:43:54.220Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -600,7 +599,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:32:29.554Z",
+      "validThrough": "2027-02-02T21:43:54.220Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -635,7 +634,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:29.005Z",
+      "crawledAt": "2026-12-07T21:43:53.624Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -686,7 +685,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:32:29.005Z",
+      "validThrough": "2027-02-02T21:43:53.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -720,7 +719,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:28.244Z",
+      "crawledAt": "2026-12-07T21:43:53.059Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -768,7 +767,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:32:28.244Z",
+      "validThrough": "2027-02-02T21:43:53.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -803,7 +802,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:27.509Z",
+      "crawledAt": "2026-12-07T21:43:52.377Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -854,7 +853,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:32:27.509Z",
+      "validThrough": "2027-02-03T21:43:52.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -888,7 +887,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:26.998Z",
+      "crawledAt": "2026-12-07T21:43:51.489Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -939,7 +938,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:32:26.998Z",
+      "validThrough": "2027-02-03T21:43:51.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -974,7 +973,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:26.260Z",
+      "crawledAt": "2026-12-07T21:43:50.641Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -1025,7 +1024,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:32:26.260Z",
+      "validThrough": "2027-02-08T21:43:50.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1059,7 +1058,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:25.456Z",
+      "crawledAt": "2026-12-07T21:43:49.866Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1110,7 +1109,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:32:25.456Z",
+      "validThrough": "2027-02-11T21:43:49.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1145,7 +1144,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:24.630Z",
+      "crawledAt": "2026-12-07T21:43:49.090Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1206,41 +1205,42 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:32:24.630Z",
+      "validThrough": "2027-02-11T21:43:49.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-b15f20fbf03b",
       "slug": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
       "slugByLocale": {
-        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz",
         "it": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
         "en": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
-        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2"
+        "de": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz-2",
+        "fr": "chef-fe-de-clinique-hfr-hopital-fribourgeois-riaz"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
       "companyDomain": "h-fr.ch",
       "title": "Chef-fe de clinique",
       "titleByLocale": {
-        "fr": "Chef-fe de clinique",
         "it": "Capo della clinica",
         "en": "Head of clinic",
-        "de": "Leiter der Klinik"
+        "de": "Leiter der Klinik",
+        "fr": "Chef-fe de clinique"
       },
       "description": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français.",
       "descriptionByLocale": {
-        "fr": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français.",
         "it": "Per completare il suo team, la Direzione Medica sta cercando l'Unità di Permanenza Medica dell'HFR Riaz,\n\n• Assicurare la cura di qualità per i pazienti.\n\n• Partecipare alla formazione e supervisionare attentamente gli assistenti medici e gli studenti medici.\n\n• Contribuire allo sviluppo e al miglioramento continuo della permanenza.\n\n• Grado federale di dottore o equivalente.\n\n• Titolare di un generale (o nel processo di ottenimento) o equivalente grado in medicina interna generale con un forte interesse nella medicina di primo rapporto.\n\n• Personalità dinamica, aperta e collegiale, con spirito di iniziativa.\n\n• Idealmente diversi anni di esperienza nella medicina interna generale\nIn una clinica A.\n\n• Mastery of French.",
         "en": "In order to complete its team, the Medical Directorate is looking for the Medical Permanence Unit of the HFR Riaz, a\n\n• Ensure quality care for patients.\n\n• Participate in training and closely supervise medical assistants and medical students.\n\n• Contribute to the development and continuous improvement of permanence.\n\n• Federal degree of doctor or equivalent.\n\n• Holder of a general (or in the process of obtaining) or equivalent degree in general internal medicine with a strong interest in first-recourse medicine.\n\n• Dynamic, open and collegial personality, with a spirit of initiative.\n\n• Ideally several years of experience in general internal medicine\nIn a clinic A.\n\n• Mastery of French.",
-        "de": "Um sein Team zu vervollständigen, sucht die Medizinische Direktion die Medical Permanence Unit der HFR Riaz, eine\n\n• Gewährleistung einer qualitativ hochwertigen Versorgung der Patienten.\n\n• Nehmen Sie an der Ausbildung teil und betreuen Sie medizinische Assistenten und Medizinstudenten.\n\n• Beitrag zur Entwicklung und kontinuierlichen Verbesserung der Permanenz.\n\n• Federal Degree of Doctor oder gleichwertig.\n\n• Inhaber eines allgemeinen (oder im Prozess der Erlangung) oder gleichwertigen Abschlusses in der allgemeinen inneren Medizin mit einem starken Interesse an der Erstmedizin.\n\n• Dynamisch, offen und kollegial, mit Initiativesgeist.\n\n• Idealerweise mehrere Jahre Erfahrung in der allgemeinen inneren Medizin\nIn einer Klinik A.\n\n• Französisch beherrschen."
+        "de": "Um sein Team zu vervollständigen, sucht die Medizinische Direktion die Medical Permanence Unit der HFR Riaz, eine\n\n• Gewährleistung einer qualitativ hochwertigen Versorgung der Patienten.\n\n• Nehmen Sie an der Ausbildung teil und betreuen Sie medizinische Assistenten und Medizinstudenten.\n\n• Beitrag zur Entwicklung und kontinuierlichen Verbesserung der Permanenz.\n\n• Federal Degree of Doctor oder gleichwertig.\n\n• Inhaber eines allgemeinen (oder im Prozess der Erlangung) oder gleichwertigen Abschlusses in der allgemeinen inneren Medizin mit einem starken Interesse an der Erstmedizin.\n\n• Dynamisch, offen und kollegial, mit Initiativesgeist.\n\n• Idealerweise mehrere Jahre Erfahrung in der allgemeinen inneren Medizin\nIn einer Klinik A.\n\n• Französisch beherrschen.",
+        "fr": "Afin de compléter son équipe, la direction médicale recherche pour l’unité de la Permanence médicale de l ’HFR Riaz , un-e\n\n• Garantir une prise en charge de qualité des patients-es.\n\n• Participer à la formation et superviser étroitement les médecins-assistant-e-s et étudiant-e-s en médecine.\n\n• Contribuer au développement et à l'amélioration continue de la permanence.\n\n• Diplôme fédéral de médecin ou équivalent.\n\n• Titulaire d'un titre de spécialiste en médecine interne générale (ou en voie de l’obtenir) ou équivalent avec un intérêt marqué pour la médecine de premier recours.\n\n• Personnalité dynamique, ouverte et collégiale, avec un esprit d'initiative.\n\n• Idéalement plusieurs années d’expérience en médecine interne générale\ndans une clinique A.\n\n• Maîtrise du français."
       },
+      "needsRetranslation": false,
       "location": "Riaz, Switzerland",
       "canton": "FR",
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:23.942Z",
+      "crawledAt": "2026-12-07T21:43:48.292Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1261,26 +1261,24 @@
       "jobReqId": "1646",
       "externalId": "1646",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "salaryMin": 85000,
-      "salaryMax": 119000,
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-11-13T21:42:58.586Z",
+      "salaryMin": 115000,
+      "salaryMax": 160000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 119000,
+          "minValue": 115000,
+          "maxValue": 160000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:32:23.942Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T21:42:58.586Z"
+      "validThrough": "2027-02-15T21:43:48.292Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "hfr-hopital-fribourgeois-1e6bbcb48efb",
@@ -1313,7 +1311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:23.372Z",
+      "crawledAt": "2026-12-07T21:43:47.537Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1364,7 +1362,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:32:23.372Z",
+      "validThrough": "2027-02-21T21:43:47.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1399,7 +1397,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1663",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:22.603Z",
+      "crawledAt": "2026-12-07T21:43:47.020Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1450,7 +1448,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:32:22.603Z",
+      "validThrough": "2027-02-25T21:43:47.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1485,7 +1483,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:21.897Z",
+      "crawledAt": "2026-12-07T21:43:46.473Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1536,7 +1534,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:32:21.897Z",
+      "validThrough": "2027-02-28T21:43:46.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1570,7 +1568,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:21.193Z",
+      "crawledAt": "2026-12-07T21:43:45.762Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1621,7 +1619,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:32:21.193Z",
+      "validThrough": "2027-02-28T21:43:45.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1656,7 +1654,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:20.477Z",
+      "crawledAt": "2026-12-07T21:43:45.021Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1707,7 +1705,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:32:20.477Z",
+      "validThrough": "2027-03-01T21:43:45.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1742,7 +1740,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:19.968Z",
+      "crawledAt": "2026-12-07T21:43:44.495Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1779,7 +1777,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:32:19.968Z",
+      "validThrough": "2027-03-02T21:43:44.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1814,7 +1812,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1622",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:19.190Z",
+      "crawledAt": "2026-12-07T21:43:43.748Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1867,7 +1865,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:32:19.190Z",
+      "validThrough": "2027-03-02T21:43:43.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1902,7 +1900,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:18.210Z",
+      "crawledAt": "2026-12-07T21:43:42.999Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1953,7 +1951,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:32:18.210Z",
+      "validThrough": "2027-03-03T21:43:42.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1987,7 +1985,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1487",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:32:17.292Z",
+      "crawledAt": "2026-12-07T21:43:42.465Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2040,96 +2038,90 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T21:32:17.292Z",
+      "validThrough": "2027-03-05T21:43:42.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "hfr-hopital-fribourgeois-a0fdfec9c76a",
-      "slug": "gestione-dei-trasporti-hopital-fribourgeois-hfr-fribourg-switzerland",
+      "id": "hfr-hopital-fribourgeois-e3926d8b37c7",
+      "slug": "adjoint-e-coordinateur-trice-service-hotelier-hopital-fribourgeois-hfr-fribourg",
       "slugByLocale": {
-        "it": "gestione-dei-trasporti-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "en": "transport-manager-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "de": "verkehrsleiter-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "fr": "responsable-transports-hfr-hopital-fribourgeois-fribourg"
+        "fr": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg",
+        "it": "adjoint-e-coordinateur-trice-service-hotelier-hopital-fribourgeois-hfr-fribourg",
+        "en": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg",
+        "de": "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
       },
       "company": "Hôpital fribourgeois (HFR)",
       "companyKey": "hfr-hopital-fribourgeois",
       "companyDomain": "h-fr.ch",
-      "title": "Responsable Transports",
+      "title": "Adjoint-e coordinateur-trice service hôtelier",
       "titleByLocale": {
-        "it": "Gestione dei trasporti",
-        "en": "Transport Manager",
-        "de": "Verkehrsleiter",
-        "fr": "Responsable Transports"
+        "fr": "Adjoint-e coordinateur-trice service hôtelier",
+        "it": "Adjoint-e coordinateur-trice service hôtelier",
+        "en": "Adjoint-e coordinateur-trice service hôtelier",
+        "de": "Adjoint-e coordinateur-trice service hôtelier"
       },
-      "description": "• assurer la conduite humaine, organisationnelle et opérationnelle du service, en garantissant la qualité, la sécurité et la continuité des transports de patients et de marchandises\n\n• encadrer, fédérer et développer l’équipe : définir des objectifs clairs, accompagner les collaborateurs, évaluer les résultats et veiller au respect du cadre de travail\n\n• faire évoluer les pratiques et renforcer une culture de coopération, de responsabilisation et d’orientation patient en valorisant les compétences et les initiatives des collaborateurs\n\n• piloter les projets liés aux transports et à la logistique, de l’analyse des besoins à la mise en œuvre, en assurant le suivi des délais, des ressources et des résultats\n\n• assurer le lien entre les différents services de l’hôpital et l’équipe des transporteurs\n\n• développer la collaboration avec les services de soins, médicaux, techniques et logistiques afin d’améliorer la coordination et la fluidité des transports\n\n• analyser l’activité à partir d’observations de terrain et d’indicateurs pertinents, définir les actions d’amélioration et en mesurer les effets\n\n• contrôler et assurer le suivi et l’entretien des équipements de transport\n\n• connaître et faire appliquer les règles inhérentes à la gestion des déchets, aux transports patients et à la sécurité\n\n• participer et stimuler le travail interdisciplinaire accompagner le changement de culture dans l’équipe\n\n• collaborer au développement et à la gestion du département Achats et approvisionnement dans le respect de la charte et des valeurs HFR\n\n• formation professionnelle dans le domaine de la logistique, des transports, de la santé ou dans un domaine pertinent complétée par une formation en management, ou parcours jugé équivalent\n\n• certificat de transport de patients intramuros ou équivalent (possibilité de l’acquérir en cours d’emploi)\n\n• expérience réussie d’au moins 5 ans dans l’encadrement d’une équipe opérationnelle ; une expérience en milieu hospitalier constitue un atout\n\n• expérience concrète dans la conduite de projets et la mise en œuvre de changements organisationnels, avec des résultats démontrables\n\n• leadership fédérateur et capacité à poser un cadre clair, à prendre des décisions et à en assurer l’application avec équité et constance\n\n• maîtrise de la langue française avec de très bonnes connaissances de la langue allemande\n\n• compétences confirmées en communication, en négociation et en gestion des conflits ; une expérience du dialogue avec les représentants du personnel ou les partenaires sociaux constitue un atout\n\n• aptitude à structurer les activités, à gérer les priorités et à utiliser des indicateurs pour améliorer la qualité et l’efficience du service",
+      "description": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout",
       "descriptionByLocale": {
-        "it": "• garantire la condotta umana, organizzativa e operativa del servizio, garantendo la qualità, la sicurezza e la continuità del trasporto paziente e merci\n\n• struttura, federazione e sviluppo del team: definire obiettivi chiari, sostenere i dipendenti, valutare i risultati e garantire il rispetto del quadro\n\n• modificare le pratiche e rafforzare una cultura della cooperazione, della responsabilità e della guida dei pazienti valutando le competenze e le iniziative dei dipendenti\n\n• progetti pilota di trasporto e logistica, dall'analisi delle esigenze all'implementazione, monitoraggio del tempo, risorse e risultati\n\n• garantire il collegamento tra i diversi servizi dell'ospedale e il team di trasporto\n\n• sviluppare la collaborazione con servizi sanitari, medici, tecnici e logistici per migliorare il coordinamento e la fluidità dei trasporti\n\n• analizzare l'attività da osservazioni e indicatori rilevanti sul campo, definire azioni di miglioramento e misurare i loro effetti\n\n• controllo e monitoraggio e manutenzione delle attrezzature di trasporto\n\n• conoscenza e applicazione delle norme di gestione dei rifiuti, trasporto e sicurezza dei pazienti\n\n• partecipare e stimolare il lavoro interdisciplinare che accompagna il cambiamento culturale nel team\n\n• collaborare allo sviluppo e alla gestione del Dipartimento Procurement and Supply in conformità con la Carta e i Valori HFR\n\n• formazione professionale nel settore della logistica, dei trasporti, della salute o in un settore rilevante integrato dalla formazione manageriale, o percorso ritenuto equivalente\n\n• certificato di trasporto di pazienti intramonali o equivalenti (possibilità di acquisire in-servizio)\n\n• esperienza di successo di almeno 5 anni nella supervisione di un team operativo; un'esperienza ospedaliera è un bene\n\n• esperienza concreta nella realizzazione di progetti e nell'attuazione di cambiamenti organizzativi, con risultati dimostrabili\n\n• unificare la leadership e la capacità di stabilire un quadro chiaro, prendere decisioni e garantire la sua applicazione con correttezza e coerenza\n\n• padronanza della lingua francese con buona conoscenza della lingua tedesca\n\n• competenze confermate nella comunicazione, negoziazione e gestione dei conflitti; l'esperienza di dialogo con i rappresentanti del personale o le parti sociali è un asset\n\n• capacità di strutturare attività, gestire priorità e utilizzare indicatori per migliorare la qualità e l'efficienza dei servizi",
-        "en": "• ensure the human, organisational and operational conduct of the service, ensuring the quality, safety and continuity of patient and freight transport\n\n• framework, federate and develop the team: define clear objectives, support employees, evaluate results and ensure compliance with the framework\n\n• changing practices and strengthening a culture of cooperation, accountability and patient guidance by valuing the skills and initiatives of employees\n\n• pilot transport and logistics projects, from needs analysis to implementation, monitoring time, resources and results\n\n• ensure the link between the different services of the hospital and the transport team\n\n• develop collaboration with healthcare, medical, technical and logistical services in order to improve coordination and fluidity of transport\n\n• analyse activity from relevant field observations and indicators, define improvement actions and measure their effects\n\n• control and monitor and maintain transport equipment\n\n• knowledge and enforcement of waste management, patient transport and safety rules\n\n• participate and stimulate interdisciplinary work accompanying cultural change in the team\n\n• collaborate in the development and management of the Procurement and Supply Department in accordance with the HFR Charter and Values\n\n• vocational training in the field of logistics, transport, health or in a relevant field supplemented by management training, or route deemed equivalent\n\n• certificate of transport of patients intramural or equivalent (possibility to acquire in-service)\n\n• successful experience of at least 5 years in supervising an operational team; a hospital experience is an asset\n\n• concrete experience in carrying out projects and implementing organizational changes, with demonstrable results\n\n• unifying leadership and ability to set a clear framework, make decisions and ensure its application with fairness and consistency\n\n• mastery of the French language with very good knowledge of the German language\n\n• confirmed skills in communication, negotiation and conflict management; experience of dialogue with staff representatives or social partners is an asset\n\n• ability to structure activities, manage priorities and use indicators to improve service quality and efficiency",
-        "de": "• Gewährleistung der menschlichen, organisatorischen und betrieblichen Durchführung des Dienstes, Gewährleistung der Qualität, Sicherheit und Kontinuität des Patienten- und Güterverkehrs\n\n• Rahmen, föderieren und entwickeln das Team: klare Ziele definieren, Mitarbeiter unterstützen, Ergebnisse bewerten und die Einhaltung des Rahmens sicherstellen\n\n• Änderung der Praktiken und Stärkung einer Kultur der Zusammenarbeit, Rechenschaftspflicht und Patientenberatung durch Bewertung der Fähigkeiten und Initiativen der Mitarbeiter\n\n• Pilottransport- und Logistikprojekte, von der Bedarfsanalyse bis zur Umsetzung, Überwachung von Zeit, Ressourcen und Ergebnissen\n\n• Gewährleistung der Verbindung zwischen den verschiedenen Diensten des Krankenhauses und des Transportteams\n\n• Entwicklung der Zusammenarbeit mit Gesundheits-, Medizin-, Technik- und Logistikdiensten zur Verbesserung der Koordination und des Verkehrsflusses\n\n• Analyse der Aktivität aus relevanten Feldbeobachtungen und Indikatoren, Definition von Verbesserungsmaßnahmen und Messung ihrer Auswirkungen\n\n• Steuerung, Überwachung und Wartung von Transportmitteln\n\n• Kenntnisse und Durchsetzung von Abfallbewirtschaftung, Patiententransport und Sicherheitsvorschriften\n\n• sich beteiligen und interdisziplinäre Arbeit anregen, die den Kulturwandel im Team begleitet\n\n• Zusammenarbeit bei der Entwicklung und Verwaltung der Beschaffungs- und Versorgungsabteilung gemäß der HFR-Charta und -Werte\n\n• Berufsausbildung in den Bereichen Logistik, Verkehr, Gesundheit oder in einem relevanten Bereich, ergänzt durch eine Managementausbildung, oder eine als gleichwertig erachtete Strecke\n\n• Bescheinigung über die Beförderung von Patienten intramural oder gleichwertig (Möglichkeit des Erwerbs im Betrieb)\n\n• Erfolgreiche Erfahrung von mindestens 5 Jahren in der Überwachung eines operativen Teams; eine Krankenhauserfahrung ist ein Gewinn\n\n• konkrete Erfahrungen bei der Durchführung von Projekten und der Umsetzung organisatorischer Veränderungen mit nachweisbaren Ergebnissen\n\n• Vereinheitlichung der Führung und der Fähigkeit, einen klaren Rahmen festzulegen, Entscheidungen zu treffen und ihre Anwendung mit Fairness und Konsistenz sicherzustellen\n\n• Beherrschung der französischen Sprache mit sehr guten Kenntnissen der deutschen Sprache\n\n• bestätigte Fähigkeiten in Kommunikation, Verhandlung und Konfliktmanagement; Erfahrungen im Dialog mit Personalvertretern oder Sozialpartnern sind von Vorteil\n\n• Fähigkeit, Aktivitäten zu strukturieren, Prioritäten zu verwalten und Indikatoren zur Verbesserung der Servicequalität und -effizienz zu verwenden",
-        "fr": "• assurer la conduite humaine, organisationnelle et opérationnelle du service, en garantissant la qualité, la sécurité et la continuité des transports de patients et de marchandises\n\n• encadrer, fédérer et développer l’équipe : définir des objectifs clairs, accompagner les collaborateurs, évaluer les résultats et veiller au respect du cadre de travail\n\n• faire évoluer les pratiques et renforcer une culture de coopération, de responsabilisation et d’orientation patient en valorisant les compétences et les initiatives des collaborateurs\n\n• piloter les projets liés aux transports et à la logistique, de l’analyse des besoins à la mise en œuvre, en assurant le suivi des délais, des ressources et des résultats\n\n• assurer le lien entre les différents services de l’hôpital et l’équipe des transporteurs\n\n• développer la collaboration avec les services de soins, médicaux, techniques et logistiques afin d’améliorer la coordination et la fluidité des transports\n\n• analyser l’activité à partir d’observations de terrain et d’indicateurs pertinents, définir les actions d’amélioration et en mesurer les effets\n\n• contrôler et assurer le suivi et l’entretien des équipements de transport\n\n• connaître et faire appliquer les règles inhérentes à la gestion des déchets, aux transports patients et à la sécurité\n\n• participer et stimuler le travail interdisciplinaire accompagner le changement de culture dans l’équipe\n\n• collaborer au développement et à la gestion du département Achats et approvisionnement dans le respect de la charte et des valeurs HFR\n\n• formation professionnelle dans le domaine de la logistique, des transports, de la santé ou dans un domaine pertinent complétée par une formation en management, ou parcours jugé équivalent\n\n• certificat de transport de patients intramuros ou équivalent (possibilité de l’acquérir en cours d’emploi)\n\n• expérience réussie d’au moins 5 ans dans l’encadrement d’une équipe opérationnelle ; une expérience en milieu hospitalier constitue un atout\n\n• expérience concrète dans la conduite de projets et la mise en œuvre de changements organisationnels, avec des résultats démontrables\n\n• leadership fédérateur et capacité à poser un cadre clair, à prendre des décisions et à en assurer l’application avec équité et constance\n\n• maîtrise de la langue française avec de très bonnes connaissances de la langue allemande\n\n• compétences confirmées en communication, en négociation et en gestion des conflits ; une expérience du dialogue avec les représentants du personnel ou les partenaires sociaux constitue un atout\n\n• aptitude à structurer les activités, à gérer les priorités et à utiliser des indicateurs pour améliorer la qualité et l’efficience du service"
+        "fr": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout",
+        "it": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout",
+        "en": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout",
+        "de": "Vous aimez le terrain et le contact humain ? Devenez le bras droit du coordinateur Service hôtelier HFR et le relais de proximité d’une équipe d’assistantes et d'assistants hôteliers. Entre prestations auprès des patients, organisation du quotidien et contrôle de la qualité, vous aurez l’occasion de faire évoluer durablement les pratiques d’un service en plein développement.\n\n• assurer le fonctionnement quotidien du Service hôtelier du site de Fribourg\n\n• planifier, superviser et encadrer au quotidien les assistantes et assistants hôteliers du site de Fribourg et contribuer à faire évoluer les pratiques de l’équipe\n\n• participer activement aux prestations hôtelières auprès des patients, week-ends compris\n\n• contrôler la qualité des prestations, y compris l’application des normes HACCP, et assurer le suivi des actions correctives\n\n• proposer et mettre en œuvre des mesures d’amélioration de l’efficacité et du confort des patients, ainsi que le développement du service\n\n• assurer la coordination quotidienne avec les soins, la diététique, la cuisine et la gestion des repas\n\n• remplacer le coordinateur Service hôtelier HFR durant ses absences\n\n• CFC de spécialiste en restauration ou formation jugée équivalente\n\n• brevet fédéral dans la restauration ou diplômé-e d’une école hôtelière un atout\n\n• au minimum 5 ans d’expérience en restauration ou en hôtellerie, dont 3 ans en encadrement d’équipe\n\n• connaissances de l’alimentation en milieu hospitalier (régimes, allergies, textures) un atout\n\n• très bonne maîtrise de la langue française ou allemande avec de bonnes connaissances de l’autre langue\n\n• leadership de proximité, sens de l’organisation et aisance relationnelle\n\n• capacité à fédérer une équipe et à faire évoluer durablement les pratiques\n\n• bonnes capacités de communication et sens de l’observation\n\n• bonnes connaissances de MS Office ; PEP et Logimen un atout"
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "location": "Fribourg, Switzerland",
       "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1591",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-05T22:11:11.060Z",
+      "crawledAt": "2026-12-07T21:43:41.684Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
       "postalCode": "1700",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Logistica",
+      "category": "Sanità / Ospedali",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "senior",
+      "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-09T07:00:00+00:00",
-      "postedDate": "2026-11-09T07:00:00+00:00",
+      "datePosted": "2026-12-07T12:19:54+00:00",
+      "postedDate": "2026-12-07T12:19:54+00:00",
       "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1591",
-      "jobReqId": "1591",
-      "externalId": "1591",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
+      "jobReqId": "1688",
+      "externalId": "1688",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-transports-hfr-hopital-fribourgeois-fribourg"
-      ],
+      "requirementsByLocale": {
+        "fr": []
+      },
       "previousSlugsByLocale": {
         "it": [
-          "responsable-transports-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "en": [
-          "responsable-transports-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "de": [
-          "responsable-transports-hfr-hopital-fribourgeois-fribourg"
+          "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
         ]
       },
-      "firstSeenAt": "2026-11-09T09:49:07.529Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "previousSlugs": [
+        "adjoint-e-coordinateur-trice-service-hotelier-hfr-hopital-fribourgeois-fribourg"
+      ],
+      "salaryMin": 85000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 85000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:11:11.060Z",
+      "validThrough": "2027-03-07T21:43:41.684Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-06T21:32:34.478Z"
+      "firstSeenAt": "2026-12-07T21:43:41.684Z"
     }
   ]
 }
