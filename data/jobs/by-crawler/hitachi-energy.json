@@ -528,7 +528,7 @@
       },
       "slugByLocale": {
         "it": "project-manager-ingegneria-primaria-m-f-d-hitachi-energy-zurich-switzerland-59c503",
-        "en": "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland",
+        "en": "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland-fnewr7",
         "de": "projektleiter-primary-engineering-m-w-d-hitachi-energy-zurich-switzerland",
         "fr": "gestionnaire-de-projet-genie-primaire-h-f-d-hitachi-energy-zurich-switzerland-59c503"
       },
@@ -565,6 +565,9 @@
         ],
         "it": [
           "project-manager-ingegneria-primaria-m-f-d-hitachi-energy-zurich-switzerland",
+          "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland"
+        ],
+        "en": [
           "project-manager-primary-engineering-f-m-d-hitachi-energy-zurich-switzerland"
         ]
       },
@@ -4063,7 +4066,6 @@
         "fr": "cnc-dreher-in-w-m-d-hitachi-energy-zurich-switzerland"
       },
       "id": "hitachi-energy-4be552b2ebc4",
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "currency": "CHF",
@@ -5513,7 +5515,6 @@
         "fr": "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
       },
       "id": "hitachi-energy-0ebdf2f45805",
-      "needsRetranslation": true,
       "salaryMin": 59000,
       "salaryMax": 90500,
       "currency": "CHF",
@@ -6232,7 +6233,6 @@
         "fr": "tender-specialiste-80-100-f-m-d-hitachi-energy-turgi"
       },
       "id": "hitachi-energy-d60c87308cf5",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "tender-specialist-f-m-d-hitachi-energy-turgi-switzerland"
