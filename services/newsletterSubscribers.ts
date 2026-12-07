@@ -170,8 +170,8 @@ export type NewsletterUpsertInput = {
  status?: NewsletterSubscriberStatus;
  metadata?: Record<string, any> | null;
  /**
-  * Experiment arm of the capture (`jobgate-v5:<arm>`). Stored only when this
-  * write creates the relationship; an existing value is never replaced.
+  * Experiment arm of the capture (currently `jobgate-v7:<arm>`). Stored only
+  * when this write creates the relationship; an existing value is never replaced.
   */
  variant?: string | null;
  /** GDPR consent proof fields (Art. 7 + Mailjet policy 1d) */
@@ -1700,7 +1700,7 @@ export async function captureNewsletterSubscriber(
  status: preserveExistingConfirmedConsent
  ? (existingData?.status ?? subscriptionState.status)
  : subscriptionState.status,
- // The experiment arm that PRODUCED the relationship (`jobgate-v5:<arm>`, the
+ // The experiment arm that PRODUCED the relationship (`jobgate-v7:<arm>`, the
  // readout's join key for a new subscriber). Written with the creation stamp
  // and never rewritten: a later capture from another arm, or a login from the
  // gate on an address that already had a relationship, is not a conversion of

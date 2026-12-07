@@ -1289,7 +1289,7 @@ export const ONE_TAP_ATTRIBUTION: Readonly<AuthAttributionContext> = Object.free
 
 /**
  * `newsletter_subscribers.variant` for a login that started from the JobBoard
- * gate. Current v5 clients use the same `jobgate-v5:<arm>` tag the gate's
+ * gate. Current v7 clients use the same `jobgate-v7:<arm>` tag the gate's
  * email unlock writes; cached v4 clients keep their `jobgate-v4:<arm>` tag so
  * their consent/OAuth round trip remains attributable after the rollout.
  * This is the readout's join key. The arm travels in the job context JobBoard
