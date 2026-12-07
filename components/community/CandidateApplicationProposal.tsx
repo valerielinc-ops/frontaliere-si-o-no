@@ -1,4 +1,5 @@
 import { formatCandidateProposalReasons } from '../../functions/src/candidateProposalReasons.js';
+import { CANDIDATE_PROPOSAL_ANCHOR } from '../../functions/src/candidateProposalLink.js';
 import { lazy, Suspense, useState } from 'react';
 import { Analytics } from '@/services/analytics';
 import { useTranslation } from '@/services/i18n';
@@ -61,7 +62,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
   const reasons: string[] = proposal.reasonDetails?.length ? formatCandidateProposalReasons(proposal.reasonDetails, locale) : proposal.reasons;
 
   return (
-    <section className="space-y-3 border-b border-edge p-4 sm:p-6" id={onListing ? undefined : 'candidate-application-proposal'}>
+    <section className="space-y-3 border-b border-edge p-4 sm:p-6" id={onListing ? undefined : CANDIDATE_PROPOSAL_ANCHOR}>
       <h3 className="text-sm font-bold text-heading">{t('profile.cv.proposal.title')}</h3>
       {!onListing && <>
         <p className="font-semibold text-heading">{proposal.title}</p>

@@ -1,3 +1,4 @@
+import { CANDIDATE_PROPOSAL_ANCHOR, candidateProposalIdFromSearch } from '../../functions/src/candidateProposalLink.js';
 /**
  * UserProfile —"Il tuo spazio" unified profile + dashboard
  * 
@@ -513,7 +514,7 @@ const UserProfile: React.FC = () => {
      setProfileImportBusy(false);
    }
  };
- const requestedProposalId = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('candidate_proposal');
+ const requestedProposalId = typeof window === 'undefined' ? null : candidateProposalIdFromSearch(window.location.search);
  const confirmedAnswers: NonNullable<UserCvProfileRecord['confirmedProfileAnswers']> = cvProfile?.confirmedProfileAnswers || {};
  const currentProposal = cvProfile?.currentApplicationProposal;
  const selectedProposal = !requestedProposalId || currentProposal?.proposalId === requestedProposalId
@@ -523,7 +524,7 @@ const UserProfile: React.FC = () => {
  const [cvProfileLoadedFor, setCvProfileLoadedFor] = useState<string | null>(null);
  useEffect(() => {
    if (requestedProposalId && user?.uid && cvProfileLoadedFor === user.uid) {
-     document.getElementById('candidate-application-proposal')?.scrollIntoView({ block: 'start' });
+     document.getElementById(CANDIDATE_PROPOSAL_ANCHOR)?.scrollIntoView({ block: 'start' });
    }
  }, [requestedProposalId, selectedProposal?.proposalId, user?.uid, cvProfileLoadedFor]);
  const currentUidRef = useRef<string | null>(null);
@@ -1815,7 +1816,7 @@ const UserProfile: React.FC = () => {
  {user && cvProfileLoadedFor === user.uid && (
    selectedProposal && cvProfile?.userId === user.uid && !cvProfile.declinedApplicationProposals?.[selectedProposal.proposalId]
      ? <CandidateApplicationProposal key={selectedProposal.proposalId} proposal={selectedProposal} user={user} />
-     : requestedProposalId && <p id="candidate-application-proposal" className="p-4 text-sm text-body">
+     : requestedProposalId && <p id={CANDIDATE_PROPOSAL_ANCHOR} className="p-4 text-sm text-body">
          {t('profile.cv.proposal.unavailable')}
        </p>
  )}

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import CandidateApplicationProposal from './CandidateApplicationProposal';
 import { useTranslation } from '@/services/i18n';
 import type { UserCvProfileRecord } from '@/services/profileFirestore';
-import { candidateJobIdentityUrl } from '../../functions/src/candidateProposalLink.js';
+import { CANDIDATE_PROPOSAL_ANCHOR, candidateJobIdentityUrl } from '../../functions/src/candidateProposalLink.js';
 
 type Proposal = NonNullable<UserCvProfileRecord['currentApplicationProposal']>;
 type User = { uid: string; isAnonymous?: boolean; getIdToken: () => Promise<string> };
@@ -43,7 +43,7 @@ export default function CandidateProposalJobPanel({ jobId, jobUrl, proposalId, u
   }, [uid, key, jobId, jobUrl, proposalId]);
 
   return (
-    <section id="candidate-application-proposal" tabIndex={-1} className="my-4 scroll-mt-24 rounded-xl border border-edge bg-surface">
+    <section id={CANDIDATE_PROPOSAL_ANCHOR} tabIndex={-1} className="my-4 scroll-mt-24 rounded-xl border border-edge bg-surface">
       {authLoading || (owner && result?.key !== key) ? (
         <p role="status" className="p-4 text-sm text-body">{t('profile.cv.proposal.loading')}</p>
       ) : !owner ? (

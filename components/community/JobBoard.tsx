@@ -3,7 +3,7 @@ import { renderJobDescriptionContent } from '@/build-plugins/shared/jobDescripti
 import { buildJobPostingEditorialFields } from '@/services/jobs/jobPostingEditorial';
 import { useConciergeProposalAction } from '@/hooks/useConciergeProposalAction';
 import { conciergeServiceHref } from '@/services/applicationConciergeNavigation';
-import { candidateProposalIdFromSearch } from '../../functions/src/candidateProposalLink.js';
+import { CANDIDATE_PROPOSAL_ANCHOR, candidateProposalIdFromSearch } from '../../functions/src/candidateProposalLink.js';
 import { resolveReportedPostingDate } from '../../scripts/lib/job-posting-date.mjs';
 import { jobDisplayTitle, jobSearchTitleText, localizedJobDisplayTitle } from '../../scripts/lib/job-title-identity.mjs';
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
@@ -8617,7 +8617,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  const handleApply = (job: JobListing, surface = 'job_board_apply') => {
   if (candidateProposalId && job.id === selectedJob?.id) {
-   const panel = document.getElementById('candidate-application-proposal');
+   const panel = document.getElementById(CANDIDATE_PROPOSAL_ANCHOR);
    panel?.focus({ preventScroll: true });
    panel?.scrollIntoView({ block: 'start' });
    return;

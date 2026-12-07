@@ -7,7 +7,7 @@ import { formatCandidateProposalReasons } from './candidateProposalReasons.js';
 import { candidateProposalDeliveryWindow } from './candidateProposalDeliveryWindow.js';
 import { hasProfileImportAuthorization } from './candidateProfileApplicationImport.js';
 import { readAssistedJobListingPath } from './assistedApplicationJobCard.js';
-import { isCandidateProposalId } from './candidateProposalLink.js';
+import { CANDIDATE_PROPOSAL_ANCHOR, CANDIDATE_PROPOSAL_QUERY_PARAM, isCandidateProposalId } from './candidateProposalLink.js';
 import {
   BRAND_SITE_URL, brandButton, brandFinePrint, brandInfoCard, brandJobCard, brandLink, renderBrandedEmail,
 } from './assistedApplicationEmailLayout.js';
@@ -41,8 +41,8 @@ export function buildCandidateProposalEmail({ locale, proposal, listingPath, uns
   const segments = listingPath.split('/').filter(Boolean);
   if (language === 'it' ? segments.length !== 2 : segments.length !== 3 || segments[0] !== language) return null;
   const href = new URL(listingPath, BRAND_SITE_URL);
-  href.searchParams.set('candidate_proposal', proposal.proposalId);
-  href.hash = 'candidate-application-proposal';
+  href.searchParams.set(CANDIDATE_PROPOSAL_QUERY_PARAM, proposal.proposalId);
+  href.hash = CANDIDATE_PROPOSAL_ANCHOR;
   const reasons = proposal.reasonDetails?.length
     ? formatCandidateProposalReasons(proposal.reasonDetails, language)
     : (proposal.reasons || []);
