@@ -2,12 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "elcom-preoccupata-inverno-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/elcom-preoccupata-inverno-2026/",
-      "ts": "2026-05-07T20:04:24.679Z",
-      "seed": true
-    },
-    {
       "id": "balerna-2025-cifre-nere-frontalieri",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/balerna-2025-cifre-nere-frontalieri/",
       "ts": "2026-05-07T20:13:02.902Z",
@@ -6693,6 +6687,23 @@
       "copyAngleIntent": "both",
       "copyHook": "Mobilità tra Italia e Svizzera: quale domanda porta alla fonte giusta?",
       "copyCta": "Consulta la guida."
+    },
+    {
+      "id": "basilea-voto-dati-cantone",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/basilea-voto-dati-cantone/",
+      "ts": "2026-12-07T23:02:37.781Z",
+      "fbPostId": "951226518080080_122133456915272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "fb-article-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: quale informazione aggiornata vuoi trovare?",
+      "copyCta": "Consulta il riferimento sulla mobilità."
     }
   ]
 }
