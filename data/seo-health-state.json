@@ -1,22 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastRunAt": "2026-12-06T13:36:15.723Z",
+  "lastRunAt": "2026-12-07T15:30:46.047Z",
   "findings": {
     "jobposting-missing|https://frontaliereticino.ch/en/find-jobs-schwyz/energy/": {
       "code": "jobposting-missing",
       "url": "https://frontaliereticino.ch/en/find-jobs-schwyz/energy/",
-      "consecutiveRuns": 2,
+      "consecutiveRuns": 3,
       "firstSeenAt": "2026-12-05T13:27:06.006Z",
-      "lastSeenAt": "2026-12-06T13:36:15.723Z",
+      "lastSeenAt": "2026-12-07T15:30:46.047Z",
       "detail": null
     },
     "jobposting-missing|https://frontaliereticino.ch/en/find-jobs-zurich/part-time-jobs-zurich/": {
       "code": "jobposting-missing",
       "url": "https://frontaliereticino.ch/en/find-jobs-zurich/part-time-jobs-zurich/",
-      "consecutiveRuns": 2,
+      "consecutiveRuns": 3,
       "firstSeenAt": "2026-12-05T13:27:06.006Z",
-      "lastSeenAt": "2026-12-06T13:36:15.723Z",
+      "lastSeenAt": "2026-12-07T15:30:46.047Z",
       "detail": null
+    },
+    "cloudflare-5xx-persistent|https://frontaliereticino.ch:2096/": {
+      "code": "cloudflare-5xx-persistent",
+      "url": "https://frontaliereticino.ch:2096/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-07T15:30:46.047Z",
+      "lastSeenAt": "2026-12-07T15:30:46.047Z",
+      "detail": "edge=503 count=1 live=503 surface=other"
     }
   },
   "cleanRuns": 0,
