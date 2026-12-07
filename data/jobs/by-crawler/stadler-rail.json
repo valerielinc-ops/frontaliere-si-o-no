@@ -1,6 +1,6 @@
 {
   "crawlerKey": "stadler-rail",
-  "assembledAt": "2026-12-06T22:11:49.519Z",
+  "assembledAt": "2026-12-07T06:08:55.140Z",
   "runId": "47703258548",
   "jobs": [
     {
@@ -2138,6 +2138,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "system-test-engineer-stadler-rail-ch-ganef6",
         "system-test-engineer-stadler-rail-ch-2",
         "system-test-ingegnere-stadler-rail-olten",
         "system-test-ingegnere-stadler-rail-olten-4c156d117e",
@@ -2145,8 +2146,7 @@
         "system-test-ingegnere-stadler-rail-olten-26eec790fb",
         "systems-test-engineer-stadler-rail-olten",
         "system-test-ingenieur-stadler-rail-olten",
-        "system-test-engineer-stadler-rail-ch-re65kw",
-        "system-test-engineer-stadler-rail-ch-ganef6"
+        "system-test-engineer-stadler-rail-ch-re65kw"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2157,17 +2157,17 @@
           "system-test-ingegnere-stadler-rail-olten-26eec790fb"
         ],
         "en": [
+          "system-test-engineer-stadler-rail-ch-ganef6",
           "systems-test-engineer-stadler-rail-olten",
           "system-test-engineer-stadler-rail-ch",
-          "system-test-ingegnere-stadler-rail-olten",
-          "system-test-engineer-stadler-rail-ch-ganef6"
+          "system-test-ingegnere-stadler-rail-olten"
         ],
         "de": [
+          "system-test-engineer-stadler-rail-ch-ganef6",
           "system-test-ingenieur-stadler-rail-olten",
           "system-test-engineer-stadler-rail-ch-2",
           "system-test-engineer-stadler-rail-ch",
-          "system-test-engineer-stadler-rail-ch-re65kw",
-          "system-test-engineer-stadler-rail-ch-ganef6"
+          "system-test-engineer-stadler-rail-ch-re65kw"
         ],
         "fr": [
           "system-test-engineer-stadler-rail-ch-2",
@@ -9001,13 +9001,13 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "qehs-specialist-stadler-rail-ch-ppi2p6",
         "qehs-specialist-stadler-rail-ch",
         "qehs-specialista-stadler-rail-wallisellen-2413c0",
         "qehs-specialist-stadler-rail-ch-2",
         "qehs-specialist-stadler-rail-wallisellen",
         "qehs-spezialist-stadler-rail-wallisellen-2413c0",
-        "qehs-specialiste-stadler-rail-wallisellen-2413c0",
-        "qehs-specialist-stadler-rail-ch-ppi2p6"
+        "qehs-specialiste-stadler-rail-wallisellen-2413c0"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -9016,8 +9016,8 @@
           "qehs-specialist-stadler-rail-ch-2"
         ],
         "en": [
-          "qehs-specialist-stadler-rail-wallisellen",
-          "qehs-specialist-stadler-rail-ch-ppi2p6"
+          "qehs-specialist-stadler-rail-ch-ppi2p6",
+          "qehs-specialist-stadler-rail-wallisellen"
         ],
         "de": [
           "qehs-specialist-stadler-rail-ch",
