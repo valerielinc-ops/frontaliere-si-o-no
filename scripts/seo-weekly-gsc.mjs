@@ -1,4 +1,4 @@
-import { pathToFileURL } from 'node:url';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { getServiceAccountToken } from './lib/ga4-service-account.mjs';
 import { fetchGsc } from './lib/gsc-fetch.mjs';
 import { selectWeeklySeoPage } from './lib/seo-weekly-selection.mjs';
@@ -142,7 +142,7 @@ export async function collectWeeklyGsc(now = new Date()) {
   };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   const snapshot = await collectWeeklyGsc();
   const decision = selectWeeklySeoPage({ queue: PAGES, snapshot });
   console.log(JSON.stringify({ schemaVersion: 1, snapshot, decision }, null, 2));
