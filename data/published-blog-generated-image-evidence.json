@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "commit": "e5fd21820afbf1f229807d451a331973e5c75dbc",
+  "commit": "7ac0eb7d50f89dd2764a3d92e6d7e6ed74392c5a",
   "generated": {
     "/images/blog/139-frontalieri-ticino-special-olympics.webp": {
       "schema": 1,
@@ -56534,6 +56534,49 @@
         "is_photograph": false,
         "is_topic_relevant": true,
         "notes": "Generic synthetic illustration of a modern clinic with visible security cameras; no people, text, logos, or specific event."
+      }
+    },
+    "/images/blog/article-cisl-ricerca-lavoratori-ritiene.webp": {
+      "schema": 1,
+      "assetId": "article-cisl-ricerca-lavoratori-ritiene",
+      "kind": "generated",
+      "provider": "openai-codex",
+      "model": "gpt-image-2",
+      "executorModel": "gpt-6-luna",
+      "promptVersion": "frontaliereticino.generated-image-policy.v1",
+      "promptHash": "a800685cc4c071d99612532d3d05b2d6a3ef33ace5d11782bec4f8494d0912ba",
+      "license": "generated-provider",
+      "licenseUrl": "https://openai.com/policies/terms-of-use/",
+      "credit": "frontaliereticino.ch",
+      "sha256": "5ffed756f870b97f529be6da4b18ffe8301274cb2caa4302f2f0765cda491541",
+      "bytes": 124608,
+      "width": 1200,
+      "height": 675,
+      "format": "webp",
+      "generatedAt": "2026-12-07T00:21:17.530Z",
+      "verifiedAt": "2026-12-07T00:21:32.800Z",
+      "restrictions": [
+        "illustrative-only",
+        "no-real-recognizable-foreground-person",
+        "no-public-figure-face",
+        "no-logo-brand-or-text",
+        "no-specific-real-event-photojournalism"
+      ],
+      "scope": "article-hero",
+      "imageUrl": "/images/blog/article-cisl-ricerca-lavoratori-ritiene.webp",
+      "area": "Ticino e pendolarismo transfrontaliero",
+      "season": "all seasons",
+      "variant": "article hero",
+      "vision": {
+        "ok": true,
+        "contains_text": false,
+        "contains_logo": false,
+        "contains_recognizable_face": false,
+        "contains_recognizable_foreground_person": false,
+        "looks_like_specific_real_event": false,
+        "is_photograph": false,
+        "is_topic_relevant": true,
+        "notes": "Generic synthetic commuter scene at a Swiss-style train platform; no readable text, logos, identifiable faces, or specific event."
       }
     },
     "/images/places/lugano-view.webp": {
