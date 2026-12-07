@@ -1299,7 +1299,8 @@
       "responsable-de-la-sante-tous-swica-gesundheitsorganisation-basel",
       "responsabile-del-caso-sanitario-tutti-swica-gesundheitsorganisation-basel-7663e8",
       "health-case-officer-all-swica-gesundheitsorganisation-basel-7663e8",
-      "agent-de-sante-tous-swica-gesundheitsorganisation-basel-7663e8"
+      "agent-de-sante-tous-swica-gesundheitsorganisation-basel-7663e8",
+      "sachbearbeiter-gesundheit-alle-swica-basel"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3888,24 +3889,28 @@
       "it": "manager-di-health-stationary-tutti-swica-gesundheitsorganisation-lausanne",
       "en": "manager-of-health-stationary-all-swica-gesundheitsorganisation-lausanne",
       "de": "manager-von-health-stationary-alle-swica-gesundheitsorganisation-lausanne",
-      "fr": "gestionnaire-sante-stationnaire-tous-swica-lausanne"
+      "fr": "gestionnaire-sante-stationnaire-tous-swica-lausanne-75a2995a"
     },
     "sector": "Assicurazioni",
     "expiredAt": "2026-10-18T09:33:11.087Z",
     "previousSlugs": [
-      "gestionnaire-sante-stationnaire-tous-swica-lausanne",
-      "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne"
+      "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne",
+      "gestionnaire-sante-stationnaire-tous-swica-lausanne"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "gestionnaire-sante-stationnaire-tous-swica-lausanne",
-        "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne"
+        "gestionnaire-sante-stationnaire-tous-swica-lausanne-75a2995a",
+        "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne",
+        "gestionnaire-sante-stationnaire-tous-swica-lausanne"
       ],
       "en": [
         "gestionnaire-sante-stationnaire-tous-swica-lausanne"
       ],
       "de": [
         "gestionnaire-sante-stationnaire-tous-swica-lausanne"
+      ],
+      "fr": [
+        "gestionnaire-sante-stationnaire-tous-swica-lausanne-75a2995a"
       ]
     },
     "postalCode": "1003",
@@ -3919,14 +3924,17 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "gestionnaire-sante-stationnaire-tous-swica-lausanne": "VD",
-        "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne": "VD"
+        "gestionnaire-sante-stationnaire-tous-swica-gesundheitsorganisation-lausanne": "VD",
+        "gestionnaire-sante-stationnaire-tous-swica-lausanne-75a2995a": "VD"
       },
       "en": {
         "gestionnaire-sante-stationnaire-tous-swica-lausanne": "VD"
       },
       "de": {
         "gestionnaire-sante-stationnaire-tous-swica-lausanne": "VD"
+      },
+      "fr": {
+        "gestionnaire-sante-stationnaire-tous-swica-lausanne-75a2995a": "VD"
       }
     }
   },

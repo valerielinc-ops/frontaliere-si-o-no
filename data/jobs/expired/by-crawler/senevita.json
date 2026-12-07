@@ -30,7 +30,11 @@
     "expiredAt": "2026-12-06T21:37:52.135Z",
     "previousSlugs": [
       "lehrstelle-assistent-in-gesundheit-und-soziales-eba-senevita-be-ittigen",
-      "place-d-apprentissage-d-aide-en-soins-et-accompagnement-afp-senevita-be-ittigen"
+      "place-d-apprentissage-d-aide-en-soins-et-accompagnement-afp-senevita-be-ittigen",
+      "apprendistato-assistent-in-gesundheit-e-soziales-afp-senevita-hagglingen-ag",
+      "assistant-in-health-and-social-affairs-eba-senevita-hagglingen-ag",
+      "lehrstelle-assistent-in-gesundheit-und-soziales-eba-senevita-hagglingen-ag",
+      "assistant-en-sante-et-affaires-sociales-eba-senevita-hagglingen-ag"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9018,7 +9022,10 @@
       "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-d09a2606",
       "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-59344789",
       "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-a635e130",
-      "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen"
+      "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen",
+      "assistente-sanitario-a-e-sociale-ausiliario-a-di-cura-crs-50-100-senevita-be-studen",
+      "healthcare-and-social-care-assistant-srk-nursing-assistant-50-100-senevita-be-studen",
+      "assistant-e-en-soins-et-accompagnement-aide-soignant-e-crs-50-100-senevita-be-studen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9084,7 +9091,8 @@
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-d09a2606",
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-59344789",
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-a635e130",
-        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen"
+        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen",
+        "assistente-sanitario-a-e-sociale-ausiliario-a-di-cura-crs-50-100-senevita-be-studen"
       ],
       "en": [
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-3eea5c9b",
@@ -9135,7 +9143,8 @@
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-9fcd6df7",
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-830f6dcd",
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-86faaa36",
-        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen"
+        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen",
+        "healthcare-and-social-care-assistant-srk-nursing-assistant-50-100-senevita-be-studen"
       ],
       "de": [
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-2557a0eb",
@@ -9237,7 +9246,8 @@
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-9fcd6df7",
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-830f6dcd",
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen-86faaa36",
-        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen"
+        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen",
+        "assistant-e-en-soins-et-accompagnement-aide-soignant-e-crs-50-100-senevita-be-studen"
       ]
     },
     "postalCode": "2557",
@@ -9262,10 +9272,17 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen": "BE"
+        "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen": "BE",
+        "assistente-sanitario-a-e-sociale-ausiliario-a-di-cura-crs-50-100-senevita-be-studen": "BE"
       },
       "de": {
         "assistent-in-gesundheit-soziales-pflegehelfer-in-srk-50-100-senevita-be-studen": "BE"
+      },
+      "en": {
+        "healthcare-and-social-care-assistant-srk-nursing-assistant-50-100-senevita-be-studen": "BE"
+      },
+      "fr": {
+        "assistant-e-en-soins-et-accompagnement-aide-soignant-e-crs-50-100-senevita-be-studen": "BE"
       }
     }
   },
