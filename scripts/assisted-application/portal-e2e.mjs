@@ -617,7 +617,7 @@ function fakePortal() {
     const redirect = (to, headers = {}) => { res.writeHead(303, { location: bindLocalReceiptTarget(to), ...headers }); res.end(); };
     const route = `${req.method} ${url.pathname}`;
     const requestHost = String(req.headers.host || '').split(':')[0].toLowerCase();
-    const customSfApply = new URLSearchParams({ company: 'Fixture', career_job_req_id: '77123', career_ns: 'job_application', jobid: 'sf-custom-domain-fixture' });
+    const customSfApply = new URLSearchParams({ company: 'Fixture', career_job_req_id: '77123', career_ns: 'job_application' });
     const customSfApplyPath = `/career?${customSfApply}`;
     if (route === 'GET /career' && requestHost === 'career55.successfactors.localhost') {
       const hasSession = /(?:^|;\s*)sfCustomSid=fixture-session(?:;|$)/.test(req.headers.cookie || '');
@@ -632,7 +632,7 @@ function fakePortal() {
         return send(page('Sign in to your account', `${form('/sf/custom-domain-login', '<label for="sf-custom-email">Email address *</label><input id="sf-custom-email" name="email" type="email" autocomplete="username" required><label for="sf-custom-password">Password *</label><input id="sf-custom-password" name="password" type="password" autocomplete="current-password" required><button type="submit">Sign in</button>')}<p>Sign in to continue your application.</p>`));
       }
       return send(page('Customer Success Manager | Fictional Employer', `<h1>Customer Success Manager</h1><p>Fictional Employer GmbH</p>
-        ${form('/sf/custom-domain-submit?jobid=sf-custom-domain-fixture', '<label for="sf-custom-first">First name *</label><input id="sf-custom-first" name="first" required><label for="sf-custom-last">Last name *</label><input id="sf-custom-last" name="last" required><label for="sf-custom-email">Email address *</label><input id="sf-custom-email" name="email" type="email" required><label for="sf-custom-cv">CV *</label><input id="sf-custom-cv" name="cv" type="file" required><button type="submit">Submit application</button>', true)}`));
+        ${form(customSfApplyPath, '<label for="sf-custom-first">First name *</label><input id="sf-custom-first" name="first" required><label for="sf-custom-last">Last name *</label><input id="sf-custom-last" name="last" required><label for="sf-custom-email">Email address *</label><input id="sf-custom-email" name="email" type="email" required><label for="sf-custom-cv">CV *</label><input id="sf-custom-cv" name="cv" type="file" required><button type="submit">Submit application</button>', true)}`));
     }
     if (route === 'GET /job/customer-success-manager/990021/' && requestHost === 'job.fictional-employer.localhost') {
       successFactorsCustom.postingViews += 1;
@@ -650,7 +650,12 @@ function fakePortal() {
       successFactorsCustom.loginSubmissions += 1;
       return redirect(customSfApplyPath, { 'set-cookie': 'sfCustomSid=fixture-session; Path=/; Secure; SameSite=Lax' });
     }
-    if (route === 'POST /sf/custom-domain-submit' && requestHost === 'career55.successfactors.localhost') {
+    if (route === 'POST /career' && requestHost === 'career55.successfactors.localhost') {
+      const requisitions = url.searchParams.getAll('career_job_req_id');
+      if (requisitions.length !== 1 || requisitions[0] !== '77123') {
+        res.writeHead(400);
+        return res.end('Invalid requisition');
+      }
       const raw = await readBody(req);
       successFactorsCustom.applications.push({ hasCv: new RegExp(`name="cv"; filename="${PORTAL_E2E_CV_FILENAME}"`, 'i').test(raw) });
       return send(page('Application received', '<h1>Thank you for your application for Customer Success Manager</h1>'));
@@ -2728,7 +2733,7 @@ async function main() {
         return accounts.load(host);
       },
     };
-    const applyUrl = `https://career55.successfactors.localhost:${workdayServer.address().port}/career?company=Fixture&career_job_req_id=77123&career_ns=job_application&jobid=sf-custom-domain-fixture`;
+    const applyUrl = `https://career55.successfactors.localhost:${workdayServer.address().port}/career?company=Fixture&career_job_req_id=77123&career_ns=job_application`;
     const postingUrl = `https://job.fictional-employer.localhost:${workdayServer.address().port}/job/customer-success-manager/990021/?jobid=sf-custom-domain-fixture`;
     const job = { company: 'Fictional Employer GmbH', title: 'Customer Success Manager' };
     const candidate = {
@@ -2749,6 +2754,7 @@ async function main() {
       successFactorsCustom.loginSubmissions = 0;
       return run({
         capturePortalNavigationDiagnostics: true,
+        skipReceiptJobBinding: true,
         applyUrl,
         postingUrl,
         postingRouteProof,
