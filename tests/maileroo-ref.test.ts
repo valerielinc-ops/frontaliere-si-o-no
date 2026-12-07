@@ -129,6 +129,42 @@ describe('makeMailerooRefOnSent — composes with the sender own callback', () =
     expect(sets[0].data.campaign_id).toBe('daily-brief-2026-08-20');
   });
 
+  it('forwards the provider acceptance time after a delayed ref write', async () => {
+    const calls: string[] = [];
+    const acceptedAt = new Date('2026-12-07T10:00:00.000Z');
+    const db = {
+      collection: () => ({
+        doc: () => ({
+          collection: () => ({
+            doc: () => ({
+              set: async () => {
+                calls.push('ref-start');
+                await new Promise((resolve) => setTimeout(resolve, 20));
+                calls.push('ref-finish');
+              },
+            }),
+          }),
+        }),
+      }),
+    };
+    let nextAcceptedAt: Date | undefined;
+    const onSent = makeMailerooRefOnSent(async () => db, {
+      next: async (_item, _result, providerAcceptedAt) => {
+        calls.push('next');
+        nextAcceptedAt = providerAcceptedAt;
+      },
+    });
+
+    await onSent(
+      { recipient: { email: 'a@b.com' }, payload: {} },
+      { provider: 'maileroo', messageId: 'm-delayed' },
+      acceptedAt,
+    );
+
+    expect(calls).toEqual(['ref-start', 'ref-finish', 'next']);
+    expect(nextAcceptedAt).toBe(acceptedAt);
+  });
+
   it('falls back to the channel id when the payload carries no campaign tag', async () => {
     const { db, sets } = fakeDb();
     const onSent = makeMailerooRefOnSent(async () => db, { defaultCampaignId: 'job-alert', isJobAlert: true });
@@ -175,6 +211,7 @@ const CF_SENDERS_REQUIRING_REF = [
 
 const CF_SENDERS_EXEMPT: Record<string, string> = {
   'consultingCore.js': 'one-off reply to a consulting request; the recipient is not a newsletter_subscribers doc, so the webhook would skip the event anyway',
+  'applicationConciergePaymentReminders.js': 'transactional checkout recovery to application-concierge users; opt-out and delivery state live on the service records, and the payload disables newsletter engagement tracking',
   'publisherApplicationsCore.js': 'publisher application outcome; recipient is a publisher, not a subscriber',
   'publisherRenewalCore.js': 'publisher renewal notice; recipient is a publisher, not a subscriber',
   'stripePublisherCore.js': 'Stripe billing notices; recipient is a paying publisher, not a subscriber',

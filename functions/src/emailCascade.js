@@ -1592,6 +1592,8 @@ function createAdaptiveThrottleController(config, initialDelayMs, lastSendMap) {
 // retry within the same run).
 const PROVIDER_COOLDOWN_MS = 30_000;
 const _providerCooldownUntil = {};
+// Keep provider timing available to callbacks without adding it to public batch results.
+const providerAcceptanceTimes = new WeakMap();
 
 function cooldownProvider(providerId) {
   _providerCooldownUntil[providerId] = Date.now() + PROVIDER_COOLDOWN_MS;
@@ -1673,8 +1675,11 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
         // different provider with a different scheduledSend capability/lookahead.
         const resolved = resolveScheduledAt(email, provider);
         const result = await SEND_FNS[provider.id](email, resolved, signal);
+        const providerAcceptedAt = new Date();
         recordRealSent(provider.id);
-        return { ...result, scheduledFor: resolved ? resolved.toISOString() : null };
+        const outcome = { ...result, scheduledFor: resolved ? resolved.toISOString() : null };
+        providerAcceptanceTimes.set(outcome, providerAcceptedAt);
+        return outcome;
       } catch (err) {
         if (!err.ambiguousDelivery) incrementCounter(provider.id, -1);
         errors.push(`[${provider.id}] ${err.message}`);
@@ -1813,7 +1818,7 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  * @property {{stepMs:number,maxDelayMs:number}} [adaptiveThrottle]
  * @property {Record<string, number>} [providerMinIntervalMs]
  * @property {string|string[]} [forceProvider]
- * @property {(item: EmailCascadeItem, result: EmailCascadeSendResult) => void|Promise<void>} [onSent]
+ * @property {(item: EmailCascadeItem, result: EmailCascadeSendResult, providerAcceptedAt: Date) => void|Promise<void>} [onSent]
  * @property {(item: EmailCascadeItem, error: EmailCascadeAmbiguousError) => void|Promise<void>} [onAmbiguous]
  * @property {(item: EmailCascadeItem, provider: string) => boolean|Promise<boolean>} [beforeProviderAttempt]
  * @property {(payload: Record<string, unknown>, provider: string) => void} [finalizeForProvider]
@@ -1850,9 +1855,11 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  *   per-provider spacing floor in ms (see BULK_PROVIDER_MIN_INTERVAL_MS); the
  *   effective spacing is max(delay or adaptive delay, floor).
  * @param {string|string[]} [opts.forceProvider] - Restrict to one provider or an eligible subset (retains cascade priority)
- * @param {(item: EmailCascadeItem, result: EmailCascadeSendResult) => void|Promise<void>} [opts.onSent]
+ * @param {(item: EmailCascadeItem, result: EmailCascadeSendResult, providerAcceptedAt: Date) => void|Promise<void>} [opts.onSent]
  *   Called after provider-identified acceptance; without `onAmbiguous`, also
  *   receives legacy unidentifiable 2xx acknowledgements.
+ *   The third argument is the provider acceptance time, captured before this
+ *   callback or any other post-send bookkeeping begins.
  * @param {(item: EmailCascadeItem, error: EmailCascadeAmbiguousError) => void|Promise<void>} [opts.onAmbiguous]
  *   Called for transport ambiguity and accepted 2xx responses without a durable
  *   message ID. New queue claims pause while it runs; a write failure stops the run.
@@ -1990,7 +1997,7 @@ export async function sendEmailCascade(emails, opts = {}) {
           if (!await quarantineAmbiguous(item, ambiguousAck)) outcome.persistFailed = true;
         } else if (onSent) {
           try {
-            await onSent(item, result);
+            await onSent(item, result, providerAcceptanceTimes.get(result));
           } catch (callbackError) {
             // The provider accepted the message, but the durable bookkeeping
             // callback did not. Keep the terminal outcome accepted while

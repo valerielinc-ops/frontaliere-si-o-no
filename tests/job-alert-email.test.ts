@@ -949,9 +949,10 @@ describe('job alert maileroo meta — open/click attribution writer (#1140, sing
 
   it('onSentComposed wires the #3798 delivery persist and no longer the maileroo meta persist', () => {
     const src = sender();
-    const fnMatch = src.match(/async function onSentComposed\(item, sendResult\) \{([\s\S]*?)\n\}/);
+    const fnMatch = src.match(/async function onSentComposed\(item, sendResult, providerAcceptedAt\) \{([\s\S]*?)\n\}/);
     expect(fnMatch).not.toBeNull();
     expect(fnMatch[1]).not.toMatch(/mailerooMetaOnSent/);
+    expect(fnMatch[1]).toMatch(/providerAcceptedAt instanceof Date/);
     expect(fnMatch[1]).toMatch(/persistJobAlertDelivery\(item, sendResult, acceptedAt\)/);
   });
 });
