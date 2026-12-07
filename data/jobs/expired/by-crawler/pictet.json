@@ -3012,17 +3012,15 @@
     },
     "slugByLocale": {
       "it": "data-analista-pictet-group-geneva",
-      "en": "data-analyst-pictet-geneva",
+      "en": "data-analyst-pictet-geneva-64895309",
       "de": "datenanalyst-pictet-group-geneva",
       "fr": "data-analyste-pictet-group-geneva"
     },
     "sector": "Finanza / Banca privata",
     "expiredAt": "2026-10-13T21:16:32.892Z",
-    "previousSlugs": [
-      "data-analyst-pictet-geneva"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "data-analyst-pictet-geneva-64895309",
         "data-analyst-pictet-geneva"
       ],
       "de": [
@@ -3030,6 +3028,9 @@
       ],
       "fr": [
         "data-analyst-pictet-geneva"
+      ],
+      "en": [
+        "data-analyst-pictet-geneva-64895309"
       ]
     },
     "postalCode": "1204",
@@ -3042,15 +3043,21 @@
     "canton": "GE",
     "previousSlugCantonByLocale": {
       "it": {
-        "data-analyst-pictet-geneva": "GE"
+        "data-analyst-pictet-geneva-64895309": "GE"
       },
       "de": {
         "data-analyst-pictet-geneva": "GE"
       },
       "fr": {
         "data-analyst-pictet-geneva": "GE"
+      },
+      "en": {
+        "data-analyst-pictet-geneva-64895309": "GE"
       }
-    }
+    },
+    "previousSlugs": [
+      "data-analyst-pictet-geneva"
+    ]
   },
   {
     "slug": "master-s-thesis-gestione-del-portafoglio-discrezionale-12-mesi-di-contratto-pictet-group-geneva",

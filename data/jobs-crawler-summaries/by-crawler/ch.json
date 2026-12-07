@@ -4,7 +4,7 @@
   "detailRejected": 0,
   "key": "ch",
   "label": "Global Sana",
-  "generatedAt": "2026-12-06T21:22:05.809Z",
+  "generatedAt": "2026-12-07T21:28:53.094Z",
   "total": 0,
   "discovered": 21,
   "parsed": 0,
@@ -55,11 +55,11 @@
       },
       {
         "status": 200,
-        "url": "https://ch.talent.com/view?id=643709318492983275&trigger_from=related_jobs"
+        "url": "https://ch.talent.com/view?id=643709335749922795&trigger_from=related_jobs"
       },
       {
         "status": 200,
-        "url": "https://ch.talent.com/view?id=643709335749922795&trigger_from=related_jobs"
+        "url": "https://ch.talent.com/view?id=643709318492983275&trigger_from=related_jobs"
       },
       {
         "status": 200,
@@ -126,5 +126,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

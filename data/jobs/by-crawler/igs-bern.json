@@ -1,7 +1,7 @@
 {
   "crawlerKey": "igs-bern",
-  "assembledAt": "2026-12-06T21:19:08.096Z",
-  "runId": "47702357807",
+  "assembledAt": "2026-12-07T21:28:17.536Z",
+  "runId": "47920189774",
   "jobs": [
     {
       "id": "igs-bern-05e5a8ab5875",
@@ -35,7 +35,7 @@
       "url": "https://www.publicjobs.ch/jobs/psychologie-psychotherapie/~job171003?ext",
       "source": "Interessengemeinschaft Sozialpsychiatrie Bern Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:19:01.528Z",
+      "crawledAt": "2026-12-07T21:28:11.300Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -53,10 +53,12 @@
       "applyUrl": "https://www.publicjobs.ch/jobs/psychologie-psychotherapie/~job171003?ext",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch",
+        "oberarztin-oberarzt-o-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern",
+        "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern"
-        ],
         "it": [
           "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch",
           "oberarztin-oberarzt-o-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern"
@@ -64,15 +66,13 @@
         "en": [
           "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch"
         ],
+        "de": [
+          "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern"
+        ],
         "fr": [
           "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch"
         ]
       },
-      "previousSlugs": [
-        "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-igs-bern-ch",
-        "oberarztin-oberarzt-o-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern",
-        "oberarztin-oberarzt-oder-stv-oberarztin-oberarzt-interessengemeinschaft-sozialpsychiatrie-bern-bern"
-      ],
       "firstSeenAt": "2026-12-03T21:26:18.488Z",
       "salaryMin": 115000,
       "salaryMax": 160000,
@@ -90,7 +90,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:19:01.528Z",
+      "validThrough": "2027-03-03T21:28:11.300Z",
       "validThroughSource": "last-observed-window"
     }
   ]

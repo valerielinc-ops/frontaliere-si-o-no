@@ -1,7 +1,7 @@
 {
   "key": "igs-bern",
   "label": "Interessengemeinschaft Sozialpsychiatrie Bern",
-  "generatedAt": "2026-12-06T21:19:17.925Z",
+  "generatedAt": "2026-12-07T21:28:26.841Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 3151,
-  "avgDurationMs": 3151,
+  "unchangedCount": 1,
+  "durationMs": 3434,
+  "avgDurationMs": 3434,
   "durationHistory": [
-    3151
+    3434
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "igs-bern-05e5a8ab5875",
       "slug": "medica-dirigente-medico-dirigente-o-medica-dirigente-sostituta-medico-dirigente-sostituto-interessengemeinschaft",
@@ -37,7 +39,7 @@
       "url": "https://www.publicjobs.ch/jobs/psychologie-psychotherapie/~job171003?ext",
       "source": "Interessengemeinschaft Sozialpsychiatrie Bern Dedicated Parser (PastaHR / publicjobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:19:01.528Z",
+      "crawledAt": "2026-12-07T21:28:11.300Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:19:01.528Z",
+      "validThrough": "2027-03-03T21:28:11.300Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -71,7 +73,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }
