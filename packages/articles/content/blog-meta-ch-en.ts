@@ -8789,6 +8789,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.voto-glarona-democrazia-diretta.title': 'Federal direct democracy: rules and limits',
     'blog.article.voto-glarona-democrazia-diretta.excerpt': 'Federal votes have four dates per year. A popular initiative requires 100’000 signatures in 18 months.',
     'blog.article.voto-glarona-democrazia-diretta.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.voto-cantonale-soletta-guida.title': 'Cantonal vote in Solothurn: a guide to initiatives and referendums',
+    'blog.article.voto-cantonale-soletta-guida.excerpt': 'There are four federal voting days over the course of the year.',
+    'blog.article.voto-cantonale-soletta-guida.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;

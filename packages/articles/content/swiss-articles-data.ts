@@ -30921,6 +30921,17 @@ const RAW_SWISS_ARTICLES_CHUNK_12: Article[] = [
     authorSlug: 'redazione',
     authorName: 'Redazione Frontaliere Ticino',
    },
+   {
+    id: 'voto-cantonale-soletta-guida',
+    category: 'pratico',
+    date: '2026-12-06T23:55:32.154Z',
+    image: '/images/blog/article-voto-federale-iniziative-referendum.webp',
+    hasCalculator: true,
+    articleType: 'evergreen',
+    canton: ['SO'],
+    authorSlug: 'redazione',
+    authorName: 'Redazione Frontaliere Ticino',
+   },
 ];
 
 const RAW_SWISS_ARTICLES: Article[] = [

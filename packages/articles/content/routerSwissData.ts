@@ -2954,6 +2954,7 @@ export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
  'permesso-dimora-b-nidvaldo-informazioni-base': { it: 'permesso-dimora-b-nidvaldo-informazioni-base', en: 'residence-permit-b-nidwalden-basic-info', de: 'wohnsitz-permit-b-nidwalden-basis-info', fr: 'permis-sejour-b-nidwald-info-de-base' },
  'nidvaldo-attivita-costi': { it: 'nidvaldo-attivita-costi', en: 'nidwalden-business-costs', de: 'nidwalden-unternehmen-kosten', fr: 'nidwald-entreprise-couts' },
  'voto-glarona-democrazia-diretta': { it: 'voto-glarona-democrazia-diretta', en: 'glarus-voting-democracy-guide', de: 'glarus-abstimmung-demokratie-anleitung', fr: 'vote-glaron-democratie-directe' },
+ 'voto-cantonale-soletta-guida': { it: 'voto-cantonale-soletta-guida', en: 'canton-vote-solothurn-guide', de: 'kantonales-wahlsystem-solothurn', fr: 'vote-cantonal-soleure-guide' },
 };
 
 /** See BLOG_SLUG_FALLBACK_REASONS in routerBlogData.ts. */

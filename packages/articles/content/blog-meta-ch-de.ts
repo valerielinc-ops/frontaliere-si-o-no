@@ -8789,6 +8789,9 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.voto-glarona-democrazia-diretta.title': 'Direkte Demokratie auf Bundesebene: Regeln und Grenzen',
     'blog.article.voto-glarona-democrazia-diretta.excerpt': 'Die eidgenössischen Abstimmungen finden an vier Terminen pro Jahr statt.',
     'blog.article.voto-glarona-democrazia-diretta.imageAlt': 'Illustratives Bild zum Thema des Artikels',
+    'blog.article.voto-cantonale-soletta-guida.title': 'Kantonale Abstimmung in Solothurn: Leitfaden zu Initiativen und Referenden',
+    'blog.article.voto-cantonale-soletta-guida.excerpt': 'Im Laufe des Jahres finden vier eidgenössische Abstimmungstage statt.',
+    'blog.article.voto-cantonale-soletta-guida.imageAlt': 'Illustratives Bild zum Thema des Artikels',
 };
 
 export default blogMetaChDe;
