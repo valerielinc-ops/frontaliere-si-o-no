@@ -15,17 +15,17 @@
       "2": 197,
       "3": 0,
       "4": 0,
-      "5": 1283,
-      "6": 5062
+      "5": 1306,
+      "6": 5064
     },
-    "publishedCovers": 8026,
+    "publishedCovers": 8051,
     "publishedWithExistingOrInheritedRecord": 1769,
     "publishedReplacements": 1,
     "inheritedRecordsMaterialized": 197,
     "sourceRecordsMaterialized": 0,
     "generatedQueued": 59,
     "fallbackRepointed": 0,
-    "inferredRecords": 4974
+    "inferredRecords": 4976
   },
   "covers": {
     "139-frontalieri-ticino-special-olympics": {
@@ -222476,6 +222476,819 @@
         "provider": "openai-codex",
         "assetId": "article-cisl-ricerca-lavoratori-ritiene",
         "imageUrl": "/images/blog/article-cisl-ricerca-lavoratori-ritiene.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-appenzello-disoccupazione-novembre": {
+      "cover": "/images/blog/article-appenzello-disoccupazione-novembre.webp",
+      "hash": "4635804947a4e2c1895164fcb6d8293f941b97691e9050106963a2a98dc1a435",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-appenzello",
+          "id": "appenzello-disoccupazione-novembre",
+          "category": "novita",
+          "date": "2026-12-07T13:02:01.057Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-appenzello-disoccupazione-novembre.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-appenzello-disoccupazione-novembre",
+        "imageUrl": "/images/blog/article-appenzello-disoccupazione-novembre.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-argovia-servizi-premi-2027": {
+      "cover": "/images/blog/article-argovia-servizi-premi-2027.webp",
+      "hash": "47109cb0031f5a26324954f3c70f5fdc7b723a2e33e039118a9da70c2e9c2c42",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ag",
+          "id": "argovia-servizi-premi-2027",
+          "category": "pratico",
+          "date": "2026-12-06T07:36:17.177Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-argovia-servizi-premi-2027.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-argovia-servizi-premi-2027",
+        "imageUrl": "/images/blog/article-argovia-servizi-premi-2027.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-assistente-ia-turgovia-appalto": {
+      "cover": "/images/blog/article-assistente-ia-turgovia-appalto.webp",
+      "hash": "2665aef98a7ec8d6dd9626464d68ecfb821c5e3eb0550ed52d6e74f91ed2413e",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-tg",
+          "id": "assistente-ia-turgovia-appalto",
+          "category": "novita",
+          "date": "2026-12-07T05:04:40.063Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-assistente-ia-turgovia-appalto.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-assistente-ia-turgovia-appalto",
+        "imageUrl": "/images/blog/article-assistente-ia-turgovia-appalto.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-basilea-voto-dati-cantone": {
+      "cover": "/images/blog/article-basilea-voto-dati-cantone.webp",
+      "hash": "74af27b9af26e1b8b25056ff6772df8179b8be841551268b9c0efb93bbb1a050",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "svizzera",
+          "id": "basilea-voto-dati-cantone",
+          "category": "pratico",
+          "date": "2026-12-07T04:06:45.024Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-basilea-voto-dati-cantone.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-basilea-voto-dati-cantone",
+        "imageUrl": "/images/blog/article-basilea-voto-dati-cantone.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-bls-bonus-ex-ceo": {
+      "cover": "/images/blog/article-bls-bonus-ex-ceo.webp",
+      "hash": "97b8db14691a803762f0cdba3e3a4ed3a5da7d87add1e5debb9e43c91c0b84ca",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-be",
+          "id": "bls-bonus-ex-ceo",
+          "category": "novita",
+          "date": "2026-12-07T06:40:46.043Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-bls-bonus-ex-ceo.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-bls-bonus-ex-ceo",
+        "imageUrl": "/images/blog/article-bls-bonus-ex-ceo.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-bus-linee-baar-cham": {
+      "cover": "/images/blog/article-bus-linee-baar-cham.webp",
+      "hash": "57b5b13e61f5d73f59e19f52d07603a040339ed00060cce2ec550bca697410b8",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-zg",
+          "id": "bus-linee-baar-cham",
+          "category": "pratico",
+          "date": "2026-12-07T06:17:43.601Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-bus-linee-baar-cham.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-bus-linee-baar-cham",
+        "imageUrl": "/images/blog/article-bus-linee-baar-cham.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-cambio-orario-trasporti-grigioni": {
+      "cover": "/images/blog/article-cambio-orario-trasporti-grigioni.webp",
+      "hash": "54835b40d04331b342cd286be11d0da0a61a992ed2b0d8e8239ce7263142b8d6",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-gr",
+          "id": "cambio-orario-trasporti-grigioni",
+          "category": "novita",
+          "date": "2026-12-07T07:56:43.002Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-cambio-orario-trasporti-grigioni.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-cambio-orario-trasporti-grigioni",
+        "imageUrl": "/images/blog/article-cambio-orario-trasporti-grigioni.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-cruscotto-energia-friburgo-comuni": {
+      "cover": "/images/blog/article-cruscotto-energia-friburgo-comuni.webp",
+      "hash": "c7c8d5e85656a61219e293b7a59aa0f7349899a1bdc42b4db2f1566d965ecd65",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-fr",
+          "id": "cruscotto-energia-friburgo-comuni",
+          "category": "novita",
+          "date": "2026-12-07T01:41:02.331Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-cruscotto-energia-friburgo-comuni.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-cruscotto-energia-friburgo-comuni",
+        "imageUrl": "/images/blog/article-cruscotto-energia-friburgo-comuni.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-frontalieri-smart-working-limite-fiscale": {
+      "cover": "/images/blog/article-frontalieri-smart-working-limite-fiscale.webp",
+      "hash": "192f6fc15b6efc4a0ab98170bd3f907ba8f177334b78893ec5b3e14b7d3257e8",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "frontalieri-smart-working-limite-fiscale",
+          "category": "fiscale",
+          "date": "2026-11-27T04:38:15.174Z",
+          "updatedAt": null,
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-frontalieri-smart-working-limite-fiscale.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-frontalieri-smart-working-limite-fiscale",
+        "imageUrl": "/images/blog/article-frontalieri-smart-working-limite-fiscale.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-glarona-fondi-aumenti-salari": {
+      "cover": "/images/blog/article-glarona-fondi-aumenti-salari.webp",
+      "hash": "9701453731e27fc9a13146583f50e27ffac1a9c583114f55eed4d9f7064b2d93",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-gl",
+          "id": "glarona-fondi-aumenti-salari",
+          "category": "novita",
+          "date": "2026-12-07T07:23:42.762Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-glarona-fondi-aumenti-salari.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-glarona-fondi-aumenti-salari",
+        "imageUrl": "/images/blog/article-glarona-fondi-aumenti-salari.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-horw-divieto-dispositivi-scuola": {
+      "cover": "/images/blog/article-horw-divieto-dispositivi-scuola.webp",
+      "hash": "b1d4ab462631edbce9aa3f56feb7b657a2e74adad773b1916f3cc28a072a1176",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-lu",
+          "id": "horw-divieto-dispositivi-scuola",
+          "category": "novita",
+          "date": "2026-12-07T02:35:09.621Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-horw-divieto-dispositivi-scuola.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-horw-divieto-dispositivi-scuola",
+        "imageUrl": "/images/blog/article-horw-divieto-dispositivi-scuola.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-neunkirch-budget-2027-approvato": {
+      "cover": "/images/blog/article-neunkirch-budget-2027-approvato.webp",
+      "hash": "a14eb8cd52391f688b4a0964b43cdea89d677af873dc18ec930e4b6be4a235d9",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-sh",
+          "id": "neunkirch-budget-2027-approvato",
+          "category": "fiscale",
+          "date": "2026-12-07T16:11:09.551Z",
+          "updatedAt": null,
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "proofLevel": 6,
+      "evidence": "inferred",
+      "recordFile": null,
+      "inheritedFrom": null,
+      "action": "record-inferred",
+      "reason": "Copertina senza prova certa; conservata con record inferred senza credito.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": null,
+      "currentlyPublished": true,
+      "status": "no-credit"
+    },
+    "article-obbligo-imp-urino-fuente": {
+      "cover": "/images/blog/article-obbligo-imp-urino-fuente.webp",
+      "hash": "bd2afa34a80428f028fd57604786dbf72490a362075fc886fce4c8b1cc12ca45",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ur",
+          "id": "obbligo-imp-urino-fuente",
+          "category": "fiscale",
+          "date": "2026-12-07T10:47:42.135Z",
+          "updatedAt": null,
+          "authorSlug": "marco-ferrari"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-obbligo-imp-urino-fuente.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-obbligo-imp-urino-fuente",
+        "imageUrl": "/images/blog/article-obbligo-imp-urino-fuente.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-orari-treni-bus-svitto-2026": {
+      "cover": "/images/blog/article-orari-treni-bus-svitto-2026.webp",
+      "hash": "334be1d8c3509606404aa93a20d2ea6215d12cf6fb274c0c97febe6f3fc0f08e",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-sz",
+          "id": "orari-treni-bus-svitto-2026",
+          "category": "pratico",
+          "date": "2026-12-07T16:17:47.212Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-orari-treni-bus-svitto-2026.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-orari-treni-bus-svitto-2026",
+        "imageUrl": "/images/blog/article-orari-treni-bus-svitto-2026.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-orario-vbsh-linee-2026": {
+      "cover": "/images/blog/article-orario-vbsh-linee-2026.webp",
+      "hash": "093397116c397bb6e52d588f90360d78dc1d8971f7aa0fb7096df8b53ec5d2d6",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-sh",
+          "id": "orario-vbsh-linee-2026",
+          "category": "pratico",
+          "date": "2026-12-07T10:20:19.832Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-orario-vbsh-linee-2026.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-orario-vbsh-linee-2026",
+        "imageUrl": "/images/blog/article-orario-vbsh-linee-2026.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-ospedale-jura-thermoreseau-partenariato": {
+      "cover": "/images/blog/article-ospedale-jura-thermoreseau-partenariato.webp",
+      "hash": "634e476f867e74823b08db77cff78ee23b3f18556cc3ae3119bf7f66754ab083",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ju",
+          "id": "ospedale-jura-thermoreseau-partenariato",
+          "category": "novita",
+          "date": "2026-12-07T03:02:43.999Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-ospedale-jura-thermoreseau-partenariato.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-ospedale-jura-thermoreseau-partenariato",
+        "imageUrl": "/images/blog/article-ospedale-jura-thermoreseau-partenariato.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-permesso-dimora-b-nidvaldo-informazioni-base": {
+      "cover": "/images/blog/article-permesso-dimora-b-nidvaldo-informazioni-base.webp",
+      "hash": "6a3689f83ca751b3ef14d171ce3a0c6b9c06e77f60f52d0fc4cf90bbc0ba2cd1",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "svizzera",
+          "id": "permesso-dimora-b-nidvaldo-informazioni-base",
+          "category": "pratico",
+          "date": "2026-12-06T14:53:44.864Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-permesso-dimora-b-nidvaldo-informazioni-base.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-permesso-dimora-b-nidvaldo-informazioni-base",
+        "imageUrl": "/images/blog/article-permesso-dimora-b-nidvaldo-informazioni-base.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-premi-ginevra-adulti-2027": {
+      "cover": "/images/blog/article-premi-ginevra-adulti-2027.webp",
+      "hash": "0fa62d0ae40bb9d1c6026e7e6430e749f2c7413ddd66859fb9f649a9071f5937",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ge",
+          "id": "premi-ginevra-adulti-2027",
+          "category": "novita",
+          "date": "2026-12-07T07:34:28.478Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 6,
+      "evidence": "inferred",
+      "recordFile": null,
+      "inheritedFrom": null,
+      "action": "record-inferred",
+      "reason": "Copertina senza prova certa; conservata con record inferred senza credito.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": null,
+      "currentlyPublished": true,
+      "status": "no-credit"
+    },
+    "article-protocollo-lavoro-remoto-2024": {
+      "cover": "/images/blog/article-protocollo-lavoro-remoto-2024.webp",
+      "hash": "64323e0e534aaccd9f3a9f2fd4f26844c3faf383587efccad4004df5e596d4be",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "protocollo-lavoro-remoto-2024",
+          "category": "novita",
+          "date": "2026-11-26T13:37:38.190Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-protocollo-lavoro-remoto-2024.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-protocollo-lavoro-remoto-2024",
+        "imageUrl": "/images/blog/article-protocollo-lavoro-remoto-2024.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-riedberg-tunnel-apertura-2027": {
+      "cover": "/images/blog/article-riedberg-tunnel-apertura-2027.webp",
+      "hash": "cbcd1b1aed354c56cb3c4d9d58e294e6626447485b04768cfd64d508a8abae23",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-vs",
+          "id": "riedberg-tunnel-apertura-2027",
+          "category": "pratico",
+          "date": "2026-12-06T23:46:27.722Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-riedberg-tunnel-apertura-2027.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-riedberg-tunnel-apertura-2027",
+        "imageUrl": "/images/blog/article-riedberg-tunnel-apertura-2027.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-schwyz-vendite-elettricita-2025": {
+      "cover": "/images/blog/article-schwyz-vendite-elettricita-2025.webp",
+      "hash": "2b6dde53b995da5770964c20f5b749d0e4e6b0dadfd10977fb61d46dc49ee6a0",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-sz",
+          "id": "schwyz-vendite-elettricita-2025",
+          "category": "novita",
+          "date": "2026-12-07T10:22:09.074Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-schwyz-vendite-elettricita-2025.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-schwyz-vendite-elettricita-2025",
+        "imageUrl": "/images/blog/article-schwyz-vendite-elettricita-2025.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-strisce-vibranti-chur-ringstrasse": {
+      "cover": "/images/blog/article-strisce-vibranti-chur-ringstrasse.webp",
+      "hash": "16c9e0591cfaa7f1d127c0d163264b5f51f407f8e0195b37c0c80f78f76632ca",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-gr",
+          "id": "strisce-vibranti-chur-ringstrasse",
+          "category": "novita",
+          "date": "2026-12-07T01:49:03.144Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-strisce-vibranti-chur-ringstrasse.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-strisce-vibranti-chur-ringstrasse",
+        "imageUrl": "/images/blog/article-strisce-vibranti-chur-ringstrasse.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-svizzera-schengen-controlli-frontalieri": {
+      "cover": "/images/blog/article-svizzera-schengen-controlli-frontalieri.webp",
+      "hash": "3afc8cd166f71a5a72cb04d02e5d1feef82142cf25c157ad24f84705518ad779",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "canton-ti",
+          "id": "svizzera-schengen-controlli-frontalieri",
+          "category": "pratico",
+          "date": "2026-11-27T10:54:42.121Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-svizzera-schengen-controlli-frontalieri.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-svizzera-schengen-controlli-frontalieri",
+        "imageUrl": "/images/blog/article-svizzera-schengen-controlli-frontalieri.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-tutela-maternita-contributi-svizzeri": {
+      "cover": "/images/blog/article-tutela-maternita-contributi-svizzeri.webp",
+      "hash": "91b8cec914d7c3a8dfd3bb56fd36788ecc8481cc1d2ba6cfbfb38c898e4de52a",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "frontaliere",
+          "id": "tutela-maternita-contributi-svizzeri",
+          "category": "novita",
+          "date": "2026-12-05T08:16:32.988Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-tutela-maternita-contributi-svizzeri.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1796,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-tutela-maternita-contributi-svizzeri",
+        "imageUrl": "/images/blog/article-tutela-maternita-contributi-svizzeri.webp",
+        "evidence": "generated-engine-record"
+      }
+    },
+    "article-voto-cantonale-soletta-guida": {
+      "cover": "/images/blog/article-voto-cantonale-soletta-guida.webp",
+      "hash": "9d0fc74c66a737a9cf43010e71e794d9883ca5ba38d73bd81b4ad5923151da75",
+      "published": true,
+      "historicalPublished": true,
+      "references": [
+        {
+          "section": "svizzera",
+          "id": "voto-cantonale-soletta-guida",
+          "category": "pratico",
+          "date": "2026-12-06T23:55:32.154Z",
+          "updatedAt": null,
+          "authorSlug": "redazione"
+        }
+      ],
+      "proofLevel": 5,
+      "evidence": "generated-engine-record",
+      "recordFile": "packages/articles/content/image-credits/blog/article-voto-cantonale-soletta-guida.json",
+      "inheritedFrom": null,
+      "action": "generated",
+      "reason": "Copertina generata con record article-hero verificato e sha256 coincidente con i byte pubblicati.",
+      "priority": 1797,
+      "verifiedAt": "2026-12-07",
+      "provider": "openai-codex",
+      "currentlyPublished": true,
+      "status": "generated",
+      "generated": {
+        "provider": "openai-codex",
+        "assetId": "article-voto-cantonale-soletta-guida",
+        "imageUrl": "/images/blog/article-voto-cantonale-soletta-guida.webp",
         "evidence": "generated-engine-record"
       }
     }

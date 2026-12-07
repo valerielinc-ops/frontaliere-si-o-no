@@ -8792,6 +8792,9 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.voto-cantonale-soletta-guida.title': 'Votation cantonale à Soleure : guide des initiatives et des référendums',
     'blog.article.voto-cantonale-soletta-guida.excerpt': 'Au cours de l’année, quatre journées de votation fédérale ont lieu.',
     'blog.article.voto-cantonale-soletta-guida.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.basilea-voto-dati-cantone.title': 'Vote à Bâle-Ville : le bulletin n’indique pas de dates locales',
+    'blog.article.basilea-voto-dati-cantone.excerpt': 'Le tableau indique quatre dates annuelles pour le vote fédéral.',
+    'blog.article.basilea-voto-dati-cantone.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaChFr;

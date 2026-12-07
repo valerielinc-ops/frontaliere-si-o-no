@@ -2955,6 +2955,7 @@ export const SWISS_SLUGS: Record<string, PartialArticleSlugs> = {
  'nidvaldo-attivita-costi': { it: 'nidvaldo-attivita-costi', en: 'nidwalden-business-costs', de: 'nidwalden-unternehmen-kosten', fr: 'nidwald-entreprise-couts' },
  'voto-glarona-democrazia-diretta': { it: 'voto-glarona-democrazia-diretta', en: 'glarus-voting-democracy-guide', de: 'glarus-abstimmung-demokratie-anleitung', fr: 'vote-glaron-democratie-directe' },
  'voto-cantonale-soletta-guida': { it: 'voto-cantonale-soletta-guida', en: 'canton-vote-solothurn-guide', de: 'kantonales-wahlsystem-solothurn', fr: 'vote-cantonal-soleure-guide' },
+ 'basilea-voto-dati-cantone': { it: 'basilea-voto-dati-cantone', en: 'basel-vote-context-data', de: 'basel-stadt-abstimmung-daten', fr: 'bale-vote-donnees-contexte' },
 };
 
 /** See BLOG_SLUG_FALLBACK_REASONS in routerBlogData.ts. */

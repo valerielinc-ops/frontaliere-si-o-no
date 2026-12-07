@@ -8792,6 +8792,9 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.voto-cantonale-soletta-guida.title': 'Voto cantonale a Soletta: guida a iniziative e referendum',
     'blog.article.voto-cantonale-soletta-guida.excerpt': 'Nell’arco dell’anno si tengono quattro giornate di votazione federale.',
     'blog.article.voto-cantonale-soletta-guida.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.basilea-voto-dati-cantone.title': 'Voto a Basilea Città: la scheda non indica date locali',
+    'blog.article.basilea-voto-dati-cantone.excerpt': 'Il quadro riporta quattro date annuali per il voto federale.',
+    'blog.article.basilea-voto-dati-cantone.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaChIt;
