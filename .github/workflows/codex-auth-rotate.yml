@@ -36,8 +36,7 @@ name: Codex auth rotate
 #   2. Nell'environment, un fine-grained PAT per owner (un repo di account
 #      personale lo amministra solo il proprietario, e un fine-grained PAT ha un
 #      solo resource owner), permesso «Secrets: Read and write» sul solo repo:
-#        CODEX_SECRET_WRITER_TOKEN                     owner valerielinc-ops → frontaliere-si-o-no
-#        CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB  owner nanakokyobashi-rgb → frontaliere-articles
+#        CODEX_SECRET_WRITER_TOKEN  owner valerielinc-ops → frontaliere-si-o-no
 #      Consolato usa il PAT del corpus dal template firebase-server.
 #      Un altro target usa CODEX_SECRET_WRITER_TOKEN_<OWNER> (va
 #      aggiunto anche in `env` degli step «Preflight» e «Write»).
@@ -243,7 +242,6 @@ jobs:
         id: preflight
         env:
           CODEX_SECRET_WRITER_TOKEN: ${{ secrets.CODEX_SECRET_WRITER_TOKEN }}
-          CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB: ${{ secrets.CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/ci/codex-auth-rotate.mjs preflight
 
@@ -278,7 +276,6 @@ jobs:
         id: write
         env:
           CODEX_SECRET_WRITER_TOKEN: ${{ secrets.CODEX_SECRET_WRITER_TOKEN }}
-          CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB: ${{ secrets.CODEX_SECRET_WRITER_TOKEN_NANAKOKYOBASHI_RGB }}
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: node scripts/ci/codex-auth-rotate.mjs write
 

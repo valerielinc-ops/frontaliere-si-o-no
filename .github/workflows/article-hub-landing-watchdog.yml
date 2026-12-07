@@ -195,7 +195,7 @@ jobs:
           - **no marker** → the page has no writer. The site is not on the serving path for these
             prefixes (\`scripts/lib/deploy-shard-sections.sh\`), so only the corpus can fix it:
             \`refresh-hub-landing.mjs\` must reach \`ensureArticleHubCards\`, which CREATES the grid
-            when it is absent. Check nanako's \`fast-publish-article\` run log for
+            when it is absent. Check the corpus repository's \`fast-publish-article\` run log for
             \`[hub-landing] … no article grid\`.
           - **stale** → the corpus refresher is skipping the page. Its per-page fail-closed reasons
             are logged verbatim (meta coverage, image CDN leak, unbalanced grid).
@@ -205,7 +205,7 @@ jobs:
             one of them 404s: the page renders with no CSS, no SPA bundle and no AdSense
             loader while still answering 200 (issue #5270). Two publishers can cause it and
             they keep SEPARATE copies of \`scripts/publish-article-fast.mjs\` — this repo's and
-            nanako's — because no mirror carries \`scripts/\`. Check which one pushed last
+            the corpus repository's — because no mirror carries \`scripts/\`. Check which one pushed last
             (\`gh api repos/valerielinc-ops/frontaliere-<section>-<loc>/commits\`: the fast-push
             message carries the publisher's commit SHA) and fix the ordering in THAT copy:
             \`renderArticleHubPages\` must run BEFORE the

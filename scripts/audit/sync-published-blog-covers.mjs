@@ -22,6 +22,7 @@ import {
   validateGeneratedImageRecordWithRegistry,
   validateGeneratedImageRegistry,
 } from '../../packages/articles/engine/shared/generatedImageRegistry.mjs';
+import { CORPUS_FULL_NAME } from '../lib/corpus-identity.mjs';
 import { isPublishedDeterministicCardRecord } from '../lib/published-blog-image-evidence.mjs';
 import { readPublishedBlogCoverBytes } from '../lib/published-blog-cover-bytes.mjs';
 import {
@@ -630,7 +631,11 @@ function main() {
   }
 
   const beforeBaseline = JSON.stringify(baseline);
-  if (sourceCommit) baseline.sourceCommit = sourceCommit;
+  // `source` names the repository `sourceCommit` belongs to: write them together.
+  if (sourceCommit) {
+    baseline.source = CORPUS_FULL_NAME;
+    baseline.sourceCommit = sourceCommit;
+  }
   baseline.generatedAt = TODAY;
   if (baseline.publishedArtifacts !== undefined
     && (!baseline.publishedArtifacts
