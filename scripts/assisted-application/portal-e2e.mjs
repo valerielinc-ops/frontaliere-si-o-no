@@ -31,6 +31,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { launchChromium } from '../lib/ensure-chromium.mjs';
 import { acceptPrivacyStatement, portalUploadActionKey, readPortalRequirements, submitViaPortal } from './lib/portal/portal.mjs';
 import { aiSnapshot, completeWithAgent, runAction } from './lib/portal/agent.mjs';
@@ -231,7 +232,7 @@ async function createWorkdayTlsFixture(directory) {
   }
 }
 
-function fakePortal() {
+export function fakePortal() {
   const state = { accounts: new Map(), verified: new Set(), sessions: new Set(), applications: [], widgetApplications: [], agentUnboundSubmissions: 0, agentFinalClicks: 0, gravityApplication: { openerClicks: 0, submissions: 0, day: '', month: '', year: '', hasCv: false }, rhbApplications: [], sixApplications: [], sixPostingViews: 0, summarySubmissions: 0, summaryCv: [], newsletter: false, pending: null, refuseNextRegistration: false, registrationValidationOnce: false, registrationInvalidOnlyOnce: false, registrationNeedsAnswerAfterValidation: false, registrationNeedsAnswer: false, registrationRequests: 0, registeredPermit: '', unverifiedLoginStaysOnSignIn: false, omitNextRegistrationSubmit: false };
   let receiptJobId = '';
   let receiptJobParam = 'jobid';
@@ -3356,4 +3357,4 @@ async function main() {
   process.exitCode = failed ? 1 : 0;
 }
 
-await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
