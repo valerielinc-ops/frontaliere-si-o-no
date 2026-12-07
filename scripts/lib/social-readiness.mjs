@@ -272,8 +272,8 @@ export function classifyTikTok({ env = {} } = {}) {
  * answer arrived. The Data Access Request required by the Responsible Builder
  * Policy (in force since 2025-11-11) was DENIED on 2026-08-24, so no script
  * app can be created and REDDIT_CLIENT_ID/SECRET can never be populated by
- * this route. The replacement is a Devvit app, which goes through Devvit's
- * own, separate, lighter review queue — see docs/REDDIT-POSTING.md.
+ * this route. No alternative publishing route is currently approved, so the
+ * channel remains held until the owner records explicit approval.
  */
 export const REDDIT_DATA_API_DENIED_ON = '2026-08-24';
 
@@ -302,7 +302,7 @@ export function classifyReddit({ env = {} } = {}) {
   return {
     channel: 'reddit',
     state: PATH_REFUSED,
-    reason: `Reddit denied the Data Access Request on ${REDDIT_DATA_API_DENIED_ON}; client credentials alone do not authorize API access. Keep the classic publisher disabled until explicit Reddit approval is recorded as REDDIT_DATA_API_APPROVED=true. The replacement path is the Devvit app — see docs/REDDIT-POSTING.md.`,
+    reason: `Reddit denied the Data Access Request on ${REDDIT_DATA_API_DENIED_ON}; client credentials alone do not authorize API access. Keep the classic publisher disabled until explicit Reddit approval is recorded as REDDIT_DATA_API_APPROVED=true. No approved alternative publishing route is currently configured.`,
   };
 }
 

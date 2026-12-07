@@ -220,10 +220,10 @@ describe('Reddit — the refusal that is not a wait', () => {
     expect(isActionable(v.state)).toBe(true);
   });
 
-  it('carries the denial date and points at the replacement path', () => {
+  it('carries the denial date and states that no publishing route is approved', () => {
     const v = classifyReddit({ env: {} });
     expect(v.reason).toContain(REDDIT_DATA_API_DENIED_ON);
-    expect(v.reason).toMatch(/Devvit/);
+    expect(v.reason).toMatch(/no approved alternative publishing route is currently configured/i);
   });
 
   it('does not treat credentials alone as approval to use the Data API', () => {
