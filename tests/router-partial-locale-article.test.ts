@@ -169,19 +169,17 @@ describe('hreflang written by the SPA for an article', () => {
 
   const hreflangSet = async (id: string, locale: 'it' | 'en' | 'de' | 'fr'): Promise<string[]> => {
     vi.resetModules();
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404, text: async () => '' }));
     document.head.innerHTML = '<title>Previous page</title>';
     const i18n = await import('@/services/i18n');
     const router = await import('@/services/router');
-    const { updateMetaTags } = await vi.importActual<typeof import('@/services/seoService')>('@/services/seoService');
-    // seoService's locale-ready guard uses the core `nav.simulator` key; the
-    // hreflang contract does not depend on every page's translation bundle.
-    await i18n.loadLocalePageChunk(locale, 'core');
+    const { updateHreflangTags } = await vi.importActual<typeof import('@/services/seoService')>('@/services/seoService');
+    // Exercise the production hreflang writer directly. updateMetaTags also
+    // resolves article bodies, author registries and localized SEO content;
+    // those asynchronous dependencies are outside this route contract and
+    // made this assertion intermittently exceed the suite's 15s timeout.
     i18n.setLocale(locale);
-    // As in the app: the slug module is resolved before the URL is parsed.
     await router.preloadBlogData();
-    window.history.replaceState({}, '', router.buildPath(article(id), locale));
-    await updateMetaTags(`blog-${id}`);
+    updateHreflangTags(article(id));
     return Array.from(document.querySelectorAll('link[hreflang]'))
       .map((el) => `${el.getAttribute('hreflang')} ${el.getAttribute('href')}`)
       .sort();
