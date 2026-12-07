@@ -18,12 +18,13 @@ import IrpefAddizionaleValue from '@/components/shared/IrpefAddizionaleValue';
 import { reportCaughtError } from '@/services/errorReporter';
 import { loadUserCvProfile, loadUserProfile as loadPrivateUserProfile, loadUserProfileWithStatus, saveUserProfile, type UserCvProfileRecord } from '@/services/profileFirestore';
 import { hasLegacyStoredUserProfile, loadLegacyStoredUserProfileForImport, loadStoredUserProfile, removeLegacyStoredUserProfileAfterImport, saveStoredUserProfile, userLocationCacheKey, userProfileStorageKey, userWeatherCacheKey } from '@/services/userProfileStorage';
+import UserProfileCvSection from '@/components/pages/UserProfileCvSection';
 import {
- User, LogIn, LogOut, Camera, Briefcase, Users, Calendar,
+ User, LogIn, LogOut, Camera, Briefcase, Users, Calendar, FileCheck,
  Shield, Save, CheckCircle2, MapPin, Heart, Baby, Loader2, Edit3, Sparkles,
  Plus, Trash2, Calculator, BookOpen, ArrowRightLeft, Award,
  AlertCircle, Building2, Navigation, Globe, Banknote,
- Clock, FileCheck, Mail, ExternalLink, Newspaper, Bookmark, ChevronRight,
+ Clock, Mail, ExternalLink, Newspaper, Bookmark, ChevronRight,
 } from 'lucide-react';
 import { useTranslation, type Locale, setLocale as setGlobalLocale, getLocale, LOCALE_LABELS } from '@/services/i18n';
 import { buildPath, ensureJobSlugMapLoaded, getApplicationConciergePath } from '@/services/router';
@@ -551,6 +552,9 @@ const UserProfile: React.FC = () => {
  const [cvProfileLoadedFor, setCvProfileLoadedFor] = useState<string | null>(null);
  const currentUidRef = useRef<string | null>(null);
  useEffect(() => { currentUidRef.current = user?.uid ?? null; }, [user?.uid]);
+ const updateCvProfile = useCallback((record: UserCvProfileRecord) => {
+  if (user?.uid === record.userId) setCvProfile(record);
+ }, [user?.uid]);
  // Profile page needs auth immediately — skip the interaction-deferred loading
  useEffect(() => { eagerAuth(); }, []);
  // Show a "I miei annunci" shortcut only when the user has created publisher ads.
@@ -1832,28 +1836,8 @@ const UserProfile: React.FC = () => {
  </div>
  )}
 
- {cvProfile && (
- <section className="border-b border-edge bg-info-subtle/40 p-4 sm:p-6" aria-labelledby="profile-cv-title">
-   <div className="flex items-start gap-3">
-     <div className="rounded-xl bg-surface p-2 text-info"><FileCheck size={18} aria-hidden="true" /></div>
-     <div className="min-w-0 flex-1">
-       <h3 id="profile-cv-title" className="text-sm font-bold text-heading">{t('profile.cv.title')}</h3>
-       <p className="mt-1 text-xs leading-5 text-subtle">{t('profile.cv.subtitle')}</p>
-       <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-body"><FileCheck size={15} className="text-success" aria-hidden="true" /><span>{t('profile.cv.file')}:</span><span className="min-w-0 break-all">{cvProfile.cvDocument?.fileName || t('profile.cv.fileUnavailable')}</span></p>
-       <p className="mt-2 text-xs leading-5 text-subtle">
-         {cvProfile.status === 'processing'
-           ? t('profile.cv.status.processing')
-           : cvProfile.status === 'needs_review' || cvProfile.cvDocument?.extractedTextAvailable === false
-             ? t('profile.cv.status.review')
-             : t('profile.cv.status.ready')}
-       </p>
-       {cvProfile.profile?.workPosition && <p className="mt-2 text-xs text-body"><span className="font-semibold">{t('profile.workPosition')}:</span> {cvProfile.profile.workPosition}</p>}
-       {cvProfile.profile?.skills?.length ? <p className="mt-1 text-xs leading-5 text-body"><span className="font-semibold">{t('profile.cv.skills')}:</span> {cvProfile.profile.skills.slice(0, 8).join(', ')}</p> : null}
-       {cvProfile.profile?.experienceSummary?.length ? <p className="mt-1 text-xs leading-5 text-body"><span className="font-semibold">{t('profile.cv.experience')}:</span> {cvProfile.profile.experienceSummary.slice(0, 2).join(' · ')}</p> : null}
-       {cvProfile.status !== 'processing' && !cvProfile.profile?.workPosition && !cvProfile.profile?.skills?.length && !cvProfile.profile?.experienceSummary?.length && <p className="mt-2 text-xs leading-5 text-subtle">{t('profile.cv.noData')}</p>}
-     </div>
-   </div>
- </section>
+ {cvProfile && user?.uid === cvProfile.userId && (
+   <UserProfileCvSection userId={cvProfile.userId} profile={cvProfile} onProfileChange={updateCvProfile} />
  )}
 
  {/* Profile data form */}
