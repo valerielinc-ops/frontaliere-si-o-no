@@ -8789,6 +8789,9 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.voto-glarona-democrazia-diretta.title': 'Democrazia diretta federale: regole e limiti',
     'blog.article.voto-glarona-democrazia-diretta.excerpt': 'Le votazioni federali hanno quattro date all’anno. L’iniziativa popolare richiede 100’000 firme in 18 mesi.',
     'blog.article.voto-glarona-democrazia-diretta.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.voto-cantonale-soletta-guida.title': 'Voto cantonale a Soletta: guida a iniziative e referendum',
+    'blog.article.voto-cantonale-soletta-guida.excerpt': 'Nell’arco dell’anno si tengono quattro giornate di votazione federale.',
+    'blog.article.voto-cantonale-soletta-guida.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaChIt;
