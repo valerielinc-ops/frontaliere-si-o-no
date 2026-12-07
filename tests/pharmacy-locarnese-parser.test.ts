@@ -247,6 +247,22 @@ describe('Locarnese pharmacy duty parser', () => {
       .toBeNull();
   });
 
+  it('resolves an abbreviated source name only when its brand and locality identify one catalogue record', () => {
+    const sourceRow = { name: 'Amavita Ascona', city: 'Ascona' };
+    const amavita = LOCARNESE_CATALOGUE.find((pharmacy) => pharmacy.id === 'ti-ofct-6612-farmacia-amavita-centro-ascona-ascona');
+
+    expect(resolveLocarnesePharmacyIdentity(sourceRow, LOCARNESE_CATALOGUE)).toMatchObject({
+      id: 'ti-ofct-6612-farmacia-amavita-centro-ascona-ascona',
+      name: 'Farmacia Amavita Centro Ascona',
+      city: 'Ascona',
+    });
+    expect(amavita).toBeDefined();
+
+    const duplicate = { ...amavita!, id: `${amavita!.id}-duplicate` };
+    expect(resolveLocarnesePharmacyIdentity(sourceRow, [...LOCARNESE_CATALOGUE, duplicate])).toBeNull();
+    expect(resolveLocarnesePharmacyIdentity({ ...sourceRow, city: 'Losone' }, LOCARNESE_CATALOGUE)).toBeNull();
+  });
+
   it('fails closed for an invalid fetch timestamp', () => {
     const result = buildLocarnesePharmacyDuties(
       LIVE_SHAPE_HTML,

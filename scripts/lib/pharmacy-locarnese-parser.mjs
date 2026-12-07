@@ -164,22 +164,24 @@ function sameCatalogueName(sourceName, catalogueName, catalogueCity) {
   const cityTokens = normalizedTokens(catalogueCity);
   if (sourceTokens.length === 0 || catalogueTokens.length === 0) return false;
 
-  // Either side may append the locality to the trade name: the catalogue does
-  // («Farmacia X Ascona») and so does the calendar («Coop Vitality Tenero»,
-  // 2026-11-28). A token missing on the other side is tolerated only when it
-  // belongs to the locality, and at least one token must match by name.
+  // The calendar can abbreviate a catalogue trade name while retaining its
+  // identifying brand and locality («Amavita Ascona» vs
+  // «Farmacia Amavita Centro Ascona»). Every non-locality source token must
+  // still match the catalogue, and catalogueCandidates() keeps publication
+  // fail-closed unless that name and locality select exactly one record.
   const remaining = [...catalogueTokens];
   let matched = 0;
   for (const token of sourceTokens) {
+    if (cityTokens.includes(token)) continue;
     const index = remaining.indexOf(token);
     if (index >= 0) {
       remaining.splice(index, 1);
       matched += 1;
-    } else if (!cityTokens.includes(token)) {
+    } else {
       return false;
     }
   }
-  return matched > 0 && remaining.every((token) => cityTokens.includes(token));
+  return matched > 0;
 }
 
 function catalogueCandidates(row, catalogue) {
