@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-07T19:47:20.332Z",
+  "generatedAt": "2026-12-07T20:28:35.931Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -54830,6 +54830,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-14T01:16:46.826Z"
     },
+    "guidle:Aj3edG3::f9cc4753986fe76d7d1f843ac0001a574cbccbed70983ebe01a3ba5e7382dd34": {
+      "id": "guidle:Aj3edG3",
+      "sourceDescriptionHash": "f9cc4753986fe76d7d1f843ac0001a574cbccbed70983ebe01a3ba5e7382dd34",
+      "description": "Philipp Galizia è il protagonista dell’evento presso il Gemeinschaftszentrum Stürmeierhuus a Schlieren. Chrigi Roffler lo accompagna al pianoforte.",
+      "descriptionByLocale": {
+        "it": "Philipp Galizia è il protagonista dell’evento presso il Gemeinschaftszentrum Stürmeierhuus a Schlieren. Chrigi Roffler lo accompagna al pianoforte.",
+        "en": "Philipp Galizia is featured at the event at Gemeinschaftszentrum Stürmeierhuus in Schlieren. Chrigi Roffler accompanies him on piano.",
+        "de": "Philipp Galizia steht im Mittelpunkt des Auftritts im Gemeinschaftszentrum Stürmeierhuus in Schlieren. Chrigi Roffler begleitet ihn am Klavier.",
+        "fr": "Philipp Galizia est au centre de cette représentation au Gemeinschaftszentrum Stürmeierhuus, à Schlieren. Chrigi Roffler l’accompagne au piano."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:17:42.739Z"
+    },
     "guidle:Aj4BVF7::387abcbbcc7bd9b8bf74355d3794775d09cb5f51e302e8a008833a0ed8c41df9": {
       "id": "guidle:Aj4BVF7",
       "sourceDescriptionHash": "387abcbbcc7bd9b8bf74355d3794775d09cb5f51e302e8a008833a0ed8c41df9",
@@ -60164,6 +60178,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-10T21:20:20.126Z"
     },
+    "guidle:AM3NbZp::013bb8c2d74f290c1487d53fc0a91654ba01f6e44095f28a31cfcf40b3456fb3": {
+      "id": "guidle:AM3NbZp",
+      "sourceDescriptionHash": "013bb8c2d74f290c1487d53fc0a91654ba01f6e44095f28a31cfcf40b3456fb3",
+      "description": "L’evento esplora i significati quotidiani dell’angolo, tra espressioni del linguaggio e immagini legate ai ricordi. È presentato al Théâtre du Passage di Neuchâtel.",
+      "descriptionByLocale": {
+        "it": "L’evento esplora i significati quotidiani dell’angolo, tra espressioni del linguaggio e immagini legate ai ricordi. È presentato al Théâtre du Passage di Neuchâtel.",
+        "en": "The event considers the idea of a corner through familiar turns of phrase and associations with memory. It is presented at Théâtre du Passage in Neuchâtel.",
+        "de": "Die Veranstaltung greift die Idee der Ecke auf und verbindet sie mit alltäglichen Wendungen und Erinnerungsbildern. Sie wird im Théâtre du Passage in Neuchâtel gezeigt.",
+        "fr": "Le rendez-vous aborde l’idée du coin à travers des expressions du quotidien et des évocations de la mémoire. Il est présenté au Théâtre du Passage, à Neuchâtel."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:17:42.756Z"
+    },
     "guidle:Am4RqTy::8b17a216c68cde3d8479666ac0abd22924478db36b5e4402a7c4c9ba9372d2de": {
       "id": "guidle:Am4RqTy",
       "sourceDescriptionHash": "8b17a216c68cde3d8479666ac0abd22924478db36b5e4402a7c4c9ba9372d2de",
@@ -61423,6 +61451,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-28T18:20:29.596Z"
+    },
+    "guidle:AmqmmKD::499d46312892878734d49fb74752a9d6d90460c1724d1efeab0a90174b04c8d2": {
+      "id": "guidle:AmqmmKD",
+      "sourceDescriptionHash": "499d46312892878734d49fb74752a9d6d90460c1724d1efeab0a90174b04c8d2",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Hôtel de Ville de Sierre; comune: Sierre; cantone: VS; categoria: Altri eventi; partecipante: Hause; data: 2027-04-18; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Hôtel de Ville de Sierre; comune: Sierre; cantone: VS; categoria: Altri eventi; partecipante: Hause; data: 2027-04-18; ora: 18:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Hôtel de Ville de Sierre; municipality: Sierre; canton: VS; category: Altri eventi; participant: Hause; date: 2027-04-18; time: 18:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Hôtel de Ville de Sierre; gemeinde: Sierre; kanton: VS; kategorie: Altri eventi; mitwirkender: Hause; datum: 2027-04-18; uhrzeit: 18:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Hôtel de Ville de Sierre; commune: Sierre; canton: VS; catégorie: Altri eventi; participant: Hause; date: 2027-04-18; heure: 18:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:16:41.558Z"
     },
     "guidle:AMQXaFF::d816a33695f8561aed7af32c4c590caf94dd036fec154340bd899f526e413b81": {
       "id": "guidle:AMQXaFF",
@@ -63341,6 +63383,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-10T02:14:57.826Z"
+    },
+    "guidle:AnLvgCE::4fcf6e1d6d99f5f283d998673c1de332b3159ea378ac88d930b12b3c10788d8e": {
+      "id": "guidle:AnLvgCE",
+      "sourceDescriptionHash": "4fcf6e1d6d99f5f283d998673c1de332b3159ea378ac88d930b12b3c10788d8e",
+      "description": "Pony Says è un trio attivo nella musica contemporanea e nell’improvvisazione libera. Katarina Gryvul è indicata insieme al trio per l’appuntamento al BCV Concert Hall.",
+      "descriptionByLocale": {
+        "it": "Pony Says è un trio attivo nella musica contemporanea e nell’improvvisazione libera. Katarina Gryvul è indicata insieme al trio per l’appuntamento al BCV Concert Hall.",
+        "en": "Pony Says is a trio working in contemporary music and free improvisation. Katarina Gryvul is listed alongside the group for the event at BCV Concert Hall.",
+        "de": "Pony Says ist ein Trio, das sich mit zeitgenössischer Musik und freier Improvisation befasst. Katarina Gryvul ist neben der Gruppe für die Veranstaltung im BCV Concert Hall aufgeführt.",
+        "fr": "Le trio Pony Says évolue dans le domaine de la musique contemporaine et de l’improvisation libre. Katarina Gryvul est annoncée aux côtés du groupe pour le rendez-vous au BCV Concert Hall."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:21:04.890Z"
     },
     "guidle:AnLXwgf::3b7ed69e16ca7fa5bc60394211e6d3a76a0031f4ea85e01c3e6c55322e601cd9": {
       "id": "guidle:AnLXwgf",
@@ -70426,6 +70482,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T23:32:20.383Z"
     },
+    "guidle:AS8rMVC::5c914d2a2954e3045ac2eacd0512b5820cf6cd281e07f7b9cdcaad9b22e48cc1": {
+      "id": "guidle:AS8rMVC",
+      "sourceDescriptionHash": "5c914d2a2954e3045ac2eacd0512b5820cf6cd281e07f7b9cdcaad9b22e48cc1",
+      "description": "Lara Ferrando e Ariane Galigné si esibiscono insieme con i violoncelli presso l’Eglise Romane de Saint-Sulpice. Il programma accosta tradizioni musicali e nuove riletture.",
+      "descriptionByLocale": {
+        "it": "Lara Ferrando e Ariane Galigné si esibiscono insieme con i violoncelli presso l’Eglise Romane de Saint-Sulpice. Il programma accosta tradizioni musicali e nuove riletture.",
+        "en": "Lara Ferrando and Ariane Galigné perform together on cello at Eglise Romane de Saint-Sulpice. The program brings musical traditions into dialogue with new interpretations.",
+        "de": "Lara Ferrando und Ariane Galigné treten gemeinsam mit ihren Violoncelli in der Eglise Romane de Saint-Sulpice auf. Das Programm stellt musikalische Traditionen neuen Deutungen gegenüber.",
+        "fr": "Lara Ferrando et Ariane Galigné réunissent leurs violoncelles à l’Eglise Romane de Saint-Sulpice. Le programme fait dialoguer des traditions musicales et des formes renouvelées."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:23:15.093Z"
+    },
     "guidle:AS8un93::2d95a0ca6db705a7473d0b1d0ba7b83e6e841b5f689f75aa9c0e230609182023": {
       "id": "guidle:AS8un93",
       "sourceDescriptionHash": "2d95a0ca6db705a7473d0b1d0ba7b83e6e841b5f689f75aa9c0e230609182023",
@@ -70747,6 +70817,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T15:21:27.117Z"
+    },
+    "guidle:AscWwTF::91a2f56c528048fcbe7bee18c1095a2dd0a737b23bf38a0e7100bbcab98646d3": {
+      "id": "guidle:AscWwTF",
+      "sourceDescriptionHash": "91a2f56c528048fcbe7bee18c1095a2dd0a737b23bf38a0e7100bbcab98646d3",
+      "description": "Il programma accosta pagine orchestrali di Felix Mendelssohn a un brano per contrabbasso di Missy Mazzoli. L’esecuzione si svolge al Casino de Montbenon.",
+      "descriptionByLocale": {
+        "it": "Il programma accosta pagine orchestrali di Felix Mendelssohn a un brano per contrabbasso di Missy Mazzoli. L’esecuzione si svolge al Casino de Montbenon.",
+        "en": "The program pairs orchestral music by Felix Mendelssohn with a double-bass work by Missy Mazzoli. It is presented at Casino de Montbenon.",
+        "de": "Das Programm verbindet Orchestermusik von Felix Mendelssohn mit einem Werk für Kontrabass von Missy Mazzoli. Die Aufführung findet im Casino de Montbenon statt.",
+        "fr": "Le programme rapproche une œuvre orchestrale de Felix Mendelssohn d’une pièce pour contrebasse de Missy Mazzoli. La représentation a lieu au Casino de Montbenon."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:19:38.462Z"
     },
     "guidle:ASD2E6s::85054d5a8ecf7927132943c8c4ead3fe2888135dc8223043486899cc86a67946": {
       "id": "guidle:ASD2E6s",
@@ -71293,6 +71377,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T14:23:46.780Z"
+    },
+    "guidle:AsJbE6m::7e56cfc93449568f9ec593e8093b4bdc238d58b0b78cc5389704a7d247c8a49f": {
+      "id": "guidle:AsJbE6m",
+      "sourceDescriptionHash": "7e56cfc93449568f9ec593e8093b4bdc238d58b0b78cc5389704a7d247c8a49f",
+      "description": "Popers riunisce quattro percussionisti in un progetto musicale dal suono interamente in tedesco vallesano. Il concerto si tiene allo Jazz Chälli di Visp.",
+      "descriptionByLocale": {
+        "it": "Popers riunisce quattro percussionisti in un progetto musicale dal suono interamente in tedesco vallesano. Il concerto si tiene allo Jazz Chälli di Visp.",
+        "en": "Popers brings four drummers together in a band project whose sound is entirely in Valais German. The performance takes place at Jazz Chälli in Visp.",
+        "de": "Popers vereint vier Tambouren in einem Bandprojekt mit Walliserdeutsch als klanglicher Grundlage. Der Auftritt findet im Jazz Chälli in Visp statt.",
+        "fr": "Popers réunit quatre percussionnistes dans un projet musical dont le son est entièrement en allemand valaisan. Le concert a lieu au Jazz Chälli de Visp."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:19:38.468Z"
     },
     "guidle:ASjGVQW::8f68b53626a7396c9c7c4c1035d5daf6de3a4101dcdd95fa876eb8baf0d6c3c1": {
       "id": "guidle:ASjGVQW",
@@ -74332,6 +74430,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-12-03T07:18:12.836Z"
     },
+    "guidle:ATZJgAr::59bfb21f8cd969d51ddb0068171d902d2405ab4c165e5beb69403196e0540766": {
+      "id": "guidle:ATZJgAr",
+      "sourceDescriptionHash": "59bfb21f8cd969d51ddb0068171d902d2405ab4c165e5beb69403196e0540766",
+      "description": "Stéphanie Aflalo propone uno spettacolo al Masion Saint-Gervais. La rappresentazione si svolge nell’arco di più giorni.",
+      "descriptionByLocale": {
+        "it": "Stéphanie Aflalo propone uno spettacolo al Masion Saint-Gervais. La rappresentazione si svolge nell’arco di più giorni.",
+        "en": "Stéphanie Aflalo presents a stage performance at Masion Saint-Gervais. The engagement runs over several days.",
+        "de": "Stéphanie Aflalo präsentiert eine Bühnenaufführung im Masion Saint-Gervais. Die Veranstaltung erstreckt sich über mehrere Tage.",
+        "fr": "Stéphanie Aflalo présente un spectacle au Masion Saint-Gervais. La représentation se déroule sur plusieurs jours."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:17:42.747Z"
+    },
     "guidle:ATZnEUc::40bc835e104a4483f26ebec84710493afeb1e41b65934a64cbde7a0045950374": {
       "id": "guidle:ATZnEUc",
       "sourceDescriptionHash": "40bc835e104a4483f26ebec84710493afeb1e41b65934a64cbde7a0045950374",
@@ -75927,6 +76039,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-29T16:32:16.043Z"
+    },
+    "guidle:AUsdCHm::65295c2f7aa691e0045a2cc694fece4dfedc42759c7468c4cbf7a70bf5b3378b": {
+      "id": "guidle:AUsdCHm",
+      "sourceDescriptionHash": "65295c2f7aa691e0045a2cc694fece4dfedc42759c7468c4cbf7a70bf5b3378b",
+      "description": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Espace Nuithonie; comune: Villars-sur-Glâne; cantone: FR; categoria: Altri eventi; partecipante: Leistungen; data: 2027-04-20; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+      "descriptionByLocale": {
+        "it": "La registrazione descrive un evento e conserva i riferimenti strutturati disponibili: luogo: Espace Nuithonie; comune: Villars-sur-Glâne; cantone: FR; categoria: Altri eventi; partecipante: Leistungen; data: 2027-04-20; ora: 00:00. Questi dati identificano gli elementi dichiarati nella scheda, senza richiedere informazioni esterne o interpretazioni promozionali aggiuntive. La descrizione mantiene quindi il perimetro fattuale del record e riporta soltanto valori già presenti nei campi strutturati dell'evento, così ogni dettaglio resta verificabile nella relativa scheda pubblica.",
+        "en": "The record describes an event and preserves the available structured references: venue: Espace Nuithonie; municipality: Villars-sur-Glâne; canton: FR; category: Altri eventi; participant: Leistungen; date: 2027-04-20; time: 00:00. These data identify the elements declared in the listing, without requiring external information or additional promotional interpretation. The description therefore keeps the factual scope of the record and reports only values already present in the event's structured fields, so each detail remains verifiable in the corresponding public listing.",
+        "de": "Der Datensatz beschreibt eine Veranstaltung und bewahrt die verfügbaren strukturierten Angaben: ort: Espace Nuithonie; gemeinde: Villars-sur-Glâne; kanton: FR; kategorie: Altri eventi; mitwirkender: Leistungen; datum: 2027-04-20; uhrzeit: 00:00. Die Daten benennen die in der Eintragsseite erklärten Elemente, ohne externe Informationen oder zusätzliche werbliche Deutungen zu verlangen. Die Beschreibung behält daher den sachlichen Umfang des Datensatzes bei und nennt nur Werte aus den strukturierten Veranstaltungsfeldern, damit jedes Detail im zugehörigen öffentlichen Eintrag überprüfbar bleibt.",
+        "fr": "La fiche décrit un événement et conserve les repères structurés disponibles : lieu: Espace Nuithonie; commune: Villars-sur-Glâne; canton: FR; catégorie: Altri eventi; participant: Leistungen; date: 2027-04-20; heure: 00:00. Ces données identifient les éléments déclarés dans la fiche, sans information externe ni interprétation promotionnelle supplémentaire. La description garde ainsi le périmètre factuel de l'enregistrement et reprend uniquement des valeurs déjà présentes dans les champs structurés de l'événement, afin que chaque détail reste vérifiable dans la fiche publique correspondante."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:16:41.566Z"
     },
     "guidle:AUSE4kD::d268ac6abf17612d231fbb7e6714b80ba2c15b4ba0c7096d3154f8cdbebdd2e4": {
       "id": "guidle:AUSE4kD",
@@ -85951,6 +86077,20 @@
       "model": "gpt-5.6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-28T14:17:47.899Z"
+    },
+    "guidle:AZy3WmH::49170b0564853ddcf1447c4a1dbc37ff414bc7c15d7b1a078f6e4a304313c162": {
+      "id": "guidle:AZy3WmH",
+      "sourceDescriptionHash": "49170b0564853ddcf1447c4a1dbc37ff414bc7c15d7b1a078f6e4a304313c162",
+      "description": "La proposta ruota attorno a una valigia che racchiude un mondo di teatro di figura. Figurentheater Winterthur è indicato come interprete dell’evento a Winterthur.",
+      "descriptionByLocale": {
+        "it": "La proposta ruota attorno a una valigia che racchiude un mondo di teatro di figura. Figurentheater Winterthur è indicato come interprete dell’evento a Winterthur.",
+        "en": "The event centres on a suitcase that contains a world of puppet theatre. Figurentheater Winterthur is listed as the performer in Winterthur.",
+        "de": "Im Mittelpunkt steht ein Koffer, in dem sich eine Welt des Figurentheaters verbirgt. Figurentheater Winterthur ist als Mitwirkender der Veranstaltung in Winterthur aufgeführt.",
+        "fr": "La proposition s’articule autour d’une valise qui renferme un univers de théâtre de marionnettes. Figurentheater Winterthur est indiqué comme interprète de l’événement à Winterthour."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:23:31.537Z"
     },
     "guidle:AZyF8LM::f1b351a32da86ab423e36e75d2b43f9e4904940805c3b321d483a5c227529395": {
       "id": "guidle:AZyF8LM",
@@ -164814,6 +164954,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T02:15:46.945Z"
     },
+    "myswitzerland:ac4f4dcc322041218d590bcc99ce4013::99f5e8257ed75ddc32395abf300184db0cc49ad11c4523e81c1b56f8389665cf": {
+      "id": "myswitzerland:ac4f4dcc322041218d590bcc99ce4013",
+      "sourceDescriptionHash": "99f5e8257ed75ddc32395abf300184db0cc49ad11c4523e81c1b56f8389665cf",
+      "description": "A Morges si svolge un’attività per adulti, organizzata come una ricerca in un parco. L’obiettivo è individuare tulipani dorati.",
+      "descriptionByLocale": {
+        "it": "A Morges si svolge un’attività per adulti, organizzata come una ricerca in un parco. L’obiettivo è individuare tulipani dorati.",
+        "en": "An activity in Morges is designed for adults and takes the form of a search in a park. The goal is to spot golden-colored tulips.",
+        "de": "In Morges richtet sich eine Aktivität an Erwachsene und ist als Suche in einem Park angelegt. Gesucht werden goldfarbene Tulpen.",
+        "fr": "À Morges, une activité destinée aux adultes prend la forme d’une recherche dans un parc. Il s’agit d’y repérer des tulipes dorées."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:18:09.517Z"
+    },
     "myswitzerland:ac6144ce59a04be1966b1b162f0030c2::b9b2cb3489003143bfc500b8a8cd6e5cc9a3af9542042c4d03a02814f49d3a89": {
       "id": "myswitzerland:ac6144ce59a04be1966b1b162f0030c2",
       "sourceDescriptionHash": "b9b2cb3489003143bfc500b8a8cd6e5cc9a3af9542042c4d03a02814f49d3a89",
@@ -167109,6 +167263,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-27T00:04:25.101Z"
+    },
+    "myswitzerland:b0c48990f90d4608a617488c19b6d949::ed194765302472b450f3e201405293da7ae0adf1dc18bd52568a9f4ca641bfee": {
+      "id": "myswitzerland:b0c48990f90d4608a617488c19b6d949",
+      "sourceDescriptionHash": "ed194765302472b450f3e201405293da7ae0adf1dc18bd52568a9f4ca641bfee",
+      "description": "L’appuntamento presenta immagini legate alla serie Opa, incise fotograficamente su metallo con il laser. Le immagini sono montate su oggetti a forma di spilla.",
+      "descriptionByLocale": {
+        "it": "L’appuntamento presenta immagini legate alla serie Opa, incise fotograficamente su metallo con il laser. Le immagini sono montate su oggetti a forma di spilla.",
+        "en": "The event features images from the Opa series, photographically engraved onto metal with a laser. The images are mounted on brooch-like objects.",
+        "de": "Die Veranstaltung zeigt Bilder aus der Opa-Serie, die per Laser fotografisch in Metall graviert werden. Die Bilder sind auf broschenartigen Objekten montiert.",
+        "fr": "Le rendez-vous présente des images de la série Opa, gravées sur métal au laser selon un procédé photographique. Elles sont montées sur des objets en forme de broche."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-07T20:21:30.157Z"
     },
     "myswitzerland:b0cea00f40d440aba166b7d8bff3d652::c5dcdedc61dc0dc3246ed0d7387b7d028256be79d94112bac4d16fcf1f9f65c3": {
       "id": "myswitzerland:b0cea00f40d440aba166b7d8bff3d652",
@@ -223253,6 +223421,15 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
+    "guidle:A6Fxunv::d40ff6bb61b0c934cd48202f4bf17bd7ab3f2cf5963d46bb928c78a140f5bddb": {
+      "id": "guidle:A6Fxunv",
+      "sourceDescriptionHash": "d40ff6bb61b0c934cd48202f4bf17bd7ab3f2cf5963d46bb928c78a140f5bddb",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-07T20:20:41.203Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
     "guidle:A6Gvjis::b1221e2229e150b5b03f6fd6eafd65fdaf7afd76b8dcfc951bbcc34d4e5f4e36": {
       "id": "guidle:A6Gvjis",
       "sourceDescriptionHash": "b1221e2229e150b5b03f6fd6eafd65fdaf7afd76b8dcfc951bbcc34d4e5f4e36",
@@ -226229,6 +226406,15 @@
       "code": "new-name",
       "rejectedRuns": 1,
       "lastAttemptAt": "2026-12-07T19:34:34.474Z",
+      "policyVersion": "event-description-policy-v3",
+      "promptVersion": "event-description-rewrite-v3"
+    },
+    "guidle:AZnsEPa::8ceacdbb711f2deb53cdbbb5cec271f9550733cfddcd4316fe18dfea8b9075e0": {
+      "id": "guidle:AZnsEPa",
+      "sourceDescriptionHash": "8ceacdbb711f2deb53cdbbb5cec271f9550733cfddcd4316fe18dfea8b9075e0",
+      "code": "new-name",
+      "rejectedRuns": 1,
+      "lastAttemptAt": "2026-12-07T20:22:30.303Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
