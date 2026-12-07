@@ -211,6 +211,7 @@ const CF_SENDERS_REQUIRING_REF = [
 
 const CF_SENDERS_EXEMPT: Record<string, string> = {
   'consultingCore.js': 'one-off reply to a consulting request; the recipient is not a newsletter_subscribers doc, so the webhook would skip the event anyway',
+  'applicationConciergePaymentReminders.js': 'transactional checkout recovery to application-concierge users; opt-out and delivery state live on the service records, and the payload disables newsletter engagement tracking',
   'publisherApplicationsCore.js': 'publisher application outcome; recipient is a publisher, not a subscriber',
   'publisherRenewalCore.js': 'publisher renewal notice; recipient is a publisher, not a subscriber',
   'stripePublisherCore.js': 'Stripe billing notices; recipient is a paying publisher, not a subscriber',
