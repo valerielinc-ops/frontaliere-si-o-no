@@ -31,7 +31,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import { launchChromium } from '../lib/ensure-chromium.mjs';
 import { acceptPrivacyStatement, portalUploadActionKey, readPortalRequirements, submitViaPortal } from './lib/portal/portal.mjs';
 import { aiSnapshot, completeWithAgent, runAction } from './lib/portal/agent.mjs';
@@ -3357,4 +3357,4 @@ async function main() {
   process.exitCode = failed ? 1 : 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (isInvokedDirectly(import.meta.url)) await main();
