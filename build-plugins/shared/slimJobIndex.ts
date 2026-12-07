@@ -49,6 +49,7 @@ export const SLIM_INDEX_FIELDS: ReadonlySet<string> = new Set([
   'category', 'contract', 'department',
   'salaryMin', 'salaryMax', 'currency', 'salarySource',
   'postingDateSource', 'datePosted', 'postedDate', 'crawledAt', 'firstSeenAt',
+  'validThrough', 'validThroughSource',
   'featured', 'source', 'qualityScore',
   // Publisher-ad fields: card logo + the apply-mode trio the detail view needs
   // to mount the in-house apply form (PublisherApplyForm).
@@ -123,6 +124,11 @@ export function buildLocaleJob(job: JobEntry, locale: string): Record<string, un
 export function buildLocaleJobSlim(localeJob: Record<string, unknown>): Record<string, unknown> {
   const slim: Record<string, unknown> = {};
   for (const key of SLIM_INDEX_FIELDS) {
+    // Concierge consumes this index. Only source deadlines establish urgency
+    // or expiry for a proposal. Synthetic JobPosting windows stay in detail data.
+    if ((key === 'validThrough' || key === 'validThroughSource')
+      && (localeJob.validThroughSource !== 'source' || typeof localeJob.validThrough !== 'string'
+        || !localeJob.validThrough.trim())) continue;
     if (key === 'descriptionPreview') {
       slim[key] = typeof localeJob.descriptionPreview === 'string'
         ? localeJob.descriptionPreview
