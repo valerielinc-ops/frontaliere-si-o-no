@@ -518,7 +518,7 @@ export async function submitApplication(ctx) {
     // Our own Message-ID, so the follow-ups can refer to this e-mail
     // (best effort: a provider may replace it; the "Re:" subject threads anyway).
     const messageId = `<aa-${String(orderId).replace(/[^A-Za-z0-9_-]/g, '')}-${nowMs}@candidature.frontaliereticino.ch>`;
-    const { from, replyTo, providers } = employerMailIdentity(order, identity);
+    const { from, replyTo, providers, ...providerOptions } = employerMailIdentity(order, identity);
     const payload = {
       from,
       to: [to],
@@ -568,7 +568,7 @@ export async function submitApplication(ctx) {
     }
     const { failed = [], sent = [], ambiguous: unidentifiable = [] } = await sendCascade(
       [{ payload, recipient: { email: to }, meta: { orderId: String(orderId), key: 'employer_application' } }],
-      { delayMs: 0, forceProvider: providers },
+      { delayMs: 0, forceProvider: providers, ...providerOptions },
     );
     const provider = String(sent[0]?.provider || '').trim();
     const providerMessageId = String(sent[0]?.messageId || '').trim();

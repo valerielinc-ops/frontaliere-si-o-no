@@ -196,7 +196,7 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
   }
   const pending = claimed.pending;
   const { identity } = candidateWithEdits({ order, draft, flow });
-  const { from, replyTo, providers } = employerMailIdentity(order, identity);
+  const { from, replyTo, providers, ...providerOptions } = employerMailIdentity(order, identity);
   // career-ops: never a phone number in a generated message.
   const text = `${pending.body}\n\n${[identity.name, replyTo].filter(Boolean).join('\n')}`;
   const messageId = claimed.messageId;
@@ -215,7 +215,7 @@ export async function sendFollowup({ db, orderId, nowMs, sendCascade, by }) {
     },
     recipient: { email: claimed.to },
     meta: { orderId, key: `employer_followup_${pending.n}` },
-  }], { delayMs: 0, forceProvider: providers });
+  }], { delayMs: 0, forceProvider: providers, ...providerOptions });
 
   if (failed.length) {
     if (failed[0].ambiguousDelivery || pending.attempts + 1 >= MAX_SEND_ATTEMPTS) {

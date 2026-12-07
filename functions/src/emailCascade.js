@@ -862,7 +862,7 @@ async function syncQuotasFromAPIs() {
 
 // ── Provider availability check ──────────────────────────────
 
-function isProviderConfigured(providerId) {
+function isProviderConfigured(providerId, mailerooAliasApiKey) {
   switch (providerId) {
     case 'mailjet':    return !!(process.env.MAILJET_API_KEY && process.env.MAILJET_SECRET_KEY);
     case 'mailgun':    return !!(process.env.MAILGUN_API_KEY && process.env.MAILGUN_DOMAIN);
@@ -870,7 +870,7 @@ function isProviderConfigured(providerId) {
     case 'maileroo':   return !!(
       process.env.MAILEROO_TRANSACTIONAL_API_KEY
       || process.env.MAILEROO_NEWSLETTER_API_KEY
-      || process.env.MAILEROO_ASSISTED_ALIAS_API_KEY
+      || mailerooAliasApiKey
       || process.env.MAILEROO_API_KEY
     );
     case 'resend':     return !!process.env.RESEND_API_KEY;
@@ -1205,11 +1205,11 @@ async function sendViaMailtrap(email, _scheduledAt, signal) {
 // The Basic Email API also accepts CC/BCC and a caller-supplied 24-character
 // hexadecimal reference_id, which is echoed by Maileroo webhooks.
 
-async function sendViaMaileroo(email, scheduledAt, signal) {
+async function sendViaMaileroo(email, scheduledAt, signal, mailerooAliasApiKey) {
   const stream = resolveMailerooStream(email);
   const fromParsed = parseEmailAddress(email.from);
   const apiKey = fromParsed.email?.endsWith('@candidature.frontaliereticino.ch')
-    ? process.env.MAILEROO_ASSISTED_ALIAS_API_KEY
+    ? mailerooAliasApiKey
     : mailerooApiKeyForEmail(email);
   if (!apiKey) throw new Error(`Maileroo ${stream} Application key is not configured`);
 
@@ -1607,14 +1607,14 @@ function isProviderCoolingDown(providerId) {
   return (_providerCooldownUntil[providerId] || 0) > Date.now();
 }
 
-async function sendSingle(email, forceProvider, finalizeForProvider, beforeProviderAttempt, signal, adaptiveThrottle, spacing) {
+async function sendSingle(email, forceProvider, finalizeForProvider, beforeProviderAttempt, signal, adaptiveThrottle, spacing, mailerooAliasApiKey) {
   const errors = [];
   const providers = forceProvider
     ? PROVIDERS.filter(p => Array.isArray(forceProvider) ? forceProvider.includes(p.id) : p.id === forceProvider)
     : PROVIDERS;
 
   for (const provider of providers) {
-    if (!isProviderConfigured(provider.id)) { errors.push(`[${provider.id}] not configured`); continue; }
+    if (!isProviderConfigured(provider.id, mailerooAliasApiKey)) { errors.push(`[${provider.id}] not configured`); continue; }
     if (remainingQuota(provider.id) <= 0) { errors.push(`[${provider.id}] quota exhausted (${getCounter(provider.id)}/${provider.dailyLimit})`); continue; }
     if (isProviderCoolingDown(provider.id)) {
       const waitMs = (_providerCooldownUntil[provider.id] || 0) - Date.now();
@@ -1677,7 +1677,7 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
         // preferred/first provider) — matters when the cascade falls back to a
         // different provider with a different scheduledSend capability/lookahead.
         const resolved = resolveScheduledAt(email, provider);
-        const result = await SEND_FNS[provider.id](email, resolved, signal);
+        const result = await SEND_FNS[provider.id](email, resolved, signal, mailerooAliasApiKey);
         const providerAcceptedAt = new Date();
         recordRealSent(provider.id);
         const outcome = { ...result, scheduledFor: resolved ? resolved.toISOString() : null };
@@ -1719,7 +1719,7 @@ async function sendSingle(email, forceProvider, finalizeForProvider, beforeProvi
  * shared delay to ~100ms and run several workers without turning a provider
  * with a known burst limit into the "258 Mailtrap 403s in 5s" incident again.
  */
-function providerSpacingMs(providerId, delayMs, adaptiveThrottle, providerMinIntervalMs) {
+function providerSpacingMs(providerId, delayMs, adaptiveThrottle, providerMinIntervalMs, mailerooAliasApiKey) {
   const base = adaptiveThrottle?.delayFor(providerId) ?? delayMs;
   const floor = Number(providerMinIntervalMs?.[providerId]) || 0;
   return Math.max(base, floor);
@@ -1769,9 +1769,9 @@ async function reserveProviderSlot(providerId, spacing, adaptiveThrottle) {
  * sendSingle's cascade loop (first choice and fallbacks) reserves its own
  * spacing slot via reserveProviderSlot.
  */
-async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, finalizeForProvider, beforeProviderAttempt, signal, adaptiveThrottle, providerMinIntervalMs) {
+async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, finalizeForProvider, beforeProviderAttempt, signal, adaptiveThrottle, providerMinIntervalMs, mailerooAliasApiKey) {
   return sendSingle(email, forceProvider, finalizeForProvider, beforeProviderAttempt, signal, adaptiveThrottle,
-    { lastSendMap, delayMs, providerMinIntervalMs });
+    { lastSendMap, delayMs, providerMinIntervalMs }, mailerooAliasApiKey);
 }
 
 // ── Batch cascade ────────────────────────────────────────────
@@ -1824,6 +1824,7 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  * @property {(item: EmailCascadeItem, result: EmailCascadeSendResult, providerAcceptedAt: Date) => void|Promise<void>} [onSent]
  * @property {(item: EmailCascadeItem, error: EmailCascadeAmbiguousError) => void|Promise<void>} [onAmbiguous]
  * @property {(item: EmailCascadeItem, provider: string) => boolean|Promise<boolean>} [beforeProviderAttempt]
+ * @property {string} [mailerooAliasApiKey] - Dedicated key for assisted application alias sends.
  * @property {(payload: Record<string, unknown>, provider: string) => void} [finalizeForProvider]
  * @property {AbortSignal} [signal]
  * @property {boolean} [quiet]
@@ -1882,7 +1883,7 @@ async function sendSingleThrottled(email, forceProvider, lastSendMap, delayMs, f
  * @returns {EmailCascadeBatchResult}
  */
 export async function sendEmailCascade(emails, opts = {}) {
-  const { concurrency = 1, delayMs = 1000, adaptiveThrottle: adaptiveConfig, providerMinIntervalMs, forceProvider, onSent, onAmbiguous, finalizeForProvider, beforeProviderAttempt, signal, quiet = false } = opts;
+  const { concurrency = 1, delayMs = 1000, adaptiveThrottle: adaptiveConfig, providerMinIntervalMs, forceProvider, onSent, onAmbiguous, finalizeForProvider, beforeProviderAttempt, signal, quiet = false, mailerooAliasApiKey } = opts;
   const sent = [];
   const accepted = [];
   const ambiguous = [];
@@ -1892,7 +1893,7 @@ export async function sendEmailCascade(emails, opts = {}) {
   await syncQuotasFromAPIs();
 
   // Log available providers
-  const available = PROVIDERS.filter(p => isProviderConfigured(p.id));
+  const available = PROVIDERS.filter(p => isProviderConfigured(p.id, mailerooAliasApiKey));
   if (available.length === 0) {
     console.error('❌ No email providers configured. Set at least one API key.');
     return { sent: [], accepted: [], ambiguous: [], failed: emails, providerBreakdown: {} };
@@ -1970,7 +1971,7 @@ export async function sendEmailCascade(emails, opts = {}) {
         const beforeAttempt = typeof beforeProviderAttempt === 'function'
           ? (_payload, providerId) => beforeProviderAttempt(item, providerId)
           : null;
-        const result = await sendSingleThrottled(item.payload, forceProvider, _lastSend, delayMs, finalizeForProvider, beforeAttempt, signal, adaptiveThrottle, providerMinIntervalMs);
+        const result = await sendSingleThrottled(item.payload, forceProvider, _lastSend, delayMs, finalizeForProvider, beforeAttempt, signal, adaptiveThrottle, providerMinIntervalMs, mailerooAliasApiKey);
         if (result?.skipped) {
           if (!quiet) console.log(`⏭️  [${i + 1}/${emails.length}] durable delivery intent already exists; skipped`);
           continue;

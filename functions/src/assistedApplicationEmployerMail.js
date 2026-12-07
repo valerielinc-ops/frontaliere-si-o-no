@@ -19,11 +19,12 @@ export function employerMailIdentity(order, identity) {
     && /^[a-z0-9.-]+@candidature\.frontaliereticino\.ch$/.test(alias)
     ? alias
     : null;
-  const aliasSending = Boolean(routedAlias && process.env.MAILEROO_ASSISTED_ALIAS_API_KEY);
+  const mailerooAliasApiKey = routedAlias ? process.env.MAILEROO_ASSISTED_ALIAS_API_KEY : undefined;
   return {
-    from: `${senderName(identity.name)} <${aliasSending ? routedAlias : EMPLOYER_MAIL_FROM}>`,
+    from: `${senderName(identity.name)} <${mailerooAliasApiKey ? routedAlias : EMPLOYER_MAIL_FROM}>`,
     replyTo: routedAlias || EMPLOYER_MAIL_FROM,
-    providers: aliasSending ? ['maileroo'] : ASSISTED_EMAIL_PROVIDERS,
+    providers: mailerooAliasApiKey ? ['maileroo'] : ASSISTED_EMAIL_PROVIDERS,
+    ...(mailerooAliasApiKey && { mailerooAliasApiKey }),
   };
 }
 
