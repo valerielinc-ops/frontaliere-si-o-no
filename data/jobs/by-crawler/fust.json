@@ -4621,6 +4621,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T21:55:37.490Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 113000,
+      "salaryMax": 198500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -4647,9 +4649,9 @@
         "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-bulach-aojrop",
         "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-bulach"
       ],
-      "retranslationAttempts": 2,
-      "salaryMin": 113000,
-      "salaryMax": 198500
+      "retranslationAttempts": 3,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 1338
     },
     {
       "id": "company-xtgvik",
@@ -4984,6 +4986,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-06T21:55:37.490Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 107500,
+      "salaryMax": 188500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -5010,9 +5014,9 @@
         "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-schwyz-y1pus4",
         "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-schwyz"
       ],
-      "retranslationAttempts": 2,
-      "salaryMin": 107500,
-      "salaryMax": 188500
+      "retranslationAttempts": 3,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 1266
     },
     {
       "id": "company-x2csqb",
@@ -6258,6 +6262,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-06T21:55:37.490Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 99000,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -6287,9 +6293,9 @@
         "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-fust-oberburen",
         "detailhandelsfachfrau-mann-efz-gestalten-von-einkaufserlebnissen-fust-oberburen"
       ],
-      "retranslationAttempts": 2,
-      "salaryMin": 99000,
-      "salaryMax": 174000
+      "retranslationAttempts": 3,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 1269
     },
     {
       "id": "company-ggdhcw",

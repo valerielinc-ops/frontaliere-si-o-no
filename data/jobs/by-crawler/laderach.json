@@ -49,14 +49,6 @@
       "crawledAt": "2026-12-07T21:27:35.824Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-25T09:19:38.527Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "senior-designer-packaging-project-manager-laderach-bilten"
-        ]
-      },
-      "previousSlugs": [
-        "senior-designer-packaging-project-manager-laderach-bilten"
-      ],
       "salaryMin": 118500,
       "salaryMax": 159500,
       "salarySource": "estimated",
@@ -76,7 +68,15 @@
       "streetAddress": "Bilten",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-23T21:27:35.824Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-designer-packaging-project-manager-laderach-bilten"
+        ]
+      },
+      "previousSlugs": [
+        "senior-designer-packaging-project-manager-laderach-bilten"
+      ]
     },
     {
       "id": "laderach-2e021b1e752c",
