@@ -1,7 +1,7 @@
 {
   "key": "capri-holdings",
   "label": "Capri Holdings",
-  "generatedAt": "2026-12-06T21:34:13.010Z",
+  "generatedAt": "2026-12-07T21:56:24.190Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110",
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
   "workdayRateLimit": {
     "tenant": "https://capri.wd1.myworkdayjobs.com/wday/cxs/capri/Michael_Kors",
     "firstRateLimitedAt": "2026-11-27T21:45:01.977Z",
-    "lastRateLimitedAt": "2026-12-05T22:16:24.307Z",
-    "consecutiveRuns": 7,
-    "nextAttemptAfter": "2026-12-06T22:16:24.307Z",
-    "outcome": "rate-limited-cooldown"
+    "lastRateLimitedAt": "2026-12-07T21:56:24.195Z",
+    "consecutiveRuns": 8,
+    "nextAttemptAfter": "2026-12-08T21:56:24.195Z",
+    "outcome": "rate-limited"
   }
 }

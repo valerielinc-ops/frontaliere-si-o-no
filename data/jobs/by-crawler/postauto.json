@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postauto",
-  "assembledAt": "2026-12-06T21:36:15.037Z",
-  "runId": "47703720180",
+  "assembledAt": "2026-12-07T22:01:44.270Z",
+  "runId": "47922691521",
   "jobs": [
     {
       "id": "postauto-d95f40df02dd",
@@ -34,7 +34,7 @@
       "url": "https://job.post.ch/default/job/Auxiliaire-ConductriceConducteur-CarPostal-Transport-scolaire%2C-Aubonne/75188-fr_FR",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:35:31.006Z",
+      "crawledAt": "2026-12-07T22:01:06.501Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -121,7 +121,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75118-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:29.940Z",
+      "crawledAt": "2026-12-07T22:01:05.500Z",
       "addressLocality": "Bad Ragaz",
       "addressRegion": "SG",
       "streetAddress": "Bad Ragaz",
@@ -206,7 +206,7 @@
       "url": "https://job.post.ch/default/job/Fachspezialistin-Kundenservice-Inkasso/75246-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:28.857Z",
+      "crawledAt": "2026-12-07T22:01:04.554Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -305,7 +305,7 @@
       "url": "https://job.post.ch/default/job/Teamleiterin-Fahrpersonal/75248-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:27.880Z",
+      "crawledAt": "2026-12-07T22:01:03.520Z",
       "addressLocality": "Freienbach",
       "addressRegion": "SZ",
       "streetAddress": "Freienbach",
@@ -390,7 +390,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75305-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:26.888Z",
+      "crawledAt": "2026-12-07T22:01:02.591Z",
       "addressLocality": "Hausen am Albis",
       "addressRegion": "ZH",
       "streetAddress": "Hausen am Albis",
@@ -475,7 +475,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75309-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:25.907Z",
+      "crawledAt": "2026-12-07T22:01:01.557Z",
       "addressLocality": "Balsthal",
       "addressRegion": "SO",
       "streetAddress": "Balsthal",
@@ -560,7 +560,7 @@
       "url": "https://job.post.ch/default/job/Ticketkontrolleurin-und-Kundenberatung/75337-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:24.902Z",
+      "crawledAt": "2026-12-07T22:01:00.627Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "streetAddress": "Interlaken",
@@ -652,7 +652,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75339-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:23.896Z",
+      "crawledAt": "2026-12-07T22:00:59.659Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "streetAddress": "Reichenburg",
@@ -735,7 +735,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75304-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:21.928Z",
+      "crawledAt": "2026-12-07T22:00:57.695Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -809,9 +809,9 @@
       "id": "postauto-e386d1060831",
       "slug": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
       "slugByLocale": {
-        "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
         "it": "collaboratore-trice-kundenservice-offentlicher-verkehr-postauto-ag-bern",
         "en": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2",
+        "de": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern",
         "fr": "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
       },
       "company": "PostAuto AG",
@@ -819,16 +819,16 @@
       "companyDomain": "postauto.ch",
       "title": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
       "titleByLocale": {
-        "de": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
         "it": "Addetto/a al servizio clienti del trasporto pubblico",
         "en": "Public transport customer service representative",
+        "de": "Mitarbeiter:in Kundenservice öffentlicher Verkehr",
         "fr": "Employé·e du service clientèle des transports publics"
       },
       "description": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
       "descriptionByLocale": {
-        "de": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
         "it": "Sei interessato a un servizio clienti eccellente e vuoi plasmare attivamente le moderne soluzioni digitali? Sei entusiasta di affrontare efficacemente le preoccupazioni dei clienti e allo stesso tempo identificare il potenziale di ottimizzazione? In questa funzione di dodici mesi, si combinano consigli personali con il lavoro guidato dai dati e acquisiscono una preziosa esperienza in un ambiente di trasporto pubblico dinamico. Con te, creiamo un servizio clienti che non solo reagisce, ma pensa avanti.\n\nPuoi farlo.\n\n- Si prende cura dei nostri passeggeri professionalmente ed empaticamente al punto di vendita, al telefono e per iscritto e rispondere a domande su orari, tariffe e offerte.\n\n- Inoltre, si controllano le preoccupazioni dei clienti sulla propria responsabilità e in modo orientato alla soluzione, coordinano la cooperazione con gli organismi interni e prendono decisioni informate anche in caso di complesse indagini, che danno un importante contributo alla soddisfazione del cliente.\n\n- L'utente documenta le interazioni dei clienti nel sistema CRM, valuta le richieste di buona volontà nell'ambito delle proprie competenze e analizza le preoccupazioni ricorrenti.\n\n- Inoltre, lavorerai a stretto contatto con diverse aree specializzate e avvierai miglioramenti sostenibili ai nostri servizi, che porteranno il tuo know-how alla tabella.\n\n- Si utilizzano moderni strumenti digitali e applicazioni AI per ottimizzare i processi, trovare soluzioni più velocemente e guidare l'innovazione.\n\n- Inoltre, si assume la responsabilità nelle operazioni a turni nei fine settimana e nei giorni festivi e beneficia di un modello di tempo di lavoro equo che consente di avere week-end gratuiti regolarmente.\n\nLo porti con te.\n\n- Hai una formazione di base commerciale completa nei trasporti pubblici o un apprendistato come specialista. Dialogo professionale del cliente e portare esperienza pratica nella consulenza del cliente o nella gestione dei reclami.\n\n- Inoltre, si utilizza MS Office, in particolare Excel con formule, filtri e tabelle pivot, in modo sicuro per analisi e valutazioni, utilizzando i tuoi punti di forza in modo ottimale.\n\n- Pensi analiticamente, riconoscere le connessioni rapidamente e derivare raccomandazioni sonore per l'azione da dati e feedback dei clienti.\n\n- Inoltre, si utilizzano sistemi CRM e piattaforme di comunicazione digitale in modo sicuro e sono entusiasti delle nuove tecnologie e applicazioni AI, che ci convince.\n\n- Si mantiene la calma anche in situazioni frenetiche, godere di lavorare in una squadra e convincere attraverso un servizio pronunciato e l'orientamento del cliente.\n\n- Comunichi molto bene verbalmente e per iscritto in tedesco e hai una buona conoscenza dell'italiano. Qualsiasi altra lingua nazionale è benefica.",
         "en": "Are you interested in excellent customer service and do you want to actively shape modern digital solutions? Are you enthusiastic about efficiently addressing customer concerns and at the same time identifying potential for optimization? In this twelve-month function, you combine personal advice with data-driven work and gain valuable experience in a dynamic public transport environment. With you, we create a customer service that not only reacts, but thinks ahead.\n\nYou can do that.\n\n- You look after our passengers professionally and empathetically at the point of sale, on the phone and in writing and answer questions about timetables, fares and offers.\n\n- In addition, you control customer concerns on your own responsibility and in a solution-oriented manner, coordinate cooperation with internal bodies and make informed decisions even in the case of complex inquiries, which makes an important contribution to customer satisfaction.\n\n- You document customer interactions in the CRM system, assess goodwill requests within your competence framework and analyze recurring concerns.\n\n- In addition, you will work closely with different specialist areas and initiate sustainable improvements to our services, which will bring your know-how to the table.\n\n- You use modern digital tools and AI applications to optimize processes, find solutions faster and drive innovation.\n\n- In addition, you take on responsibility in shift operations on weekends and public holidays and benefit from a fair working time model that allows you to have free weekends on a regular basis.\n\nYou bring that with you\n\n- You have a completed commercial basic education in public transport or an apprenticeship as a specialist. Professional customer dialogue and bring practical experience in customer consulting or complaint management.\n\n- In addition, you use MS Office, especially Excel with formulas, filters and pivot tables, safely for analyses and evaluations, using your strengths optimally.\n\n- You think analytically, recognize connections quickly and derive sound recommendations for action from data and customer feedback.\n\n- In addition, you use CRM systems and digital communication platforms safely and are enthusiastic about new technologies and AI applications, which convinces us.\n\n- You keep calm even in hectic situations, enjoy working in a team and convince through a pronounced service and customer orientation.\n\n- You communicate very well verbally and in writing in German and have very good knowledge of Italian. Any other national language is beneficial.",
+        "de": "Interessierst du dich für exzellenten Kundenservice und möchtest du moderne digitale Lösungen aktiv mitgestalten? Begeisterst du dich dafür, Kundenanliegen effizient zu bearbeiten und gleichzeitig Optimierungspotenziale zu erkennen? In dieser auf zwölf Monate befristeten Funktion verbindest du persönliche Beratung mit datengestütztem Arbeiten und sammelst wertvolle Erfahrungen in einem dynamischen Umfeld des öffentlichen Verkehrs. Mit dir schaffen wir einen Kunden-Service, der nicht nur reagiert, sondern vorausdenkt.\n\nDas kannst du bewirken\n\n- Du betreust unsere Fahrgäste professionell und empathisch an der Verkaufsstelle, am Telefon sowie schriftlich und beantwortest Fragen zu Fahrplänen, Tarifen und Angeboten.\n\n- Zudem steuerst du Kundenanliegen eigenverantwortlich und lösungsorientiert, koordinierst die Zusammenarbeit mit internen Stellen und triffst auch bei komplexen Anfragen fundierte Entscheidungen, wodurch du einen wichtigen Beitrag zur Kundenzufriedenheit leistest.\n\n- Du dokumentierst Kundeninteraktionen im CRM-System, beurteilst Kulanzanfragen innerhalb deines Kompetenzrahmens und analysierst wiederkehrende Anliegen.\n\n- Darüber hinaus arbeitest du eng mit verschiedenen Fachbereichen zusammen und initiierst nachhaltige Verbesserungen unserer Dienstleistungen, wodurch du dein Know-how wirkungsvoll einbringst.\n\n- Du nutzt moderne digitale Tools und KI-Anwendungen gezielt, um Prozesse zu optimieren, Lösungen schneller zu finden und Innovationen voranzutreiben.\n\n- Ausserdem übernimmst du Verantwortung im Schichtbetrieb an Wochenenden und Feiertagen und profitierst dabei von einem fairen Arbeitszeitmodell, das dir regelmässig freie Wochenenden ermöglicht.\n\nDas bringst du mit\n\n- Du verfügst über eine abgeschlossene kaufmännische Grundbildung im öffentlichen Verkehr oder eine Ausbildung als Fachfrau bzw. Fachmann Kundendialog und bringst praktische Erfahrung in der Kundenberatung oder im Beschwerdemanagement mit.\n\n- Zudem nutzt du MS Office, insbesondere Excel mit Formeln, Filtern und Pivot-Tabellen, sicher für Analysen und Auswertungen, womit du deine Stärken optimal einsetzt.\n\n- Du denkst analytisch, erkennst Zusammenhänge rasch und leitest aus Daten sowie Kundenfeedback fundierte Handlungsempfehlungen ab.\n\n- Darüber hinaus setzt du CRM-Systeme und digitale Kommunikationsplattformen sicher ein und begeisterst dich für neue Technologien sowie KI-Anwendungen, wodurch du uns überzeugst.\n\n- Du bewahrst auch in hektischen Situationen Ruhe, arbeitest gerne im Team und überzeugst durch eine ausgeprägte Dienstleistungs- und Kundenorientierung.\n\n- Du kommunizierst mündlich und schriftlich sehr gut auf Deutsch und verfügst über sehr gute Italienischkenntnisse. Jede weitere Landessprache ist von Vorteil.",
         "fr": "Êtes-vous intéressé par un excellent service à la clientèle et voulez-vous façonner activement des solutions numériques modernes? Êtes-vous enthousiaste à l'idée de répondre efficacement aux préoccupations des clients tout en identifiant le potentiel d'optimisation? Dans cette fonction de douze mois, vous combinez des conseils personnels avec des travaux axés sur les données et gagnez une expérience précieuse dans un environnement de transport public dynamique. Avec vous, nous créons un service client qui non seulement réagit, mais pense à l'avenir.\n\nTu peux le faire.\n\n- Vous prenez soin de nos passagers de manière professionnelle et empathique au point de vente, au téléphone et par écrit et répondez aux questions sur les horaires, les tarifs et les offres.\n\n- En outre, vous contrôlez les préoccupations des clients sur votre propre responsabilité et d'une manière orientée vers la solution, coordonnez la coopération avec les organismes internes et prenez des décisions éclairées, même dans le cas des enquêtes complexes, qui apportent une contribution importante à la satisfaction des clients.\n\n- Vous documentez les interactions client dans le système CRM, évaluez les demandes de bonne volonté dans votre cadre de compétence et analysez les préoccupations récurrentes.\n\n- En outre, vous travaillerez en étroite collaboration avec différents domaines spécialisés et lancerez des améliorations durables à nos services, ce qui apportera votre savoir-faire à la table.\n\n- Vous utilisez des outils numériques modernes et des applications d'IA pour optimiser les processus, trouver des solutions plus rapidement et stimuler l'innovation.\n\n- En outre, vous assumez la responsabilité dans les opérations de quart les week-ends et jours fériés et profitez d'un modèle de temps de travail équitable qui vous permet d'avoir des week-ends gratuits sur une base régulière.\n\nApporte ça avec toi.\n\n- Vous avez une formation de base commerciale dans les transports publics ou un apprentissage en tant que spécialiste. Dialogue professionnel client et d'apporter une expérience pratique dans le conseil client ou la gestion des plaintes.\n\n- En outre, vous utilisez MS Office, en particulier Excel avec des formules, des filtres et des tables de pivot, en toute sécurité pour les analyses et les évaluations, en utilisant vos forces de manière optimale.\n\n- Vous pensez analytiquement, reconnaître les connexions rapidement et obtenir des recommandations solides pour l'action à partir de données et de la rétroaction des clients.\n\n- En outre, vous utilisez des systèmes CRM et des plateformes de communication numérique en toute sécurité et êtes enthousiastes à l'égard des nouvelles technologies et applications d'IA, ce qui nous convainc.\n\n- Vous restez calme même dans des situations agitées, aimez travailler en équipe et convaincre par un service prononcé et l'orientation client.\n\n- Vous communiquez très bien verbalement et par écrit en allemand et avez une très bonne connaissance de l'italien. Toute autre langue nationale est bénéfique."
       },
       "location": "Bern",
@@ -836,7 +836,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:20.953Z",
+      "crawledAt": "2026-12-07T22:00:56.701Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -858,17 +858,16 @@
       "applyUrl": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
       "jobReqId": "75344",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-kundenservice-offentlicher-verkehr-postauto-bern-2"
-      ],
+      "firstSeenAt": "2026-11-25T21:47:14.900Z",
       "salaryMin": 68500,
       "salaryMax": 104000,
       "salarySource": "estimated",
@@ -883,8 +882,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-11-25T21:47:14.900Z"
+      "validThroughSource": "source"
     },
     {
       "id": "postauto-17bc607eec90",
@@ -917,7 +915,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75357-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:19.954Z",
+      "crawledAt": "2026-12-07T22:00:55.721Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "streetAddress": "Sarnen",
@@ -1000,7 +998,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75394-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:19.054Z",
+      "crawledAt": "2026-12-07T22:00:54.698Z",
       "addressLocality": "Schiers",
       "addressRegion": "GR",
       "streetAddress": "Schiers",
@@ -1085,7 +1083,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75404-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:35:17.957Z",
+      "crawledAt": "2026-12-07T22:00:53.706Z",
       "addressLocality": "Uznach",
       "addressRegion": "SG",
       "streetAddress": "Uznach",
@@ -1136,6 +1134,154 @@
       },
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source"
+    },
+    {
+      "id": "postauto-8ddc8d757ee1",
+      "slug": "kundenbetreuer-in-geschaftskunden-post-postauto-moosseedorf",
+      "slugByLocale": {
+        "de": "kundenbetreuer-in-geschaftskunden-post-postauto-moosseedorf",
+        "it": "kundenbetreuer-in-geschaftskunden-post-postauto-moosseedorf",
+        "en": "kundenbetreuer-in-geschaftskunden-post-postauto-moosseedorf",
+        "fr": "kundenbetreuer-in-geschaftskunden-post-postauto-moosseedorf"
+      },
+      "company": "PostAuto AG",
+      "companyKey": "postauto",
+      "companyDomain": "postauto.ch",
+      "title": "Kundenbetreuer:in Geschäftskunden Post",
+      "titleByLocale": {
+        "de": "Kundenbetreuer:in Geschäftskunden Post",
+        "it": "Kundenbetreuer:in Geschäftskunden Post",
+        "en": "Kundenbetreuer:in Geschäftskunden Post",
+        "fr": "Kundenbetreuer:in Geschäftskunden Post"
+      },
+      "description": "Als Teil von Post Company Cars stellst du sicher, dass unser Flottenmanagement reibungslos funktioniert und Fahrzeuge, Prozesse und Daten zuverlässig zusammenlaufen.\nMit dir können unsere Geschäftskunden jederzeit auf einen professionellen Service zählen!\n\nDas kannst du bewirken\n\n- Du bist die erste Ansprechperson (First-Level-Support) für unsere Geschäftskunden (Post und/oder Drittfirmen) und stellst eine umfassende Betreuung sicher.\n\n- Telefonische und schriftliche Kundenanfragen beantwortest du in Deutsch, Französisch und Englisch kompetent und lösungsorientiert.\n\n- Du bist für die In- und Ausserverkehrssetzung der zugeteilten Geschäftsfahrzeuge sowie die Qualität der Fahrzeugdaten verantwortlich.\n\n- Transport-, Abliefer-, Fahrzeugwechsel- und Rücknahmeprozesse steuerst du mit Partnergaragen, koordinierst Mietfahrzeuge und stellst eine termingerechte Abwicklung sicher.\n\n- Du stellst sicher, dass alle erforderlichen Dokumente fristgerecht und vollständig vorliegen, und trägst dazu bei, dass unsere Daten und Flotteninformationen stets aktuell sind.\n\n- Mit Versicherungen und Strassenverkehrsämtern arbeitest du zusammen, bestellst Tankkarten und Versicherungsnachweise und kümmerst dich um die Fakturierungen.\n\nDas bringst du mit\n\n- Du bringst Erfahrung in der Kundenbetreuung mit und verfügst über gute mündliche Deutsch- und Französischkenntnisse (mind. Niveau B2).\n\n- Im Rahmen des 40-60% Pensums kannst du dir die Arbeitstage Mitwoch, Donnerstag und Freitag gut einrichten.\n\n- Selbständiges Arbeiten, hohes Verantwortungs- und Qualitätsbewusstsein sowie gute organisatorische und koordinative Fähigkeiten zeichnen dich aus.\n\n- Du bist kunden- und lösungsorientiert und verfügst über eine rasche Auffassungsgabe.\n\n- Im Umgang mit dem PC, insbesondere mit MS Office, bist du versiert und behältst auch in hektischen Situationen den Überblick und einen kühlen Kopf.",
+      "descriptionByLocale": {
+        "de": "Als Teil von Post Company Cars stellst du sicher, dass unser Flottenmanagement reibungslos funktioniert und Fahrzeuge, Prozesse und Daten zuverlässig zusammenlaufen.\nMit dir können unsere Geschäftskunden jederzeit auf einen professionellen Service zählen!\n\nDas kannst du bewirken\n\n- Du bist die erste Ansprechperson (First-Level-Support) für unsere Geschäftskunden (Post und/oder Drittfirmen) und stellst eine umfassende Betreuung sicher.\n\n- Telefonische und schriftliche Kundenanfragen beantwortest du in Deutsch, Französisch und Englisch kompetent und lösungsorientiert.\n\n- Du bist für die In- und Ausserverkehrssetzung der zugeteilten Geschäftsfahrzeuge sowie die Qualität der Fahrzeugdaten verantwortlich.\n\n- Transport-, Abliefer-, Fahrzeugwechsel- und Rücknahmeprozesse steuerst du mit Partnergaragen, koordinierst Mietfahrzeuge und stellst eine termingerechte Abwicklung sicher.\n\n- Du stellst sicher, dass alle erforderlichen Dokumente fristgerecht und vollständig vorliegen, und trägst dazu bei, dass unsere Daten und Flotteninformationen stets aktuell sind.\n\n- Mit Versicherungen und Strassenverkehrsämtern arbeitest du zusammen, bestellst Tankkarten und Versicherungsnachweise und kümmerst dich um die Fakturierungen.\n\nDas bringst du mit\n\n- Du bringst Erfahrung in der Kundenbetreuung mit und verfügst über gute mündliche Deutsch- und Französischkenntnisse (mind. Niveau B2).\n\n- Im Rahmen des 40-60% Pensums kannst du dir die Arbeitstage Mitwoch, Donnerstag und Freitag gut einrichten.\n\n- Selbständiges Arbeiten, hohes Verantwortungs- und Qualitätsbewusstsein sowie gute organisatorische und koordinative Fähigkeiten zeichnen dich aus.\n\n- Du bist kunden- und lösungsorientiert und verfügst über eine rasche Auffassungsgabe.\n\n- Im Umgang mit dem PC, insbesondere mit MS Office, bist du versiert und behältst auch in hektischen Situationen den Überblick und einen kühlen Kopf.",
+        "it": "Als Teil von Post Company Cars stellst du sicher, dass unser Flottenmanagement reibungslos funktioniert und Fahrzeuge, Prozesse und Daten zuverlässig zusammenlaufen.\nMit dir können unsere Geschäftskunden jederzeit auf einen professionellen Service zählen!\n\nDas kannst du bewirken\n\n- Du bist die erste Ansprechperson (First-Level-Support) für unsere Geschäftskunden (Post und/oder Drittfirmen) und stellst eine umfassende Betreuung sicher.\n\n- Telefonische und schriftliche Kundenanfragen beantwortest du in Deutsch, Französisch und Englisch kompetent und lösungsorientiert.\n\n- Du bist für die In- und Ausserverkehrssetzung der zugeteilten Geschäftsfahrzeuge sowie die Qualität der Fahrzeugdaten verantwortlich.\n\n- Transport-, Abliefer-, Fahrzeugwechsel- und Rücknahmeprozesse steuerst du mit Partnergaragen, koordinierst Mietfahrzeuge und stellst eine termingerechte Abwicklung sicher.\n\n- Du stellst sicher, dass alle erforderlichen Dokumente fristgerecht und vollständig vorliegen, und trägst dazu bei, dass unsere Daten und Flotteninformationen stets aktuell sind.\n\n- Mit Versicherungen und Strassenverkehrsämtern arbeitest du zusammen, bestellst Tankkarten und Versicherungsnachweise und kümmerst dich um die Fakturierungen.\n\nDas bringst du mit\n\n- Du bringst Erfahrung in der Kundenbetreuung mit und verfügst über gute mündliche Deutsch- und Französischkenntnisse (mind. Niveau B2).\n\n- Im Rahmen des 40-60% Pensums kannst du dir die Arbeitstage Mitwoch, Donnerstag und Freitag gut einrichten.\n\n- Selbständiges Arbeiten, hohes Verantwortungs- und Qualitätsbewusstsein sowie gute organisatorische und koordinative Fähigkeiten zeichnen dich aus.\n\n- Du bist kunden- und lösungsorientiert und verfügst über eine rasche Auffassungsgabe.\n\n- Im Umgang mit dem PC, insbesondere mit MS Office, bist du versiert und behältst auch in hektischen Situationen den Überblick und einen kühlen Kopf.",
+        "en": "Als Teil von Post Company Cars stellst du sicher, dass unser Flottenmanagement reibungslos funktioniert und Fahrzeuge, Prozesse und Daten zuverlässig zusammenlaufen.\nMit dir können unsere Geschäftskunden jederzeit auf einen professionellen Service zählen!\n\nDas kannst du bewirken\n\n- Du bist die erste Ansprechperson (First-Level-Support) für unsere Geschäftskunden (Post und/oder Drittfirmen) und stellst eine umfassende Betreuung sicher.\n\n- Telefonische und schriftliche Kundenanfragen beantwortest du in Deutsch, Französisch und Englisch kompetent und lösungsorientiert.\n\n- Du bist für die In- und Ausserverkehrssetzung der zugeteilten Geschäftsfahrzeuge sowie die Qualität der Fahrzeugdaten verantwortlich.\n\n- Transport-, Abliefer-, Fahrzeugwechsel- und Rücknahmeprozesse steuerst du mit Partnergaragen, koordinierst Mietfahrzeuge und stellst eine termingerechte Abwicklung sicher.\n\n- Du stellst sicher, dass alle erforderlichen Dokumente fristgerecht und vollständig vorliegen, und trägst dazu bei, dass unsere Daten und Flotteninformationen stets aktuell sind.\n\n- Mit Versicherungen und Strassenverkehrsämtern arbeitest du zusammen, bestellst Tankkarten und Versicherungsnachweise und kümmerst dich um die Fakturierungen.\n\nDas bringst du mit\n\n- Du bringst Erfahrung in der Kundenbetreuung mit und verfügst über gute mündliche Deutsch- und Französischkenntnisse (mind. Niveau B2).\n\n- Im Rahmen des 40-60% Pensums kannst du dir die Arbeitstage Mitwoch, Donnerstag und Freitag gut einrichten.\n\n- Selbständiges Arbeiten, hohes Verantwortungs- und Qualitätsbewusstsein sowie gute organisatorische und koordinative Fähigkeiten zeichnen dich aus.\n\n- Du bist kunden- und lösungsorientiert und verfügst über eine rasche Auffassungsgabe.\n\n- Im Umgang mit dem PC, insbesondere mit MS Office, bist du versiert und behältst auch in hektischen Situationen den Überblick und einen kühlen Kopf.",
+        "fr": "Als Teil von Post Company Cars stellst du sicher, dass unser Flottenmanagement reibungslos funktioniert und Fahrzeuge, Prozesse und Daten zuverlässig zusammenlaufen.\nMit dir können unsere Geschäftskunden jederzeit auf einen professionellen Service zählen!\n\nDas kannst du bewirken\n\n- Du bist die erste Ansprechperson (First-Level-Support) für unsere Geschäftskunden (Post und/oder Drittfirmen) und stellst eine umfassende Betreuung sicher.\n\n- Telefonische und schriftliche Kundenanfragen beantwortest du in Deutsch, Französisch und Englisch kompetent und lösungsorientiert.\n\n- Du bist für die In- und Ausserverkehrssetzung der zugeteilten Geschäftsfahrzeuge sowie die Qualität der Fahrzeugdaten verantwortlich.\n\n- Transport-, Abliefer-, Fahrzeugwechsel- und Rücknahmeprozesse steuerst du mit Partnergaragen, koordinierst Mietfahrzeuge und stellst eine termingerechte Abwicklung sicher.\n\n- Du stellst sicher, dass alle erforderlichen Dokumente fristgerecht und vollständig vorliegen, und trägst dazu bei, dass unsere Daten und Flotteninformationen stets aktuell sind.\n\n- Mit Versicherungen und Strassenverkehrsämtern arbeitest du zusammen, bestellst Tankkarten und Versicherungsnachweise und kümmerst dich um die Fakturierungen.\n\nDas bringst du mit\n\n- Du bringst Erfahrung in der Kundenbetreuung mit und verfügst über gute mündliche Deutsch- und Französischkenntnisse (mind. Niveau B2).\n\n- Im Rahmen des 40-60% Pensums kannst du dir die Arbeitstage Mitwoch, Donnerstag und Freitag gut einrichten.\n\n- Selbständiges Arbeiten, hohes Verantwortungs- und Qualitätsbewusstsein sowie gute organisatorische und koordinative Fähigkeiten zeichnen dich aus.\n\n- Du bist kunden- und lösungsorientiert und verfügst über eine rasche Auffassungsgabe.\n\n- Im Umgang mit dem PC, insbesondere mit MS Office, bist du versiert und behältst auch in hektischen Situationen den Überblick und einen kühlen Kopf."
+      },
+      "location": "Moosseedorf",
+      "canton": "BE",
+      "url": "https://job.post.ch/default/job/Kundenbetreuerin-Gesch%C3%A4ftskunden-Post/75420-de_DE",
+      "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-07T22:00:52.758Z",
+      "addressLocality": "Moosseedorf",
+      "addressRegion": "BE",
+      "streetAddress": "Moosseedorf",
+      "postalCode": "3302",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Assistenza clienti",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Trasporti pubblici / Autobus",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07",
+      "postedDate": "2026-12-07",
+      "postingDateSource": "reported",
+      "validThrough": "2026-12-31T23:59:59.999Z",
+      "pensum": "40-60%",
+      "applyUrl": "https://job.post.ch/default/job/Kundenbetreuerin-Gesch%C3%A4ftskunden-Post/75420-de_DE",
+      "jobReqId": "75420",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 68500,
+      "salaryMax": 104000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 104000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-07T22:00:52.758Z"
+    },
+    {
+      "id": "postauto-e96c5afd4743",
+      "slug": "sicherheitsspezialist-in-offentlicher-verkehr-postauto-wallisellen",
+      "slugByLocale": {
+        "de": "sicherheitsspezialist-in-offentlicher-verkehr-postauto-wallisellen",
+        "it": "sicherheitsspezialist-in-offentlicher-verkehr-postauto-wallisellen",
+        "en": "sicherheitsspezialist-in-offentlicher-verkehr-postauto-wallisellen",
+        "fr": "sicherheitsspezialist-in-offentlicher-verkehr-postauto-wallisellen"
+      },
+      "company": "PostAuto AG",
+      "companyKey": "postauto",
+      "companyDomain": "postauto.ch",
+      "title": "Sicherheitsspezialist:in Öffentlicher Verkehr",
+      "titleByLocale": {
+        "de": "Sicherheitsspezialist:in Öffentlicher Verkehr",
+        "it": "Sicherheitsspezialist:in Öffentlicher Verkehr",
+        "en": "Sicherheitsspezialist:in Öffentlicher Verkehr",
+        "fr": "Sicherheitsspezialist:in Öffentlicher Verkehr"
+      },
+      "description": "In dieser Position verbindest du Kundenservice mit einem sicheren Gespür für anspruchsvolle Situationen. Als Sicherheitsspezialist:in berätst du unsere Fahrgäste mit Herz und Fachwissen und findest auch dann die richtigen Worte, wenn es herausfordernd wird. Bewirb dich jetzt. Mit dir sorgen wir dafür, dass sich unsere Fahrgäste sicher und gut begleitet fühlen.\n\nDas kannst du bewirken\n\n- Du führst im Netz des Zürcher Verkehrsverbunds professionelle Fahrausweiskontrollen für verschiedene Transportunternehmen durch und begegnest den Fahrgästen respektvoll und auf Augenhöhe.\n\n- Bei Auseinandersetzungen oder angespannten Situationen wirkst du deeskalierend und greifst im Rahmen deines Auftrags ein, wenn es die Situation erfordert.\n\n- Du berätst unsere Fahrgäste zu Tarifen, Fahrplan und Anschlüssen und schaffst so positive Erlebnisse.\n\n- Gemeinsam mit deinem Team bist du auf wechselnden Linien unterwegs – auch nachts sowie an Wochenenden und Feiertagen.\n\n- Bei Bedarf unterstützt du dein Team bei zusätzlichen Sicherheitsaufgaben und Spezialeinsätzen.\n\nDas bringst du mit\n\n- Erfahrung im Sicherheitsbereich – oder ausgeprägtes, nachweisbares Deeskalationsgeschick auch ohne Vorerfahrung.\n\n- Für die körperlichen Anforderungen der Einsätze bist du gut vorbereitet. Auch wenn es hektisch wird, bleibst du aufmerksam und handlungsfähig.\n\n- Du gehst offen auf unterschiedliche Fahrgäste zu, beantwortest ihre Fragen und sprichst Konflikte respektvoll an.\n\n- Du bist bereit für unregelmässige Einsätze, auch nachts, an Wochenenden und Feiertagen\n\n- Du besitzt den Führerausweis der Kategorie B.",
+      "descriptionByLocale": {
+        "de": "In dieser Position verbindest du Kundenservice mit einem sicheren Gespür für anspruchsvolle Situationen. Als Sicherheitsspezialist:in berätst du unsere Fahrgäste mit Herz und Fachwissen und findest auch dann die richtigen Worte, wenn es herausfordernd wird. Bewirb dich jetzt. Mit dir sorgen wir dafür, dass sich unsere Fahrgäste sicher und gut begleitet fühlen.\n\nDas kannst du bewirken\n\n- Du führst im Netz des Zürcher Verkehrsverbunds professionelle Fahrausweiskontrollen für verschiedene Transportunternehmen durch und begegnest den Fahrgästen respektvoll und auf Augenhöhe.\n\n- Bei Auseinandersetzungen oder angespannten Situationen wirkst du deeskalierend und greifst im Rahmen deines Auftrags ein, wenn es die Situation erfordert.\n\n- Du berätst unsere Fahrgäste zu Tarifen, Fahrplan und Anschlüssen und schaffst so positive Erlebnisse.\n\n- Gemeinsam mit deinem Team bist du auf wechselnden Linien unterwegs – auch nachts sowie an Wochenenden und Feiertagen.\n\n- Bei Bedarf unterstützt du dein Team bei zusätzlichen Sicherheitsaufgaben und Spezialeinsätzen.\n\nDas bringst du mit\n\n- Erfahrung im Sicherheitsbereich – oder ausgeprägtes, nachweisbares Deeskalationsgeschick auch ohne Vorerfahrung.\n\n- Für die körperlichen Anforderungen der Einsätze bist du gut vorbereitet. Auch wenn es hektisch wird, bleibst du aufmerksam und handlungsfähig.\n\n- Du gehst offen auf unterschiedliche Fahrgäste zu, beantwortest ihre Fragen und sprichst Konflikte respektvoll an.\n\n- Du bist bereit für unregelmässige Einsätze, auch nachts, an Wochenenden und Feiertagen\n\n- Du besitzt den Führerausweis der Kategorie B.",
+        "it": "In dieser Position verbindest du Kundenservice mit einem sicheren Gespür für anspruchsvolle Situationen. Als Sicherheitsspezialist:in berätst du unsere Fahrgäste mit Herz und Fachwissen und findest auch dann die richtigen Worte, wenn es herausfordernd wird. Bewirb dich jetzt. Mit dir sorgen wir dafür, dass sich unsere Fahrgäste sicher und gut begleitet fühlen.\n\nDas kannst du bewirken\n\n- Du führst im Netz des Zürcher Verkehrsverbunds professionelle Fahrausweiskontrollen für verschiedene Transportunternehmen durch und begegnest den Fahrgästen respektvoll und auf Augenhöhe.\n\n- Bei Auseinandersetzungen oder angespannten Situationen wirkst du deeskalierend und greifst im Rahmen deines Auftrags ein, wenn es die Situation erfordert.\n\n- Du berätst unsere Fahrgäste zu Tarifen, Fahrplan und Anschlüssen und schaffst so positive Erlebnisse.\n\n- Gemeinsam mit deinem Team bist du auf wechselnden Linien unterwegs – auch nachts sowie an Wochenenden und Feiertagen.\n\n- Bei Bedarf unterstützt du dein Team bei zusätzlichen Sicherheitsaufgaben und Spezialeinsätzen.\n\nDas bringst du mit\n\n- Erfahrung im Sicherheitsbereich – oder ausgeprägtes, nachweisbares Deeskalationsgeschick auch ohne Vorerfahrung.\n\n- Für die körperlichen Anforderungen der Einsätze bist du gut vorbereitet. Auch wenn es hektisch wird, bleibst du aufmerksam und handlungsfähig.\n\n- Du gehst offen auf unterschiedliche Fahrgäste zu, beantwortest ihre Fragen und sprichst Konflikte respektvoll an.\n\n- Du bist bereit für unregelmässige Einsätze, auch nachts, an Wochenenden und Feiertagen\n\n- Du besitzt den Führerausweis der Kategorie B.",
+        "en": "In dieser Position verbindest du Kundenservice mit einem sicheren Gespür für anspruchsvolle Situationen. Als Sicherheitsspezialist:in berätst du unsere Fahrgäste mit Herz und Fachwissen und findest auch dann die richtigen Worte, wenn es herausfordernd wird. Bewirb dich jetzt. Mit dir sorgen wir dafür, dass sich unsere Fahrgäste sicher und gut begleitet fühlen.\n\nDas kannst du bewirken\n\n- Du führst im Netz des Zürcher Verkehrsverbunds professionelle Fahrausweiskontrollen für verschiedene Transportunternehmen durch und begegnest den Fahrgästen respektvoll und auf Augenhöhe.\n\n- Bei Auseinandersetzungen oder angespannten Situationen wirkst du deeskalierend und greifst im Rahmen deines Auftrags ein, wenn es die Situation erfordert.\n\n- Du berätst unsere Fahrgäste zu Tarifen, Fahrplan und Anschlüssen und schaffst so positive Erlebnisse.\n\n- Gemeinsam mit deinem Team bist du auf wechselnden Linien unterwegs – auch nachts sowie an Wochenenden und Feiertagen.\n\n- Bei Bedarf unterstützt du dein Team bei zusätzlichen Sicherheitsaufgaben und Spezialeinsätzen.\n\nDas bringst du mit\n\n- Erfahrung im Sicherheitsbereich – oder ausgeprägtes, nachweisbares Deeskalationsgeschick auch ohne Vorerfahrung.\n\n- Für die körperlichen Anforderungen der Einsätze bist du gut vorbereitet. Auch wenn es hektisch wird, bleibst du aufmerksam und handlungsfähig.\n\n- Du gehst offen auf unterschiedliche Fahrgäste zu, beantwortest ihre Fragen und sprichst Konflikte respektvoll an.\n\n- Du bist bereit für unregelmässige Einsätze, auch nachts, an Wochenenden und Feiertagen\n\n- Du besitzt den Führerausweis der Kategorie B.",
+        "fr": "In dieser Position verbindest du Kundenservice mit einem sicheren Gespür für anspruchsvolle Situationen. Als Sicherheitsspezialist:in berätst du unsere Fahrgäste mit Herz und Fachwissen und findest auch dann die richtigen Worte, wenn es herausfordernd wird. Bewirb dich jetzt. Mit dir sorgen wir dafür, dass sich unsere Fahrgäste sicher und gut begleitet fühlen.\n\nDas kannst du bewirken\n\n- Du führst im Netz des Zürcher Verkehrsverbunds professionelle Fahrausweiskontrollen für verschiedene Transportunternehmen durch und begegnest den Fahrgästen respektvoll und auf Augenhöhe.\n\n- Bei Auseinandersetzungen oder angespannten Situationen wirkst du deeskalierend und greifst im Rahmen deines Auftrags ein, wenn es die Situation erfordert.\n\n- Du berätst unsere Fahrgäste zu Tarifen, Fahrplan und Anschlüssen und schaffst so positive Erlebnisse.\n\n- Gemeinsam mit deinem Team bist du auf wechselnden Linien unterwegs – auch nachts sowie an Wochenenden und Feiertagen.\n\n- Bei Bedarf unterstützt du dein Team bei zusätzlichen Sicherheitsaufgaben und Spezialeinsätzen.\n\nDas bringst du mit\n\n- Erfahrung im Sicherheitsbereich – oder ausgeprägtes, nachweisbares Deeskalationsgeschick auch ohne Vorerfahrung.\n\n- Für die körperlichen Anforderungen der Einsätze bist du gut vorbereitet. Auch wenn es hektisch wird, bleibst du aufmerksam und handlungsfähig.\n\n- Du gehst offen auf unterschiedliche Fahrgäste zu, beantwortest ihre Fragen und sprichst Konflikte respektvoll an.\n\n- Du bist bereit für unregelmässige Einsätze, auch nachts, an Wochenenden und Feiertagen\n\n- Du besitzt den Führerausweis der Kategorie B."
+      },
+      "location": "Wallisellen",
+      "canton": "ZH",
+      "url": "https://job.post.ch/default/job/Sicherheitsspezialistin-%C3%96ffentlicher-Verkehr/75095-de_DE",
+      "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-07T22:00:51.778Z",
+      "addressLocality": "Wallisellen",
+      "addressRegion": "ZH",
+      "streetAddress": "Wallisellen",
+      "postalCode": "8304",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sicurezza",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Trasporti pubblici / Autobus",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07",
+      "postedDate": "2026-12-07",
+      "postingDateSource": "reported",
+      "validThrough": "2027-01-06T23:59:59.999Z",
+      "pensum": "60-100%",
+      "applyUrl": "https://job.post.ch/default/job/Sicherheitsspezialistin-%C3%96ffentlicher-Verkehr/75095-de_DE",
+      "jobReqId": "75095",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-10-27T09:58:02.143Z"
     }
   ]
 }
