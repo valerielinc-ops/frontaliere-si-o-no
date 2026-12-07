@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-06T15:04:25.218Z",
+  "assembledAt": "2026-12-07T17:54:57.755Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -68679,27 +68679,28 @@
         "de": "Innertkirchen: Wasserkraft erleben",
         "fr": "Innertkirchen: Wasserkraft erleben"
       },
-      "startDate": "2026-08-15",
-      "endDate": "2026-12-31",
-      "startTime": "02:00",
+      "startDate": "2026-01-01",
+      "endDate": "2027-12-20",
       "category": "Event",
-      "venue": "Kraftwerke Oberhasli AG",
+      "venue": "Innertkirchen",
       "comune": "Innertkirchen",
       "canton": "BE",
       "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/innertkirchen-wasserkraft-erleben/",
       "sourceKey": "myswitzerland",
       "sourceName": "MySwitzerland",
-      "address": {
-        "street": "Grimselstrasse 19",
-        "postalCode": "3862",
-        "locality": "Innertkirchen"
-      },
       "geo": {
         "lat": 46.7011485,
         "lng": 8.2327335
       },
       "recurring": true,
-      "sourceDescriptionHash": "0c7c4d1f3f60cb96386242f97cd1a8ee68fe7e900d326a362cb9f6a4ccda77c7"
+      "sourceDescriptionHash": "0c7c4d1f3f60cb96386242f97cd1a8ee68fe7e900d326a362cb9f6a4ccda77c7",
+      "previousRoutes": [
+        {
+          "canton": "BE",
+          "comune": "Innertkirchen",
+          "slug": "innertkirchen-wasserkraft-erleben-2026-08-15"
+        }
+      ]
     },
     {
       "id": "myswitzerland:afc4526fa1e645c7a4000d9eb74abe5d",
@@ -281497,7 +281498,7 @@
         "lng": 9.6554
       },
       "recurring": false,
-      "sourceDescriptionHash": "b94072aa687a7c76e8a29c2dbf5379615d5c98d186daf4ee6ef7e2e3636bc73c"
+      "sourceDescriptionHash": "3bc97d01e55ef1708ba1ac1b1e2f6132e04f1f37ac280373072799a4fc531add"
     },
     {
       "id": "myswitzerland:b0db4e7391774c648a4dbb34d85273d4",
@@ -285685,6 +285686,402 @@
       },
       "recurring": true,
       "sourceDescriptionHash": "cdac001baca2220a8ad0b2150a476cbf7c3c721c074f31a29281f7fba9f4b9e9"
+    },
+    {
+      "id": "myswitzerland:b338b138763e4759bc40daccead75237",
+      "title": "Abendschlitteln & Fondueplausch in Braunwald, 29. Januar 2027",
+      "titleByLocale": {
+        "it": "Abendschlitteln & Fondueplausch in Braunwald, 29. Januar 2027",
+        "en": "Abendschlitteln & Fondueplausch in Braunwald, 29. Januar 2027",
+        "de": "Abendschlitteln & Fondueplausch in Braunwald, 29. Januar 2027",
+        "fr": "Abendschlitteln & Fondueplausch in Braunwald, 29. Januar 2027"
+      },
+      "startDate": "2027-01-29",
+      "endDate": "2027-01-29",
+      "category": "Event",
+      "venue": "Braunwald",
+      "comune": "Glarus Süd",
+      "canton": "GL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/abendschlitteln-fondueplausch-in-braunwald-29-januar-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9390544,
+        "lng": 8.9908152
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "42a1bbb78de385acb8d7ac852b534a233794898497f693ce683eb6f1f74b01a0"
+    },
+    {
+      "id": "myswitzerland:b2a964b2fd304f3d944f354526481470",
+      "title": "Europäisches Köhlertreffen und Köhlerfest",
+      "titleByLocale": {
+        "it": "Europäisches Köhlertreffen und Köhlerfest",
+        "en": "Europäisches Köhlertreffen und Köhlerfest",
+        "de": "Europäisches Köhlertreffen und Köhlerfest",
+        "fr": "Europäisches Köhlertreffen und Köhlerfest"
+      },
+      "startDate": "2027-07-28",
+      "endDate": "2027-07-28",
+      "category": "Event",
+      "venue": "Kaisten",
+      "comune": "Kaisten",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/europaeisches-koehlertreffen-und-koehlerfest/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5399811,
+        "lng": 8.045368
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3d9429ba573b4ed3ffd7e7594e80e1628b9ff44240f7c619ac402511e9576980"
+    },
+    {
+      "id": "myswitzerland:b27b54c208c041339aaa4c7b7734acd7",
+      "title": "Tag der Natur Mümliswil",
+      "titleByLocale": {
+        "it": "Tag der Natur Mümliswil",
+        "en": "Tag der Natur Mümliswil",
+        "de": "Tag der Natur Mümliswil",
+        "fr": "Tag der Natur Mümliswil"
+      },
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-11",
+      "category": "Event",
+      "venue": "Balsthal",
+      "comune": "Balsthal",
+      "canton": "SO",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/tag-der-natur-muemliswil/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3100458,
+        "lng": 7.6872548
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4fb16a4ef60faef835404bd54d00a2508d71b741f2bf2ce7b439abe30717cbf8"
+    },
+    {
+      "id": "myswitzerland:b25f7556666c4289b5370c845277e5b6",
+      "title": "Les mines de la Presta : de l’asphalte à l’or bleu",
+      "titleByLocale": {
+        "it": "Les mines de la Presta : de l’asphalte à l’or bleu",
+        "en": "Les mines de la Presta : de l’asphalte à l’or bleu",
+        "de": "Les mines de la Presta : de l’asphalte à l’or bleu",
+        "fr": "Les mines de la Presta : de l’asphalte à l’or bleu"
+      },
+      "startDate": "2027-01-27",
+      "endDate": "2027-01-27",
+      "category": "Event",
+      "venue": "Neuchâtel",
+      "comune": "Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/les-mines-de-la-presta-de-lasphalte-a-lor-bleu/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.992893,
+        "lng": 6.9307093
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "f683706f3e03e5e2618bfbcaad3aa568a93c34b33445fb0bcb310b1e5c283017"
+    },
+    {
+      "id": "myswitzerland:b23b300d96ef4d8a81230938ffa63de7",
+      "title": "Weihnachtsbaumverkauf",
+      "titleByLocale": {
+        "it": "Weihnachtsbaumverkauf",
+        "en": "Weihnachtsbaumverkauf",
+        "de": "Weihnachtsbaumverkauf",
+        "fr": "Weihnachtsbaumverkauf"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-19",
+      "category": "Event",
+      "venue": "Kloten",
+      "comune": "Kloten",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/weihnachtsbaumverkauf/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.459166,
+        "lng": 8.606766
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Beiz"
+        },
+        {
+          "name": "Ponyreiten"
+        }
+      ],
+      "sourceDescriptionHash": "be3504d3737f296a48353611b92d4cc3f80814eebcba91d1681082cc38905522"
+    },
+    {
+      "id": "myswitzerland:b0c48990f90d4608a617488c19b6d949",
+      "title": "Alex Kisley",
+      "titleByLocale": {
+        "it": "Alex Kisley",
+        "en": "Alex Kisley",
+        "de": "Alex Kisley",
+        "fr": "Everything's under control - Exposition collective"
+      },
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-13",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/alex-kisley/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4595412,
+        "lng": 6.8470003
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "ed194765302472b450f3e201405293da7ae0adf1dc18bd52568a9f4ca641bfee"
+    },
+    {
+      "id": "myswitzerland:b06bc785ae9a494bae4cff67d900c06c",
+      "title": "Panorama Lottery",
+      "titleByLocale": {
+        "it": "Panorama Lottery",
+        "en": "Panorama Lottery",
+        "de": "Panorama-Lotto",
+        "fr": "Loto du Panorama"
+      },
+      "startDate": "2027-01-05",
+      "endDate": "2027-02-02",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/panorama-lottery/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4604886,
+        "lng": 6.8469918
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "a86cb856d000285c0252f276e6f8a7559f18e9b06629101965387a8a7ceab274"
+    },
+    {
+      "id": "myswitzerland:af9839f4889d4391aafd796cf7ca8781",
+      "title": "EHC Kandersteg II vs EHC Längenbühl",
+      "titleByLocale": {
+        "it": "EHC Kandersteg II vs EHC Längenbühl",
+        "en": "EHC Kandersteg II vs EHC Längenbühl",
+        "de": "EHC Kandersteg II vs EHC Längenbühl",
+        "fr": "EHC Kandersteg II vs EHC Längenbühl"
+      },
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "category": "Event",
+      "venue": "Kandersteg",
+      "comune": "Kandersteg",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/eishockey-8/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4944933,
+        "lng": 7.67145
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9817880dd3fbed4fe47245bd3bab5e5b8f45302c5099d58c4b59b3f0ce09b99d"
+    },
+    {
+      "id": "myswitzerland:ae43e245b4f54dd9b0df739bf25d594c",
+      "title": "Carl Wittigs Aurora Oktett",
+      "titleByLocale": {
+        "it": "Carl Wittigs Aurora Oktett",
+        "en": "Carl Wittigs Aurora Oktett",
+        "de": "Carl Wittigs Aurora Oktett",
+        "fr": "Carl Wittigs Aurora Oktett"
+      },
+      "startDate": "2027-03-17",
+      "endDate": "2027-03-17",
+      "category": "Event",
+      "venue": "Baden",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/carl-wittigs-aurora-oktett/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4761328,
+        "lng": 8.3046021
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "b06a9d66087a63b2144cff7f9ba5ecdcfcf8aad341b8925c59fc53c663d976cb"
+    },
+    {
+      "id": "myswitzerland:ae36d9343f174b0db1cc2054c669c7a6",
+      "title": "Auftritte Turmbläser Uster 2026",
+      "titleByLocale": {
+        "it": "Auftritte Turmbläser Uster 2026",
+        "en": "Auftritte Turmbläser Uster 2026",
+        "de": "Auftritte Turmbläser Uster 2026",
+        "fr": "Auftritte Turmbläser Uster 2026"
+      },
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-23",
+      "category": "Event",
+      "venue": "Uster",
+      "comune": "Uster",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/auftritte-turmblaeser-uster-2026/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3454901,
+        "lng": 8.7178984
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "4172e5f393fc0224d420aebc9d42a78b28e9cc714ca6ce76672e4553eb57f002"
+    },
+    {
+      "id": "myswitzerland:ada0745f967c42469d0b66af1bb19632",
+      "title": "Exkursion Schneeschuhtour mit einem Ranger | 2027",
+      "titleByLocale": {
+        "it": "Exkursion Schneeschuhtour mit einem Ranger | 2027",
+        "en": "Exkursion Schneeschuhtour mit einem Ranger | 2027",
+        "de": "Exkursion Schneeschuhtour mit einem Ranger | 2027",
+        "fr": "Exkursion Schneeschuhtour mit einem Ranger | 2027"
+      },
+      "startDate": "2027-02-13",
+      "endDate": "2027-03-14",
+      "category": "Event",
+      "venue": "Schüpfheim",
+      "comune": "Schüpfheim",
+      "canton": "LU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/exkursion-schneeschuhtour-mit-einem-ranger-2027/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9589423,
+        "lng": 8.0248178
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Sörenberg"
+      },
+      "sourceDescriptionHash": "b09d8f4c003722dbf03240658187ad7821cbba57b7e043e09195ff6e753dc935"
+    },
+    {
+      "id": "myswitzerland:ad9b220ec03b4262bcc353c7e70b0342",
+      "title": "Träumerei",
+      "titleByLocale": {
+        "it": "Träumerei",
+        "en": "Träumerei",
+        "de": "Träumerei",
+        "fr": "Träumerei"
+      },
+      "startDate": "2027-01-20",
+      "endDate": "2027-01-20",
+      "category": "Event",
+      "venue": "Baden",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/traeumerei/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4761328,
+        "lng": 8.3046021
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Rahel Sohn"
+        },
+        {
+          "name": "Gunta Abele"
+        },
+        {
+          "name": "Niklaus Kost"
+        }
+      ],
+      "sourceDescriptionHash": "a9622379eb1fbcf48b472e7eef3e490d8c41876ffe3b34cba5fc320f5032d102"
+    },
+    {
+      "id": "myswitzerland:acba087bfce04a02ac47730562df97bd",
+      "title": "Feldenkrais Kurse in Obersaxen-Meierhof",
+      "titleByLocale": {
+        "it": "Feldenkrais Kurse in Obersaxen-Meierhof",
+        "en": "Feldenkrais Kurse in Obersaxen-Meierhof",
+        "de": "Feldenkrais Kurse in Obersaxen-Meierhof",
+        "fr": "Feldenkrais Kurse in Obersaxen-Meierhof"
+      },
+      "startDate": "2026-10-05",
+      "endDate": "2027-10-04",
+      "category": "Event",
+      "venue": "Obersaxen Affeier",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/feldenkrais-kurse-in-obersaxen-meierhof/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7478161,
+        "lng": 9.0991178
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "691b17de92a67963fb66bda9ecaab1107fc64267a46a8e01babbe39abac45218"
+    },
+    {
+      "id": "myswitzerland:acb39672875243b58f5f6d617e2246dc",
+      "title": "Langlauf Gruppenunterricht im Gantrisch - Schwarzenbühl",
+      "titleByLocale": {
+        "it": "Langlauf Gruppenunterricht im Gantrisch - Schwarzenbühl",
+        "en": "Langlauf Gruppenunterricht im Gantrisch - Schwarzenbühl",
+        "de": "Langlauf Gruppenunterricht im Gantrisch - Schwarzenbühl",
+        "fr": "Cours collectifs de ski de fond à Gantrisch - Schwarzenbühl"
+      },
+      "startDate": "2027-01-23",
+      "endDate": "2027-02-20",
+      "category": "Event",
+      "venue": "Riffenmatt",
+      "comune": "Guggisberg",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/langlauf-gruppenunterricht-im-gantrisch-schwarzenbuehl/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7671931,
+        "lng": 7.3515655
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "f782e9a5f53f94e041ac7ab4bf21e4edff3afe7e62ac69de46c705f4e182b461"
+    },
+    {
+      "id": "myswitzerland:ac4f4dcc322041218d590bcc99ce4013",
+      "title": "Golden Tulip Trophy",
+      "titleByLocale": {
+        "it": "Golden Tulip Trophy",
+        "en": "Golden Tulip Trophy",
+        "de": "Die Goldene Tulpe Trophäe",
+        "fr": "Trophée Tulipe d'Or"
+      },
+      "startDate": "2027-04-25",
+      "endDate": "2027-04-25",
+      "category": "Event",
+      "venue": "Morges",
+      "comune": "Morges",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/golden-tulip-trophy/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5051456,
+        "lng": 6.4953931
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "99f5e8257ed75ddc32395abf300184db0cc49ad11c4523e81c1b56f8389665cf"
     }
   ]
 }
