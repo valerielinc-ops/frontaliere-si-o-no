@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
  * Issue #7489 item 3. The per-run budgets of check-ai-visibility.mjs live in
- * module state: `openRouterRequests` (metered spend cap) and `retryBudgetLeftMs`
- * (cumulative sleep between retries, keyed per platform). "Per run" only holds
- * if a run clears them on entry — the first was cleared at the top of runCheck(),
- * the second was not, so a second run in the SAME process inherited the first
- * run's spent waiting and gave up on the first transient failure without retrying.
+ * module state: provider request caps and `retryBudgetLeftMs` (cumulative sleep
+ * between retries, keyed per platform). "Per run" only holds if a run clears
+ * them on entry — the original OpenRouter cap was reset, but the retry budget
+ * was not, so a second run in the SAME process inherited the first run's spent
+ * waiting and gave up on the first transient failure without retrying.
  *
  * The report never writes to disk here: runCheck() appends to the committed
  * history file, which a test must not touch.
@@ -17,11 +17,14 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 });
 
 const {
+  GROQ_MAX_REQUESTS,
   OPENROUTER_MAX_REQUESTS,
   fetchWithRetry,
+  queryGroq,
   queryOpenRouter,
   resetRunBudgets,
   runCheck,
+  UNMEASURED_GROQ_BUDGET_CAP,
 } = await import('../scripts/check-ai-visibility.mjs');
 
 /** Run every sleep instantly — the budgets are still charged for the wait. */
@@ -52,7 +55,7 @@ const rateLimited = () => new Response('slow down', {
 
 beforeEach(() => {
   vi.stubEnv('PERPLEXITY_API_KEY', '');
-  vi.stubEnv('GH_MODELS_PAT', '');
+  vi.stubEnv('GROQ_API_KEY', '');
   vi.stubEnv('OPENROUTER_API_KEY', 'sk-or-test');
   vi.stubEnv('AI_VISIBILITY_OPENROUTER_DISABLED', '');
   skipSleeps();
@@ -65,6 +68,22 @@ afterEach(() => {
 });
 
 describe('a run starts with its full budgets, whatever the previous run spent', () => {
+  it('resets the Groq request cap when runCheck starts', async () => {
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
+    vi.stubEnv('OPENROUTER_API_KEY', '');
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => answer());
+
+    for (let i = 0; i < GROQ_MAX_REQUESTS; i++) await queryGroq(`q${i}`);
+    expect(await queryGroq('before reset')).toEqual(UNMEASURED_GROQ_BUDGET_CAP);
+
+    const callsBeforeRun = fetchMock.mock.calls.length;
+    const report = await runCheck();
+
+    expect(fetchMock.mock.calls.length - callsBeforeRun).toBe(20);
+    expect(report.meta.platformsChecked).toContain('groq');
+    expect(report.meta.queriesChecked).toBe(20);
+  });
+
   it('retries a transient failure in a second runCheck() in the same process', async () => {
     // Run 1: burn both module budgets — the metered cap and the retry waiting.
     vi.spyOn(globalThis, 'fetch').mockImplementation(rateLimited as unknown as typeof fetch);

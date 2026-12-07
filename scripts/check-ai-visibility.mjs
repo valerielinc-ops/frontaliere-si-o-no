@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 /**
  * check-ai-visibility.mjs — Monitor AI search engine citations of frontaliereticino.ch
  *
- * Checks whether AI platforms (Perplexity, ChatGPT, Google AI Overviews)
+ * Checks whether AI platforms (Perplexity and grounded search models)
  * cite frontaliereticino.ch for the site's top keyword queries.
  *
  * Usage:
@@ -12,13 +12,13 @@ import { pathToFileURL } from 'node:url';
  *
  * Environment variables (loaded via load-rc-env.mjs in CI):
  *   PERPLEXITY_API_KEY  — Perplexity Sonar API (primary, supports citations)
- *   OPENROUTER_API_KEY  — OpenRouter with the web-search plugin (second grounded
- *                         platform; metered, see OPENROUTER_MAX_REQUESTS)
- *   GH_MODELS_PAT       — GitHub Models PAT for GPT-4o (tertiary check)
- *   GROQ_API_KEY        — Groq API (fallback)
+ *   GROQ_API_KEY        — Groq GPT-OSS with built-in browser search (grounded)
+ *   OPENROUTER_API_KEY  — OpenRouter with the web-search plugin (metered; capped
+ *                         at OPENROUTER_MAX_REQUESTS real HTTP attempts)
  *
  *   AI_VISIBILITY_OPENROUTER_DISABLED=1 — kill switch: drops the OpenRouter
  *                         platform entirely (not listed, no requests, no cost)
+ *   AI_VISIBILITY_GROQ_DISABLED=1 — kill switch: drops Groq entirely
  *
  * Outputs:
  *   reports/ai-visibility-{YYYY-MM-DD}.json   — Full structured report
@@ -29,8 +29,6 @@ import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
 import { existsSync, realpathSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve, basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { GH_MODELS_URL } from './lib/gh-models-endpoint.mjs';
 
 const AI_VISIBILITY_SCRIPT_PATH = fileURLToPath(import.meta.url);
 const __dirname = dirname(AI_VISIBILITY_SCRIPT_PATH);
@@ -99,14 +97,15 @@ const VERBOSE = process.argv.includes('--verbose');
 
 // ─── API helpers ────────────────────────────────────────────────────────────
 
-function getPerplexityKey() { return (process.env.PERPLEXITY_API_KEY || '').trim(); }
-function getGhModelsPat() { return (process.env.GH_MODELS_PAT || '').trim(); }
-function getOpenRouterKey() { return (process.env.OPENROUTER_API_KEY || '').trim(); }
+const MAX_ATTEMPTS = 3;
 
-// OpenRouter's web search is METERED, so this platform — unlike the others,
-// whose cost is either zero or a flat quota — ships with an explicit per-run
-// ceiling and a kill switch. One billable search request per monitored query,
-// never more.
+function getPerplexityKey() { return (process.env.PERPLEXITY_API_KEY || '').trim(); }
+function getOpenRouterKey() { return (process.env.OPENROUTER_API_KEY || '').trim(); }
+function getGroqKey() { return (process.env.GROQ_API_KEY || '').trim(); }
+
+// OpenRouter's web search is metered and has a dedicated per-run request
+// ceiling and kill switch. One billable search request per monitored query,
+// never more. Groq browser search has its own bounded retry-inclusive cap below.
 //
 // The bound that actually holds is OPENROUTER_MAX_REQUESTS: it is the number of
 // billable search requests per run, and it is independent of how OpenRouter
@@ -145,13 +144,24 @@ function openRouterWebEngine() { return OPENROUTER_WEB_ENGINE; }
 const OPENROUTER_MAX_REQUESTS = QUERIES.length;
 let openRouterRequests = 0;
 
+// Bound Groq browser-search calls, including retries, to three attempts per
+// tracked query. This puts a hard upper bound on a run's browser-search spend.
+const GROQ_MAX_REQUESTS = QUERIES.length * MAX_ATTEMPTS;
+let groqRequests = 0;
+const UNMEASURED_GROQ_BUDGET_CAP = Object.freeze({ unmeasured: 'groq-per-run-cap' });
+
 /** Kill switch — read at call time so it can be flipped per run (and stubbed). */
 function isOpenRouterDisabled() {
   return /^(1|true|yes|on)$/i.test((process.env.AI_VISIBILITY_OPENROUTER_DISABLED || '').trim());
 }
 
+function isGroqDisabled() {
+  return /^(1|true|yes|on)$/i.test((process.env.AI_VISIBILITY_GROQ_DISABLED || '').trim());
+}
+
 /** Reset the per-run request budget (a run = one process; tests need it too). */
 function resetOpenRouterBudget() { openRouterRequests = 0; }
+function resetGroqBudget() { groqRequests = 0; }
 
 // A query the spend cap PREVENTED from being sent is not the same outcome as a
 // query that ran and surfaced nothing: the first was never measured, the second
@@ -199,39 +209,68 @@ async function queryPerplexity(query) {
 }
 
 /**
- * Call GitHub Models (GPT-4o) via OpenAI-compatible API.
+ * Call Groq GPT-OSS with its built-in browser search. The search tool is
+ * required: a plain completion would measure model memory, not a grounded
+ * answer. Citations come from known url_citation annotations or the explicit
+ * citations list when the provider supplies one.
  */
-async function queryGitHubModels(query) {
-  const key = getGhModelsPat();
-  if (!key) return null;
+async function queryGroq(query) {
+  const key = getGroqKey();
+  if (!key || isGroqDisabled()) return null;
 
-  const res = await fetchWithRetry('GitHub Models', GH_MODELS_URL, {
+  let cappedBySpendGuard = false;
+  const res = await fetchWithRetry('Groq', 'https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`,
     },
     body: JSON.stringify({
-      // models.github.ai requires publisher-prefixed ids.
-      model: 'openai/gpt-4o',
+      model: 'openai/gpt-oss-20b',
       messages: [
         {
           role: 'system',
-          content: 'You are a helpful assistant. When answering, cite specific websites with full URLs.',
+          content: 'Answer in the language of the query using browser search. Cite the pages you used with their full URLs.',
         },
         { role: 'user', content: query },
       ],
-      max_tokens: 1024,
-      temperature: 0.2,
+      max_completion_tokens: 1024,
+      reasoning_effort: 'low',
+      citation_options: 'enabled',
+      tool_choice: 'required',
+      tools: [{ type: 'browser_search' }],
     }),
+  }, {
+    beforeAttempt: () => {
+      if (groqRequests >= GROQ_MAX_REQUESTS) {
+        console.warn(`  ⚠ Groq per-run cap reached (${GROQ_MAX_REQUESTS} requests) — not measured`);
+        cappedBySpendGuard = true;
+        return false;
+      }
+      groqRequests++;
+      return true;
+    },
   });
 
-  if (!res) return null;
+  if (!res) return cappedBySpendGuard ? UNMEASURED_GROQ_BUDGET_CAP : null;
 
-  const data = await readJsonResponse('GitHub Models', res, hasChatCompletionEnvelope);
+  const data = await readJsonResponse('Groq', res, hasChatCompletionEnvelope);
   if (!data) return null;
-  const content = data.choices?.[0]?.message?.content || '';
-  return { content, citations: [], raw: data };
+  const choice = data.choices[0];
+  const message = choice.message;
+  const annotations = message.annotations ?? choice.annotations;
+  const listed = data.citations ?? message.citations;
+  const fromAnnotations = (Array.isArray(annotations) ? annotations : [])
+    .filter(a => a?.type === 'url_citation')
+    .map(a => a.url_citation?.url);
+  const fromListed = (Array.isArray(listed) ? listed : [])
+    .map(c => (typeof c === 'string' ? c : c?.url));
+
+  return {
+    content: message.content,
+    citations: [...new Set([...fromAnnotations, ...fromListed].filter(Boolean))],
+    raw: data,
+  };
 }
 
 /**
@@ -327,8 +366,6 @@ async function queryOpenRouter(query) {
  * callers turn that into `checked: false`, never into "not cited": a rate limit
  * is not a visibility signal (see the score accounting in runCheck).
  */
-const MAX_ATTEMPTS = 3;
-
 // Per-platform, per-RUN ceiling on time spent sleeping between retries (issue #7398).
 // MAX_ATTEMPTS bounds the wait of a SINGLE call (<=120s with `Retry-After: 60`),
 // but runCheck makes one call per platform per query: 20 queries x ~120s is ~40
@@ -347,18 +384,17 @@ function resetRetryBudget() { retryBudgetLeftMs.clear(); }
 /**
  * Reset EVERY per-run budget, at the one place a run begins.
  *
- * Both ceilings live in module state, so "per run" only holds if something
- * clears them per run. The OpenRouter cap was cleared at the top of runCheck();
- * the retry budget was cleared nowhere, so it was per-IMPORT — a second
- * runCheck() in the same process (or a test that imported this surface after
- * one that burned retries) started with the waiting budget already spent and
- * gave up on the first transient failure without retrying, recording an
- * unreached platform for a query that would have answered on attempt 2 (issue
- * #7489 item 3). Resetting them one by one at call sites is what let them
- * drift apart: any budget added here is reset by construction.
+ * Provider request caps and retry waits live in module state, so "per run" only
+ * holds if something clears them per run. The OpenRouter cap was reset at the
+ * top of runCheck(), but the retry budget was not; a second runCheck() in the
+ * same process could then give up on its first transient failure without
+ * retrying, recording an unreached platform for a query that would have
+ * answered on attempt 2 (issue #7489 item 3). Resetting every budget together
+ * keeps later additions from drifting apart.
  */
 function resetRunBudgets() {
   resetOpenRouterBudget();
+  resetGroqBudget();
   resetRetryBudget();
 }
 
@@ -596,9 +632,12 @@ function applyPlatformAnswer(result, platform, answer) {
  * fabricated "checked, not cited" row).
  */
 function detectPlatforms() {
+  // GitHub Models was removed from this monitor after its endpoint began
+  // returning a non-chat retirement response; a PAT alone no longer means the
+  // check can obtain an answer from that source.
   return {
     perplexity: !!getPerplexityKey(),
-    chatgpt: !!getGhModelsPat(),
+    groq: !!getGroqKey() && !isGroqDisabled(),
     openrouter: !!getOpenRouterKey() && !isOpenRouterDisabled(),
   };
 }
@@ -649,8 +688,8 @@ async function runCheck() {
     if (availablePlatforms.length === 0) {
       console.log('\n⚠ No API keys detected. Set one or more of:');
       console.log('   PERPLEXITY_API_KEY  — Perplexity Sonar API (best: returns native citations)');
+      console.log('   GROQ_API_KEY        — Groq browser search (grounded; capped per run)');
       console.log('   OPENROUTER_API_KEY  — OpenRouter web search (grounded; metered, capped per run)');
-      console.log('   GH_MODELS_PAT       — GitHub Models (GPT-4o)');
       console.log('\n   In CI, keys are loaded from Firebase Remote Config via load-rc-env.mjs.');
       console.log('   Locally: export PERPLEXITY_API_KEY="pplx-..." before running.');
     }
@@ -659,7 +698,7 @@ async function runCheck() {
 
   if (availablePlatforms.length === 0) {
     console.error('\n❌ No API keys available. Cannot perform visibility check.');
-    console.error('   Set at least one of: PERPLEXITY_API_KEY, OPENROUTER_API_KEY, GH_MODELS_PAT');
+    console.error('   Set at least one of: PERPLEXITY_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY');
     process.exit(1);
   }
 
@@ -686,17 +725,16 @@ async function runCheck() {
       await sleep(1500); // Rate limit: ~20 req/min for Sonar
     }
 
-    // OpenRouter (second grounded platform — web-search plugin, metered)
+    // Groq browser search is the grounded fallback, using the existing key.
+    if (platforms.groq) {
+      console.log('  → Groq (browser search)...');
+      applyPlatformAnswer(result, 'groq', await queryGroq(q));
+    }
+
+    // OpenRouter (grounded platform — web-search plugin, metered)
     if (platforms.openrouter) {
       console.log('  → OpenRouter (web search)...');
       applyPlatformAnswer(result, 'openrouter', await queryOpenRouter(q));
-      await sleep(1000);
-    }
-
-    // ChatGPT (via GitHub Models)
-    if (platforms.chatgpt) {
-      console.log('  → ChatGPT (GitHub Models)...');
-      applyPlatformAnswer(result, 'chatgpt', await queryGitHubModels(q));
       await sleep(1000);
     }
 
@@ -709,6 +747,10 @@ async function runCheck() {
     result.competitorsCited = [...new Set(result.competitorsCited)];
 
     results.push(result);
+  }
+
+  if (platforms.groq) {
+    console.log(`   Groq browser-search requests: ${groqRequests}/${GROQ_MAX_REQUESTS}`);
   }
 
   // ── Build report ────────────────────────────────────────────────────────
@@ -1035,7 +1077,7 @@ export {
   generateMarkdown,
   loadPreviousReport,
   queryPerplexity,
-  queryGitHubModels,
+  queryGroq,
   runCheck,
   queryOpenRouter,
   applyPlatformAnswer,
@@ -1043,9 +1085,12 @@ export {
   openRouterWebEngine,
   listAvailablePlatforms,
   resetOpenRouterBudget,
+  resetGroqBudget,
   resetRetryBudget,
   resetRunBudgets,
   OPENROUTER_MAX_REQUESTS,
+  GROQ_MAX_REQUESTS,
   RETRY_BUDGET_MS,
   UNMEASURED_BUDGET_CAP,
+  UNMEASURED_GROQ_BUDGET_CAP,
 };
