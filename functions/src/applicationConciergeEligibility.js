@@ -10,6 +10,7 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { generateServerText } from './geminiGenerate.js';
 import { detectCvFileType, ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { extractCvText, MAX_CV_SOURCE_BYTES } from './assistedApplicationAiDocuments.js';
+import { readCandidateProposalCvEvidence } from './candidateCvProfile.js';
 import { fetchJobPosting } from './assistedApplicationAiJob.js';
 import { sanitizeProfile, sanitizeRequirements, sanitizeMatch, verifyQuotes, hasUncoveredHardEligibilityStatements,
   hasUnverifiedCurrentStudentEligibility } from './assistedApplicationAiDraftCore.js';
@@ -596,19 +597,21 @@ export async function prepareConciergeEligibility({ db, serviceRef, service, pro
  * continue to the normal post-payment review instead of rejecting a user on
  * incomplete evidence.
  */
-export async function preflightExistingCvEligibility({ db, userId, job, generate = generateJson, readPosting = fetchJobPosting }) {
+export async function preflightExistingCvEligibility({ db, userId, job, generate = generateJson, readPosting = fetchJobPosting,
+  usePrivateCv = false, verifiedProfile = null }) {
   if (!db || !userId) return { status: 'unverified', reason: 'profile_unavailable' };
   const snapshot = await db.collection('user_cv_profiles').doc(String(userId)).get();
   const record = snapshot.exists ? snapshot.data() || {} : null;
-  if (!record || record.status !== 'ready' || !record.profile || record.profile.extractedTextAvailable === false) {
-    return { status: 'unverified', reason: 'profile_not_ready' };
-  }
+  const profile = usePrivateCv
+    ? verifiedProfile ?? await readCandidateProposalCvEvidence({ profileRecord: record, userId })
+    : record?.status === 'ready' && record.profile?.extractedTextAvailable !== false ? record.profile : null;
+  if (!profile) return { status: 'unverified', reason: 'profile_not_ready' };
   // A one-off checkout may only reuse candidate facts from the CV until its
   // answer records have the typed source/round/target verification contract.
   const answers = {};
   const result = await evaluateConciergePosting({
     job,
-    profile: record.profile,
+    profile,
     answers,
     locale: record.locale || 'it',
     generate,

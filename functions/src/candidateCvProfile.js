@@ -8,6 +8,7 @@
  * `needs_review` instead of invented candidate data.
  */
 
+import { APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION } from './applicationIntentPrivacy.js';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import { randomUUID } from 'node:crypto';
@@ -446,6 +447,76 @@ function normalizedSearchText(profile) {
   ].filter(Boolean).join(' '), MAX_SEARCH_TEXT);
 }
 
+const EXTRACTED_TEXT_FIELDS = new Set([
+  'fullName', 'email', 'phone', 'headline', 'workPosition', 'workplace', 'age', 'gender', 'familySituation',
+  'frontaliereType', 'municipality', 'children', 'familyMembers', 'preferredDogana', 'preferredLanguage',
+  'grossSalary', 'permitExpiry',
+]);
+const EXTRACTED_LIST_FIELDS = new Set(['skills', 'languages', 'experienceSummary', 'previousPositions']);
+
+function applyCandidateCvFieldControls(parsed, current) {
+  if (current?.cvDataDeletedAt != null) return null;
+  const next = { ...parsed };
+  for (const [field, entry] of Object.entries(current?.cvFieldDecisions || {})) {
+    if (entry.deleted) delete next[field];
+    else if (Object.hasOwn(current.profile || {}, field)) next[field] = current.profile[field];
+  }
+  if (current?.cvFieldDecisions?.languages) delete next.languagesExplicitList;
+  return { ...next, searchText: normalizedSearchText(next) };
+}
+
+export async function editCandidateCvFields({ db, userId, action, field, value, memberId, nowMs = Date.now() }) {
+  if (!userId || !['edit', 'delete', 'delete_all'].includes(action)) return { updated: false };
+  const isList = EXTRACTED_LIST_FIELDS.has(field);
+  const isText = EXTRACTED_TEXT_FIELDS.has(field);
+  const familyField = field === 'familyMembersList';
+  const memberAction = familyField && typeof memberId === 'string' && /^cv-family-\d{1,5}$/.test(memberId);
+  if (memberId !== undefined && !memberAction) return { updated: false };
+  if (action === 'edit' && memberAction) {
+    if (!value || typeof value !== 'object' || !['spouse', 'child', 'parent', 'sibling', 'other'].includes(value.relationship)
+      || typeof value.liveTogether !== 'boolean' || typeof value.dependent !== 'boolean'
+      || value.birthYear && (typeof value.birthYear !== 'string' || !/^(?:19|20)\d{2}$/.test(value.birthYear)
+        || Number(value.birthYear) > new Date(nowMs).getUTCFullYear())) return { updated: false };
+  }
+  if (action !== 'delete_all' && !isList && !isText && !(familyField && (action === 'delete' || memberAction))) return { updated: false };
+  if (action === 'edit' && !memberAction && (isList
+    ? !Array.isArray(value) || value.length > 40 || !value.length || value.some(item => typeof item !== 'string' || !item.trim() || item.length > 400)
+    : typeof value !== 'string' || !value.trim() || value.length > 400)) return { updated: false };
+  const ref = db.collection('user_cv_profiles').doc(userId);
+  return db.runTransaction(async tx => {
+    const current = (await tx.get(ref)).data();
+    if (current?.userId !== userId || !current.profile) return { updated: false };
+    if (action === 'delete_all') {
+      tx.update(ref, { profile: FieldValue.delete(), cvFieldDecisions: FieldValue.delete(), cvFamilyMemberDecisions: FieldValue.delete(), cvDataDeletedAt: nowMs, status: 'needs_review' });
+      return { updated: true };
+    }
+    if (!Object.hasOwn(current.profile, field)) return { updated: false };
+    const profile = { ...current.profile };
+    const decisions = { ...current.cvFieldDecisions, [field]: {
+      source: 'candidate_profile', confirmedAt: nowMs, deleted: action === 'delete' && !memberAction,
+    } };
+    const patch = {};
+    if (memberAction) {
+      if (!Array.isArray(profile[field]) || !profile[field].some(member => member.id === memberId)) return { updated: false };
+      const replacement = action === 'edit' ? {
+        id: memberId, relationship: value.relationship, liveTogether: value.liveTogether, dependent: value.dependent,
+        ...(value.birthYear ? { birthYear: value.birthYear } : {}),
+      } : null;
+      profile[field] = profile[field].flatMap(member => member.id !== memberId ? [member] : replacement ? [replacement] : []);
+      patch.cvFamilyMemberDecisions = {
+        ...current.cvFamilyMemberDecisions, [memberId]: { confirmedAt: nowMs, deleted: !replacement },
+      };
+    } else if (action === 'delete') {
+      delete profile[field];
+      if (familyField) patch.cvFamilyMemberDecisions = FieldValue.delete();
+    } else profile[field] = isList ? value.map(item => item.trim()) : value.trim();
+    if (field === 'languages') delete profile.languagesExplicitList;
+    profile.searchText = normalizedSearchText(profile);
+    tx.update(ref, { ...patch, profile, cvFieldDecisions: decisions, updatedAt: FieldValue.serverTimestamp() });
+    return { updated: true };
+  });
+}
+
 /** Parse only facts that can be traced to an explicit CV statement. */
 export function parseCandidateCvText(text, { nowMs = Date.now() } = {}) {
   const normalizedText = clean(text, MAX_SEARCH_TEXT);
@@ -509,6 +580,40 @@ function sourceRefFor(db, sourceType, sourceId) {
 function isProfileCvKey(userId, key) {
   return String(key || '').startsWith(`${PROFILE_CV_PREFIX}/${userId}/`)
     && /^[A-Za-z0-9_-]{16,80}$/.test(String(key || '').slice(`${PROFILE_CV_PREFIX}/${userId}/`.length));
+}
+
+/**
+ * Extract fresh professional evidence from the private file for this pass. Keep
+ * candidate edits authoritative and let the saved data survive a file change.
+ */
+export async function readCandidateProposalCvEvidence({
+  userId, profileRecord, bucket = null, extractText = extractCvText,
+}) {
+  if (profileRecord?.userId !== userId || profileRecord.profileDeletedAt != null
+    || profileRecord.cvDataDeletedAt != null) return null;
+  const saved = profileRecord.savedCv;
+  const stored = profileRecord.profile;
+  if (saved?.deleting === true) return null;
+  if (!saved) return profileRecord.status === 'ready' && stored?.extractedTextAvailable !== false ? stored || null : null;
+  if (!isProfileCvKey(userId, saved.storageKey)) return null;
+  const storage = bucket || getStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET);
+  const file = storage.file(saved.storageKey);
+  const [metadata] = await file.getMetadata();
+  const size = Number(metadata.size);
+  if (!Number.isSafeInteger(size) || size < 1 || size > MAX_PROFILE_CV_BYTES) return null;
+  const [bytes] = await file.download();
+  const type = detectCvFileType(bytes.subarray(0, 8));
+  if (!type || bytes.length !== size) return null;
+  const text = await extractText(bytes, type);
+  const extracted = parseCandidateCvText(text);
+  if (!extracted.extractedTextAvailable) return null;
+  const selected = applyCandidateCvFieldControls(extracted, profileRecord);
+  if (!selected) return null;
+  const professionalFields = ['headline', 'workPosition', 'workplace', 'municipality', 'skills',
+    'languages', 'experienceSummary', 'previousPositions'];
+  const evidence = Object.fromEntries(professionalFields.filter(key => Object.hasOwn(selected, key))
+    .map(key => [key, selected[key]]));
+  return { ...evidence, extractedTextAvailable: true, searchText: normalizedSearchText(evidence) };
 }
 
 function profileCvFileName(value) {
@@ -620,10 +725,14 @@ export async function processCandidateProfileCvUpload({
 
   const profileRef = db.collection('user_cv_profiles').doc(uid);
   const sourceRef = db.collection('candidate_cv_sources').doc(uid);
-  const [oldProfileSnapshot, oldSourceSnapshot] = await Promise.all([profileRef.get(), sourceRef.get()]);
+  const deletedAccountRef = db.collection(APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION).doc(uid);
+  const [oldProfileSnapshot, oldSourceSnapshot, deletedAccount] = await Promise.all([
+    profileRef.get(), sourceRef.get(), deletedAccountRef.get(),
+  ]);
   const oldProfile = oldProfileSnapshot.exists ? oldProfileSnapshot.data() || {} : null;
   const oldSource = oldSourceSnapshot.exists ? oldSourceSnapshot.data() || {} : null;
-  if (oldProfile && safeSourceType(oldProfile.cvDocument?.sourceType || oldProfile.sourceType) !== 'candidate_profile') {
+  if (deletedAccount.exists || oldProfile?.profileDeletedAt != null
+    || oldProfile && safeSourceType(oldProfile.cvDocument?.sourceType || oldProfile.sourceType) !== 'candidate_profile') {
     await file.delete({ ignoreNotFound: true });
     throw new Error('candidate_cv_managed_by_another_service');
   }
@@ -652,15 +761,29 @@ export async function processCandidateProfileCvUpload({
       fileNameOverride: name,
       uploadedAt: stampedAt,
     });
+    if (result.status === 'skipped') {
+      await file.delete({ ignoreNotFound: true });
+      throw new Error('candidate_cv_profile_unavailable');
+    }
     if (oldStorageKey && oldStorageKey !== storageKey) {
       await storageBucket.file(oldStorageKey).delete({ ignoreNotFound: true });
     }
     return { status: result.status, parserVersion: result.parserVersion || null };
   } catch (error) {
-    if (oldSource) await sourceRef.set(oldSource, { merge: false });
-    else await sourceRef.delete();
-    if (oldProfile) await profileRef.set(oldProfile, { merge: false });
-    else await profileRef.delete();
+    await db.runTransaction(async tx => {
+      const [latestSource, latestProfile, deletion] = await Promise.all([
+        tx.get(sourceRef), tx.get(profileRef), tx.get(deletedAccountRef),
+      ]);
+      if (latestSource.data()?.cvStorageKey !== storageKey) return;
+      if (deletion.exists || latestProfile.data()?.profileDeletedAt != null) {
+        tx.delete(sourceRef);
+        return;
+      }
+      if (oldSource) tx.set(sourceRef, oldSource);
+      else tx.delete(sourceRef);
+      if (oldProfile) tx.set(profileRef, oldProfile);
+      else tx.delete(profileRef);
+    });
     await file.delete({ ignoreNotFound: true });
     throw error;
   }
@@ -708,34 +831,48 @@ export async function reuseCandidateProfileCvForAssistedApplication({
   const cvDocument = profileRecord.cvDocument || {};
   const sourceType = safeSourceType(cvDocument.sourceType || profileRecord.sourceType);
   const sourceId = String(cvDocument.sourceId || profileRecord.sourceId || '').trim();
-  if (String(profileRecord.userId || '') !== uid
-    || !['ready', 'needs_review'].includes(String(profileRecord.status || ''))
-    || !sourceId) {
-    throw new Error('candidate_cv_profile_unavailable');
-  }
-  const sourceRef = sourceRefFor(db, sourceType, sourceId);
-  if (!sourceRef) throw new Error('candidate_cv_source_unavailable');
-  const sourceSnapshot = await sourceRef.get();
-  if (!sourceSnapshot.exists) throw new Error('candidate_cv_source_unavailable');
-  const source = sourceSnapshot.data() || {};
-  const sourceKey = String(source.cvStorageKey || '');
-  if (String(source.userId || '') !== uid) throw new Error('candidate_cv_source_unavailable');
+  const savedCv = profileRecord.savedCv;
+  if (profileRecord.userId !== uid) throw new Error('candidate_cv_profile_unavailable');
+  let sourceRef = null;
+  let sourceKey;
+  let fileName;
+  if (savedCv) {
+    sourceKey = savedCv.storageKey;
+    fileName = profileCvFileName(savedCv.fileName);
+    if (!isProfileCvKey(uid, sourceKey) || !fileName || savedCv.deleting === true) {
+      throw new Error('candidate_cv_source_unavailable');
+    }
+  } else {
+    if ((profileRecord.savedCv === null && sourceType !== 'candidate_profile')
+      || !['ready', 'needs_review'].includes(String(profileRecord.status || ''))
+      || !sourceId) {
+      throw new Error('candidate_cv_profile_unavailable');
+    }
+    sourceRef = sourceRefFor(db, sourceType, sourceId);
+    if (!sourceRef) throw new Error('candidate_cv_source_unavailable');
+    const sourceSnapshot = await sourceRef.get();
+    if (!sourceSnapshot.exists) throw new Error('candidate_cv_source_unavailable');
+    const source = sourceSnapshot.data() || {};
+    sourceKey = String(source.cvStorageKey || '');
+    if (String(source.userId || '') !== uid) throw new Error('candidate_cv_source_unavailable');
 
-  let allowedSourceKey = false;
-  if (sourceType === 'candidate_profile') {
-    allowedSourceKey = sourceId === uid && isProfileCvKey(uid, sourceKey);
-  } else if (['assisted_application', 'application_concierge'].includes(sourceType)) {
-    const prefix = sourceType === 'assisted_application'
-      ? `assisted-application-uploads/${sourceId}/`
-      : `application-concierge-uploads/${sourceId}/`;
-    const fileName = sourceKey.startsWith(prefix) ? sourceKey.slice(prefix.length) : '';
-    allowedSourceKey = /^[A-Za-z0-9_-]{6,128}$/.test(sourceId)
-      && Boolean(fileName)
-      && !fileName.includes('/')
-      && !fileName.includes('\\');
+    let allowedSourceKey = false;
+    if (sourceType === 'candidate_profile') {
+      allowedSourceKey = sourceId === uid && isProfileCvKey(uid, sourceKey);
+    } else if (['assisted_application', 'application_concierge'].includes(sourceType)) {
+      const prefix = sourceType === 'assisted_application'
+        ? `assisted-application-uploads/${sourceId}/`
+        : `application-concierge-uploads/${sourceId}/`;
+      const fileName = sourceKey.startsWith(prefix) ? sourceKey.slice(prefix.length) : '';
+      allowedSourceKey = /^[A-Za-z0-9_-]{6,128}$/.test(sourceId)
+        && Boolean(fileName)
+        && !fileName.includes('/')
+        && !fileName.includes('\\');
+    }
+    fileName = profileCvFileName(source.cvFileName || cvDocument.fileName || sourceFileName(sourceKey));
+    if (!allowedSourceKey || !fileName) throw new Error('candidate_cv_source_unavailable');
+
   }
-  const fileName = profileCvFileName(source.cvFileName || cvDocument.fileName || sourceFileName(sourceKey));
-  if (!allowedSourceKey || !fileName) throw new Error('candidate_cv_source_unavailable');
 
   const storageBucket = bucket || getStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET);
   const sourceFile = storageBucket.file(sourceKey);
@@ -744,7 +881,7 @@ export async function reuseCandidateProfileCvForAssistedApplication({
   try {
     [metadata] = await sourceFile.getMetadata();
     const size = Number(metadata?.size);
-    if (!Number.isSafeInteger(size) || size <= 0 || size >= MAX_PROFILE_CV_BYTES) {
+    if (!Number.isSafeInteger(size) || size <= 0 || size > MAX_PROFILE_CV_BYTES) {
       throw new Error('candidate_cv_source_invalid');
     }
     [buffer] = await sourceFile.download();
@@ -777,7 +914,7 @@ export async function reuseCandidateProfileCvForAssistedApplication({
       const [latestOrderSnapshot, latestProfileSnapshot, latestSourceSnapshot] = await Promise.all([
         transaction.get(orderRef),
         transaction.get(profileRef),
-        transaction.get(sourceRef),
+        sourceRef ? transaction.get(sourceRef) : null,
       ]);
       if (!latestOrderSnapshot.exists) throw new Error('assisted_application_order_not_found');
       const latestOrder = latestOrderSnapshot.data() || {};
@@ -796,16 +933,22 @@ export async function reuseCandidateProfileCvForAssistedApplication({
       }
 
       const latestProfile = latestProfileSnapshot.exists ? latestProfileSnapshot.data() || {} : {};
-      const latestCvDocument = latestProfile.cvDocument || {};
-      if (String(latestProfile.userId || '') !== uid
-        || !['ready', 'needs_review'].includes(String(latestProfile.status || ''))
-        || safeSourceType(latestCvDocument.sourceType || latestProfile.sourceType) !== sourceType
-        || String(latestCvDocument.sourceId || latestProfile.sourceId || '') !== sourceId) {
-        throw new Error('candidate_cv_profile_changed');
-      }
-      const latestSource = latestSourceSnapshot.exists ? latestSourceSnapshot.data() || {} : {};
-      if (String(latestSource.userId || '') !== uid || String(latestSource.cvStorageKey || '') !== sourceKey) {
-        throw new Error('candidate_cv_profile_changed');
+      if (savedCv) {
+        if (latestProfile.userId !== uid || latestProfile.savedCv?.storageKey !== sourceKey
+          || latestProfile.savedCv?.deleting === true) throw new Error('candidate_cv_profile_changed');
+      } else {
+        const latestCvDocument = latestProfile.cvDocument || {};
+        if (latestProfile.savedCv || (latestProfile.savedCv === null && sourceType !== 'candidate_profile')
+          || String(latestProfile.userId || '') !== uid
+          || !['ready', 'needs_review'].includes(String(latestProfile.status || ''))
+          || safeSourceType(latestCvDocument.sourceType || latestProfile.sourceType) !== sourceType
+          || String(latestCvDocument.sourceId || latestProfile.sourceId || '') !== sourceId) {
+          throw new Error('candidate_cv_profile_changed');
+        }
+        const latestSource = latestSourceSnapshot.exists ? latestSourceSnapshot.data() || {} : {};
+        if (String(latestSource.userId || '') !== uid || String(latestSource.cvStorageKey || '') !== sourceKey) {
+          throw new Error('candidate_cv_profile_changed');
+        }
       }
 
       const patch = {
@@ -882,6 +1025,8 @@ export async function discardCandidateProfileCvUpload({ db = getAdminDb(), bucke
   const key = `${PROFILE_CV_PREFIX}/${uid}/${id}`;
   const sourceSnapshot = await db.collection('candidate_cv_sources').doc(uid).get();
   if (sourceSnapshot.exists && sourceSnapshot.data()?.cvStorageKey === key) return { deleted: false };
+  const profile = (await db.collection('user_cv_profiles').doc(uid).get()).data();
+  if (profile?.savedCv?.storageKey === key) return { deleted: false };
   const storageBucket = bucket || getStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET);
   await storageBucket.file(key).delete({ ignoreNotFound: true });
   return { deleted: true };
@@ -908,12 +1053,21 @@ export async function enrichCandidateProfileFromCv({
   const fileName = clean(fileNameOverride || sourceFileName(cvStorageKey), 160);
   const source = safeSourceType(sourceType);
   const now = Timestamp.now();
-  await profileRef.set({
-    userId: String(userId),
-    status: 'processing',
-    cvDocument: { fileName, sourceType: source, sourceId: String(sourceId), uploadedAt: uploadedAt || now },
-    updatedAt: FieldValue.serverTimestamp(),
-  }, { merge: true });
+  const accountDeletionRef = db.collection(APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION).doc(String(userId));
+  const started = await db.runTransaction(async tx => {
+    const [snapshot, deletedAccount] = await Promise.all([tx.get(profileRef), tx.get(accountDeletionRef)]);
+    const current = snapshot.data();
+    if (deletedAccount.exists || current?.profileDeletedAt != null || current?.cvDataDeletedAt != null) return false;
+    tx.set(profileRef, {
+      userId: String(userId),
+      status: 'processing',
+      cvDocument: { fileName, sourceType: source, sourceId: String(sourceId), uploadedAt: uploadedAt || now },
+      updatedAt: FieldValue.serverTimestamp(),
+    }, { merge: true });
+    return true;
+  });
+  if (!started) return { status: 'skipped', reason: 'profile_data_unavailable' };
+
   if (sourceRef) await sourceRef.set({ cvFileName: fileName, cvProfileStatus: 'processing', cvProfileUpdatedAt: FieldValue.serverTimestamp() }, { merge: true });
 
   try {
@@ -925,25 +1079,34 @@ export async function enrichCandidateProfileFromCv({
     const [buffer] = await file.download();
     const detectedType = detectCvFileType(buffer.subarray(0, 8));
     const text = detectedType ? await extractCvText(buffer, detectedType) : '';
-    const parsed = parseCandidateCvText(text);
-    const status = parsed.extractedTextAvailable ? 'ready' : 'needs_review';
-    await profileRef.set({
-      userId: String(userId),
-      status,
-      parserVersion: CV_PROFILE_PARSER_VERSION,
-      sourceType: source,
-      sourceId: String(sourceId),
-      cvDocument: {
-        fileName,
+    const extracted = parseCandidateCvText(text);
+    const parsed = await db.runTransaction(async tx => {
+      const [snapshot, deletedAccount] = await Promise.all([tx.get(profileRef), tx.get(accountDeletionRef)]);
+      const latest = snapshot.data();
+      if (deletedAccount.exists || latest?.profileDeletedAt != null || latest?.cvDocument?.sourceId !== String(sourceId)) return null;
+      const parsed = applyCandidateCvFieldControls(extracted, latest);
+      if (!parsed) return null;
+      const status = parsed.extractedTextAvailable ? 'ready' : 'needs_review';
+      tx.set(profileRef, {
+        userId: String(userId),
+        status,
+        parserVersion: CV_PROFILE_PARSER_VERSION,
         sourceType: source,
         sourceId: String(sourceId),
-        uploadedAt: uploadedAt || now,
-        detectedType: detectedType || null,
-        extractedTextAvailable: parsed.extractedTextAvailable,
-      },
-      profile: parsed,
-      updatedAt: FieldValue.serverTimestamp(),
-    }, { merge: true });
+        cvDocument: {
+          fileName,
+          sourceType: source,
+          sourceId: String(sourceId),
+          uploadedAt: uploadedAt || now,
+          detectedType: detectedType || null,
+          extractedTextAvailable: parsed.extractedTextAvailable,
+        },
+        profile: parsed,
+        updatedAt: FieldValue.serverTimestamp(),
+      }, { mergeFields: ['userId', 'status', 'parserVersion', 'sourceType', 'sourceId', 'cvDocument', 'profile', 'updatedAt'] });
+      return parsed;
+    });
+    const status = parsed?.extractedTextAvailable ? 'ready' : 'needs_review';
     if (sourceRef) await sourceRef.set({
       cvFileName: fileName,
       cvProfileStatus: status,
@@ -952,7 +1115,13 @@ export async function enrichCandidateProfileFromCv({
     }, { merge: true });
     return { status, parserVersion: CV_PROFILE_PARSER_VERSION, detectedType, profile: parsed };
   } catch (error) {
-    await profileRef.set({ status: 'needs_review', cvProcessingError: 'cv_processing_failed', updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    await db.runTransaction(async tx => {
+      const [snapshot, deletedAccount] = await Promise.all([tx.get(profileRef), tx.get(accountDeletionRef)]);
+      const latest = snapshot.data();
+      if (!deletedAccount.exists && latest?.profileDeletedAt == null && latest?.cvDocument?.sourceId === String(sourceId)) {
+        tx.update(profileRef, { status: 'needs_review', cvProcessingError: 'cv_processing_failed', updatedAt: FieldValue.serverTimestamp() });
+      }
+    });
     if (sourceRef) await sourceRef.set({ cvProfileStatus: 'needs_review', cvProfileUpdatedAt: FieldValue.serverTimestamp() }, { merge: true });
     return { status: 'needs_review', error: error instanceof Error ? error.message : String(error) };
   }
@@ -967,6 +1136,7 @@ export async function refreshCandidateCvProfile({ db = getAdminDb(), userId } = 
   const profileSnapshot = await db.collection('user_cv_profiles').doc(String(userId)).get();
   if (!profileSnapshot.exists) return { status: 'unavailable' };
   const profileRecord = profileSnapshot.data() || {};
+  if (profileRecord.cvDataDeletedAt != null) return { status: 'unavailable' };
   if (Number(profileRecord.parserVersion) >= CV_PROFILE_PARSER_VERSION) {
     return { status: 'current', parserVersion: Number(profileRecord.parserVersion) };
   }

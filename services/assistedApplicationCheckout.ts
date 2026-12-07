@@ -6,6 +6,7 @@ import type {
 } from './assistedApplicationExperiment';
 
 export interface AssistedApplicationCheckoutInput {
+  proposalId?: string;
   jobId: string;
   companyId: string;
   jobUrl: string;

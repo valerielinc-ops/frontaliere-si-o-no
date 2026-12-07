@@ -13,9 +13,13 @@
  */
 
 import React, { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react';
+import FamilyMemberRow, { type FamilyMember } from '@/components/community/ProfileFamilyMemberRow';
+import CandidateCvDataEditor from '@/components/community/CandidateCvDataEditor';
+import CandidateApplicationProposal from '@/components/community/CandidateApplicationProposal';
 import AvgRentValue from '@/components/shared/AvgRentValue';
 import IrpefAddizionaleValue from '@/components/shared/IrpefAddizionaleValue';
 import { reportCaughtError } from '@/services/errorReporter';
+import { authorizeApplicationProfileImport, deleteCandidateApplicationProfileData, deleteImportedCandidateCv, downloadImportedCandidateCv, editCandidateProfileAnswer, updateCandidateProposalEmail, uploadCandidateProfileCv } from '@/services/candidateJobProfile';
 import { loadUserCvProfile, loadUserProfile as loadPrivateUserProfile, loadUserProfileWithStatus, saveUserProfile, type UserCvProfileRecord } from '@/services/profileFirestore';
 import { hasLegacyStoredUserProfile, loadLegacyStoredUserProfileForImport, loadStoredUserProfile, removeLegacyStoredUserProfileAfterImport, saveStoredUserProfile, userLocationCacheKey, userProfileStorageKey, userWeatherCacheKey } from '@/services/userProfileStorage';
 import {
@@ -58,13 +62,7 @@ interface MyApplication {
  appliedAtMs: number;
 }
 
-export interface FamilyMember {
- id: string;
- relationship: 'spouse' | 'child' | 'parent' | 'sibling' | 'other';
- birthYear?: string;
- liveTogether: boolean;
- dependent: boolean;
-}
+export type { FamilyMember } from '@/components/community/ProfileFamilyMemberRow';
 
 export interface UserProfileData {
  workPosition: string;
@@ -413,86 +411,6 @@ export const ProfileLoginCTA: React.FC<{
  );
 };
 
-// ─── Family member row ──────────────────────────────────────
-
-const FamilyMemberRow: React.FC<{
- member: FamilyMember;
- onUpdate: (m: FamilyMember) => void;
- onRemove: () => void;
- disabled: boolean;
- t: (key: string) => string;
-}> = ({ member, onUpdate, onRemove, disabled, t }) => {
- const currentYear = new Date().getFullYear();
- return (
- <div className="flex flex-col sm:flex-row gap-2 p-3 bg-surface-alt/40 rounded-xl border border-edge">
- <div className="flex-1 grid grid-cols-2 gap-2">
- <div>
- <label htmlFor={`rel-${member.id}`} className="text-xs font-bold text-muted uppercase">{t('profile.family.relationship')}</label>
- <select
- id={`rel-${member.id}`}
- value={member.relationship}
- onChange={(e) => onUpdate({ ...member, relationship: e.target.value as FamilyMember['relationship'] })}
- disabled={disabled}
- className="w-full px-3 py-1.5 bg-surface border border-edge rounded-lg text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
- >
- <option value="spouse">{t('profile.family.spouse')}</option>
- <option value="child">{t('profile.family.child')}</option>
- <option value="parent">{t('profile.family.parent')}</option>
- <option value="sibling">{t('profile.family.sibling')}</option>
- <option value="other">{t('profile.family.other')}</option>
- </select>
- </div>
- <div>
- <label htmlFor={`year-${member.id}`} className="text-xs font-bold text-muted uppercase">{t('profile.family.birthYear')}</label>
- <input
- id={`year-${member.id}`}
- type="number"
- inputMode="numeric"
- min={1920}
- max={currentYear}
- value={member.birthYear || ''}
- onChange={(e) => onUpdate({ ...member, birthYear: e.target.value })}
- disabled={disabled}
- placeholder={t('profile.family.optional')}
- className="w-full px-3 py-1.5 bg-surface border border-edge rounded-lg text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
- />
- </div>
- </div>
- <div className="flex items-center gap-3 sm:gap-2">
- <label className="flex items-center gap-1 text-xs font-medium text-subtle cursor-pointer">
- <input
- type="checkbox"
- checked={member.dependent}
- onChange={(e) => onUpdate({ ...member, dependent: e.target.checked })}
- disabled={disabled}
- className="rounded border-edge text-accent focus-visible:ring-accent"
- />
- {t('profile.family.dependent')}
- </label>
- <label className="flex items-center gap-1 text-xs font-medium text-subtle cursor-pointer">
- <input
- type="checkbox"
- checked={member.liveTogether}
- onChange={(e) => onUpdate({ ...member, liveTogether: e.target.checked })}
- disabled={disabled}
- className="rounded border-edge text-accent focus-visible:ring-accent"
- />
- {t('profile.family.liveTogether')}
- </label>
- {!disabled && (
- <button
- onClick={onRemove}
- className="p-1 text-danger hover:text-danger hover:bg-danger-subtle rounded-lg transition-colors"
- aria-label={t('profile.family.remove')}
- >
- <Trash2 size={14} />
- </button>
- )}
- </div>
- </div>
- );
-};
-
 type ProfileMapCardProps = {
  icon: React.ElementType;
  title: string;
@@ -547,8 +465,65 @@ const UserProfile: React.FC = () => {
  const { user, loading: authLoading, signIn, signInFacebook, logout } = useAuth();
 
  const [conciergeService, setConciergeService] = useState<ApplicationConciergeService | null>(null);
+ const [profileImportBusy, setProfileImportBusy] = useState(false);
+ const [profileImportError, setProfileImportError] = useState(false);
+ const runProfileImportAction = async (action: 'authorize' | 'download' | 'delete' | 'enableEmail' | 'disableEmail' | 'replace' | 'deleteProfile', file?: File) => {
+   if (!user?.uid) return;
+   const uid = user.uid;
+   if (action === 'delete' && !window.confirm(t('profile.cv.import.deleteConfirm'))) return;
+   if (action === 'deleteProfile' && !window.confirm(t('profile.cv.import.deleteProfileConfirm'))) return;
+   setProfileImportBusy(true);
+   setProfileImportError(false);
+   try {
+     if (action === 'authorize') await authorizeApplicationProfileImport(uid);
+     if (action === 'download') await downloadImportedCandidateCv(uid);
+     if (action === 'delete') await deleteImportedCandidateCv(uid);
+     if (action === 'deleteProfile') await deleteCandidateApplicationProfileData(uid);
+     if (action === 'replace' && file) await uploadCandidateProfileCv(uid, file, true);
+     if (action === 'enableEmail' || action === 'disableEmail') {
+       const enabled = action === 'enableEmail';
+       const result = await updateCandidateProposalEmail(uid, enabled, locale);
+       if (result.enabled !== enabled) throw new Error('candidate_proposal_email_unavailable');
+     }
+     if (action !== 'download') setCvProfile(await loadUserCvProfile(uid));
+   } catch {
+     setProfileImportError(true);
+   } finally {
+     setProfileImportBusy(false);
+   }
+ };
  const [cvProfile, setCvProfile] = useState<UserCvProfileRecord | null>(null);
+ const [editingAnswer, setEditingAnswer] = useState<{ key: string; value: string } | null>(null);
+ const runAnswerAction = async (key: string, action: 'edit' | 'confirm' | 'delete') => {
+   if (!user?.uid || !cvProfile?.confirmedProfileAnswers?.[key]) return;
+   const record = cvProfile.confirmedProfileAnswers[key];
+   const text = editingAnswer?.value.trim() || '';
+   const answer = typeof record.answer === 'boolean' ? text === 'true'
+     : Array.isArray(record.answer) ? text.split(',').map(item => item.trim()).filter(Boolean) : text;
+   setProfileImportBusy(true);
+   setProfileImportError(false);
+   try {
+     await editCandidateProfileAnswer(user.uid, key, action, answer);
+     setCvProfile(await loadUserCvProfile(user.uid));
+     setEditingAnswer(null);
+   } catch {
+     setProfileImportError(true);
+   } finally {
+     setProfileImportBusy(false);
+   }
+ };
+ const requestedProposalId = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('candidate_proposal');
+ const currentProposal = cvProfile?.currentApplicationProposal;
+ const selectedProposal = !requestedProposalId || currentProposal?.proposalId === requestedProposalId
+   ? currentProposal
+   : Object.hasOwn(cvProfile?.emailedApplicationProposals || {}, requestedProposalId)
+     ? cvProfile?.emailedApplicationProposals?.[requestedProposalId] : null;
  const [cvProfileLoadedFor, setCvProfileLoadedFor] = useState<string | null>(null);
+ useEffect(() => {
+   if (requestedProposalId && user?.uid && cvProfileLoadedFor === user.uid) {
+     document.getElementById('candidate-application-proposal')?.scrollIntoView({ block: 'start' });
+   }
+ }, [requestedProposalId, selectedProposal?.proposalId, user?.uid, cvProfileLoadedFor]);
  const currentUidRef = useRef<string | null>(null);
  useEffect(() => { currentUidRef.current = user?.uid ?? null; }, [user?.uid]);
  // Profile page needs auth immediately — skip the interaction-deferred loading
@@ -1832,7 +1807,116 @@ const UserProfile: React.FC = () => {
  </div>
  )}
 
- {cvProfile && (
+ {user && cvProfileLoadedFor === user.uid && (
+   selectedProposal && cvProfile?.userId === user.uid && !cvProfile.declinedApplicationProposals?.[selectedProposal.proposalId]
+     ? <CandidateApplicationProposal key={selectedProposal.proposalId} proposal={selectedProposal} user={user} />
+     : requestedProposalId && <p id="candidate-application-proposal" className="p-4 text-sm text-body">
+         {t('profile.cv.proposal.unavailable')}
+       </p>
+ )}
+
+ {user && (
+ <section className="space-y-3 border-b border-edge p-4 sm:p-6" aria-labelledby="profile-application-import-title">
+   <h3 id="profile-application-import-title" className="text-sm font-bold text-heading">{t('profile.cv.import.title')}</h3>
+   {!cvProfile?.profileDeletionPending && !cvProfile?.applicationImportAuthorization && (
+     <>
+       <p className="text-sm text-subtle">{t('profile.cv.import.description')}</p>
+       <button type="button" disabled={profileImportBusy} onClick={() => void runProfileImportAction('authorize')}
+         className="min-h-[44px] rounded-md border border-edge px-3 text-sm font-semibold text-body">
+         {t('profile.cv.import.authorize')}
+       </button>
+     </>
+   )}
+   {cvProfile?.savedCv && (
+     <>
+       <p className="text-sm text-body">{cvProfile.savedCv.fileName} · {t(cvProfile.savedCv.sourceType === 'candidate_profile' ? 'profile.cv.import.profileOrigin' : 'profile.cv.import.origin')}</p>
+       <div className="flex flex-wrap gap-2">
+         <button type="button" disabled={profileImportBusy || cvProfile.savedCv.deleting}
+           onClick={() => void runProfileImportAction('download')} className="min-h-[44px] rounded-md border border-edge px-3 text-sm">
+           {t('profile.cv.import.download')}
+         </button>
+         <button type="button" disabled={profileImportBusy}
+           onClick={() => void runProfileImportAction('delete')} className="min-h-[44px] rounded-md border border-edge px-3 text-sm">
+           {t('profile.cv.import.delete')}
+         </button>
+       </div>
+     </>
+   )}
+   <label className="block space-y-1 text-sm text-body">
+     <span>{t(cvProfile?.savedCv ? 'profile.cv.import.replaceFile' : 'profile.cv.import.addFile')}</span>
+     <input type="file" disabled={profileImportBusy || cvProfile?.profileDeletionPending} accept=".pdf,.doc,.docx"
+       className="block max-w-full rounded-md border border-edge p-2"
+       onChange={event => {
+         const file = event.currentTarget.files?.[0];
+         event.currentTarget.value = '';
+         if (file) void runProfileImportAction('replace', file);
+       }} />
+   </label>
+   {Object.entries(cvProfile?.confirmedProfileAnswers || {}).map(([key, record]) => (
+     <div key={key} className="text-sm text-body">
+       <p className="font-semibold">{record.question.question}</p>
+       <p>{Array.isArray(record.answer) ? record.answer.join(', ') : typeof record.answer === 'boolean'
+         ? t(record.answer ? 'profile.cv.import.yes' : 'profile.cv.import.no') : record.answer}</p>
+       <p className="text-xs text-subtle">{t(record.provenance.confirmedInProfile ? 'profile.cv.import.profileOrigin' : 'profile.cv.import.origin')} · {new Date(record.provenance.confirmedAt).toLocaleDateString(locale)}
+         {record.updateStatus === 'reconfirmation_required' && <> · {t('profile.cv.import.reconfirm')}</>}
+       </p>
+       {editingAnswer?.key === key ? (
+         <form className="flex flex-wrap items-center gap-2" onSubmit={event => {
+           event.preventDefault();
+           void runAnswerAction(key, 'edit');
+         }}>
+           <label className="min-w-0 grow">
+             <span className="sr-only">{record.question.question}</span>
+             {typeof record.answer === 'boolean' || record.question.type === 'choice' && record.question.options?.length
+               ? <select className="min-h-[44px] w-full rounded-md border border-edge bg-surface px-2" value={editingAnswer.value}
+                   onChange={event => setEditingAnswer({ key, value: event.target.value })}>
+                   {typeof record.answer === 'boolean' ? <>
+                     <option value="true">{t('profile.cv.import.yes')}</option>
+                     <option value="false">{t('profile.cv.import.no')}</option>
+                   </> : record.question.options?.map(option => <option key={option} value={option}>{option}</option>)}
+                 </select>
+               : <input className="min-h-[44px] w-full rounded-md border border-edge bg-surface px-2"
+                   type={record.question.type === 'date' ? 'date' : 'text'} value={editingAnswer.value} maxLength={1000} required
+                   onChange={event => setEditingAnswer({ key, value: event.target.value })} />}
+           </label>
+           <button type="submit" disabled={profileImportBusy} className="min-h-[44px] px-2">{t('profile.cv.import.answerConfirm')}</button>
+           <button type="button" disabled={profileImportBusy} className="min-h-[44px] px-2"
+             onClick={() => setEditingAnswer(null)}>{t('profile.cv.import.answerCancel')}</button>
+         </form>
+       ) : (
+         <div className="flex flex-wrap gap-2">
+           <button type="button" disabled={profileImportBusy} className="min-h-[44px] px-2"
+             onClick={() => setEditingAnswer({ key, value: Array.isArray(record.answer) ? record.answer.join(', ') : String(record.answer) })}>
+             {t('profile.cv.import.answerEdit')}
+           </button>
+           <button type="button" disabled={profileImportBusy} className="min-h-[44px] px-2"
+             onClick={() => void runAnswerAction(key, 'confirm')}>{t('profile.cv.import.answerConfirm')}</button>
+           <button type="button" disabled={profileImportBusy} className="min-h-[44px] px-2"
+             onClick={() => void runAnswerAction(key, 'delete')}>{t('profile.cv.import.answerDelete')}</button>
+         </div>
+       )}
+
+     </div>
+   ))}
+   {cvProfile?.applicationImportAuthorization && (
+     <button type="button" disabled={profileImportBusy}
+       onClick={() => void runProfileImportAction(cvProfile.proposalEmail?.enabled ? 'disableEmail' : 'enableEmail')}
+       className="min-h-[44px] rounded-md border border-edge px-3 text-sm font-semibold text-body">
+       {t(cvProfile.proposalEmail?.enabled ? 'profile.cv.proposal.emailDisable' : 'profile.cv.proposal.emailEnable')}
+     </button>
+   )}
+   {cvProfile && (!cvProfile.profileDeletedAt || cvProfile.profileDeletionPending) && (
+     <button type="button" disabled={profileImportBusy}
+       onClick={() => void runProfileImportAction('deleteProfile')}
+       className="min-h-[44px] rounded-md border border-edge px-3 text-sm font-semibold text-body">
+       {t('profile.cv.import.deleteProfile')}
+     </button>
+   )}
+   {profileImportError && <p role="alert" className="text-sm text-body">{t('profile.cv.import.error')}</p>}
+ </section>
+ )}
+
+ {cvProfile?.cvDocument && (
  <section className="border-b border-edge bg-info-subtle/40 p-4 sm:p-6" aria-labelledby="profile-cv-title">
    <div className="flex items-start gap-3">
      <div className="rounded-xl bg-surface p-2 text-info"><FileCheck size={18} aria-hidden="true" /></div>
@@ -1847,10 +1931,10 @@ const UserProfile: React.FC = () => {
              ? t('profile.cv.status.review')
              : t('profile.cv.status.ready')}
        </p>
-       {cvProfile.profile?.workPosition && <p className="mt-2 text-xs text-body"><span className="font-semibold">{t('profile.workPosition')}:</span> {cvProfile.profile.workPosition}</p>}
-       {cvProfile.profile?.skills?.length ? <p className="mt-1 text-xs leading-5 text-body"><span className="font-semibold">{t('profile.cv.skills')}:</span> {cvProfile.profile.skills.slice(0, 8).join(', ')}</p> : null}
-       {cvProfile.profile?.experienceSummary?.length ? <p className="mt-1 text-xs leading-5 text-body"><span className="font-semibold">{t('profile.cv.experience')}:</span> {cvProfile.profile.experienceSummary.slice(0, 2).join(' · ')}</p> : null}
-       {cvProfile.status !== 'processing' && !cvProfile.profile?.workPosition && !cvProfile.profile?.skills?.length && !cvProfile.profile?.experienceSummary?.length && <p className="mt-2 text-xs leading-5 text-subtle">{t('profile.cv.noData')}</p>}
+       {user && cvProfile.userId === user.uid && cvProfile.profile && (
+         <CandidateCvDataEditor record={cvProfile}
+           onChange={async () => { setCvProfile(await loadUserCvProfile(user.uid)); }} />
+       )}
      </div>
    </div>
  </section>

@@ -59,6 +59,7 @@ async function candidateAnswerLedgerPatch({ db, getDocument, profileSnapshot, cu
   if (!communicationLocale || communicationLocale !== ledger.communicationLocale) return null;
 
   const profile = profileSnapshot.data() || {};
+  if (profile.profileDeletedAt != null) return null;
   const update = planCandidateAnswerEvidence({
     questions: ledger.questions,
     changed: ledger.changed,
