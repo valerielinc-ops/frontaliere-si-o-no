@@ -1,29 +1,27 @@
 {
   "key": "citta-di-bellinzona",
   "label": "Bellinzona",
-  "generatedAt": "2026-12-06T21:11:50.409Z",
-  "total": 1,
+  "generatedAt": "2026-12-07T21:16:20.679Z",
+  "total": 2,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "newCount": 0,
+  "newCount": 1,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4207,
-  "avgDurationMs": 4207,
+  "durationMs": 4578,
+  "avgDurationMs": 4578,
   "durationHistory": [
-    4207
+    4578
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [
+  "newJobs": [
     {
-      "id": "citta-di-bellinzona-ricerca-di-pattugliatori-trici-presso-la-polizia-comunale-bellinzona",
-      "slug": "ricerca-di-pattugliatori-trici-presso-la-polizia-comunale-bellinzona",
+      "id": "citta-di-bellinzona-ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona-sport-bellinzona",
+      "slug": "ricerca-di-un-a-bagnino-a-presso-l-ente-autonomo-bellinzona-sport-bellinzona",
       "company": "Città di Bellinzona",
       "companyKey": "citta-di-bellinzona",
       "companyDomain": "bellinzona.ch",
-      "title": "Ricerca di pattugliatori/trici, presso la Polizia comunale",
+      "title": "Ricerca di un/a Bagnino/a, presso l'Ente autonomo Bellinzona Sport",
       "location": "Bellinzona",
       "canton": "TI",
       "addressLocality": "Bellinzona",
@@ -36,33 +34,34 @@
       "employmentType": "FULL_TIME",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-11-20",
-      "postedDate": "2026-11-20",
+      "datePosted": "2026-12-07",
+      "postedDate": "2026-12-07",
       "postingDateSource": "reported",
-      "url": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=6854e5d6-a43d-4166-b0cf-c8239799bdd0,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
-      "pdfUrl": "https://www.bellinzona.ch/Ricerca-di-pattugliatoritrici-presso-la-Polizia-comunale-916f0100",
-      "applyUrl": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=6854e5d6-a43d-4166-b0cf-c8239799bdd0,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
+      "url": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=d977eb76-6a2c-4871-85e0-12a34215abe2,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
+      "pdfUrl": "https://www.bellinzona.ch/Ricerca-di-una-Bagninoa-presso-l-Ente-autonomo-Bellinzona-Sport-9aea6c00",
+      "applyUrl": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=d977eb76-6a2c-4871-85e0-12a34215abe2,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Bellinzona Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-04T21:18:08.217Z",
-      "firstSeenAt": "2026-11-20T09:22:26.729Z",
+      "crawledAt": "2026-12-07T21:15:56.840Z",
+      "needsRetranslation": true,
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:18:08.217Z",
+      "validThrough": "2027-03-07T21:15:56.840Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 49500,
       "salaryMax": 75000,
       "salarySource": "estimated",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-05T21:29:07.022Z",
-      "_qualityScore": 99,
+      "firstSeenAt": "2026-12-07T21:15:56.840Z",
+      "_qualityScore": 78,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
-        "translation": 25,
+        "translation": 4,
         "completeness": 25
       }
     }
   ],
+  "updatedJobs": [],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "citta-di-bellinzona-governante-presso-l-ente-autonomo-bellinzonaanziani-bellinzona",
@@ -91,10 +90,10 @@
       "applyUrl": "https://bellinz.pi-asp.de/bewerber-web/?company=*-FIRMA-ID&tenant=&lang=IS#position,id=c63f2847-2a77-4dfd-95e3-79a55833ca60,jobportalid=7d51b858-e466-400d-8696-5e01d3b26140",
       "source": "Bellinzona Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-06T21:11:30.265Z",
+      "crawledAt": "2026-12-07T21:15:56.523Z",
       "firstSeenAt": "2026-11-20T09:22:26.526Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:11:30.265Z",
+      "validThrough": "2027-02-18T21:15:56.523Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -108,5 +107,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }
