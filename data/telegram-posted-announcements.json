@@ -82,6 +82,27 @@
       "copyAngleIntent": "both",
       "copyHook": "Mobilità oltreconfine: controlla l’informazione utile al tuo percorso.",
       "copyCta": "Leggi le indicazioni."
+    },
+    {
+      "id": "border-ranking:2026-11-30",
+      "ts": "2026-12-07T20:29:48.671Z",
+      "weekStart": "2026-11-30",
+      "weekEnd": "2026-12-06",
+      "socialReservationType": "border-digest",
+      "socialReservationId": "2026-11-30",
+      "telegramDeliveryId": "b31d6ab8-f238-4e7e-a290-fc431bc55f3f",
+      "telegramMessageId": 166,
+      "copyMode": "codex",
+      "copySlot": "border",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "tg-border-question",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Mobilità oltreconfine: quale passaggio vuoi verificare?",
+      "copyCta": "Approfondisci il tema della mobilità."
     }
   ]
 }
