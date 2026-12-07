@@ -88,9 +88,9 @@ function normalizedPublicUrl(value) {
 /**
  * Keep a URL-level detail-page signal independent from the live JSON-LD.
  * When a JobPosting disappears, the emitted HTML cannot be the classifier.
- * The live sitemap is the stronger signal; the conservative path fallback
- * keeps an unseen analytics candidate observable instead of silently dropping
- * a possible detail-page regression.
+ * A successfully read live sitemap is the ownership inventory. The
+ * conservative path fallback is reserved for an unavailable sitemap, because
+ * an unseen analytics candidate can be a retired job or historical alias.
  */
 export function isLikelyJobDetailUrl(pageUrl, sitemapSignals = null) {
   const normalized = normalizedPublicUrl(pageUrl);
@@ -105,13 +105,14 @@ export function isLikelyJobDetailUrl(pageUrl, sitemapSignals = null) {
     if (sitemapSignals.has(normalized)) {
       return sitemapSignals.get(normalized) === true;
     }
-    // A populated live jobs sitemap is the current ownership inventory. An
+    // A readable live jobs sitemap is the current ownership inventory. An
     // analytics URL that still has a detail-shaped route but is absent from
     // that inventory may be a retired job or historical alias; route shape
     // alone must not turn its intentional archive/bridge JSON-LD into a
-    // missing-active-JobPosting regression. Keep the conservative path signal
-    // only when the sitemap could not be read at all.
-    if (sitemapSignals.size > 0) return false;
+    // missing-active-JobPosting regression. A Map represents a successfully
+    // read sitemap, including a valid sitemap with no URL entries. Absence from
+    // that ownership inventory must not be replaced with a route-shape guess.
+    return false;
   }
 
   // Keep the conservative fallback aligned with the closed-loop sampler.
@@ -270,18 +271,33 @@ async function getLiveBuildMarker() {
  * share priority 0.6, but they do not carry a listing lastmod.
  */
 export function parseLiveJobSitemapSignals(xml) {
+  const document = String(xml ?? '').match(
+    /^\s*(?:<\?xml\b[^?]*\?>\s*)?<urlset\b[^>]*>([\s\S]*)<\/urlset\s*>\s*$/i,
+  );
+  if (!document) return null;
+
+  const content = document[1].replace(/<!--[\s\S]*?-->/g, '');
+  const entries = [...content.matchAll(/<url>([\s\S]*?)<\/url>/gi)];
+  if (content.replace(/<url>[\s\S]*?<\/url>/gi, '').trim()) return null;
+
   const signals = new Map();
-  for (const match of String(xml ?? '').matchAll(/<url>([\s\S]*?)<\/url>/gi)) {
+  for (const match of entries) {
     const entry = match[1];
-    const loc = entry.match(/<loc>\s*([^<]+?)\s*<\/loc>/i)?.[1];
+    const locMatches = [...entry.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)];
+    if (locMatches.length !== 1) return null;
+    const loc = locMatches[0][1];
     const normalized = normalizedPublicUrl(loc);
-    if (!normalized) continue;
+    if (!normalized) return null;
+    const parsedUrl = new URL(normalized);
+    if (parsedUrl.protocol !== 'https:' || parsedUrl.origin !== SITE_URL) return null;
     const priority = entry.match(/<priority>\s*([^<]+?)\s*<\/priority>/i)?.[1]?.trim();
     const hasLastmod = /<lastmod>\s*[^<]+?\s*<\/lastmod>/i.test(entry);
     // jobsSeoPagesPlugin emits active detail URLs at priority 0.6 with a
     // listing date; landing/search/company entries use other priorities or
     // omit lastmod. Both signals are required to avoid a landing false positive.
-    signals.set(normalized, hasLastmod && priority === '0.6');
+    const isActiveDetail = hasLastmod && priority === '0.6';
+    if (signals.has(normalized) && signals.get(normalized) !== isActiveDetail) return null;
+    signals.set(normalized, isActiveDetail);
   }
   return signals;
 }
@@ -293,10 +309,10 @@ async function getLiveJobSitemapSignals() {
       { headers: { 'user-agent': GOOGLEBOT_USER_AGENT, accept: 'application/xml,text/xml' } },
       SITEMAP_FETCH_TIMEOUT_MS,
     );
-    if (!response.ok) return new Map();
+    if (!response.ok) return null;
     return parseLiveJobSitemapSignals(await response.text());
   } catch {
-    return new Map();
+    return null;
   }
 }
 
@@ -316,7 +332,7 @@ async function inspectLivePage(pageUrl) {
 
 export function classifyLiveJobCandidate(pageUrl, live, sitemapSignals = null) {
   const detailPageSignal = isLikelyJobDetailUrl(pageUrl, sitemapSignals);
-  const sitemapAvailable = sitemapSignals instanceof Map && sitemapSignals.size > 0;
+  const sitemapAvailable = sitemapSignals instanceof Map;
   const authoritativeSitemapDetailSignal = hasAuthoritativeSitemapDetailSignal(
     pageUrl,
     sitemapSignals,
@@ -562,7 +578,7 @@ async function main() {
   }
 
   const sitemapSignals = await getLiveJobSitemapSignals();
-  if (sitemapSignals.size === 0) {
+  if (!(sitemapSignals instanceof Map)) {
     log('⚠️', 'Live jobs sitemap unavailable — using the conservative URL detail signal');
   }
 

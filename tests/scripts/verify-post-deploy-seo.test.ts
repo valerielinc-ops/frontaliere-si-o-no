@@ -69,7 +69,7 @@ describe('post-deploy SEO verification', () => {
 
     expect(live.noindex).toBe(true);
     expect(live.isJobOrphanNoindexBridge).toBe(true);
-    expect(classifyLiveJobCandidate(pageUrl, live, new Map())).toMatchObject({
+    expect(classifyLiveJobCandidate(pageUrl, live, null)).toMatchObject({
       detailPageSignal: true,
       shouldInspect: false,
       issue: null,
@@ -104,7 +104,7 @@ describe('post-deploy SEO verification', () => {
       itemListElement: [],
     })}`);
 
-    expect(classifyLiveJobCandidate(pageUrl, live, new Map())).toMatchObject({
+    expect(classifyLiveJobCandidate(pageUrl, live, null)).toMatchObject({
       detailPageSignal: true,
       shouldInspect: true,
       issue: 'missing-jobposting',
@@ -137,9 +137,9 @@ describe('post-deploy SEO verification', () => {
       '@type': 'BreadcrumbList',
       itemListElement: [],
     }));
-    const classification = classifyLiveJobCandidate(pageUrl, live, new Map());
+    const classification = classifyLiveJobCandidate(pageUrl, live, null);
 
-    expect(isLikelyJobDetailUrl(pageUrl, new Map())).toBe(true);
+    expect(isLikelyJobDetailUrl(pageUrl, null)).toBe(true);
     expect(classification).toMatchObject({
       detailPageSignal: true,
       shouldInspect: true,
@@ -153,7 +153,7 @@ describe('post-deploy SEO verification', () => {
     const classification = classifyLiveJobCandidate(
       pageUrl,
       { error: 'request timed out' },
-      new Map(),
+      null,
     );
 
     expect(classification).toMatchObject({
@@ -201,6 +201,40 @@ describe('post-deploy SEO verification', () => {
         skipped: true,
       });
     }
+  });
+
+  it('treats an empty readable jobs sitemap as an authoritative empty inventory', () => {
+    const pageUrl = 'https://frontaliereticino.ch/cerca-lavoro-ticino/job-slug/';
+    const live = inspectLiveJobPostingHtml(jsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [],
+    }));
+
+    const signals = parseLiveJobSitemapSignals('<urlset></urlset>');
+
+    expect(isLikelyJobDetailUrl(pageUrl, signals)).toBe(false);
+    expect(classifyLiveJobCandidate(pageUrl, live, signals)).toMatchObject({
+      detailPageSignal: false,
+      shouldInspect: false,
+      issue: null,
+      skipped: true,
+    });
+  });
+
+  it('keeps malformed or non-owned sitemap payloads unavailable', () => {
+    expect(parseLiveJobSitemapSignals('<html><urlset></urlset></html>')).toBeNull();
+    expect(parseLiveJobSitemapSignals(`
+      <urlset>
+        <url><loc>https://other.example/job/</loc><priority>0.6</priority><lastmod>2026-12-01</lastmod></url>
+      </urlset>
+    `)).toBeNull();
+    expect(parseLiveJobSitemapSignals(`
+      <urlset>
+        <url><loc>https://frontaliereticino.ch/cerca-lavoro-ticino/job/</loc><priority>0.6</priority><lastmod>2026-12-01</lastmod></url>
+        <url><loc>https://frontaliereticino.ch/cerca-lavoro-ticino/job/</loc><priority>0.5</priority></url>
+      </urlset>
+    `)).toBeNull();
   });
 
   it('does not let an authoritative sitemap signal promote known landing routes', () => {
@@ -300,7 +334,7 @@ describe('post-deploy SEO verification', () => {
       isJobPage: false,
       isListingPage: true,
       errors: [],
-    }, new Map())).toMatchObject({
+    }, null)).toMatchObject({
       detailPageSignal: true,
       shouldInspect: true,
       issue: 'missing-jobposting',
@@ -326,7 +360,7 @@ describe('post-deploy SEO verification', () => {
   it('preserves the detail signal when live HTML is unavailable', () => {
     const pageUrl = 'https://frontaliereticino.ch/cerca-lavoro-ticino/job-slug/';
 
-    expect(classifyLiveJobCandidate(pageUrl, { error: 'timeout' }, new Map())).toMatchObject({
+    expect(classifyLiveJobCandidate(pageUrl, { error: 'timeout' }, null)).toMatchObject({
       detailPageSignal: true,
       shouldInspect: true,
       issue: null,
