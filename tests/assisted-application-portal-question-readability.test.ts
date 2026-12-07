@@ -630,6 +630,8 @@ it('hands off an unreadable required field during the real pre-read before trans
 
 it('defers a SuccessFactors account gate to the automatic submit runner', async () => {
   const url = 'https://career5.successfactors.eu/career?company=bundesamtf&career_ns=job_application&career_job_req_id=20604&lang=de_DE';
+  const postingUrl = 'https://jobs.fictional-employer.test/job/application-manager/20604/';
+  const postingRouteProof = { via: 'successfactors', applyUrl: url, postingUrl };
   const snapshot = {
     url, buttons: [], links: [], captcha: false, passwordVisible: true, errors: [],
     text: 'Bewerbungskonto: Login',
@@ -647,7 +649,7 @@ it('defers a SuccessFactors account gate to the automatic submit runner', async 
   const codex = vi.fn(async () => ({ actions: [], missingRequired: [] }));
 
   const result = await readPortalRequirements({
-    channelType: 'successfactors', applyUrl: url, postingUrl: url, language: 'de', candidateLocale: 'it',
+    channelType: 'successfactors', applyUrl: url, postingUrl, postingRouteProof, language: 'de', candidateLocale: 'it',
     job: { title: 'Application Manager/-in', company: 'Swiss Armed Forces (VTG)' },
     candidate: { identity: {}, profile: {}, answers: {} }, codex, launch: async () => browser,
   });

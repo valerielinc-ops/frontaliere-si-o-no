@@ -963,7 +963,9 @@ describe('portal runner hardening (career-ops apply.md)', () => {
     // The external module's requisition id is not the public posting id. URL
     // shape alone is therefore deliberately not enough to bind the routes.
     expect(isVerifiedPostingEntry({ applyUrl: moduleUrl, postingUrl })).toBe(false);
-    expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl })).toBe(moduleUrl);
+    expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl })).toBe(postingUrl);
+    expect(portalEntryUrl({ applyUrl: moduleUrl })).toBe('');
+    expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl: moduleUrl })).toBe('');
     expect(isVerifiedPostingEntry({ applyUrl: moduleWithoutQuery, postingUrl, postingRouteProof: proof })).toBe(false);
     expect(portalEntryUrl({ applyUrl: moduleUrl, postingUrl, postingRouteProof: proof })).toBe(postingUrl);
     const normalizedModuleUrl = 'https://career5.successfactors.eu/career?career_ns=job_application&career_job_req_id=34525&company=helsana&login_ns=login';
@@ -995,6 +997,14 @@ describe('portal runner hardening (career-ops apply.md)', () => {
       postingRouteProof: proof,
     })).toBe(false);
   });
+
+  it.each(['/career', '/portalcareer?career_job_req_id=42', '/careers?company=Fixture'])(
+    'keeps the direct %s entry for a non-SuccessFactors host without a posting URL',
+    (route) => {
+      const applyUrl = `https://jobs.fictional-employer.test${route}`;
+      expect(portalEntryUrl({ applyUrl })).toBe(applyUrl);
+    },
+  );
 
   it('binds a legacy SuccessFactors module when career_ns is omitted', () => {
     const postingUrl = 'https://jobs.admin.example/job/Example-Role/123456/';
@@ -1058,6 +1068,9 @@ describe('portal runner hardening (career-ops apply.md)', () => {
 
     const sameIdentity = `${portalCareerUrl}?company=examplefed&career_ns=job_application&career_job_req_id=34525&login_ns=login`;
     expect(isVerifiedPostingEntry({ applyUrl: sameIdentity, postingUrl, postingRouteProof: proof })).toBe(true);
+    for (const selector of ['jobid=34526', 'JoB=34526', 'jobId=34525&JOBID=34526', 'JOB=34525']) {
+      expect(isPostingRouteBound({ pageUrl: `${sameIdentity}&${selector}`, postingUrl, postingRouteProof: proof })).toBe(false);
+    }
     expect(isVerifiedPostingEntry({
       applyUrl: `${portalCareerUrl}?company=examplefed&career_ns=job_application&career_job_req_id=34526`,
       postingUrl,
