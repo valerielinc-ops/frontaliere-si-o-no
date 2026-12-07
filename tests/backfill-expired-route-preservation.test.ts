@@ -212,6 +212,50 @@ describe('history backfill: served expired routes', () => {
     expect(routesOf(readArchive()).has('it:portiere-davos')).toBe(true);
   });
 
+  it('materializes compact historical route evidence with locale paths and canton ownership intact', () => {
+    const historical = record('tecnico-mendrisio', 14, {
+      id: 'coop-ticino-14',
+      titleByLocale: { it: 'Tecnico', en: 'Technician', de: 'Techniker', fr: 'Technicien' },
+      descriptionByLocale: { it: 'Descrizione storica', en: 'Historical description' },
+      canton: 'TI',
+      slugByLocale: {
+        it: 'tecnico-mendrisio',
+        en: 'technician-mendrisio',
+        de: 'techniker-mendrisio',
+        fr: 'technicien-mendrisio',
+      },
+      previousSlugs: ['tecnico-valle-maggia'],
+      previousSlugsByLocale: {
+        it: ['tecnico-chiasso'],
+        en: ['technician-chiasso'],
+        de: ['techniker-chiasso'],
+        fr: ['technicien-chiasso'],
+      },
+      previousSlugCantonByLocale: {
+        it: { 'tecnico-chiasso': 'TI' },
+        en: { 'technician-chiasso': 'TI' },
+        de: { 'techniker-chiasso': 'TI' },
+        fr: { 'technicien-chiasso': 'TI' },
+      },
+      expiredAt: daysAgo(60),
+    });
+    const expectedRoutes = routesOf([historical]);
+    // Keep the target at a non-zero row index so hydration must use its exact
+    // source row, not a slug-first fallback from the blob.
+    commit({ active: [], expired: [{ title: 'no route owner' }, historical] });
+    commit({ active: [unrelatedDrop()], expired: [] });
+
+    run();
+
+    const rows = readArchive();
+    expect(rows).toHaveLength(1);
+    expect(routesOf(rows)).toEqual(expectedRoutes);
+    expect(rows[0].previousSlugCantonByLocale).toEqual(historical.previousSlugCantonByLocale);
+    expect(rows[0].descriptionByLocale).toEqual(historical.descriptionByLocale);
+    expect(rows[0].titleByLocale).toEqual(historical.titleByLocale);
+    expect(rows[0]).not.toHaveProperty('__backfillHistoricalPayloadRef');
+  });
+
   it('merges an unserved historical slug into the record of the same posting', () => {
     commit({ active: [activeJob('acme-old-id', 'cuoco-locarno', 7, { slugByLocale: { it: 'cuoco-locarno', de: 'koch-locarno' } })] });
     commit({ active: [], expired: [record('chef-locarno', 7)] });

@@ -68,6 +68,34 @@ const EXPIRED_DIR = path.join(ROOT, 'data', 'jobs', 'expired', 'by-crawler');
 
 const DRY_RUN = process.env.DRY_RUN === '1';
 const MAX_COMMITS = process.env.MAX_COMMITS ? Number(process.env.MAX_COMMITS) : 0;
+const HISTORICAL_PAYLOAD_REF = '__backfillHistoricalPayloadRef';
+const HISTORICAL_ROUTE_FIELDS = [
+  'slugByLocale',
+  'previousSlugs',
+  'previousSlugsByLocale',
+  'previousSlugCantonByLocale',
+];
+const HISTORICAL_OVERLAY_FIELDS = [
+  'id',
+  'url',
+  'slug',
+  'expiredAt',
+  'sourceIdentity',
+  'sourceIdentityHistory',
+  'firstSeenAt',
+  'title',
+  'titleByLocale',
+  'company',
+  'companyKey',
+  'location',
+  'canton',
+  ...HISTORICAL_ROUTE_FIELDS,
+  'employerAttribution',
+  'companySlug',
+  'companyWebsite',
+  'companyDomain',
+  'companyLogoUrl',
+];
 
 const argv = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const envKeys = String(process.env.CRAWLER_KEYS || '')
@@ -103,6 +131,73 @@ function parseSlice(blob) {
   } catch {
     return null;
   }
+}
+
+/**
+ * Keep only the route/identity evidence needed during history reconciliation.
+ * Historical archive rows can own hundreds of old locale paths; retaining the
+ * parsed object graph for every owner duplicates those arrays/maps alongside
+ * the current archive. The full row is recoverable from its immutable Git
+ * blob and is materialized only if it survives the archive reconciliation.
+ */
+function compactHistoricalExpiredEntry(entry, payloadRef) {
+  const compact = {};
+  for (const field of HISTORICAL_OVERLAY_FIELDS) {
+    if (!HISTORICAL_ROUTE_FIELDS.includes(field)
+      && Object.prototype.hasOwnProperty.call(entry, field)
+      && entry[field] !== undefined) {
+      compact[field] = field === 'sourceIdentityHistory' && Array.isArray(entry[field])
+        ? entry[field].map((history) => ({ ...history }))
+        : entry[field];
+    }
+  }
+  compact.routeEvidence = JSON.stringify(Object.fromEntries(
+    HISTORICAL_ROUTE_FIELDS
+      .filter((field) => Object.prototype.hasOwnProperty.call(entry, field))
+      .map((field) => [field, entry[field]]),
+  ));
+  compact[HISTORICAL_PAYLOAD_REF] = payloadRef;
+  return compact;
+}
+
+function expandHistoricalExpiredEntry(compact) {
+  const { routeEvidence, ...entry } = compact;
+  if (routeEvidence) Object.assign(entry, JSON.parse(routeEvidence));
+  return entry;
+}
+
+function materializeHistoricalPayloads(entries, rootDir) {
+  const payloadsBySource = new Map();
+  for (const [index, entry] of entries.entries()) {
+    const payloadRef = entry?.[HISTORICAL_PAYLOAD_REF];
+    if (!payloadRef) continue;
+    const sourceKey = `${payloadRef.sha}\0${payloadRef.rel}`;
+    const source = payloadsBySource.get(sourceKey) || { payloadRef, entries: [] };
+    source.entries.push({ entry, index });
+    payloadsBySource.set(sourceKey, source);
+  }
+
+  for (const { payloadRef, entries: sourceEntries } of payloadsBySource.values()) {
+    const blob = git(['show', `${payloadRef.sha}:${payloadRef.rel}`], { quiet: true, cwd: rootDir });
+    const rows = readJobsFromSlice(blob);
+    for (const { entry, index } of sourceEntries) {
+      const ref = entry[HISTORICAL_PAYLOAD_REF];
+      const original = rows[ref.rowIndex];
+      if (!original || original.slug !== ref.slug || original.slug !== entry.slug) {
+        throw new Error(
+          `Unable to materialize historical expired row ${ref.rel}[${ref.rowIndex}] ${ref.slug}`,
+        );
+      }
+      const materialized = { ...original };
+      for (const field of HISTORICAL_OVERLAY_FIELDS) {
+        if (Object.prototype.hasOwnProperty.call(entry, field)) materialized[field] = entry[field];
+        else delete materialized[field];
+      }
+      delete materialized[HISTORICAL_PAYLOAD_REF];
+      entries[index] = materialized;
+    }
+  }
+  return entries;
 }
 
 function buildExpiredEntry(job) {
@@ -388,11 +483,18 @@ export function processSlice(sliceFile, {
         // The per-crawler archive (or this shard) did not exist at that commit.
       }
       if (expiredBlob == null) continue;
-      for (const entry of readJobsFromSlice(expiredBlob)) {
+      const historicalRows = readJobsFromSlice(expiredBlob);
+      for (let rowIndex = 0; rowIndex < historicalRows.length; rowIndex++) {
+        const entry = historicalRows[rowIndex];
         if (!entry?.slug) continue;
         const previous = historicalExpiredBySlug.get(entry.slug);
         if (!previous || compareExpiredAt(previous.expiredAt, entry.expiredAt) < 0) {
-          historicalExpiredBySlug.set(entry.slug, entry);
+          historicalExpiredBySlug.set(entry.slug, compactHistoricalExpiredEntry(entry, {
+            sha,
+            rel: expiredRel,
+            rowIndex,
+            slug: entry.slug,
+          }));
         }
       }
     }
@@ -416,8 +518,9 @@ export function processSlice(sliceFile, {
 
   // Every sighting is in before the first identity lookup. Archive rows count
   // too: a bounded history may know a departed posting only from them.
-  for (const row of [...existing, ...historicalExpiredBySlug.values()]) {
-    listingIdentities.addArchiveRow(row);
+  for (const row of existing) listingIdentities.addArchiveRow(row);
+  for (const compact of historicalExpiredBySlug.values()) {
+    listingIdentities.addArchiveRow(expandHistoricalExpiredEntry(compact));
   }
 
   // What the archive serves before this run: none of it may disappear below.
@@ -495,13 +598,15 @@ export function processSlice(sliceFile, {
   const historicalIdentityIndex = indexArchive();
   // Rows whose slug the archive still holds go first, so that their routes count
   // as served when the vanished slugs are examined.
-  const historicalEntries = [...historicalExpiredBySlug.values()].sort(newestFirst);
+  let historicalEntries = [...historicalExpiredBySlug.values()].sort(newestFirst);
   for (const entry of [
     ...historicalEntries.filter((candidate) => bySlug.has(candidate.slug)),
     ...historicalEntries.filter((candidate) => !bySlug.has(candidate.slug)),
   ]) {
-    if (recover(entry, historicalIdentityIndex)) recoveredFromHistory++;
+    if (recover(expandHistoricalExpiredEntry(entry), historicalIdentityIndex)) recoveredFromHistory++;
   }
+  historicalEntries = [];
+  historicalExpiredBySlug.clear();
 
   // Older archives predate sourceIdentity/firstSeenAt. Enrich them from the
   // complete Git history before merging newly recovered drops. This also
@@ -557,10 +662,10 @@ export function processSlice(sliceFile, {
   // Same slug-keyed dedup as the pipeline writers: `bySlug` keeps the CURRENT
   // slug, so two entries whose histories overlap on a locale route both
   // survive it. Collapse by route before writing.
-  const archived = collapseDuplicateRouteEntries(
+  const archived = materializeHistoricalPayloads(collapseDuplicateRouteEntries(
     [...bySlug.values()].sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt)),
     { source: 'backfill-expired-from-history' },
-  ).entries;
+  ).entries, rootDir);
   // Last boundary before the write: whatever step caused it, a route the
   // archive served on entry and nobody serves now would become a 404. Keep the
   // archive on disk untouched and say which routes were at stake.
