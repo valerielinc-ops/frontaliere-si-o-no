@@ -1,6 +1,8 @@
 name: SEO weekly editorial actions
 
 on:
+  schedule:
+    - cron: '17 8 * * 3'
   workflow_dispatch:
 
 permissions:
@@ -25,18 +27,11 @@ jobs:
           sparse-checkout: |
             /.github/
             /scripts/
-            /package.json
-            /package-lock.json
-            /.npmrc
-            /packages/articles/package.json
           sparse-checkout-cone-mode: false
 
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-
-      - name: Install locked tooling
-        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Collect finalized Search Console evidence
         id: evidence
@@ -53,6 +48,16 @@ jobs:
             jq -r '.decision.evaluations[] | "- \(.id): \(.reason // "eligible")"' "$report"
           } >> "$GITHUB_STEP_SUMMARY"
           jq -r '"potential=" + ((.decision.candidate != null or any(.decision.evaluations[]; .reason == "sources-unverified" or .reason == "link-gap-unconfirmed")) | tostring)' "$report" >> "$GITHUB_OUTPUT"
+
+      - name: Verify synthetic editorial diff and PR body
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/seo-editorial"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          node scripts/seo-weekly-editorial.mjs smoke "$dir" "$run_url"
+          node scripts/ci/pr-body-check-gate.mjs --body-file "$dir/smoke-pr-body.md"
+          echo 'Synthetic four-locale diff and PR body passed.' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check corpus availability
         id: corpus
@@ -166,17 +171,8 @@ jobs:
             echo 'Codex proposed no change.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          {
-            echo '## Implementato'
-            echo
-            git -C "$corpus" diff --name-only | while IFS= read -r path; do
-              printf -- '- Aggiornato %s per la pagina selezionata.\n' "$path"
-            done
-            printf '\nEvidenza GSC Italia Web e proposta nel [run del workflow](%s/%s/actions/runs/%s).\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
-            jq -r '.brief.sources[] | "- [Fonte istituzionale](\(.url))"' "$RUNNER_TEMP/seo-selection.json"
-            printf '\n## Non implementato (ancora)\n\nNessuno\n'
-            printf '\n## Test plan\n\n- [x] Diff limitato alla pagina selezionata nei quattro locali.\n'
-          } > "$dir/pr-body.md"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          node scripts/seo-weekly-editorial.mjs body "$corpus" "$RUNNER_TEMP/seo-selection.json" "$run_url" > "$dir/pr-body.md"
           node scripts/ci/pr-body-check-gate.mjs --body-file "$dir/pr-body.md"
           echo 'ready=true' >> "$GITHUB_OUTPUT"
 
