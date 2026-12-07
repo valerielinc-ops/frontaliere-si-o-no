@@ -1,7 +1,7 @@
 {
   "key": "arosa-lenzerheide",
   "label": "Arosa Lenzerheide",
-  "generatedAt": "2026-12-06T21:17:09.747Z",
+  "generatedAt": "2026-12-07T21:21:01.658Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 4561,
-  "avgDurationMs": 4561,
+  "durationMs": 3882,
+  "avgDurationMs": 3882,
   "durationHistory": [
-    4561
+    3882
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://app.reflinejobs.io/3316/0051/pub/36/index.html",
       "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:16:52.373Z",
+      "crawledAt": "2026-12-07T21:20:47.105Z",
       "addressLocality": "Lenzerheide",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:16:52.373Z",
+      "validThrough": "2027-02-03T21:20:47.105Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://app.reflinejobs.io/3316/0012/pub/37/index.html",
       "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:16:51.832Z",
+      "crawledAt": "2026-12-07T21:20:46.568Z",
       "addressLocality": "Lenzerheide",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:16:51.832Z",
+      "validThrough": "2027-02-24T21:20:46.568Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -120,5 +120,5 @@
       }
     }
   ],
-  "codeCommit": "c273f28e40bfc53fef4102c9e1c570dda7509110"
+  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
 }

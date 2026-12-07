@@ -1,5 +1,54 @@
 [
   {
+    "id": "zkb-60d76f6b358c",
+    "slug": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich",
+    "title": "Privileged Access Management (PAM) Engineer (DevOps) (w/m/d)",
+    "titleByLocale": {
+      "it": "Ingegnere Privileged Access Management (PAM) DevOps (m/f/d)",
+      "en": "Privileged Access Management (PAM) Engineer (DevOps) (all genders)",
+      "de": "Privileged Access Management (PAM) Engineer (DevOps) (w/m/d)",
+      "fr": "Ingénieur Privileged Access Management (PAM) DevOps (m/f/d)"
+    },
+    "company": "Zürcher Kantonalbank",
+    "companyKey": "zkb",
+    "location": "Zürich",
+    "canton": "ZH",
+    "addressLocality": "Zürich",
+    "descriptionByLocale": {
+      "it": "La banca vicina\n\nZürcher Kantonalbank è la seconda banca universale più grande e la più grande banca cantonale della Svizzera. Con solide radici regionali nell’area economica di Zurigo, da oltre 150 anni rappresentiamo stabilità, fiducia e impegno per la sostenibilità. Ci assumiamo le nostre responsabilità nei confronti dei clienti, dei collaboratori e della società, creando così un reale valore aggiunto per la regione.\n\nLa gestione delle identità e degli accessi di Zürcher Kantonalbank garantisce una gestione sicura ed efficiente delle identità e delle relative autorizzazioni. Un elemento centrale è la gestione degli accessi privilegiati, che protegge gli accessi privilegiati particolarmente sensibili.\n\nNel ruolo di PAM Engineer DevOps (m/f/d), contribuisci attivamente a plasmare il futuro della gestione aziendale delle identità e degli accessi. In un ambiente dinamico e orientato alla tecnologia, caratterizzato da un elevato livello di automazione, gestisci e sviluppi ulteriormente, insieme al team DevOps, la gestione degli accessi privilegiati di Zürcher Kantonalbank.\n\nLe tue mansioni\n\n- Gestione e sviluppo del nostro ambiente BeyondTrust (Password Safe, BeyondInsight) per proteggere gli accessi privilegiati in un panorama IT ibrido (on-premise, Azure, applicazioni SaaS)\n\n- Garanzia di un funzionamento stabile, sicuro e conforme alle normative della piattaforma PAM, inclusi il monitoraggio, l’ottimizzazione e la manutenzione dei sistemi e delle interfacce collegati (compresi gli host di jump/VDI PIAM su Nutanix)\n\n- Integrazione di nuovi sistemi e applicazioni nell’ambiente BeyondTrust, inclusi la configurazione, il collegamento, la modellazione dei ruoli e la definizione dei percorsi di accesso\n\n- Esecuzione di attività di monitoraggio, risoluzione dei problemi e gestione degli incidenti nell’ambito della gestione degli accessi privilegiati\n\n- Automazione di attività e processi ricorrenti relativi alla piattaforma PAM (ad es. provisioning, configurazione, reporting)\n\n- Stretta collaborazione con i team IAM, Entra-ID, servizi di directory (Active Directory, LDAP), VDI/Nutanix e rete per garantire una gestione degli accessi privilegiati completa e coerente\n\n- Supporto durante gli audit interni ed esterni, inclusa la preparazione di evidenze tecniche e della documentazione\n\nIl tuo profilo\n\n- Laurea in informatica (FH, Uni, ETH) o formazione o qualifica equivalente\n\n- Conoscenze approfondite delle moderne soluzioni PAM e dei relativi concetti IAM/PAM; esperienza con tecnologie PAM, idealmente BeyondTrust (Password Safe, BeyondInsight)\n\n- Ottima conoscenza di almeno un moderno linguaggio di programmazione (ad es. Java, C#, Python) e dello scripting PowerShell\n\n- Solida esperienza nell’utilizzo dell’API Auth0 per soluzioni di interfacciamento e integrazione nell’ambito dell’autenticazione e dell’autorizzazione\n\n- Esperienza pratica nella gestione, nello sviluppo e/o nell’integrazione di infrastrutture IT particolarmente sensibili in un ambiente regolamentato e con infrastrutture ibride (on-premise e cloud, idealmente Microsoft Azure), nonché con servizi di directory (Active Directory, LDAP; Entra ID costituisce un vantaggio)\n\n- Spiccata propensione all’automazione (ad es. pipeline CI/CD, Infrastructure-as-Code, scripting) e interesse a standardizzare e ottimizzare i processi manuali\n\n- Approccio al lavoro strutturato, affidabile e orientato alle soluzioni, spiccate capacità di pensiero analitico, ottime capacità comunicative in tedesco e inglese e piacere nel collaborare in team interdisciplinari",
+      "en": "The bank nearby\n\nZürcher Kantonalbank is the second-largest universal bank and the largest cantonal bank in Switzerland. With strong regional roots in the Zurich economic region, we have stood for stability, trust and sustainable practices for over 150 years. We take responsibility for our customers, employees and society, creating genuine value for the region.\n\nZürcher Kantonalbank's Identity and Access Management ensures the secure and efficient management of identities and their permissions. A key element is Privileged Access Management, which secures particularly sensitive privileged access.\n\nAs a PAM Engineer DevOps (m/f/d), you will actively shape the future of company-wide Identity and Access Management. In a dynamic, technology-driven environment with a high degree of automation, you will operate and further develop Zürcher Kantonalbank's Privileged Access Management together with the DevOps team.\n\nYour responsibilities\n\n- Operate and further develop our BeyondTrust environment (Password Safe, BeyondInsight) to secure privileged access in a hybrid IT landscape (on-premise, Azure, SaaS applications)\n\n- Ensure stable, secure and regulatory-compliant operation of the PAM platform, including monitoring, optimization and maintenance of connected systems and interfaces (including the PIAM‑jump hosts/VDIs on Nutanix)\n\n- Integrate new systems and applications into the BeyondTrust environment, including configuration, connection, role modeling and implementation of access paths\n\n- Perform monitoring, troubleshooting and incident handling in the context of Privileged Access Management\n\n- Automate recurring tasks and processes related to the PAM platform (e.g. provisioning, configuration, reporting)\n\n- Work closely with IAM, Entra ID, directory service (Active Directory, LDAP), VDI/Nutanix and network teams to ensure end-to-end Privileged Access Management\n\n- Support internal and external audits, including preparing technical evidence and documentation\n\nYour profile\n\n- Completed degree in computer science (university of applied sciences, university or ETH) or equivalent training or qualification\n\n- In-depth knowledge of modern PAM solutions and corresponding IAM/PAM concepts; experience with PAM technologies, ideally BeyondTrust (Password Safe, BeyondInsight)\n\n- Very good knowledge of at least one modern programming language (e.g., Java, C#, Python) as well as PowerShell scripting\n\n- Extensive experience using the Auth0 API for authentication and authorization interface and integration solutions\n\n- Practical experience operating, developing and/or integrating highly sensitive IT infrastructures in a regulated environment and with hybrid infrastructures (on-premises and cloud, ideally Microsoft Azure), as well as directory services (Active Directory, LDAP; Entra ID is an advantage)\n\n- Strong affinity for automation (e.g., CI/CD pipelines, Infrastructure as Code, scripting) and an interest in standardizing and optimizing manual processes\n\n- A structured, reliable and solution-oriented approach to work, strong analytical thinking skills, very good communication skills in German and English, and enjoyment of working with interdisciplinary teams",
+      "de": "Die nahe Bank\n\nDie Zürcher Kantonalbank ist die zweitgrösste Universalbank und die grösste Kantonalbank der Schweiz. Mit starker regionaler Verankerung im Wirtschaftsraum Zürich stehen wir seit über 150 Jahren für Stabilität, Vertrauen und nachhaltiges Handeln. Wir übernehmen Verantwortung für unsere Kundinnen und Kunden, Mitarbeitenden und die Gesellschaft und schaffen so echten Mehrwert für die Region.\n\nDas Identity und Access Management der Zürcher Kantonalbank stellt einen sicheren und effizienten Umgang mit Identitäten und ihren Berechtigungen sicher. Ein zentrales Element bildet das Privileged Access Management, das besonders schützenswerte privilegierte Zugriffe absichert.\n\nAls PAM Engineer DevOps (m/w/d) gestaltest du die Zukunft des firmenweiten Identity und Access Managements aktiv mit. In einem dynamischen, technologiegetriebenen Umfeld mit hoher Automatisierung betreibst und entwickelst du gemeinsam mit dem DevOps-Team das Privileged Access Management der Zürcher Kantonalbank weiter.\n\nDeine Aufgaben\n\n- Betrieb und Weiterentwicklung unserer BeyondTrust-Umgebung (Password Safe, BeyondInsight) zur Absicherung privilegierter Zugriffe in einer hybriden IT-Landschaft (On-premise, Azure, SaaS-Anwendungen)\n\n- Sicherstellung eines stabilen, sicheren und regulatorisch konformen Betriebs der PAM-Plattform, inklusive Überwachung, Optimierung und Pflege der angebundenen Systeme und Schnittstellen (einschliesslich der PIAM‑Jump‑Hosts/VDIs auf Nutanix)\n\n- Integration neuer Systeme und Anwendungen in die BeyondTrust-Umgebung, inklusive Konfiguration, Anbindung, Modellierung von Rollen sowie Umsetzung der Zugriffspfade\n\n- Durchführung von Monitoring, Troubleshooting und Incident-Handling im Kontext Privileged Access Management\n\n- Automatisierung wiederkehrender Aufgaben und Abläufe rund um die PAM-Plattform (z. B. Provisionierung, Konfiguration, Reporting)\n\n- Enge Zusammenarbeit mit IAM-, Entra-ID-, Verzeichnisdienst‑ (Active Directory, LDAP), VDI/Nutanix- und Netzwerk-Teams zur Sicherstellung eines durchgängigen Privileged Access Managements\n\n- Unterstützung bei internen und externen Audits, inklusive Aufbereitung technischer Nachweise und Dokumentation\n\nDein Profil\n\n- Abgeschlossenes Studium der Informatik (FH, Uni, ETH) oder eine vergleichbare Ausbildung beziehungsweise Qualifikation\n\n- Fundierte Kenntnisse moderner PAM-Lösungen und entsprechender IAM-/PAM-Konzepte; Erfahrung mit PAM-Technologien, idealerweise BeyondTrust (Password Safe, BeyondInsight)\n\n- Sehr gute Kenntnisse in mindestens einer modernen Programmiersprache (z. B. Java, C#, Python) sowie im PowerShell-Scripting\n\n- Fundierte Erfahrung im Einsatz der Auth0-API für Schnittstellen- und Integrationslösungen im Bereich Authentifizierung und Autorisierung\n\n- Praktische Erfahrung im Betrieb, in der Entwicklung und/oder Integration von besonders schützenswerten IT-Infrastrukturen in einem regulierten Umfeld und mit hybriden Infrastrukturen (On-premise und Cloud, idealerweise Microsoft Azure) sowie Verzeichnisdiensten (Active Directory, LDAP; Entra ID von Vorteil)\n\n- Ausgeprägte Affinität zu Automatisierung (z. B. CI/CD-Pipelines, Infrastructure-as-Code, Scripting) und Interesse daran, manuelle Abläufe zu standardisieren und zu optimieren\n\n- Strukturierte, zuverlässige und lösungsorientierte Arbeitsweise, ausgeprägtes analytisches Denkvermögen sowie sehr gute Kommunikationsfähigkeiten in Deutsch und Englisch und Freude an der Zusammenarbeit in interdisziplinären Teams",
+      "fr": "La banque proche\n\nZürcher Kantonalbank est la deuxième banque universelle et la plus grande banque cantonale de Suisse. Fortement ancrés dans la région économique de Zurich, nous sommes depuis plus de 150 ans synonymes de stabilité, de confiance et d’action durable. Nous assumons nos responsabilités envers nos clientes et clients, nos collaboratrices et collaborateurs ainsi que la société, et créons ainsi une réelle valeur ajoutée pour la région.\n\nLa gestion des identités et des accès de Zürcher Kantonalbank garantit une gestion sûre et efficace des identités et de leurs droits d’accès. La gestion des accès privilégiés constitue un élément central et sécurise les accès privilégiés particulièrement sensibles.\n\nEn tant qu’ingénieur PAM DevOps (h/f/d), vous contribuez activement à façonner l’avenir de la gestion des identités et des accès à l’échelle de l’entreprise. Dans un environnement dynamique, axé sur la technologie et fortement automatisé, vous exploitez et développez, avec l’équipe DevOps, la gestion des accès privilégiés de Zürcher Kantonalbank.\n\nVos tâches\n\n- Exploitation et développement continu de notre environnement BeyondTrust (Password Safe, BeyondInsight) afin de sécuriser les accès privilégiés dans un paysage informatique hybride (sur site, Azure, applications SaaS)\n\n- Garantie d’une exploitation stable, sécurisée et conforme aux exigences réglementaires de la plateforme PAM, y compris la surveillance, l’optimisation et la maintenance des systèmes et interfaces connectés (y compris les hôtes de rebond/VDI PIAM sur Nutanix)\n\n- Intégration de nouveaux systèmes et applications dans l’environnement BeyondTrust, y compris la configuration, le raccordement, la modélisation des rôles ainsi que la mise en œuvre des chemins d’accès\n\n- Réalisation de la surveillance, du dépannage et de la gestion des incidents dans le contexte de la gestion des accès privilégiés\n\n- Automatisation des tâches et processus récurrents autour de la plateforme PAM (par ex. provisionnement, configuration, rapports)\n\n- Collaboration étroite avec les équipes IAM, Entra-ID, des services d’annuaire (Active Directory, LDAP), VDI/Nutanix et réseau afin de garantir une gestion des accès privilégiés de bout en bout\n\n- Assistance lors des audits internes et externes, y compris la préparation des preuves techniques et la documentation\n\nVotre profil\n\n- Diplôme en informatique (HES, université, EPF) ou formation ou qualification équivalente\n\n- Solide connaissance des solutions PAM modernes et des concepts IAM-/PAM correspondants ; expérience des technologies PAM, idéalement BeyondTrust (Password Safe, BeyondInsight)\n\n- Très bonnes connaissances d’au moins un langage de programmation moderne (p. ex. Java, C#, Python) ainsi qu’en scripting PowerShell\n\n- Expérience approfondie de l’utilisation de l’API Auth0 pour des solutions d’interface et d’intégration dans les domaines de l’authentification et de l’autorisation\n\n- Expérience pratique dans l’exploitation, le développement et/ou l’intégration d’infrastructures informatiques particulièrement sensibles dans un environnement réglementé et avec des infrastructures hybrides (sur site et cloud, idéalement Microsoft Azure), ainsi que des services d’annuaire (Active Directory, LDAP ; Entra ID est un plus)\n\n- Forte affinité pour l’automatisation (p. ex. pipelines CI/CD, infrastructure as code, scripting) et intérêt pour la standardisation et l’optimisation des processus manuels\n\n- Méthode de travail structurée, fiable et orientée vers les solutions, esprit analytique développé, très bonnes compétences en communication en allemand et en anglais, et goût pour la collaboration au sein d’équipes interdisciplinaires"
+    },
+    "slugByLocale": {
+      "it": "privileged-access-management-pam-ingegnere-devops-w-m-d-zurcher-kantonalbank-zurich",
+      "en": "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich",
+      "de": "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich",
+      "fr": "privileged-access-management-pam-ingenieur-devops-w-m-d-zurcher-kantonalbank-zurich"
+    },
+    "sector": "Finanza / Banca",
+    "expiredAt": "2026-12-07T21:20:10.809Z",
+    "previousSlugs": [
+      "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich"
+      ],
+      "fr": [
+        "privileged-access-management-pam-engineer-devops-w-m-d-zkb-zurich"
+      ]
+    },
+    "postalCode": "8001",
+    "streetAddress": "Bahnhofstrasse 9",
+    "salaryMin": 79000,
+    "salaryMax": 134500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.zkb.ch/job/privileged-access-management-%28pam%29-engineer-%28devops%29-%28wmd%29/85-de_de",
+    "firstSeenAt": "2026-11-28T21:32:35.695Z"
+  },
+  {
     "id": "zkb-dd78cfe59f45",
     "slug": "responsabile-del-team-fiscale-zurcher-kantonalbank-zurich-15a84f62",
     "title": "Teamleiter(in) Steuern",
@@ -1213,6 +1262,7 @@
         "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich"
       ],
       "en": [
+        "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich-2ac13df5",
         "software-engineer-in-asset-management-m-w-d-zurcher-kantonalbank-zurich"
       ],
       "de": [
@@ -7773,16 +7823,14 @@
     "slugByLocale": {
       "it": "specialista-nelle-indagini-sui-pagamenti-zurcher-kantonalbank-zurich",
       "en": "payment-investigation-specialist-zurcher-kantonalbank-zurich",
-      "de": "spezialist-in-payment-investigation-zkb-zurich",
+      "de": "spezialist-in-payment-investigation-zkb-zurich-fab27034",
       "fr": "specialiste-en-investigation-des-paiements-zurcher-kantonalbank-zurich"
     },
     "sector": "Finanza / Banca",
     "expiredAt": "2026-10-16T21:17:46.476Z",
-    "previousSlugs": [
-      "spezialist-in-payment-investigation-zkb-zurich"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "spezialist-in-payment-investigation-zkb-zurich-fab27034",
         "spezialist-in-payment-investigation-zkb-zurich"
       ],
       "en": [
@@ -7790,6 +7838,9 @@
       ],
       "fr": [
         "spezialist-in-payment-investigation-zkb-zurich"
+      ],
+      "de": [
+        "spezialist-in-payment-investigation-zkb-zurich-fab27034"
       ]
     },
     "postalCode": "8001",
@@ -7802,15 +7853,21 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "spezialist-in-payment-investigation-zkb-zurich": "ZH"
+        "spezialist-in-payment-investigation-zkb-zurich-fab27034": "ZH"
       },
       "en": {
         "spezialist-in-payment-investigation-zkb-zurich": "ZH"
       },
       "fr": {
         "spezialist-in-payment-investigation-zkb-zurich": "ZH"
+      },
+      "de": {
+        "spezialist-in-payment-investigation-zkb-zurich-fab27034": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "spezialist-in-payment-investigation-zkb-zurich"
+    ]
   },
   {
     "slug": "devops-ingegnere-leidenschaftlicher-scrum-master-80-100-m-w-d-zurcher-kantonalbank-zurich",

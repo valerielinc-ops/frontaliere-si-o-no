@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nishcom",
-  "assembledAt": "2026-12-06T21:13:57.410Z",
-  "runId": "47701441389",
+  "assembledAt": "2026-12-07T21:16:34.097Z",
+  "runId": "47918535798",
   "jobs": [
     {
       "id": "nishcom-ac69438708d7",
@@ -34,7 +34,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2844123?language=de",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-06T21:13:51.695Z",
+      "crawledAt": "2026-12-07T21:16:29.209Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-13T21:13:51.695Z",
+      "validThrough": "2027-01-13T21:16:29.209Z",
       "validThroughSource": "last-observed-window"
     }
   ]
