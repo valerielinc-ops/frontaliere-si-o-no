@@ -1,0 +1,27 @@
+{
+  "companyKey": "flyingteachers-com",
+  "companyName": "Flying Teachers GmbH",
+  "companyHost": "flyingteachers.com",
+  "verifiedEmployerDomain": "flyingteachers.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.flyingteachers.com/it/azienda/carriera"
+  ],
+  "detailTemplate": "/it/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 17,
+  "sampleTitles": [
+    "Online oktatási megbízások képzett német- és angolnyelv-tanárok számára ONLINE Da concordare",
+    "Kursleiter Deutsch als Fremdsprache in Plau am See Plau am See Germany Da concordare",
+    "Nachhilfelehrpersonen für Mathematik und weitere Schulfächer gesucht – Zürich und Online Zürich Schweiz Da concordare",
+    "History Teacher – Cambridge IGCSE Exam Preparation – Online Lessons Zürich Schweiz Part-time",
+    "Enseignant·e de français langue étrangère (FLE) – Cantons de Zurich, de Lucerne et d’Argovie Zürich Schweiz Part-time"
+  ],
+  "canton": "SO",
+  "sourceLang": "it",
+  "learnedAt": "2026-12-07T16:46:16.543Z",
+  "candidateKey": "flying-teachers@zurich"
+}

@@ -1,0 +1,25 @@
+{
+  "companyKey": "meier-cie-ch",
+  "companyName": "Meier + Cie AG Schaffhausen",
+  "companyHost": "meier-cie.ch",
+  "verifiedEmployerDomain": "meier-cie.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://meier-cie.ch/stellen"
+  ],
+  "detailTemplate": "/stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "mehr erfahren",
+    "mehr erfahren",
+    "mehr erfahren"
+  ],
+  "canton": "SH",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-07T16:44:54.081Z",
+  "candidateKey": "meier-schaffhausen@schaffhausen"
+}

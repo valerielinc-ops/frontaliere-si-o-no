@@ -1,0 +1,27 @@
+{
+  "companyKey": "team-radiologie-ch-team-radiologie-ch",
+  "companyName": "Team Radiologie Plus (Kantonsspital Münsterlingen)",
+  "companyHost": "stgag.ch",
+  "verifiedEmployerDomain": "team-radiologie.ch",
+  "platform": "stgag.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.stgag.ch/jobs/?s=radiologie"
+  ],
+  "detailTemplate": "/karriere/*/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Kampagne Medikationssicherheit",
+    "Mitarbeitendenbefragung",
+    "Freiwilligendienst in der Spital Thurgau",
+    "Vielseitigkeit in der Pflege",
+    "Karriere- und Entwicklungsperspektiven"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-07T16:45:08.118Z",
+  "candidateKey": "team-radiologie-plus-kantonsspital-munsterlingen"
+}

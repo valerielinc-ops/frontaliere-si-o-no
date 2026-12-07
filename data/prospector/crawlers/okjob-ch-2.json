@@ -1,0 +1,27 @@
+{
+  "companyKey": "okjob-ch-2",
+  "companyName": "OK Job SA Bienne",
+  "companyHost": "okjob.ch",
+  "verifiedEmployerDomain": "okjob.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.okjob.ch/offres-demplois/"
+  ],
+  "detailTemplate": "/de/jobangebote/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 14,
+  "sampleTitles": [
+    "07.12.2026 / 43708 Bâle / Fixe Objektleiter/in Facility Management 100% (m/w/d) OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehme",
+    "07.12.2026 / 43695 Bâle / Fixe Leitung HR / Mitglied des Kaders 80-100% (m/w/d) OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehme",
+    "07.12.2026 / 43712 Bâle / Fixe Senior Mechanical Assembly Technician 100% (m/w/d) OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunterneh",
+    "07.12.2026 / 43717 Bâle / Fixe Dipl. Pflegefachperson HF Psychiatrie / Spitex 50 - 100 % OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsu",
+    "07.12.2026 / 43722 Bâle / Fixe Fachperson Betreuung EFZ (60-80%) OK JOB SA ist ein 2012 gegründetes Schweizer Personal- und Zeitarbeitsunternehmen. Zertifiziert"
+  ],
+  "canton": "SO",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-07T16:46:18.552Z",
+  "candidateKey": "ok-job-bienne@biel-bienne"
+}

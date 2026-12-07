@@ -1,0 +1,25 @@
+{
+  "companyKey": "icmbau-ch-icmbau-ch",
+  "companyName": "ICM Bau Basel AG",
+  "companyHost": "icmbau.ch",
+  "verifiedEmployerDomain": "icmbau.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.icmbau.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Innenausbau, Umbau, Renovation",
+    "mehr erfahren",
+    "mehr erfahren"
+  ],
+  "canton": "SO",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-07T16:45:46.192Z",
+  "candidateKey": "icm-bau-basel@basel"
+}

@@ -1,0 +1,27 @@
+{
+  "companyKey": "zengaffinen-ch",
+  "companyName": "Zengaffinen AG, Die grüne Kältetechnik",
+  "companyHost": "cool-clever.ch",
+  "verifiedEmployerDomain": "zengaffinen.ch",
+  "platform": "cool-clever.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://cool-clever.ch/it/?noredirect=it-CH"
+  ],
+  "detailTemplate": "/it/job/*/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 11,
+  "sampleTitles": [
+    "Descrizione della professione",
+    "Posti di tirocinio",
+    "Tirocinio orientativo",
+    "Descrizione della professione",
+    "Posti di tirocinio"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-07T16:45:02.881Z",
+  "candidateKey": "zengaffinen-die-grune-kaltetechnik@biessenhofen"
+}

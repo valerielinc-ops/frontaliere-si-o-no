@@ -1,0 +1,26 @@
+{
+  "companyKey": "timework-ch",
+  "companyName": "timework ag",
+  "companyHost": "timework.ch",
+  "verifiedEmployerDomain": "timework.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://timework.ch/"
+  ],
+  "detailTemplate": "/jobs/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 4,
+  "sampleTitles": [
+    "Zum Inserat",
+    "Zum Inserat",
+    "Zum Inserat",
+    "Zum Inserat"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-07T16:45:40.713Z",
+  "candidateKey": "timework@kreuzlingen"
+}

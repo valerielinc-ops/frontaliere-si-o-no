@@ -1,0 +1,27 @@
+{
+  "companyKey": "griesser-ag",
+  "companyName": "Griesser AG",
+  "companyHost": "recruitingapp-2690.umantis.com",
+  "verifiedEmployerDomain": "griesser.com",
+  "platform": "umantis.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://recruitingapp-2690.umantis.com/Jobs/All?searchLink=1&searchCurrentConnCompanyID=1&lang=ger&Reset=G"
+  ],
+  "detailTemplate": "/Vacancies/*/Description/1",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 10,
+  "sampleTitles": [
+    "Servicemonteur:in Storenbranche",
+    "Servicemonteur:in Storenbranche",
+    "Chefmonteur:in Storenbranche",
+    "Werkstudent:in Transformation befristet 1 Jahr – AI (all genders)",
+    "Servicemonteur:in (all genders)"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-07T16:45:04.540Z",
+  "candidateKey": "griesser@aadorf"
+}

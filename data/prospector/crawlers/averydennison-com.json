@@ -1,0 +1,24 @@
+{
+  "companyKey": "averydennison-com",
+  "companyName": "Avery Dennison Materials Europe GmbH",
+  "companyHost": "averydennison.com",
+  "verifiedEmployerDomain": "averydennison.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.averydennison.com/en/home/careers/search-jobs.html"
+  ],
+  "detailTemplate": "/en/home/careers/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Early career opportunities",
+    "${esc(job.name)} ${dateBadge(job)} ${metaItem(ICONS.pin, location)} ${metaItem(ICONS.folder, job.dept || \"General\")} ${workplaceMeta(job.wp)} Learn more and app"
+  ],
+  "canton": "TG",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-07T16:45:30.891Z",
+  "candidateKey": "avery-dennison-materials-europe@kreuzlingen"
+}

@@ -1,0 +1,23 @@
+{
+  "companyKey": "swissteda-ch-swissteda-ch",
+  "companyName": "Swissteda St. Gallen GmbH",
+  "companyHost": "swissteda.ch",
+  "verifiedEmployerDomain": "swissteda.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://swissteda.ch/jobs/staplerfahrer-w-m-d-100/"
+  ],
+  "detailTemplate": "/jobs/staplerfahrer-w-m-d-100/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Staplerfahrer/-in (w/m/d) 100%"
+  ],
+  "canton": "SO",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-07T16:45:48.234Z",
+  "candidateKey": "swissteda-st-gallen@st-gallen"
+}
