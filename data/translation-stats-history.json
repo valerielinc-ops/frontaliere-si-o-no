@@ -1,111 +1,5 @@
 [
   {
-    "timestamp": "2026-11-14T15:26:19.794Z",
-    "label": "before",
-    "total": 35713,
-    "needsRetranslation": 1987,
-    "suppressed": 77,
-    "incomplete": 2289,
-    "complete": 33424,
-    "slotsPresent": 33424,
-    "flaggedAmongSlotsPresent": 10,
-    "verifiedTranslated": 33414,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 35696,
-    "languageVerified": 34553,
-    "missingByLocale": {
-      "it": 108,
-      "en": 78,
-      "de": 8,
-      "fr": 77
-    },
-    "queueAge": {
-      "count": 1987,
-      "withTimestamp": 1987,
-      "oldestAgeDays": 215.2,
-      "p50AgeDays": 39.3,
-      "p90AgeDays": 133.2,
-      "buckets": {
-        "0-1d": 111,
-        "1-2d": 51,
-        "2-7d": 222,
-        "0-7d": 384,
-        "7-30d": 489,
-        "30-90d": 675,
-        "90-180d": 407,
-        "180d+": 32
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": null,
-    "genderFormRepair": {
-      "measured": false,
-      "status": "cohort-captured",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 500,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null
-    },
-    "publicationHold": {
-      "held": 146,
-      "byCrawler": {
-        "seco-jobroom": 146
-      }
-    },
-    "predicateVersion": "35abdd25af1d285b",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 715,
-      "complete": 662
-    },
-    "topPending": [
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 214
-      },
-      {
-        "company": "Sommet Education",
-        "pending": 207
-      },
-      {
-        "company": "VOLG",
-        "pending": 128
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 91
-      },
-      {
-        "company": "Medbase",
-        "pending": 91
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 90
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 71
-      },
-      {
-        "company": "PwC Switzerland",
-        "pending": 55
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 53
-      },
-      {
-        "company": "Stadt Zürich",
-        "pending": 37
-      }
-    ]
-  },
-  {
     "timestamp": "2026-11-14T17:43:58.453Z",
     "label": "after",
     "total": 35690,
@@ -28779,5 +28673,111 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-08T11:55:40.897Z",
+    "label": "before",
+    "total": 33859,
+    "needsRetranslation": 1894,
+    "suppressed": 89,
+    "incomplete": 1975,
+    "complete": 31884,
+    "slotsPresent": 31884,
+    "flaggedAmongSlotsPresent": 4,
+    "verifiedTranslated": 31880,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 33832,
+    "languageVerified": 32696,
+    "missingByLocale": {
+      "it": 216,
+      "en": 221,
+      "de": 13,
+      "fr": 208
+    },
+    "queueAge": {
+      "count": 1894,
+      "withTimestamp": 1894,
+      "oldestAgeDays": 239,
+      "p50AgeDays": 52.6,
+      "p90AgeDays": 157,
+      "buckets": {
+        "0-1d": 48,
+        "1-2d": 12,
+        "2-7d": 238,
+        "0-7d": 298,
+        "7-30d": 470,
+        "30-90d": 509,
+        "90-180d": 498,
+        "180d+": 119
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 406,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 114,
+      "byCrawler": {
+        "seco-jobroom": 114
+      }
+    },
+    "predicateVersion": "47e5e139a971c6dc",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 157,
+      "complete": 145
+    },
+    "topPending": [
+      {
+        "company": "LANDI Reba AG",
+        "pending": 180
+      },
+      {
+        "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
+        "pending": 162
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 99
+      },
+      {
+        "company": "Equans Switzerland",
+        "pending": 94
+      },
+      {
+        "company": "Medbase",
+        "pending": 88
+      },
+      {
+        "company": "Universitätsspital Zürich (USZ)",
+        "pending": 51
+      },
+      {
+        "company": "Genossenschaft Migros Luzern",
+        "pending": 46
+      },
+      {
+        "company": "PwC Switzerland",
+        "pending": 44
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 35
+      },
+      {
+        "company": "ZFV-Unternehmungen",
+        "pending": 34
+      }
+    ]
   }
 ]
