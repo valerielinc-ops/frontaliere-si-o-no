@@ -1,7 +1,7 @@
 {
   "key": "ducksch-anliker-ag",
   "label": "Ducksch Anliker AG",
-  "generatedAt": "2026-12-07T21:45:01.137Z",
+  "generatedAt": "2026-12-08T21:38:20.212Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,16 +35,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 63799,
-  "avgDurationMs": 63799,
+  "unchangedCount": 1,
+  "durationMs": 89928,
+  "avgDurationMs": 89928,
   "durationHistory": [
-    63799
+    89928
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "ducksch-anliker-ag-4d62e2ed1b83",
       "slug": "direttore-trice-lavori-wohnen-gewerbe-80-100-ducksch-anliker-ag-langenthal",
@@ -57,7 +59,7 @@
       "url": "https://my.jobalino.ch/job/881fecb7a37cf12a8aa25cf76172c984/ducksck-anliker-ag/bauleiter-in-wohnen-gewerbe",
       "source": "Ducksch Anliker AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:43:39.578Z",
+      "crawledAt": "2026-12-08T21:36:25.876Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -80,7 +82,7 @@
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:43:39.578Z",
+      "validThrough": "2027-01-07T21:36:25.876Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -91,7 +93,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
