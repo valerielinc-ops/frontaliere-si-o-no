@@ -1,15 +1,15 @@
 {
   "key": "lonza",
   "label": "Lonza",
-  "generatedAt": "2026-12-07T21:32:33.379Z",
+  "generatedAt": "2026-12-08T21:16:16.390Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
-  "lastFetchOutcome": "exhausted_retry",
+  "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "retryable-http-response",
+  "abortKind": "workday-rate-limit-cooldown",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef",
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6",
   "workdayRateLimit": {
     "tenant": "https://lonza.wd3.myworkdayjobs.com/wday/cxs/lonza/Lonza_Careers",
     "firstRateLimitedAt": "2026-11-27T21:28:01.637Z",
     "lastRateLimitedAt": "2026-12-07T21:32:33.391Z",
     "consecutiveRuns": 7,
     "nextAttemptAfter": "2026-12-08T21:32:33.391Z",
-    "outcome": "rate-limited"
+    "outcome": "rate-limited-cooldown"
   }
 }
