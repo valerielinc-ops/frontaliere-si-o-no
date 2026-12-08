@@ -1,8 +1,120 @@
 {
   "crawlerKey": "ferrovia-retica",
-  "assembledAt": "2026-12-07T21:21:52.194Z",
-  "runId": "47918746355",
+  "assembledAt": "2026-12-08T21:20:30.080Z",
+  "runId": "48161067716",
   "jobs": [
+    {
+      "title": "Automatiker/in/Elektroinstallateur/in (50-100%)",
+      "company": "Ferrovia Retica (RhB)",
+      "companyKey": "ferrovia-retica",
+      "url": "https://www.rhb.ch/it/job/automatiker-in-elektroinstallateur-in-50-100_2026-2309/",
+      "location": "Klosters",
+      "canton": "GR",
+      "country": "CH",
+      "postalCode": "7250",
+      "streetAddress": "Bahnhofstrasse 1, 7250 Klosters",
+      "employmentType": "PART_TIME",
+      "category": "engineering",
+      "description": "Hai un talento per l'elettricità e la tecnologia? Da noi ti occuperai della manutenzione e della riparazione di impianti elettrici e sistemi di controllo lungo la più bella rete ferroviaria della Svizzera.\n\nCosa puoi fare\n• Fachgerechte elektrotechnische Instandhaltung an Anhängefahrzeugen (allgemeine Installation, Steuerungstechnik, Hilfsbetriebe, Türen, Klimatisierung, Informationseinrichtungen, etc.)\n\n• Diagnose, Analyse und Behebung von Störungen\n\n• Zeitweise Mitarbeit (ca. 25%) bei der Instandhaltung der Autotransportzüge in der Werkstatt Selfranga/Klosters, welche auch mechanische Arbeiten beinhaltet\n Ecco perché sei la persona giusta\n• Elektrotechnische Grundausbildung (EFZ)\n\n• Lösungsorientierte, systematische, selbständige und pflichtbewusste Arbeitsweise\n\n• Ausgeprägte Macher-Mentalität und Teamfähigkeit\n\n• Bereitschaft auch mechanische Tätigkeiten durchzuführen\n\n• Bereitschaft die interne fahrdienstliche Ausbildung für die Zugsvorbereitung der Autotransportzüge zu absolvieren.\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB",
+      "descriptionByLocale": {
+        "de": "Hai un talento per l'elettricità e la tecnologia? Da noi ti occuperai della manutenzione e della riparazione di impianti elettrici e sistemi di controllo lungo la più bella rete ferroviaria della Svizzera.\n\nCosa puoi fare\n• Fachgerechte elektrotechnische Instandhaltung an Anhängefahrzeugen (allgemeine Installation, Steuerungstechnik, Hilfsbetriebe, Türen, Klimatisierung, Informationseinrichtungen, etc.)\n\n• Diagnose, Analyse und Behebung von Störungen\n\n• Zeitweise Mitarbeit (ca. 25%) bei der Instandhaltung der Autotransportzüge in der Werkstatt Selfranga/Klosters, welche auch mechanische Arbeiten beinhaltet\n Ecco perché sei la persona giusta\n• Elektrotechnische Grundausbildung (EFZ)\n\n• Lösungsorientierte, systematische, selbständige und pflichtbewusste Arbeitsweise\n\n• Ausgeprägte Macher-Mentalität und Teamfähigkeit\n\n• Bereitschaft auch mechanische Tätigkeiten durchzuführen\n\n• Bereitschaft die interne fahrdienstliche Ausbildung für die Zugsvorbereitung der Autotransportzüge zu absolvieren.\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB"
+      },
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
+      "source": "company-website",
+      "sourceLang": "de",
+      "slug": "automatiker-in-elektroinstallateur-in-50-100-ferrovia-retica-rhb-klosters",
+      "slugByLocale": {
+        "it": "automatiker-in-elektroinstallateur-in-50-100-ferrovia-retica-rhb-klosters",
+        "en": "automatiker-in-elektroinstallateur-in-50-100-ferrovia-retica-rhb-klosters",
+        "de": "automatiker-in-elektroinstallateur-in-50-100-ferrovia-retica-rhb-klosters",
+        "fr": "automatiker-in-elektroinstallateur-in-50-100-ferrovia-retica-rhb-klosters"
+      },
+      "titleByLocale": {
+        "de": "Automatiker/in/Elektroinstallateur/in (50-100%)"
+      },
+      "percentage": "50-100%",
+      "needsRetranslation": true,
+      "applyUrl": "https://www.rhb.ch/it/job/automatiker-in-elektroinstallateur-in-50-100_2026-2309/",
+      "addressLocality": "Klosters",
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-08T21:20:27.060Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 67000,
+      "salaryMax": 102000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "firstSeenAt": "2026-12-08T21:20:27.060Z"
+    },
+    {
+      "title": "Mechaniker/in Klotzbremsaufarbeitung (50-100%)",
+      "company": "Ferrovia Retica (RhB)",
+      "companyKey": "ferrovia-retica",
+      "url": "https://www.rhb.ch/it/job/mechaniker-in-klotzbremsaufarbeitung-50-100_2026-2308/",
+      "location": "Chur",
+      "canton": "GR",
+      "country": "CH",
+      "postalCode": "7000",
+      "streetAddress": "Bahnhofstrasse 25, 7001 Chur",
+      "employmentType": "PART_TIME",
+      "category": "engineering",
+      "description": "In questo ruolo di grande responsabilità, ti occuperai di garantire la disponibilità della nostra infrastruttura in una delle regioni più suggestive della Svizzera. Sarai direttamente responsabile del funzionamento senza interruzioni dei nostri sistemi di sicurezza ferroviaria.\n\nCosa puoi fare\n• Reparieren und revidieren von Klotzbremseinheiten aus Lokomotiven und Triebzügen\n\n• Mithilfe beim revidieren von diversen Komponenten, wie Vakuumbremszylinder, Puffer und Schraubenkupplungen\n\n• Prüfung und Kontrolle der aufgearbeiteten Komponenten auf ihre Funktionsfähigkeit\n\n• Mitwirkung beim Aufbau von Revisionsstandards bei Komponenten aus der neuen Fahrzeugflotte\n Ecco perché sei la persona giusta\n• Abgeschlossene mechanische Ausbildung (Polymechaniker/in Instandhaltung,Landmaschinenmechaniker/in oder ähnliche Ausbildung)\n\n• Technisches Verständnis und exakte, zuverlässige Arbeitsweise\n\n• Flexible und eigenständige Persönlichkeit\n\n• Belastbar und teamorientiert\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\n Ulteriori informazioni Eine vielseitige Tätigkeit mit Fokus auf die Klotzbremseinheiten. Die Möglichkeit und den Wunsch, sich situativ auch in anderen Schwerpunkten der Aufarbeitung und Reparatur in der Mechanik einzuarbeiten.",
+      "descriptionByLocale": {
+        "de": "In questo ruolo di grande responsabilità, ti occuperai di garantire la disponibilità della nostra infrastruttura in una delle regioni più suggestive della Svizzera. Sarai direttamente responsabile del funzionamento senza interruzioni dei nostri sistemi di sicurezza ferroviaria.\n\nCosa puoi fare\n• Reparieren und revidieren von Klotzbremseinheiten aus Lokomotiven und Triebzügen\n\n• Mithilfe beim revidieren von diversen Komponenten, wie Vakuumbremszylinder, Puffer und Schraubenkupplungen\n\n• Prüfung und Kontrolle der aufgearbeiteten Komponenten auf ihre Funktionsfähigkeit\n\n• Mitwirkung beim Aufbau von Revisionsstandards bei Komponenten aus der neuen Fahrzeugflotte\n Ecco perché sei la persona giusta\n• Abgeschlossene mechanische Ausbildung (Polymechaniker/in Instandhaltung,Landmaschinenmechaniker/in oder ähnliche Ausbildung)\n\n• Technisches Verständnis und exakte, zuverlässige Arbeitsweise\n\n• Flexible und eigenständige Persönlichkeit\n\n• Belastbar und teamorientiert\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\n Ulteriori informazioni Eine vielseitige Tätigkeit mit Fokus auf die Klotzbremseinheiten. Die Möglichkeit und den Wunsch, sich situativ auch in anderen Schwerpunkten der Aufarbeitung und Reparatur in der Mechanik einzuarbeiten."
+      },
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
+      "source": "company-website",
+      "sourceLang": "de",
+      "slug": "mechaniker-in-klotzbremsaufarbeitung-50-100-ferrovia-retica-rhb-chur",
+      "slugByLocale": {
+        "it": "mechaniker-in-klotzbremsaufarbeitung-50-100-ferrovia-retica-rhb-chur",
+        "en": "mechaniker-in-klotzbremsaufarbeitung-50-100-ferrovia-retica-rhb-chur",
+        "de": "mechaniker-in-klotzbremsaufarbeitung-50-100-ferrovia-retica-rhb-chur",
+        "fr": "mechaniker-in-klotzbremsaufarbeitung-50-100-ferrovia-retica-rhb-chur"
+      },
+      "titleByLocale": {
+        "de": "Mechaniker/in Klotzbremsaufarbeitung (50-100%)"
+      },
+      "percentage": "50-100%",
+      "needsRetranslation": true,
+      "applyUrl": "https://www.rhb.ch/it/job/mechaniker-in-klotzbremsaufarbeitung-50-100_2026-2308/",
+      "addressLocality": "Chur",
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-08T21:20:27.060Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 67000,
+      "salaryMax": 102000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "firstSeenAt": "2026-12-08T21:20:27.060Z"
+    },
     {
       "title": "Chef Coach Junior Station Thusis",
       "company": "Ferrovia Retica (RhB)",
@@ -17,15 +129,15 @@
       "category": "technology",
       "description": "Cosa puoi fare\n• Fachliche Führung der Coaches und Lernenden an der Junior Station\n\n• Betreuung, Unterstützung und Ausbildung der Detailhandelsfachleute (Lernende login Berufsbildung) am Schalter, Telefon, E-Mail\n\n• Individuelle, persönliche und kompetente Beratung der Kundinnen und Kunden an allen Touchpoints und über sämtliche Kanäle entlang der gesamten Mobilitätskette (inkl. online/mobile und Service Après Vente)\n\n• Beratung und Verkauf öV-Dienstleistungen (regional, national und international) und Drittgeschäfte\n Ecco perché sei la persona giusta\n• Abgeschlossene Grundausbildung im kaufmännischen Bereich oder im Detailhandel (mit Vorteil im öffentlichen Verkehr oder im Tourismus)\n\n• Erfahrung in der Betreuung und Zusammenarbeit mit Lernenden\n\n• Sehr gute mündliche und schriftliche Deutschkenntnisse, sowie gute mündliche Kenntnisse einer 2. Landessprache und Englisch (beide Niveau B1)\n\n• Geographiekenntnisse (Schweiz/Europa) sowie gute EDV-Kenntnisse insbesondere im Bereich der Vertriebssysteme (Applikationen und Kanäle)\n\n• Berufsbildner-Kurs von Vorteil\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\n Ulteriori informazioni Arbeitsbeginn ist der 1. März 2027 oder nach Vereinbarung.",
       "descriptionByLocale": {
-        "de": "Cosa puoi fare\n• Fachliche Führung der Coaches und Lernenden an der Junior Station\n\n• Betreuung, Unterstützung und Ausbildung der Detailhandelsfachleute (Lernende login Berufsbildung) am Schalter, Telefon, E-Mail\n\n• Individuelle, persönliche und kompetente Beratung der Kundinnen und Kunden an allen Touchpoints und über sämtliche Kanäle entlang der gesamten Mobilitätskette (inkl. online/mobile und Service Après Vente)\n\n• Beratung und Verkauf öV-Dienstleistungen (regional, national und international) und Drittgeschäfte\n Ecco perché sei la persona giusta\n• Abgeschlossene Grundausbildung im kaufmännischen Bereich oder im Detailhandel (mit Vorteil im öffentlichen Verkehr oder im Tourismus)\n\n• Erfahrung in der Betreuung und Zusammenarbeit mit Lernenden\n\n• Sehr gute mündliche und schriftliche Deutschkenntnisse, sowie gute mündliche Kenntnisse einer 2. Landessprache und Englisch (beide Niveau B1)\n\n• Geographiekenntnisse (Schweiz/Europa) sowie gute EDV-Kenntnisse insbesondere im Bereich der Vertriebssysteme (Applikationen und Kanäle)\n\n• Berufsbildner-Kurs von Vorteil\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\n Ulteriori informazioni Arbeitsbeginn ist der 1. März 2027 oder nach Vereinbarung.",
-        "it": "Cosa puoi fare\n• Guida professionale di allenatori e discenti alla Stazione Junior\n\n• Sostegno, sostegno e formazione dei professionisti del retail (formazione professionale di login) al banco, al telefono, all'e-mail\n\n• Consulenza individuale, personale e competente per i clienti a tutti i punti di contatto e attraverso tutti i canali lungo tutta la catena di mobilità (compreso online/mobile e servizio Après Vente)\n\n• Consulenza e vendita di servizi di trasporto pubblico (regionale, nazionale e internazionale) e di servizi terzi\n Ecco perché sei la persona giusta\n• Completata la formazione di base nel settore commerciale o nel commercio al dettaglio (avantaggio nei trasporti pubblici o nel turismo)\n\n• Esperienza nella cura e nella collaborazione con gli studenti\n\n• Ottima conoscenza orale e scritta del tedesco, nonché buona conoscenza orale di una seconda lingua nazionale e inglese (entrambi livello B1)\n\n• Conoscenza della geografia (Svizzera/Europa) e buona conoscenza dell'IT, soprattutto nel settore dei sistemi di distribuzione (applicazioni e canali)\n\n• Corso di formazione professionale utile\n Cosa ti aspetta\n• 2. Abbonamento generale di classe\n\n• Biglietti e sconti gratuiti su viaggi ferroviari all'estero\n\n• Telefono e abbonamento a pagamento per affari e uso privato\n\n• Modelli part-time flessibili\n\n• Prestazioni sociali attraenti e fondo pensione con benefici molto buoni\n\n• Ulteriori acquisti di vacanze\n\n• Possibilità di formazione interna ed esterna con sostegno finanziario di RhB\n Ulteriori informazioni Inizio del lavoro è 1. Marzo 2027 o per accordo.",
-        "en": "Cosa puoi fare\n• Professional guidance of coaches and learners at the Junior Station\n\n• Support, support and training of retail professionals (learning login vocational training) at the counter, telephone, e-mail\n\n• Individual, personal and competent advice for customers at all touchpoints and via all channels along the entire mobility chain (including online/mobile and service Après Vente)\n\n• Advising and selling public transport services (regional, national and international) and third-party services\n Ecco perché sei la persona giusta’\n• Completed basic training in the commercial sector or in the retail trade (advantageously in public transport or tourism)\n\n• Experience in care and cooperation with learners\n\n• Very good oral and written knowledge of German, as well as good oral knowledge of a 2nd national language and English (both level B1)\n\n• Geography knowledge (Switzerland/Europe) as well as good IT knowledge, especially in the area of distribution systems (applications and channels)\n\n• Vocational training course beneficial\n Cosa ti offriamo’\n• 2. Class General Subscription\n\n• Free tickets and discounts on rail travel abroad\n\n• Paid mobile phone and subscription for business and private use\n\n• Flexible part-time models\n\n• Attractive social benefits and pension fund with very good benefits\n\n• Additional purchase of holidays\n\n• Possibility for internal and external training with financial support from RhB\n Ulteriori informazioni Start of work is 1. March 2027 or by arrangement.",
-        "fr": "Tarif Cosa puoi\n• Orientation professionnelle des entraîneurs et des apprenants à la gare junior\n\n• Soutien, soutien et formation des professionnels du commerce de détail (apprentissage de la formation professionnelle de connexion) au comptoir, téléphone, courrier électronique\n\n• Conseils individuels, personnels et compétents pour les clients à tous les points de contact et via tous les canaux tout au long de la chaîne de mobilité (y compris en ligne/mobile et service Après Vente)\n\n• Conseil et vente de services de transports publics (régionaux, nationaux et internationaux) et de services tiers\n Ecco perché sei la persona giusta\n• Formation de base dans le secteur commercial ou dans le commerce de détail (avantage dans les transports publics ou le tourisme)\n\n• Expérience en soins et coopération avec les apprenants\n\n• Très bonne connaissance orale et écrite de l'allemand, ainsi que bonne connaissance orale d'une deuxième langue nationale et de l'anglais (tous deux niveau B1)\n\n• Connaissances géographiques (Suisse/Europe) ainsi que bonnes connaissances en informatique, en particulier dans le domaine des systèmes de distribution (applications et canaux)\n\n• Formation professionnelle bénéfique\n Cosa ti offriamo\n• 2. Abonnement général\n\n• Billets gratuits et rabais sur les voyages ferroviaires à l'étranger\n\n• Téléphone mobile payant et abonnement pour les entreprises et les particuliers\n\n• Modèles flexibles à temps partiel\n\n• Prestations sociales attractives et fonds de pension avec de très bonnes prestations\n\n• Achat supplémentaire de vacances\n\n• Possibilité de formation interne et externe avec le soutien financier de RHB\n Ulteriori informazioni Le début du travail est 1. Mars 2027 ou par arrangement."
+        "it": "Cosa puoi fare\n• Guida professionale di allenatori e discenti alla Stazione Junior\n\n• Sostegno, sostegno e formazione dei professionisti del retail (formazione professionale di login) al banco, al telefono, all'e-mail\n\n• Consulenza individuale, personale e competente per i clienti a tutti i punti di contatto e attraverso tutti i canali lungo tutta la catena di mobilità (compreso online/mobile e servizio Après Vente)\n\n• Consulenza e vendita di servizi di trasporto pubblico (regionale, nazionale e internazionale) e di servizi terzi\nEcco perché sei la persona giusta\n• Completata la formazione di base nel settore commerciale o nel commercio al dettaglio (avantaggio nei trasporti pubblici o nel turismo)\n\n• Esperienza nella cura e nella collaborazione con gli studenti\n\n• Ottima conoscenza orale e scritta del tedesco, nonché buona conoscenza orale di una seconda lingua nazionale e inglese (entrambi livello B1)\n\n• Conoscenza della geografia (Svizzera/Europa) e buona conoscenza dell'IT, soprattutto nel settore dei sistemi di distribuzione (applicazioni e canali)\n\n• Corso di formazione professionale utile\nCosa ti aspetta\n• 2. Abbonamento generale di classe\n\n• Biglietti e sconti gratuiti su viaggi ferroviari all'estero\n\n• Telefono e abbonamento a pagamento per affari e uso privato\n\n• Modelli part-time flessibili\n\n• Prestazioni sociali attraenti e fondo pensione con benefici molto buoni\n\n• Ulteriori acquisti di vacanze\n\n• Possibilità di formazione interna ed esterna con sostegno finanziario di RhB\nUlteriori informazioni Inizio del lavoro è 1. Marzo 2027 o per accordo.",
+        "en": "Cosa puoi fare\n• Professional guidance of coaches and learners at the Junior Station\n\n• Support, support and training of retail professionals (learning login vocational training) at the counter, telephone, e-mail\n\n• Individual, personal and competent advice for customers at all touchpoints and via all channels along the entire mobility chain (including online/mobile and service Après Vente)\n\n• Advising and selling public transport services (regional, national and international) and third-party services\nEcco perché sei la persona giusta’\n• Completed basic training in the commercial sector or in the retail trade (advantageously in public transport or tourism)\n\n• Experience in care and cooperation with learners\n\n• Very good oral and written knowledge of German, as well as good oral knowledge of a 2nd national language and English (both level B1)\n\n• Geography knowledge (Switzerland/Europe) as well as good IT knowledge, especially in the area of distribution systems (applications and channels)\n\n• Vocational training course beneficial\nCosa ti offriamo’\n• 2. Class General Subscription\n\n• Free tickets and discounts on rail travel abroad\n\n• Paid mobile phone and subscription for business and private use\n\n• Flexible part-time models\n\n• Attractive social benefits and pension fund with very good benefits\n\n• Additional purchase of holidays\n\n• Possibility for internal and external training with financial support from RhB\nUlteriori informazioni Start of work is 1. March 2027 or by arrangement.",
+        "de": "Cosa puoi fare\n• Fachliche Führung der Coaches und Lernenden an der Junior Station\n\n• Betreuung, Unterstützung und Ausbildung der Detailhandelsfachleute (Lernende login Berufsbildung) am Schalter, Telefon, E-Mail\n\n• Individuelle, persönliche und kompetente Beratung der Kundinnen und Kunden an allen Touchpoints und über sämtliche Kanäle entlang der gesamten Mobilitätskette (inkl. online/mobile und Service Après Vente)\n\n• Beratung und Verkauf öV-Dienstleistungen (regional, national und international) und Drittgeschäfte\nEcco perché sei la persona giusta\n• Abgeschlossene Grundausbildung im kaufmännischen Bereich oder im Detailhandel (mit Vorteil im öffentlichen Verkehr oder im Tourismus)\n\n• Erfahrung in der Betreuung und Zusammenarbeit mit Lernenden\n\n• Sehr gute mündliche und schriftliche Deutschkenntnisse, sowie gute mündliche Kenntnisse einer 2. Landessprache und Englisch (beide Niveau B1)\n\n• Geographiekenntnisse (Schweiz/Europa) sowie gute EDV-Kenntnisse insbesondere im Bereich der Vertriebssysteme (Applikationen und Kanäle)\n\n• Berufsbildner-Kurs von Vorteil\nCosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\nUlteriori informazioni Arbeitsbeginn ist der 1. März 2027 oder nach Vereinbarung.",
+        "fr": "Tarif Cosa puoi\n• Orientation professionnelle des entraîneurs et des apprenants à la gare junior\n\n• Soutien, soutien et formation des professionnels du commerce de détail (apprentissage de la formation professionnelle de connexion) au comptoir, téléphone, courrier électronique\n\n• Conseils individuels, personnels et compétents pour les clients à tous les points de contact et via tous les canaux tout au long de la chaîne de mobilité (y compris en ligne/mobile et service Après Vente)\n\n• Conseil et vente de services de transports publics (régionaux, nationaux et internationaux) et de services tiers\nEcco perché sei la persona giusta\n• Formation de base dans le secteur commercial ou dans le commerce de détail (avantage dans les transports publics ou le tourisme)\n\n• Expérience en soins et coopération avec les apprenants\n\n• Très bonne connaissance orale et écrite de l'allemand, ainsi que bonne connaissance orale d'une deuxième langue nationale et de l'anglais (tous deux niveau B1)\n\n• Connaissances géographiques (Suisse/Europe) ainsi que bonnes connaissances en informatique, en particulier dans le domaine des systèmes de distribution (applications et canaux)\n\n• Formation professionnelle bénéfique\nCosa ti offriamo\n• 2. Abonnement général\n\n• Billets gratuits et rabais sur les voyages ferroviaires à l'étranger\n\n• Téléphone mobile payant et abonnement pour les entreprises et les particuliers\n\n• Modèles flexibles à temps partiel\n\n• Prestations sociales attractives et fonds de pension avec de très bonnes prestations\n\n• Achat supplémentaire de vacances\n\n• Possibilité de formation interne et externe avec le soutien financier de RHB\nUlteriori informazioni Le début du travail est 1. Mars 2027 ou par arrangement."
       },
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "chef-coach-junior-station-thusis-ferrovia-retica-rhb-thusis",
@@ -36,8 +148,8 @@
         "fr": "chef-coach-junior-station-thusis-ferrovia-retica-rhb-thusis"
       },
       "titleByLocale": {
-        "de": "Chef Coach Junior Station Thusis",
         "it": "Chef Coach Stazione Junior",
+        "de": "Chef Coach Junior Station Thusis",
         "fr": "Chef Entraîneur Junior Station Ainsi"
       },
       "percentage": "",
@@ -46,7 +158,7 @@
       "addressLocality": "Thusis",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:21:48.667Z",
+      "validThrough": "2027-03-08T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 54000,
       "salaryMax": 91500,
@@ -86,14 +198,14 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "collaboratore-trice-di-manovra-50-100-ferrovia-retica-rhb-chur",
       "slugByLocale": {
         "it": "collaboratore-trice-di-manovra-50-100-ferrovia-retica-rhb-chur",
         "en": "ranger-staff-member-50-100-ferrovia-retica-rhb-chur",
-        "de": "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur-fbijuv",
+        "de": "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur",
         "fr": "fonctionnaires-des-rangers-50-100-ferrovia-retica-rhb-chur"
       },
       "titleByLocale": {
@@ -114,7 +226,7 @@
         ],
         "de": [
           "rangier-cross-in-5-100-ferrovia-retica-rhb-chur",
-          "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur"
+          "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur-fbijuv"
         ],
         "it": [
           "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur-5dfd9c26f7",
@@ -128,13 +240,14 @@
         "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur-5dfd9c26f7",
         "rangers-50-100-ferrovia-retica-rhb-chur",
         "rangers-50-100-ferrovia-retica-rhb-chur-925358b3d3",
-        "rangier-cross-in-5-100-ferrovia-retica-rhb-chur"
+        "rangier-cross-in-5-100-ferrovia-retica-rhb-chur",
+        "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur-fbijuv"
       ],
       "applyUrl": "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2025-2052/",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:21:48.667Z",
+      "validThrough": "2027-02-10T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -196,7 +309,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "praktikant-in-mobility-science-praxisintegriertes-studium-zhaw-100-ferrovia-retica-rhb-chur",
@@ -217,7 +330,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:21:48.667Z",
+      "validThrough": "2027-03-02T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 46500,
       "salaryMax": 70500,
@@ -268,7 +381,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "tecnico-geomatics-80-100-ferrovia-retica-rhb-chur",
@@ -289,7 +402,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T21:21:48.667Z",
+      "validThrough": "2027-02-26T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -344,7 +457,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "pianificatori-a-breve-termine-70-100-ferrovia-retica-rhb-chur",
@@ -365,7 +478,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T21:21:48.667Z",
+      "validThrough": "2027-02-23T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -420,7 +533,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "dialogo-clienti-di-stage-50-80-ferrovia-retica-rhb-bernina",
@@ -441,7 +554,7 @@
       "addressLocality": "Bernina",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T21:21:48.667Z",
+      "validThrough": "2027-02-04T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 43200,
       "salaryMax": 73200,
@@ -491,7 +604,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "meccanico-di-lavorazione-della-valvola-80-100-ferrovia-retica-rhb-chur",
@@ -512,7 +625,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:21:48.667Z",
+      "validThrough": "2027-02-12T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 67000,
       "salaryMax": 102000,
@@ -562,7 +675,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
+      "crawledAt": "2026-12-08T21:20:27.060Z",
       "source": "company-website",
       "sourceLang": "de",
       "slug": "magazzini-di-costruzione-logistica-50-100-ferrovia-retica-rhb-chur",
@@ -583,7 +696,7 @@
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:21:48.667Z",
+      "validThrough": "2027-02-17T21:20:27.060Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 60000,
       "salaryMax": 102000,
@@ -616,152 +729,6 @@
       ],
       "sourceIdentity": "url:https://www.rhb.ch/it/job/logistiker-in-baulager-50-100_2026-2295",
       "id": "ferrovia-retica-d0084cd01228"
-    },
-    {
-      "title": "Projekt- und Arealentwickler/in Immobilien (50-100%)",
-      "company": "Ferrovia Retica (RhB)",
-      "companyKey": "ferrovia-retica",
-      "url": "https://www.rhb.ch/it/job/projekt-und-arealentwickler-in-immobilien-50-100_2026-2294/",
-      "location": "Chur",
-      "canton": "GR",
-      "country": "CH",
-      "postalCode": "7000",
-      "streetAddress": "Bahnhofstrasse 25, 7001 Chur",
-      "employmentType": "PART_TIME",
-      "category": "technology",
-      "description": "Con lungimiranza, spirito imprenditoriale e una visione d'insieme, contribuisci all'ulteriore espansione della RhB Immobilien AG e alla realizzazione di interessanti e variegati progetti di sviluppo territoriale, creando insieme ai collaboratori e ai partner un vero valore aggiunto per i Grigioni e la RhB.\n\nCosa puoi fare\n• Initiierung, Strukturierung und Steuerung von Areal- und Immobilienentwicklungen im alpinen, touristischen und urbanen Raum von der Potenzialanalyse bis zur Baueingabe\n\n• Analyse und Weiterentwicklung von Bestandsimmobilien, einschliesslich Nutzungsoptimierung, Sanierungsstrategien, Umnutzung und wertsteigernden Massnahmen\n\n• Koordination von Areal-, Quartierplan- und weiteren planungsrechtlichen Verfahren sowie Interessensvertretung gegenüber Gemeinden, Behörden, Grundeigentümern und weiteren Anspruchsgruppen\n\n• Selbständige Leitung und Steuerung von Bauprojekten in den SIA-Phasen 11 bis 33, inklusive Definition und Überwachung von Zielen, Qualitäten, Termine, Kosten, Risiken und Projektorganisation\n\n• Wahrnehmung der Bauherren- und Eigentümervertretung, Führung von externen Planungs- und Beratungsteams sowie Einbindung interne Fachstellen und Entscheidungsgremien\n\n• Erarbeitung von Nutzungs-, Markt- und Standortanalysen, Investitionskostenrechnungen, Wirtschaftlichkeits- und Szenarioanalysen und belastbaren Business Cases sowie Erstellung von Projektstrategien, Entscheidungsgrundlagen und Anträgen für Geschäftsführung und Verwaltungsrat\n Ecco perché sei la persona giusta\n• Abgeschlossenes Studium (Universität oder Fachhochschule) in den Bereichen Architektur, Raum- oder Stadtplanung, Bauingenieurwesen, Immobilienwirtschaft oder Real Estate Management\n\n• Kenntnisse im Projektmanagement sowie von Vorteil in der Bauherrenvertretung\n\n• Erfahrung in der Verfahrensbegleitung von öffentlichen Verfahren\nsowie in der Entwicklung und Steuerung komplexer Immobilien oder Arealprojekte\n\n• Gewinnende und zupackende Persönlichkeit mit Kommunikations- und Verhandlungsstärke\n\n• Offenheit für Neues, Teamplayer sowie Interesse an der Organisationsentwicklung und -aufbau mitzuwirken\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB",
-      "descriptionByLocale": {
-        "it": "Con lungimiranza, spirito imprenditoriale e una visione d'insieme, contribuisci all'espansione della RhB Immobilien AG e alla realizzazione di interessanti e variegati progetti di sviluppo territoriale, insieme ai collaboratori e ai partner un vero aggiunto valore per i Grigioni e la RhB.\n\nCosa puoi fare\n• Iniziazione, strutturazione e controllo degli sviluppi del sito e degli immobili nelle aree alpine, turistiche e urbane da un'analisi potenziale alla costruzione di input\n\n• Analisi e ulteriore sviluppo delle proprietà esistenti, tra cui l'ottimizzazione dell'uso, le strategie di ristrutturazione, le misure di conversione e di riduzione del valore\n\n• Coordinamento delle procedure di pianificazione territoriale, di pianificazione territoriale e di altre procedure di pianificazione e di rappresentanza degli interessi nei confronti dei comuni, delle autorità, dei proprietari terrieri e di altri stakeholder\n\n• Gestione indipendente e controllo dei progetti di costruzione nelle fasi SIA da 11 a 33, compresa la definizione e il monitoraggio di obiettivi, qualità, scadenze, costi, rischi e organizzazione del progetto\n\n• Informare la rappresentanza del cliente e del proprietario, gestire la pianificazione esterna e i team di consulenza e coinvolgere i dipartimenti specialistici interni e gli organi decisionali\n\n• Sviluppo di analisi di utilizzo, mercato e localizzazione, calcoli dei costi di investimento, analisi della redditività e degli scenari e casi di business affidabili, nonché creazione di strategie di progetto, basi decisionali e proposte per la gestione e il consiglio di amministrazione\nEcco perché sei la persona giusta\n• Studi completi (università o college tecnico) nei settori dell'architettura, della pianificazione territoriale o urbana, dell'ingegneria civile, della gestione immobiliare o immobiliare\n\n• Conoscenza della gestione del progetto e un vantaggio nella rappresentazione del cliente\n\n• Esperienza nel monitoraggio delle procedure pubbliche\ncosì come nello sviluppo e nel controllo di complessi progetti immobiliari o di siti\n\n• Vincere e coinvolgere la personalità con la comunicazione e la forza di negoziazione\n\n• Apertura a nuove idee, giocatori di squadra e interesse per lo sviluppo e lo sviluppo organizzativo\nCosa ti aspetta\n• 2. Abbonamento generale di classe\n\n• Biglietti e sconti gratuiti su viaggi ferroviari all'estero\n\n• Telefono e abbonamento a pagamento per affari e uso privato\n\n• Modelli part-time flessibili\n\n• Prestazioni sociali interessanti e fondo pensionistico con benefici molto buoni\n\n• Ulteriori acquisti di vacanze\n\n• Possibilità di formazione interna ed esterna con sostegno finanziario di RhB",
-        "en": "Con lungimiranza, spirito imprenditoriale e una visione d'insieme, contribuisci all'ulteriore espansione della RhB Immobilien AG e alla realizzazione di interessanti e variegati progetti di sviluppo territoriale, creando insieme ai collaboratori e ai partner un vero valore aggiunto per i Grigioni e la RhB.\n\nCosa puoi fare\n• Initiation, structuring and control of site and real estate developments in alpine, tourist and urban areas from potential analysis to building input\n\n• Analysis and further development of existing properties, including optimisation of use, renovation strategies, conversion and value-adding measures\n\n• Coordination of area, quarter planning and other planning law procedures as well as representation of interests vis-à-vis municipalities, authorities, landowners and other stakeholders\n\n• Independent management and control of construction projects in the SIA phases 11 to 33, including definition and monitoring of goals, qualities, deadlines, costs, risks and project organisation\n\n• Performing the client and owner representation, managing external planning and consulting teams and involving internal specialist departments and decision-making bodies\n\n• Development of usage, market and location analyses, investment cost calculations, profitability and scenario analyses and reliable business cases as well as creation of project strategies, decision bases and proposals for management and board of directors\nEcco perché sei la persona giusta’\n• Completed studies (university or technical college) in the fields of architecture, spatial or urban planning, civil engineering, real estate or real estate management\n\n• Knowledge of project management as well as an advantage in the client representation\n\n• Experience in public procedure monitoring\nas well as in the development and control of complex real estate or site projects\n\n• Winning and engaging personality with communication and negotiating strength\n\n• Openness to new ideas, team players and interest in organizational development and development\nCosa ti offriamo’\n• 2. Class General Subscription\n\n• Free tickets and discounts on rail travel abroad\n\n• Paid mobile phone and subscription for business and private use\n\n• Flexible part-time models\n\n• Attractive social benefits and pension fund with very good benefits\n\n• Additional purchase of holidays\n\n• Possibility for internal and external training with financial support from RhB",
-        "de": "Con lungimiranza, spirito imprenditoriale e una visione d'insieme, contribuisci all'ulteriore espansione della RhB Immobilien AG e alla realizzazione di interessanti e variegati progetti di sviluppo territoriale, creando insieme ai collaboratori e ai partner un vero valore aggiunto per i Grigioni e la RhB.\n\nCosa puoi fare\n• Initiierung, Strukturierung und Steuerung von Areal- und Immobilienentwicklungen im alpinen, touristischen und urbanen Raum von der Potenzialanalyse bis zur Baueingabe\n\n• Analyse und Weiterentwicklung von Bestandsimmobilien, einschliesslich Nutzungsoptimierung, Sanierungsstrategien, Umnutzung und wertsteigernden Massnahmen\n\n• Koordination von Areal-, Quartierplan- und weiteren planungsrechtlichen Verfahren sowie Interessensvertretung gegenüber Gemeinden, Behörden, Grundeigentümern und weiteren Anspruchsgruppen\n\n• Selbständige Leitung und Steuerung von Bauprojekten in den SIA-Phasen 11 bis 33, inklusive Definition und Überwachung von Zielen, Qualitäten, Termine, Kosten, Risiken und Projektorganisation\n\n• Wahrnehmung der Bauherren- und Eigentümervertretung, Führung von externen Planungs- und Beratungsteams sowie Einbindung interne Fachstellen und Entscheidungsgremien\n\n• Erarbeitung von Nutzungs-, Markt- und Standortanalysen, Investitionskostenrechnungen, Wirtschaftlichkeits- und Szenarioanalysen und belastbaren Business Cases sowie Erstellung von Projektstrategien, Entscheidungsgrundlagen und Anträgen für Geschäftsführung und Verwaltungsrat\nEcco perché sei la persona giusta\n• Abgeschlossenes Studium (Universität oder Fachhochschule) in den Bereichen Architektur, Raum- oder Stadtplanung, Bauingenieurwesen, Immobilienwirtschaft oder Real Estate Management\n\n• Kenntnisse im Projektmanagement sowie von Vorteil in der Bauherrenvertretung\n\n• Erfahrung in der Verfahrensbegleitung von öffentlichen Verfahren\nsowie in der Entwicklung und Steuerung komplexer Immobilien oder Arealprojekte\n\n• Gewinnende und zupackende Persönlichkeit mit Kommunikations- und Verhandlungsstärke\n\n• Offenheit für Neues, Teamplayer sowie Interesse an der Organisationsentwicklung und -aufbau mitzuwirken\nCosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB",
-        "fr": "Con lunmimiranza, spirito impreditoriale e una visione d'insieme, contribuisci all'ulteriore espansione della RhB Immobilien AG e alla realizzazione di interessanti e variegati progetti di sviluppo territoriale, creando insieme ai collaborateuri e ai partner un vero valore aggiunto per i Grigoni e la RhB.\n\nTarif Cosa puoi\n• Initiation, structuration et contrôle de l'aménagement du site et de l'immobilier dans les zones alpines, touristiques et urbaines, de l'analyse potentielle à l'apport du bâtiment\n\n• Analyse et développement des propriétés existantes, y compris l'optimisation de l'utilisation, les stratégies de rénovation, les mesures de conversion et de valorisation\n\n• Coordination des procédures relatives à l'aménagement du territoire, à la planification du trimestre et à d'autres procédures de planification, ainsi que représentation des intérêts auprès des municipalités, des autorités, des propriétaires fonciers et des autres parties prenantes\n\n• Gestion et contrôle indépendants des projets de construction au cours des phases 11 à 33 de l'EIS, y compris la définition et le suivi des objectifs, qualités, délais, coûts, risques et organisation du projet\n\n• Assurer la représentation des clients et des propriétaires, gérer les équipes de planification et de consultation externes et faire participer les départements spécialisés et les organes de décision internes\n\n• Développement d'analyses d'utilisation, de marché et de localisation, de calculs des coûts d'investissement, d'analyses de rentabilité et de scénarios et d'analyses de rentabilisation fiables, ainsi que création de stratégies de projet, de bases de décision et de propositions pour la direction et le conseil d'administration\nEcco perché sei la persona giusta\n• Études complétées (université ou collège technique) dans les domaines de l'architecture, de l'aménagement du territoire ou de l'urbanisme, du génie civil, de l'immobilier ou de la gestion immobilière\n\n• Connaissance de la gestion de projet et avantage dans la représentation des clients\n\n• Expérience en matière de surveillance des procédures publiques\nainsi que dans le développement et le contrôle de projets immobiliers ou de sites complexes\n\n• Gagner et engager la personnalité avec la communication et la force de négociation\n\n• Ouverture aux nouvelles idées, aux joueurs d'équipe et intérêt pour le développement et le développement organisationnels\nCosa ti offriamo\n• 2. Abonnement général\n\n• Billets gratuits et rabais sur les voyages ferroviaires à l'étranger\n\n• Téléphone mobile payant et abonnement pour les entreprises et les particuliers\n\n• Modèles flexibles à temps partiel\n\n• Prestations sociales attractives et fonds de pension avec de très bonnes prestations\n\n• Achat supplémentaire de vacances\n\n• Possibilité de formation interne et externe avec le soutien financier de RHB"
-      },
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
-      "source": "company-website",
-      "sourceLang": "de",
-      "slug": "progettisti-e-sviluppatori-di-siti-immobiliari-50-100-ferrovia-retica-rhb-chur",
-      "slugByLocale": {
-        "it": "progettisti-e-sviluppatori-di-siti-immobiliari-50-100-ferrovia-retica-rhb-chur",
-        "en": "project-and-site-developers-real-estate-50-100-ferrovia-retica-rhb-chur",
-        "de": "projekt-und-arealentwickler-in-immobilien-50-100-ferrovia-retica-rhb-chur",
-        "fr": "projets-et-promoteurs-de-sites-immobiliers-50-100-ferrovia-retica-rhb-chur"
-      },
-      "titleByLocale": {
-        "it": "Progettisti e sviluppatori di siti immobiliari (50-100%)",
-        "en": "Project and site developers real estate (50-100%)",
-        "de": "Projekt- und Arealentwickler/in Immobilien (50-100%)",
-        "fr": "Projets et promoteurs de sites immobiliers (50-100%)"
-      },
-      "percentage": "50-100%",
-      "applyUrl": "https://www.rhb.ch/it/job/projekt-und-arealentwickler-in-immobilien-50-100_2026-2294/",
-      "addressLocality": "Chur",
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:21:48.667Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "firstSeenAt": "2026-11-13T21:20:47.981Z",
-      "sourceIdentity": "url:https://www.rhb.ch/it/job/projekt-und-arealentwickler-in-immobilien-50-100_2026-2294",
-      "id": "ferrovia-retica-9c221dc95823",
-      "previousSlugsByLocale": {
-        "it": [
-          "projekt-und-arealentwickler-in-immobilien-50-100-ferrovia-retica-rhb-chur"
-        ]
-      },
-      "previousSlugs": [
-        "projekt-und-arealentwickler-in-immobilien-50-100-ferrovia-retica-rhb-chur"
-      ]
-    },
-    {
-      "title": "Rangiermitarbeiter/in (50-100%)",
-      "company": "Ferrovia Retica (RhB)",
-      "companyKey": "ferrovia-retica",
-      "url": "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2026-2249/",
-      "location": "Chur",
-      "canton": "GR",
-      "country": "CH",
-      "postalCode": "7000",
-      "streetAddress": "Bahnhofstrasse 25, 7001 Chur",
-      "employmentType": "PART_TIME",
-      "category": "technology",
-      "description": "Ti piace dare una mano e apprezzi la varietà? Nel nostro team sarai corresponsabile del buon funzionamento di tutto. Il tuo impegno affidabile garantisce il regolare svolgimento delle attività.\n\nCosa puoi fare\n• Zusammen mit deinem Team sorgst du dafür, dass unsere Personen- und Güterzüge pünktlich und korrekt bestückt bereitstehen\n\n• Bremsen lösen, Kupplungen trennen, Wagen rangieren, Züge zur Abfahrt vorbereiten und technische Kontrollen an Zügen gehören zu den unzähligen Aufgaben, die deinen Tag abwechslungsreich gestalten\n\n• Mit der abgeschlossenen Ausbildung Kat. A40 bist du berechtigt, Rangierfahrten mit unseren grossen Triebfahrzeugen durchzuführen\n\n• Du bist im Schichtdienst tätig, arbeitest im Freien und unter hohen Sicherheitsanforderungen\n Ecco perché sei la persona giusta\n• Du hast eine abgeschlossene Grundbildung und/oder bringst Erfahrung im handwerklichen, logistischen Bereich mit\n\n• Sichere Deutschkenntnisse in Wort und Schrift setzen wir Voraus\n\n• Du bist lernwillig, hast eine gute Auffassungsgabe und bist bereit, dich in die spannende Welt des Verkehrs einzuarbeiten\n\n• Ein familiäres Arbeitsumfeld und eine verantwortungsvolle, abwechslungsreiche Tätigkeit entsprechen deinen Vorstellungen\n\n• Du verfügst über den PW-Fahrausweis Kat. B\n Cosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\n Ulteriori informazioni Während unserer internen Ausbildung (Kat. A40) erlangst du die nötigen Triebfahrzeug-, Bahnhof- und Streckenkenntnisse.",
-      "descriptionByLocale": {
-        "it": "Ti piace osare una mano e apprezzai la varietà? Nel nostro team corresponsabile del buon funzionamento di tutto. Il tuo impegno garantisce il regolare svolgimento delle attività.\n\nCosa puoi fare\n• Insieme al vostro team, assicuratevi che i nostri treni passeggeri e merci siano pronti in tempo e correttamente attrezzati.\n\n• Rilascio freni, scollegamento accoppiamenti, manovre, preparazione dei treni per la partenza e controlli tecnici sui treni sono tra le innumerevoli attività che renderanno la vostra giornata variata\n\n• Con l'allenamento completato Kat. A40 hai il diritto di effettuare gite con le nostre grandi locomotive\n\n• Lavori in lavoro a turni, lavori all'aperto e sotto elevati requisiti di sicurezza\nEcco perché sei la persona giusta\n• Hai completato un'istruzione di base e/o hai esperienza nell'area artigianale e logistica\n\n• Conoscenza sicura del tedesco in parola e scrittura presupponiamo\n\n• Siete disposti a imparare, avere una buona comprensione e sono pronti a familiarizzare con il mondo emozionante del traffico.\n\n• Un ambiente di lavoro familiare e un'attività responsabile e diversificata soddisfano le vostre aspettative\n\n• Hai il biglietto PW Kat. B\nCosa ti aspetta\n• 2. Abbonamento generale di classe\n\n• Biglietti e sconti gratuiti su viaggi ferroviari all'estero\n\n• Telefono e abbonamento a pagamento per affari e uso privato\n\n• Modelli part-time flessibili\n\n• Prestazioni sociali interessanti e fondo pensionistico con benefici molto buoni\n\n• Ulteriori acquisti di vacanze\n\n• Possibilità di formazione interna ed esterna con sostegno finanziario di RhB\nDurante la nostra formazione interna (cat. A40) si otterrà il treno necessario, la stazione e la conoscenza della pista.",
-        "en": "Ti piace dare una mano e apprezzi la varietà? Nel nostro team sarai corresponsabile del buon funzionamento di tutto. Il tuo impegno affidabile garantisce il regolare svolgimento delle attività.\n\nCosa puoi fare\n• Together with your team, you ensure that our passenger and freight trains are ready on time and correctly equipped.\n\n• Releasing brakes, disconnecting couplings, maneuvering wagons, preparing trains for departure and technical checks on trains are among the countless tasks that will make your day varied\n\n• With the completed training Kat. A40 you are entitled to carry out shunting trips with our large locomotives\n\n• You work in shift work, work outdoors and under high safety requirements\nEcco perché sei la persona giusta’\n• You have completed a basic education and/or have experience in the artisanal, logistical area\n\n• Safe knowledge of German in word and writing we presuppose\n\n• You are willing to learn, have a good understanding and are ready to familiarize yourself with the exciting world of traffic.\n\n• A family working environment and a responsible, varied activity meet your expectations\n\n• You have the PW ticket Kat. B\nCosa ti offriamo’\n• 2. Class General Subscription\n\n• Free tickets and discounts on rail travel abroad\n\n• Paid mobile phone and subscription for business and private use\n\n• Flexible part-time models\n\n• Attractive social benefits and pension fund with very good benefits\n\n• Additional purchase of holidays\n\n• Possibility for internal and external training with financial support from RhB\nDuring our internal training (cat. A40) you will gain the necessary train, station and track knowledge.",
-        "de": "Ti piace dare una mano e apprezzi la varietà? Nel nostro team sarai corresponsabile del buon funzionamento di tutto. Il tuo impegno affidabile garantisce il regolare svolgimento delle attività.\n\nCosa puoi fare\n• Zusammen mit deinem Team sorgst du dafür, dass unsere Personen- und Güterzüge pünktlich und korrekt bestückt bereitstehen\n\n• Bremsen lösen, Kupplungen trennen, Wagen rangieren, Züge zur Abfahrt vorbereiten und technische Kontrollen an Zügen gehören zu den unzähligen Aufgaben, die deinen Tag abwechslungsreich gestalten\n\n• Mit der abgeschlossenen Ausbildung Kat. A40 bist du berechtigt, Rangierfahrten mit unseren grossen Triebfahrzeugen durchzuführen\n\n• Du bist im Schichtdienst tätig, arbeitest im Freien und unter hohen Sicherheitsanforderungen\nEcco perché sei la persona giusta\n• Du hast eine abgeschlossene Grundbildung und/oder bringst Erfahrung im handwerklichen, logistischen Bereich mit\n\n• Sichere Deutschkenntnisse in Wort und Schrift setzen wir Voraus\n\n• Du bist lernwillig, hast eine gute Auffassungsgabe und bist bereit, dich in die spannende Welt des Verkehrs einzuarbeiten\n\n• Ein familiäres Arbeitsumfeld und eine verantwortungsvolle, abwechslungsreiche Tätigkeit entsprechen deinen Vorstellungen\n\n• Du verfügst über den PW-Fahrausweis Kat. B\nCosa ti offriamo\n• 2. Klasse Generalabonnement\n\n• Freifahrscheine und Vergünstigungen auf Bahnfahrten im Ausland\n\n• Bezahltes Mobiltelefon und -Abo zur geschäftlichen und privaten Nutzung\n\n• Flexible Teilzeitmodelle\n\n• Attraktive Sozialnebenleistungen und Pensionskasse mit sehr guten Leistungen\n\n• Zusätzlicher Kauf von Ferien\n\n• Möglichkeit zur internen und externen Weiterbildung mit finanzieller Unterstützung durch die RhB\nUlteriori informazioni Während unserer internen Ausbildung (Kat. A40) erlangst du die nötigen Triebfahrzeug-, Bahnhof- und Streckenkenntnisse.",
-        "fr": "Ti piace ose una mano e apprezzi la variété? Nel nostro team sarai corresponsabile del buon funzionamento di tutto. Il tuo impegno affidabile garantie il regolare svolgimento delle attività.\n\nTarif Cosa puoi\n• Avec votre équipe, vous vous assurez que nos trains de voyageurs et de marchandises sont prêts à temps et correctement équipés.\n\n• Le relâchement des freins, le débranchement des attelages, la manoeuvre des wagons, la préparation des trains pour le départ et les contrôles techniques sur les trains sont parmi les innombrables tâches qui feront votre journée variée\n\n• Avec la formation terminée Kat. A40, vous avez le droit d'effectuer des voyages de tri avec nos grandes locomotives\n\n• Vous travaillez en équipe, vous travaillez à l'extérieur et sous des exigences de sécurité élevées\nEcco perché sei la persona giusta\n• Vous avez suivi une formation de base et/ou une expérience dans le domaine artisanal et logistique\n\n• Une connaissance sûre de l'allemand en paroles et en écriture présuppose\n\n• Vous êtes prêt à apprendre, avoir une bonne compréhension et êtes prêt à vous familiariser avec le monde passionnant de la circulation.\n\n• Un milieu de travail familial et une activité responsable et variée répondent à vos attentes\n\n• Vous avez le ticket PW Kat. B\nCosa ti offriamo\n• 2. Abonnement général\n\n• Billets gratuits et rabais sur les voyages ferroviaires à l'étranger\n\n• Téléphone mobile payant et abonnement pour les entreprises et les particuliers\n\n• Modèles flexibles à temps partiel\n\n• Prestations sociales attractives et fonds de pension avec de très bonnes prestations\n\n• Achat supplémentaire de vacances\n\n• Possibilité de formation interne et externe avec le soutien financier de RHB\nAu cours de notre entraînement interne (cat. A40), vous obtiendrez les connaissances nécessaires en train, station et voie."
-      },
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-07T21:21:48.667Z",
-      "source": "company-website",
-      "sourceLang": "de",
-      "slug": "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur",
-      "slugByLocale": {
-        "it": "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur",
-        "en": "rangers-50-100-ferrovia-retica-rhb-chur-eugvzy",
-        "de": "rangier-cross-in-5-100-ferrovia-retica-rhb-chur",
-        "fr": "rangers-50-100-ferrovia-retica-rhb-chur-eugvzy"
-      },
-      "titleByLocale": {
-        "it": "Rangers (50-100%)",
-        "en": "Rangers (50-100%)",
-        "de": "Rangiermitarbeiter/in (50-100%)",
-        "fr": "Rangers (50-100%)"
-      },
-      "percentage": "50-100%",
-      "previousSlugsByLocale": {
-        "en": [
-          "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur"
-        ],
-        "de": [
-          "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur"
-        ],
-        "fr": [
-          "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur"
-        ]
-      },
-      "previousSlugs": [
-        "rangiermitarbeiter-in-50-100-ferrovia-retica-rhb-chur"
-      ],
-      "applyUrl": "https://www.rhb.ch/it/job/rangiermitarbeiter-in-50-100_2026-2249/",
-      "addressLocality": "Chur",
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:21:48.667Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "firstSeenAt": "2026-11-12T21:18:37.911Z"
     }
   ]
 }

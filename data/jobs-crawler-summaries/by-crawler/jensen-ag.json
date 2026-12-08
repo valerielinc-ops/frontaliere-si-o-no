@@ -1,7 +1,7 @@
 {
   "key": "jensen-ag",
   "label": "Jensen AG",
-  "generatedAt": "2026-12-07T21:22:22.675Z",
+  "generatedAt": "2026-12-08T21:18:52.035Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,16 +35,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 2744,
-  "avgDurationMs": 2744,
+  "unchangedCount": 1,
+  "durationMs": 2952,
+  "avgDurationMs": 2952,
   "durationHistory": [
-    2744
+    2952
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "jensen-ag-53ceb2b99456",
       "slug": "automobil-mechatroniker-in-o-automobil-fachmann-frau-jensen-ag-rumlang",
@@ -57,7 +59,7 @@
       "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
       "source": "Jensen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:22:09.881Z",
+      "crawledAt": "2026-12-08T21:18:37.781Z",
       "addressLocality": "Rümlang",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -80,7 +82,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:22:09.881Z",
+      "validThrough": "2027-01-07T21:18:37.781Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -91,7 +93,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ergolz-klinik",
-  "assembledAt": "2026-12-07T21:21:21.918Z",
-  "runId": "47918746355",
+  "assembledAt": "2026-12-08T21:24:04.908Z",
+  "runId": "48161067716",
   "jobs": [
     {
       "id": "ergolz-klinik-9afa70b1ddcc",
@@ -35,7 +35,7 @@
       "url": "https://ergolz.cardiance.com/wp-content/uploads/sites/4/2026/04/Inserat-Anasthesie-Pflege-60-80.pdf",
       "source": "Ergolz Klinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:21:16.817Z",
+      "crawledAt": "2026-12-08T21:24:00.046Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -89,7 +89,7 @@
       },
       "streetAddress": "Hammerstrasse 35",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-06T21:21:16.817Z",
+      "validThrough": "2027-01-07T21:24:00.046Z",
       "validThroughSource": "last-observed-window"
     }
   ]
