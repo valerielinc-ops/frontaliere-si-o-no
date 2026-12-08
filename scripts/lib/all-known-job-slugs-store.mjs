@@ -169,26 +169,62 @@ export function readAllKnownJobSlugs(rootDir = process.cwd()) {
  * order; callers that stream can release each parsed part before reading the
  * next, including during a legacy-to-sharded transition.
  *
+ * In strict mode a missing whole store, an invalid part, or a shard missing
+ * from the manifest aborts the scan instead of admitting unverified slugs.
+ *
  * @param {string} [rootDir]
+ * @param {{ strict?: boolean }} [options]
  * @yields {Record<string, Record<string, string>>}
  */
-export function* iterateAllKnownJobSlugParts(rootDir = process.cwd()) {
+export function* iterateAllKnownJobSlugParts(rootDir = process.cwd(), { strict = false } = {}) {
   const legacyFile = knownSlugsLegacyFile(rootDir);
+  let hasLegacy = false;
   try {
     const legacy = JSON.parse(fs.readFileSync(legacyFile, 'utf-8'));
-    if (legacy && typeof legacy === 'object' && !Array.isArray(legacy)) yield legacy;
-  } catch {
-    /* absent or unparseable — the shards are the normal source */
+    if (legacy && typeof legacy === 'object' && !Array.isArray(legacy)) {
+      hasLegacy = true;
+      yield legacy;
+    } else if (strict) {
+      throw new TypeError('Expected a legacy slug map');
+    }
+  } catch (error) {
+    if (strict && error?.code !== 'ENOENT') {
+      throw new Error(`Cannot read known job slugs from ${legacyFile}`, { cause: error });
+    }
   }
 
-  for (const file of listKnownSlugsShardFiles(rootDir)) {
+  const files = listKnownSlugsShardFiles(rootDir);
+  if (strict) {
+    const manifestFile = knownSlugsManifestFile(rootDir);
+    try {
+      const { shardCount } = JSON.parse(fs.readFileSync(manifestFile, 'utf-8'));
+      if (!Number.isSafeInteger(shardCount) || shardCount < 1 || shardCount > files.length) {
+        throw new Error('Invalid shard count or incomplete store');
+      }
+      const available = new Set(files);
+      for (let index = 0; index < shardCount; index += 1) {
+        if (!available.has(knownSlugsShardFile(index, rootDir))) {
+          throw new Error(`Missing known job slug shard ${index}`);
+        }
+      }
+    } catch (error) {
+      if (error?.code !== 'ENOENT') {
+        throw new Error(`Cannot validate known job slug manifest ${manifestFile}`, { cause: error });
+      }
+    }
+    if (!hasLegacy && files.length === 0) throw new Error('Known job slug store is missing');
+  }
+
+  for (const file of files) {
     try {
       const parsed = JSON.parse(fs.readFileSync(file, 'utf-8'));
       if (parsed && parsed.slugs && typeof parsed.slugs === 'object' && !Array.isArray(parsed.slugs)) {
         yield parsed.slugs;
+      } else if (strict) {
+        throw new TypeError('Expected a shard slug map');
       }
-    } catch {
-      /* skip corrupt/mid-write shard */
+    } catch (error) {
+      if (strict) throw new Error(`Cannot read known job slugs from ${file}`, { cause: error });
     }
   }
 }
