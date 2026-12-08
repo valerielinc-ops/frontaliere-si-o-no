@@ -995,12 +995,16 @@ function nextCrawlerState(prev, observation, nowIso, nowMs) {
   const cleanRateLimitAbort = abortedRun && !summaryMissing && observation.exitCode === 0;
   const rateLimit = normalizeWorkdayCooldownRecord(observation.workdayRateLimit, nowMs);
   // A crash before the first request can carry forward a previous cooldown
-  // record. Require the current run's deliberate exit, including both legacy
-  // fields where older producers reported a skipped request as an HTTP retry.
+  // record. Require the current run's deliberate exit. Older uninstrumented
+  // Bracco/Capri summary guards recorded a skipped request as an HTTP retry
+  // and omitted lastFetchOutcome; the run-scoped cooldown outcome still proves
+  // no Workday request was sent. A real 429 writes `rate-limited`, so it does
+  // not satisfy this predicate.
   const skippedByCooldown = cleanRateLimitAbort &&
     rateLimit?.outcome === WORKDAY_COOLDOWN_OUTCOME &&
     ((observation.abortKind === WORKDAY_COOLDOWN_ABORT_KIND && reportedFetchOutcome === null) ||
-      (observation.abortKind === 'retryable-http-response' && reportedFetchOutcome === 'exhausted_retry'));
+      (observation.abortKind === 'retryable-http-response' &&
+        (reportedFetchOutcome === null || reportedFetchOutcome === 'exhausted_retry')));
   const fetchOutcome = skippedByCooldown ? null : reportedFetchOutcome;
   const abortKind = summaryMissing
     ? SUMMARY_MISSING_ABORT_KIND

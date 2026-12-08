@@ -351,12 +351,19 @@ describe('crawler-health with a Workday cooldown (#20279)', () => {
     });
   });
 
-  it('requires the current HTTP outcome before reinterpreting a legacy retry abort as a skip', () => {
-    const current = { ...observation(record()), lastFetchOutcome: null };
+  it('recognizes an uninstrumented Bracco/Capri guard receipt with no fetch outcome', () => {
+    const legacyObservation = { ...observation(record()) };
+    delete (legacyObservation as { lastFetchOutcome?: string | null }).lastFetchOutcome;
+    const current = legacyObservation;
     const { status, state } = nextCrawlerState(previous, current, new Date(NOW).toISOString(), NOW);
 
-    expect(status).toBe('broken');
-    expect(state._lastObservedAbortKind).toBe('retryable-http-response');
+    expect(status).toBe('rate-limited-cooldown');
+    expect(state).toMatchObject({
+      consecutiveEmptyRuns: 2,
+      consecutiveEmptyOkRuns: 4,
+      _lastObservedFetchOutcome: null,
+      _lastObservedAbortKind: 'workday-rate-limit-cooldown',
+    });
   });
 
   it('keeps the recovery window for a current Workday 429', () => {
