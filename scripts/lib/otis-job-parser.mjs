@@ -4,7 +4,6 @@ import {
   fetchWorkdayJobDetail,
   fetchWorkdayJsonWithRetry,
   firstLocationSegment,
-  WorkdayRateLimitError,
 } from './ats-clients/workday-client.mjs';
 /**
  * Otis SA — Workday API job parser
@@ -340,15 +339,11 @@ export async function fetchOtisJobUrls(timeoutMs = 15000, requestContext) {
  * (externalPath already starts with /job/...)
  */
 export async function fetchOtisDetailPage(externalPath, timeoutMs = 15000, requestContext) {
-  try {
-    const data = await fetchWorkdayJobDetail(WORKDAY_API_BASE, externalPath, {
-      timeoutMs,
-      userAgent: UA,
-      requestContext,
-    });
-    return parseOtisWorkdayDetail(data, externalPath);
-  } catch (err) {
-    if (err instanceof WorkdayRateLimitError) throw err;
-    return null;
-  }
+  const data = await fetchWorkdayJobDetail(WORKDAY_API_BASE, externalPath, {
+    timeoutMs,
+    userAgent: UA,
+    requestContext,
+    throwOnError: true,
+  });
+  return parseOtisWorkdayDetail(data, externalPath);
 }

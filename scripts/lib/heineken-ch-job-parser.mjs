@@ -34,6 +34,7 @@ import { createHash } from 'node:crypto';
 import { fetchHtml, slugify, stripHtml, normalizeSpace, stripScriptsAndStyles } from './crawler-template.mjs';
 import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferSwissTargetCanton, inferAnyCanton } from './target-swiss-locations.mjs';
+import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
 import {
   createBrowser,
   createPoliteContext,
@@ -42,6 +43,7 @@ import {
   AntiBotBlockError,
   NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 import { isSuccessFactorsWidgetText, sanitizeSuccessFactorsField } from './successfactors-jobs2web-widget-guard.mjs';
 import { detectLanguage } from './detect-language.mjs';
 import { MIN_SOURCE_BODY_WORDS, meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -547,9 +549,13 @@ async function fetchListingRowsHttp() {
       },
     });
   } catch (err) {
-    // fetch-failure-empty-ok: HTTP fallback runs inside the Playwright session catch of fetchAllHeinekenChJobs, which would swallow a throw anyway
     console.warn(`⚠️ Heineken HTTP listing fallback failed: ${err?.message || err}`);
-    return [];
+    throw err;
+  }
+  if (looksLikeAntiBotChallenge(html)) {
+    throw new AntiBotBlockError(`Heineken listing fallback remained a challenge after clean-IP rescue: ${LISTING_URL}`, {
+      url: LISTING_URL,
+    });
   }
 
   const rows = [];
@@ -582,13 +588,17 @@ async function fetchListingRowsHttp() {
  * carries over from the listing pass, so detail navigations don't refire
  * the bot challenge.
  *
- * Returns `null` on any failure (anti-bot, timeout, missing markup, or
- * description shorter than `MIN_DETAIL_DESCRIPTION_LEN`).
+ * Returns `null` when the page has no usable vacancy body or is explicitly
+ * retired (404/410). Transport and other HTTP failures propagate so the
+ * crawler runner can preserve the previous snapshot.
  */
 async function fetchDetailPage(context, url) {
   let page;
   try {
-    page = await fetchWithRateLimit(context, url, { minDelayMs: PER_DETAIL_DELAY_MS });
+    page = await fetchWithRateLimit(context, url, {
+      minDelayMs: PER_DETAIL_DELAY_MS,
+      throwOnHttpError: true,
+    });
     await page.waitForSelector('article', {
       timeout: DETAIL_WAIT_SELECTOR_MS,
       state: 'attached',
@@ -674,12 +684,11 @@ async function fetchDetailPage(context, url) {
       jobReqId,
     };
   } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`   ⚠️ Anti-bot block on detail ${url}: ${err.message}`);
-    } else if (err instanceof NavigationTimeout) {
-      console.warn(`   ⚠️ Detail navigation timeout: ${url}`);
-    } else {
-      console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
+    const status = Number(err?.status);
+    if (err instanceof AntiBotBlockError || err instanceof NavigationTimeout
+      || isConnectionLevelFetchError(err) || isRetryBudgetExhausted(err)
+      || (status > 0 && (status < 200 || status >= 300) && status !== 404 && status !== 410)) {
+      throw err;
     }
     return null;
   } finally {
@@ -758,9 +767,8 @@ export async function fetchAllHeinekenChJobs() {
     console.log(`\n📋 Total unique Heineken Switzerland jobs discovered: ${deduped.length}`);
     return deduped;
   } catch (err) {
-    // fetch-failure-empty-ok: Playwright session catch that also covers browser launch, a runner transient the pipeline does not soft-exit
     console.error(`❌ Heineken Switzerland Playwright discovery failed: ${err?.message || err}`);
-    return [];
+    throw err;
   } finally {
     await closeAll(browser);
   }

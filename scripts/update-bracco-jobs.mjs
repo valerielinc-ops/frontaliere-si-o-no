@@ -57,7 +57,7 @@ import {
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, firstLocationSegment, isWorkdayRetiredDetailError, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
 import { isWorkdaySwissPlaceCandidate, recoverWorkdayPrimarySwissPlace } from './lib/workday-swiss-job-parser-common.mjs';
 import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { keepStoredSourceBodies } from './lib/stored-source-body.mjs';
@@ -272,10 +272,10 @@ async function fetchJobDetail(externalPath, requestContext) {
   try {
     return await fetchJson(`${BRACCO_API_BASE}${externalPath}`, requestContext);
   } catch (err) {
-    // A detail endpoint that stays rate-limited after the shared retry budget
-    // is exhausted means the snapshot is incomplete. Let main() preserve the
-    // previous slice instead of silently publishing a partial listing.
-    if (err instanceof WorkdayRateLimitError || isRetryBudgetExhausted(err)) throw err;
+    // Only an explicit not-found response proves this listing row was retired.
+    // Auth, transport and all other HTTP failures leave detail-derived fields
+    // unobserved, so fail the run before the partial listing reaches merge.
+    if (!isWorkdayRetiredDetailError(err)) throw err;
     console.warn(`⚠️ Bracco detail unavailable for ${externalPath}: ${err.message}`);
     return null;
   }
@@ -404,6 +404,10 @@ async function fetchBraccoJobsWithContext(requestContext) {
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
+    if (!detail) {
+      console.log(`  ⏭️  Skipped — Workday confirms the detail was retired: ${externalPath}`);
+      continue;
+    }
 
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');

@@ -329,11 +329,10 @@ export async function fetchAllBernerMontageJobs() {
     // `locationsText` collapses to a useless "N Locations" placeholder for
     // multi-site postings — the detail payload's `jobPostingInfo.location`
     // carries the single primary site instead, so fetch it unconditionally.
-    let detail = null;
-    try {
-      detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
-    } catch {
-      detail = null;
+    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { throwOnError: true });
+    if (!detail) {
+      console.log(`  ⏭️ Skipped — Workday confirms the detail was retired: ${listing.externalPath}`);
+      continue;
     }
     // Be polite to the Workday tenant between per-job detail fetches.
     await new Promise((r) => setTimeout(r, 400));

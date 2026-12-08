@@ -299,7 +299,14 @@ export async function fetchAllCslBehringJobs() {
 
     // The listing endpoint frequently returns only `N Locations`. Fetch the
     // detail once, then require its authoritative primary location to be Swiss.
-    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { requestContext });
+    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, {
+      requestContext,
+      throwOnError: true,
+    });
+    if (!detail) {
+      console.log(`  ⏭️  Skipped — Workday confirms the detail was retired: ${listing.externalPath}`);
+      continue;
+    }
     const info = detail?.jobPostingInfo || {};
     const detailLocations = [
       info.location,

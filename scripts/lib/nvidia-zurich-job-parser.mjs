@@ -288,7 +288,11 @@ export async function fetchAllNvidiaZurichJobs() {
 
     // Detail payload carries the real location list — the listing endpoint
     // only reports "N Locations" for these multi-country reqs.
-    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
+    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { throwOnError: true });
+    if (!detail) {
+      console.log(`  ⏭️  Skipped — Workday confirms the detail was retired: ${listing.externalPath}`);
+      continue;
+    }
     const info = detail?.jobPostingInfo || {};
     // The req's OWN primary workplace, not the union of every country it is
     // cross-posted to — see hasNvidiaSwissPrimaryLocation for the measurement.
@@ -313,7 +317,9 @@ export async function fetchAllNvidiaZurichJobs() {
     const html = String(info.jobDescription || '').trim();
     const detailDescription = html
       ? stripHtml(html).replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
-      : await fetchWorkdayJobDescriptionText(WORKDAY_API_BASE, listing.externalPath, stripHtml);
+      : await fetchWorkdayJobDescriptionText(WORKDAY_API_BASE, listing.externalPath, stripHtml, {
+        throwOnError: true,
+      });
     await new Promise((r) => setTimeout(r, 400));
 
     // Only the posting's own text is published (issue 5253): a req whose

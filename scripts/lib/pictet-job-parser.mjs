@@ -292,7 +292,10 @@ async function discoverPictetDetailUrls(listingUrl) {
     const context = await createPoliteContext(browser);
     // Listing discovery is a single page-load; no per-context rate-limit
     // history yet, so we don't need an artificial delay before the request.
-    const page = await fetchWithRateLimit(context, listingUrl, { minDelayMs: 0 });
+    const page = await fetchWithRateLimit(context, listingUrl, {
+      minDelayMs: 0,
+      throwOnHttpError: true,
+    });
 
     try {
       await page.waitForSelector('a[href*="career_job_req_id="]', {

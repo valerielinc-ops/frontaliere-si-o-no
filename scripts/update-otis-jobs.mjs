@@ -174,6 +174,10 @@ async function fetchOtisJobsWithContext(requestContext) {
   const parsedJobs = [];
   for (const raw of rawJobs) {
     const detail = await fetchOtisDetailPage(raw.externalPath, undefined, requestContext);
+    if (!detail) {
+      console.log(`  ⏭️  Skipped — Workday confirms the detail was retired: ${raw.externalPath}`);
+      continue;
+    }
     const description = detail?.description || '';
     const publicUrl = buildPublicUrl(raw.externalPath);
     const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);

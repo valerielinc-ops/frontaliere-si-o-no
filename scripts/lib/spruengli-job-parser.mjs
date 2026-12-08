@@ -272,6 +272,8 @@ async function fetchJobListings() {
     try {
       detailHtml = await fetchHtml(row.url, { headers: { Referer: LISTING_URL } });
     } catch (err) {
+      const status = Number(err?.status);
+      if (status !== 404 && status !== 410) throw err;
       console.warn(`⚠️ Detail fetch failed for ${row.url}: ${err?.message || err}`);
     }
     listings.push({ ...row, detailHtml });

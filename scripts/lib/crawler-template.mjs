@@ -205,6 +205,7 @@ import {
   resolveProspectorFetch,
 } from './prospector/public-fetch-policy.mjs';
 import { assertFeedEndpointHost } from './feed-endpoint-guard.mjs';
+import { BrowserLaunchError } from './ats-clients/playwright-runtime.mjs';
 
 // Re-export the shared transient-fetch primitives so existing importers of
 // crawler-template keep working and the ATS clients share one classifier.
@@ -1082,11 +1083,16 @@ export async function runStandardCrawlerPipeline(config) {
     const fetchResult = await fetchJobs({ existingJobs: companyExisting });
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
+    counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
     if (isWorkdayCooldownError(err)) {
       console.log(`\n⚠️ ${companyLabel}: ${err.message}. Keeping existing jobs.`);
       return finishWithoutPublish({ kind: WORKDAY_COOLDOWN_ABORT_KIND });
     }
-    counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
+    // Chromium could not start. The runner failed before making a request.
+    if (err instanceof BrowserLaunchError) {
+      counts.abortKind = 'crash';
+      throw err;
+    }
     // Connection-level fetch failure = the runner's datacenter egress could not
     // reach an otherwise-healthy source (transient IP-reputation / egress block,
     // ~1-3% of fetches per wave; sites return 200 from a clean IP). This is

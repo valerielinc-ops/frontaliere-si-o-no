@@ -41,6 +41,7 @@ import {
   AntiBotBlockError,
   NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
+import { isConnectionLevelFetchError, isRetryBudgetExhausted } from './transient-fetch.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -204,20 +205,10 @@ function pickJobPosting(ldBlocks = []) {
  * @param {import('playwright').BrowserContext} context
  */
 async function fetchListingRows(context) {
-  let page;
-  try {
-    page = await fetchWithRateLimit(context, CAREER_URL, { minDelayMs: 0 });
-  } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`⚠️ Hilti listing anti-bot block: ${err.message}`);
-      return [];
-    }
-    if (err instanceof NavigationTimeout) {
-      console.warn(`⚠️ Hilti listing navigation timeout: ${err.message}`);
-      return [];
-    }
-    throw err;
-  }
+  const page = await fetchWithRateLimit(context, CAREER_URL, {
+    minDelayMs: 0,
+    throwOnHttpError: true,
+  });
 
   try {
     await page.waitForSelector('.card-job', {
@@ -271,15 +262,19 @@ async function fetchListingRows(context) {
 
 /**
  * Open one detail page and parse its schema.org JobPosting microdata.
- * Returns { datePosted, employmentType, addressLocality, addressRegion,
- * addressCountry, location, description } or null on failure.
+ * Returns the parsed posting, or `null` for an empty response or explicit
+ * retirement (404/410). Transport and other HTTP failures propagate so the
+ * crawler cannot publish a partial board.
  *
  * @param {import('playwright').BrowserContext} context
  */
 async function fetchDetailPage(context, url) {
   let page;
   try {
-    page = await fetchWithRateLimit(context, url, { minDelayMs: PER_DETAIL_DELAY_MS });
+    page = await fetchWithRateLimit(context, url, {
+      minDelayMs: PER_DETAIL_DELAY_MS,
+      throwOnHttpError: true,
+    });
     await page
       .waitForSelector('script[type="application/ld+json"]', {
         timeout: DETAIL_WAIT_SELECTOR_MS,
@@ -311,12 +306,11 @@ async function fetchDetailPage(context, url) {
       description,
     };
   } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`   ⚠️ Anti-bot block on detail ${url}: ${err.message}`);
-    } else if (err instanceof NavigationTimeout) {
-      console.warn(`   ⚠️ Detail navigation timeout: ${url}`);
-    } else {
-      console.warn(`   ⚠️ Detail fetch error on ${url}: ${err?.message || err}`);
+    const status = Number(err?.status);
+    if (err instanceof AntiBotBlockError || err instanceof NavigationTimeout
+      || isConnectionLevelFetchError(err) || isRetryBudgetExhausted(err)
+      || (status > 0 && (status < 200 || status >= 300) && status !== 404 && status !== 410)) {
+      throw err;
     }
     return null;
   } finally {

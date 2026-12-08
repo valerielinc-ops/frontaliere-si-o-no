@@ -20,6 +20,7 @@ import {
   buildWorkdayApiBase,
   fetchWorkdayJobDetail,
   fetchWorkdayJobs,
+  isWorkdayRetiredDetailError,
   workdayPostingDateFields,
   extractWorkdayJobIdentity,
   firstLocationSegment,
@@ -162,18 +163,19 @@ const DETAIL_TIMEOUT_MS = 15_000;
 
 /**
  * Fetch a Workday job's detail JSON once and return its body as
- * bullet-preserving plain text (`description`, '' when absent) together with
- * the `jobPostingInfo` (`info`, {} on failure) — the structured primary
+ * bullet-preserving plain text (`description`) together with the
+ * `jobPostingInfo` (`info`) — the structured primary
  * location, country and `timeType` the listing row never carries.
  */
 async function fetchWorkdayJobDetailPayload(apiBase, externalPath) {
-  const empty = { description: '', info: {} };
-  if (!apiBase || !externalPath) return empty;
+  if (!apiBase || !externalPath) return null;
   try {
     const detail = await fetchWorkdayJobDetail(apiBase, externalPath, {
       timeoutMs: DETAIL_TIMEOUT_MS,
       userAgent: 'FrontaliereTicino-JobCrawler/2.0 (+https://frontaliereticino.ch)',
+      throwOnError: true,
     });
+    if (!detail) return null;
     const info = detail?.jobPostingInfo && typeof detail.jobPostingInfo === 'object'
       ? detail.jobPostingInfo
       : {};
@@ -186,8 +188,9 @@ async function fetchWorkdayJobDetailPayload(apiBase, externalPath) {
         .trim()
       : '';
     return { description, info };
-  } catch {
-    return empty;
+  } catch (err) {
+    if (isWorkdayRetiredDetailError(err)) return null;
+    throw err;
   }
 }
 
@@ -267,7 +270,12 @@ export async function fetchAllLogitechJobs() {
     // (jobPostingInfo.jobDescription). The listing API only carries title +
     // location + posted date, not the body.
     const apiBase = buildWorkdayApiBase(WORKDAY_TENANT_HOST, WORKDAY_SITE_PATH);
-    const { description: detailDescription, info } = await fetchWorkdayJobDetailPayload(apiBase, listing.externalPath);
+    const detail = await fetchWorkdayJobDetailPayload(apiBase, listing.externalPath);
+    if (!detail) {
+      console.log(`  ⏭️ Skipped — Workday confirms the detail was retired: ${listing.externalPath}`);
+      continue;
+    }
+    const { description: detailDescription, info } = detail;
     if (listing.externalPath) {
       await new Promise((r) => setTimeout(r, DETAIL_RATE_LIMIT_MS));
     }

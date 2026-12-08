@@ -254,7 +254,11 @@ async function fetchPage(url) {
         'Accept-Language': 'de-CH,de;q=0.9',
       },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
+    if (!res.ok) {
+      const error = new Error(`HTTP ${res.status} from ${url}`);
+      error.status = res.status;
+      throw error;
+    }
     return await res.text();
   } finally {
     clearTimeout(timer);
@@ -578,6 +582,7 @@ async function fetchCurrentPortalDetailWithBrowser(context, url, delayMs) {
   try {
     page = await fetchWithRateLimit(context, url, {
       minDelayMs: Math.max(delayMs, CURRENT_DETAIL_MIN_DELAY_MS),
+      throwOnHttpError: true,
     });
     await page.waitForFunction(
       ({ selector, minWords }) => [...document.querySelectorAll(selector)].some((node) => {
@@ -657,6 +662,8 @@ async function fetchCurrentPortalAdTexts(wantedRefs, delayMs, detailRows, {
         byRef.set(ref, description);
         publicationByRef?.set(ref, officialAdPublication(payload.html || '', url));
       } catch (err) {
+        const status = Number(err?.status);
+        if (status !== 404 && status !== 410) throw err;
         console.warn(`  ⚠️ Current portal detail failed: ${url} — ${err?.message || err}`);
       }
     }
@@ -722,6 +729,8 @@ async function fetchSuccessFactorsAdTextsByReference(wantedRefs, delayMs, public
         console.warn(`  ⚠️ SuccessFactors detail yielded no posting: ${pageUrl}`);
       }
     } catch (err) {
+      const status = Number(err?.status ?? err?.statusCode);
+      if (status !== 404 && status !== 410) throw err;
       console.warn(`  ⚠️ SuccessFactors detail failed: ${pageUrl} — ${err?.message || err}`);
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -827,6 +836,8 @@ async function fetchCurrentOfficialAdTexts(wantedRefs, delayMs, publicationByRef
         publicationByRef?.set(ref, officialAdPublication(html, pageUrl));
       }
     } catch (err) {
+      const status = Number(err?.status);
+      if (status !== 404 && status !== 410) throw err;
       console.warn(`  ⚠️ Current official ad page failed: ${pageUrl} — ${err?.message || err}`);
     }
     await new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -907,7 +918,7 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
         );
         mergeByRef(current);
       } catch (err) {
-        if (byRef.size === 0) throw err;
+        if (missingRefs().size > 0) throw err;
         console.warn(`  ⚠️ Current portal detail fallback yielded no additional vacancy text — ${err?.message || err}`);
       }
       return byRef;
@@ -953,6 +964,8 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
         publicationByRef?.set(parsed.ref, officialAdPublication(html, `${OFFICIAL_HOST}${href}`));
       }
     } catch (err) {
+      const status = Number(err?.status);
+      if (status !== 404 && status !== 410) throw err;
       console.warn(`  ⚠️ Official ad page failed: ${href} — ${err?.message || err}`);
     }
     await new Promise((r) => setTimeout(r, delayMs));
@@ -991,6 +1004,8 @@ async function fetchOfficialAdTextsByReference(wantedRefs, delayMs, publicationB
         publicationByRef?.set(parsed.ref, officialAdPublication(html, pageUrl));
       }
     } catch (err) {
+      const status = Number(err?.status);
+      if (status !== 404 && status !== 410) throw err;
       console.warn(`  ⚠️ Official ad page failed: ${pageUrl} — ${err?.message || err}`);
     }
     await new Promise((r) => setTimeout(r, delayMs));

@@ -40,9 +40,10 @@ import {
 import {
   createBrowser,
   createPoliteContext,
+  fetchWithRateLimit,
   closeAll,
   AntiBotBlockError,
-  NavigationTimeout,
+  HttpStatusError,
 } from './ats-clients/playwright-runtime.mjs';
 
 const REALISTIC_UA =
@@ -149,6 +150,12 @@ export function createOstendisPublicationParser(config) {
           { url: careerUrl, status },
         );
       }
+      if (status > 0 && (status < 200 || status >= 300)) {
+        throw new HttpStatusError(`HTTP ${status} from ${careerUrl}`, {
+          url: careerUrl,
+          status,
+        });
+      }
       try {
         await page.waitForLoadState('networkidle', { timeout: 30_000 });
       } catch {
@@ -204,9 +211,8 @@ export function createOstendisPublicationParser(config) {
   }
 
   async function fetchDetail(context, url) {
-    const page = await context.newPage();
+    const page = await fetchWithRateLimit(context, url, { throwOnHttpError: true });
     try {
-      await page.goto(url, { waitUntil: 'domcontentloaded' });
       try { await page.waitForLoadState('networkidle', { timeout: 20_000 }); } catch { /* no-op */ }
 
       const jsonLdRaw = await page.$$eval('script[type="application/ld+json"]', (els) =>
@@ -346,7 +352,11 @@ export function createOstendisPublicationParser(config) {
           });
           if (job) jobs.push(job);
         } catch (err) {
-          console.warn(`⚠️ Skipping ${listing.url}: ${err?.message || err}`);
+          if (err instanceof HttpStatusError && (err.status === 404 || err.status === 410)) {
+            console.warn(`   Skipping retired publication (HTTP ${err.status}): ${listing.url}`);
+            continue;
+          }
+          throw err;
         }
       }
 

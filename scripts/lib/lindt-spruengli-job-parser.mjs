@@ -352,11 +352,10 @@ export async function fetchAllLindtSpruengliJobs() {
     // The listing endpoint can collapse a multi-site posting to "N Locations".
     // Resolve the detail before applying the foreign/unresolved guard so a real
     // Swiss city in the detail is not discarded with the summary placeholder.
-    let detail = null;
-    try {
-      detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
-    } catch {
-      detail = null;
+    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { throwOnError: true });
+    if (!detail) {
+      console.log(`  ⏭️ Skipped — Workday confirms the detail was retired: ${listing.externalPath}`);
+      continue;
     }
     await new Promise((r) => setTimeout(r, 350));
 

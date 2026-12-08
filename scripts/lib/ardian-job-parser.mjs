@@ -204,11 +204,17 @@ export async function fetchAllArdianJobs() {
     // Workday listing endpoint never returns the body — fetch detail.
     // One detail request: the body, and the `timeType` the CXS listing row
     // never carries.
-    const { text: detailDescription, info: detailInfo } = await fetchWorkdayJobDetailParts(
+    const detailParts = await fetchWorkdayJobDetailParts(
       WORKDAY_API_BASE,
       listing.externalPath,
       stripHtml,
+      { throwOnError: true },
     );
+    if (detailParts.retired) {
+      console.log(`  ⏭️  Workday detail returned 404/410, not published: ${title}`);
+      continue;
+    }
+    const { text: detailDescription, info: detailInfo } = detailParts;
     const employmentType = detectEmploymentType(listing.timeType || detailInfo.timeType || '', title);
     await new Promise((r) => setTimeout(r, 400));
 

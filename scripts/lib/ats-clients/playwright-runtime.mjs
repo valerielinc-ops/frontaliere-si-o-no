@@ -40,6 +40,7 @@
  *   - BrowserLaunchError
  *   - NavigationTimeout
  *   - AntiBotBlockError
+ *   - HttpStatusError
  */
 
 import { launchChromium } from '../ensure-chromium.mjs';
@@ -102,6 +103,21 @@ export class AntiBotBlockError extends Error {
     if (url) this.url = url;
     if (status !== undefined) this.status = status;
     if (title) this.title = title;
+  }
+}
+
+/**
+ * An HTTP response prevented a complete source observation.
+ *
+ * @param {string} message
+ * @param {{ url?: string, status?: number }} [details]
+ */
+export class HttpStatusError extends Error {
+  constructor(message, { url, status } = {}) {
+    super(message);
+    this.name = 'HttpStatusError';
+    if (url) this.url = url;
+    if (status !== undefined) this.status = status;
   }
 }
 
@@ -186,9 +202,16 @@ export async function createPoliteContext(browser, options = {}) {
  * @param {number} [options.minDelayMs=5000] - Minimum gap between requests.
  * @param {number} [options.navigationTimeoutMs=60000] - Default timeout for
  *   navigations in an escalated stealth context.
+ * @param {boolean} [options.throwOnHttpError=false] - Throw `HttpStatusError`
+ *   for non-2xx responses unless the status is listed in
+ *   `terminalHttpStatuses`.
+ * @param {number[]} [options.terminalHttpStatuses=[]] - Non-2xx statuses that
+ *   the caller treats as terminal outcomes, such as a retired detail (404/410).
  * @returns {Promise<import('playwright').Page>}
  * @throws {NavigationTimeout} If page.goto times out or aborts.
  * @throws {AntiBotBlockError} If the response looks like a bot challenge.
+ * @throws {HttpStatusError} When `throwOnHttpError` is enabled and the
+ *   response status is not 2xx or listed in `terminalHttpStatuses`.
  */
 export async function fetchWithRateLimit(context, url, options = {}) {
   const minDelayMs =
@@ -218,7 +241,7 @@ export async function fetchWithRateLimit(context, url, options = {}) {
   }
 
   try {
-    return await fetchVanilla(context, url);
+    return await fetchVanilla(context, url, options);
   } catch (err) {
     if (!(err instanceof AntiBotBlockError) || !stealthConfig('crawler', options.env || process.env).enabled) throw err;
     process.stderr.write(`[playwright-runtime] ${err.message} → CloakBrowser escalation\n`);
@@ -226,7 +249,7 @@ export async function fetchWithRateLimit(context, url, options = {}) {
   }
 }
 
-function fetchVanilla(context, url) {
+function fetchVanilla(context, url, options = {}) {
   // Retry only TRANSIENT navigation failures (page.goto timeout / network
   // blip → NavigationTimeout, #1308 Kantonsspital Obwalden). AntiBotBlockError
   // (403/429/522 / challenge title) is a PERSISTENT block, not transient: it
@@ -272,6 +295,11 @@ function fetchVanilla(context, url) {
           `Anti-bot challenge page on ${url} (title=${JSON.stringify(title)})`,
           { url, status, title },
         );
+      }
+
+      if (shouldThrowHttpStatus(status, options)) {
+        await safeClosePage(page);
+        throw new HttpStatusError(`HTTP ${status} from ${url}`, { url, status });
       }
 
       return page;
@@ -417,6 +445,10 @@ async function fetchViaStealth(context, url, blocked, options) {
       err.stealthTried = true;
       throw err;
     }
+    if (shouldThrowHttpStatus(status, options)) {
+      await safeClosePage(page);
+      throw new HttpStatusError(`HTTP ${status} from ${url} via CloakBrowser`, { url, status });
+    }
     escalatedContexts.add(context);
     process.stderr.write(`[playwright-runtime] GET ${url} via CloakBrowser (status=${status})\n`);
     // The seat goes back right after this page: when the caller closes it. A
@@ -427,6 +459,14 @@ async function fetchViaStealth(context, url, blocked, options) {
     await release();
     throw err;
   }
+}
+
+function shouldThrowHttpStatus(status, options = {}) {
+  if (!options.throwOnHttpError || status <= 0 || (status >= 200 && status < 300)) return false;
+  const terminalStatuses = Array.isArray(options.terminalHttpStatuses)
+    ? options.terminalHttpStatuses
+    : [];
+  return !terminalStatuses.includes(status);
 }
 
 /**

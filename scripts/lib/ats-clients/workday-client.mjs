@@ -148,11 +148,31 @@ export class WorkdayRateLimitCooldownError extends WorkdayRateLimitError {
 }
 
 /**
- * Preserve the shared listing policy across the dedicated Workday callers.
- * Rate limits always propagate; `throwOnError` makes all request failures
- * fail closed, including the statusCode 0 transport-failure marker.
+ * A detail URL can outlive its posting between the listing read and detail
+ * fetch. Only these explicit terminal responses prove that one posting was
+ * withdrawn; auth, transport, and other HTTP errors leave the snapshot
+ * incomplete.
+ *
+ * @param {unknown} error
+ * @returns {boolean}
  */
-export function shouldPropagateWorkdayFetchError(error, throwOnError = false) {
+export function isWorkdayRetiredDetailError(error) {
+  const status = Number(error?.statusCode ?? error?.status);
+  return status === 404 || status === 410;
+}
+
+/**
+ * Preserve the shared listing policy across dedicated Workday callers.
+ * Rate limits always propagate; `throwOnError` fails closed for other
+ * statuses and transport failures, except explicit retired-detail 404/410
+ * responses when `allowRetiredDetail` is set.
+ */
+export function shouldPropagateWorkdayFetchError(
+  error,
+  throwOnError = false,
+  allowRetiredDetail = false,
+) {
+  if (throwOnError && allowRetiredDetail && isWorkdayRetiredDetailError(error)) return false;
   return error instanceof WorkdayRateLimitError
     || throwOnError;
 }
@@ -1451,15 +1471,14 @@ export function workdayFacetLeafValues(facets, facetParameter) {
  * it never carries the job body. The body lives at
  * `GET {apiBase}{externalPath}` under `jobPostingInfo.jobDescription` (HTML).
  *
- * Returns the parsed JSON on success. Returns `null` on any failure (4xx, 5xx,
- * timeout, abort, network error) so the caller can fall back to a structured
- * stub built from listing metadata without aborting the whole crawler run.
+ * Returns parsed JSON on success. By default, returns `null` on failures so
+ * callers with optional detail can use listing metadata. `throwOnError`
+ * propagates every non-retirement failure so a required detail cannot degrade
+ * into a partial record; 404/410 still return `null` as a retired vacancy.
  *
- * NOTE: this helper deliberately swallows errors. Workday occasionally serves
- * 403 on individual listings (anti-bot heuristics) or 404 when a posting was
- * pulled between the listing and detail fetch. Either case should not poison
- * the rest of the run — the caller's thin-source guard catches widespread
- * failures.
+ * NOTE: this helper swallows detail errors by default for callers that treat
+ * detail as optional. Required-detail callers should set `throwOnError`; a
+ * definitive 404/410 remains a terminal per-posting miss either way.
  *
  * @param {string} apiBase Output of `buildWorkdayApiBase`.
  * @param {string} externalPath The `externalPath` field returned for each
@@ -1473,6 +1492,9 @@ export function workdayFacetLeafValues(facets, facetParameter) {
  * @param {number} [options.rateLimitCircuitThreshold] Consecutive 429 responses before opening the circuit.
  * @param {{ request: (url: string, options?: object) => Promise<any> }} [options.requestContext]
  *   Shared tenant transport for listing, detail and summary requests.
+ * @param {boolean} [options.throwOnError] Propagate non-retirement detail
+ *   failures instead of returning `null`, so callers cannot publish a partial
+ *   snapshot after an auth, transport, or server error.
  * @param {(args: {url: string, method: string, body?: string, userAgent: string, timeoutMs: number}) => Promise<any>|null} [options.browserFallback] Alternate browser transport after direct retries are exhausted. Omit to use the lazy default browser transport; pass `null` to disable it.
  * @returns {Promise<any|null>} The detail JSON, or `null` on failure.
  *
@@ -1482,7 +1504,12 @@ export function workdayFacetLeafValues(facets, facetParameter) {
  *   const html = detail?.jobPostingInfo?.jobDescription || '';
  */
 export async function fetchWorkdayJobDetail(apiBase, externalPath, options = {}) {
-  if (!apiBase || !externalPath) return null;
+  if (!apiBase || !externalPath) {
+    if (options.throwOnError) {
+      throw new TypeError('fetchWorkdayJobDetail: apiBase and externalPath are required');
+    }
+    return null;
+  }
   const {
     timeoutMs = 15_000,
     userAgent = DEFAULT_USER_AGENT,
@@ -1504,7 +1531,7 @@ export async function fetchWorkdayJobDetail(apiBase, externalPath, options = {})
   // kept without enriched detail) but retry TRANSIENT blips so a network
   // hiccup doesn't silently drop the description on a single attempt.
   try {
-    return await fetchWorkdayJsonWithRetry(apiBase, url, {
+    const detail = await fetchWorkdayJsonWithRetry(apiBase, url, {
       method: 'GET',
       userAgent,
       timeoutMs,
@@ -1514,8 +1541,15 @@ export async function fetchWorkdayJobDetail(apiBase, externalPath, options = {})
       rateLimitCircuitThreshold: options.rateLimitCircuitThreshold,
       ...transport,
     });
+    if (options.throwOnError && (!detail || typeof detail !== 'object' || Array.isArray(detail)
+      || !detail.jobPostingInfo || typeof detail.jobPostingInfo !== 'object'
+      || Array.isArray(detail.jobPostingInfo))) {
+      throw new Error(`Workday detail returned no jobPostingInfo payload from ${url}`);
+    }
+    return detail;
   } catch (err) {
     if (err instanceof WorkdayRateLimitError) throw err;
+    if (options.throwOnError && !isWorkdayRetiredDetailError(err)) throw err;
     return null;
   } finally {
     await browserSession?.close();
@@ -1524,7 +1558,8 @@ export async function fetchWorkdayJobDetail(apiBase, externalPath, options = {})
 
 /**
  * Convenience: fetch the job detail and return the description body as
- * bullet-preserving plain text. Returns '' on any failure.
+ * bullet-preserving plain text. Returns '' on optional-detail failures;
+ * `throwOnError` propagates non-retirement failures and invalid payloads.
  *
  * Pipeline:
  *   GET {apiBase}{externalPath} → jobPostingInfo.jobDescription (HTML)
@@ -1546,7 +1581,8 @@ export async function fetchWorkdayJobDetail(apiBase, externalPath, options = {})
  * @param {number} [options.timeoutMs]
  * @param {string} [options.userAgent]
  * @param {number} [options.maxChars] Optional hard cap on returned text (no cap by default).
- * @returns {Promise<string>} Plain-text description, or '' on failure.
+ * @param {boolean} [options.throwOnError] Propagate non-retirement failures and invalid detail payloads; 404/410 still return ''
+ * @returns {Promise<string>} Plain-text description, or '' when optional detail is unavailable or retired.
  */
 export async function fetchWorkdayJobDescriptionText(
   apiBase,
@@ -1572,8 +1608,9 @@ export async function fetchWorkdayJobDescriptionText(
  * @param {string} externalPath
  * @param {(html: string) => string} stripHtml
  * @param {Object} [options] same as `fetchWorkdayJobDescriptionText`
- * @returns {Promise<{ text: string, info: Record<string, any> }>} `info` is
- *   `{}` when the detail could not be read.
+ * @returns {Promise<{ text: string, info: Record<string, any>, retired?: true }>} `info` is
+ *   `{}` when the detail has no structured payload. With `throwOnError: true`,
+ *   `retired: true` identifies an explicit terminal 404/410 detail response.
  */
 export async function fetchWorkdayJobDetailParts(apiBase, externalPath, stripHtml, options = {}) {
   if (typeof stripHtml !== 'function') {
@@ -1582,6 +1619,9 @@ export async function fetchWorkdayJobDetailParts(apiBase, externalPath, stripHtm
   const { maxChars = Infinity, ...fetchOptions } = options;
 
   const detail = await fetchWorkdayJobDetail(apiBase, externalPath, fetchOptions);
+  if (detail === null && options.throwOnError && apiBase && externalPath) {
+    return { text: '', info: {}, retired: true };
+  }
   const info = detail?.jobPostingInfo && typeof detail.jobPostingInfo === 'object' ? detail.jobPostingInfo : {};
   const html = String(info.jobDescription || '').trim();
   if (!html) return { text: '', info };

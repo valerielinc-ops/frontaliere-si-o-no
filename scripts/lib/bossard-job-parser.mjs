@@ -302,20 +302,20 @@ export async function fetchAllBossardJobs() {
     seen.add(publicUrl);
 
     // Workday listing endpoint never returns the job body — fetch detail.
-    let detailDescription = '';
-    let detailInfo = {};
-    try {
-      // One detail request: the body, and the `timeType` the CXS listing
-      // row never carries.
-      ({ text: detailDescription, info: detailInfo } = await fetchWorkdayJobDetailParts(
-        WORKDAY_API_BASE,
-        listing.externalPath,
-        stripHtml,
-      ));
-    } catch {
-      detailDescription = '';
-      detailInfo = {};
+    // One detail request: the body, and the `timeType` the CXS listing
+    // row never carries. A transport/auth/server failure cannot become a
+    // bodyless omission after a partial listing has been collected.
+    const detailParts = await fetchWorkdayJobDetailParts(
+      WORKDAY_API_BASE,
+      listing.externalPath,
+      stripHtml,
+      { throwOnError: true },
+    );
+    if (detailParts.retired) {
+      console.log(`  ⏭️  Workday detail returned 404/410, not published: ${title}`);
+      continue;
     }
+    const { text: detailDescription, info: detailInfo } = detailParts;
     // Be polite to the Workday tenant between per-job detail fetches.
     await new Promise((r) => setTimeout(r, 400));
 

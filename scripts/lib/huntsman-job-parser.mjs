@@ -125,6 +125,7 @@ async function fetchJson(url, requestContext, options = {}) {
     method = 'GET',
     body,
     throwOnError = false,
+    allowRetiredDetail = false,
   } = options;
   const timeoutMs = Number(configuredTimeoutMs) || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
   try {
@@ -137,7 +138,7 @@ async function fetchJson(url, requestContext, options = {}) {
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
     });
   } catch (err) {
-    if (shouldPropagateWorkdayFetchError(err, throwOnError)) throw err;
+    if (shouldPropagateWorkdayFetchError(err, throwOnError, allowRetiredDetail)) throw err;
     console.warn(`⚠️ Fetch failed for ${url}: ${err?.message || err}`);
     return null;
   }
@@ -199,7 +200,10 @@ async function listSwissJobs(requestContext) {
  * Fetch full detail for a single job posting.
  */
 async function fetchJobDetail(externalPath, requestContext) {
-  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`, requestContext);
+  return fetchJson(`${WORKDAY_API_BASE}${externalPath}`, requestContext, {
+    throwOnError: true,
+    allowRetiredDetail: true,
+  });
 }
 
 /* ── Location & canton ────────────────────────────────────── */
@@ -327,6 +331,10 @@ async function fetchAllHuntsmanJobsWithContext(requestContext) {
 
     console.log(`  📄 Fetching detail: ${listing.title}`);
     const detail = await fetchJobDetail(externalPath, requestContext);
+    if (!detail) {
+      console.log(`  ⏭️  Skipped — Workday confirms the detail was retired: ${externalPath}`);
+      continue;
+    }
 
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');

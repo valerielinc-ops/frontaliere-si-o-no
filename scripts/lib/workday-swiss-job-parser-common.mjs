@@ -572,13 +572,11 @@ export async function fetchWorkdaySwissCanton(apiBase, externalPath, location, o
   // walks every country) a foreign city costs nothing.
   if (!directoryLocalityCanton(text).canton) return '';
   const { fetchDetail = fetchWorkdayJobDetail, browserFallback } = options;
-  let detail = null;
-  try {
-    detail = await fetchDetail(apiBase, externalPath, browserFallback === undefined ? {} : { browserFallback });
-  } catch (err) {
-    if (err instanceof WorkdayRateLimitError) throw err;
-    detail = null;
-  }
+  const detail = await fetchDetail(apiBase, externalPath, {
+    throwOnError: true,
+    ...(browserFallback === undefined ? {} : { browserFallback }),
+  });
+  if (!detail) return '';
   return resolveWorkdaySwissCanton(text, detail?.jobPostingInfo || {});
 }
 
@@ -601,13 +599,10 @@ export async function fetchWorkdaySwissCanton(apiBase, externalPath, location, o
 export async function fetchWorkdayPrimarySwissLocation(apiBase, externalPath, options = {}) {
   const { fetchDetail = fetchWorkdayJobDetail, browserFallback } = options;
   if (!apiBase || !externalPath) return '';
-  let detail = null;
-  try {
-    detail = await fetchDetail(apiBase, externalPath, browserFallback === undefined ? {} : { browserFallback });
-  } catch (err) {
-    if (err instanceof WorkdayRateLimitError) throw err;
-    detail = null;
-  }
+  const detail = await fetchDetail(apiBase, externalPath, {
+    throwOnError: true,
+    ...(browserFallback === undefined ? {} : { browserFallback }),
+  });
   return resolveWorkdayPrimarySwissLocation(detail?.jobPostingInfo || {});
 }
 
@@ -1103,13 +1098,10 @@ export function createWorkdaySwissParser(config) {
 
       // Fetch detail once: besides the body it carries the real primary and
       // additional locations when the listing is an `N Locations` roll-up.
-      let detail = null;
-      try {
-        detail = await fetchWorkdayJobDetail(API_BASE, listing.externalPath, { requestContext });
-      } catch (err) {
-        if (err instanceof WorkdayRateLimitError) throw err;
-        detail = null;
-      }
+      const detail = await fetchWorkdayJobDetail(API_BASE, listing.externalPath, {
+        requestContext,
+        throwOnError: true,
+      });
       const detailInfo = detail?.jobPostingInfo || {};
       const foreignPrimaryCountry = detail ? workdayStructuredForeignPrimaryCountry(detailInfo) : '';
       if (foreignPrimaryCountry) foreignPrimaryListings.push(`${listing.jobReqId || title}:${foreignPrimaryCountry}`);

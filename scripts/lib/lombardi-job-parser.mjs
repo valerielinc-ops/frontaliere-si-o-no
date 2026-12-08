@@ -225,7 +225,9 @@ export async function parseLombardiDetailPage(annuncioId, timeoutMs = 15000) {
       },
     });
     return parseLombardiDetailHtml(html);
-  } catch {
+  } catch (err) {
+    const status = Number(err?.status);
+    if (status !== 404 && status !== 410) throw err;
     return null;
   }
 }

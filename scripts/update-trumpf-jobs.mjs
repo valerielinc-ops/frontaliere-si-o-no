@@ -50,7 +50,7 @@ import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
 import { truncateSlugAtWordBoundary } from './lib/slug-truncate.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, isWorkdayRetiredDetailError } from './lib/ats-clients/workday-client.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -224,9 +224,8 @@ async function fetchJobDetail(portal, externalPath, requestContext) {
       requestContext,
     });
   } catch (err) {
-    if (err instanceof WorkdayRateLimitError) throw err;
-    console.warn(`  ⚠️ Detail fetch failed for ${externalPath}: ${err.message}`);
-    return null;
+    if (isWorkdayRetiredDetailError(err)) return null;
+    throw err;
   }
 }
 
@@ -416,6 +415,10 @@ async function fetchTrumpfJobsWithContexts(contexts) {
     const baseJob = buildJobFromListing(listing);
     console.log(`  🔗 Fetching detail: ${listing.title} ...`);
     const detail = await fetchJobDetail(listing.portal, listing.externalPath, contexts.get(listing.portal));
+    if (!detail) {
+      console.log(`  ⏭️ Skipped — Workday confirms the detail was retired: ${listing.externalPath}`);
+      continue;
+    }
     const enriched = enrichJobFromDetail(baseJob, detail);
     // Remove internal fields
     delete enriched._portal;

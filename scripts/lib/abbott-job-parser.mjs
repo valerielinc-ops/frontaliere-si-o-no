@@ -255,7 +255,11 @@ export async function fetchAllAbbottJobs() {
       console.log(`  ⏭️  Skipped foreign location: ${rawLocation} — ${title}`);
       continue;
     }
-    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath);
+    const detail = await fetchWorkdayJobDetail(WORKDAY_API_BASE, listing.externalPath, { throwOnError: true });
+    if (!detail) {
+      console.log(`  ⏭️  Skipped — Workday confirms the detail was retired: ${listing.externalPath}`);
+      continue;
+    }
     const detailInfo = detail?.jobPostingInfo || {};
     const requisitionState = workdayPrimaryLocationState({
       location: detailInfo.jobRequisitionLocation,

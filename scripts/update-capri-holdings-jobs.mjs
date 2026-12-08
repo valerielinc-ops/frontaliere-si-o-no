@@ -19,7 +19,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
  *   5. Runs base crawler for AI localization (4 locales)
  *   6. Post-processes and validates locale coverage
  */
-import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
+import { createWorkdayRequestContext, fetchWorkdayJsonWithRetry, isWorkdayRetiredDetailError, WorkdayRateLimitError, workdayPostingDateFields } from './lib/ats-clients/workday-client.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -333,7 +333,13 @@ function isTrustedDomain(rawUrl = '') {
 /* ── Workday API ──────────────────────────────────────────── */
 
 async function fetchJson(url, options = {}, apiBase = WORKDAY_API_BASE) {
-  const { timeoutMs: configuredTimeoutMs, method = 'GET', body, requestContext } = options;
+  const {
+    timeoutMs: configuredTimeoutMs,
+    method = 'GET',
+    body,
+    requestContext,
+    allowRetiredDetail = false,
+  } = options;
   const timeoutMs = Number(configuredTimeoutMs) || Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   try {
     return await fetchWorkdayJsonWithRetry(apiBase, url, {
@@ -345,14 +351,10 @@ async function fetchJson(url, options = {}, apiBase = WORKDAY_API_BASE) {
         'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
     });
   } catch (err) {
-    // A listing/detail transport failure is not an empty source. Preserve the
-    // typed error so the custom main can keep the previous slice and publish a
-    // health receipt instead of turning it into a malformed-page crash.
-    if (
-      err instanceof WorkdayRateLimitError
-      || isRetryBudgetExhausted(err)
-      || isConnectionLevelFetchError(err)
-    ) throw err;
+    // Auth, transport and server errors cannot be converted into a plausible
+    // but incomplete Workday slice. Only an explicit retired-detail response
+    // may be omitted; listing requests remain fail-closed for every status.
+    if (!(allowRetiredDetail && isWorkdayRetiredDetailError(err))) throw err;
     console.warn(`⚠️ Fetch failed for ${url}: ${err?.message || err}`);
     return null;
   }
@@ -474,7 +476,11 @@ async function listSwissJobsWithContext(site, brand, requestContext) {
 }
 
 async function fetchJobDetail(site, externalPath, requestContext) {
-  return fetchJson(`${WORKDAY_API_BASE}/${site}${externalPath}`, { requestContext }, `${WORKDAY_API_BASE}/${site}`);
+  return fetchJson(
+    `${WORKDAY_API_BASE}/${site}${externalPath}`,
+    { requestContext, allowRetiredDetail: true },
+    `${WORKDAY_API_BASE}/${site}`,
+  );
 }
 
 export function assertWorkdayPage(data, {
@@ -669,6 +675,10 @@ async function fetchCapriHoldingsJobsWithContexts(contexts) {
 
     console.log(`  📄 Fetching detail: ${listing.title} [${listing.brand}]`);
     const detail = await fetchJobDetail(listing._site, externalPath, contexts.get(listing._site));
+    if (!detail) {
+      console.log(`     ⏭️  Skipped — Workday confirms the detail was retired: ${externalPath}`);
+      continue;
+    }
     const info = detail?.jobPostingInfo || {};
     const title = normalizeSpace(info.title || listing.title || '');
     if (!title || title.length < 3) continue;

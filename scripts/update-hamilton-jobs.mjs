@@ -151,6 +151,7 @@ async function fetchJobDetail(externalPath) {
   return fetchWorkdayJobDetail(DETAIL_BASE, externalPath, {
     timeoutMs: TIMEOUT_MS,
     userAgent: UA,
+    throwOnError: true,
   });
 }
 
@@ -413,6 +414,10 @@ async function main() {
     process.stdout.write(`   [${i + 1}/${listings.length}] ${title.slice(0, 50)}...`);
 
     const detail = await fetchJobDetail(listing.externalPath);
+    if (!detail) {
+      process.stdout.write(' ⏭️ (Workday confirms the detail was retired)\n');
+      continue;
+    }
     if (detail) {
       process.stdout.write(' ✓\n');
     } else {

@@ -1075,19 +1075,37 @@ export function classifyIstDetailPage({
   };
 }
 
+/**
+ * A detail response must be classified before the global listing can be
+ * merged. A single unknown template cannot be treated like a retired row:
+ * doing so would publish a partial snapshot and retire still-live offers.
+ */
+export function requireClassifiedIstDetailPage(result = {}) {
+  if (result?.outcome !== 'incomplete') return result;
+  const error = new Error(`IST detail snapshot is incomplete (${result.evidence || 'unknown'}): ${result.sourceUrl || 'unknown URL'}`);
+  error.fetchOutcome = 'selector_miss';
+  throw error;
+}
+
 async function fetchJobDetail(url) {
   console.log(`  📄 Fetching: ${url.split('/').slice(-3, -1).join('/')}`);
   const redirects = [];
   try {
     const html = await fetchHtml(url, { redirectTrace: redirects });
     const finalUrl = redirects.at(-1)?.to || url;
-    const result = classifyIstDetailPage({
-      sourceUrl: url,
-      status: 200,
-      finalUrl,
-      redirects,
-      html,
-    });
+    let result;
+    try {
+      result = requireClassifiedIstDetailPage(classifyIstDetailPage({
+        sourceUrl: url,
+        status: 200,
+        finalUrl,
+        redirects,
+        html,
+      }));
+    } catch (error) {
+      if (error?.fetchOutcome === 'selector_miss') SUMMARY_COUNTS.lastFetchOutcome = 'selector_miss';
+      throw error;
+    }
     if (result.outcome !== 'classified') {
       console.log(`  ⏭️  Skipped — ${result.evidence}`);
       return result;
@@ -1117,8 +1135,11 @@ async function fetchJobDetail(url) {
       redirects,
       error,
     });
-    console.log(`  ⏭️  Skipped — ${result.evidence}`);
-    return result;
+    if (result.outcome === 'removed') {
+      console.log(`  ⏭️  Skipped — ${result.evidence}`);
+      return result;
+    }
+    throw error;
   }
 }
 
