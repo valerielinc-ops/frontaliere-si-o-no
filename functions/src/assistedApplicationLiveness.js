@@ -21,7 +21,7 @@
 
 import { isRateLimitStatus, parseRetryAfterMs } from './lib/retryAfter.js';
 import { JOB_ACTIVE_IDS_URL, fetchJobPosting, fetchPublicPage, fetchWorkdayPosting, htmlToText } from './assistedApplicationAiJob.js';
-import { JOB_ID_RE, MAX_ACTIVE_JOB_INDEX_BYTES, parseActiveJobIdIndex } from './assistedApplicationActiveJobIndex.js';
+import { fetchActiveJobIdIndex, JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
 
 function normalizeForMatch(text = '') {
   if (typeof text !== 'string') return '';
@@ -406,22 +406,8 @@ const MAX_HTML = 1_500_000;
 async function datasetGone(jobId, fetchImpl) {
   const requestedId = String(jobId || '');
   if (!JOB_ID_RE.test(requestedId)) return false;
-  try {
-    const response = await fetchImpl(JOB_ACTIVE_IDS_URL, {
-      method: 'GET',
-      redirect: 'error',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { Accept: 'application/json' },
-    });
-    if (response.status !== 200) return false;
-    const contentLength = Number(response.headers?.get?.('content-length'));
-    if (Number.isFinite(contentLength) && contentLength > MAX_ACTIVE_JOB_INDEX_BYTES) return false;
-    const activeIds = parseActiveJobIdIndex(await response.arrayBuffer());
-    if (!activeIds) return false;
-    return !activeIds.has(requestedId);
-  } catch {
-    return false;
-  }
+  const activeIds = await fetchActiveJobIdIndex(JOB_ACTIVE_IDS_URL, { fetchImpl });
+  return activeIds !== null && !activeIds.has(requestedId);
 }
 
 export async function checkPostingLiveness({ order, posting, fetchImpl = fetch, resolve }) {

@@ -4,6 +4,9 @@ import { conciergeMatchingWork, explicitlyClosedJob, fetchConciergeJobIndex, ran
 import { APPLICATION_CONCIERGE_MATCHING_VERSION, APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
 import { readCandidateProposalCvEvidence } from './candidateCvProfile.js';
 import { loadCandidateAnswerEvidence } from './assistedApplicationAnswerEvidence.js';
+import { fetchActiveJobIdIndex } from './assistedApplicationActiveJobIndex.js';
+import { JOB_ACTIVE_IDS_URL } from './assistedApplicationAiJob.js';
+import { readAssistedPublicJob } from './assistedApplicationJobCard.js';
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
 import { hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION } from './candidateProfileApplicationImport.js';
 import { candidateJobIdentityUrl as jobIdentityUrl, isCandidateProposalId } from './candidateProposalLink.js';
@@ -134,6 +137,7 @@ export async function selectCandidateApplicationProposal({
     jobUrl: url,
     title: job.title,
     company: job.company,
+    companyKey: job.companyKey || null,
     location: job.location,
     score,
     reasons,
@@ -294,23 +298,35 @@ export async function declineCandidateApplicationProposal({ db, userId, proposal
   });
 }
 
-export async function resolveCandidateProposalCheckout({ db, userId, proposalId, nowMs = Date.now(),
-  fetchIndex = fetchConciergeJobIndex }) {
+export async function resolveCandidateProposalCheckout({
+  db, userId, proposalId, nowMs = Date.now(), fetchImpl = fetch,
+}) {
   if (!isCandidateProposalId(proposalId)) return null;
   const profile = (await db.collection('user_cv_profiles').doc(userId).get()).data();
   const proposal = profileProposal(profile, proposalId);
-  if (profile?.userId !== userId || !hasProfileImportAuthorization(profile) || proposal?.proposalId !== proposalId
-    || profile.declinedApplicationProposals?.[proposalId]) return null;
-  const jobs = (await fetchIndex()).map(normalizeConciergeJobRecord);
+  if (!canRefreshProfile(profile, userId) || proposal?.proposalId !== proposalId
+    || profile.declinedApplicationProposals?.[proposalId] || !jobIdentityUrl(proposal.jobUrl)) return null;
+
+  // Detail files outlive archived jobs. Require both current membership and
+  // the exact public job detail rather than parsing the full ranking corpus.
+  const activeIds = await fetchActiveJobIdIndex(JOB_ACTIVE_IDS_URL, { fetchImpl, nowMs });
+  if (!activeIds) throw new Error('candidate_proposal_active_index_unavailable');
+  if (!activeIds.has(proposal.jobId)) return null;
+  const job = await readAssistedPublicJob({ jobId: proposal.jobId, jobUrl: proposal.jobUrl, fetchImpl });
+  if (!job || explicitlyClosedJob(job, nowMs)
+    || (job.validThroughSource !== 'source' && explicitlyClosedJob(proposal, nowMs))) return null;
+
   const { orders, previousFeedback } = await collectCandidateApplicationHistory({ db, userId });
   const { excludes } = candidateApplicationFeedback(orders, [
     ...previousFeedback, ...Object.values(profile.declinedApplicationProposals || {}),
   ]);
-  const identity = jobIdentityUrl(proposal.jobUrl);
-  if (!identity) return null;
-  const candidates = jobs.filter(job => job.id === proposal.jobId && jobIdentityUrl(job.applyUrl || job.url) === identity);
-  if (candidates.length !== 1) return null;
-  const job = candidates[0];
-  if (explicitlyClosedJob(job, nowMs) || excludes(job, proposal.jobUrl)) return null;
-  return { ...job, url: proposal.jobUrl };
+  if (excludes({ id: proposal.jobId }, proposal.jobUrl)) return null;
+  return {
+    id: proposal.jobId,
+    url: proposal.jobUrl,
+    title: job.titleByLocale?.it || proposal.title,
+    company: job.company || proposal.company,
+    companyKey: job.companyKey || proposal.companyKey || '',
+    location: job.addressLocality || proposal.location,
+  };
 }

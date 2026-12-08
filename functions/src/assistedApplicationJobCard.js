@@ -6,11 +6,11 @@
  * stable CDN logo paths without writing presentation data back to Firestore.
  */
 
+import { JOB_ID_RE } from './assistedApplicationActiveJobIndex.js';
 import { candidateJobIdentityUrl } from './candidateProposalLink.js';
 
 const JOB_DETAIL_BASE = 'https://cdn.frontaliereticino.ch/data/job-detail';
 const LOGO_BASE = 'https://cdn.frontaliereticino.ch';
-const JOB_ID_RE = /^[A-Za-z0-9._-]{1,200}$/;
 const COMPANY_KEY_RE = /^[a-z0-9][a-z0-9-]{0,119}$/i;
 const LOGO_PATHS = [
   '/images/brands/{key}.svg',
@@ -108,13 +108,23 @@ async function fetchJobDetail(order, fetchImpl) {
   }
 }
 
-export async function readAssistedJobListingPath(jobId, locale, jobUrl, fetchImpl = fetch) {
-  const detail = await fetchJobDetail({ jobId }, fetchImpl);
-  const listing = detail?.publicListing;
+export async function readAssistedPublicJob({ jobId, jobUrl, fetchImpl = fetch }) {
   const identity = candidateJobIdentityUrl(jobUrl);
-  if (!identity || String(listing?.jobId || '') !== String(jobId || '')
+  if (!identity) return null;
+  const { detail } = await readJobDetail({ jobId }, fetchImpl);
+  if (String(detail?.publicListing?.jobId || '') !== String(jobId || '')
     || candidateJobIdentityUrl(detail?.applyUrl || detail?.url) !== identity) return null;
-  return Object.hasOwn(listing?.paths || {}, locale) ? listing.paths[locale] : null;
+  return detail;
+}
+
+export async function readAssistedJobListingPath(jobId, locale, jobUrl, fetchImpl = fetch) {
+  try {
+    const detail = await readAssistedPublicJob({ jobId, jobUrl, fetchImpl });
+    const paths = detail?.publicListing?.paths;
+    return Object.hasOwn(paths || {}, locale) ? paths[locale] : null;
+  } catch {
+    return null;
+  }
 }
 
 async function resolveCompanyLogo(order, fetchImpl) {
