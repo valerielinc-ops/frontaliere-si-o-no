@@ -1,7 +1,7 @@
 {
   "key": "csvp-poschiavo",
   "label": "Centro Sanitario Valposchiavo (CSVP)",
-  "generatedAt": "2026-12-07T22:01:48.468Z",
+  "generatedAt": "2026-12-08T21:24:41.785Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4033,
-  "avgDurationMs": 4033,
+  "durationMs": 3681,
+  "avgDurationMs": 3681,
   "durationHistory": [
-    4033
+    3681
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.csvp.ch/it/lavora-con-noi/cerchiamo/941-medico-di-famiglia-specialista-fmh-in-medicina-interna-generale",
       "source": "CSVP Dedicated Parser (Joomla HTML)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-07T22:01:27.951Z",
+      "crawledAt": "2026-12-08T21:24:21.325Z",
       "addressLocality": "Poschiavo",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Poschiavo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T22:01:27.951Z",
+      "validThrough": "2027-01-07T21:24:21.325Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -73,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

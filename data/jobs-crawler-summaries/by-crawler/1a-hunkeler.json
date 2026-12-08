@@ -1,7 +1,7 @@
 {
   "key": "1a-hunkeler",
   "label": "1a-hunkeler",
-  "generatedAt": "2026-12-07T21:58:21.386Z",
+  "generatedAt": "2026-12-08T21:23:46.502Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -42,10 +42,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4547,
-  "avgDurationMs": 4547,
+  "durationMs": 5059,
+  "avgDurationMs": 5059,
   "durationHistory": [
-    4547
+    5059
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -63,7 +63,7 @@
       "url": "https://www.1a-hunkeler.ch/menschen/offene-stellen/detail/fenster-monteur",
       "source": "1a-hunkeler Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:58:04.719Z",
+      "crawledAt": "2026-12-08T21:23:26.674Z",
       "addressLocality": "Ebikon",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:58:04.719Z",
+      "validThrough": "2027-01-07T21:23:26.674Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -97,5 +97,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

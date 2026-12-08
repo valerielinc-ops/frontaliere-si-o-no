@@ -1,7 +1,7 @@
 {
   "crawlerKey": "recruitingapp-2677",
-  "assembledAt": "2026-12-07T22:02:25.200Z",
-  "runId": "47920608910",
+  "assembledAt": "2026-12-08T21:22:44.101Z",
+  "runId": "48162915573",
   "jobs": [
     {
       "id": "recruitingapp-2677-6c562fdc855c",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2013/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:02:19.389Z",
+      "crawledAt": "2026-12-08T21:22:34.039Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:02:19.389Z",
+      "validThrough": "2027-02-04T21:22:34.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2022/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:02:19.082Z",
+      "crawledAt": "2026-12-08T21:22:33.733Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
       "postalCode": "8853",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:02:19.082Z",
+      "validThrough": "2027-02-23T21:22:33.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2024/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:02:18.779Z",
+      "crawledAt": "2026-12-08T21:22:33.430Z",
       "addressLocality": "Vaduz oder Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -260,7 +260,7 @@
       "postalCode": "9000",
       "streetAddress": "Vaduz oder Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:02:18.779Z",
+      "validThrough": "2027-02-23T21:22:33.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +294,7 @@
       "url": "https://recruitingapp-2677.umantis.com/Vacancies/2025/Description/1",
       "source": "E-Recruiting LLB-Gruppe Stellen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:02:18.474Z",
+      "crawledAt": "2026-12-08T21:22:33.124Z",
       "addressLocality": "Eschen oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -329,8 +329,8 @@
       "previousSlugs": [
         "plattform-engineer-banking-operations-recruitingapp-2677-ch"
       ],
-      "firstSeenAt": "2026-11-27T09:20:03.061Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-11-27T09:20:03.061Z",
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -347,7 +347,7 @@
       "postalCode": "8001",
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:02:18.474Z",
+      "validThrough": "2027-02-25T21:22:33.124Z",
       "validThroughSource": "last-observed-window"
     }
   ]
