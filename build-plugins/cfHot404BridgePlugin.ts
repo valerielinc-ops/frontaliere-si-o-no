@@ -48,6 +48,9 @@ import {
 } from './shared/incrementalManifest.mjs';
 import searchClusterMapFile from '../data/search-cluster-301-map.json';
 import { hasClaimedOrReservedPath } from './sharedWriteRegistry';
+import { expiredRouteLedgerKey } from './shared/expiredArchiveRoute';
+import { resolveCantonFromSection, type CantonLocale } from './shared/cantonSection';
+import { getExpiredOffensiveAliases } from './shared/buildSignals';
 
 // Legacy per-canton related-search cluster URLs (old slug format, now 404). The
 // hot-list/GSC sweeps miss them (mostly origin-side worker probes, not eyeball
@@ -280,8 +283,18 @@ function buildCfHot404BridgePlugin(rootDir: string, options: CfHot404BridgeOptio
       let skippedWriteErrors = 0;
 
       const earlyReject = earlyRejectEnabled();
+      const expiredOffensiveAliases = getExpiredOffensiveAliases();
       for (const { path: rawPath } of ordered) {
         const from = withSlash(rawPath);
+        if (expiredOffensiveAliases?.size) {
+          const segments = from.split('/').filter(Boolean);
+          const locale = segments.length === 2 ? 'it' : segments.length === 3 ? segments[0] : '';
+          if (locale && resolveCantonFromSection(locale as CantonLocale, segments.at(-2) ?? '')
+            && expiredOffensiveAliases.has(expiredRouteLedgerKey(locale, segments.at(-1) ?? ''))) {
+            skippedWorkerRedirect++;
+            continue;
+          }
+        }
         // Proprieta' del locale prima dei controlli di sicurezza (vedi il
         // commento sul gate piu' sotto, invariato): puro predicato di stringa.
         if (earlyReject && !shouldEmitPath(path.join(distDir, from.slice(1)), distDir)) {

@@ -84,6 +84,7 @@ let localeJobsSplitSignal = makeValueSignal<BuildProducerOutcome>();
 let localeJobsSplitProducerRegistered = false;
 let activeJobSitemapLocs: ReadonlySet<string> | null = null;
 let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
+let expiredOffensiveAliases: ReadonlyMap<string, string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
@@ -307,6 +308,16 @@ export function setExpiredRoutePrefixes(prefixes: ReadonlyMap<string, string> | 
 
 export function getExpiredRoutePrefixes(): ReadonlyMap<string, string> | null {
   return expiredRoutePrefixes;
+}
+
+// Proven same-job replacements for offensive historical slugs, keyed by
+// locale and old leaf. The job-canon map publishes them as full-path aliases.
+export function setExpiredOffensiveAliases(aliases: ReadonlyMap<string, string> | null): void {
+  expiredOffensiveAliases = aliases;
+}
+
+export function getExpiredOffensiveAliases(): ReadonlyMap<string, string> | null {
+  return expiredOffensiveAliases;
 }
 
 /**
