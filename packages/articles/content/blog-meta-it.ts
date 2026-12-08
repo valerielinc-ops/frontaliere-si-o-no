@@ -7979,8 +7979,8 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.title': 'Al via il processo a Luido Bernasconi - RSI Radiotelevisione svizzera',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.excerpt': 'Il processo a Luido Bernasconi, ex direttore di RSI Radiotelevisione svizzera, è iniziato.',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.imageAlt': 'Lugano, capoluogo del Canton Ticino',
-    'blog.article.fine-scuole-ticino-2026.title': 'Fine scuole Ticino 2026: calendario scolastico e vacanze',
-    'blog.article.fine-scuole-ticino-2026.excerpt': 'Quando finiscono le scuole in Ticino nel 2026: date ufficiali di fine anno scolastico, vacanze estive e ponti, con l\'impatto pratico per le famiglie frontaliere.',
+    'blog.article.fine-scuole-ticino-2026.title': 'Fine scuola in Ticino 2025/26: 17 giugno 2026',
+    'blog.article.fine-scuole-ticino-2026.excerpt': 'Archivio dell’anno scolastico 2025/26 in Ticino. Le lezioni sono terminate il 17 giugno 2026. Consulta la guida aggiornata per il calendario in vigore.',
     'blog.article.fine-scuole-ticino-2026.imageAlt': 'Una scuola a Mendrisio, Ticino, all\'uscita delle vacanze scolastiche',
     'blog.article.frontaliere.title': 'Frontaliere Ticino: nuove norme e regole per i lavoratori frontalieri',
     'blog.article.frontaliere.excerpt': 'Le nuove norme e regole per i lavoratori frontalieri nel Canton Ticino.',
@@ -13792,6 +13792,9 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.visibilita-stipendi-fisco-2027.title': 'Stipendi dei frontalieri visibili al Fisco dal 2027',
     'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno titola sulla visibilità al Fisco degli stipendi dei frontalieri dal 2027, ma il titolo non precisa autorità, modalità o platea coinvolta.',
     'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.madesimo-grigioni-regole.title': 'Madesimo-Grigioni: regole fiscali per frontalieri',
+    'blog.article.madesimo-grigioni-regole.excerpt': 'Accordo firmato il 23 dicembre 2020, applicabile dal 1° gennaio 2024.',
+    'blog.article.madesimo-grigioni-regole.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaIt;

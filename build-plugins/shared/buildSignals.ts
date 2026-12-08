@@ -84,6 +84,7 @@ let localeJobsSplitSignal = makeValueSignal<BuildProducerOutcome>();
 let localeJobsSplitProducerRegistered = false;
 let activeJobSitemapLocs: ReadonlySet<string> | null = null;
 let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
+let expiredOffensiveAliases: ReadonlyMap<string, string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
@@ -112,6 +113,8 @@ export interface EmittedEmployerProfile {
   readonly locale: 'it' | 'en' | 'de' | 'fr';
   readonly path: string;
   readonly label: string;
+  /** The profile's composed title, before the optional site suffix. */
+  readonly title?: string;
   /** Whether this locale is safe to link from indexable job pages/sitemaps. */
   readonly indexable: boolean;
   /** The same dominant companyKey used by the profile CTA, or null. */
@@ -307,6 +310,16 @@ export function setExpiredRoutePrefixes(prefixes: ReadonlyMap<string, string> | 
 
 export function getExpiredRoutePrefixes(): ReadonlyMap<string, string> | null {
   return expiredRoutePrefixes;
+}
+
+// Proven same-job replacements for offensive historical slugs, keyed by
+// locale and old leaf. The job-canon map publishes them as full-path aliases.
+export function setExpiredOffensiveAliases(aliases: ReadonlyMap<string, string> | null): void {
+  expiredOffensiveAliases = aliases;
+}
+
+export function getExpiredOffensiveAliases(): ReadonlyMap<string, string> | null {
+  return expiredOffensiveAliases;
 }
 
 /**
@@ -534,8 +547,8 @@ export function resolveSalaryStatsFlushed(): void {
  * {@link employerProfilePagesPlugin} wrote this build (one entry per locale,
  * including noindex locales so downstream identity resolution cannot depend on
  * which shard happened to render an indexable page). Consumers use `indexable`
- * when they need a crawlable destination. Carries `label` (the company
- * display name) directly since the URL slug is a one-way hash of it.
+ * when they need a crawlable destination. Carries the display name for
+ * identity and the composed title for links that mirror the destination.
  */
 export const employerProfilesFlushed: Promise<readonly EmittedEmployerProfile[]> =
   employerProfilesSignal.promise;

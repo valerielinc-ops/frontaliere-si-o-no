@@ -1,0 +1,27 @@
+{
+  "companyKey": "p3b-ch",
+  "companyName": "p3b ag",
+  "companyHost": "p3b.ch",
+  "verifiedEmployerDomain": "p3b.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.p3b.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 12,
+  "sampleTitles": [
+    "Senior DevOps Engineer (w/m/d) 80-100%",
+    "Senior Requirements Engineer (w/m/d) 60-100%",
+    "Applikations­manager:in ERP 80-100%",
+    "Senior System Engineer 80-100% (w/m/d)",
+    "IT-Security Engineer 80-100% (w/m/d)"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-08T17:51:09.663Z",
+  "candidateKey": "p3b@bern"
+}

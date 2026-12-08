@@ -295,6 +295,7 @@ describe('assisted-application payment recovery policy', () => {
       orderId: order.orderId,
       redirectUrl: expect.stringContaining(order.orderId),
       checkoutAttempt: 2,
+      amountCents: 199,
     });
     expect(db.store.assisted_applications[order.orderId].sumupCheckoutId).toBe('sumup-new');
   });

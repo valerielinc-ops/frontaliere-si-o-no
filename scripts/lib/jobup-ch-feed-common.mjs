@@ -451,6 +451,38 @@ function detectExperienceLevel(title = '', contrat = '') {
   return 'mid';
 }
 
+class JobupDetailNotFoundError extends Error {
+  constructor(detailUrl) {
+    super(`JobUp detail page is officially unavailable: ${detailUrl}`);
+    this.name = 'JobupDetailNotFoundError';
+  }
+}
+
+export function isJobupDetailNotFoundError(error) {
+  return error instanceof JobupDetailNotFoundError;
+}
+
+function isOfficialJobupDetailNotFound(status, html = '') {
+  if (status !== 404) return false;
+  const visibleHtml = String(html)
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  const text = decodeEntities(visibleHtml.replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+  const challengePatterns = [
+    /captcha|cloudflare|security check/,
+    /verify (?:that )?you are human/,
+    /prove (?:that )?you are human/,
+    /confirmez que vous êtes (?:un )?humain/,
+    /robot check|access denied|request blocked|challenge-platform/,
+  ];
+  if (challengePatterns.some((pattern) => pattern.test(text))) return false;
+  // Do not turn a bare 404 into source deletion: JobUp's public French 404 page
+  // has this marker, while an unrecognized response remains a batch-level miss.
+  return /page que vous recherchez soit en pause caf(?:e|é)/.test(text);
+}
+
 /**
  * Fetch a jobup.ch detail page and extract the JobPosting description from
  * the embedded JSON-LD structured data block. jobup.ch publishes complete
@@ -483,6 +515,13 @@ export async function fetchJobupDetailDescription(detailUrl, { includePostingDat
         dispatcher: sourceUrlPolicy.dispatcher,
       },
     });
+    if (res.status === 404) {
+      const notFoundPage = await res.text();
+      if (isOfficialJobupDetailNotFound(res.status, notFoundPage)) {
+        throw new JobupDetailNotFoundError(initialUrl.href);
+      }
+      return '';
+    }
     if (!res.ok) return '';
     const html = await res.text();
     // Extract every <script type="application/ld+json"> block and look for JobPosting
@@ -509,7 +548,8 @@ export async function fetchJobupDetailDescription(detailUrl, { includePostingDat
       }
     }
     return '';
-  } catch {
+  } catch (err) {
+    if (err instanceof JobupDetailNotFoundError) throw err;
     return '';
   } finally {
     clearTimeout(timer);
@@ -650,7 +690,14 @@ export function createJobupChFeedParser(config) {
       const postalCode = lieu.postal;
 
       // Fetch detail page for rich description (JSON-LD JobPosting)
-      const detail = await fetchJobupDetailDescription(link, { includePostingDate: publicationDateFromDetail });
+      let detail;
+      try {
+        detail = await fetchJobupDetailDescription(link, { includePostingDate: publicationDateFromDetail });
+      } catch (err) {
+        if (!isJobupDetailNotFoundError(err)) throw err;
+        quarantine.reject(link, 'JobUp detail page returned its official not-found page');
+        continue;
+      }
       const detailDescription = typeof detail === 'string' ? detail : detail.description;
       await new Promise((r) => setTimeout(r, 250));
       if (!hasPublishableJobupDetail(detailDescription)) {

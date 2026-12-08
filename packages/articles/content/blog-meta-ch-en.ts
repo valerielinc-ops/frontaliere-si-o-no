@@ -8804,6 +8804,9 @@ const blogMetaChEn: Record<string, string> = {
     'blog.article.turgovia-voto-soglie-federali.title': 'Voting in Thurgau: the cited thresholds are federal',
     'blog.article.turgovia-voto-soglie-federali.excerpt': 'At the national level, there are four federal voting dates each year.',
     'blog.article.turgovia-voto-soglie-federali.imageAlt': 'Illustrative image relevant to the article topic',
+    'blog.article.lpp-second-pillar-ages.title': 'LPP rates by age: 7% at 25-34, 18% at 55+',
+    'blog.article.lpp-second-pillar-ages.excerpt': 'The LPP guide lists rates of 7%, 10%, 15%, 18% for age groups on the coordinated salary.',
+    'blog.article.lpp-second-pillar-ages.imageAlt': 'Illustrative image relevant to the article topic',
 };
 
 export default blogMetaChEn;

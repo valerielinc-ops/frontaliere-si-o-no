@@ -354,6 +354,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'kantonsspital-graubuenden-ksgr': gFavicon('ksgr.ch'),
  'kantonsspital-uri': cLogo('ksuri.ch'),
  'kellerhals-carrard': cLogo('kellerhals-carrard.ch'),
+ 'kidston-ch': 'https://kidston.ch/apple-touch-icon.png',
  'kispi': cLogo('kispi.uzh.ch'),
  'kispi-sg': cLogo('kispisg.ch'),
  'kispi-zurich': cLogo('kispi.uzh.ch'),

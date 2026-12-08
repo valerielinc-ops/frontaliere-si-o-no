@@ -1,0 +1,24 @@
+{
+  "companyKey": "murrelektronik-ch",
+  "companyName": "Murrelektronik AG",
+  "companyHost": "murrinc.com",
+  "verifiedEmployerDomain": "murrelektronik.ch",
+  "platform": "murrinc.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.murrinc.com/us/company/careers/jobs/?fromLang=1"
+  ],
+  "detailTemplate": "/us/company/careers/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Careers",
+    "Frequently Asked Questions"
+  ],
+  "canton": "SH",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-08T17:48:08.506Z",
+  "candidateKey": "murrelektronik@beringen"
+}

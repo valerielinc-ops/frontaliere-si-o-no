@@ -31,12 +31,17 @@ function feedRow(id: string, titre: string, lieu: string) {
   return { link: `https://www.jobup.ch/fr/emplois/detail/${id}/`, titre, lieu, ref: id, contrat: 'permanent' };
 }
 
-function stubFeed(rows: Array<ReturnType<typeof feedRow>>) {
+function stubFeed(
+  rows: Array<ReturnType<typeof feedRow>>,
+  detailResponses = new Map<string, Response>(),
+) {
   vi.stubGlobal('fetch', vi.fn(async (input: string | URL | Request) => {
     const url = String(input);
     if (url.startsWith(FEED_URL)) {
       return new Response(JSON.stringify({ jobs: rows, jobcount: rows.length }), { status: 200 });
     }
+    const detailResponse = detailResponses.get(url);
+    if (detailResponse) return detailResponse.clone();
     const row = rows.find((r) => r.link === url);
     if (row) return new Response(detailHtml(row.titre), { status: 200 });
     return new Response('', { status: 404 });
@@ -81,6 +86,78 @@ describe('jobup.ch feed per-record quarantine', () => {
       feedRow('a5', 'Chef de projet', 'Lyon, France'),
       feedRow('a6', 'Responsable qualité', 'Besançon, France'),
     ]);
+
+    await expect(fetchAllCnpJobs()).resolves.toEqual([]);
+  });
+
+  it('quarantines a stale feed row only when JobUp returns its official not-found page', async () => {
+    const rows = [
+      feedRow('a1', 'Infirmier·ère en psychiatrie 80-100%', '2000 Neuchâtel'),
+      feedRow('a2', 'Psychologue assistant·e 70%', '2300 La Chaux-de-Fonds'),
+      feedRow('a3', 'Médecin assistant·e 80%', '2000 Neuchâtel'),
+    ];
+    stubFeed(rows, new Map([
+      [rows[1].link, new Response(
+        '<!doctype html><html><head><script>window.__GLOBAL__ = {"AWS_CAPTCHA_REGIONAL":"region"};</script>'
+          + '<style>.captcha-banner { display: none; }</style></head><body>'
+          + '<p>La page que vous recherchez soit en pause café.</p></body></html>',
+        { status: 404 },
+      )],
+    ]));
+
+    const jobs = await fetchAllCnpJobs();
+
+    expect(jobs.map((job: { url: string }) => job.url)).toEqual([rows[0].link, rows[2].link]);
+  });
+
+  it('keeps the whole batch closed for a 404 challenge or an unexpected HTML 200 detail', async () => {
+    const rows = [
+      feedRow('a1', 'Infirmier·ère en psychiatrie 80-100%', '2000 Neuchâtel'),
+      feedRow('a2', 'Psychologue assistant·e 70%', '2300 La Chaux-de-Fonds'),
+    ];
+    stubFeed(rows, new Map([[
+      rows[0].link,
+      new Response(
+        '<html><body>La page que vous recherchez soit en pause café. Verify that you are human.</body></html>',
+        { status: 404 },
+      ),
+    ]]));
+
+    await expect(fetchAllCnpJobs()).resolves.toEqual([]);
+
+    stubFeed(rows, new Map([[
+      rows[0].link,
+      new Response('<html><body>Unexpected page</body></html>', { status: 200 }),
+    ]]));
+
+    await expect(fetchAllCnpJobs()).resolves.toEqual([]);
+  });
+
+  it('keeps the whole batch closed when a French challenge accompanies the not-found marker', async () => {
+    const rows = [
+      feedRow('a1', 'Infirmier·ère en psychiatrie 80-100%', '2000 Neuchâtel'),
+      feedRow('a2', 'Psychologue assistant·e 70%', '2300 La Chaux-de-Fonds'),
+    ];
+    stubFeed(rows, new Map([[
+      rows[0].link,
+      new Response(
+        '<html><body>La page que vous recherchez soit en pause café. Confirmez que vous êtes humain.</body></html>',
+        { status: 404 },
+      ),
+    ]]));
+
+    await expect(fetchAllCnpJobs()).resolves.toEqual([]);
+  });
+
+  it('keeps the whole batch closed when a detail request returns a transient error', async () => {
+    const rows = [
+      feedRow('a1', 'Infirmier·ère en psychiatrie 80-100%', '2000 Neuchâtel'),
+      feedRow('a2', 'Psychologue assistant·e 70%', '2300 La Chaux-de-Fonds'),
+    ];
+    stubFeed(rows, new Map([[
+      rows[0].link,
+      new Response('Service unavailable', { status: 503 }),
+    ]]));
 
     await expect(fetchAllCnpJobs()).resolves.toEqual([]);
   });

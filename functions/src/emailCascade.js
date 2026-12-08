@@ -66,7 +66,7 @@ import { redactEmailAddresses } from './lib/redactEmails.js';
  *   MAILEROO_ACCOUNT_API_KEY — Maileroo Account API key (dashboard "Applications"
  *                                section — a DIFFERENT credential from the
  *                                Application sending keys above). Powers real
- *                                billing-period usage via the Account API for
+ *                                UTC calendar-month usage via the Account API for
  *                                the dynamic pace; optional — falls back to a
  *                                conservative static pace when unset (the
  *                                sending key itself gets 401 against this
@@ -139,7 +139,7 @@ const PROVIDERS = [
   // cascade. Its Pro plan has the largest available sending capacity, DKIM/
   // DMARC are verified for the site domain, and its API forwards attachments.
   // The effective daily cap is read from `_dynamicDailyLimits.maileroo` after
-  // the billing-period usage sync; the static value is the safe fallback.
+  // the calendar-month usage sync; the static value is the safe fallback.
   { id: 'maileroo', dailyLimit: MAILEROO_STATIC_DAILY_LIMIT, monthlyLimit: MAILEROO_MONTHLY_LIMIT,
     // scheduled_at in the JSON body, RFC 3339 (ISO 8601 is valid RFC 3339).
     // Lookahead undocumented by the provider — clamped to 3 days, same
@@ -557,18 +557,11 @@ async function computeResendDynamicDailyLimit(nowMs = Date.now()) {
 // ── Maileroo Account API (plan + usage) ──────────────────────
 // Docs: https://maileroo.com/docs/api-reference/account/get-account
 // GET https://api.maileroo.com/v1/account — returns the current plan and
-// usage rows for the live billing period. The Monthly Outbound Usage row is
-// the authoritative plan counter and also exposes the live monthly quantity;
-// the Hourly Outbound Usage row is retained for diagnostics. A sending key is
-// never sent to this endpoint: when the dedicated Account API key is absent,
-// callers fall back to the conservative static floor below.
-//
-// Older keys or accounts may not expose /account. In that case the statistics
-// summary endpoint remains a best-effort fallback. Its delivered+bounced
-// aggregate is a terminal-outcome proxy (both consume plan quota), so it can
-// under-count messages still in flight/queued. This is acceptable for PACING,
-// not hard enforcement: Maileroo's own API rejection (caught by
-// isRateLimitedError in sendSingle) remains the real backstop.
+// usage rows for the UTC calendar month. Monthly Outbound Usage counts
+// recipients admitted to the router before delivery, including in-flight
+// messages and suppressions. Statistics counts outcomes by event date and
+// can include deliveries from the preceding month. Only the Account API
+// verifies quota usage, and its subscription dates are billing metadata.
 function numericValue(value) {
   if (value === null || value === undefined) return null;
   if (typeof value === 'string' && value.trim() === '') return null;
@@ -625,25 +618,16 @@ async function fetchMailerooAccountUsage(apiKey) {
 
 export async function fetchMailerooCycleUsage(nowMs = Date.now()) {
   // The Account API key is separate from MAILEROO_API_KEY, a per-domain
-  // Sending Key. Both endpoints require Authorization: Bearer <key>.
+  // Sending Key. The Account API requires Authorization: Bearer <key>.
   const apiKey = process.env.MAILEROO_ACCOUNT_API_KEY;
   if (!apiKey) return { count: 0, verified: false };
 
   const accountUsage = await fetchMailerooAccountUsage(apiKey);
-  if (accountUsage) return accountUsage;
+  if (!accountUsage) return { count: 0, verified: false };
 
-  try {
-    const res = await fetch('https://api.maileroo.com/v1/statistics/summary', {
-      headers: { Authorization: `Bearer ${apiKey}` },
-      signal: AbortSignal.timeout(QUOTA_FETCH_TIMEOUT_MS),
-    });
-    if (!res.ok) return { count: 0, verified: false };
-    const data = await res.json().catch(() => null);
-    const agg = data?.data?.aggregate;
-    if (!agg || typeof agg !== 'object') return { count: 0, verified: false };
-    const count = (Number(agg.delivered) || 0) + (Number(agg.bounced) || 0);
-    return { count, verified: true, source: 'statistics' };
-  } catch { return { count: 0, verified: false }; }
+  const now = new Date(nowMs);
+  const quotaResetMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
+  return { ...accountUsage, quotaResetMs };
 }
 
 // Safe fallback floor (250000/31, maximum calendar-month length). Used only
@@ -654,11 +638,9 @@ const MAILEROO_CYCLE_FALLBACK_DAILY = MAILEROO_STATIC_DAILY_LIMIT;
 
 /**
  * Dynamic per-day Maileroo send budget that paces the live monthly quota,
- * mirroring computeResendDynamicDailyLimit. When the Account API returns the
- * subscription period, (plan limit − period-to-date usage) is divided by the
- * days left in that billing period. Statistics fallback has no period anchor,
- * so it uses the current UTC calendar month. Falls back to the conservative
- * MAILEROO_CYCLE_FALLBACK_DAILY floor when usage can't be verified.
+ * using the Account API's verified usage and the UTC calendar-month reset.
+ * Falls back to the conservative MAILEROO_CYCLE_FALLBACK_DAILY floor
+ * when usage can't be verified.
  */
 async function computeMailerooDynamicDailyLimit(nowMs = Date.now()) {
   const provider = PROVIDERS.find(p => p.id === 'maileroo');
@@ -666,9 +648,8 @@ async function computeMailerooDynamicDailyLimit(nowMs = Date.now()) {
     count,
     verified,
     monthlyLimit: liveMonthlyLimit,
-    billingPeriodEndMs,
+    quotaResetMs,
     hourlyAvailable,
-    source,
   } = await fetchMailerooCycleUsage(nowMs);
   if (!verified) {
     console.warn(`⚠️  [maileroo] plan usage unverifiable (missing Account API scope or API error) — falling back to conservative ${MAILEROO_CYCLE_FALLBACK_DAILY}/day floor`);
@@ -677,26 +658,20 @@ async function computeMailerooDynamicDailyLimit(nowMs = Date.now()) {
   const monthlyLimit = Number.isFinite(liveMonthlyLimit) && liveMonthlyLimit > 0
     ? liveMonthlyLimit
     : provider.monthlyLimit;
-  const now = new Date(nowMs);
-  const calendarMonthEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).getTime();
-  const cycleEndMs = Number.isFinite(billingPeriodEndMs) && billingPeriodEndMs > nowMs
-    ? billingPeriodEndMs
-    : calendarMonthEnd;
-  const daysRemaining = Math.max(1, Math.ceil((cycleEndMs - nowMs) / DAY_MS));
+  const daysRemaining = Math.max(1, Math.ceil((quotaResetMs - nowMs) / DAY_MS));
   const remainingBudget = Math.max(0, monthlyLimit - count);
   const monthlyPace = Math.floor(remainingBudget / daysRemaining);
   const hourlyHeadroom = Number.isFinite(hourlyAvailable)
     ? Math.floor(Math.max(0, hourlyAvailable))
     : Infinity;
   const dynamicLimit = Math.min(monthlyPace, hourlyHeadroom);
-  const usageLabel = source === 'account' ? 'live plan usage' : 'delivered+bounced proxy';
-  console.log(`   [maileroo] cycle-to-date: used=${count}/${monthlyLimit} (${usageLabel}), daysRemaining=${daysRemaining}, dynamic dailyLimit=${dynamicLimit}`);
+  console.log(`   [maileroo] UTC month-to-date: used=${count}/${monthlyLimit}, daysRemaining=${daysRemaining}, dynamic dailyLimit=${dynamicLimit}`);
   return dynamicLimit;
 }
 
 async function fetchMailerooDailyUsage() {
   // No true "today only" figure is exposed — the Account API gives hourly and
-  // billing-period usage, while statistics/summary gives terminal outcomes —
+  // month-to-date usage, while statistics/summary gives terminal outcomes —
   // so the in-memory counter alone gates TODAY's sends. This may overshoot
   // slightly across separate runs on the same day, as with every provider
   // when its usage API is unavailable. The daily LIMIT itself is no longer a

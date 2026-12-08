@@ -30,6 +30,7 @@ import {
 import { resolveSwissStructuredAddress } from '../scripts/lib/swiss-structured-address.mjs';
 import {
   resetWorkdayImplicitRateLimitStateForTests,
+  WorkdayRateLimitCooldownError,
   WorkdayRateLimitError,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 
@@ -389,6 +390,17 @@ describe('Capri Workday location resolution', () => {
 });
 
 describe('Capri Workday brand sites', () => {
+  it('reports a cooldown before any request as its own abort cause', () => {
+    const tenant = 'https://example.wd1.myworkdayjobs.com/wday/cxs/example/careers';
+    const error = new WorkdayRateLimitCooldownError(`${tenant}/jobs`, {
+      tenant,
+      consecutiveRuns: 2,
+      nextAttemptAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    });
+
+    expect(classifyCapriFetchAbortKind(error)).toBe('workday-rate-limit-cooldown');
+  });
+
   it('classifies transient custom-main failures as soft exits', () => {
     expect(classifyCapriFetchAbortKind(new WorkdayRateLimitError(
       'https://capri.test/jobs',

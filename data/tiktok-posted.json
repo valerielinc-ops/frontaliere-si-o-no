@@ -3999,6 +3999,32 @@
       "queueId": "border-2026-11-23",
       "via": "playwright-robot",
       "robotEvidence": "redirected to /tiktokstudio/content; video-creative=carousel-crossfade-v1; native-sound=control"
+    },
+    {
+      "id": "2026-11-30",
+      "kind": "border",
+      "url": "/traffico-dogane/biegno-indemini/oggi/",
+      "day": "2026-11-30",
+      "copyMode": "codex",
+      "copySlot": "video",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "a3266db42c2ee9d0",
+      "copyTemplateId": "tt-video-context",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Lavoro da remoto: quale contesto va verificato?",
+      "copyCta": "Approfondisci il tema dal link in bio.",
+      "creativeBaseId": "tiktok-video",
+      "creativeVariant": "carousel-crossfade-v1",
+      "creativeLabel": "Slide con dissolvenza",
+      "creativeFormat": "video",
+      "creativeObjective": "attention-retention",
+      "ts": "2026-12-08T17:38:33.073Z",
+      "queueId": "border-2026-11-30",
+      "via": "playwright-robot",
+      "robotEvidence": "redirected to /tiktokstudio/content; video-creative=carousel-crossfade-v1; native-sound=control"
     }
   ]
 }

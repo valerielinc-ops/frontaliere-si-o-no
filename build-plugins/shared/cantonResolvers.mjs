@@ -165,6 +165,8 @@ export function createCantonResolvers({ cantonSlugFile, municipalitiesFile }) {
   }
 
   function resolveCantonFromSection(locale, section) {
+    // URL demand paths can reach this resolver with an arbitrary first segment.
+    if (!Object.hasOwn(SECTION_LEGACY_TI, locale)) return null;
     const target = String(section || '').toLowerCase().trim();
     if (!target) return null;
     const candidates = new Set([AGGREGATE_KEY, ...Object.keys(cantons)]);

@@ -11,6 +11,8 @@ import {
   deriveJobCanton,
   deriveJobAddressLocality,
   deriveJobStreetAddress,
+  expiredOffensiveAliasTarget,
+  expiredOffensiveAliasTargetStaysStatic,
   groupCategoryListingJobs,
   normalizeCategoryListingKey,
 } from '../build-plugins/jobsSeoPagesPlugin';
@@ -329,5 +331,50 @@ describe('JobPosting locality equals the page locality (review of #9870)', () =>
     expect(address.addressLocality).toBe(pageLocality);
     expect(address.postalCode).toBe('8001');
     expect(address.streetAddress).toBe('Oerlikon');
+  });
+});
+
+describe('expired translated slug aliases', () => {
+  const clean = 'aiuto-muratore-example-lugano-abcdef12';
+  const old = 'murder-aid-example-lugano-0123abcd';
+  const archive = {
+    title: 'Aiuto muratore',
+    originalTitle: 'Aiuto muratore',
+    company: 'Example',
+    canton: 'TI',
+    location: 'Lugano',
+    slug: clean,
+    slugByLocale: { it: clean, en: clean, de: clean, fr: clean },
+    previousSlugsByLocale: { en: [old] },
+  };
+
+  it('resolves a localized bad alias to the same archived vacancy in each request language', () => {
+    expect(expiredOffensiveAliasTarget(archive, old, 'en', () => false)).toBe(`/en/find-jobs-ticino/${clean}/`);
+    expect(expiredOffensiveAliasTarget(archive, old, 'de', () => false)).toBe(`/de/jobs-im-tessin/${clean}/`);
+    expect(expiredOffensiveAliasTarget(archive, old, 'fr', () => false)).toBe(`/fr/trouver-emploi-tessin/${clean}/`);
+  });
+
+  it('keeps the historic page when an active job claims the archive target as a previous slug', () => {
+    const activePreviousSlugs = new Set([clean]);
+    expect(expiredOffensiveAliasTarget(archive, old, 'en', (slug) => activePreviousSlugs.has(slug))).toBeNull();
+  });
+
+  it('retains the Ticino alias target under a Bern-only rollout and blocks it when selected for the edge in Ticino', () => {
+    const sectionSlugs = {
+      ticino: { en: 'find-jobs-ticino', de: 'jobs-im-tessin', fr: 'trouver-emploi-tessin' },
+      berna: { en: 'find-jobs-bern', de: 'jobs-in-bern', fr: 'trouver-emploi-berne' },
+    };
+    for (const locale of ['en', 'de', 'fr'] as const) {
+      const target = expiredOffensiveAliasTarget(archive, old, locale, () => false)!;
+      expect(expiredOffensiveAliasTargetStaysStatic(target, locale, sectionSlugs, true, ['berna'])).toBe(true);
+      expect(expiredOffensiveAliasTargetStaysStatic(target, locale, sectionSlugs, true, ['ticino'])).toBe(false);
+      expect(expiredOffensiveAliasTargetStaysStatic(target, locale, sectionSlugs, false, ['ticino'])).toBe(true);
+    }
+  });
+
+  it('requires localized history, a source which does not contain the term, and a verified target', () => {
+    expect(expiredOffensiveAliasTarget({ ...archive, previousSlugsByLocale: {}, previousSlugs: [old] }, old, 'en', () => false)).toBeNull();
+    expect(expiredOffensiveAliasTarget({ ...archive, title: 'Murder investigator' }, old, 'en', () => false)).toBeNull();
+    expect(expiredOffensiveAliasTarget({ ...archive, slugByLocale: { en: 'unrelated-vacancy-zurich' } }, old, 'en', () => false)).toBeNull();
   });
 });

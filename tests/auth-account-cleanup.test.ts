@@ -49,6 +49,20 @@ vi.mock('firebase-admin/firestore', () => ({
   },
 }));
 
+const { deleteFiles, deleteFile } = vi.hoisted(() => ({
+  deleteFiles: vi.fn(async () => {}),
+  deleteFile: vi.fn(async () => {}),
+}));
+
+vi.mock('firebase-admin/storage', () => ({
+  getStorage: () => ({
+    bucket: () => ({
+      deleteFiles,
+      file: () => ({ delete: deleteFile }),
+    }),
+  }),
+}));
+
 vi.mock('firebase-admin/remote-config', () => ({
   getRemoteConfig: () => ({ getTemplate: async () => ({ parameters: {} }) }),
 }));
@@ -288,6 +302,7 @@ describe('cleanupUserDataForDeletedAccount', () => {
 
     const result = await cleanupUserDataForDeletedAccount({ uid: UID, email: EMAIL }, db as never);
 
+    expect(deleteFiles).toHaveBeenCalledWith({ prefix: `candidate-cv-profiles/${UID}/` });
     expect(result.deletedSavedJobs).toBe(2);
     expect(result.tombstonedNewsletter).toBe(true);
     expect(result.tombstonedJobAlert).toBe(true);

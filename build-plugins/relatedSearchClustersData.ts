@@ -138,6 +138,17 @@ export interface LocaleCopy {
    *  ("alert quotidiano" / "daily alert") so the static-body H1 differs
    *  from <title> without surfacing a "0 offerte" negative-signal. */
   alertCta: string;
+  publicTender: {
+    headline: (city: string) => string;
+    h1: (city: string, count: number) => string;
+    description: (city: string, count: number) => string;
+    intro: (city: string, count: number) => string;
+    bridgeTitle: (city: string) => string;
+    bridgeDescription: (city: string, count: number) => string;
+    bridgeBody: (city: string, count: number) => string;
+    bridgeCta: string;
+    portalLabel: string;
+  };
 }
 
 export const COPY: Record<Locale, LocaleCopy> = {
@@ -163,6 +174,17 @@ export const COPY: Record<Locale, LocaleCopy> = {
     citySectionLabel: 'Per città',
     alphabeticalLabel: 'Altre ricerche',
     alertCta: 'alert quotidiano nuove offerte',
+    publicTender: {
+      headline: (city) => `Concorsi pubblici a ${city}`,
+      h1: (city, count) => `Concorsi pubblici a ${city} — ${count} annunci di enti pubblici`,
+      description: (city, count) => `${count} annunci selezionati da enti pubblici a ${city}. Consulta bandi, requisiti e scadenze sul portale ufficiale del Canton Ticino.`,
+      intro: (city, count) => `La selezione comprende ${count} annunci pubblicati da enti pubblici con sede a ${city}. Per il testo integrale dei bandi, i requisiti e le scadenze fa fede il portale ufficiale del Canton Ticino. Le schede ufficiali riportano il grado di occupazione, la classe salariale e le modalità di candidatura: verifica le condizioni del singolo annuncio prima di inviare la domanda.`,
+      bridgeTitle: (city) => `Concorsi pubblici a ${city} | Frontaliere Ticino`,
+      bridgeDescription: (city, count) => `La selezione per ${city} mostra ${count} annunci di enti pubblici. Consulta bandi, requisiti e scadenze sul portale ufficiale del Canton Ticino.`,
+      bridgeBody: (city, count) => `La selezione locale per ${city} comprende ${count} annunci di enti pubblici. Consulta il portale ufficiale per i bandi, i requisiti e le scadenze aggiornate.`,
+      bridgeCta: 'Apri la pagina dei concorsi pubblici in Ticino',
+      portalLabel: 'Portale ufficiale concorsi.ti.ch',
+    },
   },
   en: {
     homeBreadcrumb: 'Home',
@@ -186,6 +208,17 @@ export const COPY: Record<Locale, LocaleCopy> = {
     citySectionLabel: 'By city',
     alphabeticalLabel: 'Other searches',
     alertCta: 'daily alert for new openings',
+    publicTender: {
+      headline: (city) => `Public sector jobs in ${city}`,
+      h1: (city, count) => `Public sector jobs in ${city} — ${count} public listings`,
+      description: (city, count) => `${count} listings selected from public employers in ${city}. Check the official Canton Ticino portal for competition details, requirements and deadlines.`,
+      intro: (city, count) => `This selection includes ${count} listings from public employers based in ${city}. The official Canton Ticino portal is the source for full competition notices, requirements and deadlines. Official notices also state workload, salary class and application steps. These job-board listings do not replace the official notice for each competition; verify its current terms before applying.`,
+      bridgeTitle: (city) => `Public sector jobs in ${city} | Frontaliere Ticino`,
+      bridgeDescription: (city, count) => `The selection for ${city} shows ${count} public employer listings. Check the official Canton Ticino portal for notices, requirements and deadlines.`,
+      bridgeBody: (city, count) => `The local selection for ${city} contains ${count} listings from public employers. Check the official portal for competition notices, requirements and current deadlines.`,
+      bridgeCta: 'Open the public sector jobs page for Ticino',
+      portalLabel: 'Official concorsi.ti.ch portal',
+    },
   },
   de: {
     homeBreadcrumb: 'Home',
@@ -209,6 +242,17 @@ export const COPY: Record<Locale, LocaleCopy> = {
     citySectionLabel: 'Nach Stadt',
     alphabeticalLabel: 'Weitere Suchen',
     alertCta: 'täglicher Alert für neue Inserate',
+    publicTender: {
+      headline: (city) => `Öffentliche Stellen in ${city}`,
+      h1: (city, count) => `Öffentliche Stellen in ${city} — ${count} Inserate öffentlicher Arbeitgeber`,
+      description: (city, count) => `${count} ausgewählte Inserate öffentlicher Arbeitgeber in ${city}. Ausschreibungen, Anforderungen und Fristen stehen im offiziellen Portal des Kantons Tessin.`,
+      intro: (city, count) => `Diese Auswahl umfasst ${count} Inserate öffentlicher Arbeitgeber am Standort ${city}. Für vollständige Ausschreibungen, Anforderungen und Fristen ist das offizielle Portal des Kantons Tessin maßgeblich. Offizielle Ausschreibungen nennen auch Beschäftigungsgrad, Lohnklasse und Bewerbungsverfahren. Diese Jobboard-Einträge ersetzen den offiziellen Ausschreibungstext nicht; prüfe vor der Bewerbung immer die aktuellen Bedingungen der jeweiligen Stelle im offiziellen Text.`,
+      bridgeTitle: (city) => `Öffentliche Stellen in ${city} | Frontaliere Ticino`,
+      bridgeDescription: (city, count) => `Die Auswahl für ${city} zeigt ${count} Inserate öffentlicher Arbeitgeber. Ausschreibungen, Anforderungen und Fristen finden Sie im offiziellen Portal des Kantons Tessin.`,
+      bridgeBody: (city, count) => `Die lokale Auswahl für ${city} umfasst ${count} Inserate öffentlicher Arbeitgeber. Im offiziellen Portal finden Sie Ausschreibungen, Anforderungen und aktuelle Fristen.`,
+      bridgeCta: 'Öffentliche Stellen im Tessin öffnen',
+      portalLabel: 'Offizielles Portal concorsi.ti.ch',
+    },
   },
   fr: {
     homeBreadcrumb: 'Home',
@@ -232,6 +276,17 @@ export const COPY: Record<Locale, LocaleCopy> = {
     citySectionLabel: 'Par ville',
     alphabeticalLabel: 'Autres recherches',
     alertCta: 'alerte quotidienne pour nouvelles offres',
+    publicTender: {
+      headline: (city) => `Emplois publics à ${city}`,
+      h1: (city, count) => `Emplois publics à ${city} — ${count} annonces d’employeurs publics`,
+      description: (city, count) => `${count} annonces sélectionnées auprès d’employeurs publics à ${city}. Consultez le portail officiel du canton du Tessin pour les concours, conditions et délais.`,
+      intro: (city, count) => `Cette sélection comprend ${count} annonces d’employeurs publics établis à ${city}. Le portail officiel du canton du Tessin fait foi pour le texte complet des concours, les conditions et les délais. Les fiches officielles indiquent aussi le taux d’activité, la classe salariale et les modalités de candidature. Ces annonces ne remplacent pas le texte officiel du concours ; vérifiez les conditions de chaque poste avant d’envoyer votre dossier.`,
+      bridgeTitle: (city) => `Emplois publics à ${city} | Frontaliere Ticino`,
+      bridgeDescription: (city, count) => `La sélection pour ${city} montre ${count} annonces d’employeurs publics. Consultez le portail officiel du canton du Tessin pour les concours et les délais.`,
+      bridgeBody: (city, count) => `La sélection locale pour ${city} comprend ${count} annonces d’employeurs publics. Consultez le portail officiel pour les concours, les conditions et les délais à jour.`,
+      bridgeCta: 'Voir les emplois publics au Tessin',
+      portalLabel: 'Portail officiel concorsi.ti.ch',
+    },
   },
 };
 

@@ -38,6 +38,7 @@ import { validateJobUrls } from './lib/validate-job-url.mjs';
 import { runDedicatedBaseCrawler, validateDedicatedLocaleCoverage, mergePreserveLocaleData,
 } from './lib/dedicated-crawler-common.mjs';
 import { isRetryBudgetExhausted } from './lib/transient-fetch.mjs';
+import { WORKDAY_COOLDOWN_ABORT_KIND, isWorkdayCooldownError } from './lib/crawler-fetch-outcome.mjs';
 import { dropStaleLocaleDescriptions, sourceSlotTitleAndSlug } from './lib/source-locale-slots.mjs';
 import { crawledAtFromObservation } from './lib/source-crawl-observation.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
@@ -717,9 +718,10 @@ async function rewriteStoredJobsWithoutThinSource(storedJobs) {
  * Preserve the response/no-response distinction in Bracco's custom-main exit.
  *
  * @param {unknown} error
- * @returns {'retryable-http-response'|'connection-level-fetch'|null}
+ * @returns {'retryable-http-response'|'connection-level-fetch'|'workday-rate-limit-cooldown'|null}
  */
 export function classifyBraccoFetchAbortKind(error) {
+  if (isWorkdayCooldownError(error)) return WORKDAY_COOLDOWN_ABORT_KIND;
   if (error instanceof WorkdayRateLimitError || isRetryBudgetExhausted(error)) {
     return 'retryable-http-response';
   }
@@ -749,7 +751,8 @@ async function main() {
     discoveredJobs = await fetchBraccoJobs();
   } catch (err) {
     const abortKind = classifyBraccoFetchAbortKind(err);
-    if (!abortKind) throw err;
+    // Send the deliberate pre-request exit to the shared summary/log boundary.
+    if (!abortKind || abortKind === WORKDAY_COOLDOWN_ABORT_KIND) throw err;
     const retryBudgetExhausted = abortKind === 'retryable-http-response';
     markCrawlerSummaryAbortKind(abortKind);
     console.log(

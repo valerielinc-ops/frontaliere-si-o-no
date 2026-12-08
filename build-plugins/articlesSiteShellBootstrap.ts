@@ -100,7 +100,9 @@ const staticAdSlotHtml: NonNullable<SiteShellContract['staticAdSlotHtml']> = (
 
 const contract: SiteShellContract = {
   baseUrl: BASE_URL,
-  gtagSnippet: GTAG_SNIPPET,
+  // Keep the transported article shell contract stable. The explicit data
+  // layer parameter is needed on the site pages that hydrate Firebase Analytics.
+  gtagSnippet: GTAG_SNIPPET.replace('&amp;l=dataLayer', ''),
   adsenseSnippet: ADSENSE_SNIPPET,
   metaPixelSnippet: META_PIXEL_BASE_CODE,
   partnerizeTagSnippet: PARTNERIZE_TAG_SNIPPET,

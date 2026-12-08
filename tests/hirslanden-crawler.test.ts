@@ -375,7 +375,7 @@ describe('Hirslanden Klinik crawler parser', () => {
 describe('fetchAllHirslandenJobs — listing without a vacancy body', () => {
   it('publishes the posting with a body and skips the one without, never inventing text', async () => {
     const body = Array.from({ length: 12 }, (_, i) => `<p>Aufgabe ${i + 1}: Du betreust Patientinnen und Patienten auf der Station mit viel Herz.</p>`).join('');
-    const searchHtml = `<table>
+    const searchHtml = `<script>jobRecordsFound: parseInt("2")</script><table>
       <tr><td><a href="/Hirslanden/job/Zuerich-Pflegefachfrau/1123876301/">Dipl. Pflegefachfrau / Pflegefachmann (a) 80-100%</a></td><td>Zürich, ZH, CH</td><td>29.09.2026</td></tr>
       <tr><td><a href="/Hirslanden/job/Zuerich-Fachfrau-Gesundheit/1123876302/">Fachfrau / Fachmann Gesundheit (a) 80-100%</a></td><td>Zürich, ZH, CH</td><td>29.09.2026</td></tr>
     </table>`;
@@ -384,7 +384,7 @@ describe('fetchAllHirslandenJobs — listing without a vacancy body', () => {
       ok: true,
       status: 200,
       text: async () => {
-        if (url.includes('/Hirslanden/search')) return searchHtml;
+        if (url.includes('/Hirslanden/go/Search-by-Keyword-MCCH-D/9688455/')) return searchHtml;
         if (url.includes('1123876301')) return detailHtml(body);
         return detailHtml('<p>Jetzt bewerben</p>');
       },
@@ -402,7 +402,7 @@ describe('fetchAllHirslandenJobs — listing without a vacancy body', () => {
   });
   it('propagates a detail-page datePosted when the listing tile has no date', async () => {
     const body = Array.from({ length: 12 }, (_, i) => `<p>Attività ${i + 1}: assistenza clinica e collaborazione con il team.</p>`).join('');
-    const searchHtml = `<table>
+    const searchHtml = `<script>jobRecordsFound: parseInt("1")</script><table>
       <tr><td><a href="/Hirslanden/job/Bern-Pflegefachfrau/1123876310/">Dipl. Pflegefachfrau</a></td><td>Bern, CH, 3000</td><td></td></tr>
     </table>`;
     const detailHtml = `<html><body>
@@ -412,7 +412,7 @@ describe('fetchAllHirslandenJobs — listing without a vacancy body', () => {
     vi.stubGlobal('fetch', vi.fn(async (url: string) => ({
       ok: true,
       status: 200,
-      text: async () => url.includes('/Hirslanden/search') ? searchHtml : detailHtml,
+      text: async () => url.includes('/Hirslanden/go/Search-by-Keyword-MCCH-D/9688455/') ? searchHtml : detailHtml,
     })));
     try {
       const jobs = await fetchAllHirslandenJobs();
@@ -462,7 +462,7 @@ describe('Hirslanden — one page per Referenznummer', () => {
 
   it('publishes one posting per Referenznummer, the one with the lowest job id', async () => {
     const tasks = Array.from({ length: 12 }, (_, i) => `<p>Aufgabe ${i + 1}: Du betreust Patientinnen und Patienten auf der Station mit viel Herz.</p>`).join('');
-    const searchHtml = `<table>
+    const searchHtml = `<script>jobRecordsFound: parseInt("3")</script><table>
       <tr><td><a href="/Hirslanden/job/Bern-Pflegefachfrau/1124147801/">Dipl. Pflegefachfrau / Pflegefachmann (a) 20-100%</a></td><td>Bern, BE, CH</td><td>29.09.2026</td></tr>
       <tr><td><a href="/Hirslanden/job/Bern-Pflegefachfrau/1123876301/">Dipl. Pflegefachfrau / Pflegefachmann (a) 20-100%</a></td><td>Bern, BE, CH</td><td>29.09.2026</td></tr>
       <tr><td><a href="/Hirslanden/job/Zuerich-Fachfrau-Gesundheit/1100000001/">Fachfrau / Fachmann Gesundheit (a) 80-100%</a></td><td>Zürich, ZH, CH</td><td>29.09.2026</td></tr>
@@ -472,7 +472,7 @@ describe('Hirslanden — one page per Referenznummer', () => {
       ok: true,
       status: 200,
       text: async () => {
-        if (url.includes('/Hirslanden/search')) return searchHtml;
+        if (url.includes('/Hirslanden/go/Search-by-Keyword-MCCH-D/9688455/')) return searchHtml;
         return detailHtml(url.includes('1100000001') ? '68021' : '43018');
       },
     })));

@@ -131,7 +131,8 @@ import {
  isPaginationSitemapEligible,
  pushPaginationSitemapEntry,
 } from './shared/paginationIndexPolicy';
-import { verifiedExpiredArchiveRoute } from './shared/expiredArchiveOwner';
+import { verifiedExpiredArchiveRoute, type ExpiredArchiveRecord } from './shared/expiredArchiveOwner';
+import { hasOffensiveTerm, introducesOffensiveTerm } from '../scripts/lib/offensive-term-guard.mjs';
 import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
@@ -444,14 +445,13 @@ import {
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
-import { registerJobsSeoPagesProducer, setExpiredRoutePrefixes } from './shared/buildSignals';
+import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes } from './shared/buildSignals';
 import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
 import { compareHubLatestJobs, pickHubLatestJobs } from './shared/hubLatestOrder';
 import { renderTiHubLatestJobsBlock, summarizeTiHubInventory, TI_HUB_LATEST_JOBS_LIMIT } from './shared/tiHubLatestJobs';
 import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/jobsSeoDeterministicInputs';
 import type { EmittedEmployerProfile } from './shared/buildSignals';
-import { employerTitleCandidates, type EmployerProfileLocale } from './employerProfilePagesPlugin';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { forceGc } from './shared/forceGc';
 import {
@@ -494,7 +494,7 @@ import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
 import { buildJobMetaDescription } from './shared/jobMetaDescription';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
-import { SECTION_LEGACY_TI, resolveCantonFromSection } from './shared/cantonSection';
+import { AGGREGATE_KEY as CANTON_AGGREGATE_KEY, SECTION_LEGACY_TI, resolveCantonFromSection, resolveKnownJobCanton } from './shared/cantonSection';
 import {
   JOB_CATEGORY_KEYS,
   buildJobCategoryPath,
@@ -933,6 +933,53 @@ function canonicalGermanRoutePath(locale: JobSeoLocale, path: string): string {
  if (locale !== 'de') return path;
  const legacy = resolveLegacyGermanSectionPath(path);
  return legacy ? normalizedRoutePath(legacy.canonicalPath) : path;
+}
+
+// Only localized history can prove that a term was introduced by translation.
+// The flat history is also indexed across locales and cannot make that claim.
+export function expiredOffensiveAliasTarget(
+ archive: ExpiredArchiveRecord & { originalTitle?: string },
+ oldSlug: string,
+ locale: JobSeoLocale,
+ isClaimedByActiveJob: (slug: string) => boolean,
+): string | null {
+ const sourceText = [archive.originalTitle, archive.title].filter(Boolean).join(' ');
+ if (!sourceText || !Object.entries(archive.previousSlugsByLocale ?? {}).some(([fromLocale, slugs]) =>
+  Array.isArray(slugs) && slugs.includes(oldSlug) && introducesOffensiveTerm(oldSlug, fromLocale, sourceText))) return null;
+
+ const targetSlug = archive.slugByLocale?.[locale] ?? archive.slug;
+ if (typeof targetSlug !== 'string' || !targetSlug || targetSlug === oldSlug
+  || isClaimedByActiveJob(targetSlug) || introducesOffensiveTerm(targetSlug, locale, sourceText)
+  || !verifiedExpiredArchiveRoute(archive, targetSlug, locale, true)) return null;
+ const canton = resolveKnownJobCanton({ canton: resolveArchiveRouteCanton(archive, locale, targetSlug) });
+ return canton && canton !== CANTON_AGGREGATE_KEY ? buildCanonicalJobDetailPath(locale, canton, targetSlug) : null;
+}
+
+type ExpiredJobEdgeSectionSlugs = Readonly<Record<string, Partial<Record<JobSeoLocale, string>>>>;
+
+function resolveExpiredJobEdgeSection(
+ path: string, locale: JobSeoLocale, sectionSlugs: ExpiredJobEdgeSectionSlugs,
+): string | null {
+ const sectionSlug = path.split('/').filter(Boolean)[locale === 'it' ? 0 : 1];
+ if (!sectionSlug) return null;
+ for (const [section, localizedSlugs] of Object.entries(sectionSlugs)) {
+  if (localizedSlugs?.[locale] === sectionSlug) return section;
+ }
+ return null;
+}
+
+export function expiredOffensiveAliasTargetStaysStatic(
+ path: string, locale: JobSeoLocale, sectionSlugs: ExpiredJobEdgeSectionSlugs,
+ selected: boolean, requestedSections: string[],
+): boolean {
+ // The map owner must agree with the locale writer, even before an edge
+ // dataset is published. Only redirect to a target that cannot move to edge.
+ return !shouldSkipExpiredJobStaticPage({
+  selected,
+  section: resolveExpiredJobEdgeSection(path, locale, sectionSlugs),
+  requestedSections,
+  datasetRecordAdded: true,
+ });
 }
 
 export function nativeJobPathRecoveredByWorker(
@@ -2114,6 +2161,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let expiredSliceOverflow: ExpiredSliceOverflow<any> | undefined;
  // A previous generation's ledger must never reach the job-canon map.
  setExpiredRoutePrefixes(null);
+ setExpiredOffensiveAliases(null);
  try {
  if (options.fastLane && (
   options.activeJobIds === undefined
@@ -4710,12 +4758,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // employerProfilePagesPlugin is now registered immediately before this
  // plugin, and tests/build-plugin-order.test.ts derives that constraint from
  // these very imports so the next cross-plugin `await` is covered on sight.
- const emittedEmployerHubs = new Map<string, string>();
+ const emittedEmployerHubs = new Map<string, EmittedEmployerProfile>();
  const emittedEmployerProfilesBySlug = new Map<string, EmittedEmployerProfile>();
  for (const emitted of await employerProfilesFlushed) {
  const m = /^(?:\/(en|de|fr))?\/aziende\/([^/]+)\/$/.exec(emitted.path);
  if (m) {
- if (emitted.indexable) emittedEmployerHubs.set(`${m[1] ?? 'it'}|${m[2]}`, emitted.path);
+ if (emitted.indexable) emittedEmployerHubs.set(`${m[1] ?? 'it'}|${m[2]}`, emitted);
  emittedEmployerProfilesBySlug.set(m[2], emitted);
  knownEmployerProfileSlugs.add(m[2]);
  }
@@ -4945,7 +4993,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // cannot drift apart. The reuse input keeps the hreflang/employer context,
  // while omitting only fragments refreshed before a cached page is reused.
  const employerHubSlug = companyHubSlugBuild(job.company, job.companyKey);
- const employerHubPath = emittedEmployerHubs.get(`${locale}|${employerHubSlug}`) || '';
+ const employerHub = emittedEmployerHubs.get(`${locale}|${employerHubSlug}`);
+ const employerHubPath = employerHub?.path ?? '';
+ const employerHubAnchor = employerHub?.title ?? employerHub?.label ?? '';
  const activeJobManifestInput = incrementalManifests
   ? {
    ...buildActiveJobPageInput({
@@ -4963,6 +5013,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    titleLocaleQualifier: titleLocaleQualifierForJob(job, locale),
    renderDateBucket: jobsSeoReuseBuildDay,
    }),
+   // The profile can gain or lose reported pay without this job changing.
+   ...(employerHub ? { employerHubAnchor } : {}),
    socialImage,
   }
  : null;
@@ -5673,28 +5725,10 @@ ${staticAnalyticsHtml}
  // wrote an indexable page at that exact path this build (see the map's
  // construction above); otherwise the ad keeps the two links it has today.
  //
- // The anchor mirrors the destination's own <title>
- // (`employerTitleCandidates` in employerProfilePagesPlugin.ts:
- // `{name}: {INTENT_PHRASE} {AND_WORD} {PAY_PHRASE}`), because anchor text is
- // a ranking signal for the TARGET and the target's phrase was re-derived from
- // GSC on 2026-08-07: brand-first, «offerte di lavoro» as the head phrase
- // (46 341 impr / 7 227 click in 90 d), «e stipendi» as the differentiator.
- //
- // That last token is doing real work HERE too. `anchorText` above points at
- // `/cerca-lavoro-<canton>/azienda-<slug>/` — the sibling that currently HOLDS
- // this brand demand ("eoc offerte di lavoro": 3 550 impr / 228 click at pos
- // 4.78, landing on the canton hub). Two links, on the same page, to two
- // different pages: the canton token differentiates one, the salary token the
- // other. Giving both the same phrase would aim two of our own URLs at one
- // query — the SERP cannibalisation brandCanonicalMap.ts (#1247) exists to
- // prevent.
- const hubPath = emittedEmployerHubs.get(`${locale}|${cSlugBanner}`);
- // Imported, not retyped: `employerTitleCandidates(locale, name)[0]` IS the
- // destination's longest <title> candidate. A second copy of those four strings
- // here would drift the first time either side is retuned on fresh GSC data.
- const hubAnchorText = employerTitleCandidates(locale as EmployerProfileLocale, job.company)[0];
- const hubLink = hubPath
- ? `<p class="cbl"><a href="${esc(hubPath)}">${esc(hubAnchorText)} &rarr;</a></p>`
+ // The producer supplies the composed title so the anchor reflects the
+ // destination's title budget and the pay evidence available on that page.
+ const hubLink = employerHubPath
+ ? `<p class="cbl"><a href="${esc(employerHubPath)}">${esc(employerHubAnchor)} &rarr;</a></p>`
  : '';
  return card + ctaLink + hubLink;
  })()}
@@ -13315,7 +13349,7 @@ ${staticAnalyticsHtml}
              return {
                company: j.company,
                companyIdentity,
-               companyHref: companyIdentity ? emittedEmployerHubs.get(`${entry.locale}|${companyIdentity}`) : undefined,
+               companyHref: companyIdentity ? emittedEmployerHubs.get(`${entry.locale}|${companyIdentity}`)?.path : undefined,
                location: j.location,
              };
            }),
@@ -14485,7 +14519,6 @@ ${staticAnalyticsHtml}
   expiredSlugs.push(slug);
  }
  const bridgeSlugEntriesReleased = bridgeSlugSet.size;
- bridgeSlugSet.clear();
  // en/de/fr legacy-TI detail paths are deliberately left to the locale-router
  // Worker when the immutable registry still has a native canton path for the
  // same locale+slug. The registry entry may already have been compat-merged,
@@ -14501,6 +14534,38 @@ ${staticAnalyticsHtml}
  // self-healing pass, which must not serve a stub at the registry path.
  const expiredRouteLedger = new Map<string, string>();
  setExpiredRoutePrefixes(expiredRouteLedger);
+ const expiredOffensiveAliases = new Map<string, string>();
+ const offensiveAliasesAwaitingTarget = new Map<string, { alias: string; archiveId: string }[]>();
+ const offensiveAliasSourceSlugs = new Set<string>();
+ for (const oldSlug of expiredSlugs) {
+  if (!hasOffensiveTerm(oldSlug)) continue;
+  const archive = expiredBySlug.get(oldSlug) ?? archiveOverflow.get(oldSlug);
+  if (!archive?.id || !expiredArchiveOwners.matches(archive, oldSlug)) continue;
+  for (const locale of localeList) {
+   if (isCurrentSlugForLocale(oldSlug, locale)) continue;
+   const target = expiredOffensiveAliasTarget(archive, oldSlug, locale, (slug) =>
+    bridgeSlugSet.has(slug) || isCurrentSlugForLocale(slug, locale));
+   if (!target) continue;
+   const targetSlug = demandRouteSlug(target);
+   if (RESERVED_HUB_SLUGS.has(targetSlug) || !expiredArchiveOwners.matches(archive, targetSlug)) continue;
+   if (normalizedRoutePath(tracking[targetSlug]?.[locale] ?? '') !== target) continue;
+   const awaiting = offensiveAliasesAwaitingTarget.get(target) ?? [];
+   awaiting.push({ alias: expiredRouteLedgerKey(locale, oldSlug), archiveId: String(archive.id) });
+   offensiveAliasesAwaitingTarget.set(target, awaiting);
+   offensiveAliasSourceSlugs.add(oldSlug);
+  }
+ }
+ bridgeSlugSet.clear();
+ const recordOffensiveAliasTarget = (path: string, slug: string, archiveId: unknown): void => {
+  const fullPath = withSlash(path);
+  const awaiting = offensiveAliasesAwaitingTarget.get(fullPath);
+  if (!awaiting || !archiveId || demandRouteSlug(fullPath) !== slug) return;
+  for (const candidate of awaiting) {
+   if (candidate.archiveId === String(archiveId)) expiredOffensiveAliases.set(candidate.alias, fullPath);
+  }
+ };
+ setExpiredOffensiveAliases(expiredOffensiveAliases);
+
  const expiredPathRecoveredByWorker = (
   locale: 'it' | 'en' | 'de' | 'fr',
   slug: string,
@@ -15052,17 +15117,8 @@ ${staticAnalyticsHtml}
  const edgeSectionSlugs = JSON.parse(
   fs.readFileSync(np.resolve(rootDir, 'scripts/lib/section-shard-slugs.json'), 'utf8'),
  ) as Record<string, Partial<Record<'it' | 'en' | 'de' | 'fr', string>>>;
- const expiredJobEdgeSectionForPath = (relPath: string, locale: string): string | null => {
-  const segments = relPath.split('/').filter(Boolean);
-  const sectionSlug = locale === 'it' ? segments[0] : segments[1];
-  if (!sectionSlug) return null;
-  for (const [section, localizedSlugs] of Object.entries(edgeSectionSlugs)) {
-   if (localizedSlugs && typeof localizedSlugs === 'object' && localizedSlugs[locale as 'it' | 'en' | 'de' | 'fr'] === sectionSlug) {
-    return section;
-   }
-  }
-  return null;
- };
+ const expiredJobEdgeSectionForPath = (relPath: string, locale: JobSeoLocale): string | null =>
+  resolveExpiredJobEdgeSection(relPath, locale, edgeSectionSlugs);
  const edgeRunLabel = String(process.env.GITHUB_RUN_ID || `local-${Date.now()}`)
   .replace(/[^a-zA-Z0-9._-]/g, '-')
   .slice(0, 64);
@@ -15083,7 +15139,7 @@ ${staticAnalyticsHtml}
    requestedSections: expiredJobEdgeRequestedSections,
   }));
  }
- const writeSoftLandingPage = (outRelPath: string, html: string, skipForExpiredJobEdge = false, locale?: typeof localeList[number]) => {
+ const writeSoftLandingPage = (outRelPath: string, html: string, skipForExpiredJobEdge = false, locale?: typeof localeList[number], checkOnly = false) => {
  // Normalize: strip trailing slashes to prevent flat files like ".html" (hidden files)
  const normPath = outRelPath.replace(/\/+$/, '');
  const distPath = `/${normPath}`;
@@ -15117,6 +15173,7 @@ ${staticAnalyticsHtml}
   return false;
  }
  if (intentionallyEdgeSkipped) return false;
+ if (checkOnly) return true;
 
  const outDir = safeTargets.directoryPath;
  _qw(safeTargets.indexPath, html);
@@ -15127,7 +15184,9 @@ ${staticAnalyticsHtml}
   locale: JobSeoLocale,
   trackedPath: string,
   slug: string,
- ) => resolveExpiredEmitPath({
+ ) => expiredOffensiveAliases.has(expiredRouteLedgerKey(locale, demandRouteSlug(trackedPath)))
+  ? { kind: 'skip', reason: 'offensive-alias' } as const
+  : resolveExpiredEmitPath({
   locale,
   trackedPath,
   slug,
@@ -15668,6 +15727,10 @@ ${staticAnalyticsHtml}
  return ej ? _expiredJobRecency(ej) : 0;
  };
  expiredSlugs.sort((a, b) => {
+ // An offensive alias is suppressed only after the clean route wins the
+ // regular archive sweep. With no emission proof it renders normally.
+ const aliasOrder = Number(offensiveAliasSourceSlugs.has(a)) - Number(offensiveAliasSourceSlugs.has(b));
+ if (aliasOrder !== 0) return aliasOrder;
  const ra = _expiredSlugRecency(a);
  const rb = _expiredSlugRecency(b);
  if (ra !== rb) return rb - ra;
@@ -16108,6 +16171,16 @@ ${staticAnalyticsHtml}
  // decision after the IT page qualifies the group. It skips shell, JSON-LD,
  // reuse, and all writes below.
  const localeOwned = shouldEmitLocale(locale);
+ const canRecordOffensiveAliasTarget = offensiveAliasesAwaitingTarget.has(withSlash(relPath))
+  && expiredOffensiveAliasTargetStaysStatic(
+   relPath, locale, edgeSectionSlugs, expiredJobEdgeSelected, expiredJobEdgeRequestedSections,
+  );
+ // Sibling builds use the same archive claim order. For an unowned locale,
+ // run the actual writer's collision checks without queuing an HTML write.
+ if (!localeOwned && canRecordOffensiveAliasTarget
+     && writeSoftLandingPage(relPath.slice(1), '', false, locale, true)) {
+  recordOffensiveAliasTarget(relPath, slug, ejData?.id);
+ }
  const decideSiblingIndexability = !localeOwned
   && shouldEmitLocale('it')
   && expiredSitemapCandidateLocales.has(locale)
@@ -16828,6 +16901,7 @@ ${staticAnalyticsHtml}
  );
  const wroteSoftLanding = writeSoftLandingPage(relPath.slice(1), softLandingHtml, skipForExpiredJobEdge, locale);
  if (wroteSoftLanding) {
+  if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData?.id);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
   if (expiredArchiveOverflowOwned) {
    expiredArchivePublicationEvidence.record({

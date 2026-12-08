@@ -46,7 +46,7 @@ import dutiesJson from '../data/pharmacy-duties-ticino.json';
 import completeTicinoJson from '../data/pharmacies-ticino-complete.json';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { buildPharmacyTitle } from '../services/pharmacies/title';
-import { pharmacyFaqHeading, pharmacyFaqItems, pharmacyFaqStructuredData } from '../services/pharmacies/faq';
+import { PARTIAL_HOURS, hoursAreComplete, publishedHours, pharmacyMetaDescription, pharmacyFaqHeading, pharmacyFaqItems, pharmacyFaqStructuredData } from '../services/pharmacies/faq';
 import { getSafeDistPageTargets } from './shared/distPathSafety';
 import { hasClaimedOrReservedPath } from './sharedWriteRegistry';
 import {
@@ -582,10 +582,8 @@ function pharmacyAnswerSummary(pharmacy: Pharmacy, locale: Locale): string {
   const copy = COPY[locale];
   const facts = [`${pharmacy.name} — ${pharmacy.address}, ${pharmacy.postalCode} ${pharmacy.city}.`];
   if (pharmacy.phone) facts.push(`${copy.phone}: ${pharmacy.phone}.`);
-  if (pharmacy.openingHours?.length) {
-    const intervals = new Set(pharmacy.openingHours.filter((hour) => !hour.isClosed).map((hour) => `${hour.opens}–${hour.closes}`));
-    if (intervals.size === 1) facts.push(`${copy.hoursHeading}: ${[...intervals][0]}.`);
-  }
+  const hours = publishedHours(pharmacy, locale);
+  if (hours) facts.push(`${hoursAreComplete(pharmacy) ? copy.hoursHeading : PARTIAL_HOURS[locale]}: ${hours}.`);
   if (pharmacy.services?.length) facts.push(`${copy.servicesHeading}: ${pharmacy.services.join(', ')}.`);
   return facts.join(' ');
 }
@@ -895,11 +893,7 @@ function pageDescription(descriptor: PageDescriptor, locale: Locale): string {
   const copy = COPY[locale];
   if (descriptor.kind === 'pharmacy' && descriptor.pharmacy) {
     const pharmacy = descriptor.pharmacy;
-    const contact = pharmacy.phone ? ` ${copy.phone}: ${pharmacy.phone}.` : '';
-    const hours = pharmacy.openingHours?.length
-      ? ` ${copy.hoursHeading}: ${pharmacy.openingHours[0].opens}–${pharmacy.openingHours[0].closes}.`
-      : '';
-    return `${buildPharmacyTitle(pharmacy, BORDER_PHARMACIES)}. ${pharmacy.address}, ${pharmacy.postalCode} ${pharmacy.city}.${contact}${hours} ${copy.detailLede}`;
+    return pharmacyMetaDescription(pharmacy, buildPharmacyTitle(pharmacy, BORDER_PHARMACIES), locale);
   }
   if (descriptor.kind === 'city' || descriptor.kind === 'area' || descriptor.kind === 'duty-city') {
     return `${descriptor.cityName || descriptor.areaName || ''}: ${pageLede(descriptor.kind, locale, descriptor.country)}`;

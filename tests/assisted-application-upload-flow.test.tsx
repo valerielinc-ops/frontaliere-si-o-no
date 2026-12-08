@@ -42,10 +42,15 @@ vi.mock('firebase/storage', () => ({
 }));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
   ASSISTED_APPLICATION_CONSENT_VERSION: 'assisted-application-v2',
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 199,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
   normalizeAssistedApplicationCopyVariant: () => 'control',
   normalizeAssistedApplicationLayoutVariant: (value: unknown) => (
     ['control', 'variant_7', 'proposal_5', 'proposal_b'].includes(String(value))
+      ? String(value)
+      : null
+  ),
+  normalizeAssistedApplicationPriceVariant: (value: unknown) => (
+    ['control', 'discount_reference', 'discount_percent', 'discount_savings'].includes(String(value))
       ? String(value)
       : null
   ),

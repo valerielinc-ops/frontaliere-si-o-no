@@ -3,6 +3,7 @@ import { withAssistedPaymentResponseShape } from './assistedApplicationResponseS
 import type {
   AssistedApplicationCopyVariant,
   AssistedApplicationLayoutVariant,
+  AssistedApplicationPriceVariant,
 } from './assistedApplicationExperiment';
 
 export interface AssistedApplicationCheckoutInput {
@@ -41,6 +42,8 @@ export interface AssistedApplicationCheckoutInput {
   copyVariant?: AssistedApplicationCopyVariant;
   /** Layout arm shown in the paid offer; persisted for post-payment attribution. */
   layoutVariant?: AssistedApplicationLayoutVariant;
+  /** Price-message arm shown in the paid offer; persisted for conversion attribution. */
+  priceVariant?: AssistedApplicationPriceVariant;
   successUrl: string;
   cancelUrl: string;
   requestKey?: string;

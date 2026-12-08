@@ -394,7 +394,6 @@ export default function JobOrphanView({ slug, findActiveJob, onBack, hasAccess: 
  if (!container) return;
  let cancelled = false;
  sessionStorage.setItem('auth_redirect_path', window.location.pathname);
- container.innerHTML = '';
  renderGoogleButton(container, {
   theme: 'outline',
   size: 'large',

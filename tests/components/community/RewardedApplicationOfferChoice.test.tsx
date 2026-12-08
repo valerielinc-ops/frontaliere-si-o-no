@@ -40,7 +40,8 @@ vi.mock('@/services/rewardedApplicationAccess', () => ({
   REWARDED_APPLICATION_ACCESS_TTL_HOURS: 1,
 }));
 vi.mock('@/services/assistedApplicationExperiment', () => ({
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 199,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  getAssistedApplicationCountdownDisclosure: vi.fn().mockResolvedValue(''),
   trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
 }));
 vi.mock('@/services/offerwallClickGate', () => ({

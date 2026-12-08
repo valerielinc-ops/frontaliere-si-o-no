@@ -45,6 +45,7 @@ import { localeJobsSplitPlugin } from '../build-plugins/localeJobsSplitPlugin';
 import {
   _resetJobsSeoPagesSignalForTests,
   registerJobsSeoPagesProducer,
+  setExpiredOffensiveAliases,
   setExpiredRoutePrefixes,
   resolveJobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
@@ -1173,6 +1174,11 @@ describe('staged job-canon ordering handoff', () => {
     writeAllKnownJobSlugs(registry, root);
     setJobCanonOrderingFields([activeJob]);
     setExpiredRoutePrefixes(ledger);
+    const aliasTarget = buildCanonicalJobDetailPath('en', 'TI', 'verified-clean-archive');
+    setExpiredOffensiveAliases(new Map([
+      [expiredRouteLedgerKey('en', archiveFixedSlug), aliasTarget],
+      [expiredRouteLedgerKey('en', sharedSlug), aliasTarget],
+    ]));
 
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     try {
@@ -1190,9 +1196,14 @@ describe('staged job-canon ordering handoff', () => {
         expect(lucerne).not.toBe(basel);
         // The archive section replaces the registry one: what the page and the Worker agree on.
         expect(readPrefix(archiveSlug, locale)).toBe(lucerne);
-        // No ledger entry: the registry prefix is untouched.
-        expect(readPrefix(archiveFixedSlug, locale)).toBe(expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'BS', archiveFixedSlug)));
+        // A proven alias replaces only that locale's historical self-prefix.
+        expect(readPrefix(archiveFixedSlug, locale)).toBe(locale === 'en'
+          ? undefined
+          : expiredRoutePrefix(buildCanonicalJobDetailPath(locale, 'BS', archiveFixedSlug)));
       }
+      const aliasPath = path.join(root, 'dist', 'job-canon', 'v2', `${jobCanonV2ShardKey(archiveFixedSlug)}.json`);
+      const aliasMap = JSON.parse(fs.readFileSync(aliasPath, 'utf8'));
+      expect(jobCanonTarget(aliasMap[archiveFixedSlug], archiveFixedSlug, 'en')).toBe(aliasTarget);
       // The active page's section prevails over the archive's in the locale it owns.
       const activeEn = expiredRoutePrefix(buildCanonicalJobDetailPath('en', activeJob, sharedSlug, 'ZH'));
       expect(readPrefix(sharedSlug, 'en')).toBe(activeEn);
@@ -1201,6 +1212,7 @@ describe('staged job-canon ordering handoff', () => {
       expect(readPrefix(sharedSlug, 'de')).toBe(expiredRoutePrefix(buildCanonicalJobDetailPath('de', 'LU', sharedSlug)));
     } finally {
       logSpy.mockRestore();
+      setExpiredOffensiveAliases(null);
       setExpiredRoutePrefixes(null);
     }
   });

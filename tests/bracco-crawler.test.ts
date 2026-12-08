@@ -14,6 +14,7 @@ import {
 } from '../scripts/update-bracco-jobs.mjs';
 import {
   resetWorkdayImplicitRateLimitStateForTests,
+  WorkdayRateLimitCooldownError,
   WorkdayRateLimitError,
 } from '../scripts/lib/ats-clients/workday-client.mjs';
 import { keepStoredSourceBodies } from '../scripts/lib/stored-source-body.mjs';
@@ -28,6 +29,17 @@ afterEach(() => {
 });
 
 describe('Bracco custom-main fetch abort taxonomy', () => {
+  it('reports a cooldown before any request as its own abort cause', () => {
+    const tenant = 'https://example.wd1.myworkdayjobs.com/wday/cxs/example/careers';
+    const error = new WorkdayRateLimitCooldownError(`${tenant}/jobs`, {
+      tenant,
+      consecutiveRuns: 2,
+      nextAttemptAfter: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    });
+
+    expect(classifyBraccoFetchAbortKind(error)).toBe('workday-rate-limit-cooldown');
+  });
+
   it('treats the tenant rate-limit circuit as a retryable HTTP response', () => {
     const error = new WorkdayRateLimitError('https://bracco.wd103.myworkdayjobs.com/wday/cxs/bracco/BraccoCareers/jobs', {
       consecutiveFailures: 2,

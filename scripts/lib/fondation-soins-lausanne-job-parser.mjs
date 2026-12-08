@@ -57,8 +57,10 @@ import { getCompanyDefaults } from './crawler-location-config.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { fetchViaJinaWithRetry } from './jina-proxy.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
+import { createSourceRecordQuarantine } from './source-record-quarantine.mjs';
 import {
   fetchJobupDetailDescription,
+  isJobupDetailNotFoundError,
   filterJobupCardsByEmployer,
   parseJobupSearchCards,
   detectEmploymentTypeFromOccupation,
@@ -197,9 +199,14 @@ export async function fetchAllFondationSoinsLausanneJobs() {
   if (!cards.length) return [];
 
   const jobs = [];
+  const quarantine = createSourceRecordQuarantine({
+    label: FONDATION_SOINS_LAUSANNE_COMPANY_NAME,
+    total: cards.length,
+  });
   let detailHits = 0;
 
   for (const card of cards) {
+    quarantine.observe();
     const city = parseCityFromCard(card.location);
     const canton = inferSwissTargetCanton(city) || HQ.canton;
     const postalCode = HQ.postalCode;
@@ -208,17 +215,24 @@ export async function fetchAllFondationSoinsLausanneJobs() {
     // (issue 5253): no French text of the crawler's own in its place.
     let detailDescription = '';
     let rawPostedDate = '';
+    let officiallyUnavailable = false;
     try {
       const detail = await fetchJobupDetailDescription(card.url, { includePostingDate: true });
       if (detail && typeof detail === 'object') {
         detailDescription = detail.description;
         rawPostedDate = detail.rawPostedDate;
       }
-    } catch {
-      detailDescription = '';
+    } catch (err) {
+      if (isJobupDetailNotFoundError(err)) {
+        quarantine.reject(card.url, 'JobUp detail page returned its official not-found page');
+        officiallyUnavailable = true;
+      } else {
+        detailDescription = '';
+      }
     }
-    if (detailDescription) detailHits += 1;
     await new Promise((r) => setTimeout(r, 250));
+    if (officiallyUnavailable) continue;
+    if (detailDescription) detailHits += 1;
 
     // A body under the common 50-word floor gives no description (the shared
     // pipeline's thin-source path).
@@ -275,8 +289,9 @@ export async function fetchAllFondationSoinsLausanneJobs() {
     });
   }
 
+  const publishableJobs = quarantine.settle(jobs);
   console.log(
-    `\n📋 Total ${FONDATION_SOINS_LAUSANNE_COMPANY_NAME} jobs discovered: ${jobs.length} (${detailHits}/${cards.length} with rich jobup.ch detail content)`,
+    `\n📋 Total ${FONDATION_SOINS_LAUSANNE_COMPANY_NAME} jobs discovered: ${publishableJobs.length} (${detailHits}/${cards.length} with rich jobup.ch detail content)`,
   );
-  return jobs;
+  return publishableJobs;
 }

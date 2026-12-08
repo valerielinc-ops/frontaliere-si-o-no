@@ -35,7 +35,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readAllKnownJobSlugs } from './lib/all-known-job-slugs-store.mjs';
+import { iterateAllKnownJobSlugParts } from './lib/all-known-job-slugs-store.mjs';
 import { resolveOutputPath, describePath } from './lib/resolve-output-path.mjs';
 import {
   normalize,
@@ -67,6 +67,44 @@ function readJsonSafe(p) {
   } catch {
     return null;
   }
+}
+
+/** @param {Set<string>} candidates */
+function findJobSlugCollisions(candidates) {
+  const collisions = new Set();
+  if (candidates.size === 0) return collisions;
+
+  // Keep href matches by owner so a later shard can replace a legacy
+  // owner's entire entry. Canonical keys always survive an overwrite.
+  /** @type {Map<string, string[]>} */
+  const hrefMatchesByOwner = new Map();
+  for (const part of iterateAllKnownJobSlugParts(ROOT, { strict: true })) {
+    for (const slug of Object.keys(part)) {
+      if (slug === '__proto__') continue;
+      if (candidates.has(slug)) collisions.add(slug);
+      hrefMatchesByOwner.delete(slug);
+
+      const entry = part[slug];
+      if (!entry || typeof entry !== 'object') continue;
+      for (const href of Object.values(entry)) {
+        if (typeof href !== 'string') continue;
+        // Same final non-empty segment as split('/').filter(Boolean),
+        // without allocating an array of path components for every href.
+        let end = href.length;
+        while (end > 0 && href[end - 1] === '/') end -= 1;
+        if (end === 0) continue;
+        const tail = href.slice(href.lastIndexOf('/', end - 1) + 1, end);
+        if (!candidates.has(tail)) continue;
+        const matches = hrefMatchesByOwner.get(slug);
+        if (matches) matches.push(tail);
+        else hrefMatchesByOwner.set(slug, [tail]);
+      }
+    }
+  }
+  for (const matches of hrefMatchesByOwner.values()) {
+    for (const slug of matches) collisions.add(slug);
+  }
+  return collisions;
 }
 
 function main() {
@@ -157,25 +195,8 @@ function main() {
     c.totalClicks += q.clicks;
   }
 
-  // Build known slugs set (to avoid doorway duplicates against real job URLs)
-  const knownSlugs = new Set();
-  const known = readAllKnownJobSlugs(ROOT);
-  if (known && typeof known === 'object') {
-    for (const [k, entry] of Object.entries(known)) {
-      if (typeof k === 'string') knownSlugs.add(k);
-      if (entry && typeof entry === 'object') {
-        for (const v of Object.values(entry)) {
-          if (typeof v === 'string') {
-            const parts = v.split('/').filter(Boolean);
-            if (parts.length) knownSlugs.add(parts[parts.length - 1]);
-          }
-        }
-      }
-    }
-  }
-
   // Pick canonical query (highest impressions) + derive slug
-  const clusters = [];
+  const candidateClusters = [];
   for (const c of sigToCluster.values()) {
     // Sort queries within cluster by impressions desc
     c.queries.sort((a, b) => b.impressions - a.impressions);
@@ -186,10 +207,7 @@ function main() {
 
     // Gate 1: impressions
     if (c.totalImpressions < MIN_CLUSTER_IMPRESSIONS) continue;
-    // Gate 2: avoid collision with an already-tracked job slug
-    if (knownSlugs.has(canonicalSlug)) continue;
-
-    clusters.push({
+    candidateClusters.push({
       clusterId: `${c.locale}-${canonicalSlug}`,
       locale: c.locale,
       canonicalQuery,
@@ -201,6 +219,10 @@ function main() {
       queries: c.queries,
     });
   }
+
+  // Gate 2: avoid collisions with canonical and localized job slugs.
+  const collisions = findJobSlugCollisions(new Set(candidateClusters.map((c) => c.canonicalSlug)));
+  const clusters = candidateClusters.filter((c) => !collisions.has(c.canonicalSlug));
 
   // Sort by impressions desc for deterministic output
   clusters.sort((a, b) => b.totalImpressions - a.totalImpressions);

@@ -148,6 +148,16 @@ function renderHuman(report) {
     const scope = v.level === 'crawler' ? 'CRAWLER INTERO' : 'record singoli';
     lines.push(`\n▸ ${v.crawlerKey} — ${scope}: ${v.flagged}/${v.totalJobs} (${v.codes.join(', ')})`);
     for (const f of report.findings.filter((x) => x.crawlerKey === v.crawlerKey).slice(0, 6)) {
+      if (f.codes.includes('no-job-signal')) {
+        lines.push(`    [${f.codes.join('+')}] nessun segnale job positivo`);
+        for (const sample of f.sampledJobs || []) {
+          lines.push(
+            `      campione: ${JSON.stringify(sample.title).slice(0, 120)} | ${sample.url || '(URL assente)'}`
+          );
+          if (sample.descriptionHead) lines.push(`        desc: ${sample.descriptionHead}`);
+        }
+        continue;
+      }
       lines.push(`    [${f.codes.join('+')}] ${JSON.stringify(f.title).slice(0, 120)}`);
       if (f.url) lines.push(`      url: ${f.url}`);
       if (f.titleDescriptionOverlap !== null) {

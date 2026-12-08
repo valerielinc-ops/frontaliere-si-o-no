@@ -82,9 +82,8 @@ const NL_I18N = {
     realtimeUpdate: 'Aggiornamento in tempo reale',
     rateLabel: 'Tasso CHF \u2192 EUR',
     vsLastWeek: 'vs settimana scorsa',
-    salaryImpact: 'Su uno stipendio di <strong style="color:{orange};font-size:15px;">5\u2019000 CHF</strong>, questa settimana {verb} <strong style="color:{orange};font-size:15px;">\u20ac{weekly}</strong> in più rispetto a lunedì scorso.{yearly}',
-    salaryImpactYearly: ' In un anno fa <strong style="color:{orange};font-size:15px;">\u20ac{amount}</strong>. Forse vale la pena controllare, no?',
-    salaryImpactVerb: ['guadagni', 'perdi'],
+    conversionImpact: 'Convertendo {chf}, al tasso indicato riceveresti circa {eur} {direction} rispetto a una settimana fa.',
+    conversionImpactDirection: ['in più', 'in meno'],
     compareHint: 'Ma se confronti dove cambi, puoi recuperarne <strong style="color:{orange};">300\u2011500\u20ac</strong>. Non sono noccioline.',
     metricJobs: 'Offerte lavoro',
     metricUnemployment: 'Disoccupazione CH',
@@ -136,9 +135,8 @@ const NL_I18N = {
     realtimeUpdate: 'Real-time update',
     rateLabel: 'Rate CHF \u2192 EUR',
     vsLastWeek: 'vs last week',
-    salaryImpact: 'On a salary of <strong style="color:{orange};font-size:15px;">CHF 5\u2019000</strong>, this week you {verb} <strong style="color:{orange};font-size:15px;">\u20ac{weekly}</strong> compared to last Monday.{yearly}',
-    salaryImpactYearly: ' Over a year that\u2019s <strong style="color:{orange};font-size:15px;">\u20ac{amount}</strong>. Maybe worth checking?',
-    salaryImpactVerb: ['gain', 'lose'],
+    conversionImpact: 'Converting {chf} at the rate shown would get you about {eur} {direction} than a week ago.',
+    conversionImpactDirection: ['more', 'less'],
     compareHint: 'But if you compare where you exchange, you could save <strong style="color:{orange};">300\u2011500\u20ac</strong>. Not peanuts.',
     metricJobs: 'Job offers',
     metricUnemployment: 'Unemployment CH',
@@ -190,9 +188,8 @@ const NL_I18N = {
     realtimeUpdate: 'Echtzeit-Update',
     rateLabel: 'Kurs CHF \u2192 EUR',
     vsLastWeek: 'vs letzte Woche',
-    salaryImpact: 'Bei einem Gehalt von <strong style="color:{orange};font-size:15px;">CHF 5\u2019000</strong> {verb} du diese Woche <strong style="color:{orange};font-size:15px;">\u20ac{weekly}</strong> im Vergleich zu letztem Montag.{yearly}',
-    salaryImpactYearly: ' Auf ein Jahr gerechnet sind das <strong style="color:{orange};font-size:15px;">\u20ac{amount}</strong>. Vielleicht lohnt sich ein Blick?',
-    salaryImpactVerb: ['gewinnst', 'verlierst'],
+    conversionImpact: 'Beim Umtausch von {chf} zum angezeigten Kurs würdest du rund {eur} {direction} als vor einer Woche erhalten.',
+    conversionImpactDirection: ['mehr', 'weniger'],
     compareHint: 'Aber wenn du vergleichst, wo du wechselst, kannst du <strong style="color:{orange};">300\u2011500\u20ac</strong> sparen. Keine Kleinigkeit.',
     metricJobs: 'Stellenangebote',
     metricUnemployment: 'Arbeitslosigkeit CH',
@@ -244,9 +241,8 @@ const NL_I18N = {
     realtimeUpdate: 'Mise \u00e0 jour en temps r\u00e9el',
     rateLabel: 'Taux CHF \u2192 EUR',
     vsLastWeek: 'vs semaine derni\u00e8re',
-    salaryImpact: 'Sur un salaire de <strong style="color:{orange};font-size:15px;">CHF 5\u2019000</strong>, cette semaine tu {verb} <strong style="color:{orange};font-size:15px;">\u20ac{weekly}</strong> par rapport \u00e0 lundi dernier.{yearly}',
-    salaryImpactYearly: ' Sur un an, \u00e7a fait <strong style="color:{orange};font-size:15px;">\u20ac{amount}</strong>. Peut-\u00eatre que \u00e7a vaut le coup de v\u00e9rifier\u2009?',
-    salaryImpactVerb: ['gagnes', 'perds'],
+    conversionImpact: 'En convertissant {chf} au taux affiché, tu recevrais environ {eur} {direction} que la semaine dernière.',
+    conversionImpactDirection: ['de plus', 'de moins'],
     compareHint: 'Mais si tu compares o\u00f9 tu changes, tu peux r\u00e9cup\u00e9rer <strong style="color:{orange};">300\u2011500\u20ac</strong>. C\u2019est pas des cacahu\u00e8tes.',
     metricJobs: 'Offres d\u2019emploi',
     metricUnemployment: 'Ch\u00f4mage CH',
@@ -400,21 +396,13 @@ function renderHeroExchangeRate({ rate, previousRate, locale, recipientName }) {
   const arrowColor = isUp ? GREEN : isDown ? RED : MUTED_COLOR;
   const sign = isDown ? '-' : isUp ? '+' : '';
 
-  // Calculate savings impact on 5000 CHF
-  const monthlyLoss = Math.abs(diff * 5000);
-  const yearlyLoss = Math.round(monthlyLoss * 52);
-
-  // Build salary impact box
-  const verbs = nlT(locale, 'salaryImpactVerb');
-  const verb = isDown ? (verbs[1] || verbs) : (verbs[0] || verbs);
-  const yearlyStr = yearlyLoss > 50
-    ? nlT(locale, 'salaryImpactYearly').replace('{amount}', String(yearlyLoss)).replace('{orange}', BRAND_ORANGE)
-    : '';
-  const impactHtml = nlT(locale, 'salaryImpact')
-    .replace('{verb}', verb)
-    .replace('{weekly}', String(Math.round(monthlyLoss)))
-    .replace('{yearly}', yearlyStr)
-    .replace(/\{orange\}/g, BRAND_ORANGE);
+  const conversionAmount = 5_000;
+  const conversionDifference = Math.abs(rate * conversionAmount - previousRate * conversionAmount);
+  const [more, less] = nlT(locale, 'conversionImpactDirection');
+  const impactHtml = nlT(locale, 'conversionImpact')
+    .replace('{chf}', `<strong style="color:${BRAND_ORANGE};font-size:15px;">CHF ${conversionAmount.toLocaleString('de-CH')}</strong>`)
+    .replace('{eur}', `<strong style="color:${BRAND_ORANGE};font-size:15px;">€${Math.round(conversionDifference)}</strong>`)
+    .replace('{direction}', diff < 0 ? less : more);
   const compareHtml = nlT(locale, 'compareHint').replace(/\{orange\}/g, BRAND_ORANGE);
 
   return `
@@ -433,7 +421,7 @@ function renderHeroExchangeRate({ rate, previousRate, locale, recipientName }) {
       </a>
       <!--[if mso]></td></tr></table><![endif]-->
 
-      ${monthlyLoss > 1 ? `
+      ${previousRate > 0 && conversionDifference > 1 ? `
       <div style="background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);border-radius:10px;padding:12px 18px;margin-top:14px;font-size:13px;color:#fdba74;">
         ${impactHtml}
       </div>` : ''}

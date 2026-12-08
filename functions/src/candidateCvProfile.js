@@ -794,7 +794,7 @@ export async function processCandidateProfileCvUpload({
 }
 
 /**
- * Copy the owner's saved CV into one paid, consented €1.99 application order.
+ * Copy the owner's saved CV into one paid, consented €2.99 application order.
  * The client supplies only the order ID: source lookup, ownership checks and
  * the Storage copy stay server-side because profile CV objects are unreadable
  * to browser clients.

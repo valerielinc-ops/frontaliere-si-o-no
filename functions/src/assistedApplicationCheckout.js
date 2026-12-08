@@ -14,6 +14,7 @@ import { db, getStripe, verifyCaller } from './stripePublisherCore.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
+  assistedApplicationExpectedAmountCents,
 } from './assistedApplicationConstants.js';
 import { APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
 import { preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
@@ -42,6 +43,7 @@ const ASSISTED_APPLICATION_CHECKOUT_REQUESTS_COLLECTION = 'assisted_application_
 const VALID_VARIANTS = new Set(['control', 'assisted_application', 'offerwall_fallback']);
 const VALID_COPY_VARIANTS = new Set(['control', 'time_saved', 'portal_relief', 'handled_for_you']);
 const VALID_LAYOUT_VARIANTS = new Set(['control', 'variant_7', 'proposal_5', 'proposal_b']);
+const VALID_PRICE_VARIANTS = new Set(['control', 'discount_reference', 'discount_percent', 'discount_savings']);
 const VALID_LOCALES = new Set(['it', 'en', 'de', 'fr']);
 const VALID_SALARY_SOURCES = new Set(['reported', 'existing', 'estimated']);
 const REQUEST_KEY_RE = /^[A-Za-z0-9_-]{16,128}$/;
@@ -125,8 +127,8 @@ function sha256(value) {
 }
 
 function canonicalCheckoutOrder(order) {
-  // Copy attribution is presentation metadata, not checkout identity. Keeping
-  // it out of this shape lets pre-experiment request keys resume safely.
+  // Experiment attribution is presentation metadata, not checkout identity.
+  // Keeping it out of this shape lets pre-experiment request keys resume safely.
   return {
     jobId: order.jobId,
     companyId: order.companyId,
@@ -213,6 +215,7 @@ function metadataForOrder(order, userId) {
     experimentVariant: order.experimentVariant,
     copyVariant: order.copyVariant || 'control',
     layoutVariant: order.layoutVariant || 'control',
+    priceVariant: order.priceVariant || 'control',
     userId,
     locale: order.locale || 'it',
   };
@@ -271,6 +274,7 @@ function pendingOrderData(order, orderId, userId, requestKeyHash, checkoutAttemp
     checkoutAttempt,
     checkoutSessionStatus: 'creating',
     ...order,
+    expectedAmountCents: ASSISTED_APPLICATION_PRICE_EUR_CENTS,
     paymentStatus: 'pending',
     submissionStatus: 'awaiting_payment',
     customerEmail: presentation.customerEmail || null,
@@ -393,6 +397,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
     experimentVariant: VALID_VARIANTS.has(body.experimentVariant) ? body.experimentVariant : 'control',
     copyVariant: VALID_COPY_VARIANTS.has(body.copyVariant) ? body.copyVariant : 'control',
     layoutVariant: VALID_LAYOUT_VARIANTS.has(body.layoutVariant) ? body.layoutVariant : 'control',
+    ...(VALID_PRICE_VARIANTS.has(body.priceVariant) ? { priceVariant: body.priceVariant } : {}),
   };
   const successUrl = boundedString(body.successUrl, 1000);
   const cancelUrl = boundedString(body.cancelUrl, 1000);
@@ -459,7 +464,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
           catch { return { status: 502, body: { ok: false, error: 'assisted_application_checkout_unavailable' } }; }
           if (checkout?.id !== checkoutRecord.sumupCheckoutId
             || !matchesSumUpCheckoutReference(checkout.checkout_reference, existingRecord.orderId)
-            || Math.round(Number(checkout.amount) * 100) !== ASSISTED_APPLICATION_PRICE_CENTS
+            || Math.round(Number(checkout.amount) * 100) !== assistedApplicationExpectedAmountCents(existingOrder)
             || String(checkout.currency || '').toLowerCase() !== ASSISTED_APPLICATION_CURRENCY) {
             return { status: 502, body: { ok: false, error: 'assisted_application_checkout_unavailable' } };
           }
@@ -497,7 +502,7 @@ export async function handleCreateAssistedApplicationCheckout(req) {
           const providerExpiresAt = checkoutExpirySeconds(session.expires_at);
           const status = providerStatus === 'open' && session.payment_status !== 'paid'
             && providerExpiresAt !== null && providerExpiresAt * 1000 <= Date.now() ? 'expired' : providerStatus;
-          if (status !== 'expired' && (Number(session.amount_total) !== ASSISTED_APPLICATION_PRICE_CENTS
+          if (status !== 'expired' && (Number(session.amount_total) !== assistedApplicationExpectedAmountCents(existingOrder)
             || String(session.currency || '').toLowerCase() !== ASSISTED_APPLICATION_CURRENCY)) {
             return { status: 502, body: { ok: false, error: 'assisted_application_checkout_unavailable' } };
           }
@@ -1011,35 +1016,8 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
   const orderId = boundedString(obj.metadata?.orderId || obj.client_reference_id, 200);
   if (!orderId) return true;
 
-  const amountValid = obj.amount_total === ASSISTED_APPLICATION_PRICE_CENTS;
   const currencyValid = typeof obj.currency === 'string'
     && obj.currency.toLowerCase() === ASSISTED_APPLICATION_CURRENCY;
-  const amountMismatch = !amountValid;
-  const currencyMismatch = !currencyValid;
-  const paymentConfirmed = (isAsyncSucceeded || obj.payment_status === 'paid')
-    && amountValid
-    && currencyValid;
-  let paymentStatus = 'pending';
-  if (isExpired || isAsyncFailed || amountMismatch || currencyMismatch) {
-    paymentStatus = 'failed';
-  } else if (paymentConfirmed) {
-    paymentStatus = 'paid';
-  }
-  const paymentFailureReason = isExpired
-    ? 'checkout_session_expired'
-    : isAsyncFailed
-      ? 'payment_not_confirmed'
-      : amountMismatch || currencyMismatch
-        ? 'amount_or_currency_missing_or_mismatch'
-        : null;
-  const checkoutSessionStatus = isExpired
-    ? 'expired'
-    : isAsyncFailed || amountMismatch || currencyMismatch
-      ? 'failed'
-      : paymentConfirmed
-        ? 'completed'
-        : 'pending';
-
   const providerUpdate = paymentProvider === SUMUP_PAYMENT_PROVIDER
     ? {
       paymentProvider: SUMUP_PAYMENT_PROVIDER,
@@ -1055,28 +1033,53 @@ export async function handleAssistedApplicationWebhookEvent(event, { db: dbFn, t
         : obj.payment_intent?.id || null,
     };
   const checkoutCustomerEmail = boundedString(obj.customer_details?.email || obj.customer_email, 320);
-  const update = {
-    paymentStatus,
-    submissionStatus: paymentStatus === 'paid' ? 'awaiting_upload' : 'awaiting_payment',
-    checkoutSessionStatus,
-    ...providerUpdate,
-    amountTotal: typeof obj.amount_total === 'number' ? obj.amount_total : null,
-    currency: obj.currency || ASSISTED_APPLICATION_CURRENCY,
-    ...(checkoutCustomerEmail ? { customerEmail: checkoutCustomerEmail } : {}),
-    updatedAt: ts,
-    ...(paymentStatus === 'paid'
-      ? { paidAt: ts, paymentFailureReason: null }
-      : paymentFailureReason ? { paymentFailureReason } : {}),
-  };
-
   const orderRef = firestore.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   await firestore.runTransaction(async (transaction) => {
     const currentSnapshot = await transaction.get(orderRef);
     const currentOrder = currentSnapshot.exists ? currentSnapshot.data() || {} : null;
+    const amountValid = obj.amount_total === assistedApplicationExpectedAmountCents(currentOrder);
+    const amountMismatch = !amountValid;
+    const currencyMismatch = !currencyValid;
+    const paymentConfirmed = (isAsyncSucceeded || obj.payment_status === 'paid')
+      && amountValid
+      && currencyValid;
+    let paymentStatus = 'pending';
+    if (isExpired || isAsyncFailed || amountMismatch || currencyMismatch) {
+      paymentStatus = 'failed';
+    } else if (paymentConfirmed) {
+      paymentStatus = 'paid';
+    }
+    const paymentFailureReason = isExpired
+      ? 'checkout_session_expired'
+      : isAsyncFailed
+        ? 'payment_not_confirmed'
+        : amountMismatch || currencyMismatch
+          ? 'amount_or_currency_missing_or_mismatch'
+          : null;
+    const checkoutSessionStatus = isExpired
+      ? 'expired'
+      : isAsyncFailed || amountMismatch || currencyMismatch
+        ? 'failed'
+        : paymentConfirmed
+          ? 'completed'
+          : 'pending';
     // A late negative callback must not cancel a replacement lease acquired
     // after the callback's initial read. Confirmed payments still win.
     if (currentOrder?.checkoutSessionStatus === 'creating' && paymentStatus !== 'paid') return;
     if (shouldIgnoreAssistedApplicationWebhook(currentOrder, obj.id, paymentProvider)) return;
+    const update = {
+      paymentStatus,
+      submissionStatus: paymentStatus === 'paid' ? 'awaiting_upload' : 'awaiting_payment',
+      checkoutSessionStatus,
+      ...providerUpdate,
+      amountTotal: typeof obj.amount_total === 'number' ? obj.amount_total : null,
+      currency: obj.currency || ASSISTED_APPLICATION_CURRENCY,
+      ...(checkoutCustomerEmail ? { customerEmail: checkoutCustomerEmail } : {}),
+      updatedAt: ts,
+      ...(paymentStatus === 'paid'
+        ? { paidAt: ts, paymentFailureReason: null }
+        : paymentFailureReason ? { paymentFailureReason } : {}),
+    };
     transaction.set(orderRef, update, { merge: true });
   });
   return true;

@@ -123,6 +123,7 @@ export interface TopicAssignment {
 
 function validateTopicComponentOptions(threshold: number, mutualK: number): void {
   if (!Number.isFinite(threshold)) throw new RangeError('threshold must be finite');
+  if (threshold < 0) throw new RangeError('threshold must be non-negative');
   if (!Number.isInteger(mutualK) || mutualK < 1) throw new RangeError('mutualK must be a positive integer');
 }
 

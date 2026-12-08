@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { getWeeklyFact } from '@/services/newsletter-weekly-fact.mjs';
 
 const { buildNewsletter, FEATURED_TOOLS, directUrl } = await import('@/services/newsletter-template.mjs');
 const { matchJobsForSubscriber, validateJobUrls, getFallbackBriefing, FALLBACK_SUBJECT, decayFactor } = await import('@/services/newsletter-content.mjs');
@@ -34,6 +35,42 @@ describe('newsletter template v2', () => {
     expect(html).toContain('Accountant');
     expect(html).toContain('Questa settimana il cambio resta stabile.');
     expect(html).toContain('78.000 frontalieri');
+  });
+
+  it.each([
+    ['it', '7.024', 'in meno', 'in più'],
+    ['en', '7,024', 'less', 'more'],
+    ['de', '7’024', 'weniger', 'mehr'],
+    ['fr', '7 024', 'de moins', 'de plus'],
+  ])('renders the single conversion and the 2024 wage in %s', (locale, wage, down, up) => {
+    const now = Date.now();
+    const weekMs = 7 * 24 * 60 * 60 * 1000;
+    const weeklyFact = Array.from({ length: 7 }, (_, week) =>
+      getWeeklyFact(locale, now + week * weekMs)
+    ).find((fact) => fact.text.includes(wage));
+
+    expect(weeklyFact).toBeDefined();
+    expect(weeklyFact?.text).toContain('2024');
+
+    for (const [rate, previousRate, direction, euros] of [
+      [1.0791, 1.09231, down, 66],
+      [1.09231, 1.0791, up, 66],
+      [0.9420, 0.9385, up, 18],
+    ] as const) {
+      const html = buildNewsletter({
+        aiBriefing: '<p>Test</p>',
+        exchangeRate: { rate, previousRate },
+        matchedJobs: [],
+        weeklyFact,
+        locale,
+        unsubscribeUrl: 'https://frontaliereticino.ch/',
+      });
+
+      expect(html).toContain("CHF 5'000</strong>");
+      expect(html).toContain(`€${euros}</strong> ${direction}`);
+      expect(html).toContain(weeklyFact?.text);
+      expect(html).not.toMatch(/€(?:3[., ]?435|793)<\/strong>/);
+    }
   });
 
   it('uses direct www URLs, never /newsletter/click/', () => {

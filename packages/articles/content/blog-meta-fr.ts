@@ -7980,8 +7980,8 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.title': 'Début du procès de Luido Bernasconi',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.excerpt': 'Le procès de Luido Bernasconi, ex directeur de la RTS Radiotélévision suisse, a débuté.',
     'blog.article.al-via-il-processo-a-luido-bernasconi-rsi-radiotelevisione-svizzera.imageAlt': 'Lugano, capitale du canton du Tessin',
-    'blog.article.fine-scuole-ticino-2026.title': 'Vacances 2026: Impact sur les frontaliers',
-    'blog.article.fine-scuole-ticino-2026.excerpt': 'Le calendrier officiel des vacances scolaires 2026 au canton du Tessin a été défini, avec des dates importantes pour les familles et les travailleurs frontaliers.',
+    'blog.article.fine-scuole-ticino-2026.title': 'Fin des cours au Tessin 2025/26 : 17 juin 2026',
+    'blog.article.fine-scuole-ticino-2026.excerpt': 'Archive de l’année scolaire 2025/26 au Tessin. Les cours ont pris fin le 17 juin 2026. Consultez le guide à jour pour les dates de l’année en cours.',
     'blog.article.fine-scuole-ticino-2026.imageAlt': 'Une école à Mendrisio, Tessin, à la fin des vacances scolaires',
     'blog.article.frontaliere.title': 'Nouvelles règles pour les travailleurs frontaliers au Tessin',
     'blog.article.frontaliere.excerpt': 'Les nouvelles règles et normes pour les travailleurs frontaliers dans le canton du Tessin.',
@@ -13793,6 +13793,9 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.visibilita-stipendi-fisco-2027.title': 'Salaires des frontaliers visibles au fisc dès 2027',
     'blog.article.visibilita-stipendi-fisco-2027.excerpt': 'Il Giorno titre sur la visibilité pour le fisc des salaires des travailleurs frontaliers à partir de 2027, mais le titre ne précise ni l’autorité, ni les modalités, ni le public concerné.',
     'blog.article.visibilita-stipendi-fisco-2027.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.madesimo-grigioni-regole.title': 'Madesimo-Grisons : règles fiscales pour les travailleurs frontaliers',
+    'blog.article.madesimo-grigioni-regole.excerpt': 'Accord signé le 23 décembre 2020, applicable à partir du 1er janvier 2024.',
+    'blog.article.madesimo-grigioni-regole.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaFr;

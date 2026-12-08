@@ -11,44 +11,52 @@ vi.mock('@/services/i18n', () => ({
   getLocale: () => 'it',
   useLocale: () => ['it'],
   useTranslation: () => ({
-    t: (key: string) => ({
-      'common.close': 'Chiudi',
-      'jobBoard.assisted.title': 'Vuoi delegare questa candidatura?',
-      'jobBoard.assisted.body': 'Invia il CV e i dati necessari.',
-      'jobBoard.assisted.copy.time_saved.title': 'Risparmia tempo sulla candidatura',
-      'jobBoard.assisted.copy.time_saved.body': 'Inviaci il CV e risparmia tempo.',
-      'jobBoard.assisted.copy.portal_relief.title': 'Preferisci non gestire il portale?',
-      'jobBoard.assisted.copy.portal_relief.body': 'Ci occupiamo del portale quando possibile.',
-      'jobBoard.assisted.copy.handled_for_you.title': 'Vuoi che ce ne occupiamo noi?',
-      'jobBoard.assisted.copy.handled_for_you.body': 'Affidaci questa candidatura.',
-      'jobBoard.assisted.benefit.hiringText': 'maggiori possibilità di essere assunto',
-      'jobBoard.assisted.benefit.zeroSpam': 'Zero spam sulla tua email personale',
-      'jobBoard.assisted.benefit.tailoredCv': 'CV su misura',
-      'jobBoard.assisted.dossierTitle': 'Il tuo dossier, su misura',
-      'jobBoard.assisted.dossierReady': 'Da approvare prima dell’invio',
-      'jobBoard.assisted.jobDetails': 'Dettagli dell’annuncio',
-      'jobBoard.assisted.jobLocation': 'Luogo',
-      'jobBoard.assisted.jobSalary': 'Retribuzione',
-      'jobBoard.assisted.jobContract': 'Contratto',
-      'jobBoard.assisted.jobNotListed': 'Non indicato',
-      'jobBoard.assisted.stepsLabel': 'Come funziona',
-      'jobBoard.assisted.step1': 'Ci invii il CV',
-      'jobBoard.assisted.step2': 'Prepariamo la candidatura',
-      'jobBoard.assisted.step3': 'La inviamo quando possibile',
-      'jobBoard.assisted.transparency': 'Nessuna garanzia di assunzione.',
-      'jobBoard.assisted.externalCta': 'Candidati da solo, gratis',
-      'jobBoard.assisted.paidCta': 'Delega l’invio — 1,99 €',
-      'jobBoard.assisted.paidLoading': 'Apro il pagamento…',
-      'jobBoard.assisted.priceNote': 'Pagamento unico · nessun abbonamento',
-      'jobBoard.assisted.disclaimer': 'Privacy prima dell’upload.',
-      'jobBoard.concierge.offerLink': 'Cerchi più posizioni? Automatizza la tua ricerca di lavoro',
-      'jobBoard.concierge.offerLinkHint': 'Cerchiamo le posizioni adatte, prepariamo candidature su misura e le inviamo dopo il tuo via libera.',
-    }[key] || key),
+    t: (key: string, values?: Record<string, string>) => {
+      const translation = ({
+        'common.close': 'Chiudi',
+        'jobBoard.assisted.title': 'Vuoi delegare questa candidatura?',
+        'jobBoard.assisted.body': 'Invia il CV e i dati necessari.',
+        'jobBoard.assisted.copy.time_saved.title': 'Risparmia tempo sulla candidatura',
+        'jobBoard.assisted.copy.time_saved.body': 'Inviaci il CV e risparmia tempo.',
+        'jobBoard.assisted.copy.portal_relief.title': 'Preferisci non gestire il portale?',
+        'jobBoard.assisted.copy.portal_relief.body': 'Ci occupiamo del portale quando possibile.',
+        'jobBoard.assisted.copy.handled_for_you.title': 'Vuoi che ce ne occupiamo noi?',
+        'jobBoard.assisted.copy.handled_for_you.body': 'Affidaci questa candidatura.',
+        'jobBoard.assisted.benefit.hiringText': 'maggiori possibilità di essere assunto',
+        'jobBoard.assisted.benefit.zeroSpam': 'Zero spam sulla tua email personale',
+        'jobBoard.assisted.benefit.tailoredCv': 'CV su misura',
+        'jobBoard.assisted.dossierTitle': 'Il tuo dossier, su misura',
+        'jobBoard.assisted.dossierReady': 'Da approvare prima dell’invio',
+        'jobBoard.assisted.jobDetails': 'Dettagli dell’annuncio',
+        'jobBoard.assisted.jobLocation': 'Luogo',
+        'jobBoard.assisted.jobSalary': 'Retribuzione',
+        'jobBoard.assisted.jobContract': 'Contratto',
+        'jobBoard.assisted.jobNotListed': 'Non indicato',
+        'jobBoard.assisted.stepsLabel': 'Come funziona',
+        'jobBoard.assisted.step1': 'Ci invii il CV',
+        'jobBoard.assisted.step2': 'Prepariamo la candidatura',
+        'jobBoard.assisted.step3': 'La inviamo quando possibile',
+        'jobBoard.assisted.transparency': 'Nessuna garanzia di assunzione.',
+        'jobBoard.assisted.externalCta': 'Candidati da solo, gratis',
+        'jobBoard.assisted.paidCta': 'Delega l’invio',
+        'jobBoard.assisted.paidCtaWithPrice': 'Delega l’invio · {price}',
+        'jobBoard.assisted.paidLoading': 'Apro il pagamento…',
+        'jobBoard.assisted.priceNote': 'Pagamento unico · nessun abbonamento',
+        'jobBoard.assisted.disclaimer': 'Privacy prima dell’upload.',
+        'jobBoard.concierge.offerLink': 'Cerchi più posizioni? Automatizza la tua ricerca di lavoro',
+        'jobBoard.concierge.offerLinkHint': 'Cerchiamo le posizioni adatte, prepariamo candidature su misura e le inviamo dopo il tuo via libera.',
+      }[key] || key);
+      return Object.entries(values || {}).reduce(
+        (text, [name, value]) => text.replaceAll(`{${name}}`, value),
+        translation,
+      );
+    },
   }),
 }));
 
 vi.mock('@/services/assistedApplicationExperiment', () => ({
-  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 199,
+  ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  getAssistedApplicationCountdownDisclosure: vi.fn().mockResolvedValue(''),
   trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
 }));
 
@@ -79,12 +87,12 @@ describe('AssistedApplicationOffer', () => {
   it('shows one primary paid CTA, a clear free alternative, and records the price', () => {
     renderOffer();
 
-    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent('Delega l’invio — 1,99 €');
+    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent(/Delega l’invio · 2,99/);
     expect(screen.getByTestId('assisted-application-offer-external')).toHaveTextContent('Candidati da solo, gratis');
     expect(screen.getByText('Pagamento unico · nessun abbonamento')).toBeTruthy();
     expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
       'assisted_application_offer_viewed',
-      expect.objectContaining({ price_eur_cents: 199, jobId: 'job-42', companyId: 'company-acme' }),
+      expect.objectContaining({ price_eur_cents: 299, jobId: 'job-42', companyId: 'company-acme' }),
     );
   });
 
@@ -126,7 +134,7 @@ describe('AssistedApplicationOffer', () => {
     expect(screen.queryByTestId('assisted-application-steps-timeline')).toBeNull();
     expect(screen.queryByText('Nessuna garanzia di assunzione.')).toBeNull();
     expect(screen.getByRole('dialog')).toHaveAttribute('data-layout-variant', layoutVariant);
-    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent('Delega l’invio — 1,99 €');
+    expect(screen.getByTestId('assisted-application-offer-paid')).toHaveTextContent(/Delega l’invio · 2,99/);
     expect(mocks.trackAssistedApplicationEvent).toHaveBeenCalledWith(
       'assisted_application_offer_viewed',
       expect.objectContaining({
@@ -211,7 +219,7 @@ describe('AssistedApplicationOffer', () => {
       copy_variant: 'handled_for_you',
       jobId: 'job-42',
       companyId: 'company-acme',
-      price_eur_cents: 199,
+      price_eur_cents: 299,
       trigger: 'offerwall_first',
     });
     document.body.style.overflow = '';
