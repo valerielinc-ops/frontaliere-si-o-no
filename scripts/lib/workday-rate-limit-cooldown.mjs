@@ -23,8 +23,9 @@
  *     was a terminal 429, direct and via relay) records
  *     `{ tenant, firstRateLimitedAt, lastRateLimitedAt, consecutiveRuns,
  *        nextAttemptAfter }`;
- *   - the delay doubles with the series: 6 h, 12 h, 24 h, capped at 24 h, and a
- *     `Retry-After` longer than the step is honoured (also capped at 24 h);
+ *   - the delay grows from 6 h and 12 h to 30 h, 42 h, 66 h, then 90 h. The
+ *     post-24-hour steps avoid retrying on the crawler fleet's 12/24-hour
+ *     schedule boundaries; a longer `Retry-After` is honoured up to 90 h;
  *   - until `nextAttemptAfter` the next runs do NOT contact the tenant at all:
  *     the client waits when the deadline fits its short retry budget. Otherwise
  *     it soft-exits before any request, preserving the slice and recording
@@ -33,13 +34,20 @@
  *
  * Fail-open by construction: a missing, unparseable or inconsistent record
  * means "no cooldown" (the tenant is contacted as before), and a record can
- * never block a tenant for more than 24 h after its last contact.
+ * never block a tenant for more than 90 h after its last contact.
  */
 
 const HOUR_MS = 60 * 60 * 1000;
 
-/** Backoff per consecutive rate-limited run; the last step is also the cap. */
-export const WORKDAY_COOLDOWN_STEPS_MS = Object.freeze([6 * HOUR_MS, 12 * HOUR_MS, 24 * HOUR_MS]);
+/** Backoff per consecutive rate-limited run; steps de-align repeat probes from scheduled runs. */
+export const WORKDAY_COOLDOWN_STEPS_MS = Object.freeze([
+  6 * HOUR_MS,
+  12 * HOUR_MS,
+  30 * HOUR_MS,
+  42 * HOUR_MS,
+  66 * HOUR_MS,
+  90 * HOUR_MS,
+]);
 export const WORKDAY_COOLDOWN_CAP_MS = WORKDAY_COOLDOWN_STEPS_MS[WORKDAY_COOLDOWN_STEPS_MS.length - 1];
 
 /** The run contacted the tenant and it closed in 429: a cooldown starts or grows. */
@@ -66,7 +74,11 @@ function parseIso(value) {
 export function workdayCooldownDelayMs(consecutiveRuns, retryAfterMs = null) {
   const index = Math.min(Math.max(1, Math.floor(Number(consecutiveRuns) || 1)), WORKDAY_COOLDOWN_STEPS_MS.length) - 1;
   const step = WORKDAY_COOLDOWN_STEPS_MS[index];
-  const hint = Number.isFinite(retryAfterMs) && retryAfterMs > 0 ? retryAfterMs : 0;
+  // Retry-After is a minimum. Keep one extra hour so the next scheduled run
+  // does not probe at the source's exact reset boundary.
+  const hint = Number.isFinite(retryAfterMs) && retryAfterMs > 0
+    ? retryAfterMs + HOUR_MS
+    : 0;
   return Math.min(WORKDAY_COOLDOWN_CAP_MS, Math.max(step, hint));
 }
 
@@ -74,7 +86,7 @@ export function workdayCooldownDelayMs(consecutiveRuns, retryAfterMs = null) {
  * Validate a record read from a summary. Returns a clean copy or `null`.
  *
  * A record whose `lastRateLimitedAt` lies in the future (beyond clock skew) is
- * rejected: it would anchor the 24 h cap far ahead and silence the tenant.
+ * rejected: it would anchor the 90 h cap far ahead and silence the tenant.
  *
  * @param {unknown} raw
  * @param {number} [nowMs]
@@ -90,12 +102,20 @@ export function normalizeWorkdayCooldownRecord(raw, nowMs = Date.now()) {
   if (parseIso(lastRateLimitedAt) > nowMs + CLOCK_SKEW_MS) return null;
   if (parseIso(firstRateLimitedAt) > parseIso(lastRateLimitedAt)) return null;
   if (!OUTCOMES.has(outcome)) return null;
+  const lastRateLimitedAtMs = parseIso(lastRateLimitedAt);
+  const nextAttemptAfterMs = Math.min(
+    Math.max(
+      parseIso(nextAttemptAfter),
+      lastRateLimitedAtMs + workdayCooldownDelayMs(consecutiveRuns),
+    ),
+    lastRateLimitedAtMs + WORKDAY_COOLDOWN_CAP_MS,
+  );
   return {
     tenant,
     firstRateLimitedAt,
     lastRateLimitedAt,
     consecutiveRuns,
-    nextAttemptAfter,
+    nextAttemptAfter: new Date(nextAttemptAfterMs).toISOString(),
     outcome,
   };
 }
@@ -104,7 +124,8 @@ export function normalizeWorkdayCooldownRecord(raw, nowMs = Date.now()) {
 export function workdayCooldownDeadlineMs(record) {
   const next = parseIso(record.nextAttemptAfter);
   const last = parseIso(record.lastRateLimitedAt);
-  return Math.min(next, last + WORKDAY_COOLDOWN_CAP_MS);
+  const policyDeadline = last + workdayCooldownDelayMs(record.consecutiveRuns);
+  return Math.min(Math.max(next, policyDeadline), last + WORKDAY_COOLDOWN_CAP_MS);
 }
 
 /** Whether a (normalized) record still forbids contacting its tenant at `nowMs`. */

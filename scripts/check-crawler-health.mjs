@@ -1728,7 +1728,7 @@ export function buildAggregateIssue({ family, abortKind, repairPoint, members })
       '',
       ...cooling.map((m) => `- \`${m.slug}\` — tenant \`${m.rateLimit.tenant}\`: prossimo tentativo dopo ${m.rateLimit.nextAttemptAfter} (${m.rateLimit.consecutiveRuns} run consecutive in 429, dal ${m.rateLimit.firstRateLimitedAt})`),
       '',
-      'Un tenant in cooldown non viene contattato prima della scadenza (6 h, 12 h, 24 h, tetto 24 h); il cooldown si azzera al primo successo e la issue resta aperta finche\' i tenant non tornano sani.',
+      'Un tenant in cooldown non viene contattato prima della scadenza (6 h, 12 h, poi 30/42/66/90 h, tetto 90 h); il cooldown si azzera al primo successo e la issue resta aperta finche\' i tenant non tornano sani.',
     ];
   const list = sorted.map((m) => `- \`${m.slug}\` (${m.status}) — ${m.reason}`).join('\n');
   const body = [

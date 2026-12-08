@@ -836,7 +836,7 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
       : retryAfterMs;
     rateLimitState.blockedUntil = Math.max(rateLimitState.blockedUntil, Date.now() + cooldownMs);
     // The in-run wait is capped at two minutes; the cross-run cooldown honours
-    // the vendor's full Retry-After (itself capped at 24 h).
+    // the vendor's full Retry-After (itself capped at 90 h).
     const rawHint = parseRetryAfterMs(
       err?.retryAfter ?? err?.response?.headers?.get?.('retry-after'),
       { capMs: WORKDAY_COOLDOWN_CAP_MS },
@@ -996,7 +996,7 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
     };
 
     const run = async () => {
-      // The fleet recurs daily. A launch seconds before the 24-hour deadline
+      // The fleet recurs daily. A launch seconds before the cooldown deadline
       // can otherwise skip a full day. Use the existing request wait budget,
       // then recheck the deadline before any direct or relay request.
       const tenant = tenantKey(apiBase);
