@@ -304,20 +304,7 @@ export function createOstendisPublicationParser(config) {
       browser = await createBrowser({ userAgent: REALISTIC_UA });
       const context = await createPoliteContext(browser, { userAgent: REALISTIC_UA });
 
-      let listings = [];
-      try {
-        listings = await discoverListings(context);
-      } catch (err) {
-        if (err instanceof AntiBotBlockError) {
-          console.warn(`⚠️ Anti-bot block: ${err.message}`);
-          return [];
-        }
-        if (err instanceof NavigationTimeout) {
-          console.warn(`⚠️ ${companyName} listing navigation timeout: ${err.message}`);
-          return [];
-        }
-        throw err;
-      }
+      const listings = await discoverListings(context);
 
       console.log(`   Discovered ${listings.length} publication tiles`);
       if (listings.length === 0) {

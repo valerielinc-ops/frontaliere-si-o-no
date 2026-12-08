@@ -42,8 +42,6 @@ import {
   createPoliteContext,
   fetchWithRateLimit,
   closeAll,
-  AntiBotBlockError,
-  NavigationTimeout,
 } from './ats-clients/playwright-runtime.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -325,16 +323,6 @@ async function discoverPictetDetailUrls(listingUrl) {
       unique.push(canonical);
     }
     return unique;
-  } catch (err) {
-    if (err instanceof AntiBotBlockError) {
-      console.warn(`⚠️ Anti-bot block during Pictet listing discovery: ${err.message}`);
-      return [];
-    }
-    if (err instanceof NavigationTimeout) {
-      console.warn(`⚠️ Pictet listing navigation timeout: ${err.message}`);
-      return [];
-    }
-    throw err;
   } finally {
     await closeAll(browser);
   }

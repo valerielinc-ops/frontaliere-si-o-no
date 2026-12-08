@@ -294,20 +294,7 @@ export async function fetchAllSalinaRehaJobs() {
     browser = await createBrowser({ userAgent: REALISTIC_UA });
     const context = await createPoliteContext(browser, { userAgent: REALISTIC_UA });
 
-    let listings = [];
-    try {
-      listings = await discoverSalinaListings(context);
-    } catch (err) {
-      if (err instanceof AntiBotBlockError) {
-        console.warn(`⚠️ Salina anti-bot block: ${err.message}`);
-        return [];
-      }
-      if (err instanceof NavigationTimeout) {
-        console.warn(`⚠️ Salina listing navigation timeout: ${err.message}`);
-        return [];
-      }
-      throw err;
-    }
+    const listings = await discoverSalinaListings(context);
 
     console.log(`   Discovered ${listings.length} listing tiles`);
     if (listings.length === 0) {

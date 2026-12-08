@@ -3,12 +3,12 @@ import { fetchAllAdusKlinikJobs } from '../scripts/lib/adus-klinik-job-parser.mj
 import { fetchAllSalinaRehaJobs } from '../scripts/lib/salina-reha-job-parser.mjs';
 import { fetchAllKsowJobs } from '../scripts/lib/ksow-job-parser.mjs';
 
-const state = vi.hoisted(() => ({ posting: {} as Record<string, unknown> }));
+const state = vi.hoisted(() => ({ posting: {} as Record<string, unknown>, status: 200 }));
 vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => ({
   createBrowser: vi.fn(async () => ({})),
   createPoliteContext: vi.fn(async () => ({
     newPage: async () => ({
-      goto: async () => ({ status: () => 200 }),
+      goto: async () => ({ status: () => state.status }),
       waitForLoadState: async () => {}, waitForSelector: async () => {}, waitForTimeout: async () => {},
       evaluate: async () => [{ title: 'Pflegefachperson', url: 'https://link.ostendis.com/publication/pflege/source-token' }],
       $$eval: async () => [JSON.stringify(state.posting)],
@@ -18,7 +18,10 @@ vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', () => ({
   closeAll: vi.fn(async () => {}),
   AntiBotBlockError: class extends Error {}, NavigationTimeout: class extends Error {},
 }));
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  state.status = 200;
+  vi.unstubAllGlobals();
+});
 const description = Array(60).fill('Pflege Betreuung Zusammenarbeit Patienten').join(' ');
 
 function verify(job: { description: string; applyUrl: string; crawledAt: string }, date: string) {
@@ -42,6 +45,11 @@ describe('ADUS RSS source publication', () => {
 });
 
 describe.each([['Salina', fetchAllSalinaRehaJobs], ['KSOW shared Ostendis', fetchAllKsowJobs]] as const)('%s publication detail', (_name, fetchJobs) => {
+  it('propagates a listing anti-bot response to the standard runner', async () => {
+    state.status = 403;
+    await expect(fetchJobs()).rejects.toThrow(/Anti-bot block/);
+  });
+
   it.each(['valid', 'missing', 'invalid', 'future', 'expiry-only'])('keeps the record and uses only %s publication evidence', async kind => {
     const past = new Date(Date.now() - 3 * 86400000).toISOString();
     state.posting = {
