@@ -776,10 +776,9 @@
           "hr-administration-agent-swiss-medical-network"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 2446,
-      "retranslationAttempts": 15,
+      "retranslationAttempts": 16,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
@@ -798,7 +797,8 @@
           "maxValue": 111500,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000164552307-allgemeinmediziner-in-50-bis-100-",
@@ -2265,10 +2265,9 @@
         "location": "Chiasso"
       },
       "sourceLang": "it",
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3530,
-      "retranslationAttempts": 63,
+      "retranslationAttempts": 64,
       "firstSeenAt": "2026-11-19T21:25:53.861Z",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
@@ -2287,7 +2286,8 @@
           "maxValue": 103000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "needsRetranslation": true
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000162488479-team-lead-hr-administration-payroll-it",
