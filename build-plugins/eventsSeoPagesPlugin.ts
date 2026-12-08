@@ -36,6 +36,9 @@
  *     before this change. The Swiss-wide index itself is reached the other
  *     way — every canton hub's `cantonSwitcher` now also links UP to it —
  *     so it sits at depth 2 (one hop past the TI hub), well inside budget.
+ *     Historical archive entry links are also injected into each locale home:
+ *     from `/`, translated homes are one hop away, leaving enough depth for
+ *     archive pagination and the event detail.
  *   - MIN_INDEXABLE_WORDS gate → thin detail pages get noindex,follow (never
  *     dropped); historical detail pages stay indexable as the permanent event
  *     archive when they clear the same content floor
@@ -5010,8 +5013,8 @@ function patchInboundLink(distDir: string, relIndex: string, locale: Locale): bo
 }
 
 /** Add a direct, localized entry to the historical event archive on an
- * already reachable section hub. The archive pages then link directly to
- * historical details, keeping those details within four BFS hops of `/`. */
+ * already reachable page. Locale homepages are the shortest entry points;
+ * archive pages link directly to every page number and its event details. */
 export function patchHistoricalEventsArchiveLink(
   distDir: string,
   relIndex: string,
@@ -5049,6 +5052,22 @@ export function patchHistoricalEventsArchiveLink(
   }
   fs.writeFileSync(file, updated, 'utf-8');
   return true;
+}
+
+const HISTORICAL_ARCHIVE_HOME_INDEX: Record<Locale, string> = {
+  it: 'index.html',
+  en: 'en/index.html',
+  de: 'de/index.html',
+  fr: 'fr/index.html',
+};
+
+/** Patch the shortest root-reachable entry point for a locale's archive. */
+export function patchHistoricalEventsArchiveHomeLink(
+  distDir: string,
+  locale: Locale,
+  archivePath: string | null,
+): boolean {
+  return patchHistoricalEventsArchiveLink(distDir, HISTORICAL_ARCHIVE_HOME_INDEX[locale], locale, archivePath);
 }
 
 /**
@@ -5895,10 +5914,14 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const archiveReached: Locale[] = [];
       for (const locale of LOCALES) {
         const archivePath = historicalArchivePageCount > 0 ? historicalEventsArchivePath(locale) : null;
-        const archiveOk = INBOUND_HUBS[locale]
-          .map((rel) => patchHistoricalEventsArchiveLink(distDir, rel, locale, archivePath))
-          .some(Boolean);
-        if (archiveOk && archivePath) archiveReached.push(locale);
+        const archiveHomeOk = patchHistoricalEventsArchiveHomeLink(distDir, locale, archivePath);
+        for (const rel of INBOUND_HUBS[locale]) {
+          patchHistoricalEventsArchiveLink(distDir, rel, locale, archivePath);
+        }
+        if (archiveHomeOk && archivePath) archiveReached.push(locale);
+        if (archivePath && shouldEmitLocale(locale) && !archiveHomeOk) {
+          throw new Error(`[events-pages] could not link the historical archive from ${HISTORICAL_ARCHIVE_HOME_INDEX[locale]}`);
+        }
         const ok = INBOUND_HUBS[locale].map((rel) => patchInboundLink(distDir, rel, locale)).some(Boolean);
         if (ok) reached.push(locale);
       }

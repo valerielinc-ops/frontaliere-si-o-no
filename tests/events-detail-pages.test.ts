@@ -25,6 +25,7 @@ import {
   historicalEventsArchivePath,
   buildHistoricalSitemap,
   patchHistoricalEventsArchiveLink,
+  patchHistoricalEventsArchiveHomeLink,
   buildSitemap,
   DIGESTS,
   assignEventSlugs,
@@ -1457,6 +1458,73 @@ describe('historical event archive reachability', () => {
 
       expect(patchHistoricalEventsArchiveLink(root, 'vivere-in-ticino/index.html', 'it', null)).toBe(true);
       expect(readFileSync(hubPath, 'utf8')).not.toContain('data-events-history-archive-link="1"');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps paginated historical detail URLs within four hops from the localized homepages', () => {
+    const root = mkdtempSync(path.join(os.tmpdir(), 'events-history-bfs-'));
+    const normalize = (pathname: string) => pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
+    const rootShell = readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+    const entries = Array.from({ length: 201 }, (_, index) => ({
+      event: { ...EVENT, id: `historical:bfs:${index}`, title: `Evento passato ${index}` } as never,
+      canton: 'TI',
+      comune: 'Lugano',
+      slug: `evento-passato-bfs-${index}`,
+    }));
+    const pages = new Map<string, string>();
+
+    try {
+      for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+        const homeIndex = locale === 'it' ? 'index.html' : `${locale}/index.html`;
+        const homeFile = path.join(root, homeIndex);
+        mkdirSync(path.dirname(homeFile), { recursive: true });
+        writeFileSync(homeFile, locale === 'it' ? rootShell : '<html><body><main>Localized home</main></body></html>');
+        expect(patchHistoricalEventsArchiveHomeLink(root, locale, historicalEventsArchivePath(locale))).toBe(true);
+
+        const homePath = locale === 'it' ? '/' : `/${locale}/`;
+        pages.set(normalize(homePath), readFileSync(homeFile, 'utf8'));
+        for (let pageNumber = 1; pageNumber <= 3; pageNumber += 1) {
+          const rendered = renderHistoricalEventsArchivePage({
+            locale,
+            entries,
+            page: pageNumber,
+            pageCount: 3,
+            distDir: root,
+          });
+          pages.set(normalize(rendered.urlPath), rendered.html);
+        }
+      }
+
+      const depths = new Map<string, number>([['/', 0]]);
+      const queue = ['/'];
+      while (queue.length > 0) {
+        const current = queue.shift()!;
+        const html = pages.get(current);
+        if (!html) continue;
+        const nextDepth = depths.get(current)! + 1;
+        for (const match of html.matchAll(/\bhref=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
+          const href = match[1] ?? match[2] ?? match[3];
+          let target: string;
+          try {
+            const url = new URL(href, 'https://frontaliereticino.ch/');
+            if (url.origin !== 'https://frontaliereticino.ch') continue;
+            target = normalize(url.pathname);
+          } catch {
+            continue;
+          }
+          const previousDepth = depths.get(target);
+          if (previousDepth !== undefined && previousDepth <= nextDepth) continue;
+          depths.set(target, nextDepth);
+          if (pages.has(target)) queue.push(target);
+        }
+      }
+
+      for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+        const deepestPageDetail = pathForEventDetail(locale, 'Lugano', entries[200].slug, 'TI');
+        expect(depths.get(normalize(deepestPageDetail)), `${locale} ${deepestPageDetail}`).toBeLessThanOrEqual(4);
+      }
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
