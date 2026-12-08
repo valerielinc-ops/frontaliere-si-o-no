@@ -2493,8 +2493,10 @@ const BELOW_FLOOR_BRIDGE_COPY: Record<Locale, {
 /**
  * True when a cluster falls below MIN_JOBS_FOR_INDEXABLE_CLUSTER and has no
  * AI-enriched-intro exemption — i.e. `renderClusterPage` emits a
- * noindex,follow below-floor bridge (canonical → hub) for it instead of a
- * self-canonical page. Single source of truth shared by the full render
+ * noindex,follow below-floor bridge instead of an indexable self-canonical
+ * page. Its canonical target depends on intent: aggregate hub for generic
+ * searches, the concorsi landing for Lugano, or the same URL when no
+ * equivalent city landing exists. Single source of truth shared by the full render
  * path (`renderClusterPage`) and the locale-shard render-skip path
  * (BUILD_LOCALE, LOCALE-SHARD-BUILD-PLAN Fase 0): both must agree on which
  * URLs are self-canonical, or the skip path's cheap `sitemapLocs` entries
@@ -2502,18 +2504,29 @@ const BELOW_FLOOR_BRIDGE_COPY: Record<Locale, {
  * see CACHE_VERSION v8 history for the incident this de-duplication fixes.
  */
 export function isClusterBelowFloor(ctx: ClusterContext, enriched: EnrichedEntry | undefined): boolean {
-  return (
-    isPublicTenderIntent(ctx.keyword, ctx.city, ctx.candidate.locale)
-    || hasSalaryIntent(ctx.keyword)
+  if (clusterMatchingJobCount(ctx) >= MIN_JOBS_FOR_INDEXABLE_CLUSTER) return false;
+
+  const publicTenderIntent = isPublicTenderIntent(ctx.keyword, ctx.city, ctx.candidate.locale);
+  const citySpecificPublicTender = Boolean(
+    publicTenderIntent
+    && ctx.city
+    && normalizeText(ctx.city).trim() !== 'lugano'
+    && countHtmlBodyWords(
+      COPY[ctx.candidate.locale].publicTender.intro(ctx.city, clusterMatchingJobCount(ctx)),
+    ) >= MIN_INDEXABLE_WORDS,
+  );
+  if (citySpecificPublicTender) return false;
+
+  return hasSalaryIntent(ctx.keyword)
     || !hasUsableEnrichedIntro(enriched)
-  )
-    && clusterMatchingJobCount(ctx) < MIN_JOBS_FOR_INDEXABLE_CLUSTER;
+    || publicTenderIntent;
 }
 
 /**
- * True when the cluster URL is its own canonical, rather than a below-floor
- * bridge canonicalized to the locale hub. Hreflang groups can only contain
- * pages that assert their own URL as canonical.
+ * True when the cluster is an indexable self-canonical landing rather than a
+ * below-floor noindex bridge. A city-specific bridge can self-canonicalize
+ * when no equivalent landing exists, but it remains outside sitemaps and
+ * hreflang groups because it is still noindex.
  */
 export function hasSelfCanonicalClusterUrl(
   ctx: ClusterContext,
@@ -2803,47 +2816,31 @@ export function renderClusterBelowFloorBridge(
   const hubUrl = `${BASE_URL}${hubPath}`;
   const copy = BELOW_FLOOR_BRIDGE_COPY[locale] || BELOW_FLOOR_BRIDGE_COPY.it;
   const tenderCopy = publicTender ? COPY[locale].publicTender : null;
-  const tenderPath = publicTender
+  const tenderLandingPath = publicTender && normalizeText(publicTender.city).trim() === 'lugano'
     ? buildCareerLandingPath(locale, 'concorsi-pubblici-lugano')
     : null;
-  // NO hreflang here, deliberately — and this is the one place where the gate
-  // and the right answer disagree, so the reasoning is written down.
-  //
-  // An hreflang set must list its own URL, and every URL in it should be the
-  // canonical of its page. This page's canonical points at the HUB: an
-  // `hreflang="it"` back at the bridge would advertise, as a canonical, a URL
-  // the same page disclaims two lines above. Google drops a set whose members
-  // aren't canonical — so the markup would be inert, and its only real effect
-  // would be turning a gate green.
-  //
-  // That is precisely the trade this PR refuses elsewhere: the canonical
-  // family's 146 "offenders" were NOT fixed by emitting a second canonical in
-  // a shape the minifier leaves quoted. Shipping an inert alternate set to
-  // satisfy the same gate would be the same mistake with a different tag. It
-  // is also the argument that already removed the leaf crumb from the
-  // BreadcrumbList below — a bridge does not assert its own URL, in any
-  // vocabulary.
-  //
-  // The gate is scoped to match, using the marker the repo already uses for
-  // this exact purpose (REDIRECT_STUB_MARKER, cf. scripts/audit-spa-bundle-
-  // injection.mjs and tests/seo/cathedral-sector-hubs.test.ts): a redirect
-  // stub is exempt from the hreflang assertion ONLY — canonical, title and
-  // BreadcrumbList still apply to it in full.
-  //
-  // `hreflang` stays in the signature because the caller has it and the
-  // decision belongs here, next to the canonical it has to agree with.
+  // No hreflang on below-floor bridges. Most canonicalize to another page;
+  // Bellinzona/Mendrisio keep a self canonical because the site has no matching
+  // city landing, but remain noindex and outside alternate groups.
   void hreflang;
   let html = buildCanonicalBridgePage({
-    canonicalUrl: tenderPath ? `${BASE_URL}${tenderPath}` : hubUrl,
-    pathLabel: tenderPath ?? hubPath,
+    canonicalUrl: tenderLandingPath
+      ? `${BASE_URL}${tenderLandingPath}`
+      : publicTender
+        ? canonicalUrl
+        : hubUrl,
+    pathLabel: tenderLandingPath
+      ?? (publicTender ? CONCORSI_TI_PORTAL_URL : hubPath),
     title: publicTender && tenderCopy ? tenderCopy.bridgeTitle(publicTender.city) : copy.title,
     description: publicTender && tenderCopy
       ? tenderCopy.bridgeDescription(publicTender.city, publicTender.matchingJobCount)
       : copy.description,
     body: publicTender && tenderCopy
-      ? `${esc(tenderCopy.bridgeBody(publicTender.city, publicTender.matchingJobCount))} <a href="${CONCORSI_TI_PORTAL_URL}">${esc(tenderCopy.portalLabel)}</a>.`
+      ? esc(tenderCopy.bridgeBody(publicTender.city, publicTender.matchingJobCount))
       : copy.body(keyword),
-    ctaLabel: publicTender && tenderCopy ? tenderCopy.bridgeCta : copy.cta,
+    ctaLabel: publicTender && tenderCopy
+      ? tenderLandingPath ? tenderCopy.bridgeCta : tenderCopy.portalLabel
+      : copy.cta,
     lang: locale,
     noindex: true,
   }).replace(
@@ -3801,12 +3798,12 @@ const CHROME_COPY: Record<Locale, ClusterChromeCopy> = {
  * the two shapes of the same URL.
  *
  * `leaf` is the page's OWN crumb, and the bridge deliberately passes none.
- * A below-floor bridge canonicalises to the hub, so a trail ending on the
- * bridge's own URL would tell Google that a URL the same page disclaims is a
- * node in the site hierarchy — the contradictory-signal class the emission
- * decision exists to avoid. `tests/related-search-clusters-shell.test.ts`
- * pins the wider invariant ("a bridge never advertises its own URL"), and
- * that invariant is why the leaf is optional rather than always present.
+ * Below-floor bridges are noindex, whether their canonical points to another
+ * relevant page or back to themselves when no equivalent city landing exists.
+ * They therefore do not advertise themselves as indexed hierarchy nodes.
+ * `tests/related-search-clusters-shell.test.ts` pins the wider invariant
+ * ("a bridge never advertises its own URL"), and that invariant is why the
+ * leaf is optional rather than always present.
  */
 function buildClusterBreadcrumbLd(
   locale: Locale,
