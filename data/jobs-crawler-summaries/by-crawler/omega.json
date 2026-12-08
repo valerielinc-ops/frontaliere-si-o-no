@@ -1,7 +1,7 @@
 {
   "key": "omega",
   "label": "OMEGA SA",
-  "generatedAt": "2026-12-07T22:14:59.707Z",
+  "generatedAt": "2026-12-08T22:01:07.774Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 1892811,
-  "avgDurationMs": 1892811,
+  "durationMs": 1803812,
+  "avgDurationMs": 1803812,
   "durationHistory": [
-    1892811
+    1803812
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.swatchgroup.com/de/job/34231",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:14:50.081Z",
+      "crawledAt": "2026-12-08T22:00:58.097Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salaryMax": 127500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-13T22:14:50.081Z",
+      "validThrough": "2027-02-13T22:00:58.097Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://www.swatchgroup.com/de/job/34226",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:13:20.069Z",
+      "crawledAt": "2026-12-08T21:59:27.721Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salaryMax": 94800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-13T22:13:20.069Z",
+      "validThrough": "2027-02-13T21:59:27.721Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34386",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T22:11:50.113Z",
+      "crawledAt": "2026-12-08T21:57:58.351Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
       "salaryMax": 143000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:11:50.113Z",
+      "validThrough": "2027-02-16T21:57:58.351Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34846",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T22:10:20.215Z",
+      "crawledAt": "2026-12-08T21:56:28.566Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
       "salaryMax": 104000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T22:10:20.215Z",
+      "validThrough": "2027-02-24T21:56:28.566Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -218,7 +218,7 @@
       "url": "https://www.swatchgroup.com/de/job/34856",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T22:08:50.930Z",
+      "crawledAt": "2026-12-08T21:54:58.478Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -241,7 +241,7 @@
       "salaryMax": 118500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T22:08:50.930Z",
+      "validThrough": "2027-02-24T21:54:58.478Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -252,5 +252,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

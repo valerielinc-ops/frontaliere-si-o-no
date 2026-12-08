@@ -1,7 +1,7 @@
 {
   "crawlerKey": "geberit",
-  "assembledAt": "2026-12-07T21:42:46.406Z",
-  "runId": "47922268792",
+  "assembledAt": "2026-12-08T21:32:57.562Z",
+  "runId": "48164565120",
   "jobs": [
     {
       "id": "geberit-178",
@@ -34,7 +34,7 @@
       "url": "https://jobs.geberit.com/job-invite/178/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.464Z",
+      "crawledAt": "2026-12-08T21:32:31.632Z",
       "addressLocality": "Givisiez",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "1762",
       "streetAddress": "Givisiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:42:41.464Z",
+      "validThrough": "2027-02-11T21:32:31.632Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-12T21:41:23.476Z"
     },
@@ -118,7 +118,7 @@
       "url": "https://jobs.geberit.com/job-invite/1829/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.460Z",
+      "crawledAt": "2026-12-08T21:32:31.631Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -162,7 +162,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.460Z",
+      "validThrough": "2027-01-07T21:32:31.631Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-07-15T11:30:58.134Z"
     },
@@ -197,7 +197,7 @@
       "url": "https://jobs.geberit.com/job-invite/1968/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.456Z",
+      "crawledAt": "2026-12-08T21:32:31.630Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -244,93 +244,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.456Z",
+      "validThrough": "2027-01-07T21:32:31.630Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.662Z"
-    },
-    {
-      "id": "geberit-1977",
-      "slug": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "lernender-logistiker-a-lehrbeginn-2027-geberit-ch",
-        "it": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "en": "apprentice-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
-        "fr": "apprenti-e-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Lernender Logistiker (a) - Lehrbeginn 2027",
-      "titleByLocale": {
-        "it": "Apprendista Logistiker (a) - Lehrbeginn 2027",
-        "en": "Apprentice Logistiker (a) - Lehrbeginn 2027",
-        "de": "Lernender Logistiker (a) - Lehrbeginn 2027",
-        "fr": "Apprenti/e Logistiker (a) - Lehrbeginn 2027"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nLogistici specializzati in magazzini accettano merci, controllarli in relazione al destinatario giusto, quantità e qualità. Inoltre, sono responsabili del trasporto delle merci, sia verso magazzini, produzione o spedizione. Lo stoccaggio professionale comprende vari tipi di stoccaggio, l'inventario corretto e una gestione ordinata delle merci. Quando si selezionano gli articoli, le quantità, gli articoli, la data e la qualità per tutti i possibili destinatari devono essere osservati internamente ed esternamente. Durante la fornitura e la spedizione delle merci, i diversi modi di trasporto e di spedizione devono essere utilizzati correttamente e la merce deve essere consegnata al posto giusto con documenti appropriati. Ci sono altre due discipline: distribuzione e trasporto, che fanno parte della formazione in pratica e/o teoria. I compiti principali sono:\n\n- Accettazione e conservazione delle merci\n- Ordine di raccolta e spedizione\n- Utilizzo dei sistemi di gestione del magazzino\n\n## PROFESSIONALE\n\nLe seguenti caratteristiche e abilità ti distinguono:\n\n- Scuola reale\n- Divertimento dell'attività pratica\n- Lavoro di squadra\n- Indipendenza, affidabilità\n- Flessibilità\n- Lavoro preciso\n- Godetevi il lavoro con attrezzature tecniche\n- Buona immaginazione spaziale",
-        "en": "## MAIN TASKS\n\nLogisticians specializing in warehouses accept goods, control them in relation to the right recipient, quantities and quality. Furthermore, they are responsible for transporting the goods, whether to warehouses, production or shipping. Professional storage includes various types of storage, the correct inventory and an orderly management of the goods. When picking the articles, quantities, articles, date and quality for all possible recipients must be observed internally and externally. During the provision and dispatch of the goods, different modes of transport and shipping providers must be used correctly and the goods must be delivered to the right place with appropriate documents. There are two other disciplines: distribution and transport, which are part of training in practice and/or theory. The main tasks are:\n\n- Acceptance and storage of goods\n- Order picking and dispatch\n- Use of warehouse management systems\n\n## PROFILE\n\nThe following characteristics and abilities distinguish you:\n\n- Real School\n- Enjoyment of practical activity\n- Teamwork\n- Independence, reliability\n- Flexibility\n- Precise work\n- Enjoy working with technical equipment\n- Good spatial imagination",
-        "de": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
-        "fr": "## PRINCIPALES TÂCHES\n\nLes logisticiens spécialisés dans les entrepôts acceptent les marchandises, les contrôlent par rapport au bon destinataire, les quantités et la qualité. De plus, ils sont responsables du transport des marchandises, que ce soit vers les entrepôts, la production ou l'expédition. L'entreposage professionnel comprend divers types d'entreposage, le bon inventaire et une gestion ordonnée des marchandises. Lors de la cueillette des articles, les quantités, les articles, la date et la qualité pour tous les destinataires possibles doivent être observés à l'intérieur et à l'extérieur. Lors de la fourniture et de l'expédition des marchandises, différents modes de transport et prestataires de services maritimes doivent être utilisés correctement et les marchandises doivent être livrées au bon endroit avec les documents appropriés. Il existe deux autres disciplines : la distribution et le transport, qui font partie de la formation en pratique et/ou en théorie. Les principales tâches sont les suivantes:\n\n- Acceptation et stockage des marchandises\n- Commande de cueillette et d'expédition\n- Utilisation des systèmes de gestion des entrepôts\n\n## PROFIL\n\nLes caractéristiques et les capacités suivantes vous distinguent :\n\n- École réelle\n- Profitez de l'activité pratique\n- Travail d'équipe\n- Indépendance, fiabilité\n- Flexibilité\n- Travaux précis\n- Profitez de travailler avec des équipements techniques\n- Bonne imagination spatiale"
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.452Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Logistica",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
-        "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
-          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-        ],
-        "en": [
-          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-        ],
-        "fr": [
-          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
-        ]
-      },
-      "salaryMin": 48000,
-      "salaryMax": 73000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.452Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-20T09:49:50.659Z"
     },
     {
       "id": "geberit-1969",
@@ -363,7 +279,7 @@
       "url": "https://jobs.geberit.com/job-invite/1969/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.452Z",
+      "crawledAt": "2026-12-08T21:32:31.630Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -437,7 +353,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.452Z",
+      "validThrough": "2027-01-07T21:32:31.630Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-20T09:49:50.662Z"
     },
@@ -472,7 +388,7 @@
       "url": "https://jobs.geberit.com/job-invite/2186/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.451Z",
+      "crawledAt": "2026-12-08T21:32:31.629Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -535,9 +451,172 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.451Z",
+      "validThrough": "2027-01-07T21:32:31.629Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-03T13:50:14.076Z"
+    },
+    {
+      "id": "geberit-1977",
+      "slug": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "lernender-logistiker-a-lehrbeginn-2027-geberit-ch",
+        "it": "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "en": "apprentice-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona",
+        "fr": "apprenti-e-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Lernender Logistiker (a) - Lehrbeginn 2027",
+      "titleByLocale": {
+        "it": "Apprendista Logistiker (a) - Lehrbeginn 2027",
+        "en": "Apprentice Logistiker (a) - Lehrbeginn 2027",
+        "de": "Lernender Logistiker (a) - Lehrbeginn 2027",
+        "fr": "Apprenti/e Logistiker (a) - Lehrbeginn 2027"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nLogistici specializzati in magazzini accettano merci, controllarli in relazione al destinatario giusto, quantità e qualità. Inoltre, sono responsabili del trasporto delle merci, sia verso magazzini, produzione o spedizione. Lo stoccaggio professionale comprende vari tipi di stoccaggio, l'inventario corretto e una gestione ordinata delle merci. Quando si selezionano gli articoli, le quantità, gli articoli, la data e la qualità per tutti i possibili destinatari devono essere osservati internamente ed esternamente. Durante la fornitura e la spedizione delle merci, i diversi modi di trasporto e di spedizione devono essere utilizzati correttamente e la merce deve essere consegnata al posto giusto con documenti appropriati. Ci sono altre due discipline: distribuzione e trasporto, che fanno parte della formazione in pratica e/o teoria. I compiti principali sono:\n\n- Accettazione e conservazione delle merci\n- Ordine di raccolta e spedizione\n- Utilizzo dei sistemi di gestione del magazzino\n\n## PROFESSIONALE\n\nLe seguenti caratteristiche e abilità ti distinguono:\n\n- Scuola reale\n- Divertimento dell'attività pratica\n- Lavoro di squadra\n- Indipendenza, affidabilità\n- Flessibilità\n- Lavoro preciso\n- Godetevi il lavoro con attrezzature tecniche\n- Buona immaginazione spaziale",
+        "en": "## MAIN TASKS\n\nLogisticians specializing in warehouses accept goods, control them in relation to the right recipient, quantities and quality. Furthermore, they are responsible for transporting the goods, whether to warehouses, production or shipping. Professional storage includes various types of storage, the correct inventory and an orderly management of the goods. When picking the articles, quantities, articles, date and quality for all possible recipients must be observed internally and externally. During the provision and dispatch of the goods, different modes of transport and shipping providers must be used correctly and the goods must be delivered to the right place with appropriate documents. There are two other disciplines: distribution and transport, which are part of training in practice and/or theory. The main tasks are:\n\n- Acceptance and storage of goods\n- Order picking and dispatch\n- Use of warehouse management systems\n\n## PROFILE\n\nThe following characteristics and abilities distinguish you:\n\n- Real School\n- Enjoyment of practical activity\n- Teamwork\n- Independence, reliability\n- Flexibility\n- Precise work\n- Enjoy working with technical equipment\n- Good spatial imagination",
+        "de": "## HAUPTAUFGABEN​\n\nLogistiker/-innen mit Fachrichtung Lager nehmen Güter an, kontrollieren diese in Bezug auf den richtigen Empfänger, auf Mengen und Qualität. Im Weiteren sind sie für den Transport der Güter verantwortlich, sei dies ans Lager, in die Produktion oder in den Versand. Die fachgerechte Lagerung beinhaltet verschiedene Lagerarten, das korrekte Inventieren und eine geordnete Verwaltung der Güter. Beim Kommissionieren der Artikel sind Mengen, Artikel, Termin und Qualität für alle möglichen Empfänger intern und extern zu beachten. Bei der Bereitstellung und dem Versand der Güter sind unterschiedliche Transportarten und Versandanbieter korrekt zu bedienen, und mit entsprechenden Papieren ist die Ware an den richtigen Ort zuzustellen. Es gibt zwei weitere Fachrichtungen: Distribution und Verkehr , die in Praxis und/oder Theorie zur Ausbildung gehören. Die Hauptaufgaben sind:\n\n- Annahme und Lagerung von Waren\n- Kommissionierung und Versand\n- Einsatz von Lagerverwaltungssystemen\n\n## PROFIL\n\nFolgende Eigenschaften und Fähigkeiten zeichnen dich aus:\n\n- Realschule\n- Freude an praktischer Tätigkeit\n- Teamfähigkeit\n- Selbstständigkeit, Zuverlässigkeit\n- Flexibilität\n- Exaktes Arbeiten\n- Freude am Arbeiten mit technischen Geräten\n- Gutes räumliches Vorstellungsvermögen",
+        "fr": "## PRINCIPALES TÂCHES\n\nLes logisticiens spécialisés dans les entrepôts acceptent les marchandises, les contrôlent par rapport au bon destinataire, les quantités et la qualité. De plus, ils sont responsables du transport des marchandises, que ce soit vers les entrepôts, la production ou l'expédition. L'entreposage professionnel comprend divers types d'entreposage, le bon inventaire et une gestion ordonnée des marchandises. Lors de la cueillette des articles, les quantités, les articles, la date et la qualité pour tous les destinataires possibles doivent être observés à l'intérieur et à l'extérieur. Lors de la fourniture et de l'expédition des marchandises, différents modes de transport et prestataires de services maritimes doivent être utilisés correctement et les marchandises doivent être livrées au bon endroit avec les documents appropriés. Il existe deux autres disciplines : la distribution et le transport, qui font partie de la formation en pratique et/ou en théorie. Les principales tâches sont les suivantes:\n\n- Acceptation et stockage des marchandises\n- Commande de cueillette et d'expédition\n- Utilisation des systèmes de gestion des entrepôts\n\n## PROFIL\n\nLes caractéristiques et les capacités suivantes vous distinguent :\n\n- École réelle\n- Profitez de l'activité pratique\n- Travail d'équipe\n- Indépendance, fiabilité\n- Flexibilité\n- Travaux précis\n- Profitez de travailler avec des équipements techniques\n- Bonne imagination spatiale"
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-08T21:32:31.629Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Logistica",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/1977/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
+        "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprendista-logistiker-a-lehrbeginn-2027-geberit-rapperswil-jona-832c200c65",
+          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "en": [
+          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+        ],
+        "fr": [
+          "lernender-logistiker-a-lehrbeginn-2027-geberit-ch"
+        ]
+      },
+      "salaryMin": 48000,
+      "salaryMax": 73000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 48000,
+          "maxValue": 73000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-07T21:32:31.629Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-08-20T09:49:50.659Z"
+    },
+    {
+      "id": "geberit-1987",
+      "slug": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "service-controller-a-80-100-geberit-ch",
+        "it": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
+        "en": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
+        "fr": "service-controller-a-80-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Service Controller R&D (a) 60-80%",
+      "titleByLocale": {
+        "it": "Controllore di servizio R&S (a) 60-80",
+        "en": "Service Controller R&D (a) 60-80",
+        "de": "Service Controller R&D (a) 60-80%",
+        "fr": "R-D du contrôleur des services (a) 60-80"
+      },
+      "description": "## MAIN TASKS\n\nAs Service Controller R&D, you will combine hands-on operational controlling with business partnering and continuous improvement. You will ensure reliable project controlling, planning and reporting, while supporting Group Management, Division Heads, International Product Managers and R&D project teams with sound financial insights. Your responsibilities include:\n\n- Run recurring R&D project and investment reporting, including data checks, reconciliations and clear variance analyses\n- Coordinate R&D cost and investment planning, forecasts and regular updates\n- Manage the operational project controlling cycle from project setup and planning to phase transitions, milestones and closure. This includes documentation, archiving and SAP Project System (PS) data maintenance\n- Support project managers and controllers in day-to-day financial and system related questions, and provide SAP PS training\n- Improve controlling processes, standards and supporting IT tools\n- Contribute to cross-functional initiatives within Corporate Controlling\n\n## PROFILE\n\nYou have a degree in Finance, Controlling, or Business Administration as well as experience in Controlling in a dynamic or project-driven environment. Your skills and qualifications include:\n\n- A proactive, hands-on and collaborative working style\n- Strong analytical skills, attention to detail and an interest in improving processes and systems\n- Confidence with SAP and Microsoft Office; experience with Power BI, SAC or similar analytics tools is an advantage\n- Very good German and English skills and the ability to communicate clearly across levels and functions\n\n## ADDITIONAL INFORMATION\n\nWe only consider direct applications for this position.",
+      "descriptionByLocale": {
+        "it": "COMPITI PRINCIPALI\n\nIn qualità di ricerca e sviluppo del controller di servizio, combinerai il controllo operativo pratico con la partnership aziendale e il miglioramento continuo. Garantirai un controllo, una pianificazione e un reporting affidabili dei progetti, supportando al contempo la direzione del gruppo, i capi divisione, i responsabili dei prodotti internazionali e i team di progetto di ricerca e sviluppo con solide informazioni finanziarie. Le tue responsabilità includono:\n\n- Eseguire progetti ricorrenti di ricerca e sviluppo e reporting sugli investimenti, inclusi controlli dei dati, riconciliazioni e analisi chiare degli scostamenti\n- Coordinare la pianificazione dei costi e degli investimenti in ricerca e sviluppo, le previsioni e gli aggiornamenti regolari\n- Gestire il ciclo di controllo del progetto operativo dall'impostazione e pianificazione del progetto alle transizioni di fase, tappe fondamentali e chiusura. Ciò include la documentazione, l'archiviazione e la manutenzione dei dati SAP Project System (PS).\n- Supportare project manager e controllori nelle questioni finanziarie e di sistema quotidiane e fornire formazione SAP PS\n- Migliorare i processi di controllo, gli standard e gli strumenti IT di supporto\n- Contribuire a iniziative interfunzionali all'interno del Controllo Aziendale\n\nPROFILI\n\nPossiedi una laurea in Finanza, Controlling o Amministrazione aziendale, nonché esperienza nel Controlling in un ambiente dinamico o orientato al progetto. Le tue competenze e qualifiche includono:\n\n- Uno stile di lavoro proattivo, pratico e collaborativo\n- Forti capacità analitiche, attenzione ai dettagli e interesse nel miglioramento di processi e sistemi\n- Dimestichezza con SAP e Microsoft Office; L'esperienza con Power BI, SAC o strumenti di analisi simili costituisce un vantaggio\n- Ottime competenze in tedesco e inglese e capacità di comunicare chiaramente tra livelli e funzioni\n\nINFORMAZIONI AGGIUNTIVE\n\nConsideriamo solo candidature dirette per questa posizione.",
+        "en": "MAIN TASKS\n\nAs Service Controller R&D, you will combine hands-on operational controlling with business partnering and continuous improvement. You will ensure reliable project controlling, planning and reporting, while supporting Group Management, Division Heads, International Product Managers and R&D project teams with sound financial insights. Your responsibilities include:\n\n- R&D project and investment reporting, including data checks, reconciliations and clear variance analyses\n- Coordinate R&D cost and investment planning, forecasts and regular updates\n- Manage the operational project controlling cycle from project setup and planning to phase transitions, milestones and closure. This includes documentation, archiving and SAP Project System (PS) data maintenance\n- Support project managers and controllers in day-to-day financial and system related questions, and provide SAP PS training\n- Improve controlling processes, standards and supporting IT tools\n- Contribute to cross-functional initiatives within Corporate Controlling\n\nPROFILES\n\nYou have a degree in finance, controlling, or business administration as well as experience in controlling in a dynamic or project-driven environment. Your skills and qualifications include:\n\n- A proactive, hands-on and collaborative working style\n- Strong analytical skills, attention to detail and an interest in improving processes and systems\n- Confidence with SAP and Microsoft Office; experience with Power BI, SAC or similar analytics tools is an advantage\n- Very good German and English skills and the ability to communicate clearly across levels and functions\n\nADDITIONAL INFORMATION\n\nWe only consider direct applications for this position.",
+        "de": "## MAIN TASKS\n\nAs Service Controller R&D, you will combine hands-on operational controlling with business partnering and continuous improvement. You will ensure reliable project controlling, planning and reporting, while supporting Group Management, Division Heads, International Product Managers and R&D project teams with sound financial insights. Your responsibilities include:\n\n- Run recurring R&D project and investment reporting, including data checks, reconciliations and clear variance analyses\n- Coordinate R&D cost and investment planning, forecasts and regular updates\n- Manage the operational project controlling cycle from project setup and planning to phase transitions, milestones and closure. This includes documentation, archiving and SAP Project System (PS) data maintenance\n- Support project managers and controllers in day-to-day financial and system related questions, and provide SAP PS training\n- Improve controlling processes, standards and supporting IT tools\n- Contribute to cross-functional initiatives within Corporate Controlling\n\n## PROFILE\n\nYou have a degree in Finance, Controlling, or Business Administration as well as experience in Controlling in a dynamic or project-driven environment. Your skills and qualifications include:\n\n- A proactive, hands-on and collaborative working style\n- Strong analytical skills, attention to detail and an interest in improving processes and systems\n- Confidence with SAP and Microsoft Office; experience with Power BI, SAC or similar analytics tools is an advantage\n- Very good German and English skills and the ability to communicate clearly across levels and functions\n\n## ADDITIONAL INFORMATION\n\nWe only consider direct applications for this position.",
+        "fr": "TÂCHES PRINCIPALES\n\nEn tant que Service Controller R&D, vous combinerez le contrôle opérationnel pratique avec le partenariat commercial et l'amélioration continue. Vous assurerez un contrôle, une planification et un reporting fiables des projets, tout en soutenant la direction du groupe, les chefs de division, les chefs de produits internationaux et les équipes de projets R&D avec des connaissances financières solides. Vos responsabilités comprennent :\n\n- Exécuter des rapports récurrents sur les projets de R&D et les investissements, y compris des vérifications des données, des rapprochements et des analyses claires des écarts\n- Coordonner la planification des coûts et des investissements de R&D, les prévisions et les mises à jour régulières\n- Gérer le cycle de contrôle opérationnel du projet, depuis la configuration et la planification du projet jusqu'aux transitions de phases, aux jalons et à la clôture. Cela comprend la documentation, l'archivage et la maintenance des données du système de projet SAP (PS).\n- Soutenir les chefs de projet et les contrôleurs dans les questions quotidiennes liées aux finances et aux systèmes, et dispenser une formation SAP PS\n- Améliorer les processus de contrôle, les normes et les outils informatiques de support\n- Contribuer aux initiatives transversales au sein du Corporate Controlling\n\nPROFILS\n\nVous êtes titulaire d'un diplôme en Finance, Contrôle de Gestion ou Administration des Entreprises ainsi que d'une expérience en Contrôle de Gestion dans un environnement dynamique ou piloté par projet. Vos compétences et qualifications comprennent :\n\n- Un style de travail proactif, pratique et collaboratif\n- Solides compétences analytiques, souci du détail et intérêt pour l'amélioration des processus et des systèmes\n- Confiance avec SAP et Microsoft Office; Une expérience avec Power BI, SAC ou des outils d'analyse similaires est un avantage.\n- Très bonnes compétences en allemand et en anglais et capacité à communiquer clairement à travers les niveaux et les fonctions\n\nINFORMATIONS COMPLÉMENTAIRES\n\nNous ne considérons que les candidatures directes pour ce poste."
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/1987/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-08T21:32:31.628Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-21T11:42:06Z",
+      "postedDate": "2026-09-21T11:42:06Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.geberit.com/job-invite/1987/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "service-controller-r-d-a-60-80-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "service-controller-r-d-a-60-80-geberit-ch"
+        ],
+        "de": [
+          "service-controller-r-d-a-60-80-geberit-ch"
+        ]
+      },
+      "salaryMin": 46000,
+      "salaryMax": 69600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 46000,
+          "maxValue": 69600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-07T21:32:31.628Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-24T00:09:27.456Z"
     },
     {
       "id": "geberit-2229",
@@ -570,7 +649,7 @@
       "url": "https://jobs.geberit.com/job-invite/2229/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.450Z",
+      "crawledAt": "2026-12-08T21:32:31.628Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -632,89 +711,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.450Z",
+      "validThrough": "2027-01-07T21:32:31.628Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-19T23:21:07.767Z"
-    },
-    {
-      "id": "geberit-1987",
-      "slug": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "service-controller-a-80-100-geberit-ch",
-        "it": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
-        "en": "regolatore-di-servizio-a-80-100-geberit-rapperswil-jona",
-        "fr": "service-controller-a-80-100-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Service Controller R&D (a) 60-80%",
-      "titleByLocale": {
-        "it": "Controllore di servizio R&S (a) 60-80",
-        "en": "Service Controller R&D (a) 60-80",
-        "de": "Service Controller R&D (a) 60-80%",
-        "fr": "R-D du contrôleur des services (a) 60-80"
-      },
-      "description": "## MAIN TASKS\n\nAs Service Controller R&D, you will combine hands-on operational controlling with business partnering and continuous improvement. You will ensure reliable project controlling, planning and reporting, while supporting Group Management, Division Heads, International Product Managers and R&D project teams with sound financial insights. Your responsibilities include:\n\n- Run recurring R&D project and investment reporting, including data checks, reconciliations and clear variance analyses\n- Coordinate R&D cost and investment planning, forecasts and regular updates\n- Manage the operational project controlling cycle from project setup and planning to phase transitions, milestones and closure. This includes documentation, archiving and SAP Project System (PS) data maintenance\n- Support project managers and controllers in day-to-day financial and system related questions, and provide SAP PS training\n- Improve controlling processes, standards and supporting IT tools\n- Contribute to cross-functional initiatives within Corporate Controlling\n\n## PROFILE\n\nYou have a degree in Finance, Controlling, or Business Administration as well as experience in Controlling in a dynamic or project-driven environment. Your skills and qualifications include:\n\n- A proactive, hands-on and collaborative working style\n- Strong analytical skills, attention to detail and an interest in improving processes and systems\n- Confidence with SAP and Microsoft Office; experience with Power BI, SAC or similar analytics tools is an advantage\n- Very good German and English skills and the ability to communicate clearly across levels and functions\n\n## ADDITIONAL INFORMATION\n\nWe only consider direct applications for this position.",
-      "descriptionByLocale": {
-        "it": "COMPITI PRINCIPALI\n\nIn qualità di ricerca e sviluppo del controller di servizio, combinerai il controllo operativo pratico con la partnership aziendale e il miglioramento continuo. Garantirai un controllo, una pianificazione e un reporting affidabili dei progetti, supportando al contempo la direzione del gruppo, i capi divisione, i responsabili dei prodotti internazionali e i team di progetto di ricerca e sviluppo con solide informazioni finanziarie. Le tue responsabilità includono:\n\n- Eseguire progetti ricorrenti di ricerca e sviluppo e reporting sugli investimenti, inclusi controlli dei dati, riconciliazioni e analisi chiare degli scostamenti\n- Coordinare la pianificazione dei costi e degli investimenti in ricerca e sviluppo, le previsioni e gli aggiornamenti regolari\n- Gestire il ciclo di controllo del progetto operativo dall'impostazione e pianificazione del progetto alle transizioni di fase, tappe fondamentali e chiusura. Ciò include la documentazione, l'archiviazione e la manutenzione dei dati SAP Project System (PS).\n- Supportare project manager e controllori nelle questioni finanziarie e di sistema quotidiane e fornire formazione SAP PS\n- Migliorare i processi di controllo, gli standard e gli strumenti IT di supporto\n- Contribuire a iniziative interfunzionali all'interno del Controllo Aziendale\n\nPROFILI\n\nPossiedi una laurea in Finanza, Controlling o Amministrazione aziendale, nonché esperienza nel Controlling in un ambiente dinamico o orientato al progetto. Le tue competenze e qualifiche includono:\n\n- Uno stile di lavoro proattivo, pratico e collaborativo\n- Forti capacità analitiche, attenzione ai dettagli e interesse nel miglioramento di processi e sistemi\n- Dimestichezza con SAP e Microsoft Office; L'esperienza con Power BI, SAC o strumenti di analisi simili costituisce un vantaggio\n- Ottime competenze in tedesco e inglese e capacità di comunicare chiaramente tra livelli e funzioni\n\nINFORMAZIONI AGGIUNTIVE\n\nConsideriamo solo candidature dirette per questa posizione.",
-        "en": "MAIN TASKS\n\nAs Service Controller R&D, you will combine hands-on operational controlling with business partnering and continuous improvement. You will ensure reliable project controlling, planning and reporting, while supporting Group Management, Division Heads, International Product Managers and R&D project teams with sound financial insights. Your responsibilities include:\n\n- R&D project and investment reporting, including data checks, reconciliations and clear variance analyses\n- Coordinate R&D cost and investment planning, forecasts and regular updates\n- Manage the operational project controlling cycle from project setup and planning to phase transitions, milestones and closure. This includes documentation, archiving and SAP Project System (PS) data maintenance\n- Support project managers and controllers in day-to-day financial and system related questions, and provide SAP PS training\n- Improve controlling processes, standards and supporting IT tools\n- Contribute to cross-functional initiatives within Corporate Controlling\n\nPROFILES\n\nYou have a degree in finance, controlling, or business administration as well as experience in controlling in a dynamic or project-driven environment. Your skills and qualifications include:\n\n- A proactive, hands-on and collaborative working style\n- Strong analytical skills, attention to detail and an interest in improving processes and systems\n- Confidence with SAP and Microsoft Office; experience with Power BI, SAC or similar analytics tools is an advantage\n- Very good German and English skills and the ability to communicate clearly across levels and functions\n\nADDITIONAL INFORMATION\n\nWe only consider direct applications for this position.",
-        "de": "## MAIN TASKS\n\nAs Service Controller R&D, you will combine hands-on operational controlling with business partnering and continuous improvement. You will ensure reliable project controlling, planning and reporting, while supporting Group Management, Division Heads, International Product Managers and R&D project teams with sound financial insights. Your responsibilities include:\n\n- Run recurring R&D project and investment reporting, including data checks, reconciliations and clear variance analyses\n- Coordinate R&D cost and investment planning, forecasts and regular updates\n- Manage the operational project controlling cycle from project setup and planning to phase transitions, milestones and closure. This includes documentation, archiving and SAP Project System (PS) data maintenance\n- Support project managers and controllers in day-to-day financial and system related questions, and provide SAP PS training\n- Improve controlling processes, standards and supporting IT tools\n- Contribute to cross-functional initiatives within Corporate Controlling\n\n## PROFILE\n\nYou have a degree in Finance, Controlling, or Business Administration as well as experience in Controlling in a dynamic or project-driven environment. Your skills and qualifications include:\n\n- A proactive, hands-on and collaborative working style\n- Strong analytical skills, attention to detail and an interest in improving processes and systems\n- Confidence with SAP and Microsoft Office; experience with Power BI, SAC or similar analytics tools is an advantage\n- Very good German and English skills and the ability to communicate clearly across levels and functions\n\n## ADDITIONAL INFORMATION\n\nWe only consider direct applications for this position.",
-        "fr": "TÂCHES PRINCIPALES\n\nEn tant que Service Controller R&D, vous combinerez le contrôle opérationnel pratique avec le partenariat commercial et l'amélioration continue. Vous assurerez un contrôle, une planification et un reporting fiables des projets, tout en soutenant la direction du groupe, les chefs de division, les chefs de produits internationaux et les équipes de projets R&D avec des connaissances financières solides. Vos responsabilités comprennent :\n\n- Exécuter des rapports récurrents sur les projets de R&D et les investissements, y compris des vérifications des données, des rapprochements et des analyses claires des écarts\n- Coordonner la planification des coûts et des investissements de R&D, les prévisions et les mises à jour régulières\n- Gérer le cycle de contrôle opérationnel du projet, depuis la configuration et la planification du projet jusqu'aux transitions de phases, aux jalons et à la clôture. Cela comprend la documentation, l'archivage et la maintenance des données du système de projet SAP (PS).\n- Soutenir les chefs de projet et les contrôleurs dans les questions quotidiennes liées aux finances et aux systèmes, et dispenser une formation SAP PS\n- Améliorer les processus de contrôle, les normes et les outils informatiques de support\n- Contribuer aux initiatives transversales au sein du Corporate Controlling\n\nPROFILS\n\nVous êtes titulaire d'un diplôme en Finance, Contrôle de Gestion ou Administration des Entreprises ainsi que d'une expérience en Contrôle de Gestion dans un environnement dynamique ou piloté par projet. Vos compétences et qualifications comprennent :\n\n- Un style de travail proactif, pratique et collaboratif\n- Solides compétences analytiques, souci du détail et intérêt pour l'amélioration des processus et des systèmes\n- Confiance avec SAP et Microsoft Office; Une expérience avec Power BI, SAC ou des outils d'analyse similaires est un avantage.\n- Très bonnes compétences en allemand et en anglais et capacité à communiquer clairement à travers les niveaux et les fonctions\n\nINFORMATIONS COMPLÉMENTAIRES\n\nNous ne considérons que les candidatures directes pour ce poste."
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/1987/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.446Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-21T11:42:06Z",
-      "postedDate": "2026-09-21T11:42:06Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.geberit.com/job-invite/1987/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "service-controller-r-d-a-60-80-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "service-controller-r-d-a-60-80-geberit-ch"
-        ],
-        "de": [
-          "service-controller-r-d-a-60-80-geberit-ch"
-        ]
-      },
-      "salaryMin": 46000,
-      "salaryMax": 69600,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 69600,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.446Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-24T00:09:27.456Z",
-      "needsRetranslation": true
     },
     {
       "id": "geberit-2262",
@@ -747,7 +746,7 @@
       "url": "https://jobs.geberit.com/job-invite/2262/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.444Z",
+      "crawledAt": "2026-12-08T21:32:31.627Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -817,9 +816,85 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.444Z",
+      "validThrough": "2027-01-07T21:32:31.627Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-01T09:35:17.669Z"
+    },
+    {
+      "id": "geberit-2270",
+      "slug": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch",
+        "en": "responsible-business-informatics-with-management-task-a-100-geberit-rapperswil-jona",
+        "fr": "informatique-commerciale-responsable-avec-tache-de-gestion-a-100-geberit-rapperswil-jona",
+        "it": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
+      "titleByLocale": {
+        "it": "Responsabile tecnico dell'informatica aziendale con mansioni dirigenziali (a) 100%",
+        "en": "Responsible business informatics with management task (a) 100%",
+        "de": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
+        "fr": "Informatique commerciale responsable avec tâche de gestion (a) 100%"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nChi conosce la nostra produzione sa: stare fermo non è un'opzione. Ecco perché stiamo cercando una personalità pratica che non disegna l'IT dalla scrivania. Siete vicini alla produzione, comprendere le esigenze dei nostri clienti interni e trovare soluzioni pragmatiche con valore aggiunto reale. Con il vostro orientamento al servizio, la vostra comprensione tecnica e il vostro senso dei processi operativi, assicurate che i nostri sistemi legati alla produzione funzionino in modo affidabile e sono continuamente sviluppati. Tu guida una piccola squadra con un dipendente. La vostra funzione include in particolare le seguenti attività:\n\n- Garantire il funzionamento e il supporto dei sistemi IT, OT e di produzione legati alla produzione, nonché SAP, MES e altre applicazioni\n- Analizzare i requisiti delle aree di produzione e di specializzazione, nonché coordinare i cambiamenti, i test e i comunicati\n- Gestione e realizzazione di progetti tecnici nell'ambiente produttivo\n- Gestione e sviluppo di un dipendente e risorse di pianificazione nel settore della responsabilità\n- Cooperazione con la produzione, i dipartimenti, i gruppi IT e i partner esterni nonché l'attuazione dei requisiti di sicurezza\n\n## PROFESSIONALE\n\nSi porterà una laurea come ICT Supporter EFZ, Computer Scientist EFZ o una formazione comparabile con ulteriore livello di istruzione HF/FH, ulteriore formazione nella leadership e / o vantaggio nella gestione del progetto. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Esperienza con sistemi IT, OT e produzione legati alla produzione, idealmente nell'ambiente SAP e MES\n- Buona conoscenza delle reti, dei database e della sicurezza IT e OT; buona conoscenza del tedesco e dell'inglese\n- mentalità a mano, alto orientamento di servizio e piacere nel lavorare vicino alla produzione e nell'attuazione di soluzioni pragmatiche insieme alle aree specializzate\n- Esperienza nella gestione o nello sviluppo dei dipendenti\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
+        "en": "## MAIN TASKS\n\nAnyone who knows our production knows: Standing still is not an option. This is why we are looking for a hands-on personality that does not design IT from the desk. You are close to production, understand the needs of our internal customers and find pragmatic solutions with real added value. With your service orientation, your technical understanding and your sense of operational processes, you ensure that our production-related systems function reliably and are continuously developed. You lead a small team with one employee. Your function includes in particular the following activities:\n\n- Ensuring the operation and support of production-related IT, OT and production systems as well as SAP, MES and other applications\n- Analyzing requirements from production and specialist areas as well as coordinating changes, tests and releases\n- Managing and implementing technical projects in the production environment\n- Managing and developing an employee and planning resources in the area of responsibility\n- Cooperation with production, departments, group IT and external partners as well as implementation of security requirements\n\n## PROFILE\n\nYou will bring a degree as ICT Supporter EFZ, Computer Scientist EFZ or a comparable education with further education level HF/FH, further education in leadership and/or advantage in project management. In addition, the following characteristics and abilities characterize you:\n\n- Experience with production-related IT, OT and production systems, ideally in the SAP and MES environment\n- Good knowledge of networks, databases and IT and OT security; good knowledge of German and English\n- Hands-on mentality, high service orientation and pleasure in working close to production and implementing pragmatic solutions together with the specialist areas\n- Experience in managing or developing employees\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
+        "de": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+        "fr": "## PRINCIPALES TÂCHES\n\nQuiconque connaît notre production le sait : rester debout n'est pas une option. C'est pourquoi nous recherchons une personnalité pratique qui ne conçoit pas l'informatique depuis le bureau. Vous êtes proche de la production, comprenez les besoins de nos clients internes et trouvez des solutions pragmatiques à valeur ajoutée réelle. Avec votre orientation service, votre compréhension technique et votre sens des processus opérationnels, vous assurez que nos systèmes liés à la production fonctionnent de manière fiable et sont continuellement développés. Vous dirigez une petite équipe avec un employé. Votre fonction comprend notamment les activités suivantes:\n\n- Assurer le fonctionnement et le soutien des systèmes informatiques, OT et de production liés à la production ainsi que des applications SAP, MES et autres\n- Analyser les besoins des secteurs de production et des secteurs spécialisés et coordonner les changements, les essais et les rejets\n- Gestion et réalisation de projets techniques dans l'environnement de production\n- Gestion et perfectionnement des employés et planification des ressources dans le domaine de responsabilité\n- Coopération avec la production, les départements, le groupe TI et les partenaires externes ainsi que mise en œuvre des exigences de sécurité\n\n## PROFIL\n\nVous obtiendrez un diplôme en tant que support des TIC EFZ, Computer Scientist EFZ ou une formation comparable avec un niveau de formation complémentaire HF/FH, une formation complémentaire en leadership et/ou un avantage dans la gestion de projet. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Expérience des systèmes informatiques, OT et de production liés à la production, idéalement dans l'environnement SAP et MES\n- Bonne connaissance des réseaux, des bases de données et de la sécurité informatique et OT; bonne connaissance de l'allemand et de l'anglais\n- La mentalité pratique, l'orientation haut service et le plaisir de travailler près de la production et de mettre en œuvre des solutions pragmatiques avec les domaines spécialisés\n- Expérience en gestion ou en perfectionnement des employés\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-08T21:32:31.626Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Risorse Umane",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-06T06:03:34Z",
+      "postedDate": "2026-10-06T06:03:34Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
+        ]
+      },
+      "salaryMin": 79000,
+      "salaryMax": 120000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 120000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-07T21:32:31.626Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-06T09:39:54.630Z"
     },
     {
       "id": "geberit-2271",
@@ -852,7 +927,7 @@
       "url": "https://jobs.geberit.com/job-invite/2271/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.443Z",
+      "crawledAt": "2026-12-08T21:32:31.625Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -899,167 +974,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-17T21:42:41.443Z",
+      "validThrough": "2027-01-17T21:32:31.625Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-19T09:47:49.153Z"
-    },
-    {
-      "id": "geberit-2270",
-      "slug": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch",
-        "en": "responsible-business-informatics-with-management-task-a-100-geberit-rapperswil-jona",
-        "fr": "informatique-commerciale-responsable-avec-tache-de-gestion-a-100-geberit-rapperswil-jona",
-        "it": "responsabile-tecnico-dell-informatica-aziendale-con-mansioni-dirigenziali-a-100-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
-      "titleByLocale": {
-        "it": "Responsabile tecnico dell'informatica aziendale con mansioni dirigenziali (a) 100%",
-        "en": "Responsible business informatics with management task (a) 100%",
-        "de": "Fachverantwortlicher Betriebsinformatik mit Führungsaufgabe (a) 100%",
-        "fr": "Informatique commerciale responsable avec tâche de gestion (a) 100%"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nChi conosce la nostra produzione sa: stare fermo non è un'opzione. Ecco perché stiamo cercando una personalità pratica che non disegna l'IT dalla scrivania. Siete vicini alla produzione, comprendere le esigenze dei nostri clienti interni e trovare soluzioni pragmatiche con valore aggiunto reale. Con il vostro orientamento al servizio, la vostra comprensione tecnica e il vostro senso dei processi operativi, assicurate che i nostri sistemi legati alla produzione funzionino in modo affidabile e sono continuamente sviluppati. Tu guida una piccola squadra con un dipendente. La vostra funzione include in particolare le seguenti attività:\n\n- Garantire il funzionamento e il supporto dei sistemi IT, OT e di produzione legati alla produzione, nonché SAP, MES e altre applicazioni\n- Analizzare i requisiti delle aree di produzione e di specializzazione, nonché coordinare i cambiamenti, i test e i comunicati\n- Gestione e realizzazione di progetti tecnici nell'ambiente produttivo\n- Gestione e sviluppo di un dipendente e risorse di pianificazione nel settore della responsabilità\n- Cooperazione con la produzione, i dipartimenti, i gruppi IT e i partner esterni nonché l'attuazione dei requisiti di sicurezza\n\n## PROFESSIONALE\n\nSi porterà una laurea come ICT Supporter EFZ, Computer Scientist EFZ o una formazione comparabile con ulteriore livello di istruzione HF/FH, ulteriore formazione nella leadership e / o vantaggio nella gestione del progetto. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Esperienza con sistemi IT, OT e produzione legati alla produzione, idealmente nell'ambiente SAP e MES\n- Buona conoscenza delle reti, dei database e della sicurezza IT e OT; buona conoscenza del tedesco e dell'inglese\n- mentalità a mano, alto orientamento di servizio e piacere nel lavorare vicino alla produzione e nell'attuazione di soluzioni pragmatiche insieme alle aree specializzate\n- Esperienza nella gestione o nello sviluppo dei dipendenti\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
-        "en": "## MAIN TASKS\n\nAnyone who knows our production knows: Standing still is not an option. This is why we are looking for a hands-on personality that does not design IT from the desk. You are close to production, understand the needs of our internal customers and find pragmatic solutions with real added value. With your service orientation, your technical understanding and your sense of operational processes, you ensure that our production-related systems function reliably and are continuously developed. You lead a small team with one employee. Your function includes in particular the following activities:\n\n- Ensuring the operation and support of production-related IT, OT and production systems as well as SAP, MES and other applications\n- Analyzing requirements from production and specialist areas as well as coordinating changes, tests and releases\n- Managing and implementing technical projects in the production environment\n- Managing and developing an employee and planning resources in the area of responsibility\n- Cooperation with production, departments, group IT and external partners as well as implementation of security requirements\n\n## PROFILE\n\nYou will bring a degree as ICT Supporter EFZ, Computer Scientist EFZ or a comparable education with further education level HF/FH, further education in leadership and/or advantage in project management. In addition, the following characteristics and abilities characterize you:\n\n- Experience with production-related IT, OT and production systems, ideally in the SAP and MES environment\n- Good knowledge of networks, databases and IT and OT security; good knowledge of German and English\n- Hands-on mentality, high service orientation and pleasure in working close to production and implementing pragmatic solutions together with the specialist areas\n- Experience in managing or developing employees\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
-        "de": "## HAUPTAUFGABEN​\n\nWer unsere Produktion kennt, weiss: Stillstand ist keine Option. Deshalb suchen wir eine Hands-on-Persönlichkeit, die IT nicht vom Schreibtisch aus gestaltet. Du bist nahe an der Produktion, verstehst die Bedürfnisse unserer internen Kunden und findest pragmatische Lösungen mit echtem Mehrwert. Mit deiner Dienstleistungsorientierung, deinem technischen Verständnis und deinem Gespür für die Abläufe im Betrieb stellst du sicher, dass unsere produktionsnahen Systeme zuverlässig funktionieren und kontinuierlich weiterentwickelt werden. Dabei führst du ein kleines Team mit einem Mitarbeitenden. Deine Funktion beinhaltet insbesondere folgende Tätigkeiten:\n\n- Sicherstellen des Betriebs und Supports der produktionsnahen IT-, OT- und Produktionssysteme sowie von SAP-, MES- und weiteren Applikationen\n- Analysieren von Anforderungen aus der Produktion und den Fachbereichen sowie Koordination von Änderungen, Tests und Releases\n- Leiten und Umsetzen technischer Projekte im Produktionsumfeld\n- Führen und Entwickeln eines Mitarbeitenden sowie Planen der Ressourcen im Verantwortungsbereich\n- Zusammenarbeit mit Produktion, Fachbereichen, Gruppen-IT und externen Partnern sowie Umsetzung der Security-Vorgaben\n\n## PROFIL\n\nDu bringst einen Abschluss als ICT-Supporter EFZ, Informatiker EFZ oder eine vergleichbare Ausbildung mit Weiterbildung Stufe HF/FH, Weiterbildung in Führung und/oder von Vorteil im Projektmanagement mit. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Erfahrung mit produktionsnahen IT-, OT- und Produktionssystemen, idealerweise im SAP- und MES-Umfeld\n- Gute Kenntnisse in Netzwerken, Datenbanken sowie IT- und OT-Security; gute Deutsch- und Englischkenntnisse\n- Hands-on-Mentalität, hohe Dienstleistungsorientierung und Freude daran, nahe an der Produktion zu arbeiten und gemeinsam mit den Fachbereichen pragmatische Lösungen umzusetzen\n- Erfahrung in der Führung oder Entwicklung von Mitarbeitenden\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-        "fr": "## PRINCIPALES TÂCHES\n\nQuiconque connaît notre production le sait : rester debout n'est pas une option. C'est pourquoi nous recherchons une personnalité pratique qui ne conçoit pas l'informatique depuis le bureau. Vous êtes proche de la production, comprenez les besoins de nos clients internes et trouvez des solutions pragmatiques à valeur ajoutée réelle. Avec votre orientation service, votre compréhension technique et votre sens des processus opérationnels, vous assurez que nos systèmes liés à la production fonctionnent de manière fiable et sont continuellement développés. Vous dirigez une petite équipe avec un employé. Votre fonction comprend notamment les activités suivantes:\n\n- Assurer le fonctionnement et le soutien des systèmes informatiques, OT et de production liés à la production ainsi que des applications SAP, MES et autres\n- Analyser les besoins des secteurs de production et des secteurs spécialisés et coordonner les changements, les essais et les rejets\n- Gestion et réalisation de projets techniques dans l'environnement de production\n- Gestion et perfectionnement des employés et planification des ressources dans le domaine de responsabilité\n- Coopération avec la production, les départements, le groupe TI et les partenaires externes ainsi que mise en œuvre des exigences de sécurité\n\n## PROFIL\n\nVous obtiendrez un diplôme en tant que support des TIC EFZ, Computer Scientist EFZ ou une formation comparable avec un niveau de formation complémentaire HF/FH, une formation complémentaire en leadership et/ou un avantage dans la gestion de projet. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Expérience des systèmes informatiques, OT et de production liés à la production, idéalement dans l'environnement SAP et MES\n- Bonne connaissance des réseaux, des bases de données et de la sécurité informatique et OT; bonne connaissance de l'allemand et de l'anglais\n- La mentalité pratique, l'orientation haut service et le plaisir de travailler près de la production et de mettre en œuvre des solutions pragmatiques avec les domaines spécialisés\n- Expérience en gestion ou en perfectionnement des employés\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.443Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06T06:03:34Z",
-      "postedDate": "2026-10-06T06:03:34Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.geberit.com/job-invite/2270/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachverantwortlicher-betriebsinformatik-mit-fuhrungsaufgabe-a-100-geberit-ch"
-        ]
-      },
-      "salaryMin": 79000,
-      "salaryMax": 120000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.443Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-06T09:39:54.630Z"
-    },
-    {
-      "id": "geberit-1560",
-      "slug": "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch",
-        "it": "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona",
-        "en": "plastics-technologist-process-engineering-injection-molding-a-80-100-geberit-rapperswil-jona",
-        "fr": "technologue-en-plastique-genie-des-procedes-moulage-par-injection-a-80-100-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Kunststofftechnologe Verfahrenstechnik Spritzgiessen (a) 80-100%",
-      "titleByLocale": {
-        "it": "Plastics technologist Process Engineering Stampaggio ad iniezione (a) 80-100 %",
-        "en": "Plastics technologist Process Engineering Injection molding (a) 80-100 %",
-        "de": "Kunststofftechnologe Verfahrenstechnik Spritzgiessen (a) 80-100%",
-        "fr": "Technologue en plastique Génie des procédés Moulage par injection (a) 80-100 %"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nIn unserer hochautomatisierten Spritzgussproduktion sorgst du mit deinem Know-how dafür, dass Werkzeuge erfolgreich bemustert werden und Prozesse zuverlässig funktionieren. Dabei gehst du Abweichungen systematisch auf den Grund und leitest gezielte Optimierungen ab. Dein Ziel ist es, das Zusammenspiel von Werkzeug, Prozess, Material und Maschine zu verstehen und daraus robuste, reproduzierbare Spritzgussprozesse für die Serienproduktion abzuleiten. Dein Aufgabenbereich umfasst:\n\n- Bemusterung von Spritzgusswerkzeugen sowie Ermittlung und Dokumentation geeigneter Prozessparameter\n- Planung, Durchführung und Auswertung von Versuchen zur Ursachenanalyse und Optimierung von Werkzeug und Spritzgussprozess\n- Systematische Analyse von Prozess- und Qualitätsabweichungen unter Berücksichtigung von Bauteil, Werkzeug, Prozess, Material und Maschine\n- Ableitung und Koordination technischer Optimierungsmassnahmen gemeinsam mit Werkzeugbau, Konstruktion, Produktion und Lieferanten\n- Sicherstellung robuster und reproduzierbarer Prozesse sowie technische Produktionsbetreuung bei Prozessabweichungen und komplexen Problemstellungen\n\n## PROFIL\n\nFachliche Voraussetzung ist eine abgeschlossene Ausbildung als Kunststofftechnologe sowie mehrjährige Berufserfahrung im Spritzguss, insbesondere in der Bemusterung von Spritzgusswerkzeugen. Eine Weiterbildung zum Techniker HF oder einer vergleichbaren weiterführenden Schule ist von Vorteil. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Fundierte Kenntnisse in Spritzgusstechnik, Werkzeugbemusterung und Prozessoptimierung\n- Sehr gutes Verständnis für das Zusammenspiel von Werkzeug, Maschine, Material und Prozess\n- Analytische und strukturierte Vorgehensweise bei Prozess- und Qualitätsabweichungen\n- Sorgfältige und nachvollziehbare Dokumentation von Versuchen, Ergebnissen und Maßnahmen in MS Office\n- Fähigkeit, technische Zusammenhänge adressatengerecht zu kommunizieren\n- Sehr gute Deutschkenntnisse\n- Erfahrung im Einrichten und Teachen von Robotern und Handlingsystemen ist von Vorteil\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nNella nostra produzione di stampaggio ad iniezione altamente automatizzata, si utilizza il vostro know-how per garantire che gli strumenti sono campionati con successo e i processi funzionano in modo affidabile. Si arriva sistematicamente al fondo delle deviazioni e derivano ottimizzazioni mirate. Il vostro obiettivo è quello di comprendere l'interazione tra strumento, processo, materiale e macchina e di ricavare processi di stampaggio ad iniezione robusti e riproducibili per la produzione di serie da questo. Le tue responsabilità includono:\n\n- Campioni di strumenti di stampaggio ad iniezione e determinazione e documentazione di parametri di processo adatti\n- Pianificazione, implementazione e valutazione dei test per l'analisi e l'ottimizzazione dei processi di stampaggio di utensili e iniezione\n- Analisi sistematica delle deviazioni di processo e di qualità tenendo conto della componente, strumento, processo, materiale e macchina\n- Derivazione e coordinamento delle misure di ottimizzazione tecnica insieme alla costruzione di utensili, costruzione, produzione e fornitori\n- Garantire processi robusti e riproducibili e supporto tecnico alla produzione per deviazioni di processo e problemi complessi\n\n## PROFESSIONALE\n\nIl prerequisito tecnico è una formazione completa come un tecnologo di plastica e diversi anni di esperienza professionale nello stampaggio ad iniezione, in particolare nella modellazione di strumenti di stampaggio ad iniezione. Un ulteriore addestramento come tecnico HF o una scuola secondaria comparabile è un vantaggio. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Conoscenza approfondita della tecnologia di stampaggio ad iniezione, campionamento degli utensili e ottimizzazione dei processi\n- Ottima comprensione dell'interazione tra strumento, macchina, materiale e processo\n- Approccio analitico e strutturato alle deviazioni di processo e qualità\n- Documentazione attenta e comprensibile di test, risultati e misure in MS Office\n- Capacità di comunicare relazioni tecniche appropriate al destinatario\n- Molto buona conoscenza del tedesco\n- L'esperienza nella creazione e nell'insegnamento di robot e sistemi di gestione è un vantaggio\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
-        "en": "## MAIN TASKS\n\nIn our highly automated injection molding production, you use your know-how to ensure that tools are successfully sampled and processes work reliably. You systematically get to the bottom of deviations and derive targeted optimizations. Your goal is to understand the interaction between tool, process, material and machine and to derive robust, reproducible injection molding processes for series production from this. Your responsibilities include:\n\n- Samples of injection molding tools and determination and documentation of suitable process parameters\n- Planning, implementation and evaluation of tests for root cause analysis and optimization of tool and injection molding process\n- Systematic analysis of process and quality deviations taking into account component, tool, process, material and machine\n- Derivation and coordination of technical optimization measures together with tool construction, construction, production and suppliers\n- Ensuring robust and reproducible processes as well as technical production support for process deviations and complex problems\n\n## PROFILE\n\nThe technical prerequisite is a completed training as a plastics technologist and several years of professional experience in injection molding, in particular in the patterning of injection molding tools. Further training as a technician HF or a comparable secondary school is an advantage. In addition, the following characteristics and abilities characterize you:\n\n- In-depth knowledge in injection molding technology, tool sampling and process optimisation\n- Very good understanding of the interaction between tool, machine, material and process\n- Analytical and structured approach to process and quality deviations\n- Careful and comprehensible documentation of tests, results and measures in MS Office\n- Ability to communicate technical relationships appropriate to the addressee\n- Very good knowledge of German\n- Experience in setting up and teaching robots and handling systems is an advantage\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
-        "de": "## HAUPTAUFGABEN​\n\nIn unserer hochautomatisierten Spritzgussproduktion sorgst du mit deinem Know-how dafür, dass Werkzeuge erfolgreich bemustert werden und Prozesse zuverlässig funktionieren. Dabei gehst du Abweichungen systematisch auf den Grund und leitest gezielte Optimierungen ab. Dein Ziel ist es, das Zusammenspiel von Werkzeug, Prozess, Material und Maschine zu verstehen und daraus robuste, reproduzierbare Spritzgussprozesse für die Serienproduktion abzuleiten. Dein Aufgabenbereich umfasst:\n\n- Bemusterung von Spritzgusswerkzeugen sowie Ermittlung und Dokumentation geeigneter Prozessparameter\n- Planung, Durchführung und Auswertung von Versuchen zur Ursachenanalyse und Optimierung von Werkzeug und Spritzgussprozess\n- Systematische Analyse von Prozess- und Qualitätsabweichungen unter Berücksichtigung von Bauteil, Werkzeug, Prozess, Material und Maschine\n- Ableitung und Koordination technischer Optimierungsmassnahmen gemeinsam mit Werkzeugbau, Konstruktion, Produktion und Lieferanten\n- Sicherstellung robuster und reproduzierbarer Prozesse sowie technische Produktionsbetreuung bei Prozessabweichungen und komplexen Problemstellungen\n\n## PROFIL\n\nFachliche Voraussetzung ist eine abgeschlossene Ausbildung als Kunststofftechnologe sowie mehrjährige Berufserfahrung im Spritzguss, insbesondere in der Bemusterung von Spritzgusswerkzeugen. Eine Weiterbildung zum Techniker HF oder einer vergleichbaren weiterführenden Schule ist von Vorteil. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Fundierte Kenntnisse in Spritzgusstechnik, Werkzeugbemusterung und Prozessoptimierung\n- Sehr gutes Verständnis für das Zusammenspiel von Werkzeug, Maschine, Material und Prozess\n- Analytische und strukturierte Vorgehensweise bei Prozess- und Qualitätsabweichungen\n- Sorgfältige und nachvollziehbare Dokumentation von Versuchen, Ergebnissen und Maßnahmen in MS Office\n- Fähigkeit, technische Zusammenhänge adressatengerecht zu kommunizieren\n- Sehr gute Deutschkenntnisse\n- Erfahrung im Einrichten und Teachen von Robotern und Handlingsystemen ist von Vorteil\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
-        "fr": "## PRINCIPALES TÂCHES\n\nDans notre production de moulage par injection hautement automatisée, vous utilisez votre savoir-faire pour vous assurer que les outils sont échantillonnés avec succès et que les processus fonctionnent de manière fiable. Vous arrivez systématiquement au bas des déviations et tirez des optimisations ciblées. Votre objectif est de comprendre l'interaction entre l'outil, le processus, le matériau et la machine et d'en tirer des processus de moulage par injection robustes et reproductibles pour la production en série. Vos responsabilités comprennent :\n\n- Échantillons d'outils de moulage par injection et détermination et documentation des paramètres de procédé appropriés\n- Planification, mise en œuvre et évaluation des tests d'analyse des causes profondes et d'optimisation du processus de moulage des outils et des injections\n- Analyse systématique des écarts de processus et de qualité en tenant compte des composants, des outils, des procédés, des matériaux et des machines\n- Dérivation et coordination des mesures d'optimisation technique avec la construction d'outils, la construction, la production et les fournisseurs\n- Assurer des processus robustes et reproductibles ainsi qu'un soutien technique à la production pour les écarts de processus et les problèmes complexes\n\n## PROFIL\n\nLa condition technique est une formation complète en tant que technologue en plastique et plusieurs années d'expérience professionnelle dans le moulage par injection, en particulier dans le patronage des outils de moulage par injection. La formation continue de technicien HF ou d'une école secondaire comparable est un avantage. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Connaissance approfondie de la technologie de moulage par injection, de l'échantillonnage des outils et de l'optimisation des procédés\n- Très bonne compréhension de l'interaction entre l'outil, la machine, le matériau et le processus\n- Approche analytique et structurée des écarts de processus et de qualité\n- Documentation minutieuse et compréhensible des tests, des résultats et des mesures dans le MS Office\n- Capacité de communiquer des relations techniques appropriées au destinataire\n- Très bonne connaissance de l'allemand\n- L'expérience dans la mise en place et l'enseignement des robots et des systèmes de manutention est un avantage\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/1560/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.431Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/1560/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
-        ],
-        "en": [
-          "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
-        ],
-        "fr": [
-          "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
-        ]
-      },
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-20T21:42:41.431Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-22T21:40:49.717Z"
     },
     {
       "id": "geberit-2172",
@@ -1092,7 +1009,7 @@
       "url": "https://jobs.geberit.com/job-invite/2172/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.431Z",
+      "crawledAt": "2026-12-08T21:32:31.620Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1139,7 +1056,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-19T21:42:41.431Z",
+      "validThrough": "2027-02-20T21:32:31.620Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:39:48.681Z"
     },
@@ -1174,7 +1091,7 @@
       "url": "https://jobs.geberit.com/job-invite/2326/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.430Z",
+      "crawledAt": "2026-12-08T21:32:31.619Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1221,9 +1138,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:42:41.430Z",
+      "validThrough": "2027-01-21T21:32:31.619Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-23T21:30:48.028Z"
+    },
+    {
+      "id": "geberit-1560",
+      "slug": "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch",
+        "it": "plastics-technologist-process-engineering-stampaggio-ad-iniezione-a-80-100-geberit-rapperswil-jona",
+        "en": "plastics-technologist-process-engineering-injection-molding-a-80-100-geberit-rapperswil-jona",
+        "fr": "technologue-en-plastique-genie-des-procedes-moulage-par-injection-a-80-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Kunststofftechnologe Verfahrenstechnik Spritzgiessen (a) 80-100%",
+      "titleByLocale": {
+        "it": "Plastics technologist Process Engineering Stampaggio ad iniezione (a) 80-100 %",
+        "en": "Plastics technologist Process Engineering Injection molding (a) 80-100 %",
+        "de": "Kunststofftechnologe Verfahrenstechnik Spritzgiessen (a) 80-100%",
+        "fr": "Technologue en plastique Génie des procédés Moulage par injection (a) 80-100 %"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nIn unserer hochautomatisierten Spritzgussproduktion sorgst du mit deinem Know-how dafür, dass Werkzeuge erfolgreich bemustert werden und Prozesse zuverlässig funktionieren. Dabei gehst du Abweichungen systematisch auf den Grund und leitest gezielte Optimierungen ab. Dein Ziel ist es, das Zusammenspiel von Werkzeug, Prozess, Material und Maschine zu verstehen und daraus robuste, reproduzierbare Spritzgussprozesse für die Serienproduktion abzuleiten. Dein Aufgabenbereich umfasst:\n\n- Bemusterung von Spritzgusswerkzeugen sowie Ermittlung und Dokumentation geeigneter Prozessparameter\n- Planung, Durchführung und Auswertung von Versuchen zur Ursachenanalyse und Optimierung von Werkzeug und Spritzgussprozess\n- Systematische Analyse von Prozess- und Qualitätsabweichungen unter Berücksichtigung von Bauteil, Werkzeug, Prozess, Material und Maschine\n- Ableitung und Koordination technischer Optimierungsmassnahmen gemeinsam mit Werkzeugbau, Konstruktion, Produktion und Lieferanten\n- Sicherstellung robuster und reproduzierbarer Prozesse sowie technische Produktionsbetreuung bei Prozessabweichungen und komplexen Problemstellungen\n\n## PROFIL\n\nFachliche Voraussetzung ist eine abgeschlossene Ausbildung als Kunststofftechnologe sowie mehrjährige Berufserfahrung im Spritzguss, insbesondere in der Bemusterung von Spritzgusswerkzeugen. Eine Weiterbildung zum Techniker HF oder einer vergleichbaren weiterführenden Schule ist von Vorteil. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Fundierte Kenntnisse in Spritzgusstechnik, Werkzeugbemusterung und Prozessoptimierung\n- Sehr gutes Verständnis für das Zusammenspiel von Werkzeug, Maschine, Material und Prozess\n- Analytische und strukturierte Vorgehensweise bei Prozess- und Qualitätsabweichungen\n- Sorgfältige und nachvollziehbare Dokumentation von Versuchen, Ergebnissen und Maßnahmen in MS Office\n- Fähigkeit, technische Zusammenhänge adressatengerecht zu kommunizieren\n- Sehr gute Deutschkenntnisse\n- Erfahrung im Einrichten und Teachen von Robotern und Handlingsystemen ist von Vorteil\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nNella nostra produzione di stampaggio ad iniezione altamente automatizzata, si utilizza il vostro know-how per garantire che gli strumenti sono campionati con successo e i processi funzionano in modo affidabile. Si arriva sistematicamente al fondo delle deviazioni e derivano ottimizzazioni mirate. Il vostro obiettivo è quello di comprendere l'interazione tra strumento, processo, materiale e macchina e di ricavare processi di stampaggio ad iniezione robusti e riproducibili per la produzione di serie da questo. Le tue responsabilità includono:\n\n- Campioni di strumenti di stampaggio ad iniezione e determinazione e documentazione di parametri di processo adatti\n- Pianificazione, implementazione e valutazione dei test per l'analisi e l'ottimizzazione dei processi di stampaggio di utensili e iniezione\n- Analisi sistematica delle deviazioni di processo e di qualità tenendo conto della componente, strumento, processo, materiale e macchina\n- Derivazione e coordinamento delle misure di ottimizzazione tecnica insieme alla costruzione di utensili, costruzione, produzione e fornitori\n- Garantire processi robusti e riproducibili e supporto tecnico alla produzione per deviazioni di processo e problemi complessi\n\n## PROFESSIONALE\n\nIl prerequisito tecnico è una formazione completa come un tecnologo di plastica e diversi anni di esperienza professionale nello stampaggio ad iniezione, in particolare nella modellazione di strumenti di stampaggio ad iniezione. Un ulteriore addestramento come tecnico HF o una scuola secondaria comparabile è un vantaggio. Inoltre, le seguenti caratteristiche e abilità ti caratterizzano:\n\n- Conoscenza approfondita della tecnologia di stampaggio ad iniezione, campionamento degli utensili e ottimizzazione dei processi\n- Ottima comprensione dell'interazione tra strumento, macchina, materiale e processo\n- Approccio analitico e strutturato alle deviazioni di processo e qualità\n- Documentazione attenta e comprensibile di test, risultati e misure in MS Office\n- Capacità di comunicare relazioni tecniche appropriate al destinatario\n- Molto buona conoscenza del tedesco\n- L'esperienza nella creazione e nell'insegnamento di robot e sistemi di gestione è un vantaggio\n\n## NOTE ADDIZIONALI\n\nPer questa posizione, consideriamo solo applicazioni dirette.",
+        "en": "## MAIN TASKS\n\nIn our highly automated injection molding production, you use your know-how to ensure that tools are successfully sampled and processes work reliably. You systematically get to the bottom of deviations and derive targeted optimizations. Your goal is to understand the interaction between tool, process, material and machine and to derive robust, reproducible injection molding processes for series production from this. Your responsibilities include:\n\n- Samples of injection molding tools and determination and documentation of suitable process parameters\n- Planning, implementation and evaluation of tests for root cause analysis and optimization of tool and injection molding process\n- Systematic analysis of process and quality deviations taking into account component, tool, process, material and machine\n- Derivation and coordination of technical optimization measures together with tool construction, construction, production and suppliers\n- Ensuring robust and reproducible processes as well as technical production support for process deviations and complex problems\n\n## PROFILE\n\nThe technical prerequisite is a completed training as a plastics technologist and several years of professional experience in injection molding, in particular in the patterning of injection molding tools. Further training as a technician HF or a comparable secondary school is an advantage. In addition, the following characteristics and abilities characterize you:\n\n- In-depth knowledge in injection molding technology, tool sampling and process optimisation\n- Very good understanding of the interaction between tool, machine, material and process\n- Analytical and structured approach to process and quality deviations\n- Careful and comprehensible documentation of tests, results and measures in MS Office\n- Ability to communicate technical relationships appropriate to the addressee\n- Very good knowledge of German\n- Experience in setting up and teaching robots and handling systems is an advantage\n\n## ADDITIONAL NOTES\n\nFor this position, we only consider direct applications.",
+        "de": "## HAUPTAUFGABEN​\n\nIn unserer hochautomatisierten Spritzgussproduktion sorgst du mit deinem Know-how dafür, dass Werkzeuge erfolgreich bemustert werden und Prozesse zuverlässig funktionieren. Dabei gehst du Abweichungen systematisch auf den Grund und leitest gezielte Optimierungen ab. Dein Ziel ist es, das Zusammenspiel von Werkzeug, Prozess, Material und Maschine zu verstehen und daraus robuste, reproduzierbare Spritzgussprozesse für die Serienproduktion abzuleiten. Dein Aufgabenbereich umfasst:\n\n- Bemusterung von Spritzgusswerkzeugen sowie Ermittlung und Dokumentation geeigneter Prozessparameter\n- Planung, Durchführung und Auswertung von Versuchen zur Ursachenanalyse und Optimierung von Werkzeug und Spritzgussprozess\n- Systematische Analyse von Prozess- und Qualitätsabweichungen unter Berücksichtigung von Bauteil, Werkzeug, Prozess, Material und Maschine\n- Ableitung und Koordination technischer Optimierungsmassnahmen gemeinsam mit Werkzeugbau, Konstruktion, Produktion und Lieferanten\n- Sicherstellung robuster und reproduzierbarer Prozesse sowie technische Produktionsbetreuung bei Prozessabweichungen und komplexen Problemstellungen\n\n## PROFIL\n\nFachliche Voraussetzung ist eine abgeschlossene Ausbildung als Kunststofftechnologe sowie mehrjährige Berufserfahrung im Spritzguss, insbesondere in der Bemusterung von Spritzgusswerkzeugen. Eine Weiterbildung zum Techniker HF oder einer vergleichbaren weiterführenden Schule ist von Vorteil. Zudem zeichnen dich folgende Eigenschaften und Fähigkeiten aus:\n\n- Fundierte Kenntnisse in Spritzgusstechnik, Werkzeugbemusterung und Prozessoptimierung\n- Sehr gutes Verständnis für das Zusammenspiel von Werkzeug, Maschine, Material und Prozess\n- Analytische und strukturierte Vorgehensweise bei Prozess- und Qualitätsabweichungen\n- Sorgfältige und nachvollziehbare Dokumentation von Versuchen, Ergebnissen und Maßnahmen in MS Office\n- Fähigkeit, technische Zusammenhänge adressatengerecht zu kommunizieren\n- Sehr gute Deutschkenntnisse\n- Erfahrung im Einrichten und Teachen von Robotern und Handlingsystemen ist von Vorteil\n\n## ERGÄNZENDE HINWEISE\n\nFür diese Position berücksichtigen wir ausschliesslich Direktbewerbungen.",
+        "fr": "## PRINCIPALES TÂCHES\n\nDans notre production de moulage par injection hautement automatisée, vous utilisez votre savoir-faire pour vous assurer que les outils sont échantillonnés avec succès et que les processus fonctionnent de manière fiable. Vous arrivez systématiquement au bas des déviations et tirez des optimisations ciblées. Votre objectif est de comprendre l'interaction entre l'outil, le processus, le matériau et la machine et d'en tirer des processus de moulage par injection robustes et reproductibles pour la production en série. Vos responsabilités comprennent :\n\n- Échantillons d'outils de moulage par injection et détermination et documentation des paramètres de procédé appropriés\n- Planification, mise en œuvre et évaluation des tests d'analyse des causes profondes et d'optimisation du processus de moulage des outils et des injections\n- Analyse systématique des écarts de processus et de qualité en tenant compte des composants, des outils, des procédés, des matériaux et des machines\n- Dérivation et coordination des mesures d'optimisation technique avec la construction d'outils, la construction, la production et les fournisseurs\n- Assurer des processus robustes et reproductibles ainsi qu'un soutien technique à la production pour les écarts de processus et les problèmes complexes\n\n## PROFIL\n\nLa condition technique est une formation complète en tant que technologue en plastique et plusieurs années d'expérience professionnelle dans le moulage par injection, en particulier dans le patronage des outils de moulage par injection. La formation continue de technicien HF ou d'une école secondaire comparable est un avantage. De plus, les caractéristiques et les capacités suivantes vous caractérisent :\n\n- Connaissance approfondie de la technologie de moulage par injection, de l'échantillonnage des outils et de l'optimisation des procédés\n- Très bonne compréhension de l'interaction entre l'outil, la machine, le matériau et le processus\n- Approche analytique et structurée des écarts de processus et de qualité\n- Documentation minutieuse et compréhensible des tests, des résultats et des mesures dans le MS Office\n- Capacité de communiquer des relations techniques appropriées au destinataire\n- Très bonne connaissance de l'allemand\n- L'expérience dans la mise en place et l'enseignement des robots et des systèmes de manutention est un avantage\n\n## NOTES SUPPLÉMENTAIRES\n\nPour cette position, nous ne considérons que les demandes directes."
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/1560/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-08T21:32:31.619Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/1560/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
+        ],
+        "en": [
+          "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
+        ],
+        "fr": [
+          "kunststofftechnologe-verfahrenstechnik-spritzgiessen-a-80-100-geberit-ch"
+        ]
+      },
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 57500,
+          "maxValue": 87000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-21T21:32:31.619Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-22T21:40:49.717Z"
     },
     {
       "id": "geberit-2323",
@@ -1256,7 +1255,7 @@
       "url": "https://jobs.geberit.com/job-invite/2323/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.429Z",
+      "crawledAt": "2026-12-08T21:32:31.618Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1303,7 +1302,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:42:41.429Z",
+      "validThrough": "2027-02-04T21:32:31.618Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:42:01.840Z"
     },
@@ -1338,7 +1337,7 @@
       "url": "https://jobs.geberit.com/job-invite/2361/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.428Z",
+      "crawledAt": "2026-12-08T21:32:31.617Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1385,9 +1384,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T21:42:41.428Z",
+      "validThrough": "2027-02-11T21:32:31.617Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-12T21:41:23.431Z"
+    },
+    {
+      "id": "geberit-2403",
+      "slug": "sistemi-di-tubazione-a-90-100-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "de": "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch",
+        "it": "sistemi-di-tubazione-a-90-100-geberit-rapperswil-jona",
+        "en": "development-engineer-product-development-piping-systems-a-90-100-geberit-rapperswil-jona",
+        "fr": "ingenieur-de-developpement-developpement-de-produits-piping-systems-a-90-100-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Entwicklungsingenieur Product Development Piping Systems (a) 90-100%",
+      "titleByLocale": {
+        "it": "Sistemi di tubazione (a) 90-100 %",
+        "en": "Development Engineer Product Development Piping Systems (a) 90-100 %",
+        "de": "Entwicklungsingenieur Product Development Piping Systems (a) 90-100%",
+        "fr": "Ingénieur de développement Développement de produits Piping Systems (a) 90-100 %"
+      },
+      "description": "## HAUPTAUFGABEN​\n\nAls Entwicklungsingenieur im Product Development Piping Systems entwickelst du hochwertige Produkte, die Innovation und Funktionalität verbinden. Dabei erwarten dich insbesondere folgende Aufgaben:\n\n- Entwicklung und Konstruktion von technisch und wirtschaftlich überzeugender Produktlösungen in interdisziplinären und internationalen Projektteams\n- Erstellung von fertigungsgerechten Konstruktionsunterlagen mit CATIA V6/3DExperience und SAP\n- Planung und Begleiten von Tests zur Validierung und Optimierung der Produktlösungen\n- Planen und leiten einer Vielzahl von Projekten von der Produktidee über die Umsetzung bis zur Markteinführung\n\nFür deinen Einstieg nehmen wir uns Zeit: Eine strukturierte Einarbeitung macht dich mit unserem Produktportfolio, unseren Entwicklungsprozessen sowie den eingesetzten Tools vertraut.\n\n## PROFIL\n\nDu verfügst über eine abgeschlossene Berufslehre als Konstrukteur sowie eine Weiterbildung als Techniker (HF) oder ein technisches Studium (FH/ETH). Darüber hinaus bringst du mit:\n\n- Freude an der Entwicklung hochwertiger Produkte und der gemeinsamen Gestaltung von Lösungen, die Technik, Design und Funktionalität optimal verbinden\n- Eine strukturierte, lösungsorientierte und selbstständige Arbeitsweise\n- Überzeugender und adressatengerechter Kommunikationsstil und ein geschicktes Händchen im Umgang mit Stakeholdern\n- Sehr gute Deutsch- (C2) & Englischsprachkenntnisse (B2) in Wort und Schrift\n- Fundierte Kenntnisse in den Bereichen Kunststoff und Blech\n- Erfahrung in der methodischen Produktentwicklung, von Vorteil von Gross-Serien-Produkten\n- Gute Erfahrung im 3D-CAD, von Vorteil CATIA 3D Experience\n\nWenn du zudem kreativ, offen sowie beharrlich bist und Freude am speditiven, exakten Arbeiten hast, dann ist dies genau die richtige Funktion für dich!",
+      "descriptionByLocale": {
+        "it": "## TASK PRINCIPALI\n\nCome ingegnere di sviluppo nei sistemi di tubazioni di sviluppo del prodotto, svilupperai prodotti di alta qualità che combinano innovazione e funzionalità. In particolare, vi attendono i seguenti compiti:\n\n- Sviluppo e costruzione di soluzioni tecniche ed economicamente convincenti nei team di progetto interdisciplinari e internazionali\n- Creazione di documenti di progettazione specifici per la produzione con CATIA V6/3DExperience e SAP\n- Prove di pianificazione e accompagnamento per convalidare e ottimizzare le soluzioni di prodotto\n- Pianificare e condurre una vasta gamma di progetti dall'idea di prodotto all'implementazione al lancio di mercato\n\nCi prendiamo il tempo per iniziare: una familiarizzazione strutturata con il nostro portafoglio prodotti, i nostri processi di sviluppo e gli strumenti utilizzati.\n\n## PROFESSIONALE\n\nHai un apprendistato professionale completato come costruttore e un'ulteriore formazione come tecnico (HF) o una laurea tecnica (FH/ETH). Inoltre, si porta:\n\n- Godetevi lo sviluppo di prodotti di alta qualità e la progettazione congiunta di soluzioni che combinano in modo ottimale tecnologia, design e funzionalità\n- Un metodo di lavoro strutturato, orientato alla soluzione e indipendente\n- Convincere e affrontare lo stile di comunicazione e una mano abile nel trattare con gli stakeholder\n- Molto buono tedesco (C2) e inglese competenze linguistiche (B2) in parola e scrittura\n- Conoscenza del suono nei campi della plastica e della lamiera\n- Esperienza nello sviluppo dei prodotti metodici, beneficiando di prodotti di serie\n- Buona esperienza in CAD 3D, utile per CATIA 3D Experience\n\nSe sei anche creativo, aperto, persistente e goditi l'avanzamento, il lavoro esatto, allora questa è esattamente la funzione giusta per te!",
+        "en": "## MAIN TASKS\n\nAs a development engineer in Product Development Piping Systems, you will develop high-quality products that combine innovation and functionality. In particular, the following tasks await you:\n\n- Development and construction of technically and economically convincing product solutions in interdisciplinary and international project teams\n- Creation of production-specific design documents with CATIA V6/3DExperience and SAP\n- Planning and accompanying tests to validate and optimize product solutions\n- Plan and lead a wide range of projects from product idea to implementation to market launch\n\nWe take the time to get you started: a structured familiarization with our product portfolio, our development processes and the tools used.\n\n## PROFILE\n\nYou have a completed vocational apprenticeship as a constructor as well as a further education as a technician (HF) or a technical degree (FH/ETH). In addition, you bring:\n\n- Enjoy the development of high-quality products and the joint design of solutions that optimally combine technology, design and functionality\n- A structured, solution-oriented and independent working method\n- Convincing and addressable communication style and a skillful hand in dealing with stakeholders\n- Very good German (C2) & English language skills (B2) in word and writing\n- Sound knowledge in the fields of plastics and sheet metal\n- Experience in methodical product development, benefiting from large series products\n- Good experience in 3D CAD, beneficial for CATIA 3D Experience\n\nIf you are also creative, open, persistent and enjoy the forwarding, exact work, then this is exactly the right function for you!",
+        "de": "## HAUPTAUFGABEN​\n\nAls Entwicklungsingenieur im Product Development Piping Systems entwickelst du hochwertige Produkte, die Innovation und Funktionalität verbinden. Dabei erwarten dich insbesondere folgende Aufgaben:\n\n- Entwicklung und Konstruktion von technisch und wirtschaftlich überzeugender Produktlösungen in interdisziplinären und internationalen Projektteams\n- Erstellung von fertigungsgerechten Konstruktionsunterlagen mit CATIA V6/3DExperience und SAP\n- Planung und Begleiten von Tests zur Validierung und Optimierung der Produktlösungen\n- Planen und leiten einer Vielzahl von Projekten von der Produktidee über die Umsetzung bis zur Markteinführung\n\nFür deinen Einstieg nehmen wir uns Zeit: Eine strukturierte Einarbeitung macht dich mit unserem Produktportfolio, unseren Entwicklungsprozessen sowie den eingesetzten Tools vertraut.\n\n## PROFIL\n\nDu verfügst über eine abgeschlossene Berufslehre als Konstrukteur sowie eine Weiterbildung als Techniker (HF) oder ein technisches Studium (FH/ETH). Darüber hinaus bringst du mit:\n\n- Freude an der Entwicklung hochwertiger Produkte und der gemeinsamen Gestaltung von Lösungen, die Technik, Design und Funktionalität optimal verbinden\n- Eine strukturierte, lösungsorientierte und selbstständige Arbeitsweise\n- Überzeugender und adressatengerechter Kommunikationsstil und ein geschicktes Händchen im Umgang mit Stakeholdern\n- Sehr gute Deutsch- (C2) & Englischsprachkenntnisse (B2) in Wort und Schrift\n- Fundierte Kenntnisse in den Bereichen Kunststoff und Blech\n- Erfahrung in der methodischen Produktentwicklung, von Vorteil von Gross-Serien-Produkten\n- Gute Erfahrung im 3D-CAD, von Vorteil CATIA 3D Experience\n\nWenn du zudem kreativ, offen sowie beharrlich bist und Freude am speditiven, exakten Arbeiten hast, dann ist dies genau die richtige Funktion für dich!",
+        "fr": "## PRINCIPAUX TÂCHES\n\nEn tant qu'ingénieur de développement dans le développement de produits Piping Systems, vous développerez des produits de haute qualité qui allient innovation et fonctionnalité. En particulier, les tâches suivantes vous attendent:\n\n- Développement et construction de solutions de produits techniquement et économiquement convaincantes dans des équipes de projets interdisciplinaires et internationales\n- Création de documents de conception spécifiques à la production avec CATIA V6/3DExpérience et SAP\n- Planification et essais d'accompagnement pour valider et optimiser les solutions de produits\n- Planifier et diriger un large éventail de projets, de l'idée de produit à la mise en œuvre au lancement du marché\n\nNous prenons le temps de vous lancer : une familiarisation structurée avec notre portefeuille de produits, nos processus de développement et les outils utilisés.\n\n## PROFIL\n\nVous avez un apprentissage professionnel complété en tant que constructeur ainsi qu'une formation complémentaire en tant que technicien (HF) ou un diplôme technique (FH/ETH). De plus, vous apportez :\n\n- Profitez du développement de produits de haute qualité et de la conception conjointe de solutions combinant au mieux technologie, design et fonctionnalité\n- Une méthode de travail structurée, orientée vers la solution et indépendante\n- Un style de communication convaincant et adressable et une main habile dans les rapports avec les parties prenantes\n- Très bonne maîtrise de l'allemand (C2) et de l'anglais (B2) en paroles et en écriture\n- Connaissances solides dans le domaine des plastiques et des tôles\n- Expérience dans le développement méthodique de produits, bénéficiant de produits de grande série\n- Bonne expérience en CAO 3D, bénéfique pour CATIA Expérience 3D\n\nSi vous êtes aussi créatif, ouvert, persistant et que vous appréciez le travail de transfert exact, alors c'est exactement la bonne fonction pour vous !"
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/2403/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-08T21:32:31.581Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "streetAddress": "Schachenstrasse 77",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2403/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
+        ],
+        "en": [
+          "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
+        ],
+        "fr": [
+          "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
+        ]
+      },
+      "salaryMin": 67000,
+      "salaryMax": 102000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 67000,
+          "maxValue": 102000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-04T21:32:31.581Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-03T21:38:30.559Z"
     },
     {
       "id": "geberit-2093",
@@ -1420,7 +1501,7 @@
       "url": "https://jobs.geberit.com/job-invite/2093/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.385Z",
+      "crawledAt": "2026-12-08T21:32:31.581Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1468,91 +1549,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.385Z",
+      "validThrough": "2027-01-07T21:32:31.581Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-03T12:35:44.488Z"
-    },
-    {
-      "id": "geberit-2403",
-      "slug": "sistemi-di-tubazione-a-90-100-geberit-rapperswil-jona",
-      "slugByLocale": {
-        "de": "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch",
-        "it": "sistemi-di-tubazione-a-90-100-geberit-rapperswil-jona",
-        "en": "development-engineer-product-development-piping-systems-a-90-100-geberit-rapperswil-jona",
-        "fr": "ingenieur-de-developpement-developpement-de-produits-piping-systems-a-90-100-geberit-rapperswil-jona"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Entwicklungsingenieur Product Development Piping Systems (a) 90-100%",
-      "titleByLocale": {
-        "it": "Sistemi di tubazione (a) 90-100 %",
-        "en": "Development Engineer Product Development Piping Systems (a) 90-100 %",
-        "de": "Entwicklungsingenieur Product Development Piping Systems (a) 90-100%",
-        "fr": "Ingénieur de développement Développement de produits Piping Systems (a) 90-100 %"
-      },
-      "description": "## HAUPTAUFGABEN​\n\nAls Entwicklungsingenieur im Product Development Piping Systems entwickelst du hochwertige Produkte, die Innovation und Funktionalität verbinden. Dabei erwarten dich insbesondere folgende Aufgaben:\n\n- Entwicklung und Konstruktion von technisch und wirtschaftlich überzeugender Produktlösungen in interdisziplinären und internationalen Projektteams\n- Erstellung von fertigungsgerechten Konstruktionsunterlagen mit CATIA V6/3DExperience und SAP\n- Planung und Begleiten von Tests zur Validierung und Optimierung der Produktlösungen\n- Planen und leiten einer Vielzahl von Projekten von der Produktidee über die Umsetzung bis zur Markteinführung\n\nFür deinen Einstieg nehmen wir uns Zeit: Eine strukturierte Einarbeitung macht dich mit unserem Produktportfolio, unseren Entwicklungsprozessen sowie den eingesetzten Tools vertraut.\n\n## PROFIL\n\nDu verfügst über eine abgeschlossene Berufslehre als Konstrukteur sowie eine Weiterbildung als Techniker (HF) oder ein technisches Studium (FH/ETH). Darüber hinaus bringst du mit:\n\n- Freude an der Entwicklung hochwertiger Produkte und der gemeinsamen Gestaltung von Lösungen, die Technik, Design und Funktionalität optimal verbinden\n- Eine strukturierte, lösungsorientierte und selbstständige Arbeitsweise\n- Überzeugender und adressatengerechter Kommunikationsstil und ein geschicktes Händchen im Umgang mit Stakeholdern\n- Sehr gute Deutsch- (C2) & Englischsprachkenntnisse (B2) in Wort und Schrift\n- Fundierte Kenntnisse in den Bereichen Kunststoff und Blech\n- Erfahrung in der methodischen Produktentwicklung, von Vorteil von Gross-Serien-Produkten\n- Gute Erfahrung im 3D-CAD, von Vorteil CATIA 3D Experience\n\nWenn du zudem kreativ, offen sowie beharrlich bist und Freude am speditiven, exakten Arbeiten hast, dann ist dies genau die richtige Funktion für dich!",
-      "descriptionByLocale": {
-        "it": "## TASK PRINCIPALI\n\nCome ingegnere di sviluppo nei sistemi di tubazioni di sviluppo del prodotto, svilupperai prodotti di alta qualità che combinano innovazione e funzionalità. In particolare, vi attendono i seguenti compiti:\n\n- Sviluppo e costruzione di soluzioni tecniche ed economicamente convincenti nei team di progetto interdisciplinari e internazionali\n- Creazione di documenti di progettazione specifici per la produzione con CATIA V6/3DExperience e SAP\n- Prove di pianificazione e accompagnamento per convalidare e ottimizzare le soluzioni di prodotto\n- Pianificare e condurre una vasta gamma di progetti dall'idea di prodotto all'implementazione al lancio di mercato\n\nCi prendiamo il tempo per iniziare: una familiarizzazione strutturata con il nostro portafoglio prodotti, i nostri processi di sviluppo e gli strumenti utilizzati.\n\n## PROFESSIONALE\n\nHai un apprendistato professionale completato come costruttore e un'ulteriore formazione come tecnico (HF) o una laurea tecnica (FH/ETH). Inoltre, si porta:\n\n- Godetevi lo sviluppo di prodotti di alta qualità e la progettazione congiunta di soluzioni che combinano in modo ottimale tecnologia, design e funzionalità\n- Un metodo di lavoro strutturato, orientato alla soluzione e indipendente\n- Convincere e affrontare lo stile di comunicazione e una mano abile nel trattare con gli stakeholder\n- Molto buono tedesco (C2) e inglese competenze linguistiche (B2) in parola e scrittura\n- Conoscenza del suono nei campi della plastica e della lamiera\n- Esperienza nello sviluppo dei prodotti metodici, beneficiando di prodotti di serie\n- Buona esperienza in CAD 3D, utile per CATIA 3D Experience\n\nSe sei anche creativo, aperto, persistente e goditi l'avanzamento, il lavoro esatto, allora questa è esattamente la funzione giusta per te!",
-        "en": "## MAIN TASKS\n\nAs a development engineer in Product Development Piping Systems, you will develop high-quality products that combine innovation and functionality. In particular, the following tasks await you:\n\n- Development and construction of technically and economically convincing product solutions in interdisciplinary and international project teams\n- Creation of production-specific design documents with CATIA V6/3DExperience and SAP\n- Planning and accompanying tests to validate and optimize product solutions\n- Plan and lead a wide range of projects from product idea to implementation to market launch\n\nWe take the time to get you started: a structured familiarization with our product portfolio, our development processes and the tools used.\n\n## PROFILE\n\nYou have a completed vocational apprenticeship as a constructor as well as a further education as a technician (HF) or a technical degree (FH/ETH). In addition, you bring:\n\n- Enjoy the development of high-quality products and the joint design of solutions that optimally combine technology, design and functionality\n- A structured, solution-oriented and independent working method\n- Convincing and addressable communication style and a skillful hand in dealing with stakeholders\n- Very good German (C2) & English language skills (B2) in word and writing\n- Sound knowledge in the fields of plastics and sheet metal\n- Experience in methodical product development, benefiting from large series products\n- Good experience in 3D CAD, beneficial for CATIA 3D Experience\n\nIf you are also creative, open, persistent and enjoy the forwarding, exact work, then this is exactly the right function for you!",
-        "de": "## HAUPTAUFGABEN​\n\nAls Entwicklungsingenieur im Product Development Piping Systems entwickelst du hochwertige Produkte, die Innovation und Funktionalität verbinden. Dabei erwarten dich insbesondere folgende Aufgaben:\n\n- Entwicklung und Konstruktion von technisch und wirtschaftlich überzeugender Produktlösungen in interdisziplinären und internationalen Projektteams\n- Erstellung von fertigungsgerechten Konstruktionsunterlagen mit CATIA V6/3DExperience und SAP\n- Planung und Begleiten von Tests zur Validierung und Optimierung der Produktlösungen\n- Planen und leiten einer Vielzahl von Projekten von der Produktidee über die Umsetzung bis zur Markteinführung\n\nFür deinen Einstieg nehmen wir uns Zeit: Eine strukturierte Einarbeitung macht dich mit unserem Produktportfolio, unseren Entwicklungsprozessen sowie den eingesetzten Tools vertraut.\n\n## PROFIL\n\nDu verfügst über eine abgeschlossene Berufslehre als Konstrukteur sowie eine Weiterbildung als Techniker (HF) oder ein technisches Studium (FH/ETH). Darüber hinaus bringst du mit:\n\n- Freude an der Entwicklung hochwertiger Produkte und der gemeinsamen Gestaltung von Lösungen, die Technik, Design und Funktionalität optimal verbinden\n- Eine strukturierte, lösungsorientierte und selbstständige Arbeitsweise\n- Überzeugender und adressatengerechter Kommunikationsstil und ein geschicktes Händchen im Umgang mit Stakeholdern\n- Sehr gute Deutsch- (C2) & Englischsprachkenntnisse (B2) in Wort und Schrift\n- Fundierte Kenntnisse in den Bereichen Kunststoff und Blech\n- Erfahrung in der methodischen Produktentwicklung, von Vorteil von Gross-Serien-Produkten\n- Gute Erfahrung im 3D-CAD, von Vorteil CATIA 3D Experience\n\nWenn du zudem kreativ, offen sowie beharrlich bist und Freude am speditiven, exakten Arbeiten hast, dann ist dies genau die richtige Funktion für dich!",
-        "fr": "## PRINCIPAUX TÂCHES\n\nEn tant qu'ingénieur de développement dans le développement de produits Piping Systems, vous développerez des produits de haute qualité qui allient innovation et fonctionnalité. En particulier, les tâches suivantes vous attendent:\n\n- Développement et construction de solutions de produits techniquement et économiquement convaincantes dans des équipes de projets interdisciplinaires et internationales\n- Création de documents de conception spécifiques à la production avec CATIA V6/3DExpérience et SAP\n- Planification et essais d'accompagnement pour valider et optimiser les solutions de produits\n- Planifier et diriger un large éventail de projets, de l'idée de produit à la mise en œuvre au lancement du marché\n\nNous prenons le temps de vous lancer : une familiarisation structurée avec notre portefeuille de produits, nos processus de développement et les outils utilisés.\n\n## PROFIL\n\nVous avez un apprentissage professionnel complété en tant que constructeur ainsi qu'une formation complémentaire en tant que technicien (HF) ou un diplôme technique (FH/ETH). De plus, vous apportez :\n\n- Profitez du développement de produits de haute qualité et de la conception conjointe de solutions combinant au mieux technologie, design et fonctionnalité\n- Une méthode de travail structurée, orientée vers la solution et indépendante\n- Un style de communication convaincant et adressable et une main habile dans les rapports avec les parties prenantes\n- Très bonne maîtrise de l'allemand (C2) et de l'anglais (B2) en paroles et en écriture\n- Connaissances solides dans le domaine des plastiques et des tôles\n- Expérience dans le développement méthodique de produits, bénéficiant de produits de grande série\n- Bonne expérience en CAO 3D, bénéfique pour CATIA Expérience 3D\n\nSi vous êtes aussi créatif, ouvert, persistant et que vous appréciez le travail de transfert exact, alors c'est exactement la bonne fonction pour vous !"
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/2403/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.383Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "streetAddress": "Schachenstrasse 77",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/2403/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
-        ],
-        "en": [
-          "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
-        ],
-        "fr": [
-          "entwicklungsingenieur-product-development-piping-systems-a-90-100-geberit-ch"
-        ]
-      },
-      "salaryMin": 67000,
-      "salaryMax": 102000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:42:41.383Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-03T21:38:30.559Z"
     },
     {
       "id": "geberit-2407",
@@ -1585,7 +1584,7 @@
       "url": "https://jobs.geberit.com/job-invite/2407/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.382Z",
+      "crawledAt": "2026-12-08T21:32:31.580Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1632,9 +1631,88 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.382Z",
+      "validThrough": "2027-01-07T21:32:31.580Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-08-03T12:35:44.492Z"
+    },
+    {
+      "id": "geberit-2406",
+      "slug": "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
+      "slugByLocale": {
+        "it": "responsabile-enterprise-architecture-m-w-d-geberit-rapperswil-jona",
+        "en": "head-of-enterprise-architecture-m-w-d-geberit-ch",
+        "de": "head-of-enterprise-architecture-m-w-d-geberit-ch",
+        "fr": "responsable-enterprise-architecture-m-w-d-geberit-rapperswil-jona"
+      },
+      "company": "Geberit",
+      "companyKey": "geberit",
+      "companyDomain": "geberit.com",
+      "title": "Head of Enterprise Architecture (m/w/d)",
+      "titleByLocale": {
+        "it": "Responsabile Enterprise Architecture (m/w/d)",
+        "en": "Head of Enterprise Architecture (m/f/d)",
+        "de": "Head of Enterprise Architecture (m/w/d)",
+        "fr": "Responsable Enterprise Architecture (m/w/d)"
+      },
+      "description": "## ZIEL DER POSITION\n\nAls Head of Enterprise Architecture gestaltest du die technologische Ausrichtung der Geberit Gruppe und stellst sicher, dass Technologieentscheidungen unternehmensweit konsistent, skalierbar und nach klaren Architektur- und Governance-Prinzipien getroffen werden.\n\n## HAUPTAUFGABEN​\n\n- Verantwortung für die Enterprise Architecture und Zielarchitektur der Geberit Gruppe\n- Definition von Architekturstandards, Richtlinien und Governance-Modellen\n- Entwicklung und Umsetzung der Architektur-Roadmap\n- Leitung der EAM Community und Steuerung architekturübergreifender Zusammenarbeit\n- Beratung und Unterstützung strategischer Technologie- und Investitionsentscheidungen\n- Reduzierung von Komplexität und technischem Aufwand durch Standardisierung und Harmonisierung\n- Sparringspartner für Management, Fachbereiche und IT-Führungskräfte bei Transformations- und Innovationsprojekten\n\n## PROFIL\n\n- Mehrjährige Berufserfahrung im Bereich Enterprise Architecture, idealerweise mit Führungsverantwortung\n- Fundiertes Verständnis von Geschäftsprozessen sowie Applikations-, Cloud- und Unternehmensarchitekturen\n- Erfahrung mit Architektur-Frameworks, Governance-Modellen, Capability Maps und Technologie-Roadmaps Fähigkeit, komplexe Anforderungen in pragmatische, skalierbare und nachhaltige Architekturentscheidungen zu übersetzen\n- Ausgeprägte Kommunikations- und Stakeholder-Management-Kompetenz auf Senior-Management-Level\n- Erfahrung in internationalen Unternehmensstrukturen sowie in der bereichsübergreifenden Zusammenarbeit\n- Strategisches Denken gepaart mit einem hohen Maß an Umsetzungs- und Lösungsorientierung\n- Sehr gute Englischkenntnisse in Wort und Schrift; Deutschkenntnisse sind von Vorteil",
+      "descriptionByLocale": {
+        "it": "## OBIETTIVO DI POSIZIONE\n\nIn qualità di Head of Enterprise Architecture, si forma la direzione tecnologica del Gruppo Geberit e si assicura che le decisioni tecnologiche siano prese in modo coerente, scalabile e conforme ai principi di chiara architettura e governance.\n\n## TASK PRINCIPALI\n\n- Responsabilità per l'Architettura Enterprise e l'Architettura Target del Gruppo Geberit\n- Definizione degli standard di architettura, delle politiche e dei modelli di governance\n- Sviluppo e realizzazione della roadmap architettonica\n- Leadership della comunità EAM e gestione della cooperazione transfrontaliera\n- Consulenza e sostegno delle decisioni strategiche in materia di tecnologia e di investimento\n- Ridurre la complessità e lo sforzo tecnico attraverso la standardizzazione e l'armonizzazione\n- Partner di Sparring per la gestione, i dipartimenti e i leader IT in progetti di trasformazione e innovazione\n\n## PROFESSIONALE\n\n- Diversi anni di esperienza professionale nel campo di Enterprise Architecture, idealmente con la responsabilità di leadership\n- Comprensione approfondita dei processi aziendali e delle architetture applicative, cloud e enterprise\n- Esperienza con framework di architettura, modelli di governance, mappe di capacità e roadmap tecnologiche per tradurre requisiti complessi in decisioni di architettura pragmatiche, scalabili e sostenibili\n- Forte competenza di comunicazione e gestione degli stakeholder a livello di senior management\n- Esperienza nelle strutture aziendali internazionali e nella cooperazione trasversale\n- pensiero strategico accoppiato con un alto grado di implementazione e orientamento della soluzione\n- Molto buone abilità inglesi nella parola e nella scrittura; La conoscenza del tedesco è un vantaggio",
+        "en": "## POSITION OBJECTIVE\n\nAs Head of Enterprise Architecture, you shape the technological direction of the Geberit Group and ensure that technology decisions are made consistently, scalable and in accordance with clear architecture and governance principles.\n\n## MAIN TASKS\n\n- Responsibility for the Enterprise Architecture and Target Architecture of the Geberit Group\n- Definition of architecture standards, policies and governance models\n- Development and implementation of the architectural roadmap\n- Leadership of the EAM community and management of cross-architecture cooperation\n- Advising and supporting strategic technology and investment decisions\n- Reducing complexity and technical effort through standardisation and harmonisation\n- Sparring partner for management, departments and IT leaders in transformation and innovation projects\n\n## PROFILE\n\n- Several years of professional experience in the field of Enterprise Architecture, ideally with leadership responsibility\n- In-depth understanding of business processes as well as application, cloud and enterprise architectures\n- Experience with architecture frameworks, governance models, capability maps and technology roadmaps to translate complex requirements into pragmatic, scalable and sustainable architecture decisions\n- Strong communication and stakeholder management competence at senior management level\n- Experience in international corporate structures as well as in cross-divisional cooperation\n- Strategic thinking coupled with a high degree of implementation and solution orientation\n- Very good English skills in word and writing; Knowledge of German is an advantage",
+        "de": "## ZIEL DER POSITION\n\nAls Head of Enterprise Architecture gestaltest du die technologische Ausrichtung der Geberit Gruppe und stellst sicher, dass Technologieentscheidungen unternehmensweit konsistent, skalierbar und nach klaren Architektur- und Governance-Prinzipien getroffen werden.\n\n## HAUPTAUFGABEN​\n\n- Verantwortung für die Enterprise Architecture und Zielarchitektur der Geberit Gruppe\n- Definition von Architekturstandards, Richtlinien und Governance-Modellen\n- Entwicklung und Umsetzung der Architektur-Roadmap\n- Leitung der EAM Community und Steuerung architekturübergreifender Zusammenarbeit\n- Beratung und Unterstützung strategischer Technologie- und Investitionsentscheidungen\n- Reduzierung von Komplexität und technischem Aufwand durch Standardisierung und Harmonisierung\n- Sparringspartner für Management, Fachbereiche und IT-Führungskräfte bei Transformations- und Innovationsprojekten\n\n## PROFIL\n\n- Mehrjährige Berufserfahrung im Bereich Enterprise Architecture, idealerweise mit Führungsverantwortung\n- Fundiertes Verständnis von Geschäftsprozessen sowie Applikations-, Cloud- und Unternehmensarchitekturen\n- Erfahrung mit Architektur-Frameworks, Governance-Modellen, Capability Maps und Technologie-Roadmaps Fähigkeit, komplexe Anforderungen in pragmatische, skalierbare und nachhaltige Architekturentscheidungen zu übersetzen\n- Ausgeprägte Kommunikations- und Stakeholder-Management-Kompetenz auf Senior-Management-Level\n- Erfahrung in internationalen Unternehmensstrukturen sowie in der bereichsübergreifenden Zusammenarbeit\n- Strategisches Denken gepaart mit einem hohen Maß an Umsetzungs- und Lösungsorientierung\n- Sehr gute Englischkenntnisse in Wort und Schrift; Deutschkenntnisse sind von Vorteil",
+        "fr": "## POSITION OBJECTIF\n\nEn tant que responsable de l'architecture d'entreprise, vous façonnez la direction technologique du Groupe Geberit et vous assurez que les décisions technologiques sont prises de façon cohérente, évolutive et conformément aux principes d'architecture et de gouvernance clairs.\n\n## PRINCIPAUX TÂCHES\n\n- Responsabilité de l'architecture d'entreprise et de l'architecture cible du groupe Geberit\n- Définition des normes d'architecture, des politiques et des modèles de gouvernance\n- Élaboration et mise en œuvre de la feuille de route architecturale\n- Leadership de la communauté EAM et gestion de la coopération intersectorielle\n- Conseiller et appuyer les décisions stratégiques en matière de technologie et d'investissement\n- Réduire la complexité et l'effort technique par la normalisation et l'harmonisation\n- Partenaire de partenariat pour la gestion, les ministères et les chefs de file en TI dans les projets de transformation et d'innovation\n\n## PROFIL\n\n- Plusieurs années d'expérience professionnelle dans le domaine de l'architecture d'entreprise, idéalement avec responsabilité de leadership\n- Compréhension approfondie des processus opérationnels ainsi que des architectures d'application, de cloud et d'entreprise\n- Expérience des cadres d'architecture, des modèles de gouvernance, des cartes des capacités et des feuilles de route technologiques pour traduire les exigences complexes en décisions d'architecture pragmatiques, évolutives et durables\n- Forte compétence en matière de communication et de gestion des parties prenantes au niveau de la haute direction\n- Expérience des structures d'entreprise internationales ainsi que de la coopération interdivisions\n- Pensée stratégique associée à un degré élevé de mise en œuvre et d'orientation de la solution\n- Très bonnes compétences en anglais en paroles et en écriture; La connaissance de l'allemand est un avantage"
+      },
+      "location": "Rapperswil-Jona",
+      "canton": "SG",
+      "url": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
+      "source": "Geberit Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-08T21:32:31.579Z",
+      "addressLocality": "Rapperswil-Jona",
+      "postalCode": "8640",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Altro",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Industrial / Sanitary technology (manufacturing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-07T21:42:41.378Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-of-enterprise-architecture-m-w-d-geberit-ch"
+        ],
+        "fr": [
+          "head-of-enterprise-architecture-m-w-d-geberit-ch"
+        ]
+      },
+      "previousSlugs": [
+        "head-of-enterprise-architecture-m-w-d-geberit-ch"
+      ],
+      "salaryMin": 79000,
+      "salaryMax": 120000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 120000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Rapperswil-Jona",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-08T21:32:31.579Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "geberit-2201",
@@ -1667,7 +1745,7 @@
       "url": "https://jobs.geberit.com/job-invite/2201/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.379Z",
+      "crawledAt": "2026-12-08T21:32:31.579Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1708,80 +1786,10 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:42:41.379Z",
+      "validThrough": "2027-01-07T21:32:31.579Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-08T13:53:23.828Z"
-    },
-    {
-      "id": "geberit-2406",
-      "slug": "head-of-enterprise-architecture-m-w-d-geberit-ch",
-      "slugByLocale": {
-        "de": "head-of-enterprise-architecture-m-w-d-geberit-ch",
-        "it": "head-of-enterprise-architecture-m-w-d-geberit-ch",
-        "en": "head-of-enterprise-architecture-m-w-d-geberit-ch",
-        "fr": "head-of-enterprise-architecture-m-w-d-geberit-ch"
-      },
-      "company": "Geberit",
-      "companyKey": "geberit",
-      "companyDomain": "geberit.com",
-      "title": "Head of Enterprise Architecture (m/w/d)",
-      "titleByLocale": {
-        "de": "Head of Enterprise Architecture (m/w/d)",
-        "it": "Responsabile Enterprise Architecture (m/w/d)",
-        "en": "Head of Enterprise Architecture (m/f/d)",
-        "fr": "Responsable Enterprise Architecture (m/w/d)"
-      },
-      "description": "## ZIEL DER POSITION\n\nAls Head of Enterprise Architecture gestaltest du die technologische Ausrichtung der Geberit Gruppe und stellst sicher, dass Technologieentscheidungen unternehmensweit konsistent, skalierbar und nach klaren Architektur- und Governance-Prinzipien getroffen werden.\n\n## HAUPTAUFGABEN​\n\n- Verantwortung für die Enterprise Architecture und Zielarchitektur der Geberit Gruppe\n- Definition von Architekturstandards, Richtlinien und Governance-Modellen\n- Entwicklung und Umsetzung der Architektur-Roadmap\n- Leitung der EAM Community und Steuerung architekturübergreifender Zusammenarbeit\n- Beratung und Unterstützung strategischer Technologie- und Investitionsentscheidungen\n- Reduzierung von Komplexität und technischem Aufwand durch Standardisierung und Harmonisierung\n- Sparringspartner für Management, Fachbereiche und IT-Führungskräfte bei Transformations- und Innovationsprojekten\n\n## PROFIL\n\n- Mehrjährige Berufserfahrung im Bereich Enterprise Architecture, idealerweise mit Führungsverantwortung\n- Fundiertes Verständnis von Geschäftsprozessen sowie Applikations-, Cloud- und Unternehmensarchitekturen\n- Erfahrung mit Architektur-Frameworks, Governance-Modellen, Capability Maps und Technologie-Roadmaps Fähigkeit, komplexe Anforderungen in pragmatische, skalierbare und nachhaltige Architekturentscheidungen zu übersetzen\n- Ausgeprägte Kommunikations- und Stakeholder-Management-Kompetenz auf Senior-Management-Level\n- Erfahrung in internationalen Unternehmensstrukturen sowie in der bereichsübergreifenden Zusammenarbeit\n- Strategisches Denken gepaart mit einem hohen Maß an Umsetzungs- und Lösungsorientierung\n- Sehr gute Englischkenntnisse in Wort und Schrift; Deutschkenntnisse sind von Vorteil",
-      "descriptionByLocale": {
-        "de": "## ZIEL DER POSITION\n\nAls Head of Enterprise Architecture gestaltest du die technologische Ausrichtung der Geberit Gruppe und stellst sicher, dass Technologieentscheidungen unternehmensweit konsistent, skalierbar und nach klaren Architektur- und Governance-Prinzipien getroffen werden.\n\n## HAUPTAUFGABEN​\n\n- Verantwortung für die Enterprise Architecture und Zielarchitektur der Geberit Gruppe\n- Definition von Architekturstandards, Richtlinien und Governance-Modellen\n- Entwicklung und Umsetzung der Architektur-Roadmap\n- Leitung der EAM Community und Steuerung architekturübergreifender Zusammenarbeit\n- Beratung und Unterstützung strategischer Technologie- und Investitionsentscheidungen\n- Reduzierung von Komplexität und technischem Aufwand durch Standardisierung und Harmonisierung\n- Sparringspartner für Management, Fachbereiche und IT-Führungskräfte bei Transformations- und Innovationsprojekten\n\n## PROFIL\n\n- Mehrjährige Berufserfahrung im Bereich Enterprise Architecture, idealerweise mit Führungsverantwortung\n- Fundiertes Verständnis von Geschäftsprozessen sowie Applikations-, Cloud- und Unternehmensarchitekturen\n- Erfahrung mit Architektur-Frameworks, Governance-Modellen, Capability Maps und Technologie-Roadmaps Fähigkeit, komplexe Anforderungen in pragmatische, skalierbare und nachhaltige Architekturentscheidungen zu übersetzen\n- Ausgeprägte Kommunikations- und Stakeholder-Management-Kompetenz auf Senior-Management-Level\n- Erfahrung in internationalen Unternehmensstrukturen sowie in der bereichsübergreifenden Zusammenarbeit\n- Strategisches Denken gepaart mit einem hohen Maß an Umsetzungs- und Lösungsorientierung\n- Sehr gute Englischkenntnisse in Wort und Schrift; Deutschkenntnisse sind von Vorteil",
-        "it": "## OBIETTIVO DI POSIZIONE\n\nIn qualità di Head of Enterprise Architecture, si forma la direzione tecnologica del Gruppo Geberit e si assicura che le decisioni tecnologiche siano prese in modo coerente, scalabile e conforme ai principi di chiara architettura e governance.\n\n## TASK PRINCIPALI\n\n- Responsabilità per l'Architettura Enterprise e l'Architettura Target del Gruppo Geberit\n- Definizione degli standard di architettura, delle politiche e dei modelli di governance\n- Sviluppo e realizzazione della roadmap architettonica\n- Leadership della comunità EAM e gestione della cooperazione transfrontaliera\n- Consulenza e sostegno delle decisioni strategiche in materia di tecnologia e di investimento\n- Ridurre la complessità e lo sforzo tecnico attraverso la standardizzazione e l'armonizzazione\n- Partner di Sparring per la gestione, i dipartimenti e i leader IT in progetti di trasformazione e innovazione\n\n## PROFESSIONALE\n\n- Diversi anni di esperienza professionale nel campo di Enterprise Architecture, idealmente con la responsabilità di leadership\n- Comprensione approfondita dei processi aziendali e delle architetture applicative, cloud e enterprise\n- Esperienza con framework di architettura, modelli di governance, mappe di capacità e roadmap tecnologiche per tradurre requisiti complessi in decisioni di architettura pragmatiche, scalabili e sostenibili\n- Forte competenza di comunicazione e gestione degli stakeholder a livello di senior management\n- Esperienza nelle strutture aziendali internazionali e nella cooperazione trasversale\n- pensiero strategico accoppiato con un alto grado di implementazione e orientamento della soluzione\n- Molto buone abilità inglesi nella parola e nella scrittura; La conoscenza del tedesco è un vantaggio",
-        "en": "## POSITION OBJECTIVE\n\nAs Head of Enterprise Architecture, you shape the technological direction of the Geberit Group and ensure that technology decisions are made consistently, scalable and in accordance with clear architecture and governance principles.\n\n## MAIN TASKS\n\n- Responsibility for the Enterprise Architecture and Target Architecture of the Geberit Group\n- Definition of architecture standards, policies and governance models\n- Development and implementation of the architectural roadmap\n- Leadership of the EAM community and management of cross-architecture cooperation\n- Advising and supporting strategic technology and investment decisions\n- Reducing complexity and technical effort through standardisation and harmonisation\n- Sparring partner for management, departments and IT leaders in transformation and innovation projects\n\n## PROFILE\n\n- Several years of professional experience in the field of Enterprise Architecture, ideally with leadership responsibility\n- In-depth understanding of business processes as well as application, cloud and enterprise architectures\n- Experience with architecture frameworks, governance models, capability maps and technology roadmaps to translate complex requirements into pragmatic, scalable and sustainable architecture decisions\n- Strong communication and stakeholder management competence at senior management level\n- Experience in international corporate structures as well as in cross-divisional cooperation\n- Strategic thinking coupled with a high degree of implementation and solution orientation\n- Very good English skills in word and writing; Knowledge of German is an advantage",
-        "fr": "## POSITION OBJECTIF\n\nEn tant que responsable de l'architecture d'entreprise, vous façonnez la direction technologique du Groupe Geberit et vous assurez que les décisions technologiques sont prises de façon cohérente, évolutive et conformément aux principes d'architecture et de gouvernance clairs.\n\n## PRINCIPAUX TÂCHES\n\n- Responsabilité de l'architecture d'entreprise et de l'architecture cible du groupe Geberit\n- Définition des normes d'architecture, des politiques et des modèles de gouvernance\n- Élaboration et mise en œuvre de la feuille de route architecturale\n- Leadership de la communauté EAM et gestion de la coopération intersectorielle\n- Conseiller et appuyer les décisions stratégiques en matière de technologie et d'investissement\n- Réduire la complexité et l'effort technique par la normalisation et l'harmonisation\n- Partenaire de partenariat pour la gestion, les ministères et les chefs de file en TI dans les projets de transformation et d'innovation\n\n## PROFIL\n\n- Plusieurs années d'expérience professionnelle dans le domaine de l'architecture d'entreprise, idéalement avec responsabilité de leadership\n- Compréhension approfondie des processus opérationnels ainsi que des architectures d'application, de cloud et d'entreprise\n- Expérience des cadres d'architecture, des modèles de gouvernance, des cartes des capacités et des feuilles de route technologiques pour traduire les exigences complexes en décisions d'architecture pragmatiques, évolutives et durables\n- Forte compétence en matière de communication et de gestion des parties prenantes au niveau de la haute direction\n- Expérience des structures d'entreprise internationales ainsi que de la coopération interdivisions\n- Pensée stratégique associée à un degré élevé de mise en œuvre et d'orientation de la solution\n- Très bonnes compétences en anglais en paroles et en écriture; La connaissance de l'allemand est un avantage"
-      },
-      "location": "Rapperswil-Jona",
-      "canton": "SG",
-      "url": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
-      "source": "Geberit Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.378Z",
-      "addressLocality": "Rapperswil-Jona",
-      "postalCode": "8640",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Industrial / Sanitary technology (manufacturing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.geberit.com/job-invite/2406/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 79000,
-      "salaryMax": 120000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Rapperswil-Jona",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:42:41.378Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:42:41.378Z"
     },
     {
       "id": "geberit-2404",
@@ -1814,7 +1822,7 @@
       "url": "https://jobs.geberit.com/job-invite/2404/?locale=de_DE",
       "source": "Geberit Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-07T21:42:41.374Z",
+      "crawledAt": "2026-12-08T21:32:31.576Z",
       "addressLocality": "Rapperswil-Jona",
       "postalCode": "8640",
       "streetAddress": "Schachenstrasse 77",
@@ -1862,7 +1870,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:42:41.374Z",
+      "validThrough": "2027-03-04T21:32:31.576Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-03T21:38:30.554Z"
     }
