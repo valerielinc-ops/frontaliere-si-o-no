@@ -1,8 +1,8 @@
 {
   "_source": "https://pharmageneve.swiss/pharmacie-de-garde/",
   "_sourceKey": "pharmageneve-garde-2026",
-  "_fetchedAt": "2026-12-08T09:18:39.562Z",
-  "_attemptedAt": "2026-12-08T09:18:39.562Z",
+  "_fetchedAt": "2026-12-08T12:13:22.778Z",
+  "_attemptedAt": "2026-12-08T12:13:22.778Z",
   "_timezone": "Europe/Zurich",
   "_scope": {
     "country": "CH",
@@ -30,7 +30,7 @@
     "version": 1,
     "timezone": "Europe/Zurich",
     "state": "fresh",
-    "evaluatedAt": "2026-12-08T09:18:39.562Z",
+    "evaluatedAt": "2026-12-08T12:13:22.778Z",
     "scope": {
       "country": "CH",
       "canton": "GE"
@@ -50,15 +50,15 @@
     "snapshots": {
       "duties": {
         "path": "data/pharmacy-duties-geneva.json",
-        "sha256": "02e1e328fe2fae6eb0276a87f3d34a8dbd2de7dcee3dbbdc3a322a99277c4107",
-        "fetchedAt": "2026-12-08T09:18:39.562Z"
+        "sha256": "3a9409d5a0659a71286be6012a5c018770144b801d691c0bc3812d52a0952948",
+        "fetchedAt": "2026-12-08T12:13:22.778Z"
       },
       "status": {
         "path": "data/pharmacy-duties-geneva-status.json",
-        "sha256": "f73c1484e19d97e38b54793393ccf36f286656213638c50da5ee071fd5f5abda",
-        "fetchedAt": "2026-12-08T09:18:39.562Z"
+        "sha256": "72676a9b255589b0b5fab399430f5154e1be546a6872f036502790e7486f623a",
+        "fetchedAt": "2026-12-08T12:13:22.778Z"
       }
     },
-    "releaseId": "pharmacy-geneva-v1-73c2deb38deafe88f98f61b3a84d15ad57ff9641537236883d8de9bf44032e81"
+    "releaseId": "pharmacy-geneva-v1-9f14f4e19060962866f0ed4964d0dfccb0520f81e2804e8c7281cf4d896d056a"
   }
 }
