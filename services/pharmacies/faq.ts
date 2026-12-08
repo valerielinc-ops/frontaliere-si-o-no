@@ -92,7 +92,8 @@ function compactPublishedHours(pharmacy: Pharmacy, locale: Locale): string {
   for (const [day, values] of orderedDays) {
     const dayIndex = WEEKDAY_ORDER.indexOf(day);
     const known = dayIndex >= 0;
-    const key = known ? JSON.stringify(values) : `unknown:${day}`;
+    const groupingValues = known ? [...values].sort() : values;
+    const key = known ? JSON.stringify(groupingValues) : `unknown:${day}`;
     const group = grouped.get(key);
     if (group) group.days.push(day);
     else grouped.set(key, { days: [day], values, known });
