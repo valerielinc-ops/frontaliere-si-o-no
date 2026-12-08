@@ -1,26 +1,27 @@
 {
   "key": "artificialy",
   "label": "Artificialy",
-  "generatedAt": "2026-12-07T21:54:48.532Z",
+  "generatedAt": "2026-12-08T21:54:02.114Z",
   "total": 5,
   "discovered": 5,
   "parsed": 5,
   "written": 5,
   "lastFetchOutcome": "ok",
   "abortKind": null,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 13822,
-  "avgDurationMs": 13822,
+  "durationMs": 44796,
+  "avgDurationMs": 44796,
   "durationHistory": [
-    13822
+    44796
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "title": "Marketing Specialist",
-      "slug": "marketing-specialist-artificialy-lugano",
+      "slug": "marketing-specialista-artificialy-lugano",
       "url": "https://www.linkedin.com/jobs/view/4465201692/",
       "applyUrl": "https://www.linkedin.com/jobs/view/4465201692/",
       "company": "Artificialy",
@@ -39,17 +40,16 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-06T21:54:34.938Z",
+      "validThrough": "2027-01-07T21:53:45.885Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-00baff19b90e",
-      "needsRetranslation": true,
       "salaryMin": 59000,
       "salaryMax": 90500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-07T21:54:34.938Z",
+      "crawledAt": "2026-12-08T21:53:45.885Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -69,16 +69,15 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-03T21:27:04.553Z",
-      "_qualityScore": 87,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -102,7 +101,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-06T21:54:34.938Z",
+      "validThrough": "2027-01-07T21:53:45.885Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-cc62dec90064",
@@ -111,7 +110,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-07T21:54:34.938Z",
+      "crawledAt": "2026-12-08T21:53:45.885Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -161,7 +160,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-06T21:54:34.938Z",
+      "validThrough": "2027-01-07T21:53:45.885Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-51234b30de5f",
@@ -170,7 +169,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-07T21:54:34.938Z",
+      "crawledAt": "2026-12-08T21:53:45.885Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -220,7 +219,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-06T21:54:34.938Z",
+      "validThrough": "2027-01-07T21:53:45.885Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-70f1806e6f9a",
@@ -229,7 +228,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-07T21:54:34.938Z",
+      "crawledAt": "2026-12-08T21:53:45.885Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Via Ferruccio Pelli 13",
       "streetAddressSource": "zefix-registry",
@@ -279,7 +278,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-06T21:54:34.938Z",
+      "validThrough": "2027-01-07T21:53:45.885Z",
       "employmentType": "full-time",
       "contractType": "full-time",
       "id": "artificialy-14f53746272f",
@@ -288,7 +287,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6900",
-      "crawledAt": "2026-12-07T21:54:34.938Z",
+      "crawledAt": "2026-12-08T21:53:45.885Z",
       "crawledAtSource": "slice-writer",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -317,5 +316,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }
