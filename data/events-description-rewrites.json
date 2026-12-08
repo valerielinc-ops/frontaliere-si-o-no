@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "rejectionMemorySchemaVersion": 1,
-  "generatedAt": "2026-12-08T22:29:25.224Z",
+  "generatedAt": "2026-12-08T23:27:48.512Z",
   "model": "gpt-6-luna",
   "promptVersion": "event-description-rewrite-v3",
   "policyVersion": "event-description-policy-v3",
@@ -77426,6 +77426,20 @@
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-10-08T07:14:33.871Z"
     },
+    "guidle:AUswjqN::4a0f0dc6230e23b50cc0595e2cc8b8c626682bdcd2c18d98f0c128e52f5770a9": {
+      "id": "guidle:AUswjqN",
+      "sourceDescriptionHash": "4a0f0dc6230e23b50cc0595e2cc8b8c626682bdcd2c18d98f0c128e52f5770a9",
+      "description": "Soleil de Sirius è una proposta teatrale immersiva rivolta ai bambini molto piccoli. Al Théâtre 2.21, sono inclusi nel pubblico anche gli accompagnatori e gli adulti.",
+      "descriptionByLocale": {
+        "it": "Soleil de Sirius è una proposta teatrale immersiva rivolta ai bambini molto piccoli. Al Théâtre 2.21, sono inclusi nel pubblico anche gli accompagnatori e gli adulti.",
+        "en": "Soleil de Sirius is an immersive theatre work for very young children. At Théâtre 2.21, its audience also includes accompanying adults and other adults.",
+        "de": "Soleil de Sirius ist ein immersives Theaterstück für sehr junge Kinder. Im Théâtre 2.21 richtet es sich auch an Begleitpersonen und Erwachsene.",
+        "fr": "Soleil de Sirius est une œuvre théâtrale immersive destinée aux très jeunes enfants. Au Théâtre 2.21, elle s’adresse aussi aux personnes qui les accompagnent et aux adultes."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-08T23:20:03.787Z"
+    },
     "guidle:AuSxNPh::2e488e9e88a552f57507a16b4b4cf668dd5071a760d835bd18eff7138588779a": {
       "id": "guidle:AuSxNPh",
       "sourceDescriptionHash": "2e488e9e88a552f57507a16b4b4cf668dd5071a760d835bd18eff7138588779a",
@@ -88695,6 +88709,20 @@
       "model": "gpt-6-luna",
       "promptVersion": "event-description-rewrite-v3",
       "rewrittenAt": "2026-11-29T22:16:34.585Z"
+    },
+    "lu-stadt-agenda:7694320::b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0": {
+      "id": "lu-stadt-agenda:7694320",
+      "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
+      "description": "L’incontro invernale di Qi Gong a Sursee si basa su movimenti controllati e fluidi svolti in gruppo. La pratica sostiene l’equilibrio, la coordinazione e la concentrazione; la partecipazione è gratuita per chiunque sia interessato.",
+      "descriptionByLocale": {
+        "it": "L’incontro invernale di Qi Gong a Sursee si basa su movimenti controllati e fluidi svolti in gruppo. La pratica sostiene l’equilibrio, la coordinazione e la concentrazione; la partecipazione è gratuita per chiunque sia interessato.",
+        "en": "This winter Qi Gong gathering in Sursee centers on gentle, flowing movements practiced together. The exercises support balance, coordination, and focus, and participation is free for anyone interested.",
+        "de": "Das winterliche Qi-Gong-Angebot in Sursee besteht aus ruhigen, fließenden Übungen in der Gruppe. Die Praxis unterstützt Gleichgewicht, Koordination und Konzentration; die Teilnahme ist für alle Interessierten kostenlos.",
+        "fr": "Cette séance hivernale de qi gong à Sursee s’articule autour de mouvements souples réalisés en groupe. La pratique soutient l’équilibre, la coordination et la concentration, et la participation est gratuite pour toute personne intéressée."
+      },
+      "model": "gpt-6-luna",
+      "promptVersion": "event-description-rewrite-v3",
+      "rewrittenAt": "2026-12-08T23:22:43.971Z"
     },
     "lu-stadt-agenda:7723786::0dd322ce64875aebb2f97f6df01a19efe2faef9c28d1bbf062d8fda0e367fd11": {
       "id": "lu-stadt-agenda:7723786",
@@ -225248,9 +225276,9 @@
     "guidle:A7eVqci::6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946": {
       "id": "guidle:A7eVqci",
       "sourceDescriptionHash": "6ea5e82c0dc4af5e3aa28a8363e3f06310965dbace0a71b04a45044e68bed946",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:21:30.863Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:21:57.951Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225897,8 +225925,8 @@
       "id": "guidle:AesPiy8",
       "sourceDescriptionHash": "d2b244dd1292912e498f8ee91a590d4ff31d405695fca2d0691667dd0aa409dd",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:20:32.279Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:21:39.956Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -225923,9 +225951,9 @@
     "guidle:AeW2vnK::6bc33d6026c2ca699a1c8b9395d6627bdf17cb46fcc7eb34e9d2925d6413e34f": {
       "id": "guidle:AeW2vnK",
       "sourceDescriptionHash": "6bc33d6026c2ca699a1c8b9395d6627bdf17cb46fcc7eb34e9d2925d6413e34f",
-      "code": "sentence-count",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:28:06.998Z",
+      "code": "new-name",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:18:55.544Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226221,8 +226249,8 @@
       "id": "guidle:AihZefx",
       "sourceDescriptionHash": "21f69f951fbba16d936e1bbb09b12549ab35c42e51a9d35550fac6474095425c",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:25:33.997Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:19:55.760Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -226671,8 +226699,8 @@
       "id": "guidle:AmNeiEA",
       "sourceDescriptionHash": "1a581f777d125fd7c7075d6b4ab7120d8dc8aa4c38f0b2b3c71bb09be71db884",
       "code": "sentence-count",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:19:45.999Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:20:58.773Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227507,9 +227535,9 @@
     "guidle:Aum6LpA::692895b86a5267d5e907c9babe08ed8f7d3dbd0202f2f184cf4cbc0ffeb3a69a": {
       "id": "guidle:Aum6LpA",
       "sourceDescriptionHash": "692895b86a5267d5e907c9babe08ed8f7d3dbd0202f2f184cf4cbc0ffeb3a69a",
-      "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:20:40.400Z",
+      "code": "new-date-or-price",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:21:02.051Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227528,15 +227556,6 @@
       "code": "source-ngram-8",
       "rejectedRuns": 3,
       "lastAttemptAt": "2026-10-13T21:27:01.944Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
-    "guidle:AUswjqN::4a0f0dc6230e23b50cc0595e2cc8b8c626682bdcd2c18d98f0c128e52f5770a9": {
-      "id": "guidle:AUswjqN",
-      "sourceDescriptionHash": "4a0f0dc6230e23b50cc0595e2cc8b8c626682bdcd2c18d98f0c128e52f5770a9",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:29:20.731Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227742,8 +227761,8 @@
       "id": "guidle:Aw89pcE",
       "sourceDescriptionHash": "558ff1c7c651edab25afe09c61cd059f0aa420077bc6722ab3cfb342e1448d02",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:25:05.243Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:19:12.603Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -227841,8 +227860,8 @@
       "id": "guidle:AwuRNnp",
       "sourceDescriptionHash": "87a8f88fb712b520d09005a791625f8db220a3562721831fd96f3ccea93570c4",
       "code": "new-name",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:24:41.123Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:23:49.954Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228251,15 +228270,6 @@
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
-    "lu-stadt-agenda:7694320::b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0": {
-      "id": "lu-stadt-agenda:7694320",
-      "sourceDescriptionHash": "b6133a698317df676e7b25bd0ae9f00cf9a7aef222171fe5566253d8165837f0",
-      "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:21:23.059Z",
-      "policyVersion": "event-description-policy-v3",
-      "promptVersion": "event-description-rewrite-v3"
-    },
     "lu-stadt-agenda:7723786::b577b6c95f71dc25098879098cdb7b7fcc858615f229c388a332c0b0cdb49630": {
       "id": "lu-stadt-agenda:7723786",
       "sourceDescriptionHash": "b577b6c95f71dc25098879098cdb7b7fcc858615f229c388a332c0b0cdb49630",
@@ -228588,8 +228598,8 @@
       "id": "myswitzerland:15850315970949728ca1d10ea9cffc8b",
       "sourceDescriptionHash": "d6658d19bdb8fe75e099204c7f4c01d1ac89dc25ce35eb1f1869a4e649d07259",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:19:40.561Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:21:02.914Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -228606,8 +228616,8 @@
       "id": "myswitzerland:171f7d63ff154d148068ec27542db1e2",
       "sourceDescriptionHash": "0cca142fbfa4af2ad1cf3dc38a06345d98e4edfb2ea88b5fae23c6acfcd772a7",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:20:22.512Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:21:44.087Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     },
@@ -233520,8 +233530,8 @@
       "id": "tio-agenda:65251",
       "sourceDescriptionHash": "ea73e7c5f4e81874945e6398a7cf1842356d98939f9141f809ad2421b885eb48",
       "code": "new-number",
-      "rejectedRuns": 2,
-      "lastAttemptAt": "2026-12-08T20:22:19.003Z",
+      "rejectedRuns": 3,
+      "lastAttemptAt": "2026-12-08T23:22:35.537Z",
       "policyVersion": "event-description-policy-v3",
       "promptVersion": "event-description-rewrite-v3"
     }

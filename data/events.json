@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T21:40:05.315Z",
+  "generatedAt": "2026-12-08T23:39:05.407Z",
   "totalEvents": 20033,
   "events": [
     {
@@ -788789,7 +788789,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "Soleil de Sirius è una proposta teatrale immersiva rivolta ai bambini molto piccoli. Al Théâtre 2.21, sono inclusi nel pubblico anche gli accompagnatori e gli adulti.",
+      "descriptionByLocale": {
+        "it": "Soleil de Sirius è una proposta teatrale immersiva rivolta ai bambini molto piccoli. Al Théâtre 2.21, sono inclusi nel pubblico anche gli accompagnatori e gli adulti.",
+        "en": "Soleil de Sirius is an immersive theatre work for very young children. At Théâtre 2.21, its audience also includes accompanying adults and other adults.",
+        "de": "Soleil de Sirius ist ein immersives Theaterstück für sehr junge Kinder. Im Théâtre 2.21 richtet es sich auch an Begleitpersonen und Erwachsene.",
+        "fr": "Soleil de Sirius est une œuvre théâtrale immersive destinée aux très jeunes enfants. Au Théâtre 2.21, elle s’adresse aussi aux personnes qui les accompagnent et aux adultes."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:AbYFJ8G",
