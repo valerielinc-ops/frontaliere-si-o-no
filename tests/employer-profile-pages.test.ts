@@ -278,7 +278,7 @@ describe('employerProfilePagesPlugin', () => {
       activeJobs: 3,
       cantons: [],
       cities: [],
-    }, 'it')).toBe('No Location SA: 3 offerte di lavoro aperte. Consulta posizioni, sedi e stipendi su Frontaliere Ticino.');
+    }, 'it')).toBe('No Location SA: 3 offerte di lavoro aperte. Scopri le offerte e come candidarti.');
   });
 
   // Search-intent title/H1 (2026-08-07). GSC 90 d on data/evidence-index.json:

@@ -91,44 +91,13 @@ export function employerHubPath(slug: string, locale: Locale): string {
   return `${prefix}/aziende/${encodeURIComponent(slug)}/`;
 }
 
-/**
- * Anchor text for a link INTO the hub — the ONE phrasing every runtime surface
- * uses (JobExpiredView, JobOrphanView, and whatever dead-end view comes next).
- *
- * It mirrors the destination's own <title>: `employerTitleCandidates` in
- * build-plugins/employerProfilePagesPlugin.ts composes
- * `{name}: {INTENT_PHRASE} {AND_WORD} {PAY_PHRASE}`. Mirrored and not imported
- * because that module exports only the Vite plugin factory — and the SSG job
- * page (jobsSeoPagesPlugin.ts) carries its own copy for the opposite reason: a
- * build plugin must not pull a React hook into the build graph. Two copies,
- * pinned equal by tests/employer-hub-internal-links.test.ts.
- *
- * Anchor text is a ranking signal for the DESTINATION, so it has to be the
- * phrase the destination is trying to win, and that phrase was re-derived from
- * evidence on 2026-08-07: brand-first, because queries open with the company
- * name; «offerte di lavoro» because it is the head phrase (46 341 impressions
- * / 7 227 clicks in 90 days) while the editorial «lavorare in …» has no
- * brand-attached instance in that same corpus; «e stipendi» because it is the
- * one token separating this page from the canton company hub
- * `/cerca-lavoro-<canton>/azienda-<slug>/` — the sibling that HOLDS this brand
- * demand today ("eoc offerte di lavoro": 3 550 impr / 228 click at pos 4.78,
- * landing there), which every one of these surfaces also links. Two links, two
- * pages, two phrases — never one phrase aimed at both.
- *
- * (The 28-day GSC pull that motivated this whole change measures 629 live
- * «lavorare in / da / presso X» queries at 10,05 % CTR against the site's
- * 5,16 %, 115 of whose top-200 landings are single ads exactly like these.
- * That family is long tail and sits below the 23 111-query cut of
- * data/evidence-index.json, which is why the two readings disagree. It is not
- * a reason to spend the anchor on it: a hub that ranks for the brand at all
- * answers those queries too.)
- */
+/** The published counts prove openings and contain no salary observations. */
 export function employerHubAnchor(company: string, locale: Locale): string {
   switch (locale) {
-    case 'en': return `${company}: jobs and salaries`;
-    case 'de': return `${company}: offene Stellen und Gehalt`;
-    case 'fr': return `${company}: offres d’emploi et salaires`;
-    default: return `${company}: offerte di lavoro e stipendi`;
+    case 'en': return `${company}: jobs`;
+    case 'de': return `${company}: offene Stellen`;
+    case 'fr': return `${company}: offres d’emploi`;
+    default: return `${company}: offerte di lavoro`;
   }
 }
 

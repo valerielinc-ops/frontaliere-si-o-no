@@ -199,8 +199,8 @@ const PROFILE_METHOD_NOTE: Record<Locale, string> = {
 // /cerca-lavoro-ticino/azienda-eoc-ente-ospedaliero-cantonale/. Moving
 // /aziende/ onto the bare phrase with no differentiator would aim two of our
 // own pages at one query. "stipendi" is a real if small brand-attached family
-// ("clinica moncucco stipendi" 234, "medacta stipendi" 172) and a promise this
-// page actually keeps — the median-salary stat tile is right there. The canton
+// ("clinica moncucco stipendi" 234, "medacta stipendi" 172). Include it only
+// when the page presents a reported range or median. The canton
 // token stays OUT for the mirror-image reason: the sibling owns the
 // canton-qualified variant, this page is the Switzerland-wide evergreen answer.
 //
@@ -264,22 +264,12 @@ function employerHeadline(locale: Locale, name: string): string {
  * appends " | Frontaliere Ticino" afterwards only when it still fits, so the
  * short candidate is also what buys the brand suffix back on long names.
  *
- * EXPORTED because jobsSeoPagesPlugin links here from every job ad and uses the
- * longest candidate verbatim as the anchor text: anchor text is a ranking signal
- * for the TARGET, so it has to be the target's own phrase. It was briefly a
- * second hardcoded copy of these four strings — one map here and one there is
- * exactly the drift AGENTS.md #6 forbids, and it would have decayed the moment
- * either side was retuned against fresh GSC data. */
-/** The four locales this plugin emits — re-exported so a consumer of
- * {@link employerTitleCandidates} does not have to guess which `Locale` this
- * file means. */
-export type EmployerProfileLocale = Locale;
-
-export function employerTitleCandidates(locale: Locale, name: string): string[] {
-  return [
-    `${name}: ${INTENT_PHRASE[locale]} ${AND_WORD[locale]} ${PAY_PHRASE[locale]}`,
-    `${name}: ${INTENT_PHRASE[locale]}`,
-  ];
+ * The chosen title is also emitted in the build signal for links to this page. */
+export function employerTitleCandidates(locale: Locale, name: string, hasReportedPay = false): string[] {
+  const jobsTitle = `${name}: ${INTENT_PHRASE[locale]}`;
+  return hasReportedPay
+    ? [`${jobsTitle} ${AND_WORD[locale]} ${PAY_PHRASE[locale]}`, jobsTitle]
+    : [jobsTitle];
 }
 
 const OPEN_ROLES_LABEL: Record<Locale, string> = {
@@ -361,7 +351,7 @@ const PROFILE_META_LOCATION_LABEL: Record<Locale, string> = {
  * the snippet contract separate from visible copy and put the two strongest
  * decision facts first: the current opening count and real profile locations.
  */
-export function employerProfileMetaDescription(profile: EmployerProfile, locale: Locale): string {
+export function employerProfileMetaDescription(profile: EmployerProfile, locale: Locale, hasReportedPay = false): string {
   const locations = locationsSummary(profile);
   const locationPart = locations
     ? ` ${PROFILE_META_LOCATION_LABEL[locale]} ${locations}.`
@@ -369,14 +359,14 @@ export function employerProfileMetaDescription(profile: EmployerProfile, locale:
   const count = profile.activeJobs;
   switch (locale) {
     case 'en':
-      return `${profile.name}: ${count} open jobs.${locationPart} Explore roles, locations and salaries on Frontaliere Ticino.`;
+      return `${profile.name}: ${count} open jobs.${locationPart} ${hasReportedPay ? 'Explore roles and reported pay.' : 'Explore roles and how to apply.'}`;
     case 'de':
-      return `${profile.name}: ${count} offene Stellen.${locationPart} Entdecken Sie Jobs, Standorte und Gehälter auf Frontaliere Ticino.`;
+      return `${profile.name}: ${count} offene Stellen.${locationPart} ${hasReportedPay ? 'Stellen und gemeldete Gehälter ansehen.' : 'Stellen und Bewerbungsmöglichkeiten ansehen.'}`;
     case 'fr':
-      return `${profile.name} : ${count} offres d’emploi.${locationPart} Découvrez postes, sites et salaires sur Frontaliere Ticino.`;
+      return `${profile.name} : ${count} offres d’emploi.${locationPart} ${hasReportedPay ? 'Consultez les postes et les salaires déclarés.' : 'Consultez les postes et les modalités de candidature.'}`;
     case 'it':
     default:
-      return `${profile.name}: ${count} offerte di lavoro aperte.${locationPart} Consulta posizioni, sedi e stipendi su Frontaliere Ticino.`;
+      return `${profile.name}: ${count} offerte di lavoro aperte.${locationPart} ${hasReportedPay ? 'Consulta le offerte e gli stipendi dichiarati.' : 'Scopri le offerte e come candidarti.'}`;
   }
 }
 
@@ -582,17 +572,17 @@ function contractMixProse(jobs: CorpusJob[], locale: Locale): string {
 
 /** Real salary min–max range across postings with a source-reported annual CHF
  * figure — distinct from the single median stat tile and the per-card salary
- * line. Returns '' when there isn't a genuine range
+ * line. Returns null when there isn't a genuine range
  * (fewer than 2 data points, or min === max — nothing to compare). */
-function salaryRangeProse(jobs: CorpusJob[], locale: Locale): string {
-  const values = jobs.filter(isReportedAnnualChfSalary)
-    .flatMap((j) => [j.salaryMin, j.salaryMax])
-    .filter((v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0);
-  if (values.length < 2) return '';
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  if (min >= max) return '';
-  return PROSE_TEMPLATES[locale].salaryRange(fmtChf(min), fmtChf(max));
+function reportedSalaryRange(jobs: CorpusJob[]): { min: number; max: number } | null {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const job of jobs) {
+    if (!isReportedAnnualChfSalary(job)) continue;
+    min = Math.min(min, job.salaryMin);
+    max = Math.max(max, job.salaryMax);
+  }
+  return min < max ? { min, max } : null;
 }
 
 /** Localized intro prose — templated FACTS only, now with the FULL
@@ -609,6 +599,7 @@ function introProseParts(profile: EmployerProfile, jobs: CorpusJob[], locale: Lo
   const t = PROSE_TEMPLATES[locale];
   const median = reportedSalarySummary(jobs).medianChf;
   const sal = median ? fmtChf(median) : null;
+  const range = reportedSalaryRange(jobs);
   const added = profile.trend?.added ?? null;
   const win = profile.trend?.windowDays ?? 30;
   return [
@@ -618,7 +609,7 @@ function introProseParts(profile: EmployerProfile, jobs: CorpusJob[], locale: Lo
     sal ? t.salary(sal) : '',
     added ? t.trend(added, win) : '',
     contractMixProse(jobs, locale),
-    salaryRangeProse(jobs, locale),
+    range ? t.salaryRange(fmtChf(range.min), fmtChf(range.max)) : '',
     t.outro,
   ].filter(Boolean);
 }
@@ -1051,6 +1042,9 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // noindex instead of shipping a thin/empty indexable page.
         const liveActive = group.length;
         const liveProfile: EmployerProfile = { ...profile, activeJobs: liveActive };
+        const salary = reportedSalarySummary(group);
+        const hasReportedPay = salary.sampleCount > 0
+          && (salary.medianChf !== null || reportedSalaryRange(group) !== null);
 
         // ── The floor, in annunci AND in domanda ────────────────────────────
         //
@@ -1169,11 +1163,12 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // search-intent block comment at the top of this file for the GSC
           // numbers behind the wording and for why <title> is brand-first
           // while <h1> is phrase-first.
-          const titleCandidates = employerTitleCandidates(locale, profile.name);
+          const titleCandidates = employerTitleCandidates(locale, profile.name, hasReportedPay);
+          const title = composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length);
           const html = buildSeoPageHtml({
             locale,
-            title: composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length),
-            description: employerProfileMetaDescription(liveProfile, locale),
+            title,
+            description: employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
             canonicalUrl,
             robots: indexable ? 'index,follow' : 'noindex,follow',
             ogType: 'website',
@@ -1199,6 +1194,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             locale,
             path: urlPath,
             label: profile.name,
+            title,
             indexable,
             companyKey: profile.companyKey ?? null,
           });

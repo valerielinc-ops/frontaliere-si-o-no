@@ -341,47 +341,37 @@ describe('every runtime job surface hands the reader to the hub (mossa 1)', () =
     expect(plugin).toContain('shouldPlaceInfeedAd(i + 1)');
   });
 
-  it('the runtime helper covers all four locales', () => {
-    expect(employerHubAnchor('EOC', 'it')).toBe('EOC: offerte di lavoro e stipendi');
-    expect(employerHubAnchor('EOC', 'en')).toBe('EOC: jobs and salaries');
-    expect(employerHubAnchor('EOC', 'de')).toBe('EOC: offene Stellen und Gehalt');
-    expect(employerHubAnchor('EOC', 'fr')).toBe('EOC: offres d’emploi et salaires');
+  it('the runtime helper describes verified job openings in all four locales', () => {
+    expect(employerHubAnchor('EOC', 'it')).toBe('EOC: offerte di lavoro');
+    expect(employerHubAnchor('EOC', 'en')).toBe('EOC: jobs');
+    expect(employerHubAnchor('EOC', 'de')).toBe('EOC: offene Stellen');
+    expect(employerHubAnchor('EOC', 'fr')).toBe('EOC: offres d’emploi');
   });
 
-  it('the SSG job page writes the SAME anchor as the runtime views', () => {
-    // Two copies remain, and only two: a Vite plugin must not pull a React hook
-    // into the build graph, and the hook cannot import the plugin. The BUILD
-    // copy is no longer a hardcoded map though — jobsSeoPagesPlugin imports the
-    // destination's own `employerTitleCandidates`, so the anchor cannot drift
-    // from the <title> it is supposed to reinforce.
-    //
-    // Compared as rendered STRINGS rather than as source text: that is the
-    // property that actually matters, and it survives either side being
-    // reformatted.
+  it('SSG links use the rendered profile title and runtime links match the jobs-only title', () => {
     const plugin = readRepoFile('build-plugins/jobsSeoPagesPlugin.ts');
-    expect(plugin).toContain("import { employerTitleCandidates");
-    expect(plugin).toContain('employerTitleCandidates(locale as EmployerProfileLocale, job.company)[0]');
+    expect(plugin).toContain("const employerHubAnchor = employerHub?.title ?? employerHub?.label ?? '';");
+    expect(plugin).toContain('${esc(employerHubAnchor)} &rarr;');
 
     for (const locale of LOCALES) {
       expect(
         employerTitleCandidates(locale, 'Acme SA')[0],
-        `${locale}: build anchor and runtime anchor disagree`,
+        `${locale}: default title and runtime anchor disagree`,
       ).toBe(employerHubAnchor('Acme SA', locale));
     }
   });
 
-  it('the anchor is the phrase the DESTINATION is trying to win', () => {
-    // employerProfilePagesPlugin composes its <title> as
-    // `{name}: {INTENT_PHRASE} {AND_WORD} {PAY_PHRASE}` (re-derived from GSC on
-    // 2026-08-07: brand-first, "offerte di lavoro" as the head phrase, "e
-    // stipendi" as the differentiator vs the canton company hub). Anchor text
-    // is a ranking signal for the target, so it mirrors that — asserted on the
-    // three maps rather than on the plugin's private helper names, which are
-    // that file's business and were rewritten once already.
-    const plugin = readRepoFile('build-plugins/employerProfilePagesPlugin.ts');
-    expect(plugin).toContain('`${name}: ${INTENT_PHRASE[locale]} ${AND_WORD[locale]} ${PAY_PHRASE[locale]}`');
-    expect(plugin).toContain("it: 'offerte di lavoro', en: 'jobs', de: 'offene Stellen', fr: 'offres d’emploi',");
-    expect(plugin).toContain("it: 'stipendi', en: 'salaries', de: 'Gehalt', fr: 'salaires',");
+  it('the destination includes the localized pay phrase only when it has reported pay', () => {
+    for (const [locale, payTitle] of [
+      ['it', 'Acme SA: offerte di lavoro e stipendi'],
+      ['en', 'Acme SA: jobs and salaries'],
+      ['de', 'Acme SA: offene Stellen und Gehalt'],
+      ['fr', 'Acme SA: offres d’emploi et salaires'],
+    ] as const) {
+      const jobsTitle = employerHubAnchor('Acme SA', locale);
+      expect(employerTitleCandidates(locale, 'Acme SA')).toEqual([jobsTitle]);
+      expect(employerTitleCandidates(locale, 'Acme SA', true)).toEqual([payTitle, jobsTitle]);
+    }
   });
 });
 
@@ -482,17 +472,17 @@ describe('every active ad links its employer hub (mossa 2)', () => {
   it('copies the href out of the emitter instead of rebuilding the URL', () => {
     // The slug is only a lookup KEY. A key that drifts misses the map and
     // produces no link; it can never produce a wrong one.
-    expect(source).toContain('const emittedEmployerHubs = new Map<string, string>();');
-    expect(source).toContain('emittedEmployerHubs.set(`${m[1] ?? \'it\'}|${m[2]}`, emitted.path);');
-    expect(source).toContain('const hubPath = emittedEmployerHubs.get(`${locale}|${cSlugBanner}`);');
-    expect(source).toContain('<a href="${esc(hubPath)}">');
+    expect(source).toContain('const emittedEmployerHubs = new Map<string, EmittedEmployerProfile>();');
+    expect(source).toContain('emittedEmployerHubs.set(`${m[1] ?? \'it\'}|${m[2]}`, emitted);');
+    expect(source).toContain('const employerHub = emittedEmployerHubs.get(`${locale}|${employerHubSlug}`);');
+    expect(source).toContain('<a href="${esc(employerHubPath)}">');
     // Not a second `/aziende/` template inside this plugin.
     expect(source).not.toContain('/aziende/${');
   });
 
   it('emits nothing when the employer has no emitted hub', () => {
-    expect(source).toContain('const hubLink = hubPath');
-    expect(source).toContain("      : '';");
+    expect(source).toContain('const hubLink = employerHubPath');
+    expect(source).toMatch(/const hubLink = employerHubPath[\s\S]*?\n\s*: '';/);
     expect(source).toContain('return card + ctaLink + hubLink;');
   });
 
@@ -531,7 +521,7 @@ describe('every active ad links its employer hub (mossa 2)', () => {
     // The hub anchor carries the salary token instead — asserted on the string
     // the build actually renders, since the phrase now comes from the
     // destination plugin rather than a local map.
-    expect(employerTitleCandidates('it', 'Acme SA')[0]).toContain('stipendi');
+    expect(employerTitleCandidates('it', 'Acme SA', true)[0]).toContain('stipendi');
     expect(employerTitleCandidates('it', 'Acme SA')[0]).not.toContain('Tutte le offerte');
   });
 });

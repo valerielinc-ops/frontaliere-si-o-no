@@ -113,6 +113,8 @@ export interface EmittedEmployerProfile {
   readonly locale: 'it' | 'en' | 'de' | 'fr';
   readonly path: string;
   readonly label: string;
+  /** The profile's composed title, before the optional site suffix. */
+  readonly title?: string;
   /** Whether this locale is safe to link from indexable job pages/sitemaps. */
   readonly indexable: boolean;
   /** The same dominant companyKey used by the profile CTA, or null. */
@@ -545,8 +547,8 @@ export function resolveSalaryStatsFlushed(): void {
  * {@link employerProfilePagesPlugin} wrote this build (one entry per locale,
  * including noindex locales so downstream identity resolution cannot depend on
  * which shard happened to render an indexable page). Consumers use `indexable`
- * when they need a crawlable destination. Carries `label` (the company
- * display name) directly since the URL slug is a one-way hash of it.
+ * when they need a crawlable destination. Carries the display name for
+ * identity and the composed title for links that mirror the destination.
  */
 export const employerProfilesFlushed: Promise<readonly EmittedEmployerProfile[]> =
   employerProfilesSignal.promise;
