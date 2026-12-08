@@ -662,9 +662,9 @@ export async function fetchAllHirslandenJobs() {
       throw new Error(`Hirslanden search page reports ${total} jobs but has no valid tile-pagination contract.`);
     }
 
-    // The tile-search endpoint lives under the SuccessFactors `/go` context.
-    // Keeping only the brand prefix drops that segment and requests a different route.
-    const searchContextPath = new URL(SEARCH_URL).pathname.split('/').slice(0, 3).join('/');
+    // The SuccessFactors tile endpoint is rooted at the brand, while the
+    // initial category page lives under the brand's `/go` route.
+    const searchContextPath = new URL(SEARCH_URL).pathname.split('/').slice(0, 2).join('/');
     for (let startrow = pagination.pageSize; startrow < total; startrow += pagination.pageSize) {
       const url = new URL(`${searchContextPath}/${pagination.endpoint}/`, BASE_URL);
       url.searchParams.set('q', pagination.query);
