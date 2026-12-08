@@ -26,7 +26,6 @@ import EmailConsentCheckbox from '@/components/shared/EmailConsentCheckbox';
 import { getFirestoreLazy } from '@/services/firebase';
 import { upsertUnifiedEmailSubscriber, markNewsletterSubscribedLocally } from '@/services/newsletterSubscribers';
 import { isNewsletterExcluded } from '@/services/emailSuppression.mjs';
-import { generateLamalSsnPdfReport, pdfBlobToBase64 } from '@/services/pdfReport';
 import { SEND_CALCULATOR_REPORT_URL } from '@/services/functionsBase';
 import { reportCaughtError } from '@/services/errorReporter';
 
@@ -126,6 +125,7 @@ const LamalSsnBreakeven: React.FC<LamalSsnBreakevenProps> = ({
  } catch (registrationError) {
   reportCaughtError(registrationError, 'lamalSsn.newsletterRegistration');
  }
+ const { generateLamalSsnPdfReport, pdfBlobToBase64 } = await import('@/services/pdfReport');
  const pdfBlob = await generateLamalSsnPdfReport({
  incomeCHF: income,
  age,

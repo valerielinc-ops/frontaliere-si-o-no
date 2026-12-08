@@ -448,16 +448,55 @@ export function getDefaultCantonForVisit(): string {
  * lives in `public/data/` for build-plugin consumers and is stripped from
  * `dist/` by `jobsJsonDistCleanupPlugin`. Bypasses the IDB cache entirely.
  */
-export async function fetchAllJobs(locale: Locale): Promise<Job[]> {
- const res = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
- if (!res.ok) {
-  throw new Error(`[jobsService] fetchAllJobs(${locale}): HTTP ${res.status}`);
- }
- const data = await parseJsonResponse(res);
- if (!Array.isArray(data)) {
-  throw new Error(`[jobsService] fetchAllJobs(${locale}): payload is not an array`);
- }
- return data as Job[];
+const localeIndexCache = new Map<Locale, { expiresAt: number; request: Promise<Job[]> }>();
+const LOCALE_INDEX_MEMORY_TTL_MS = 60_000;
+
+export function fetchAllJobs(locale: Locale): Promise<Job[]> {
+ const cached = localeIndexCache.get(locale);
+ if (cached && cached.expiresAt > Date.now()) return cached.request;
+
+ const entry = {
+  expiresAt: Infinity,
+  request: fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`)).then(async (res) => {
+   if (!res.ok) throw new Error(`[jobsService] fetchAllJobs(${locale}): HTTP ${res.status}`);
+   const data = await parseJsonResponse(res);
+   if (!Array.isArray(data)) {
+    throw new Error(`[jobsService] fetchAllJobs(${locale}): payload is not an array`);
+   }
+   entry.expiresAt = Date.now() + LOCALE_INDEX_MEMORY_TTL_MS;
+   return data as Job[];
+  }).catch((error) => {
+   localeIndexCache.delete(locale);
+   throw error;
+  }),
+ };
+ localeIndexCache.set(locale, entry);
+ return entry.request;
+}
+
+const pendingJobDetails = new Map<string, Promise<unknown>>();
+const cachedJobDetails = new Map<string, unknown>();
+const JOB_DETAIL_CACHE_MAX = 50;
+
+export function fetchJobDetailData(jobId: string): Promise<unknown> {
+ if (cachedJobDetails.has(jobId)) return Promise.resolve(cachedJobDetails.get(jobId));
+ const pending = pendingJobDetails.get(jobId);
+ if (pending) return pending;
+
+ const request = fetch(cdnDataUrl(`/data/job-detail/${jobId}.json`)).then(async response => {
+  if (!response.ok) throw new Error(`[jobsService] job detail: HTTP ${response.status}`);
+  const detail: unknown = await response.json();
+  if (cachedJobDetails.size >= JOB_DETAIL_CACHE_MAX) {
+   const oldest = cachedJobDetails.keys().next().value;
+   if (oldest !== undefined) cachedJobDetails.delete(oldest);
+  }
+  cachedJobDetails.set(jobId, detail);
+  return detail;
+ }).finally(() => {
+  pendingJobDetails.delete(jobId);
+ });
+ pendingJobDetails.set(jobId, request);
+ return request;
 }
 
 /**

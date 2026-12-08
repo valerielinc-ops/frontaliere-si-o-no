@@ -64,15 +64,12 @@ describe('SEO localization', () => {
     // detail file carries the prose. `slug` is flattened to the active locale.
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       if (String(input) === '/data/jobs-it-index.json') {
-        return {
-          ok: true,
-          json: async () => (['unknown', 'reported', undefined].map((source) => ({
+        return new Response(JSON.stringify(['unknown', 'reported', undefined].map((source) => ({
             id: `efg-5967-${source || 'legacy'}`,
             slug: `responsabile-fondi-pensione-efg-international-ag-lugano-${source || 'legacy'}`,
             title: 'Responsabile Fondazione', company: 'EFG International AG', location: 'Lugano',
             contract: 'permanent', postedDate: publicationDate, postingDateSource: source,
-          }))),
-        } as Response;
+          }))));
       }
       if (String(input) === `/data/job-detail/efg-5967-${suffix}.json`) {
         return {

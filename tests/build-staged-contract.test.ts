@@ -284,6 +284,7 @@ describe('class closure: module state shared by the bundle and ssg stages', () =
    *   diagnostic - per-process telemetry or registry; losing it across stages loses a report, not an output
    */
   const AUDIT: Record<string, string> = {
+    'build-plugins/shared/jobDetailPath.ts': 'constant: the legacy Ticino section set derives only from SECTION_LEGACY_TI and is read-only in each stage',
     'build-plugins/shared/jobCanonInputs.ts': 'handoff: localeJobsSplitPlugin (bundle, serializeJobCanonOrderingFields) -> jobCanonRedirectMapPlugin (ssg, restoreJobCanonOrderingFields in buildStart), file job-canon-ordering-fields.json via BUILD_JOB_CANON_ORDERING_HANDOFF_PATH',
     'build-plugins/shared/modulePreloads.ts': 'handoff: preloadLocalePlugin (bundle) registers it-core/it-calculator/App, versionedCdnAssetsPlugin (ssg) builds the allowlist; file route-chunks.json',
     'build-plugins/shared/buildSignals.ts': 'same-stage: plugin completion signals are process-local; localeJobsSplitProducerRegistered is set in buildStart only when locale-jobs-split is selected, and the ssg stage omits that plugin so jobs-seo-pages does not await a producer from another process; the expired archive rows (setExpiredArchiveRows by jobs-seo-pages, read by expired-archive-index and home-new-jobs) are written and read inside the ssg process, and expired-archive-index throws when the expired sitemap lists a language it has no rows for',

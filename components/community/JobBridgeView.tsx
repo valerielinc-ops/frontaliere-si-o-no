@@ -234,7 +234,6 @@ export default function JobBridgeView({ targetSlug, jobData, relatedJobs = [], o
  // Save redirect path so One Tap / Google Sign-In navigates to the target job after auth
  sessionStorage.setItem('auth_redirect_path', targetPath);
 
- container.innerHTML = '';
  renderGoogleButton(container, {
   theme: 'outline',
   size: 'large',

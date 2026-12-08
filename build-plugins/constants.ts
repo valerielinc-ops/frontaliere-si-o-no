@@ -766,7 +766,8 @@ export const CF_BEACON_SNIPPET = `<script defer src="https://static.cloudflarein
  * each fire their own automatic page_view (`send_page_view` isn't sticky
  * across calls), which would double-count every redirect.
  */
-export const GTAG_LOADER_SNIPPET = `<script async crossorigin="anonymous" src="https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}"></script>`;
+// Firebase Analytics looks for the data layer name in the existing script URL.
+export const GTAG_LOADER_SNIPPET = `<script async crossorigin="anonymous" src="https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}&amp;l=dataLayer"></script>`;
 
 export const GTAG_SNIPPET = `${GTAG_LOADER_SNIPPET}
  <script defer src="${GTAG_INIT_URL}"></script>

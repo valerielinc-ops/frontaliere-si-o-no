@@ -40,21 +40,12 @@ export function prefetchOnIdle(key: string, loader: PrefetchFn) {
 // ─── Tab-specific prefetch maps ─────────────────────────────
 
 const TAB_LOADERS: Record<string, PrefetchFn[]> = {
- confronti: [
- () => import('@/components/comparators/CurrencyExchange'),
- () => import('@/components/comparators/HealthInsurance'),
- () => import('@/components/comparators/BankComparison'),
- ],
  calculator: [
  () => import('@/components/calculator/InputCard'),
  () => import('@/services/calculationService'),
  ],
  guida: [
  () => import('@/components/guide/FrontierGuide'),
- ],
- fisco: [
- () => import('@/components/fisco/PensionPlanner'),
- () => import('@/components/fisco/TaxCalendar'),
  ],
  stats: [
  () => import('@/components/pages/StatsView'),

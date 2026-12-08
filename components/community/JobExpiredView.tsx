@@ -283,7 +283,6 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
 
  sessionStorage.setItem('auth_redirect_path', window.location.pathname);
 
- container.innerHTML = '';
  renderGoogleButton(container, {
   theme: 'outline',
   size: 'large',

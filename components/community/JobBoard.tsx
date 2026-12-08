@@ -78,6 +78,7 @@ import { renderPublisherMarkdown } from '@/services/publisherMarkdown';
 import { useRailGridCollapse, RAIL_GRID_CLASS_X, RAIL_ASIDE_CLASS_X } from '@/components/shared/useRailGridCollapse';
 import {
  fetchAllJobs,
+ fetchJobDetailData,
  fetchJobsForCanton,
  getDefaultCantonForVisit,
  scopeJobsToCanton,
@@ -662,14 +663,16 @@ function rememberInDetailCache<K, V>(map: Map<K, V>, key: K, value: V): void {
  */
 function fetchJobDetail(jobId: string): Promise<Partial<JobListing>> {
  if (!jobDetailCache.has(jobId)) {
- const promise = fetch(cdnDataUrl(`/data/job-detail/${jobId}.json`))
- .then((res) => { if (!res.ok) throw new Error(`${res.status}`); return res.json(); })
+ const promise = fetchJobDetailData(jobId)
  .then((data: unknown) => {
  const detail = (data && typeof data === 'object' ? data : {}) as Partial<JobListing>;
  if (Object.keys(detail).length > 0) rememberInDetailCache(resolvedJobDetail, jobId, detail);
  return detail;
  })
- .catch(() => ({} as Partial<JobListing>));
+ .catch(() => {
+ if (jobDetailCache.get(jobId) === promise) jobDetailCache.delete(jobId);
+ return {};
+ });
  rememberInDetailCache(jobDetailCache, jobId, promise);
  }
  return jobDetailCache.get(jobId)!;
@@ -3959,23 +3962,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
   * monolith tier was removed (its descriptions duplicated job-detail and are
   * never needed for listing); the slim index is now the sole listing source. */
  const loadLegacyLocaleJobs = async (): Promise<JobListing[]> => {
- const slimIndexUrl = `/data/jobs-${locale}-index.json`;
  try {
- const res = await fetch(cdnDataUrl(slimIndexUrl));
- if (res.ok) {
- const data = await parseJsonResponse(res);
- return Array.isArray(data) ? data as JobListing[] : [];
- }
- throw new Error(`slim index ${res.status}`);
+ return await fetchAllJobs(locale) as unknown as JobListing[];
  } catch {
- // One discrete retry of the slim index (fetchAllJobs hits the same file)
- // so a transient 5xx doesn't cascade into a hard empty-listing failure.
- try {
- const all = (await fetchAllJobs(locale)) as unknown as JobListing[];
- return Array.isArray(all) ? all : [];
- } catch {
- return [];
- }
+ // Retry once after a transient failure. The shared loader evicts rejections.
+ return await fetchAllJobs(locale).catch(() => []) as unknown as JobListing[];
  }
  };
 
@@ -4461,10 +4452,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // SPA's primary loader path). Filter to just the target job by
  // stable id so we don't replace `jobs` wholesale.
  try {
- const res = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
- if (res.ok) {
- const all = await parseJsonResponse(res);
- if (Array.isArray(all)) {
+ const all = await fetchAllJobs(locale);
  const targetId = meta.id;
  const match = all.find((j: { id?: string }) => j?.id === targetId);
  if (match) extra = [match];
@@ -4475,8 +4463,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  setUnscopedJobs((prev) => prev.length > 0
  ? prev
  : dedupeJobsForListing(all.map((job: unknown) => normalizeIncomingJob(job))));
- }
- }
  }
  } catch {
  // Slim-index fetch failure — leave extra empty, fall through.
@@ -5773,12 +5759,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  (async () => {
  try {
  const responses = await Promise.allSettled(
- otherLocales.map(async (l) => {
- const res = await fetch(cdnDataUrl(`/data/jobs-${l}-index.json`));
- if (!res.ok) return [] as unknown[];
- const data = await parseJsonResponse(res);
- return Array.isArray(data) ? (data as unknown[]) : [];
- }),
+ otherLocales.map(fetchAllJobs),
  );
  if (cancelled) return;
  const seen = new Set<string>();
@@ -5832,15 +5813,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // descriptions). Returns the normalized pool, or null when nothing usable came
  // back; the caller owns the cancelled-guard + setState.
  const loadUnscopedPool = useCallback(async (): Promise<JobListing[] | null> => {
- let pool: unknown[] = [];
- const slimRes = await fetch(cdnDataUrl(`/data/jobs-${locale}-index.json`));
- if (slimRes.ok) {
- const data = await parseJsonResponse(slimRes);
- pool = Array.isArray(data) ? data : [];
- }
- const arr = Array.isArray(pool) ? pool : [];
- if (arr.length === 0) return null;
- return normalizeJobPool(arr);
+ const jobs = await fetchAllJobs(locale);
+ return jobs.length > 0 ? normalizeJobPool(jobs) : null;
  }, [locale]);
 
  // Company-hub broadening trigger: when a company filter is active and the
@@ -7551,7 +7525,6 @@ const JobBoard: React.FC<JobBoardProps> = ({
  return;
  }
 
- buttonContainer.innerHTML = '';
  try {
  const job = surface === 'inline' ? selectedJob : pendingJob || selectedJob;
  const context = job ? buildJobTrackingContext(job) : { jobSlug: null };

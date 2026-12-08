@@ -1755,6 +1755,7 @@ const App: React.FC = () => {
  if (newsletterAutologinInFlight) return;
  if (window.sessionStorage.getItem(ONETAP_PROMPTED_KEY)) return;
 
+ let disposed = false;
  let queued = false;
  let promptTimeout: ReturnType<typeof setTimeout> | null = null;
  const trigger = () => {
@@ -1771,7 +1772,7 @@ const App: React.FC = () => {
  }
  // FRO-329: defer to idle callback to avoid blocking main thread
  const run = () => {
- if (authUser || !claimOneTapPrompt(window.sessionStorage)) return;
+ if (disposed || authUser || !claimOneTapPrompt(window.sessionStorage)) return;
  promptOneTap().catch(() => {});
  };
  const idleWindow = window as Window & {
@@ -1789,10 +1790,10 @@ const App: React.FC = () => {
  window.addEventListener(e, trigger, { capture: true, passive: true } as AddEventListenerOptions);
 
  return () => {
+ disposed = true;
  if (promptTimeout) clearTimeout(promptTimeout);
  for (const e of ['pointerdown', 'keydown', 'touchstart'] as const)
  window.removeEventListener(e, trigger, { capture: true });
- cancelOneTap();
  };
  }, [authLoading, authUser, newsletterAutologinInFlight, isArticleDetailForAuth]);
 
