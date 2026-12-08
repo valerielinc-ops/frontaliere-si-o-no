@@ -681,6 +681,8 @@ export function readActuatorValues(template) {
  */
 export function applyChangesToTemplate(template, changes, description) {
   const next = structuredClone(template);
+  // Firebase Admin exposes etag on the prototype, which structuredClone drops.
+  next.etag = template.etag;
   for (const { key, value } of changes) {
     if (!CADENCE_ACTUATOR_KEYS.includes(key)) throw new Error(`cadence_controller_key_not_allowed:${key}`);
     const existing = findParameter(next, key);
@@ -700,9 +702,15 @@ export function applyChangesToTemplate(template, changes, description) {
 }
 
 function isEtagConflict(error) {
-  const code = String(error?.code || '');
-  const message = String(error?.message || '');
-  return /failed-precondition|aborted/i.test(code) || /\b412\b|etag|precondition/i.test(message);
+  const code = error?.code;
+  const status = error?.httpResponse?.status;
+  if (status === 412
+    || code === 'remote-config/failed-precondition'
+    || code === 'remote-config/aborted') return true;
+  // Remote Config can also report a version mismatch as HTTP 400 / INVALID_ARGUMENT.
+  if (status !== 400 || code !== 'remote-config/invalid-argument' || typeof error.message !== 'string') return false;
+  const mismatch = /^(?:(?:the )?(?:provided |remote config template |template )?(?:etag(?: version)?|version)(?: in the request)? (?:mismatch|(?:is )?stale|does not match)|stale (?:etag|version))\b/i;
+  return mismatch.test(error.message.trim());
 }
 
 /**

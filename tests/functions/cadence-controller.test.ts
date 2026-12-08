@@ -9,6 +9,8 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
+import { deleteApp, initializeApp } from 'firebase-admin/app';
+import { getRemoteConfig } from 'firebase-admin/remote-config';
 import {
   CADENCE_ACTUATORS,
   CADENCE_ALARM_LABELS,
@@ -991,12 +993,62 @@ describe('template Remote Config', () => {
     expect(rc.publishTemplate.mock.calls[0][0].etag).toBe('etag-1');
   });
 
+  it('conserva il getter etag del template prodotto da Firebase Admin', async () => {
+    const app = initializeApp({ projectId: 'cadence-controller-test' }, 'cadence-controller-etag');
+    try {
+      const template = getRemoteConfig(app).createTemplateFromJSON(JSON.stringify(makeTemplate()));
+      expect(Object.hasOwn(template, 'etag')).toBe(false);
+      const rc = { publishTemplate: vi.fn(async (t) => ({ ...t, etag: 'etag-2' })) };
+      await publishActuatorChanges(rc, template, [{ key: NN, value: 'all' }], 'd');
+      expect(rc.publishTemplate.mock.calls[0][0].etag).toBe(template.etag);
+      expect(rc.publishTemplate.mock.calls[0][0].parameters[NN].defaultValue.value).toBe('all');
+      expect(template.parameters[NN].defaultValue).toEqual({ value: 'ti' });
+    } finally {
+      await deleteApp(app);
+    }
+  });
+
   it('conflitto di etag: nessun retry nel tick', async () => {
     const error = Object.assign(new Error('Precondition failed: etag mismatch'), { code: 'remote-config/failed-precondition' });
     const rc = { publishTemplate: vi.fn(async () => { throw error; }) };
     const result = await publishActuatorChanges(rc, makeTemplate(), [{ key: NN, value: 'all' }], 'd');
     expect(result).toMatchObject({ ok: false, conflict: true });
     expect(rc.publishTemplate).toHaveBeenCalledTimes(1);
+  });
+
+  it('classifica i rifiuti Remote Config attraverso gli errori prodotti dal vero SDK', async () => {
+    const app = initializeApp({ projectId: 'cadence-controller-test' }, 'cadence-controller-errors');
+    try {
+      const rc = getRemoteConfig(app);
+      // Simula soltanto il trasporto: Firebase Admin converte le risposte in FirebaseError.
+      const { client: { httpClient } } = rc as unknown as {
+        client: { httpClient: { send: () => Promise<unknown> } };
+      };
+      const send = vi.spyOn(httpClient, 'send');
+      const changes = [{ key: NN, value: 'all' }];
+      const cases = [
+        { status: 400, message: 'ETag mismatch.', conflict: true },
+        { status: 400, message: 'ETag version mismatch', conflict: true },
+        { status: 403, message: 'ETag version mismatch', conflict: false },
+        { status: 400, message: 'Remote Config template version mismatch.', conflict: true },
+        { status: 400, message: 'The ETag in the request is stale.', conflict: true },
+        { status: 400, message: 'Invalid parameter: version mismatch alert.', conflict: false },
+        { status: 412, message: 'Precondizione rifiutata.', conflict: true },
+      ];
+      for (const { status, message, conflict } of cases) {
+        send.mockRejectedValueOnce({
+          response: { status, headers: {}, isJson: () => true, data: { error: { status: 'INVALID_ARGUMENT', message } } },
+        });
+        expect(await publishActuatorChanges(rc, makeTemplate(), changes, 'd'), message)
+          .toMatchObject({ ok: false, conflict, error: 'remote-config/invalid-argument' });
+      }
+
+      expect(await publishActuatorChanges(rc, { ...makeTemplate(), etag: '' }, changes, 'd'))
+        .toMatchObject({ ok: false, conflict: false, error: 'remote-config/invalid-argument' });
+      expect(send).toHaveBeenCalledTimes(cases.length);
+    } finally {
+      await deleteApp(app);
+    }
   });
 
   it('un altro errore di pubblicazione non e\' un conflitto', async () => {
