@@ -9,7 +9,7 @@ import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { readCorpusGitHubPat } from './lib/corpus-github-pat.mjs';
 import { cancelReaderWithDeadline } from './lib/bounded-response-body.mjs';
 import { assertSafeRunnerReportOutput } from './lib/crawler-generation-receipt.mjs';
-import { createCrawlerGenerationRelayGrantPublisher } from './lib/crawler-generation-relay-grant.mjs';
+import { createCrawlerGenerationRelayGrantPublisher } from '../functions/src/crawlerGenerationRelayGrantPublisher.mjs';
 import {
   CALLER_REPOSITORY,
   CRAWLER_GENERATION_DISPATCH_REF_PREFIX,

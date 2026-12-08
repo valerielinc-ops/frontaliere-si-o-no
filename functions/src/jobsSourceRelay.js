@@ -162,6 +162,7 @@ const AUTH_REJECTION_CODES = new Map([
   ['invalid_jwt_audience', 'bad_aud'],
   ['invalid_jwt_repository', 'bad_repository'],
   ['invalid_repository', 'bad_repository'],
+  ['invalid_relay_grant', 'invalid_grant'],
   ['expired_jwt', 'expired'],
   ['not_yet_valid_jwt', 'not_yet_valid'],
   ['invalid_verifier_clock', 'bad_clock'],
@@ -619,6 +620,7 @@ export function createJobsSourceRelayHandler({
     }
 
     let grantState = 'allowed';
+    let grantRejection = null;
     if (claims.repository === LOOP_CLOCK_CORPUS_REPOSITORY && claims.ref !== 'refs/heads/main') {
       const candidate = parseCrawlerGenerationRelayClaims({
         repository: claims.repository,
@@ -632,6 +634,10 @@ export function createJobsSourceRelayHandler({
       });
       if (!candidate) {
         grantState = 'invalid';
+        grantRejection = authError('invalid_repository', {
+          repository: safeClaim(claims.repository),
+          ref: safeClaim(claims.ref),
+        });
       } else {
         try {
           const grantId = crawlerGenerationRelayGrantId(candidate);
@@ -650,7 +656,13 @@ export function createJobsSourceRelayHandler({
             run_id: claims.runId,
             run_attempt: claims.runAttempt,
           }, grant)) grantState = 'allowed';
-          else grantState = 'invalid';
+          else {
+            grantState = 'invalid';
+            grantRejection = authError('invalid_relay_grant', {
+              repository: safeClaim(claims.repository),
+              ref: safeClaim(claims.ref),
+            });
+          }
         } catch (error) {
           grantState = 'unavailable';
           console.warn(JSON.stringify({
@@ -660,6 +672,15 @@ export function createJobsSourceRelayHandler({
           }));
         }
       }
+    }
+
+    if (grantRejection) {
+      logAuthRejection({
+        req,
+        error: grantRejection,
+        authorization,
+        target: describeTarget(requestQueryValue(req, 'url')),
+      });
     }
 
     if (admissionProbe) {

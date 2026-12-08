@@ -104,18 +104,35 @@ jobs:
           # died with ERR_MODULE_NOT_FOUND and no wave was launched (run
           # 36359258430, after #10145). tests/crawler-generation-dispatch-workflow
           # asserts the whole import closure is materialized here.
+          # The relay grant publisher is hosted under functions/src so ESM finds
+          # firebase-admin in functions/node_modules; include its lock and install
+          # the declared runtime dependencies before the first dispatcher import.
           sparse-checkout: |
             .github/workflows
             .github/corpus-workflows/contract.json
             .github/corpus-workflows/observers/workflows/crawler-generation-observer-shadow.yml
             data/canton-municipalities.json
             data/swiss-locality-postal-codes.json
+            functions/package.json
+            functions/package-lock.json
             functions/src/crawlerGenerationRelayGrant.js
+            functions/src/crawlerGenerationRelayGrantPublisher.mjs
             functions/src/githubApiHeaders.js
             scripts
             scripts/lib
           sparse-checkout-cone-mode: false
           fetch-depth: 1
+
+      - name: Setup Node for Firebase Admin dispatch dependency
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Install crawler dispatcher runtime dependencies
+        run: npm ci --omit=dev
+        working-directory: functions
 
       - name: Reap zombie queued runs (>30 min)
         env:

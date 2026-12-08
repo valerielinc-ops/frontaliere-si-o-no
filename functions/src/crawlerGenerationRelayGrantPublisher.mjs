@@ -5,7 +5,7 @@ import {
   CRAWLER_GENERATION_RELAY_GRANT_TTL_MS,
   createCrawlerGenerationRelayGrant,
   crawlerGenerationRelayGrantId,
-} from '../../functions/src/crawlerGenerationRelayGrant.js';
+} from './crawlerGenerationRelayGrant.js';
 
 const FIRESTORE_PROJECT_ID = 'frontaliere-ticino';
 const FIRESTORE_APP_NAME = 'crawler-generation-relay-grant-publisher';
