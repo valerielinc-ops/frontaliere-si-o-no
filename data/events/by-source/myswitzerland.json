@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-07T17:54:57.755Z",
+  "assembledAt": "2026-12-08T17:30:06.759Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -286082,6 +286082,558 @@
       },
       "recurring": false,
       "sourceDescriptionHash": "99f5e8257ed75ddc32395abf300184db0cc49ad11c4523e81c1b56f8389665cf"
+    },
+    {
+      "id": "myswitzerland:1ad4308aa8a24aa5932923a1f74d8a4a",
+      "title": "Why do we act in ways that go against our values?",
+      "titleByLocale": {
+        "it": "Why do we act in ways that go against our values?",
+        "en": "Why do we act in ways that go against our values?",
+        "de": "Warum handeln wir entgegen unseren Werten?",
+        "fr": "Pourquoi agissons-nous contre nos valeurs ?"
+      },
+      "startDate": "2027-02-22",
+      "endDate": "2027-02-22",
+      "category": "Event",
+      "venue": "Vevey",
+      "comune": "Vevey",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/why-do-we-act-in-ways-that-go-against-our-values/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4642169,
+        "lng": 6.8449822
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "23dac0cc1cf15721772deef2a3b0d2519265351f1f405501f18338f044f71bfb"
+    },
+    {
+      "id": "myswitzerland:1a59009efcef4235a9d676edba06b929",
+      "title": "Atelier de découpage aux ciseaux (3h)",
+      "titleByLocale": {
+        "it": "Atelier de découpage aux ciseaux (3h)",
+        "en": "Atelier de découpage aux ciseaux (3h)",
+        "de": "Atelier de découpage aux ciseaux (3h)",
+        "fr": "Atelier de découpage aux ciseaux (3h)"
+      },
+      "startDate": "2026-03-11",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Château-d'Oex",
+      "comune": "Château-d'Oex",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/atelier-de-decoupage-aux-ciseaux-3h/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4761793,
+        "lng": 7.1353783
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "17ddb01c53a3d29b1269085c8d72540f447a4fb540d0b94342aff3a8fdb2cb23"
+    },
+    {
+      "id": "myswitzerland:1a470fbd826045afb374a6615ff3cf5e",
+      "title": "Cantonale Berne Jura",
+      "titleByLocale": {
+        "it": "Cantonale Berne Jura",
+        "en": "Cantonale Berne Jura",
+        "de": "Cantonale Berne Jura",
+        "fr": "Cantonale Berne Jura"
+      },
+      "startDate": "2026-12-03",
+      "endDate": "2027-01-24",
+      "category": "Event",
+      "venue": "Langenthal",
+      "comune": "Langenthal",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cantonale-berne-jura-3/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.2120919,
+        "lng": 7.7892812
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Positionen"
+      },
+      "sourceDescriptionHash": "ac473e6d63866f8d4323e8e5bd36b5eb7dbc8fb55caa81a1bdfc9271ebe658f7"
+    },
+    {
+      "id": "myswitzerland:19f2ec4569b14071a29b41f8bf809317",
+      "title": "Europäische Tage des Denkmals im Anna Göldi Museum",
+      "titleByLocale": {
+        "it": "Europäische Tage des Denkmals im Anna Göldi Museum",
+        "en": "Europäische Tage des Denkmals im Anna Göldi Museum",
+        "de": "Europäische Tage des Denkmals im Anna Göldi Museum",
+        "fr": "Europäische Tage des Denkmals im Anna Göldi Museum"
+      },
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-12",
+      "category": "Event",
+      "venue": "Ennenda",
+      "comune": "Glarus",
+      "canton": "GL",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/europaeische-tage-des-denkmals-im-anna-goeldi-museum/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0373014,
+        "lng": 9.0751717
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "24ef65493ba53a88dded3ab8f4bc8baf2090a01bf73f06625cd15f9a4fe0edc1"
+    },
+    {
+      "id": "myswitzerland:198c54c84c4941f298de4a261619ac85",
+      "title": "Regionale 27. Geteilte Sicht",
+      "titleByLocale": {
+        "it": "Regionale 27. Geteilte Sicht",
+        "en": "Regionale 27. Geteilte Sicht",
+        "de": "Regionale 27. Geteilte Sicht",
+        "fr": "Regionale 27. Geteilte Sicht"
+      },
+      "startDate": "2026-11-28",
+      "endDate": "2027-01-31",
+      "category": "Event",
+      "venue": "Riehen",
+      "comune": "Riehen",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/regionale-27-geteilte-sicht/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5863039,
+        "lng": 7.6505011
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Arbeiten"
+      },
+      "sourceDescriptionHash": "752b80f5d16f5df8c5bb3064718e93b816e6e488f1ff1aac8f6441a5a0b6e62f"
+    },
+    {
+      "id": "myswitzerland:196304e308a1481584a29d736aad46e9",
+      "title": "Morgen, Findus, wird’s was geben",
+      "titleByLocale": {
+        "it": "Morgen, Findus, wird’s was geben",
+        "en": "Morgen, Findus, wird’s was geben",
+        "de": "Morgen, Findus, wird’s was geben",
+        "fr": "Morgen, Findus, wird’s was geben"
+      },
+      "startDate": "2026-12-13",
+      "endDate": "2026-12-13",
+      "category": "Event",
+      "venue": "Kreuzlingen",
+      "comune": "Kreuzlingen",
+      "canton": "TG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/morgen-findus-wirds-was-geben/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.6511186,
+        "lng": 9.1752687
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Terminen"
+        },
+        {
+          "name": "Themen"
+        },
+        {
+          "name": "Menschen"
+        }
+      ],
+      "sourceDescriptionHash": "1decc857478ad357b500d0950ba18d8eedca50f804084caa772dceaf4e9e47ac"
+    },
+    {
+      "id": "myswitzerland:18c8bfab2a244b6485bf6955225025ef",
+      "title": "Moving Sportcamps Chur",
+      "titleByLocale": {
+        "it": "Moving Sportcamps Chur",
+        "en": "Moving Sportcamps Chur",
+        "de": "Moving Sportcamps Chur",
+        "fr": "Moving Sportcamps Chur"
+      },
+      "startDate": "2027-04-19",
+      "endDate": "2027-04-23",
+      "category": "Event",
+      "venue": "Chur",
+      "comune": "Chur",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/moving-sportcamps-chur/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8456117,
+        "lng": 9.539402
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "171324ec92258e8f8cbb6f3d91e2fcddccf71bf941ad8fbe3c63792b52536ebe"
+    },
+    {
+      "id": "myswitzerland:180e4760b62d40239e98125fe6cde947",
+      "title": "Piano Recital and The Roses by Rainer Maria Rilke",
+      "titleByLocale": {
+        "it": "Piano Recital and The Roses by Rainer Maria Rilke",
+        "en": "Piano Recital and The Roses by Rainer Maria Rilke",
+        "de": "Klavierkonzert und „Die Rosen“ von Rainer Maria Rilke",
+        "fr": "Concert de piano et Les Roses de Rainer Maria Rilke"
+      },
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08",
+      "category": "Event",
+      "venue": "Morges",
+      "comune": "Morges",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/piano-recital-and-the-roses-by-rainer-maria-rilke/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5091758,
+        "lng": 6.498271
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Lydia Weyrich"
+      },
+      "sourceDescriptionHash": "2b3fa507883212a5da705b8af1af263f1a71af3a74239ede750eccb26b5cebaf"
+    },
+    {
+      "id": "myswitzerland:180475ae3ce4454cb5208ee64a0dd72b",
+      "title": "Finale des Championnats suisse de Street Workout",
+      "titleByLocale": {
+        "it": "Finale des Championnats suisse de Street Workout",
+        "en": "Finale des Championnats suisse de Street Workout",
+        "de": "Finale des Championnats suisse de Street Workout",
+        "fr": "Finale des Championnats suisse de Street Workout"
+      },
+      "startDate": "2027-05-22",
+      "endDate": "2027-05-22",
+      "category": "Event",
+      "venue": "Fribourg",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/finale-des-championnats-suisse-de-street-workout/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.797132,
+        "lng": 7.1588412
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "514aae0e3196ff271e6186c50176bf56794daef60c53bd9db476c140964f90c5"
+    },
+    {
+      "id": "myswitzerland:17cb21fc3c4f451eb9ef48be3d715d56",
+      "title": "Rassegna del Cordon Bleu",
+      "titleByLocale": {
+        "it": "Rassegna del Cordon Bleu",
+        "en": "Rassegna del Cordon Bleu",
+        "de": "Rassegna del Cordon Bleu",
+        "fr": "Rassegna del Cordon Bleu"
+      },
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-24",
+      "category": "Event",
+      "venue": "San Bernardino",
+      "comune": "Mesocco",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/rassegna-del-cordon-bleu/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4631894,
+        "lng": 9.1905543
+      },
+      "recurring": true,
+      "italianFrontierComuni": [
+        "Madesimo",
+        "Campodolcino"
+      ],
+      "sourceDescriptionHash": "0842262a923911209c54c56047d9e6b1ca94448f5060b82db3c3fc1748c6fba0"
+    },
+    {
+      "id": "myswitzerland:179391ccde2e4bcf9137727c683e3dfa",
+      "title": "Martigny Expo : Food Truck Festival",
+      "titleByLocale": {
+        "it": "Martigny Expo : Food Truck Festival",
+        "en": "Martigny Expo : Food Truck Festival",
+        "de": "Martigny Expo : Food Truck Festival",
+        "fr": "Martigny Expo : Food Truck Festival"
+      },
+      "startDate": "2027-03-19",
+      "endDate": "2027-03-21",
+      "category": "Event",
+      "venue": "Martigny",
+      "comune": "Martigny",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/martigny-expo-food-truck-festival-en/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.0982037,
+        "lng": 7.0783767
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "435dfe39cb84637c79e6b1252625cf77bba473e1f868e4dc8d99f65f79a05945"
+    },
+    {
+      "id": "myswitzerland:175b9cece33a40df8d2b328f30a675b0",
+      "title": "Advent season with Globi",
+      "titleByLocale": {
+        "it": "Advent season with Globi",
+        "en": "Advent season with Globi",
+        "de": "Adventszeit mit Globi",
+        "fr": "Temps de l'Avent avec Globi"
+      },
+      "startDate": "2026-12-20",
+      "endDate": "2026-12-20",
+      "category": "Event",
+      "venue": "Adelboden",
+      "comune": "Adelboden",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/advent-season-with-globi-4/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.4308464,
+        "lng": 7.5800089
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Globi"
+      },
+      "sourceDescriptionHash": "6e6484488c7888e9ab2b11f3260ad93c1ffbe4d0be4873222d420533bf934412"
+    },
+    {
+      "id": "myswitzerland:171f7d63ff154d148068ec27542db1e2",
+      "title": "EHC Adelboden vs HC Muehlethurnen",
+      "titleByLocale": {
+        "it": "EHC Adelboden vs HC Muehlethurnen",
+        "en": "EHC Adelboden vs HC Muehlethurnen",
+        "de": "EHC Adelboden vs HC Mühlethurnen",
+        "fr": "EHC Adelboden vs HC Mühlethurnen"
+      },
+      "startDate": "2027-01-13",
+      "endDate": "2027-01-13",
+      "category": "Event",
+      "venue": "Adelboden",
+      "comune": "Adelboden",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/ice-hockey-match-in-adelboden-8/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.49162,
+        "lng": 7.561502
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "0cca142fbfa4af2ad1cf3dc38a06345d98e4edfb2ea88b5fae23c6acfcd772a7"
+    },
+    {
+      "id": "myswitzerland:164153cd49e746fbbe2610f13e1ef7a8",
+      "title": "The Big Comedy Kiss with Elliot Steel",
+      "titleByLocale": {
+        "it": "The Big Comedy Kiss with Elliot Steel",
+        "en": "The Big Comedy Kiss with Elliot Steel",
+        "de": "The Big Comedy Kiss with Elliot Steel",
+        "fr": "The Big Comedy Kiss with Elliot Steel"
+      },
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-20",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/the-big-comedy-kiss-with-elliot-steel-zurich/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3885269,
+        "lng": 8.5207341
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Elliot Steel"
+      },
+      "sourceDescriptionHash": "85776e011b824b437c63ee8a39086cfc6a8ad54ce35df318d2ff1e6de5b58cad"
+    },
+    {
+      "id": "myswitzerland:15fcf5a0f6154032a7dbf90af2d33825",
+      "title": "Swiss Nordic Day",
+      "titleByLocale": {
+        "it": "Swiss Nordic Day",
+        "en": "Swiss Nordic Day",
+        "de": "Swiss Nordic Day",
+        "fr": "Swiss Nordic Day"
+      },
+      "startDate": "2027-01-16",
+      "endDate": "2027-01-16",
+      "category": "Event",
+      "venue": "Les Mosses",
+      "comune": "Ormont-Dessous",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/swiss-nordic-day/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3985093,
+        "lng": 7.1026996
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9067de85b2dd1d42023f624fe74ea48e56753842b1451bf652aa239532c46419"
+    },
+    {
+      "id": "myswitzerland:15850315970949728ca1d10ea9cffc8b",
+      "title": "Seun Kuti & Egypt 80",
+      "titleByLocale": {
+        "it": "Seun Kuti & Egypt 80",
+        "en": "Seun Kuti & Egypt 80",
+        "de": "Seun Kuti & Egypt 80",
+        "fr": "Seun Kuti & Egypt 80"
+      },
+      "startDate": "2027-03-16",
+      "endDate": "2027-03-16",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/seun-kuti-egypt-80/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5216805,
+        "lng": 6.627876
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "d6658d19bdb8fe75e099204c7f4c01d1ac89dc25ce35eb1f1869a4e649d07259"
+    },
+    {
+      "id": "myswitzerland:1531436ad3f54751b47ebb77bd24cfa3",
+      "title": "Bliss Kater",
+      "titleByLocale": {
+        "it": "Bliss Kater",
+        "en": "Bliss Kater",
+        "de": "Bliss Kater",
+        "fr": "Bliss Kater"
+      },
+      "startDate": "2027-09-10",
+      "endDate": "2027-09-11",
+      "category": "Event",
+      "venue": "Baden",
+      "comune": "Baden",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/bliss-kater-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.4802454,
+        "lng": 8.3102615
+      },
+      "recurring": true,
+      "performer": [
+        {
+          "name": "Bliss"
+        },
+        {
+          "name": "Hörgerät"
+        }
+      ],
+      "sourceDescriptionHash": "38404fd3aa8b1767aff1202cb416c1b1213490629dbae9d8cd1a13be2f823268"
+    },
+    {
+      "id": "myswitzerland:15080fad40484275a0affa3ccf9e7f5e",
+      "title": "Fragole in Piazza",
+      "titleByLocale": {
+        "it": "Fragole in Piazza",
+        "en": "Strawberries in the Square",
+        "de": "Erdbeeren auf dem Platz",
+        "fr": "Fraises sur la place"
+      },
+      "startDate": "2027-05-06",
+      "endDate": "2027-05-06",
+      "category": "Event",
+      "venue": "Locarno",
+      "comune": "Locarno",
+      "canton": "TI",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/fragole-in-piazza/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.1696052,
+        "lng": 8.7960181
+      },
+      "recurring": false,
+      "italianFrontierComuni": [
+        "Tronzano Lago Maggiore",
+        "Maccagno con Pino e Veddasca",
+        "Curiglia con Monteviasco",
+        "Cannobio"
+      ],
+      "sourceDescriptionHash": "312083d83367714fe129ded4362953e1c46476f3aa990367e9a9a0754da317af"
+    },
+    {
+      "id": "myswitzerland:14e2994b0c4e4c5ea15a7add75c65378",
+      "title": "Evening Meditation Samedan",
+      "titleByLocale": {
+        "it": "Evening Meditation Samedan",
+        "en": "Evening Meditation Samedan",
+        "de": "Abend Meditation Samedan",
+        "fr": "Evening Meditation Samedan"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "category": "Event",
+      "venue": "Samedan",
+      "comune": "Samedan",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/evening-meditation-samedan/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5343676,
+        "lng": 9.871119
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "3c9d7d97e053eaabcbd062f2989ce41cbfb05a03b3ba0ab75540b4d842444575"
+    },
+    {
+      "id": "myswitzerland:14c0185ceb284722aca72928fee9b5c7",
+      "title": "THE CIRCLE COMMUNITY",
+      "titleByLocale": {
+        "it": "THE CIRCLE COMMUNITY",
+        "en": "THE CIRCLE COMMUNITY",
+        "de": "THE CIRCLE COMMUNITY",
+        "fr": "THE CIRCLE COMMUNITY"
+      },
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "category": "Event",
+      "venue": "Lausanne",
+      "comune": "Lausanne",
+      "canton": "VD",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/the-circle-community/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.5200725,
+        "lng": 6.6315445
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Antho Decks"
+        },
+        {
+          "name": "Lucas Branco"
+        }
+      ],
+      "sourceDescriptionHash": "43606bffb2f8d4632e6629565300b3dbb9e8fc9f7244fa1e4a6f946ec9659f80"
     }
   ]
 }
