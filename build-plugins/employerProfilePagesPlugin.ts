@@ -579,8 +579,11 @@ function reportedSalaryRange(jobs: CorpusJob[]): { min: number; max: number } | 
   let max = -Infinity;
   for (const job of jobs) {
     if (!isReportedAnnualChfSalary(job)) continue;
-    min = Math.min(min, job.salaryMin);
-    max = Math.max(max, job.salaryMax);
+    const { salaryMin, salaryMax } = job;
+    if (!Number.isFinite(salaryMin) || salaryMin <= 0
+      || !Number.isFinite(salaryMax) || salaryMax <= 0) continue;
+    min = Math.min(min, salaryMin);
+    max = Math.max(max, salaryMax);
   }
   return min < max ? { min, max } : null;
 }
