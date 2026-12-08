@@ -33,8 +33,6 @@ export interface AssistedApplicationOfferProps {
   /** Price message arm; the charged amount stays fixed across all four arms. */
   priceVariant?: AssistedApplicationPriceVariant;
   priceExperimentActive?: boolean;
-  /** Show the owner-configurable notice when a countdown pricing treatment is active. */
-  countdownDisclosureEnabled?: boolean;
   /** Real, localized job facts from the selected listing. */
   jobDetails?: AssistedApplicationJobDetails;
   onChooseExternal: () => void;
@@ -66,7 +64,6 @@ export default function AssistedApplicationOffer({
   layoutExperimentActive = false,
   priceVariant = 'control',
   priceExperimentActive = false,
-  countdownDisclosureEnabled = false,
   jobDetails,
   onChooseExternal,
   onChoosePaid,
@@ -114,15 +111,12 @@ export default function AssistedApplicationOffer({
   const conciergeHref = getApplicationConciergePath(locale);
 
   useEffect(() => {
-    if (!countdownDisclosureEnabled) {
-      return undefined;
-    }
     let cancelled = false;
     void getAssistedApplicationCountdownDisclosure().then((value) => {
       if (!cancelled) setCountdownDisclosure(value);
     });
     return () => { cancelled = true; };
-  }, [countdownDisclosureEnabled]);
+  }, []);
 
   useEffect(() => {
     trackAssistedApplicationEvent('assisted_application_offer_viewed', {
@@ -290,7 +284,7 @@ export default function AssistedApplicationOffer({
                   : t('jobBoard.assisted.paidCta')}
               </button>
               <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
-              {countdownDisclosureEnabled && countdownDisclosure && (
+              {countdownDisclosure && (
                 <p className="text-center text-xs leading-snug text-subtle" data-testid="assisted-application-countdown-disclosure">
                   {countdownDisclosure}
                 </p>

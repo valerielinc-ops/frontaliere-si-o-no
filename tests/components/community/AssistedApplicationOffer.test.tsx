@@ -50,6 +50,7 @@ vi.mock('@/services/i18n', () => ({
 
 vi.mock('@/services/assistedApplicationExperiment', () => ({
   ASSISTED_APPLICATION_PRICE_EUR_CENTS: 299,
+  getAssistedApplicationCountdownDisclosure: vi.fn().mockResolvedValue(''),
   trackAssistedApplicationEvent: mocks.trackAssistedApplicationEvent,
 }));
 
