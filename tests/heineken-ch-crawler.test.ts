@@ -1,7 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   HEINEKEN_CH_KEY,
   HEINEKEN_CH_COMPANY_NAME,
+  fetchAllHeinekenChJobs,
   isHeinekenChJob,
   isTrustedDomain,
   parseSearchResults,
@@ -15,8 +16,61 @@ import {
   heinekenLocaleFields,
   heinekenVacancyBody,
 } from '../scripts/lib/heineken-ch-job-parser.mjs';
-import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { fetchHtml, slugify } from '../scripts/lib/crawler-template.mjs';
 import { mergePreserveLocaleData } from '../scripts/lib/dedicated-crawler-common.mjs';
+
+import {
+  closeAll,
+  fetchWithRateLimit,
+  NavigationTimeout,
+} from '../scripts/lib/ats-clients/playwright-runtime.mjs';
+
+vi.mock('../scripts/lib/ats-clients/playwright-runtime.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/lib/ats-clients/playwright-runtime.mjs')>(),
+  createBrowser: vi.fn(async () => ({})),
+  createPoliteContext: vi.fn(async () => ({})),
+  fetchWithRateLimit: vi.fn(),
+  closeAll: vi.fn(),
+}));
+
+vi.mock('../scripts/lib/crawler-template.mjs', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../scripts/lib/crawler-template.mjs')>(),
+  fetchHtml: vi.fn(),
+}));
+
+describe('Heineken listing transport', () => {
+  afterEach(() => vi.resetAllMocks());
+
+  it('keeps the browser navigation error when HTTP returns no corroborating listing', async () => {
+    const navigationError = new NavigationTimeout('ERR_SSL_VERSION_OR_CIPHER_MISMATCH');
+    vi.mocked(fetchWithRateLimit).mockRejectedValueOnce(navigationError);
+    vi.mocked(fetchHtml).mockResolvedValueOnce('<html></html>');
+
+    await expect(fetchAllHeinekenChJobs()).rejects.toBe(navigationError);
+    expect(fetchHtml).toHaveBeenCalledTimes(1);
+    expect(closeAll).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves the terminal HTTP response when the browser fails as well', async () => {
+    const httpError = Object.assign(new Error('HTTP 503'), { status: 503 });
+    vi.mocked(fetchWithRateLimit).mockRejectedValueOnce(new NavigationTimeout('timeout'));
+    vi.mocked(fetchHtml).mockRejectedValueOnce(httpError);
+
+    await expect(fetchAllHeinekenChJobs()).rejects.toBe(httpError);
+    expect(closeAll).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns an unproven empty result when both listing requests succeed without matches', async () => {
+    vi.mocked(fetchWithRateLimit).mockResolvedValueOnce({
+      waitForSelector: vi.fn(),
+      evaluate: vi.fn(async () => []),
+      close: vi.fn(),
+    } as unknown as Awaited<ReturnType<typeof fetchWithRateLimit>>);
+    vi.mocked(fetchHtml).mockResolvedValueOnce('<html></html>');
+
+    await expect(fetchAllHeinekenChJobs()).resolves.toEqual([]);
+  });
+});
 
 describe('Heineken Switzerland crawler parser', () => {
   // ── Constants ──

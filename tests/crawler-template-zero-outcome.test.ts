@@ -116,6 +116,11 @@ import {
   evaluateAuthoritativeSnapshot,
   runStandardCrawlerPipeline,
 } from '../scripts/lib/crawler-template.mjs';
+import {
+  AntiBotBlockError,
+  BrowserLaunchError,
+  NavigationTimeout,
+} from '../scripts/lib/ats-clients/playwright-runtime.mjs';
 import { markAuthoritativeEmptySnapshot } from '../scripts/lib/authoritative-empty-snapshot.mjs';
 import {
   CRAWLER_ABORT_KINDS,
@@ -232,6 +237,20 @@ describe('parser-stamped zero: honoured by default, without runner wiring', () =
     expect(counts).toMatchObject({
       abortKind: 'no-jobs-parsed',
       fetchReceipt: receipt,
+    });
+    expectSliceUntouched();
+  });
+
+  it.each([
+    [new NavigationTimeout('ERR_SSL_VERSION_OR_CIPHER_MISMATCH'), 'connection_error'],
+    [new BrowserLaunchError('Chromium launch failed'), 'connection_error'],
+    [new AntiBotBlockError('Challenge', { status: 403 }), 'anti_bot_block'],
+  ])('records the browser failure %s without retiring jobs', async (error, outcome) => {
+    const counts = await runPipeline(async () => { throw error; });
+
+    expect(counts).toMatchObject({
+      abortKind: 'connection-level-fetch',
+      lastFetchOutcome: outcome,
     });
     expectSliceUntouched();
   });

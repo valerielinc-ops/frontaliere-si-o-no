@@ -304,7 +304,7 @@ describe('Vaudoise Assurances crawler parser', () => {
       expect(out).toEqual([]);
     });
 
-    it('returns [] gracefully on AntiBotBlockError', async () => {
+    it('propagates AntiBotBlockError to the runner', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => ({})),
         createPoliteContext: vi.fn(async () => ({})),
@@ -316,12 +316,11 @@ describe('Vaudoise Assurances crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({ _runtime: async () => runtime });
-      expect(out).toEqual([]);
+      await expect(__testables.fetchJobListings({ _runtime: async () => runtime })).rejects.toBeInstanceOf(StubAntiBotBlockError);
       expect(runtime.closeAll).toHaveBeenCalled();
     });
 
-    it('returns [] gracefully on NavigationTimeout', async () => {
+    it('propagates NavigationTimeout to the runner', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => ({})),
         createPoliteContext: vi.fn(async () => ({})),
@@ -333,11 +332,10 @@ describe('Vaudoise Assurances crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({ _runtime: async () => runtime });
-      expect(out).toEqual([]);
+      await expect(__testables.fetchJobListings({ _runtime: async () => runtime })).rejects.toBeInstanceOf(StubNavigationTimeout);
     });
 
-    it('returns [] gracefully on BrowserLaunchError', async () => {
+    it('propagates BrowserLaunchError to the runner', async () => {
       const runtime = {
         createBrowser: vi.fn(async () => {
           throw new StubBrowserLaunchError('chromium not installed');
@@ -349,8 +347,7 @@ describe('Vaudoise Assurances crawler parser', () => {
         NavigationTimeout: StubNavigationTimeout,
         BrowserLaunchError: StubBrowserLaunchError,
       };
-      const out = await __testables.fetchJobListings({ _runtime: async () => runtime });
-      expect(out).toEqual([]);
+      await expect(__testables.fetchJobListings({ _runtime: async () => runtime })).rejects.toBeInstanceOf(StubBrowserLaunchError);
     });
   });
 
