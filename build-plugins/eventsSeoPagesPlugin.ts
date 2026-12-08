@@ -1908,8 +1908,8 @@ const CARD_EXCERPT_CHARS = 160;
  * How many events a comune hub (and the comune-less `altri-eventi` sentinel)
  * renders as full CARDS. Was an inline `80` literal duplicated at both render
  * sites; named here because `renderOverflowIndex()` has to slice at exactly the
- * same offset — an overflow index computed against a different cap would either
- * skip events (re-orphaning them, the #5434 bug) or repeat carded ones.
+ * same offset and ordering — an overflow index computed against a different
+ * cap or ordering would either skip events or repeat carded ones.
  *
  * Every event past the cap is still linked, just as a text row.
  */
@@ -1924,8 +1924,8 @@ const HISTORICAL_ARCHIVE_PAGE_SIZE = 100;
  * Comune hubs keep the larger `EVENT_CARD_CAP` because their cards introduce a
  * short, coherent local list.
  *
- * The card slice and `renderOverflowIndex()` MUST use this same value so every
- * event appears exactly once across the card list and overflow pages.
+ * The card slice and `renderOverflowIndex()` MUST use this same cap and event
+ * ordering so every event appears exactly once across cards and overflow pages.
  */
 const OTHER_EVENTS_CARD_CAP = 24;
 
@@ -2168,12 +2168,12 @@ const OVERFLOW_INDEX_COPY: Record<
  */
 type OverflowRow = { event: SiteEvent; href: string };
 
-/** The linkable overflow rows of a bucket: every event past `cap` that has a
- * detail page. Single source of truth for the ladder — page count, emission
- * loop and hub nav all count rows through here, so they cannot drift. */
-function overflowRows(events: SiteEvent[], cap: number, detailHref?: DetailHref): OverflowRow[] {
+/** The linkable overflow rows after the same markup-priority ordering used by
+ * the card slice. Single source of truth for the ladder — page count, emission
+ * loop and hub nav all count these rows through here, so they cannot drift. */
+function overflowRows(events: SiteEvent[], cap: number, dateStamp: string, detailHref?: DetailHref): OverflowRow[] {
   if (!detailHref || events.length <= cap) return [];
-  return events
+  return eventsWithMarkupPriority(events, dateStamp)
     .slice(cap)
     .map((event) => ({ event, href: detailHref(event) }))
     .filter((row): row is OverflowRow => Boolean(row.href));
@@ -2184,8 +2184,8 @@ function overflowRows(events: SiteEvent[], cap: number, detailHref?: DetailHref)
  * (so `1` = no ladder at all). Exported because the emit loop and the tests
  * both need the exact same number the renderers slice against.
  */
-export function overflowLadderPageCount(events: SiteEvent[], cap: number, detailHref?: DetailHref): number {
-  const n = overflowRows(events, cap, detailHref).length;
+export function overflowLadderPageCount(events: SiteEvent[], cap: number, dateStamp: string, detailHref?: DetailHref): number {
+  const n = overflowRows(events, cap, dateStamp, detailHref).length;
   return n === 0 ? 1 : Math.ceil(n / OVERFLOW_ROWS_PER_PAGE);
 }
 
@@ -2209,7 +2209,7 @@ export type LadderBucket = { comune: string | undefined; pageCount: number };
  * once per (canton, locale) and passing the list around makes that divergence
  * unrepresentable instead of merely unlikely.
  */
-export function cantonLadders(byComune: Map<string, SiteEvent[]>, otherEvents: SiteEvent[], detailHref?: DetailHref): LadderBucket[] {
+export function cantonLadders(byComune: Map<string, SiteEvent[]>, otherEvents: SiteEvent[], dateStamp: string, detailHref?: DetailHref): LadderBucket[] {
   // One list of buckets, one count each: the comune-less sentinel is a bucket
   // like any other here (`overflowLadderPageCount` returns 1 on an empty one,
   // so it needs no separate "does it exist" guard).
@@ -2220,7 +2220,7 @@ export function cantonLadders(byComune: Map<string, SiteEvent[]>, otherEvents: S
     { comune: OTHER_EVENTS_COMUNE_KEY as string | undefined, events: otherEvents, cap: OTHER_EVENTS_CARD_CAP },
   ];
   return buckets
-    .map(({ comune, events, cap }) => ({ comune, pageCount: overflowLadderPageCount(events, cap, detailHref) }))
+    .map(({ comune, events, cap }) => ({ comune, pageCount: overflowLadderPageCount(events, cap, dateStamp, detailHref) }))
     .filter(({ pageCount }) => pageCount > 1);
 }
 
@@ -2294,11 +2294,12 @@ function renderOverflowIndex(
   events: SiteEvent[],
   cap: number,
   locale: Locale,
+  dateStamp: string,
   detailHref?: DetailHref,
   ladder?: { canton: string; comune?: string; page?: number },
   opts?: { infeedAd?: boolean },
 ): string {
-  const rows = overflowRows(events, cap, detailHref);
+  const rows = overflowRows(events, cap, dateStamp, detailHref);
   if (rows.length === 0) return '';
   const pageCount = Math.ceil(rows.length / OVERFLOW_ROWS_PER_PAGE);
   const page = ladder?.page ?? 1;
@@ -2512,16 +2513,19 @@ function markupEligibilityCutoff(dateStamp: string): string {
 }
 
 /**
- * Keep current events in the visible slice before stale long-running rows.
- * Structured data must describe content that is actually present on the page;
- * this ordering prevents a stale source row in the first 100 records from
- * hiding every eligible event from both the cards and the ItemList.
+ * Keep markup-eligible events before stale long-running rows. Card slices and
+ * overflow rows share this full order so neither surface loses a row when the
+ * visible slice moves an eligible event forward.
  */
-function visibleEventsWithMarkupPriority(events: SiteEvent[], dateStamp: string, cap: number): SiteEvent[] {
+function eventsWithMarkupPriority(events: SiteEvent[], dateStamp: string): SiteEvent[] {
   const cutoffIso = markupEligibilityCutoff(dateStamp);
   const eligible = events.filter((event) => event.startDate >= cutoffIso);
-  if (eligible.length === 0) return events.slice(0, cap);
-  return [...eligible, ...events.filter((event) => event.startDate < cutoffIso)].slice(0, cap);
+  if (eligible.length === 0) return events;
+  return [...eligible, ...events.filter((event) => event.startDate < cutoffIso)];
+}
+
+function visibleEventsWithMarkupPriority(events: SiteEvent[], dateStamp: string, cap: number): SiteEvent[] {
+  return eventsWithMarkupPriority(events, dateStamp).slice(0, cap);
 }
 
 /**
@@ -2588,7 +2592,7 @@ export function renderHubPage(params: {
   ladders?: LadderBucket[];
 }): { urlPath: string; html: string; wordCount: number } {
   const { locale, canton, events, byComune, dateStamp, weekendDays, distDir, detailHref, otherCantons = [], otherEvents = [] } = params;
-  const ladders = params.ladders ?? cantonLadders(byComune, otherEvents, detailHref);
+  const ladders = params.ladders ?? cantonLadders(byComune, otherEvents, dateStamp, detailHref);
   const copy = copyFor(canton, locale);
   const canonicalPath = pathFor(locale, canton);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
@@ -3055,7 +3059,7 @@ export function renderComunePage(params: {
       <div class="mt-4">${renderEventList(list, locale, detailHref, { infeedAd: true })}</div>
     </section>
 
-    ${renderOverflowIndex(events, EVENT_CARD_CAP, locale, detailHref, { canton, comune })}
+    ${renderOverflowIndex(events, EVENT_CARD_CAP, locale, dateStamp, detailHref, { canton, comune })}
     ${params.archivePath ? `<p class="mt-6"><a class="inline-flex min-h-11 items-center font-semibold text-link hover:text-link-hover" href="${params.archivePath}">${esc(HISTORICAL_ARCHIVE_COPY[locale].title)}</a></p>` : ''}
 
     <section class="mt-8 rounded-md border border-edge bg-surface p-5 shadow-stripe-sm">
@@ -3321,7 +3325,7 @@ export function renderOtherEventsPage(params: {
       <div class="mt-4">${renderEventList(list, locale, detailHref, { infeedAd: true })}</div>
     </section>
 
-    ${renderOverflowIndex(events, OTHER_EVENTS_CARD_CAP, locale, detailHref, { canton, comune: OTHER_EVENTS_COMUNE_KEY })}
+    ${renderOverflowIndex(events, OTHER_EVENTS_CARD_CAP, locale, dateStamp, detailHref, { canton, comune: OTHER_EVENTS_COMUNE_KEY })}
 
     <section class="mt-8 rounded-md border border-edge bg-surface p-5 shadow-stripe-sm">
       <a class="inline-flex items-center gap-2 text-sm font-semibold text-link hover:text-link-hover" href="${pathFor(locale, canton)}">${esc(copy.allEvents)} →</a>
@@ -3445,8 +3449,8 @@ export function renderOverflowLadderPage(params: {
   const basePath = pathFor(locale, canton, comune);
   const canonicalPath = overflowLadderPath(locale, canton, comune, page);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
-  const pageCount = overflowLadderPageCount(events, cap, detailHref);
-  const rowCount = overflowRows(events, cap, detailHref).length;
+  const pageCount = overflowLadderPageCount(events, cap, dateStamp, detailHref);
+  const rowCount = overflowRows(events, cap, dateStamp, detailHref).length;
   const ladderTitle = oCopy.ladderTitle(label, page, pageCount);
   const ladderH1 = differentiateH1FromTitle(ladderTitle, ladderTitle, locale);
 
@@ -3471,7 +3475,7 @@ export function renderOverflowLadderPage(params: {
 
     ${renderEventsJourney(locale, canton, canonicalPath)}
 
-    ${renderOverflowIndex(events, cap, locale, detailHref, { canton, comune, page }, { infeedAd: true })}
+    ${renderOverflowIndex(events, cap, locale, dateStamp, detailHref, { canton, comune, page }, { infeedAd: true })}
 
     <section class="mt-8 rounded-md border border-edge bg-surface p-5 shadow-stripe-sm">
       <a class="inline-flex items-center gap-2 text-sm font-semibold text-link hover:text-link-hover" href="${basePath}">${esc(oCopy.backTo(label))} \u2192</a>
@@ -5562,7 +5566,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         // The ladder of this canton, counted ONCE per locale (#7742). Everything
         // downstream — the hub pills and the emit loop — reads this map instead
         // of re-deriving page counts from its own `detailHref`.
-        const laddersByLocale = new Map<Locale, LadderBucket[]>(LOCALES.map((locale) => [locale, cantonLadders(byComune, otherEvents, detailHrefFor(locale))]));
+        const laddersByLocale = new Map<Locale, LadderBucket[]>(LOCALES.map((locale) => [locale, cantonLadders(byComune, otherEvents, dateStamp, detailHrefFor(locale))]));
         const sharedLadderPageCounts = new Map<string | undefined, number>(
           sitemapLadders(laddersByLocale).map(({ comune, pageCount }): [string | undefined, number] => [comune, pageCount]),
         );

@@ -1972,6 +1972,68 @@ describe('events schema data quality (#3508)', () => {
     expect(page.html).toContain('Evento futuro in coda');
   });
 
+  it.each([
+    { bucket: 'comune', staleCount: 80 },
+    { bucket: 'comune-less', staleCount: 24 },
+  ])('keeps card and overflow links disjoint for reordered events in the $bucket bucket', ({ bucket, staleCount }) => {
+    const dateStamp = '2026-06-30';
+    const stale = Array.from({ length: staleCount }, (_, index) => ({
+      ...EVENT,
+      id: `ongoing:${bucket}:${index}`,
+      title: `Evento in corso ${index}`,
+      startDate: '2025-01-01',
+      endDate: '2026-12-31',
+    }));
+    const current = {
+      ...EVENT,
+      id: `upcoming:${bucket}`,
+      title: 'Evento futuro prioritario',
+      startDate: '2026-07-02',
+      endDate: '2026-07-02',
+    };
+    const events = [...stale, current];
+    const detailHref = (event: { id: string }) => `/event-detail/${event.id}/`;
+    const page = bucket === 'comune'
+      ? renderComunePage({
+        locale: 'it', canton: 'TI', comune: 'Lugano', events: events as never,
+        dateStamp, weekendDays: new Set<string>(), distDir, detailHref,
+      })
+      : renderOtherEventsPage({
+        locale: 'it', canton: 'TI', events: events as never,
+        dateStamp, weekendDays: new Set<string>(), distDir, detailHref,
+      });
+    const linkedDetails = [...page.html.matchAll(/href="(\/event-detail\/[^\"]+)"/g)].map((match) => match[1]);
+
+    expect(new Set(linkedDetails)).toEqual(new Set(events.map(detailHref)));
+    expect(linkedDetails).toHaveLength(events.length);
+  });
+
+  it('keeps overflow ladder rows aligned with the same priority order as bucket cards', () => {
+    const dateStamp = '2026-06-30';
+    const stale = Array.from({ length: 381 }, (_, index) => ({
+      ...EVENT,
+      id: `ongoing-ladder:${index}`,
+      title: `Evento in corso ${index}`,
+      startDate: '2025-01-01',
+      endDate: '2026-12-31',
+    }));
+    const current = {
+      ...EVENT,
+      id: 'upcoming-ladder',
+      title: 'Evento futuro prioritario',
+      startDate: '2026-07-02',
+      endDate: '2026-07-02',
+    };
+    const page = renderOverflowLadderPage({
+      locale: 'it', canton: 'TI', comune: 'Lugano', events: [...stale, current] as never,
+      cap: 80, page: 2, dateStamp, distDir,
+      detailHref: (event) => `/event-detail/${event.id}/`,
+    });
+    const linkedDetails = [...page.html.matchAll(/href="(\/event-detail\/[^\"]+)"/g)].map((match) => match[1]);
+
+    expect(linkedDetails).toEqual(['/event-detail/ongoing-ladder:379/', '/event-detail/ongoing-ladder:380/']);
+  });
+
   // Regression guard: the Bern canton hub's ItemList JSON-LD mirrored all 100
   // visible cards' worth of nested Event entries. The fix caps
   // JSON-LD entries independently of the visible card list (EVENT_JSONLD_ITEM_CAP

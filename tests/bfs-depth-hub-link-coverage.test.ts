@@ -308,7 +308,7 @@ describe('the overflow ladder keeps the rows it carries reachable (#7329)', () =
   const ladderHref = (e: { id: string }) =>
     pathForEventDetail('it', 'altri-eventi', `slug-${e.id.replace(':', '-')}`, 'altri-cantoni');
 
-  const pageCount = overflowLadderPageCount(LADDER_EVENTS as never, CAP, ladderHref as never);
+  const pageCount = overflowLadderPageCount(LADDER_EVENTS as never, CAP, '2026-09-04', ladderHref as never);
 
   const ladderPage = (page: number) =>
     renderOverflowLadderPage({
@@ -525,8 +525,8 @@ describe('the ladder has one source of truth across locales (#7742)', () => {
   };
 
   it('exercises a real per-locale divergence — otherwise the rest asserts nothing', () => {
-    const it_ = overflowLadderPageCount(EVENTS as never, CAP, hrefFor('it') as never);
-    const fr = overflowLadderPageCount(EVENTS as never, CAP, hrefFor('fr') as never);
+    const it_ = overflowLadderPageCount(EVENTS as never, CAP, '2026-09-04', hrefFor('it') as never);
+    const fr = overflowLadderPageCount(EVENTS as never, CAP, '2026-09-04', hrefFor('fr') as never);
     expect(it_).toBeGreaterThan(1);
     expect(fr).toBeLessThan(it_);
   });
@@ -538,7 +538,7 @@ describe('the ladder has one source of truth across locales (#7742)', () => {
   });
 
   it('sitemaps only the ladder pages every locale emits — a <loc> promises all four alternates', () => {
-    const byLocale = new Map(LOCALES.map((locale) => [locale, cantonLadders(new Map(), EVENTS as never, hrefFor(locale) as never)]));
+    const byLocale = new Map(LOCALES.map((locale) => [locale, cantonLadders(new Map(), EVENTS as never, '2026-09-04', hrefFor(locale) as never)]));
     // Concrete, not a restatement of the implementation: `it`/`en`/`de` reach
     // page 3 here and `fr` stops at page 2, so the sitemap must stop at 2 too.
     // The `it`-pinned count this replaced would have published `page-3/` with
