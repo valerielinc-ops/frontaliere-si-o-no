@@ -1083,9 +1083,8 @@ export async function runStandardCrawlerPipeline(config) {
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
     if (isWorkdayCooldownError(err)) {
-      counts.abortKind = WORKDAY_COOLDOWN_ABORT_KIND;
       console.log(`\n⚠️ ${companyLabel}: ${err.message}. Keeping existing jobs.`);
-      return;
+      return finishWithoutPublish({ kind: WORKDAY_COOLDOWN_ABORT_KIND });
     }
     counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
     // Connection-level fetch failure = the runner's datacenter egress could not
