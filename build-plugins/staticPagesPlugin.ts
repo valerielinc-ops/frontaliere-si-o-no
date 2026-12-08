@@ -128,6 +128,47 @@ import { isArticleLocaleEmitted, parseArticleUrlSlugs } from '../packages/articl
 function isMissingPathError(error: unknown): boolean {
  return (error as NodeJS.ErrnoException)?.code === 'ENOENT';
 }
+
+const WITHHOLDING_TABLES_STATIC_COPY: Record<WithholdingTableLocale, {
+ heading: string;
+ intro: string;
+ overviewLabel: string;
+}> = {
+ it: {
+  heading: 'Tabelle ufficiali 2026: PDF per codice',
+  intro: 'Apri i PDF pubblicati dalla Divisione delle contribuzioni del Canton Ticino. Gli importi e le percentuali del simulatore in questa pagina sono stime indicative.',
+  overviewLabel: 'Indice ufficiale delle tabelle di calcolo e degli anni pubblicati',
+ },
+ en: {
+  heading: 'Official 2026 tables: PDFs by code',
+  intro: 'Open the PDFs published by the Ticino Division of Contributions. Salary and rate examples from the simulator on this page are estimates.',
+  overviewLabel: 'Official index of calculation tables and published years',
+ },
+ de: {
+  heading: 'Offizielle Tabellen 2026: PDFs nach Tarifcode',
+  intro: 'Öffnen Sie die PDFs der Steuerverwaltung des Kantons Tessin. Lohn- und Tarifbeispiele des Rechners auf dieser Seite sind Schätzungen.',
+  overviewLabel: 'Offizielles Verzeichnis der Berechnungstabellen und veröffentlichten Jahre',
+ },
+ fr: {
+  heading: 'Barèmes officiels 2026 : PDF par code',
+  intro: 'Consultez les PDF publiés par la Division des contributions du Tessin. Les exemples de salaire et de taux du simulateur sont des estimations.',
+  overviewLabel: 'Index officiel des tables de calcul et des années publiées',
+ },
+};
+
+function renderOfficialWithholdingTaxTables(locale: WithholdingTableLocale): string {
+ const copy = WITHHOLDING_TABLES_STATIC_COPY[locale];
+ const tableGroups = getOfficialWithholdingTaxTableGroups(2026).map((group) => {
+  const titleId = `official-withholding-tables-${group.id}`;
+  const tableLinks = group.tables.map((table) =>
+   `<li class="s-wP4Jn1"><a class="s-OsohZU" href="${esc(table.url)}" target="_blank" rel="noopener noreferrer">${esc(table.label[locale])}</a><p class="s-F2hp6o">${esc(table.detail[locale])}</p></li>`,
+  ).join('');
+  return `<h3 id="${titleId}" class="mt-4 text-base font-semibold text-heading">${esc(group.label[locale])}</h3><ul aria-labelledby="${titleId}" class="s-2u1Hmp">${tableLinks}</ul>`;
+ }).join('');
+
+ return `<section class="s-Zua2Uq" aria-labelledby="official-withholding-tables-title"><h2 id="official-withholding-tables-title" class="s-pIiivc">${esc(copy.heading)}</h2><p class="s-F2hp6o">${esc(copy.intro)}</p>${tableGroups}<p class="s-F2hp6o"><a class="s-OsohZU" href="${esc(OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL)}" target="_blank" rel="noopener noreferrer">${esc(copy.overviewLabel)}</a></p></section>`;
+}
+
 // FAQ-hub path builder — the ONE source of the four hub slugs (router-safe
 // module, no 340 KB category corpus pulled in). ORPHAN_PILLAR_LINKS below
 // hard-coded them and had drifted on DE: `/de/haeufig-gestellte-fragen/` is a
@@ -202,6 +243,11 @@ import {
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveGuideLocaleSeoByPath } from './shared/guideLocaleSeo';
 import { resolveFiscoLocaleSeoByPath } from './shared/fiscoLocaleSeo';
+import {
+ getOfficialWithholdingTaxTableGroups,
+ OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+ type WithholdingTableLocale,
+} from '../services/fisco/officialWithholdingTaxTables';
 // Border-crossing <title> cascade + its slug→label transform. Leaf module so
 // the #4828 regression suite can assert the 66-char cap over every id in
 // ALL_BORDER_CROSSING_IDS without importing this plugin's data graph.
@@ -5909,6 +5955,9 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  const editorialSourcesHtml = (isGlossaryDetailPage || fiscoSlugs.includes(firstSeg))
  ? renderAuthoritativeSourcesHtml(localeKey, undefined, { section: 's-Zua2Uq', heading: 's-fd95FC', list: 's-2u1Hmp', item: 's-wP4Jn1' })
  : '';
+ const staticOfficialWithholdingTables = sourcePathForContent.replace(/\/+$/, '') === '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026'
+ ? renderOfficialWithholdingTaxTables(localeKey)
+ : '';
  const blogSourcesHtml = isBlogDetailPage
  ? renderAuthoritativeSourcesHtml(localeKey, undefined, { section: 's-Zua2Uq', heading: 's-pIiivc', list: 's-2u1Hmp', item: 's-wP4Jn1' })
  : '';
@@ -6269,7 +6318,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  });
  } else {
  // Default: calculator-like layout
- rootHtml = `<div class="s-wWmcGm"><article><h1 class="s-lHdmvf">${esc(h1Text)}</h1><p class="s-zvDmuv">${esc(seoData.desc)}</p>${editorialHtml}</article><div style="${sp};height:38rem;margin-top:1.5rem"></div><nav class="s-eazYqN">${navHtml}</nav></div>`;
+ rootHtml = `<div class="s-wWmcGm"><article><h1 class="s-lHdmvf">${esc(h1Text)}</h1><p class="s-zvDmuv">${esc(seoData.desc)}</p>${staticOfficialWithholdingTables}${editorialHtml}</article><div style="${sp};height:38rem;margin-top:1.5rem"></div><nav class="s-eazYqN">${navHtml}</nav></div>`;
  }
 
  rootHtml = localizeOfficialSourceRootLinks(rootHtml, locale) + localeVariantNav;
