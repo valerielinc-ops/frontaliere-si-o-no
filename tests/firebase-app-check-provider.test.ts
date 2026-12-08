@@ -1,40 +1,40 @@
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ensureRecaptchaLoaded, resetRecaptchaLoaderForTests } from '@/services/recaptchaLoader';
 
-const { createRecaptchaAppCheckProvider } = await vi.importActual<typeof import('@/services/firebase')>('@/services/firebase');
+const scriptId = 'recaptcha-enterprise-loader';
 
-class FakeReCaptchaV3Provider {
-  constructor(public readonly siteKey: string) {}
-}
+afterEach(() => {
+  document.getElementById(scriptId)?.remove();
+  resetRecaptchaLoaderForTests();
+  vi.unstubAllGlobals();
+});
 
-class FakeReCaptchaEnterpriseProvider {
-  constructor(public readonly siteKey: string) {}
-}
+describe('App Check reCAPTCHA Enterprise loader', () => {
+  it('loads one Enterprise script when only the legacy client is ready', async () => {
+    vi.stubGlobal('grecaptcha', { ready: vi.fn() });
+    const first = ensureRecaptchaLoaded('site-key');
+    const second = ensureRecaptchaLoaded('site-key');
+    const scripts = document.querySelectorAll<HTMLScriptElement>(`#${scriptId}`);
+    expect(scripts).toHaveLength(1);
+    expect(scripts[0].src).toBe('https://www.google.com/recaptcha/enterprise.js?render=site-key');
 
-describe('createRecaptchaAppCheckProvider', () => {
-  const moduleLike = {
-    ReCaptchaV3Provider: FakeReCaptchaV3Provider,
-    ReCaptchaEnterpriseProvider: FakeReCaptchaEnterpriseProvider,
-  };
-
-  it('uses the enterprise provider when the loaded client is enterprise-only', () => {
-    const provider = createRecaptchaAppCheckProvider(moduleLike as any, 'test-site-key', {
-      grecaptcha: {
-        enterprise: {
-          ready: () => {},
-        },
-      },
-    } as any);
-
-    expect(provider).toBeInstanceOf(FakeReCaptchaEnterpriseProvider);
+    vi.stubGlobal('grecaptcha', { enterprise: { ready: (callback: () => void) => callback() } });
+    scripts[0].dispatchEvent(new Event('load'));
+    await expect(Promise.all([first, second])).resolves.toEqual([undefined, undefined]);
   });
 
-  it('falls back to the v3 provider for legacy grecaptcha.ready clients', () => {
-    const provider = createRecaptchaAppCheckProvider(moduleLike as any, 'test-site-key', {
-      grecaptcha: {
-        ready: () => {},
-      },
-    } as any);
+  it('allows a retry after the script request fails', async () => {
+    const first = ensureRecaptchaLoaded('site-key');
+    const failed = document.getElementById(scriptId)!;
+    failed.dispatchEvent(new Event('error'));
+    await expect(first).rejects.toThrow('Failed to load reCAPTCHA script');
 
-    expect(provider).toBeInstanceOf(FakeReCaptchaV3Provider);
+    const retry = ensureRecaptchaLoaded('site-key');
+    const script = document.getElementById(scriptId)!;
+    expect(script).not.toBe(failed);
+    vi.stubGlobal('grecaptcha', { enterprise: { ready: (callback: () => void) => callback() } });
+    script.dispatchEvent(new Event('load'));
+    await expect(retry).resolves.toBeUndefined();
   });
 });

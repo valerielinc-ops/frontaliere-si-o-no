@@ -16,7 +16,7 @@ import { sanitizeTelemetryProperties } from './analyticsUrlPrivacy.js';
 import { reportCaughtError } from './errorReporter';
 import { DIRECT_EMPLOYER_CHANNEL_FLAG } from './directEmployerFeature';
 import { isIndexedDbError } from './benignErrorPatterns';
-import { isRecaptchaClientReady, type RecaptchaLikeWindow } from './recaptchaReady';
+import { ensureRecaptchaLoaded } from './recaptchaLoader';
 import { setFirebaseApiKey } from './firebaseAuthPersistence';
 import { openIndexedDbWithSchema } from './indexedDbSchema';
 import { isAutomatedAnalyticsVisitor } from './analyticsBotGate';
@@ -606,86 +606,7 @@ export async function measureTrace<T>(
  }
 }
 
-// Inizializza App Check con reCAPTCHA v3
-// La Site Key viene caricata da Remote Config
 let appCheck: AppCheck | null = null;
-let recaptchaSiteKey: string | null = null;
-let recaptchaScriptLoaded = false;
-
-type AppCheckModuleLike = {
- ReCaptchaV3Provider: new (siteKey: string) => any;
- ReCaptchaEnterpriseProvider?: new (siteKey: string) => any;
-};
-
-export function createRecaptchaAppCheckProvider(
- appCheckModule: AppCheckModuleLike,
- siteKey: string,
- targetWindow: RecaptchaLikeWindow | undefined,
-) {
- // Only use Enterprise provider when enterprise.js was explicitly loaded
- // AND the enterprise client is actually available. Using Enterprise provider
- // with a standard v3 key causes HTTP 400 + 4h throttle.
- const hasEnterpriseClient =
- targetWindow?.grecaptcha?.enterprise != null &&
- typeof targetWindow.grecaptcha.enterprise === 'object' &&
- typeof targetWindow.grecaptcha.enterprise.ready === 'function';
- if (hasEnterpriseClient && typeof appCheckModule.ReCaptchaEnterpriseProvider === 'function') {
- return new appCheckModule.ReCaptchaEnterpriseProvider(siteKey);
- }
- return new appCheckModule.ReCaptchaV3Provider(siteKey);
-}
-
-/**
- * Carica lo script reCAPTCHA dinamicamente con la site key da Remote Config
- */
-async function loadRecaptchaScript(siteKey: string): Promise<void> {
- if (recaptchaScriptLoaded) return;
-
- return new Promise((resolve, reject) => {
- const script = document.createElement('script');
- // Use v3 API by default. Enterprise requires a separate key type registered
- // in the reCAPTCHA Enterprise console. Using enterprise.js with a v3 key
- // causes a 400 error + 4h throttle from Firebase App Check.
- const useEnterprise = (window as any).__RECAPTCHA_ENTERPRISE === true;
- const apiPath = useEnterprise ? 'enterprise.js' : 'api.js';
- script.src = `https://www.google.com/recaptcha/${apiPath}?render=${siteKey}`;
- script.async = true;
- script.defer = true;
- script.crossOrigin = 'anonymous';
- 
- script.onload = () => {
- recaptchaScriptLoaded = true;
- console.log('✅ reCAPTCHA script caricato dinamicamente');
- resolve();
- };
- 
- script.onerror = () => {
- firebaseError('❌ Errore caricamento script reCAPTCHA');
- reject(new Error('Failed to load reCAPTCHA script'));
- };
-
- // Aggiungi lo script al documento
- const loader = document.getElementById('recaptcha-loader');
- if (loader) {
- loader.parentNode?.insertBefore(script, loader.nextSibling);
- } else {
- document.head.appendChild(script);
- }
- });
-}
-
-/**
- * Attende che lo script reCAPTCHA sia completamente caricato
- */
-async function waitForRecaptcha(maxAttempts = 50, delayMs = 100): Promise<boolean> {
- for (let i = 0; i < maxAttempts; i++) {
- if (typeof window !== 'undefined' && isRecaptchaClientReady(window as RecaptchaLikeWindow)) {
- return true;
- }
- await new Promise(resolve => setTimeout(resolve, delayMs));
- }
- return false;
-}
 
 async function initAppCheck(): Promise<void> {
  if (typeof window === 'undefined' || appCheck !== null) {
@@ -693,66 +614,26 @@ async function initAppCheck(): Promise<void> {
  }
 
  try {
- // Carica la Site Key da Remote Config
- recaptchaSiteKey = await getConfigValue('RECAPTCHA_SITE_KEY');
-
- // In locale/dev usa fallback da env per evitare comportamenti incoerenti
- // quando Remote Config non è disponibile.
- if (!recaptchaSiteKey && import.meta.env.MODE !== 'production') {
- const devFallbackKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
- if (devFallbackKey && devFallbackKey.trim().length > 0) {
- recaptchaSiteKey = devFallbackKey.trim();
- console.log('ℹ️ RECAPTCHA_SITE_KEY caricata da VITE_RECAPTCHA_SITE_KEY (dev fallback)');
- }
- }
-
- if (!recaptchaSiteKey) {
+ const configuredKey = await getConfigValue('RECAPTCHA_SITE_KEY');
+ const devKey = import.meta.env.MODE !== 'production'
+ ? (import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined)?.trim()
+ : undefined;
+ const siteKey = configuredKey || devKey;
+ if (!siteKey) {
  firebaseWarn('⚠️ RECAPTCHA_SITE_KEY non trovata (Remote Config/env fallback)');
  return;
  }
 
- console.log('🔑 reCAPTCHA Site Key caricata da Firebase Remote Config');
+ await ensureRecaptchaLoaded(siteKey);
 
- // Carica lo script reCAPTCHA con la site key corretta
- await loadRecaptchaScript(recaptchaSiteKey);
+ const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import('firebase/app-check');
+ const provider = new ReCaptchaEnterpriseProvider(siteKey);
 
- // Attende che lo script reCAPTCHA sia completamente inizializzato
- console.log('⏳ Attendo inizializzazione reCAPTCHA...');
- const recaptchaReady = await waitForRecaptcha();
- 
- if (!recaptchaReady) {
- firebaseWarn('⚠️ reCAPTCHA non disponibile dopo 5 secondi');
- return;
- }
-
- console.log('✅ reCAPTCHA pronto');
-
- // Passa la site key al recaptchaService per la verifica nelle API
- const { recaptchaService } = await import('./recaptchaService');
- recaptchaService.setSiteKey(recaptchaSiteKey);
- 
- const appCheckModule = await import("firebase/app-check");
- const provider = createRecaptchaAppCheckProvider(
- appCheckModule,
- recaptchaSiteKey,
- window as RecaptchaLikeWindow,
- );
-
- // Initialize with auto-refresh OFF. Token acquisition is deferred until
- // a Firebase service (Firestore, Functions, etc.) actually needs one.
- // This avoids the browser-level "Failed to load resource: 400" console
- // error that occurred when we proactively called getToken() — the HTTP 400
- // from exchangeRecaptchaEnterpriseToken cannot be suppressed by JS
- // try-catch because the browser logs network errors independently.
- const instance = appCheckModule.initializeAppCheck(await getAppInstance(), {
+ // Acquire a token when a Firebase service needs it.
+ appCheck = initializeAppCheck(await getAppInstance(), {
  provider,
  isTokenAutoRefreshEnabled: false,
  });
- appCheck = instance;
- const providerName = provider.constructor?.name === 'ReCaptchaEnterpriseProvider'
- ? 'reCAPTCHA Enterprise'
- : 'reCAPTCHA v3';
- console.log(`✅ Firebase App Check inizializzato (${providerName}, token deferred)`);
  } catch (error) {
  firebaseWarn('⚠️ App Check non disponibile:', error);
  reportCaughtError(error, 'firebase.initAppCheck');
