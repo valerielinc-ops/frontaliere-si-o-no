@@ -28,6 +28,7 @@ describe('localized and per-job detail data projection', () => {
         },
         slugByLocale: { it: 'infermiere', en: 'nurse', de: 'pflegefachperson', fr: 'infirmier' },
         postingDateSource, datePosted: date, postedDate: date,
+        companyKey: 'example-sa', validThrough: new Date(Date.now() + 7 * 86_400_000).toISOString(), validThroughSource: 'source',
         atsApplicationForm,
       };
       writeFileSync(join(root, 'data/jobs.json'), JSON.stringify([sourceJob]));
@@ -44,6 +45,10 @@ describe('localized and per-job detail data projection', () => {
       const detail = JSON.parse(readFileSync(join(root, 'dist/data/job-detail/publication-projection.json'), 'utf8'));
       expect(detail.postingDateSource).toBe(postingDateSource);
       expect(detail.datePosted).toBe(date);
+      expect(detail.company).toBe(sourceJob.company);
+      expect(detail.companyKey).toBe(sourceJob.companyKey);
+      expect(detail.validThrough).toBe(sourceJob.validThrough);
+      expect(detail.validThroughSource).toBe('source');
       expect(detail.description).toBe('Assistenza ai pazienti.');
       expect(detail.atsApplicationForm).toEqual(atsApplicationForm);
       expect(detail.publicListing).toEqual({

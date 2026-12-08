@@ -156,10 +156,10 @@ const DETAIL_FIELDS = new Set([
  'canonicalContent',
  'baseSalary', 'streetAddress', 'postalCode', 'url', 'applyUrl',
  'addressLocality', 'addressRegion', 'addressCountry',
- 'employmentType', 'contractType', 'hiringOrganization',
+ 'employmentType', 'contractType', 'hiringOrganization', 'company', 'companyKey',
  'titleByLocale', 'slugByLocale',
  'sector', 'experienceLevel',
- 'validThrough', 'benefits',
+ 'validThrough', 'validThroughSource', 'benefits',
  // Posting age for the assisted application's legitimacy check (career-ops Block G).
  'postingDateSource', 'datePosted', 'postedDate', 'firstSeenAt',
  'contactPerson', 'contactPhone',

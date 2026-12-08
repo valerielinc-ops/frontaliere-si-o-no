@@ -3,6 +3,7 @@ import { candidateApplicationFeedback, declineCandidateApplicationProposal, queu
   selectCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
 import { formatCandidateProposalReasons } from '../functions/src/candidateProposalReasons.js';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
+import { buildActiveJobIdIndex } from '../functions/src/assistedApplicationActiveJobIndex.js';
 import { preflightExistingCvEligibility } from '../functions/src/applicationConciergeEligibility.js';
 
 const userId = 'test-owner';
@@ -95,13 +96,42 @@ it('binds checkout to an opaque proposal on the authenticated owner profile', as
       where: () => ({ get: async () => ({ docs: [] }) }),
     }),
   };
-  const fetchIndex = vi.fn(async () => [job]);
-  await expect(resolveCandidateProposalCheckout({ db, userId: 'other-user', proposalId, fetchIndex })).resolves.toBeNull();
-  await expect(resolveCandidateProposalCheckout({ db, userId, proposalId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', fetchIndex })).resolves.toBeNull();
-  expect(fetchIndex).not.toHaveBeenCalled();
-  await expect(resolveCandidateProposalCheckout({ db, userId, proposalId, fetchIndex })).resolves.toMatchObject({ id: 'good' });
-  fetchIndex.mockResolvedValueOnce([{ ...job, active: false }]);
-  await expect(resolveCandidateProposalCheckout({ db, userId, proposalId, fetchIndex })).resolves.toBeNull();
+  const activeAsset = (ids: Array<{ id: string }>, generatedAt = nowMs) =>
+    new Response(JSON.stringify(buildActiveJobIdIndex(ids, new Date(generatedAt).toISOString())));
+  const detail = { applyUrl: job.url, publicListing: { jobId: job.id }, company: job.company, companyKey: 'test-key' };
+  const fetchImpl = vi.fn(async (url: string) => {
+    if (url.endsWith('/jobs-active-ids.json')) return activeAsset([job]);
+    if (url.endsWith('/job-detail/good.json')) return Response.json(detail);
+    throw new Error('unexpected corpus fetch');
+  });
+  const input = { db, userId, proposalId, nowMs, fetchImpl };
+  await expect(resolveCandidateProposalCheckout({ ...input, userId: 'other-user' })).resolves.toBeNull();
+  await expect(resolveCandidateProposalCheckout({ ...input, proposalId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb' })).resolves.toBeNull();
+  expect(fetchImpl).not.toHaveBeenCalled();
+
+  await expect(resolveCandidateProposalCheckout(input)).resolves.toMatchObject({
+    id: job.id, url: job.url, company: job.company, companyKey: 'test-key',
+  });
+  expect(fetchImpl.mock.calls.map(([url]) => new URL(url).pathname))
+    .toEqual(['/data/jobs-active-ids.json', '/data/job-detail/good.json']);
+
+  fetchImpl.mockClear().mockResolvedValueOnce(activeAsset([{ id: 'another-job' }]));
+  await expect(resolveCandidateProposalCheckout(input)).resolves.toBeNull();
+  expect(fetchImpl).toHaveBeenCalledOnce();
+
+  fetchImpl.mockResolvedValueOnce(activeAsset([job], nowMs - 2 * 86_400_000));
+  await expect(resolveCandidateProposalCheckout(input)).rejects.toThrow('candidate_proposal_active_index_unavailable');
+
+  fetchImpl.mockResolvedValueOnce(activeAsset([job]))
+    .mockResolvedValueOnce(Response.json({ ...detail, applyUrl: 'https://example.test/another-job/' }));
+  await expect(resolveCandidateProposalCheckout(input)).resolves.toBeNull();
+
+  fetchImpl.mockResolvedValueOnce(activeAsset([job]))
+    .mockResolvedValueOnce(Response.json({ ...detail, validThrough: new Date(nowMs - 86_400_000).toISOString(), validThroughSource: 'source' }));
+  await expect(resolveCandidateProposalCheckout(input)).resolves.toBeNull();
+
+  fetchImpl.mockResolvedValueOnce(activeAsset([job])).mockResolvedValueOnce(new Response(null, { status: 404 }));
+  await expect(resolveCandidateProposalCheckout(input)).resolves.toBeNull();
 });
 
 
@@ -133,9 +163,9 @@ it('records only an explicit authenticated decline and blocks stale links', asyn
   expect(profile.currentApplicationProposal).toBeNull();
   expect(profile.declinedApplicationProposals[proposalId]).toMatchObject({ status: 'declined', jobId: 'declined' });
   const { resolveCandidateProposalCheckout } = await import('../functions/src/candidateApplicationProposals.js');
-  const fetchIndex = vi.fn();
-  await expect(resolveCandidateProposalCheckout({ db, userId, proposalId, fetchIndex })).resolves.toBeNull();
-  expect(fetchIndex).not.toHaveBeenCalled();
+  const fetchImpl = vi.fn();
+  await expect(resolveCandidateProposalCheckout({ db, userId, proposalId, fetchImpl })).resolves.toBeNull();
+  expect(fetchImpl).not.toHaveBeenCalled();
 });
 
 

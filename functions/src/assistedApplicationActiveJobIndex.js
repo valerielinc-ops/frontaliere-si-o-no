@@ -1,4 +1,4 @@
-/** Published site's exact active-job membership contract for refund corroboration. */
+/** Published site's exact active-job membership contract. */
 export const ACTIVE_JOB_IDS_FILE_NAME = 'jobs-active-ids.json';
 export const JOB_ID_RE = /^[A-Za-z0-9._-]{1,200}$/;
 export const ACTIVE_JOB_INDEX_SCHEMA_VERSION = 1;
@@ -54,4 +54,23 @@ export function parseActiveJobIdIndex(bytes, nowMs = Date.now()) {
   const ids = new Set(index.ids);
   if (ids.size !== index.ids.length) return null;
   return ids;
+}
+
+
+/** A failed or stale snapshot is unknown membership, never proof of absence. */
+export async function fetchActiveJobIdIndex(url, { fetchImpl = fetch, nowMs } = {}) {
+  try {
+    const response = await fetchImpl(url, {
+      method: 'GET',
+      redirect: 'error',
+      signal: AbortSignal.timeout(12_000),
+      headers: { Accept: 'application/json' },
+    });
+    if (response.status !== 200) return null;
+    const contentLength = Number(response.headers?.get?.('content-length'));
+    if (Number.isFinite(contentLength) && contentLength > MAX_ACTIVE_JOB_INDEX_BYTES) return null;
+    return parseActiveJobIdIndex(await response.arrayBuffer(), nowMs);
+  } catch {
+    return null;
+  }
 }
