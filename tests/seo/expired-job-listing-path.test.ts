@@ -21,7 +21,7 @@ const PLUGIN_SRC = readFileSync(
 );
 
 describe('expired-job similar-jobs listing path', () => {
-  const { resolveCantonSection } = createCantonResolvers({
+  const { resolveCantonFromSection, resolveCantonSection } = createCantonResolvers({
     cantonSlugFile,
     municipalitiesFile,
   });
@@ -36,6 +36,15 @@ describe('expired-job similar-jobs listing path', () => {
   it('a Zurich job resolves to the Zurich section, not the Ticino hub', () => {
     expect(resolveCantonSection('it', 'ZH')).toBe('cerca-lavoro-zurigo');
     expect(resolveCantonSection('de', 'ZH')).not.toBe('jobs-im-tessin');
+  });
+
+  it('only recognizes canton sections for a supported locale in expired alias routing', () => {
+    expect(resolveCantonFromSection('blog', SECTION_LEGACY_TI.en)).toBeNull();
+    expect(resolveCantonFromSection('ti', SECTION_LEGACY_TI.en)).toBeNull();
+    expect(resolveCantonFromSection('toString', SECTION_LEGACY_TI.en)).toBeNull();
+    for (const [locale, section] of Object.entries(SECTION_LEGACY_TI)) {
+      expect(resolveCantonFromSection(locale, section)).toBe('TI');
+    }
   });
 
   it('the expired-job renderer assigns listingPath from buildCantonAwareSection(locale, jobCanton)', () => {
