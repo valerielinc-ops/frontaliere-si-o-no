@@ -36,7 +36,7 @@ it.each([
     db, userId, profileRecord, nowMs,
     orders: [], jobs: [listing('first'), listing('second')],
     readCv: async () => profileRecord.profile, evaluate,
-  })).resolves.toBeNull();
+  })).resolves.toEqual({ proposal: null, scan: null });
   expect(evaluate).toHaveBeenCalledOnce();
   expect(readPosting).not.toHaveBeenCalled();
 });
@@ -72,7 +72,7 @@ describe('one-off candidate proposals', () => {
       listing('closed', { active: false }), listing('chosen'), invalid, { ...invalid, url: invalid.url + '#details' },
       listing('good'),
     ];
-    const result = await selectCandidateApplicationProposal({
+    const { proposal: result } = await selectCandidateApplicationProposal({
       db: null, userId, profileRecord, jobs, orders: [{ paymentStatus: 'paid', jobId: 'chosen' }],
       nowMs, evaluate,
     });
@@ -191,7 +191,7 @@ it('processes a queued profile, keeps the proposal ID across passes and skips di
   const db = proposalRefreshStore(records);
   const deliver = vi.fn();
   const fetchIndex = vi.fn(async () => [listing('verified')]);
-  const select = vi.fn(async () => ({ jobId: 'verified', jobUrl: listing('verified').url }));
+  const select = vi.fn(async () => ({ scan: null, proposal: { jobId: 'verified', jobUrl: listing('verified').url } }));
   const execute = (scheduledAt: number) => runCandidateApplicationProposal({
     db, userId, scheduledAt, select, fetchIndex, deliver,
   });
@@ -212,7 +212,7 @@ it('bounds retries when a profile fails while another profile completes independ
   const db = proposalRefreshStore(records);
   const select = vi.fn(async input => {
     if (input.userId === userId) throw new Error('provider_unavailable');
-    return null;
+    return { proposal: null, scan: null };
   });
   const execute = (owner: string) => runCandidateApplicationProposal({
     db, userId: owner, scheduledAt: nowMs, select, fetchIndex: async () => [],
@@ -235,9 +235,86 @@ it('discards a result when a newer pass supersedes the request during matching',
     db, userId, scheduledAt: nowMs, fetchIndex: async () => [], deliver,
     select: async () => {
       await queueCandidateApplicationProposals({ db, scheduledAt: nowMs + 1 });
-      return { jobId: 'stale', jobUrl: listing('stale').url };
+      return { scan: null, proposal: { jobId: 'stale', jobUrl: listing('stale').url } };
     },
   })).resolves.toMatchObject({ status: 'stale' });
   expect(records.get(userId)).not.toHaveProperty('currentApplicationProposal');
   expect(deliver).not.toHaveBeenCalled();
+});
+
+
+it('resumes after twelve unverified offers and keeps a compatible current offer on later passes', async () => {
+  const jobs = Array.from({ length: 13 }, (_, i) => listing(String(i).padStart(2, '0')));
+  const evaluate = vi.fn(async ({ job }) => ({
+    status: job.id === '12' ? 'compatible' : 'unverified', gaps: [],
+  }));
+  const input = { db: null, userId, profileRecord, jobs, orders: [], nowMs, evaluate };
+  const first = await selectCandidateApplicationProposal(input);
+  expect(first.proposal).toBeNull();
+  expect(evaluate.mock.calls.map(([{ job }]) => job.id)).toEqual(jobs.slice(0, 12).map(job => job.id));
+
+  evaluate.mockClear();
+  const second = await selectCandidateApplicationProposal({
+    ...input, profileRecord: { ...profileRecord, applicationProposalScan: first.scan },
+  });
+  expect(second.proposal?.jobId).toBe('12');
+  expect(evaluate.mock.calls.map(([{ job }]) => job.id)).toEqual(['00', '12']);
+
+  evaluate.mockClear();
+  const third = await selectCandidateApplicationProposal({
+    ...input, profileRecord: { ...profileRecord, applicationProposalScan: second.scan, currentApplicationProposal: second.proposal },
+  });
+  expect(evaluate.mock.calls[0][0].job.id).toBe('12');
+  expect(third.proposal?.jobId).toBe('12');
+});
+
+it('saves only completed eligibility checks when the pass reaches its deadline', async () => {
+  const controller = new AbortController();
+  const jobs = [listing('00'), listing('01'), listing('02')];
+  const evaluate = vi.fn(async ({ job }) => {
+    if (job.id === '01') {
+      controller.abort();
+      controller.signal.throwIfAborted();
+    }
+    return { status: 'unverified', gaps: [] };
+  });
+  const first = await selectCandidateApplicationProposal({
+    db: null, userId, profileRecord, jobs, orders: [], nowMs, evaluate, signal: controller.signal,
+  });
+  expect(first.proposal).toBeNull();
+  expect(first.scan?.cursor).toBe(jobs[0].url);
+});
+
+
+it('restarts the ranking after profile edits and preserves the best verified ranked offer', async () => {
+  const jobs = Array.from({ length: 13 }, (_, i) => listing(String(i).padStart(2, '0')));
+  const evaluate = vi.fn(async ({ job }) => ({
+    status: job.id === '00' || job.id === '12' ? 'compatible' : 'unverified', gaps: [],
+  }));
+  const input = { db: null, userId, profileRecord, jobs, orders: [], nowMs, evaluate };
+  evaluate.mockResolvedValue({ status: 'unverified', gaps: [] });
+  const first = await selectCandidateApplicationProposal(input);
+  expect(first.scan?.cursor).toBe(jobs[11].url);
+  evaluate.mockReset().mockImplementation(async ({ job }) => ({
+    status: job.id === '00' || job.id === '12' ? 'compatible' : 'unverified', gaps: [],
+  }));
+  const updated = await selectCandidateApplicationProposal({
+    ...input, profileRecord: {
+      ...profileRecord, profile: { ...profileRecord.profile, municipality: 'Lugano' },
+      applicationProposalScan: first.scan, currentApplicationProposal: { jobId: jobs[12].id, jobUrl: jobs[12].url },
+    },
+  });
+  expect(updated.scan?.context).not.toBe(first.scan?.context);
+  expect(updated.proposal?.jobId).toBe('00');
+  expect(evaluate.mock.calls.map(([{ job }]) => job.id)).toEqual(['12', '00']);
+});
+
+it('continues past a provider failure without qualifying the unchecked posting', async () => {
+  const jobs = [listing('00'), listing('01')];
+  const evaluate = vi.fn(async ({ job }) => {
+    if (job.id === '00') throw new Error('eligibility_provider_unavailable');
+    return { status: 'compatible', gaps: [] };
+  });
+  const result = await selectCandidateApplicationProposal({ db: null, userId, profileRecord, jobs, orders: [], nowMs, evaluate });
+  expect(result.proposal?.jobId).toBe('01');
 });

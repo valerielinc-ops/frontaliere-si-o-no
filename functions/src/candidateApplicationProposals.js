@@ -1,7 +1,7 @@
-import { randomUUID } from 'node:crypto';
-import { normalizeConciergeJobRecord, preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
-import { explicitlyClosedJob, fetchConciergeJobIndex, rankConciergeJobs, rankingFeaturesForJob } from './applicationConciergeMatching.js';
-import { APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
+import { createHash, randomUUID } from 'node:crypto';
+import { CONCIERGE_ELIGIBILITY_VERSION, normalizeConciergeJobRecord, preflightExistingCvEligibility } from './applicationConciergeEligibility.js';
+import { conciergeMatchingWork, explicitlyClosedJob, fetchConciergeJobIndex, rankConciergeJobs, rankingFeaturesForJob } from './applicationConciergeMatching.js';
+import { APPLICATION_CONCIERGE_MATCHING_VERSION, APPLICATION_CONCIERGE_SERVICES_COLLECTION } from './applicationConciergeConstants.js';
 import { readCandidateProposalCvEvidence } from './candidateCvProfile.js';
 import { loadCandidateAnswerEvidence } from './assistedApplicationAnswerEvidence.js';
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
@@ -40,9 +40,10 @@ export async function selectCandidateApplicationProposal({
   db, userId, profileRecord, jobs, orders, previousFeedback = [], nowMs = Date.now(),
   evaluate = preflightExistingCvEligibility, readCv = readCandidateProposalCvEvidence, signal = null,
 }) {
-  if (profileRecord?.userId !== userId || !hasProfileImportAuthorization(profileRecord)) return null;
+  const empty = { proposal: null, scan: null };
+  if (profileRecord?.userId !== userId || !hasProfileImportAuthorization(profileRecord)) return empty;
   const evidenceProfile = await readCv({ userId, profileRecord });
-  if (!evidenceProfile) return null;
+  if (!evidenceProfile) return empty;
   const profile = { ...evidenceProfile };
   for (const field of ['skills', 'languages', 'experienceSummary', 'previousPositions']) {
     if (!profileRecord.cvFieldDecisions?.[field] && Array.isArray(profileRecord.profile?.[field])) {
@@ -64,36 +65,86 @@ export async function selectCandidateApplicationProposal({
     nowMs,
     include: (job, url) => Boolean(job.id && job.title && job.company && jobIdentityUrl(url) && !excludes(job, url)),
   });
-  const checked = new Set();
-  const checkedIds = new Set();
-  for (const { job, url, score, reasons, reasonDetails, evidenceStrength } of ranked) {
-    signal?.throwIfAborted();
-    if (!evidenceStrength || !reasons.length) continue;
+  const distinctUrls = new Set();
+  const distinctIds = new Set();
+  const candidates = ranked.filter(({ job, url, reasons, evidenceStrength }) => {
     const identity = jobIdentityUrl(url);
-    if (checked.has(identity) || checkedIds.has(job.id)) continue;
-    if (checked.size >= MAX_ELIGIBILITY_CHECKS_PER_PASS) break;
-    checked.add(identity);
-    checkedIds.add(job.id);
-    const result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile, signal });
-    if (result.status === 'unverified' && result.reason === 'profile_not_ready') return null;
-    if (result.status !== 'compatible') continue;
-    return {
-      jobId: job.id,
-      jobUrl: url,
-      title: job.title,
-      company: job.company,
-      location: job.location,
-      score,
-      reasons,
-      reasonDetails,
-      gaps: result.gaps ?? [],
-      validThrough: job.validThrough ?? null,
-      validThroughSource: job.validThroughSource ?? null,
-      rankingFeatures: rankingFeaturesForJob(job),
-      verifiedAt: nowMs,
-    };
+    if (!identity || !evidenceStrength || !reasons.length || distinctUrls.has(identity) || distinctIds.has(job.id)) return false;
+    distinctUrls.add(identity);
+    distinctIds.add(job.id);
+    return true;
+  });
+  if (!candidates.length) return empty;
+
+  const context = createHash('sha256').update(JSON.stringify([
+    APPLICATION_CONCIERGE_MATCHING_VERSION, CONCIERGE_ELIGIBILITY_VERSION, profile, candidateAnswerEvidence, feedback,
+  ])).digest('hex');
+  const previousScan = profileRecord.applicationProposalScan;
+  const cursor = previousScan?.context === context ? previousScan.cursor : '';
+  const existing = profileRecord.currentApplicationProposal;
+  const current = candidates.find(({ job, url }) => job.id === existing?.jobId
+    && jobIdentityUrl(url) === jobIdentityUrl(existing?.jobUrl));
+  const priority = current ? [current.url] : [];
+  // Preserve the best previously verified offer by rechecking it first. On
+  // later passes also check the current top result while the frontier advances.
+  if (cursor && candidates[0] !== current) priority.push(candidates[0].url);
+  const { work, cursorUrls, frontier } = conciergeMatchingWork(candidates, new Set(priority), cursor);
+  const position = new Map(candidates.map((entry, index) => [entry.url, index]));
+  let lastChecked = cursor;
+  let best = null;
+  let bestPosition = Infinity;
+  let aborted = false;
+  for (const candidate of work.slice(0, MAX_ELIGIBILITY_CHECKS_PER_PASS)) {
+    if (signal?.aborted) {
+      aborted = true;
+      break;
+    }
+    const { job, url } = candidate;
+    const index = position.get(url);
+    if (index >= bestPosition) continue;
+    let result;
+    try {
+      result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile, signal });
+    } catch (error) {
+      if (signal?.aborted) {
+        aborted = true;
+        break;
+      }
+      if (!['eligibility_invalid_json', 'eligibility_provider_unavailable'].includes(error?.message)) throw error;
+      // An unavailable check cannot establish compatibility. The cursor wraps
+      // on later passes so this listing can be tried again.
+      result = { status: 'unverified', reason: 'analysis_unavailable' };
+    }
+    if (result.status === 'unverified' && result.reason === 'profile_not_ready') return empty;
+    if (result.status === 'compatible') {
+      best = { candidate, gaps: result.gaps ?? [] };
+      bestPosition = index;
+    }
+    if (cursorUrls.has(url)) lastChecked = url;
   }
-  return null;
+
+  // An interruption before the first completed check is retryable. Otherwise
+  // persist only completed work and let the next pass pick up at this cursor.
+  if (aborted && !best && lastChecked === cursor) signal.throwIfAborted();
+  const scan = { context, cursor: lastChecked === frontier.at(-1)?.url ? '' : lastChecked };
+  if (!best) return { proposal: null, scan };
+  const { job, url, score, reasons, reasonDetails } = best.candidate;
+  const proposal = {
+    jobId: job.id,
+    jobUrl: url,
+    title: job.title,
+    company: job.company,
+    location: job.location,
+    score,
+    reasons,
+    reasonDetails,
+    gaps: best.gaps,
+    validThrough: job.validThrough ?? null,
+    validThroughSource: job.validThroughSource ?? null,
+    rankingFeatures: rankingFeaturesForJob(job),
+    verifiedAt: nowMs,
+  };
+  return { proposal, scan };
 }
 
 export async function collectCandidateApplicationHistory({ db, userId }) {
@@ -181,8 +232,7 @@ export async function runCandidateApplicationProposal({
       collectCandidateApplicationHistory({ db, userId }),
       fetchIndex(undefined, signal),
     ]);
-    const proposal = await select({ db, userId, profileRecord, jobs, nowMs: now(), signal, ...history });
-    signal.throwIfAborted();
+    const { proposal, scan } = await select({ db, userId, profileRecord, jobs, nowMs: now(), signal, ...history });
     const selected = await db.runTransaction(async tx => {
       const current = await tx.get(ref);
       const profile = current.data();
@@ -195,7 +245,7 @@ export async function runCandidateApplicationProposal({
       const previous = profile.currentApplicationProposal;
       const reuseId = previous?.jobId === proposal?.jobId && previous?.jobUrl === proposal?.jobUrl;
       const updated = proposal ? { ...proposal, proposalId: (reuseId && previous.proposalId) || randomUUID() } : null;
-      tx.update(ref, { currentApplicationProposal: updated });
+      tx.update(ref, { currentApplicationProposal: updated, applicationProposalScan: scan });
       return updated;
     });
     if (selected === undefined) return { status: 'stale', proposed: false, emailed: false };
