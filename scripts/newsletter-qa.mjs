@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launchChromium } from './lib/ensure-chromium.mjs';
 import { buildNewsletter, FEATURED_TOOLS, nlNormLocale } from '../services/newsletter-template.mjs';
+import { SWISS_MEDIAN_WAGE } from '../services/newsletter-weekly-fact.mjs';
 import { matchJobsForSubscriber, getFallbackBriefing, loadDashboardMetrics } from '../services/newsletter-content.mjs';
 import { JOB_BOARD_SECTION_RX } from './lib/jobBoardSections.mjs';
 import { localizeArticle } from './lib/articleContent.mjs';
@@ -96,10 +97,7 @@ function buildQaHtml(opts = {}) {
 
   const toolIndex = Math.floor((Date.now() - new Date('2025-01-06').getTime()) / (7 * 24 * 60 * 60 * 1000)) % FEATURED_TOOLS.length;
   const featuredTool = FEATURED_TOOLS[toolIndex];
-  const weeklyFact = {
-    text: 'In Svizzera, il salario mediano è di circa 6.665 CHF al mese (2022).',
-    source: 'UST',
-  };
+  const weeklyFact = SWISS_MEDIAN_WAGE[locale];
 
   const briefing = getFallbackBriefing(locale, exchangeRate);
 
