@@ -491,6 +491,7 @@ const CACHE_KEY_INPUTS = [
   'build-plugins/shared/jobDetailPath.ts',
   'build-plugins/relatedSearchClustersData.ts',
   'build-plugins/careerJobsAggregate.ts',
+  'build-plugins/shared/cantonResolvers.mjs',
   'build-plugins/careerLandingsData.ts',
   'build-plugins/orphanQueryData.ts',
   'scripts/lib/query-tokenizer.mjs',
