@@ -1596,6 +1596,8 @@ export function portalEntryUrl({ applyUrl, postingUrl, postingRouteProof } = {})
   const directUrl = String(applyUrl || '');
   const unprovenSuccessFactorsEntry = unprovenSuccessFactorsPostingEntryUrl({ applyUrl, postingUrl, postingRouteProof });
   if (unprovenSuccessFactorsEntry !== null) return unprovenSuccessFactorsEntry;
+  const directDocumentRoute = postingDocumentRouteContext({ applyUrl: directUrl, postingUrl });
+  if (directDocumentRoute && isPostingDocumentUrl(directUrl)) return directDocumentRoute.hostUrl;
   const fachkraftPosting = fachkraftPostingUrl(postingUrl);
   if (fachkraftPosting && fachkraftApplicationUrl(directUrl)?.origin === fachkraftPosting.origin) {
     return fachkraftPosting.href;
@@ -6455,6 +6457,24 @@ function sameDocumentAddress(first, second) {
   }
 }
 
+function postingDocumentRouteContext({ applyUrl = '', postingUrl = '' } = {}) {
+  const apply = String(applyUrl || '').trim();
+  const posting = String(postingUrl || '').trim();
+  const documentUrl = isPostingDocumentUrl(posting) ? posting : isPostingDocumentUrl(apply) ? apply : '';
+  const hostUrl = documentUrl === posting ? apply : posting;
+  if (!documentUrl || !hostUrl || isPostingDocumentUrl(hostUrl)) return null;
+  try {
+    const document = new URL(documentUrl);
+    const host = new URL(hostUrl);
+    if (document.protocol !== 'https:' || host.protocol !== 'https:'
+      || document.username || document.password || host.username || host.password
+      || !sameSite(host.href, document.hostname)) return null;
+    return { documentUrl: document.href, hostUrl: host.href };
+  } catch {
+    return null;
+  }
+}
+
 // Any link to a PDF, over any scheme: a second document on the host page may be another notice.
 function linksPdfDocument(href) {
   try {
@@ -6476,7 +6496,11 @@ export function postingDocumentIdentity(documentText, job = {}) {
   const titles = jobTitleCandidates(job);
   if (!titles.length || !text.trim()) return false;
   const company = String(job?.company || '').trim();
-  if (company && (!hasDistinctiveCompanyIdentity(company) || postingMatch(text, job) !== 'match')) return false;
+  const organization = String(job?.organization || '').trim();
+  const employer = company || organization;
+  if (!employer || !hasDistinctiveCompanyIdentity(employer)
+    || (company && organization && !sameEmployerFamily(organization, company))
+    || postingMatch(text, { ...job, company: employer }) !== 'match') return false;
   const numbers = (value) => (String(value || '').replace(/\b\d{1,3}(?:\s*[-–]\s*\d{1,3})?\s*%/g, ' ').match(/\d+/g) || []);
   return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, 15)
     .some((line) => line.length <= 200 && titles.some(title => titleMatches(line, title)
@@ -6493,17 +6517,11 @@ export function postingDocumentIdentity(documentText, job = {}) {
  * notice (review of #18092), so any other PDF leaves the page unbound.
  */
 export function postingDocumentHostBound(snapshot = {}, { pageUrl = '', postingUrl = '', applyUrl = '' } = {}) {
-  if (!isPostingDocumentUrl(postingUrl) || !samePostingAddress(pageUrl, applyUrl)) return false;
-  let documentHost = '';
-  try {
-    documentHost = new URL(postingUrl).hostname;
-  } catch {
-    return false;
-  }
-  if (!sameSite(pageUrl, documentHost)) return false;
+  const route = postingDocumentRouteContext({ applyUrl, postingUrl });
+  if (!route || !samePostingAddress(pageUrl, route.hostUrl)) return false;
   const documents = (Array.isArray(snapshot?.links) ? snapshot.links : [])
     .filter((link) => linksPdfDocument(link?.href));
-  return documents.length > 0 && documents.every((link) => sameDocumentAddress(link.href, postingUrl));
+  return documents.length > 0 && documents.every((link) => sameDocumentAddress(link.href, route.documentUrl));
 }
 
 /** The posting document's text, read as the crawler reads it (pdf-job-content.mjs); null when it has none. */
@@ -6522,9 +6540,10 @@ export async function readPostingDocument(url, { fetchImpl = fetch } = {}) {
  * Recorded in the evidence without the document's text.
  */
 async function postingDocumentHostMatch(snapshot, ctx = {}, pageUrl = '') {
-  if (!isPostingDocumentUrl(ctx.postingUrl) || samePostingAddress(pageUrl, ctx.postingUrl)
-    || !postingDocumentHostBound(snapshot, { pageUrl, postingUrl: ctx.postingUrl, applyUrl: ctx.applyUrl })) return null;
-  const document = await (ctx.readPostingDocument || readPostingDocument)(ctx.postingUrl).catch(() => null);
+  const route = postingDocumentRouteContext(ctx);
+  if (!route || samePostingAddress(pageUrl, route.documentUrl)
+    || !postingDocumentHostBound(snapshot, { pageUrl, postingUrl: route.documentUrl, applyUrl: route.hostUrl })) return null;
+  const document = await (ctx.readPostingDocument || readPostingDocument)(route.documentUrl).catch(() => null);
   return { read: Boolean(document?.text), identity: postingDocumentIdentity(document?.text, ctx.job) };
 }
 
