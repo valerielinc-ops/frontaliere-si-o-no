@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 725,
+  "crawlerCount": 720,
   "groups": {
     "10": [
       "atec-personal",
@@ -503,12 +503,7 @@
       "zindel-united-swiss"
     ],
     "25": [
-      "bally",
-      "internezzo-ag",
-      "knowledge-lab",
-      "lipsuisse-ch-lipsuisse-ch",
-      "locarno-film-festival",
-      "pzm-muensingen"
+      "locarno-film-festival"
     ],
     "01": [
       "coop-ticino"
@@ -841,7 +836,6 @@
     "bachtelen": "data/jobs/by-crawler/bachtelen.json",
     "badrutts-palace": "data/jobs/by-crawler/badrutts-palace.json",
     "balgrist": "data/jobs/by-crawler/balgrist.json",
-    "bally": "data/jobs/by-crawler/bally.json",
     "baloise": "data/jobs/by-crawler/baloise.json",
     "banca-cler": "data/jobs/by-crawler/banca-cler.json",
     "banca-raiffeisen-vedeggio-cassarate": "data/jobs/by-crawler/banca-raiffeisen-vedeggio-cassarate.json",
@@ -1115,7 +1109,6 @@
     "integra-biosciences": "data/jobs/by-crawler/integra-biosciences.json",
     "interdiscount": "data/jobs/by-crawler/interdiscount.json",
     "international-school-of-ticino": "data/jobs/by-crawler/international-school-of-ticino.json",
-    "internezzo-ag": "data/jobs/by-crawler/internezzo-ag.json",
     "interroll": "data/jobs/by-crawler/interroll.json",
     "invias-swiss": "data/jobs/by-crawler/invias-swiss.json",
     "ipersonal": "data/jobs/by-crawler/ipersonal.json",
@@ -1159,7 +1152,6 @@
     "klinik-susenberg": "data/jobs/by-crawler/klinik-susenberg.json",
     "klinik-wyssholzli": "data/jobs/by-crawler/klinik-wyssholzli.json",
     "kliniken-valens": "data/jobs/by-crawler/kliniken-valens.json",
-    "knowledge-lab": "data/jobs/by-crawler/knowledge-lab.json",
     "komax": "data/jobs/by-crawler/komax.json",
     "kone": "data/jobs/by-crawler/kone.json",
     "ksa": "data/jobs/by-crawler/ksa.json",
@@ -1188,7 +1180,6 @@
     "lindt-spruengli": "data/jobs/by-crawler/lindt-spruengli.json",
     "linnea": "data/jobs/by-crawler/linnea.json",
     "lipsuisse-ch": "data/jobs/by-crawler/lipsuisse-ch.json",
-    "lipsuisse-ch-lipsuisse-ch": "data/jobs/by-crawler/lipsuisse-ch-lipsuisse-ch.json",
     "lis-lugano-istituti-sociali": "data/jobs/by-crawler/lis-lugano-istituti-sociali.json",
     "livit": "data/jobs/by-crawler/livit.json",
     "localsearch": "data/jobs/by-crawler/localsearch.json",
@@ -1301,7 +1292,6 @@
     "psgn": "data/jobs/by-crawler/psgn.json",
     "puk-zuerich": "data/jobs/by-crawler/puk-zuerich.json",
     "pwc": "data/jobs/by-crawler/pwc.json",
-    "pzm-muensingen": "data/jobs/by-crawler/pzm-muensingen.json",
     "raiffeisen": "data/jobs/by-crawler/raiffeisen.json",
     "rapelli": "data/jobs/by-crawler/rapelli.json",
     "reboot-monkey": "data/jobs/by-crawler/reboot-monkey.json",
@@ -1506,5 +1496,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:65fd55fc56875341672abfd740e4898171fd35606c949f83c8de0d8379bdbdd6"
+  "digest": "sha256:922250ee7d788cfc340b68ef10ab46f9e2cfa48b1fa16f6e2cc6f71757640a0b"
 }

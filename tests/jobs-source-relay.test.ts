@@ -356,7 +356,14 @@ describe('source relay auth rejection diagnostics', () => {
     expect(repo.entry.jobWorkflowRef).toContain('x.yml');
     const formerOwner = await reject(`Bearer ${jwt({ ...good, repository: 'nanakokyobashi-rgb/frontaliere-articles' })}`);
     expect(formerOwner.entry).toMatchObject({ reason: 'bad_repository' });
-    const branch = await reject(`Bearer ${jwt({ ...good, ref: 'refs/heads/feature' })}`);
+    const { generateKeyPairSync, sign } = await import('node:crypto');
+    const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+    const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'kid-branch' };
+    const fetchImpl = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ keys: [jwk] }) }));
+    const enc = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
+    const signingInput = `${enc({ alg: 'RS256', kid: 'kid-branch' })}.${enc({ ...good, ref: 'refs/heads/feature' })}`;
+    const signature = sign('RSA-SHA256', Buffer.from(signingInput), privateKey).toString('base64url');
+    const branch = await reject(`Bearer ${signingInput}.${signature}`, fetchImpl);
     expect(branch.entry).toMatchObject({ reason: 'bad_repository' });
   });
 

@@ -4,27 +4,27 @@
   "generatorSha256": "4d083723578e54a01352f71c4f37806bd422b233cd0388912d1aadc07b1df425",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "cbae0d0c717e448536f53cfeef309ce646745985",
+  "sourceCommit": "43472d42fb59a5e27655b3b4e1d44cea41a49ff6",
   "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "4d083723578e54a01352f71c4f37806bd422b233cd0388912d1aadc07b1df425",
     "sourceRef": "main",
-    "sourceCommit": "cbae0d0c717e448536f53cfeef309ce646745985"
+    "sourceCommit": "43472d42fb59a5e27655b3b4e1d44cea41a49ff6"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 725,
+  "crawlerCount": 720,
   "crawlerRosterCardinality": {
-    "sourceCommit": "cbae0d0c717e448536f53cfeef309ce646745985",
+    "sourceCommit": "43472d42fb59a5e27655b3b4e1d44cea41a49ff6",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 725
+    "crawlerCount": 720
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:65fd55fc56875341672abfd740e4898171fd35606c949f83c8de0d8379bdbdd6",
+    "rosterDigest": "sha256:922250ee7d788cfc340b68ef10ab46f9e2cfa48b1fa16f6e2cc6f71757640a0b",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -135,7 +135,6 @@
     "scripts/update-bachtelen-jobs.mjs",
     "scripts/update-badrutts-palace-jobs.mjs",
     "scripts/update-balgrist-jobs.mjs",
-    "scripts/update-bally-jobs.mjs",
     "scripts/update-baloise-jobs.mjs",
     "scripts/update-bankslm-jobs.mjs",
     "scripts/update-barockjob-jobs.mjs",
@@ -352,7 +351,6 @@
     "scripts/update-institution-lavigny-jobs.mjs",
     "scripts/update-integra-biosciences-jobs.mjs",
     "scripts/update-interdiscount-jobs.mjs",
-    "scripts/update-internezzo-ag-jobs.mjs",
     "scripts/update-invias-swiss-jobs.mjs",
     "scripts/update-ipersonal-jobs.mjs",
     "scripts/update-ipw-jobs.mjs",
@@ -392,7 +390,6 @@
     "scripts/update-klinik-susenberg-jobs.mjs",
     "scripts/update-klinik-wyssholzli-jobs.mjs",
     "scripts/update-kliniken-valens-jobs.mjs",
-    "scripts/update-knowledge-lab-jobs.mjs",
     "scripts/update-komax-group-jobs.mjs",
     "scripts/update-kone-jobs.mjs",
     "scripts/update-ksa-jobs.mjs",
@@ -416,7 +413,6 @@
     "scripts/update-lindenhofgruppe-jobs.mjs",
     "scripts/update-lindt-spruengli-jobs.mjs",
     "scripts/update-lipsuisse-ch-jobs.mjs",
-    "scripts/update-lipsuisse-ch-lipsuisse-ch-jobs.mjs",
     "scripts/update-livit-jobs.mjs",
     "scripts/update-localsearch-jobs.mjs",
     "scripts/update-locarno-film-festival-jobs.mjs",
@@ -512,7 +508,6 @@
     "scripts/update-psgn-jobs.mjs",
     "scripts/update-puk-zuerich-jobs.mjs",
     "scripts/update-pwc-jobs.mjs",
-    "scripts/update-pzm-muensingen-jobs.mjs",
     "scripts/update-raiffeisen-jobs.mjs",
     "scripts/update-reboot-monkey-jobs.mjs",
     "scripts/update-recruitingapp-1123-jobs.mjs",
@@ -1696,16 +1691,11 @@
     {
       "file": "crawler-group-25.yml",
       "sourceLogic": "crawler-group-25-logic.yml",
-      "sourceSha256": "856e4302a34bc51f4f0b5609dfa14b40a2c7fbadc655e7cc542cc6033d382444",
-      "artifactSha256": "6a23a515d322a028812e2f3eb4ffeba86ad12b84cbaf5fcb6197aaa72bceb777",
+      "sourceSha256": "f2b539792e9e6bddfe37a4a80b9578052a663751e3305c057c5d49a8e818cc3f",
+      "artifactSha256": "6ae9a80b4cc4a557307f51f8364399d6a437acf34d126240ed1157de4b031b7b",
       "generatorSha256": "4d083723578e54a01352f71c4f37806bd422b233cd0388912d1aadc07b1df425",
       "members": [
-        "locarno-film-festival",
-        "bally",
-        "internezzo-ag",
-        "knowledge-lab",
-        "lipsuisse-ch-lipsuisse-ch",
-        "pzm-muensingen"
+        "locarno-film-festival"
       ]
     },
     {

@@ -456,6 +456,7 @@ describe('crawler generation PR B workflow wiring', () => {
     );
     const closure = collectRelativeImportClosure(root, 'scripts/crawler-generation-dispatch.mjs');
     expect(closure).toContain('functions/src/githubApiHeaders.js');
+    expect(closure).toContain('functions/src/crawlerGenerationRelayGrant.js');
     expect(closure.filter((runtimePath) => !isMaterialized(runtimePath))).toEqual([]);
   });
 

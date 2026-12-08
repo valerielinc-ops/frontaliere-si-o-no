@@ -110,6 +110,7 @@ jobs:
             .github/corpus-workflows/observers/workflows/crawler-generation-observer-shadow.yml
             data/canton-municipalities.json
             data/swiss-locality-postal-codes.json
+            functions/src/crawlerGenerationRelayGrant.js
             functions/src/githubApiHeaders.js
             scripts
             scripts/lib
