@@ -3,7 +3,7 @@
   "sourceKey": "tio-agenda",
   "sourceName": "Tio.ch Agenda",
   "canton": "TI",
-  "assembledAt": "2026-12-07T17:33:17.836Z",
+  "assembledAt": "2026-12-08T17:10:55.066Z",
   "events": [
     {
       "id": "tio-agenda:63135",
@@ -394,7 +394,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/63581",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Piazza Bernardino Luini 6",
@@ -721,7 +721,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/62429",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Via Lorenzo Vela 6",
@@ -1345,7 +1345,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/62804",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Piazza Bernardino Luini 6,",
@@ -1757,7 +1757,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/53980",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "MASI, sede Lac",
@@ -2097,7 +2097,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/63445",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-13",
       "address": {
         "street": "Piazza del Municipio 2",
@@ -2386,7 +2386,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/63442",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-13",
       "address": {
         "street": "Piazza del Municipio 2",
@@ -3091,7 +3091,7 @@
     {
       "id": "tio-agenda:62775",
       "title": "Uomo e ambiente - Il distruttore",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "startTime": "20:00",
       "category": "arte",
       "region": "Bellinzonese",
@@ -3099,11 +3099,11 @@
       "comune": "Bellinzona",
       "comuneMatch": "region",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/62775",
+      "url": "https://www.tio.ch/agenda/day/20261208/62775",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-27",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Monumento San Giovanni Battista",
         "postalCode": "6525",
@@ -3117,6 +3117,11 @@
       },
       "sourceDescriptionHash": "275942392c121df953c0378c198a01535fce507d8951f8d8eb64859fc3e43898",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Bellinzona",
+          "slug": "uomo-e-ambiente-il-distruttore-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Bellinzona",
@@ -4202,17 +4207,17 @@
     {
       "id": "tio-agenda:63776",
       "title": "Was America",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "category": "arte",
       "region": "Mendrisiotto",
       "venue": "Fondazione Rolla | Kindergarten",
       "comune": "Mendrisio",
       "comuneMatch": "region",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/63776",
+      "url": "https://www.tio.ch/agenda/day/20261208/63776",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-20",
       "address": {
         "street": "Fondazione Rolla | Kindergarten",
@@ -4227,6 +4232,11 @@
       },
       "sourceDescriptionHash": "7c09b9e40d1840911e2dc4eb1c35527833e396da84e989413effc01f2f2f53ea",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Mendrisio",
+          "slug": "was-america-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Mendrisio",
@@ -4735,7 +4745,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/63037",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Riva Antonio Caccia 1",
@@ -5467,7 +5477,7 @@
     {
       "id": "tio-agenda:63802",
       "title": "Giovanni Anselmo",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "startTime": "09:00",
       "category": "arte",
       "region": "Luganese",
@@ -5475,10 +5485,10 @@
       "comune": "Lugano",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/63802",
+      "url": "https://www.tio.ch/agenda/day/20261208/63802",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-18",
       "address": {
         "street": "Via Clemente Maraini 24",
@@ -5493,6 +5503,11 @@
       },
       "sourceDescriptionHash": "78b7ee8777b16cdb0252e5b38e5888165413089f8e75f52870e610383664be9a",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "giovanni-anselmo-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Lugano",
@@ -5931,7 +5946,7 @@
     {
       "id": "tio-agenda:63724",
       "title": "Ugo Mulas, Pietro Consagra, Arnaldo Pomodoro",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "startTime": "18:00",
       "category": "arte",
       "region": "Luganese",
@@ -5939,10 +5954,10 @@
       "comune": "Lugano",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/63724",
+      "url": "https://www.tio.ch/agenda/day/20261208/63724",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-18",
       "address": {
         "street": "Via Nassa 62",
@@ -5955,6 +5970,11 @@
       },
       "sourceDescriptionHash": "e78c836c6aaf29d70e77862a887c6e339eb57016cb5f2388628831998faf16b6",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "ugo-mulas-pietro-consagra-arnaldo-pomodoro-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Lugano",
@@ -6497,18 +6517,18 @@
     {
       "id": "tio-agenda:58243",
       "title": "Corpi in prestito",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "category": "arte",
       "region": "Luganese",
       "venue": "Associazione per l’assistenza e la cura a domicilio Maggio",
       "comune": "Lugano",
       "comuneMatch": "region",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/58243",
+      "url": "https://www.tio.ch/agenda/day/20261208/58243",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-25",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Associazione per l’assistenza e la cura a domicilio Maggio",
         "postalCode": "6982",
@@ -6522,6 +6542,11 @@
       },
       "sourceDescriptionHash": "8c79cf3f45cd01e1e0275f270107ba63f59308d57fa408fa8fc6cdb2b528458e",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "corpi-in-prestito-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Lugano",
@@ -7793,7 +7818,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/63350",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-19",
       "address": {
         "street": "Riva Antonio Caccia 6a",
@@ -10337,7 +10362,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/64073",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-26",
       "address": {
         "street": "Via R. Simen 14 b, Molino Nuovo",
@@ -18514,7 +18539,7 @@
     {
       "id": "tio-agenda:64356",
       "title": "Dove la luce si posa di Elisabeth Hübscher",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "startTime": "10:00",
       "category": "arte",
       "region": "Luganese",
@@ -18522,11 +18547,11 @@
       "comune": "Caslano",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/64356",
+      "url": "https://www.tio.ch/agenda/day/20261208/64356",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-27",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Via Mera, 9",
         "postalCode": "6987",
@@ -18549,6 +18574,11 @@
       },
       "sourceDescriptionHash": "ac32dfcb8615f6547cd5a04a6bf7e6838c28a9171cd7fc3889221b237d1e4c78",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Caslano",
+          "slug": "dove-la-luce-si-posa-di-elisabeth-hubscher-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Caslano",
@@ -18871,7 +18901,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/64342",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Museo Villa dei Cedri",
@@ -21811,18 +21841,18 @@
     {
       "id": "tio-agenda:64414",
       "title": "Impressioni - Mostra di pittura di Sisko Naerhi",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "category": "arte",
       "region": "Luganese",
       "venue": "Residenza Rivabella",
       "comune": "Magliaso",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/64414",
+      "url": "https://www.tio.ch/agenda/day/20261208/64414",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-27",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Residenza Rivabella",
         "postalCode": "6983",
@@ -21836,6 +21866,11 @@
       },
       "sourceDescriptionHash": "fd00ced5d1af71a50d06b4b756c0e6b3c1282c5accb6de3ca65c5c49a697bf4a",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Magliaso",
+          "slug": "impressioni-mostra-di-pittura-di-sisko-naerhi-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Magliaso",
@@ -23678,7 +23713,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/64495",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Via Antonio Ciseri 3",
@@ -27768,7 +27803,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/64595",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Masi, sede Palazzo Reali",
@@ -29344,7 +29379,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64617",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Casa Rotonda",
         "postalCode": "6722",
@@ -29535,7 +29570,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/64646",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-17",
       "address": {
         "street": "via Campagna 30",
@@ -32733,7 +32768,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/63575",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Piazza Bernardino Luini 6",
@@ -33545,7 +33580,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/64750",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-26",
       "address": {
         "street": "via Sant'Antonio 11",
@@ -34497,7 +34532,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/64795",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-25",
       "address": {
         "street": "via Cantonale, 18",
@@ -34708,7 +34743,7 @@
     {
       "id": "tio-agenda:64782",
       "title": "Nuova videofinestra al PalaCinema con Nils Braun",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "startTime": "09:00",
       "category": "arte",
       "region": "Locarnese",
@@ -34716,11 +34751,11 @@
       "comune": "Locarno",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/64782",
+      "url": "https://www.tio.ch/agenda/day/20261208/64782",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-27",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Piazza Remo Rossi 1",
         "postalCode": "6600",
@@ -34746,6 +34781,11 @@
       },
       "sourceDescriptionHash": "ec2c7058da78a07e957708a1b21d5d4789a13f5c2fed4e99094e7e7b8ad7448d",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Locarno",
+          "slug": "nuova-videofinestra-al-palacinema-con-nils-braun-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Locarno",
@@ -35107,18 +35147,18 @@
     {
       "id": "tio-agenda:64787",
       "title": "F. Reinhart. Il modello come strumento progettuale",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "category": "arte",
       "region": "Bellinzonese",
       "venue": "Palazzo Franscini",
       "comune": "Bellinzona",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/64787",
+      "url": "https://www.tio.ch/agenda/day/20261208/64787",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-26",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Palazzo Franscini",
         "postalCode": "6500",
@@ -35136,6 +35176,11 @@
       },
       "sourceDescriptionHash": "a6980d4681c98b4827d4742785aedc8e04f04775307bcafd8ab1b853564d249a",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Bellinzona",
+          "slug": "f-reinhart-il-modello-come-strumento-progettuale-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Bellinzona",
@@ -40333,7 +40378,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/64917",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-22",
       "titleByLocale": {
         "it": "TIM ROLLINS and K.O.S. - ADOLFO WILDT",
@@ -41232,18 +41277,18 @@
     {
       "id": "tio-agenda:64908",
       "title": "La semina della speranza - Demetra e Persefone",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "category": "arte",
       "region": "Luganese",
       "venue": "Kosmos",
       "comune": "Lugano",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/64908",
+      "url": "https://www.tio.ch/agenda/day/20261208/64908",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-25",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "via Monte Boglia 5",
         "postalCode": "6900",
@@ -41262,6 +41307,11 @@
       },
       "sourceDescriptionHash": "fb20eccbef594b1ed4e100781784855556e0e103087872ef553385c806e77048",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Lugano",
+          "slug": "la-semina-della-speranza-demetra-e-persefone-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Lugano",
@@ -41964,7 +42014,7 @@
     {
       "id": "tio-agenda:64914",
       "title": "Mostra fotografica",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "startTime": "18:00",
       "category": "arte",
       "region": "Locarnese",
@@ -41972,11 +42022,11 @@
       "comune": "Locarno",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/64914",
+      "url": "https://www.tio.ch/agenda/day/20261208/64914",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-26",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Via Ciseri 19",
         "postalCode": "6600",
@@ -41990,6 +42040,11 @@
       },
       "sourceDescriptionHash": "ff7215d3123cd28961ed8ce54bfe8e8bd1c363d85c60fc99caba6592ba0ca7ed",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Locarno",
+          "slug": "mostra-fotografica-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Locarno",
@@ -42373,7 +42428,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/64994",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-27",
       "address": {
         "street": "Via Giuseppe Motta 64",
@@ -43236,7 +43291,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65016",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-26",
       "address": {
         "street": "Biblioteca Salita dei Frati",
@@ -46695,7 +46750,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65010",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via al Lido 16",
         "postalCode": "6817",
@@ -46725,7 +46780,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65067",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Lucomagno 82",
         "postalCode": "6715",
@@ -46753,7 +46808,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65054",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Ceresio 25,",
         "postalCode": "6963",
@@ -46790,7 +46845,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/64559",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Riva Lago Olivella 12a",
         "postalCode": "6921",
@@ -46823,7 +46878,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65072",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Viale 1814 3",
         "postalCode": "6512",
@@ -46860,7 +46915,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/64930",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Stefano Franscini 5",
         "postalCode": "6612",
@@ -46888,7 +46943,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/64378",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Chiesa Collegiata di San Vittore",
         "postalCode": "6600",
@@ -47616,7 +47671,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65123",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-20",
       "address": {
         "street": "Via Lavizzari 10",
@@ -47708,7 +47763,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/64035",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Foce, 1",
         "postalCode": "6900",
@@ -47745,7 +47800,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/64901",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Viale Stefano Franscini 32",
         "postalCode": "6500",
@@ -48083,7 +48138,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/64921",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via all'Ospedale 1",
         "postalCode": "6600",
@@ -48122,7 +48177,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/64919",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via all'Ospedale 1",
         "postalCode": "6600",
@@ -48154,7 +48209,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/64993",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Cappuccini 12",
         "postalCode": "6600",
@@ -48186,7 +48241,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/63904",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza del Municipio 2",
         "postalCode": "6965",
@@ -48218,7 +48273,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/64705",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -48267,7 +48322,7 @@
     {
       "id": "tio-agenda:65102",
       "title": "Nando Snozzi | Ultima ipotesi senza cornice",
-      "startDate": "2026-12-07",
+      "startDate": "2026-12-08",
       "startTime": "10:30",
       "category": "arte",
       "region": "Bellinzonese",
@@ -48275,11 +48330,11 @@
       "comune": "Bellinzona",
       "comuneMatch": "exact",
       "canton": "TI",
-      "url": "https://www.tio.ch/agenda/day/20261207/65102",
+      "url": "https://www.tio.ch/agenda/day/20261208/65102",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
-      "endDate": "2026-12-27",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "endDate": "2026-12-28",
       "address": {
         "street": "Castel Grande",
         "postalCode": "6500",
@@ -48302,6 +48357,11 @@
       },
       "sourceDescriptionHash": "33723a56ba32209b681eb31dfd035e216195a6ed261b6363a28b7185abcf8fe7",
       "previousRoutes": [
+        {
+          "canton": "TI",
+          "comune": "Bellinzona",
+          "slug": "nando-snozzi-ultima-ipotesi-senza-cornice-2026-12-07"
+        },
         {
           "canton": "TI",
           "comune": "Bellinzona",
@@ -48907,7 +48967,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65161",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-26",
       "address": {
         "street": "Via Beato P. Berno 14",
@@ -49076,7 +49136,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65160",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Contrada Monsignor Celestino Trezzini",
         "postalCode": "6997",
@@ -49108,7 +49168,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/64835",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Muralto",
         "postalCode": "6600",
@@ -49143,7 +49203,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65008",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Sant'Antonio 13",
         "postalCode": "6600",
@@ -49171,7 +49231,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/63981",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza buffi",
         "postalCode": "6500",
@@ -49203,7 +49263,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/64902",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via alla Chiesa di Pazzalino 9A",
         "postalCode": "6963",
@@ -49235,7 +49295,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65063",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bossi 2",
         "postalCode": "6600",
@@ -49272,7 +49332,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/64036",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Foce 1",
         "postalCode": "6900",
@@ -49309,7 +49369,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/64971",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Campagna 30",
         "postalCode": "6982",
@@ -49340,7 +49400,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/63947",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-13",
       "address": {
         "street": "via Cappuccini 8",
@@ -49378,7 +49438,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64772",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Girella 16",
         "postalCode": "6814",
@@ -49406,7 +49466,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/61640",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Infopoint",
         "postalCode": "6500",
@@ -49439,7 +49499,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64108",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Strada principale",
         "postalCode": "6951",
@@ -49472,7 +49532,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65091",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Carlo Scacchi 6",
         "postalCode": "6825",
@@ -49504,7 +49564,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64949",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Centovalli",
         "postalCode": "6600",
@@ -49540,7 +49600,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65101",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Chiesa S. Antonio Abate",
         "postalCode": "6596",
@@ -49573,7 +49633,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65092",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Carlo Scacchi 6",
         "postalCode": "6825",
@@ -49610,7 +49670,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64846",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Foyer Foce",
         "postalCode": "6900",
@@ -49638,7 +49698,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64927",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Viale Cassarate 4",
         "postalCode": "6900",
@@ -49666,7 +49726,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64833",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Col Costantino Bernasconi",
         "postalCode": "6830",
@@ -49703,7 +49763,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/64845",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Teatro Foce",
         "postalCode": "6900",
@@ -49740,7 +49800,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/63955",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Foce, 1",
         "postalCode": "6900",
@@ -50060,7 +50120,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65192",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -50088,7 +50148,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65179",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -50120,7 +50180,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65180",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -50160,7 +50220,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65167",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Dell Indipendenza 9",
         "postalCode": "6900",
@@ -50192,7 +50252,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65187",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Grande",
         "postalCode": "6600",
@@ -50227,7 +50287,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65193",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -50254,7 +50314,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/64355",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Palestra",
         "postalCode": "6760",
@@ -50287,7 +50347,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/64018",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Foce, 1",
         "postalCode": "6900",
@@ -50324,7 +50384,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/64037",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Foce 1",
         "postalCode": "6900",
@@ -50356,7 +50416,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/64045",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza S. Antonio 1",
         "postalCode": "6600",
@@ -50389,7 +50449,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/64877",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Costa di Dentro 5",
         "postalCode": "6614",
@@ -50425,7 +50485,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65200",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via D. Alighieri 3b",
         "postalCode": "6830",
@@ -50457,7 +50517,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65194",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -50517,7 +50577,7 @@
       "url": "https://www.tio.ch/agenda/day/20261214/64483",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Cinema Iride",
         "postalCode": "6900",
@@ -50549,7 +50609,7 @@
       "url": "https://www.tio.ch/agenda/day/20261214/65130",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "geo": {
         "lat": 46.19324,
         "lng": 9.0121301
@@ -50576,7 +50636,7 @@
       "url": "https://www.tio.ch/agenda/day/20261214/65064",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bossi 2",
         "postalCode": "6600",
@@ -51160,7 +51220,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65227",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Riva Caccia 1 (1° piano - Central Park)",
         "postalCode": "6900",
@@ -51193,7 +51253,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/65175",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bagutti 14",
         "postalCode": "6900",
@@ -51221,7 +51281,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65229",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Riva Caccia 1 (1° piano - Central Park)",
         "postalCode": "6900",
@@ -51254,7 +51314,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65230",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bagutti 14",
         "postalCode": "6900",
@@ -51282,7 +51342,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65228",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Riva Caccia 1 (1° piano - Central Park)",
         "postalCode": "6900",
@@ -51315,7 +51375,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/64132",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via G. Canevascini 4",
         "postalCode": "6900",
@@ -51343,7 +51403,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/63270",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Indipendenza 9",
         "postalCode": "6900",
@@ -51380,7 +51440,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/65084",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Cappuccini 12",
         "postalCode": "6600",
@@ -51412,7 +51472,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/63893",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via G. Canevascini 4",
         "postalCode": "6900",
@@ -51440,7 +51500,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/65195",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -51468,7 +51528,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/65182",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -51901,7 +51961,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65212",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bagutti 14",
         "postalCode": "6900",
@@ -51933,7 +51993,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65169",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Pestalozzi 40",
         "postalCode": "6618",
@@ -51966,7 +52026,7 @@
       "url": "https://www.tio.ch/agenda/day/20261216/63950",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Cappuccini 8",
         "postalCode": "6600",
@@ -52003,7 +52063,7 @@
       "url": "https://www.tio.ch/agenda/day/20261216/62997",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Teatro Kursaal",
         "postalCode": "6600",
@@ -52311,7 +52371,7 @@
       "url": "https://www.tio.ch/agenda/day/20261217/65177",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bagutti 14",
         "postalCode": "6900",
@@ -52651,7 +52711,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65279",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-26",
       "address": {
         "street": "VIA AL CASTELLO N.1",
@@ -52854,7 +52914,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65213",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Quartiere Maghetti",
         "postalCode": "6900",
@@ -52971,7 +53031,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65274",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via muraccio 21",
         "postalCode": "6612",
@@ -53008,7 +53068,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65239",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Barg’aree",
         "postalCode": "6653",
@@ -53040,7 +53100,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65204",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-24",
       "address": {
         "street": "Via Borghetto 10",
@@ -53073,7 +53133,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65245",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Sechign 16",
         "postalCode": "6710",
@@ -53108,7 +53168,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65250",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Stradon 50",
         "postalCode": "6562",
@@ -53140,7 +53200,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/65222",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via all'Ospedale 1",
         "postalCode": "6600",
@@ -53168,7 +53228,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/65233",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Contrada Maggiore 2",
         "postalCode": "6600",
@@ -53201,7 +53261,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65278",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via della Posta",
         "postalCode": "6600",
@@ -53234,7 +53294,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65271",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Grande 32",
         "postalCode": "6600",
@@ -53274,7 +53334,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65246",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Sechign 16",
         "postalCode": "6710",
@@ -53314,7 +53374,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65268",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Monte Verità 80",
         "postalCode": "6612",
@@ -53346,7 +53406,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65272",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Remo Rossi",
         "postalCode": "6600",
@@ -53383,7 +53443,7 @@
       "url": "https://www.tio.ch/agenda/day/20261216/65247",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Sechign 16",
         "postalCode": "6710",
@@ -53423,7 +53483,7 @@
       "url": "https://www.tio.ch/agenda/day/20261216/65266",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Biblioteca cantonale",
         "postalCode": "6900",
@@ -53455,7 +53515,7 @@
       "url": "https://www.tio.ch/agenda/day/20261217/65184",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Ronchini",
         "postalCode": "6677",
@@ -53483,7 +53543,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65149",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Viale Carlo Cattaneo 6",
         "postalCode": "6900",
@@ -53515,7 +53575,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65086",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Cappuccini 12",
         "postalCode": "6600",
@@ -53550,7 +53610,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/63982",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza buffi",
         "postalCode": "6500",
@@ -53582,7 +53642,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65065",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bossi 2",
         "postalCode": "6600",
@@ -53619,7 +53679,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65231",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bagutti 14",
         "postalCode": "6900",
@@ -53652,7 +53712,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65241",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Capannone",
         "postalCode": "6900",
@@ -53684,7 +53744,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65206",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Cantonale 37",
         "postalCode": "6805",
@@ -53712,7 +53772,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/64660",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Gola di Lago 183",
         "postalCode": "6951",
@@ -53745,7 +53805,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/64951",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-20",
       "address": {
         "street": "Via Foce 1",
@@ -53778,7 +53838,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/62400",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Palazzetto Fevi",
         "postalCode": "6600",
@@ -53806,7 +53866,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65109",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Carlo Cattaneo 1",
         "postalCode": "6976",
@@ -53846,7 +53906,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/64218",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Carlo Scacchi 6",
         "postalCode": "6825",
@@ -53883,7 +53943,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65232",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bagutti 14",
         "postalCode": "6900",
@@ -53910,7 +53970,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65280",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-20",
       "address": {
         "street": "Piazza Nosetto",
@@ -53939,7 +53999,7 @@
       "url": "https://www.tio.ch/agenda/day/20261220/65188",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Grande",
         "postalCode": "6600",
@@ -53976,7 +54036,7 @@
       "url": "https://www.tio.ch/agenda/day/20261220/65248",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Sechign 16",
         "postalCode": "6710",
@@ -54016,7 +54076,7 @@
       "url": "https://www.tio.ch/agenda/day/20261220/63746",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Giuseppe Motta 10",
         "postalCode": "6648",
@@ -54044,7 +54104,7 @@
       "url": "https://www.tio.ch/agenda/day/20261220/65153",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Teatro Kursaal",
         "postalCode": "6600",
@@ -54085,7 +54145,7 @@
       "url": "https://www.tio.ch/agenda/day/20261220/65162",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Sotto Pozzo 79",
         "postalCode": "6986",
@@ -54287,7 +54347,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65292",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Chiesa Nuova",
         "postalCode": "6600",
@@ -54347,7 +54407,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65289",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -54379,7 +54439,7 @@
       "url": "https://www.tio.ch/agenda/day/20261216/65307",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -54407,7 +54467,7 @@
       "url": "https://www.tio.ch/agenda/day/20261217/65308",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -54434,7 +54494,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65313",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -54468,7 +54528,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65284",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Campagna 30",
         "postalCode": "6982",
@@ -54501,7 +54561,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65290",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Rogina",
         "postalCode": "6803",
@@ -54534,7 +54594,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65309",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -54562,7 +54622,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65314",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -54593,7 +54653,7 @@
       "url": "https://www.tio.ch/agenda/day/20261220/65315",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -54625,7 +54685,7 @@
       "url": "https://www.tio.ch/agenda/day/20261220/65310",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -54652,7 +54712,7 @@
       "url": "https://www.tio.ch/agenda/day/20261221/65311",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Bernardino Luini 6",
         "postalCode": "6900",
@@ -54680,7 +54740,7 @@
       "url": "https://www.tio.ch/agenda/day/20261221/65066",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Bossi 2",
         "postalCode": "6600",
@@ -54717,7 +54777,7 @@
       "url": "https://www.tio.ch/agenda/day/20261221/64245",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Foce 1",
         "postalCode": "6900",
@@ -54749,7 +54809,7 @@
       "url": "https://www.tio.ch/agenda/day/20261221/65203",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via muraccio 21",
         "postalCode": "6612",
@@ -54790,7 +54850,7 @@
       "url": "https://www.tio.ch/agenda/day/20261222/65316",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -54883,7 +54943,7 @@
       "url": "https://www.tio.ch/agenda/day/20261208/65320",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Palazzo dei Congressi",
         "postalCode": "6900",
@@ -54915,7 +54975,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65296",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Vincenzo Vela 2",
         "postalCode": "6830",
@@ -54943,7 +55003,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65306",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Salita dei Frati 4a",
         "postalCode": "6900",
@@ -54975,7 +55035,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65302",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Flora Ruchat-Roncati 15",
         "postalCode": "6850",
@@ -55012,7 +55072,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/65319",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Riva Antonio Caccia 1A",
         "postalCode": "6900",
@@ -55040,7 +55100,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/65324",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Cappuccini",
         "postalCode": "6600",
@@ -55072,7 +55132,7 @@
       "url": "https://www.tio.ch/agenda/day/20261223/65249",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Sechign 16",
         "postalCode": "6710",
@@ -55109,7 +55169,7 @@
       "url": "https://www.tio.ch/agenda/day/20261223/65317",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -55262,7 +55322,7 @@
       "url": "https://www.tio.ch/agenda/day/20261209/65329",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Indipendenza",
         "postalCode": "6830",
@@ -55294,7 +55354,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/65303",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via San Giovanni 7",
         "postalCode": "6500",
@@ -55320,7 +55380,7 @@
       "url": "https://www.tio.ch/agenda/day/20261210/65335",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Cantonale 99",
         "postalCode": "6537",
@@ -55352,7 +55412,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65328",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "endDate": "2026-12-12",
       "address": {
         "street": "Villaggio",
@@ -55381,7 +55441,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65341",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Giuseppe Buffi 13",
         "postalCode": "6900",
@@ -55409,7 +55469,7 @@
       "url": "https://www.tio.ch/agenda/day/20261211/65336",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Vecchio Ginnasio 24",
         "postalCode": "6850",
@@ -55445,7 +55505,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65301",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Pioda 5",
         "postalCode": "6614",
@@ -55473,7 +55533,7 @@
       "url": "https://www.tio.ch/agenda/day/20261212/65326",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via S. Gottardo",
         "postalCode": "6648",
@@ -55501,7 +55561,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65325",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Municipio 2",
         "postalCode": "6600",
@@ -55538,7 +55598,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65333",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Chiesa Santa Maria",
         "postalCode": "6949",
@@ -55566,7 +55626,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65334",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Chiesa San Vittore",
         "postalCode": "6600",
@@ -55594,7 +55654,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65340",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "corso Elvezia 35",
         "postalCode": "6900",
@@ -55625,7 +55685,7 @@
       "url": "https://www.tio.ch/agenda/day/20261213/65304",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via ai Molini 47",
         "postalCode": "6616",
@@ -55658,7 +55718,7 @@
       "url": "https://www.tio.ch/agenda/day/20261215/65305",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Governo 11",
         "postalCode": "6500",
@@ -55699,7 +55759,7 @@
       "url": "https://www.tio.ch/agenda/day/20261216/65342",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Giuseppe Buffi 13",
         "postalCode": "6900",
@@ -55727,7 +55787,7 @@
       "url": "https://www.tio.ch/agenda/day/20261217/65293",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Municipio 2",
         "postalCode": "6600",
@@ -55759,7 +55819,7 @@
       "url": "https://www.tio.ch/agenda/day/20261217/65330",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza Nosetto 5",
         "postalCode": "6500",
@@ -55792,7 +55852,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65300",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Casvegno",
         "postalCode": "6850",
@@ -55820,7 +55880,7 @@
       "url": "https://www.tio.ch/agenda/day/20261218/65339",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza G. Pedrazzini 12",
         "postalCode": "6600",
@@ -55853,7 +55913,7 @@
       "url": "https://www.tio.ch/agenda/day/20261219/65338",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza G. Pedrazzini 12",
         "postalCode": "6600",
@@ -55885,7 +55945,7 @@
       "url": "https://www.tio.ch/agenda/day/20261225/64219",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Via Carlo Scacchi 6",
         "postalCode": "6825",
@@ -55922,7 +55982,7 @@
       "url": "https://www.tio.ch/agenda/day/20261225/64972",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Campagna 30",
         "postalCode": "6982",
@@ -55955,7 +56015,7 @@
       "url": "https://www.tio.ch/agenda/day/20261226/63676",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Piazza S. Antonio",
         "postalCode": "6600",
@@ -55991,7 +56051,7 @@
       "url": "https://www.tio.ch/agenda/day/20261226/64962",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "Vira Paese 23",
         "postalCode": "6805",
@@ -56031,7 +56091,7 @@
       "url": "https://www.tio.ch/agenda/day/20261226/65283",
       "sourceKey": "tio-agenda",
       "sourceName": "Tio.ch Agenda",
-      "crawledAt": "2026-12-07T17:33:17.836Z",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
       "address": {
         "street": "via Campagna 30",
         "postalCode": "6982",
@@ -56049,6 +56109,39 @@
         "fr": "Memories -- les tubes d'hier et d'aujourd'hui"
       },
       "sourceDescriptionHash": "9635fe4f29d4b095212c619c4c67ec73a4246f055840aaa81530675f42496e9f"
+    },
+    {
+      "id": "tio-agenda:65251",
+      "title": "Famiglie in gioco - Open Lab",
+      "startDate": "2026-12-28",
+      "startTime": "14:15",
+      "category": "altro",
+      "region": "Luganese",
+      "venue": "Museo in erba",
+      "comune": "Lugano",
+      "comuneMatch": "exact",
+      "canton": "TI",
+      "url": "https://www.tio.ch/agenda/day/20261228/65251",
+      "sourceKey": "tio-agenda",
+      "sourceName": "Tio.ch Agenda",
+      "crawledAt": "2026-12-08T17:10:55.066Z",
+      "address": {
+        "street": "Riva Caccia 1 (1° piano - Central Park)",
+        "postalCode": "6900",
+        "locality": "Lugano"
+      },
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false
+      },
+      "titleByLocale": {
+        "it": "Famiglie in gioco - Open Lab",
+        "en": "Families at Play – Open Lab",
+        "de": "Familien im Spiel – Open Lab",
+        "fr": "Familles en jeu - Open Lab"
+      },
+      "sourceDescriptionHash": "ea73e7c5f4e81874945e6398a7cf1842356d98939f9141f809ad2421b885eb48"
     }
   ]
 }
