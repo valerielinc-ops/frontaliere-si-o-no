@@ -265,12 +265,18 @@ export function scanSlice(slice, opts = {}) {
       crawlerKey,
       jobId: null,
       slug: null,
-      url: jobs[0]?.url ?? null,
-      title: jobs.slice(0, 5).map((j) => String(j?.title ?? '')).join(' | '),
+      sampledJobs: jobs.slice(0, 5).map((job) => ({
+        jobId: job?.id ?? null,
+        slug: job?.slug ?? null,
+        title: String(job?.title ?? ''),
+        url: job?.url ?? null,
+        descriptionHead: String(job?.description ?? '')
+          .replace(/\s+/g, ' ')
+          .slice(0, MAX_EVIDENCE_CHARS),
+      })),
       codes: ['no-job-signal'],
       why: [`nessuno dei ${total} record ha un segnale job-positivo (grado occupazione, m/w/d, EFZ, nome di ruolo)`],
       titleDescriptionOverlap: null,
-      descriptionHead: String(jobs[0]?.description ?? '').replace(/\s+/g, ' ').slice(0, MAX_EVIDENCE_CHARS),
     });
   }
 
