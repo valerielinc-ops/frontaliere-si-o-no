@@ -46,6 +46,20 @@ describe('national job-board inventory', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it('keeps pending detail requests shared beyond the completed cache capacity', async () => {
+    const complete: Array<() => void> = [];
+    const fetchMock = vi.fn(() => new Promise<Response>(resolve => {
+      complete.push(() => resolve(new Response('{}')));
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const requests = Array.from({ length: 51 }, (_, i) => fetchJobDetailData(`pending-${i}`));
+    expect(fetchJobDetailData('pending-0')).toBe(requests[0]);
+    expect(fetchMock).toHaveBeenCalledTimes(requests.length);
+    complete.forEach(resolve => resolve());
+    await Promise.all(requests);
+  });
+
   it('continues to fetch only the requested shard for a canton route', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify([inventory[0]]), { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);

@@ -669,7 +669,10 @@ function fetchJobDetail(jobId: string): Promise<Partial<JobListing>> {
  if (Object.keys(detail).length > 0) rememberInDetailCache(resolvedJobDetail, jobId, detail);
  return detail;
  })
- .catch(() => ({} as Partial<JobListing>));
+ .catch(() => {
+ if (jobDetailCache.get(jobId) === promise) jobDetailCache.delete(jobId);
+ return {};
+ });
  rememberInDetailCache(jobDetailCache, jobId, promise);
  }
  return jobDetailCache.get(jobId)!;

@@ -474,23 +474,28 @@ export function fetchAllJobs(locale: Locale): Promise<Job[]> {
  return entry.request;
 }
 
-const detailRequests = new Map<string, Promise<unknown>>();
+const pendingJobDetails = new Map<string, Promise<unknown>>();
+const cachedJobDetails = new Map<string, unknown>();
+const JOB_DETAIL_CACHE_MAX = 50;
 
 export function fetchJobDetailData(jobId: string): Promise<unknown> {
- const cached = detailRequests.get(jobId);
- if (cached) return cached;
- const request = fetch(cdnDataUrl(`/data/job-detail/${jobId}.json`)).then(response => {
+ if (cachedJobDetails.has(jobId)) return Promise.resolve(cachedJobDetails.get(jobId));
+ const pending = pendingJobDetails.get(jobId);
+ if (pending) return pending;
+
+ const request = fetch(cdnDataUrl(`/data/job-detail/${jobId}.json`)).then(async response => {
   if (!response.ok) throw new Error(`[jobsService] job detail: HTTP ${response.status}`);
-  return response.json();
- }).catch(error => {
-  if (detailRequests.get(jobId) === request) detailRequests.delete(jobId);
-  throw error;
+  const detail: unknown = await response.json();
+  if (cachedJobDetails.size >= JOB_DETAIL_CACHE_MAX) {
+   const oldest = cachedJobDetails.keys().next().value;
+   if (oldest !== undefined) cachedJobDetails.delete(oldest);
+  }
+  cachedJobDetails.set(jobId, detail);
+  return detail;
+ }).finally(() => {
+  pendingJobDetails.delete(jobId);
  });
- if (detailRequests.size >= 50) {
-  const oldest = detailRequests.keys().next().value;
-  if (oldest !== undefined) detailRequests.delete(oldest);
- }
- detailRequests.set(jobId, request);
+ pendingJobDetails.set(jobId, request);
  return request;
 }
 
