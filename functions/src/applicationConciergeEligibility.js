@@ -597,8 +597,9 @@ export async function prepareConciergeEligibility({ db, serviceRef, service, pro
  * continue to the normal post-payment review instead of rejecting a user on
  * incomplete evidence.
  */
-export async function preflightExistingCvEligibility({ db, userId, job, generate = generateJson, readPosting = fetchJobPosting,
-  usePrivateCv = false, verifiedProfile = null }) {
+export async function preflightExistingCvEligibility({ db, userId, job, generate = null, readPosting = fetchJobPosting,
+  usePrivateCv = false, verifiedProfile = null, signal = null }) {
+  signal?.throwIfAborted();
   if (!db || !userId) return { status: 'unverified', reason: 'profile_unavailable' };
   const snapshot = await db.collection('user_cv_profiles').doc(String(userId)).get();
   const record = snapshot.exists ? snapshot.data() || {} : null;
@@ -618,8 +619,8 @@ export async function preflightExistingCvEligibility({ db, userId, job, generate
     profile,
     answers,
     locale: record.locale || 'it',
-    generate,
-    readPosting,
+    generate: generate || ((system, user, schema) => generateJson(system, user, schema, { signal })),
+    readPosting: signal ? (order, options) => readPosting(order, { ...options, signal }) : readPosting,
   });
   return {
     status: result.status,

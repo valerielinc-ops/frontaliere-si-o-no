@@ -9,6 +9,9 @@ import { hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION } fro
 import { candidateJobIdentityUrl as jobIdentityUrl, isCandidateProposalId } from './candidateProposalLink.js';
 
 const MAX_ELIGIBILITY_CHECKS_PER_PASS = 12;
+export const CANDIDATE_PROPOSAL_WORKER_SECONDS = 540;
+const WORKER_LEASE_MS = CANDIDATE_PROPOSAL_WORKER_SECONDS * 1000 + 60_000;
+const MAX_REFRESH_ATTEMPTS = 3;
 
 export function candidateApplicationFeedback(orders, previousFeedback) {
   const chosen = orders.filter(order => order.paymentStatus === 'paid'
@@ -35,7 +38,7 @@ export function candidateApplicationFeedback(orders, previousFeedback) {
 
 export async function selectCandidateApplicationProposal({
   db, userId, profileRecord, jobs, orders, previousFeedback = [], nowMs = Date.now(),
-  evaluate = preflightExistingCvEligibility, readCv = readCandidateProposalCvEvidence,
+  evaluate = preflightExistingCvEligibility, readCv = readCandidateProposalCvEvidence, signal = null,
 }) {
   if (profileRecord?.userId !== userId || !hasProfileImportAuthorization(profileRecord)) return null;
   const evidenceProfile = await readCv({ userId, profileRecord });
@@ -64,13 +67,14 @@ export async function selectCandidateApplicationProposal({
   const checked = new Set();
   const checkedIds = new Set();
   for (const { job, url, score, reasons, reasonDetails, evidenceStrength } of ranked) {
+    signal?.throwIfAborted();
     if (!evidenceStrength || !reasons.length) continue;
     const identity = jobIdentityUrl(url);
     if (checked.has(identity) || checkedIds.has(job.id)) continue;
     if (checked.size >= MAX_ELIGIBILITY_CHECKS_PER_PASS) break;
     checked.add(identity);
     checkedIds.add(job.id);
-    const result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile });
+    const result = await evaluate({ db, userId, job: { ...job, url }, usePrivateCv: true, verifiedProfile: evidenceProfile, signal });
     if (result.status === 'unverified' && result.reason === 'profile_not_ready') return null;
     if (result.status !== 'compatible') continue;
     return {
@@ -106,45 +110,114 @@ export async function collectCandidateApplicationHistory({ db, userId }) {
   };
 }
 
-export async function refreshCandidateApplicationProposals({ db, nowMs = Date.now(), fetchIndex = fetchConciergeJobIndex, deliver = async () => false }) {
+function canRefreshProfile(profile, userId) {
+  return profile?.userId === userId && profile.profileDeletedAt == null
+    && profile.profileDeletionPending !== true && hasProfileImportAuthorization(profile);
+}
+
+export async function queueCandidateApplicationProposals({ db, scheduledAt }) {
   const profiles = await db.collection('user_cv_profiles')
     .where('applicationImportAuthorization.version', '==', PROFILE_APPLICATION_IMPORT_VERSION).get();
-  const stats = { evaluated: 0, proposed: 0, emailed: 0, failed: 0 };
-  if (profiles.empty) return stats;
-  const jobs = await fetchIndex();
+  const stats = { queued: 0, failed: 0 };
   const pending = profiles.docs.values();
-  const worker = async () => {
+  const enqueue = async () => {
     for (const snapshot of pending) {
       try {
-        const profileRecord = snapshot.data();
-        if (!hasProfileImportAuthorization(profileRecord)) continue;
-        const userId = snapshot.id;
-        const history = await collectCandidateApplicationHistory({ db, userId });
-        const proposal = await selectCandidateApplicationProposal({ db, userId, profileRecord, jobs, nowMs, ...history });
-        const updated = await db.runTransaction(async tx => {
-          const current = await tx.get(snapshot.ref);
-          if (!current.exists || current.updateTime?.toMillis() !== snapshot.updateTime?.toMillis()) return false;
-          const previous = current.data()?.currentApplicationProposal;
-          const proposalId = previous?.jobId === proposal?.jobId && previous?.jobUrl === proposal?.jobUrl
-            ? previous?.proposalId : null;
-          const selected = proposal ? { ...proposal, proposalId: proposalId || randomUUID() } : null;
-          tx.update(snapshot.ref, { currentApplicationProposal: selected });
-          return selected;
+        const queued = await db.runTransaction(async tx => {
+          const profile = (await tx.get(snapshot.ref)).data();
+          if (!canRefreshProfile(profile, snapshot.id)
+            || (profile.proposalRefresh?.scheduledAt ?? 0) >= scheduledAt) return false;
+          tx.update(snapshot.ref, { proposalRefresh: { scheduledAt, attempts: 0, status: 'pending' } });
+          return true;
         });
-        stats.evaluated += 1;
-        if (updated) {
-          stats.proposed += 1;
-          if (profileRecord.proposalEmail?.enabled === true && await deliver({ userId, proposal: updated })) stats.emailed += 1;
-        }
+        if (queued) stats.queued += 1;
       } catch {
         stats.failed += 1;
       }
     }
   };
-  await Promise.all(Array.from({ length: 4 }, worker));
+  await Promise.all(Array.from({ length: 12 }, enqueue));
   return stats;
 }
 
+export async function runCandidateApplicationProposal({
+  db, userId, scheduledAt, fetchIndex = fetchConciergeJobIndex,
+  select = selectCandidateApplicationProposal, deliver = async () => false, now = Date.now,
+  signal = AbortSignal.timeout((CANDIDATE_PROPOSAL_WORKER_SECONDS - 60) * 1000),
+}) {
+  const ref = db.collection('user_cv_profiles').doc(userId);
+  const leaseId = randomUUID();
+  const ownsLease = profile => profile?.proposalRefresh?.scheduledAt === scheduledAt
+    && profile.proposalRefresh.leaseId === leaseId;
+  const claim = await db.runTransaction(async tx => {
+    const profile = (await tx.get(ref)).data();
+    const request = profile?.proposalRefresh;
+    if (!canRefreshProfile(profile, userId) || request?.scheduledAt !== scheduledAt
+      || request.status === 'done' || request.status === 'failed') return 'stale';
+    if (request.status === 'working' && request.leaseUntil > now()) return 'busy';
+    if (request.attempts >= MAX_REFRESH_ATTEMPTS) {
+      tx.update(ref, { proposalRefresh: { scheduledAt, attempts: request.attempts, status: 'failed' } });
+      return 'failed';
+    }
+    const attempts = request.attempts + 1;
+    tx.update(ref, { proposalRefresh: {
+      scheduledAt, attempts, status: 'working', leaseId, leaseUntil: now() + WORKER_LEASE_MS,
+    } });
+    return attempts;
+  });
+  // Firestore can redeliver an event while the previous invocation is still
+  // running. Retry until that invocation finishes or its lease expires.
+  if (claim === 'busy') throw new Error('candidate_proposal_worker_busy');
+  if (typeof claim !== 'number') return { status: claim, proposed: false, emailed: false };
+  const attempt = claim;
+
+  try {
+    const snapshot = await ref.get();
+    const profileRecord = snapshot.data();
+    if (!canRefreshProfile(profileRecord, userId) || !ownsLease(profileRecord)) {
+      return { status: 'stale', proposed: false, emailed: false };
+    }
+    const [history, jobs] = await Promise.all([
+      collectCandidateApplicationHistory({ db, userId }),
+      fetchIndex(undefined, signal),
+    ]);
+    const proposal = await select({ db, userId, profileRecord, jobs, nowMs: now(), signal, ...history });
+    signal.throwIfAborted();
+    const selected = await db.runTransaction(async tx => {
+      const current = await tx.get(ref);
+      const profile = current.data();
+      if (!canRefreshProfile(profile, userId) || !ownsLease(profile)) return undefined;
+      // Candidate edits, a decline or removal of the CV invalidate the
+      // eligibility evidence that was read before the external checks.
+      if (current.updateTime?.toMillis() !== snapshot.updateTime?.toMillis()) {
+        throw new Error('candidate_proposal_profile_changed');
+      }
+      const previous = profile.currentApplicationProposal;
+      const reuseId = previous?.jobId === proposal?.jobId && previous?.jobUrl === proposal?.jobUrl;
+      const updated = proposal ? { ...proposal, proposalId: (reuseId && previous.proposalId) || randomUUID() } : null;
+      tx.update(ref, { currentApplicationProposal: updated });
+      return updated;
+    });
+    if (selected === undefined) return { status: 'stale', proposed: false, emailed: false };
+    const emailed = Boolean(selected && profileRecord.proposalEmail?.enabled === true
+      && await deliver({ userId, proposal: selected, scheduledAt }));
+    await db.runTransaction(async tx => {
+      if (ownsLease((await tx.get(ref)).data())) {
+        tx.update(ref, { proposalRefresh: { scheduledAt, attempts: attempt, status: 'done' } });
+      }
+    });
+    return { status: 'done', proposed: Boolean(selected), emailed };
+  } catch (error) {
+    const status = attempt < MAX_REFRESH_ATTEMPTS ? 'pending' : 'failed';
+    const released = await db.runTransaction(async tx => {
+      if (!ownsLease((await tx.get(ref)).data())) return false;
+      tx.update(ref, { proposalRefresh: { scheduledAt, attempts: attempt, status } });
+      return true;
+    });
+    if (released && status === 'pending') throw error;
+    return { status: released ? 'failed' : 'stale', proposed: false, emailed: false };
+  }
+}
 
 function profileProposal(profile, id) {
   return profile?.currentApplicationProposal?.proposalId === id

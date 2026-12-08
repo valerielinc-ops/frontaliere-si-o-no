@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { candidateApplicationFeedback, declineCandidateApplicationProposal, selectCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
+import { candidateApplicationFeedback, declineCandidateApplicationProposal, queueCandidateApplicationProposals, runCandidateApplicationProposal,
+  selectCandidateApplicationProposal } from '../functions/src/candidateApplicationProposals.js';
 import { formatCandidateProposalReasons } from '../functions/src/candidateProposalReasons.js';
 import { PROFILE_APPLICATION_IMPORT_VERSION } from '../functions/src/candidateProfileApplicationImport.js';
 import { preflightExistingCvEligibility } from '../functions/src/applicationConciergeEligibility.js';
@@ -135,4 +136,108 @@ it('records only an explicit authenticated decline and blocks stale links', asyn
   const fetchIndex = vi.fn();
   await expect(resolveCandidateProposalCheckout({ db, userId, proposalId, fetchIndex })).resolves.toBeNull();
   expect(fetchIndex).not.toHaveBeenCalled();
+});
+
+
+function proposalRefreshStore(records: Map<string, Record<string, any>>) {
+  let version = nowMs;
+  const versions = new Map<string, number>();
+  const profileRef = (id: string) => ({
+    id,
+    get: async () => {
+      const document = structuredClone(records.get(id));
+      const updatedAt = versions.get(id) ?? nowMs;
+      return { data: () => document, updateTime: { toMillis: () => updatedAt } };
+    },
+  });
+  return {
+    collection: (name: string) => ({
+      doc: profileRef,
+      where: () => ({
+        get: async () => ({
+          docs: name === 'user_cv_profiles'
+            ? [...records.keys()].map(id => ({ id, ref: profileRef(id) }))
+            : [],
+        }),
+      }),
+    }),
+    runTransaction: async (run: (tx: any) => Promise<unknown>) => run({
+      get: (ref: ReturnType<typeof profileRef>) => ref.get(),
+      update: (ref: ReturnType<typeof profileRef>, changes: Record<string, unknown>) => {
+        records.set(ref.id, { ...records.get(ref.id), ...changes });
+        versions.set(ref.id, ++version);
+      },
+    }),
+  };
+}
+
+it('queues all 53 profiles without running matching and deduplicates the same and older passes', async () => {
+  const records = new Map(Array.from({ length: 53 }, (_, index) => {
+    const id = `test-owner-${index}`;
+    return [id, { ...profileRecord, userId: id }];
+  }));
+  const db = proposalRefreshStore(records);
+  await expect(queueCandidateApplicationProposals({ db, scheduledAt: nowMs })).resolves.toEqual({ queued: 53, failed: 0 });
+  await expect(queueCandidateApplicationProposals({ db, scheduledAt: nowMs })).resolves.toEqual({ queued: 0, failed: 0 });
+  await expect(queueCandidateApplicationProposals({ db, scheduledAt: nowMs - 1 })).resolves.toEqual({ queued: 0, failed: 0 });
+  for (const record of records.values()) {
+    expect(record).toMatchObject({ proposalRefresh: { attempts: 0, scheduledAt: nowMs, status: 'pending' } });
+    expect(record).not.toHaveProperty('currentApplicationProposal');
+  }
+});
+
+it('processes a queued profile, keeps the proposal ID across passes and skips disabled email', async () => {
+  const records = new Map<string, Record<string, any>>([[userId, profileRecord]]);
+  const db = proposalRefreshStore(records);
+  const deliver = vi.fn();
+  const fetchIndex = vi.fn(async () => [listing('verified')]);
+  const select = vi.fn(async () => ({ jobId: 'verified', jobUrl: listing('verified').url }));
+  const execute = (scheduledAt: number) => runCandidateApplicationProposal({
+    db, userId, scheduledAt, select, fetchIndex, deliver,
+  });
+  await queueCandidateApplicationProposals({ db, scheduledAt: nowMs });
+  await expect(execute(nowMs)).resolves.toEqual({ status: 'done', proposed: true, emailed: false });
+  const proposalId = records.get(userId)?.currentApplicationProposal.proposalId;
+  await expect(execute(nowMs)).resolves.toMatchObject({ status: 'stale' });
+  expect(select).toHaveBeenCalledOnce();
+  await queueCandidateApplicationProposals({ db, scheduledAt: nowMs + 1 });
+  await expect(execute(nowMs + 1)).resolves.toMatchObject({ status: 'done' });
+  expect(records.get(userId)?.currentApplicationProposal.proposalId).toBe(proposalId);
+  expect(deliver).not.toHaveBeenCalled();
+});
+
+it('bounds retries when a profile fails while another profile completes independently', async () => {
+  const other = 'other-test-owner';
+  const records = new Map([[userId, profileRecord], [other, { ...profileRecord, userId: other }]]);
+  const db = proposalRefreshStore(records);
+  const select = vi.fn(async input => {
+    if (input.userId === userId) throw new Error('provider_unavailable');
+    return null;
+  });
+  const execute = (owner: string) => runCandidateApplicationProposal({
+    db, userId: owner, scheduledAt: nowMs, select, fetchIndex: async () => [],
+  });
+  await queueCandidateApplicationProposals({ db, scheduledAt: nowMs });
+  await expect(execute(userId)).rejects.toThrow('provider_unavailable');
+  await expect(execute(other)).resolves.toEqual({ status: 'done', proposed: false, emailed: false });
+  await expect(execute(userId)).rejects.toThrow('provider_unavailable');
+  await expect(execute(userId)).resolves.toMatchObject({ status: 'failed' });
+  await expect(execute(userId)).resolves.toMatchObject({ status: 'stale' });
+  expect(records.get(userId)).toMatchObject({ proposalRefresh: { attempts: 3, status: 'failed' } });
+});
+
+it('discards a result when a newer pass supersedes the request during matching', async () => {
+  const records = new Map([[userId, profileRecord]]);
+  const db = proposalRefreshStore(records);
+  await queueCandidateApplicationProposals({ db, scheduledAt: nowMs });
+  const deliver = vi.fn();
+  await expect(runCandidateApplicationProposal({
+    db, userId, scheduledAt: nowMs, fetchIndex: async () => [], deliver,
+    select: async () => {
+      await queueCandidateApplicationProposals({ db, scheduledAt: nowMs + 1 });
+      return { jobId: 'stale', jobUrl: listing('stale').url };
+    },
+  })).resolves.toMatchObject({ status: 'stale' });
+  expect(records.get(userId)).not.toHaveProperty('currentApplicationProposal');
+  expect(deliver).not.toHaveBeenCalled();
 });

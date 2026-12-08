@@ -115,7 +115,8 @@ import {
   expireApplicationConciergeServices,
 } from './src/applicationConciergeCore.js';
 import { sendCandidateProposalEmail, setCandidateProposalEmail, unsubscribeCandidateProposalEmail } from './src/candidateProposalEmail.js';
-import { declineCandidateApplicationProposal, refreshCandidateApplicationProposals } from './src/candidateApplicationProposals.js';
+import { CANDIDATE_PROPOSAL_WORKER_SECONDS, declineCandidateApplicationProposal, queueCandidateApplicationProposals,
+  runCandidateApplicationProposal } from './src/candidateApplicationProposals.js';
 import { CANDIDATE_PROPOSAL_SCHEDULE, CANDIDATE_PROPOSAL_TIME_ZONE } from './src/candidateProposalDeliveryWindow.js';
 import { importVerifiedProfileAnswers, updateConfirmedProfileAnswer } from './src/assistedApplicationAnswerEvidence.js';
 import { authorizeProfileApplicationImport, backfillAuthorizedApplicationCv, deleteCandidateApplicationProfile, deleteImportedProfileCv, downloadImportedProfileCv, hasProfileImportAuthorization, PROFILE_APPLICATION_IMPORT_VERSION, saveCandidateProfileFile } from './src/candidateProfileApplicationImport.js';
@@ -3624,20 +3625,33 @@ export const candidateProposalUnsubscribe = onRequest(
 
 export const refreshCandidateProposals = onSchedule(
   { region: 'europe-west6', schedule: CANDIDATE_PROPOSAL_SCHEDULE, timeZone: CANDIDATE_PROPOSAL_TIME_ZONE,
-    memory: '512MiB', timeoutSeconds: 540 },
+    memory: '512MiB', timeoutSeconds: 540, retryCount: 2 },
   async event => {
     const db = getAdminDb();
     const scheduledAt = Date.parse(event.scheduleTime);
     if (!Number.isFinite(scheduledAt)) throw new Error('candidate_proposal_invalid_schedule');
-    const stats = await refreshCandidateApplicationProposals({
-      db,
+    const stats = await queueCandidateApplicationProposals({ db, scheduledAt });
+    console.log('[refreshCandidateProposals]', stats);
+    if (stats.failed) throw new Error('candidate_proposal_refresh_incomplete');
+  },
+);
+
+export const processCandidateProposalRefresh = onDocumentWritten(
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: CANDIDATE_PROPOSAL_WORKER_SECONDS,
+    retry: true, concurrency: 1, maxInstances: 4, document: 'user_cv_profiles/{userId}' },
+  async event => {
+    const scheduledAt = event.data?.after?.data()?.proposalRefresh?.scheduledAt;
+    const previous = event.data?.before?.data()?.proposalRefresh?.scheduledAt;
+    if (!Number.isSafeInteger(scheduledAt) || scheduledAt === previous) return;
+    const db = getAdminDb();
+    const stats = await runCandidateApplicationProposal({
+      db, userId: event.params.userId, scheduledAt,
       deliver: args => sendCandidateProposalEmail({
-        ...args, db, scheduledAt,
+        ...args, db,
         unsubscribeBase: 'https://europe-west6-frontaliere-ticino.cloudfunctions.net/candidateProposalUnsubscribe/',
       }),
     });
-    console.log('[refreshCandidateProposals]', stats);
-    if (stats.failed) throw new Error('candidate_proposal_refresh_incomplete');
+    if (stats.status !== 'stale') console.log('[processCandidateProposalRefresh]', stats);
   },
 );
 
