@@ -124,7 +124,7 @@ jobs:
           fetch-depth: 1
 
       - name: Setup Node for Firebase Admin dispatch dependency
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
