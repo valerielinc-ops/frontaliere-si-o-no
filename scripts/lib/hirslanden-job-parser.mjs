@@ -2,14 +2,13 @@
 /**
  * Hirslanden Klinik (Mediclinic Group CH) job parser — SAP SuccessFactors jobs2web.
  *
- * Hirslanden is the Swiss arm of Mediclinic International. Their global
- * careers portal at careers.mediclinic.com hosts the Hirslanden listings
- * under the `/Hirslanden/` path prefix. The platform is the same SF
- * jobs2web (j2w) overlay used by Heineken Switzerland (`/Switzerland/...`).
+ * Hirslanden is the Swiss arm of Mediclinic International. Its official
+ * careers portal is jobs.hirslanden.ch, backed by SAP SuccessFactors jobs2web.
  *
- * Listing page: https://careers.mediclinic.com/Hirslanden/search?locale=de_DE
- *   - HTML table with rows: Title (link) | Location | Date
- *   - Pagination: ?startrow=N (25 per page)
+ * Listing page: https://jobs.hirslanden.ch/Hirslanden/go/Search-by-Keyword-MCCH-D/9688455/
+ *   - First page contains SuccessFactors job tiles (50 per page).
+ *   - Additional pages are HTML fragments from the category tile-search API;
+ *     its category ID and page size are read from the listing page itself.
  *
  * Detail pages: /Hirslanden/job/{Klinik}-{Title}-{Location}-{PostalCode}/{jobId}/
  *   - Title in <span itemprop="title"> (inside the page <h1>)
@@ -21,10 +20,10 @@
  *     fallback (the duplicate-listings audit critical, #1752).
  *   - Apply link: /talentcommunity/apply/{jobId}/?locale=de_DE
  *
- * Hirslanden operates 17+ private clinics across Switzerland — each job's
- * location is in the table cell. We canton-resolve via inferSwissTargetCanton.
+ * Hirslanden operates 17+ private clinics across Switzerland. We resolve each
+ * listing's structured location via inferSwissTargetCanton.
  *
- * Source: https://careers.mediclinic.com/Hirslanden/search
+ * Source: https://jobs.hirslanden.ch/Hirslanden/go/Search-by-Keyword-MCCH-D/9688455/
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
@@ -44,15 +43,13 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
-const SEARCH_URL = 'https://careers.mediclinic.com/Hirslanden/search';
-const BASE_URL = 'https://careers.mediclinic.com';
-const PUBLIC_CAREER_URL = 'https://careers.mediclinic.com/Hirslanden/?locale=de_DE';
+const SEARCH_URL = 'https://jobs.hirslanden.ch/Hirslanden/go/Search-by-Keyword-MCCH-D/9688455/';
+const BASE_URL = 'https://jobs.hirslanden.ch';
+const PUBLIC_CAREER_URL = 'https://jobs.hirslanden.ch/?locale=de_DE';
 
 export const HIRSLANDEN_KEY = 'hirslanden';
 export const HIRSLANDEN_COMPANY_NAME = 'Hirslanden Klinik';
 export const HIRSLANDEN_COMPANY_DOMAIN = 'hirslanden.ch';
-
-const PAGE_SIZE = 25; // SuccessFactors / j2w default
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -148,13 +145,10 @@ function normalizeSuccessFactorsDatePosted(raw = '') {
 /**
  * Parse the SuccessFactors / j2w search-results page.
  *
- * Hirslanden's careers.mediclinic.com instance has migrated from the legacy
- * `<tr>/<td>` table layout to the newer div-based "tile" layout where each
- * listing is an `<a class="jobTitle-link" href="/Hirslanden/job/.../{jobId}/">`
- * with the location in a sibling `section-customfield5-value` block. We parse
- * the table layout first (older j2w skins still emit it) and, when no table
- * rows yield a job, fall back to the tile layout so a SF skin swap does not
- * silently zero the crawler.
+ * Hirslanden's current jobs.hirslanden.ch portal emits div-based tiles where
+ * each listing is an `<a class="jobTitle-link" href="/Hirslanden/job/.../{jobId}/">`
+ * and its location is in a sibling `customfield5-value` block. Keep the table
+ * parser for older SuccessFactors skins, then fall back to the current tiles.
  *
  * Returns array of { title, url, location, postedDate, jobId }.
  */
@@ -224,7 +218,7 @@ function parseSearchResultsTable(html) {
 }
 
 /**
- * Newer div-based "tile" layout (current careers.mediclinic.com skin):
+ * Div-based "tile" layout (current jobs.hirslanden.ch SuccessFactors skin):
  *   <a class="jobTitle-link" ... href="/Hirslanden/job/{slug}/{jobId}/"> Title </a>
  *   ... <div id="job-{jobId}-...-customfield5-value"> Ort </div>
  * Each job repeats across desktop/tablet/mobile tile variants, so dedup by
@@ -277,12 +271,42 @@ function parseSearchResultsTiles(html) {
 }
 
 /**
- * Extract total results count: "Ergebnisse 1 – N von N" / "Results 1 – N of N".
+ * Extract the total result count from either the SuccessFactors bootstrap data
+ * or its visible German/English result label. `null` means the page did not
+ * provide a count; zero is a valid explicit count.
  */
+function parseTotalResults(html) {
+  if (!html) return null;
+  const bootstrap = html.match(/\bjobRecordsFound\s*:\s*parseInt\(\s*["'](\d+)["']/i);
+  if (bootstrap) return Number(bootstrap[1]);
+
+  const legacy = html.match(/(?:Ergebnisse|Results)\s+\d+\s*[–-]\s*\d+\s+(?:von|of)\s+(\d+)/i);
+  if (legacy) return Number(legacy[1]);
+
+  const current = html.match(/(?:Es werden|Showing)\s+\d+\s+(?:bis|to)\s+\d+\s+(?:von|of)\s+(\d+)\s+(?:Stellen|Jobs)\b/i);
+  return current ? Number(current[1]) : null;
+}
+
 export function extractTotalResults(html) {
-  if (!html) return 0;
-  const m = html.match(/(?:Ergebnisse|Results)\s+\d+\s*[–-]\s*\d+\s+(?:von|of)\s+(\d+)/i);
-  return m ? parseInt(m[1], 10) : 0;
+  return parseTotalResults(html) ?? 0;
+}
+
+/**
+ * Read the tile API contract rendered by the official careers page. Accept
+ * only the category endpoint shape used by this employer, so markup or links
+ * from a generic page cannot become a pagination source.
+ */
+function extractSearchPageMetadata(html) {
+  if (!html || typeof html !== 'string') return null;
+  const endpoint = html.match(/\bapiEndpoint\s*:\s*["'](tile-search-results\/category\/\d+)["']/i)?.[1];
+  const query = html.match(/\bsearchQuery\s*:\s*["']([^"']*)["']/i);
+  const pageSize = html.match(/\bjobRecordsPerPage\s*:\s*parseInt\(\s*["'](\d+)["']/i);
+  const total = parseTotalResults(html);
+  if (!endpoint || !query || !pageSize || total === null) return null;
+
+  const parsedPageSize = Number(pageSize[1]);
+  if (!Number.isSafeInteger(parsedPageSize) || parsedPageSize < 1) return null;
+  return { endpoint, query: query[1], pageSize: parsedPageSize, total };
 }
 
 /* ── Detail page parser ──────────────────────────────────── */
@@ -600,39 +624,79 @@ export async function fetchAllHirslandenJobs() {
   console.log(`🏥 Fetching ${HIRSLANDEN_COMPANY_NAME} jobs`);
   console.log(`   Source: ${SEARCH_URL} (SuccessFactors jobs2web)\n`);
 
-  // Step 1 — listing pages
-  const allListings = [];
-  let startrow = 0;
-  while (true) {
-    const url = `${SEARCH_URL}?keywords=&location=&locale=de_DE&startrow=${startrow}`;
-    console.log(`  📄 Fetching search page at startrow=${startrow}...`);
-    let html;
-    try {
-      html = await fetchPage(url, timeoutMs, userAgent);
-    } catch (err) {
-      if (startrow === 0) {
-        throw new Error(`Failed to fetch search page: ${err?.message || err}`);
-      }
-      console.warn(`  ⚠️ Pagination fetch failed at startrow=${startrow}, stopping.`);
-      break;
-    }
-    const listings = parseSearchResults(html);
-    if (listings.length === 0) break;
-    allListings.push(...listings);
-
-    const total = extractTotalResults(html);
-    if (total > 0 && allListings.length >= total) break;
-    if (listings.length < PAGE_SIZE) break;
-
-    startrow += PAGE_SIZE;
-    await new Promise((r) => setTimeout(r, 500));
+  // Step 1 — fetch the server-rendered first page, then follow the category
+  // tile endpoint exposed by that page for each remaining result slice.
+  let firstPageHtml;
+  try {
+    firstPageHtml = await fetchPage(SEARCH_URL, timeoutMs, userAgent);
+  } catch (err) {
+    throw new Error(`Failed to fetch search page: ${err?.message || err}`);
   }
 
-  console.log(`  📋 Found ${allListings.length} job listings\n`);
-  if (allListings.length === 0) {
+  const total = parseTotalResults(firstPageHtml);
+  const firstPageListings = parseSearchResults(firstPageHtml);
+  if (total === null) {
+    throw new Error('Hirslanden search page did not expose a result count; refusing to publish an unverified slice.');
+  }
+  if (firstPageListings.length === 0) {
+    if (total > 0) {
+      throw new Error(`Hirslanden search page reports ${total} jobs but none could be parsed.`);
+    }
     console.warn('⚠️ No job listings found.');
     return [];
   }
+  if (total === 0) {
+    throw new Error(`Hirslanden search page contains ${firstPageListings.length} jobs but reports zero results.`);
+  }
+
+  const pagination = extractSearchPageMetadata(firstPageHtml);
+  const expectedFirstPageSize = Math.min(pagination?.pageSize || firstPageListings.length, total);
+  if (firstPageListings.length !== expectedFirstPageSize) {
+    throw new Error(`Hirslanden first page parsed ${firstPageListings.length} of ${expectedFirstPageSize} expected jobs.`);
+  }
+
+  const allListings = [...firstPageListings];
+  const seenJobIds = new Set(firstPageListings.map((listing) => listing.jobId));
+  if (allListings.length < total) {
+    if (!pagination) {
+      throw new Error(`Hirslanden search page reports ${total} jobs but has no valid tile-pagination contract.`);
+    }
+
+    // The SuccessFactors tile endpoint is rooted at the brand, while the
+    // initial category page lives under the brand's `/go` route.
+    const searchContextPath = new URL(SEARCH_URL).pathname.split('/').slice(0, 2).join('/');
+    for (let startrow = pagination.pageSize; startrow < total; startrow += pagination.pageSize) {
+      const url = new URL(`${searchContextPath}/${pagination.endpoint}/`, BASE_URL);
+      url.searchParams.set('q', pagination.query);
+      url.searchParams.set('startrow', String(startrow));
+      console.log(`  📄 Fetching search page at startrow=${startrow}...`);
+
+      let html;
+      try {
+        html = await fetchPage(url.toString(), timeoutMs, userAgent);
+      } catch (err) {
+        throw new Error(`Failed to fetch Hirslanden search results at startrow=${startrow}: ${err?.message || err}`);
+      }
+
+      const listings = parseSearchResults(html);
+      const expectedPageSize = Math.min(pagination.pageSize, total - startrow);
+      if (listings.length !== expectedPageSize) {
+        throw new Error(`Hirslanden page at startrow=${startrow} parsed ${listings.length} of ${expectedPageSize} expected jobs.`);
+      }
+      if (listings.some((listing) => seenJobIds.has(listing.jobId))) {
+        throw new Error(`Hirslanden page at startrow=${startrow} repeated a job from an earlier page.`);
+      }
+      for (const listing of listings) seenJobIds.add(listing.jobId);
+      allListings.push(...listings);
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+
+  if (allListings.length !== total) {
+    throw new Error(`Hirslanden pagination returned ${allListings.length} of ${total} reported jobs.`);
+  }
+
+  console.log(`  📋 Found ${allListings.length} job listings\n`);
 
   // Step 2 — detail pages
   const jobs = [];

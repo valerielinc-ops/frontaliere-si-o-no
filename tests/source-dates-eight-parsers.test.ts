@@ -99,9 +99,9 @@ describe('remaining employer producer publication contracts', () => {
   });
   it.each(cases)('Hirslanden builder validates listing publication %j without today fallback', async (raw) => {
     const crawl = realFunction('hirslanden', 'fetchAllHirslandenJobs', {
-      ...hirslanden, process: { env: {} }, SEARCH_URL: 'https://careers.mediclinic.com/Hirslanden/search', PAGE_SIZE: 25,
-      fetchPage: async () => '', parseSearchResults: () => [{ title: 'Nurse', url: 'https://careers.mediclinic.com/Hirslanden/job/nurse/123/', location: 'Zurich', postedDate: raw }],
-      extractTotalResults: () => 1, parseDetailPage: () => ({ title: 'Nurse', description, location: 'Zurich' }),
+      ...hirslanden, process: { env: {} }, SEARCH_URL: 'https://jobs.hirslanden.ch/Hirslanden/go/Search-by-Keyword-MCCH-D/9688455/',
+      fetchPage: async () => '', parseSearchResults: () => [{ title: 'Nurse', jobId: '123', url: 'https://jobs.hirslanden.ch/Hirslanden/job/nurse/123/', location: 'Zurich', postedDate: raw }],
+      parseTotalResults: () => 1, extractSearchPageMetadata: () => null, parseDetailPage: () => ({ title: 'Nurse', description, location: 'Zurich' }),
       normalizeSpace: (v: string) => v, resolveHirslandenLocation: () => 'Zurich', inferSwissTargetCanton: () => 'ZH',
       detectExperienceLevel: () => 'mid', hqPostalCodeForLocality: () => '8001', meetsSourceBodyFloor: () => true, slugify: () => 'nurse', sourceLangOfBody: () => 'en',
       dropSameSourceReference: (jobs: unknown[]) => ({ jobs, dropped: [] }), hirslandenReferenceNumber: () => '',
