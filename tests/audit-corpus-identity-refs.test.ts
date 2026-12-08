@@ -57,6 +57,45 @@ describe('audit-corpus-identity-refs: classification', () => {
     expect(elsewhere.runtime).toHaveLength(2);
   });
 
+  it('allows only exact corpus history and provenance lines', () => {
+    const tick = String.fromCharCode(96);
+    const escapedTick = `${String.fromCharCode(92)}${tick}`;
+    const noteLine = `  const note = ${tick}🔗 **Debito verso il gemello (drainer, zero-Claude)**: ${escapedTick}ARTICLES_REPO_PAT${escapedTick}${tick};`;
+    const note = auditFile(
+      'scripts/ci/followup-drainer.mjs',
+      `${noteLine}\nconst live = process.env.ARTICLES_REPO_PAT;`,
+    );
+    expect(note.allowlisted).toHaveLength(1);
+    expect(note.runtime).toHaveLength(1);
+
+    const unsafeNotes = [
+      `${noteLine.slice(0, -2)} ${String.fromCharCode(36)}{process.env.ARTICLES_REPO_PAT}${tick};`,
+      `${noteLine.slice(0, -2)} nanakokyobashi-rgb${tick};`,
+      `${noteLine.slice(0, -2)} GITHUB_PAT_NANAKO${tick};`,
+    ];
+    for (const unsafeLine of unsafeNotes) {
+      const unsafeNote = auditFile('scripts/ci/followup-drainer.mjs', unsafeLine);
+      expect(unsafeNote.allowlisted).toEqual([]);
+      expect(unsafeNote.runtime).toHaveLength(1);
+    }
+
+    const manifest = auditFile(
+      'scripts/ci/loop-sync-manifest.json',
+      '  "reason": "provenance GITHUB_PAT_NANAKO",\n  "env": "GITHUB_PAT_NANAKO",\n  "note": "ARTICLES_REPO_PAT",',
+    );
+    expect(manifest.allowlisted).toHaveLength(1);
+    expect(manifest.runtime).toHaveLength(2);
+
+    for (const file of ['scripts/ci/translate-queue-recovery.mjs', 'scripts/lib/corpus-repository.mjs']) {
+      const owner = auditFile(
+        file,
+        "export const HISTORICAL_CORPUS_OWNERS = Object.freeze(['nanakokyobashi-rgb']);\nconst live = 'nanakokyobashi-rgb';",
+      );
+      expect(owner.allowlisted).toHaveLength(1);
+      expect(owner.runtime).toHaveLength(1);
+    }
+  });
+
   it('skips corpus content and node_modules, and reports a readable summary', () => {
     const report = auditFiles([
       { path: `${SKIPPED_PREFIXES.find((prefix) => prefix.endsWith('/content/'))}blog/x.ts`, content: OLD },
