@@ -397,7 +397,7 @@ function renderHeroExchangeRate({ rate, previousRate, locale, recipientName }) {
   const sign = isDown ? '-' : isUp ? '+' : '';
 
   const conversionAmount = 5_000;
-  const conversionDifference = Math.abs(diff * conversionAmount);
+  const conversionDifference = Math.abs(rate * conversionAmount - previousRate * conversionAmount);
   const [more, less] = nlT(locale, 'conversionImpactDirection');
   const impactHtml = nlT(locale, 'conversionImpact')
     .replace('{chf}', `<strong style="color:${BRAND_ORANGE};font-size:15px;">CHF ${conversionAmount.toLocaleString('de-CH')}</strong>`)

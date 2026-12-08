@@ -52,9 +52,10 @@ describe('newsletter template v2', () => {
     expect(weeklyFact).toBeDefined();
     expect(weeklyFact?.text).toContain('2024');
 
-    for (const [rate, previousRate, direction] of [
-      [1.0791, 1.09231, down],
-      [1.09231, 1.0791, up],
+    for (const [rate, previousRate, direction, euros] of [
+      [1.0791, 1.09231, down, 66],
+      [1.09231, 1.0791, up, 66],
+      [0.9420, 0.9385, up, 18],
     ] as const) {
       const html = buildNewsletter({
         aiBriefing: '<p>Test</p>',
@@ -66,7 +67,7 @@ describe('newsletter template v2', () => {
       });
 
       expect(html).toContain("CHF 5'000</strong>");
-      expect(html).toContain(`€66</strong> ${direction}`);
+      expect(html).toContain(`€${euros}</strong> ${direction}`);
       expect(html).toContain(weeklyFact?.text);
       expect(html).not.toMatch(/€(?:3[., ]?435|793)<\/strong>/);
     }
