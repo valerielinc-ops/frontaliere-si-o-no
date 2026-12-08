@@ -11935,20 +11935,23 @@
     "slugByLocale": {
       "it": "qa-manager-assembly-packaging-ocular-befristet-per-2-jahre-roche-kaiseraugst",
       "en": "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch",
-      "de": "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch",
+      "de": "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch-323b605e",
       "fr": "qa-manager-assemblage-emballage-et-oculaire-temporaire-pendant-2-ans-roche-kaiseraugst"
     },
     "sector": "Farmaceutico",
     "expiredAt": "2026-09-27T05:15:28.471Z",
-    "previousSlugs": [
-      "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch"
+        "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch-323b605e"
       ],
       "fr": [
         "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch"
+      ],
+      "en": [
+        "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch"
+      ],
+      "de": [
+        "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch-323b605e"
       ]
     },
     "salaryMin": 85500,
@@ -11960,10 +11963,13 @@
     "canton": "AG",
     "previousSlugCantonByLocale": {
       "it": {
-        "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch": "AG"
+        "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch-323b605e": "AG"
       },
       "fr": {
         "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch": "AG"
+      },
+      "de": {
+        "qa-manager-assembly-packaging-ocular-befristet-fur-2-jahre-roche-ch-323b605e": "AG"
       }
     }
   },
@@ -71514,29 +71520,31 @@
     },
     "slugByLocale": {
       "it": "senior-software-ingegnere-roche-sant-cugat-del-valles",
-      "en": "senior-software-engineer-roche-ch",
+      "en": "senior-software-engineer-roche-ch-ecba825d",
       "de": "senior-software-ingenieur-roche-sant-cugat-del-valles",
       "fr": "senior-software-ingenieur-roche-sant-cugat-del-valles"
     },
     "sector": "Farmaceutico",
     "expiredAt": "2026-09-22T00:10:17.815Z",
     "previousSlugs": [
-      "senior-software-engineer-roche-ch",
       "senior-software-sviluppatore-c-roche-sant-cugat-del-valles",
       "senior-software-developer-c-roche-ch",
       "senior-software-entwickler-c-roche-sant-cugat-del-valles",
-      "senior-software-developpeur-c-roche-sant-cugat-del-valles"
+      "senior-software-developpeur-c-roche-sant-cugat-del-valles",
+      "senior-software-engineer-roche-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "senior-software-engineer-roche-ch",
+        "senior-software-engineer-roche-ch-ecba825d",
         "senior-software-sviluppatore-c-roche-sant-cugat-del-valles",
         "senior-software-developer-c-roche-ch",
         "senior-software-entwickler-c-roche-sant-cugat-del-valles",
-        "senior-software-developpeur-c-roche-sant-cugat-del-valles"
+        "senior-software-developpeur-c-roche-sant-cugat-del-valles",
+        "senior-software-engineer-roche-ch"
       ],
       "en": [
-        "senior-software-developer-c-roche-ch"
+        "senior-software-developer-c-roche-ch",
+        "senior-software-engineer-roche-ch-ecba825d"
       ],
       "de": [
         "senior-software-engineer-roche-ch",
@@ -71556,14 +71564,15 @@
     "canton": "BS",
     "previousSlugCantonByLocale": {
       "it": {
-        "senior-software-engineer-roche-ch": "BS",
         "senior-software-sviluppatore-c-roche-sant-cugat-del-valles": "BS",
         "senior-software-developer-c-roche-ch": "BS",
         "senior-software-entwickler-c-roche-sant-cugat-del-valles": "BS",
-        "senior-software-developpeur-c-roche-sant-cugat-del-valles": "BS"
+        "senior-software-developpeur-c-roche-sant-cugat-del-valles": "BS",
+        "senior-software-engineer-roche-ch-ecba825d": "BS"
       },
       "en": {
-        "senior-software-developer-c-roche-ch": "BS"
+        "senior-software-developer-c-roche-ch": "BS",
+        "senior-software-engineer-roche-ch-ecba825d": "BS"
       },
       "de": {
         "senior-software-engineer-roche-ch": "BS",

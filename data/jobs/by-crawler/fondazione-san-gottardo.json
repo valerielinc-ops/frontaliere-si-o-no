@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondazione-san-gottardo",
-  "assembledAt": "2026-12-07T21:20:57.361Z",
-  "runId": "47918323426",
+  "assembledAt": "2026-12-08T21:14:51.855Z",
+  "runId": "48160638464",
   "jobs": [
     {
       "id": "fondazione-san-gottardo-6e4d95b45fbc",
@@ -39,7 +39,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/106-03-12-2026-concorso-cuoco-a-souschef",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-07T21:19:56.340Z",
+      "crawledAt": "2026-12-08T21:13:56.280Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -86,7 +86,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:19:56.340Z",
+      "validThrough": "2027-03-04T21:13:56.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://www.fsangottardo.ch/lavoro",
       "source": "Fondazione San Gottardo Dedicated Parser (Internship Opportunity)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-07T21:19:53.255Z",
+      "crawledAt": "2026-12-08T21:13:52.761Z",
       "category": "Altro",
       "contract": "internship",
       "employmentType": "INTERN",
@@ -181,7 +181,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-06T21:19:53.255Z",
+      "validThrough": "2027-01-07T21:13:52.761Z",
       "validThroughSource": "last-observed-window"
     }
   ]
