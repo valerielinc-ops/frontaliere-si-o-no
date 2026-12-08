@@ -48,9 +48,12 @@ import { KNOWN_CANTON_CODES } from '../job-location-display.mjs';
 import { truncateSlugAtWordBoundary } from '../slug-truncate.mjs';
 import { withSingleFlightLockAsync } from '../single-flight-lock.mjs';
 import { fetchSourceViaRelay } from '../source-relay-fetch.mjs';
+import { WORKDAY_COOLDOWN_ABORT_KIND } from '../crawler-fetch-outcome.mjs';
 import {
   WORKDAY_COOLDOWN_CAP_MS,
   checkWorkdayCooldown,
+  noteWorkdayCooldownSkipped,
+  workdayCooldownDeadlineMs,
   noteWorkdayRateLimited,
   noteWorkdayRequestSucceeded,
 } from '../workday-rate-limit-cooldown.mjs';
@@ -134,8 +137,11 @@ export class WorkdayRateLimitCooldownError extends WorkdayRateLimitError {
    * @param {{ tenant: string, consecutiveRuns: number, nextAttemptAfter: string }} cooldown
    */
   constructor(url, cooldown) {
-    super(url, { consecutiveFailures: cooldown.consecutiveRuns, retryAfterMs: 0, circuitOpen: true, retryExhausted: true });
+    super(url, { consecutiveFailures: cooldown.consecutiveRuns, retryAfterMs: 0, circuitOpen: false });
     this.name = 'WorkdayRateLimitCooldownError';
+    this.code = WORKDAY_COOLDOWN_ABORT_KIND;
+    this.status = null;
+    this.statusCode = null;
     this.message = `Workday tenant ${cooldown.tenant} is in rate-limit cooldown until ${cooldown.nextAttemptAfter} (${cooldown.consecutiveRuns} consecutive rate-limited run(s)); no request sent for ${url}`;
     this.cooldown = cooldown;
   }
@@ -766,7 +772,7 @@ export function resetWorkdayImplicitRateLimitStateForTests() {
  *
  * @param {string} apiBase
  * @param {{ browserFallback?: Function|null, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number, rateLimitState?: object, egressStateDir?: string|null, egressMinDelayMs?: number }} [options]
- * @param {{ browserFallback?: Function|null, publicUrl?: string, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number, rateLimitState?: object, relayFallback?: Function|null, listingRelayBudget?: number, detailRelayBudget?: number, relayBackoffMs?: number, relayWallBudgetMs?: number, relayNow?: () => number, relaySleep?: (ms: number) => Promise<void> }} [options]
+ * @param {{ browserFallback?: Function|null, publicUrl?: string, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number, rateLimitState?: object, relayFallback?: Function|null, listingRelayBudget?: number, detailRelayBudget?: number, relayBackoffMs?: number, relayWallBudgetMs?: number, relayNow?: () => number, relaySleep?: (ms: number) => Promise<void>, cooldownNow?: () => number, cooldownSleep?: (ms: number) => Promise<void> }} [options]
  *   Source-relay fallback (different egress, #19723-compatible): after the direct 429 circuit opens, requests go
  *   through `relayFallback({ url, method, body, timeoutMs })` (default: the jobs source relay when
  *   JOBS_SOURCE_RELAY_URL is set; `null` disables it), sequential per tenant, within per-tenant/per-process budgets
@@ -792,9 +798,11 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
   const detailRelayBudget = sanitizeRelayBudget('detailRelayBudget', options.detailRelayBudget, DEFAULT_DETAIL_RELAY_BUDGET);
   const relayBackoffMs = sanitizeRelayDuration('relayBackoffMs', options.relayBackoffMs, DEFAULT_RELAY_BACKOFF_MS, MAX_RELAY_BACKOFF_MS);
   const relayWallBudgetMs = sanitizeRelayDuration('relayWallBudgetMs', options.relayWallBudgetMs, DEFAULT_RELAY_WALL_BUDGET_MS, MAX_RELAY_WALL_BUDGET_MS);
-  // Injectable clock and sleep for the relay budget and backoff (tests).
+  // Injectable clocks and timers for relay backoff and cross-run cooldown.
   const relayNow = typeof options.relayNow === 'function' ? options.relayNow : Date.now;
   const cooldownNow = typeof options.cooldownNow === 'function' ? options.cooldownNow : Date.now;
+  const cooldownSleep = options.cooldownSleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
+  const cooldownWaitBudgetMs = Math.min(retryAfterCapMs, MAX_RETRY_AFTER_MS);
   const relaySleep = typeof options.relaySleep === 'function'
     ? options.relaySleep
     : (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -886,14 +894,6 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
 
   const request = (url, requestOptions = {}) => {
     if (closed) return Promise.reject(new Error('Workday request context is already closed'));
-
-    // Cross-run cooldown (#20279): a tenant that closed previous runs in 429 is
-    // not contacted again before its `nextAttemptAfter`.
-    const cooldown = checkWorkdayCooldown(tenantKey(apiBase), cooldownNow());
-    if (cooldown) {
-      console.warn(`⚠️ Workday ${tenantKey(apiBase)} skipped: rate-limit cooldown until ${cooldown.nextAttemptAfter}`);
-      return Promise.reject(new WorkdayRateLimitCooldownError(url, cooldown));
-    }
 
     // The direct stack is rate limited for this tenant (circuit open), so the
     // rest of the crawl is lost with it. The relay leaves from another egress
@@ -996,6 +996,24 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
     };
 
     const run = async () => {
+      // The fleet recurs daily. A launch seconds before the 24-hour deadline
+      // can otherwise skip a full day. Use the existing request wait budget,
+      // then recheck the deadline before any direct or relay request.
+      const tenant = tenantKey(apiBase);
+      const nowMs = cooldownNow();
+      let cooldown = checkWorkdayCooldown(tenant, nowMs);
+      if (cooldown) {
+        const waitMs = workdayCooldownDeadlineMs(cooldown) - nowMs;
+        if (waitMs <= cooldownWaitBudgetMs) {
+          await cooldownSleep(waitMs);
+          cooldown = checkWorkdayCooldown(tenant, cooldownNow());
+        }
+        if (cooldown) {
+          noteWorkdayCooldownSkipped(tenant);
+          throw new WorkdayRateLimitCooldownError(url, cooldown);
+        }
+      }
+
       // The relay already answered while the direct circuit is open: do not
       // send more direct requests that are known to be 429.
       if (relayFallback && !ledger.halted
@@ -1105,6 +1123,7 @@ export async function fetchWorkdayJsonWithRetry(apiBase, url, options = {}) {
     relayNow,
     relaySleep,
     cooldownNow,
+    cooldownSleep,
     ...requestOptions
   } = options;
   const requestContext = createWorkdayRequestContext(apiBase, {
@@ -1123,6 +1142,7 @@ export async function fetchWorkdayJsonWithRetry(apiBase, url, options = {}) {
     relayNow,
     relaySleep,
     cooldownNow,
+    cooldownSleep,
     rateLimitState: implicitRateLimitState(apiBase),
   });
 

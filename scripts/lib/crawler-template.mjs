@@ -150,6 +150,8 @@ import {
 } from '../jobs-url-helper.mjs';
 import {
   CRAWLER_ABORT_KINDS,
+  WORKDAY_COOLDOWN_ABORT_KIND,
+  isWorkdayCooldownError,
   CRAWLER_FETCH_OUTCOMES,
   fetchOutcomeAllowsStampedEmpty,
   isSuccessfulFilteredEmptyOutcome,
@@ -596,6 +598,11 @@ export function warnIfListingAtCap({ label, count, cap, total }) {
 }
 
 export function exitCrawlerOnError(err, label = 'crawler') {
+  if (isWorkdayCooldownError(err)) {
+    markCrawlerSummaryAbortKind(WORKDAY_COOLDOWN_ABORT_KIND);
+    console.log(`\n⚠️ ${label}: ${err.message}. Keeping existing jobs.`);
+    process.exit(0);
+  }
   if (isConnectionLevelFetchError(err)) {
     markCrawlerSummaryAbortKind('connection-level-fetch');
     console.log(
@@ -1075,6 +1082,10 @@ export async function runStandardCrawlerPipeline(config) {
     const fetchResult = await fetchJobs({ existingJobs: companyExisting });
     ({ jobs: parsedJobs, metadata: fetchMetadata } = normalizeCrawlerFetchResult(fetchResult));
   } catch (err) {
+    if (isWorkdayCooldownError(err)) {
+      console.log(`\n⚠️ ${companyLabel}: ${err.message}. Keeping existing jobs.`);
+      return finishWithoutPublish({ kind: WORKDAY_COOLDOWN_ABORT_KIND });
+    }
     counts.fetchReceipt = normalizeCrawlerFetchReceipt(err?.specFetchReceipt);
     // Connection-level fetch failure = the runner's datacenter egress could not
     // reach an otherwise-healthy source (transient IP-reputation / egress block,

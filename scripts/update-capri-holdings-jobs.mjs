@@ -67,6 +67,7 @@ import { meetsSourceBodyFloor } from './lib/source-body-floor.mjs';
 import { keepStoredSourceBodies } from './lib/stored-source-body.mjs';
 import { rewritePreparedStoredJobs } from './lib/stored-jobs-soft-exit.mjs';
 import { isRetryBudgetExhausted } from './lib/transient-fetch.mjs';
+import { WORKDAY_COOLDOWN_ABORT_KIND, isWorkdayCooldownError } from './lib/crawler-fetch-outcome.mjs';
 // Brand sites and endpoints live in one place: the parser module documents
 // why a site is (no longer) queried.
 import { WORKDAY_SITES, WORKDAY_API_BASE, WORKDAY_PUBLIC_BASE } from './lib/capri-holdings-job-parser.mjs';
@@ -924,9 +925,10 @@ async function rewriteStoredJobsWithoutThinSource(storedJobs) {
  * Preserve the response/no-response distinction in Capri's custom-main exit.
  *
  * @param {unknown} error
- * @returns {'retryable-http-response'|'connection-level-fetch'|null}
+ * @returns {'retryable-http-response'|'connection-level-fetch'|'workday-rate-limit-cooldown'|null}
  */
 export function classifyCapriFetchAbortKind(error) {
+  if (isWorkdayCooldownError(error)) return WORKDAY_COOLDOWN_ABORT_KIND;
   if (error instanceof WorkdayRateLimitError || isRetryBudgetExhausted(error)) {
     return 'retryable-http-response';
   }
@@ -952,7 +954,8 @@ async function main() {
     discoveredJobs = await fetchCapriHoldingsJobs();
   } catch (err) {
     const abortKind = classifyCapriFetchAbortKind(err);
-    if (!abortKind) throw err;
+    // Send the deliberate pre-request exit to the shared summary/log boundary.
+    if (!abortKind || abortKind === WORKDAY_COOLDOWN_ABORT_KIND) throw err;
     const retryBudgetExhausted = abortKind === 'retryable-http-response';
     markCrawlerSummaryAbortKind(abortKind);
     console.log(

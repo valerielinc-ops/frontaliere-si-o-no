@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { isRetryBudgetExhausted } from '../scripts/lib/transient-fetch.mjs';
 
 vi.mock('../scripts/lib/stealth-browser.mjs', () => ({
   chromeUserAgent: () => 'Mozilla/5.0 Chrome/140.0.0.0',
@@ -19,6 +20,7 @@ import {
 import {
   WORKDAY_COOLDOWN_CAP_MS,
   hydrateWorkdayCooldown,
+  nextWorkdayCooldownRecord,
   resetWorkdayCooldownRegistryForTests,
   workdayCooldownDelayMs,
   workdayCooldownSummaryField,
@@ -44,7 +46,12 @@ async function runOnce(previous: Record, nowMs: number, fetchImpl: () => Promise
   resetWorkdayCooldownRegistryForTests();
   resetWorkdayImplicitRateLimitStateForTests();
   hydrateWorkdayCooldown(previous, nowMs);
-  const fetchMock = vi.fn(fetchImpl);
+  const attemptsAt: number[] = [];
+  const fetchMock = vi.fn(() => {
+    attemptsAt.push(nowMs);
+    return fetchImpl();
+  });
+  const cooldownSleep = vi.fn(async (ms: number) => { nowMs += ms; });
   vi.stubGlobal('fetch', fetchMock);
   const relayFallback = vi.fn().mockResolvedValue({ status: 429, text: '', upstream: true });
   const context = createWorkdayRequestContext(API_BASE, {
@@ -55,6 +62,7 @@ async function runOnce(previous: Record, nowMs: number, fetchImpl: () => Promise
     relayBackoffMs: 0,
     relaySleep: async () => {},
     cooldownNow: () => nowMs,
+    cooldownSleep,
   } as never);
   let error: unknown = null;
   let data: unknown = null;
@@ -68,6 +76,8 @@ async function runOnce(previous: Record, nowMs: number, fetchImpl: () => Promise
   return {
     error,
     data,
+    attemptsAt,
+    cooldownSleeps: cooldownSleep.mock.calls.flat(),
     requests: fetchMock.mock.calls.length + relayFallback.mock.calls.length,
     field: workdayCooldownSummaryField(nowMs),
   };
@@ -117,14 +127,45 @@ describe('Workday cross-run cooldown (#20279)', () => {
 
     expect(second.requests).toBe(0);
     expect(second.error).toBeInstanceOf(WorkdayRateLimitCooldownError);
-    // Same typed family: every crawler boundary already soft-exits on it with
-    // the previous slice live (exhausted_retry / retryable-http-response).
     expect(second.error).toBeInstanceOf(WorkdayRateLimitError);
-    expect((second.error as WorkdayRateLimitError).retryExhausted).toBe(true);
+    expect(second.error).toMatchObject({
+      code: 'workday-rate-limit-cooldown',
+      status: null,
+      statusCode: null,
+    });
+    expect(isRetryBudgetExhausted(second.error)).toBe(false);
+    expect(second.cooldownSleeps).toEqual([]);
     expect(second.field).toMatchObject({
       outcome: 'rate-limited-cooldown',
       consecutiveRuns: 1,
       nextAttemptAfter: first.field!.nextAttemptAfter,
+    });
+  });
+
+  it.each([13_000, 74_000])('waits out the final %i ms and starts the request at the 24 h deadline', async (earlyMs) => {
+    const first = nextWorkdayCooldownRecord(null, { tenant: TENANT, nowMs: T0, retryAfterMs: 24 * HOUR });
+    const due = Date.parse(first.nextAttemptAfter);
+    const next = await runOnce(first, due - earlyMs, ok);
+
+    expect(next.cooldownSleeps).toEqual([earlyMs]);
+    expect(next.requests).toBe(1);
+    expect(next.attemptsAt).toEqual([due]);
+    expect(next.error).toBeNull();
+    expect(next.field).toBeNull();
+  });
+
+  it('a real 429 after the wait grows the series once', async () => {
+    const first = nextWorkdayCooldownRecord(null, { tenant: TENANT, nowMs: T0, retryAfterMs: 24 * HOUR });
+    const due = Date.parse(first.nextAttemptAfter);
+    const next = await runOnce(first, due - 13_000, tooMany);
+
+    expect(next.attemptsAt).toEqual([due]);
+    expect(next.error).toBeInstanceOf(WorkdayRateLimitError);
+    expect(next.error).not.toBeInstanceOf(WorkdayRateLimitCooldownError);
+    expect(next.field).toMatchObject({
+      outcome: 'rate-limited',
+      consecutiveRuns: 2,
+      lastRateLimitedAt: new Date(due).toISOString(),
     });
   });
 
@@ -271,16 +312,67 @@ describe('crawler-health with a Workday cooldown (#20279)', () => {
     exitCode: 0,
     workdayRateLimit,
   });
-  const previous = { consecutiveEmptyRuns: 2, lastSuccessfulRunAt: new Date(NOW - 2 * 24 * HOUR).toISOString() };
+  const previous = { consecutiveEmptyRuns: 2, consecutiveEmptyOkRuns: 4, lastSuccessfulRunAt: new Date(NOW - 2 * 24 * HOUR).toISOString() };
 
-  it('classifies the declared cooldown as rate-limited-cooldown, not broken, and keeps the streak', () => {
-    const { status, reason, state } = nextCrawlerState(previous, observation(record()), new Date(NOW).toISOString(), NOW);
+  it.each([
+    { abortKind: 'workday-rate-limit-cooldown', lastFetchOutcome: null },
+    { abortKind: 'retryable-http-response', lastFetchOutcome: 'exhausted_retry' },
+  ])('keeps the streak for a cooldown receipt with abortKind=$abortKind', (fields) => {
+    const current = { ...observation(record()), ...fields };
+    const { status, reason, state } = nextCrawlerState(previous, current, new Date(NOW).toISOString(), NOW);
 
     expect(status).toBe('rate-limited-cooldown');
     expect(reason).toContain('next attempt after');
     expect(reason).toContain(record().nextAttemptAfter);
-    expect(reason).toContain('abortKind=retryable-http-response');
-    expect(state.consecutiveEmptyRuns).toBe(2);
+    expect(reason).toContain('abortKind=workday-rate-limit-cooldown');
+    expect(state).toMatchObject({
+      consecutiveEmptyRuns: 2,
+      consecutiveEmptyOkRuns: 4,
+      _lastObservedFetchOutcome: null,
+      _lastObservedAbortKind: 'workday-rate-limit-cooldown',
+    });
+  });
+
+  it.each(['rate-limited-cooldown', 'rate-limited'])('keeps a new crash visible with a persisted %s record', (outcome) => {
+    const current = {
+      ...observation(record({ outcome })),
+      abortKind: 'crash',
+      lastFetchOutcome: null,
+      exitCode: 1,
+    };
+    const { status, reason, state } = nextCrawlerState(previous, current, new Date(NOW).toISOString(), NOW);
+
+    expect(status).toBe('broken');
+    expect(reason).toContain('abortKind=crash');
+    expect(state).toMatchObject({
+      consecutiveEmptyRuns: 3,
+      consecutiveEmptyOkRuns: 5,
+      _lastObservedAbortKind: 'crash',
+    });
+  });
+
+  it('recognizes an uninstrumented Bracco/Capri guard receipt with no fetch outcome', () => {
+    const legacyObservation = { ...observation(record()) };
+    delete (legacyObservation as { lastFetchOutcome?: string | null }).lastFetchOutcome;
+    const current = legacyObservation;
+    const { status, state } = nextCrawlerState(previous, current, new Date(NOW).toISOString(), NOW);
+
+    expect(status).toBe('rate-limited-cooldown');
+    expect(state).toMatchObject({
+      consecutiveEmptyRuns: 2,
+      consecutiveEmptyOkRuns: 4,
+      _lastObservedFetchOutcome: null,
+      _lastObservedAbortKind: 'workday-rate-limit-cooldown',
+    });
+  });
+
+  it('keeps the recovery window for a current Workday 429', () => {
+    const current = observation(record({ outcome: 'rate-limited' }));
+    const { status, reason, state } = nextCrawlerState(previous, current, new Date(NOW).toISOString(), NOW);
+
+    expect(status).toBe('rate-limited-cooldown');
+    expect(reason).toContain('last run was rate limited');
+    expect(state._lastObservedFetchOutcome).toBe('exhausted_retry');
   });
 
   it('without the record the same run is broken (control)', () => {
@@ -290,8 +382,24 @@ describe('crawler-health with a Workday cooldown (#20279)', () => {
 
   it('stops being lenient once the series is older than the transport floor', () => {
     const old = record({ firstRateLimitedAt: new Date(NOW - 11 * 24 * HOUR).toISOString() });
-    const { status } = nextCrawlerState(previous, observation(old), new Date(NOW).toISOString(), NOW);
+    const { status, reason, state } = nextCrawlerState(previous, observation(old), new Date(NOW).toISOString(), NOW);
     expect(status).toBe('broken');
+    expect(reason).toContain('last run skipped the request');
+    expect(reason).toContain('rate-limit series exceeded the recovery window');
+    expect(state.consecutiveEmptyRuns).toBe(2);
+    expect(state._lastObservedFetchOutcome).toBeNull();
+  });
+
+  it('keeps the HTTP outcome for a real 429 outside the recovery window', () => {
+    const old = record({
+      firstRateLimitedAt: new Date(NOW - 11 * 24 * HOUR).toISOString(),
+      outcome: 'rate-limited',
+    });
+    const stalePrior = { ...previous, lastSuccessfulRunAt: new Date(NOW - 12 * 24 * HOUR).toISOString() };
+    const { status, state } = nextCrawlerState(stalePrior, observation(old), new Date(NOW).toISOString(), NOW);
+    expect(status).toBe('broken');
+    expect(state.consecutiveEmptyRuns).toBe(3);
+    expect(state._lastObservedFetchOutcome).toBe('exhausted_retry');
   });
 
   it('a healthy run with jobs is healthy even if a stale record is present', () => {

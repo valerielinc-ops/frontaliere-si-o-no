@@ -4,7 +4,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { CRAWLER_ABORT_KINDS } from '../scripts/lib/crawler-fetch-outcome.mjs';
+import {
+  CRAWLER_ABORT_KINDS,
+  WORKDAY_COOLDOWN_ABORT_KIND,
+} from '../scripts/lib/crawler-fetch-outcome.mjs';
 
 /**
  * OBSERVER (static) — "Template crawler: uscita senza pubblicazione senza nome,
@@ -159,11 +162,13 @@ describe('standard template: no unnamed exit', () => {
     expect(pipelineStart).toBeGreaterThan(-1);
   });
 
-  it('allows only named transport exits or a parser-proven filtered-empty success', () => {
+  it('allows only named fetch exits or a parser-proven filtered-empty success', () => {
     // The transport bail-outs inside the fetch `catch` predate the single exit
-    // and already name their cause. A filtered-empty run is the one successful
-    // early completion: it must be guarded by a positive discovery count and
-    // write a non-abort receipt. Any other bare return is unnamed.
+    // and already name their cause. A Workday cooldown uses
+    // `finishWithoutPublish` and is checked against the shared vocabulary in
+    // the following test. A filtered-empty run is the one successful early
+    // completion: it must be guarded by a positive discovery count and write a
+    // non-abort receipt. Any other bare return is unnamed.
     const bareReturns = pipeline.split(/^\s*return;\s*$/m).slice(0, -1);
     expect(bareReturns.length).toBeGreaterThan(0);
     for (const before of bareReturns) {
@@ -189,14 +194,16 @@ describe('standard template: no unnamed exit', () => {
     // A call written in a shape the regex above does not parse would escape
     // the per-exit check below: every call site must be one it parsed.
     expect(pipeline.split('finishWithoutPublish(').length - 1).toBe(exits.length);
-    // Checked per exit: the name is either one string literal or a ternary
-    // between two literals. A variable or a call (`kind: someVar`) is a
-    // computed name this scan cannot vouch for, and fails here.
-    const LITERAL_OR_TERNARY = /^(?:'[^']+'|[\w.]+\s*\?\s*'[^']+'\s*:\s*'[^']+')$/;
+    // Checked per exit: the name is one string literal, the shared Workday
+    // cooldown constant, or a ternary between two literals. Any other variable
+    // or a call (`kind: someVar`) is a computed name this scan cannot vouch for.
+    const LITERAL_OR_TERNARY = /^(?:'[^']+'|WORKDAY_COOLDOWN_ABORT_KIND|[\w.]+\s*\?\s*'[^']+'\s*:\s*'[^']+')$/;
     for (const expression of exits) {
       expect(expression, `computed abort kind: ${expression}`).toMatch(LITERAL_OR_TERNARY);
     }
-    const kinds = exits.flatMap((expression) => [...expression.matchAll(/'([^']+)'/g)].map((m) => m[1]));
+    const kinds = exits.flatMap((expression) => expression === 'WORKDAY_COOLDOWN_ABORT_KIND'
+      ? [WORKDAY_COOLDOWN_ABORT_KIND]
+      : [...expression.matchAll(/'([^']+)'/g)].map((m) => m[1]));
     for (const kind of kinds) {
       expect(CRAWLER_ABORT_KINDS.has(kind), `unknown abort kind '${kind}'`).toBe(true);
     }

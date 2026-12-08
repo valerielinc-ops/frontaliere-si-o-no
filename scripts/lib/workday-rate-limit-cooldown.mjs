@@ -26,9 +26,9 @@
  *   - the delay doubles with the series: 6 h, 12 h, 24 h, capped at 24 h, and a
  *     `Retry-After` longer than the step is honoured (also capped at 24 h);
  *   - until `nextAttemptAfter` the next runs do NOT contact the tenant at all:
- *     the client throws a typed error before any request, the crawler takes its
- *     existing fail-closed soft exit (the previous slice stays live) and the
- *     summary carries the same record with outcome `rate-limited-cooldown`;
+ *     the client waits when the deadline fits its short retry budget. Otherwise
+ *     it soft-exits before any request, preserving the slice and recording
+ *     the same cooldown with outcome `rate-limited-cooldown`;
  *   - the first request that succeeds clears it: a summary without the field.
  *
  * Fail-open by construction: a missing, unparseable or inconsistent record
@@ -154,15 +154,15 @@ export function hydrateWorkdayCooldown(raw, nowMs = Date.now()) {
   return record;
 }
 
-/**
- * Called before a request to `tenant`. Returns the active record (and marks the
- * tenant as skipped by cooldown for this run), or `null` when it may be contacted.
- */
+/** Read the active cooldown without recording a skip while the client can still wait. */
 export function checkWorkdayCooldown(tenant, nowMs = Date.now()) {
-  const entry = registry.get(tenant);
-  if (!entry?.previous || !isWorkdayCooldownActive(entry.previous, nowMs)) return null;
-  entry.skipped = true;
-  return entry.previous;
+  const record = registry.get(tenant)?.previous;
+  return isWorkdayCooldownActive(record, nowMs) ? record : null;
+}
+
+/** Record a deliberate soft exit before an upstream request. */
+export function noteWorkdayCooldownSkipped(tenant) {
+  entryFor(tenant).skipped = true;
 }
 
 /** A request of this process ended in a terminal 429 (direct and relay both exhausted). */
