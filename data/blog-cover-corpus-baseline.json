@@ -1,26 +1,26 @@
 {
   "schema": 1,
-  "source": "nanakokyobashi-rgb/frontaliere-articles",
-  "sourceCommit": "cb4607f244bf6d95c713bd4e73b87270f79ba059",
-  "generatedAt": "2026-12-07",
+  "source": "consolatoliechtenstein-art/frontaliere-articles",
+  "sourceCommit": "ce50bb7433f834234b1cd207d4e821e84fc20ea9",
+  "generatedAt": "2026-12-08",
   "registries": {
     "packages/articles/content/blog-articles-data.ts": {
       "corpusPath": "content/blog-articles-data.ts",
       "articles": 4544,
-      "distinctImages": 4495
+      "distinctImages": 4497
     },
     "packages/articles/content/swiss-articles-data.ts": {
       "corpusPath": "content/swiss-articles-data.ts",
-      "articles": 2926,
-      "distinctImages": 2921
+      "articles": 2929,
+      "distinctImages": 2925
     }
   },
   "publishedArtifacts": {
     "cantonArticles": {
       "path": "public/canton-articles.json",
       "present": true,
-      "sha256": "064dc59afe8209b40b7f89970c7fbc314f371af1fa8dbe479ed8c1fc9e4c0b85",
-      "articleCount": 670
+      "sha256": "5fa823f85aa7bbf444e27e53bda73571a94c7abbd1d5e30834013c53501f91ad",
+      "articleCount": 683
     }
   }
 }

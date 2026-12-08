@@ -8795,6 +8795,15 @@ const blogMetaChIt: Record<string, string> = {
     'blog.article.basilea-voto-dati-cantone.title': 'Voto a Basilea Città: la scheda non indica date locali',
     'blog.article.basilea-voto-dati-cantone.excerpt': 'Il quadro riporta quattro date annuali per il voto federale.',
     'blog.article.basilea-voto-dati-cantone.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.salario-minimo-argovia-cantone.title': 'Salario minimo: Argovia non ha normativa specifica',
+    'blog.article.salario-minimo-argovia-cantone.excerpt': 'In Svizzera non esiste salario minimo federale e Argovia non dispone di regola cantonale.',
+    'blog.article.salario-minimo-argovia-cantone.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.voto-diretto-svizzera-guida.title': 'Voto diretto svizzero: 4 date federali e 100 000 firme',
+    'blog.article.voto-diretto-svizzera-guida.excerpt': 'Ogni anno sono previste quattro date per le votazioni federali.',
+    'blog.article.voto-diretto-svizzera-guida.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
+    'blog.article.turgovia-voto-soglie-federali.title': 'Voto in Turgovia: le soglie citate sono federali',
+    'blog.article.turgovia-voto-soglie-federali.excerpt': 'Nel quadro nazionale ci sono quattro date di voto federale all\'anno.',
+    'blog.article.turgovia-voto-soglie-federali.imageAlt': 'Immagine illustrativa pertinente al tema dell’articolo',
 };
 
 export default blogMetaChIt;

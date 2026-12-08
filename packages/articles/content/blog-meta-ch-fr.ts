@@ -8795,6 +8795,15 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.basilea-voto-dati-cantone.title': 'Vote à Bâle-Ville : le bulletin n’indique pas de dates locales',
     'blog.article.basilea-voto-dati-cantone.excerpt': 'Le tableau indique quatre dates annuelles pour le vote fédéral.',
     'blog.article.basilea-voto-dati-cantone.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.salario-minimo-argovia-cantone.title': 'Salaire minimum : l’Argovie n’a pas de réglementation spécifique',
+    'blog.article.salario-minimo-argovia-cantone.excerpt': 'En Suisse, il n’existe pas de salaire minimum fédéral et l’Argovie ne dispose pas de règle cantonale.',
+    'blog.article.salario-minimo-argovia-cantone.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.voto-diretto-svizzera-guida.title': 'Vote direct suisse : 4 dates fédérales et 100 000 signatures',
+    'blog.article.voto-diretto-svizzera-guida.excerpt': 'Chaque année, quatre dates sont prévues pour les votations fédérales.',
+    'blog.article.voto-diretto-svizzera-guida.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
+    'blog.article.turgovia-voto-soglie-federali.title': 'Vote en Thurgovie : les seuils cités sont fédéraux',
+    'blog.article.turgovia-voto-soglie-federali.excerpt': 'À l’échelle nationale, il y a quatre dates de vote fédéral par an. L’initiative populaire exige 100\'000 signatures en 18 mois.',
+    'blog.article.turgovia-voto-soglie-federali.imageAlt': 'Image illustrative en lien avec le sujet de l’article',
 };
 
 export default blogMetaChFr;
