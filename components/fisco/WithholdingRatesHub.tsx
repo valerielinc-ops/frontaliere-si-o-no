@@ -10,6 +10,10 @@ import {
  Receipt,
 } from 'lucide-react';
 import { getTicinoTaxRate } from '@/services/calculationService';
+import {
+ getOfficialWithholdingTaxTables,
+ OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+} from '@/services/fisco/officialWithholdingTaxTables';
 import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
 
@@ -65,10 +69,10 @@ const SCENARIOS: Scenario[] = [
 
 const COPY_BY_LOCALE: Record<Locale, Copy> = {
  it: {
- badge: 'Hub fiscale 2026',
- title: 'Aliquote imposta alla fonte Ticino 2026',
- intro: 'Guida pratica alle tabelle A, B, C e H del Canton Ticino: quando si applicano, quanto incidono sul netto e quali controlli fare prima di accettare un contratto o leggere la busta paga.',
- disclaimer: 'Le percentuali sotto sono stime orientative basate sullo stesso modello del simulatore Frontaliere Ticino. Il datore di lavoro applica sempre la tariffa ufficiale in base a stato civile, figli e situazione familiare aggiornata.',
+ badge: 'Tabelle ufficiali 2026',
+ title: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
+ intro: 'Apri i PDF ufficiali 2026 delle tabelle A, B, C e H pubblicate dal Canton Ticino. La pagina spiega quando si applicano e confronta stime indicative per reddito.',
+ disclaimer: 'Le percentuali e gli importi mostrati sotto sono stime del simulatore, non tariffe ufficiali. Per la trattenuta in busta paga verifica il PDF applicabile e il codice corretto in base alla situazione familiare.',
  cardsTitle: 'Le 4 tabelle che contano davvero',
  matrixTitle: 'Aliquote indicative 2026 per reddito lordo annuo',
  matrixIntro: 'Tabella orientativa utile per capire come cambia la trattenuta svizzera tra un single, una coppia con un solo reddito, una coppia con due redditi e un genitore solo.',
@@ -158,13 +162,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-return', taxReturnCountry: 'svizzera' },
  },
  ],
- officialSourcesTitle: 'Tabelle ufficiali Canton Ticino',
- officialSourcesIntro: 'Le aliquote mostrate sopra sono stime indicative. Le tabelle definitive, con tutte le fasce e le classi, sono pubblicate dalla Divisione delle Contribuzioni del Canton Ticino e dall\u2019Amministrazione federale delle contribuzioni.',
+ officialSourcesTitle: 'PDF ufficiali delle tabelle 2026',
+ officialSourcesIntro: 'La Divisione delle contribuzioni del Canton Ticino pubblica i PDF per ogni codice. I valori del simulatore riportati in questa pagina restano stime indicative.',
  officialLinks: [
  {
  label: 'Tariffe imposta alla fonte – Canton Ticino',
- url: 'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte/',
- detail: 'Pagina ufficiale con le tabelle A, B, C e H in vigore, scaricabili in PDF.',
+ url: OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+ detail: 'Indice ufficiale del Canton Ticino con tabelle di calcolo e anni pubblicati.',
  },
  {
  label: 'Imposta alla fonte – AFC (Confederazione)',
@@ -175,9 +179,9 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  en: {
  badge: '2026 tax hub',
- title: 'Ticino withholding tax rates 2026',
- intro: 'A practical guide to Ticino tax tables A, B, C and H: when each one applies, how much it can affect net pay, and what to check before accepting an offer or reading your first payslip.',
- disclaimer: 'The percentages below are indicative estimates built on the same model used by the Frontaliere Ticino simulator. Employers always apply the official tariff based on marital status, children and updated family situation.',
+ title: 'Official Ticino withholding tax tables 2026',
+ intro: 'Open the official 2026 PDFs for Ticino tables A, B, C and H. This guide explains when they apply and compares indicative salary estimates.',
+ disclaimer: 'The percentages and amounts below are simulator estimates, not official tariffs. Check the applicable PDF and table code for the employee’s current family situation.',
  cardsTitle: 'The 4 tax tables that matter most',
  matrixTitle: 'Indicative 2026 rates by annual gross salary',
  matrixIntro: 'A quick comparison to understand how Swiss withholding changes for a single worker, a one-income couple, a two-income couple and a single parent.',
@@ -267,13 +271,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-return', taxReturnCountry: 'svizzera' },
  },
  ],
- officialSourcesTitle: 'Official Canton Ticino tables',
- officialSourcesIntro: 'The rates shown above are indicative estimates. The definitive tables, with all brackets and classes, are published by the Ticino Tax Division and the Swiss Federal Tax Administration.',
+ officialSourcesTitle: 'Official 2026 table PDFs',
+ officialSourcesIntro: 'The Ticino Division of Contributions publishes a PDF for each table code. Values from the simulator on this page remain estimates.',
  officialLinks: [
  {
  label: 'Withholding tax tariffs – Canton Ticino',
- url: 'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte/',
- detail: 'Official page with the current A, B, C and H tables, downloadable as PDF.',
+ url: OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+ detail: 'Official Ticino index of calculation tables and published years.',
  },
  {
  label: 'Withholding tax – FTA (Swiss Confederation)',
@@ -283,10 +287,10 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  },
  de: {
- badge: 'Steuerhub 2026',
- title: 'Quellensteuer Tessin 2026',
- intro: 'Praktischer Leitfaden zu den Tessiner Tabellen A, B, C und H: wann sie gelten, wie stark sie den Nettolohn beeinflussen und was Sie vor Vertragsannahme oder erster Lohnabrechnung pruefen sollten.',
- disclaimer: 'Die untenstehenden Prozentsaetze sind Richtwerte auf Basis desselben Modells wie im Frontaliere-Ticino-Simulator. Arbeitgeber wenden immer den offiziellen Tarif gemass Zivilstand, Kindern und aktueller Familiensituation an.',
+ badge: 'Offizielle Tabellen 2026',
+ title: 'Offizielle Quellensteuertabellen Tessin 2026',
+ intro: 'Öffnen Sie die offiziellen PDFs 2026 für die Tessiner Tabellen A, B, C und H. Diese Seite erklärt ihre Anwendung und vergleicht Richtwerte zum Nettolohn.',
+ disclaimer: 'Die Prozent- und Betragswerte unten sind Schätzungen des Rechners, keine offiziellen Tarife. Prüfen Sie das passende PDF und den Tarifcode anhand der aktuellen Familiensituation.',
  cardsTitle: 'Die 4 wichtigsten Quellensteuertabellen',
  matrixTitle: 'Richtwerte 2026 nach Jahresbruttolohn',
  matrixIntro: 'Schneller Vergleich fuer Alleinstehende, Ehepaare mit einem Einkommen, Ehepaare mit zwei Einkommen und Alleinerziehende.',
@@ -376,13 +380,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-return', taxReturnCountry: 'svizzera' },
  },
  ],
- officialSourcesTitle: 'Offizielle Tabellen Kanton Tessin',
- officialSourcesIntro: 'Die oben gezeigten Saetze sind Richtwerte. Die definitiven Tabellen mit allen Stufen und Klassen werden von der Tessiner Steuerverwaltung und der Eidgenoessischen Steuerverwaltung veroeffentlicht.',
+ officialSourcesTitle: 'Offizielle Tabellen-PDFs 2026',
+ officialSourcesIntro: 'Die Steuerverwaltung des Kantons Tessin veröffentlicht für jeden Tarifcode ein PDF. Die Rechnerwerte auf dieser Seite bleiben Schätzungen.',
  officialLinks: [
  {
  label: 'Quellensteuertarife – Kanton Tessin',
- url: 'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte/',
- detail: 'Offizielle Seite mit den aktuellen Tabellen A, B, C und H als PDF zum Herunterladen.',
+ url: OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+ detail: 'Offizielles Tessiner Verzeichnis der Berechnungstabellen und veröffentlichten Jahre.',
  },
  {
  label: 'Quellensteuer – ESTV (Bund)',
@@ -392,10 +396,10 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  },
  fr: {
- badge: 'Hub fiscal 2026',
- title: 'Baremes impot a la source Tessin 2026',
- intro: 'Guide pratique des baremes A, B, C et H du Tessin: quand ils s appliquent, leur impact sur le net et les points a verifier avant d accepter une offre ou de lire votre premiere fiche de paie.',
- disclaimer: 'Les pourcentages ci-dessous sont des estimations indicatives basees sur le meme modele que le simulateur Frontaliere Ticino. L employeur applique toujours le bareme officiel selon l etat civil, les enfants et la situation familiale a jour.',
+ badge: 'Barèmes officiels 2026',
+ title: 'Barèmes officiels impôt à la source Tessin 2026',
+ intro: 'Consultez les PDF officiels 2026 des barèmes A, B, C et H du Tessin. Cette page explique leur application et compare des estimations de salaire.',
+ disclaimer: 'Les pourcentages et montants ci-dessous sont des estimations du simulateur, pas des barèmes officiels. Vérifiez le PDF et le code applicables selon la situation familiale actuelle.',
  cardsTitle: 'Les 4 baremes qui comptent vraiment',
  matrixTitle: 'Taux indicatifs 2026 selon le salaire brut annuel',
  matrixIntro: 'Comparaison rapide pour une personne seule, un couple a un revenu, un couple a deux revenus et un parent seul.',
@@ -485,13 +489,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  route: { activeTab: 'fisco', fiscoSubTab: 'tax-return', taxReturnCountry: 'svizzera' },
  },
  ],
- officialSourcesTitle: 'Baremes officiels Canton du Tessin',
- officialSourcesIntro: 'Les taux affiches ci-dessus sont des estimations indicatives. Les baremes definitifs, avec toutes les tranches et classes, sont publies par la Division des contributions du Tessin et l Administration federale des contributions.',
+ officialSourcesTitle: 'PDF officiels des barèmes 2026',
+ officialSourcesIntro: 'La Division des contributions du Tessin publie un PDF pour chaque code de barème. Les valeurs du simulateur présentées ici restent des estimations.',
  officialLinks: [
  {
  label: 'Baremes impot a la source – Canton du Tessin',
- url: 'https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/tabelle-di-calcolo-dellimposta-alla-fonte/',
- detail: 'Page officielle avec les baremes A, B, C et H en vigueur, telechargeables en PDF.',
+ url: OFFICIAL_WITHHOLDING_TAX_OVERVIEW_URL,
+ detail: 'Index officiel du Tessin avec les tables de calcul et les années publiées.',
  },
  {
  label: 'Impot a la source – AFC (Confederation)',
@@ -541,6 +545,47 @@ export default function WithholdingRatesHub() {
  >
  {cta.title}
  <ArrowRight className="h-4 w-4" />
+ </a>
+ ))}
+ </div>
+ </section>
+
+ <section className="rounded-2xl border border-success-border bg-success-subtle p-4 sm:p-6 shadow-sm">
+ <div className="flex items-center gap-3">
+ <ExternalLink className="h-5 w-5 text-success" />
+ <h2 className="text-2xl font-bold font-display text-heading">{copy.officialSourcesTitle}</h2>
+ </div>
+ <p className="mt-3 max-w-4xl text-sm leading-7 text-body">{copy.officialSourcesIntro}</p>
+ <ul className="mt-5 grid gap-4 sm:grid-cols-2" aria-label={copy.officialSourcesTitle}>
+ {getOfficialWithholdingTaxTables(2026).map((table) => (
+ <li key={`${table.year}-${table.code}`} className="rounded-2xl border border-success-border bg-surface p-4">
+ <a
+ href={table.url}
+ target="_blank"
+ rel="noopener noreferrer"
+ className="group inline-flex items-center gap-2 no-underline"
+ >
+ <span className="text-sm font-bold text-success">{table.label[locale]}</span>
+ <ExternalLink className="h-3.5 w-3.5 text-success" />
+ </a>
+ <p className="mt-2 text-sm leading-6 text-subtle">{table.detail[locale]}</p>
+ </li>
+ ))}
+ </ul>
+ <div className="mt-4 grid gap-4 sm:grid-cols-2">
+ {copy.officialLinks.map((link) => (
+ <a
+ key={link.url}
+ href={link.url}
+ target="_blank"
+ rel="noopener noreferrer"
+ className="group rounded-2xl border border-success-border bg-surface p-4 no-underline transition hover:-translate-y-0.5 hover:border-success-border "
+ >
+ <div className="flex items-center gap-2">
+ <span className="text-sm font-bold text-success">{link.label}</span>
+ <ExternalLink className="h-3.5 w-3.5 text-success" />
+ </div>
+ <p className="mt-2 text-sm leading-6 text-subtle">{link.detail}</p>
  </a>
  ))}
  </div>
@@ -601,31 +646,6 @@ export default function WithholdingRatesHub() {
  ))}
  </tbody>
  </table>
- </div>
- </section>
-
- <section className="rounded-2xl border border-success-border bg-success-subtle p-4 sm:p-6 shadow-sm">
- <div className="flex items-center gap-3">
- <ExternalLink className="h-5 w-5 text-success" />
- <h2 className="text-2xl font-bold font-display text-heading">{copy.officialSourcesTitle}</h2>
- </div>
- <p className="mt-3 max-w-4xl text-sm leading-7 text-body">{copy.officialSourcesIntro}</p>
- <div className="mt-5 grid gap-4 sm:grid-cols-2">
- {copy.officialLinks.map((link) => (
- <a
- key={link.url}
- href={link.url}
- target="_blank"
- rel="noopener noreferrer"
- className="group rounded-2xl border border-success-border bg-surface p-4 no-underline transition hover:-translate-y-0.5 hover:border-success-border "
- >
- <div className="flex items-center gap-2">
- <span className="text-sm font-bold text-success">{link.label}</span>
- <ExternalLink className="h-3.5 w-3.5 text-success" />
- </div>
- <p className="mt-2 text-sm leading-6 text-subtle">{link.detail}</p>
- </a>
- ))}
  </div>
  </section>
 

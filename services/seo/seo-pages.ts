@@ -964,19 +964,20 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  withholdingRates: {
- title: 'Imposta alla fonte Ticino 2026: aliquote e tabelle',
- description: 'Quanto pagate di imposta alla fonte in Ticino 2026? Aliquote reali (7%-18%) per tabella A, B, C, H da CHF 40.000 a 150.000, con simulatori per netto e busta paga.',
- keywords: 'aliquote imposta alla fonte ticino 2026, tabella imposta alla fonte ticino, tabelle A B C H ticino, quellensteuer ticino 2026, imposta alla fonte frontalieri ticino',
- ogTitle: 'Imposta alla Fonte Ticino 2026: Aliquote 7%-18% (A B C H)',
- ogDescription: 'Aliquote reali (7%-18%) delle tabelle A, B, C e H del Ticino 2026, con simulatori per calcolare netto e busta paga dei frontalieri.',
+ title: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
+ h1: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
+ description: 'Consulta i PDF ufficiali 2026 delle tabelle A, B, C e H dell’imposta alla fonte in Ticino. Gli importi e le percentuali del simulatore sono stime indicative.',
+ keywords: 'tabelle imposta alla fonte 2026 ticino, tabella imposta alla fonte ticino 2026, tariffe ufficiali A B C H ticino, quellensteuer ticino 2026, imposta alla fonte frontalieri ticino',
+ ogTitle: 'Tabelle ufficiali imposta alla fonte Ticino 2026',
+ ogDescription: 'Consulta i PDF ufficiali 2026 delle tabelle A, B, C e H del Ticino. Gli importi e le percentuali del simulatore sono stime indicative.',
  canonicalPath: '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Aliquote imposta alla fonte Ticino 2026",
+ "name": "Tabelle ufficiali imposta alla fonte Ticino 2026",
  "url": `${BASE_URL}/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026/`,
- "description": "Guida pratica alle tabelle A, B, C e H del Ticino per frontalieri con esempi di aliquota, FAQ e link ai simulatori fiscali.",
+ "description": "Accesso ai PDF ufficiali 2026 delle tabelle A, B, C e H del Canton Ticino, con stime indicative del simulatore e FAQ fiscali.",
  "inLanguage": "it"
  },
  {

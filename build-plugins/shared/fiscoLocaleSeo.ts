@@ -78,8 +78,8 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       description: 'Calculate your tax credit to avoid Switzerland-Italy double taxation and understand foreign-tax relief for your cross-border return.',
     },
     withholdingRates: {
-      title: 'Ticino Withholding Tax Rates 2026',
-      description: 'Ticino tables A, B, C and H with practical examples, FAQ and direct links to the net salary and payslip simulators.',
+      title: 'Official Ticino Withholding Tax Tables 2026',
+      description: 'Open the official 2026 PDFs for Ticino tables A, B, C and H. Salary and rate examples on this page are estimates, not official tariffs.',
     },
     newFrontierTaxSim: {
       title: 'Tax Simulation for New Cross-Border Workers',
@@ -132,8 +132,8 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       description: 'Berechnen Sie die Steuergutschrift zur Vermeidung der Schweiz-Italien-Doppelbesteuerung und verstehen Sie die Entlastung für Ihre Steuererklärung.',
     },
     withholdingRates: {
-      title: 'Quellensteuer Tessin 2026',
-      description: 'Tessiner Tabellen A, B, C und H mit Praxisbeispielen, FAQ und direkten Links zu Netto- und Lohnabrechnungsrechner.',
+      title: 'Offizielle Quellensteuertabellen Tessin 2026',
+      description: 'Öffnen Sie die offiziellen PDFs 2026 für die Tessiner Tabellen A, B, C und H. Gehalts- und Tarifbeispiele auf dieser Seite sind Schätzungen.',
     },
     newFrontierTaxSim: {
       title: 'Steuerberechnung für neue Grenzgänger',
@@ -186,8 +186,8 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       description: "Calculez le crédit d'impôt pour éviter la double imposition Suisse-Italie et comprendre l'allègement de votre déclaration fiscale.",
     },
     withholdingRates: {
-      title: 'Barèmes impôt à la source Tessin 2026',
-      description: 'Barèmes A, B, C et H du Tessin avec exemples concrets, FAQ et liens directs vers les simulateurs de net et de fiche de paie.',
+      title: 'Barèmes officiels impôt à la source Tessin 2026',
+      description: 'Consultez les PDF officiels 2026 des barèmes A, B, C et H du Tessin. Les exemples de salaire et de taux présentés ici sont des estimations.',
     },
     newFrontierTaxSim: {
       title: 'Simulation fiscale pour nouveaux frontaliers',
