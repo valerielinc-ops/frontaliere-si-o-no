@@ -72,6 +72,8 @@ export const CRAWLER_TRANSPORT_FAILURE_OUTCOMES = new Set([
   'exhausted_retry',
 ]);
 
+export const WORKDAY_COOLDOWN_ABORT_KIND = 'workday-rate-limit-cooldown';
+
 /**
  * Causes recorded by the process-exit summary guard for an early run.
  *
@@ -79,8 +81,6 @@ export const CRAWLER_TRANSPORT_FAILURE_OUTCOMES = new Set([
  * not observed empty. A name only says which bail-out it was — it never makes
  * the run healthy.
  */
-export const WORKDAY_COOLDOWN_ABORT_KIND = 'workday-rate-limit-cooldown';
-
 export const CRAWLER_ABORT_KINDS = new Set([
   // A persisted tenant cooldown deferred the request before any HTTP attempt.
   WORKDAY_COOLDOWN_ABORT_KIND,

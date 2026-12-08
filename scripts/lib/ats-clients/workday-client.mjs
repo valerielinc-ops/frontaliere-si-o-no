@@ -772,7 +772,7 @@ export function resetWorkdayImplicitRateLimitStateForTests() {
  *
  * @param {string} apiBase
  * @param {{ browserFallback?: Function|null, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number, rateLimitState?: object, egressStateDir?: string|null, egressMinDelayMs?: number }} [options]
- * @param {{ browserFallback?: Function|null, publicUrl?: string, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number, rateLimitState?: object, relayFallback?: Function|null, listingRelayBudget?: number, detailRelayBudget?: number, relayBackoffMs?: number, relayWallBudgetMs?: number, relayNow?: () => number, relaySleep?: (ms: number) => Promise<void> }} [options]
+ * @param {{ browserFallback?: Function|null, publicUrl?: string, retryAfterCapMs?: number, fallbackCooldownMs?: number, rateLimitCircuitThreshold?: number, rateLimitState?: object, relayFallback?: Function|null, listingRelayBudget?: number, detailRelayBudget?: number, relayBackoffMs?: number, relayWallBudgetMs?: number, relayNow?: () => number, relaySleep?: (ms: number) => Promise<void>, cooldownNow?: () => number, cooldownSleep?: (ms: number) => Promise<void> }} [options]
  *   Source-relay fallback (different egress, #19723-compatible): after the direct 429 circuit opens, requests go
  *   through `relayFallback({ url, method, body, timeoutMs })` (default: the jobs source relay when
  *   JOBS_SOURCE_RELAY_URL is set; `null` disables it), sequential per tenant, within per-tenant/per-process budgets
@@ -798,7 +798,7 @@ export function createWorkdayRequestContext(apiBase, options = {}) {
   const detailRelayBudget = sanitizeRelayBudget('detailRelayBudget', options.detailRelayBudget, DEFAULT_DETAIL_RELAY_BUDGET);
   const relayBackoffMs = sanitizeRelayDuration('relayBackoffMs', options.relayBackoffMs, DEFAULT_RELAY_BACKOFF_MS, MAX_RELAY_BACKOFF_MS);
   const relayWallBudgetMs = sanitizeRelayDuration('relayWallBudgetMs', options.relayWallBudgetMs, DEFAULT_RELAY_WALL_BUDGET_MS, MAX_RELAY_WALL_BUDGET_MS);
-  // Injectable clock and sleep for the relay budget and backoff (tests).
+  // Injectable clocks and timers for relay backoff and cross-run cooldown.
   const relayNow = typeof options.relayNow === 'function' ? options.relayNow : Date.now;
   const cooldownNow = typeof options.cooldownNow === 'function' ? options.cooldownNow : Date.now;
   const cooldownSleep = options.cooldownSleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
