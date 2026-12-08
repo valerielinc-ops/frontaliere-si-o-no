@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T20:50:09.030Z",
+  "generatedAt": "2026-12-08T21:40:05.315Z",
   "totalEvents": 20033,
   "events": [
     {
@@ -813243,7 +813243,15 @@
       "imageLicense": "generated-provider",
       "imageLicenseUrl": "https://openai.com/policies/terms-of-use/",
       "imageCredit": "frontaliereticino.ch",
-      "imageProvider": "openai-codex"
+      "imageProvider": "openai-codex",
+      "description": "La Museumsnacht è un appuntamento dedicato ai musei e alle istituzioni culturali di Friburgo e dei dintorni. Il programma comprende attività e occasioni di scoperta nelle sedi partecipanti.",
+      "descriptionByLocale": {
+        "it": "La Museumsnacht è un appuntamento dedicato ai musei e alle istituzioni culturali di Friburgo e dei dintorni. Il programma comprende attività e occasioni di scoperta nelle sedi partecipanti.",
+        "en": "The Museums Night is an event focused on museums and cultural institutions in Fribourg and its surroundings. Its program includes activities and opportunities to explore the participating venues.",
+        "de": "Die Museumsnacht widmet sich den Museen und kulturellen Einrichtungen in Freiburg und der näheren Umgebung. Das Programm umfasst Aktivitäten und Möglichkeiten, die teilnehmenden Häuser zu erkunden.",
+        "fr": "Cet événement est consacré aux musées et aux institutions culturelles de Fribourg et de ses environs. Le programme propose des activités et des occasions de découverte dans les établissements participants."
+      },
+      "descriptionRewriteValidated": true
     },
     {
       "id": "guidle:A3p5Z27",
