@@ -2315,23 +2315,24 @@
     "slugByLocale": {
       "it": "dipendente-membro-del-personale-operativo-e-disposizione-del-letto-schulthess-klinik-zurich",
       "en": "employee-staff-member-operating-and-bed-disposition-schulthess-klinik-zurich",
-      "de": "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
+      "de": "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich-c98b2489",
       "fr": "employe-membre-du-personnel-fonctionnement-et-disposition-du-lit-schulthess-klinik-zurich"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-10-04T09:11:50.807Z",
     "previousSlugs": [
-      "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
       "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich",
       "collaboratrice-collaboratore-disposizione-di-sala-operatoria-e-letti-schulthess-klinik-zurich",
       "staff-for-op-and-bed-management-schulthess-klinik-zurich",
-      "personnel-pour-la-gestion-des-operations-et-des-lits-schulthess-klinik-zurich"
+      "personnel-pour-la-gestion-des-operations-et-des-lits-schulthess-klinik-zurich",
+      "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
+        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich-c98b2489",
         "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich",
-        "collaboratrice-collaboratore-disposizione-di-sala-operatoria-e-letti-schulthess-klinik-zurich"
+        "collaboratrice-collaboratore-disposizione-di-sala-operatoria-e-letti-schulthess-klinik-zurich",
+        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich"
       ],
       "en": [
         "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
@@ -2340,6 +2341,9 @@
       "fr": [
         "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich",
         "personnel-pour-la-gestion-des-operations-et-des-lits-schulthess-klinik-zurich"
+      ],
+      "de": [
+        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich-c98b2489"
       ]
     },
     "postalCode": "8008",
@@ -2353,14 +2357,17 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich": "ZH",
-        "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich": "ZH"
+        "mitarbeiterin-collaboratore-trice-op-e-bettendisposition-schulthess-klinik-zurich": "ZH",
+        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich-c98b2489": "ZH"
       },
       "en": {
         "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich": "ZH"
       },
       "fr": {
         "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich": "ZH"
+      },
+      "de": {
+        "mitarbeiterin-mitarbeiter-op-und-bettendisposition-schulthess-klinik-zurich-c98b2489": "ZH"
       }
     }
   },

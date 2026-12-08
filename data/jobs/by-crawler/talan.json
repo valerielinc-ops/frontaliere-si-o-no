@@ -1,7 +1,7 @@
 {
   "crawlerKey": "talan",
-  "assembledAt": "2026-12-07T21:14:52.994Z",
-  "runId": "47918957515",
+  "assembledAt": "2026-12-08T21:19:35.956Z",
+  "runId": "48161277167",
   "jobs": [
     {
       "id": "talan-338bfd5acd78",
@@ -34,7 +34,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000144774739-business-analyste-core-banking?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.719Z",
+      "crawledAt": "2026-12-08T21:18:49.844Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -78,7 +78,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-06T21:14:43.719Z",
+      "validThrough": "2027-01-07T21:18:49.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000160297069-technical-analyst-power-trading-systems?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.715Z",
+      "crawledAt": "2026-12-08T21:18:49.842Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -162,7 +162,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T21:14:43.715Z",
+      "validThrough": "2027-02-04T21:18:49.842Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000163400415-senior-business-analyst-pricing-modelling?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.713Z",
+      "crawledAt": "2026-12-08T21:18:49.841Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -252,7 +252,177 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:14:43.713Z",
+      "validThrough": "2027-02-22T21:18:49.841Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-62caf13b258a",
+      "slug": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
+      "slugByLocale": {
+        "it": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
+        "en": "aig3-talan-geneva-ge-switzerland",
+        "de": "spezialist-in-fur-ki-implementierung-talan-geneva-ge-switzerland",
+        "fr": "ai-deployment-specialist-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "AI Deployment Specialist",
+      "titleByLocale": {
+        "it": "Specialista di implementazione dell’IA",
+        "en": "AIG3",
+        "de": "Spezialist:in für KI-Implementierung",
+        "fr": "AI Deployment Specialist"
+      },
+      "description": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
+      "descriptionByLocale": {
+        "it": "🎯 Le tue principali missioni\n\nNell'ambito dello sviluppo delle sue attività digitali e dell'accelerazione del suo programma di intelligenza artificiale, il team Digital Innovation è alla ricerca di uno/a AI Deployment Specialist\n\nLavorerai all'intersezione tra business e tecnologia per trasformare le sperimentazioni di intelligenza artificiale generativa in soluzioni concrete, operative e implementabili su larga scala.\n\n- Analisi delle esigenze aziendali: identificare i flussi di lavoro, i processi e le problematiche operative per individuare opportunità di automazione e ottimizzazione grazie all'IA.\n- Identificazione dei casi d'uso: tradurre le esigenze aziendali in casi d'uso dell'IA pertinenti e definire i relativi requisiti funzionali e tecnici.\n- Progettazione e prototipazione: progettare e sviluppare prototipi di agenti IA e flussi di lavoro agentici che integrino in particolare meccanismi di Tool Use, RAG, API e orchestrazione.\n- Soluzioni tecnologiche: lavorare con ambienti e tecnologie quali Mistral AI, AWS AgentCore e Databricks.\n- Test e valutazione: valutare le soluzioni sviluppate in termini di qualità, affidabilità, prestazioni e pertinenza aziendale.\n- Implementazione: accompagnare il passaggio dai prototipi a soluzioni operative, riutilizzabili e implementabili su larga scala.\n- Documentazione: formalizzare le soluzioni sviluppate, condividere le buone pratiche e contribuire alla creazione di componenti e modelli riutilizzabili.\n- Supporto agli utenti: organizzare dimostrazioni, raccogliere i feedback dei team aziendali e migliorare continuamente le soluzioni proposte.\n\n👤 Profilo ricercato:\n\nHai da 3 a 6 anni di esperienza in uno dei seguenti ambiti:\n\n- Intelligenza artificiale\n- Dati.\n- Ingegneria delle soluzioni.\n- Consulenza tecnologica.\n- Trasformazione digitale.\n\nPossiedi le seguenti competenze:\n\n- Buona comprensione dell'intelligenza artificiale generativa, degli LLM e delle architetture agentiche.\n- Capacità di progettare e prototipare soluzioni di IA in autonomia, senza necessariamente essere uno sviluppatore specializzato.\n- Capacità di comprendere le esigenze aziendali e tradurle in soluzioni tecnologiche concrete.\n- Solide competenze analitiche e capacità di risolvere problemi.\n- Eccellenti doti comunicative e capacità di lavorare con team multidisciplinari.\n- Inglese fluente, sia scritto che parlato.\n\n⭐ Competenze aggiuntive gradite\n\n- Esperienza pratica con Mistral AI, AWS AgentCore e/o Databricks.\n- Curiosità, autonomia e pragmatismo.\n- Capacità di operare in un ambiente tecnologico innovativo e in continua evoluzione.",
+        "en": "🎯 Your main responsibilities\n\nAs part of the development of its digital activities and the acceleration of its artificial intelligence program, the Digital Innovation team is looking for an AI Deployment Specialist\n\nYou will work at the intersection of business and technology to transform generative artificial intelligence experiments into concrete, operational solutions that can be deployed at scale.\n\n- Business needs analysis: identify workflows, processes and operational issues to detect opportunities for automation and optimization through AI.\n- Use case identification: translate business needs into relevant AI use cases and define the associated functional and technical requirements.\n- Design and prototyping: design and develop prototypes of AI agents and agentic workflows, incorporating mechanisms such as Tool Use, RAG, APIs and orchestration.\n- Technology solutions: work with environments and technologies such as Mistral AI, AWS AgentCore and Databricks.\n- Testing and evaluation: evaluate the solutions developed in terms of quality, reliability, performance and business relevance.\n- Deployment: support the transition from prototypes to operational, reusable solutions that can be deployed at scale.\n- Documentation: document the solutions developed, share best practices and contribute to the creation of reusable components and models.\n- User support: organize demonstrations, gather feedback from business teams and continuously improve the proposed solutions.\n\n👤 Desired profile:\n\nYou have 3 to 6 years of experience in one of the following areas:\n\n- Artificial intelligence\n- Data.\n- Solution Engineering.\n- Technology consulting.\n- Digital transformation.\n\nYou have the following skills:\n\n- Good understanding of generative artificial intelligence, LLMs and agentic architectures.\n- Ability to independently design and prototype AI solutions, without necessarily being a specialized developer.\n- Ability to understand business challenges and translate them into concrete technology solutions.\n- Strong analytical and problem-solving skills.\n- Excellent communication skills and ability to work with multidisciplinary teams.\n- Fluent English, both written and spoken.\n\n⭐ Additional skills considered an asset\n\n- Practical experience with Mistral AI, AWS AgentCore and/or Databricks.\n- Curiosity, autonomy and pragmatism.\n- Ability to thrive in an innovative and constantly evolving technology environment.",
+        "de": "🎯 Ihre Hauptaufgaben\n\nIm Rahmen des Ausbaus ihrer digitalen Aktivitäten und der Beschleunigung ihres Programms für künstliche Intelligenz sucht das Team Digital Innovation eine Fachkraft für KI-Deployment.\n\nSie werden an der Schnittstelle zwischen Fachbereichen und Technologie tätig sein, um Experimente mit generativer künstlicher Intelligenz in konkrete, operative und in großem Maßstab einsetzbare Lösungen umzuwandeln.\n\n- Analyse der Geschäftsanforderungen: Identifizierung der Workflows, Prozesse und operativen Herausforderungen, um Möglichkeiten zur Automatisierung und Optimierung mithilfe von KI zu erkennen.\n- Identifizierung von Anwendungsfällen: Übersetzung der Geschäftsanforderungen in relevante KI-Anwendungsfälle und Definition der damit verbundenen funktionalen und technischen Anforderungen.\n- Konzeption und Prototyping: Konzeption und Entwicklung von Prototypen für KI-Agenten und agentische Workflows, die insbesondere Mechanismen für Tool Use, RAG, APIs und Orchestrierung integrieren.\n- Technologische Lösungen: Arbeit mit Umgebungen und Technologien wie Mistral AI, AWS AgentCore und Databricks.\n- Tests und Bewertung: Bewertung der entwickelten Lösungen hinsichtlich Qualität, Zuverlässigkeit, Leistung und fachlicher Relevanz.\n- Bereitstellung: Begleitung des Übergangs von Prototypen zu operativen, wiederverwendbaren und in großem Maßstab einsetzbaren Lösungen.\n- Dokumentation: die entwickelten Lösungen formalisieren, Best Practices teilen und zur Erstellung wiederverwendbarer Komponenten und Vorlagen beitragen.\n- Unterstützung der Nutzer: Demonstrationen organisieren, Rückmeldungen der Fachabteilungen einholen und die vorgeschlagenen Lösungen kontinuierlich verbessern.\n\n👤 Gesuchtes Profil:\n\nSie verfügen über 3 bis 6 Jahre Erfahrung in einem der folgenden Bereiche:\n\n- Künstliche Intelligenz\n- Daten.\n- Lösungsentwicklung.\n- Technologische Beratung.\n- Digitale Transformation.\n\nSie verfügen über folgende Kompetenzen:\n\n- Gutes Verständnis von generativer künstlicher Intelligenz, LLMs und agentischen Architekturen.\n- Fähigkeit, eigenständig KI-Lösungen zu konzipieren und Prototypen zu erstellen, ohne notwendigerweise als spezialisierter Entwickler tätig zu sein.\n- Fähigkeit, geschäftliche Herausforderungen zu verstehen und in konkrete technologische Lösungen zu übersetzen.\n- Ausgeprägte analytische Fähigkeiten und Problemlösungskompetenz.\n- Hervorragende Kommunikationsfähigkeiten und Fähigkeit, mit interdisziplinären Teams zusammenzuarbeiten.\n- Fließende Englischkenntnisse in Wort und Schrift.\n\n⭐ Zusätzliche Kompetenzen von Vorteil\n\n- Praktische Erfahrung mit Mistral AI, AWS AgentCore und/oder Databricks.\n- Neugier, Selbstständigkeit und Pragmatismus.\n- Fähigkeit, sich in einem innovativen und sich ständig weiterentwickelnden technologischen Umfeld zu bewegen.",
+        "fr": "🎯 Vos principales missions\nDans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\nVous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\nVos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\nVous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-08T21:18:49.840Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-03T16:07:23.909Z",
+      "postedDate": "2026-12-03T16:07:23.909Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
+      "jobReqId": "744000165080995",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ai-deployment-specialist-talan-geneva-ge-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ai-deployment-specialist-talan-geneva-ge-switzerland"
+        ],
+        "en": [
+          "ai-deployment-specialist-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "ai-deployment-specialist-talan-geneva-ge-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-12-03T21:18:26.061Z",
+      "salaryMin": 63000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 63000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-03T21:18:49.840Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-ef9ff120bff5",
+      "slug": "responsabile-tecnico-fullstack-net-c-talan-geneve",
+      "slugByLocale": {
+        "it": "responsabile-tecnico-fullstack-net-c-talan-geneve",
+        "en": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+        "de": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+        "fr": "tech-lead-fullstack-net-c-talan-geneve-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Tech Lead Fullstack .NET / C#",
+      "titleByLocale": {
+        "it": "Responsabile tecnico Fullstack .NET / C#",
+        "en": "Fullstack Technical Manager .NET / C#",
+        "de": "Technischer Leiter.NET / C#",
+        "fr": "Tech Lead Fullstack .NET / C#"
+      },
+      "description": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\n En tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\n Responsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\n Compétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée.",
+      "descriptionByLocale": {
+        "it": "All'interno del team di sviluppo digitale, si sta guidando tecnicamente il design, lo sviluppo e l'evoluzione delle applicazioni digitali dedicate alla gestione della ricchezza.\nCome Tech Lead Fullstack, sei il riferimento tecnico del tuo perimetro. Interviene in tutta la catena di sviluppo, da frontend a backend, garantendo al contempo la qualità, la sicurezza e le prestazioni delle applicazioni. Supporti gli sviluppatori, contribuisci alle scelte architettoniche e partecipi attivamente al supporto di produzione e applicazione.\nResponsabilità chiave\n\n• Definire gli orientamenti tecnici e le architetture applicative.\n\n• Partecipare allo sviluppo completo e risolvere problemi tecnici complessi.\n\n• Sostenere gli sviluppatori, condurre le recensioni dei codici e promuovere buone pratiche.\n\n• Assicurare la qualità, la sicurezza, le prestazioni e la manutenzione delle applicazioni.\n\n• Contribuire all'industrializzazione degli sviluppi, delle tubazioni CI/CD e delle distribuzioni.\n\n• Partecipazione alla produzione\nCompetenza tecnica\n\n• Backend: C#, .NET, REST API e architetture microservices.\n\n• Fronte: Angolare, React o Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Contenitore: Docker, Kubernetes, OpenShift.\n\n• Distribuzione: Helm, Kustomize, Argo CD.\n\n• Infrastrutture: Windows Server e IIS.\n\n• Sensibilità alle questioni di sicurezza e riservatezza dei dati.\n\n• Esperienza confermata in pieno sviluppo e solida esperienza .NET / C#.\n\n• Capacità di prendere decisioni tecniche, sostenere un team e lavorare in modo indipendente.\n\n• Analisi eccellente, pragmatismo, rigore e senso di responsabilità.\n\n• Eccellente resistenza allo stress, capacità di gestire le priorità, emergenze e vincoli di tempo in un ambiente esigente.\n\n• Buona relazione, comunicazione costruttiva e capacità di collaborare con vari interlocutori.\n\n• Inglese comune e francese, sia orale che scritta.\n\n• L'esperienza nel settore bancario o bancario privato è un bene.\n\nPosizione: Residence in Svizzera.",
+        "en": "Within the Digital Development team, you are technically leading the design, development and evolution of digital applications dedicated to wealth management.\nAs Tech Lead Fullstack, you are the technical reference of your perimeter. You intervene throughout the development chain, from frontend to backend, while guaranteeing the quality, security and performance of applications. You support developers, contribute to architectural choices and actively participate in production and application support.\nKey responsibilities\n\n• Define technical orientations and application architectures.\n\n• Participate in fullstack development and solving complex technical issues.\n\n• Support developers, conduct code reviews and promote good practices.\n\n• Ensure the quality, security, performance and maintenance of applications.\n\n• Contribute to the industrialization of developments, CI/CD pipelines and deployments.\n\n• Participate in production\nTechnical expertise\n\n• Backend : C#, .NET, REST API and microservices architectures.\n\n• Frontend : Angular, React or Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Deployment: Helm, Kustomize, Argo CD.\n\n• Infrastructure: Windows Server and IIS.\n\n• Sensitivity to application security and data confidentiality issues.\n\n• Experience confirmed in fullstack development and solid .NET / C# expertise.\n\n• Ability to make technical decisions, support a team and work independently.\n\n• Excellent analysis, pragmatism, rigour and sense of responsibility.\n\n• Excellent stress resistance, ability to manage priorities, emergencies and time constraints in a demanding environment.\n\n• Good relationship, constructive communication and ability to collaborate with various interlocutors.\n\n• Common English and French, both oral and written.\n\n• Experience in banking or private banking is an asset.\n\nLocation: Residence in Switzerland.",
+        "de": "Innerhalb des Digital Development Teams leiten Sie technisch das Design, die Entwicklung und die Weiterentwicklung von digitalen Anwendungen, die sich dem Vermögensmanagement widmen.\nAls Tech Lead Fullstack sind Sie die technische Referenz Ihres Perimeters. Sie intervenieren in der gesamten Entwicklungskette, vom Frontend bis zum Backend, und garantieren gleichzeitig die Qualität, Sicherheit und Leistung von Anwendungen. Sie unterstützen Entwickler, tragen zu architektonischen Entscheidungen bei und beteiligen sich aktiv an der Produktions- und Anwendungsunterstützung.\nHauptzuständigkeiten\n\n• Definieren Sie technische Ausrichtungen und Anwendungsarchitekturen.\n\n• Beteiligen Sie sich an der Fullstack-Entwicklung und der Lösung komplexer technischer Probleme.\n\n• Unterstützen Sie Entwickler, führen Sie Code Reviews durch und fördern Sie gute Praktiken.\n\n• Gewährleistung der Qualität, Sicherheit, Leistung und Wartung von Anwendungen.\n\n• Beitrag zur Industrialisierung von Entwicklungen, CI/CD-Pipelines und Deployments.\n\n• Teilnahme an der Produktion\nTechnische Expertise\n\n• Backend: C#, .NET, REST API und Microservices-Architekturen.\n\n• Frontend: Angular, React oder Vue.js.\n\n• Datenbanken: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Einsatz: Helm, Kustomize, Argo CD.\n\n• Infrastruktur: Windows Server und IIS.\n\n• Sensitivität für die Anwendungssicherheit und Datenschutzprobleme.\n\n• Erfahrung bestätigt in Fullstack-Entwicklung und solide .NET / C# Expertise.\n\n• Fähigkeit, technische Entscheidungen zu treffen, ein Team zu unterstützen und unabhängig zu arbeiten.\n\n• Ausgezeichnete Analyse, Pragmatismus, Strenge und Verantwortungsbewusstsein.\n\n• Hervorragende Stressresistenz, Fähigkeit, Prioritäten, Notfälle und Zeitbeschränkungen in einer anspruchsvollen Umgebung zu verwalten.\n\n• Gute Beziehung, konstruktive Kommunikation und die Fähigkeit, mit verschiedenen Gesprächspartnern zusammenzuarbeiten.\n\n• Englisch und Französisch, sowohl mündlich als auch schriftlich.\n\n• Erfahrung im Banking oder Private Banking ist ein Asset.\n\nStandort: Wohnsitz in der Schweiz.",
+        "fr": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\nEn tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\nResponsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\nCompétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée."
+      },
+      "needsRetranslation": false,
+      "location": "Genève, , Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-08T21:18:49.838Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-27T14:52:36.213Z",
+      "postedDate": "2026-11-27T14:52:36.213Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
+      "jobReqId": "744000164051729",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+        "fullstack-technical-manager-net-c-talan-geneve-switzerland",
+        "technischer-leiter-net-c-talan-geneve-switzerland"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "tech-lead-fullstack-net-c-talan-geneve-switzerland",
+          "fullstack-technical-manager-net-c-talan-geneve-switzerland"
+        ],
+        "de": [
+          "technischer-leiter-net-c-talan-geneve-switzerland"
+        ]
+      },
+      "firstSeenAt": "2026-10-23T21:11:18.471Z",
+      "salaryMin": 97500,
+      "salaryMax": 165500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 97500,
+          "maxValue": 165500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-25T21:18:49.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +456,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000164051558-senior-business-analyst-orchestrade?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.711Z",
+      "crawledAt": "2026-12-08T21:18:49.835Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -340,7 +510,89 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:14:43.711Z",
+      "validThrough": "2027-02-25T21:18:49.835Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talan-2ad20298aef5",
+      "slug": "forward-deployed-ingegnere-ia-talan-geneva",
+      "slugByLocale": {
+        "it": "forward-deployed-ingegnere-ia-talan-geneva",
+        "en": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
+        "de": "forward-deployed-ingenieur-ia-talan-geneva",
+        "fr": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+      },
+      "company": "Talan",
+      "companyKey": "talan",
+      "companyDomain": "talan.com",
+      "title": "Forward Deployed Engineer (IA)",
+      "titleByLocale": {
+        "it": "Forward Deployed Ingegnere (IA)",
+        "en": "Forward Deployed Engineer (AI)",
+        "de": "Forward Deployed Ingenieur (IA)",
+        "fr": "Forward Deployed Engineer (IA)"
+      },
+      "description": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\n Vous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\n Atouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\n Formation : Master en informatique ou dans un domaine équivalent.\n Environnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n.",
+      "descriptionByLocale": {
+        "it": "Stiamo cercando un Ingegnere Deployed Avanti per rafforzare il nostro team AI e distribuire le nostre soluzioni di intelligenza artificiale direttamente agli ambienti dei nostri clienti.\nInterverrete su diversi progetti e contesti client, dalla soluzione convalidata alla produzione: installazione, sicurezza, integrazione con sistemi esistenti, funzionamento e trasferimento a team interni. Sarete il partner tecnico dei team IT, sicurezza e dati del cliente, e il relè di campo dei nostri team di sviluppo.\n\n• Distribuire e configurare soluzioni AI (agenti, assistenti, applicazioni LLM) in ambienti clienti, principalmente Azure, ma anche AWS, Google Cloud o on-premise.\n\n• Progettare e automatizzare le implementazioni (come infrastruttura di codice, tubazioni CI/CD, contenitori) per renderle riproducibili da un cliente all'altro.\n\n• Avere le architetture convalidate dai team di sicurezza del cliente: rete privata, gestione dell'identità e dell'accesso, segreti, residenza dei dati.\n\n• Integrare le soluzioni nei sistemi esistenti: fonti di dati, piattaforme analitiche, strumenti collaborativi, API e directory aziendali.\n\n• Stabilire supervisione, registrazione e monitoraggio di utilizzo e costi.\n\n• Assicurare affidabilità, sicurezza, prestazioni e disponibilità dei servizi di produzione.\n\n• Utilizzare strumenti generici AI per accelerare lo sviluppo, il test, l'analisi dei registri e la documentazione, convalidando la qualità dei risultati prodotti.\n\n• Collabora con team tecnici e aziendali di clienti e assicura la documentazione delle soluzioni implementate.\n\n• Esperienza minima di 5 anni in cloud engineering, DevOps, piattaforma o sviluppo software, con start-up in ambiente aziendale.\n\n• Eccellente padronanza di Azure: rete (reti virtuali, endpoint privati, gateway), Entra ID (identità gestita, OAuth 2.0), hosting applicazioni, Key Vault, Azure Monitor.\n\n• Esperienza pratica di almeno un altro ambiente: AWS, Google Cloud, Kubernetes, OpenShift o on-premise.\n\n• Controllo dell'infrastruttura di codice (Terraform o Bicep) e delle tubazioni CI/CD.\n\n• Ottimo controllo di Python e ambienti containerizzati (Docker, Kubernetes).\n\n• Esperienza nell'implementazione delle applicazioni LLM e integrarle in sistemi aziendali: endpoint di modello, framework di agente (LangGraph, LangChain), osservabilità e valutazione.\n\n• Esperienza in ambienti regolamentati: recensioni di sicurezza, gestione dei cambiamenti, principio di meno privilegi.\n\n• Utilizzando gli assistenti IA per lo sviluppo e l'automazione, con la capacità di valutare criticamente il codice generato.\n\n• Capacità di distribuire e mantenere servizi critici, sicuri e in evoluzione.\n\n• Autonomia, eccellenti capacità analitiche, di problem solving e di comunicazione, compresi gli interlocutori non tecnici.\n\n• Inglese comune e francese.\nAttività complementari\n\n• Modello Context Protocol (MCP) esperienza pratica.\n\n• Conoscenza di Microsoft Fabric e Power BI e applicazioni Microsoft Teams.\n\n• Distribuzione di modelli locali su server GPU.\n\n• Certificazioni Azure.\nFormazione: Master in Informatica o equivalente.\nAmbiente tecnico: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI e AI strumenti applicati allo sviluppo.\n\n.",
+        "en": "We are looking for a Forward Deployed Engineer to strengthen our AI team and deploy our artificial intelligence solutions directly to our customers' environments.\nYou will intervene on several projects and client contexts, from validated solution to production: installation, security, integration with existing systems, operation and transfer to internal teams. You will be the technical partner of the IT, security and data teams of the customer, and the field relay of our development teams.\n\n• Deploy and configure AI solutions (agents, assistants, LLM applications) in customer environments, mainly Azure, but also AWS, Google Cloud or on-premise.\n\n• Design and automate deployments (as code infrastructure, CI/CD pipelines, containers) to make them reproducible from one client to another.\n\n• Have the architectures validated by the customer security teams: private network, identity and access management, secrets, data residence.\n\n• Integrate solutions into existing systems: data sources, analytical platforms, collaborative tools, API and business directories.\n\n• Establish supervision, logging and monitoring of usage and costs.\n\n• Ensure reliability, safety, performance and availability of production services.\n\n• Use generic AI tools to accelerate development, testing, log analysis and documentation, while validating the quality of the results produced.\n\n• Collaborate with technical and business teams of clients and ensure documentation of deployed solutions.\n\n• Minimum 5 years experience in cloud engineering, DevOps, platform or software development, with start-ups in business environment.\n\n• Excellent mastery of Azure: network (virtual networks, private endpoints, gateways), Entra ID (managed identities, OAuth 2.0), application hosting, Key Vault, Azure Monitor.\n\n• Practical experience of at least one other environment: AWS, Google Cloud, Kubernetes, OpenShift or on-premise.\n\n• Control of as code infrastructure (Terraform or Bicep) and CI/CD pipelines.\n\n• Very good control of Python and containerized environments (Docker, Kubernetes).\n\n• Experience in deploying LLM applications and integrating them into business systems: model endpoints, agent frameworks (LangGraph, LangChain), observability and evaluation.\n\n• Experience in regulated environments: security reviews, change management, the principle of least privilege.\n\n• Using IA assistants for development and automation, with a capacity to critically evaluate the generated code.\n\n• Ability to deploy and maintain critical, secure and evolving services.\n\n• Autonomy, excellent analytical, problem-solving and communication capabilities, including non-technical interlocutors.\n\n• Common English and French.\nComplementary assets\n\n• Model Context Protocol (MCP) practical experience.\n\n• Knowledge of Microsoft Fabric and Power BI as well as Microsoft Teams applications.\n\n• Local model deployment on GPU servers.\n\n• Azure certifications.\nTraining: Master in Computer Science or equivalent.\nTechnical environment: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI and AI tools applied to development.\n\n.",
+        "de": "Wir suchen einen Forward Deployed Engineer, um unser KI-Team zu stärken und unsere Lösungen für künstliche Intelligenz direkt in den Umgebungen unserer Kunden einzusetzen.\nSie werden in verschiedene Projekte und Kundenkontexte eingreifen, von der validierten Lösung bis zur Produktion: Installation, Sicherheit, Integration in bestehende Systeme, Betrieb und Übertragung an interne Teams. Sie sind der technische Partner der IT-, Sicherheits- und Datenteams des Kunden und der Feldrelais unserer Entwicklungsteams.\n\n• Bereitstellung und Konfiguration von KI-Lösungen (Agenten, Assistenten, LLM-Anwendungen) in Kundenumgebungen, hauptsächlich Azure, aber auch AWS, Google Cloud oder On-Premise.\n\n• Design und Automatisierung von Bereitstellungen (als Code-Infrastruktur, CI/CD-Pipelines, Container), um sie von einem Client zum anderen reproduzierbar zu machen.\n\n• Lassen Sie die Architekturen von den Kundensicherheitsteams validieren: privates Netzwerk, Identitäts- und Zugriffsmanagement, Geheimnisse, Datenspeicherung.\n\n• Integrieren Sie Lösungen in bestehende Systeme: Datenquellen, analytische Plattformen, kollaborative Tools, API und Unternehmensverzeichnisse.\n\n• Einrichtung von Überwachung, Protokollierung und Überwachung von Nutzung und Kosten.\n\n• Gewährleistung von Zuverlässigkeit, Sicherheit, Leistung und Verfügbarkeit von Produktionsdienstleistungen.\n\n• Verwenden Sie generische KI-Tools, um Entwicklung, Tests, Protokollanalyse und Dokumentation zu beschleunigen und gleichzeitig die Qualität der erzielten Ergebnisse zu validieren.\n\n• Arbeiten Sie mit technischen und geschäftlichen Kundenteams zusammen und gewährleisten Sie die Dokumentation der bereitgestellten Lösungen.\n\n• Mindestens 5 Jahre Erfahrung in Cloud Engineering, DevOps, Plattform- oder Softwareentwicklung mit Start-ups im Geschäftsumfeld.\n\n• Hervorragende Beherrschung von Azure: Netzwerk (virtuelle Netzwerke, private Endpunkte, Gateways), Entra ID (verwaltete Identitäten, OAuth 2.0), Anwendungshosting, Key Vault, Azure Monitor.\n\n• Praktische Erfahrung in mindestens einer anderen Umgebung: AWS, Google Cloud, Kubernetes, OpenShift oder On-Premise.\n\n• Steuerung von als Code Infrastruktur (Terraform oder Bicep) und CI/CD Pipelines.\n\n• Sehr gute Kontrolle über Python und containerisierte Umgebungen (Docker, Kubernetes).\n\n• Erfahrung in der Bereitstellung von LLM-Anwendungen und deren Integration in Geschäftssysteme: Modell-Endpunkte, Agenten-Frameworks (LangGraph, LangChain), Beobachtbarkeit und Auswertung.\n\n• Erfahrung in regulierten Umgebungen: Sicherheitsüberprüfungen, Change Management, das Prinzip der geringsten Privilegien.\n\n• Verwendung von IA-Assistenten für Entwicklung und Automatisierung, mit der Fähigkeit, den generierten Code kritisch zu bewerten.\n\n• Fähigkeit, kritische, sichere und sich entwickelnde Dienste bereitzustellen und zu pflegen.\n\n• Autonomie, ausgezeichnete Analyse-, Problemlösungs- und Kommunikationsfähigkeiten, einschließlich nicht-technischer Gesprächspartner.\n\n• Englisch und Französisch.\nZusätzliche Vermögenswerte\n\n• Praxiserfahrung im Model Context Protocol (MCP).\n\n• Kenntnisse von Microsoft Fabric und Power BI sowie Microsoft Teams Anwendungen.\n\n• Lokale Modellbereitstellung auf GPU-Servern.\n\n• Azure Zertifizierungen.\nAusbildung: Master in Informatik oder gleichwertig.\nTechnische Umgebung: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI und AI-Tools, die für die Entwicklung verwendet werden.\n\n.",
+        "fr": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\nVous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\nAtouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\nFormation : Master en informatique ou dans un domaine équivalent.\nEnvironnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n."
+      },
+      "needsRetranslation": false,
+      "location": "Geneva, GE, Switzerland",
+      "canton": "GE",
+      "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
+      "source": "Talan Dedicated Parser (SmartRecruiters)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-08T21:18:49.832Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "postalCode": "1201",
+      "streetAddress": "Place Ruth-Bösiger 6",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "IT / SAP / AI Consulting",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07T13:27:46.493Z",
+      "postedDate": "2026-12-07T13:27:46.493Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
+      "jobReqId": "744000165750470",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-07T21:14:43.692Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+        ],
+        "de": [
+          "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+        ]
+      },
+      "previousSlugs": [
+        "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
+      ],
+      "salaryMin": 63000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 63000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-07T21:18:49.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +627,7 @@
       "url": "https://jobs.smartrecruiters.com/Talan/744000164378030-consultant-e-ia-agentique-plugins-skills-mcp?oga=true",
       "source": "Talan Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.708Z",
+      "crawledAt": "2026-12-08T21:18:49.828Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "postalCode": "1201",
@@ -425,331 +677,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T21:14:43.708Z",
+      "validThrough": "2027-02-28T21:18:49.828Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-62caf13b258a",
-      "slug": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
-      "slugByLocale": {
-        "it": "specialista-di-implementazione-dell-ia-talan-geneva-ge-switzerland",
-        "en": "aig3-talan-geneva-ge-switzerland",
-        "de": "spezialist-in-fur-ki-implementierung-talan-geneva-ge-switzerland",
-        "fr": "ai-deployment-specialist-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "AI Deployment Specialist",
-      "titleByLocale": {
-        "it": "Specialista di implementazione dell’IA",
-        "en": "AIG3",
-        "de": "Spezialist:in für KI-Implementierung",
-        "fr": "AI Deployment Specialist"
-      },
-      "description": "🎯 Vos principales missions\n Dans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\n Vous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\n Vos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\n Vous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution.",
-      "descriptionByLocale": {
-        "it": "🎯 Le tue principali missioni\n\nNell'ambito dello sviluppo delle sue attività digitali e dell'accelerazione del suo programma di intelligenza artificiale, il team Digital Innovation è alla ricerca di uno/a AI Deployment Specialist\n\nLavorerai all'intersezione tra business e tecnologia per trasformare le sperimentazioni di intelligenza artificiale generativa in soluzioni concrete, operative e implementabili su larga scala.\n\n- Analisi delle esigenze aziendali: identificare i flussi di lavoro, i processi e le problematiche operative per individuare opportunità di automazione e ottimizzazione grazie all'IA.\n- Identificazione dei casi d'uso: tradurre le esigenze aziendali in casi d'uso dell'IA pertinenti e definire i relativi requisiti funzionali e tecnici.\n- Progettazione e prototipazione: progettare e sviluppare prototipi di agenti IA e flussi di lavoro agentici che integrino in particolare meccanismi di Tool Use, RAG, API e orchestrazione.\n- Soluzioni tecnologiche: lavorare con ambienti e tecnologie quali Mistral AI, AWS AgentCore e Databricks.\n- Test e valutazione: valutare le soluzioni sviluppate in termini di qualità, affidabilità, prestazioni e pertinenza aziendale.\n- Implementazione: accompagnare il passaggio dai prototipi a soluzioni operative, riutilizzabili e implementabili su larga scala.\n- Documentazione: formalizzare le soluzioni sviluppate, condividere le buone pratiche e contribuire alla creazione di componenti e modelli riutilizzabili.\n- Supporto agli utenti: organizzare dimostrazioni, raccogliere i feedback dei team aziendali e migliorare continuamente le soluzioni proposte.\n\n👤 Profilo ricercato:\n\nHai da 3 a 6 anni di esperienza in uno dei seguenti ambiti:\n\n- Intelligenza artificiale\n- Dati.\n- Ingegneria delle soluzioni.\n- Consulenza tecnologica.\n- Trasformazione digitale.\n\nPossiedi le seguenti competenze:\n\n- Buona comprensione dell'intelligenza artificiale generativa, degli LLM e delle architetture agentiche.\n- Capacità di progettare e prototipare soluzioni di IA in autonomia, senza necessariamente essere uno sviluppatore specializzato.\n- Capacità di comprendere le esigenze aziendali e tradurle in soluzioni tecnologiche concrete.\n- Solide competenze analitiche e capacità di risolvere problemi.\n- Eccellenti doti comunicative e capacità di lavorare con team multidisciplinari.\n- Inglese fluente, sia scritto che parlato.\n\n⭐ Competenze aggiuntive gradite\n\n- Esperienza pratica con Mistral AI, AWS AgentCore e/o Databricks.\n- Curiosità, autonomia e pragmatismo.\n- Capacità di operare in un ambiente tecnologico innovativo e in continua evoluzione.",
-        "en": "🎯 Your main responsibilities\n\nAs part of the development of its digital activities and the acceleration of its artificial intelligence program, the Digital Innovation team is looking for an AI Deployment Specialist\n\nYou will work at the intersection of business and technology to transform generative artificial intelligence experiments into concrete, operational solutions that can be deployed at scale.\n\n- Business needs analysis: identify workflows, processes and operational issues to detect opportunities for automation and optimization through AI.\n- Use case identification: translate business needs into relevant AI use cases and define the associated functional and technical requirements.\n- Design and prototyping: design and develop prototypes of AI agents and agentic workflows, incorporating mechanisms such as Tool Use, RAG, APIs and orchestration.\n- Technology solutions: work with environments and technologies such as Mistral AI, AWS AgentCore and Databricks.\n- Testing and evaluation: evaluate the solutions developed in terms of quality, reliability, performance and business relevance.\n- Deployment: support the transition from prototypes to operational, reusable solutions that can be deployed at scale.\n- Documentation: document the solutions developed, share best practices and contribute to the creation of reusable components and models.\n- User support: organize demonstrations, gather feedback from business teams and continuously improve the proposed solutions.\n\n👤 Desired profile:\n\nYou have 3 to 6 years of experience in one of the following areas:\n\n- Artificial intelligence\n- Data.\n- Solution Engineering.\n- Technology consulting.\n- Digital transformation.\n\nYou have the following skills:\n\n- Good understanding of generative artificial intelligence, LLMs and agentic architectures.\n- Ability to independently design and prototype AI solutions, without necessarily being a specialized developer.\n- Ability to understand business challenges and translate them into concrete technology solutions.\n- Strong analytical and problem-solving skills.\n- Excellent communication skills and ability to work with multidisciplinary teams.\n- Fluent English, both written and spoken.\n\n⭐ Additional skills considered an asset\n\n- Practical experience with Mistral AI, AWS AgentCore and/or Databricks.\n- Curiosity, autonomy and pragmatism.\n- Ability to thrive in an innovative and constantly evolving technology environment.",
-        "de": "🎯 Ihre Hauptaufgaben\n\nIm Rahmen des Ausbaus ihrer digitalen Aktivitäten und der Beschleunigung ihres Programms für künstliche Intelligenz sucht das Team Digital Innovation eine Fachkraft für KI-Deployment.\n\nSie werden an der Schnittstelle zwischen Fachbereichen und Technologie tätig sein, um Experimente mit generativer künstlicher Intelligenz in konkrete, operative und in großem Maßstab einsetzbare Lösungen umzuwandeln.\n\n- Analyse der Geschäftsanforderungen: Identifizierung der Workflows, Prozesse und operativen Herausforderungen, um Möglichkeiten zur Automatisierung und Optimierung mithilfe von KI zu erkennen.\n- Identifizierung von Anwendungsfällen: Übersetzung der Geschäftsanforderungen in relevante KI-Anwendungsfälle und Definition der damit verbundenen funktionalen und technischen Anforderungen.\n- Konzeption und Prototyping: Konzeption und Entwicklung von Prototypen für KI-Agenten und agentische Workflows, die insbesondere Mechanismen für Tool Use, RAG, APIs und Orchestrierung integrieren.\n- Technologische Lösungen: Arbeit mit Umgebungen und Technologien wie Mistral AI, AWS AgentCore und Databricks.\n- Tests und Bewertung: Bewertung der entwickelten Lösungen hinsichtlich Qualität, Zuverlässigkeit, Leistung und fachlicher Relevanz.\n- Bereitstellung: Begleitung des Übergangs von Prototypen zu operativen, wiederverwendbaren und in großem Maßstab einsetzbaren Lösungen.\n- Dokumentation: die entwickelten Lösungen formalisieren, Best Practices teilen und zur Erstellung wiederverwendbarer Komponenten und Vorlagen beitragen.\n- Unterstützung der Nutzer: Demonstrationen organisieren, Rückmeldungen der Fachabteilungen einholen und die vorgeschlagenen Lösungen kontinuierlich verbessern.\n\n👤 Gesuchtes Profil:\n\nSie verfügen über 3 bis 6 Jahre Erfahrung in einem der folgenden Bereiche:\n\n- Künstliche Intelligenz\n- Daten.\n- Lösungsentwicklung.\n- Technologische Beratung.\n- Digitale Transformation.\n\nSie verfügen über folgende Kompetenzen:\n\n- Gutes Verständnis von generativer künstlicher Intelligenz, LLMs und agentischen Architekturen.\n- Fähigkeit, eigenständig KI-Lösungen zu konzipieren und Prototypen zu erstellen, ohne notwendigerweise als spezialisierter Entwickler tätig zu sein.\n- Fähigkeit, geschäftliche Herausforderungen zu verstehen und in konkrete technologische Lösungen zu übersetzen.\n- Ausgeprägte analytische Fähigkeiten und Problemlösungskompetenz.\n- Hervorragende Kommunikationsfähigkeiten und Fähigkeit, mit interdisziplinären Teams zusammenzuarbeiten.\n- Fließende Englischkenntnisse in Wort und Schrift.\n\n⭐ Zusätzliche Kompetenzen von Vorteil\n\n- Praktische Erfahrung mit Mistral AI, AWS AgentCore und/oder Databricks.\n- Neugier, Selbstständigkeit und Pragmatismus.\n- Fähigkeit, sich in einem innovativen und sich ständig weiterentwickelnden technologischen Umfeld zu bewegen.",
-        "fr": "🎯 Vos principales missions\nDans le cadre du développement de ses activités digitales et de l'accélération de son programme d'intelligence artificielle, l'équipe Digital Innovation recherche un(e) AI Deployment Specialist\nVous interviendrez à la croisée des métiers et de la technologie afin de transformer les expérimentations en intelligence artificielle générative en solutions concrètes, opérationnelles et déployables à grande échelle.\nVos principales missions\n\n• Analyse des besoins métiers : identifier les workflows, les processus et les problématiques opérationnelles afin de détecter les opportunités d'automatisation et d'optimisation grâce à l'IA.\n\n• Identification des cas d'usage : traduire les besoins métiers en cas d'usage IA pertinents et définir les exigences fonctionnelles et techniques associées.\n\n• Conception et prototypage : concevoir et développer des prototypes d'agents IA et de workflows agentiques intégrant notamment des mécanismes de Tool Use, RAG, APIs et orchestration.\n\n• Solutions technologiques : travailler avec des environnements et technologies tels que Mistral AI, AWS AgentCore et Databricks.\n\n• Tests et évaluation : évaluer les solutions développées en matière de qualité, de fiabilité, de performance et de pertinence métier.\n\n• Déploiement : accompagner le passage des prototypes à des solutions opérationnelles, réutilisables et déployables à grande échelle.\n\n• Documentation : formaliser les solutions développées, partager les bonnes pratiques et contribuer à la création de composants et de modèles réutilisables.\n\n• Accompagnement des utilisateurs : organiser des démonstrations, recueillir les retours des équipes métiers et améliorer continuellement les solutions proposées.\n\n👤 Profil recherché:\nVous justifiez de 3 à 6 ans d'expérience dans l'un des domaines suivants :\n\n• Intelligence artificielle\n\n• Data.\n\n• Solution Engineering.\n\n• Conseil technologique.\n\n• Transformation digitale.\n\nVous possédez les compétences suivantes :\n\n• Bonne compréhension de l'intelligence artificielle générative, des LLM et des architectures agentiques.\n\n• Capacité à concevoir et prototyper des solutions IA de manière autonome, sans nécessairement être un développeur spécialisé.\n\n• Capacité à comprendre les enjeux métiers et à les traduire en solutions technologiques concrètes.\n\n• Solides compétences analytiques et capacités de résolution de problèmes.\n\n• Excellentes qualités de communication et aptitude à travailler avec des équipes pluridisciplinaires.\n\n• Anglais courant, à l'écrit comme à l'oral.\n\n⭐ Compétences complémentaires appréciées\n\n• Expérience pratique de Mistral AI, AWS AgentCore et/ou Databricks.\n\n• Curiosité, autonomie et pragmatisme.\n\n• Capacité à évoluer dans un environnement technologique innovant et en constante évolution."
-      },
-      "needsRetranslation": false,
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.702Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-03T16:07:23.909Z",
-      "postedDate": "2026-12-03T16:07:23.909Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165080995-ai-deployment-specialist?oga=true",
-      "jobReqId": "744000165080995",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ai-deployment-specialist-talan-geneva-ge-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ],
-        "en": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ],
-        "de": [
-          "ai-deployment-specialist-talan-geneva-ge-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-12-03T21:18:26.061Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:14:43.702Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-ef9ff120bff5",
-      "slug": "responsabile-tecnico-fullstack-net-c-talan-geneve",
-      "slugByLocale": {
-        "it": "responsabile-tecnico-fullstack-net-c-talan-geneve",
-        "en": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-        "de": "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-        "fr": "tech-lead-fullstack-net-c-talan-geneve-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Tech Lead Fullstack .NET / C#",
-      "titleByLocale": {
-        "it": "Responsabile tecnico Fullstack .NET / C#",
-        "en": "Fullstack Technical Manager .NET / C#",
-        "de": "Technischer Leiter.NET / C#",
-        "fr": "Tech Lead Fullstack .NET / C#"
-      },
-      "description": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\n En tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\n Responsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\n Compétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée.",
-      "descriptionByLocale": {
-        "it": "All'interno del team di sviluppo digitale, si sta guidando tecnicamente il design, lo sviluppo e l'evoluzione delle applicazioni digitali dedicate alla gestione della ricchezza.\nCome Tech Lead Fullstack, sei il riferimento tecnico del tuo perimetro. Interviene in tutta la catena di sviluppo, da frontend a backend, garantendo al contempo la qualità, la sicurezza e le prestazioni delle applicazioni. Supporti gli sviluppatori, contribuisci alle scelte architettoniche e partecipi attivamente al supporto di produzione e applicazione.\nResponsabilità chiave\n\n• Definire gli orientamenti tecnici e le architetture applicative.\n\n• Partecipare allo sviluppo completo e risolvere problemi tecnici complessi.\n\n• Sostenere gli sviluppatori, condurre le recensioni dei codici e promuovere buone pratiche.\n\n• Assicurare la qualità, la sicurezza, le prestazioni e la manutenzione delle applicazioni.\n\n• Contribuire all'industrializzazione degli sviluppi, delle tubazioni CI/CD e delle distribuzioni.\n\n• Partecipazione alla produzione\nCompetenza tecnica\n\n• Backend: C#, .NET, REST API e architetture microservices.\n\n• Fronte: Angolare, React o Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Contenitore: Docker, Kubernetes, OpenShift.\n\n• Distribuzione: Helm, Kustomize, Argo CD.\n\n• Infrastrutture: Windows Server e IIS.\n\n• Sensibilità alle questioni di sicurezza e riservatezza dei dati.\n\n• Esperienza confermata in pieno sviluppo e solida esperienza .NET / C#.\n\n• Capacità di prendere decisioni tecniche, sostenere un team e lavorare in modo indipendente.\n\n• Analisi eccellente, pragmatismo, rigore e senso di responsabilità.\n\n• Eccellente resistenza allo stress, capacità di gestire le priorità, emergenze e vincoli di tempo in un ambiente esigente.\n\n• Buona relazione, comunicazione costruttiva e capacità di collaborare con vari interlocutori.\n\n• Inglese comune e francese, sia orale che scritta.\n\n• L'esperienza nel settore bancario o bancario privato è un bene.\n\nPosizione: Residence in Svizzera.",
-        "en": "Within the Digital Development team, you are technically leading the design, development and evolution of digital applications dedicated to wealth management.\nAs Tech Lead Fullstack, you are the technical reference of your perimeter. You intervene throughout the development chain, from frontend to backend, while guaranteeing the quality, security and performance of applications. You support developers, contribute to architectural choices and actively participate in production and application support.\nKey responsibilities\n\n• Define technical orientations and application architectures.\n\n• Participate in fullstack development and solving complex technical issues.\n\n• Support developers, conduct code reviews and promote good practices.\n\n• Ensure the quality, security, performance and maintenance of applications.\n\n• Contribute to the industrialization of developments, CI/CD pipelines and deployments.\n\n• Participate in production\nTechnical expertise\n\n• Backend : C#, .NET, REST API and microservices architectures.\n\n• Frontend : Angular, React or Vue.js.\n\n• Databases: Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Deployment: Helm, Kustomize, Argo CD.\n\n• Infrastructure: Windows Server and IIS.\n\n• Sensitivity to application security and data confidentiality issues.\n\n• Experience confirmed in fullstack development and solid .NET / C# expertise.\n\n• Ability to make technical decisions, support a team and work independently.\n\n• Excellent analysis, pragmatism, rigour and sense of responsibility.\n\n• Excellent stress resistance, ability to manage priorities, emergencies and time constraints in a demanding environment.\n\n• Good relationship, constructive communication and ability to collaborate with various interlocutors.\n\n• Common English and French, both oral and written.\n\n• Experience in banking or private banking is an asset.\n\nLocation: Residence in Switzerland.",
-        "de": "Innerhalb des Digital Development Teams leiten Sie technisch das Design, die Entwicklung und die Weiterentwicklung von digitalen Anwendungen, die sich dem Vermögensmanagement widmen.\nAls Tech Lead Fullstack sind Sie die technische Referenz Ihres Perimeters. Sie intervenieren in der gesamten Entwicklungskette, vom Frontend bis zum Backend, und garantieren gleichzeitig die Qualität, Sicherheit und Leistung von Anwendungen. Sie unterstützen Entwickler, tragen zu architektonischen Entscheidungen bei und beteiligen sich aktiv an der Produktions- und Anwendungsunterstützung.\nHauptzuständigkeiten\n\n• Definieren Sie technische Ausrichtungen und Anwendungsarchitekturen.\n\n• Beteiligen Sie sich an der Fullstack-Entwicklung und der Lösung komplexer technischer Probleme.\n\n• Unterstützen Sie Entwickler, führen Sie Code Reviews durch und fördern Sie gute Praktiken.\n\n• Gewährleistung der Qualität, Sicherheit, Leistung und Wartung von Anwendungen.\n\n• Beitrag zur Industrialisierung von Entwicklungen, CI/CD-Pipelines und Deployments.\n\n• Teilnahme an der Produktion\nTechnische Expertise\n\n• Backend: C#, .NET, REST API und Microservices-Architekturen.\n\n• Frontend: Angular, React oder Vue.js.\n\n• Datenbanken: Microsoft SQL Server.\n\n• DevOps / DevSecOps: Azure DevOps, Git, SonarQube, CI/CD.\n\n• Container: Docker, Kubernetes, OpenShift.\n\n• Einsatz: Helm, Kustomize, Argo CD.\n\n• Infrastruktur: Windows Server und IIS.\n\n• Sensitivität für die Anwendungssicherheit und Datenschutzprobleme.\n\n• Erfahrung bestätigt in Fullstack-Entwicklung und solide .NET / C# Expertise.\n\n• Fähigkeit, technische Entscheidungen zu treffen, ein Team zu unterstützen und unabhängig zu arbeiten.\n\n• Ausgezeichnete Analyse, Pragmatismus, Strenge und Verantwortungsbewusstsein.\n\n• Hervorragende Stressresistenz, Fähigkeit, Prioritäten, Notfälle und Zeitbeschränkungen in einer anspruchsvollen Umgebung zu verwalten.\n\n• Gute Beziehung, konstruktive Kommunikation und die Fähigkeit, mit verschiedenen Gesprächspartnern zusammenzuarbeiten.\n\n• Englisch und Französisch, sowohl mündlich als auch schriftlich.\n\n• Erfahrung im Banking oder Private Banking ist ein Asset.\n\nStandort: Wohnsitz in der Schweiz.",
-        "fr": "Au sein de l’équipe Digital Development, vous pilotez techniquement la conception, le développement et l’évolution d’applications digitales dédiées à la gestion de fortune ( Wealth Management ).\nEn tant que Tech Lead Fullstack , vous êtes le référent technique de votre périmètre. Vous intervenez sur l’ensemble de la chaîne de développement, du frontend au backend, tout en garantissant la qualité, la sécurité et la performance des applications. Vous accompagnez les développeurs, contribuez aux choix d’architecture et participez activement aux mises en production ainsi qu’au support applicatif.\nResponsabilités principales\n\n• Définir les orientations techniques et les architectures applicatives.\n\n• Participer au développement fullstack et à la résolution des problématiques techniques complexes.\n\n• Accompagner les développeurs, réaliser des revues de code et promouvoir les bonnes pratiques.\n\n• Garantir la qualité, la sécurité, la performance et la maintenabilité des applications.\n\n• Contribuer à l’industrialisation des développements, aux pipelines CI/CD et aux déploiements.\n\n• Participer aux mises en production\nCompétences techniques\n\n• Backend : C#, .NET, API REST et architectures microservices.\n\n• Frontend : Angular, React ou Vue.js.\n\n• Bases de données : Microsoft SQL Server.\n\n• DevOps / DevSecOps : Azure DevOps, Git, SonarQube, CI/CD.\n\n• Conteneurisation : Docker, Kubernetes, OpenShift.\n\n• Déploiement : Helm, Kustomize, Argo CD.\n\n• Infrastructure : Windows Server et IIS.\n\n• Sensibilité aux enjeux de sécurité applicative et de confidentialité des données.\n\n• Expérience confirmée en développement fullstack et solide expertise .NET / C#.\n\n• Capacité à prendre des décisions techniques, à accompagner une équipe et à travailler de manière autonome.\n\n• Excellent esprit d’analyse, pragmatisme, rigueur et sens des responsabilités.\n\n• Excellente résistance au stress , capacité à gérer les priorités, les urgences et les contraintes de délais dans un environnement exigeant.\n\n• Bon relationnel, communication constructive et capacité à collaborer avec des interlocuteurs variés.\n\n• Français et anglais courants, à l’oral comme à l’écrit.\n\n• Une expérience dans le secteur bancaire ou la banque privée constitue un atout.\n\n📍 Localisation : Résidence en Suisse souhaitée."
-      },
-      "needsRetranslation": false,
-      "location": "Genève, , Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.699Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27T14:52:36.213Z",
-      "postedDate": "2026-11-27T14:52:36.213Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000164051729-tech-lead-fullstack-net-c-?oga=true",
-      "jobReqId": "744000164051729",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-        "fullstack-technical-manager-net-c-talan-geneve-switzerland",
-        "technischer-leiter-net-c-talan-geneve-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "tech-lead-fullstack-net-c-talan-geneve-switzerland",
-          "fullstack-technical-manager-net-c-talan-geneve-switzerland"
-        ],
-        "de": [
-          "technischer-leiter-net-c-talan-geneve-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-10-23T21:11:18.471Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:14:43.699Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talan-2ad20298aef5",
-      "slug": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
-      "slugByLocale": {
-        "fr": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
-        "it": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
-        "en": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland",
-        "de": "forward-deployed-engineer-ia-talan-geneva-ge-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "Forward Deployed Engineer (IA)",
-      "titleByLocale": {
-        "fr": "Forward Deployed Engineer (IA)",
-        "it": "Forward Deployed Ingegnere (IA)",
-        "en": "Forward Deployed Engineer (AI)",
-        "de": "Forward Deployed Ingenieur (IA)"
-      },
-      "description": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\n Vous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\n Atouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\n Formation : Master en informatique ou dans un domaine équivalent.\n Environnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n.",
-      "descriptionByLocale": {
-        "fr": "Nous recherchons un·e Forward Deployed Engineer pour renforcer notre équipe IA et déployer nos solutions d'intelligence artificielle directement dans les environnements de nos clients.\n Vous interviendrez sur plusieurs projets et plusieurs contextes clients, de la solution validée jusqu'à la mise en production : installation, sécurisation, intégration aux systèmes existants, exploitation et transfert aux équipes internes. Vous serez l'interlocuteur·rice technique des équipes IT, sécurité et data du client, et le relais terrain de nos équipes de développement.\n\n• Déployer et configurer des solutions d'IA (agents, assistants, applications LLM) dans les environnements clients, principalement Azure, mais aussi AWS, Google Cloud ou on-premise.\n\n• Concevoir et automatiser les déploiements (infrastructure as code, pipelines CI/CD, conteneurs) pour les rendre reproductibles d'un client à l'autre.\n\n• Faire valider les architectures par les équipes sécurité des clients : réseau privé, gestion des identités et des accès, secrets, résidence des données.\n\n• Intégrer les solutions aux systèmes existants : sources de données, plateformes analytiques, outils collaboratifs, API et annuaires d'entreprise.\n\n• Mettre en place la supervision, la journalisation et le suivi de l'usage et des coûts.\n\n• Assurer la fiabilité, la sécurité, la performance et la disponibilité des services en production.\n\n• Exploiter des outils d'IA générative pour accélérer le développement, les tests, l'analyse des logs et la documentation, tout en validant la qualité des résultats produits.\n\n• Collaborer avec les équipes techniques et métier des clients et assurer la documentation des solutions déployées.\n\n• Minimum 5 ans d'expérience en ingénierie cloud, DevOps, plateforme ou développement logiciel, avec des mises en production en environnement d'entreprise.\n\n• Excellente maîtrise d'Azure : réseau (réseaux virtuels, private endpoints, passerelles), Entra ID (identités managées, OAuth 2.0), hébergement applicatif, Key Vault, Azure Monitor.\n\n• Expérience pratique d'au moins un autre environnement : AWS, Google Cloud, Kubernetes, OpenShift ou on-premise.\n\n• Maîtrise de l'infrastructure as code (Terraform ou Bicep) et des pipelines CI/CD.\n\n• Très bonne maîtrise de Python et des environnements conteneurisés (Docker, Kubernetes).\n\n• Expérience du déploiement d'applications LLM et de leur intégration aux systèmes d'entreprise : endpoints de modèles, frameworks d'agents (LangGraph, LangChain), observabilité et évaluation.\n\n• Aisance dans les environnements régulés : revues de sécurité, gestion des changements, principe du moindre privilège.\n\n• Utilisation d'assistants IA pour le développement et l'automatisation, avec une capacité à évaluer de manière critique le code généré.\n\n• Capacité à déployer et maintenir des services critiques, sécurisés et évolutifs.\n\n• Autonomie, excellentes capacités d'analyse, de résolution de problèmes et de communication, y compris face à des interlocuteurs non techniques.\n\n• Français et anglais courants.\n Atouts complémentaires\n\n• Expérience pratique du Model Context Protocol (MCP).\n\n• Connaissance de Microsoft Fabric et Power BI, ainsi que des applications Microsoft Teams.\n\n• Déploiement de modèles en local sur serveurs GPU.\n\n• Certifications Azure.\n Formation : Master en informatique ou dans un domaine équivalent.\n Environnement technique : Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI et outils d'IA appliqués au développement.\n\n.",
-        "it": "Stiamo cercando un Ingegnere Deployed Avanti per rafforzare il nostro team AI e distribuire le nostre soluzioni di intelligenza artificiale direttamente agli ambienti dei nostri clienti.\n Interverrete su diversi progetti e contesti client, dalla soluzione convalidata alla produzione: installazione, sicurezza, integrazione con sistemi esistenti, funzionamento e trasferimento a team interni. Sarete il partner tecnico dei team IT, sicurezza e dati del cliente, e il relè di campo dei nostri team di sviluppo.\n\n• Distribuire e configurare soluzioni AI (agenti, assistenti, applicazioni LLM) in ambienti clienti, principalmente Azure, ma anche AWS, Google Cloud o on-premise.\n\n• Progettare e automatizzare le implementazioni (come infrastruttura di codice, tubazioni CI/CD, contenitori) per renderle riproducibili da un cliente all'altro.\n\n• Avere le architetture convalidate dai team di sicurezza del cliente: rete privata, gestione dell'identità e dell'accesso, segreti, residenza dei dati.\n\n• Integrare le soluzioni nei sistemi esistenti: fonti di dati, piattaforme analitiche, strumenti collaborativi, API e directory aziendali.\n\n• Stabilire supervisione, registrazione e monitoraggio di utilizzo e costi.\n\n• Assicurare affidabilità, sicurezza, prestazioni e disponibilità dei servizi di produzione.\n\n• Utilizzare strumenti generici AI per accelerare lo sviluppo, il test, l'analisi dei registri e la documentazione, convalidando la qualità dei risultati prodotti.\n\n• Collabora con team tecnici e aziendali di clienti e assicura la documentazione delle soluzioni implementate.\n\n• Esperienza minima di 5 anni in cloud engineering, DevOps, piattaforma o sviluppo software, con start-up in ambiente aziendale.\n\n• Eccellente padronanza di Azure: rete (reti virtuali, endpoint privati, gateway), Entra ID (identità gestita, OAuth 2.0), hosting applicazioni, Key Vault, Azure Monitor.\n\n• Esperienza pratica di almeno un altro ambiente: AWS, Google Cloud, Kubernetes, OpenShift o on-premise.\n\n• Controllo dell'infrastruttura di codice (Terraform o Bicep) e delle tubazioni CI/CD.\n\n• Ottimo controllo di Python e ambienti containerizzati (Docker, Kubernetes).\n\n• Esperienza nell'implementazione delle applicazioni LLM e integrarle in sistemi aziendali: endpoint di modello, framework di agente (LangGraph, LangChain), osservabilità e valutazione.\n\n• Esperienza in ambienti regolamentati: recensioni di sicurezza, gestione dei cambiamenti, principio di meno privilegi.\n\n• Utilizzando gli assistenti IA per lo sviluppo e l'automazione, con la capacità di valutare criticamente il codice generato.\n\n• Capacità di distribuire e mantenere servizi critici, sicuri e in evoluzione.\n\n• Autonomia, eccellenti capacità analitiche, di problem solving e di comunicazione, compresi gli interlocutori non tecnici.\n\n• Inglese comune e francese.\n Attività complementari\n\n• Modello Context Protocol (MCP) esperienza pratica.\n\n• Conoscenza di Microsoft Fabric e Power BI e applicazioni Microsoft Teams.\n\n• Distribuzione di modelli locali su server GPU.\n\n• Certificazioni Azure.\n Formazione: Master in Informatica o equivalente.\n Ambiente tecnico: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI e AI strumenti applicati allo sviluppo.\n\n.",
-        "en": "We are looking for a Forward Deployed Engineer to strengthen our AI team and deploy our artificial intelligence solutions directly to our customers' environments.\n You will intervene on several projects and client contexts, from validated solution to production: installation, security, integration with existing systems, operation and transfer to internal teams. You will be the technical partner of the IT, security and data teams of the customer, and the field relay of our development teams.\n\n• Deploy and configure AI solutions (agents, assistants, LLM applications) in customer environments, mainly Azure, but also AWS, Google Cloud or on-premise.\n\n• Design and automate deployments (as code infrastructure, CI/CD pipelines, containers) to make them reproducible from one client to another.\n\n• Have the architectures validated by the customer security teams: private network, identity and access management, secrets, data residence.\n\n• Integrate solutions into existing systems: data sources, analytical platforms, collaborative tools, API and business directories.\n\n• Establish supervision, logging and monitoring of usage and costs.\n\n• Ensure reliability, safety, performance and availability of production services.\n\n• Use generic AI tools to accelerate development, testing, log analysis and documentation, while validating the quality of the results produced.\n\n• Collaborate with technical and business teams of clients and ensure documentation of deployed solutions.\n\n• Minimum 5 years experience in cloud engineering, DevOps, platform or software development, with start-ups in business environment.\n\n• Excellent mastery of Azure: network (virtual networks, private endpoints, gateways), Entra ID (managed identities, OAuth 2.0), application hosting, Key Vault, Azure Monitor.\n\n• Practical experience of at least one other environment: AWS, Google Cloud, Kubernetes, OpenShift or on-premise.\n\n• Control of as code infrastructure (Terraform or Bicep) and CI/CD pipelines.\n\n• Very good control of Python and containerized environments (Docker, Kubernetes).\n\n• Experience in deploying LLM applications and integrating them into business systems: model endpoints, agent frameworks (LangGraph, LangChain), observability and evaluation.\n\n• Experience in regulated environments: security reviews, change management, the principle of least privilege.\n\n• Using IA assistants for development and automation, with a capacity to critically evaluate the generated code.\n\n• Ability to deploy and maintain critical, secure and evolving services.\n\n• Autonomy, excellent analytical, problem-solving and communication capabilities, including non-technical interlocutors.\n\n• Common English and French.\n Complementary assets\n\n• Model Context Protocol (MCP) practical experience.\n\n• Knowledge of Microsoft Fabric and Power BI as well as Microsoft Teams applications.\n\n• Local model deployment on GPU servers.\n\n• Azure certifications.\n Training: Master in Computer Science or equivalent.\n Technical environment: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI and AI tools applied to development.\n\n.",
-        "de": "Wir suchen einen Forward Deployed Engineer, um unser KI-Team zu stärken und unsere Lösungen für künstliche Intelligenz direkt in den Umgebungen unserer Kunden einzusetzen.\n Sie werden in verschiedene Projekte und Kundenkontexte eingreifen, von der validierten Lösung bis zur Produktion: Installation, Sicherheit, Integration in bestehende Systeme, Betrieb und Übertragung an interne Teams. Sie sind der technische Partner der IT-, Sicherheits- und Datenteams des Kunden und der Feldrelais unserer Entwicklungsteams.\n\n• Bereitstellung und Konfiguration von KI-Lösungen (Agenten, Assistenten, LLM-Anwendungen) in Kundenumgebungen, hauptsächlich Azure, aber auch AWS, Google Cloud oder On-Premise.\n\n• Design und Automatisierung von Bereitstellungen (als Code-Infrastruktur, CI/CD-Pipelines, Container), um sie von einem Client zum anderen reproduzierbar zu machen.\n\n• Lassen Sie die Architekturen von den Kundensicherheitsteams validieren: privates Netzwerk, Identitäts- und Zugriffsmanagement, Geheimnisse, Datenspeicherung.\n\n• Integrieren Sie Lösungen in bestehende Systeme: Datenquellen, analytische Plattformen, kollaborative Tools, API und Unternehmensverzeichnisse.\n\n• Einrichtung von Überwachung, Protokollierung und Überwachung von Nutzung und Kosten.\n\n• Gewährleistung von Zuverlässigkeit, Sicherheit, Leistung und Verfügbarkeit von Produktionsdienstleistungen.\n\n• Verwenden Sie generische KI-Tools, um Entwicklung, Tests, Protokollanalyse und Dokumentation zu beschleunigen und gleichzeitig die Qualität der erzielten Ergebnisse zu validieren.\n\n• Arbeiten Sie mit technischen und geschäftlichen Kundenteams zusammen und gewährleisten Sie die Dokumentation der bereitgestellten Lösungen.\n\n• Mindestens 5 Jahre Erfahrung in Cloud Engineering, DevOps, Plattform- oder Softwareentwicklung mit Start-ups im Geschäftsumfeld.\n\n• Hervorragende Beherrschung von Azure: Netzwerk (virtuelle Netzwerke, private Endpunkte, Gateways), Entra ID (verwaltete Identitäten, OAuth 2.0), Anwendungshosting, Key Vault, Azure Monitor.\n\n• Praktische Erfahrung in mindestens einer anderen Umgebung: AWS, Google Cloud, Kubernetes, OpenShift oder On-Premise.\n\n• Steuerung von als Code Infrastruktur (Terraform oder Bicep) und CI/CD Pipelines.\n\n• Sehr gute Kontrolle über Python und containerisierte Umgebungen (Docker, Kubernetes).\n\n• Erfahrung in der Bereitstellung von LLM-Anwendungen und deren Integration in Geschäftssysteme: Modell-Endpunkte, Agenten-Frameworks (LangGraph, LangChain), Beobachtbarkeit und Auswertung.\n\n• Erfahrung in regulierten Umgebungen: Sicherheitsüberprüfungen, Change Management, das Prinzip der geringsten Privilegien.\n\n• Verwendung von IA-Assistenten für Entwicklung und Automatisierung, mit der Fähigkeit, den generierten Code kritisch zu bewerten.\n\n• Fähigkeit, kritische, sichere und sich entwickelnde Dienste bereitzustellen und zu pflegen.\n\n• Autonomie, ausgezeichnete Analyse-, Problemlösungs- und Kommunikationsfähigkeiten, einschließlich nicht-technischer Gesprächspartner.\n\n• Englisch und Französisch.\n Zusätzliche Vermögenswerte\n\n• Praxiserfahrung im Model Context Protocol (MCP).\n\n• Kenntnisse von Microsoft Fabric und Power BI sowie Microsoft Teams Anwendungen.\n\n• Lokale Modellbereitstellung auf GPU-Servern.\n\n• Azure Zertifizierungen.\n Ausbildung: Master in Informatik oder gleichwertig.\n Technische Umgebung: Azure, AWS, Google Cloud, Kubernetes, OpenShift, Docker, Terraform, CI/CD, Python, Azure AI Foundry, LangGraph, LangChain, MCP, Entra ID, Microsoft Fabric, Power BI und AI-Tools, die für die Entwicklung verwendet werden.\n\n."
-      },
-      "location": "Geneva, GE, Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-07T21:14:43.692Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T13:27:46.493Z",
-      "postedDate": "2026-12-07T13:27:46.493Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000165750470-forward-deployed-engineer-ia-?oga=true",
-      "jobReqId": "744000165750470",
-      "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:14:43.692Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-07T21:14:43.692Z"
-    },
-    {
-      "id": "talan-68cff378c8b2",
-      "slug": "qa-ingegnere-ebanking-talan-geneve-switzerland",
-      "slugByLocale": {
-        "it": "qa-ingegnere-ebanking-talan-geneve-switzerland",
-        "en": "qa-engineer-ebanking-talan-geneve-switzerland",
-        "de": "qa-ingenieur-ebanking-talan-geneve-switzerland",
-        "fr": "qa-engineer-ebanking-talan-geneve-switzerland"
-      },
-      "company": "Talan",
-      "companyKey": "talan",
-      "companyDomain": "talan.com",
-      "title": "QA Engineer Ebanking",
-      "titleByLocale": {
-        "it": "QA Ingegnere Ebanking",
-        "en": "QA: Ebanking",
-        "de": "QA Ingenieur Ebanking",
-        "fr": "QA Engineer Ebanking"
-      },
-      "description": "Nous recherchons un(e) QA Engineer pour renforcer une équipe dédiée aux plateformes e-banking web et mobile dans un environnement de banque privée.\n Missions principales\n\n• Concevoir, préparer et exécuter les plans de tests fonctionnels, de non-régression et d’intégration.\n\n• Assurer la qualité des plateformes digitales e-banking (web et mobile).\n\n• Participer à l’automatisation des tests lorsque pertinent.\n\n• Garantir la traçabilité des exigences, des tests et des anomalies.\n\n• Identifier, analyser et suivre les défauts jusqu’à leur résolution.\n\n• Effectuer des validations de données via requêtes SQL et contrôles de cohérence.\n\n• Tester et valider les API REST.\n\n• Analyser les logs applicatifs afin de faciliter le diagnostic des incidents.\n\n• Participer aux activités UAT et accompagner les métiers dans la validation des releases.\n\n• Contribuer à l’amélioration continue des processus qualité.\n\nUne expérience confirmée sur les domaines suivants est requise :\n\n• 5 ans minimum en QA, idéalement dans un environnement bancaire ou financier.\n\n• Forte capacité d’analyse et de résolution de problèmes.\n\n• Sensibilité aux enjeux de sécurité, de conformité et de gestion des risques.\n\n• Excellentes capacités de communication avec des interlocuteurs techniques et métiers.\n\n• Esprit collaboratif, autonomie et proactivité.\n\n• Expérience solide en tests manuels et automatisés sur applications web et mobiles dans un environnement Agile.\n\n• Maîtrise de JIRA-Xray (gestion des plans de test, exécution, traçabilité, suivi des anomalies).\n\n• Bonne pratique de SQL pour la validation et la réconciliation de données.\n\n• Expérience en validation d’API REST (Postman, Swagger).\n\n• Maîtrise professionnelle du français et de l’anglais.",
-      "descriptionByLocale": {
-        "it": "Stiamo cercando un ingegnere QA per rafforzare un team dedicato alle piattaforme web e mobile e-banking in un ambiente bancario privato.\nPrincipali missioni\n\n• Progettazione, preparazione ed esecuzione di test funzionali, piani di non regressione e integrazione.\n\n• Assicurare la qualità delle piattaforme digitali e-banking (web e mobile).\n\n• Partecipare a test di automazione quando necessario.\n\n• Assicurare la tracciabilità di requisiti, test e anomalie.\n\n• Identificare, analizzare e monitorare i difetti fino a risolverli.\n\n• Eseguire le validazioni dei dati tramite query SQL e controlli di coerenza.\n\n• Testare e convalidare le API REST.\n\n• Analizzare i registri delle applicazioni per diagnosticare gli incidenti.\n\n• Partecipare alle attività UAT e sostenere le professioni nella convalida dei comunicati.\n\n• Contribuire al miglioramento continuo dei processi di qualità.\n\nÈ richiesta un'esperienza confermata nelle seguenti aree:\n\n• Minimo 5 anni in QA, idealmente in un ambiente bancario o finanziario.\n\n• Alta capacità di analisi e problem solving.\n\n• Sensibilità ai problemi di sicurezza, conformità e gestione dei rischi.\n\n• Eccellente capacità di comunicazione con partner tecnici e commerciali.\n\n• Spirito collaborativo, autonomia e proattività.\n\n• Forte esperienza nel test manuale e automatizzato sulle applicazioni web e mobile in un ambiente Agile.\n\n• Mastery di JIRA-Xray (gestione di piani di prova, esecuzione, tracciabilità, monitoraggio delle anomalie).\n\n• Buona pratica SQL per la convalida dei dati e la riconciliazione.\n\n• Esperienza nella convalida di REST API (Postman, Swagger).\n\n• Mastery professionale di francese e inglese.",
-        "en": "We are looking for a QA Engineer to strengthen a team dedicated to web and mobile e-banking platforms in a private banking environment.\nMain missions\n\n• Design, prepare and execute functional testing, non-regression and integration plans.\n\n• Ensure the quality of e-banking digital platforms (web and mobile).\n\n• Participate in testing automation when relevant.\n\n• Ensure traceability of requirements, tests and anomalies.\n\n• Identify, analyze and track defects until resolved.\n\n• Perform data validations via SQL queries and consistency checks.\n\n• Test and validate REST APIs.\n\n• Analyze application logs to help diagnose incidents.\n\n• Participate in UAT activities and support the professions in the validation of releases.\n\n• Contribute to continuous improvement of quality processes.\n\nConfirmed experience in the following areas is required:\n\n• Minimum 5 years in QA, ideally in a banking or financial environment.\n\n• High capacity for analysis and problem solving.\n\n• Sensitivity to safety, compliance and risk management issues.\n\n• Excellent communication skills with technical and trade partners.\n\n• Collaborative spirit, autonomy and proactivity.\n\n• Strong experience in manual and automated testing on web and mobile applications in an Agile environment.\n\n• Mastery of JIRA-Xray (management of test plans, execution, traceability, monitoring of anomalies).\n\n• Good SQL practice for data validation and reconciliation.\n\n• Experience in validation of REST API (Postman, Swagger).\n\n• Professional mastery of French and English.",
-        "de": "Wir suchen einen QA-Ingenieur, der ein Team für Web- und mobile E-Banking-Plattformen in einem Private-Banking-Umfeld stärkt.\nHauptmissionen\n\n• Entwurf, Vorbereitung und Durchführung von Funktionstests, Nicht-Regressions- und Integrationsplänen.\n\n• Sicherstellung der Qualität digitaler E-Banking-Plattformen (Web und Mobil).\n\n• Nehmen Sie an der Testautomatisierung teil, wenn dies relevant ist.\n\n• Gewährleistung der Rückverfolgbarkeit von Anforderungen, Tests und Anomalien.\n\n• Identifizieren, analysieren und verfolgen Sie Fehler, bis sie behoben sind.\n\n• Führen Sie Datenvalidierungen über SQL-Abfragen und Konsistenzprüfungen durch.\n\n• Testen und validieren Sie REST-APIs.\n\n• Analysieren Sie Anwendungsprotokolle, um Vorfälle zu diagnostizieren.\n\n• Nehmen Sie an UAT-Aktivitäten teil und unterstützen Sie die Berufe bei der Validierung von Releases.\n\n• Beitrag zur kontinuierlichen Verbesserung der Qualitätsprozesse.\n\nBestätigte Erfahrung in den folgenden Bereichen ist erforderlich:\n\n• Mindestens 5 Jahre in QA, idealerweise in einem Bank- oder Finanzumfeld.\n\n• Hohe Fähigkeit zur Analyse und Problemlösung.\n\n• Sensibilisierung für Sicherheits-, Compliance- und Risikomanagementfragen.\n\n• Hervorragende Kommunikationsfähigkeiten mit technischen und Handelspartnern.\n\n• Kooperationsgeist, Autonomie und Proaktivität.\n\n• Starke Erfahrung im manuellen und automatisierten Testen von Web- und mobilen Anwendungen in einer agilen Umgebung.\n\n• Beherrschung von JIRA-Xray (Management von Testplänen, Ausführung, Rückverfolgbarkeit, Überwachung von Anomalien).\n\n• Gute SQL-Praxis für Datenvalidierung und -abgleich.\n\n• Erfahrung in der Validierung von REST API (Postman, Swagger).\n\n• Professionelle Beherrschung von Französisch und Englisch.",
-        "fr": "Nous recherchons un(e) QA Engineer pour renforcer une équipe dédiée aux plateformes e-banking web et mobile dans un environnement de banque privée.\nMissions principales\n\n• Concevoir, préparer et exécuter les plans de tests fonctionnels, de non-régression et d’intégration.\n\n• Assurer la qualité des plateformes digitales e-banking (web et mobile).\n\n• Participer à l’automatisation des tests lorsque pertinent.\n\n• Garantir la traçabilité des exigences, des tests et des anomalies.\n\n• Identifier, analyser et suivre les défauts jusqu’à leur résolution.\n\n• Effectuer des validations de données via requêtes SQL et contrôles de cohérence.\n\n• Tester et valider les API REST.\n\n• Analyser les logs applicatifs afin de faciliter le diagnostic des incidents.\n\n• Participer aux activités UAT et accompagner les métiers dans la validation des releases.\n\n• Contribuer à l’amélioration continue des processus qualité.\n\nUne expérience confirmée sur les domaines suivants est requise :\n\n• 5 ans minimum en QA, idéalement dans un environnement bancaire ou financier.\n\n• Forte capacité d’analyse et de résolution de problèmes.\n\n• Sensibilité aux enjeux de sécurité, de conformité et de gestion des risques.\n\n• Excellentes capacités de communication avec des interlocuteurs techniques et métiers.\n\n• Esprit collaboratif, autonomie et proactivité.\n\n• Expérience solide en tests manuels et automatisés sur applications web et mobiles dans un environnement Agile.\n\n• Maîtrise de JIRA-Xray (gestion des plans de test, exécution, traçabilité, suivi des anomalies).\n\n• Bonne pratique de SQL pour la validation et la réconciliation de données.\n\n• Expérience en validation d’API REST (Postman, Swagger).\n\n• Maîtrise professionnelle du français et de l’anglais."
-      },
-      "needsRetranslation": false,
-      "location": "Genève, , Switzerland",
-      "canton": "GE",
-      "url": "https://jobs.smartrecruiters.com/Talan/744000137693459-qa-engineer-ebanking?oga=true",
-      "source": "Talan Dedicated Parser (SmartRecruiters)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-06T21:12:30.020Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "postalCode": "1201",
-      "streetAddress": "Place Ruth-Bösiger 6",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "IT / SAP / AI Consulting",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-14T15:17:38.323Z",
-      "postedDate": "2026-07-14T15:17:38.323Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.smartrecruiters.com/Talan/744000137693459-qa-engineer-ebanking?oga=true",
-      "jobReqId": "744000137693459",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "qa-engineer-ebanking-talan-geneve-switzerland"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "qa-engineer-ebanking-talan-geneve-switzerland"
-        ]
-      },
-      "firstSeenAt": "2026-07-14T21:58:50.426Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-05T21:12:30.020Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-07T21:14:43.729Z"
     }
   ]
 }
