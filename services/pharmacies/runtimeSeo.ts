@@ -1,3 +1,4 @@
+import { pharmacyMetaDescription } from './faq';
 import type { Locale } from '../i18n';
 import type { SEOMetadata } from '../seoService';
 import {
@@ -479,10 +480,8 @@ export function resolvePharmacySeoMetadata(
       : coverageMatrix
         ? coverageMatrix.releaseReady
         : true);
-  const pharmacyPhoneLabel = locale === 'it' ? 'Telefono' : locale === 'de' ? 'Telefon' : locale === 'fr' ? 'Téléphone' : 'Phone';
-  const pharmacyHoursLabel = locale === 'it' ? 'Orari pubblicati' : locale === 'de' ? 'Veröffentlichte Öffnungszeiten' : locale === 'fr' ? 'Horaires publiés' : 'Published hours';
   const description = pharmacy
-    ? `${title}. ${pharmacy.address}, ${pharmacy.postalCode} ${pharmacy.city}.${pharmacy.phone ? ` ${pharmacyPhoneLabel}: ${pharmacy.phone}.` : ''}${pharmacy.openingHours?.length ? ` ${pharmacyHoursLabel}: ${pharmacy.openingHours[0].opens}–${pharmacy.openingHours[0].closes}.` : ''}`
+    ? pharmacyMetaDescription(pharmacy, title, locale)
     : model
     ? copy.dutyWeekDescription
     : italyModel

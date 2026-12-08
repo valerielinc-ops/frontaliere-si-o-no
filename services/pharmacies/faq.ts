@@ -1,12 +1,13 @@
 import type { Locale } from '../i18n';
 import type { Pharmacy } from './types';
+import { META_DESCRIPTION_MAX_CHARS } from '../../build-plugins/shared/titleSuffix';
 
 export interface PharmacyFaqItem {
   question: string;
   answer: string;
 }
 
-const DAY_LABELS: Record<Locale, Record<string, string>> = {
+export const DAY_LABELS: Record<Locale, Record<string, string>> = {
   it: {
     monday: 'lunedì', tuesday: 'martedì', wednesday: 'mercoledì', thursday: 'giovedì',
     friday: 'venerdì', saturday: 'sabato', sunday: 'domenica',
@@ -24,6 +25,163 @@ const DAY_LABELS: Record<Locale, Record<string, string>> = {
     friday: 'vendredi', saturday: 'samedi', sunday: 'dimanche',
   },
 };
+
+export const PARTIAL_HOURS: Record<Locale, string> = {
+  it: 'Orari pubblicati incompleti', en: 'Published hours are incomplete',
+  de: 'Veröffentlichte Öffnungszeiten sind unvollständig', fr: 'Horaires publiés incomplets',
+};
+
+const CLOSED_HOUR_LABELS: Record<Locale, string> = {
+  it: 'chiusa', en: 'closed', de: 'geschlossen', fr: 'fermée',
+};
+const UNKNOWN_DAY_LABELS: Record<Locale, string> = {
+  it: 'giorno sconosciuto', en: 'unknown day', de: 'unbekannter Tag', fr: 'jour inconnu',
+};
+const META_DAY_LABELS: Record<Locale, Record<string, string>> = {
+  it: { monday: 'lun', tuesday: 'mar', wednesday: 'mer', thursday: 'gio', friday: 'ven', saturday: 'sab', sunday: 'dom' },
+  en: { monday: 'Mon', tuesday: 'Tue', wednesday: 'Wed', thursday: 'Thu', friday: 'Fri', saturday: 'Sat', sunday: 'Sun' },
+  de: { monday: 'Mo', tuesday: 'Di', wednesday: 'Mi', thursday: 'Do', friday: 'Fr', saturday: 'Sa', sunday: 'So' },
+  fr: { monday: 'lun', tuesday: 'mar', wednesday: 'mer', thursday: 'jeu', friday: 'ven', saturday: 'sam', sunday: 'dim' },
+};
+const META_HOURS_LABELS: Record<Locale, { complete: string; partial: string }> = {
+  it: { complete: 'Orari', partial: 'Orari parziali' },
+  en: { complete: 'Hours', partial: 'Partial hours' },
+  de: { complete: 'Öffnungszeiten', partial: 'Zeiten (teilweise)' },
+  fr: { complete: 'Horaires', partial: 'Horaires partiels' },
+};
+const META_PHONE_LABELS: Record<Locale, string> = { it: 'Tel.', en: 'Tel.', de: 'Tel.', fr: 'Tél.' };
+const WEEKDAY_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+export function hoursAreComplete(pharmacy: Pharmacy): boolean {
+  const rows = pharmacy.openingHours || [];
+  if (rows.some((hour) => !WEEKDAY_ORDER.includes(hour.dayOfWeek))) return false;
+  return WEEKDAY_ORDER.every((day) => {
+    const entries = rows.filter((hour) => hour.dayOfWeek === day);
+    return entries.length > 0 && entries.every((hour) => hour.isClosed || Boolean(hour.opens && hour.closes))
+      && !(entries.some((hour) => hour.isClosed) && entries.some((hour) => !hour.isClosed));
+  });
+}
+
+function publishedHoursByDay(pharmacy: Pharmacy, locale: Locale): Map<string, string[]> {
+  const days = new Map<string, string[]>();
+  for (const hour of pharmacy.openingHours || []) {
+    if (!hour.isClosed && (!hour.opens || !hour.closes)) continue;
+    const values = days.get(hour.dayOfWeek) || [];
+    values.push(hour.isClosed ? CLOSED_HOUR_LABELS[locale] : `${hour.opens}–${hour.closes}`);
+    days.set(hour.dayOfWeek, values);
+  }
+  return days;
+}
+
+export function publishedHours(pharmacy: Pharmacy, locale: Locale): string {
+  return [...publishedHoursByDay(pharmacy, locale)]
+    .map(([day, values]) => `${DAY_LABELS[locale][day] || UNKNOWN_DAY_LABELS[locale]}: ${values.join(', ')}`)
+    .join('; ');
+}
+
+function compactPublishedHours(pharmacy: Pharmacy, locale: Locale): string {
+  const days = publishedHoursByDay(pharmacy, locale);
+  const unknownOrder = new Map([...days.keys()].filter((day) => !WEEKDAY_ORDER.includes(day)).map((day, index) => [day, index] as const));
+  const orderedDays = [...days].sort(([left], [right]) => {
+    const leftIndex = WEEKDAY_ORDER.indexOf(left);
+    const rightIndex = WEEKDAY_ORDER.indexOf(right);
+    return (leftIndex < 0 ? WEEKDAY_ORDER.length + (unknownOrder.get(left) || 0) : leftIndex)
+      - (rightIndex < 0 ? WEEKDAY_ORDER.length + (unknownOrder.get(right) || 0) : rightIndex);
+  });
+  const grouped = new Map<string, { days: string[]; values: string[]; known: boolean }>();
+  for (const [day, values] of orderedDays) {
+    const dayIndex = WEEKDAY_ORDER.indexOf(day);
+    const known = dayIndex >= 0;
+    const key = known ? JSON.stringify(values) : `unknown:${day}`;
+    const group = grouped.get(key);
+    if (group) group.days.push(day);
+    else grouped.set(key, { days: [day], values, known });
+  }
+  const groups = [...grouped.values()].sort((left, right) => {
+    const leftDay = left.days[0];
+    const rightDay = right.days[0];
+    const leftIndex = WEEKDAY_ORDER.indexOf(leftDay);
+    const rightIndex = WEEKDAY_ORDER.indexOf(rightDay);
+    return (leftIndex < 0 ? WEEKDAY_ORDER.length + (unknownOrder.get(leftDay) || 0) : leftIndex)
+      - (rightIndex < 0 ? WEEKDAY_ORDER.length + (unknownOrder.get(rightDay) || 0) : rightIndex);
+  });
+  return groups.map((group) => {
+    const dayRuns: string[][] = [];
+    for (const day of group.days) {
+      const previousRun = dayRuns[dayRuns.length - 1];
+      const previousIndex = previousRun ? WEEKDAY_ORDER.indexOf(previousRun[previousRun.length - 1]) : -1;
+      const currentIndex = WEEKDAY_ORDER.indexOf(day);
+      if (previousRun && group.known && currentIndex === previousIndex + 1) previousRun.push(day);
+      else dayRuns.push([day]);
+    }
+    const dayLabel = dayRuns.map((run) => {
+      const start = META_DAY_LABELS[locale][run[0]] || UNKNOWN_DAY_LABELS[locale];
+      const end = META_DAY_LABELS[locale][run[run.length - 1]] || UNKNOWN_DAY_LABELS[locale];
+      return run.length === 1 ? start : `${start}–${end}`;
+    }).join(', ');
+    return `${dayLabel}: ${group.values.join(', ')}`;
+  }).join('; ');
+}
+
+export function pharmacyHoursMeta(pharmacy: Pharmacy, locale: Locale): string {
+  const summary = compactPublishedHours(pharmacy, locale);
+  if (!summary) return '';
+  const label = hoursAreComplete(pharmacy) ? META_HOURS_LABELS[locale].complete : META_HOURS_LABELS[locale].partial;
+  return ` ${label}: ${summary}.`;
+}
+
+function compactPharmacyStreetAddress(address: string): string {
+  const normalized = String(address || '').replace(/\s+/g, ' ').trim();
+  const street = normalized.match(/\b(?:via|viale|piazza|corso|largo|vicolo|strada|route|rue|chemin|strasse|straße|weg|platz)\b[^,;]*/i)?.[0];
+  return (street || normalized).replace(/\s*[-,]?\s*(?:cp|cap)\s*\d+\s*$/i, '').trim();
+}
+
+/** Compose the title, published hours and contact into the shared SERP budget. */
+export function pharmacyMetaDescription(pharmacy: Pharmacy, title: string, locale: Locale): string {
+  const hours = pharmacyHoursMeta(pharmacy, locale);
+  const postalCity = [pharmacy.postalCode, pharmacy.city].filter(Boolean).join(' ');
+  const fullAddress = [pharmacy.address, postalCity].filter(Boolean).join(', ');
+  const street = compactPharmacyStreetAddress(pharmacy.address);
+  const addressOptions = [...new Set([
+    fullAddress,
+    [street, postalCity].filter(Boolean).join(', '),
+    street,
+    ...(!street ? [postalCity, pharmacy.city].filter(Boolean) : []),
+  ].filter(Boolean))];
+  const titleWithoutGenericPrefix = title.replace(/^Farmacia\s+/i, '');
+  const titleWithoutCity = titleWithoutGenericPrefix.endsWith(` — ${pharmacy.city}`)
+    ? titleWithoutGenericPrefix.slice(0, -(` — ${pharmacy.city}`).length)
+    : titleWithoutGenericPrefix;
+  const titleOptions = [...new Set([title, titleWithoutGenericPrefix, titleWithoutCity])];
+  const phone = pharmacy.phone ? ` ${META_PHONE_LABELS[locale]} ${pharmacy.phone}.` : '';
+  const city = String(pharmacy.city || '').toLowerCase();
+
+  for (const address of addressOptions) {
+    for (const descriptionTitle of titleOptions) {
+      if (city && !descriptionTitle.toLowerCase().includes(city) && !address.toLowerCase().includes(city)) continue;
+      const candidate = `${descriptionTitle}.${hours}${address ? ` ${address}.` : ''}${phone}`;
+      if (candidate.length <= META_DESCRIPTION_MAX_CHARS) return candidate;
+    }
+  }
+
+  // If the localized hours heading itself is what exceeds the budget, remove
+  // that heading before considering any omission of schedule data. Every day
+  // group and interval stays intact in this compact form.
+  const summary = compactPublishedHours(pharmacy, locale);
+  const compactPhone = pharmacy.phone ? ` ${pharmacy.phone}.` : '';
+  const hoursWithoutHeading = summary ? ` ${summary}.` : '';
+  for (const contact of [phone, compactPhone]) {
+    for (const address of addressOptions) {
+      for (const descriptionTitle of titleOptions) {
+        if (city && !descriptionTitle.toLowerCase().includes(city) && !address.toLowerCase().includes(city)) continue;
+        const candidate = `${descriptionTitle}.${hoursWithoutHeading}${address ? ` ${address}.` : ''}${contact}`;
+        if (candidate.length <= META_DESCRIPTION_MAX_CHARS) return candidate;
+      }
+    }
+  }
+
+  throw new Error(`Pharmacy metadata for ${pharmacy.slug} cannot fit all published hours and contact details in ${META_DESCRIPTION_MAX_CHARS} characters`);
+}
 
 function hoursSummary(pharmacy: Pharmacy, locale: Locale): string {
   if (!pharmacy.openingHours?.length) {
