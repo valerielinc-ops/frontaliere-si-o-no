@@ -457,7 +457,8 @@
     "firstSeenAt": "2026-11-05T21:21:56.586Z",
     "previousSlugsByLocale": {
       "it": [
-        "client-advisor-rolex-boutique-multibrand-store-100-m-f-d-aeroporto-di-zurigo-bucherer-kloten"
+        "client-advisor-rolex-boutique-multibrand-store-100-m-f-d-aeroporto-di-zurigo-bucherer-kloten",
+        "consulente-clienti-boutique-rolex-e-negozio-multimarca-100-m-f-d-aeroporto-di-zurigo-bucherer-kloten"
       ],
       "fr": [
         "client-advisor-rolex-boutique-multibrand-store-100-m-w-d-flughafen-zurich-bucherer-kloten"
@@ -471,8 +472,14 @@
     },
     "previousSlugs": [
       "client-advisor-rolex-boutique-multibrand-store-100-m-f-d-aeroporto-di-zurigo-bucherer-kloten",
-      "client-advisor-rolex-boutique-multibrand-store-100-m-w-d-flughafen-zurich-bucherer-kloten"
-    ]
+      "client-advisor-rolex-boutique-multibrand-store-100-m-w-d-flughafen-zurich-bucherer-kloten",
+      "consulente-clienti-boutique-rolex-e-negozio-multimarca-100-m-f-d-aeroporto-di-zurigo-bucherer-kloten"
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "consulente-clienti-boutique-rolex-e-negozio-multimarca-100-m-f-d-aeroporto-di-zurigo-bucherer-kloten": "ZH"
+      }
+    }
   },
   {
     "slug": "client-consulente-100-m-w-d-zurich-bucherer-zurich",

@@ -2892,16 +2892,14 @@
     "slugByLocale": {
       "it": "operatore-trice-di-impianto-di-porzionamento-emmi-kirchberg-bern",
       "en": "portioning-machine-operator-emmi-kirchberg-bern",
-      "de": "anlagenfuhrer-in-portionen-emmi-ch",
+      "de": "anlagenfuhrer-in-portionen-emmi-ch-3a4a612a",
       "fr": "operateur-trice-d-installation-de-portionnement-emmi-kirchberg-bern"
     },
     "sector": "Food & Beverage (dairy)",
     "expiredAt": "2026-11-20T21:21:10.029Z",
-    "previousSlugs": [
-      "anlagenfuhrer-in-portionen-emmi-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "anlagenfuhrer-in-portionen-emmi-ch-3a4a612a",
         "anlagenfuhrer-in-portionen-emmi-ch"
       ],
       "en": [
@@ -2909,6 +2907,9 @@
       ],
       "fr": [
         "anlagenfuhrer-in-portionen-emmi-ch"
+      ],
+      "de": [
+        "anlagenfuhrer-in-portionen-emmi-ch-3a4a612a"
       ]
     },
     "postalCode": "3422",
@@ -2922,15 +2923,21 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "anlagenfuhrer-in-portionen-emmi-ch": "BE"
+        "anlagenfuhrer-in-portionen-emmi-ch-3a4a612a": "BE"
       },
       "en": {
         "anlagenfuhrer-in-portionen-emmi-ch": "BE"
       },
       "fr": {
         "anlagenfuhrer-in-portionen-emmi-ch": "BE"
+      },
+      "de": {
+        "anlagenfuhrer-in-portionen-emmi-ch-3a4a612a": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "anlagenfuhrer-in-portionen-emmi-ch"
+    ]
   },
   {
     "slug": "senior-product-manager-emmi-caff-latte-emmi-luzern",
@@ -5844,6 +5851,7 @@
         "techniker-in-automation-emmi-dagmersellen-7a202808",
         "automation-technician-emmi-dagmersellen",
         "technicien-ne-en-automatisation-emmi-dagmersellen",
+        "techniker-in-automation-emmi-dagmersellen-e1c0fa5e",
         "techniker-in-automation-emmi-dagmersellen",
         "techniker-in-automation-emmi-ch"
       ],
@@ -38611,6 +38619,9 @@
       "fr": [
         "laborant-in-emmi-ch-4ab2a189",
         "laborant-in-emmi-ch"
+      ],
+      "de": [
+        "laborant-in-emmi-ch-4ab2a189"
       ]
     },
     "postalCode": "6252",

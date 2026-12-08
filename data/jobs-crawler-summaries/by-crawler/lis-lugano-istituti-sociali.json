@@ -1,7 +1,7 @@
 {
   "key": "lis-lugano-istituti-sociali",
   "label": "LIS",
-  "generatedAt": "2026-12-07T21:30:48.158Z",
+  "generatedAt": "2026-12-08T21:23:17.569Z",
   "total": 14,
   "discovered": 14,
   "parsed": 14,
@@ -11,10 +11,10 @@
   "updatedCount": 3,
   "removedCount": 0,
   "unchangedCount": 11,
-  "durationMs": 70007,
-  "avgDurationMs": 70007,
+  "durationMs": 66972,
+  "avgDurationMs": 66972,
   "durationHistory": [
-    70007
+    66972
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -39,7 +39,7 @@
       "salaryMax": 86305,
       "salaryCurrency": "CHF",
       "salaryClass": "12",
-      "crawledAt": "2026-12-07T21:29:42.980Z",
+      "crawledAt": "2026-12-08T21:22:11.448Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -91,7 +91,7 @@
       "salaryMax": 102575,
       "salaryCurrency": "CHF",
       "salaryClass": "15",
-      "crawledAt": "2026-12-07T21:29:41.530Z",
+      "crawledAt": "2026-12-08T21:22:10.188Z",
       "currency": "CHF",
       "salaryExtraction": {
         "strategyVersion": "lis_salary_v2",
@@ -135,7 +135,7 @@
       "country": "CH",
       "postalCode": "6963",
       "streetAddress": "Via alla Bozzoreda 15",
-      "crawledAt": "2026-12-07T21:29:31.956Z",
+      "crawledAt": "2026-12-08T21:22:01.218Z",
       "datePosted": "2026-11-20",
       "postedDate": "2026-11-20",
       "postingDateSource": "reported",
@@ -198,7 +198,7 @@
       "salaryMax": 67725,
       "salaryCurrency": "CHF",
       "salaryClass": "7",
-      "crawledAt": "2026-12-07T21:29:48.658Z",
+      "crawledAt": "2026-12-08T21:22:16.495Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -250,7 +250,7 @@
       "salaryMax": 77502,
       "salaryCurrency": "CHF",
       "salaryClass": "10",
-      "crawledAt": "2026-12-07T21:29:47.256Z",
+      "crawledAt": "2026-12-08T21:22:15.249Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -302,7 +302,7 @@
       "salaryMax": 86305,
       "salaryCurrency": "CHF",
       "salaryClass": "12",
-      "crawledAt": "2026-12-07T21:29:45.829Z",
+      "crawledAt": "2026-12-08T21:22:13.975Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -354,7 +354,7 @@
       "salaryMax": 97199,
       "salaryCurrency": "CHF",
       "salaryClass": "14",
-      "crawledAt": "2026-12-07T21:29:44.394Z",
+      "crawledAt": "2026-12-08T21:22:12.699Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -406,7 +406,7 @@
       "salaryMax": 102575,
       "salaryCurrency": "CHF",
       "salaryClass": "15",
-      "crawledAt": "2026-12-07T21:29:40.107Z",
+      "crawledAt": "2026-12-08T21:22:08.923Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -458,7 +458,7 @@
       "salaryMax": 97199,
       "salaryCurrency": "CHF",
       "salaryClass": "14",
-      "crawledAt": "2026-12-07T21:29:38.706Z",
+      "crawledAt": "2026-12-08T21:22:07.663Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -510,7 +510,7 @@
       "salaryMax": 67725,
       "salaryCurrency": "CHF",
       "salaryClass": "7",
-      "crawledAt": "2026-12-07T21:29:37.282Z",
+      "crawledAt": "2026-12-08T21:22:06.404Z",
       "currency": "CHF",
       "salaryExtraction": {
         "strategyVersion": "lis_salary_v2",
@@ -562,7 +562,7 @@
       "salaryMax": 77502,
       "salaryCurrency": "CHF",
       "salaryClass": "10",
-      "crawledAt": "2026-12-07T21:29:35.856Z",
+      "crawledAt": "2026-12-08T21:22:05.139Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -614,7 +614,7 @@
       "salaryMax": 86305,
       "salaryCurrency": "CHF",
       "salaryClass": "12",
-      "crawledAt": "2026-12-07T21:29:34.632Z",
+      "crawledAt": "2026-12-08T21:22:03.907Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -666,7 +666,7 @@
       "salaryMax": 102575,
       "salaryCurrency": "CHF",
       "salaryClass": "15",
-      "crawledAt": "2026-12-07T21:29:33.204Z",
+      "crawledAt": "2026-12-08T21:22:02.662Z",
       "sourceLang": "it",
       "currency": "CHF",
       "salaryExtraction": {
@@ -709,7 +709,7 @@
       "country": "CH",
       "postalCode": "6963",
       "streetAddress": "Via alla Bozzoreda 15",
-      "crawledAt": "2026-12-07T21:29:30.727Z",
+      "crawledAt": "2026-12-08T21:21:59.980Z",
       "datePosted": "2026-11-26",
       "postedDate": "2026-11-26",
       "postingDateSource": "reported",
@@ -749,5 +749,5 @@
       }
     }
   ],
-  "codeCommit": "9100d8a9f7ea3ef37ffc428e6a13a4629d547fef"
+  "codeCommit": "72599500db54041a4dd06d4611c68a881eebf5f6"
 }

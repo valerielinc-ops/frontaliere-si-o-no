@@ -159,7 +159,8 @@
       ],
       "fr": [
         "bankeinstieg-nach-matura-bem-praktikum-ab-august-2027-vz-vermoegenszentrum-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -577,10 +578,12 @@
         "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug"
       ],
       "en": [
-        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch"
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch",
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug-09ec4188"
       ],
       "de": [
-        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug"
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermogenszentrum-zug",
+        "pwa-praktikum-im-relationship-management-banking-marz-2027-vz-vermoegenszentrum-ch-0e0b6230"
       ]
     },
     "postalCode": "6300",
@@ -908,7 +911,10 @@
       "private-clients-berater-vz-vermogenszentrum-vevey-vaud",
       "private-clients-consultant-vz-vermoegenszentrum-ch-2",
       "private-clients-consultant-vz-vermogenszentrum-biel",
-      "private-clients-berater-vz-vermogenszentrum-biel-bern"
+      "private-clients-berater-vz-vermogenszentrum-biel-bern",
+      "private-clients-consulente-vz-vermogenszentrum-meilen",
+      "private-clients-consultant-vz-vermogenszentrum-meilen",
+      "consultant-aupres-de-clients-prives-vz-vermogenszentrum-meilen-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -921,14 +927,16 @@
         "private-clients-consultant-vz-vermoegenszentrum-ch-4lcxuw",
         "private-clients-consultant-vz-vermogenszentrum-vevey",
         "private-clients-consultant-vz-vermoegenszentrum-ch",
-        "private-clients-consultant-vz-vermogenszentrum-biel"
+        "private-clients-consultant-vz-vermogenszentrum-biel",
+        "private-clients-consulente-vz-vermogenszentrum-meilen"
       ],
       "en": [
         "private-clients-consultant-vz-vermogenszentrum-zurich",
         "private-clients-consultant-80-100-vz-vermogenszentrum-zurich",
         "private-clients-consultant-vz-vermoegenszentrum-ch",
         "private-customers-quant-vz-vermogenszentrum-vevey-vaud",
-        "private-clients-consultant-vz-vermogenszentrum-biel"
+        "private-clients-consultant-vz-vermogenszentrum-biel",
+        "private-clients-consultant-vz-vermogenszentrum-meilen"
       ],
       "de": [
         "private-clients-consultant-80-100-vz-vermoegenszentrum-ch",
@@ -945,7 +953,8 @@
         "private-clients-consultant-vz-vermogenszentrum-zurich",
         "consultant-client-prive-80-100-vz-vermogenszentrum-zurich-zurich",
         "private-clients-consultant-vz-vermoegenszentrum-ch-d50c9071",
-        "private-clients-consultant-vz-vermoegenszentrum-ch"
+        "private-clients-consultant-vz-vermoegenszentrum-ch",
+        "consultant-aupres-de-clients-prives-vz-vermogenszentrum-meilen-zurich"
       ]
     },
     "postalCode": "5400",
@@ -1014,13 +1023,15 @@
         "private-clients-consultant-vz-vermoegenszentrum-ch-4lcxuw": "AG",
         "private-clients-consultant-vz-vermogenszentrum-vevey": "VD",
         "private-clients-consultant-vz-vermoegenszentrum-ch": "AG",
-        "private-clients-consultant-vz-vermogenszentrum-biel": "BE"
+        "private-clients-consultant-vz-vermogenszentrum-biel": "BE",
+        "private-clients-consulente-vz-vermogenszentrum-meilen": "ZH"
       },
       "en": {
         "private-clients-consultant-vz-vermogenszentrum-zurich": "AG",
         "private-clients-consultant-80-100-vz-vermogenszentrum-zurich": "AG",
         "private-customers-quant-vz-vermogenszentrum-vevey-vaud": "VD",
-        "private-clients-consultant-vz-vermogenszentrum-biel": "BE"
+        "private-clients-consultant-vz-vermogenszentrum-biel": "BE",
+        "private-clients-consultant-vz-vermogenszentrum-meilen": "ZH"
       },
       "de": {
         "private-clients-consultant-80-100-vz-vermoegenszentrum-ch": "AG",
@@ -1037,7 +1048,8 @@
         "private-clients-consultant-vz-vermogenszentrum-zurich": "AG",
         "consultant-client-prive-80-100-vz-vermogenszentrum-zurich-zurich": "AG",
         "private-clients-consultant-vz-vermoegenszentrum-ch-d50c9071": "AG",
-        "private-clients-consultant-vz-vermoegenszentrum-ch": "BE"
+        "private-clients-consultant-vz-vermoegenszentrum-ch": "BE",
+        "consultant-aupres-de-clients-prives-vz-vermogenszentrum-meilen-zurich": "ZH"
       }
     }
   },
